@@ -46,17 +46,17 @@ A borrow does not create ownership. Its lifetime ends with the call or remains a
 Copied records cannot contain identity-bearing fields. Identity values cannot declare copy ownership. Non-copy ownership requires a lifetime. The semantic validator rejects each violation before generation.
 
 The separate [owned aggregate contract](../evidence/owned-aggregate-metadata-20260926.md)
-stages version 4 for immutable resource-bearing collections, records and variants.
+stages version 4 for immutable resource-bearing collections, records, and variants.
 It retains resource identity and requires explicit lease/disposal policies,
 including a policy for anonymous containers. Compiler checks, private typed Lean/C
-carriers, budgeted native value conversion and ownership cleanup execute in
+carriers, budgeted native value conversion, and ownership cleanup execute in
 dedicated tests. A separately compiled C consumer now exercises semantic value
-types, opaque identities and explicit session/result lifetimes. The same C
+types, opaque identities, and explicit session/result lifetimes. The same C
 consumer also executes an independently authored v4 contract after fresh Lean
 reconciliation. The review selects resources and ownership policies; it cannot
-supply layouts or proof evidence. C, C++ and Cargo package builds ship that transport
-with the shared runtime, GMP and relocatable build metadata. C++ adds named value
-types, standard containers, exact Boost integers and checked RAII resource leases.
+supply layouts or proof evidence. C, C++, and Cargo package builds ship that transport
+with the shared runtime, GMP, and relocatable build metadata. C++ adds named value
+types, standard containers, exact Boost integers, and checked RAII resource leases.
 Installed ordinary
 and reviewed consumers execute without producer source or Lean. C, C++, Rust,
 Python, Ruby, C#, Java, Kotlin and Perl packages
@@ -65,11 +65,11 @@ validates every input owner before consuming the whole set, nulls owner slots
 before Lean runs, and keeps copied storage alive through callback reentry.
 Later call or result-conversion failure does not restore consumed inputs.
 Native model version 8 records each consuming parameter and the move/failure
-contract. Native-component, public-adapter and C/C++ package receipts use version 4;
+contract. Native-component, public-adapter, and C/C++ package receipts use version 4;
 `ownedValues` uses version 3. Readers reconstruct the contract from compiler
 metadata and require explicit transfer capability. APIs without transferred
 inputs keep their previous versions. C++ `cppValues` version 2 records rvalue
-arguments, shared-lease alias consumption and independent-retain preservation.
+arguments, shared-lease alias consumption, and independent-retain preservation.
 Its adapter validates host-assembled graphs before preparing input snapshots,
 then observes the C owner slots at their exact handoff. Rust's ownership contract
 version 2 records mutable-reference inputs with the same alias and failure rules.
@@ -82,7 +82,7 @@ Python containers again to decide ownership. Native slots expose the handoff
 to reentrant callbacks. Transfer-enabled Python package receipts use version 3.
 Ruby collects the leases visited during conversion and observes the same native
 handoff. Its ordinary-value inputs consume shared `dup` and `clone` aliases;
-independently retained owners survive. Ruby's ownership contract, private adapter
+independently retained owners survive. Ruby's ownership contract, private adapter,
 and package receipt use version 2 for transfers. Its isolated GMP and loading
 policy remain unchanged. Perl's version-2 ownership and binding contracts record
 the same consuming arguments and shared-lease alias rules. Its converter reserves
@@ -90,7 +90,7 @@ the resource leases it visits, rejects overlapping consuming arguments, and
 observes the native handoff during callback reentry. Perl save-stack cleanup
 preserves pre-handoff inputs and releases consumed owners after exceptions.
 The remaining consumer profiles also implement explicit transfers; each consumer
-page describes its handoff and alias rules. C, C++, Rust, Python, Ruby, C#, Java and Kotlin additionally implement
+page describes its handoff and alias rules. C, C++, Rust, Python, Ruby, C#, Java, and Kotlin additionally implement
 parameter-anchored function results. A borrowed result depends on the exact
 input-owner generation, including when it contains no resources. Releasing or
 transferring the owner expires all descendants; an independent retained alias
@@ -101,31 +101,31 @@ and package manifest version 5 authenticate `resultAnchors` separately from
 including empty constructors. Copies share an owner; explicit retain/copy makes
 independent ownership. Its version-3 `cppValues` contract records original-owner
 transfers and canonical resource equality. Rust's version-3 `rustValues` contract
-uses `Value<T>` with checked `get()`, shared clones, independent retain/copy and
+uses `Value<T>` with checked `get()`, shared clones, independent retain/copy, and
 `&mut Value<T>` original-owner transfers. Its compiled projection and Cargo
 package receipts use version 4. Fallible equality reports expired owners;
 `PartialEq` returns false for expired values. Python's version-3 `pythonValues`
 contract uses checked `Value[T]` roots, shallow aliases, independent retain/copy,
 canonical equality that raises on expiration, and original-owner transfers.
 Its package receipts use version 4. Python copy factories use a nominal class,
-public result declaration or public argument declaration to select the exact
+public result declaration, or public argument declaration to select the exact
 type without guessing from an empty value. Ruby's version-3 `rubyValues` contract
 uses whole `Value` roots, shared `dup`/`clone` guards, independent retention,
-symbol-selected copy factories and canonical equality. Raw resources obtained
+symbol-selected copy factories, and canonical equality. Raw resources obtained
 through `get` borrow the whole owner. Ruby adapter and package receipts use
 version 3; their `ownedValues` transport uses version 4. C# uses typed `Value<T>`
 owners, checked `Get`, shared-owner `Share`, independent `Retain`, and
 `Api.CopyValue` or declaration-selected copy factories. Raw resource views borrow
 the whole owner; transfers pass its original native slot. NuGet packages preserve
-those contracts in version-3 adapter, assembly and package receipts. Java and
+those contracts in version-3 adapter, assembly, and package receipts. Java and
 Kotlin use typed `Value<T>` owners with checked `get`, shared-owner `share`,
 independent `retain`, and `Api.copyValue` or declaration-selected factories.
 Factories account for JVM erasure and for Array/List mappings to the same array
 type. Raw resource views borrow the whole owner. Original native owner tokens
 cross consuming calls, and Cleaner cleanup queues release on the creator
 thread. The version-3 `jvmValues` contract authenticates canonical identity
-comparison, original-owner expiration and raw-view lifetimes; adapter, compiled
-JVM and Maven package receipts use version 3. Their native `ownedValues`
+comparison, original-owner expiration, and raw-view lifetimes; adapter, compiled
+JVM, and Maven package receipts use version 3. Their native `ownedValues`
 transport uses version 4. Perl's version-3 CPAN ownership contract uses checked
 whole `Value` owners, `get`, shared-owner `share`, independent `retain`, and
 declaration-selected `copy_value` factories. Raw resource views borrow the whole
@@ -140,10 +140,10 @@ support is documented for [JavaScript](../consume/javascript.md),
 The [owned host callback projection](../evidence/owned-host-callbacks-20260926.md)
 executes typed recovery and call-scoped C borrows for resource-containing
 values. Temporary callback replies preserve resource identity through the parent
-transaction. Ordinary and reviewed compiler paths pass lifetime, reentry and
-allocation-failure checks. C, C++ and Cargo builds include the callback adapter in prepared
+transaction. Ordinary and reviewed compiler paths pass lifetime, reentry, and
+allocation-failure checks. C, C++, and Cargo builds include the callback adapter in prepared
 packages. Native model version 7 authenticates signature-specific recovery and
-callback source; native, public-adapter and package receipts record that capability.
+callback source; native, public-adapter, and package receipts record that capability.
 Readers reconstruct it from compiler metadata and reject changed lifetime rules
 or callback implementations even when their claimed file hashes are updated.
 
@@ -151,28 +151,28 @@ The [C++ ownership projection](../evidence/owned-cpp-values-20260927.md) expires
 callback resource wrappers at return unless the consumer explicitly retains them.
 It copies callback replies into owned C storage before destroying local values,
 then rethrows original exceptions after C/Lean cleanup. C++ package receipts bind
-the generated headers, lifetime rules and pinned Boost dependency to the native
+the generated headers, lifetime rules, and pinned Boost dependency to the native
 contract. Ordinary and reviewed installed consumers also execute boxed recursion
 and higher-order closures accepting mutable callbacks.
 
 The [Rust ownership projection](../consume/rust.md#resource-containing-values)
-uses typed structs, enums and native containers with thread-confined resource
+uses typed structs, enums, and native containers with thread-confined resource
 leases. Cloning a container copies its value storage and shares checked resource
 leases. Callback borrows expire on return; explicit `retain()` creates independent
 native ownership. Rust callbacks return typed results, and original panic payloads
 resume only after C has returned. Prepared Cargo crates embed authenticated
 libraries, verify the C/GMP ABI during the producer build and load the runtime
 automatically. Package verification regenerates the Rust API and rejects changed
-lifetimes, sources or native artifacts.
+lifetimes, sources, or native artifacts.
 
 The [Python ownership projection](../consume/python.md#resource-containing-values)
-uses frozen dataclasses, named variants and native containers with checked resource
+uses frozen dataclasses, named variants, and native containers with checked resource
 leases. Callback resource leaves borrow the invocation; explicit `retain()` keeps
 independent ownership after return. Native cleanup precedes propagation of the
 original Python exception. Prepared wheels bundle authenticated Lean and GMP
 libraries and load them automatically on ordinary import. Producer-side ABI
 assertions check ctypes layouts. Strict stubs cover resource-containing values,
-recursive aliases and higher-order calls. The loader rejects incompatible or
+recursive aliases, and higher-order calls. The loader rejects incompatible or
 externally preloaded runtimes and post-fork reuse before taking its registry lock.
 This profile requires GIL-enabled Python 3.11+ on Linux x86-64.
 
@@ -207,11 +207,11 @@ reject. Closing from another thread queues release, and native thread exit
 drains owners even when JVM wrappers remain reachable. Prepared Maven
 packages authenticate their libraries and share compatible Lean and private
 GMP dependencies with copied and recursive packages. Consumers compile with JDK 22
-and can deploy with a Java 22 runtime. They do not need Lean, native declarations
+and can deploy with a Java 22 runtime. They do not need Lean, native declarations,
 or a native compiler.
 
 The [Perl ownership projection](../consume/perl.md#resource-containing-values)
-uses generated nominal records and constructors, dense array references and
+uses generated nominal records and constructors, dense array references, and
 checked resource wrappers. Borrowed callback wrappers expire on return;
 `retain` creates an independent result owner. Perl exceptions preserve their
 identity after native cleanup. Each XS image contains the compiler-checked C
@@ -221,12 +221,12 @@ components share compatible libraries and reject foreign resource owners.
 CPAN module names stay outside the language-neutral Lean model.
 
 The [native PHP ownership projection](../php.md#resource-containing-values)
-uses readonly value classes, consecutive-key arrays and opaque resource or
+uses readonly value classes, consecutive-key arrays, and opaque resource or
 closure wrappers. Callback borrows expire on return; `retain()` creates an
 independent lease. The private FFI adapter validates fields and types in both
 weak and strict callers, preserves the original callback `Throwable`, and
 releases partial results after failure. Prepared Composer packages authenticate
-their bundled Lean, ownership adapter and private GMP libraries before loading.
+their bundled Lean, ownership adapter, and private GMP libraries before loading.
 Compatible owned and copied packages share one runtime. Native calls run in the
 main NTS CLI context; post-fork and Fiber calls reject. PHP-Wasm ownership is a
 separate transport and is not admitted by this projection.
@@ -278,7 +278,7 @@ tracks adapters and installed acceptance separately.
 
 The [recursive copied transport implementation](../evidence/recursive-copied-transport-20260922.md)
 uses finite nominal references and iterative value traversal with separate schema,
-value-depth, node and byte limits. Its graph comparison preserves the public IR's
+value-depth, node, and byte limits. Its graph comparison preserves the public IR's
 identities and field order. [Fresh Lean extraction](../evidence/recursive-copied-metadata-20260922.md)
 retains recursive definitions in closed nominal tables, checks their compiler
 representations, and reconciles independently reviewed recursive contracts.
@@ -288,38 +288,38 @@ execute with input validation and partial-output cleanup.
 for recursive graphs. A native allocation ledger owns the result; the loader
 checks each returned buffer against that ledger before copying it. Cleanup does
 not follow result pointers. [Native C transport checks](../evidence/native-recursive-transport-20260922.md)
-now execute typed layouts, bounded conversions and private allocation cleanup
+now execute typed layouts, bounded conversions, and private allocation cleanup
 against freshly compiled Lean. [Native graph components](../evidence/native-graph-components-20260922.md)
 compile and verify ordinary and independently reviewed exports through the
 shared runtime. Host adapters must explicitly support their finite graph model.
 Each consumer adapter must pass its own installed acceptance.
 [C++ recursive value declarations](../evidence/cpp-recursive-values-20260922.md)
-use named constructors, standard containers and deep-copy boxes.
+use named constructors, standard containers, and deep-copy boxes.
 [Bounded C++ conversions](../evidence/cpp-recursive-conversions-20260922.md)
 check all arguments before creating views and release native results after
 copying, including on allocation failure. [Native runtime retirement](../evidence/native-retirement-20260923.md)
 rejects later calls through cached components while preserving owned-value
 cleanup. The checked graph boundary retires malformed native results and
-preserves recovery for input, limit and bridge-allocation failures.
+preserves recovery for input, limit, and bridge-allocation failures.
 [C/GMP graph values and conversions](../evidence/gmp-recursive-conversions-20260923.md)
-use exact GMP integers, borrowed input children and independently owned results.
+use exact GMP integers, borrowed input children, and independently owned results.
 Root-relative integer finalizers remain valid when the result moves into caller
 storage. [Prepared C/C++ graph packages](../evidence/native-recursive-packages-20260923.md)
 pass ordinary-source and reviewed-contract installed checks through both public
 APIs, including compiler-free execution after source and header removal.
 [Rust graph declarations and conversions](../evidence/rust-recursive-conversions-20260923.md)
-use owned structs/enums, native containers and boxed recursive fields. Their
-guarded calls validate inputs, release native results through RAII and reject
+use owned structs/enums, native containers, and boxed recursive fields. Their
+guarded calls validate inputs, release native results through RAII, and reject
 publication after runtime retirement. [Prepared recursive Cargo packages](../evidence/rust-recursive-packages-20260923.md)
 connect these conversions to authenticated embedded libraries and automatic
 shared-runtime loading. Installed consumers compile offline and execute after
 the author and installed source trees are removed.
 [Python recursive declarations](../evidence/python-recursive-values-20260923.md)
-provide named frozen dataclasses, constructor unions and bounded runtime type
+provide named frozen dataclasses, constructor unions, and bounded runtime type
 annotations, with CPython execution and strict typing checks.
 [Python native graph conversions](../evidence/python-recursive-conversions-20260923.md)
 now pass independent C layout checks and ordinary/reviewed compiled Lean calls,
-including bounded copies, allocation failures and retirement cleanup.
+including bounded copies, allocation failures, and retirement cleanup.
 [Prepared recursive Python wheels](../evidence/python-recursive-packages-20260923.md)
 connect those conversions to precise public functions and the authenticated
 automatic loader. Private loader imports cannot be shadowed by public type names.
@@ -328,7 +328,7 @@ archive handoffs. Compatible recursive and acyclic packages share one runtime.
 
 [Ruby recursive declarations](../evidence/ruby-recursive-values-20260923.md)
 provide frozen keyword-initialized records and named constructor families,
-pattern matching, exact-class value equality and finite alias metadata. MRI
+pattern matching, exact-class value equality, and finite alias metadata. MRI
 execution covers direct and mutual recursion and shared structural aliases.
 [Ruby native graph conversions](../evidence/ruby-recursive-conversions-20260923.md)
 pass independent C layout probes and ordinary/reviewed compiled Lean calls.
@@ -344,25 +344,25 @@ preserve mutable named-field classes, recursive nominal edges and transparent
 aliases. The declaration test runs on all four pinned Perl ABIs.
 [Perl native graph conversions](../evidence/perl-recursive-conversions-20260923.md)
 use bounded XS readers and writers with destructor-registered native cleanup.
-Ordinary and reviewed Lean calls test exceptions, signals and retirement during
+Ordinary and reviewed Lean calls test exceptions, signals, and retirement during
 result construction. [Prepared recursive CPAN packages](../evidence/perl-recursive-packages-20260923.md)
 connect those converters to authenticated automatic loading. Two independent
 builds reproduce archives across all four Perl ABIs and both installation modes.
 Shared-package checks cover private symbol collisions, coordinate conflicts,
-retirement and inherited-closure cleanup while the runtime lock is held at fork.
+retirement, and inherited-closure cleanup while the runtime lock is held at fork.
 
 [C# recursive declarations](../evidence/dotnet-recursive-values-20260923.md)
-preserve nominal records and cases, typed arrays, nested value tuples and
+preserve nominal records and cases, typed arrays, nested value tuples, and
 transparent aliases. Compiled consumer checks cover bounded structural equality,
-matching hashes, patterns and cycle rejection.
+matching hashes, patterns, and cycle rejection.
 [Bounded C# native converters](../evidence/dotnet-recursive-conversions-20260923.md)
 validate every argument before allocation and initialization, copy results into
 managed values, and release native arenas on failure. Ordinary and reviewed Lean
-components exercise malformed-output retirement, allocation failures and cleanup.
+components exercise malformed-output retirement, allocation failures, and cleanup.
 [The recursive NuGet package layer](../evidence/dotnet-recursive-packages-20260923.md)
 connects these converters to public typed
 methods and authenticated automatic loading. Original ordinary-source and
-reviewed archives pass offline installs, relocated SDK-free runs and native
+reviewed archives pass offline installs, relocated SDK-free runs, and native
 asset-tampering checks. Independent builds reproduce both installed archives.
 Three-package tests exercise mixed C++/NuGet builds and shared retirement.
 Coordinate-conflict tests reject a different build before loading it and preserve
@@ -373,18 +373,18 @@ preserve public behavior and failure checks on both source paths without
 rewriting older package identities.
 
 [Java recursive declarations](../evidence/jvm-recursive-values-20260923.md)
-preserve named records, sealed cases, typed arrays and transparent aliases.
-Iterative equality, hashing and formatting reject cycles and enforce value
+preserve named records, sealed cases, typed arrays, and transparent aliases.
+Iterative equality, hashing, and formatting reject cycles and enforce value
 budgets. Typed builders handle constructors exceeding the JVM argument-slot
 limit. [Java native graph converters](../evidence/jvm-recursive-conversions-20260923.md)
 use iterative FFM readers and writers, validate all inputs before native
 allocation or initialization, and release owned output through a pre-bound C
 cleanup helper. Independent C layout probes and fresh ordinary/reviewed Lean
-calls check bounded copying, allocation failures and shared-runtime retirement.
+calls check bounded copying, allocation failures, and shared-runtime retirement.
 Java and Kotlin use separate typed value classes over the same finite layouts,
-scalar codecs and iterative conversion engine. Kotlin retains non-null metadata
+scalar codecs, and iterative conversion engine. Kotlin retains non-null metadata
 and uses type-table references for deeply nested arrays. Recursive Maven builds
-include both APIs, an authenticated lazy loader and the native root-cleanup
+include both APIs, an authenticated lazy loader, and the native root-cleanup
 helper. [Package tests](../contributing/testing.md#recursive-java-and-kotlin-packages)
 cover offline installation and runtime-only execution. Shared-package and
 cross-language regression acceptance remain under development.
@@ -402,9 +402,9 @@ values, and release root-owned native output in `finally`. Fresh ordinary and
 reviewed Lean checks cover allocation failures and shared-runtime retirement.
 The [recursive Composer package tests](../evidence/php-recursive-packages-20260923.md)
 check public functions, authenticated lazy loading, offline installation,
-native-asset tampering and independent archive reproduction. The package audit
+native-asset tampering, and independent archive reproduction. The package audit
 regenerates every public and private source file. Shared-loading checks cover
-recursive and ordinary packages, fork rejection, retirement and conflicting
+recursive and ordinary packages, fork rejection, retirement, and conflicting
 native identities. Final cross-language acceptance remains open.
 
 The shared C graph transport also accepts an explicit 32-bit word model for
@@ -425,7 +425,7 @@ exercise independent C producers and freshly compiled Lean separately.
 The PHP-Wasm compiler admits these graphs through its own fixed 32-bit model.
 Lean checks the generated total carriers; the C compiler checks their prototypes
 and constructor allocations against the actual target headers. Releases retain
-the graph layout, transport, lifecycle and allocation-guard identities. Artifact
+the graph layout, transport, lifecycle, and allocation-guard identities. Artifact
 verification regenerates the PHP and C sources before accepting a package.
 Prepared npm descriptors mount all five PHP files, and companion Composer ZIPs
 contain the same API. The [installed-package gate](../contributing/testing.md#recursive-php-wasm-packages)
@@ -477,7 +477,7 @@ values own their copied data. The [installed Rust alias checks](../evidence/rust
 verify both source paths, static rejection, error and panic cleanup, and
 source-free executables.
 
-.NET retains copied alias identities, original targets and chains in installed
+.NET retains copied alias identities, original targets, and chains in installed
 metadata and XML API documentation. C# signatures use the target CLR values;
 source-file aliases cannot be exported from a NuGet assembly. The
 [installed .NET alias checks](../evidence/dotnet-aliases-20260921.md) verify
@@ -487,31 +487,31 @@ with a runtime but no SDK. Nat aliases still reject negative `BigInteger` values
 Java and Kotlin consume the same prepared Maven JAR. It contains the Java API and
 a non-nullable Kotlin companion API, both using transparent alias target values.
 The Maven manifest, README and Java source documentation preserve alias
-names, targets and chains at parameters, results and record components. This
+names, targets, and chains at parameters, results, and record components. This
 profile adds neither wrapper classes nor separate Kotlin typealias declarations.
 The [installed JVM alias checks](../evidence/jvm-aliases-20260921.md) verify both
-languages on both source paths, exact ranges, conversion failures and relocated
+languages on both source paths, exact ranges, conversion failures, and relocated
 runtime-only execution. The [Kotlin companion checks](../evidence/kotlin-collections-20260922.md)
 also exercise the Kotlin API's alias signatures and shared runtime ownership.
 
 Ruby callers use ordinary target values. Prepared gems preserve copied alias
-names, original targets and chains in their manifest, README and public API
+names, original targets and chains in their manifest, README, and public API
 comments at parameters, results and record fields. No separate Ruby constants
 or wrapper classes are generated. Target constraints remain enforced when
 calling Lean, including Nat's nonnegative range. The
 [installed Ruby alias checks](../evidence/ruby-aliases-20260921.md) verify both
-source paths, failure cleanup and relocated compiler-free execution.
+source paths, failure cleanup, and relocated compiler-free execution.
 
 Perl callers also use transparent target values. Prepared CPAN archives retain
 the alias catalog in `binding-manifest.json`; installed POD preserves names,
-original targets, chains and parameter/result/record-field contracts. No extra
+original targets, chains, and parameter/result/record-field contracts. No extra
 Perl packages or wrapper identities are generated. Aliases retain exact target
 checks and the existing XS conversion path. See the
 [installed Perl alias checks](../evidence/perl-aliases-20260921.md).
 
 Native PHP callers use transparent target values. Composer archives retain
-alias names, original targets and chains in the binding manifest. Installed
-PHPDoc records target types and original Lean contracts at parameter, result
+alias names, original targets, and chains in the binding manifest. Installed
+PHPDoc records target types and original Lean contracts at parameter, result,
 and record-field sites, without alias wrapper classes. Weak and strict callers
 receive the same target checks. See the
 [installed native PHP alias checks](../evidence/php-native-aliases-20260921.md).

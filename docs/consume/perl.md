@@ -72,7 +72,7 @@ Run `perl consumer.pl`. Expected output is `42`, `42`, `42`, then `41`, each on 
 
 ### Call synchronous IO and handle errors
 
-Call a synchronous Lean `BaseIO`, `IO` or `EIO` export as a normal Perl function. It finishes before the next statement. With the [Journal author example](../publish/cpan.md#export-synchronous-io), save this as `journal.pl`:
+Call a synchronous Lean `BaseIO`, `IO`, or `EIO` export as a normal Perl function. It finishes before the next statement. With the [Journal author example](../publish/cpan.md#export-synchronous-io), save this as `journal.pl`:
 
 ```perl
 use v5.36;
@@ -170,7 +170,7 @@ LeanBridge::Workshop::with_hosts({Box => 'App::Meter'}, sub {
 
 You can pass the code reference directly to a worker that expects a
 compatible callback. Leaving the block revokes every function created in
-it, even on exception. A later block, fork or interpreter thread cannot
+it, even on exception. A later block, fork, or interpreter thread cannot
 invoke that function.
 
 ### Pass a Perl object through a worker
@@ -269,7 +269,7 @@ shows what happens when two Lean workers try to call that sub at once.
 
 An ordinary exception does not disable the runtime. If the bridge cannot match a native callback failure to the Perl exception that produced it, it retires the shared runtime instead. Catching that diagnostic inside a host method does not let the enclosing call return a value. Further calls through either component require a fresh process.
 
-To stop accepting calls before a task settles, create a `LeanBridge::Retained::RetainedCallback` with `->new($code)` and pass `$registration->callback` to the task. Calling `$registration->close` revokes that code reference for every consumer, including a second component. An invocation already underway may finish. Cancelling a future revokes that task's access; it does not revoke other tasks' use of the same registration.
+To stop accepting calls before a task settles, create a `LeanBridge::Retained::RetainedCallback` with `->new($code)` and pass `$registration->callback` to the task. Calling `$registration->close` revokes that code reference for every consumer, including a second component. An invocation already underway may finish. Canceling a future revokes that task's access; it does not revoke other tasks' use of the same registration.
 
 The [installed worker-callback checks](../evidence/perl-retained-workers-20261123.json) cover both package load orders, callback failures, cancellation during a reply, and runtime shutdown with a queued request. They run on threaded and unthreaded Perl 5.36.3 and 5.38.2.
 
@@ -292,7 +292,7 @@ Run `perl ticket.pl`. It prints `42` because closing the input releases only tha
 
 Keep handles on their original process and Perl interpreter thread. Compatible packages load the shared runtime themselves; pass the object directly without converting it to a pointer or ID. The [installed resource checks](../evidence/perl-lease-delivery-20261123.json) pass tickets through three independently built packages, reject a fourth with a different layout, and check that the file behind a ticket closes after the last owner releases it.
 
-### Options, results and products
+### Options, results, and products
 
 `Option` uses `undef` for None and the generated `Some->new($value)` for Some. Unit also uses `undef`: `Some->new(undef)` preserves a present Unit or an outer Some containing an inner None, according to the declared type. Nested options keep every layer.
 
@@ -326,7 +326,7 @@ print join(', ', map { $_->bstr } @$pair), "\n"; # 20, 10
 
 Run `perl compounds.pl`. Products require a plain, dense two-element array reference. Nested products stay nested: `(a × b) × c` becomes `[[$a, $b], $c]`.
 
-Branch classes live under the generated component namespace. They are mutable blessed hashes with exactly one `value` field; constructors require one payload even when it is `undef`. Calls check the exact class, fields and concrete payload type. Tied branches, tied products, subclass wrappers and sparse products are rejected. Calls copy nested arrays, records, bytes and `Math::BigInt` values. Mutating a returned value does not change the input or another returned copy. Perl reference equality is not deep value equality.
+Branch classes live under the generated component namespace. They are mutable blessed hashes with exactly one `value` field; constructors require one payload even when it is `undef`. Calls check the exact class, fields, and concrete payload type. Tied branches, tied products, subclass wrappers, and sparse products are rejected. Calls copy nested arrays, records, bytes, and `Math::BigInt` values. Mutating a returned value does not change the input or another returned copy. Perl reference equality is not deep value equality.
 
 Input and output conversion share a 16 MiB copied-value budget. Type nesting is limited to 32 levels. These limits cover conversion payloads and slots, not all Perl allocations or Lean working memory. Resources and callbacks cannot appear inside copied values. Compounds also work as [callback arguments and results](#structured-callback-values). The [installed checks](../evidence/perl-compounds-20260920.md) cover both source paths and all four pinned Perl ABIs.
 
@@ -361,13 +361,13 @@ if (ref($result) eq 'LeanBridge::Variants::Signal::Data') {
 ```
 
 Run `perl variants.pl`. The family itself has no usable `new`; construct a named
-case. Constructors reject missing, extra and duplicate fields. Calls check the
-exact generated class, the field set and each payload type. Unknown subclasses,
-unblessed hashes and tied constructor hashes reject. Empty constructors and a
+case. Constructors reject missing, extra, and duplicate fields. Calls check the
+exact generated class, the field set, and each payload type. Unknown subclasses,
+unblessed hashes, and tied constructor hashes reject. Empty constructors and a
 constructor carrying `undef` for Unit remain distinct.
 
 Payloads can contain all nineteen primitives, copied arrays and Lists, records,
-options, results, products and other admitted variants. Calls convert only the
+options, results, products, and other admitted variants. Calls convert only the
 active payload through compiler-generated Lean helpers. Application code uses
 no native constructor numbers or object layouts.
 
@@ -405,14 +405,14 @@ $output->counts->[0]->binc;
 print $input->counts->[1], "\n"; # 7; the returned BigInt is a separate copy
 ```
 
-Run `perl parcels.pl`. Empty arrays and records, single-field records and nested
+Run `perl parcels.pl`. Empty arrays and records, single-field records, and nested
 arrays of records retain their declared types. Fields keep the scalar mappings
 below, including `undef` for Unit and octet strings for ByteArray.
 
-Calls reject blessed, tied or sparse arrays. Records require the exact generated
+Calls reject blessed, tied, or sparse arrays. Records require the exact generated
 class and field set; tied hashes and subclasses are rejected. Record constructors
 keep Perl's last-value-wins keyword semantics, so `new(%old_fields, field => $replacement)`
-works as usual. Missing, extra or unnamed fields reject. Array slots and record fields are pinned
+works as usual. Missing, extra, or unnamed fields reject. Array slots and record fields are pinned
 before a child conversion can invoke Perl code. Returned mutable payloads own
 independent storage; reference equality does not compare their contents.
 
@@ -427,7 +427,7 @@ use a separate bounded adapter. Records with resource fields use
 
 Lean `List T` uses a plain array reference for inputs, results and record fields.
 Pass `[]` for an empty List. Elements keep their existing mappings, including
-`Math::BigInt` for Nat/Int, `undef` for Unit and octet strings for ByteArray.
+`Math::BigInt` for Nat/Int, `undef` for Unit, and octet strings for ByteArray.
 For the package in the [author example](../publish/cpan.md#export-lists), save
 `lists.pl`:
 
@@ -444,8 +444,8 @@ print join(', ', @$input), "\n";  # 1, 2, 1, 3
 ```
 
 Run `perl lists.pl`. Lists preserve order, duplicates and nesting with arrays,
-records, options, results and products. Calls reject blessed, tied and sparse
-array references, invalid elements and over-budget copies. Returned arrays and
+records, options, results, and products. Calls reject blessed, tied, and sparse
+array references, invalid elements, and over-budget copies. Returned arrays and
 mutable payloads own independent storage. Input and output conversion share the
 16 MiB copied-value budget; schema nesting is limited to 32 levels. List and
 Array remain distinct Lean and IR types even though both use array references.
@@ -456,9 +456,9 @@ cover both source paths and all four pinned Perl ABIs.
 
 Lean aliases use their target's ordinary Perl values. A `Count := UInt32`
 argument takes an integer scalar; a `Values := List Count` argument takes an
-array reference. The prepared archive retains alias names, original targets
+array reference. The prepared archive retains alias names, original targets,
 and chains in `binding-manifest.json`. Installed POD documents the alias
-catalog and the original parameter, result and record-field types. Aliases
+catalog and the original parameter, result, and record-field types. Aliases
 do not create separate Perl packages or wrapper classes.
 
 For the [author example](../publish/cpan.md#export-named-copied-aliases), save
@@ -487,7 +487,7 @@ independently. Aliases retain the existing copy budget and schema-depth bound. S
 Synchronous callbacks and returned Lean closures use the same arrays, Lists,
 options, results, products, records, variants and aliases as ordinary calls.
 Pass a host function as a CODE reference. A returned Lean closure provides
-`call`, `close` and `closed`.
+`call`, `close`, and `closed`.
 
 A package can also accept a code reference *inside* a record. For example,
 the Tariff API generates a separate input class:
@@ -531,7 +531,7 @@ print $snapshot->count->bstr, "\n";
 
 Run `perl structured-example.pl`. It prints `copied` and `2`: changing the Perl
 input does not change the Lean closure's copied capture. Callback arguments,
-results and returned mutable payloads also own independent storage. Alias
+results, and returned mutable payloads also own independent storage. Alias
 names retain their documented target representation.
 
 Callbacks may reenter the generated API. Exceptions retain their original
@@ -576,24 +576,24 @@ $closure->close;
 die $error unless $ok;
 ```
 
-Run `perl recursive-callbacks.pl`. It prints `19` twice. Trees, arrays and
+Run `perl recursive-callbacks.pl`. It prints `19` twice. Trees, arrays, and
 `Math::BigInt` payloads returned by callbacks or captured closures are
 independent copies. A matching generated Lean closure can also serve as a
-callback. None, Some, Ok, Err and nested products keep their ordinary mappings.
+callback. None, Some, Ok, Err, and nested products keep their ordinary mappings.
 
 Callbacks run synchronously on the initiating interpreter thread. Exceptions
-retain their identity after cleanup. Returned closures provide `call`, `close`
+retain their identity after cleanup. Returned closures provide `call`, `close`,
 and `closed`; closing twice is safe. Automatic finalization also releases a
 closure, but explicit `close` gives predictable resource use. Closures cannot
-be serialized or invoked from another interpreter, thread or process.
+be serialized or invoked from another interpreter, thread, or process.
 
-Conversion allows 128 value levels, 262,144 visited nodes and 16 MiB of native
+Conversion allows 128 value levels, 262,144 visited nodes, and 16 MiB of native
 copied data, with a separate 16 MiB conversion-storage budget. These limits do
 not cover Lean working memory or every Perl allocation. Native reentry permits
-64 active calls, and closures share 4,096 identity slots. Input, callback and
+64 active calls, and closures share 4,096 identity slots. Input, callback, and
 limit failures leave the runtime usable; malformed native results retire it.
 Resources and callable identities inside copied aggregates, retained host
-callbacks and asynchronous delivery are not part of this callable profile; see
+callbacks, and asynchronous delivery are not part of this callable profile; see
 [resource-containing values](#resource-containing-values) and [worker callbacks](#pass-a-callback-to-a-lean-worker).
 
 The [installed acceptance record](../evidence/perl-recursive-callables-20260925.md)
@@ -625,12 +625,12 @@ and Lists use plain dense array references; records use named-field classes.
 Returned values own independent storage, even when input branches share a
 reference. Perl reference equality does not compare their contents.
 
-Input and output conversion share limits of depth 128, 262,144 nodes and
+Input and output conversion share limits of depth 128, 262,144 nodes, and
 16 MiB of native copied data, with a separate 16 MiB conversion-storage
-allowance. Calls reject cycles, tied or sparse containers, malformed fields
+allowance. Calls reject cycles, tied or sparse containers, malformed fields,
 and over-limit copies. A rejected input leaves the runtime usable. These
 limits do not bound Lean working memory or every Perl allocation. Callbacks,
-closures and resources cannot appear inside these copied values.
+closures, and resources cannot appear inside these copied values.
 
 The [installed recursive checks](../evidence/perl-recursive-packages-20260923.md)
 cover both source paths, four pinned Perl ABIs and both prebuilt and XS-only
@@ -639,7 +639,7 @@ installation. They also execute the example above from relocated packages.
 ### Resource-containing values
 
 Packages using the [explicit ownership profile](../publish/cpan.md#export-resource-containing-values)
-can put resources inside records, variants and recursive values. Install them
+can put resources inside records, variants, and recursive values. Install them
 through the same CPAN or archive workflow. The generated module loads Lean and
 its private GMP library automatically.
 
@@ -682,7 +682,7 @@ Run `perl owned.pl`. It prints `42` twice. The retained resource survives both
 the callback and the original ticket's closure. An unretained callback resource
 expires when its callback returns.
 
-Resource and closure wrappers expose `retain`, `close` and `closed`. Retention
+Resource and closure wrappers expose `retain`, `close`, and `closed`. Retention
 creates an independent owner. Repeated `close` is safe; a plain Perl assignment
 aliases the same wrapper, so closing either alias closes it for both references.
 Finalization releases abandoned wrappers, but explicit cleanup gives predictable
@@ -691,9 +691,9 @@ resource use. Returned Lean closures also expose `call`.
 Use exact generated record and constructor classes. Arrays and Lists use dense
 array references; options use `undef` or `Some`, results use `Ok` or `Err`,
 and products stay nested pairs. Calls reject cycles, tied containers, malformed
-fields and resources from another component. Copied payloads retain independent
+fields, and resources from another component. Copied payloads retain independent
 storage. Each resource belongs to its creating interpreter, thread and process;
-serialization, cross-thread use and calls after fork reject.
+serialization, cross-thread use, and calls after fork reject.
 
 Callbacks run synchronously and may reenter the API. Original Perl exceptions
 return after native cleanup. A callback signature without an argument-derived
@@ -702,7 +702,7 @@ recovery => $value)` wrapper, named in the package's POD. The typed recovery
 value lets Lean finish cleanup after an exception; it does not turn the failure
 into a successful result.
 
-Input, callback and result conversions share depth 128, 262,144 visits and a
+Input, callback and result conversions share depth 128, 262,144 visits, and a
 16 MiB native data budget, with a separate 16 MiB conversion-storage budget.
 Native reentry permits 64 active calls. [Borrowed results](#borrowed-results)
 use whole-value owners. Retained host callbacks and asynchronous delivery are not
@@ -903,22 +903,22 @@ A Lean `Fin n` parameter or result is a `Math::BigInt`, the same as `Nat`. For `
 
 The generated XS compares each argument with its exact bound, including bounds wider than 64 bits, before the guarded adapter or the exported function runs, so caller data is unchanged.
 
-`Fin` inside an array, `List` or option is checked the same way for every present element: an empty array reference or `undef` is accepted even for `Fin 0`, a present `Fin 0` element is rejected, and the message names the failing element's path and bound, for example `arg0[2]? is not below its Fin 10 bound` for the third element of an array of options or `arg0[1][0] is not below its Fin 10 bound` for the first element of the second row. The package POD lists each checked path, such as `arg0[*]? < 10`.
+`Fin` inside an array, `List`, or option is checked the same way for every present element: an empty array reference or `undef` is accepted even for `Fin 0`, a present `Fin 0` element is rejected, and the message names the failing element's path and bound, for example `arg0[2]? is not below its Fin 10 bound` for the third element of an array of options or `arg0[1][0] is not below its Fin 10 bound` for the first element of the second row. The package POD lists each checked path, such as `arg0[*]? < 10`.
 
-Both ordinary-source and independently reviewed packages preserve Fin bounds in pairs, active `Except` branches and plain record or variant fields, including Array/List/Option compositions. Use `Math::BigInt` for each bounded value. The [hosted product and field checks](../evidence/fin-native-hosted-20261010/receipt.json) cover all four Perl ABIs. Empty containers, absent options and inactive Fin 0 payloads are valid; present Fin 0 values reject without changing caller data. These reports do not add recursive, generic, indexed or callback refinements.
+Both ordinary-source and independently reviewed packages preserve Fin bounds in pairs, active `Except` branches and plain record or variant fields, including Array/List/Option compositions. Use `Math::BigInt` for each bounded value. The [hosted product and field checks](../evidence/fin-native-hosted-20261010/receipt.json) cover all four Perl ABIs. Empty containers, absent options and inactive Fin 0 payloads are valid; present Fin 0 values reject without changing caller data. These reports do not add recursive, generic, indexed, or callback refinements.
 
 ### Checked values
 
 Independently reviewed packages support top-level primitive-base `Subtype`
 parameters and results. The [reviewed native checks](../evidence/reviewed-subtype-native-promotion-20261010.md)
 ran twelve exports with 2,025 checks on each of Perl 5.36.3 and 5.38.2, threaded and unthreaded. They verify constructor selection,
-normalization, rejection recovery and replay after moving the installed package.
+normalization, rejection recovery, and replay after moving the installed package.
 Error messages use the parameter names in the reviewed API. These earlier runs cover top-level parameters and results and did not measure
 dispatch counts.
 
-A Lean `Subtype` parameter or result over a primitive base, such as `{ value : String // value.length > 0 }`, uses the base's usual Perl value: a `Math::BigInt` for `Nat` and `Int`, an integer scalar for machine words, a text scalar for `String` and an octet string for `ByteArray`. The generated XS runs the author's checked constructor from the export contract, through the exported validator, after every `Fin` bound passed and before the guarded adapter or the exported function; a rejected value dies with a message naming the parameter and constructor (`arg0 was rejected by Library.checkedWord`), and caller data stays unchanged. The exported function receives the constructed value, which a normalizing constructor may change. The package POD names each constructor. These earlier checks cover top-level parameters and results.
+A Lean `Subtype` parameter or result over a primitive base, such as `{ value : String // value.length > 0 }`, uses the base's usual Perl value: a `Math::BigInt` for `Nat` and `Int`, an integer scalar for machine words, a text scalar for `String`, and an octet string for `ByteArray`. The generated XS runs the author's checked constructor from the export contract, through the exported validator, after every `Fin` bound passed and before the guarded adapter or the exported function; a rejected value dies with a message naming the parameter and constructor (`arg0 was rejected by Library.checkedWord`), and caller data stays unchanged. The exported function receives the constructed value, which a normalizing constructor may change. The package POD names each constructor. These earlier checks cover top-level parameters and results.
 
-Ordinary-source packages have [installed checks](../evidence/perl-refinements-20261009.md) for `String`, `Nat`, `Int`, `ByteArray` and `UInt32` on Perl 5.36.3 and 5.38.2, threaded and unthreaded. These checks include rejection, normalization, recovery and a full rerun after moving the installed package. Reviewed packages have the separate twelve-export acceptance described above.
+Ordinary-source packages have [installed checks](../evidence/perl-refinements-20261009.md) for `String`, `Nat`, `Int`, `ByteArray`, and `UInt32` on Perl 5.36.3 and 5.38.2, threaded and unthreaded. These checks include rejection, normalization, recovery, and a full rerun after moving the installed package. Reviewed packages have the separate twelve-export acceptance described above.
 
 ### Checked records
 
@@ -986,21 +986,21 @@ rebuilds all four selections on Ubuntu 24.04 with the glibc 2.38 floor.
 [Inherited checked-record acceptance](../evidence/inherited-checked-record-promotion-20261018.md)
 separately covers the tested proof-free `Span → Ticket → Stamped` chain.
 
-The [recursive checked-record acceptance](../evidence/recursive-checked-record-promotion-20261018.md) separately covers the tested finite self-recursive `Packet` and mutually recursive `Envelope`/`Step` graphs in Perl on both source routes. The retained full and result-only CPAN packages preserve aliases, arrays, options and active variants on all four pinned ABIs; validate checked `Nat` and `Fin 3` fields; erase proofs; preserve rejected values; recover on the next valid call; and return constructor-free copied results. Other recursive graph shapes, generic checked records, value-carrying receiver-dependent fields, other index kinds, open dependent or zero-payload combinations, callbacks, owned positions, retained identity and cyclic host objects remain unfinished.
+The [recursive checked-record acceptance](../evidence/recursive-checked-record-promotion-20261018.md) separately covers the tested finite self-recursive `Packet` and mutually recursive `Envelope`/`Step` graphs in Perl on both source routes. The retained full and result-only CPAN packages preserve aliases, arrays, options, and active variants on all four pinned ABIs; validate checked `Nat` and `Fin 3` fields; erase proofs; preserve rejected values; recover on the next valid call; and return constructor-free copied results. Other recursive graph shapes, generic checked records, value-carrying receiver-dependent fields, other index kinds, open dependent or zero-payload combinations, callbacks, owned positions, retained identity, and cyclic host objects remain unfinished.
 
 ## Values and cleanup
 
 ### Arrays of generic records
 
-Ordinary-source packages also accept Array-valued fields and arrays of alias-named generic records. Use the generated record types and the array representation listed below; no Lean type arguments are passed at runtime. The [native Array acceptance](../evidence/generic-record-array-rollout-20261009.md) covers round trips, empty arrays, invalid members and recovery while retaining the original List, Option and specialization checks. These are local installed-package results; the page records their exact runtime scope.
+Ordinary-source packages also accept Array-valued fields and arrays of alias-named generic records. Use the generated record types and the array representation listed below; no Lean type arguments are passed at runtime. The [native Array acceptance](../evidence/generic-record-array-rollout-20261009.md) covers round trips, empty arrays, invalid members, and recovery while retaining the original List, Option, and specialization checks. These are local installed-package results; the page records their exact runtime scope.
 
 ### Subtypes inside containers
 
 Ordinary-source and reviewed packages also accept checked `Subtype` leaves
-inside `Array`, `List`, `Option`, products and `Except`. Use the base value
+inside `Array`, `List`, `Option`, products, and `Except`. Use the base value
 inside each generated host container listed in the conversion table. The package
 runs the selected Lean constructor for each present leaf; absent options, empty
-containers and inactive branches need no value or proof. Accepted normalization
+containers, and inactive branches need no value or proof. Accepted normalization
 reaches the Lean export. Rejection leaves the caller's input unchanged, and a
 subsequent valid call can use the same package.
 
@@ -1020,7 +1020,7 @@ and pass each checked field as its primitive's Perl value: `undef` for `Unit`,
 a native boolean from the generated `true()`/`false()` for `Bool`, IV or UV
 scalars for fixed-width integers and machine words, `Math::BigInt` for `Nat`
 and `Int`, NV scalars for `Float32` and `Float`, and strings for `String`,
-`Char` and `ByteArray`. The tested Linux x64 packages use 64-bit machine words.
+`Char`, and `ByteArray`. The tested Linux x64 packages use 64-bit machine words.
 Each export site selects its own checked Lean constructor, so two uses of the
 same record can normalize the same input differently. Only the active variant
 case runs its field constructors. Rejected calls identify the field or active
@@ -1031,12 +1031,12 @@ constructor, including in standalone result-only packages.
 
 The
 [original nominal checks](../evidence/nominal-subtype-perl-acceptance-20261012.md)
-cover Nat fields, aliases, nested containers, repeated fields, mixed Fin checks
+cover Nat fields, aliases, nested containers, repeated fields, mixed Fin checks,
 and 100-bit results. The
 [expanded installed checks](../evidence/nominal-primitive-subtype-perl-20261015/index.json)
 cover all nineteen primitive bases: `Unit`, `Bool`, unsigned and signed
 fixed-width integers, `Nat`, `Int`, `Float32`, `Float`, `String`, `ByteArray`,
-`Char`, `USize` and `ISize`.
+`Char`, `USize`, and `ISize`.
 
 Ordinary and reviewed packages reproduce the same
 complete CPAN component and runtime archives from two author roots. Full and
@@ -1130,14 +1130,14 @@ Tested scope for Perl: [checked records](../reference/type-evidence.md#checked-r
 | `String` | Unicode scalar string | Preserves embedded NUL and Unicode; rejects surrogates. |
 | `ByteArray` | Unflagged octet string | Use `pack`; UTF-8-flagged strings are rejected. |
 | `Array UInt32` | Array reference of exact integers | Copies each element and validates its range. |
-| `Packet` | Generated `LeanBridge::Workshop::Packet` | A copied record containing another record, an array and a boolean. |
+| `Packet` | Generated `LeanBridge::Workshop::Packet` | A copied record containing another record, an array, and a boolean. |
 | `Counter` | Generated resource object | Canonical identity, `close`, and `closed`; a closed value is not `undef`. |
 | `Nat` / `Int` | `Math::BigInt` | Exact sign and magnitude, with a 16 MiB per-call copy budget. |
 | `UInt32 → UInt32` | CODE reference on input; generated callable object on output | Host callbacks are synchronous; returned Lean closures provide `call` and `close`. |
 
-Fixed-width signed and unsigned integers use Perl's 64-bit integer representation, never an intermediate floating-point value. `Float32` rounds to binary32; `Float` uses binary64. NaN classification, infinities and signed zero are supported; NaN payload bits are not preserved as a contract.
+Fixed-width signed and unsigned integers use Perl's 64-bit integer representation, never an intermediate floating-point value. `Float32` rounds to binary32; `Float` uses binary64. NaN classification, infinities, and signed zero are supported; NaN payload bits are not preserved as a contract.
 
-Ordinary-source and reviewed CPAN packages support all nineteen primitives in synchronous callback arguments/results and returned-closure calls. The same host representations and checks apply there, including `Math::BigInt`, one-scalar `Char`, and 64-bit `USize`/`ISize`. [Installed tests](../evidence/perl-callables-20260918.md) check exact values, captured state, malformed callback returns, nested calls and cleanup. A returned closure's arguments are passed to `call`; release its captured Lean values with `close`.
+Ordinary-source and reviewed CPAN packages support all nineteen primitives in synchronous callback arguments/results and returned-closure calls. The same host representations and checks apply there, including `Math::BigInt`, one-scalar `Char`, and 64-bit `USize`/`ISize`. [Installed tests](../evidence/perl-callables-20260918.md) check exact values, captured state, malformed callback returns, nested calls, and cleanup. A returned closure's arguments are passed to `call`; release its captured Lean values with `close`.
 
 When a host callback result contains a selected checked `Subtype`, pass a
 `LeanBridge::YourModule::Runtime::Callback` instead of a bare CODE reference:
@@ -1154,7 +1154,7 @@ The recovery has the callback's exact erased result shape. The adapter validates
 and copies it before Lean or the callback runs, then Lean applies the selected
 constructor to the callback's actual result. An invalid recovery prevents the
 CODE reference from running. An invalid result or Perl exception preserves the
-first failure, suppresses later callbacks in that call and leaves the runtime
+first failure, suppresses later callbacks in that call, and leaves the runtime
 usable. The recovery only completes Lean's failure path; it is not returned as
 success. A returned Lean closure with checked `Subtype` arguments needs no
 recovery. Its `call` validates those arguments first, preserves rejected caller
@@ -1176,7 +1176,7 @@ fails either constructor dies after exactly one callback invocation and leaves
 later calls usable. Records Lean produces for the host, as callback arguments
 or returned-closure results, are the same generated objects without proof
 fields; a returned Lean closure constructs its checked-record arguments before
-its body runs, and records inside `Some`, array references or `Ok` keep the
+its body runs, and records inside `Some`, array references, or `Ok` keep the
 direction of their site. The `callback-checked-record-perl` workflow describes
 the installed acceptance on all four pinned interpreters.
 
@@ -1184,7 +1184,7 @@ Float parameters accept integer or floating-point scalars. Native boolean scalar
 
 ## Ownership and failures
 
-Arrays, records, options, results, products and finite recursive values are copied. Identity resources remain in the shared Lean runtime and retain their nominal type across components. Call `close` when finished; finalization is a fallback. Closing twice is harmless.
+Arrays, records, options, results, products, and finite recursive values are copied. Identity resources remain in the shared Lean runtime and retain their nominal type across components. Call `close` when finished; finalization is a fallback. Closing twice is harmless.
 
 For example, if two installed packages share the `Workshop.Counter` type, pass the object itself between them. When the second package returns the same Lean object, you get the original Perl wrapper back. Closing either reference closes both.
 
@@ -1226,7 +1226,7 @@ my $value = LeanBridge::Workshop::choose_with(42, $choose);
 
 The adapter checks the recovery object's type and lifetime before calling Lean. A recovery object lets Lean finish evaluating the current call safely; it does not turn an exception into a successful result. Calling a **returned Lean closure** with `->call(...)` needs no recovery descriptor.
 
-Keep calls and handles in the creating process, Perl interpreter and thread.
+Keep calls and handles in the creating process, Perl interpreter, and thread.
 Calls and fresh imports reject inherited runtime state after a fork. Automatic
 cleanup discards inherited wrappers without entering Lean or changing the
 parent's resources. Start a fresh process before importing the module when
@@ -1238,7 +1238,7 @@ iterators come from [immediate iterator](#read-an-immediate-iterator) packages.
 
 ### Verify the installation
 
-Use `perl -MLeanBridge::Workshop -e 'print LeanBridge::Workshop::add(19,23), "\n"'` to check the example release. `perldoc LeanBridge::Workshop` lists the generated functions. Installed packages retain a receipt identifying the chosen XS binary and, for fallback builds, the XS source, Perl ABI, compiler, linker and commands. Native Lean libraries must remain byte-identical to the release inputs.
+Use `perl -MLeanBridge::Workshop -e 'print LeanBridge::Workshop::add(19,23), "\n"'` to check the example release. `perldoc LeanBridge::Workshop` lists the generated functions. Installed packages retain a receipt identifying the chosen XS binary and, for fallback builds, the XS source, Perl ABI, compiler, linker, and commands. Native Lean libraries must remain byte-identical to the release inputs.
 
 ## Owned checked records
 

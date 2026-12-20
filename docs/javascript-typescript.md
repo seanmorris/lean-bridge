@@ -436,7 +436,7 @@ For a Lean `Char` parameter, pass a string containing one Unicode scalar, such a
 ### Structured callbacks
 
 Callbacks and returned functions can accept arrays, Lists, options, results,
-tuples, records, variants, aliases and finite recursive values. Use plain objects
+tuples, records, variants, aliases, and finite recursive values. Use plain objects
 and arrays with the generated TypeScript types. Each crossing makes an independent
 copy, including values captured by a returned Lean function.
 
@@ -466,13 +466,13 @@ const leaf = callRecursive({ kind: "leaf", value: 19n }, tree => tree);
 console.log(leaf.kind);
 ```
 
-Run `node structured-callbacks.mjs`. It prints `copied`, `2` and `leaf` on separate
-lines. Browser, React and worker imports use the same generated functions.
+Run `node structured-callbacks.mjs`. It prints `copied`, `2`, and `leaf` on separate
+lines. Browser, React, and worker imports use the same generated functions.
 
-Structured calls allow 128 value edges, 262,144 copied value slots and 16 MiB of
-copied slots and payloads per enclosing call. Callback inputs, replies and the
+Structured calls allow 128 value edges, 262,144 copied value slots, and 16 MiB of
+copied slots and payloads per enclosing call. Callback inputs, replies, and the
 final result all count toward that call's budget. Cycles, malformed properties,
-invalid tags and over-budget copies reject; a valid call can follow rejection.
+invalid tags, and over-budget copies reject; a valid call can follow rejection.
 Native corruption or a Wasm trap retires the shared runtime. A callback's original
 thrown value survives cleanup, including `throw undefined`.
 
@@ -491,9 +491,9 @@ original installed archives after deleting the producer's source and build.
 [ordinary browser checks](evidence/browser-callback-fin-20261008/receipt.json)
 cover pages, React and workers in Chromium, Firefox and WebKit, including
 host-produced `Fin 3` and `Fin 5` replies, returned closures, rejected bounds,
-disposal and recovery. The
+disposal, and recovery. The
 [reviewed Node checks](evidence/reviewed-callback-fin-20261008/receipt.json)
-cover bounds 3, 5 and 10; the R2 fixture also checks a host-produced `Fin 3`
+cover bounds 3, 5, and 10; the R2 fixture also checks a host-produced `Fin 3`
 reply. TypeScript checks the generated declarations; the installed Node package
 provides the runtime checks. The
 [hosted reviewed browser checks](evidence/reviewed-callback-fin-browser-hosted-20261028/index.json)
@@ -513,25 +513,25 @@ measure Node execution, not browser or native-host execution.
 cover ordinary-source and independently reviewed packages in Node, strict
 TypeScript, browser pages, React and workers. They count Wasm adapter entries
 in unmodified packages and Lean source entries in separately instrumented
-packages. Invalid calls, valid controls and recovery are checked in both modes.
+packages. Invalid calls, valid controls, and recovery are checked in both modes.
 
 ### Owned resources inside structured values
 
 The `javascript-wasm-owned-v1` package profile supports identity-bearing values
-inside records, arrays, Lists, options, results and recursive values. Authors
+inside records, arrays, Lists, options, results, and recursive values. Authors
 select this profile through an [explicit ownership policy](publish/npm.md#build-owned-value-npm-packages).
 It is separate from the copied-value mappings below; it does not reinterpret
 resources as plain copied objects.
 
 For packages without anchored results, resource wrappers expose `dispose()`,
-`disposed` and `retain()`. Repeated references to the same live resource preserve
+`disposed`, and `retain()`. Repeated references to the same live resource preserve
 JavaScript identity. Dispose each owned wrapper when finished. `retain()` gives
 you an independent lease that must also be disposed. Returned function leases
 follow the same cleanup rules.
 
 Callback resource arguments are borrowed for that call. They expire when the
 callback returns; call `retain()` inside the callback if you need a longer-lived
-reference. A disposed, expired or forged wrapper is rejected before calling
+reference. A disposed, expired, or forged wrapper is rejected before calling
 Lean. Application exceptions retain their identity through callback cleanup.
 Resource wrappers belong to their runtime realm and cannot be sent between
 workers with structured cloning.
@@ -545,12 +545,12 @@ API releases that component's leases without closing other loaded packages.
 ### Borrowed results and whole-value owners
 
 When a package declares results borrowed from an input parameter, its owned
-results use `LeanValue<T>`. This includes resources, returned functions and
+results use `LeanValue<T>`. This includes resources, returned functions, and
 structured values containing them. Copied scalar results stay ordinary values.
 
 `get()` reads the payload. `share()` adds a root to the same owner, while
 `retain()` creates an independent owner. Closing the last shared root, or
-consuming that owner, expires its borrowed descendants. Empty arrays, Lists
+consuming that owner, expires its borrowed descendants. Empty arrays, Lists,
 and `None` follow the same rule.
 
 With `api` imported from a package whose `retainTicket` borrows from its input:
@@ -620,7 +620,7 @@ field cannot call that JavaScript function later.
 
 Pass the selected argument as a whole owner, without calling `get()` on it.
 The callback returns another whole owner. Its payload can contain resources,
-records or finite recursive values, including empty values.
+records, or finite recursive values, including empty values.
 
 With `api` imported from a package whose `makeRecord` returns a
 `Bool → Bundle → Bundle` function that borrows its second argument:
@@ -738,10 +738,10 @@ Use `copyValue` to gather payload views into an independent aggregate first.
 ### Subtypes inside containers
 
 Ordinary-source and reviewed packages also accept checked `Subtype` leaves
-inside `Array`, `List`, `Option`, products and `Except`. Use the base value
+inside `Array`, `List`, `Option`, products, and `Except`. Use the base value
 inside each generated host container listed in the conversion table. The package
 runs the selected Lean constructor for each present leaf; absent options, empty
-containers and inactive branches need no value or proof. Accepted normalization
+containers, and inactive branches need no value or proof. Accepted normalization
 reaches the Lean export. Rejection leaves the caller's input unchanged, and a
 subsequent valid call can use the same package.
 
@@ -761,7 +761,7 @@ Ordinary-source and independently reviewed npm packages accept the tested
 acyclic owned record whose resource fields accompany a copied payload field of
 type `{ count : Int // 0 ≤ count }`. JavaScript and TypeScript supply `count`
 as a `bigint`; no proof object crosses the boundary. The tested exports borrow,
-explicitly retain or transfer the record. The exact Lean constructor selected
+explicitly retain, or transfer the record. The exact Lean constructor selected
 for each export checks the input before dispatch or ownership movement. A
 rejected retain or transfer leaves the owner usable. A successful transfer
 consumes only the selected owner; retained siblings remain usable. Results
@@ -774,13 +774,13 @@ Mode and dedicated workers. Chromium, Firefox and WebKit each run every browser
 profile three times while external requests are blocked, then dispose the
 resource and close the component.
 
-The [retain, transfer and relocation checks](evidence/owned-subtype-javascript-transfer-acceptance-20261020.md)
+The [retain, transfer, and relocation checks](evidence/owned-subtype-javascript-transfer-acceptance-20261020.md)
 repeat both author routes from a physically relocated installation and cover
 borrowed aliases, explicit retention, transfer preflight, rejection recovery,
-selective consumption and disposal.
+selective consumption, and disposal.
 
 This acceptance is specific to borrowed, retained and transferred acyclic
-owned records. Owned callbacks, recursive owned mirrors, generic records and
+owned records. Owned callbacks, recursive owned mirrors, generic records, and
 non-JavaScript hosts require their own installed evidence.
 
 ### Subtypes in copied records
@@ -798,12 +798,12 @@ This also applies to a package that only returns these values.
 
 The [installed nominal checks](evidence/nominal-subtype-npm-acceptance-20261011.md)
 cover ordinary-source and reviewed packages on Node 22.23.2 with strict
-TypeScript, including aliases, mixed `Fin` guards, repeated record fields and
+TypeScript, including aliases, mixed `Fin` guards, repeated record fields, and
 100-bit results. The [installed browser checks](evidence/nominal-subtype-browser-promotion-20261014.md)
 add the same source routes and API modes in Chromium 151.0.7922.34, Firefox
 153.0 and WebKit 26.5. They cover source-free page, React production/strict
 and worker builds, missing-asset recovery, remounts, pending unmounts, worker
-restarts and disposal. Both component and shared-runtime archives reproduce
+restarts, and disposal. Both component and shared-runtime archives reproduce
 from independent author roots before offline installation.
 
 The [Node checks](evidence/nominal-primitive-subtype-npm-20261014/index.json) and
@@ -826,7 +826,7 @@ React remounts and pending unmounts, and worker restart and disposal. The
 [browser CI workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nominal-primitive-subtype-browser.yml)
 require both routes and API modes and retain the original package records.
 
-For other targets, see the [per-language checks](reference/types.md#subtype-checks-across-nineteen-primitive-bases). These record and variant checks do not establish support for callback, owned, recursive or dependent Subtypes.
+For other targets, see the [per-language checks](reference/types.md#subtype-checks-across-nineteen-primitive-bases). These record and variant checks do not establish support for callback, owned, recursive, or dependent Subtypes.
 
 The [hosted generic-Subtype matrix](evidence/generic-subtype-promotion-20261023.md) installs the closed `GenericNat` alias of `GenericCarrier Nat` on ordinary-source and reviewed-IR packages across the sixteen non-PHP-Wasm consumer profiles. Its selected `Positive` field crosses as a proof-erased value beside a retained `Nat` marker, and the two named specializations keep their distinct `plusOne` and `plusTwo` constructors. Rejection preserves the caller record, a later valid call recovers, and copied results carry no constructor. PHP-Wasm, open generic host types, arbitrary type arguments or predicates, generic `Fin` fields, callback and owned positions, recursive generic graphs, dispatch cost and memory remain outside this evidence.
 
@@ -898,7 +898,7 @@ Tested scope for Node JavaScript, TypeScript, Browser, React, Worker: [checked r
 ### Checked Subtypes
 
 You pass the base value to a checked `Subtype` parameter: a `string`, `bigint`,
-`number` or `Uint8Array`, as specified by the generated declaration. You do not
+`number`, or `Uint8Array`, as specified by the generated declaration. You do not
 construct a proof object. Compiled Lean runs the package author's selected
 constructor before calling the export. Rejection throws; if the constructor
 normalizes an accepted value, the export receives that normalized value.
@@ -912,7 +912,7 @@ accepted inputs and normalization.
 
 [Installed reviewed browser checks](evidence/reviewed-subtype-browser-promotion-20261010.md)
 cover top-level parameters and results over `String`, `Nat`, `Int`, `ByteArray`
-and `UInt8`, including React lifecycle changes, worker restart and missing-Wasm
+and `UInt8`, including React lifecycle changes, worker restart, and missing-Wasm
 recovery. Later structural checks add [containers](#subtypes-inside-containers) and
 [record fields](#subtypes-in-copied-records). Retained or asynchronous refined callback signatures remain unsupported.
 
@@ -939,7 +939,7 @@ These mappings apply to the ordinary pure-function npm packages in Node.js, brow
 | `Float32` | `number` | Rounds to IEEE single precision; NaN, infinities, and negative zero are accepted. |
 | `Float` | `number` | IEEE double precision; NaN, infinities, and negative zero are accepted. |
 | `String` | `string` | Copied as UTF-8. Embedded NUL is allowed; unpaired UTF-16 surrogates are rejected. |
-| `Char` | `string` | Exactly one Unicode scalar. Supplementary characters and NUL are allowed; empty strings, multiple scalars and unpaired surrogates are rejected. |
+| `Char` | `string` | Exactly one Unicode scalar. Supplementary characters and NUL are allowed; empty strings, multiple scalars, and unpaired surrogates are rejected. |
 | `ByteArray` | `Uint8Array` | Inputs and results are copied, not views into the Lean heap. |
 
 The bindings validate integer types and ranges before calling Lean. Text, bytes, and arbitrary-precision integer payloads have a 16 MiB per-value copy limit. Use decimal strings when serializing `bigint` values to JSON; converting to `number` can lose precision.
@@ -956,7 +956,7 @@ Pass ordinary dense arrays for `Array`; typed arrays are only used for `ByteArra
 
 Arrays and byte buffers are copied in both directions. Returned values share no
 storage with inputs or the Lean heap and need no disposal. Holes, extra fields,
-getters, cycles and incorrectly typed elements are rejected. Limits are 32 container
+getters, cycles, and incorrectly typed elements are rejected. Limits are 32 container
 levels and a cumulative 16 MiB of slot storage and copied payloads across all
 arguments and the result. A result that exceeds the limit throws `RangeError`;
 the runtime releases partial output and remains usable.
@@ -971,8 +971,8 @@ resources are not admitted as array elements.
 
 Lean `List α` uses an ordinary JavaScript array and TypeScript `ReadonlyArray<T>`.
 Pass `[]` for the empty list. For `List Nat`, pass values such as `[0n, 42n]`.
-The adapter preserves order, duplicates and every nesting level. Lists can contain
-all nineteen primitives, arrays, acyclic copied records, options, results and products.
+The adapter preserves order, duplicates, and every nesting level. Lists can contain
+all nineteen primitives, arrays, acyclic copied records, options, results, and products.
 These values can also contain Lists.
 
 Both `List α` and `Array α` use host arrays, but remain distinct in the package's
@@ -1004,12 +1004,12 @@ Lists and synchronous callbacks, including callbacks that take or return Lists.
 
 Lean structures become named TypeScript interfaces with readonly fields and plain
 JavaScript objects. Fields may contain any supported primitive, nested arrays and Lists,
-options, results, products, copied variants or other acyclic copied records. Empty and single-field
+options, results, products, copied variants, or other acyclic copied records. Empty and single-field
 structures work too.
 
 Pass every declared field as an own data property. Missing or extra fields,
-getters, symbols, custom prototypes and cycles are rejected; plain objects with
-a null prototype are accepted. Returned records, arrays and byte buffers own
+getters, symbols, custom prototypes, and cycles are rejected; plain objects with
+a null prototype are accepted. Returned records, arrays, and byte buffers own
 independent copies and need no disposal.
 
 The transport shares a 16 MiB budget across copied slots and payloads in all
@@ -1045,7 +1045,7 @@ instance dictionary.
 
 The [installed browser checks](evidence/generic-record-browser-20261008/receipt.json)
 cover nine configured specializations over named records, separate namespaces,
-List aliases and Option aliases, plus records with Array fields. The same
+List aliases, and Option aliases, plus records with Array fields. The same
 installed npm package runs in browser pages, React effects and dedicated workers
 in Chromium, Firefox and WebKit. React runs in both production and Strict Mode;
 the checks also exercise worker disposal and recovery after an asset-load failure.
@@ -1105,7 +1105,7 @@ The [nested checked-record archive](evidence/nested-checked-record-browser-20261
 
 The npm mapping is established for those exact acyclic shapes. [Inherited checked-record acceptance](evidence/inherited-checked-record-promotion-20261018.md) separately covers the tested proof-free `Span → Ticket → Stamped` chain. Other index kinds inside nested, inherited, or recursive checked-record shapes; generic recursive records; value-carrying receiver-dependent fields; open dependent or zero-payload records; and owned positions remain unverified. Every other consumer profile has its own installed archive for the same tested copied boundary; no host's evidence is borrowed for npm. The [cross-target author guide](lean/existing-package.md#export-a-record-with-proof-fields) links each archive and keeps their runtime-specific limits separate.
 
-The [recursive checked-record acceptance](evidence/recursive-checked-record-promotion-20261018.md) separately covers the tested finite self-recursive `Packet` and mutually recursive `Envelope`/`Step` graphs in Node, strict TypeScript, pages, React and workers on both source routes. The retained full and result-only packages preserve aliases, `Array` and `Option` carriers and active branches; validate checked `Nat` and `Fin 3` fields; erase proofs; preserve rejected values; recover on the next valid call; and return constructor-free copied results. Other recursive graph shapes, generic checked records, value-carrying receiver-dependent fields, other index kinds, open dependent or zero-payload combinations, callbacks, owned positions, retained identity and cyclic host objects remain separate work.
+The [recursive checked-record acceptance](evidence/recursive-checked-record-promotion-20261018.md) separately covers the tested finite self-recursive `Packet` and mutually recursive `Envelope`/`Step` graphs in Node, strict TypeScript, pages, React and workers on both source routes. The retained full and result-only packages preserve aliases, `Array` and `Option` carriers, and active branches; validate checked `Nat` and `Fin 3` fields; erase proofs; preserve rejected values; recover on the next valid call; and return constructor-free copied results. Other recursive graph shapes, generic checked records, value-carrying receiver-dependent fields, other index kinds, open dependent or zero-payload combinations, callbacks, owned positions, retained identity, and cyclic host objects remain separate work.
 
 ### Checked records across callback boundaries
 
@@ -1114,7 +1114,7 @@ types. Wrap a host callback whose result contains a checked record with
 `withRecovery(callback, value)`. The recovery has the callback's exact result
 shape and is validated before Lean or the callback runs. Lean applies the
 selected nested-field and record constructors to the actual reply. A rejected
-reply preserves the first error, suppresses later callbacks in that call and
+reply preserves the first error, suppresses later callbacks in that call, and
 leaves later calls usable; the recovery is never successful output.
 
 Records Lean supplies to a host callback, or returns from a leased Lean
@@ -1125,7 +1125,7 @@ selected positive-`Nat` field constructor before its record constructor.
 
 The [hosted callback checked-record matrix](evidence/callback-checked-record-promotion-20261023.md)
 covers ordinary-source and independently reviewed Node JavaScript, strict
-TypeScript, browser-page, React and worker packages in Chromium, Firefox and
+TypeScript, browser-page, React, and worker packages in Chromium, Firefox and
 WebKit. Retained or asynchronous checked-record callbacks remain separate work.
 [Owned checked records](#owned-checked-records) have separate acceptance.
 
@@ -1145,13 +1145,13 @@ const input: Signal = { kind: "data", count: 42, label: "ready" };
 
 Generated packages supply their own named types. Switch on `kind` to narrow a
 result. Empty constructors retain distinct names; an explicit Unit field must
-be present with value `undefined`. Extra fields, inherited fields, getters and
+be present with value `undefined`. Extra fields, inherited fields, getters, and
 unknown constructor names reject. Returned objects and buffers are independent
 copies and need no disposal.
 
-Variants compose with records, arrays, Lists, options, results and products.
+Variants compose with records, arrays, Lists, options, results, and products.
 The same copied-value budgets apply. `kind` is reserved for the discriminator.
-Generic, indexed, proof-bearing and identity-bearing variants remain
+Generic, indexed, proof-bearing, and identity-bearing variants remain
 unsupported by this npm profile. Both source paths have
 [installed variant checks](evidence/npm-variants-20260921.md) across Node,
 TypeScript, browsers, React and workers.
@@ -1208,7 +1208,7 @@ const tree: Tree = {
 
 The generated package supplies `Tree`; callers do not recreate it. Mutually
 recursive types, copied record wrappers, aliases, arrays, Lists, options,
-results and products compose. Shared subtrees return as independent copies.
+results, and products compose. Shared subtrees return as independent copies.
 Host cycles reject, including cycles across two different nominal types.
 
 Graph-backed calls allow 128 value edges and 262,144 value slots. They share a
@@ -1221,14 +1221,14 @@ without following returned pointers.
 Both author paths have [installed recursive checks](evidence/npm-recursive-20260922.md)
 in Node, strict TypeScript, Chromium, Firefox and WebKit, including React and
 workers. All seventeen consumer profiles support recursive copied values in
-ordinary inputs, results and fields. npm also supports recursive values in
+ordinary inputs, results, and fields. npm also supports recursive values in
 [callbacks and returned functions](#structured-callbacks).
 
-### Options, results and products
+### Options, results, and products
 
 `Option α` uses `{ tag: "none" }` or `{ tag: "some", value: T }`.
 `some ()` retains its `value: undefined` property. Nested options keep every tag:
-`none`, `some none` and `some (some ())` are three distinct values.
+`none`, `some none`, and `some (some ())` are three distinct values.
 
 `Except ε α` uses `{ ok: T }` for success or `{ error: E }` for failure.
 Pass exactly one branch as an own data property, even when its payload is Unit.
@@ -1239,13 +1239,13 @@ TypeScript declarations narrow on `tag` or on `"ok" in result`.
 Products keep their Lean nesting: `(UInt32 × String) × Bool` becomes
 `readonly [readonly [number, string], boolean]`, not a flat three-element array.
 
-These values can nest with arrays, Lists and acyclic records. They are copied, need no
+These values can nest with arrays, Lists, and acyclic records. They are copied, need no
 disposal, and share the 32-container-depth and cumulative 16 MiB copy limits.
-Missing or extra properties, accessors, sparse tuples and invalid tags fail
+Missing or extra properties, accessors, sparse tuples, and invalid tags fail
 before Lean runs. Plain and null-prototype objects are accepted for tagged values.
 See the [installed compound checks](evidence/npm-compounds-20260920.md) for both
 source paths in Node, strict TypeScript and Chromium, Firefox and WebKit pages,
-React and workers. Native and PHP-Wasm profiles also support these constructors;
+React, and workers. Native and PHP-Wasm profiles also support these constructors;
 their consumer guides describe the host representations.
 
 ### Validate numeric inputs

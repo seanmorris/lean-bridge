@@ -2,15 +2,15 @@
 
 Build an ordinary Lake project into a prepared Python wheel with `--target pypi`. Consumers install it with pip and call typed Python functions without compiling Lean or configuring native libraries. Synchronous callbacks and returned Lean closures accept copied values. Resource-containing values use the explicit ownership profile below.
 
-For ordinary-source builds, declare the library's [description, authors and URLs](../publishing.md#declare-package-metadata) once in `lean-bridge.exports.json`.
+For ordinary-source builds, declare the library's [description, authors, and URLs](../publishing.md#declare-package-metadata) once in `lean-bridge.exports.json`.
 
 Upload the generated platform wheel with Twine, then download and verify that same file before running the Python consumer. Twine uploads existing distribution files without rebuilding them. This guide uses TestPyPI for the operator-authorized registry exercise. [Twine documentation](https://twine.readthedocs.io/en/stable/).
 
-Check the wheel filenames before you upload. The commands below target a single `py3-none-manylinux_2_38_x86_64` wheel. Host-object, IO and task profiles produce two wheels: a CPython-specific component tagged `linux_x86_64` and `lean-bridge-host-runtime` with a local version of the form `1+<runtime hash>.<loader hash>`. Distribute those two wheels directly or through a private index, not PyPI or TestPyPI.
+Check the wheel filenames before you upload. The commands below target a single `py3-none-manylinux_2_38_x86_64` wheel. Host-object, IO, and task profiles produce two wheels: a CPython-specific component tagged `linux_x86_64` and `lean-bridge-host-runtime` with a local version of the form `1+<runtime hash>.<loader hash>`. Distribute those two wheels directly or through a private index, not PyPI or TestPyPI.
 
 ## Build an ordinary Lean project
 
-Prepare the source and select exports using [shared export configuration](../lean/existing-package.md#configure-exports). The ordinary Python path accepts pure functions over nineteen copied primitives, concrete copied aliases, arrays, Lists, copied records, tagged variants, `Option`, `Except` and nested binary products, including bounded recursive values. A separate callable profile accepts synchronous primitive callbacks and returned closures. Set the distribution name and an exact normalized three-part PEP 440 version:
+Prepare the source and select exports using [shared export configuration](../lean/existing-package.md#configure-exports). The ordinary Python path accepts pure functions over nineteen copied primitives, concrete copied aliases, arrays, Lists, copied records, tagged variants, `Option`, `Except`, and nested binary products, including bounded recursive values. A separate callable profile accepts synchronous primitive callbacks and returned closures. Set the distribution name and an exact normalized three-part PEP 440 version:
 
 ```json
 {
@@ -23,7 +23,7 @@ Prepare the source and select exports using [shared export configuration](../lea
 }
 ```
 
-Use a lowercase hyphen-separated distribution name you own. For these copied-value and callable packages, Python imports follow the compiled component name, not the distribution name: component `iris` becomes `lean_iris`. Release versions such as `1.2.3`, `2.0.0rc1` and `1.2.3.post1` are accepted. The development default is `0.0.0+local`; choose a public version before uploading to PyPI.
+Use a lowercase hyphen-separated distribution name you own. For these copied-value and callable packages, Python imports follow the compiled component name, not the distribution name: component `iris` becomes `lean_iris`. Release versions such as `1.2.3`, `2.0.0rc1`, and `1.2.3.post1` are accepted. The development default is `0.0.0+local`; choose a public version before uploading to PyPI.
 
 On Linux x86-64 with the pinned Lean toolchain, native C compiler and Python 3.11 or newer available, run:
 
@@ -31,7 +31,7 @@ On Linux x86-64 with the pinned Lean toolchain, native C compiler and Python 3.1
 lean-bridge build --project ./iris --target pypi --output ./release-iris
 ```
 
-Set `LEAN_BRIDGE_PYTHON` to an absolute interpreter path if Python is not available as `python3`. The build checks generated Python syntax without loading ambient Python modules. It creates `release-iris/archives/iris_api-2.0.0rc1-py3-none-manylinux_2_38_x86_64.whl`. The wheel contains generated functions, frozen record classes, stubs, verified native libraries, compiler receipts and license notices. It needs no extension build or setuptools at installation. This path emits a wheel, not an sdist.
+Set `LEAN_BRIDGE_PYTHON` to an absolute interpreter path if Python is not available as `python3`. The build checks generated Python syntax without loading ambient Python modules. It creates `release-iris/archives/iris_api-2.0.0rc1-py3-none-manylinux_2_38_x86_64.whl`. The wheel contains generated functions, frozen record classes, stubs, verified native libraries, compiler receipts, and license notices. It needs no extension build or setuptools at installation. This path emits a wheel, not an sdist.
 
 Deep type annotations use standard `TypeAliasType` boundaries while keeping
 precise list-or-tuple inputs and tuple results. For these packages, wheel metadata
@@ -41,9 +41,9 @@ dependency resolution. For disconnected deployments, prepare a wheelhouse using
 the [offline installation recipe](../consume/python.md#ordinary-project-packages).
 The package-set receipt covers your original wheel, not third-party dependencies.
 
-Repeat `--target` to combine PyPI with npm, CPAN, C, C++, Cargo, NuGet, Maven, RubyGems or WIT/WASI when their type profiles all accept the exports. Lean compiles once per required native/Wasm profile. A failed projection leaves no partial release directory.
+Repeat `--target` to combine PyPI with npm, CPAN, C, C++, Cargo, NuGet, Maven, RubyGems, or WIT/WASI when their type profiles all accept the exports. Lean compiles once per required native/Wasm profile. A failed projection leaves no partial release directory.
 
-Before upload, run `lean-bridge verify --receipt ./release-iris/package-set-receipt.json` and the [installed Python example](../consume/python.md#ordinary-project-packages). Distribute the receipt, its `.json.sha256` sidecar and the original `archives/` paths with the wheel for [Node-only verification](../consume/receive-package.md#verify-a-local-package-set). These unsigned checks detect byte and metadata drift; they do not authenticate the publisher. The [acceptance record](../evidence/native-python-20260915.md) covers relocated builds, offline pip installation, cleanup and shared-runtime composition.
+Before upload, run `lean-bridge verify --receipt ./release-iris/package-set-receipt.json` and the [installed Python example](../consume/python.md#ordinary-project-packages). Distribute the receipt, its `.json.sha256` sidecar and the original `archives/` paths with the wheel for [Node-only verification](../consume/receive-package.md#verify-a-local-package-set). These unsigned checks detect byte and metadata drift; they do not authenticate the publisher. The [acceptance record](../evidence/native-python-20260915.md) covers relocated builds, offline pip installation, cleanup, and shared-runtime composition.
 
 Use the Twine upload and download checks below for an ordinary wheel too. The Alpha-specific source projection and preflight are separate.
 
@@ -97,7 +97,7 @@ for the offline installation and call.
 For a reviewed build, copy the emitted `binding-ir.json` into your source
 project as `api.binding-ir.json`. Keep `modules` and `hostImports`; the review
 can now supply the export list. The next build checks the review against
-fresh signatures, effects, ownership and the host-import identity. A mismatch
+fresh signatures, effects, ownership, and the host-import identity. A mismatch
 stops the build before it exposes a release. Editing documentation alone does
 not change the API contract.
 
@@ -278,7 +278,7 @@ can be caught by Lean or propagated unchanged.
 
 ## Export a synchronous iterator
 
-Select a factory, a pull operation and a finalizer under `iterators` in
+Select a factory, a pull operation, and a finalizer under `iterators` in
 `lean-bridge.exports.json`. Only the factory belongs in the public export list:
 
 ```json
@@ -329,7 +329,7 @@ To report a typed pull failure, return `BaseIO (Task (Except ε (Option α)))`.
 An `Except` **inside** `Option` is an element, not a failed pull. Items and
 typed errors use the same copied scalars and nested `Except` as task results.
 
-Close may run while a cancelled task is still finishing. Synchronize any
+Close may run while a canceled task is still finishing. Synchronize any
 shared cursor state, and have workers check `IO.checkCanceled` when appropriate.
 On the owning live runtime, the bridge calls close once for every opened
 cursor, including after exhaustion and failure. An iterator closed before
@@ -363,25 +363,25 @@ Select `Parcels` in `modules` and `Parcels.reverse` in `exports`, then set
 `Parcel` class takes `label` and `counts` fields.
 
 Arrays and acyclic records can nest with the other supported copied types.
-Python callers use the generated dataclasses, ordinary integers and lists or
+Python callers use the generated dataclasses, ordinary integers, and lists or
 tuples. Returned arrays are independent tuples. Required fields retain their
 order and meaning; reserved Python names gain a trailing underscore, with
 collisions rejected before packaging. Run the
 [consumer example](../consume/python.md#arrays-and-records) against the original
 wheel before publishing. The [installed collection record](../evidence/python-collections-20260922.md)
-covers both source paths, Python 3.11/3.12, exact typing and conversion-failure cleanup.
+covers both source paths, Python 3.11/3.12, exact typing, and conversion-failure cleanup.
 
-## Export options, results and products
+## Export options, results, and products
 
 Both ordinary-source and reviewed-IR builds compile `Option T`, `Except E T`
 and `A × B`. Their contents can use all nineteen primitives, arrays, Lists, acyclic
-records and these constructors recursively, within the 32-level type limit.
-Python receives generated `Some`, `Ok` and `Err` wrappers and binary tuples.
+records, and these constructors recursively, within the 32-level type limit.
+Python receives generated `Some`, `Ok`, and `Err` wrappers and binary tuples.
 Unit and nested options retain their presence; success and error retain their
 branch when payload types match. `Except` errors remain returned values.
 
-The wheel includes the wrappers, type aliases and stubs. Consumers need no
-constructor numbers, serialization layer or manual runtime configuration.
+The wheel includes the wrappers, type aliases, and stubs. Consumers need no
+constructor numbers, serialization layer, or manual runtime configuration.
 Python conversions and native copies each have a 16 MiB call budget. Resources
 and callbacks inside copied values are not admitted. Recursive data uses the
 [graph adapter](#export-recursive-values).
@@ -389,14 +389,14 @@ Acyclic compound values also work as [callback and closure payloads](#structured
 
 Run the [compound consumer example](../consume/python.md#options-results-and-products)
 before publishing. The [acceptance record](../evidence/python-compounds-20260920.md)
-covers both source paths, offline installation, nested values and cleanup.
+covers both source paths, offline installation, nested values, and cleanup.
 Combined builds require every selected target to support the same API.
 
 ## Export copied Lists
 
-Export `List` parameters, results or record fields without a target-specific
+Export `List` parameters, results, or record fields without a target-specific
 annotation. Python accepts exact lists or tuples and returns owned tuples.
-Lists can nest with arrays, copied records, options, results and binary products.
+Lists can nest with arrays, copied records, options, results, and binary products.
 Their conversion limits match the other copied containers. List and Array keep
 distinct contract types even though both use Python sequences. Lists also work
 as [callback and closure payloads](#structured-callback-values).
@@ -408,9 +408,9 @@ and [installed checks on both source paths](../evidence/python-lists-20260920.md
 Concrete `abbrev` and type-valued `def` aliases retain public names as Python
 `TypeAlias` declarations. Both source paths preserve checked alias targets and
 chains in the contract. Functions and record fields use the named annotations;
-the private adapter keeps the target's storage, validation and cleanup rules.
+the private adapter keeps the target's storage, validation, and cleanup rules.
 Aliases can name supported primitives, copied records, arrays, Lists, options,
-results and binary products. Names that collide with Python builtins, functions,
+results, and binary products. Names that collide with Python builtins, functions,
 records or generated helpers fail before packaging.
 
 An alias of `Unit` emits `TypeAlias = None`, which strict type checkers accept.
@@ -431,16 +431,16 @@ Case classes support structural pattern matching; consumers do not pass Lean
 constructor numbers or configure the runtime.
 
 Payloads can contain all nineteen primitives and supported copied containers,
-records and other variants. The adapter reads only the active case and releases
+records, and other variants. The adapter reads only the active case and releases
 native output even if Python conversion raises. Generated constructor names and
 escaped field names must be unique. Naming collisions fail before compilation.
-Recursive values use the graph adapter below. Generic, indexed, callable and
+Recursive values use the graph adapter below. Generic, indexed, callable, and
 identity-bearing payloads remain outside the copied projection.
 
 Run the [variant consumer example](../consume/python.md#tagged-variants) before
 publishing. The [installed acceptance record](../evidence/python-variants-20260921.md)
 covers original offline-installed wheels, independent source contracts, strict
-type checking and failure cleanup. Combined builds require every selected
+type checking, and failure cleanup. Combined builds require every selected
 target to accept the same signatures.
 
 ## Export recursive values
@@ -459,19 +459,19 @@ end Recursive
 
 Select `Recursive.spine` in `lean-bridge.exports.json` and build with
 `--target pypi`. The wheel contains named constructor dataclasses, precise recursive
-stubs, checked native conversions and the automatic runtime loader. Consumers
-do not need Lean, a C compiler, GMP or Boost.
+stubs, checked native conversions, and the automatic runtime loader. Consumers
+do not need Lean, a C compiler, GMP, or Boost.
 
 Both source paths support direct and mutual recursion, copied records,
 transparent concrete aliases, all nineteen primitives and nested containers,
-options, results and products. Schema references stay finite; values have a
+options, results, and products. Schema references stay finite; values have a
 128-level depth limit and a 262,144-node visit limit. Arguments and output share
 the 16 MiB native-copy allowance, with a separate 16 MiB accounted Python
 conversion-storage allowance. These budgets do not bound Lean working memory
 or all Python allocator overhead.
 
 Names and escaped fields must be unique. Cycles, malformed native branches,
-uninhabited inputs and unsupported effect or ownership policies are rejected.
+uninhabited inputs, and unsupported effect or ownership policies are rejected.
 Calls use exact generated classes; Python subclasses are not alternate
 constructors. Native results clear on conversion exceptions. Run the
 [recursive consumer example](../consume/python.md#recursive-values) against the
@@ -480,7 +480,7 @@ target to support the same recursive API.
 
 The [installed wheel checks](../evidence/python-recursive-packages-20260923.md)
 cover ordinary and reviewed contracts, original offline-installed archives,
-relocation, strict typing and deterministic rebuilds. The package assembler
+relocation, strict typing, and deterministic rebuilds. The package assembler
 checks graph metadata and regenerated native adapter sources before packaging.
 
 ## Export callbacks and closures
@@ -499,13 +499,13 @@ end Callables
 
 Select both exports and set `"arities": { "Callables.makeString": 1 }` in `lean-bridge.exports.json`. That arity leaves the final two arguments in the returned closure. For a [reviewed contract](../lean/existing-package.md#compile-a-reviewed-contract), the outer signature determines the arity instead; omit configuration `arities`.
 
-Both source paths enforce synchronous value delivery, repeated invocation, same-agent re-entry, deferred self-disposal and the native callback failure policy. Host callbacks are call-scoped borrows; returned closures are explicit leases. Retained host callbacks, callable containers and asynchronous delivery are rejected. All native-runtime targets admit primitive callables. Combined builds still require every selected target to accept the same API and author configuration.
+Both source paths enforce synchronous value delivery, repeated invocation, same-agent re-entry, deferred self-disposal, and the native callback failure policy. Host callbacks are call-scoped borrows; returned closures are explicit leases. Retained host callbacks, callable containers, and asynchronous delivery are rejected. All native-runtime targets admit primitive callables. Combined builds still require every selected target to accept the same API and author configuration.
 
-Run the [installed callable example](../consume/python.md#callbacks-and-returned-lean-closures) before publishing. The [acceptance record](../evidence/python-callables-20260918.md) includes exact wheel identities, source-hidden offline installation and lifetime checks.
+Run the [installed callable example](../consume/python.md#callbacks-and-returned-lean-closures) before publishing. The [acceptance record](../evidence/python-callables-20260918.md) includes exact wheel identities, source-hidden offline installation, and lifetime checks.
 
 ## Structured callback values
 
-Arrays, Lists, options, results, binary products, acyclic records, variants and
+Arrays, Lists, options, results, binary products, acyclic records, variants, and
 concrete aliases can cross callbacks and returned closures on both source paths.
 For example:
 
@@ -574,7 +574,7 @@ against the original wheel before publishing.
 
 Host callbacks remain borrowed for the outer call. Returned Lean closures own
 their capture and require `close()` or a `with` block. Cyclic Python inputs,
-invalid constructors and values beyond the 128-level, 262,144-node or 16 MiB
+invalid constructors, and values beyond the 128-level, 262,144-node, or 16 MiB
 copy limits are rejected. Callback exceptions propagate after native cleanup.
 Copied fields cannot contain resources or callable identities.
 
@@ -611,26 +611,26 @@ An independently reviewed version-4 contract can specify the same ownership
 decisions and is checked against fresh compiler metadata before building.
 
 Python receives typed resource wrappers, frozen dataclasses, constructor unions,
-finite aliases and tuples. Resource leaves can appear in records, variants,
-arrays, Lists, options, results, binary products and recursive values. All
+finite aliases, and tuples. Resource leaves can appear in records, variants,
+arrays, Lists, options, results, binary products, and recursive values. All
 nineteen primitive fields keep their ordinary Python conversions. Synchronous
 host callbacks borrow resource leaves for one invocation; `retain()` explicitly
 extends ownership. Returned Lean closures can receive typed callbacks and serve
-as callback arguments themselves. Input transfers, owner-anchored results and
+as callback arguments themselves. Input transfers, owner-anchored results, and
 callback-result borrows use the explicit contracts below.
 
 The wheel includes GMP and the shared Lean runtime with their licenses and
 source notices. Import verifies the bundled libraries, shares compatible loaded
 libraries, and rejects conflicting or externally preloaded unverified native
 libraries. Consumer setup remains an ordinary pip install and Python import.
-The author needs Python 3.11+, Lean and the native C build tools. A PyPI-only
-build needs no public C package. Combined C, C++, Cargo and PyPI selections
+The author needs Python 3.11+, Lean, and the native C build tools. A PyPI-only
+build needs no public C package. Combined C, C++, Cargo, and PyPI selections
 share one compiled component and owned C adapter.
 
 Run the [resource-containing consumer example](../consume/python.md#resource-containing-values)
 against the original wheel before upload. The
 [owned-wheel checks](../evidence/owned-python-packages-20260927.md) cover source-free
-offline installs, relocation, typed consumers, ownership and loader isolation.
+offline installs, relocation, typed consumers, ownership, and loader isolation.
 Upload this wheel using the same Twine workflow below.
 
 ## Transfer input ownership
@@ -644,19 +644,19 @@ the same compiler-checked ownership decisions.
 
 Build with `lean-bridge build --project ./owned --target pypi --output ./release-owned`.
 Python consumers pass ordinary values. The adapter validates all arguments,
-prepares native snapshots and consumes the represented resource leases together
+prepares native snapshots, and consumes the represented resource leases together
 at the Lean call boundary. Shallow aliases and sibling resources sharing an
 owner close together; independent retains survive. Errors after handoff do not
 restore ownership. See the [consumer example](../consume/python.md#transferred-inputs).
 
-Transfer-enabled wheels use `owned-python-v2`, ownership contract version 2 and
+Transfer-enabled wheels use `owned-python-v2`, ownership contract version 2, and
 package receipt version 3. The shared C adapter uses version 4 with
 `ownedValues` version 3. Package verification reconstructs these contracts from
 compiler metadata and rejects changed consumption or alias rules. Packages
 without transfers retain their existing versions and generated API.
 
 A combined transfer build can select the compatible native consumer targets.
-The PHP-Wasm, npm and WIT/WASI projections also support explicit input transfers.
+The PHP-Wasm, npm, and WIT/WASI projections also support explicit input transfers.
 Building a wheel does not upload it.
 
 ## Anchor a result to an input
@@ -668,7 +668,7 @@ the same compiler-checked lifetime contract. Combined builds require each select
 target to support the same exports and lifetime decisions.
 
 Build with `lean-bridge build --project ./owned --target pypi --output ./release-owned`.
-Consumers receive `Value[T]` roots with checked access, shared shallow copies and
+Consumers receive `Value[T]` roots with checked access, shared shallow copies, and
 explicit independent retains. Empty results keep their owners. Borrowed results
 expire with the original anchor's release or transfer. Resource equality compares
 canonical identity and rejects expired values. See the
@@ -678,7 +678,7 @@ These wheels use `owned-python-v3`, ownership and binding contract version 3,
 and package receipt version 4. The shared C adapter uses version 5 with
 `ownedValues` version 4. Verification reconstructs both the shared native and
 Python contracts from compiler metadata, including the original owner, transitive
-expiration, empty values, copy selectors, equality and original-owner transfers.
+expiration, empty values, copy selectors, equality, and original-owner transfers.
 Packages without result anchors keep their prior API and contract versions.
 
 ## Export methods and properties
@@ -743,17 +743,17 @@ Python host callbacks still receive raw generated values. Their reply and
 explicit recovery value can be raw or a whole `Value[T]`; conversion finishes
 before the callback frame expires. A callback exception remains an exception.
 
-These wheels use `owned-python-v5`, Python contract version 5 and package receipt
+These wheels use `owned-python-v5`, Python contract version 5, and package receipt
 version 6. The shared C adapter uses version 7 with `ownedValues` version 6.
 Verification reconstructs callback-local numbering, owner selection, transitive
-expiration and reply handoff from compiler metadata. The capability does not
+expiration, and reply handoff from compiler metadata. The capability does not
 require host callbacks or export-result anchors. Without an actual callback
 result borrow, existing package formats remain unchanged.
 
-Combine PyPI with C, C++, Cargo and npm when the selected exports are accepted by
+Combine PyPI with C, C++, Cargo, and npm when the selected exports are accepted by
 every target. Run the [consumer example](../consume/python.md#callback-results-borrowed-from-an-argument)
 against the original wheel before upload. Retained host callbacks, asynchronous
-delivery and ownership transfers into callbacks remain outside this contract.
+delivery, and ownership transfers into callbacks remain outside this contract.
 
 ## Choose the package name and platform
 

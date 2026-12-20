@@ -2,7 +2,7 @@
 
 Build an ordinary Lake project with `--target cargo` to produce a typed Rust crate with compiled native libraries. Consumers use Cargo without Lean or handwritten FFI. Resource-containing values require the explicit ownership contract described below.
 
-For ordinary-source builds, declare the library's [description, authors and URLs](../publishing.md#declare-package-metadata) once in `lean-bridge.exports.json`.
+For ordinary-source builds, declare the library's [description, authors, and URLs](../publishing.md#declare-package-metadata) once in `lean-bridge.exports.json`.
 
 Lean Bridge creates a deterministic `.crate` for direct installation. Cargo's publishing command creates another archive from a source directory before uploading it. It has no option that uploads an existing `.crate` unchanged. A Cargo CLI publication therefore needs its own reviewed archive and verification record. [cargo publish](https://doc.rust-lang.org/cargo/commands/cargo-publish.html).
 
@@ -21,23 +21,23 @@ Configure the source exports and Cargo coordinates in the project's `lean-bridge
 }
 ```
 
-Use your own modules, exports and package coordinate. Build into a new directory:
+Use your own modules, exports, and package coordinate. Build into a new directory:
 
 ```sh
 lean-bridge build --project ./cedar --target cargo --output ./release-cargo
 ```
 
-The build compiles Lean and its C adapter, checks the generated Rust with a pinned dependency lock, then archives those files without further compiler access. `release-cargo/archives/cedar-api-2.0.0-rc.1.crate` contains Rust sources, native libraries, licenses, source identities and package receipts. Repeat `--target c`, `--target nuget` or another supported ordinary target to share the native compilation. Name and version come from the export configuration, not an archive rename.
+The build compiles Lean and its C adapter, checks the generated Rust with a pinned dependency lock, then archives those files without further compiler access. `release-cargo/archives/cedar-api-2.0.0-rc.1.crate` contains Rust sources, native libraries, licenses, source identities, and package receipts. Repeat `--target c`, `--target nuget`, or another supported ordinary target to share the native compilation. Name and version come from the export configuration, not an archive rename.
 
 The crate retains the library's and captured Lake dependencies' [source notices](../publishing.md#retain-library-and-dependency-licenses). Set [shared license terms](../publishing.md#declare-license-terms) in `package.license` to populate Cargo's `license` field. Without a declaration, the field remains unset; it never borrows Lean Bridge's MIT license.
 
-This path supports pure copied primitives, nested arrays and Lists, copied records, tagged variants, options, results, binary products and finite recursive values. Synchronous callbacks and returned closures accept those copied values, including recursive trees. Rust receives typed `FnMut` callbacks returning `Result` and owned `LeanClosure` values with automatic `Drop` cleanup. Resource-containing aggregates use the [ownership profile](#export-resource-containing-values). This copied profile has no asynchronous operations; see [export a task or pull stream](#export-a-task-or-pull-stream). The crate pins `num-bigint` and `sha2`; Cargo resolves them normally, so author checks need network access or a populated Cargo cache. The native libraries are embedded in downstream executables. See [ordinary Rust consumption](../consume/rust.md#ordinary-project-packages), [copied-value acceptance](../evidence/native-rust-20260915.md) and [callable acceptance](../evidence/rust-callables-20260919.md).
+This path supports pure copied primitives, nested arrays and Lists, copied records, tagged variants, options, results, binary products, and finite recursive values. Synchronous callbacks and returned closures accept those copied values, including recursive trees. Rust receives typed `FnMut` callbacks returning `Result` and owned `LeanClosure` values with automatic `Drop` cleanup. Resource-containing aggregates use the [ownership profile](#export-resource-containing-values). This copied profile has no asynchronous operations; see [export a task or pull stream](#export-a-task-or-pull-stream). The crate pins `num-bigint` and `sha2`; Cargo resolves them normally, so author checks need network access or a populated Cargo cache. The native libraries are embedded in downstream executables. See [ordinary Rust consumption](../consume/rust.md#ordinary-project-packages), [copied-value acceptance](../evidence/native-rust-20260915.md) and [callable acceptance](../evidence/rust-callables-20260919.md).
 
 Authenticate and distribute the original archive through your controlled release channel. For a registry upload, follow the separate Cargo review below with your crate's coordinates. The preparation commands preserve the supplied lockfile and handle Alpha's optional `.cargo_vcs_info.json`. The unsigned native receipts are not universal transaction authorizations. Check the registry's package size limit before selecting this delivery method: the crate includes a full Lean runtime.
 
 ## Export synchronous IO
 
-Select your `IO`, `EIO` or `BaseIO` functions in `exports` and [declare their native OS access](../lean/export-decisions.md#declare-native-os-access).
+Select your `IO`, `EIO`, or `BaseIO` functions in `exports` and [declare their native OS access](../lean/export-decisions.md#declare-native-os-access).
 Build with `--target cargo`. The `native-rust-io-v1` component depends on
 the exact shared runtime **without its async feature**. Cargo installs the
 runtime automatically; a synchronous-only consumer does not compile the
@@ -46,7 +46,7 @@ need it. A real task component enables async on that same version. See
 [calling synchronous IO](../consume/rust.md#call-synchronous-io).
 
 To publish a synchronous iterator, select its Lean factory and name
-`open`, `next` and `close` under `iterators`. The [Dials example](../../tests/fixtures/native-immediate-cursor/Dials.lean)
+`open`, `next`, and `close` under `iterators`. The [Dials example](../../tests/fixtures/native-immediate-cursor/Dials.lean)
 returns an immediate `Option` from the pull function and writes a file
 in its `BaseIO Unit` finalizer, so it needs the filesystem grant.
 Set your Cargo coordinates under `targets.cargo`. The generated cursor uses
@@ -142,16 +142,16 @@ and records, including empty and single-field structures. The compiler checks
 the source constructors and accessors before generating the Rust adapter.
 
 Inputs borrow slices and structs; results own vectors and named structs.
-Generated structs derive `Clone`, `Debug` and `PartialEq`, preserving nested
+Generated structs derive `Clone`, `Debug`, and `PartialEq`, preserving nested
 value equality with Rust's floating-point semantics. Invalid fields and missing
 borrows fail compilation. The existing 32-level schema bound and 16 MiB
 accounting budgets apply. See the [consumer example](../consume/rust.md#arrays-and-records).
 The [installed collection record](../evidence/rust-collections-20260922.md) covers
-original crates, offline dependency resolution, source-free execution and failure cleanup.
+original crates, offline dependency resolution, source-free execution, and failure cleanup.
 
-## Export options, results and products
+## Export options, results, and products
 
-Ordinary-source and reviewed-IR builds compile `Option`, `Except` and nested binary `Prod` values, including mixtures with all nineteen primitives, arrays, Lists and acyclic record fields. Consumers use Rust `Option<T>`, `Result<T, E>` and `(A, B)` without native declarations. Inputs borrow the container; results own their copied data. The function's outer `Result<_, Error>` reports bridge failures separately from a Lean `Except` value.
+Ordinary-source and reviewed-IR builds compile `Option`, `Except` and nested binary `Prod` values, including mixtures with all nineteen primitives, arrays, Lists, and acyclic record fields. Consumers use Rust `Option<T>`, `Result<T, E>`, and `(A, B)` without native declarations. Inputs borrow the container; results own their copied data. The function's outer `Result<_, Error>` reports bridge failures separately from a Lean `Except` value.
 
 Use concrete signatures and select the exports in `lean-bridge.exports.json`. A [reviewed contract](../lean/existing-package.md#compile-a-reviewed-contract) receives the same fresh compiler checks. See the [consumer example](../consume/rust.md#options-results-and-products) and [installed crate evidence](../evidence/rust-compounds-20260920.md). Acyclic compounds can be callback and closure payloads, but cannot contain resource or callback identities.
 
@@ -174,8 +174,8 @@ to accept the same API.
 Use concrete `abbrev` declarations or type-valued `def` declarations in your
 selected signatures. The compiler preserves their names and targets, and a
 reviewed contract must match them. Cargo packages export `pub type` declarations
-for supported copied primitives, containers and records, including alias chains.
-Generated names cannot collide with Rust types, public exports or runtime
+for supported copied primitives, containers, and records, including alias chains.
+Generated names cannot collide with Rust types, public exports, or runtime
 helpers. Alias inputs keep the target's borrowing rules; results own their data.
 
 No Cargo-specific alias configuration is needed. See the
@@ -201,10 +201,10 @@ Inputs borrow their enum; returned values own independent copies. Use the
 [installed acceptance record](../evidence/rust-variants-20260921.md).
 
 Payloads may contain all nineteen primitives and supported copied containers,
-records and other non-recursive variants. Generic, indexed, recursive,
-proof-bearing, callable and identity-bearing payloads are not admitted by this
+records, and other non-recursive variants. Generic, indexed, recursive,
+proof-bearing, callable, and identity-bearing payloads are not admitted by this
 profile. Native multi-target variant builds currently admit C, C++, Python,
-Rust, .NET, Java, Kotlin, Ruby and Perl when every selected target accepts the complete API.
+Rust, .NET, Java, Kotlin, Ruby, and Perl when every selected target accepts the complete API.
 Other targets retain their own admission checks.
 
 ## Export recursive copied values
@@ -212,17 +212,17 @@ Other targets retain their own admission checks.
 Select concrete recursive exports in the shared configuration or an independently
 reviewed contract, then build with `--target cargo`. The build chooses the graph
 adapter automatically. It produces named Rust enums and structs, using `Box`
-for recursive or oversized fields and native `Vec`, `Option`, `Result` and tuples
+for recursive or oversized fields and native `Vec`, `Option`, `Result`, and tuples
 for their containers. Transparent aliases keep their public names.
 
 Cargo-only graph builds need the native C compiler but do not require a public
-C package, GMP or Boost. Other copied-value targets can join when every selected
+C package, GMP, or Boost. Other copied-value targets can join when every selected
 target accepts the complete API. Synchronous recursive callbacks use the
 callable graph adapter below. Resources, asynchronous operations, open generics,
-dependent types and proof-bearing payloads are not part of this copied profile.
+dependent types, and proof-bearing payloads are not part of this copied profile.
 
 The graph limit is depth 128, 262,144 visited nodes, 16 MiB of accounted native
-copy storage and a separate 16 MiB Rust conversion-storage budget per call.
+copy storage, and a separate 16 MiB Rust conversion-storage budget per call.
 These budgets cover inputs and output; they do not bound Lean working memory.
 The prepared crate embeds authenticated libraries and loads the shared runtime
 automatically. See the [consumer example](../consume/rust.md#recursive-values)
@@ -242,7 +242,7 @@ end Callables
 
 Select those exports in `lean-bridge.exports.json`, set `"arities": { "Callables.makeString": 1 }`, and choose your package's `targets.cargo.name` and `version`. The arity leaves the final two arguments in the returned closure. Build with `--target cargo`. The [consumer example](../consume/rust.md#callbacks-and-returned-lean-closures) uses these two functions.
 
-For a [reviewed contract](../lean/existing-package.md#compile-a-reviewed-contract), the outer signature determines the arity; omit configuration `arities`. Primitive callbacks require repeated invocation, same-agent re-entry, deferred self-disposal, synchronous value delivery and the native callback failure policy. Host arguments borrow the call, while returned closures own explicit leases. Both source paths receive fresh Lean compiler checks before linking.
+For a [reviewed contract](../lean/existing-package.md#compile-a-reviewed-contract), the outer signature determines the arity; omit configuration `arities`. Primitive callbacks require repeated invocation, same-agent re-entry, deferred self-disposal, synchronous value delivery, and the native callback failure policy. Host arguments borrow the call, while returned closures own explicit leases. Both source paths receive fresh Lean compiler checks before linking.
 
 You can combine Cargo with other native targets when every selected target accepts the API and export configuration. All native profiles support primitive callables; compound values have a narrower target set. Consumers need no native declarations or Lean toolchain; Cargo compiles only Rust and links the packaged libraries.
 
@@ -269,8 +269,8 @@ See the [consumer example](../consume/rust.md#structured-callback-values).
 The [installed checks](../evidence/rust-structured-callables-20260924.md) compile
 that example from both prepared package paths without author sources or Lean.
 
-Structured callable builds can combine `cargo`, `c` and `cpp`. Every selected
-target must admit the API. Identity-bearing copied fields, higher-order callbacks and asynchronous delivery are not part of this callable profile; see [export resource-containing values](#export-resource-containing-values) and [export a callback-taking task](#export-a-callback-taking-task).
+Structured callable builds can combine `cargo`, `c`, and `cpp`. Every selected
+target must admit the API. Identity-bearing copied fields, higher-order callbacks, and asynchronous delivery are not part of this callable profile; see [export resource-containing values](#export-resource-containing-values) and [export a callback-taking task](#export-a-callback-taking-task).
 
 ## Export recursive callbacks and closures
 
@@ -296,15 +296,15 @@ instead, so omit `arities` from that build's configuration. The compiler checks
 the full recursive and callable signatures before generating Rust or C.
 
 Cargo-only builds produce one crate with embedded native libraries. No public
-C package, GMP or Boost dependency is needed. Recursive callable APIs can also
-target `c`, `cpp`, `pypi`, `rubygems`, `nuget`, `maven`, `cpan`, `php-native` and `wit-wasi`; each selected target must accept the complete API.
+C package, GMP, or Boost dependency is needed. Recursive callable APIs can also
+target `c`, `cpp`, `pypi`, `rubygems`, `nuget`, `maven`, `cpan`, `php-native`, and `wit-wasi`; each selected target must accept the complete API.
 Consumer Cargo builds compile Rust and link the prepared libraries without Lean
 or C source compilation. Runtime loading is automatic.
 
 Rust borrows exported copied inputs and gives callbacks owned copies. Returned
-`LeanClosure` values own their captures, invoke on their creating thread and
+`LeanClosure` values own their captures, invoke on their creating thread, and
 release with `close()` or `Drop`. The graph uses depth 128, 262,144 visited nodes,
-16 MiB native-copy and separate Rust conversion-storage budgets per call.
+16 MiB native-copy, and separate Rust conversion-storage budgets per call.
 Same-thread native reentry is bounded to 64 calls; closures share 4,096 identity
 slots. Resource or callable identities inside copied fields and asynchronous callbacks are not part of this recursive profile; see [export resource-containing values](#export-resource-containing-values) and [export a callback-taking task](#export-a-callback-taking-task).
 
@@ -333,7 +333,7 @@ the consumer API shown under [resource-containing values](../consume/rust.md#res
 }
 ```
 
-Use your own module, resource names, exports and package coordinates. Build with
+Use your own module, resource names, exports, and package coordinates. Build with
 `lean-bridge build --project ./owned --target cargo --output ./release-owned`.
 The compiler checks the resource definitions and all aggregate and callable
 signatures. Independently reviewed version-4 contracts receive the same fresh
@@ -345,7 +345,7 @@ Cargo-only builds do not need Boost or a public C package. A combined
 `--target c --target cpp --target cargo` build shares one native component and
 owned-value adapter. Each selected target must accept the complete contract.
 
-Generated records and enums use native Rust containers, transparent aliases and
+Generated records and enums use native Rust containers, transparent aliases, and
 `Box` fields for recursion. Resource leaves keep checked leases, including in
 callback arguments and returned closures. The Rust compiler rejects mismatched
 resource types, sending or sharing resource wrappers between threads, and
@@ -354,9 +354,9 @@ borrows and post-fork calls. Input transfer requires the explicit contracts belo
 Borrowed results use the [input-anchor contract](#anchor-a-result-to-an-input).
 This ownership profile does not deliver results asynchronously; see [export a task or pull stream](#export-a-task-or-pull-stream).
 
-The adapter enforces depth 128, 262,144 visits and separate 16 MiB Rust/native
+The adapter enforces depth 128, 262,144 visits, and separate 16 MiB Rust/native
 accounting budgets. Each package binds its generated types, lifetime rules,
-C/GMP ABI assertions and native libraries to the compiler-derived contract.
+C/GMP ABI assertions, and native libraries to the compiler-derived contract.
 Packaging rechecks these inputs before creating the archive. Consumers need
 neither Lean nor GMP installed and supply no native linker configuration.
 
@@ -433,7 +433,7 @@ one argument and describe the returned closure's result:
 ```
 
 Merge these entries into the package's existing configuration. Keep its module,
-export, resource and owned-aggregate declarations. `arg1` selects the closure's
+export, resource, and owned-aggregate declarations. `arg1` selects the closure's
 `Bundle` argument after its `Bool` argument. Rust callers supply `&Value<Bundle>`;
 the returned value expires with that argument's original owner, even if Lean
 returns the captured bundle. Both ordinary source and reviewed contracts receive
@@ -447,7 +447,7 @@ as callable arguments. See the [consumer example](../consume/rust.md#borrowed-ca
 
 These crates use `owned-rust-v5`, Rust ownership contract version 5, and compiled
 Rust/package receipts version 6. The native model records the callback-local
-anchor separately from export anchors, receivers and transfers. Packaging
+anchor separately from export anchors, receivers, and transfers. Packaging
 regenerates the source and ownership contracts before accepting the archive.
 The producer API can omit host callback support while preserving returned
 closure owners and independent `retain()` copies. The CLI enables host callbacks.
@@ -457,7 +457,7 @@ Every target in a combined build must accept the complete contract.
 
 Use the [shared receiver configuration](c.md#export-methods-and-properties) to
 select a Lean function's first runtime argument as a method or property receiver.
-The receiver must be a named resource, owned record or owned variant. Properties
+The receiver must be a named resource, owned record, or owned variant. Properties
 take no remaining arguments. Declare a receiver-bound result with
 `"lifetime": { "scope": "receiver", "anchor": "receiver" }`; use the remaining
 parameter's original argument index to anchor a result elsewhere.
@@ -471,7 +471,7 @@ ordinary fields. See the [consumer example](../consume/rust.md#methods-and-prope
 Receiver crates use `owned-rust-v4`, Rust ownership contract version 4, and
 compiled Rust/package receipts version 5. The shared C adapter uses version 6
 and authenticates both receiver and result-anchor descriptors. Receivers also
-work in resource-only APIs with no aggregate, callback or borrowed-result
+work in resource-only APIs with no aggregate, callback, or borrowed-result
 capability. C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP and WIT/WASI may
 share a receiver build.
 
@@ -518,7 +518,7 @@ export LEAN_BRIDGE_CARGO_REGISTRY=lean_sandbox
 export LEAN_BRIDGE_CARGO_REVIEW="$(pwd)/build/cargo-publisher-review"
 ```
 
-For the Alpha fixture, use its archive path, `lean_bridge_alpha` and `0.0.0` instead. Run the remaining snippets in the same Bash session:
+For the Alpha fixture, use its archive path, `lean_bridge_alpha`, and `0.0.0` instead. Run the remaining snippets in the same Bash session:
 
 ```sh
 set -euo pipefail

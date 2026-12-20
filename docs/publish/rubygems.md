@@ -2,7 +2,7 @@
 
 Build an ordinary Lean project with `--target rubygems` to produce an installable gem. Generated Ruby APIs support all nineteen primitives, nested arrays and Lists, copied records, tagged variants, options, results, nested binary products, named copied aliases, bounded recursive values, synchronous callbacks over copied values, and returned Lean closures. Consumers install the package without compiling Lean or writing native conversions.
 
-For ordinary-source builds, declare the library's [description, authors and URLs](../publishing.md#declare-package-metadata) once in `lean-bridge.exports.json`.
+For ordinary-source builds, declare the library's [description, authors, and URLs](../publishing.md#declare-package-metadata) once in `lean-bridge.exports.json`.
 
 An unversioned local Lean project builds as gem version `0.0.0` so a normal
 `require` can load it. Set `targets.rubygems.version` to your intended
@@ -14,9 +14,9 @@ Build and validate the generated gem, then upload its exact bytes to a gem serve
 
 Use a host import when the application owns an object and Lean needs to call
 its methods. Declare `"hostImports": "lean-bridge.hosts.json"` alongside
-`modules`, `exports` and `targets.rubygems` in your export configuration.
+`modules`, `exports`, and `targets.rubygems` in your export configuration.
 The [box contract](../../tests/fixtures/ruby-host-meter/lean-bridge.hosts.json)
-declares a Ruby class with a constructor, methods and a read/write property.
+declares a Ruby class with a constructor, methods, and a read/write property.
 Lean Bridge supplies the module; do not add a copy to your Lake package.
 
 ```lean
@@ -85,7 +85,7 @@ lean-bridge build --project /absolute/path/to/willow --target rubygems \
   --output /absolute/path/to/willow-release
 ```
 
-The release contains `archives/willow-api-2.0.0.rc.1-x86_64-linux.gem` and `native-release.json` with its hash. The gem includes Ruby sources, compiled native libraries, compiler evidence and dependency license notices. Its README lists the Lean-derived module and function names. Changing the gem coordinate does not rename that module.
+The release contains `archives/willow-api-2.0.0.rc.1-x86_64-linux.gem` and `native-release.json` with its hash. The gem includes Ruby sources, compiled native libraries, compiler evidence, and dependency license notices. Its README lists the Lean-derived module and function names. Changing the gem coordinate does not rename that module.
 
 The acyclic copied profile supports up to 32 type levels. Packages with recursive types use the [recursive limits](#export-recursive-values). Native input/output conversion shares a 16 MiB budget; Ruby conversion scratch has a separate 16 MiB budget. Resource-containing aggregates use the [explicit ownership profile](#export-resource-containing-values). This copied profile has no asynchronous effects; see [export a task or pull stream](#export-a-task-or-pull-stream). Repeat `--target` to share one native compilation with other native targets when all accept the exports. Add npm when the API fits its [supported shapes](../lean/export-decisions.md#start-with-the-runnable-npm-shapes); that adds one Wasm compilation. A failed target leaves no partial release.
 
@@ -226,8 +226,8 @@ Select `Parcels` in `modules` and `Parcels.reverse` in `exports`, then set
 its `Parcel` class takes the required keywords `label:` and `counts:`.
 
 Arrays and acyclic copied records can nest with supported copied types.
-Ruby callers use `Array`, exact integers and named record classes. Generated
-records and variant constructors provide value equality, hashing and key
+Ruby callers use `Array`, exact integers, and named record classes. Generated
+records and variant constructors provide value equality, hashing, and key
 pattern matching. Frozen records can contain mutable arrays and strings;
 conversions copy those payloads. See the [consumer example](../consume/ruby.md#arrays-and-records).
 
@@ -254,7 +254,7 @@ end Aliases
 
 Ruby calls use target values such as `Integer` and nested `Array`. The generated
 gem records alias names, unflattened targets and chains in its binding manifest,
-README and public API comments, including parameter, result and record-field
+README and public API comments, including parameter, result, and record-field
 types. It does not create alias constants or wrapper classes. Target validation
 and copied ownership still apply.
 
@@ -277,15 +277,15 @@ Each family becomes a Ruby class with nested constructor classes, such as
 `Signal::Data`. Constructors take required keyword arguments and expose
 read-only accessors and `deconstruct_keys` for pattern matching. Objects are
 frozen, while contained arrays and strings remain mutable copied values. Calls
-reject unknown subclasses, invalid fields and null cases. The private Fiddle
+reject unknown subclasses, invalid fields, and null cases. The private Fiddle
 adapter checks aligned C union layouts and converts only the active payload.
 Generated Lean helpers keep runtime tags and object offsets private.
 
 Payloads can contain all nineteen primitives and supported copied containers,
-records and other admitted variants. Recursive families use the profile below.
-Generic, indexed, proof-bearing, callable and identity-bearing payloads remain
+records, and other admitted variants. Recursive families use the profile below.
+Generic, indexed, proof-bearing, callable, and identity-bearing payloads remain
 outside this copied profile.
-Combined native variant builds admit C, C++, Python, Rust, .NET, JVM, Ruby and Perl
+Combined native variant builds admit C, C++, Python, Rust, .NET, JVM, Ruby, and Perl
 when every selected target accepts the complete API.
 
 Use the [consumer example](../consume/ruby.md#tagged-variants) and inspect the
@@ -294,11 +294,11 @@ publishing the original gem.
 
 ## Export Lists
 
-Ordinary-source and reviewed-IR builds support `List T` in inputs, results and copied record fields. Elements can use all nineteen primitives, nested Lists and arrays, records, `Option`, `Except` and binary products. Select concrete exports as usual; no List-specific configuration is required.
+Ordinary-source and reviewed-IR builds support `List T` in inputs, results, and copied record fields. Elements can use all nineteen primitives, nested Lists and arrays, records, `Option`, `Except`, and binary products. Select concrete exports as usual; no List-specific configuration is required.
 
-Ruby callers use exact `Array` instances. Conversions preserve empty Lists, order, duplicates, nesting and independent result storage. The existing 16 MiB accounting budgets and 32-level type limit apply. Lists also work in [structured callbacks and closures](#structured-callback-values). See the [consumer example](../consume/ruby.md#lists) and [installed gem evidence](../evidence/ruby-lists-20260921.md).
+Ruby callers use exact `Array` instances. Conversions preserve empty Lists, order, duplicates, nesting, and independent result storage. The existing 16 MiB accounting budgets and 32-level type limit apply. Lists also work in [structured callbacks and closures](#structured-callback-values). See the [consumer example](../consume/ruby.md#lists) and [installed gem evidence](../evidence/ruby-lists-20260921.md).
 
-## Export options, results and products
+## Export options, results, and products
 
 Add these definitions to `Compounds.lean`:
 
@@ -348,16 +348,16 @@ keywords. The gem bundles its compiled component and runtime; installation does
 not invoke a compiler.
 
 The compiler validates finite, concrete copied type graphs, including direct
-and mutual recursion, aliases, records and nested containers. Conversion permits
+and mutual recursion, aliases, records, and nested containers. Conversion permits
 up to 128 levels and 262,144 nodes, with a shared 16 MiB native-copy budget and a
 separate 16 MiB accounted conversion-storage budget. Cyclic Ruby objects and
 uninhabited values are rejected. Generated APIs preserve all nineteen primitive
 conversions and return independent copies. Recursive values also work in
 [callbacks and closures](#export-recursive-callbacks-and-closures). Resources and callable identities inside copied fields, and asynchronous payloads, are not part of this recursive profile; see [export resource-containing values](#export-resource-containing-values) and [export a task or pull stream](#export-a-task-or-pull-stream).
 
-Recursive Ruby packages can share a native build with C, C++, Rust and Python
+Recursive Ruby packages can share a native build with C, C++, Rust, and Python
 when every selected target accepts the complete API. Native calls hold MRI's
-GVL; post-fork calls, Ractors and experimental M:N threads are rejected. A
+GVL; post-fork calls, Ractors, and experimental M:N threads are rejected. A
 malformed native result retires the shared runtime across compatible packages.
 
 ## Export callbacks and closures
@@ -374,9 +374,9 @@ end Callables
 
 Select both exports and set `"arities": { "Callables.makeString": 1 }` in `lean-bridge.exports.json`. That arity leaves the final two arguments in the returned closure. Set `targets.rubygems.name` and `version`, then use the build command above.
 
-For a [reviewed contract](../lean/existing-package.md#compile-a-reviewed-contract), the outer signature determines the arity instead; omit configuration `arities`. The callback contract requires repeated invocation, same-agent re-entry, deferred self-disposal, synchronous value delivery and the native callback failure policy. Arguments borrow the call; returned closures have explicit leases. Both source paths receive fresh Lean compiler checks before linking.
+For a [reviewed contract](../lean/existing-package.md#compile-a-reviewed-contract), the outer signature determines the arity instead; omit configuration `arities`. The callback contract requires repeated invocation, same-agent re-entry, deferred self-disposal, synchronous value delivery, and the native callback failure policy. Arguments borrow the call; returned closures have explicit leases. Both source paths receive fresh Lean compiler checks before linking.
 
-Generated Ruby functions accept callable objects or a final block. Returned `LeanClosure` objects have `call`, `close`, `closed?` and `with` for scoped cleanup. Exceptions return to Ruby after native cleanup. Non-local block exits are rejected. Calls use MRI's default 1:1 threading, and closure invocation stays on its creating thread. See the [consumer example](../consume/ruby.md#callbacks-and-returned-lean-closures) and [installed evidence](../evidence/ruby-callables-20260919.md).
+Generated Ruby functions accept callable objects or a final block. Returned `LeanClosure` objects have `call`, `close`, `closed?`, and `with` for scoped cleanup. Exceptions return to Ruby after native cleanup. Non-local block exits are rejected. Calls use MRI's default 1:1 threading, and closure invocation stays on its creating thread. See the [consumer example](../consume/ruby.md#callbacks-and-returned-lean-closures) and [installed evidence](../evidence/ruby-callables-20260919.md).
 
 ### Structured callback values
 
@@ -413,7 +413,7 @@ signature instead of using configuration `arities`.
 Callback arguments and results copy their nested storage. Returned closures copy
 captured values and expose `with` and `close` for cleanup. `Some.new(API::UNIT)`
 preserves a present Unit; domain errors use `Err`, while callback exceptions
-return to Ruby after native cleanup. Resources in copied structures, retained host callbacks and asynchronous delivery are not part of this callable profile; see [export resource-containing values](#export-resource-containing-values) and [export a callback-taking task](#export-a-callback-taking-task).
+return to Ruby after native cleanup. Resources in copied structures, retained host callbacks, and asynchronous delivery are not part of this callable profile; see [export resource-containing values](#export-resource-containing-values) and [export a callback-taking task](#export-a-callback-taking-task).
 
 ## Export recursive callbacks and closures
 
@@ -446,19 +446,19 @@ Select these exports in `lean-bridge.exports.json`:
 
 Build with `--target rubygems`. The
 [Ruby caller](../consume/ruby.md#recursive-callback-values) uses generated
-`Tree::Leaf` and `Tree::Branch` classes, a Ruby block and an owned `LeanClosure`.
+`Tree::Leaf` and `Tree::Branch` classes, a Ruby block, and an owned `LeanClosure`.
 The adapter validates finite values and retains callback reply storage until
 Lean has copied it. Named aliases keep their target representation, including
 aliases used only inside callback signatures.
 
 The [recursive conversion limits](#export-recursive-values) apply. Returned
-closures retain captures until `close`, scoped `with` cleanup or finalization.
+closures retain captures until `close`, scoped `with` cleanup, or finalization.
 Invocation belongs to the creating process and Ruby thread lifetime. Native
 reentry permits 64 active calls, and compatible packages share 4,096 closure
-slots. Malformed native output retires the runtime. Resources and callable identities inside copied fields, retained host callbacks and asynchronous delivery are not part of this callable profile; see [export resource-containing values](#export-resource-containing-values) and [export a callback-taking task](#export-a-callback-taking-task).
+slots. Malformed native output retires the runtime. Resources and callable identities inside copied fields, retained host callbacks, and asynchronous delivery are not part of this callable profile; see [export resource-containing values](#export-resource-containing-values) and [export a callback-taking task](#export-a-callback-taking-task).
 
 RubyGems-only builds need no extra C package target. A combined native build can
-also select C, C++, PyPI and Cargo when each accepts the complete contract.
+also select C, C++, PyPI, and Cargo when each accepts the complete contract.
 
 ## Export resource-containing values
 
@@ -514,10 +514,10 @@ Configure the exports in `lean-bridge.exports.json`:
 
 Build with the ordinary `--target rubygems` command. The
 [Ruby example](../consume/ruby.md#resource-containing-values) requires the
-installed gem and uses generated value classes, `retain`, `with` and `close`.
+installed gem and uses generated value classes, `retain`, `with`, and `close`.
 
 The ownership profile supports resource-bearing records, variants, recursive
-values and synchronous callback payloads. All nineteen primitive fields retain
+values, and synchronous callback payloads. All nineteen primitive fields retain
 their normal Ruby meaning. Ordinary source and independently reviewed Binding
 IR use the same compiler-checked C layouts and lifetime rules. Host callbacks
 borrow for one call; retaining a callback argument retains its resource, not
@@ -529,10 +529,10 @@ Its loader authenticates native files and shares compatible Lean libraries
 across gems. Ruby's system GMP keeps its own allocator. The producer records
 both the public C implementation and Ruby's private pointer-call adapter, with
 compiler-checked storage assertions. Consumers need no compiler or extension
-build. Ruby uses a separate adapter from C, C++, Cargo and PyPI in combined
+build. Ruby uses a separate adapter from C, C++, Cargo, and PyPI in combined
 builds; those targets still reuse the same compiled Lean component.
 
-Limits are depth 128, 262,144 visits, 16 MiB of native conversion data and a
+Limits are depth 128, 262,144 visits, 16 MiB of native conversion data, and a
 separate 16 MiB of accounted Ruby conversion storage per call, including
 callbacks and results. Resource use belongs to the creating Ruby thread and
 process. MRI Ruby 3.3 on Linux x86-64 with 1:1 threads is required.
@@ -552,7 +552,7 @@ consuming their resource leases at the Lean call boundary. Shared aliases close
 together; independent retains survive. Errors after handoff do not restore
 ownership. See the [Ruby example](../consume/ruby.md#transferred-inputs).
 
-Transfer-enabled gems use `owned-ruby-v2`, ownership contract version 2 and
+Transfer-enabled gems use `owned-ruby-v2`, ownership contract version 2, and
 package receipt version 2. The private Ruby adapter uses version 2 with
 `ownedValues` version 3. Package verification reconstructs these contracts from
 compiler metadata and rejects changed consumption or alias rules. Packages
@@ -576,11 +576,11 @@ whole owners. Releasing or consuming an owner expires borrowed descendants;
 `get` borrow the whole owner. See the
 [consumer example](../consume/ruby.md#results-borrowed-from-an-input).
 
-These gems use `owned-ruby-v3`, ownership contract version 3 and package receipt
+These gems use `owned-ruby-v3`, ownership contract version 3, and package receipt
 version 3. The private Ruby adapter uses version 3 with `ownedValues` version 4.
 Its receipt authenticates `resultAnchors` separately from `inputTransfers`,
 including original-owner selection, transitive expiration, empty-value owners,
-copy selectors and canonical equality. Readers regenerate these rules from
+copy selectors, and canonical equality. Readers regenerate these rules from
 compiler metadata and reject changes. Packages without result anchors retain
 their existing API and contract versions.
 
@@ -601,17 +601,17 @@ configuration. Set your gem coordinate under `targets.rubygems` and build with
 Ruby exposes snake-case methods and zero-argument property readers on checked
 `Value` owners while retaining module functions. Generated members verify the
 nominal receiver and preserve original-owner transfers, receiver-relative
-results and anchors on other arguments. Record fields remain fields on the
-raw value. Members do not replace `get`, `retain`, `close` or other ownership
+results, and anchors on other arguments. Record fields remain fields on the
+raw value. Members do not replace `get`, `retain`, `close`, or other ownership
 operations; conflicting names reject during generation. See the
 [installed consumer example](../consume/ruby.md#methods-and-properties).
 
-Receiver gems use `owned-ruby-v4`, ownership contract version 4 and package
+Receiver gems use `owned-ruby-v4`, ownership contract version 4, and package
 receipt version 4. Their private adapter uses version 4 with `ownedValues`
 version 5. Authentication checks `receiverExports`, member names, declaration
-kinds and lifetimes against compiler metadata. Packages without receivers keep
+kinds, and lifetimes against compiler metadata. Packages without receivers keep
 their existing APIs and versions. Receiver-only APIs need no callback, copied
-aggregate or borrowed-result capability unless their declarations use it.
+aggregate, or borrowed-result capability unless their declarations use it.
 
 Combined receiver builds can select C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP and WIT/WASI. Ruby keeps
 its private pointer-call adapter and isolated GMP library. The targets share
@@ -648,7 +648,7 @@ that callable, not the outer export or its private closure handle.
 
 Ruby callers pass a checked `Value` for the selected argument. That argument's
 original owner controls the result and every borrowed descendant, including
-empty recursive values. Closing its last alias, exiting its creating thread or
+empty recursive values. Closing its last alias, exiting its creating thread, or
 transferring it expires the result. `retain` and `copy_value` create independent
 ownership. See the [Ruby example](../consume/ruby.md#results-borrowed-from-a-callback-argument).
 
@@ -660,8 +660,8 @@ only for the call; this contract does not enable asynchronous delivery.
 Build with `--target rubygems`. Callback-result gems use `owned-ruby-v5`,
 Ruby ownership contract and gem receipt version 5, and native ownership model
 version 6. The builder keeps callback-result anchors separate from export-result
-anchors, receiver members and consuming inputs. Combined releases can select
-C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP, WIT/WASI and npm when every target accepts the complete API.
+anchors, receiver members, and consuming inputs. Combined releases can select
+C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP, WIT/WASI, and npm when every target accepts the complete API.
 Ruby retains its private adapter and GMP library while sharing the native Lean
 component with the other native packages.
 
@@ -692,7 +692,7 @@ Run the [Ruby consumer example](../consume/ruby.md) against the package before p
 
 The example gem is `lean_bridge_alpha` version `0.0.0`. Do not upload that fixture to RubyGems.org.
 
-For ordinary projects, set `targets.rubygems.name` and `targets.rubygems.version` before building. Names use lowercase letters, digits, underscores and hyphens. Versions use three numeric parts and an optional dot-separated prerelease, such as `2.0.0.rc.1`. Hyphenated prereleases are rejected to prevent RubyGems from silently changing the version. Review source licenses and author metadata before publication; the generated gem marks the package license as `Nonstandard`.
+For ordinary projects, set `targets.rubygems.name` and `targets.rubygems.version` before building. Names use lowercase letters, digits, underscores, and hyphens. Versions use three numeric parts and an optional dot-separated prerelease, such as `2.0.0.rc.1`. Hyphenated prereleases are rejected to prevent RubyGems from silently changing the version. Review source licenses and author metadata before publication; the generated gem marks the package license as `Nonstandard`.
 
 For the separate Alpha fixture, update the reviewed [universal package mapping](../../src/release/universal-release-bundle.mjs), [Ruby generator](../../src/backends/ruby/generate.mjs), and [Alpha identity/version input](../../poc/lean-link-spike/bindings/alpha.binding-ir.json), then regenerate and test the bundle and gem.
 

@@ -9,16 +9,16 @@ Select the languages your library will serve, then follow each target's build an
 | JavaScript, TypeScript, browser, React, workers | [npm](publish/npm.md) | An ordinary Lake project with supported pure copied exports or synchronous primitive callables; CLI target `npm`. |
 | Python | [pip / PyPI](publish/pypi.md) | An ordinary Lake project with pure copied primitives, arrays and acyclic records; CLI target `pypi`. |
 | Rust | [Cargo](publish/cargo.md) | An ordinary Lake project with pure copied primitives, arrays and acyclic records; CLI target `cargo`. |
-| C | [C package and CMake integration](publish/c.md) | An ordinary Lake project with pure copied primitive, array or record exports; CLI target `c`. Reviewed Alpha inputs remain supported. |
+| C | [C package and CMake integration](publish/c.md) | An ordinary Lake project with pure copied primitive, array, or record exports; CLI target `c`. Reviewed Alpha inputs remain supported. |
 | C++ | [C++ package and CMake integration](publish/cpp.md) | The same ordinary native source profile; CLI target `cpp`. Reviewed Alpha inputs remain supported. |
 | C# / .NET | [NuGet](publish/nuget.md) | An ordinary Lake project with copied primitives, arrays, acyclic records, options, results, products and synchronous primitive callables; CLI target `nuget`. |
 | Java and Kotlin | [Maven](publish/maven.md) | An ordinary Lake project with copied primitives, arrays, acyclic records, options, results, products and synchronous primitive callables; CLI target `maven`. |
 | Ruby | [RubyGems](publish/rubygems.md) | An ordinary Lake project with copied primitives, arrays, records, options, results, products and primitive callables; CLI target `rubygems`. |
 | Perl | [CPAN](publish/cpan.md) | An ordinary Lean project plus shared export configuration; CLI target `cpan` (alias `perl`). |
-| PHP, native or Wasm | [Composer / Packagist and npm](publish/php.md) | An ordinary Lake project with copied primitives, arrays, acyclic records and synchronous primitive callables; CLI target `php-native` or `php-wasm`. PHP-Wasm uses its own compiler inputs and npm/Composer coordinates. Alpha recipes retain separate manifests. |
+| PHP, native or Wasm | [Composer / Packagist and npm](publish/php.md) | An ordinary Lake project with copied primitives, arrays, acyclic records, and synchronous primitive callables; CLI target `php-native` or `php-wasm`. PHP-Wasm uses its own compiler inputs and npm/Composer coordinates. Alpha recipes retain separate manifests. |
 | WIT / WASI | [Component and archive distribution](publish/wit-wasi.md) | An ordinary Lake project with pure copied primitives, arrays and acyclic records; CLI target `wit-wasi`. |
 
-Options, results and nested binary products can target npm, C, C++, Python, Rust, C#, Java, Kotlin, Ruby, Perl and native PHP. See the [conversion tables](reference/types.md) for each language's mappings and tested positions. npm copied containers and primitive callables currently require separate components.
+Options, results and nested binary products can target npm, C, C++, Python, Rust, C#, Java, Kotlin, Ruby, Perl, and native PHP. See the [conversion tables](reference/types.md) for each language's mappings and tested positions. npm copied containers and primitive callables currently require separate components.
 
 Ordinary source builds and package projections are different stages. The Alpha recipes for Python, Rust, C, C++, managed runtimes, PHP, and WASI use this repository's target-specific inputs. They do not make every Lake project buildable for those languages. Each target guide names its current inputs and checks.
 
@@ -48,7 +48,7 @@ Set `package` once in the source project's `lean-bridge.exports.json`. It applie
 }
 ```
 
-All package fields are optional. `description` is a single line of at most 512 UTF-8 bytes. `authors` contains one to 32 people or organizations, each with a required `name` of at most 128 bytes and optional `email` and `url`. URLs must use HTTPS, contain no credentials, query or fragment, and fit within 1024 bytes. `repository` is the public HTTPS URL of the Git repository. Unknown fields, duplicate authors, control characters and malformed values stop the build. The [configuration schema](../schema/lean-export-configuration.schema.json) describes the structure; validation also checks UTF-8 byte limits.
+All package fields are optional. `description` is a single line of at most 512 UTF-8 bytes. `authors` contains one to 32 people or organizations, each with a required `name` of at most 128 bytes and optional `email` and `url`. URLs must use HTTPS, contain no credentials, query or fragment, and fit within 1024 bytes. `repository` is the public HTTPS URL of the Git repository. Unknown fields, duplicate authors, control characters, and malformed values stop the build. The [configuration schema](../schema/lean-export-configuration.schema.json) describes the structure; validation also checks UTF-8 byte limits.
 
 | Target | Generated fields |
 | --- | --- |
@@ -66,15 +66,15 @@ The npm bundle retains the source configuration. Native and PHP-Wasm receipts re
 
 These values come from `lean-bridge.exports.json`, not from Git settings, a developer's environment, or Lake's descriptive fields. When omitted, optional fields stay absent; required author fields use `Author not declared`. The separate reviewed Alpha recipes keep their existing metadata.
 
-The [metadata acceptance record](evidence/package-metadata-20260916.md) covers independent archive inspection, relocated installations, exact source checks and shared-runtime ownership.
+The [metadata acceptance record](evidence/package-metadata-20260916.md) covers independent archive inspection, relocated installations, exact source checks, and shared-runtime ownership.
 
 The field mappings follow the registry specifications: [npm package.json](https://docs.npmjs.com/cli/v11/configuring-npm/package-json), [Python core metadata](https://packaging.python.org/en/latest/specifications/core-metadata/), [Cargo manifests](https://doc.rust-lang.org/cargo/reference/manifest.html), [NuGet nuspec](https://learn.microsoft.com/en-us/nuget/reference/nuspec), [Maven POM](https://maven.apache.org/pom.html), [RubyGems gemspec](https://guides.rubygems.org/specification-reference/), [CPAN metadata](https://metacpan.org/pod/CPAN::Meta::Spec), and [Composer schema](https://getcomposer.org/doc/04-schema.md).
 
 ## Declare license terms
 
-`package.license` sets the publisher's license expression for the generated component packages. Use canonical, nondeprecated identifiers and exceptions from SPDX 3.28, combined with `AND`, `OR`, `WITH`, `+` and parentheses. The offline validator limits expressions to 512 ASCII characters and 32 nested groups. `LicenseRef` and deprecated identifiers are not admitted. Each registry can enforce its own, older license list. The pinned identifier data and upstream hashes are in [spdx-data.json](../src/analyze/spdx-data.json). [SPDX expression syntax](https://spdx.github.io/spdx-spec/v2.3/SPDX-license-expressions/).
+`package.license` sets the publisher's license expression for the generated component packages. Use canonical, nondeprecated identifiers and exceptions from SPDX 3.28, combined with `AND`, `OR`, `WITH`, `+`, and parentheses. The offline validator limits expressions to 512 ASCII characters and 32 nested groups. `LicenseRef` and deprecated identifiers are not admitted. Each registry can enforce its own, older license list. The pinned identifier data and upstream hashes are in [spdx-data.json](../src/analyze/spdx-data.json). [SPDX expression syntax](https://spdx.github.io/spdx-spec/v2.3/SPDX-license-expressions/).
 
-`package.licenseFiles` adds exact source-relative filenames to automatic notice discovery. In the example above, create both files under `legal/` with the applicable terms. Up to 32 unique paths are allowed, each at most 512 characters and 16 path segments. Use ASCII letters, digits, spaces, `_`, `-` and `.` within names. Absolute paths, traversal, globs, hidden files, build/dependency directories, symlinks, missing files and empty terms fail the build. Lake dependencies can declare their own paths in their own `lean-bridge.exports.json`; those declarations are checked against the captured dependency bytes.
+`package.licenseFiles` adds exact source-relative filenames to automatic notice discovery. In the example above, create both files under `legal/` with the applicable terms. Up to 32 unique paths are allowed, each at most 512 characters and 16 path segments. Use ASCII letters, digits, spaces, `_`, `-`, and `.` within names. Absolute paths, traversal, globs, hidden files, build/dependency directories, symlinks, missing files, and empty terms fail the build. Lake dependencies can declare their own paths in their own `lean-bridge.exports.json`; those declarations are checked against the captured dependency bytes.
 
 | Target | License declaration |
 | --- | --- |
@@ -92,9 +92,9 @@ Ordinary JavaScript npm builds still accept a license from the source `package.j
 
 ## Retain library and dependency licenses
 
-Keep your library's license and redistribution notices in its source tree, and retain those supplied by its Lake dependencies. Lean Bridge captures files named `LICENSE`, `LICENCE`, `LICENSES`, `NOTICE`, `NOTICES`, `COPYING` or `COPYRIGHT`, including case variations, suffixed filenames and nested paths. It also captures files inside `LICENSES/` directories. Lean source and other code files do not become notices merely because they are named `Notice.lean` or `License.js`.
+Keep your library's license and redistribution notices in its source tree, and retain those supplied by its Lake dependencies. Lean Bridge captures files named `LICENSE`, `LICENCE`, `LICENSES`, `NOTICE`, `NOTICES`, `COPYING` or `COPYRIGHT`, including case variations, suffixed filenames, and nested paths. It also captures files inside `LICENSES/` directories. Lean source and other code files do not become notices merely because they are named `Notice.lean` or `License.js`.
 
-Native and PHP-Wasm compilation writes `source-notices.json` with each package's name, source identity, original notice paths and payload hashes. Package assembly checks this inventory against the compilation receipt and includes the exact notice bytes. A package with no captured notices has an empty list. Lean Bridge does not assign its own MIT license to that library.
+Native and PHP-Wasm compilation writes `source-notices.json` with each package's name, source identity, original notice paths, and payload hashes. Package assembly checks this inventory against the compilation receipt and includes the exact notice bytes. A package with no captured notices has an empty list. Lean Bridge does not assign its own MIT license to that library.
 
 | Package | Source-notice inventory location |
 | --- | --- |
@@ -109,7 +109,7 @@ Each inventory points to `source-notices/<sha256>.txt` beside it. The payload re
 
 Ordinary JavaScript npm packages retain root notice filenames, nested root notices under `notices/source/`, and dependency notices under `notices/lake/`. Their `sbom.json` records the root notices, and `package.json` takes its license from the shared declaration, with the source `package.json` as the npm-only fallback. Custom root filenames that are not conventional notice names go under `notices/source/`, avoiding generated-file collisions.
 
-Native and PHP-Wasm source-notice inventories use version two to retain each package's source-bound configuration alongside its notice inventory. Version-one inventories remain readable. License text, declarations and paths are checked before archives are assembled, including after the source directory has been removed. The [license acceptance record](evidence/package-licenses-20260916.md) lists archive inspections, installed consumers and integrity regressions.
+Native and PHP-Wasm source-notice inventories use version two to retain each package's source-bound configuration alongside its notice inventory. Version-one inventories remain readable. License text, declarations, and paths are checked before archives are assembled, including after the source directory has been removed. The [license acceptance record](evidence/package-licenses-20260916.md) lists archive inspections, installed consumers, and integrity regressions.
 
 ## Build and approve the same artifacts
 
@@ -121,17 +121,17 @@ The npm [local handoff](publish/local-handoff.md) reproduces the source build an
 
 ### Reuse checked GMP in native resource packages
 
-The owned-resource builders for RubyGems, Maven, NuGet, native PHP and CPAN
+The owned-resource builders for RubyGems, Maven, NuGet, native PHP, and CPAN
 normally compile GMP and run its upstream tests. To reuse that dependency on
 Linux x86-64, set the following **on the producer**:
 
 - `LEAN_BRIDGE_PRIVATE_GMP_ROOT`: absolute path to the previously checked GMP
-  tree, containing `include/`, `lib/` and `share/lean-bridge/`.
+  tree, containing `include/`, `lib/`, and `share/lean-bridge/`.
 - `LEAN_BRIDGE_PRIVATE_GMP_SHA256`: the digest of
   `share/lean-bridge/gmp.json` taken from a separately approved release
   receipt. Do not use a digest supplied only by the directory being checked.
 
-The builder authenticates the header, binary, notices and corresponding
+The builder authenticates the header, binary, notices, and corresponding
 source. It also checks that the binary is named `libgmp-lean-bridge.so.10`
 in its ELF metadata and binds its own symbols. The [public C kit](publish/c.md)
 is not interchangeable with this library. Neither setting is needed to
@@ -158,8 +158,8 @@ After publication, download the released bytes and run the matching [consumer ex
 | --- | --- |
 | `component-package-receipt.json` | An unsigned npm handoff inventory binding component and runtime archives to their hashes. |
 | Component `publish-manifest.json` | A version-two publication plan binding the reproduced component, runtime dependency, destination, and signer policy. |
-| Ordinary native `native-release.json` and archive receipts | Runtime, component, Binding IR, and archive identities for C, C++, Perl, NuGet, Maven, RubyGems, WIT, PyPI, Cargo and native PHP. These are not universal signed transaction receipts. |
-| Ordinary PHP-Wasm `php-wasm-release.json` and `php-wasm-package-set.json` | Compiled wasm32 inputs, npm runtime/component archives and Composer API identities. These are unsigned inventories, not CLI registry-transaction receipts. |
+| Ordinary native `native-release.json` and archive receipts | Runtime, component, Binding IR, and archive identities for C, C++, Perl, NuGet, Maven, RubyGems, WIT, PyPI, Cargo, and native PHP. These are not universal signed transaction receipts. |
+| Ordinary PHP-Wasm `php-wasm-release.json` and `php-wasm-package-set.json` | Compiled wasm32 inputs, npm runtime/component archives, and Composer API identities. These are unsigned inventories, not CLI registry-transaction receipts. |
 | Universal `release-authorization.json` and `publish-manifest.json` | Lean Bridge's own reproduced candidate and ordered target selection. |
 | `registry-transaction.json` | Preflight, writes, and partial progress for a configured transaction. |
 | `release-receipt.json` | A signed completed transaction binding package coordinates and archive identities. |

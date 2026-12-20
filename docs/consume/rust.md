@@ -1,6 +1,6 @@
 # Use a Lean package from Rust
 
-Add the publisher's crate to your Cargo project and call its generated functions. The crate supplies typed Rust values, compiled Lean libraries and automatic runtime loading. You do not need Lean, handwritten FFI or runtime paths.
+Add the publisher's crate to your Cargo project and call its generated functions. The crate supplies typed Rust values, compiled Lean libraries, and automatic runtime loading. You do not need Lean, handwritten FFI, or runtime paths.
 
 The [hosted installed acceptance](../evidence/checked-record-value-index-rust-promotion-20261020.md)
 records ordinary-source and independently reviewed packages for top-level
@@ -49,7 +49,7 @@ fn main() -> Result<(), cedar_api::Error> {
 
 Run `cargo run --release`. Cargo resolves the crate's normal Rust dependencies, `num-bigint` and `sha2`; it does not compile Lean or a C extension. For an offline build, cache or vendor the dependencies first and use `--offline`. For a registry release, replace the path dependency with your publisher's exact version and registry settings. See [Cargo publication and installation](../publish/cargo.md#verify-the-published-crate-and-consumer).
 
-Ordinary packages support pure functions over 19 primitive types, arrays, Lists, copied records, tagged variants, options, results, nested binary products and finite recursive values. Fixed-width integers use Rust's matching integer types, and Lean `Char` uses Rust `char`. Native Lean `USize` and `ISize` use `u64` and `i64`, matching the compiled core rather than Rust's pointer-sized types. `Nat` uses `BigUint`, and `Int` uses `BigInt`, both re-exported from `num-bigint`. Strings, slices, records, compounds and big integers are borrowed as inputs. Results own their `String`, `Vec` and generated struct values. Calls return `Result<T, Error>`; propagate bridge failures with `?`.
+Ordinary packages support pure functions over 19 primitive types, arrays, Lists, copied records, tagged variants, options, results, nested binary products, and finite recursive values. Fixed-width integers use Rust's matching integer types, and Lean `Char` uses Rust `char`. Native Lean `USize` and `ISize` use `u64` and `i64`, matching the compiled core rather than Rust's pointer-sized types. `Nat` uses `BigUint`, and `Int` uses `BigInt`, both re-exported from `num-bigint`. Strings, slices, records, compounds, and big integers are borrowed as inputs. Results own their `String`, `Vec`, and generated struct values. Calls return `Result<T, Error>`; propagate bridge failures with `?`.
 
 Rust conversion and native copying each use a 16 MiB accounting budget. Non-recursive adapters count at least eight bytes per Array or List element. Recursive adapters also limit depth and visited nodes, as described below. These budgets do not bound every Rust allocation or Lean working memory. Native results and temporary buffers are released on errors and Rust unwinding. Process abort cannot run destructors.
 
@@ -91,7 +91,7 @@ shows the typed and IO error cases.
 
 ### Let Lean call your Rust objects
 
-A `native-rust-host-v1` release lets a Lean function call inherent methods on your application's Rust types. Add the component crate as a normal Cargo dependency. Cargo selects its exact runtime; you do not need to enable async, pass native handles or install Lean.
+A `native-rust-host-v1` release lets a Lean function call inherent methods on your application's Rust types. Add the component crate as a normal Cargo dependency. Cargo selects its exact runtime; you do not need to enable async, pass native handles, or install Lean.
 
 For example, the Workshop package declares two imported types, `Box` and `Dial`. After implementing their members on your own types, bind their names once:
 
@@ -110,7 +110,7 @@ fn check_identity() -> Result<(), Box<dyn std::error::Error>> {
 
 Call the binding on the process main thread. Pass an `Rc<T>` you already own or a returned `HostRef<T>`. Both refer to the original object. If a member returns a child borrowed from its receiver or another argument, return `Borrowed::new(&parent, child_rc)` for the parent named in the contract. The returned `HostRef` keeps that parent alive. Keep the handle, not just a clone of the inner `Rc`, when the parent must stay alive.
 
-A fallible member can return `MemberResult<T>`. A host error propagated through Lean comes back as `HostCallError::Host` with the original error object. A Lean `IO.Error`, a declared `EIO` error and a bridge failure have separate variants; a returned `Except` is a value. The [complete Rust application](../../tests/fixtures/rust-host-members/archives.rs) implements both classes and uses them from two packages.
+A fallible member can return `MemberResult<T>`. A host error propagated through Lean comes back as `HostCallError::Host` with the original error object. A Lean `IO.Error`, a declared `EIO` error, and a bridge failure have separate variants; a returned `Except` is a value. The [complete Rust application](../../tests/fixtures/rust-host-members/archives.rs) implements both classes and uses them from two packages.
 
 ### Call a function returned by Lean
 
@@ -171,7 +171,7 @@ if let Some(item) = items.next().await {
 items.close()?; // No further pulls.
 ```
 
-Run this code on the process main thread using a current-thread executor. Lean workers carry the object; they do not call its Rust methods on worker threads. A retained callback runs on the binding thread and can call another bound method. A factory failure, a task failure and an ordinary returned `Result` stay distinct. A terminal stream error arrives once.
+Run this code on the process main thread using a current-thread executor. Lean workers carry the object; they do not call its Rust methods on worker threads. A retained callback runs on the binding thread and can call another bound method. A factory failure, a task failure, and an ordinary returned `Result` stay distinct. A terminal stream error arrives once.
 
 Drop a task or call `cancel()` to stop receiving its result. Closing or dropping the binding cancels its outstanding tasks and streams; a peer binding stays usable. An explicit close during an active call or callback returns `Fault::Busy`. A Rust callback panic retires the shared native runtime and wakes pending work on peer bindings. See the [installed worker checks](../evidence/static-host-workers-20261125.md#installed-rust-futures-and-streams).
 
@@ -219,15 +219,15 @@ The closure runs on the executor's owning thread, including when Lean calls it *
 
 Return `CallbackError::new(my_error)` to signal a declared host failure. If Lean propagates that error through the same task, match `Error::Callback { declaration, error }` and use `error.downcast_ref::<MyError>()` to recover the original payload. The payload can contain owner-local values. Errors from callback-free APIs keep their ordinary `Send` and `Sync` bounds. Lean can catch a callback error; a newly created error with identical text doesn't acquire its identity. A Rust panic is different: the bridge catches an unwinding panic, retires the shared native runtime, and reports `Fault::CallbackPanic`. A binary built with `panic = "abort"` terminates as usual.
 
-Settlement, cancellation or dropping the task releases its reference to the Rust closure, even if Lean saved the function for later. For earlier explicit disposal, use `RetainedCallback::new(f)`, pass `handle.function()` and call `handle.close()`. An invocation that closes itself can finish; later calls fail. Free-standing task callbacks exchange the 19 copied scalar types, including strings, bytes and exact integers. Methods on a host-object binding can also pass the application's declared object types to and from a callback. Neither form accepts arbitrary aggregates.
+Settlement, cancellation, or dropping the task releases its reference to the Rust closure, even if Lean saved the function for later. For earlier explicit disposal, use `RetainedCallback::new(f)`, pass `handle.function()`, and call `handle.close()`. An invocation that closes itself can finish; later calls fail. Free-standing task callbacks exchange the 19 copied scalar types, including strings, bytes, and exact integers. Methods on a host-object binding can also pass the application's declared object types to and from a callback. Neither form accepts arbitrary aggregates.
 
 The [installed callback evidence](../evidence/rust-retained-tasks-20261122.json) identifies the original crates, the consumer that exercised both, and the scope of the checks.
 
 ### Arrays and records
 
 Lean `Array T` inputs borrow `&[T]`; results and record fields use owned `Vec<T>`
-values. Arrays can contain every primitive, nested arrays and copied records.
-Lean records become named structs with typed fields and derived `Clone`, `Debug`
+values. Arrays can contain every primitive, nested arrays, and copied records.
+Lean records become named structs with typed fields and derived `Clone`, `Debug`,
 and `PartialEq`. Empty and single-field records retain their own types.
 
 For the `collections-api` acceptance package, use its prepared crate as the
@@ -258,11 +258,11 @@ retain the separate 32-level type bound and 16 MiB accounting budgets. Rust drop
 temporary owners when conversion returns an error or unwinds after a panic.
 The [installed collection checks](../evidence/rust-collections-20260922.md)
 cover both source paths, all nineteen primitives, seven record types, 24 nested
-array levels, compiler rejection cases and allocation/panic cleanup.
+array levels, compiler rejection cases, and allocation/panic cleanup.
 
-### Options, results and products
+### Options, results, and products
 
-Lean `Option T` uses Rust `Option<T>`, `Except E T` uses `Result<T, E>`, and `A × B` uses `(A, B)`. Products keep their binary nesting. Inputs borrow these containers; returned values own their payloads, including nested arrays, Lists and record fields.
+Lean `Option T` uses Rust `Option<T>`, `Except E T` uses `Result<T, E>`, and `A × B` uses `(A, B)`. Products keep their binary nesting. Inputs borrow these containers; returned values own their payloads, including nested arrays, Lists, and record fields.
 
 For the `compounds-api` acceptance package, use its prepared crate in your Cargo dependency and save this as `src/main.rs`:
 
@@ -282,15 +282,15 @@ fn main() -> Result<(), Error> {
 }
 ```
 
-Run `cargo run --release`. `None`, `Some(())` and `Some(None)` retain their declared option structure. `Ok` and `Err` stay distinct even when their payload types match. A function returning Lean `Except E T` has Rust return type `Result<Result<T, E>, Error>`: one `?` handles loading or conversion failure and leaves the domain result for your application.
+Run `cargo run --release`. `None`, `Some(())`, and `Some(None)` retain their declared option structure. `Ok` and `Err` stay distinct even when their payload types match. A function returning Lean `Except E T` has Rust return type `Result<Result<T, E>, Error>`: one `?` handles loading or conversion failure and leaves the domain result for your application.
 
-Rust rejects wrong payload types, tuple arities and missing borrows at compile time. The existing 16 MiB conversion budgets also cover compounds; type nesting stops at 32 levels. [Installed compound checks](../evidence/rust-compounds-20260920.md) cover both source paths, compiler rejections, allocation failures, panic cleanup and source-free executables. Acyclic compounds can also be [callback and closure payloads](#structured-callback-values). Copied values cannot contain resource identities.
+Rust rejects wrong payload types, tuple arities, and missing borrows at compile time. The existing 16 MiB conversion budgets also cover compounds; type nesting stops at 32 levels. [Installed compound checks](../evidence/rust-compounds-20260920.md) cover both source paths, compiler rejections, allocation failures, panic cleanup and source-free executables. Acyclic compounds can also be [callback and closure payloads](#structured-callback-values). Copied values cannot contain resource identities.
 
 ### Lists
 
 Lean `List T` inputs borrow Rust slices, `&[T]`. Results and record fields use
 owned `Vec<T>` values. Lists preserve empty values, order, duplicates and nesting
-with arrays, options, results, binary products and copied records. List and Array
+with arrays, options, results, binary products, and copied records. List and Array
 remain distinct contract types even though both use Rust slices and vectors.
 
 For the `lists-api` acceptance package, use its prepared crate as your dependency
@@ -319,7 +319,7 @@ List callback payloads use owned vectors, as shown under [structured callback va
 Concrete copied Lean aliases become public Rust `type` declarations. `Count`
 can name a `u32`, `ANat` a `BigUint`, and `Rows` a `Vec<Vec<Count>>`. Alias chains
 and record fields retain their names. Rust aliases share their target's type;
-they do not introduce a newtype, constructor or runtime wrapper.
+they do not introduce a newtype, constructor, or runtime wrapper.
 
 For the `aliases-api` acceptance package, use its prepared crate as your
 dependency and save this as `src/main.rs`:
@@ -340,7 +340,7 @@ fn main() -> Result<(), Error> {
 }
 ```
 
-Run `cargo run --release`. String aliases still accept `&str`; byte, Array and
+Run `cargo run --release`. String aliases still accept `&str`; byte, Array, and
 List aliases accept slices. Other aggregate inputs borrow their named type.
 Results own independent copies. An alias of `Nat` uses `BigUint`, so Rust rejects
 negative integers before the call. The [installed alias checks](../evidence/rust-aliases-20260921.md)
@@ -351,7 +351,7 @@ panics, and executables moved away from their crate sources.
 
 Concrete copied Lean inductives become Rust enums. Empty constructors are unit
 variants; constructors with payloads have named fields. Inputs borrow the enum,
-and results own independent copies. Rust checks constructor names, payload types
+and results own independent copies. Rust checks constructor names, payload types,
 and exhaustive matches before your program runs.
 
 For the `variants-api` acceptance package, use its prepared crate as your
@@ -376,7 +376,7 @@ fn main() -> Result<(), Error> {
 ```
 
 Run `cargo run --release`. Payloads can contain the nineteen supported primitives,
-copied records, arrays, Lists, options, results, products and other admitted
+copied records, arrays, Lists, options, results, products, and other admitted
 variants. Only the active payload is converted. Empty constructors and a
 constructor carrying `Unit` remain distinct. Constructor names use PascalCase;
 fields use snake_case, with reserved words gaining a trailing underscore.
@@ -410,7 +410,7 @@ fn main() -> Result<(), Error> {
 }
 ```
 
-Run `cargo run --release`. No constructor numbers, native declarations or manual
+Run `cargo run --release`. No constructor numbers, native declarations, or manual
 runtime initialization are needed. Rust drops returned values normally.
 
 Each call permits depth 128 and 262,144 visited nodes. Inputs and the result
@@ -419,16 +419,16 @@ budget. Over-limit values return `Error::Limit`. Recoverable conversion
 allocation failures return `Error::Allocation`; aborting allocations cannot be
 recovered. Malformed native output returns `Error::InvalidNative` and retires
 the shared runtime. Previously returned Rust values remain usable and droppable.
-Callbacks, closures and resources cannot be carried inside recursive copies.
+Callbacks, closures, and resources cannot be carried inside recursive copies.
 
 The [installed recursive checks](../evidence/rust-recursive-packages-20260923.md)
 cover ordinary source and independently reviewed contracts, offline Cargo
-installation, compiler-negative callers, allocation/unwind cleanup and execution
+installation, compiler-negative callers, allocation/unwind cleanup, and execution
 after removing the author and installed source trees.
 
 ### Callbacks and returned Lean closures
 
-Ordinary-source and reviewed-IR Cargo packages support synchronous callbacks and returned closures over all 19 primitives. Pass a Rust closure or function that returns `Result<T, Error>`. Callback arguments are owned Rust values, including `String`, `Vec<u8>`, `BigUint` and `BigInt`. The callback may borrow local state; Lean borrows the callback only for that call.
+Ordinary-source and reviewed-IR Cargo packages support synchronous callbacks and returned closures over all 19 primitives. Pass a Rust closure or function that returns `Result<T, Error>`. Callback arguments are owned Rust values, including `String`, `Vec<u8>`, `BigUint`, and `BigInt`. The callback may borrow local state; Lean borrows the callback only for that call.
 
 For the `callables-api` acceptance package, save this as `src/main.rs` and use its prepared crate in your Cargo dependency:
 
@@ -452,11 +452,11 @@ fn main() -> Result<(), Error> {
 }
 ```
 
-A returned `LeanClosure<fn(...) -> T>` provides typed `.call(...)`, idempotent `.close()` and `.is_closed()`. `Drop` releases the closure automatically. It is neither `Send`, `Sync` nor `Clone`; Rust rejects moving it between threads, sharing it across threads or copying its ownership. Independent threads may each create and use their own closures.
+A returned `LeanClosure<fn(...) -> T>` provides typed `.call(...)`, idempotent `.close()`, and `.is_closed()`. `Drop` releases the closure automatically. It is neither `Send`, `Sync` nor `Clone`; Rust rejects moving it between threads, sharing it across threads, or copying its ownership. Independent threads may each create and use their own closures.
 
-A callback can call another Lean export or an owned closure on the same thread. Its first `Err` stops further callback execution and returns the original error. With unwinding enabled, a panic is caught inside the callback, then resumed on the Rust side after the native call returns. `panic=abort`, out-of-memory aborts and a panic hook that terminates the process cannot be recovered. Rust's normal panic-hook and destructor behavior still applies. Conversion limits cover all callbacks in one call, including retained result buffers. A callback that Lean stores beyond the call becomes invalid; later invocation returns an error instead of accessing expired Rust state.
+A callback can call another Lean export or an owned closure on the same thread. Its first `Err` stops further callback execution and returns the original error. With unwinding enabled, a panic is caught inside the callback, then resumed on the Rust side after the native call returns. `panic=abort`, out-of-memory aborts, and a panic hook that terminates the process cannot be recovered. Rust's normal panic-hook and destructor behavior still applies. Conversion limits cover all callbacks in one call, including retained result buffers. A callback that Lean stores beyond the call becomes invalid; later invocation returns an error instead of accessing expired Rust state.
 
-The [Rust callable acceptance record](../evidence/rust-callables-20260919.md) covers both package paths, compile-time rejections, error and panic cleanup, exhausted closure registries, nested calls and source-free execution. Recursive callback values use the graph adapter described below. Resource-containing values use the explicit ownership profile described further down. This callable profile has no asynchronous callbacks; see [pass a callback to a Lean task](#pass-a-callback-to-a-lean-task).
+The [Rust callable acceptance record](../evidence/rust-callables-20260919.md) covers both package paths, compile-time rejections, error and panic cleanup, exhausted closure registries, nested calls, and source-free execution. Recursive callback values use the graph adapter described below. Resource-containing values use the explicit ownership profile described further down. This callable profile has no asynchronous callbacks; see [pass a callback to a Lean task](#pass-a-callback-to-a-lean-task).
 
 #### Borrow a Lean function inside a Rust callback
 
@@ -518,7 +518,7 @@ hide callbacks or resources. Recursive callable values use the graph limits belo
 
 The [installed structured callable checks](../evidence/rust-structured-callables-20260924.md)
 cover both package paths, nested ownership, errors and panics, compiler
-rejections and execution after removing all source trees.
+rejections, and execution after removing all source trees.
 
 ### Recursive callback values
 
@@ -565,14 +565,14 @@ the runtime. Copied fields cannot contain resources or callable identities.
 
 The [recursive callable acceptance record](../evidence/rust-recursive-callables-20260925.md)
 covers both authoring paths, offline installation, recursive equality, closure
-capacity, compile-time misuse, allocation failures, panic cleanup and execution
+capacity, compile-time misuse, allocation failures, panic cleanup, and execution
 after deleting the author and installed source trees.
 
 ### Resource-containing values
 
 Packages with an explicit ownership contract expose resources as named checked
 wrappers. They can appear inside `Vec`, `Option`, `Result`, tuples, records,
-variants, aliases and recursive `Box` fields. Copied payloads still own their
+variants, aliases, and recursive `Box` fields. Copied payloads still own their
 storage. `Clone` copies that storage but shares resource leases; resource equality
 compares native identity. Closing one owning wrapper does not close its clones.
 `retain()` acquires independent native ownership, and `Drop` releases it.
@@ -611,7 +611,7 @@ fn main() -> Result<(), Error> {
 ```
 
 Run `cargo run --release`. Cargo compiles Rust only. The crate embeds and verifies
-the Lean runtime, component, adapter and GMP, then loads them automatically.
+the Lean runtime, component, adapter, and GMP, then loads them automatically.
 The executable can run after you delete the crate source and dependency tree.
 
 Callbacks receive owned copied data and call-scoped resource borrows. Those
@@ -620,7 +620,7 @@ Call `retain()` inside the callback to keep a resource. The bridge snapshots
 callback replies before the callback's local values disappear. A callback may
 reenter Lean on its current thread; stored host callbacks expire after the call.
 
-Returned Lean closures have typed `call()`, `retain()`, `close()` and `is_closed()`
+Returned Lean closures have typed `call()`, `retain()`, `close()`, and `is_closed()`
 methods and can be passed to another callable argument. Rust `FnMut` callbacks
 return `Result<T, Error>`. If a signature cannot derive failure recovery from
 its inputs, pass `with_recovery(callback, value)` with the declared result type.
@@ -630,7 +630,7 @@ reaches the Rust caller. Panics resume only after the C trampoline returns.
 Resource wrappers and aggregates containing them are neither `Send` nor `Sync`.
 Independent threads may each create and use their own resources. Closed wrappers
 and inherited post-fork resources reject calls. The ownership profile permits
-depth 128, 262,144 visits and separate 16 MiB Rust/native accounting budgets.
+depth 128, 262,144 visits, and separate 16 MiB Rust/native accounting budgets.
 These limits do not bound Lean working memory or every allocator overhead.
 Rust and GMP retain their fatal allocator-exhaustion policies.
 
@@ -894,11 +894,11 @@ constructor. Results contain copied payloads with proofs erased.
 
 The [installed checked-record tests](../evidence/checked-record-native-promotion-20261011.md)
 cover ordinary-source and independently reviewed packages, including packages
-that only return checked records. They test `Interval`, `Sized 3` and
+that only return checked records. They test `Interval`, `Sized 3`, and
 `Bounded 0 101`.
 
 The [nested checked-record archive](../evidence/nested-checked-record-rust-20261016/index.json)
-adds the acyclic `Packet`, `Holder` and `Choice::Packet` forms. The nested `Packet`
+adds the acyclic `Packet`, `Holder`, and `Choice::Packet` forms. The nested `Packet`
 contains a `Fin 10` digit and a checked `Nat` word, both represented by
 `num_bigint::BigUint`. Installed crates check direct and repeated inputs,
 slices for arrays and lists, options, tuples, both `Result` branches,
@@ -919,9 +919,9 @@ owns the pending Ubuntu 24.04/glibc 2.38 release-floor check. [Inherited
 checked-record acceptance](../evidence/inherited-checked-record-promotion-20261018.md)
 separately covers the tested proof-free `Span → Ticket → Stamped` chain.
 
-The [recursive checked-record acceptance](../evidence/recursive-checked-record-promotion-20261018.md) separately covers the tested finite self-recursive `Packet` and mutually recursive `Envelope`/`Step` graphs in Rust on both source routes. The retained full and result-only crates preserve aliases, vectors, options and active enums; validate checked `Nat` and `Fin 3` fields; erase proofs; preserve rejected values; recover on the next valid call; and return constructor-free typed values. Other recursive graph shapes, generic checked records, value-carrying receiver-dependent fields, other index kinds, open dependent or zero-payload combinations, callbacks, owned positions, retained identity and cyclic host objects remain separate work. Constructor dispatch and peak memory were not measured.
+The [recursive checked-record acceptance](../evidence/recursive-checked-record-promotion-20261018.md) separately covers the tested finite self-recursive `Packet` and mutually recursive `Envelope`/`Step` graphs in Rust on both source routes. The retained full and result-only crates preserve aliases, vectors, options, and active enums; validate checked `Nat` and `Fin 3` fields; erase proofs; preserve rejected values; recover on the next valid call; and return constructor-free typed values. Other recursive graph shapes, generic checked records, value-carrying receiver-dependent fields, other index kinds, open dependent or zero-payload combinations, callbacks, owned positions, retained identity, and cyclic host objects remain separate work. Constructor dispatch and peak memory were not measured.
 
-The [hosted zero-payload archive](../evidence/zero-payload-checked-record-rust-20261021.md) adds proof-only `Witness`, Unit-bearing `Token`, plain empty `Marker`, options, vectors and both `Mark` branches in all four ordinary/reviewed full/result-only Cargo routes. `Witness` is a nominal empty Rust struct, distinct from `()`, absence and the other empty records. Full crates run the selected nullary constructor, preserve rejected values and recover on the next call; result-only crates project the same proof-erased carriers without constructor metadata.
+The [hosted zero-payload archive](../evidence/zero-payload-checked-record-rust-20261021.md) adds proof-only `Witness`, Unit-bearing `Token`, plain empty `Marker`, options, vectors, and both `Mark` branches in all four ordinary/reviewed full/result-only Cargo routes. `Witness` is a nominal empty Rust struct, distinct from `()`, absence, and the other empty records. Full crates run the selected nullary constructor, preserve rejected values, and recover on the next call; result-only crates project the same proof-erased carriers without constructor metadata.
 
 ### Checked records across callback boundaries
 
@@ -942,7 +942,7 @@ reuse. Retained and asynchronous callbacks do not accept checked records. [Owned
 
 The recurring [callback checked-record workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/callback-checked-record-languages.yml)
 builds ordinary-source and independently reviewed crates, removes the author
-tree, resolves the prepared dependencies offline and runs the independent
+tree, resolves the prepared dependencies offline, and runs the independent
 28-check consumer.
 
 ### Checked values
@@ -950,7 +950,7 @@ tree, resolves the prepared dependencies offline and runs the independent
 Independently reviewed packages support top-level primitive-base `Subtype`
 parameters and results. The [reviewed native checks](../evidence/reviewed-subtype-native-promotion-20261010.md)
 ran twelve exports with 2,026 checks. They verify constructor selection,
-normalization, rejection recovery and replay after moving the installed package.
+normalization, rejection recovery, and replay after moving the installed package.
 Error messages use the parameter names in the reviewed API. These earlier runs cover top-level parameters and results and did not measure
 dispatch counts.
 
@@ -958,15 +958,15 @@ A Lean `Subtype` parameter or result over a primitive base, such as `{ value : S
 
 ### Arrays of generic records
 
-Ordinary-source packages also accept Array-valued fields and arrays of alias-named generic records. Use the generated record types and the array representation listed below; no Lean type arguments are passed at runtime. The [native Array acceptance](../evidence/generic-record-array-rollout-20261009.md) covers round trips, empty arrays, invalid members and recovery while retaining the original List, Option and specialization checks. These are local installed-package results; the page records their exact runtime scope.
+Ordinary-source packages also accept Array-valued fields and arrays of alias-named generic records. Use the generated record types and the array representation listed below; no Lean type arguments are passed at runtime. The [native Array acceptance](../evidence/generic-record-array-rollout-20261009.md) covers round trips, empty arrays, invalid members, and recovery while retaining the original List, Option, and specialization checks. These are local installed-package results; the page records their exact runtime scope.
 
 ### Subtypes inside containers
 
 Ordinary-source and reviewed packages also accept checked `Subtype` leaves
-inside `Array`, `List`, `Option`, products and `Except`. Use the base value
+inside `Array`, `List`, `Option`, products, and `Except`. Use the base value
 inside each generated host container listed in the conversion table. The package
 runs the selected Lean constructor for each present leaf; absent options, empty
-containers and inactive branches need no value or proof. Accepted normalization
+containers, and inactive branches need no value or proof. Accepted normalization
 reaches the Lean export. Rejection leaves the caller's input unchanged, and a
 subsequent valid call can use the same package.
 
@@ -1035,7 +1035,7 @@ cover Nat fields, aliases, mixed Fin guards and constructor-free results. The
 [expanded installed checks](../evidence/nominal-primitive-subtype-rust-20261015/index.json)
 cover all nineteen primitive bases: `Unit`, `Bool`, unsigned and signed
 fixed-width integers, `Nat`, `Int`, `Float32`, `Float`, `String`, `ByteArray`,
-`Char`, `USize` and `ISize`. Ordinary and reviewed packages reproduce complete
+`Char`, `USize`, and `ISize`. Ordinary and reviewed packages reproduce complete
 crates from two author roots. Full and standalone result-only APIs install
 offline with fourteen authenticated dependencies after author removal, replay
 after moving the installed tree, and run again after deleting all consumer
