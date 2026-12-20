@@ -28,6 +28,22 @@ const context = readBuildContext(root);
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 ** 2 });
 context.modified ||= Boolean(git('ls-files', '--others', '--exclude-standard', '--', 'site-smgen'));
 const tracked = new Set(git('ls-files', '-z').split('\0'));
+// An unpushed HEAD is not a valid GitHub link. Only an explicit preview may
+// point at the upstream tree, and that output must not be packaged for Pages.
+const linkCommit = process.argv.includes('--preview-links')
+	? git('rev-parse', '--verify', '@{upstream}^{commit}').trim() : context.commit;
+const previewLinks = linkCommit !== context.commit;
+const revision = context.commit.slice(0, 7) + (context.modified ? ' + local changes' : '')
+	+ (previewLinks ? ' · GitHub links: ' + linkCommit.slice(0, 7) : '');
+const linkFiles = previewLinks ? new Set(tracked) : tracked;
+if(previewLinks)
+{
+	context.modified = true;
+	// A rename is a new path on GitHub, even when the contents are identical.
+	for(const path of git('diff', '--cached', '--no-renames', '--diff-filter=A', '--name-only', '-z', linkCommit).split('\0'))
+		linkFiles.delete(path);
+	console.log('Preview GitHub links use upstream ' + linkCommit);
+}
 const destination = process.argv.includes('--pages') ? join(root, 'build/github-pages') : join(project, 'dist');
 await mkdir(dirname(destination), { recursive: true });
 const scratch = await mkdtemp(join(dirname(destination), '.work-'));
@@ -41,7 +57,6 @@ const pages = {
 	, '/404/': { kind: 'missing', title: 'Page not found' }
 };
 const navigation = {};
-const revision = context.commit.slice(0, 7) + (context.modified ? ' + local changes' : '');
 
 /** Stage canonical inputs and navigation without copying unregistered files. */
 async function preparePages()
@@ -62,8 +77,9 @@ async function preparePages()
 			neighbors.next = sequence[i + 1]?.route;
 		}
 		if(!tracked.has(source)) throw new Error('Untracked guide: ' + source);
+		if(!linkFiles.has(source)) throw new Error('Guide not available upstream: ' + source);
 		pages[route] = { ...guide, kind: 'guide', neighbors
-			, sourceUrl: 'https://github.com/seanmorris/lean-bridge/blob/' + context.commit + '/' + source };
+			, sourceUrl: 'https://github.com/seanmorris/lean-bridge/blob/' + linkCommit + '/' + source };
 	}
 	const dates = guideDates(git, docPages);
 	const manual = ['# Lean Bridge documentation', '[Guide index](' + baseUrl + '/llms.txt)'];
@@ -75,7 +91,7 @@ async function preparePages()
 		const body = page.source ? await readFile(join(root, page.source), 'utf8') : '';
 		if(page.source) page.sourceSha256 = createHash('sha256').update(body).digest('hex');
 		if(page.kind === 'guide' && !page.legacy)
-			manual.push(fullGuide(body, page, { baseUrl, revision: context.commit, trackedFiles: tracked }));
+			manual.push(fullGuide(body, page, { baseUrl, revision: linkCommit, trackedFiles: linkFiles }));
 		const fields = discovery(route, page, { baseUrl, weight: weight++, dates });
 		const metadata = Object.entries(fields).map(([key, value]) => key + ': ' + JSON.stringify(value));
 		await writeFile(join(dir, 'index.md'), ['---', ...metadata, '---', '', body].join('\n'));
@@ -184,7 +200,7 @@ try
 			, PAGES_DIR: join(scratch, 'pages'), STATIC_DIR: join(scratch, 'static')
 			, OUTPUT_DIR: output, BUILD_JOBS: '2' }
 	});
-	await finishGuides(output, pages, context.commit, tracked, new URL(baseUrl).origin);
+	await finishGuides(output, pages, linkCommit, linkFiles, new URL(baseUrl).origin);
 	// Read final heading IDs so citations follow the same bookmarks as guide links.
 	execFileSync(process.execPath, [
 		'node_modules/smgen-assistant/bin/smgen-assistant.mjs', 'build'

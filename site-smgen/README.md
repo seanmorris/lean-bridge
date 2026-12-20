@@ -25,6 +25,13 @@ Open the loopback URL printed by the preview server. Omit
 editing sources. The social card build and tests use `CHROMIUM_PATH`, system Chromium at
 `/usr/bin/chromium`, or Playwright's Chromium (`npx playwright install chromium`).
 
+When local commits haven't been pushed, append `-- --preview-links` to the
+build command to link to the branch's last fetched upstream revision on GitHub.
+The preview still renders the local guides. Its footer identifies both revisions.
+If a linked file exists only locally, omit the flag to inspect the new guide.
+Pages builds pin links to the exact build commit. A preview with different link
+and build revisions cannot be packaged for deployment.
+
 ## Where to edit
 
 - Edit guides in their original Markdown files. The route list, navigation
