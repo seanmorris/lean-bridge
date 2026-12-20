@@ -3,11 +3,6 @@ const base = globalThis.document.documentElement.dataset.siteBase;
 const sidebar = globalThis.document.querySelector('.docs-sidebar');
 if(sidebar)
 {
-	// Reveal the search row before restoring the offset. Otherwise scroll
-	// anchoring adds the height of the newly visible row on every navigation.
-	const input = sidebar.querySelector('input');
-	const results = sidebar.querySelector('.search-results');
-	input.parentElement.hidden = false;
 	const menu = sidebar.querySelector('details');
 	const desktop = globalThis.matchMedia('(min-width: 761px)');
 	const key = 'lean-bridge:docs-sidebar-scroll:' + base;
@@ -49,7 +44,14 @@ if(sidebar)
 	desktop.addEventListener('change', resize);
 	sidebar.addEventListener('scroll', save, { passive: true });
 	globalThis.addEventListener('pagehide', save);
+}
 
+const panel = globalThis.document.querySelector('.site-header .doc-search');
+if(panel)
+{
+	const input = panel.querySelector('input');
+	const results = panel.querySelector('.search-results');
+	panel.hidden = false;
 	let loading;
 	/** Warm the reader and the binary index together, sharing one request with typing. */
 	function loadSearch()
@@ -72,6 +74,7 @@ if(sidebar)
 	{
 		const current = ++revision;
 		results.replaceChildren();
+		results.hidden = false;
 		if(!input.value.trim()) return;
 		try
 		{
@@ -109,4 +112,30 @@ if(sidebar)
 		if(!globalThis.navigator.connection?.saveData) loadSearch().catch(() => {});
 	}, { once: true });
 	input.addEventListener('input', search);
+	input.addEventListener('focus', () => {
+		globalThis.document.querySelector('.mobile-navigation').open = false;
+		results.hidden = false;
+	});
+	input.addEventListener('click', () => { results.hidden = false; });
+	const dismiss = event => {
+		if(!panel.contains(event.target)) results.hidden = true;
+	};
+	globalThis.document.addEventListener('pointerdown', dismiss);
+	globalThis.document.addEventListener('focusin', dismiss);
+	panel.addEventListener('keydown', event => {
+		if(event.key === 'Escape')
+		{
+			event.preventDefault();
+			input.focus();
+			results.hidden = true;
+		}
+		if(event.key === 'Enter' && event.target === input && !results.hidden)
+			results.querySelector('a')?.click();
+		if(event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+		event.preventDefault();
+		results.hidden = false;
+		const items = [input, ...results.querySelectorAll('a, button')];
+		const next = items.indexOf(event.target) + (event.key === 'ArrowDown' ? 1 : -1);
+		items.at(next % items.length).focus();
+	});
 }

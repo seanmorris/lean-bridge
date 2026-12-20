@@ -1,10 +1,5 @@
 <div class="docs-layout">
 <aside class="docs-sidebar" aria-label="Documentation navigation">
-<div class="doc-search" hidden>
-<label for="doc-search">Search documentation</label>
-<input id="doc-search" type="search" placeholder="Exports, packages, runtimes…">
-<div class="search-results" aria-live="polite"></div>
-</div>
 <details class="doc-navigation" open><summary>Browse guides</summary><nav aria-label="Guides">
 <?php foreach ($site['navigation'] as $group => $sections): ?>
 <section><h2><?= $escape($group) ?></h2>

@@ -103,15 +103,27 @@ code { overflow-wrap: anywhere; }
 .docs-sidebar { padding-right: 20px; border-right: 1px solid var(--line); }
 .docs-sidebar h2, .doc-outline h2 { font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 26px 0 10px; }
 .docs-sidebar nav h3 { font-size: .8rem; letter-spacing: 0; line-height: 1.4; color: var(--ink); margin: 18px 9px 6px; }
-.search-results small { display: block; color: var(--muted); }
 .docs-sidebar nav a { display: block; font-size: .875rem; line-height: 1.45; padding: 7px 9px; border-left: 2px solid transparent; text-decoration: none; color: var(--muted); }
 .docs-sidebar nav a[aria-current] { color: var(--mint); border-color: var(--mint); background: rgba(173,247,182,.045); }
 .docs-sidebar nav a:hover { color: var(--ink); }
-.doc-search label { font-size: .8rem; font-weight: 600; }
-.doc-search input { font-size: .82rem; }
-.search-results { font-size: .85rem; padding-top: 12px; }
-.search-results ul { margin: 0; padding-left: 16px; }
-.search-results li { margin-bottom: 8px; }
+.docs-sidebar nav section:first-child > h2 { margin-top: 0; }
+.site-brand, .site-links, .mobile-navigation { flex: none; }
+.doc-search { position: relative; flex: 1; max-width: 26rem; min-width: 0; }
+@media (min-width: 761px) {
+	.site-header-inner { gap: 28px; }
+	.doc-search { margin-left: auto; }
+}
+.doc-search svg { position: absolute; top: 50%; transform: translateY(-50%); left: 12px; width: 17px; color: var(--muted); pointer-events: none; }
+.doc-search input { font-size: .9rem; line-height: 1.4; margin: 0; padding: 8px 10px 8px 38px; }
+.doc-search input::placeholder { color: var(--muted); opacity: 1; }
+.doc-search:focus-within svg { color: var(--cyan); }
+.search-results:empty { display: none; }
+.search-results { position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); width: max(100%, 21rem); max-height: min(65dvh, 32rem); overflow-y: auto; overscroll-behavior: contain; padding: 12px; font-size: .9rem; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 14px 36px #0006; }
+.search-results ul { margin: -6px; padding: 0; list-style: none; }
+.search-results a { display: block; padding: 8px 10px; border-radius: 3px; color: var(--ink); text-decoration: none; line-height: 1.4; }
+.search-results a:hover, .search-results a:focus-visible { background: #1b3047; color: var(--cyan); outline-offset: -2px; }
+.search-results small { display: block; color: var(--muted); margin-top: 2px; }
+.search-results button { background: none; padding: 0; border: 0; color: var(--cyan); text-decoration: underline; }
 .doc-content { min-width: 0; padding: 36px 0 60px; }
 .doc-content h1 { font-size: clamp(2rem, 3vw, 2.75rem); margin-bottom: 24px; overflow-wrap: anywhere; }
 .doc-content h2 { font-size: 1.6rem; margin: 42px 0 18px; padding-top: 14px; border-top: 1px solid var(--line); }
@@ -161,6 +173,9 @@ code { overflow-wrap: anywhere; }
 .not-found { min-height: 65vh; padding-top: 72px; }
 @media (max-width: 1150px) { .docs-layout { grid-template-columns: 210px minmax(0, 1fr); gap: 30px; } .doc-outline { display: none; } .demo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 760px) {
+	.site-header-inner { gap: 12px; }
+	.doc-search input { font-size: 1rem; }
+	.search-results { position: fixed; inset: 56px 14px auto; transform: none; width: auto; }
 	.site-main, .site-footer, .docs-layout { width: calc(100% - 28px); }
 	.site-main { padding-top: 28px; }
 	.home-hero { padding-top: 12px; }
@@ -181,6 +196,15 @@ code { overflow-wrap: anywhere; }
 	.site-footer { flex-direction: column; }
 	.footer-links { justify-content: flex-start; }
 	.footer-links span { text-align: left; }
+}
+@media (max-width: 480px) {
+	.site-brand { gap: 6px; font-size: 1rem; }
+	.site-header-inner:has(.doc-search:focus-within) .site-brand span { display: none; }
+}
+@media (max-width: 400px) {
+	.doc-search:not(:focus-within) input:placeholder-shown { padding-left: 0; }
+	.doc-search:not(:focus-within) input::placeholder { color: transparent; }
+	.doc-search:not(:focus-within):has(input:placeholder-shown) svg { left: 50%; transform: translate(-50%, -50%); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation-duration: .01ms !important; } }
 

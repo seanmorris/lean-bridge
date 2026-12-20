@@ -200,7 +200,7 @@ try
 			await page.waitForURL("**/demos/");
 			await page.waitForFunction(() => !globalThis.document.querySelector(".mobile-navigation").open);
 			assert.equal(await page.locator(".mobile-navigation").getAttribute("open"), null);
-			await page.locator('input[type="search"]').fill("Myers");
+			await page.locator('.gallery-search input').fill("Myers");
 			assert.equal(await page.locator(".demo-card:visible").count(), 1);
 			await page.locator(".demo-card:visible a").click();
 			await page.waitForFunction(() => globalThis.document.querySelector("#runtime-status")?.textContent.includes("ready"));

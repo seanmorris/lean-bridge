@@ -61,13 +61,12 @@ return static function (PageContext $context) use ($site, $escape, $url) {
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext x='6' y='26' font-size='30' fill='%23adf7b6'%3Eλ%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="<?= $url('assets/site.css') ?>">
 <script type="module" src="<?= $url('assets/links.mjs') ?>"></script>
+<script type="module" src="<?= $url('assets/navigation.mjs') ?>"></script>
 <?php if ($kind === 'demo'): ?>
 <?php foreach ($page['styles'] as $style): ?>
 <link rel="stylesheet" href="<?= $url($style) ?>">
 <?php endforeach ?>
 <script type="module" src="<?= $url($site['client']) ?>"></script>
-<?php elseif ($kind === 'guide'): ?>
-<script type="module" src="<?= $url('assets/navigation.mjs') ?>"></script>
 <?php elseif ($kind === 'gallery'): ?>
 <script type="module" src="<?= $url('assets/gallery-filter.mjs') ?>"></script>
 <?php endif ?>
@@ -76,6 +75,11 @@ return static function (PageContext $context) use ($site, $escape, $url) {
 <a class="skip-link" href="#main-content">Skip to content</a>
 <header class="site-header"><div class="site-header-inner">
 <a class="site-brand" href="<?= $url('/') ?>"><b aria-hidden="true">λ</b><span>Lean Bridge</span></a>
+<div class="doc-search" role="search" aria-label="Documentation" hidden>
+<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+<input id="doc-search" type="search" aria-label="Search documentation" placeholder="Search docs" aria-controls="doc-results" autocomplete="off">
+<div id="doc-results" class="search-results" aria-live="polite"></div>
+</div>
 <nav class="site-links" aria-label="Main navigation"><?php $links() ?></nav>
 <details class="mobile-navigation"><summary>Menu</summary><nav aria-label="Mobile navigation"><?php $links() ?></nav></details>
 </div></header>
