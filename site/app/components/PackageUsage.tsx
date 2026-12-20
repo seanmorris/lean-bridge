@@ -26,7 +26,7 @@ interface PackageFacts
 	core: string;
 }
 
-const targets = "PyPI, Cargo, NuGet, Maven, RubyGems, CPAN, PHP, C, C++ and WIT/WASI";
+const targets = "PyPI, Cargo, NuGet, Maven, RubyGems, CPAN, PHP, C, C++, and WIT/WASI";
 // Component packages also export these two helpers, which are not Lean functions.
 const helpers = new Set(["close", "withRecovery"]);
 

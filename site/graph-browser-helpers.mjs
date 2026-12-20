@@ -214,7 +214,7 @@ export const proofAndBenchmark = async (page, namespace, proof) => {
 	await page.locator("[data-benchmark-run]").click();
 	await pageTransition(page, "pagehide");
 	await pageTransition(page, "pageshow");
-	assert.equal(await page.locator("[data-benchmark-progress]").textContent(), "Cancelled");
+	assert.equal(await page.locator("[data-benchmark-progress]").textContent(), "Canceled");
 	await page.locator("[data-benchmark-run]").click();
 	await page.waitForFunction(() => /Completed|failed/u.test(globalThis.document.querySelector("[data-benchmark-progress]").textContent),
 		null, { timeout: 120000 });

@@ -9,7 +9,7 @@ import { assetHref } from "../urls";
 import "./demo-frame.css";
 
 /**
- * Render previous, gallery and next links for one demo.
+ * Render previous, gallery, and next links for one demo.
  *
  * @param root0 Component properties.
  * @param root0.slug Manifest slug of the current demo.

@@ -20,7 +20,7 @@ const benchmarkConfig: BenchmarkConfig<SweepBenchmark> = {
 	, histogramLabel: "Histogram of compiled Lean sweep-and-prune latency"
 	, summarize: (benchmark, trialCount) => `${trialCount} checked comparisons of ${benchmark.count} boxes: `
 		+ `${benchmark.candidateCount} axis candidates and ${benchmark.overlapCount} exact overlaps. `
-		+ "Both sort and return both complete pair lists. Snapshot setup, oracle checks and warmup are excluded."
+		+ "Both sort and return both complete pair lists. Snapshot setup, oracle checks, and warmup are excluded."
 };
 
 const proofConfig = {

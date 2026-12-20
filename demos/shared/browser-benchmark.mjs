@@ -212,7 +212,7 @@ export const attachBrowserBenchmark = ({
 		releaseFrames();
 		elements.rerun.disabled = false;
 		elements.cancel.disabled = true;
-		elements.progress.textContent = "Cancelled";
+		elements.progress.textContent = "Canceled";
 	};
 	const waitUntilRunnable = async current => {
 		while(!disposed && current === revision && !runnable())

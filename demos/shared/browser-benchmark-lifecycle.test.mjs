@@ -139,7 +139,7 @@ test("disposed preparation settlement cannot update the retired scaffold", async
 	controller.dispose();
 	finish();
 	await running;
-	assert.equal(browser.elements.get("[data-benchmark-progress]").textContent, "Cancelled");
+	assert.equal(browser.elements.get("[data-benchmark-progress]").textContent, "Canceled");
 	assert.equal(browser.elements.get("[data-benchmark-summary]").textContent, "unchanged");
 });
 
@@ -248,7 +248,7 @@ test("cancelling or disposing a waiting run prevents later readiness from starti
 				root: browser.root
 				, canRun: () => ready
 				, prepare: async () => { preparations++; }
-				, sample: () => { throw new Error("A cancelled waiter must not sample"); }
+				, sample: () => { throw new Error("A canceled waiter must not sample"); }
 				, summarize: () => ""
 			});
 			browser.intersect(1);

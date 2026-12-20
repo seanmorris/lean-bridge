@@ -36,7 +36,7 @@ export const demoPresentation = Object.freeze({
 	}
 	, 'lean-flood-fill': {
 		algorithm: 'Flood fill with keys'
-		, scenario: 'Rooms, keys and locked doors'
+		, scenario: 'Rooms, keys, and locked doors'
 		, group: 'Graphs and routing'
 		, guarantee: 'The final key set is stable, and every other stable set that includes the starting keys contains it.'
 		, application: 'Draws the rooms and turns them into a directed graph.'
@@ -63,7 +63,7 @@ export const demoPresentation = Object.freeze({
 		, scenario: 'Module dependency loops'
 		, group: 'Graphs and routing'
 		, guarantee: 'Two modules share a group exactly when each can reach the other.'
-		, application: 'Supplies module names, card positions and the collapsed view.'
+		, application: 'Supplies module names, card positions, and the collapsed view.'
 		, lean: 'Finds the groups in the directed graph it receives.'
 	}
 	, 'lean-dinic': {
@@ -72,14 +72,14 @@ export const demoPresentation = Object.freeze({
 		, group: 'Graphs and routing'
 		, guarantee: 'The flow respects every capacity and equals the capacity of the returned cut, so no larger flow exists.'
 		, application: 'Provides the network editor and the packet animation.'
-		, lean: 'Computes the flow on every link, the total and the cut.'
+		, lean: 'Computes the flow on every link, the total, and the cut.'
 	}
 	, 'lean-matching': {
 		algorithm: 'Hopcroft–Karp matching'
 		, scenario: 'Airport gate assignment'
 		, group: 'Graphs and routing'
 		, guarantee: 'Results contain compatible, disjoint pairs and a vertex cover of the same size, so no larger matching exists.'
-		, application: 'Draws the board, applies the compatibility rules and makes the first-free-gate assignment.'
+		, application: 'Draws the board, applies the compatibility rules, and makes the first-free-gate assignment.'
 		, lean: 'Enlarges the assignment as far as it can go and returns the cover that proves it.'
 	}
 	, 'lean-token-bucket': {
@@ -95,7 +95,7 @@ export const demoPresentation = Object.freeze({
 		, scenario: 'Retries after an outage'
 		, group: 'Systems'
 		, guarantee: 'The retry ceiling grows until it reaches the cap, and every jittered delay is positive and within it.'
-		, application: 'Simulates the clients, the outage and the service capacity. No real requests are made.'
+		, application: 'Simulates the clients, the outage, and the service capacity. No real requests are made.'
 		, lean: 'Returns each retry ceiling and each jittered delay.'
 	}
 	, 'lean-lru-cache': {
@@ -104,7 +104,7 @@ export const demoPresentation = Object.freeze({
 		, group: 'Systems'
 		, guarantee: 'Entries never exceed capacity, a hit moves its entry to the front, and a full cache evicts the least recently used entry.'
 		, application: 'Supplies the resource names and the request timeline.'
-		, lean: 'Decides every hit, miss and eviction.'
+		, lean: 'Decides every hit, miss, and eviction.'
 	}
 	, 'lean-rendezvous': {
 		algorithm: 'Rendezvous hashing'
@@ -143,7 +143,7 @@ export const demoPresentation = Object.freeze({
 		, scenario: 'Collision detection'
 		, group: 'Geometry and simulation'
 		, guarantee: 'Every overlapping pair of boxes is reported exactly once.'
-		, application: 'Moves the boxes, rounds each frame to integer coordinates and draws the links.'
+		, application: 'Moves the boxes, rounds each frame to integer coordinates, and draws the links.'
 		, lean: 'Returns the candidate pairs on the chosen axis and the pairs that overlap on every axis.'
 	}
 	, 'lean-voxel': {
@@ -158,8 +158,8 @@ export const demoPresentation = Object.freeze({
 		algorithm: 'Tutte’s squared rectangles'
 		, scenario: 'A tiling checked as a circuit'
 		, group: 'Geometry and simulation'
-		, guarantee: 'Lean checks every unit cell of the tiling, each wire’s voltage drop and each junction’s current balance.'
-		, application: 'Rebuilds each rectangle from its catalogue code and draws it beside its wire diagram.'
+		, guarantee: 'Lean checks every unit cell of the tiling, each wire’s voltage drop, and each junction’s current balance.'
+		, application: 'Rebuilds each rectangle from its catalog code and draws it beside its wire diagram.'
 		, lean: 'Checks the tiling and the electrical balances. The badges and junction totals come from its report.'
 	}
 });

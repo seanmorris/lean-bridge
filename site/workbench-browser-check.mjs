@@ -220,7 +220,7 @@ try
 				if(!process.env.WORKBENCH_SKIP_BENCHMARK)
 				{
 					await page.locator("#browser-benchmark").scrollIntoViewIfNeeded();
-					if(await page.locator("[data-benchmark-progress]").textContent() === "Cancelled") await page.locator("[data-benchmark-run]").click();
+					if(await page.locator("[data-benchmark-progress]").textContent() === "Canceled") await page.locator("[data-benchmark-run]").click();
 					await page.waitForFunction(() => /Completed|failed/u.test(globalThis.document.querySelector("[data-benchmark-progress]").textContent), null, { timeout: 120000 });
 					assert.match(await page.locator("[data-benchmark-progress]").textContent(), /^Completed/u);
 				}

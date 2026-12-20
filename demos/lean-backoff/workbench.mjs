@@ -170,7 +170,7 @@ export async function mount(root, busy, signal)
 	};
 	$("[data-cancel]").onclick = () => {
 		stop();
-		output.textContent = "Cancelled";
+		output.textContent = "Canceled";
 	};
 	slider.oninput = () => {
 		if(traces)

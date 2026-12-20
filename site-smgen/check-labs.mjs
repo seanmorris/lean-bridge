@@ -69,7 +69,7 @@ export async function checkLab(page, slug)
 			assert.match(result, /served/);
 			await click('[data-start]');
 			await click('[data-cancel]');
-			assert.equal(await text('output'), 'Cancelled');
+			assert.equal(await text('output'), 'Canceled');
 			await click('[data-reset]');
 			await settle();
 			assert.equal(await text('.track:last-of-type span'), result);

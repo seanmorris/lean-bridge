@@ -88,7 +88,7 @@ const mockBenchmarkBrowser = context => {
 };
 
 const assertBenchmarkCancelled = browser => {
-	assert.equal(browser.elements.get("[data-benchmark-progress]").textContent, "Cancelled");
+	assert.equal(browser.elements.get("[data-benchmark-progress]").textContent, "Canceled");
 	assert.equal(browser.elements.get("[data-benchmark-summary]").textContent, "unchanged");
 	assert.equal(browser.elements.get("[data-benchmark-lean]").textContent, "unchanged");
 	assert.equal(browser.elements.get("[data-benchmark-run]").disabled, false);
