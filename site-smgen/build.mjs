@@ -12,6 +12,7 @@ import { docPages, demos, demoGroups } from '../site/registry.mjs';
 import { featuredDemos } from '../site/demo-presentation.mjs';
 import { normalizeBase } from '../site/paths.mjs';
 import { readBuildContext } from '../site/build-context.mjs';
+import { themeScript } from '../site/theme.mjs';
 import { publishStagedSite } from '../scripts/build-demos-site.mjs';
 import { finishGuides } from './guides.mjs';
 import { assemble } from './inventory.mjs';
@@ -141,7 +142,7 @@ try
 	const { client, render } = await workbenches();
 	const catalog = join(scratch, 'catalog.json');
 	await writeFile(catalog, JSON.stringify({
-		base, revision, pages, navigation, client, demos
+		base, revision, pages, navigation, client, demos, themeScript
 		, groups: demoGroups, featured: featuredDemos, path: await galleryPath()
 	}));
 	// Every gallery card shows its demo; a demo without a captured thumbnail cannot be published.

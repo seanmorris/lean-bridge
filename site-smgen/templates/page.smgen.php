@@ -33,6 +33,7 @@ return static function (PageContext $context) use ($site, $escape, $url) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#09111f">
+<script><?= $site['themeScript'] ?></script>
 <title><?= $escape($page['title']) ?> | Lean Bridge</title>
 <?php if ($context->llmsEnabled()): ?>
 <link rel="describedby" type="text/markdown" href="<?= $url('llms.txt') ?>">
@@ -77,6 +78,7 @@ return static function (PageContext $context) use ($site, $escape, $url) {
 <header class="site-header"><div class="site-header-inner">
 <a class="site-brand" href="<?= $url('/') ?>"><b aria-hidden="true">λ</b><span>Lean Bridge</span></a>
 <nav class="site-links" aria-label="Main navigation"><?php $links() ?></nav>
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme"><svg class="to-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="to-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg></button>
 <details class="mobile-navigation"><summary>Menu</summary><nav aria-label="Mobile navigation"><?php $links() ?></nav></details>
 </div></header>
 <?php if ($kind === 'guide'): ?>
