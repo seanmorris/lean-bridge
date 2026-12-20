@@ -190,10 +190,13 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		byId("search-saving-label").textContent = `${savings < 0 ? "more" : "fewer"} tiles inspected`;
 		if(bothFound && astar.cost === dijkstra.cost)
 		{
+			// When A* inspected fewer tiles the title gives both counts, so the line under it does not repeat them.
+			const fewer = strength !== 0 && savings > 0;
 			byId("result-title").textContent = strength === 0
 				? "At 0%, A* searches like Dijkstra."
-				: savings > 0 ? `Same route cost. ${Math.round(savings)}% fewer tiles inspected.` : "Both searches found the lowest-cost route.";
-			byId("result-copy").textContent = `Both routes cost ${astar.cost}. A* inspected ${astar.expanded.length} tiles; Dijkstra inspected ${dijkstra.expanded.length}. Change the terrain or move the goal to compare another search.`;
+				: fewer ? `A* found a route of the same cost after inspecting ${astar.expanded.length} tiles instead of ${dijkstra.expanded.length}.`
+					: "Both searches found the lowest-cost route.";
+			byId("result-copy").textContent = `Both routes cost ${astar.cost}. ${fewer ? "" : `A* inspected ${astar.expanded.length} tiles; Dijkstra inspected ${dijkstra.expanded.length}. `}Change the terrain or move the goal to compare another search.`;
 		}
 		else if(astar.kind === "unreachable" && dijkstra.kind === "unreachable")
 		{
