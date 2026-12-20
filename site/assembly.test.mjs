@@ -178,6 +178,8 @@ test('standalone navigation honors the published base and source preview fallbac
 		assert.equal(links[1].attributes['aria-current'], 'page');
 		assert.equal(links[2].href, base ? `${base}docs/` : '../../build/github-pages/docs/');
 		assert.equal(links[3].href, 'https://github.com/seanmorris/lean-bridge');
+		assert.equal(links[3].target, '_blank');
+		assert.equal(links[3].rel, 'noopener noreferrer');
 		assert.equal(links[3].children[0].attributes['aria-hidden'], 'true');
 		const mobile = inner.children[2];
 		assert.equal(mobile.tagName, 'details');

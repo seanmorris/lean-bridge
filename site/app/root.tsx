@@ -33,7 +33,7 @@ const SiteNavigation = () => {
 		<NavLink to="/" end>Home</NavLink>
 		<NavLink to="/demos/">Demos</NavLink>
 		<NavLink to="/docs/">Docs</NavLink>
-		<a href="https://github.com/seanmorris/lean-bridge">GitHub <span aria-hidden="true">↗</span></a>
+		<a href="https://github.com/seanmorris/lean-bridge" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
 	</>;
 	return <header className="site-header"><div className="site-header-inner">
 		<Link className="site-brand" to="/"><b aria-hidden="true">λ</b><span>Lean Bridge</span></Link>

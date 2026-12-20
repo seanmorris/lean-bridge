@@ -44,6 +44,8 @@ const navigation = label => {
 		if(text === "Demos") link.setAttribute("aria-current", "page");
 		if(text === "GitHub")
 		{
+			link.target = "_blank";
+			link.rel = "noopener noreferrer";
 			link.textContent += " ";
 			const arrow = document.createElement("span");
 			arrow.textContent = "↗";

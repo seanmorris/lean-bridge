@@ -25,7 +25,7 @@
 <?php endforeach ?>
 </nav>
 <?php endif ?>
-<footer class="doc-source"><a href="<?= $escape($page['sourceUrl']) ?>">View canonical Markdown ↗</a>
+<footer class="doc-source"><a href="<?= $escape($page['sourceUrl']) ?>" target="_blank" rel="noopener noreferrer">View canonical Markdown ↗</a>
 <span>Built from <?= substr($page['sourceSha256'], 0, 12) ?></span></footer>
 </main>
 <aside class="doc-outline"><nav aria-label="On this page"><h2>On this page</h2><!--outline--></nav></aside>

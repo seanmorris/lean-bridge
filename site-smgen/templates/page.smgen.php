@@ -23,7 +23,7 @@ return static function (PageContext $context) use ($site, $escape, $url) {
         foreach (['/' => 'Home', '/demos/' => 'Demos', '/docs/' => 'Docs'] as $path => $label) {
             ?><a href="<?= $url($path) ?>"<?= $active === $path ? ' aria-current="page"' : '' ?>><?= $label ?></a><?php
         }
-        ?><a href="https://github.com/seanmorris/lean-bridge">GitHub <span aria-hidden="true">↗</span></a><?php
+        ?><a href="https://github.com/seanmorris/lean-bridge" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><?php
     };
     ob_start();
 ?>

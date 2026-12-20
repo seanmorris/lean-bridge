@@ -177,7 +177,7 @@ try
 			, PAGES_DIR: join(scratch, 'pages'), STATIC_DIR: join(scratch, 'static')
 			, OUTPUT_DIR: output, BUILD_JOBS: '2' }
 	});
-	await finishGuides(output, pages, context.commit, tracked);
+	await finishGuides(output, pages, context.commit, tracked, new URL(baseUrl).origin);
 	// Read final heading IDs so citations follow the same bookmarks as guide links.
 	execFileSync(process.execPath, [
 		'node_modules/smgen-assistant/bin/smgen-assistant.mjs', 'build'

@@ -76,8 +76,14 @@ export async function checkMetadata(page, dates)
 		const find = selector => globalThis.document.head.querySelector(selector);
 		const crumbs = globalThis.document.querySelectorAll('.breadcrumbs li');
 		const base = globalThis.document.documentElement.dataset.siteBase;
+		const wrongTarget = Array.from(globalThis.document.links).filter(link => {
+			if(!/^https?:$/.test(link.protocol) || link.hasAttribute('download')) return false;
+			if(link.origin === globalThis.location.origin || link.origin === 'https://seanmorris.github.io')
+				return link.target === '_blank';
+			return link.target !== '_blank' || !link.relList.contains('noreferrer');
+		}).map(link => link.href);
 		return {
-			base, noindex: find('meta[name=robots]')?.content
+			base, wrongTarget, noindex: find('meta[name=robots]')?.content
 			, canonical: find('link[rel=canonical]')?.href
 			, description: find('meta[name=description]')?.content
 			, ogUrl: find('meta[property="og:url"]')?.content
@@ -92,6 +98,7 @@ export async function checkMetadata(page, dates)
 		};
 	});
 	const route = pathname.slice(data.base.length - 1);
+	assert.deepEqual(data.wrongTarget, [], route + ': only external links open a new tab');
 	assert.deepEqual(data.discovery, ['sitemap.xml', 'llms.txt', 'rss.xml'].map(file => data.base + file));
 	if(!publicPaths.includes(route))
 	{

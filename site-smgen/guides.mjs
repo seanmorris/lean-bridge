@@ -42,6 +42,16 @@ function processArticle(body, page, options, highlighter)
 			if(href)
 			{
 				href.value = rewriteDocumentationLink(href.value, page, options);
+				// Repository paths may have become GitHub links during rewriting.
+				const external = /^https?:/i.test(href.value) && new URL(href.value).origin !== options.origin;
+				if(external && !node.attrs.some(attr => attr.name === 'download'))
+				{
+					const rel = new Set(node.attrs.find(attr => attr.name === 'rel')?.value.split(/\s+/));
+					rel.delete('opener');
+					rel.add('noopener').add('noreferrer');
+					node.attrs = node.attrs.filter(attr => attr.name !== 'target' && attr.name !== 'rel');
+					node.attrs.push({ name: 'target', value: '_blank' }, { name: 'rel', value: [...rel].join(' ') });
+				}
 				links.push(href.value);
 			}
 		}
@@ -81,8 +91,9 @@ function processArticle(body, page, options, highlighter)
  * @param pages - Page catalog.
  * @param revision - Source revision.
  * @param trackedFiles - Allowed link targets.
+ * @param origin - Public site origin for distinguishing external links.
  */
-export async function finishGuides(output, pages, revision, trackedFiles)
+export async function finishGuides(output, pages, revision, trackedFiles, origin)
 {
 	const highlighter = await createHighlighter({ themes: ['github-dark-default'], langs: languages });
 	const results = {};
@@ -94,7 +105,7 @@ export async function finishGuides(output, pages, revision, trackedFiles)
 			const html = await readFile(path, 'utf8');
 			const article = html.match(/<article>([\s\S]*?)<\/article>/);
 			assert(article, guide.source);
-			const rendered = processArticle(article[1], guide, { revision, trackedFiles }, highlighter);
+			const rendered = processArticle(article[1], guide, { revision, trackedFiles, origin }, highlighter);
 			const { headings, links, body, outline } = rendered;
 			const { sourceUrl, sourceSha256 } = pages[guide.route];
 			const metadata = { ...guide, sourceUrl, sourceSha256, headings };
