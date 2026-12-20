@@ -107,9 +107,12 @@ const auditDemo = async (browser, engine, demo) => {
 		});
 		assert.deepEqual(duplicateIds, [], `${demo.slug}: unique IDs`);
 		await checkLayout(page, `${engine}/${demo.slug}`);
-		// Mounting a package changes the height above the lazy benchmark.
+		// Mounting a package and loading fonts can move the panel after the
+		// viewport sweep. Center the observed panel, not just its run button.
 		await waitForWorkbench(page, demo.slug);
-		await page.locator("[data-benchmark-run]").scrollIntoViewIfNeeded();
+		await page.evaluate(() => globalThis.document.fonts.ready.then(() => undefined));
+		await page.locator("#browser-benchmark").evaluate(panel =>
+			panel.scrollIntoView({ block: "center", behavior: "instant" }));
 		await page.waitForFunction(() => globalThis.document.querySelector("[data-benchmark-progress]").textContent
 			!== "Waiting to enter view");
 		await page.locator("[data-benchmark-cancel]").evaluate(button => { if(!button.disabled) button.click(); });
@@ -154,7 +157,13 @@ const auditDemo = async (browser, engine, demo) => {
 	}
 	catch(error)
 	{
-		await page.screenshot({ path: resolve(output, `${engine}-${demo.slug}.png`), fullPage: true });
+		// A stalled renderer can also block screenshots. Keep the original
+		// failure and browser errors even when the diagnostic capture fails.
+		console.error(`${engine}/${demo.slug}`, error, errors);
+		try
+		{ await page.screenshot({ path: resolve(output, `${engine}-${demo.slug}.png`), timeout: 5000 }); }
+		catch(captureError)
+		{ console.warn("Could not capture the failing viewport:", captureError.message); }
 		throw error;
 	}
 	finally

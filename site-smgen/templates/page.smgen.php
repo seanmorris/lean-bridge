@@ -71,7 +71,7 @@ return static function (PageContext $context) use ($site, $escape, $url) {
 <?php elseif ($kind === 'gallery'): ?>
 <script type="module" src="<?= $url('assets/gallery-filter.mjs') ?>"></script>
 <?php elseif ($kind === 'home'): ?>
-<script type="module" src="<?= $url('assets/hero-model.mjs') ?>"></script>
+<script type="module" src="<?= $url('assets/hero.mjs') ?>"></script>
 <?php endif ?>
 </head>
 <body>

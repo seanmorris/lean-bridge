@@ -298,6 +298,819 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "6f7acbf2ca923a02718cb052b1c75846a47a4b0e",
+      "path": ".github/workflows/callback-checked-record-browser.yml",
+      "previousSha256": "2d2629d5b73d26a733aec454c4bbd934e51a28f9a0657b0e10d6f4b6434f4905",
+      "currentSha256": "1e9fc0a4904fe1170b05b3dccab4e40d958b07ff1f7bfa1046ed4ea2c559c35c",
+      "edits": [
+        {
+          "start": 797,
+          "current": "          filter: blob:none\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /*\n            !/docs/evidence/*\n            /docs/evidence/*.json\n            /docs/evidence/*.md\n            /docs/evidence/*.xml\n            /docs/evidence/*/index.json\n",
+          "previous": ""
+        },
+        {
+          "start": 1489,
+          "current": "          bash scripts/prepare-browser-runner.sh\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "6f7acbf2ca923a02718cb052b1c75846a47a4b0e",
+      "path": ".github/workflows/callback-subtype-browser.yml",
+      "previousSha256": "a5bc52ccc08514361b69f848bf92dddc0c8091e7a690ffad9e95453750d2250b",
+      "currentSha256": "d19ea1531deded0c846f66a82307c28d50a20bd3cbe158cf1f293277e7fd7a8e",
+      "edits": [
+        {
+          "start": 769,
+          "current": "          filter: blob:none\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /*\n            !/docs/evidence/*\n            /docs/evidence/*.json\n            /docs/evidence/*.md\n            /docs/evidence/*.xml\n            /docs/evidence/*/index.json\n",
+          "previous": ""
+        },
+        {
+          "start": 1461,
+          "current": "          bash scripts/prepare-browser-runner.sh\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "6f7acbf2ca923a02718cb052b1c75846a47a4b0e",
+      "path": ".github/workflows/checked-record-browser.yml",
+      "previousSha256": "9a7ad58d60b3e4f8a416c6e59eb70776d8ae2827550cab790882ef6a35d60cd7",
+      "currentSha256": "c050fa9413f508aafeaa3eddd5c3f3c805e5808c7affa9d26d7bf6ecf6fd82ca",
+      "edits": [
+        {
+          "start": 915,
+          "current": "          filter: blob:none\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /*\n            !/docs/evidence/*\n            /docs/evidence/*.json\n            /docs/evidence/*.md\n            /docs/evidence/*.xml\n            /docs/evidence/*/index.json\n",
+          "previous": ""
+        },
+        {
+          "start": 1607,
+          "current": "          bash scripts/prepare-browser-runner.sh\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "6f7acbf2ca923a02718cb052b1c75846a47a4b0e",
+      "path": ".github/workflows/checked-record-value-index-browser.yml",
+      "previousSha256": "90056e9830873ce70a1dae86bece1358bdbba5e9944c6c014ed396cd8e8eccd9",
+      "currentSha256": "23fcedb7e92c3e4529df4222c4d7bcbc00118ab0b8e197dfa4cc2a92304251fd",
+      "edits": [
+        {
+          "start": 793,
+          "current": "          filter: blob:none\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /*\n            !/docs/evidence/*\n            /docs/evidence/*.json\n            /docs/evidence/*.md\n            /docs/evidence/*.xml\n            /docs/evidence/*/index.json\n            /docs/evidence/checked-record-value-index-browser-*/\n",
+          "previous": ""
+        },
+        {
+          "start": 1550,
+          "current": "          bash scripts/prepare-browser-runner.sh\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "6f7acbf2ca923a02718cb052b1c75846a47a4b0e",
+      "path": ".github/workflows/inherited-checked-record-browser.yml",
+      "previousSha256": "fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb",
+      "currentSha256": "5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff",
+      "edits": [
+        {
+          "start": 802,
+          "current": "          filter: blob:none\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /*\n            !/docs/evidence/*\n            /docs/evidence/*.json\n            /docs/evidence/*.md\n            /docs/evidence/*.xml\n            /docs/evidence/*/index.json\n",
+          "previous": ""
+        },
+        {
+          "start": 1494,
+          "current": "          bash scripts/prepare-browser-runner.sh\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "6f7acbf2ca923a02718cb052b1c75846a47a4b0e",
+      "path": ".github/workflows/nested-checked-record-browser.yml",
+      "previousSha256": "08d99fec8d6c6d1f47233c1920b32a7e84bbeb9c4b0926796d44d2be3d30c00d",
+      "currentSha256": "f7d0f468815a18a70485d31f3c7234720005704dcc8cdbfdaab57dc1c0475c14",
+      "edits": [
+        {
+          "start": 789,
+          "current": "          filter: blob:none\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /*\n            !/docs/evidence/*\n            /docs/evidence/*.json\n            /docs/evidence/*.md\n            /docs/evidence/*.xml\n            /docs/evidence/*/index.json\n",
+          "previous": ""
+        },
+        {
+          "start": 1481,
+          "current": "          bash scripts/prepare-browser-runner.sh\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "6f7acbf2ca923a02718cb052b1c75846a47a4b0e",
+      "path": ".github/workflows/nominal-subtype-browser.yml",
+      "previousSha256": "2ed5329bf56fee9e7e4cba8a20a167da25f92e6fca9558f572f2a7e33be7ebe1",
+      "currentSha256": "f4987360efee8039d965cd3615fef6ccd3929ddf02d3c4ba90fadc5753eed046",
+      "edits": [
+        {
+          "start": 919,
+          "current": "          filter: blob:none\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /*\n            !/docs/evidence/*\n            /docs/evidence/*.json\n            /docs/evidence/*.md\n            /docs/evidence/*.xml\n            /docs/evidence/*/index.json\n",
+          "previous": ""
+        },
+        {
+          "start": 1611,
+          "current": "          bash scripts/prepare-browser-runner.sh\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "6f7acbf2ca923a02718cb052b1c75846a47a4b0e",
+      "path": ".github/workflows/nominal-subtype-entry-browser.yml",
+      "previousSha256": "6762d4e2340cd25128836e4f98f34368e76174f5ec1bc17d99d5e688a8fc9dab",
+      "currentSha256": "0675b3febb1b8cb3fb61958d5e3576b65162ae4bba7056c1e0eb6a0fc5e1ec2a",
+      "edits": [
+        {
+          "start": 826,
+          "current": "          filter: blob:none\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /*\n            !/docs/evidence/*\n            /docs/evidence/*.json\n            /docs/evidence/*.md\n            /docs/evidence/*.xml\n            /docs/evidence/*/index.json\n",
+          "previous": ""
+        },
+        {
+          "start": 1518,
+          "current": "          bash scripts/prepare-browser-runner.sh\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "6f7acbf2ca923a02718cb052b1c75846a47a4b0e",
+      "path": ".github/workflows/zero-payload-checked-record-browser.yml",
+      "previousSha256": "f5a61ae1b7155373faed850b5c9988491605e77ac6aa9ce6420c442431693ef3",
+      "currentSha256": "ed98e66e188cc0b06970fb25db1fa2b099d4e41e929b660e706de36b107b46bc",
+      "edits": [
+        {
+          "start": 794,
+          "current": "          filter: blob:none\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /*\n            !/docs/evidence/*\n            /docs/evidence/*.json\n            /docs/evidence/*.md\n            /docs/evidence/*.xml\n            /docs/evidence/*/index.json\n            /docs/evidence/zero-payload-checked-record-browser-*/\n",
+          "previous": ""
+        },
+        {
+          "start": 1552,
+          "current": "          bash scripts/prepare-browser-runner.sh\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "6f7acbf2ca923a02718cb052b1c75846a47a4b0e",
+      "path": "docs/type-surface.v1.json",
+      "previousSha256": "ab81c2b2d72d394b14d64f7ff6c1003b8622e5eca045cf9572523d07ca7233c6",
+      "currentSha256": "13464ae78dd90c6b7bf199a6cdd860d8c417d3ebfa008217136eb50c734ae33a",
+      "edits": [
+        {
+          "start": 56928,
+          "current": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
+          "previous": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n"
+        },
+        {
+          "start": 79486,
+          "current": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
+          "previous": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n"
+        },
+        {
+          "start": 96689,
+          "current": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
+          "previous": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n"
+        },
+        {
+          "start": 112982,
+          "current": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
+          "previous": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n"
+        },
+        {
+          "start": 433628,
+          "current": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
+          "previous": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n"
+        },
+        {
+          "start": 976311,
+          "current": "          \"sha256\": \"53423cb15b1c21c50b8832b6743be6d91b58544b192bf74de07e5af8b407a428\"\n",
+          "previous": "          \"sha256\": \"8e11b117afe07c806348ba274aba23117eb06bac0577ba67dfeaae535bd35255\"\n"
+        },
+        {
+          "start": 998392,
+          "current": "          \"sha256\": \"d18bea336c9faed3229f4ce3eb21d87c9f60e38ed3106aadf32215731ad092af\"\n",
+          "previous": "          \"sha256\": \"747eb539b82b35c9b9764ff6a6d4d4a2610dd56ee0a33736b32b034db191d198\"\n"
+        },
+        {
+          "start": 1013515,
+          "current": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
+          "previous": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n"
+        },
+        {
+          "start": 1139594,
+          "current": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
+          "previous": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n"
+        },
+        {
+          "start": 1168992,
+          "current": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
+          "previous": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n"
+        },
+        {
+          "start": 1179252,
+          "current": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
+          "previous": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n"
+        },
+        {
+          "start": 1193345,
+          "current": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
+          "previous": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n"
+        },
+        {
+          "start": 1225889,
+          "current": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
+          "previous": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n"
+        },
+        {
+          "start": 1256171,
+          "current": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
+          "previous": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n"
+        },
+        {
+          "start": 1289134,
+          "current": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
+          "previous": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n"
+        },
+        {
+          "start": 1330686,
+          "current": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
+          "previous": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n"
+        },
+        {
+          "start": 1356238,
+          "current": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
+          "previous": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n"
+        },
+        {
+          "start": 1378775,
+          "current": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
+          "previous": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n"
+        },
+        {
+          "start": 1398467,
+          "current": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
+          "previous": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n"
+        },
+        {
+          "start": 1418957,
+          "current": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
+          "previous": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n"
+        },
+        {
+          "start": 1429450,
+          "current": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
+          "previous": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n"
+        },
+        {
+          "start": 4705779,
+          "current": "          \"sha256\": \"c050fa9413f508aafeaa3eddd5c3f3c805e5808c7affa9d26d7bf6ecf6fd82ca\"\n",
+          "previous": "          \"sha256\": \"9a7ad58d60b3e4f8a416c6e59eb70776d8ae2827550cab790882ef6a35d60cd7\"\n"
+        },
+        {
+          "start": 4738432,
+          "current": "          \"sha256\": \"c050fa9413f508aafeaa3eddd5c3f3c805e5808c7affa9d26d7bf6ecf6fd82ca\"\n",
+          "previous": "          \"sha256\": \"9a7ad58d60b3e4f8a416c6e59eb70776d8ae2827550cab790882ef6a35d60cd7\"\n"
+        },
+        {
+          "start": 4770796,
+          "current": "          \"sha256\": \"c050fa9413f508aafeaa3eddd5c3f3c805e5808c7affa9d26d7bf6ecf6fd82ca\"\n",
+          "previous": "          \"sha256\": \"9a7ad58d60b3e4f8a416c6e59eb70776d8ae2827550cab790882ef6a35d60cd7\"\n"
+        },
+        {
+          "start": 4804412,
+          "current": "          \"sha256\": \"c050fa9413f508aafeaa3eddd5c3f3c805e5808c7affa9d26d7bf6ecf6fd82ca\"\n",
+          "previous": "          \"sha256\": \"9a7ad58d60b3e4f8a416c6e59eb70776d8ae2827550cab790882ef6a35d60cd7\"\n"
+        },
+        {
+          "start": 10218082,
+          "current": "          \"sha256\": \"f7d0f468815a18a70485d31f3c7234720005704dcc8cdbfdaab57dc1c0475c14\"\n",
+          "previous": "          \"sha256\": \"08d99fec8d6c6d1f47233c1920b32a7e84bbeb9c4b0926796d44d2be3d30c00d\"\n"
+        },
+        {
+          "start": 10259249,
+          "current": "          \"sha256\": \"f7d0f468815a18a70485d31f3c7234720005704dcc8cdbfdaab57dc1c0475c14\"\n",
+          "previous": "          \"sha256\": \"08d99fec8d6c6d1f47233c1920b32a7e84bbeb9c4b0926796d44d2be3d30c00d\"\n"
+        },
+        {
+          "start": 10301097,
+          "current": "          \"sha256\": \"f7d0f468815a18a70485d31f3c7234720005704dcc8cdbfdaab57dc1c0475c14\"\n",
+          "previous": "          \"sha256\": \"08d99fec8d6c6d1f47233c1920b32a7e84bbeb9c4b0926796d44d2be3d30c00d\"\n"
+        },
+        {
+          "start": 10342264,
+          "current": "          \"sha256\": \"f7d0f468815a18a70485d31f3c7234720005704dcc8cdbfdaab57dc1c0475c14\"\n",
+          "previous": "          \"sha256\": \"08d99fec8d6c6d1f47233c1920b32a7e84bbeb9c4b0926796d44d2be3d30c00d\"\n"
+        },
+        {
+          "start": 17302200,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 17594271,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 17886652,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 18179191,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 18472341,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 18847223,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 19222828,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 19597710,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 19973062,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 20175172,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 20375369,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 20577941,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 20778560,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 21098758,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 21419337,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 21740003,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 22061156,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 22269746,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 22478870,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 22687928,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 22897496,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 23101261,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 23305434,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 23509663,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 23714325,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 23955348,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 24197395,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 24438882,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 24681402,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 24887789,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 25094717,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 25301566,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 25508947,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 25933901,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 26359340,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 26784766,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 27210652,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 27421249,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 27632457,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 27843518,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 28055200,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 28281116,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 28507734,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 28734112,
+          "current": "          \"sha256\": \"5d4182cf8ea52f7953a8d60b1e13a20a12bfd87c6fa6ba289a2223b89dce76ff\"\n",
+          "previous": "          \"sha256\": \"fa354f1003a1164486ffee42e74e32780d512317547a922fd518e76baf3b9adb\"\n"
+        },
+        {
+          "start": 47298914,
+          "current": "          \"sha256\": \"23fcedb7e92c3e4529df4222c4d7bcbc00118ab0b8e197dfa4cc2a92304251fd\"\n",
+          "previous": "          \"sha256\": \"90056e9830873ce70a1dae86bece1358bdbba5e9944c6c014ed396cd8e8eccd9\"\n"
+        },
+        {
+          "start": 47781731,
+          "current": "          \"sha256\": \"23fcedb7e92c3e4529df4222c4d7bcbc00118ab0b8e197dfa4cc2a92304251fd\"\n",
+          "previous": "          \"sha256\": \"90056e9830873ce70a1dae86bece1358bdbba5e9944c6c014ed396cd8e8eccd9\"\n"
+        },
+        {
+          "start": 48264176,
+          "current": "          \"sha256\": \"23fcedb7e92c3e4529df4222c4d7bcbc00118ab0b8e197dfa4cc2a92304251fd\"\n",
+          "previous": "          \"sha256\": \"90056e9830873ce70a1dae86bece1358bdbba5e9944c6c014ed396cd8e8eccd9\"\n"
+        },
+        {
+          "start": 48748021,
+          "current": "          \"sha256\": \"23fcedb7e92c3e4529df4222c4d7bcbc00118ab0b8e197dfa4cc2a92304251fd\"\n",
+          "previous": "          \"sha256\": \"90056e9830873ce70a1dae86bece1358bdbba5e9944c6c014ed396cd8e8eccd9\"\n"
+        },
+        {
+          "start": 60178926,
+          "current": "          \"sha256\": \"ed98e66e188cc0b06970fb25db1fa2b099d4e41e929b660e706de36b107b46bc\"\n",
+          "previous": "          \"sha256\": \"f5a61ae1b7155373faed850b5c9988491605e77ac6aa9ce6420c442431693ef3\"\n"
+        },
+        {
+          "start": 60800142,
+          "current": "          \"sha256\": \"ed98e66e188cc0b06970fb25db1fa2b099d4e41e929b660e706de36b107b46bc\"\n",
+          "previous": "          \"sha256\": \"f5a61ae1b7155373faed850b5c9988491605e77ac6aa9ce6420c442431693ef3\"\n"
+        },
+        {
+          "start": 61420976,
+          "current": "          \"sha256\": \"ed98e66e188cc0b06970fb25db1fa2b099d4e41e929b660e706de36b107b46bc\"\n",
+          "previous": "          \"sha256\": \"f5a61ae1b7155373faed850b5c9988491605e77ac6aa9ce6420c442431693ef3\"\n"
+        },
+        {
+          "start": 62043210,
+          "current": "          \"sha256\": \"ed98e66e188cc0b06970fb25db1fa2b099d4e41e929b660e706de36b107b46bc\"\n",
+          "previous": "          \"sha256\": \"f5a61ae1b7155373faed850b5c9988491605e77ac6aa9ce6420c442431693ef3\"\n"
+        },
+        {
+          "start": 74245346,
+          "current": "          \"sha256\": \"27a2e332c4b500519b1bd38bcf72b075329bc5ca78f30a21aec0cb318959a86b\"\n",
+          "previous": "          \"sha256\": \"b9b211fe3fdc6bbba0ff437878a561fd9baabab7ac573e0310bfe736929d3e66\"\n"
+        },
+        {
+          "start": 75698846,
+          "current": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
+          "previous": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n"
+        },
+        {
+          "start": 75703681,
+          "current": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
+          "previous": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n"
+        },
+        {
+          "start": 75708510,
+          "current": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
+          "previous": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n"
+        },
+        {
+          "start": 75715384,
+          "current": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
+          "previous": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n"
+        },
+        {
+          "start": 75722269,
+          "current": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
+          "previous": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n"
+        },
+        {
+          "start": 75729195,
+          "current": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
+          "previous": "          \"sha256\": \"4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380\"\n"
+        }
+      ]
+    },
+    {
+      "baseline": "6f7acbf2ca923a02718cb052b1c75846a47a4b0e",
+      "path": "package.json",
+      "previousSha256": "4a4d09defb50952aada4f4c7c2acbcc836895e7e1017361d095e61b2542e6380",
+      "currentSha256": "2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7",
+      "edits": [
+        {
+          "start": 55575,
+          "current": "    \"demos:verify:artifacts\": \"npm run demos:site && node --test demos/site.test.mjs demos/lean-tutte/test.mjs demos/lean-dijkstra/test.mjs demos/lean-flood-fill/test.mjs demos/lean-union-find/test.mjs demos/lean-topological-sort/test.mjs demos/lean-aho-corasick/test.mjs demos/lean-lru-cache/test.mjs demos/lean-a-star/test.mjs demos/lean-tarjan/test.mjs demos/lean-token-bucket/test.mjs demos/lean-dinic/test.mjs demos/lean-myers/test.mjs demos/lean-sweep-and-prune/test.mjs && node demos/check-benchmarks.mjs\",\n",
+          "previous": "    \"demos:verify:artifacts\": \"npm run demos:site && node --test demos/site.test.mjs demos/lean-tutte/test.mjs demos/lean-dijkstra/test.mjs demos/lean-flood-fill/test.mjs demos/lean-union-find/test.mjs demos/lean-topological-sort/test.mjs demos/lean-aho-corasick/test.mjs demos/lean-lru-cache/test.mjs demos/lean-a-star/test.mjs demos/lean-tarjan/test.mjs demos/lean-token-bucket/test.mjs demos/lean-dinic/test.mjs demos/lean-myers/test.mjs demos/lean-sweep-and-prune/test.mjs && node demos/lean-dijkstra/benchmark.mjs --assert && node demos/lean-flood-fill/benchmark.mjs --assert && node demos/lean-union-find/benchmark.mjs --assert && node demos/lean-topological-sort/benchmark.mjs --assert && node demos/lean-aho-corasick/benchmark.mjs --assert && node demos/lean-lru-cache/benchmark.mjs --assert && node demos/lean-a-star/benchmark.mjs --assert && node demos/lean-tarjan/benchmark.mjs --assert && node demos/lean-token-bucket/benchmark.mjs --assert && node demos/lean-dinic/benchmark.mjs --assert && node demos/lean-myers/benchmark.mjs --assert && node demos/lean-sweep-and-prune/benchmark.mjs --assert && node demos/lean-tutte/benchmark.mjs --assert\",\n"
+        }
+      ]
+    },
+    {
+      "baseline": "6f7acbf2ca923a02718cb052b1c75846a47a4b0e",
+      "path": "scripts/build-php-native-package.mjs",
+      "previousSha256": "7befe3ff949202ae056cbf4fc8419b0dd21f8a1d657dee127d01d56f6b7b03e3",
+      "currentSha256": "9b78f3997b5e9aeb7c37293a458732039db9560873c51ab160b3f88501772af7",
+      "edits": [
+        {
+          "start": 7136,
+          "current": "\t\t\t// Zend dlcloses extensions at shutdown. Lean's process-wide libuv\n\t\t\t// thread can still be executing this DSO after the last request.\n\t\t\t, \"-Wl,-z,nodelete\"\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "6f7acbf2ca923a02718cb052b1c75846a47a4b0e",
+      "path": "scripts/check-php-transport-parity.mjs",
+      "previousSha256": "747eb539b82b35c9b9764ff6a6d4d4a2610dd56ee0a33736b32b034db191d198",
+      "currentSha256": "d18bea336c9faed3229f4ce3eb21d87c9f60e38ed3106aadf32215731ad092af",
+      "edits": [
+        {
+          "start": 2168,
+          "current": "\tconst env = {\n\t\t...process.env\n\t\t, LEAN_BRIDGE_CONFORMANCE_PACKAGE_ROOT: composerRoot\n\t\t, LEAN_BRIDGE_CONFORMANCE_AUTOLOAD: join(composerRoot, \"vendor/autoload.php\")\n\t};\n\t// A shutdown crash can occur after the complete JSON has been printed.\n\t// Require every fresh process to exit cleanly; never retry a failure.\n\tlet observation;\n\tfor(let i = 0; i < 8; i++)\n\t{\n\t\tconst { stdout, stderr } = await run(\"php\", [\"-n\", \"-d\", `extension=${extension}`, sourcePath], { env });\n\t\tif(stderr !== \"\") throw new Error(`native PHP conformance wrote stderr: ${stderr}`);\n\t\tif(i && stdout !== observation) throw new Error(\"native PHP conformance changed across processes\");\n\t\tobservation = stdout;\n\t}\n\treturn JSON.parse(observation);\n",
+          "previous": "\tconst { stdout, stderr } = await run(\"php\", [\"-n\", \"-d\", `extension=${extension}`, sourcePath], {\n\t\tenv: {\n\t\t\t...process.env,\n\t\t\tLEAN_BRIDGE_CONFORMANCE_PACKAGE_ROOT: composerRoot\n\t\t\t, LEAN_BRIDGE_CONFORMANCE_AUTOLOAD: join(composerRoot, \"vendor/autoload.php\")\n\t\t}\n\t});\n\tif(stderr !== \"\") throw new Error(`native PHP conformance wrote stderr: ${stderr}`);\n\treturn JSON.parse(stdout);\n"
+        }
+      ]
+    },
+    {
+      "baseline": "6f7acbf2ca923a02718cb052b1c75846a47a4b0e",
+      "path": "scripts/generate-site-content.mjs",
+      "previousSha256": "500c264f589a70f12e3f340ffd0d5c36e21be438e15a9c8164e0f7166c032646",
+      "currentSha256": "0f1a69bd7bfbfb2e358bca5680bc8fe4f92d4c2d2310c3ec5e0d97ee3dd425a5",
+      "edits": [
+        {
+          "start": 1474,
+          "current": "/** Class for each token color of the github-dark-default theme, so the stylesheet can color a token per theme. */\nexport const syntaxClasses = new Map([\n",
+          "previous": "const syntaxClasses = new Map([\n"
+        }
+      ]
+    },
+    {
+      "baseline": "6f7acbf2ca923a02718cb052b1c75846a47a4b0e",
+      "path": "tests/callback-subtype-browser-ci.test.mjs",
+      "previousSha256": "55e146bafc18d21cadc1cffabde1c6972e97dab46caaf9595346eb9417646a21",
+      "currentSha256": "8212c97721e5ae5d1f57b9250d05abbd32b67c41e1f7b8bfd92a6688841805a6",
+      "edits": [
+        {
+          "start": 6628,
+          "current": "\t\t, \"filter: blob:none\"\n\t\t, \"sparse-checkout-cone-mode: false\"\n\t\t, \"!/docs/evidence/*\"\n\t\t, \"bash scripts/prepare-browser-runner.sh\"\n",
+          "previous": ""
+        },
+        {
+          "start": 7706,
+          "current": "\t\t, [\"filter: blob:none\", \"\"]\n\t\t, [\"!/docs/evidence/*\", \"/docs/evidence/*\"]\n\t\t, [\"bash scripts/prepare-browser-runner.sh\", \"true\"]\n",
+          "previous": ""
+        },
+        {
+          "start": 8643,
+          "current": "\t\t\t, \"filter: blob:none\"\n\t\t\t, \"!/docs/evidence/*\"\n\t\t\t, \"bash scripts/prepare-browser-runner.sh\"\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "6f7acbf2ca923a02718cb052b1c75846a47a4b0e",
+      "path": "tests/helpers/callback-subtype-wit-install.mjs",
+      "previousSha256": "b9b211fe3fdc6bbba0ff437878a561fd9baabab7ac573e0310bfe736929d3e66",
+      "currentSha256": "27a2e332c4b500519b1bd38bcf72b075329bc5ca78f30a21aec0cb318959a86b",
+      "edits": [
+        {
+          "start": 136,
+          "current": "import { access, readFile, readdir, readlink, realpath, rename, rm } from \"node:fs/promises\";\n",
+          "previous": "import { access, readFile, readdir, rename, rm } from \"node:fs/promises\";\n"
+        },
+        {
+          "start": 2266,
+          "current": "\tconst binary = join(root, \"bin/consumer\");\n\tconst runpath = \"$ORIGIN/../lib\";\n",
+          "previous": "\tconst binary = join(root, \"consumer\");\n\tconst runpath = `$ORIGIN/${packageName}/lib`;\n"
+        },
+        {
+          "start": 2899,
+          "current": "\t// Only the two application links are allowed. Keep symlink rejection\n\t// intact inside both the package and the executable directory.\n\tassert.deepEqual((await readdir(relocated)).sort(), [\"bin\", \"consumer\", \"lib\", packageName].sort());\n\tassert.equal(await readlink(join(relocated, \"consumer\")), \"bin/consumer\");\n\tassert.equal(await readlink(join(relocated, \"lib\")), `${packageName}/lib`);\n\tassert.deepEqual(await nativeArtifactPaths(join(relocated, \"bin\")), [\"consumer\"]);\n\tassert.deepEqual(await nativeArtifactPaths(join(relocated, packageName)), [...Object.keys(receipt.files), \"lean-bridge-package.json\"].sort());\n\tassert.equal(await digest(join(relocated, \"consumer\")), executableSha256);\n",
+          "previous": "\tassert.deepEqual((await readdir(relocated)).sort(), [\"consumer\", packageName].sort());\n\tassert.deepEqual(await nativeArtifactPaths(relocated), [\"consumer\"\n\t\t, ...[...Object.keys(receipt.files), \"lean-bridge-package.json\"].map(path => `${packageName}/${path}`)].sort());\n"
+        },
+        {
+          "start": 4005,
+          "current": "\t\tconst loaded = observation.loadedLibraries.filter(path => path.startsWith(`${relocated}/`));\n\t\tassert.deepEqual((await Promise.all(loaded.map(path => realpath(path)))).sort(), expected);\n",
+          "previous": "\t\tassert.deepEqual(observation.loadedLibraries.filter(path => path.startsWith(`${relocated}/`)).sort(), expected);\n"
+        }
+      ]
+    },
+    {
+      "baseline": "6f7acbf2ca923a02718cb052b1c75846a47a4b0e",
+      "path": "tests/helpers/checked-record-browser-ci-workflow.mjs",
+      "previousSha256": "a8b23de234cdbbe131341f926bdd2b0fd556eb720a4c8a6e26626252793025f9",
+      "currentSha256": "60a591d5b48d3582ffb3f8651b6fe1da05d9447d83a4cd82ce15b0526a445a2a",
+      "edits": [
+        {
+          "start": 2265,
+          "current": "\tassert.equal(step(names[0]), \"        uses: actions/checkout@v6\\n        with:\\n          fetch-depth: 0\\n          persist-credentials: false\\n          filter: blob:none\\n          sparse-checkout-cone-mode: false\\n          sparse-checkout: |\\n            /*\\n            !/docs/evidence/*\\n            /docs/evidence/*.json\\n            /docs/evidence/*.md\\n            /docs/evidence/*.xml\\n            /docs/evidence/*/index.json\\n\");\n",
+          "previous": "\tassert.equal(step(names[0]), \"        uses: actions/checkout@v6\\n        with:\\n          fetch-depth: 0\\n          persist-credentials: false\\n\");\n"
+        },
+        {
+          "start": 3668,
+          "current": "\t\t\"bash scripts/prepare-browser-runner.sh\\nsudo apt-get update\\nsudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev pkg-config python3 ripgrep xz-utils zstd\"\n",
+          "previous": "\t\t\"sudo apt-get update\\nsudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev pkg-config python3 ripgrep xz-utils zstd\"\n"
+        }
+      ]
+    },
+    {
+      "baseline": "6f7acbf2ca923a02718cb052b1c75846a47a4b0e",
+      "path": "tests/helpers/nominal-subtype-browser-ci-workflow.mjs",
+      "previousSha256": "5ca7cbeb65d8515f608d9c41e37d892b48653e65b9560fb70639a23d85216ddb",
+      "currentSha256": "cbe5ac4dca0468bb431fd6c0aece5ab6e4bcd9995a283839d764946ebce024b5",
+      "edits": [
+        {
+          "start": 2315,
+          "current": "\tassert.equal(step(names[0]), \"        uses: actions/checkout@v6\\n        with:\\n          fetch-depth: 0\\n          persist-credentials: false\\n          filter: blob:none\\n          sparse-checkout-cone-mode: false\\n          sparse-checkout: |\\n            /*\\n            !/docs/evidence/*\\n            /docs/evidence/*.json\\n            /docs/evidence/*.md\\n            /docs/evidence/*.xml\\n            /docs/evidence/*/index.json\\n\");\n",
+          "previous": "\tassert.equal(step(names[0]), \"        uses: actions/checkout@v6\\n        with:\\n          fetch-depth: 0\\n          persist-credentials: false\\n\");\n"
+        },
+        {
+          "start": 3722,
+          "current": "\t\t\"bash scripts/prepare-browser-runner.sh\\nsudo apt-get update\\nsudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev pkg-config python3 ripgrep xz-utils zstd\"\n",
+          "previous": "\t\t\"sudo apt-get update\\nsudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev pkg-config python3 ripgrep xz-utils zstd\"\n"
+        }
+      ]
+    },
+    {
+      "baseline": "6f7acbf2ca923a02718cb052b1c75846a47a4b0e",
+      "path": "tests/lake-workspace.test.mjs",
+      "previousSha256": "8e11b117afe07c806348ba274aba23117eb06bac0577ba67dfeaae535bd35255",
+      "currentSha256": "53423cb15b1c21c50b8832b6743be6d91b58544b192bf74de07e5af8b407a428",
+      "edits": [
+        {
+          "start": 14674,
+          "current": "// Two pairs of independent builds, followed by two rejection probes. A slow\n// relocation build must not consume the rejection probes' time allowance.\ntest(\"locked native builds relocate identically and run through installed Perl packages\", { skip: !enabled, timeout: 720_000 }, async t => {\n",
+          "previous": "test(\"locked native builds relocate identically and run through installed Perl packages\", { skip: !enabled, timeout: 300_000 }, async t => {\n"
+        },
+        {
+          "start": 15068,
+          "current": "",
+          "previous": "\tawait buildNativeSharedRuntime({ outputRoot: runtimeRoot, leanPrefix });\n"
+        },
+        {
+          "start": 15134,
+          "current": "\tlet runtimeArchive, buildRuntime;\n\tawait t.test(\"build and install the shared CPAN runtime\", { timeout: 120_000 }, async () => {\n\t\ttry\n\t\t{\n\t\t\tawait buildNativeSharedRuntime({ outputRoot: runtimeRoot, leanPrefix });\n\t\t\tawait stageCpanPackage({ outputRoot: runtimePackage, runtimeRoot, leanPrefix, glibcMinimumVersion: floor });\n\t\t\tawait compileCpanXsVariant({ packageRoot: runtimePackage, perl });\n\t\t\truntimeArchive = await archiveCpanPackage({ packageRoot: runtimePackage, outputRoot: join(first.directory, \"archives\") });\n\t\t\tbuildRuntime = await installCpanArchive({ archive: runtimeArchive.path\n\t\t\t\t, workingRoot: first.directory\n\t\t\t\t, prefix: join(first.directory, \"build-runtime\")\n\t\t\t\t, perl, mode: \"prebuilt-only\" });\n\t\t}\n\t\tcatch(error)\n\t\t{ throw new Error(errorText(error), { cause: error }); }\n\t});\n\tif(!buildRuntime) return;\n",
+          "previous": "\tawait stageCpanPackage({ outputRoot: runtimePackage, runtimeRoot, leanPrefix, glibcMinimumVersion: floor });\n\tawait compileCpanXsVariant({ packageRoot: runtimePackage, perl });\n\tconst runtimeArchive = await archiveCpanPackage({ packageRoot: runtimePackage, outputRoot: join(first.directory, \"archives\") });\n\tconst buildRuntime = await installCpanArchive({ archive: runtimeArchive.path\n\t\t, workingRoot: first.directory\n\t\t, prefix: join(first.directory, \"build-runtime\")\n\t\t, perl, mode: \"prebuilt-only\" });\n"
+        },
+        {
+          "start": 16043,
+          "current": "\t\tawait t.test(context.names.root, { timeout: 210_000 }, async () => {\n",
+          "previous": "\t\tawait t.test(context.names.root, async () => {\n"
+        },
+        {
+          "start": 20006,
+          "current": "\tawait t.test(\"dependency drift during C compilation rejects the output\", { timeout: 90_000 }, async t => {\n",
+          "previous": "\tawait t.test(\"dependency drift during C compilation rejects the output\", async t => {\n"
+        },
+        {
+          "start": 21041,
+          "current": "\tawait t.test(\"declared C inputs do not authorize unreviewed foreign implementations\", { timeout: 90_000 }, async t => {\n",
+          "previous": "\tawait t.test(\"declared C inputs do not authorize unreviewed foreign implementations\", async t => {\n"
+        }
+      ]
+    },
+    {
+      "baseline": "6f7acbf2ca923a02718cb052b1c75846a47a4b0e",
+      "path": "tests/php-native-package.test.mjs",
+      "previousSha256": "7470189e7c7b4616edc9110f1be109472f7a2e416388148c702c2f1864de7b21",
+      "currentSha256": "74fef39a65b02f798db09b8f625523eacbc94a5ed549b325736308819f8c1e43",
+      "edits": [
+        {
+          "start": 5682,
+          "current": "    const extension = join(first, \"lib/php/lean_alpha.so\");\n    const runtime = join(first, \"lib/liblean_bridge_native.so\");\n    assert.match((await run(\"readelf\", [\"-d\", runtime])).stdout, /\\(FLAGS_1\\).*\\bNODELETE\\b/);\n",
+          "previous": "      const extension = join(first, \"lib/php/lean_alpha.so\");\n"
+        }
+      ]
+    },
+    {
+      "baseline": "6f7acbf2ca923a02718cb052b1c75846a47a4b0e",
+      "path": "tests/php-native-runtime.test.mjs",
+      "previousSha256": "4b959837ab3b77c193d862db18152f5c31b0da2a84fbbdddba749e997be03356",
+      "currentSha256": "f620dcc612a82726251584fb8138ab57d0b0b8132c1bc266cebf58b1787e6eb9",
+      "edits": [
+        {
+          "start": 9251,
+          "current": "      , \"-Wl,-z,nodelete\"\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
       "baseline": "9707b22d7aecda95e6b5d29f736b39ae7d8f7eba",
       "path": "docs/php.md",
       "previousSha256": "469e98ea92036d44cf0c9db6bef2032236110c95f0351abfdd8de8a1a5d8703d",

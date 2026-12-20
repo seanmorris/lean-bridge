@@ -53,7 +53,9 @@ and build revisions cannot be packaged for deployment.
   `thumbnails/` and rebuild. Name slugs to recapture only those demos. A demo
   without a thumbnail fails the build.
 - The home hero shows the bridge model `hero/lean-bridge.glb` beside the
-  text where the page is at least 1040 px wide. `hero-model.mjs` draws it
+  text where the page is at least 1040 px wide. A theme-matched picture
+  appears first. Pointer movement loads `hero-model.mjs` unless the reader
+  prefers reduced motion or is using a touchscreen. It draws the bridge
   with WebGL and no library: flat colors under one sun, ink lines on hard
   edges, and a turn of a few degrees toward the pointer. Without script or
   WebGL the figure shows `hero/lean-bridge-dark.webp` or

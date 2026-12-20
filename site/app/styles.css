@@ -103,12 +103,12 @@ code { overflow-wrap: anywhere; }
 /* The bridge model stands to the right of the text where the page is wide enough for both. It is drawn
    by hero-model.mjs; without script or WebGL the figure holds a picture of the same view. */
 .hero-model { display: none; margin: 0; aspect-ratio: 3 / 2; }
-.hero-model canvas, .hero-model img { display: block; width: 100%; height: 100%; }
-.hero-model canvas { opacity: 0; transition: opacity .4s; }
-.hero-model[data-state="model"] canvas { opacity: 1; }
+.hero-model canvas { display: block; width: 100%; height: 100%; }
 @media (min-width: 1040px) {
 	.home-hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
 	.hero-model { display: block; }
+	.hero-model:not([data-state="model"]) { background: url("./hero/lean-bridge-dark.webp") center / contain no-repeat; }
+	.light .hero-model:not([data-state="model"]) { background-image: url("./hero/lean-bridge-light.webp"); }
 }
 .home-hero h1 { max-width: 880px; margin-bottom: 20px; font-size: clamp(2.1rem, 3.9vw, 3.4rem); line-height: 1.08; text-wrap: balance; }
 .home-hero .lede { margin-bottom: 20px; }

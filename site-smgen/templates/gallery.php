@@ -41,7 +41,7 @@ $guide = static function (string $route) use ($site, $escape, $url) {
 </ul>
 <div class="hero-actions"><a class="action-link" href="<?= $url('/demos/') ?>">Explore the demos →</a><a class="text-link" href="<?= $url('/docs/') ?>">Read the documentation →</a></div>
 </div>
-<figure class="hero-model" aria-hidden="true" data-hero-model="<?= $url('assets/hero/lean-bridge.glb') ?>" data-dark="<?= $url('assets/hero/lean-bridge-dark.webp') ?>" data-light="<?= $url('assets/hero/lean-bridge-light.webp') ?>"><noscript><img src="<?= $url('assets/hero/lean-bridge-dark.webp') ?>" alt="" width="1120" height="748"></noscript></figure>
+<figure class="hero-model" aria-hidden="true" data-hero-model="<?= $url('assets/hero/lean-bridge.glb') ?>"></figure>
 </header>
 <section class="home-steps" aria-label="From Lean source to an installed package">
 <ol class="value-steps">

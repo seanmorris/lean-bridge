@@ -49,10 +49,26 @@ try
 		if(response.status() >= 400) errors.push(response.status() + ' ' + response.url());
 	});
 	await page.goto(server.url);
-	// The hero's bridge is drawn where WebGL is available; elsewhere the figure shows its picture.
+	const scriptBytes = async script => gzipSync(Buffer.from(await (await fetch(script)).arrayBuffer())).length;
+	let homeBytes = 0;
+	for(const script of scripts) homeBytes += await scriptBytes(script);
+	console.log('Home:', homeBytes, 'gzip bytes of initial JS');
+	assert(homeBytes <= 8 * 1024, 'Initial scripts exceed the 8 KiB home budget');
+	const hero = page.locator('.hero-model');
+	const poster = () => hero.evaluate(node => globalThis.getComputedStyle(node).backgroundImage);
+	assert.match(await poster(), /lean-bridge-(dark|light)\.webp/);
+	await page.setViewportSize({ width: 390, height: 900 });
+	await page.mouse.move(200, 100);
+	assert(!await hero.isVisible());
+	await page.setViewportSize({ width: 1600, height: 900 });
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.mouse.move(1000, 300);
+	assert(!requests.some(path => /hero-model\.mjs|lean-bridge\.glb/.test(path)));
+	await page.emulateMedia({ reducedMotion: 'no-preference' });
+	await page.mouse.move(1050, 300);
 	await page.waitForFunction(() => ['model', 'picture'].includes(globalThis.document.querySelector('.hero-model')?.dataset.state));
-	assert.equal(await page.locator('.hero-model > :is(canvas, img)').count(), 1);
-	assert(await page.locator('.hero-model > :is(canvas, img)').isVisible());
+	if(await hero.getAttribute('data-state') === 'model') assert(await hero.locator('canvas').isVisible());
+	else assert.match(await poster(), /lean-bridge-(dark|light)\.webp/);
 	const dates = await checkIndexes(page, identity.siteBase);
 	await checkMetadata(page, dates);
 	assert.equal(await page.locator('.demo-card').count(), featuredDemos.length);
@@ -119,10 +135,10 @@ try
 	let bytes = 0;
 	for(const script of scripts)
 	{
-		assert.match(script, /\/(?:assets\/(?:links|navigation|gallery-filter|hero-model)\.mjs|__smgen-assistant\/loader\.js)$/);
-		// Only the gallery loads its filter and only the home page its model, so both are outside the guide budget.
-		if(/\/assets\/(?:gallery-filter|hero-model)\.mjs$/.test(script)) continue;
-		bytes += gzipSync(Buffer.from(await (await fetch(script)).arrayBuffer())).length;
+		assert.match(script, /\/(?:assets\/(?:links|navigation|gallery-filter|hero|hero-model)\.mjs|__smgen-assistant\/loader\.js)$/);
+		// The gallery filter and the home page's poster and model aren't guide scripts.
+		if(/\/assets\/(?:gallery-filter|hero|hero-model)\.mjs$/.test(script)) continue;
+		bytes += await scriptBytes(script);
 	}
 	console.log(docPages.length, 'guides, three widths;', bytes, 'gzip bytes of guide JS');
 	assert(bytes <= 8 * 1024, 'Initial scripts exceed the 8 KiB guide budget');

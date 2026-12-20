@@ -307,22 +307,17 @@ function prepare(gl, meshes)
 }
 
 /**
- * Show the model in a figure. The figure names the model file and the two
- * pictures to fall back on in its data attributes.
+ * Replace the theme-matched poster after the first pointer movement.
  *
  * @param figure - Element marked data-hero-model.
+ * @param firstMove - Pointer movement that requested this module.
  */
-async function mountHeroModel(figure)
+export async function mountHeroModel(figure, firstMove)
 {
 	const root = document.documentElement;
 	const darkPage = () => !root.classList.contains('light');
 	const picture = () => {
-		const image = document.createElement('img');
-		const show = () => { image.src = darkPage() ? figure.dataset.dark : figure.dataset.light; };
-		image.alt = '';
-		show();
-		new globalThis.MutationObserver(show).observe(root, { attributes: true, attributeFilter: ['class'] });
-		figure.replaceChildren(image);
+		figure.replaceChildren();
 		figure.dataset.state = 'picture';
 	};
 	const canvas = document.createElement('canvas');
@@ -386,30 +381,11 @@ async function mountHeroModel(figure)
 	new globalThis.MutationObserver(redraw).observe(root, { attributes: true, attributeFilter: ['class'] });
 	canvas.addEventListener('webglcontextlost', event => {
 		event.preventDefault();
+		seen = false;
 		globalThis.cancelAnimationFrame(pending);
 		picture();
 	});
 	figure.replaceChildren(canvas);
+	point(firstMove);
 	redraw();
 }
-
-/**
- * Load the model once the hero has two columns: it stands beside the text, so
- * a narrow page never fetches it.
- *
- * @param figure - Element marked data-hero-model.
- */
-function showHeroModel(figure)
-{
-	const wide = globalThis.matchMedia('(min-width: 1040px)');
-	const start = () => {
-		if(!wide.matches || figure.dataset.state) return;
-		figure.dataset.state = 'loading';
-		mountHeroModel(figure);
-	};
-	wide.addEventListener('change', start);
-	start();
-}
-
-const marked = document.querySelector('[data-hero-model]');
-if(marked) showHeroModel(marked);

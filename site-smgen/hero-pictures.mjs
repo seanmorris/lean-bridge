@@ -27,10 +27,9 @@ try
 		await context.addInitScript(([key, value]) => globalThis.localStorage.setItem(key, value), [themeStorageKey, theme]);
 		const page = await context.newPage();
 		await page.goto(server.url);
+		await page.mouse.move(672, 400);
 		const figure = page.locator('.hero-model[data-state="model"]');
 		await figure.waitFor();
-		// The canvas fades in.
-		await page.waitForTimeout(800);
 		// Without the page's own background the capture keeps the model's transparency.
 		await page.addStyleTag({ content: ':root, body { background: transparent !important; }' });
 		const png = await figure.screenshot({ omitBackground: true });
