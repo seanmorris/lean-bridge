@@ -36,7 +36,16 @@ code { overflow-wrap: anywhere; }
 .section-heading { margin-bottom: 24px; }
 .section-heading h2 { margin-bottom: 12px; }
 .section-heading p:not(.eyebrow) { max-width: 80ch; color: var(--muted); }
-.audience-section, .business-explainer { margin-bottom: 56px; padding-top: 30px; border-top: 1px solid var(--line); }
+.home-steps, .audience-section { margin-bottom: 56px; padding-top: 30px; border-top: 1px solid var(--line); }
+/* What each step adds: the chain from Lean source to an installed package. One column per step, its value as the heading. */
+.value-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 56px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.value-steps > li { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 4px 0; counter-increment: step; }
+.value-steps > li + li::before { content: ""; position: absolute; top: 0; bottom: 0; left: -28px; border-left: 1px solid var(--line); }
+.step-name { margin: 0 0 10px; color: var(--ink); font: 700 .95rem/1.4 ui-monospace, monospace; }
+.step-name::before { content: counter(step); margin-right: 10px; color: var(--cyan); }
+.value-steps h3 { margin-bottom: 10px; }
+.value-steps li > p:not(.step-name) { margin-bottom: 16px; color: var(--muted); }
+.value-steps li > a { margin-top: auto; align-self: start; }
 /* Where to start: one panel per reader, each with the first guides in order. */
 .start-paths { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .start-path { display: flex; flex-direction: column; min-width: 0; padding: 22px 24px; border: 1px solid var(--line); border-radius: 8px; background: #0c1727; }
@@ -47,13 +56,6 @@ code { overflow-wrap: anywhere; }
 .start-path ol > li > a { font-weight: 600; }
 .start-path .hero-targets { margin-top: 10px; }
 .start-path > .text-link { margin-top: auto; }
-.three-up { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.three-up > * { padding: 26px; border-right: 1px solid var(--line); }
-.three-up > :last-child { border-right: 0; }
-.three-up p { color: var(--muted); }
-.explainer-points { background: none; border: 0; }
-.explainer-points > * { padding: 8px 24px; }
-.explainer-points > :first-child { padding-left: 0; }
 /* Demo cards: a picture of the demo, what it applies to, its name, and what Lean proves. Mint marks Lean's part. */
 .demo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .demo-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: #0c1727; transition: border-color .15s; }
@@ -156,16 +158,20 @@ code { overflow-wrap: anywhere; }
 .guide-links span { display: block; font-size: .85rem; color: var(--muted); font-weight: 400; margin-top: 5px; }
 .not-found { min-height: 65vh; padding-top: 72px; }
 @media (max-width: 1150px) { .docs-layout { grid-template-columns: 210px minmax(0, 1fr); gap: 30px; } .doc-outline { display: none; } .demo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Three columns of prose get too narrow below 900 px, so the steps stack there. */
+@media (max-width: 900px) {
+	.value-steps { grid-template-columns: 1fr; }
+	.value-steps > li + li { margin-top: 22px; padding-top: 22px; border-top: 1px solid var(--line); }
+	.value-steps > li + li::before { content: none; }
+	.value-steps li > p:not(.step-name) { max-width: 70ch; }
+}
 @media (max-width: 760px) {
 	.site-main, .site-footer, .docs-layout { width: calc(100% - 28px); }
 	.site-main { padding-top: 28px; }
 	.home-hero { padding-top: 12px; }
-	.three-up, .demo-grid, .start-paths { grid-template-columns: 1fr; }
+	.demo-grid, .start-paths { grid-template-columns: 1fr; }
 	.gallery-search { flex-basis: 100%; }
 	.gallery-path ol { grid-template-columns: 1fr; }
-	.three-up > * { border-right: 0; border-bottom: 1px solid var(--line); padding: 22px; }
-	.three-up > :last-child { border-bottom: 0; }
-	.explainer-points > *, .explainer-points > :first-child { padding: 20px 0; }
 	.docs-layout { grid-template-columns: minmax(0, 1fr); gap: 0; }
 	.docs-sidebar { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 18px 0; }
 	.docs-sidebar nav { display: grid; gap: 8px; margin-top: 12px; }
