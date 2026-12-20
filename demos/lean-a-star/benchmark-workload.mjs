@@ -69,6 +69,13 @@ export const createBenchmark = async ({ width = 36, height = 28, seed = 0xa57a }
 	const request = makeWorkload(width, height, seed);
 	const solve = await prepareSearch(request);
 	const javascriptSearch = prepareJavascriptSearch(request);
+	const check = (lean, javascript) => {
+		if(lean.usedFallback) throw new Error("A* benchmark unexpectedly used its reference fallback");
+		if(lean.kind !== javascript.kind || lean.cost !== javascript.cost
+			|| !sameArray(lean.path, javascript.path)
+			|| !sameArray(lean.expanded, javascript.expanded))
+			throw new Error("Lean and JavaScript A* disagree on the path or expansion order");
+	};
 	const sample = (index = 0) => {
 		let lean;
 		let javascript;
@@ -76,15 +83,14 @@ export const createBenchmark = async ({ width = 36, height = 28, seed = 0xa57a }
 		{ javascript = measureSyncBenchmark(javascriptSearch, 4); lean = measureSyncBenchmark(solve, 4); }
 		else
 		{ lean = measureSyncBenchmark(solve, 4); javascript = measureSyncBenchmark(javascriptSearch, 4); }
-		if(lean.result.usedFallback) throw new Error("A* benchmark unexpectedly used its reference fallback");
-		if(lean.result.kind !== javascript.result.kind || lean.result.cost !== javascript.result.cost
-			|| !sameArray(lean.result.path, javascript.result.path)
-			|| !sameArray(lean.result.expanded, javascript.result.expanded))
-			throw new Error("Lean and JavaScript A* disagree on the path or expansion order");
+		check(lean.result, javascript.result);
 		return {
 			leanMs: lean.milliseconds, javascriptMs: javascript.milliseconds
 			, expanded: lean.result.expanded.length, cost: lean.result.cost
 		};
 	};
-	return { sample, vertexCount: request.vertexCount, edgeCount: request.targets.length, dispose: solve.dispose };
+	return { sample, solve, javascript: javascriptSearch, check
+		, vertexCount: request.vertexCount
+		, edgeCount: request.targets.length
+		, dispose: solve.dispose };
 };

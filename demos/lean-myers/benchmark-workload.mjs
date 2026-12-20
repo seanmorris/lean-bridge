@@ -44,6 +44,11 @@ export const createBenchmark = async configuration => {
 	const solve = await prepareDiff({ before, after });
 	const javascript = prepareJavascript(before, after);
 	const expected = solveOracle(before, after).distance;
+	const check = (lean, js) => {
+		if(lean.usedFallback) throw new Error("Benchmark entered the exhaustive reference fallback");
+		verifyResult(before, after, lean, expected);
+		verifyResult(before, after, js, expected);
+	};
 	const sample = (index = 0) => {
 		let lean;
 		let js;
@@ -51,11 +56,10 @@ export const createBenchmark = async configuration => {
 		{ js = measureSyncBenchmark(javascript, 4); lean = measureSyncBenchmark(solve, 4); }
 		else
 		{ lean = measureSyncBenchmark(solve, 4); js = measureSyncBenchmark(javascript, 4); }
-		if(lean.result.usedFallback) throw new Error("Benchmark entered the exhaustive reference fallback");
-		verifyResult(before, after, lean.result, expected);
-		verifyResult(before, after, js.result, expected);
+		check(lean.result, js.result);
 		return { leanMs: lean.milliseconds, javascriptMs: js.milliseconds };
 	};
-	return { sample, beforeLength: before.length, afterLength: after.length
+	return { sample, solve, javascript, check
+		, beforeLength: before.length, afterLength: after.length
 		, distance: expected, dispose: solve.dispose };
 };

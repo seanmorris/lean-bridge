@@ -259,6 +259,7 @@ test("two native PHP components execute through one real Lean runtime and identi
       , "-pthread"
       , "-luv"
       , "-ldl"
+      , "-Wl,-z,nodelete"
       , "-Wl,-soname,liblean_bridge_native.so"
       , "-o"
       , runtimeLibrary

@@ -154,6 +154,10 @@ test("callback Subtype browser workflow cannot narrow engines, routes or retaine
 		, "uses: actions/checkout@v6"
 		, "fetch-depth: 0"
 		, "persist-credentials: false"
+		, "filter: blob:none"
+		, "sparse-checkout-cone-mode: false"
+		, "!/docs/evidence/*"
+		, "bash scripts/prepare-browser-runner.sh"
 		, 'node-version: "22"'
 		, "npm ci --ignore-scripts --no-audit --no-fund"
 		, "bash scripts/install-playwright-browsers.sh chromium firefox webkit"
@@ -172,6 +176,9 @@ test("callback Subtype browser workflow cannot narrow engines, routes or retaine
 		, ["  workflow_dispatch:\n", "  pull_request:\n  workflow_dispatch:\n"]
 		, ["contents: read", "contents: write"]
 		, ["persist-credentials: false", "persist-credentials: true"]
+		, ["filter: blob:none", ""]
+		, ["!/docs/evidence/*", "/docs/evidence/*"]
+		, ["bash scripts/prepare-browser-runner.sh", "true"]
 		, ["chromium firefox webkit", "chromium"]
 		, ["npm ci --ignore-scripts", "npm install"]
 		, ["nix build .#component-build-engine", "true missing-engine"]
@@ -191,6 +198,9 @@ test("callback Subtype browser workflow cannot narrow engines, routes or retaine
 			"on:\n  workflow_dispatch:\n"
 			, "permissions:\n  contents: read\n"
 			, "persist-credentials: false"
+			, "filter: blob:none"
+			, "!/docs/evidence/*"
+			, "bash scripts/prepare-browser-runner.sh"
 			, "bash scripts/install-playwright-browsers.sh chromium firefox webkit"
 			, "npm ci --ignore-scripts --no-audit --no-fund"
 			, "nix build .#component-build-engine --out-link build/locked-lake-engine"

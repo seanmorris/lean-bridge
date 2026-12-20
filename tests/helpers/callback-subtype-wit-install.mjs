@@ -4,7 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
-import { access, readFile, readdir, rename, rm } from "node:fs/promises";
+import { access, readFile, readdir, readlink, realpath, rename, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { nativeArtifactPaths, verifyNativeFiles } from "../../src/build/native-artifacts.mjs";
@@ -40,8 +40,8 @@ export const closeCallbackSubtypeWit = async options => {
 	const libraries = Object.fromEntries(Object.entries(receipt.files)
 		.filter(([path]) => /^lib\/[^/]+\.so(?:\.[0-9]+)*$/u.test(path)));
 	assert.ok(Object.keys(libraries).length > 1);
-	const binary = join(root, "consumer");
-	const runpath = `$ORIGIN/${packageName}/lib`;
+	const binary = join(root, "bin/consumer");
+	const runpath = "$ORIGIN/../lib";
 	const dynamic = (await runCopied("/usr/bin/readelf", ["--dynamic", binary], root)).stdout;
 	assert.deepEqual([...dynamic.matchAll(/\((?:RUNPATH|RPATH)\)[^\n]*\[([^\]]*)\]/gu)].map(match => match[1]), [runpath]);
 	const executableSha256 = await digest(binary);
@@ -51,9 +51,14 @@ export const closeCallbackSubtypeWit = async options => {
 	await rename(root, relocated);
 	await assert.rejects(access(root), { code: "ENOENT" });
 	await assert.rejects(access(handoff), { code: "ENOENT" });
-	assert.deepEqual((await readdir(relocated)).sort(), ["consumer", packageName].sort());
-	assert.deepEqual(await nativeArtifactPaths(relocated), ["consumer"
-		, ...[...Object.keys(receipt.files), "lean-bridge-package.json"].map(path => `${packageName}/${path}`)].sort());
+	// Only the two application links are allowed. Keep symlink rejection
+	// intact inside both the package and the executable directory.
+	assert.deepEqual((await readdir(relocated)).sort(), ["bin", "consumer", "lib", packageName].sort());
+	assert.equal(await readlink(join(relocated, "consumer")), "bin/consumer");
+	assert.equal(await readlink(join(relocated, "lib")), `${packageName}/lib`);
+	assert.deepEqual(await nativeArtifactPaths(join(relocated, "bin")), ["consumer"]);
+	assert.deepEqual(await nativeArtifactPaths(join(relocated, packageName)), [...Object.keys(receipt.files), "lean-bridge-package.json"].sort());
+	assert.equal(await digest(join(relocated, "consumer")), executableSha256);
 	const observations = [];
 	for(let attempt = 0; attempt < 2; attempt++)
 	{
@@ -62,7 +67,8 @@ export const closeCallbackSubtypeWit = async options => {
 		const observation = JSON.parse(result.stdout);
 		assert.equal(observation.checks, expectedChecks);
 		const expected = Object.keys(libraries).map(path => join(relocated, packageName, path)).sort();
-		assert.deepEqual(observation.loadedLibraries.filter(path => path.startsWith(`${relocated}/`)).sort(), expected);
+		const loaded = observation.loadedLibraries.filter(path => path.startsWith(`${relocated}/`));
+		assert.deepEqual((await Promise.all(loaded.map(path => realpath(path)))).sort(), expected);
 		observations.push(observation);
 	}
 	assert.deepEqual(observations[0], observations[1]);

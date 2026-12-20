@@ -230,20 +230,31 @@ test("Lake rejects incomplete, stale and unsupported build inputs", { skip: !ena
 		});
 });
 
-test("locked native builds relocate identically and run through installed Perl packages", { skip: !enabled, timeout: 300_000 }, async t => {
+// Two pairs of independent builds, followed by two rejection probes. A slow
+// relocation build must not consume the rejection probes' time allowance.
+test("locked native builds relocate identically and run through installed Perl packages", { skip: !enabled, timeout: 720_000 }, async t => {
 	const first = await lakeWorkspaceFixture(t);
 	const runtimeRoot = join(first.directory, "runtime");
-	await buildNativeSharedRuntime({ outputRoot: runtimeRoot, leanPrefix });
 	const runtimePackage = join(first.directory, "runtime-package");
-	await stageCpanPackage({ outputRoot: runtimePackage, runtimeRoot, leanPrefix, glibcMinimumVersion: floor });
-	await compileCpanXsVariant({ packageRoot: runtimePackage, perl });
-	const runtimeArchive = await archiveCpanPackage({ packageRoot: runtimePackage, outputRoot: join(first.directory, "archives") });
-	const buildRuntime = await installCpanArchive({ archive: runtimeArchive.path
-		, workingRoot: first.directory
-		, prefix: join(first.directory, "build-runtime")
-		, perl, mode: "prebuilt-only" });
+	let runtimeArchive, buildRuntime;
+	await t.test("build and install the shared CPAN runtime", { timeout: 120_000 }, async () => {
+		try
+		{
+			await buildNativeSharedRuntime({ outputRoot: runtimeRoot, leanPrefix });
+			await stageCpanPackage({ outputRoot: runtimePackage, runtimeRoot, leanPrefix, glibcMinimumVersion: floor });
+			await compileCpanXsVariant({ packageRoot: runtimePackage, perl });
+			runtimeArchive = await archiveCpanPackage({ packageRoot: runtimePackage, outputRoot: join(first.directory, "archives") });
+			buildRuntime = await installCpanArchive({ archive: runtimeArchive.path
+				, workingRoot: first.directory
+				, prefix: join(first.directory, "build-runtime")
+				, perl, mode: "prebuilt-only" });
+		}
+		catch(error)
+		{ throw new Error(errorText(error), { cause: error }); }
+	});
+	if(!buildRuntime) return;
 	for(const context of [first, await lakeWorkspaceFixture(t, "telemetry")])
-		await t.test(context.names.root, async () => {
+		await t.test(context.names.root, { timeout: 210_000 }, async () => {
 			const rootPath = await customLakeRoot(context);
 			await nativeLakeInput(context);
 			await elaboratedLakeApi(context, rootPath);
@@ -300,7 +311,7 @@ test("locked native builds relocate identically and run through installed Perl p
 			assert.equal(result.stdout, context.names.root === "Shop" ? "12" : "15");
 			assert.deepEqual(await lakeInputState(context.workspace), before);
 		});
-	await t.test("dependency drift during C compilation rejects the output", async t => {
+	await t.test("dependency drift during C compilation rejects the output", { timeout: 90_000 }, async t => {
 		const context = await lakeWorkspaceFixture(t);
 		const wrapper = join(context.directory, "mutating-cc.mjs");
 		await saveLakeFile(context.directory, "mutating-cc.mjs", `#!/usr/bin/env node\nimport { writeFileSync } from "node:fs";\nimport { spawnSync } from "node:child_process";\nif (process.argv.includes("-c")) writeFileSync(${JSON.stringify(join(context.local, "Catalog.lean"))}, "def Catalog.changed : Nat := 99\\n");\nconst result = spawnSync("cc", process.argv.slice(2), { stdio: "inherit" });\nprocess.exit(result.status ?? 1);\n`);
@@ -309,7 +320,7 @@ test("locked native builds relocate identically and run through installed Perl p
 		await assert.rejects(() => buildNativeComponent({ projectRoot: context.root, outputRoot, runtimeRoot, leanPrefix, cc: wrapper }), /Lake dependency sources changed during compilation/);
 		await assert.rejects(() => readFile(join(outputRoot, "native-component.json")), { code: "ENOENT" });
 	});
-	await t.test("declared C inputs do not authorize unreviewed foreign implementations", async t => {
+	await t.test("declared C inputs do not authorize unreviewed foreign implementations", { timeout: 90_000 }, async t => {
 		const context = await lakeWorkspaceFixture(t);
 		await nativeLakeInput(context, true);
 		const outputRoot = join(context.directory, "rejected-foreign");

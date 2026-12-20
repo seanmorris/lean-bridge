@@ -15,11 +15,11 @@
     "lean-dinic/lakefile.toml": "48eab279802b53f2abd35ba5953585f183f54b5251ab3902a7f9b5d91a89b627",
     "lean-dinic/lean-bridge.exports.json": "c04ff674f441936cd6d0d6032165084417b1d6dfe9bdd7dcbe6d5f71e3dce6cf",
     "lean-dinic/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-dinic/runtime/lean-dinic.mjs": "4b62f670c403d9319ee4d5af70046280c1e74acbe77ba4c1dea37f8ce9212b4d",
-    "lean-dinic/runtime/lean-dinic.wasm": "01b2f1e6871cc207b08e0a964c04cf212c678cbbb409498821e092e4b958882a",
+    "lean-dinic/runtime/lean-dinic.mjs": "093be38bea58861153acc45022d3e67bf87d4a8737eab134f949133f4d12ff33",
+    "lean-dinic/runtime/lean-dinic.wasm": "448e631a6a385ac593af458c50747b01fcda2bb531b13d46e6bf5885ad6ad66d",
     "shared/gallery-B-HxJaYv.wasm": "bfcaecde6dba0584f8abb11ca1b22888ccabe3c7131583e9a751d5aae433e345",
     "shared/gallery-eWKibnXT.mjs": "7ae6a0200df00d74f0a6f8342fbfc21e2b335faceedf0371ec19050d8632c738"
   },
-  "receipt": "4d39308ce863f91fe468ba04cd87e25bb70ceeac71c613b6a67d425eccb4b923",
+  "receipt": "e7815e9a3a323693ad46072a383de5eda9f7098924b973a35acc0fef63578e71",
   "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean MaximumFlow.Problem. */\nexport interface Problem extends LeanLease {\n  readonly [leanResource]: \"lean:MaximumFlow.Problem\";\n}\n\n/** Validate and snapshot packed 32-bit inputs for repeated queries.  */\nexport function prepare(arg0: number, arg1: number, arg2: number, arg3: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Problem }>);\n\n/** Call MaximumFlow.solve. */\nexport function solve(arg0: Problem): Uint8Array;\n\n/** Call MaximumFlow.solveTotal. */\nexport function solveTotal(arg0: Problem): Uint8Array;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  prepare: typeof prepare;\n  solve: typeof solve;\n  solveTotal: typeof solveTotal;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
 }

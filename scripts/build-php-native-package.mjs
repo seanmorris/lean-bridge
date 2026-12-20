@@ -224,6 +224,9 @@ const build = async ({ manifest: manifestPath, output: outputPath }) => {
 			, "-pthread"
 			, "-luv"
 			, "-ldl"
+			// Zend dlcloses extensions at shutdown. Lean's process-wide libuv
+			// thread can still be executing this DSO after the last request.
+			, "-Wl,-z,nodelete"
 			, "-Wl,-soname,liblean_bridge_native.so"
 			, "-o", runtimeLibrary
 		], { env: epochEnvironment });

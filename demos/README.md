@@ -47,6 +47,8 @@ node demos/lean-dinic/benchmark.mjs --assert
 
 These commands enforce the CLI workloads' regression limits and report the measured timings and ratios. A passing limit does not establish parity with JavaScript. Keep matched inputs, output requirements, preparation boundaries, and result checks when changing a workload. The [benchmark-reading guide](../docs/concepts/benchmarks.md) explains browser samples and comparisons; each demo's README identifies its timed work.
 
+Run `node demos/check-benchmarks.mjs` to check all 13 benchmark suites against the built packages. Each suite runs in a separate process. If a suite fails, the runner continues and lists all failed suites at the end.
+
 Before handing off changes that affect the collection, run the complete proof builds, runtime suites, benchmark assertions, and site assembly:
 
 ```sh

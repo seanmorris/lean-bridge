@@ -51,15 +51,22 @@ const runNative = async ({ packageRoot, sourcePath }) => {
 	const composerRoot = join(packageRoot, "share/php/component");
 	await run("composer", ["dump-autoload", "--quiet", "--no-interaction"], { cwd: composerRoot });
 	const extension = join(packageRoot, "lib/php/lean_alpha.so");
-	const { stdout, stderr } = await run("php", ["-n", "-d", `extension=${extension}`, sourcePath], {
-		env: {
-			...process.env,
-			LEAN_BRIDGE_CONFORMANCE_PACKAGE_ROOT: composerRoot
-			, LEAN_BRIDGE_CONFORMANCE_AUTOLOAD: join(composerRoot, "vendor/autoload.php")
-		}
-	});
-	if(stderr !== "") throw new Error(`native PHP conformance wrote stderr: ${stderr}`);
-	return JSON.parse(stdout);
+	const env = {
+		...process.env
+		, LEAN_BRIDGE_CONFORMANCE_PACKAGE_ROOT: composerRoot
+		, LEAN_BRIDGE_CONFORMANCE_AUTOLOAD: join(composerRoot, "vendor/autoload.php")
+	};
+	// A shutdown crash can occur after the complete JSON has been printed.
+	// Require every fresh process to exit cleanly; never retry a failure.
+	let observation;
+	for(let i = 0; i < 8; i++)
+	{
+		const { stdout, stderr } = await run("php", ["-n", "-d", `extension=${extension}`, sourcePath], { env });
+		if(stderr !== "") throw new Error(`native PHP conformance wrote stderr: ${stderr}`);
+		if(i && stdout !== observation) throw new Error("native PHP conformance changed across processes");
+		observation = stdout;
+	}
+	return JSON.parse(observation);
 };
 
 const runPhpWasm = async ({ packageRoot, source }) => {
