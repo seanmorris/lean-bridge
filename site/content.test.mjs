@@ -15,6 +15,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import manifest from '../demos/manifest.json' with { type: 'json' };
 import contributingCompatibility from '../tests/fixtures/documentation/contributing-compatibility.json' with { type: 'json' };
 import { demos, docPages, prerenderPaths } from './registry.mjs';
+import { opensNewTab } from './link-target.mjs';
 import routes from './app/routes.ts';
 import {
 	compileDocumentationPage, generateSiteContent
@@ -27,6 +28,14 @@ import {
 const root = fileURLToPath(new URL('../', import.meta.url));
 const revision = '1234567890abcdef1234567890abcdef12345678';
 const page = docPages.find(entry => entry.id === 'javascript-typescript');
+
+test('external links and non-HTML files open separately from local pages', () => {
+	const origin = 'https://seanmorris.github.io';
+	for(const href of ['rss.xml', '../llms.txt?raw=1', '/build-identity.json#commit', origin + '/file.PDF', 'https://example.com/'])
+		assert.equal(opensNewTab(href, origin), true, href);
+	for(const href of ['#name.xml', '?q=spec.txt', '../docs/', '/v1.0/guide', './index.HTML', origin + '/index.htm', 'mailto:a@example.com'])
+		assert.equal(opensNewTab(href, origin), false, href);
+});
 
 test('registry preserves all artifacts and routes every demo through React', () => {
 	assert.equal(demos.length, manifest.demos.length);

@@ -34,8 +34,8 @@ editing sources. The social card build and tests use `CHROMIUM_PATH`, system Chr
   Guides work without JavaScript. Search loads its index on demand.
 - `links.mjs` adapts SMGen’s hover and mouse-down behavior for internal
   pages. A 75 ms hover hints that the browser should fetch the HTML, unless
-  the connection reports data saving or 2G. External web links open in a
-  new tab even without JavaScript. Shortcuts, downloads and same-page
+  the connection reports data saving or 2G. External web links and links to
+  non-HTML files open in a new tab even without JavaScript. Shortcuts, downloads, and same-page
   fragments keep their native behavior.
 - Edit what each demo says about itself in `../site/demo-presentation.mjs`:
   its name, what it applies to, what the demo's application does, what it

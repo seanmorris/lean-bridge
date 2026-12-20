@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { parseFragment, serialize } from 'parse5';
 import { createHighlighter } from 'shiki';
 import { docPages } from '../site/registry.mjs';
+import { opensNewTab } from '../site/link-target.mjs';
 import { rewriteDocumentationLink, validateDocumentationAnchors } from '../scripts/generate-site-content.mjs';
 
 const text = node => node.value ?? (node.childNodes ?? []).map(text).join('');
@@ -43,8 +44,7 @@ function processArticle(body, page, options, highlighter)
 			{
 				href.value = rewriteDocumentationLink(href.value, page, options);
 				// Repository paths may have become GitHub links during rewriting.
-				const external = /^https?:/i.test(href.value) && new URL(href.value).origin !== options.origin;
-				if(external && !node.attrs.some(attr => attr.name === 'download'))
+				if(opensNewTab(href.value, options.origin) && !node.attrs.some(attr => attr.name === 'download'))
 				{
 					const rel = new Set(node.attrs.find(attr => attr.name === 'rel')?.value.split(/\s+/));
 					rel.delete('opener');

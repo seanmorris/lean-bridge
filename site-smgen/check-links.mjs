@@ -48,6 +48,14 @@ export async function checkLinks(browser, home)
 		});
 		assert(native, 'Modified clicks, anchors, offsite links and feeds should remain native');
 
+		const [file] = await Promise.all([
+			page.waitForEvent('popup', { timeout: 5000 })
+			, page.locator('.footer-links a[href$="/llms.txt"]').click()
+		]);
+		await file.waitForURL(home + 'llms.txt');
+		await file.close();
+		assert.equal(page.url(), home, 'Opening a file keeps the original page in place');
+
 		// Block the synthetic activation so mouseup happens on the same document.
 		await card.evaluate(el => {
 			const anchor = el.closest('a');

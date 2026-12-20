@@ -9,6 +9,7 @@ import type { MDXComponents } from "mdx/types";
 import { Link, useLocation } from "react-router";
 import { pages } from "../../../build/site-content/metadata.mjs";
 import { docPages } from "../../registry.mjs";
+import { opensNewTab } from "../../link-target.mjs";
 import { DocSidebar } from "./DocSidebar";
 import NotFound from "../routes/not-found";
 
@@ -18,7 +19,7 @@ export const meta = ({ location }: { location: { pathname: string } }) => [{ tit
 /** Keep links between converted guides inside React and preserve external source links. */
 const DocumentationLink = ({ href = "", children, ...props }: ComponentProps<"a">) => {
 	const location = useLocation();
-	if(/^(?:https?:)?\/\//iu.test(href) && !props.download && new URL(href, "https://seanmorris.github.io").origin !== "https://seanmorris.github.io")
+	if(!props.download && opensNewTab(href, "https://seanmorris.github.io"))
 		return <a {...props} href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
 	if(!href || /^(?:[a-z]+:|\/\/|#)/iu.test(href)) return <a {...props} href={href}>{children}</a>;
 	const resolved = new URL(href, `https://site.invalid${location.pathname.replace(/\/?$/u, "/")}`);
