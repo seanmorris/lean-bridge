@@ -38,7 +38,7 @@ export async function checkAssistant(browser, base, root, identity)
 	assert.equal(await unsupported.locator('[data-smgen-assistant-launcher]:visible').count(), 0);
 	await unsupported.close();
 
-	const page = await browser.newPage();
+	const page = await browser.newPage({ colorScheme: 'dark' });
 	const requests = [];
 	await page.route('**/*', route => {
 		const url = route.request().url();
@@ -75,23 +75,21 @@ export async function checkAssistant(browser, base, root, identity)
 		await launcher.waitFor({ timeout: 8000 });
 		assert.equal(await page.locator('iframe[title="Documentation assistant"]').count(), 0);
 	}
-	// Exercise a theme change in place, even on builds without a theme picker.
-	for(const [theme, ink, bg] of [
-		['light', 'rgb(9, 17, 31)', 'rgb(237, 247, 255)']
-		, ['dark', 'rgb(237, 247, 255)', 'rgb(9, 17, 31)']
-	]) {
-		await page.evaluate(({ theme, ink, bg }) => {
-			const root = globalThis.document.documentElement;
-			root.classList.remove('light', 'dark');
-			root.classList.add(theme);
-			root.style.setProperty('--ink', ink);
-			root.style.setProperty('--bg', bg);
-		}, { theme, ink, bg });
-		const colors = await launcher.evaluate(button => {
+	// The launcher follows the page, even when the demo stage stays dark.
+	for(const theme of ['light', 'dark'])
+	{
+		await page.locator('[data-theme-toggle]').click();
+		await page.locator('html.' + theme).waitFor({ timeout: 3000 });
+		const { ink, bg, colors } = await launcher.evaluate(button => {
+			const root = globalThis.getComputedStyle(globalThis.document.documentElement);
 			const style = globalThis.getComputedStyle(button);
 			const lotus = globalThis.getComputedStyle(button.querySelector('svg g'));
-			return [style.backgroundColor, style.color, lotus.fill, lotus.stroke];
+			return {
+				ink: root.color, bg: root.backgroundColor
+				, colors: [style.backgroundColor, style.color, lotus.fill, lotus.stroke]
+			};
 		});
+		assert.notEqual(ink, bg);
 		assert.deepEqual(colors, [ink, bg, ink, bg], theme + ' assistant contrast');
 	}
 	await page.close();

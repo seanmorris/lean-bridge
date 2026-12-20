@@ -49,10 +49,10 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		, { key: 2, letter: "B", name: "Profile", color: "#c6a0ff" }
 		, { key: 3, letter: "C", name: "Icon set", color: "#adf7b6" }
 		, { key: 4, letter: "D", name: "Photo", color: "#ffd36e" }
-		, { key: 5, letter: "E", name: "Audio", color: "#ff9fba" }
-		, { key: 6, letter: "F", name: "Font", color: "#8ee6c1" }
-		, { key: 7, letter: "G", name: "Video", color: "#ff9d80" }
-		, { key: 8, letter: "H", name: "Catalog", color: "#a7b8ff" }
+		, { key: 5, letter: "E", name: "Audio", color: "#ffb1ac" }
+		, { key: 6, letter: "F", name: "Font", color: "#9fe3d9" }
+		, { key: 7, letter: "G", name: "Video", color: "#ff8b7b" }
+		, { key: 8, letter: "H", name: "Catalog", color: "#d6bcff" }
 	];
 	const scenarios = {
 		working: {

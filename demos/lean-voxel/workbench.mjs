@@ -53,12 +53,12 @@ export function mount(root, busy)
 			,approx = samples.find((x) => walls.has(x));
 		const shown = route.slice(0, limit);
 		const diamond = (x, y, color) =>
-			'<path d="M' + x + " " + (y - 12) + 'l25 12 -25 12 -25 -12Z" stroke="#233b55" fill="' + color + '"/>';
+			'<path d="M' + x + " " + (y - 12) + 'l25 12 -25 12 -25 -12Z" stroke="#2c4057" fill="' + color + '"/>';
 		let svg = "";
 		for(let j = 0; j < 80; j++)
 		{
 			const [x, y] = project([j % 10, Math.floor(j / 10), 0]);
-			svg += diamond(x, y + 12, "#10253e");
+			svg += diamond(x, y + 12, "#15253b");
 		}
 		for(const id of [...walls].sort((x, y) => project(unpack(x))[1] - project(unpack(y))[1]))
 		{
@@ -68,15 +68,15 @@ export function mount(root, busy)
 				+ (x - 25)
 				+ " "
 				+ (y - 11)
-				+ 'l25 12 25 -12v23l-25 12 -25 -12Z" fill="#526987"/>'
-				+ diamond(x, y - 11, id === exact ? "#ff8881" : "#819cbb");
+				+ 'l25 12 25 -12v23l-25 12 -25 -12Z" fill="#586a82"/>'
+				+ diamond(x, y - 11, id === exact ? "#ff8b7b" : "#7b8fa6");
 		}
 		const line = shown.map((id) => project(unpack(id)).join(",")).join(" ");
-		svg += '<polyline points="' + line + '" fill="none" stroke="#8ae4ff" stroke-width="4"/>';
+		svg += '<polyline points="' + line + '" fill="none" stroke="#a6e9ff" stroke-width="4"/>';
 		for(const id of shown)
 		{
 			const [x, y] = project(unpack(id));
-			svg += '<circle cx="' + x + '" cy="' + y + '" r="5" fill="#a3eeff"/>';
+			svg += '<circle cx="' + x + '" cy="' + y + '" r="5" fill="#a6e9ff"/>';
 		}
 		for(const [idx, point] of [a, b].entries())
 		{
@@ -87,7 +87,7 @@ export function mount(root, busy)
 				+ '" cy="'
 				+ y
 				+ '" r="12" fill="'
-				+ (idx ? "#ffca80" : "#adf7b6")
+				+ (idx ? "#ffd36e" : "#adf7b6")
 				+ '"/><text x="'
 				+ x
 				+ '" y="'
@@ -104,8 +104,8 @@ export function mount(root, busy)
 			btn.textContent
 				= id === pack(a) ? "E" : id === pack(b) ? "T" : samples.includes(id) ? "●" : walls.has(id) ? "■" : "";
 			btn.style.background
-				= id === exact ? "#9f4442" : walls.has(id) ? "#506784" : shown.includes(id) ? "#186481" : "#14263e";
-			btn.style.color = samples.includes(id) ? "#ffca80" : "white";
+				= id === exact ? "#86443f" : walls.has(id) ? "#586a82" : shown.includes(id) ? "#2a5f7d" : "#15253b";
+			btn.style.color = samples.includes(id) ? "#ffd36e" : "white";
 			btn.setAttribute("aria-label", "Voxel " + xyz + (walls.has(id) ? " solid" : ""));
 		});
 		$("output").textContent

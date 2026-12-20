@@ -16,7 +16,7 @@ export function mount(root, busy, signal)
  <div class="split"><div class="surface"><canvas tabindex="0" aria-label="Playfield. Move with arrow keys. Enter adds a ball or toggles an obstacle." width="600" height="340"></canvas>
  <p>Click the playfield to launch a ball. In obstacle mode, click a block to remove it.</p></div>
  <div class="surface"><h2>History slots</h2><canvas width="500" height="250" aria-label="Circular buffer"></canvas>
- <div class="row"><b>Mint: newest</b><span style="color:#ffbf75">Gold: selected</span><span>Blue: retained</span></div></div></div>
+ <div class="row"><b>Mint: newest</b><span style="color:#ffd36e">Gold: selected</span><span>Blue: retained</span></div></div></div>
  <div class="track"><div class="row"><strong></strong><output></output></div><input class="wide" aria-label="Rewind" type="range" min="0" max="0" value="0"><p class="hint">Oldest → newest. Playing or editing from the past replaces the future.</p></div>`;
 	const $ = (s) => root.querySelector(s)
 		,[field, wheel] = root.querySelectorAll("canvas");
@@ -35,15 +35,15 @@ export function mount(root, busy, signal)
 	function render()
 	{
 		const c = field.getContext("2d");
-		c.fillStyle = "#071120";
+		c.fillStyle = "#09111f";
 		c.fillRect(0, 0, 600, 340);
-		c.fillStyle = "#203751";
+		c.fillStyle = "#213148";
 		for(let x = 10; x < 600; x += 20) for(let y = 10; y < 340; y += 20) c.fillRect(x, y, 2, 2);
-		c.fillStyle = "#557896";
+		c.fillStyle = "#586a82";
 		for(const [x, y] of state.walls) c.fillRect(x - 32, y - 9, 64, 18);
 		for(const { x, y, id } of state.balls)
 		{
-			c.fillStyle = ["#79dcff", "#ffc16c", "#b6ffce", "#d5aaff"][id % 4];
+			c.fillStyle = ["#72d8ff", "#ffd36e", "#adf7b6", "#c6a0ff"][id % 4];
 			c.beginPath();
 			c.arc(x, y, 10, 0, 2 * Math.PI);
 			c.fill();
@@ -53,7 +53,7 @@ export function mount(root, busy, signal)
 		for(let i = 0; i < capacity; i++)
 		{
 			const a = (i - buffer.head + capacity) % capacity;
-			ctx.strokeStyle = a === age ? "#ffbf75" : !a ? "#adf7b6" : a < buffer.size ? "#388eb8" : "#213650";
+			ctx.strokeStyle = a === age ? "#ffd36e" : !a ? "#adf7b6" : a < buffer.size ? "#3d89a8" : "#213148";
 			ctx.lineWidth = a === age ? 32 : 23;
 			ctx.beginPath();
 			ctx.arc(
@@ -193,7 +193,7 @@ export function mount(root, busy, signal)
 		cursorY = Math.max(10, Math.min(330, cursorY + (e.key === "ArrowUp" ? -10 : e.key === "ArrowDown" ? 10 : 0)));
 		render();
 		const pen = field.getContext("2d");
-		pen.strokeStyle = "#ffbf75";
+		pen.strokeStyle = "#ffd36e";
 		pen.strokeRect(cursorX - 9, cursorY - 9, 18, 18);
 	};
 	slider.oninput = () => {

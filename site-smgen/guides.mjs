@@ -6,9 +6,45 @@ import { parseFragment, serialize } from 'parse5';
 import { createHighlighter } from 'shiki';
 import { docPages } from '../site/registry.mjs';
 import { opensNewTab } from '../site/link-target.mjs';
-import { rewriteDocumentationLink, validateDocumentationAnchors } from '../scripts/generate-site-content.mjs';
+import { rewriteDocumentationLink, syntaxClasses, validateDocumentationAnchors } from '../scripts/generate-site-content.mjs';
 
 const text = node => node.value ?? (node.childNodes ?? []).map(text).join('');
+
+/**
+ * Replace Shiki's inline colors with classes. An inline color would keep its dark value in the light
+ * theme; a class takes its color from the stylesheet in both.
+ *
+ * @param node - Highlighted pre element.
+ * @param source - Guide path, for the error when a color has no class.
+ */
+function themedCode(node, source)
+{
+	const style = node.attrs?.find(attribute => attribute.name === 'style');
+	if(style)
+	{
+		const rest = [];
+		for(const declaration of style.value.split(';').filter(Boolean))
+		{
+			const [name, value] = declaration.split(':').map(part => part.trim());
+			// The stylesheet sets the block's own text and background colors.
+			if(node.tagName === 'pre' && (name === 'color' || name === 'background-color')) continue;
+			if(name !== 'color')
+			{
+				rest.push(declaration);
+				continue;
+			}
+			const syntaxClass = syntaxClasses.get(value.toLowerCase());
+			assert.ok(syntaxClass, `${source}: code color ${value} has no syntax class`);
+			const existing = node.attrs.find(attribute => attribute.name === 'class');
+			if(existing) existing.value += ' ' + syntaxClass;
+			else node.attrs.push({ name: 'class', value: syntaxClass });
+		}
+		if(rest.length > 0) style.value = rest.join(';');
+		else node.attrs = node.attrs.filter(attribute => attribute !== style);
+	}
+	for(const child of node.childNodes ?? []) themedCode(child, source);
+	return node;
+}
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const languages = [
 	'sh', 'js', 'ts', 'tsx', 'html', 'json', 'lean', 'toml', 'php', 'python'
@@ -72,7 +108,7 @@ function processArticle(body, page, options, highlighter)
 			const language = node.attrs.find(a => a.name === 'class')?.value.split(' ')[0];
 			const lang = highlighter.getLoadedLanguages().includes(language) ? language : 'text';
 			const html = highlighter.codeToHtml(text(node), { lang, theme: 'github-dark-default' });
-			Object.assign(node, parseFragment(html).childNodes[0]);
+			Object.assign(node, themedCode(parseFragment(html).childNodes[0], page.source));
 			return;
 		}
 		for(const child of node.childNodes ?? []) visit(child);

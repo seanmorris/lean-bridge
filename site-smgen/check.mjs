@@ -11,6 +11,7 @@ import { checkIndexes, checkMetadata } from './check-discovery.mjs';
 import { checkLinks } from './check-links.mjs';
 import { checkCorpus, checkRetry } from './check-search.mjs';
 import { checkAssistant } from './check-assistant.mjs';
+import { checkTheme } from './check-theme.mjs';
 import { waitForWorkbench } from '../site/workbench-readiness.mjs';
 import { checkLab } from './check-labs.mjs';
 import { verifyPagesInventory } from '../scripts/package-pages-artifact.mjs';
@@ -35,6 +36,7 @@ try
 	await checkLinks(browser, server.url);
 	await checkRetry(browser, server.url);
 	await checkAssistant(browser, server.url, root, identity);
+	await checkTheme(browser, server.url);
 	const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
 	const scripts = new Set();
 	const requests = [];

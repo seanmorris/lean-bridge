@@ -51,8 +51,33 @@ editing sources. The social card build and tests use `CHROMIUM_PATH`, system Chr
   The build uses the existing styles and prebuilt WebAssembly runtimes.
   It checks Lean source hashes against the receipts; it does not recompile
   Lean or create new proof evidence.
+- The site has a dark and a light theme. The class on the root element,
+  `dark` or `light`, selects one. The script in `../site/theme.mjs` runs in
+  the page head: it applies the visitor's stored choice, or the system
+  setting when there is none, and switches when the header button is
+  clicked. Without script the page is dark.
+- Dark is the base. Its palette is the first rule of `../site/app/styles.css`,
+  and a rule that reads `var(--site-…, value)` names its dark value there.
+  The light theme is one block in that file. It redefines the palette and
+  sets each `--site-…` token, so add a light color there and nowhere else.
+- A demo's stage (`.theme-lab`, `.tutte-lab`, `.lab`) is a dark panel in both
+  themes. Every other block of a demo page follows the theme. A new block
+  on a demo page is light by default; a new kind of stage needs its class
+  added to the selectors in `styles.css` that name the stages.
+- Every color inside a stage comes from the stage palette, the `--stage-…`
+  tokens in `../site/app/styles.css`: twelve slates, six accents (coral,
+  gold, mint, teal, sky, violet) in six shades each, and ink, white, and
+  shadow. A stage stylesheet writes `var(--stage-…)`, or `color-mix()` of
+  one with `transparent` for a translucent color, and no color of its own.
+  A demo script may hold a color only if it is one of the palette's values.
+  `../site/stage-palette.test.mjs` fails on any other color. To change a
+  shade, change the token, and the same hex value wherever a script has it.
+- Guide code blocks carry a `syntax-…` class per token instead of Shiki's
+  inline color, so the stylesheet can color them in both themes. The build
+  fails on a token color that has no class.
 - `check.mjs` exercises all guides and demos in Chromium, tests the generated
   search index and checks the Pages inventory for clean builds.
+  `check-theme.mjs` tests the theme switch.
 
 ## Guide search
 

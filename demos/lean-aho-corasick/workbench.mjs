@@ -32,7 +32,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		, verdictTitle: byId("verdict-title")
 	};
 	const encoder = new TextEncoder();
-	const palette = ["#c6a0ff", "#72d8ff", "#adf7b6", "#ffd36e", "#ff8b7b", "#ff9fba", "#8ee6c1", "#9eb8ff"];
+	const palette = ["#c6a0ff", "#72d8ff", "#adf7b6", "#ffd36e", "#ff8b7b", "#ffb1ac", "#9fe3d9", "#d6bcff"];
 	const scenarios = {
 		operations: {
 			patterns: ["ERROR", "timeout", "database timeout", "retry", "retry exhausted", "worker-07"]

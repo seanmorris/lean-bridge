@@ -44,11 +44,11 @@
 .demo-page .usage-stage { min-width: 0; padding: 18px 18px 16px; }
 .demo-page .usage-stage + .usage-stage { position: relative; border-left: 1px solid var(--frame-line); }
 .demo-page .usage-stage + .usage-stage::before { content: "→"; position: absolute; top: 15px; left: -12px; width: 23px; height: 23px; display: grid; place-items: center; border: 1px solid var(--frame-line); border-radius: 50%; background: var(--frame-panel); color: var(--control); font: 700 12px/1 var(--frame-mono); }
-.demo-page .usage-lean .line-number { flex: 0 0 30px; padding-right: 12px; color: #43566d; text-align: right; user-select: none; }
+.demo-page .usage-lean .line-number { flex: 0 0 30px; padding-right: 12px; color: var(--site-faint, #43566d); text-align: right; user-select: none; }
 .demo-page .usage-stage h3 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px; font-size: 16px; letter-spacing: -.01em; }
 .demo-page .usage-stage h3 span { color: var(--control); font: 700 13px/1 var(--frame-mono); }
-.demo-page .usage-file { margin: 0; padding: 7px 12px; border: 1px solid var(--frame-line); border-bottom: 0; border-radius: 6px 6px 0 0; background: #101c2e; color: var(--frame-muted); font: 12px/1.4 var(--frame-mono); }
-.demo-page .usage-stage pre { max-height: 330px; margin: 0 0 12px; padding: 12px; overflow: auto; border: 1px solid var(--frame-line); border-radius: 0 0 6px 6px; background: #08111f; color: #cad9e8; font: 12.5px/1.6 var(--frame-mono); white-space: pre; tab-size: 2; }
+.demo-page .usage-file { margin: 0; padding: 7px 12px; border: 1px solid var(--frame-line); border-bottom: 0; border-radius: 6px 6px 0 0; background: var(--site-raised, #101c2e); color: var(--frame-muted); font: 12px/1.4 var(--frame-mono); }
+.demo-page .usage-stage pre { max-height: 330px; margin: 0 0 12px; padding: 12px; overflow: auto; border: 1px solid var(--frame-line); border-radius: 0 0 6px 6px; background: var(--site-sunken, #08111f); color: var(--site-code-ink, #cad9e8); font: 12.5px/1.6 var(--frame-mono); white-space: pre; tab-size: 2; }
 .demo-page .usage-stage > p:not(.usage-file) { margin: 0 0 10px; color: var(--frame-muted); font-size: 13px; line-height: 1.55; }
 .demo-page .usage-stage a { color: var(--control); }
 .demo-page .usage-stage details { margin: 0 0 12px; }
@@ -62,7 +62,7 @@
 .demo-page .demo-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 64px 0 48px; overflow: hidden; border: 1px solid var(--frame-line); border-radius: 8px; }
 .demo-page .demo-nav a { display: grid; gap: 4px; padding: 16px 20px; color: var(--frame-ink); text-decoration: none; }
 .demo-page .demo-nav a + a { border-left: 1px solid var(--frame-line); }
-.demo-page .demo-nav a:hover { background: rgba(114, 216, 255, .05); }
+.demo-page .demo-nav a:hover { background: var(--site-hover, rgba(114, 216, 255, .05)); }
 .demo-page .demo-nav span { color: var(--frame-muted); font: 600 12px/1.4 var(--frame-mono); }
 .demo-page .demo-nav b { color: var(--control); font-size: 15px; font-weight: 650; }
 .demo-page .demo-nav .demo-nav-all { text-align: center; }

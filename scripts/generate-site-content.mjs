@@ -34,7 +34,8 @@ const languages = [
 	, 'rust', 'c', 'cpp', 'csharp', 'java', 'kotlin', 'ruby', 'perl'
 	, 'xml', 'cmake', 'wit', 'nix', 'ini'
 ];
-const syntaxClasses = new Map([
+/** Class for each token color of the github-dark-default theme, so the stylesheet can color a token per theme. */
+export const syntaxClasses = new Map([
 	['#79c0ff', 'syntax-blue']
 	, ['#7ee787', 'syntax-green']
 	, ['#8b949e', 'syntax-muted']

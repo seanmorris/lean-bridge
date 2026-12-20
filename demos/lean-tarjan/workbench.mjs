@@ -133,7 +133,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 			const coordinates = collapsed ? groupPositions.get(item.nodes[0].id) || layout.positions[item.index] : item;
 			const card = element("button", collapsed ? "component-card" : "module-card");
 			card.type = "button";
-			card.style.setProperty("--group", group?.color || "#8fa7bf");
+			card.style.setProperty("--group", group?.color || "#9eb2c9");
 			card.style.left = `${coordinates.x * width}px`;
 			card.style.top = `${coordinates.y * height}px`;
 			const selected = collapsed ? focus === item.index : selectedId === item.id;
