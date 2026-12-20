@@ -47,8 +47,10 @@ editing sources. The social card build and tests use `CHROMIUM_PATH`, system Chr
 - The home hero shows the bridge model `hero/lean-bridge.glb` beside the
   text where the page is at least 1040 px wide. `hero-model.mjs` draws it
   with WebGL and no library: flat colors under one sun, ink lines on hard
-  edges, and a turn of a few degrees toward the pointer. Without script or
-  WebGL the figure shows `hero/lean-bridge-dark.webp` or
+  edges, and a turn of a few degrees toward the pointer. The cables, rails,
+  balusters, and trim are each drawn as a line that fills every pixel by
+  the share it covers, so they do not flicker as the model turns. Without
+  script or WebGL the figure shows `hero/lean-bridge-dark.webp` or
   `hero/lean-bridge-light.webp`. After changing the model or how it is
   drawn, run `node site-smgen/hero-pictures.mjs` against a fresh preview
   build, review `hero/` and rebuild.
