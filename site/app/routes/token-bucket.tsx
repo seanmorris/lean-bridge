@@ -40,7 +40,7 @@ export default function Demo()
 	return <main id="main-content" className="demo-page workbench-page token-bucket-page">
 		<WorkbenchHost artifactBase={artifactBase}>
 			<DemoIntro slug="lean-token-bucket">{"An API can accept several requests at once without accepting an unlimited stream. A token bucket spends a shared balance on each request and refills that balance over time."}</DemoIntro>
-			<section className="demo-steps" aria-labelledby="guide-title"><h2 id="guide-title">{"How to read it"}</h2>
+			<section className="demo-steps" aria-label="Steps for this demo">
 				<ol>
 					<li>
 						<span>

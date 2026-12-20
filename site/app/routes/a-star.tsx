@@ -53,7 +53,7 @@ export default function Demo()
 	return <main id="main-content" className="demo-page workbench-page a-star-page">
 		<WorkbenchHost artifactBase={artifactBase}>
 			<DemoIntro slug="lean-a-star">{"A* uses a safe estimate of the distance left to focus its search. Paint the terrain and compare it with Dijkstra. Both find a route with the lowest total cost."}</DemoIntro>
-			<section className="demo-steps" aria-labelledby="guide-title"><h2 id="guide-title">{"How to read it"}</h2>
+			<section className="demo-steps" aria-label="Steps for this demo">
 				<ol>
 					<li>
 						<span>

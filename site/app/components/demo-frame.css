@@ -28,8 +28,7 @@
 .demo-page .demo-roles a { color: var(--control); white-space: nowrap; }
 
 /* Steps: three short instructions directly above the workbench */
-.demo-page .demo-steps { display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: baseline; gap: 8px 14px; margin: 0 0 20px; padding: 16px 0 0; border-top: 1px solid var(--frame-line); }
-.demo-page .demo-steps h2 { margin: 0; color: var(--frame-muted); font: 600 12px/1.7 var(--frame-mono); letter-spacing: 0; }
+.demo-page .demo-steps { margin: 0 0 20px; padding: 16px 0 0; border-top: 1px solid var(--frame-line); }
 .demo-page .demo-steps ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 32px; margin: 0; padding: 0; list-style: none; }
 .demo-page .demo-steps li { min-height: 0; display: flex; gap: 10px; padding: 0; border: 0; border-radius: 0; background: none; }
 .demo-page .demo-steps li > span { flex: 0 0 auto; width: auto; height: auto; display: block; border: 0; border-radius: 0; background: none; color: var(--control); font: 700 13px/1.55 var(--frame-mono); }
@@ -77,7 +76,6 @@
 	.demo-page .usage-stage + .usage-stage::before { content: "↓"; top: -12px; left: 18px; }
 }
 @media (max-width: 850px) {
-	.demo-page .demo-steps { grid-template-columns: 1fr; }
 	.demo-page .demo-steps ol { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {

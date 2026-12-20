@@ -38,7 +38,7 @@ export default function Demo()
 	return <main id="main-content" className="demo-page workbench-page union-find-page">
 		<WorkbenchHost artifactBase={artifactBase}>
 			<DemoIntro slug="lean-union-find">{"Open pores in a material sample. Water enters connected pores from the top. Lean identifies the first cluster that reaches the outlet."}</DemoIntro>
-			<section className="demo-steps" aria-labelledby="guide-title"><h2 id="guide-title">{"How to read it"}</h2>
+			<section className="demo-steps" aria-label="Steps for this demo">
 				<ol>
 					<li>
 						<span>

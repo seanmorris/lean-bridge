@@ -38,7 +38,7 @@ export default function Demo()
 	return <main id="main-content" className="demo-page workbench-page dijkstra-page">
 		<WorkbenchHost artifactBase={artifactBase}>
 			<DemoIntro slug="lean-dijkstra">{"Paint walls on a grid and place two endpoints. The application sends the remaining cells to Lean as a weighted graph and draws the route that comes back. The solver is generic: it knows nothing about grids."}</DemoIntro>
-			<section className="demo-steps" aria-labelledby="guide-title"><h2 id="guide-title">{"How to use it"}</h2>
+			<section className="demo-steps" aria-label="Steps for this demo">
 				<ol>
 					<li>
 						<span>

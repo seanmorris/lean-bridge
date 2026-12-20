@@ -52,7 +52,7 @@ export default function Demo()
 	return <main id="main-content" className="demo-page workbench-page topological-sort-page">
 		<WorkbenchHost artifactBase={artifactBase}>
 			<DemoIntro slug="lean-topological-sort">{"Edit a build graph. Lean returns a complete legal schedule, or isolates the exact dependency loop that makes one impossible."}</DemoIntro>
-			<section className="demo-steps" aria-labelledby="guide-title"><h2 id="guide-title">{"How to use it"}</h2>
+			<section className="demo-steps" aria-label="Steps for this demo">
 				<ol>
 					<li>
 						<span>

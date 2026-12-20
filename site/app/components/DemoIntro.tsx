@@ -40,7 +40,7 @@ export function DemoIntro({ slug, children }: DemoIntroProps)
 			<h1>{demo.algorithm}</h1>
 			<p className="lede">{children}</p>
 		</div>
-		<dl className="demo-roles" aria-label="What runs where on this page">
+		<dl className="demo-roles" aria-label="The application’s part and Lean’s part">
 			<div><dt>In the application</dt><dd>{demo.application}</dd></div>
 			<div className="lean-role"><dt>In Lean</dt><dd>{demo.lean}</dd></div>
 			{demo.runtimeKind === "package" && <div className="package-role"><dt>Called through</dt>
