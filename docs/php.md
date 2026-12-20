@@ -1516,10 +1516,11 @@ PHP-Wasm copied-graph packages also accept selected `Subtype` constructors and
 `Fin` bounds inside finite recursive records and variants. The adapter validates
 all `Fin` leaves before running any selected constructor. It checks only the
 active variant case and every present occurrence in arrays and options. A
-rejection names the actual path, such as
-`arg0[1]?.node.tail.node.value`, preserves the caller's graph, and leaves the
-runtime available for another call. Recursive results project the base values
-without asking the caller for a constructor.
+rejection names the actual path, such as `arg0[1]?.node.tail.node.value`.
+The adapter rejects cycles and values deeper than 128 copied levels.
+Rejected calls leave shared caller graphs unchanged, and the runtime remains
+available for another call. Recursive results project the base values without
+asking the caller for a constructor.
 
 The [recursive installed checks](evidence/recursive-subtype-php-wasm-20261015.md)
 compile ordinary and independently reviewed Lean, reproduce the npm component,

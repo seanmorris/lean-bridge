@@ -8,6 +8,26 @@ import { dirname, extname, join, normalize } from "node:path";
 import ts from "typescript";
 
 /**
+ * Walk in source order without using the JS call stack. Bundled modules can
+ * contain thousands of nested binary expressions in a single statement.
+ *
+ * @param {import("typescript").Node} root - First node to visit.
+ * @param {(node: import("typescript").Node) => boolean | void} visit - Return true to stop.
+ */
+export const walkSyntaxTree = (root, visit) => {
+	const pending = [root];
+	const children = [];
+	while(pending.length)
+	{
+		const node = pending.pop();
+		if(visit(node)) return true;
+		ts.forEachChild(node, child => { children.push(child); });
+		while(children.length) pending.push(children.pop());
+	}
+	return false;
+};
+
+/**
  * Static relative specifiers of import declarations, re-exports with a module
  * specifier, and dynamic `import("...")` calls, wherever they appear in the tree,
  * including inside template interpolations. Strings, template text, comments
@@ -21,7 +41,7 @@ export const moduleSpecifiers = (source, path = "module.mjs", includeAssets = fa
 	const file = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
 	const found = [];
 	const literal = node => node && ts.isStringLiteralLike(node) && !ts.isTemplateExpression(node) ? node.text : null;
-	const visit = node => {
+	walkSyntaxTree(file, node => {
 		if(ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) found.push(literal(node.moduleSpecifier));
 		else if(ts.isCallExpression(node) && node.expression.kind === ts.SyntaxKind.ImportKeyword) found.push(literal(node.arguments[0]));
 		else if(includeAssets && ts.isNewExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === "URL")
@@ -33,9 +53,7 @@ export const moduleSpecifiers = (source, path = "module.mjs", includeAssets = fa
 				&& ts.isMetaProperty(base.expression) && base.expression.keywordToken === ts.SyntaxKind.ImportKeyword
 				&& base.expression.name.text === "meta") found.push(name.startsWith(".") ? name : "./" + name);
 		}
-		ts.forEachChild(node, visit);
-	};
-	visit(file);
+	});
 	return found.filter(specifier => specifier !== null && /^\.\.?\//.test(specifier));
 };
 

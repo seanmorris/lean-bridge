@@ -17,7 +17,7 @@ import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
 import {
 	assertTypeSurfaceEvidenceReceipt, typeSurfaceEvidenceSourcePaths
 } from "../src/adoption/type-surface-evidence-receipt.mjs";
-import { moduleSpecifiers } from "../tests/helpers/module-closure.mjs";
+import { moduleSpecifiers, walkSyntaxTree } from "../tests/helpers/module-closure.mjs";
 import {
 	collectCoreContractTestPaths, coreContractShardLabels
 	, coreContractShardManifest
@@ -77,15 +77,13 @@ export const coreContractEvidenceFragments = (source, path = "source.mjs") => {
 	const file = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true
 		, ts.ScriptKind.JS);
 	const fragments = [];
-	const visit = node => {
+	walkSyntaxTree(file, node => {
 		if(ts.isStringLiteralLike(node) || ts.isRegularExpressionLiteral(node)
 			|| node.kind === ts.SyntaxKind.TemplateHead
 			|| node.kind === ts.SyntaxKind.TemplateMiddle
 			|| node.kind === ts.SyntaxKind.TemplateTail)
 			fragments.push(node.text);
-		ts.forEachChild(node, visit);
-	};
-	visit(file);
+	});
 	return fragments;
 };
 
@@ -93,21 +91,13 @@ const enumeratesEvidenceDirectories = (source, path) => {
 	if(!/[.]?(?:c|m)?js$/u.test(extname(path))) return false;
 	const file = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true
 		, ts.ScriptKind.JS);
-	let found = false;
-	const visit = node => {
-		if(found) return;
-		if(ts.isCallExpression(node))
-		{
-			const callee = node.expression.getText(file);
-			const argument = node.arguments[0];
-			if(/(?:^|[.])readdir(?:Sync)?$/u.test(callee)
-				&& ts.isStringLiteralLike(argument)
-				&& argument.text === "docs/evidence") found = true;
-		}
-		ts.forEachChild(node, visit);
-	};
-	visit(file);
-	return found;
+	return walkSyntaxTree(file, node => {
+		if(!ts.isCallExpression(node)) return false;
+		const argument = node.arguments[0];
+		return argument && ts.isStringLiteralLike(argument)
+			&& argument.text === "docs/evidence"
+			&& /(?:^|[.])readdir(?:Sync)?$/u.test(node.expression.getText(file));
+	});
 };
 
 /**
@@ -123,20 +113,13 @@ const replaysEnumeratedEvidenceDirectories = (source, path) => {
 	if(!enumeratesEvidenceDirectories(source, path)) return false;
 	const file = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true
 		, ts.ScriptKind.JS);
-	let found = false;
-	const visit = node => {
-		if(found) return;
-		if(ts.isCallExpression(node))
-		{
-			const callee = node.expression;
-			const name = ts.isIdentifier(callee) ? callee.text
-				: ts.isPropertyAccessExpression(callee) ? callee.name.text : "";
-			if(/^check[A-Z][A-Za-z0-9]*Evidence$/u.test(name)) found = true;
-		}
-		ts.forEachChild(node, visit);
-	};
-	visit(file);
-	return found;
+	return walkSyntaxTree(file, node => {
+		if(!ts.isCallExpression(node)) return false;
+		const callee = node.expression;
+		const name = ts.isIdentifier(callee) ? callee.text
+			: ts.isPropertyAccessExpression(callee) ? callee.name.text : "";
+		return /^check[A-Z][A-Za-z0-9]*Evidence$/u.test(name);
+	});
 };
 
 /**
@@ -151,24 +134,16 @@ export const coreContractReadsTypeSurface = (source, path = "source.mjs") => {
 	if(!/[.]?(?:c|m)?js$/u.test(extname(path))) return false;
 	const file = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true
 		, ts.ScriptKind.JS);
-	let found = false;
-	const visit = node => {
-		if(found) return;
-		if(ts.isCallExpression(node))
-		{
-			const callee = node.expression;
-			if((ts.isIdentifier(callee) && callee.text === "readTypeSurface")
-				|| (ts.isPropertyAccessExpression(callee)
-					&& callee.name.text === "readTypeSurface")
-				|| (ts.isElementAccessExpression(callee)
-					&& ts.isStringLiteralLike(callee.argumentExpression)
-					&& callee.argumentExpression.text === "readTypeSurface"))
-				found = true;
-		}
-		ts.forEachChild(node, visit);
-	};
-	visit(file);
-	return found;
+	return walkSyntaxTree(file, node => {
+		if(!ts.isCallExpression(node)) return false;
+		const callee = node.expression;
+		return (ts.isIdentifier(callee) && callee.text === "readTypeSurface")
+			|| (ts.isPropertyAccessExpression(callee)
+				&& callee.name.text === "readTypeSurface")
+			|| (ts.isElementAccessExpression(callee)
+				&& ts.isStringLiteralLike(callee.argumentExpression)
+				&& callee.argumentExpression.text === "readTypeSurface");
+	});
 };
 
 /**
@@ -253,7 +228,7 @@ const repositorySourceReferences = async (source, path, root) => {
 		const file = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true
 			, ts.ScriptKind.JS);
 		const candidates = [];
-		const visit = node => {
+		walkSyntaxTree(file, node => {
 			if(ts.isCallExpression(node))
 			{
 				const callee = node.expression.getText(file);
@@ -263,9 +238,7 @@ const repositorySourceReferences = async (source, path, root) => {
 						for(const match of argument.getText(file).matchAll(pathPattern))
 							candidates.push(match[0]);
 			}
-			ts.forEachChild(node, visit);
-		};
-		visit(file);
+		});
 		for(const candidate of candidates) await add(candidate);
 	}
 	else for(const match of source.matchAll(pathPattern)) await add(match[0]);

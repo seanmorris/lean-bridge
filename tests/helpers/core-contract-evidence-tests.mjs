@@ -29,6 +29,7 @@ import {
 	assertHistoricalTypeSurfaceEvidence, historicalTypeSurfaceGitSources
 } from "./type-surface-historical-evidence.mjs";
 import { ownedCheckedRecordHostedLaneNames } from "./owned-checked-record-hosted-contracts.mjs";
+import { moduleSpecifiers } from "./module-closure.mjs";
 
 const directories = Object.freeze([
 	"owned-checked-record-native-hosted-20990101"
@@ -236,6 +237,15 @@ test("Core evidence planning follows documentation named by contracts", async ()
 	assert.deepEqual([...await coreContractDocumentationReferences(
 		'const paths = ["docs/evidence/archive/report.md"'
 			+ ', "outside.md", "docs/missing.md"];', path)], []);
+});
+
+test("Core evidence planning follows deeply nested bundle expressions in source order", () => {
+	const nested = 'readTypeSurface(), import("./first.mjs")' + ",0".repeat(12000);
+	const source = nested + ', import("./last.mjs");';
+	assert.equal(coreContractReadsTypeSurface(source), true);
+	assert.equal(coreContractReadsTypeSurface(source.replace("readTypeSurface", "other")), false);
+	assert.deepEqual(coreContractEvidenceFragments(source), ["./first.mjs", "./last.mjs"]);
+	assert.deepEqual(moduleSpecifiers(source), ["./first.mjs", "./last.mjs"]);
 });
 
 test("Core evidence planning recognizes executable type-surface reads", () => {

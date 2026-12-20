@@ -298,6 +298,285 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "9707b22d7aecda95e6b5d29f736b39ae7d8f7eba",
+      "path": "docs/php.md",
+      "previousSha256": "469e98ea92036d44cf0c9db6bef2032236110c95f0351abfdd8de8a1a5d8703d",
+      "currentSha256": "0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3",
+      "edits": [
+        {
+          "start": 80459,
+          "current": "rejection names the actual path, such as `arg0[1]?.node.tail.node.value`.\nThe adapter rejects cycles and values deeper than 128 copied levels.\nRejected calls leave shared caller graphs unchanged, and the runtime remains\navailable for another call. Recursive results project the base values without\nasking the caller for a constructor.\n",
+          "previous": "rejection names the actual path, such as\n`arg0[1]?.node.tail.node.value`, preserves the caller's graph, and leaves the\nruntime available for another call. Recursive results project the base values\nwithout asking the caller for a constructor.\n"
+        }
+      ]
+    },
+    {
+      "baseline": "9707b22d7aecda95e6b5d29f736b39ae7d8f7eba",
+      "path": "docs/type-surface.v1.json",
+      "previousSha256": "8d4f93d06028e9472c7e09619b026257d9c73bbbb501a44f0fd2cc561b1d32ee",
+      "currentSha256": "ab81c2b2d72d394b14d64f7ff6c1003b8622e5eca045cf9572523d07ca7233c6",
+      "edits": [
+        {
+          "start": 49941,
+          "current": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
+          "previous": "          \"sha256\": \"469e98ea92036d44cf0c9db6bef2032236110c95f0351abfdd8de8a1a5d8703d\"\n"
+        },
+        {
+          "start": 182153,
+          "current": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
+          "previous": "          \"sha256\": \"469e98ea92036d44cf0c9db6bef2032236110c95f0351abfdd8de8a1a5d8703d\"\n"
+        },
+        {
+          "start": 197052,
+          "current": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
+          "previous": "          \"sha256\": \"469e98ea92036d44cf0c9db6bef2032236110c95f0351abfdd8de8a1a5d8703d\"\n"
+        },
+        {
+          "start": 1329931,
+          "current": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
+          "previous": "          \"sha256\": \"469e98ea92036d44cf0c9db6bef2032236110c95f0351abfdd8de8a1a5d8703d\"\n"
+        },
+        {
+          "start": 1355779,
+          "current": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
+          "previous": "          \"sha256\": \"469e98ea92036d44cf0c9db6bef2032236110c95f0351abfdd8de8a1a5d8703d\"\n"
+        },
+        {
+          "start": 1429159,
+          "current": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
+          "previous": "          \"sha256\": \"469e98ea92036d44cf0c9db6bef2032236110c95f0351abfdd8de8a1a5d8703d\"\n"
+        }
+      ]
+    },
+    {
+      "baseline": "9707b22d7aecda95e6b5d29f736b39ae7d8f7eba",
+      "path": "scripts/core-contract-evidence.mjs",
+      "previousSha256": "928ef615a6f182ce8b9876185ff6196949dbd689c9c995f43b3a36b32605ce8f",
+      "currentSha256": "9b95642787e1efdabb55c6669aa67d580e893882fc81b1c8f44c39e8bd6fa6f6",
+      "edits": [
+        {
+          "start": 864,
+          "current": "import { moduleSpecifiers, walkSyntaxTree } from \"../tests/helpers/module-closure.mjs\";\n",
+          "previous": "import { moduleSpecifiers } from \"../tests/helpers/module-closure.mjs\";\n"
+        },
+        {
+          "start": 2911,
+          "current": "\twalkSyntaxTree(file, node => {\n",
+          "previous": "\tconst visit = node => {\n"
+        },
+        {
+          "start": 3190,
+          "current": "\t});\n",
+          "previous": "\t\tts.forEachChild(node, visit);\n\t};\n\tvisit(file);\n"
+        },
+        {
+          "start": 3435,
+          "current": "\treturn walkSyntaxTree(file, node => {\n\t\tif(!ts.isCallExpression(node)) return false;\n\t\tconst argument = node.arguments[0];\n\t\treturn argument && ts.isStringLiteralLike(argument)\n\t\t\t&& argument.text === \"docs/evidence\"\n\t\t\t&& /(?:^|[.])readdir(?:Sync)?$/u.test(node.expression.getText(file));\n\t});\n",
+          "previous": "\tlet found = false;\n\tconst visit = node => {\n\t\tif(found) return;\n\t\tif(ts.isCallExpression(node))\n\t\t{\n\t\t\tconst callee = node.expression.getText(file);\n\t\t\tconst argument = node.arguments[0];\n\t\t\tif(/(?:^|[.])readdir(?:Sync)?$/u.test(callee)\n\t\t\t\t&& ts.isStringLiteralLike(argument)\n\t\t\t\t&& argument.text === \"docs/evidence\") found = true;\n\t\t}\n\t\tts.forEachChild(node, visit);\n\t};\n\tvisit(file);\n\treturn found;\n"
+        },
+        {
+          "start": 4349,
+          "current": "\treturn walkSyntaxTree(file, node => {\n\t\tif(!ts.isCallExpression(node)) return false;\n\t\tconst callee = node.expression;\n\t\tconst name = ts.isIdentifier(callee) ? callee.text\n\t\t\t: ts.isPropertyAccessExpression(callee) ? callee.name.text : \"\";\n\t\treturn /^check[A-Z][A-Za-z0-9]*Evidence$/u.test(name);\n\t});\n",
+          "previous": "\tlet found = false;\n\tconst visit = node => {\n\t\tif(found) return;\n\t\tif(ts.isCallExpression(node))\n\t\t{\n\t\t\tconst callee = node.expression;\n\t\t\tconst name = ts.isIdentifier(callee) ? callee.text\n\t\t\t\t: ts.isPropertyAccessExpression(callee) ? callee.name.text : \"\";\n\t\t\tif(/^check[A-Z][A-Za-z0-9]*Evidence$/u.test(name)) found = true;\n\t\t}\n\t\tts.forEachChild(node, visit);\n\t};\n\tvisit(file);\n\treturn found;\n"
+        },
+        {
+          "start": 5205,
+          "current": "\treturn walkSyntaxTree(file, node => {\n\t\tif(!ts.isCallExpression(node)) return false;\n\t\tconst callee = node.expression;\n\t\treturn (ts.isIdentifier(callee) && callee.text === \"readTypeSurface\")\n\t\t\t|| (ts.isPropertyAccessExpression(callee)\n\t\t\t\t&& callee.name.text === \"readTypeSurface\")\n\t\t\t|| (ts.isElementAccessExpression(callee)\n\t\t\t\t&& ts.isStringLiteralLike(callee.argumentExpression)\n\t\t\t\t&& callee.argumentExpression.text === \"readTypeSurface\");\n\t});\n",
+          "previous": "\tlet found = false;\n\tconst visit = node => {\n\t\tif(found) return;\n\t\tif(ts.isCallExpression(node))\n\t\t{\n\t\t\tconst callee = node.expression;\n\t\t\tif((ts.isIdentifier(callee) && callee.text === \"readTypeSurface\")\n\t\t\t\t|| (ts.isPropertyAccessExpression(callee)\n\t\t\t\t\t&& callee.name.text === \"readTypeSurface\")\n\t\t\t\t|| (ts.isElementAccessExpression(callee)\n\t\t\t\t\t&& ts.isStringLiteralLike(callee.argumentExpression)\n\t\t\t\t\t&& callee.argumentExpression.text === \"readTypeSurface\"))\n\t\t\t\tfound = true;\n\t\t}\n\t\tts.forEachChild(node, visit);\n\t};\n\tvisit(file);\n\treturn found;\n"
+        },
+        {
+          "start": 9066,
+          "current": "\t\twalkSyntaxTree(file, node => {\n",
+          "previous": "\t\tconst visit = node => {\n"
+        },
+        {
+          "start": 9432,
+          "current": "\t\t});\n",
+          "previous": "\t\t\tts.forEachChild(node, visit);\n\t\t};\n\t\tvisit(file);\n"
+        }
+      ]
+    },
+    {
+      "baseline": "9707b22d7aecda95e6b5d29f736b39ae7d8f7eba",
+      "path": "tests/helpers/core-contract-evidence-tests.mjs",
+      "previousSha256": "cf5a956a3a58a9c94359f69e490cc096874450362e7cbba9b53341b3ea4e1d6d",
+      "currentSha256": "debfa2cc5e261d3fdf5c911141fe6190fc8521345f6eb092c313ab4bd72982da",
+      "edits": [
+        {
+          "start": 1456,
+          "current": "import { moduleSpecifiers } from \"./module-closure.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 10665,
+          "current": "test(\"Core evidence planning follows deeply nested bundle expressions in source order\", () => {\n\tconst nested = 'readTypeSurface(), import(\"./first.mjs\")' + \",0\".repeat(12000);\n\tconst source = nested + ', import(\"./last.mjs\");';\n\tassert.equal(coreContractReadsTypeSurface(source), true);\n\tassert.equal(coreContractReadsTypeSurface(source.replace(\"readTypeSurface\", \"other\")), false);\n\tassert.deepEqual(coreContractEvidenceFragments(source), [\"./first.mjs\", \"./last.mjs\"]);\n\tassert.deepEqual(moduleSpecifiers(source), [\"./first.mjs\", \"./last.mjs\"]);\n});\n\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "9707b22d7aecda95e6b5d29f736b39ae7d8f7eba",
+      "path": "tests/helpers/core-live-source-pin-aggregation-source-history-tests.mjs",
+      "previousSha256": "96ddd7eec488c9852dc15d241b4aaa918fce21bdc47bbf54133a80f22794be01",
+      "currentSha256": "1b6a33ad03ed849d2cece5cceb32b4af1b45923626d379118c2a030978e0551d",
+      "edits": [
+        {
+          "start": 313,
+          "current": "import { currentLiveSourceCount } from \"./type-surface-contracts.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 4071,
+          "current": "\tassert.equal(files.length, currentLiveSourceCount);\n",
+          "previous": "\tassert.equal(files.length, 2661);\n"
+        }
+      ]
+    },
+    {
+      "baseline": "9707b22d7aecda95e6b5d29f736b39ae7d8f7eba",
+      "path": "tests/helpers/core-php-ci-input-repair-source-history-tests.mjs",
+      "previousSha256": "583a2b36c424f6cd178a35fc966f0ea35a1fe786c801e46cd8b05b77245209ed",
+      "currentSha256": "2d9350505808498a7974ca6ec28543ed147780c4f86dcc6dc5515212e15afd29",
+      "edits": [
+        {
+          "start": 313,
+          "current": "import { currentLiveSourceCount } from \"./type-surface-contracts.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 6990,
+          "current": "\t\tassert.equal(files.length, currentLiveSourceCount);\n",
+          "previous": "\t\tassert.equal(files.length, 2661);\n"
+        }
+      ]
+    },
+    {
+      "baseline": "9707b22d7aecda95e6b5d29f736b39ae7d8f7eba",
+      "path": "tests/helpers/dependent-fin-compiler-contract-repair-source-history-tests.mjs",
+      "previousSha256": "1d1edd6d4da95ae3f5f5d841d7283408d4489bb49c8f8b6bfa37db1718b53e5f",
+      "currentSha256": "d7a2f0e05d43bcb497be5502e71f6b57d44dd85033f7e01b8e0ed701595f51e9",
+      "edits": [
+        {
+          "start": 300,
+          "current": "import { currentLiveSourceCount } from \"./type-surface-contracts.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 6982,
+          "current": "\t\tassert.equal(files.length, currentLiveSourceCount);\n",
+          "previous": "\t\tassert.equal(files.length, 2661);\n"
+        }
+      ]
+    },
+    {
+      "baseline": "9707b22d7aecda95e6b5d29f736b39ae7d8f7eba",
+      "path": "tests/helpers/dependent-fin-lint-repair-source-history-tests.mjs",
+      "previousSha256": "4766665f6ab7f834017294a248faf753c9dd64b9910e13e8d60e51769f70d5bd",
+      "currentSha256": "25aa85affbdbc497fecf1daf249f1e65c47153044d4ddca3633fc6694742bcc4",
+      "edits": [
+        {
+          "start": 302,
+          "current": "import { currentLiveSourceCount } from \"./type-surface-contracts.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 5294,
+          "current": "\t\tassert.equal(files.length, currentLiveSourceCount);\n",
+          "previous": "\t\tassert.equal(files.length, 2661);\n"
+        }
+      ]
+    },
+    {
+      "baseline": "9707b22d7aecda95e6b5d29f736b39ae7d8f7eba",
+      "path": "tests/helpers/final-live-source-pin-repair-source-history-tests.mjs",
+      "previousSha256": "b272ed02928880cfbe68a9ccaaec1cb1d144787bd038f8466ba7f1ba845f9800",
+      "currentSha256": "732d0717a69f05d3d26fcb8f8c9b3ebd67e418c3ff6242f8df880b87aa78640e",
+      "edits": [
+        {
+          "start": 306,
+          "current": "import { currentLiveSourceCount } from \"./type-surface-contracts.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 4917,
+          "current": "\t\tassert.equal(files.length, currentLiveSourceCount);\n",
+          "previous": "\t\tassert.equal(files.length, 2661);\n"
+        }
+      ]
+    },
+    {
+      "baseline": "9707b22d7aecda95e6b5d29f736b39ae7d8f7eba",
+      "path": "tests/helpers/module-closure.mjs",
+      "previousSha256": "fb91af10ab93c70d1f381777ccb7fb832e6dfddc601c80fbdcef69dc6568bb58",
+      "currentSha256": "99ed7b88dde1b23a60fb7df716ed04b81fb83a7441b12d3095f33b84752c8bbc",
+      "edits": [
+        {
+          "start": 239,
+          "current": "/**\n * Walk in source order without using the JS call stack. Bundled modules can\n * contain thousands of nested binary expressions in a single statement.\n *\n * @param {import(\"typescript\").Node} root - First node to visit.\n * @param {(node: import(\"typescript\").Node) => boolean | void} visit - Return true to stop.\n */\nexport const walkSyntaxTree = (root, visit) => {\n\tconst pending = [root];\n\tconst children = [];\n\twhile(pending.length)\n\t{\n\t\tconst node = pending.pop();\n\t\tif(visit(node)) return true;\n\t\tts.forEachChild(node, child => { children.push(child); });\n\t\twhile(children.length) pending.push(children.pop());\n\t}\n\treturn false;\n};\n\n",
+          "previous": ""
+        },
+        {
+          "start": 1673,
+          "current": "\twalkSyntaxTree(file, node => {\n",
+          "previous": "\tconst visit = node => {\n"
+        },
+        {
+          "start": 2556,
+          "current": "\t});\n",
+          "previous": "\t\tts.forEachChild(node, visit);\n\t};\n\tvisit(file);\n"
+        }
+      ]
+    },
+    {
+      "baseline": "9707b22d7aecda95e6b5d29f736b39ae7d8f7eba",
+      "path": "tests/helpers/type-surface-contracts.mjs",
+      "previousSha256": "b3d2d59f1d4f24d2888bdaef9121e8652dedc7106d40676f420e163cba5e50c6",
+      "currentSha256": "d8367110c6a0447e1ae7902897348605e6bfbd5946bf92cacd61921e1648fa7f",
+      "edits": [
+        {
+          "start": 455,
+          "current": "// Unique live paths outside docs/evidence, including the npm reference tools.\n// Historical receipts retain their own counts at the time of capture.\nexport const currentLiveSourceCount = 2665;\n\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "9707b22d7aecda95e6b5d29f736b39ae7d8f7eba",
+      "path": "tests/helpers/vo1220-core-candidate-throughput-source-history-tests.mjs",
+      "previousSha256": "099da4cbeb1117cd970a66206485741481fd80f53889b279005b26fc80a03098",
+      "currentSha256": "547535f375084d3b0ee3812011d1e7bd72ba11e0bdb984b0f68268cfb6518f1c",
+      "edits": [
+        {
+          "start": 307,
+          "current": "import { currentLiveSourceCount } from \"./type-surface-contracts.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 9355,
+          "current": "\t\tassert.equal(files.length, currentLiveSourceCount);\n",
+          "previous": "\t\tassert.equal(files.length, 2661);\n"
+        }
+      ]
+    },
+    {
+      "baseline": "9707b22d7aecda95e6b5d29f736b39ae7d8f7eba",
+      "path": "tests/helpers/vo1220-release-gate-site-pin-source-history-tests.mjs",
+      "previousSha256": "91d338daea66383abea1e135ecd74fbd4f32351f9f17da9058926aac79765522",
+      "currentSha256": "08fd256062fb840b8794b5e63013679d07c54b6c471995879b2b888e2492e23a",
+      "edits": [
+        {
+          "start": 411,
+          "current": "import { currentLiveSourceCount } from \"./type-surface-contracts.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 4142,
+          "current": "\tassert.equal(files.length, currentLiveSourceCount);\n",
+          "previous": "\tassert.equal(files.length, 2661);\n"
+        }
+      ]
+    },
+    {
       "baseline": "70f6cdf21f012d6056992150e63a1138947dbcf4",
       "path": "docs/type-surface.v1.json",
       "previousSha256": "b8a85d37eb95ecfc8ba918ae73b5f76eac68f62bdefc2566e45d5647d9ab661b",
