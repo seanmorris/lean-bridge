@@ -8,7 +8,17 @@ PAGES_DIR: .work/pages
 STATIC_DIR: .work/static
 LLMS:
   title: Lean Bridge
-  summary: Build and publish a checked Lean library, or call a prepared package from an application.
+  summary: Lean Bridge turns Lean libraries into packages that applications can use without installing Lean or writing bindings by hand.
+  details: |
+    Library authors choose which functions to export, check their proofs, and build packages for their target languages. Application developers install a prepared package with their usual tools and call its generated API.
+
+    For example, npm installs the matching Lean runtime as a dependency. Importing the package initializes the runtime, and compatible packages can share one instance.
+
+    Lean checks the properties stated in each theorem. Reviewers compare independent builds to check that they produce identical files. A package receipt lists the archives and their hashes so recipients can verify the files they received.
+
+    Authors can publish their own libraries. Lean Bridge itself is awaiting production release approval.
+
+    [Read all current guides in one Markdown file](llms-full.txt).
   sections:
     start: { title: Start here }
     build: { title: Build and publish a Lean package }
@@ -21,7 +31,7 @@ RSS_FEEDS:
   docs:
     path: /rss.xml
     title: Lean Bridge documentation updates
-    description: Recently revised guides for building, publishing and using Lean packages.
+    description: Recently revised guides for building, publishing, and using Lean packages.
     link: /docs/
     language: en
     limit: 20

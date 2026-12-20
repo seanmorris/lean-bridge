@@ -16,6 +16,7 @@ import manifest from '../demos/manifest.json' with { type: 'json' };
 import contributingCompatibility from '../tests/fixtures/documentation/contributing-compatibility.json' with { type: 'json' };
 import { demos, docPages, prerenderPaths } from './registry.mjs';
 import { opensNewTab } from './link-target.mjs';
+import { fullGuide } from '../site-smgen/llms.mjs';
 import routes from './app/routes.ts';
 import {
 	compileDocumentationPage, generateSiteContent
@@ -35,6 +36,27 @@ test('external links and non-HTML files open separately from local pages', () =>
 		assert.equal(opensNewTab(href, origin), true, href);
 	for(const href of ['#name.xml', '?q=spec.txt', '../docs/', '/v1.0/guide', './index.HTML', origin + '/index.htm', 'mailto:a@example.com'])
 		assert.equal(opensNewTab(href, origin), false, href);
+});
+
+test('full documentation resolves links without touching code or example URLs', () => {
+	const example = '```md\n[example](untracked.md)\n```';
+	const source = [
+		'# Roadmap', '[Docs](README.md)', '[Here](#roadmap)', '[Repo](../README.md)'
+		, '[See][status.md]', '[status.md]: status.md'
+		, '`[inline](README.md)`', example
+	];
+	const guide = docPages.find(entry => entry.id === 'roadmap');
+	for(const baseUrl of ['https://example.org', 'https://example.org/lean-bridge'])
+	{
+		const output = fullGuide(source.join('\n\n'), guide, { baseUrl, revision });
+		assert.equal(output, [
+			'---', 'Source: <' + baseUrl + '/roadmap/>', '# Roadmap'
+			, '[Docs](' + baseUrl + '/docs/)', '[Here](' + baseUrl + '/roadmap/#roadmap)'
+			, '[Repo](https://github.com/seanmorris/lean-bridge/blob/' + revision + '/README.md)'
+			, '[See][status.md]', '[status.md]: ' + baseUrl + '/status/'
+			, '`[inline](README.md)`', example
+		].join('\n\n'));
+	}
 });
 
 test('registry preserves all artifacts and routes every demo through React', () => {

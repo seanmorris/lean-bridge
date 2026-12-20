@@ -14,6 +14,7 @@ import { normalizeBase } from '../site/paths.mjs';
 import { readBuildContext } from '../site/build-context.mjs';
 import { publishStagedSite } from '../scripts/build-demos-site.mjs';
 import { finishGuides } from './guides.mjs';
+import { fullGuide } from './llms.mjs';
 import { assemble } from './inventory.mjs';
 import { discovery, guideDates } from './discovery.mjs';
 import { renderCard } from './browser.mjs';
@@ -64,6 +65,7 @@ async function preparePages()
 			, sourceUrl: 'https://github.com/seanmorris/lean-bridge/blob/' + context.commit + '/' + source };
 	}
 	const dates = guideDates(git, docPages);
+	const manual = ['# Lean Bridge documentation', '[Guide index](' + baseUrl + '/llms.txt)'];
 	let weight = 0;
 	for(const [route, page] of Object.entries(pages))
 	{
@@ -71,10 +73,14 @@ async function preparePages()
 		await mkdir(dir, { recursive: true });
 		const body = page.source ? await readFile(join(root, page.source), 'utf8') : '';
 		if(page.source) page.sourceSha256 = createHash('sha256').update(body).digest('hex');
+		if(page.kind === 'guide' && !page.legacy)
+			manual.push(fullGuide(body, page, { baseUrl, revision: context.commit, trackedFiles: tracked }));
 		const fields = discovery(route, page, { baseUrl, weight: weight++, dates });
 		const metadata = Object.entries(fields).map(([key, value]) => key + ': ' + JSON.stringify(value));
 		await writeFile(join(dir, 'index.md'), ['---', ...metadata, '---', '', body].join('\n'));
 	}
+	await mkdir(join(scratch, 'static'), { recursive: true });
+	await writeFile(join(scratch, 'static/llms-full.txt'), manual.join('\n\n'));
 }
 
 /**

@@ -102,6 +102,7 @@ return static function (PageContext $context) use ($site, $escape, $url) {
 <a href="<?= $url('/status/') ?>">Implementation status</a>
 <a href="<?= $url('/rss.xml') ?>" target="_blank" rel="noopener noreferrer">Docs RSS</a>
 <a href="<?= $url('/llms.txt') ?>" target="_blank" rel="noopener noreferrer">llms.txt</a>
+<a href="<?= $url('/llms-full.txt') ?>" target="_blank" rel="noopener noreferrer">llms-full.txt</a>
 <a href="<?= $url('/build-identity.json') ?>" target="_blank" rel="noopener noreferrer">Build identity</a>
 <span id="build-identity">Source <?= $escape($site['revision']) ?></span></div></footer>
 <?php if ($meta['assistant']): ?>

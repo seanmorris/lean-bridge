@@ -84,8 +84,11 @@ and validate the citations without downloading a model.
 
 Edit guide summaries in `descriptions.json` using the registry ID. Demo
 summaries come from `../demos/manifest.json`. The build shares these summaries
-across page descriptions, Open Graph, JSON-LD, `llms.txt` and the docs RSS feed.
-SMGen groups the machine-readable index by workflow in `.smgen.yaml`.
+across page descriptions, Open Graph, JSON-LD, `llms.txt`, and the docs RSS feed.
+Edit the introduction and workflow groups for `llms.txt` in `.smgen.yaml`.
+The build also combines the current guides into `llms-full.txt` in registry
+order. Each guide includes its public URL. Links point to published pages or
+to repository files at the build revision. Code examples stay unchanged.
 
 `sitemap.xml` and `llms.txt` list current pages only. The 404 and legacy guides
 stay available with `noindex`. The sitemap dates guides by their last committed

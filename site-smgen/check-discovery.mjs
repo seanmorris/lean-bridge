@@ -29,6 +29,8 @@ export async function checkIndexes(page, base)
 		const map = await xml('sitemap.xml');
 		const rss = await xml('rss.xml');
 		const llms = await read('llms.txt', 'text/plain');
+		const manual = await read('llms-full.txt', 'text/plain');
+		const sources = Array.from(manual.matchAll(/^Source: <([^>]+)>$/gm), match => match[1]);
 		const card = new globalThis.Image();
 		card.src = 'assets/social.png';
 		await card.decode();
@@ -42,13 +44,15 @@ export async function checkIndexes(page, base)
 				el.querySelector('link').textContent
 				, el.querySelector('pubDate').textContent
 			])
-			, llms, size: [card.naturalWidth, card.naturalHeight]
+			, llms, sources, size: [card.naturalWidth, card.naturalHeight]
 		};
 	});
 	assert.deepEqual(indexes.size, [1200, 630]);
 	assert.deepEqual(indexes.links.sort(), expected);
 	const links = Array.from(indexes.llms.matchAll(/^- \[.+?\]\(([^)]+)\): .+$/gm), m => m[1]);
 	assert.deepEqual(links.sort(), expected);
+	assert.match(indexes.llms, /\]\(llms-full\.txt\)/);
+	assert.deepEqual(indexes.sources, current.map(guide => published + guide.route.slice(1)));
 	const dates = new Map(indexes.dates.filter(([, date]) => date));
 	assert.equal(indexes.items.length, Math.min(20, dates.size));
 	let last = Infinity;
