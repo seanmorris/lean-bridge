@@ -62,6 +62,39 @@ export async function checkLinks(browser, home)
 		await link.press('Enter');
 		await page.waitForURL(target, { timeout: 3000 });
 		assert.equal(await page.locator('main h1:focus').count(), 0, 'Keyboard navigation must not focus the heading');
+
+		// Record animation events, not a screenshot of a 200 ms effect.
+		await page.emulateMedia({ reducedMotion: 'no-preference' });
+		await page.addInitScript(() => {
+			globalThis.headingCues = [];
+			globalThis.document.addEventListener('animationstart', event => {
+				if(event.animationName === 'heading-flicker') globalThis.headingCues.push(event.target.id);
+			});
+		});
+		const guide = target + 'lean/export-decisions/';
+		const start = 'choose-a-checked-constructor';
+		await page.goto(guide + '#' + start);
+		const expectCue = async id => {
+			await page.waitForURL(guide + '#' + id);
+			await page.waitForFunction(() => globalThis.headingCues.length > 0, null, { timeout: 3000 });
+			await page.locator('.flickering').waitFor({ state: 'detached' });
+			assert.deepEqual(await page.evaluate(() => globalThis.headingCues.splice(0)), [id]);
+		};
+		await expectCue(start);
+		const section = page.locator('.doc-outline a').last();
+		const id = (await section.getAttribute('href')).slice(1);
+		await section.click();
+		await expectCue(id);
+		await section.press('Enter');
+		await expectCue(id);
+		await page.locator('article a[href="#' + start + '"]').first().click();
+		await expectCue(start);
+		await page.goBack();
+		await expectCue(id);
+		await page.emulateMedia({ reducedMotion: 'reduce' });
+		await section.click();
+		await page.locator('.flickering').waitFor({ state: 'detached' });
+		assert.deepEqual(await page.evaluate(() => globalThis.headingCues), []);
 	} finally
 	{
 		await page.close();

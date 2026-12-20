@@ -140,6 +140,13 @@ code { overflow-wrap: anywhere; }
 .doc-outline h2 { margin-top: 0; }
 .doc-outline a { display: block; text-decoration: none; color: var(--muted); font-size: .8rem; line-height: 1.4; padding: 7px 0; overflow-wrap: anywhere; }
 .doc-outline a:hover { color: var(--cyan); }
+@media (prefers-reduced-motion: no-preference) {
+	:is(h1, h2, h3, h4, h5, h6).flickering { animation: heading-flicker 50ms linear 4; }
+	/* Mark larger targets without blinking a whole panel or the page. */
+	.flickering:not(h1, h2, h3, h4, h5, h6) { animation: fragment-flicker 50ms linear 4; }
+}
+@keyframes heading-flicker { from { opacity: 0; } to { opacity: .75; } }
+@keyframes fragment-flicker { from { outline: 2px solid transparent; } to { outline: 2px solid var(--cyan); } }
 .doc-source { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .78rem; color: var(--muted); }
 .doc-pagination { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 36px; }
 .doc-pagination a { padding: 16px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; overflow-wrap: anywhere; font-size: .9rem; background: var(--panel); }

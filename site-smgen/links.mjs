@@ -5,6 +5,24 @@ const prefetched = new Set();
 let timer;
 let pressed;
 
+/** Mark the browser's fragment target without changing scroll, focus or history. */
+function flicker()
+{
+	const target = document.querySelector(':target');
+	if(!target || target.classList.contains('flickering')) return;
+	target.classList.add('flickering');
+	setTimeout(() => target.classList.remove('flickering'), 200);
+}
+globalThis.addEventListener('pageshow', flicker);
+globalThis.addEventListener('hashchange', flicker);
+// Re-activating the current fragment doesn't fire hashchange.
+document.addEventListener('click', event => {
+	if(!location.hash || event.defaultPrevented || event.button !== 0
+		|| event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+	const link = event.target.closest?.('a[href]');
+	if(link?.href === location.href && !link.target && !link.hasAttribute('download')) flicker();
+});
+
 /**
  * Leave browser shortcuts, files and in-page anchors alone.
  *
