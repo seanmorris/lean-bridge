@@ -6,6 +6,7 @@
  * @file
  */
 
+import { auditChecks } from "../site/audit-checks.mjs";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { createServer } from "node:http";
@@ -61,6 +62,7 @@ const origin = `http://127.0.0.1:${server.address().port}`;
 const base = origin + prefix;
 const report = { createdAt: new Date().toISOString(), status: "running", engines: [], checks: [] };
 const execute = promisify(execFile);
+const audit = auditChecks(report);
 await mkdir(output, { recursive: true });
 
 const checkLayout = async (page, label) => {
@@ -287,16 +289,21 @@ try
 		try
 		{
 			report.engines.push({ name: engine, version: browser.version() });
-			const noScript = await browser.newPage({ javaScriptEnabled: false });
-			await noScript.goto(base + "demos/");
-			assert.equal(await noScript.locator(".demo-card").count(), manifest.demos.length);
-			await checkLayout(noScript, `${engine}/gallery-without-JS`);
-			await noScript.close();
-			for(const demo of manifest.demos) await auditDemo(browser, engine, demo);
-			const scheduling = await checkUnionFindBenchmarkScheduling(browser, base);
-			report.checks.push({ engine, script: "union-find-benchmark-scheduling", ...scheduling });
-			console.log(`PASS ${engine}: union-find benchmark waits for visibility and settled animation`);
-			await auditFailures(browser);
+			await audit.check(engine, "Static gallery", async () => {
+				const noScript = await browser.newPage({ javaScriptEnabled: false });
+				await noScript.goto(base + "demos/");
+				assert.equal(await noScript.locator(".demo-card").count(), manifest.demos.length);
+				await checkLayout(noScript, `${engine}/gallery-without-JS`);
+				await noScript.close();
+			});
+			for(const demo of manifest.demos)
+				await audit.check(engine, demo.slug, () => auditDemo(browser, engine, demo));
+			await audit.check(engine, "Union Find scheduling", async () => {
+				const scheduling = await checkUnionFindBenchmarkScheduling(browser, base);
+				report.checks.push({ engine, script: "union-find-benchmark-scheduling", ...scheduling });
+				console.log(`PASS ${engine}: union-find benchmark waits for visibility and settled animation`);
+			});
+			await audit.check(engine, "Failure recovery", () => auditFailures(browser));
 			if(engine === "chromium")
 			{
 				const checks = [
@@ -310,18 +317,21 @@ try
 				];
 				for(const [script, route] of checks)
 				{
-					const result = await execute(process.execPath, [resolve(repository, "demos", script), base + route], {
-						cwd: repository, timeout: 180000
-						, env: { ...process.env, CHROMIUM_PATH: executablePath ?? chromium.executablePath() }
+					await audit.check(engine, script, async () => {
+						const result = await execute(process.execPath, [resolve(repository, "demos", script), base + route], {
+							cwd: repository, timeout: 180000
+							, env: { ...process.env, CHROMIUM_PATH: executablePath ?? chromium.executablePath() }
+						});
+						process.stdout.write(result.stdout);
+						report.checks.push({ engine, script, status: "passed" });
 					});
-					process.stdout.write(result.stdout);
-					report.checks.push({ engine, script, status: "passed" });
 				}
 			}
 		}
 		finally
 		{ await browser.close(); }
 	}
+	audit.finish();
 	report.status = "passed";
 }
 catch(error)
@@ -332,6 +342,7 @@ catch(error)
 }
 finally
 {
-	await writeFile(resolve(output, "report.json"), JSON.stringify(report, null, 2) + "\n");
+	const name = process.env.PAGES_AUDIT_ENGINE ? `report-${report.engines[0]?.name}.json` : "report.json";
+	await writeFile(resolve(output, name), JSON.stringify(report, null, 2) + "\n");
 	await new Promise(resolve => server.close(resolve));
 }

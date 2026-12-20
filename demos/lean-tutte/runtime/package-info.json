@@ -7,11 +7,11 @@
     "lean-tutte/lakefile.toml": "6953550923d95f8ed11cef70ca80a872ba1f836384f1e59907eb617d603e12f1",
     "lean-tutte/lean-bridge.exports.json": "470f6b5dc836a1323461394a70975785e4b5cd0eefd8b6e5c70813d4638d11c2",
     "lean-tutte/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-tutte/runtime/lean-tutte.mjs": "194f101e5fa1acc41c140ac85dc9b187cfb7c97bf43235e1b280236c619a2700",
-    "lean-tutte/runtime/lean-tutte.wasm": "70879ea78a32551e82e19570dfd22e8b860f4656fac0a03c88a0380e01c18c91",
+    "lean-tutte/runtime/lean-tutte.mjs": "624235008d664962dbc092dc77b195908dfb6ccf037ddf488cf6edc7381349e7",
+    "lean-tutte/runtime/lean-tutte.wasm": "eae72fb2b83ad15653dec336770ea926f9c5305035dc08edefac5a762ee3c503",
     "shared/gallery-B-HxJaYv.wasm": "bfcaecde6dba0584f8abb11ca1b22888ccabe3c7131583e9a751d5aae433e345",
     "shared/gallery-eWKibnXT.mjs": "7ae6a0200df00d74f0a6f8342fbfc21e2b335faceedf0371ec19050d8632c738"
   },
-  "receipt": "1265db1cdbdc626c0bb1cdf467b8c844af71272524f214681c64984396233152",
+  "receipt": "d9af26e273ab7e0b13aefd25d6e0a6a10aa95cb4329f87f86712c0942723d8aa",
   "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean SquareTiling.Certificate. */\nexport interface Certificate extends LeanLease {\n  readonly [leanResource]: \"lean:SquareTiling.Certificate\";\n}\n\n/** Call SquareTiling.check. */\nexport function check(arg0: number, arg1: number, arg2: Uint8Array, arg3: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Certificate }>);\n\n/** Call SquareTiling.flags. */\nexport function flags(arg0: Certificate): Uint8Array;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  check: typeof check;\n  flags: typeof flags;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
 }

@@ -12,11 +12,11 @@
     "lean-tarjan/lakefile.toml": "eb905ca688755d2a1af7f6ce88ab08adcffe1ebfdf2f7455110521ddeb7716da",
     "lean-tarjan/lean-bridge.exports.json": "9fd03f2bec56dcaa0150ecc294ef62b73a13a8e673d69fbc9b44acaf33c41e8b",
     "lean-tarjan/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-tarjan/runtime/lean-tarjan.mjs": "02b56dcbabcd37e44f3b42cdeb4510b2134254ef966eec2053f16a8e56591e30",
-    "lean-tarjan/runtime/lean-tarjan.wasm": "b1c091f35f62a4f42eee25e1cf39d2403a5af9f6b8e7def7552ba7f0d00ef3b7",
+    "lean-tarjan/runtime/lean-tarjan.mjs": "ff279e5370ee6b04cd8191b98018d43e5e6bef7077250b18021d83bd5e5fc1ea",
+    "lean-tarjan/runtime/lean-tarjan.wasm": "a5d60cebcea436abc9fd6d60590c6929a0a1c702ed7fe5e9ad5fda841eeed3dd",
     "shared/gallery-B-HxJaYv.wasm": "bfcaecde6dba0584f8abb11ca1b22888ccabe3c7131583e9a751d5aae433e345",
     "shared/gallery-eWKibnXT.mjs": "7ae6a0200df00d74f0a6f8342fbfc21e2b335faceedf0371ec19050d8632c738"
   },
-  "receipt": "0b22f2cde51eed0c8c51a028fe327183d662b21963fcf6fb3c92c98f4ad3694a",
+  "receipt": "5cc0102ccf7f0b992b8b030b4f2001664038b5645ba22e5c674f0ed6fe82d01f",
   "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean StrongComponents.Problem. */\nexport interface Problem extends LeanLease {\n  readonly [leanResource]: \"lean:StrongComponents.Problem\";\n}\n\n/** Validate and snapshot packed 32-bit inputs for repeated queries.  */\nexport function prepare(arg0: number, arg1: Uint8Array, arg2: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Problem }>);\n\n/** Call StrongComponents.solve. */\nexport function solve(arg0: Problem): Uint8Array;\n\n/** Call StrongComponents.solveTotal. */\nexport function solveTotal(arg0: Problem): Uint8Array;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  prepare: typeof prepare;\n  solve: typeof solve;\n  solveTotal: typeof solveTotal;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
 }

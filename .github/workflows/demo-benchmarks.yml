@@ -1,0 +1,44 @@
+name: Demo benchmarks
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'demos/**'
+      - '.github/workflows/demo-benchmarks.yml'
+  pull_request:
+    paths:
+      - 'demos/**'
+      - '.github/workflows/demo-benchmarks.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: demo-benchmarks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  benchmarks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: demos
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22.23.2
+      - name: Measure the committed demo packages
+        shell: bash
+        run: |
+          set -eo pipefail
+          node demos/check-benchmarks.mjs 2>&1 | tee benchmarks.log
+      - name: Report all measurements and failures
+        if: always() && hashFiles('benchmarks.log') != ''
+        run: |
+          echo '### Demo benchmarks' >> "$GITHUB_STEP_SUMMARY"
+          sed 's/^/    /' benchmarks.log >> "$GITHUB_STEP_SUMMARY"

@@ -5,6 +5,7 @@
  */
 
 import { performance } from "node:perf_hooks";
+import { runBenchmarkCases } from "../shared/node-benchmark.mjs";
 
 import { ready, shortestPath } from "./runtime.mjs";
 
@@ -134,7 +135,7 @@ const initializationStarted = performance.now();
 await ready();
 const initializationMs = performance.now() - initializationStarted;
 const results = [];
-for(const workload of workloads) results.push(await runWorkload(workload));
+await runBenchmarkCases(workloads, async workload => { results.push(await runWorkload(workload)); });
 
 const report = {
 	schemaVersion: 1

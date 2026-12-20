@@ -88,6 +88,11 @@ export const createBenchmark = async ({ capacity = 32, count = 4096, kind = "mix
 	const input = makeWorkload(capacity, count, kind);
 	const trace = await prepareTrace(capacity, input);
 	const js = () => javascriptTrace(capacity, input);
+	const check = (left, right) => {
+		if(left.length !== right.length
+			|| left.some((value, offset) => value !== right[offset]))
+			throw new Error("Lean and JavaScript disagree on the operation trace");
+	};
 	const sample = (index = 0) => {
 		let lean;
 		let javascript;
@@ -95,10 +100,8 @@ export const createBenchmark = async ({ capacity = 32, count = 4096, kind = "mix
 		{ javascript = measureSyncBenchmark(js, 4); lean = measureSyncBenchmark(trace.run, 4); }
 		else
 		{ lean = measureSyncBenchmark(trace.run, 4); javascript = measureSyncBenchmark(js, 4); }
-		if(lean.result.length !== javascript.result.length
-			|| lean.result.some((value, offset) => value !== javascript.result[offset]))
-			throw new Error("Lean and JavaScript disagree on the operation trace");
+		check(lean.result, javascript.result);
 		return { leanMs: lean.milliseconds, javascriptMs: javascript.milliseconds };
 	};
-	return { sample, capacity, count, kind, dispose: trace.dispose };
+	return { sample, solve: trace.run, javascript: js, check, capacity, count, kind, dispose: trace.dispose };
 };

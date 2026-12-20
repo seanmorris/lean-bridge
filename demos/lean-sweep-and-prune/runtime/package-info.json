@@ -10,11 +10,11 @@
     "lean-sweep-and-prune/lakefile.toml": "2771e6ebb8d5881c8123e5e83ba57ef60bb64f05ee03d00b34e2c70a6cad76f1",
     "lean-sweep-and-prune/lean-bridge.exports.json": "4dab083441d99620e3cfb511be2ce48c6ad29d450eed4fc4f82246c97e0f5406",
     "lean-sweep-and-prune/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-sweep-and-prune/runtime/lean-sweep-and-prune.mjs": "550cd192c82057b4420cde47af25c08313862680ded9ef33f47bc707c96fc0de",
-    "lean-sweep-and-prune/runtime/lean-sweep-and-prune.wasm": "26ea54f00fe296bb6e4bd252802ae7df6cb8230c254d5ba8d14b921e96aadbc7",
+    "lean-sweep-and-prune/runtime/lean-sweep-and-prune.mjs": "4abf83ed9886222b01a760d183ef3627231ab72a688d57912dfa37a680bee1b7",
+    "lean-sweep-and-prune/runtime/lean-sweep-and-prune.wasm": "bf3a5ddb34375ec4fe7c10418ea0dabd24370c729f718f2813c6cc91cc08acef",
     "shared/gallery-B-HxJaYv.wasm": "bfcaecde6dba0584f8abb11ca1b22888ccabe3c7131583e9a751d5aae433e345",
     "shared/gallery-eWKibnXT.mjs": "7ae6a0200df00d74f0a6f8342fbfc21e2b335faceedf0371ec19050d8632c738"
   },
-  "receipt": "a46fb4b0513713f0b9ef8dfa132890bde3ce8c79871fdcf97fcee8fd22aea22f",
+  "receipt": "4f7a8258e394b12488fad8775d7bd80feb125b8633a154cfa04c0a2ba8784145",
   "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean OverlapSearch.Problem. */\nexport interface Problem extends LeanLease {\n  readonly [leanResource]: \"lean:OverlapSearch.Problem\";\n}\n\n/** Validate and snapshot packed 32-bit inputs for repeated queries.  */\nexport function prepare(arg0: number, arg1: number, arg2: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Problem }>);\n\n/** Call OverlapSearch.solve. */\nexport function solve(arg0: Problem): Uint8Array;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  prepare: typeof prepare;\n  solve: typeof solve;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
 }

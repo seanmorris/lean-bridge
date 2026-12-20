@@ -88,9 +88,11 @@ The tar contains the exact inventory, including `.nojekyll` and React navigation
 
 ## Review the deployment workflow
 
-The [Pages workflow](../../.github/workflows/demos-pages.yml) runs on pull requests, pushes to `master`, and manual dispatches. Both three-engine browser suites run in parallel against one assembled site. Packaging waits for both to pass.
+The [Pages workflow](../../.github/workflows/demos-pages.yml) runs on pull requests, pushes to `master`, and manual dispatches. Its summary lists each check as passed, failed, or blocked. Independent checks continue after a failure. If the site fails to build, checks that need the assembled files are blocked. Packaging requires every check to pass.
 
-For guide Markdown, styles, layout templates, and selected documentation browser tests, CI compares the checkout with a successful Pages run on `master`. If only [allowlisted files](../../scripts/pages-demo-scope.mjs) changed since that ancestor, it reuses the identical committed Wasm and adapters. Lean still checks every proof and test and regenerates the receipts. Runtime tests, benchmark assertions, generated-file checks, and browser audits run on both paths.
+For guide Markdown, styles, layout templates, and selected documentation browser tests, CI compares the checkout with a successful Pages run on `master`. If only [allowlisted files](../../scripts/pages-demo-scope.mjs) changed since that ancestor, it reuses the identical committed Wasm and adapters. Lean still checks every proof and test and regenerates the receipts. Both paths check runtime behavior, generated files, and the assembled site in Chromium, Firefox, and WebKit.
+
+The separate **Demo benchmarks** workflow measures the committed packages when a pull request or a push to `master` changes the demos or the benchmark workflow. Run `node demos/check-benchmarks.mjs` to reproduce those checks locally. A timing regression fails that workflow without blocking Pages. Pages still checks benchmark behavior and enforces the page size limits.
 
 Any other change or an unavailable baseline triggers the full build. Use a manual dispatch to force recompilation, or run `npm run demos:verify` locally.
 

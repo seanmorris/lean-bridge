@@ -298,6 +298,123 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "d28f600b7fa76261a307be3f4175b72eac135ee4",
+      "path": ".github/workflows/demos-pages.yml",
+      "previousSha256": "524ec28cee89ae0b9fb5cbf6f69630ee6ab175defa73f053a5631ab6f1572ae0",
+      "currentSha256": "63ff00004b07014f13d1c94bd1fab979c5761b579f13604d6afe708dcf455919",
+      "edits": [
+        {
+          "start": 3204,
+          "current": "",
+          "previous": "      - name: Check the React site and canonical documentation\n        run: npm run site:typecheck && npm run site:test:prepared\n"
+        },
+        {
+          "start": 3509,
+          "current": "",
+          "previous": "      - name: Check documentation snippets and author contracts\n        run: npm run test:docs:demo\n      - name: Check the tutorial proof and reject unsound variants\n        run: npm run test:docs:proof\n"
+        },
+        {
+          "start": 4067,
+          "current": "      - name: Check all proofs, packages, documentation, and browser engines\n",
+          "previous": "      - name: Build and verify demo artifacts\n        if: steps.baseline.outputs.reuse != 'true'\n        run: npm run demos:verify\n      - name: Recheck Lean proofs and verify unchanged demo artifacts\n        if: steps.baseline.outputs.reuse == 'true'\n        run: |\n          node scripts/check-demo-proofs.mjs\n          npm run demos:verify:artifacts\n      - name: Recheck generated package proofs on full builds\n        if: steps.baseline.outputs.reuse != 'true'\n        run: |\n          for lab in rendezvous ring matching voxel backoff; do\n            bash \"demos/lean-$lab/build.sh\" --proof-only\n          done\n      - name: Check generated package differential workloads\n        run: node --test --test-concurrency=1 demos/lean-{rendezvous,ring,matching,voxel,backoff}/test.mjs\n      - name: Reject stale generated artifacts\n        run: git diff --exit-code -- demos\n      - name: Check the SMGen site, discovery files and binary search\n        run: npm run site:check\n      - name: Audit demos and static navigation in three browser engines\n"
+        },
+        {
+          "start": 4157,
+          "current": "          REUSE_DEMOS: ${{ steps.baseline.outputs.reuse }}\n        run: node scripts/check-pages.mjs\n",
+          "previous": "          DEMO_BROWSERS: chromium,firefox,webkit\n          SITE_BROWSERS: chromium,firefox,webkit\n        run: |\n          npm run demos:browser &\n          gallery=$!\n          npm run site:browser &\n          site=$!\n          result=0\n          wait \"$gallery\" || result=1\n          wait \"$site\" || result=1\n          exit \"$result\"\n"
+        }
+      ]
+    },
+    {
+      "baseline": "d28f600b7fa76261a307be3f4175b72eac135ee4",
+      "path": "docs/contributing/github-pages.md",
+      "previousSha256": "c65cb2d3719c445dc6472c6fc5b97d74a69734a66361548f29d09178dcb4607a",
+      "currentSha256": "e077a6cb213ae1bc123949b7fe7f6046b1a7985f8b5bba6bb15bac8f7e457c55",
+      "edits": [
+        {
+          "start": 5807,
+          "current": "The [Pages workflow](../../.github/workflows/demos-pages.yml) runs on pull requests, pushes to `master`, and manual dispatches. Its summary lists each check as passed, failed, or blocked. Independent checks continue after a failure. If the site fails to build, checks that need the assembled files are blocked. Packaging requires every check to pass.\n",
+          "previous": "The [Pages workflow](../../.github/workflows/demos-pages.yml) runs on pull requests, pushes to `master`, and manual dispatches. Both three-engine browser suites run in parallel against one assembled site. Packaging waits for both to pass.\n"
+        },
+        {
+          "start": 6159,
+          "current": "For guide Markdown, styles, layout templates, and selected documentation browser tests, CI compares the checkout with a successful Pages run on `master`. If only [allowlisted files](../../scripts/pages-demo-scope.mjs) changed since that ancestor, it reuses the identical committed Wasm and adapters. Lean still checks every proof and test and regenerates the receipts. Both paths check runtime behavior, generated files, and the assembled site in Chromium, Firefox, and WebKit.\n\nThe separate **Demo benchmarks** workflow measures the committed packages when a pull request or a push to `master` changes the demos or the benchmark workflow. Run `node demos/check-benchmarks.mjs` to reproduce those checks locally. A timing regression fails that workflow without blocking Pages. Pages still checks benchmark behavior and enforces the page size limits.\n",
+          "previous": "For guide Markdown, styles, layout templates, and selected documentation browser tests, CI compares the checkout with a successful Pages run on `master`. If only [allowlisted files](../../scripts/pages-demo-scope.mjs) changed since that ancestor, it reuses the identical committed Wasm and adapters. Lean still checks every proof and test and regenerates the receipts. Runtime tests, benchmark assertions, generated-file checks, and browser audits run on both paths.\n"
+        }
+      ]
+    },
+    {
+      "baseline": "d28f600b7fa76261a307be3f4175b72eac135ee4",
+      "path": "tests/documentation-demo-api.test.mjs",
+      "previousSha256": "24ba4d93fb823457cc61c777a38cffe49f07b19d3952589165dd8e5cfcaacdc8",
+      "currentSha256": "9dc529d75435532d51aeebd502e12def0ed248b350f32d5fd9fc97eaf2f17b8c",
+      "edits": [
+        {
+          "start": 271,
+          "current": "import { checkPages } from \"../scripts/check-pages.mjs\";\nimport { auditChecks } from \"../site/audit-checks.mjs\";\nimport { demos as registry } from \"../site/registry.mjs\";\n",
+          "previous": ""
+        },
+        {
+          "start": 1505,
+          "current": "\tassert.ok(demos.includes(\"REUSE_DEMOS: ${{ steps.baseline.outputs.reuse }}\"));\n\tassert.match(demos, /run: node scripts\\/check-pages\\.mjs\\n +- name: Package the exact checked Pages inventory\\n +run: npm run demos:archive/u);\n\tassert.doesNotMatch(demos, /check-benchmarks|demos:verify|continue-on-error/u);\n\tconst budgets = await readFile(\".github/workflows/demo-benchmarks.yml\", \"utf8\");\n\tassert.match(budgets, /node demos\\/check-benchmarks\\.mjs/u);\n\tassert.doesNotMatch(budgets, /deploy-pages|continue-on-error/u);\n",
+          "previous": "\tassert.match(demos, /if: steps\\.baseline\\.outputs\\.reuse != 'true'\\n +run: npm run demos:verify\\n/u);\n\tassert.match(demos, /node scripts\\/check-demo-proofs\\.mjs\\n +npm run demos:verify:artifacts/u);\n\tassert.ok(demos.indexOf(\"run: npm run site:check\") > demos.indexOf(\"run: npm run demos:verify\"));\n"
+        },
+        {
+          "start": 2779,
+          "current": "",
+          "previous": "\tassert.match(demos\n\t\t, /run: npm run site:typecheck && npm run site:test:prepared\\n/u);\n\tassert.match(demos, /run: npm run test:docs:demo/u);\n"
+        },
+        {
+          "start": 3362,
+          "current": "test(\"Pages inventories independent failures without running timing gates\", async t => {\n\tt.mock.method(console, \"error\", () => {});\n\tt.mock.method(console, \"log\", () => {});\n\tfor(const reuse of [false, true])\n\t{\n\t\tconst commands = [];\n\t\tconst run = async (command, env) => {\n\t\t\tcommands.push(command.join(\" \"));\n\t\t\tif(command.includes(\"site:typecheck\") || command.includes(\"demos/lean-dijkstra/build.sh\")\n\t\t\t\t|| command.includes(\"site/browser-check.mjs\") && env.SITE_BROWSERS === \"firefox\")\n\t\t\t\tthrow new Error(\"deliberate failure\");\n\t\t};\n\t\tconst results = await checkPages({ reuse, run });\n\t\tassert.deepEqual(results.filter(row => row.status !== \"passed\").map(row => row.name),\n\t\t\t[\"site:typecheck\", \"Proof: lean-dijkstra\", \"Navigation: firefox\"]);\n\t\tfor(const { slug } of registry)\n\t\t{\n\t\t\tassert.ok(commands.includes(\"bash demos/\" + slug + \"/build.sh\" + (reuse ? \" --proof-only\" : \"\")));\n\t\t\tassert.ok(commands.some(command => command.includes(\"demos/\" + slug + \"/test.mjs\")));\n\t\t}\n\t\tfor(const script of [\"site:test:prepared\", \"test:docs:demo\", \"test:docs:proof\", \"site:check\"])\n\t\t\tassert.ok(commands.includes(\"npm run \" + script));\n\t\tassert.ok(results.some(row => row.name === \"Gallery: webkit\" && row.status === \"passed\"));\n\t\tassert.ok(commands.includes(\"node site/tutte-browser-check.mjs\"));\n\t\tassert.ok(!commands.some(command => /benchmark\\.mjs|check-benchmarks|demos:verify|demos:archive/u.test(command)));\n\t}\n});\n\ntest(\"missing site assembly blocks only checks requiring its files\", async t => {\n\tt.mock.method(console, \"error\", () => {});\n\tt.mock.method(console, \"log\", () => {});\n\tconst calls = [];\n\tconst results = await checkPages({ run: async command => {\n\t\tcalls.push(command);\n\t\tif(command.includes(\"demos:site\")) throw new Error(\"unavailable site\");\n\t} });\n\tassert.equal(calls.at(-2).at(-1), \"demos:site\");\n\tassert.deepEqual(calls.at(-1), [\"git\", \"diff\", \"--exit-code\", \"--\", \"demos\"]);\n\tassert.equal(results.filter(row => row.status === \"failed\").length, 1);\n\tassert.equal(results.find(row => row.name === \"Demo runtimes\").status, \"passed\");\n\tassert.equal(results.find(row => row.name === \"Site inventory\").status, \"blocked\");\n});\n\ntest(\"browser audit records later checks after a failed demo\", async t => {\n\tt.mock.method(console, \"error\", () => {});\n\tconst report = { checks: [] };\n\tconst audit = auditChecks(report);\n\tfor(const name of [\"first\", \"last\"])\n\t\tawait audit.check(\"webkit\", name, async () => { throw new Error(name); });\n\tassert.deepEqual(report.checks.map(row => row.name), [\"first\", \"last\"]);\n\tassert.throws(() => audit.finish(), /webkit: first, webkit: last/u);\n});\n\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "d28f600b7fa76261a307be3f4175b72eac135ee4",
+      "path": "tests/workflow-trigger-policy.test.mjs",
+      "previousSha256": "e2018ee844fe9ca178a03b6d65bfe40f9dcbc5fe6a148f1b61180e80b955f0a0",
+      "currentSha256": "257d8732334914f1e0263ea04f83f391486ca5d6262a8ad8f64ec41c11c6a803",
+      "edits": [
+        {
+          "start": 557,
+          "current": "\t, [\"demo-benchmarks.yml\", [\"pull_request\", \"push\"]]\n",
+          "previous": ""
+        },
+        {
+          "start": 1203,
+          "current": "\t, \"demo-benchmarks.yml\"\n",
+          "previous": ""
+        },
+        {
+          "start": 1613,
+          "current": "\t, \"demo-benchmarks.yml\"\n",
+          "previous": ""
+        },
+        {
+          "start": 4422,
+          "current": "\t// Gallery jobs are master-only; other workflows retain their existing tag coverage.\n",
+          "previous": "\t// Pages is master-only; other workflows retain their existing tag coverage.\n"
+        },
+        {
+          "start": 4629,
+          "current": "\t\tconst tags = [\"demos-pages.yml\", \"demo-benchmarks.yml\"].includes(name) ? \"\" : \"\\n    tags: ['**']\";\n",
+          "previous": "\t\tconst tags = name === \"demos-pages.yml\" ? \"\" : \"\\n    tags: ['**']\";\n"
+        },
+        {
+          "start": 6556,
+          "current": "\tassert.equal(sources.size, 131, \"review every dispatchable workflow\");\n",
+          "previous": "\tassert.equal(sources.size, 130, \"review every dispatchable workflow\");\n"
+        },
+        {
+          "start": 7149,
+          "current": "\tassert.equal(approvedAutomaticEvents.size, 12);\n\tassert.equal(pathScopedAutomaticWorkflows.size, 7);\n\tassert.equal(nonSweepWorkflows.size, 19);\n",
+          "previous": "\tassert.equal(approvedAutomaticEvents.size, 11);\n\tassert.equal(pathScopedAutomaticWorkflows.size, 6);\n\tassert.equal(nonSweepWorkflows.size, 18);\n"
+        }
+      ]
+    },
+    {
       "baseline": "6f7acbf2ca923a02718cb052b1c75846a47a4b0e",
       "path": ".github/workflows/callback-checked-record-browser.yml",
       "previousSha256": "2d2629d5b73d26a733aec454c4bbd934e51a28f9a0657b0e10d6f4b6434f4905",

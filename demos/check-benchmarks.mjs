@@ -21,12 +21,20 @@ const workloads = [
 const failures = [];
 for(const slug of workloads)
 {
+	console.log("\nBenchmark:", slug);
 	const script = join(import.meta.dirname, slug, "benchmark.mjs");
-	const result = spawnSync(process.execPath, [script, "--assert"], { stdio: "inherit" });
+	const result = spawnSync(process.execPath, [script, "--assert"], {
+		stdio: "inherit", timeout: 120_000, killSignal: "SIGKILL"
+	});
 	if(result.status !== 0)
 	{
 		console.error(slug, result.error ?? result.signal ?? result.status);
 		failures.push(slug);
 	}
 }
-if(failures.length) throw new Error("Failed demo benchmarks: " + failures.join(", "));
+console.log(`\n${workloads.length} suites measured; ${failures.length} failed.`);
+if(failures.length)
+{
+	console.error("Failed demo benchmarks: " + failures.join(", "));
+	process.exitCode = 1;
+}

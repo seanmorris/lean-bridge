@@ -101,18 +101,12 @@ jobs:
         run: |
           npm ci --ignore-scripts
           npm --prefix site-smgen ci --ignore-scripts
-      - name: Check the React site and canonical documentation
-        run: npm run site:typecheck && npm run site:test:prepared
       - name: Bootstrap pinned Lean and Wasm toolchains
         if: steps.baseline.outputs.reuse != 'true'
         run: npm run bootstrap
       - name: Bootstrap only the pinned Lean compiler
         if: steps.baseline.outputs.reuse == 'true'
         run: bash scripts/bootstrap-toolchains.sh --lean-only
-      - name: Check documentation snippets and author contracts
-        run: npm run test:docs:demo
-      - name: Check the tutorial proof and reject unsound variants
-        run: npm run test:docs:proof
       - name: Bound apt network waits
         uses: ./.github/actions/bounded-apt
         timeout-minutes: 1
@@ -125,39 +119,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends php-cli php-yaml php-xml pandoc
           php -r 'exit(extension_loaded("yaml") && extension_loaded("xmlwriter") ? 0 : 1);'
-      - name: Build and verify demo artifacts
-        if: steps.baseline.outputs.reuse != 'true'
-        run: npm run demos:verify
-      - name: Recheck Lean proofs and verify unchanged demo artifacts
-        if: steps.baseline.outputs.reuse == 'true'
-        run: |
-          node scripts/check-demo-proofs.mjs
-          npm run demos:verify:artifacts
-      - name: Recheck generated package proofs on full builds
-        if: steps.baseline.outputs.reuse != 'true'
-        run: |
-          for lab in rendezvous ring matching voxel backoff; do
-            bash "demos/lean-$lab/build.sh" --proof-only
-          done
-      - name: Check generated package differential workloads
-        run: node --test --test-concurrency=1 demos/lean-{rendezvous,ring,matching,voxel,backoff}/test.mjs
-      - name: Reject stale generated artifacts
-        run: git diff --exit-code -- demos
-      - name: Check the SMGen site, discovery files and binary search
-        run: npm run site:check
-      - name: Audit demos and static navigation in three browser engines
+      - name: Check all proofs, packages, documentation, and browser engines
         env:
-          DEMO_BROWSERS: chromium,firefox,webkit
-          SITE_BROWSERS: chromium,firefox,webkit
-        run: |
-          npm run demos:browser &
-          gallery=$!
-          npm run site:browser &
-          site=$!
-          result=0
-          wait "$gallery" || result=1
-          wait "$site" || result=1
-          exit "$result"
+          REUSE_DEMOS: ${{ steps.baseline.outputs.reuse }}
+        run: node scripts/check-pages.mjs
       - name: Package the exact checked Pages inventory
         run: npm run demos:archive
       - name: Preserve browser audit evidence
