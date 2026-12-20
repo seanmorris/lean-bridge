@@ -24,7 +24,7 @@ export default function Home()
 					<p>Tests check the inputs someone chose. A Lean proof holds for every input of the property it names. Lean checks the proofs each time it compiles the library, so a change that breaks one stops the build before any package is made.</p>
 					<Link to="/docs/concepts/change-risk/">See a rejected change →</Link></li>
 				<li><p className="step-name">Nix</p><h3>The build can be repeated and checked</h3>
-					<p>Nix builds the npm package from locked inputs that name the exact sources, compilers and flags, so the result does not depend on what the machine has installed. Publishing it builds the source twice and stops if the two results differ. For every language, the build writes a receipt that lists each archive with its hash.</p>
+					<p>Nix locks the exact sources, compilers and flags a build uses, so the result does not depend on what the machine has installed. A build that runs on it is repeated from clean sources and compared before anything is published. For every language, the build writes a receipt that lists each archive with its hash.</p>
 					<Link to="/docs/concepts/auditable-claims/">Audit a claim →</Link></li>
 				<li><p className="step-name">The package</p><h3>The application installs it like any other</h3>
 					<p>Lean Bridge generates the binding code and an API in the application’s language, so none of it is written by hand. The application installs the package with its usual tools and calls the Lean functions from its own code. That side needs neither Lean nor Nix.</p>
