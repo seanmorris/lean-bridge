@@ -172,9 +172,15 @@ const auditFailures = async browser => {
 	await page.reload();
 	await page.waitForFunction(() => globalThis.document.querySelector("#build-identity").textContent.includes("Source"));
 	assert.equal(await page.locator(".demo-card").count(), manifest.demos.length);
+	const showSweepProof = async () => {
+		await page.locator(".proof-section").scrollIntoViewIfNeeded();
+		// Proof errors can arrive before Wasm finishes loading. Reloading then
+		// cancels the download, which WebKit reports as an access-control error.
+		await waitForWorkbench(page, "lean-sweep-and-prune");
+	};
 	await page.route("**/Sweep.lean", route => route.fulfill({ status: 404, body: "Missing" }));
 	await page.goto(base + "demos/lean-sweep-and-prune/");
-	await page.locator(".proof-section").scrollIntoViewIfNeeded();
+	await showSweepProof();
 	await page.waitForFunction(() => globalThis.document.querySelector("#audit-status").textContent === "Proof receipt unavailable");
 	assert.equal(await page.locator("#copy-source").isDisabled(), true);
 	assert.equal(await page.locator("#launch-wasm").isDisabled(), true);
@@ -184,7 +190,7 @@ const auditFailures = async browser => {
 		await route.fulfill({ response, body: (await response.text()) + "\n-- changed source\n" });
 	});
 	await page.reload();
-	await page.locator(".proof-section").scrollIntoViewIfNeeded();
+	await showSweepProof();
 	await page.waitForFunction(() => globalThis.document.querySelector("#audit-status").textContent === "Proof receipt unavailable");
 	assert.equal(await page.locator("#launch-lean-web").isDisabled(), true);
 	await page.unroute("**/Sweep.lean");
@@ -193,7 +199,7 @@ const auditFailures = async browser => {
 	await page.route("**/Sweep.lean", async route => { await delayed; await route.continue(); });
 	const requested = page.waitForRequest("**/Sweep.lean");
 	await page.reload({ waitUntil: "domcontentloaded" });
-	await page.locator(".proof-section").scrollIntoViewIfNeeded();
+	await showSweepProof();
 	await requested;
 	await page.waitForFunction(() => globalThis.document.querySelector("#proof-code").getAttribute("aria-busy") === "true");
 	assert.equal(await page.locator("#copy-source").isDisabled(), true);
@@ -206,7 +212,7 @@ const auditFailures = async browser => {
 	await page.unroute("**/Sweep.lean");
 	await page.route("**/Sweep.lean", route => route.fulfill({ status: 404, body: "Missing after reload" }));
 	await page.reload();
-	await page.locator(".proof-section").scrollIntoViewIfNeeded();
+	await showSweepProof();
 	await page.waitForFunction(() => globalThis.document.querySelector("#audit-status").textContent === "Proof receipt unavailable");
 	assert.equal(await page.locator("#copy-source").isDisabled(), true);
 	for(const tab of await page.locator(".source-tab").all()) assert.equal(await tab.isDisabled(), true);
@@ -216,7 +222,7 @@ const auditFailures = async browser => {
 	await page.unroute("**/Sweep.lean");
 	await page.addInitScript(() => { delete globalThis.CompressionStream; });
 	await page.reload();
-	await page.locator(".proof-section").scrollIntoViewIfNeeded();
+	await showSweepProof();
 	await page.waitForFunction(() => !globalThis.document.querySelector("#launch-lean-web").disabled);
 	assert.equal(await page.locator("#launch-wasm").isDisabled(), true);
 	assert.equal(await page.locator("#audit-status").textContent(), "Source matches checked build");
