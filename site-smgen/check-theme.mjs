@@ -18,13 +18,16 @@ export async function checkTheme(browser, home)
 	for(const system of ['dark', 'light'])
 	{
 		const other = system === 'dark' ? 'light' : 'dark';
-		const context = await browser.newContext({ colorScheme: system });
+		const width = system === 'dark' ? 320 : 1280;
+		const context = await browser.newContext({ colorScheme: system, viewport: { width, height: 800 } });
 		try
 		{
 			const page = await context.newPage();
 			await page.goto(home);
 			const root = page.locator('html');
 			const toggle = page.locator('.theme-toggle');
+			const search = await page.locator('#doc-search').boundingBox();
+			assert(search && search.width >= 38, 'Search remains tappable beside the theme switch');
 			assert.match(await root.getAttribute('class'), new RegExp(`\\b${system}\\b`, 'u'), 'A page follows the system setting');
 			assert.equal(await toggle.getAttribute('aria-label'), `Switch to ${other} theme`);
 			const before = await color(page, 'html', 'background-color');
