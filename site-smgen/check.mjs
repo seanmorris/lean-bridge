@@ -50,7 +50,8 @@ try
 	const dates = await checkIndexes(page, identity.siteBase);
 	await checkMetadata(page, dates);
 	assert.equal(await page.locator('.demo-card').count(), featuredDemos.length);
-	for(const id of ['steps-title', 'start-title', 'gallery-title'])
+	assert.equal(await page.locator('section.home-steps .value-steps > li').count(), 3);
+	for(const id of ['start-title', 'gallery-title'])
 		assert.equal(await page.locator('section[aria-labelledby="' + id + '"] h2#' + id).count(), 1);
 	await page.goto(url('/404/'));
 	await checkMetadata(page, dates);
