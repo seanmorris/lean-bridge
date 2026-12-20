@@ -36,7 +36,7 @@ $guide = static function (string $route) use ($site, $escape, $url) {
 <?php if ($kind === 'home'): ?>
 <header class="home-hero"><div class="home-hero-copy">
 <h1>Turn a Lean library into packages for other languages</h1>
-<p class="lede">Write and prove a library in Lean. Lean Bridge builds it into a package for each language you choose. An application installs that package with its usual tools and calls the Lean functions from its own code.</p>
+<p class="lede">Write and prove a library in Lean. Lean Bridge builds it into a package for each language you choose. Each package installs with that language’s usual tools and is called like any other library.</p>
 <ul class="hero-targets" aria-label="Languages Lean Bridge builds packages for">
 <?php foreach ($targets as $route => $target): ?>
 <li><a href="<?= $url($route) ?>"><?= $escape($target['navTitle'] ?? $target['title']) ?></a></li>
@@ -66,8 +66,8 @@ $guide = static function (string $route) use ($site, $escape, $url) {
 <p>Create a library or adapt an existing one, check its proofs, and publish packages for other languages.</p>
 <ol><li><?= $guide('/docs/lean/setup/') ?></li><li><?= $guide('/docs/lean/first-component/') ?>, or <?= $guide('/docs/lean/existing-package/') ?></li><li><?= $guide('/docs/publish/') ?></li></ol>
 <a class="text-link" href="<?= $url('/docs/lean/') ?>">All guides for building and publishing →</a></article>
-<article class="start-path"><h3>You have an application</h3>
-<p>Install a published package with your language’s tools, import its API, and call it from your application.</p>
+<article class="start-path"><h3>You have a project in another language</h3>
+<p>Install a published package with your language’s tools, import its API, and call it from your code.</p>
 <ol><li><?= $guide('/docs/consume/receive-package/') ?></li><li>Follow the guide for your language:
 <ul class="hero-targets" aria-label="Guides for using a package, by language">
 <?php foreach ($consumers as $route => $consumer): ?>

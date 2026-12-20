@@ -34,7 +34,7 @@ const assets = join(scratch, 'static/assets');
 const output = join(scratch, 'rendered');
 const pages = {
 	'/': { kind: 'home', title: 'Lean libraries as packages for other languages'
-		, summary: 'Prove properties of a Lean library, publish it for other languages, and call its functions from your application.' }
+		, summary: 'Write and prove a library in Lean. Lean Bridge builds it into packages that other languages install and call like any other library.' }
 	, '/demos/': { kind: 'gallery', title: 'Demos'
 		, summary: 'Run algorithms compiled from Lean, change their inputs, inspect their proofs, and compare browser benchmarks.' }
 	, '/404/': { kind: 'missing', title: 'Page not found' }
