@@ -43,7 +43,7 @@ const benchmarkConfig = {
 	, histogramLabel: "Histogram of compiled Lean Tarjan latency"
 };
 /** Preserve the demo title on direct loads and client navigation. */
-export const meta = () => [{ title: "Find the groups · Proven Lean Tarjan | Lean Bridge" }];
+export const meta = () => [{ title: "Tarjan strongly connected components | Lean Bridge" }];
 /** Mount the workbench without loading Wasm during prerender. */
 export default function Demo()
 {
@@ -187,7 +187,7 @@ export default function Demo()
 										{"Original module graph"}
 									</p>
 									<h3 id="graph-title">
-										{"Every module, every import"}
+										{"All modules and their imports"}
 									</h3>
 								</div>
 								<button id="show-all" className="quiet" type="button" disabled>

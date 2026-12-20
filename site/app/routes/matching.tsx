@@ -6,7 +6,7 @@ const spec = {
 	, title: "Airport gates"
 	, algorithm: "Hopcroft–Karp matching"
 	, summary:
-		"Park the aircraft at compatible gates. Large jets need wide stands; international flights need customs. Can you do better than the first free gate?"
+		"Park the aircraft at compatible gates. Large jets need wide stands; international flights need customs. Compare the first-free-gate rule with the largest assignment Lean finds."
 	, names: ["cover_bound", "exported_optimal"]
 	, description:
 		"Successful results contain compatible, disjoint pairs and a vertex cover of equal size. Every possible matching fits within that bound."

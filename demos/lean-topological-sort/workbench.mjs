@@ -249,7 +249,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 			elements.verdict.classList.toggle("cycle", result.kind === "cycle");
 			if(result.kind === "order")
 			{
-				elements.verdictTitle.textContent = "This pipeline can ship.";
+				elements.verdictTitle.textContent = "Every task can be scheduled.";
 				elements.verdictCopy.textContent = `Lean returned a complete ${tasks.length}-task order `
 					+ "that respects every dependency.";
 			}

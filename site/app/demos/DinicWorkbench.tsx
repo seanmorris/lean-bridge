@@ -269,7 +269,7 @@ export default function DinicWorkbench({ artifactBase }: {artifactBase: string})
 					{state.status === "error" && <button type="button" className="retry-flow" onClick={() => controller.current?.schedule(snapshot.network, true)}>Retry Lean solver</button>}
 					</aside>
 				</div>
-				<div className="cut-explanation"><span className="cut-mark" aria-hidden="true">=</span><div><h3 id="equality-title">{result ? `${result.answer.value} units can get through. No flow can exceed ${result.answer.cutCapacity}.` : "Two ways to certify the same number."}</h3><p id="equality-copy">{result ? `Lean returned a flow that respects every link's capacity and balances each relay. The highlighted cut has capacity ${cutEdges(result).map(edge => edge.capacity).join(" + ") || "0"} = ${result.answer.cutCapacity}, which bounds every possible flow through this network.` : "The returned flow shows how much can get through. A cut with that capacity proves that no larger flow is possible."}</p></div></div>
+				<div className="cut-explanation"><span className="cut-mark" aria-hidden="true">=</span><div><h3 id="equality-title">{result ? `The flow carries ${result.answer.value} and the cut allows ${result.answer.cutCapacity}, so no larger flow exists.` : "A flow and a cut with the same total"}</h3><p id="equality-copy">{result ? `Lean returned a flow that respects every link's capacity and balances each relay. The highlighted cut has capacity ${cutEdges(result).map(edge => edge.capacity).join(" + ") || "0"} = ${result.answer.cutCapacity}, which bounds every possible flow through this network.` : "The returned flow shows how much can get through. A cut with that capacity proves that no larger flow is possible."}</p></div></div>
 			</div>
 		</section>
 	</>;

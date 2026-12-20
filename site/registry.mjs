@@ -203,7 +203,7 @@ export const docPages = Object.freeze([
 		['concepts', '', 'index', 'Understand and adopt a verified core']
 		, ['change-risk', 'change-risk/', 'change-risk', 'Use proofs to check a change']
 		, ['auditable-claims', 'auditable-claims/', 'auditable-claims', 'Audit a correctness claim']
-		, ['reusable-cores', 'reusable-cores/', 'reusable-cores', 'Reuse the algorithm, not the screen']
+		, ['reusable-cores', 'reusable-cores/', 'reusable-cores', 'Reuse an algorithm in another application']
 		, ['trust-boundaries', 'trust-boundaries/', 'trust-boundaries', 'Check the integration']
 		, ['shared-runtime', 'shared-runtime/', 'shared-runtime', 'Combine Lean packages']
 		, ['ownership', 'ownership/', 'ownership', 'Ownership and cleanup']

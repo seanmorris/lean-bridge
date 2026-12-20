@@ -116,9 +116,10 @@ export function mount(root, busy)
 		if(greedy)
 			for(const e of edges) if(!pairs.some((p) => p.left === e.left || p.right === e.right)) pairs.push(e);
 		selected = needs.findIndex((_, i) => !pairs.some((e) => e.left === i));
+		const waiting = flights.filter((_, i) => !pairs.some((e) => e.left === i));
 		paint(
 			greedy
-				? "First free gate leaves a flight waiting. Can you free the wide customs stand?"
+				? "First free gate leaves " + waiting.join(" and ") + " waiting. Reassign flights by hand, or select Find a better arrangement."
 				: "Select a flight to start.",
 		);
 	}

@@ -160,10 +160,10 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		elements["allowed-count"].textContent = String(allowedCount);
 		elements["throttled-count"].textContent = String(throttledCount);
 		elements["result-title"].textContent = requestCount
-			? `${allowedCount} allowed. ${throttledCount} throttled.`
+			? `Lean allowed ${allowedCount} of ${requestCount} ${requestCount === 1 ? "request" : "requests"} and throttled ${throttledCount}.`
 			: `A full bucket can spend ${capacity} tokens.`;
 		elements["result-copy"].textContent = requestCount
-			? `${requestCount} ${requestCount === 1 ? "request has" : "requests have"} arrived by ${formatTime(now)}. ${requestCount > HISTORY_LIMIT ? `Showing the last ${HISTORY_LIMIT} arrivals.` : "Select any arrival to inspect Lean's decision."}`
+			? `The clock is at ${formatTime(now)}. ${requestCount > HISTORY_LIMIT ? `Showing the last ${HISTORY_LIMIT} arrivals.` : "Select any arrival to inspect Lean's decision."}`
 			: "Send one request or a simultaneous burst. Move the clock to see the balance recover.";
 	};
 
@@ -179,7 +179,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 			return;
 		}
 		elements["decision-label"].textContent = `Request #${event.id} · ${formatTime(event.at)}`;
-		elements["decision-title"].textContent = event.allowed ? "Allowed. The request spent its tokens." : event.status === "clock-regression" ? "Rejected. The timestamp moved backward." : "Throttled. No tokens were spent.";
+		elements["decision-title"].textContent = event.allowed ? `Lean allowed this request, and it spent ${tokenCount(event.cost)}.` : event.status === "clock-regression" ? "Lean rejected this request because its timestamp moved backward." : "Lean throttled this request, and it spent no tokens.";
 		elements["decision-available"].textContent = tokenCount(event.available);
 		elements["decision-cost"].textContent = tokenCount(event.cost);
 		elements["decision-remaining"].textContent = tokenCount(event.tokens);
@@ -396,7 +396,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 			example = null;
 			let passed = 0;
 			for(let index = 0; index < count; index++) if(applyRequest(now, cost).allowed) passed++;
-			elements["scenario-copy"].textContent = `${count === 1 ? "One request" : `A burst of ${count} requests`} at ${formatTime(now)}. ${passed} allowed, ${count - passed} throttled.`;
+			elements["scenario-copy"].textContent = `${count === 1 ? "One request" : `A burst of ${count} requests`} arrived at ${formatTime(now)}: ${passed} allowed, ${count - passed} throttled.`;
 			elements["interaction-status"].textContent = elements["scenario-copy"].textContent;
 			render();
 		}

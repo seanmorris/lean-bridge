@@ -44,7 +44,7 @@ const benchmarkConfig = {
 	, histogramLabel: "Histogram of checked Lean topological-sort latency"
 };
 /** Preserve the demo title on direct loads and client navigation. */
-export const meta = () => [{ title: "Build graph · Proven Lean topological sort | Lean Bridge" }];
+export const meta = () => [{ title: "Topological sort | Lean Bridge" }];
 /** Mount the workbench without loading Wasm during prerender. */
 export default function Demo()
 {
@@ -86,7 +86,7 @@ export default function Demo()
 						</span>
 						<div>
 							<b>
-								{"Read the verdict"}
+								{"Read the result"}
 							</b>
 							<p>
 								{"Get a legal build order, or a highlighted cycle you can remove."}
@@ -110,7 +110,7 @@ export default function Demo()
 					<div className="verdict" role="status" aria-live="polite">
 						<div>
 							<p className="label">
-								{"Lean’s verdict"}
+								{"Lean’s result"}
 							</p>
 							<h3 id="verdict-title">
 								{"Checking the pipeline…"}

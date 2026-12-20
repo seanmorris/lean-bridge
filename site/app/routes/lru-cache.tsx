@@ -40,7 +40,7 @@ const benchmarkConfig = {
 	, histogramLabel: "Histogram of Lean LRU cache latency"
 };
 /** Preserve the demo title on direct loads and client navigation. */
-export const meta = () => [{ title: "Cache desk · Proven Lean LRU cache | Lean Bridge" }];
+export const meta = () => [{ title: "LRU cache | Lean Bridge" }];
 /** Mount the workbench without loading Wasm during prerender. */
 export default function Demo()
 {
@@ -98,7 +98,7 @@ export default function Demo()
 							{"Interactive LRU cache"}
 						</p>
 						<h2 id="lab-title">
-							{"Cache desk"}
+							{"Cache workbench"}
 						</h2>
 					</div>
 					<p id="runtime-status" className="runtime-status" role="status">
@@ -147,7 +147,7 @@ export default function Demo()
 										{"Current contents"}
 									</p>
 									<h3 id="cache-title">
-										{"Your most recent resources."}
+										{"Cached resources, most recently used first"}
 									</h3>
 								</div>
 								<span id="occupancy" className="occupancy">

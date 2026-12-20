@@ -32,7 +32,7 @@ const benchmarkConfig = {
 	, histogramLabel: "Histogram of compiled Lean token-bucket latency"
 };
 /** Preserve the demo title on direct loads and client navigation. */
-export const meta = () => [{ title: "Budget the burst · Proven Lean token bucket | Lean Bridge" }];
+export const meta = () => [{ title: "Token-bucket rate limiter | Lean Bridge" }];
 /** Mount the workbench without loading Wasm during prerender. */
 export default function Demo()
 {
@@ -48,7 +48,7 @@ export default function Demo()
 						</span>
 						<div>
 							<b>
-								{"Capacity permits a burst"}
+								{"Send a burst"}
 							</b>
 							<p>
 								{"A full five-token bucket can accept five one-token requests together."}
@@ -61,7 +61,7 @@ export default function Demo()
 						</span>
 						<div>
 							<b>
-								{"Time restores the balance"}
+								{"Advance the clock"}
 							</b>
 							<p>
 								{"At two tokens per second, another token arrives every half second. The bucket never fills past capacity."}
@@ -74,7 +74,7 @@ export default function Demo()
 						</span>
 						<div>
 							<b>
-								{"Too little means throttled"}
+								{"Select a throttled request"}
 							</b>
 							<p>
 								{"A rejected request spends nothing. It must try again after enough tokens arrive."}
@@ -101,7 +101,7 @@ export default function Demo()
 								{"Burst, then refill"}
 							</p>
 							<h3 id="result-title">
-								{"Eight requests. Five tokens."}
+								{"Eight requests arrive at a bucket of five tokens."}
 							</h3>
 							<p id="result-copy">
 								{"Lean will show which requests pass and which need to try again."}
@@ -266,7 +266,7 @@ export default function Demo()
 								{"Arrivals"}
 							</p>
 							<h3>
-								{"Each request gets its own decision."}
+								{"Requests in order of arrival"}
 							</h3>
 						</div>
 						<div className="request-legend">
