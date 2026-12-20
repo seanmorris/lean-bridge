@@ -44,6 +44,14 @@ editing sources. The social card build and tests use `CHROMIUM_PATH`, system Chr
   run `node site-smgen/thumbnails.mjs` against a fresh preview build, review
   `thumbnails/` and rebuild. Name slugs to recapture only those demos. A demo
   without a thumbnail fails the build.
+- The home hero shows the bridge model `hero/lean-bridge.glb` beside the
+  text where the page is at least 1040 px wide. `hero-model.mjs` draws it
+  with WebGL and no library: flat colors under one sun, ink lines on hard
+  edges, and a turn of a few degrees toward the pointer. Without script or
+  WebGL the figure shows `hero/lean-bridge-dark.webp` or
+  `hero/lean-bridge-light.webp`. After changing the model or how it is
+  drawn, run `node site-smgen/hero-pictures.mjs` against a fresh preview
+  build, review `hero/` and rebuild.
 - Edit interactive demos in `../site/app/`. Only demo pages load React.
   `app/components/DemoIntro.tsx`, `PackageUsage.tsx` and `DemoNav.tsx` are
   the shared page frame; `demo-frame.css` states its color rule.
