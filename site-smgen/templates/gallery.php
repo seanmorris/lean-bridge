@@ -52,7 +52,7 @@ $guide = static function (string $route) use ($site, $escape, $url) {
 <p>Tests check the inputs someone chose. A Lean proof holds for every input of the property it names. Lean checks the proofs each time it compiles the library, so a change that breaks one stops the build before any package is made.</p>
 <a href="<?= $url('/docs/concepts/change-risk/') ?>">See a rejected change →</a></li>
 <li><p class="step-name">Nix</p><h3>The build can be repeated and checked</h3>
-<p>Nix locks the exact sources, compilers, and flags a build uses, so the result does not depend on what the machine has installed. A build that runs on it is repeated from clean sources and compared before anything is published. For every language, the build writes a receipt that lists each archive with its hash.</p>
+<p>Nix locks the sources, compilers, and build flags, so a build that runs on it produces the same archives every time, byte for byte, whatever the build machine has installed. The release process builds twice from clean sources and compares the results before anything is published. For every language, the build writes a receipt that lists each archive with its hash.</p>
 <a href="<?= $url('/docs/concepts/auditable-claims/') ?>">Audit a claim →</a></li>
 <li><p class="step-name">The package</p><h3>It installs like any other library</h3>
 <p>Lean Bridge generates the binding code and an API in each target language, so none of it is written by hand. The package installs with that language’s usual tools, and code that depends on it calls the Lean functions directly. Using it needs neither Lean nor Nix.</p>
@@ -62,11 +62,11 @@ $guide = static function (string $route) use ($site, $escape, $url) {
 </section>
 <section class="audience-section" aria-labelledby="start-title"><div class="section-heading"><h2 id="start-title">Getting started</h2></div>
 <div class="start-paths">
-<article class="start-path"><h3>You have a Lean library</h3>
+<article class="start-path"><h3>Publish a Lean library</h3>
 <p>Create a library or adapt an existing one, check its proofs, and publish packages for other languages.</p>
 <ol><li><?= $guide('/docs/lean/setup/') ?></li><li><?= $guide('/docs/lean/first-component/') ?>, or <?= $guide('/docs/lean/existing-package/') ?></li><li><?= $guide('/docs/publish/') ?></li></ol>
 <a class="text-link" href="<?= $url('/docs/lean/') ?>">All guides for building and publishing →</a></article>
-<article class="start-path"><h3>You have a project in another language</h3>
+<article class="start-path"><h3>Consume a Lean library</h3>
 <p>Install a published package with your language’s tools, import its API, and call it from your code.</p>
 <ol><li><?= $guide('/docs/consume/receive-package/') ?></li><li>Follow the guide for your language:
 <ul class="hero-targets" aria-label="Guides for using a package, by language">
