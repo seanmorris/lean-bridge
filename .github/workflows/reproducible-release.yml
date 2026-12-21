@@ -9,6 +9,7 @@ on:
       - '!demos/**'
       - '!integrations/vite/**'
       - '!scripts/build-demos-site.mjs'
+      - '!README.md'
       - '!docs/**/*.md'
       - 'docs/evidence/**'
   workflow_dispatch:

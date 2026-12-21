@@ -31,8 +31,11 @@ test('only presentation changes after a successful master run can reuse tracked 
 		, 'site-smgen/templates/gallery.php', 'demos/shared/site.css'
 	];
 	assert.equal(verifiedBaseline(env, commands(files)), baseline.head_sha);
+	// A README-only merge has no Pages run, so it can occur between two site builds.
+	assert.equal(verifiedBaseline(env, commands(['README.md', css])), baseline.head_sha);
 	for(const file of [
-		'demos/lean-dijkstra/Dijkstra.lean'
+		'src/README.md', 'README.md.bak'
+		, 'demos/lean-dijkstra/Dijkstra.lean'
 		, 'demos/lean-dinic/bridge.c'
 		, 'demos/lean-tutte/build.sh'
 		, 'demos/lean-myers/runtime/lean-myers.wasm'

@@ -10,10 +10,10 @@ export const libraryFilters = [
 	'**'
 	, ...siteRoots.map(root => '!' + root + '**')
 	, ...siteScripts.map(file => '!' + file)
-	, '!docs/**/*.md', 'docs/evidence/**'
+	, '!README.md', '!docs/**/*.md', 'docs/evidence/**'
 ];
 
-const siteFile = path => siteRoots.some(root => path.startsWith(root)) || siteScripts.includes(path)
+const siteFile = path => path === 'README.md' || siteRoots.some(root => path.startsWith(root)) || siteScripts.includes(path)
 	|| (path.startsWith('docs/') && !path.startsWith('docs/evidence/') && path.endsWith('.md'));
 
 /**

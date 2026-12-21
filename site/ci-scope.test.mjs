@@ -13,19 +13,29 @@ const payload = {
 	, pull_request: { number: 17, base: { sha: before }, head: { sha: head } }
 };
 
-test('each library workflow uses the same ordered exclusions, while Pages is unconditional', async () => {
+test('library workflows share exclusions; only the root README can skip the Pages dispatch backstop', async () => {
 	const workflow = name => readFile('.github/workflows/' + name + '.yml', 'utf8');
 	const pages = await workflow('demos-pages');
-	assert.doesNotMatch(pages.split('permissions:')[0], /paths(?:-ignore)?:/u);
 	assert.match(pages, /run: node site\/ci-scope\.mjs/u);
 	const filters = libraryFilters.map(pattern => "      - '" + pattern + "'").join('\n');
 	for(const event of events)
 	{
-		for(const name of workflowsFor(['src/build.mjs'], event))
+		for(const name of ['demos-pages', ...workflowsFor(['src/build.mjs'], event)])
 		{
 			const body = (await workflow(name)).split('  ' + event + ':\n')[1].split(/^(?: {2})?\w/mu)[0];
-			assert.equal(body.split('    paths:\n')[1]?.trimEnd(), filters, name + ' ' + event);
+			const expected = name === 'demos-pages' ? "      - '**'\n      - '!README.md'" : filters;
+			assert.equal(body.split('    paths:\n')[1]?.trimEnd(), expected, name + ' ' + event);
 		}
+	}
+});
+
+test('README-only changes skip library CI without hiding other inputs', () => {
+	for(const event of events)
+	{
+		assert.deepEqual(workflowsFor(['README.md'], event), []);
+		assert.deepEqual(workflowsFor(['README.md', 'demos/README.md'], event), ['demo-benchmarks']);
+		for(const file of ['src/README.md', 'docs/evidence/README.md', 'README.md.bak', 'src/build.mjs'])
+			assert.deepEqual(workflowsFor(['README.md', file], event), workflowsFor(['package.json'], event), file);
 	}
 });
 

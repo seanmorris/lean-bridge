@@ -27,20 +27,6 @@ const approvedAutomaticEvents = new Map([
 	, ["reproducible-release.yml", ["pull_request"]]
 ]);
 
-const pathScopedAutomaticWorkflows = new Set([
-	"checked-record-value-index-matrix.yml"
-	, "consumer-matrix.yml"
-	, "demo-benchmarks.yml"
-	, "dependent-checked-record-matrix.yml"
-	, "dependent-signature-complete.yml"
-	, "direct-proof-erasure-complete.yml"
-	, "host-null-complete.yml"
-	, "optional-parameter-complete.yml"
-	, "performance.yml"
-	, "quality.yml"
-	, "reproducible-release.yml"
-]);
-
 const nonSweepWorkflows = new Set([
 	"candidate-jvm-corpus.yml"
 	, "candidate-native-delivery.yml"
@@ -128,14 +114,11 @@ const assertWorkflowTriggerPolicy = (name, source) => {
 		assert.equal(filter, "    branches: [master]" + tags, `${name} push refs`);
 	}
 
-	if(pathScopedAutomaticWorkflows.has(name))
+	for(const event of expectedAutomatic)
 	{
-		for(const event of expectedAutomatic)
-		{
-			const body = eventBody(block, event);
-			assert.match(body, /^ {4}paths:\s*$/mu, `${name} ${event} is path scoped`);
-			assert.match(body, /^ {6}- /mu, `${name} ${event} has at least one path`);
-		}
+		const body = eventBody(block, event);
+		assert.match(body, /^ {4}paths:\s*$/mu, `${name} ${event} is path scoped`);
+		assert.match(body, /^ {6}- /mu, `${name} ${event} has at least one path`);
 	}
 };
 
@@ -184,7 +167,6 @@ test("all workflows obey the reviewed automatic-trigger budget", async () => {
 		, "weekly sweep slots do not overlap");
 
 	assert.equal(approvedAutomaticEvents.size, 12);
-	assert.equal(pathScopedAutomaticWorkflows.size, 11);
 	assert.equal(nonSweepWorkflows.size, 19);
 });
 

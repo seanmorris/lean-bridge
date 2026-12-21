@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url';
 
 // An allowlist, not a list of known compiler inputs. Unrecognized paths trigger a full build.
 const presentation = [
-	/^docs\/(?!evidence\/).+\.md$/u
+	/^README\.md$/u
+	, /^docs\/(?!evidence\/).+\.md$/u
 	, /^(?:site\/app|demos|site-smgen)\/.+\.css$/u
 	, /^site-smgen\/templates\/[^/]+\.php$/u
 	, /^site\/(?:docs|header|sidebar|search)-browser-check\.mjs$/u
