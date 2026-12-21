@@ -7,6 +7,7 @@
 import * as runtimeModule from "./runtime.mjs";
 import { mountBenchmark } from "./browser-benchmark.mjs";
 import { buildSearchRequest, createTerrain, TERRAIN } from "./terrain.mjs";
+import { createUndoLine } from "../shared/undo-line.mjs";
 
 /**
  * Mount the existing editor within one route-owned scaffold.
@@ -272,6 +273,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		if(tool === "start" || tool === "target")
 		{
 			if(terrain[tool] === vertex) return false;
+			undo.edited();
 			terrain[tool] = vertex;
 			if(terrain.cells[vertex] === TERRAIN.wall) terrain.cells[vertex] = TERRAIN.floor;
 			return true;
@@ -279,6 +281,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		if(vertex === terrain.start || vertex === terrain.target) return false;
 		const cost = tool === "erase" ? TERRAIN.floor : TERRAIN[tool];
 		if(terrain.cells[vertex] === cost) return false;
+		undo.edited();
 		terrain.cells[vertex] = cost;
 		return true;
 	};
@@ -398,7 +401,20 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 			changed();
 		});
 
-	const loadTerrain = seed => {
+	const undo = createUndoLine(byId("seed-form"), {
+		position: "afterend"
+		, listen: scope.listen
+		, onDispose: scope.onDispose
+		, restored: "Restored the previous terrain."
+		, restore: snapshot => {
+			terrain = snapshot;
+			byId("terrain-seed").value = terrain.seed;
+			cursor = null;
+			changed();
+		}
+	});
+	const loadTerrain = (seed, message) => {
+		undo.replaced(message, structuredClone(terrain));
 		terrain = createTerrain(seed);
 		byId("terrain-seed").value = terrain.seed;
 		cursor = null;
@@ -406,13 +422,15 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 	};
 	scope.listen(byId("new-terrain"), "click", () => {
 		const seed = crypto.getRandomValues(new Uint32Array(1))[0].toString(16).padStart(8, "0");
-		loadTerrain(seed);
+		loadTerrain(seed, `Loaded random terrain ${seed}.`);
 	});
 	scope.listen(byId("seed-form"), "submit", event => {
 		event.preventDefault();
-		loadTerrain(byId("terrain-seed").value.trim() || "1135cafe");
+		const seed = byId("terrain-seed").value.trim() || "1135cafe";
+		loadTerrain(seed, `Loaded terrain ${seed}.`);
 	});
 	scope.listen(byId("clear-terrain"), "click", () => {
+		undo.replaced("Cleared the terrain to floor.", structuredClone(terrain));
 		terrain.cells.fill(TERRAIN.floor);
 		changed();
 	});

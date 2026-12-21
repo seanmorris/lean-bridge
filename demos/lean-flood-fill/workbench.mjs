@@ -6,6 +6,7 @@
 
 import * as runtimeModule from "./runtime.mjs";
 import { measureSyncBenchmark } from "../shared/browser-benchmark.mjs";
+import { createUndoLine } from "../shared/undo-line.mjs";
 
 /**
  * Mount the existing editor within one route-owned scaffold.
@@ -187,6 +188,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 	};
 
 	const cycleDoorRequirement = door => {
+		undo.edited();
 		if(door.requirement === NONE) door.requirement = 0;
 		else if(door.requirement + 1 < CAPABILITY_COUNT) door.requirement += 1;
 		else door.requirement = NONE;
@@ -194,6 +196,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 	};
 
 	const toggleDoor = door => {
+		undo.edited();
 		door.closed = !door.closed;
 		void solve();
 	};
@@ -371,6 +374,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 	const editTile = (tile, gesture = null) => {
 		const room = rooms[selectedRoom];
 		if(roomDoorsByTile(selectedRoom).has(tile)) return;
+		undo.edited();
 		if(editor === "wall")
 		{
 			if(selectedRoom === entrance.room && tile === entrance.tile) return;
@@ -840,13 +844,31 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 			setInventoryMode("manual");
 		}
 	});
+	const mapSnapshot = () => structuredClone({ seed, rooms, doors, entrance, selectedRoom, selectedKeys, acquiredKeys });
+	const undo = createUndoLine(root.querySelector("#new-map").parentElement, {
+		position: "afterend"
+		, listen: scope.listen
+		, onDispose: scope.onDispose
+		, restored: "Restored the previous map."
+		, restore: snapshot => {
+			({ seed, rooms, doors, entrance, selectedRoom, selectedKeys, acquiredKeys } = snapshot);
+			seedButton.textContent = seed.toString(16).padStart(8, "0");
+			render();
+			void solve();
+		}
+	});
 	scope.listen(root.querySelector("#new-map"), "click", () => {
 		const values = new Uint32Array(1);
 		crypto.getRandomValues(values);
+		undo.replaced(`Generated map ${values[0].toString(16).padStart(8, "0")}.`, mapSnapshot());
 		generateMap(values[0]);
 		void solve();
 	});
-	scope.listen(root.querySelector("#reset-edits"), "click", () => { generateMap(seed); void solve(); });
+	scope.listen(root.querySelector("#reset-edits"), "click", () => {
+		undo.replaced("Reset the map to its generated layout.", mapSnapshot());
+		generateMap(seed);
+		void solve();
+	});
 	scope.listen(seedButton, "click", async () => {
 		try
 		{

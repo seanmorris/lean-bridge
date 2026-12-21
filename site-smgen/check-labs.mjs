@@ -59,7 +59,10 @@ export async function checkLab(page, slug)
 		{
 			const result = await text('.track:last-of-type span');
 			assert.match(result, /served/);
-			await click('[data-start]');
+			// A changed value starts a new calculation; Cancel shows only while one runs.
+			const clients = host.locator('input[name=clients]');
+			await clients.fill('150');
+			await clients.dispatchEvent('change');
 			await click('[data-cancel]');
 			assert.equal(await text('output'), 'Cancelled');
 			await click('[data-reset]');

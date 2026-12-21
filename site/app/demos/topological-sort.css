@@ -33,6 +33,7 @@
 .topological-sort-page .graph-edge.hit { stroke:transparent; stroke-width:14; cursor:pointer; marker-end:none; pointer-events:stroke; }
 .topological-sort-page .graph-edge.cycle { stroke:var(--stage-coral-4); stroke-width:4; filter:drop-shadow(0 0 5px color-mix(in srgb, var(--stage-coral-4) 70%, transparent)); marker-end:url(#cycle-arrow); }
 .topological-sort-page #arrow path { fill:var(--stage-slate-9); } .topological-sort-page #cycle-arrow path { fill:var(--stage-coral-4); }
+.topological-sort-page .graph-canvas { --card-half:63px; }
 .topological-sort-page .task-card { position:absolute; width:126px; min-height:58px; transform:translate(-50%,-50%); display:flex; align-items:center; gap:9px; padding:9px 11px; border:1px solid var(--stage-slate-7); border-radius:7px; background:var(--stage-slate-4); color:var(--ink); box-shadow:0 7px 20px color-mix(in srgb, var(--stage-shadow) 26%, transparent); text-align:left; touch-action:none; user-select:none; }
 .topological-sort-page .task-card:hover,.topological-sort-page .task-card.selected { border-color:var(--accent); filter:none; }
 .topological-sort-page .task-card.selected { box-shadow:0 0 0 2px color-mix(in srgb, var(--stage-coral-4) 20%, transparent),0 8px 24px color-mix(in srgb, var(--stage-shadow) 32%, transparent); }
@@ -43,9 +44,7 @@
 .topological-sort-page .task-card strong { overflow:hidden; font-size:12px; text-overflow:ellipsis; white-space:nowrap; }
 .topological-sort-page .graph-hint { min-height:38px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 16px; padding:7px 18px; border-top:1px solid var(--line); color:var(--muted); font-size:11px; }
 .topological-sort-page .graph-hint p { margin:0; }
-.topological-sort-page .graph-status { display:flex; align-items:center; gap:10px; }
-.topological-sort-page .graph-status p { color:var(--ink); }
-.topological-sort-page .graph-status button { padding:5px 10px; font-size:11px; }
+
 .topological-sort-page .task-editor { display:flex; min-width:0; flex-direction:column; gap:24px; padding:20px; background:var(--stage-slate-2); }
 .topological-sort-page .task-name { display:block; margin-top:12px; }
 .topological-sort-page .task-name span { display:block; margin-bottom:6px; color:var(--muted); font-size:11px; }
@@ -81,6 +80,7 @@
   .topological-sort-page { width:min(100% - 18px,1180px); }
   .topological-sort-page .verdict-metrics { width:100%; justify-content:space-between; gap:8px; }
   .topological-sort-page .graph-toolbar>div:last-child { width:100%; flex-wrap:wrap; }
+  .topological-sort-page .graph-canvas { --card-half:52px; }
   .topological-sort-page .task-card { width:104px; min-height:52px; }
 }
 

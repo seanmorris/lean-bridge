@@ -1,6 +1,7 @@
 /** @file Compare actual placements, with one atlas decode for all previews. */
 import { library, place, score } from "./runtime.mjs";
 import { mix } from "./reference.mjs";
+import { createUndoLine } from "../shared/undo-line.mjs";
 
 /**
  * Attach controls and own the lifetime of the live simulation.
@@ -64,6 +65,17 @@ export async function mount(root, busy, signal)
 			});
 		});
 	}
+	// Reset brings back the four starting drives; Undo restores the reader's choice.
+	const undo = createUndoLine($(".toolbar"), {
+		position: "afterend"
+		, restored: "Restored the previous drives."
+		, restore: (before) => {
+			drives = before;
+			previous = current;
+			current = layout();
+			render(true);
+		}
+	});
 	let current = layout()
 		,previous = current;
 	/** Expose the selected PNG and the exact winning score. */
@@ -126,6 +138,7 @@ export async function mount(root, busy, signal)
 			btn.textContent = (on ? "− Remove " : "+ Add ") + (d + 1);
 			btn.disabled = on && drives.length === 3;
 		});
+		undo.say(drives.length === 3 ? "Three drives is the minimum here, so each drive's files fit on screen." : "");
 		const height
 			= 16 * (1 + Math.max(...current.flat().map((p) => p.y), ...previous.flat().map((p) => p.y), 23));
 		panels.forEach((panel, j) => {
@@ -195,14 +208,18 @@ export async function mount(root, busy, signal)
 		const btn = e.target.closest("button");
 		if(!btn) return;
 		const id = Number(btn.dataset.d);
+		const before = [...drives];
 		drives = Number.isNaN(id)
 			? [0, 1, 2, 3]
 			: drives.includes(id)
 				? drives.filter((d) => d !== id)
 				: [...drives, id].sort();
+		if(before.join() === drives.join()) return;
+		if(!Number.isNaN(id)) undo.edited();
 		previous = current;
 		current = layout();
 		render(true);
+		if(Number.isNaN(id)) undo.replaced("Back to the four starting drives.", before);
 	};
 	render(false);
 	return () => {

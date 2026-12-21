@@ -17,6 +17,7 @@ export interface NetworkSession {
 	pauseMotion(paused: boolean): void;
 	acceptBaseline(value: number, cut: string): void;
 	reset(): void;
+	restore(snapshot: NetworkSnapshot): void;
 }
 export function copyNetwork(network: Network): Network;
 export function createNetworkSession(): NetworkSession;

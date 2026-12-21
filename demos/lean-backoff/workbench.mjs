@@ -1,4 +1,5 @@
 /** @file Virtual retry traces with one clock, one scale and no network calls. */
+import { createUndoLine } from "../shared/undo-line.mjs";
 /**
  * Attach controls and own the lifetime of the live simulation.
  *
@@ -35,7 +36,7 @@ export async function mount(root, busy, signal)
 					+ '" style="width:7em"></label>',
 			)
 			.join("")
-		+ '</div><div class="toolbar"><button class="primary" data-start>Run</button><button data-pause>Replay</button><button data-step>Step</button><button data-cancel>Cancel</button><button data-reset>Reset</button><output aria-live="polite"></output></div>'
+		+ '</div><div class="toolbar"><button class="primary" data-pause>Replay</button><button data-step>Step</button><button data-reset>Reset</button><button data-cancel hidden>Cancel</button><output aria-live="polite"></output></div>'
 		+ policies
 			.map(
 				(name) =>
@@ -58,6 +59,7 @@ export async function mount(root, busy, signal)
 		timer = null;
 		worker?.terminate();
 		worker = null;
+		$("[data-cancel]").hidden = true;
 		$("[data-pause]").textContent = +slider.value === +slider.max ? "Replay" : "Play";
 		busy(false);
 	}
@@ -65,6 +67,7 @@ export async function mount(root, busy, signal)
 	function paint()
 	{
 		const t = +slider.value;
+		$("[data-step]").disabled = t >= +slider.max;
 		output.textContent = "Tick " + t + " / " + slider.max;
 		root.querySelectorAll(".track").forEach((panel, i) => {
 			const frames = traces[i]
@@ -136,11 +139,12 @@ export async function mount(root, busy, signal)
 			input.value = config[key];
 		}
 		const active = (worker = new Worker(new URL("worker.mjs", import.meta.url), { type: "module" }));
+		$("[data-cancel]").hidden = false;
 		active.onerror = () => {
 			if(worker === active)
 			{
 				stop();
-				output.textContent = "Worker failed. Select Run to retry.";
+				output.textContent = "The calculation failed. Change a value to try again.";
 			}
 		};
 		active.onmessage = ({ data }) => {
@@ -156,8 +160,49 @@ export async function mount(root, busy, signal)
 		};
 		active.postMessage(config);
 	}
-	$("[data-start]").onclick = () => run(true);
+	// The charts follow the inputs: a valid value reruns after a short pause, and leaving a field reruns at once.
+	let pendingRun = 0;
+	const values = () => Object.fromEntries(Object.keys(inputs).map((key) => [key, $("[name=" + key + "]").value]));
+	const undo = createUndoLine(root.querySelectorAll(".toolbar")[1], {
+		position: "afterend"
+		, restored: "Restored the previous values."
+		, restore: (before) => {
+			for(const [key, value] of Object.entries(before)) $("[name=" + key + "]").value = value;
+			run(false);
+		}
+	});
+	for(const input of root.querySelectorAll("input[name]"))
+	{
+		input.addEventListener(
+			"input",
+			() => {
+				undo.edited();
+				clearTimeout(pendingRun);
+				const index = Object.keys(inputs).indexOf(input.name);
+				const [, min, max] = inputs[input.name];
+				if(input.value !== "" && input.validity.valid)
+				{
+					undo.say("");
+					pendingRun = setTimeout(() => run(false), 400);
+				}
+				else undo.say(labels[index] + " must be from " + min + " to " + max + ". Leaving the field uses the nearest allowed value.");
+			},
+			{ signal },
+		);
+		input.addEventListener(
+			"change",
+			() => {
+				clearTimeout(pendingRun);
+				undo.say("");
+				run(false);
+			},
+			{ signal },
+		);
+	}
 	$("[data-reset]").onclick = () => {
+		const before = values();
+		if(Object.entries(inputs).some(([key, [v]]) => String(v) !== before[key]))
+			undo.replaced("Reset every value to its default.", before);
 		for(const [key, [v]] of Object.entries(inputs)) $("[name=" + key + "]").value = v;
 		run(false);
 	};
@@ -165,7 +210,7 @@ export async function mount(root, busy, signal)
 	$("[data-step]").onclick = () => {
 		if(!traces) return;
 		stop();
-		slider.value = (+slider.value + 1) % (+slider.max + 1);
+		slider.value = Math.min(+slider.value + 1, +slider.max);
 		paint();
 	};
 	$("[data-cancel]").onclick = () => {
@@ -187,5 +232,8 @@ export async function mount(root, busy, signal)
 		{ signal },
 	);
 	run(false);
-	return stop;
+	return () => {
+		clearTimeout(pendingRun);
+		stop();
+	};
 }

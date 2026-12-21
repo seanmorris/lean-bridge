@@ -1,5 +1,6 @@
 /** @file Fixed-step playground. The only stored history is the Lean buffer. */
 import { create, push, read, edit } from "./runtime.mjs";
+import { createUndoLine } from "../shared/undo-line.mjs";
 
 /**
  * Attach controls and own the lifetime of the live simulation.
@@ -11,10 +12,10 @@ import { create, push, read, edit } from "./runtime.mjs";
 export function mount(root, busy, signal)
 {
 	root.innerHTML = `<div class="toolbar"><button class="primary" data-run>Play</button><button data-step>Step</button>
- <button data-add>Launch ball</button><button data-wall>Place obstacle</button>
+ <button data-add>Launch ball</button><button data-wall aria-pressed="false">Edit obstacles</button>
  <label>Capacity <select><option>24</option><option selected>60</option><option>120</option></select></label><button data-reset>Reset</button></div>
  <div class="split"><div class="surface"><canvas tabindex="0" aria-label="Playfield. Move with arrow keys. Enter adds a ball or toggles an obstacle." width="600" height="340"></canvas>
- <p>Click the playfield to launch a ball. In obstacle mode, click a block to remove it.</p></div>
+ <p class="field-hint">Click the playfield to launch a ball.</p></div>
  <div class="surface"><h2>History slots</h2><canvas width="500" height="250" aria-label="Circular buffer"></canvas>
  <div class="row"><b>Mint: newest</b><span style="color:#ffd36e">Gold: selected</span><span>Blue: retained</span></div></div></div>
  <div class="track"><div class="row"><strong></strong><output></output></div><input class="wide" aria-label="Rewind" type="range" min="0" max="0" value="0"><p class="hint">Oldest → newest. Playing or editing from the past replaces the future.</p></div>`;
@@ -157,6 +158,7 @@ export function mount(root, busy, signal)
 	 */
 	function add(x, y)
 	{
+		undo.edited();
 		const id = state.next++;
 		if(state.balls.length >= 32) state.balls.shift();
 		state.balls.push({ id, x, y, vx: 5 + (id % 6), vy: id % 2 ? 5 : -4 });
@@ -171,14 +173,41 @@ export function mount(root, busy, signal)
 	$("[data-wall]").onclick = (e) => {
 		block = !block;
 		e.target.setAttribute("aria-pressed", block);
+		$(".field-hint").textContent = block
+			? "Click the playfield to add an obstacle, or click one to remove it."
+			: "Click the playfield to launch a ball.";
 		if(block) play(false);
 	};
-	$("[data-reset]").onclick = reset;
+	// Reset starts a new recording; Undo brings back every recorded frame.
+	const recording = () => {
+		const frames = [];
+		for(let i = buffer.size - 1; i >= 0; i--) frames.push(read(buffer.state, i).value);
+		return { capacity, age, state: JSON.parse(JSON.stringify(state)), frames };
+	};
+	const undo = createUndoLine($(".toolbar"), {
+		position: "afterend"
+		, restored: "Restored the previous recording."
+		, restore: (before) => {
+			play(false);
+			capacity = before.capacity;
+			$("select").value = String(capacity);
+			replace(create(capacity));
+			for(const frame of before.frames) replace(push(buffer.state, frame));
+			age = before.age;
+			state = before.state;
+			render();
+		}
+	});
+	$("[data-reset]").onclick = () => {
+		undo.replaced("Started a new recording.", recording());
+		reset();
+	};
 	let cursorX = 300, cursorY = 170;
 	field.onclick = (e) => {
 		const x = e.detail ? Math.round((e.offsetX * 600) / field.clientWidth) : cursorX
 			,y = e.detail ? Math.round((e.offsetY * 340) / field.clientHeight) : cursorY;
 		if(!block) return add(x, y);
+		undo.edited();
 		const i = state.walls.findIndex(([a, b]) => Math.abs(x - a) < 32 && Math.abs(y - b) < 12);
 		if(i >= 0) state.walls.splice(i, 1);
 		else state.walls.push([x, y]);
@@ -203,6 +232,7 @@ export function mount(root, busy, signal)
 		render();
 	};
 	$("select").onchange = (e) => {
+		undo.edited();
 		branch();
 		capacity = Number(e.target.value);
 		replace(edit(buffer.state, 0, capacity));

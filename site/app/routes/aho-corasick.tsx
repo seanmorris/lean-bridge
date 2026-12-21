@@ -148,6 +148,9 @@ export default function Demo()
 							<button data-scenario="threats" aria-pressed="false">
 								{"Threat signatures"}
 							</button>
+							<button id="reset-feed" className="secondary" type="button" disabled>
+								{"Reset feed"}
+							</button>
 						</div>
 					</div>
 					<div className="editor-grid">

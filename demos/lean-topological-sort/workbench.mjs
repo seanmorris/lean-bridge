@@ -6,6 +6,7 @@
 
 import * as runtimeModule from "./runtime.mjs";
 import { measureSyncBenchmark } from "../shared/browser-benchmark.mjs";
+import { createUndoLine } from "../shared/undo-line.mjs";
 
 /**
  * Mount the existing editor within one route-owned scaffold.
@@ -54,8 +55,6 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 	let selected = saved.selected ?? 5;
 	// The dependency "Introduce a cycle" added, so the same button can take it out again.
 	let addedEdge = saved.addedEdge ?? null;
-	// The graph from before "Reset example" or "Random graph". It is kept until the next edit by hand.
-	let undo = null;
 	let notice = "";
 	let result = null;
 	let solveRevision = 0;
@@ -63,6 +62,8 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 	scope.remember(() => ({ tasks, edges, selected, addedEdge }));
 
 	const edgeKey = (source, target) => `${source}:${target}`;
+	// Keep every card inside the canvas: a card's centre stays at least half a card from either edge.
+	const cardLeft = task => `clamp(var(--card-half), ${task.x * 100}%, calc(100% - var(--card-half)))`;
 	const hasEdge = ([source, target]) => edges.some(edge => edge[0] === source && edge[1] === target);
 	const copyGraph = () => ({
 		tasks: tasks.map(task => ({ ...task }))
@@ -209,7 +210,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 			const button = document.createElement("button");
 			button.className = `task-card${index === selected ? " selected" : ""}`
 				+ `${cycle.has(index) ? " cycle" : ""}${positions.has(index) ? " order" : ""}`;
-			button.style.left = `${task.x * 100}%`;
+			button.style.left = cardLeft(task);
 			button.style.top = `${task.y * 100}%`;
 			button.dataset.task = String(index);
 			const number = document.createElement("span");
@@ -239,7 +240,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 				const box = elements.canvas.getBoundingClientRect();
 				task.x = Math.max(.07, Math.min(.93, (event.clientX - box.left) / box.width));
 				task.y = Math.max(.1, Math.min(.9, (event.clientY - box.top) / box.height));
-				button.style.left = `${task.x * 100}%`;
+				button.style.left = cardLeft(task);
 				button.style.top = `${task.y * 100}%`;
 				renderEdges();
 			});
@@ -287,16 +288,27 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		const chain = addedEdge ? null : longestChain();
 		toggle.textContent = addedEdge ? "Remove added edge" : "Introduce a cycle";
 		toggle.disabled = !addedEdge && !chain;
-		byId("graph-status").textContent = notice
+		status.say(notice
 			|| (!toggle.disabled ? "" : edges.length ? "The graph already has a cycle, so Introduce a cycle is off."
-				: "Introduce a cycle needs at least one dependency.");
-		byId("undo-replace").hidden = !undo;
+				: "Introduce a cycle needs at least one dependency."));
 	};
+
+	// "Reset example" and "Random graph" replace the graph; the status line offers Undo until the next edit.
+	const status = createUndoLine(root.querySelector(".graph-hint"), {
+		listen: scope.listen
+		, onDispose: scope.onDispose
+		, restored: "Restored the previous graph."
+		, restore: snapshot => {
+			({ tasks, edges, selected, addedEdge } = snapshot);
+			notice = "Restored the previous graph.";
+			void solve();
+		}
+	});
 
 	// An edit by hand ends the offer to undo a replacement and clears the last notice.
 	const edited = () => {
-		if(!undo && !notice) return;
-		undo = null;
+		if(!status.canUndo() && !notice) return;
+		status.edited();
 		notice = "";
 		renderControls();
 	};
@@ -304,11 +316,11 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 	const replaceGraph = (next, message) => {
 		if(sameGraph(next))
 		{
-			if(!undo) notice = "The graph is already the example.";
+			if(!status.canUndo()) notice = "The graph is already the example.";
 			renderControls();
 			return;
 		}
-		undo ??= copyGraph();
+		status.replaced(message, copyGraph());
 		({ tasks, edges, selected } = next);
 		addedEdge = null;
 		notice = message;
@@ -428,13 +440,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		}
 		replaceGraph(next, "Loaded a random graph.");
 	});
-	scope.listen(byId("undo-replace"), "click", () => {
-		if(!undo) return;
-		({ tasks, edges, selected, addedEdge } = undo);
-		undo = null;
-		notice = "Restored the previous graph.";
-		void solve();
-	});
+
 	scope.resizeObserver(() => scope.requestAnimationFrame(renderEdges)).observe(elements.canvas);
 
 	const jsSort = ({ vertexCount, edges: inputEdges }) => {

@@ -1,5 +1,6 @@
 /** @file Explore greedy assignments, augmenting paths and a tight cover. */
 import { graph, solve } from "./runtime.mjs";
+import { createUndoLine } from "../shared/undo-line.mjs";
 const flights = ["LB 12", "LB 27", "LB 34", "LB 48", "LB 59"];
 const needs = [0, 1, 2, 1, 3]
 	,offers = [3, 1, 2, 1, 0];
@@ -26,6 +27,18 @@ export function mount(root, busy)
 		,certificate
 		,timer;
 	const closed = () => $("input").checked;
+	const assignment = () => ({ pairs: pairs.map((p) => ({ ...p })), selected });
+	// First free gate, Clear, and Lean's reassignment replace the reader's assignment; Undo brings it back.
+	const undo = createUndoLine($("output"), {
+		text: $("output")
+		, restored: "Restored the previous assignment."
+		, restore: (before) => {
+			stop();
+			pairs = before.pairs;
+			selected = before.selected;
+			paint("Restored the previous assignment.");
+		}
+	});
 	/** Stop playback and release the benchmark scheduler. */
 	function stop()
 	{
@@ -99,6 +112,15 @@ export function mount(root, busy)
 		$(".stat").textContent = pairs.length + " of 5 parked" + (certificate ? " · Maximum reached" : "");
 		$("output").textContent = message;
 	}
+	/** Rebuild the compatibility graph for the current state of gate A. */
+	function rebuild()
+	{
+		g?.dispose();
+		edges = needs.flatMap((n, left) =>
+			offers.flatMap((o, right) => ((n & o) === n && (right || !closed()) ? [{ left, right }] : [])),
+		);
+		g = graph(edges);
+	}
 	/**
 	 * Open a new compatibility graph and reset the assignment.
 	 *
@@ -107,12 +129,8 @@ export function mount(root, busy)
 	function preset(greedy)
 	{
 		stop();
-		g?.dispose();
+		rebuild();
 		pairs = [];
-		edges = needs.flatMap((n, left) =>
-			offers.flatMap((o, right) => ((n & o) === n && (right || !closed()) ? [{ left, right }] : [])),
-		);
-		g = graph(edges);
 		if(greedy)
 			for(const e of edges) if(!pairs.some((p) => p.left === e.left || p.right === e.right)) pairs.push(e);
 		selected = needs.findIndex((_, i) => !pairs.some((e) => e.left === i));
@@ -131,6 +149,7 @@ export function mount(root, busy)
 	function park(right)
 	{
 		stop();
+		undo.edited();
 		const e = edges.find((p) => p.left === selected && p.right === right);
 		if(!e) return paint("This flight needs " + labels[needs[selected]] + ".");
 		const occupied = pairs.find((p) => p.right === right);
@@ -153,12 +172,34 @@ export function mount(root, busy)
 		e.preventDefault();
 		park(+e.target.closest("button").dataset.id);
 	};
-	$("[data-clear]").onclick = () => preset(false);
-	$("[data-greedy]").onclick = $("input").onchange = () => preset(true);
+	$("[data-clear]").onclick = () => {
+		if(pairs.length) undo.replaced("Cleared every assignment.", assignment());
+		preset(false);
+	};
+	$("[data-greedy]").onclick = () => {
+		undo.replaced("Parked each flight at the first free gate.", assignment());
+		preset(true);
+	};
+	// Closing gate A releases only the flight parked there; reopening it changes nothing else.
+	$("input").onchange = () => {
+		stop();
+		undo.edited();
+		rebuild();
+		const released = pairs.find((p) => !edges.some((e) => e.left === p.left && e.right === p.right));
+		pairs = pairs.filter((p) => p !== released);
+		selected = released ? released.left : needs.findIndex((_, i) => !pairs.some((e) => e.left === i));
+		paint(
+			closed()
+				? released ? "Gate A closed. " + flights[released.left] + " needs another gate." : "Gate A closed."
+				: "Gate A reopened.",
+		);
+	};
 	$("[data-solve]").onclick = () => {
 		stop();
+		const before = assignment();
 		const { ok, error } = solve({ graph: g, initial: pairs });
 		if(error) return paint(error);
+		if(ok.steps.length) undo.replaced("Lean is reassigning flights.", before);
 		const queue = [];
 		for(const next of ok.steps)
 		{

@@ -7,6 +7,7 @@
 import * as runtimeModule from "./runtime.mjs";
 import { measureSyncBenchmark } from "../shared/browser-benchmark.mjs";
 import { GRAPH_COUNT, HEIGHT, SITE_COUNT, WIDTH, activationOrder, activeFromPrefix, analyzePartition, inletDistances, linksForActive, mazeWalls } from "./percolation.mjs";
+import { createUndoLine } from "../shared/undo-line.mjs";
 
 /**
  * Mount the existing editor within one route-owned scaffold.
@@ -187,6 +188,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		}
 		elements.pause.disabled = !running;
 		elements.run.disabled = running || spans || cursor >= order.length;
+		showRunButton();
 	};
 
 	const solve = async () => {
@@ -211,6 +213,12 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		}
 	};
 
+	// Resume and Pause share one place: only the button that applies is shown.
+	const showRunButton = () => {
+		elements.pause.hidden = !running;
+		elements.run.hidden = running;
+	};
+
 	const activateNext = count => {
 		let changed = 0;
 		while(cursor < order.length && changed < count)
@@ -232,6 +240,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		{
 			pause("Every available passage is open.");
 			elements.run.disabled = true;
+			showRunButton();
 		}
 	};
 
@@ -241,6 +250,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		activityChanged();
 		elements.pause.disabled = false;
 		elements.run.disabled = true;
+		showRunButton();
 		runFrame = scope.requestAnimationFrame(runLoop);
 	};
 
@@ -249,6 +259,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		scope.cancelAnimationFrame(runFrame);
 		elements.pause.disabled = true;
 		elements.run.disabled = false;
+		showRunButton();
 		if(message) elements.editStatus.textContent = message;
 		activityChanged();
 	};
@@ -271,9 +282,34 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		elements.editStatus.textContent = `Maze ${elements.seed.value} loaded.`;
 	};
 
-	const replaceMaterial = () => loadMaterial(freshSeed());
+	const materialSnapshot = () => ({
+		seed
+		, walls: walls.slice()
+		, order: order.slice()
+		, active: active.slice()
+		, cursor
+		, firstSpanCount
+		, sequenceIntact
+	});
+	const undo = createUndoLine(elements.editStatus, {
+		text: elements.editStatus
+		, listen: scope.listen
+		, onDispose: scope.onDispose
+		, restored: "Restored the previous sample."
+		, restore: async snapshot => {
+			pause();
+			({ seed, walls, order, active, cursor, firstSpanCount, sequenceIntact } = snapshot);
+			showSeed();
+			await solve();
+		}
+	});
+	const replaceMaterial = () => {
+		undo.replaced("Loading a new maze.", materialSnapshot());
+		return loadMaterial(freshSeed());
+	};
 
 	const paint = site => {
+		undo.edited();
 		const wasWall = Boolean(walls[site]);
 		const wasActive = Boolean(active[site]);
 		const nextWall = drawTool === "wall";
@@ -389,7 +425,11 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 	});
 	scope.listen(elements.pause, "click", () => pause("Sequence paused."));
 	scope.listen(elements.step, "click", async () => { pause(); activateNext(1); elements.editStatus.textContent = "Opened one site."; await solve(); });
-	scope.listen(elements.reset, "click", async () => { await reset(); startRun(); });
+	scope.listen(elements.reset, "click", async () => {
+		undo.replaced("Restarting the sequence.", materialSnapshot());
+		await reset();
+		startRun();
+	});
 	scope.listen(elements.newMaterial, "click", replaceMaterial);
 	const applySeed = async () => {
 		const normalized = elements.seed.value.trim().replace(/^0x/iu, "");
@@ -399,6 +439,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 			elements.editStatus.textContent = "Enter one to eight hexadecimal digits.";
 			return;
 		}
+		undo.replaced("Loading the maze for that seed.", materialSnapshot());
 		await loadMaterial(Number.parseInt(normalized, 16));
 	};
 	scope.listen(elements.applySeed, "click", applySeed);

@@ -179,12 +179,6 @@ export default function Demo()
 							<p>
 								{"Drag cards to arrange them. Click any dependency line to remove it."}
 							</p>
-							<div className="graph-status">
-								<p id="graph-status" role="status" aria-live="polite"/>
-								<button id="undo-replace" className="secondary" hidden>
-									{"Undo"}
-								</button>
-							</div>
 						</div>
 					</div>
 					<aside className="task-editor">

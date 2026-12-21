@@ -1,0 +1,6 @@
+/* The shared status line with Undo (demos/shared/undo-line.mjs). Each demo places it; buttons keep the demo's own style. */
+.undo-line { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; min-height:26px; color:var(--page-ink, var(--stage-ink)); font-size:12px; line-height:1.4; }
+.undo-line.is-empty { display:none; }
+.demo-page .undo-line .undo-line-text { margin:0; font-size:12px; line-height:1.4; }
+.demo-page .undo-line-inline { margin-right:auto; margin-left:12px; }
+.demo-page .undo-line .undo-line-button { padding:4px 10px; font-size:11px; }

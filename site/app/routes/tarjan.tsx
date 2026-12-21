@@ -147,11 +147,11 @@ export default function Demo()
 					</div>
 					<div className="graph-toolbar">
 						<div className="preset-controls" role="group" aria-label="Dependency example">
-							<button type="button" data-preset="groups" aria-pressed="true">
-								{"Mutual groups"}
+							<button type="button" className="secondary" data-preset="groups">
+								{"Example with loops"}
 							</button>
-							<button type="button" data-preset="acyclic" aria-pressed="false">
-								{"Acyclic example"}
+							<button type="button" className="secondary" data-preset="acyclic">
+								{"Example without loops"}
 							</button>
 						</div>
 						<div className="graph-actions">

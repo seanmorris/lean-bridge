@@ -99,6 +99,7 @@
 .flood-fill-page .controls .result-summary p { margin-top:6px; font-size:9px; line-height:1.5; }
 .flood-fill-page .controls .next-actions { position:absolute; right:12px; bottom:12px; left:12px; display:grid; grid-template-columns:1fr; gap:6px; margin:0; padding:0; }
 .flood-fill-page .controls .next-actions button { min-width:0; width:100%; white-space:normal; }
+@media (max-width:650px) { .flood-fill-page .controls .next-actions { width:auto; } }
 .flood-fill-page .controls .next-actions:has(button:nth-child(2)) { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .flood-fill-page .controls .result-summary:has(.next-actions button:nth-child(3)) { padding-bottom:89px; }
 .flood-fill-page .controls .result-summary:has(.next-actions button:nth-child(3)) p { display:none; }

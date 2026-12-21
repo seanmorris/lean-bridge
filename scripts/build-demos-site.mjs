@@ -26,6 +26,7 @@ const sharedFiles = new Set([
 	, 'demo-page.mjs'
 	, 'proof-page.css', 'proof-viewer.mjs', 'proof-services.mjs'
 	, 'site-nav.mjs', 'site.css', 'gallery-card.mjs', 'workbench-scope.mjs'
+	, 'undo-line.mjs'
 ]);
 const demoFiles = new Set([
 	'benchmark-workload.mjs', 'browser-benchmark.mjs'
