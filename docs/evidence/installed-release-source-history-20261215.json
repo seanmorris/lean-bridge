@@ -298,6 +298,40 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "currentSha256": "03fb90240e7076a63830d681783562f9689c9d837b416e596008f0a1b1252a0f",
+      "edits": [
+        {
+          "current": "\tassert.deepEqual(docPages.filter(page => page.group === \"Start\" && !page.legacy).map(page => page.route),\n\t\t[\"/docs/\", \"/roadmap/\"]);\n\tassert.equal(docPages.filter(page => !page.legacy).length, 68);\n",
+          "previous": "\tassert.equal(docPages.filter(page => !page.legacy).length, 67);\n",
+          "start": 1371
+        }
+      ],
+      "path": "tests/contributing-docs.test.mjs",
+      "previousSha256": "f6b43a63f634c534f7c536fb75f6a527716628f43dc7a1fae239f3f1ecf66041"
+    },
+    {
+      "currentSha256": "c1064ee1cba93f570fa1ed123d64bab0ba8d475ce3fb340afab61c1d47b2c2a9",
+      "edits": [
+        {
+          "current": "import { opensNewTab } from './link-target.mjs';\nimport { fullGuide } from '../site-smgen/llms.mjs';\n",
+          "previous": "",
+          "start": 752
+        },
+        {
+          "current": "test('external links and non-HTML files open separately from local pages', () => {\n\tconst origin = 'https://seanmorris.github.io';\n\tfor(const href of ['rss.xml', '../llms.txt?raw=1', '/build-identity.json#commit', origin + '/file.PDF', 'https://example.com/'])\n\t\tassert.equal(opensNewTab(href, origin), true, href);\n\tfor(const href of ['#name.xml', '?q=spec.txt', '../docs/', '/v1.0/guide', './index.HTML', origin + '/index.htm', 'mailto:a@example.com'])\n\t\tassert.equal(opensNewTab(href, origin), false, href);\n});\n\ntest('full documentation resolves links without touching code or example URLs', () => {\n\tconst example = '```md\\n[example](untracked.md)\\n```';\n\tconst source = [\n\t\t'# Roadmap', '[Docs](README.md)', '[Here](#roadmap)', '[Repo](../README.md)'\n\t\t, '[See][status.md]', '[status.md]: status.md'\n\t\t, '`[inline](README.md)`', example\n\t];\n\tconst guide = docPages.find(entry => entry.id === 'roadmap');\n\tfor(const baseUrl of ['https://example.org', 'https://example.org/lean-bridge'])\n\t{\n\t\tconst output = fullGuide(source.join('\\n\\n'), guide, { baseUrl, revision });\n\t\tassert.equal(output, [\n\t\t\t'---', 'Source: <' + baseUrl + '/roadmap/>', '# Roadmap'\n\t\t\t, '[Docs](' + baseUrl + '/docs/)', '[Here](' + baseUrl + '/roadmap/#roadmap)'\n\t\t\t, '[Repo](https://github.com/seanmorris/lean-bridge/blob/' + revision + '/README.md)'\n\t\t\t, '[See][status.md]', '[status.md]: ' + baseUrl + '/status/'\n\t\t\t, '`[inline](README.md)`', example\n\t\t].join('\\n\\n'));\n\t}\n});\n\n",
+          "previous": "",
+          "start": 1345
+        },
+        {
+          "current": "\tassert.equal(docPages.filter(entry => entry.source).length, 81);\n",
+          "previous": "\tassert.equal(docPages.filter(entry => entry.source).length, 80);\n",
+          "start": 3709
+        }
+      ],
+      "path": "site/content.test.mjs",
+      "previousSha256": "168dc5325ccc0c585bc939d5999649896a7a85b23ad56819bd9f7370be9c23c7"
+    },
+    {
       "baseline": "d086905119bfc55c0c9f4e69988bc3ca49c3fe95",
       "path": ".github/actions/bounded-apt/apt-network.conf",
       "previousSha256": "f4c65517a6efa1d739350e3f783a05307c2b51eed4edcf7b3682a7c71164286f",

@@ -1,66 +1,5 @@
 # WIT and WASI
 
-### Value-indexed checked records
-
-Closed `Bool`, `String`, and `Nat` indices are compile-time metadata; they do
-not become WIT fields. Pass only the generated record's payload fields. `Nat`
-payloads use exact little-endian `list<u32>` limbs, including values wider than
-64 bits. Full components apply the selected Lean constructor at each input
-site, preserve rejected caller values, and recover on the next valid call.
-Results and standalone result-only components expose the same payload records
-without proof fields or checked-input metadata.
-
-The [hosted installed acceptance](../evidence/checked-record-value-index-wit-promotion-20261020.md)
-covers ordinary and independently reviewed packages, full and result-only
-APIs, offline installation, source-free caller replay, and physical relocation
-through Wasmtime 42.0.1 at the glibc 2.38 package floor.
-
-### Subtypes in copied records
-
-Use the generated WIT record fields and active variant case to pass a `Subtype`
-inside a copied record, variant, alias, or nested container. A checked field
-takes its primitive's WIT value: the `unit` enum for `Unit`, `bool`, `u8` to
-`u64` and `s8` to `s64` for fixed-width integers, exact little-endian `list<u32>`
-limbs for `Nat` including values wider than 64 bits, a sign-and-limbs record for
-`Int`, `f32` and `f64`, `string`, `list<u8>` for `ByteArray`, `char`, and `u64`
-or `s64` for `USize` and `ISize` because the tested packages run on a 64-bit
-native host. Do not supply proof fields. Each input site retains the author's
-selected checked Lean constructor, including different normalizing choices for
-the same record. Only the active case runs its constructors. Rejection preserves
-your inputs; a later valid call can use the same package. Copied results project
-existing Lean values without an input constructor selection.
-
-The [original nominal checks](../evidence/nominal-subtype-wit-promotion-20261013.md)
-cover Nat fields, aliases, mixed Fin guards and constructor-free results. The
-[expanded installed checks](../evidence/nominal-primitive-subtype-wit-20261015/index.json)
-cover all nineteen primitive bases: `Unit`, `Bool`, unsigned and signed
-fixed-width integers, `Nat`, `Int`, `Float32`, `Float`, `String`, `ByteArray`,
-`Char`, `USize`, and `ISize`.
-
-Ordinary-source and independently reviewed packages,
-including standalone result-only APIs, reproduce complete archives from two
-author roots, install offline after deleting those roots, and execute one
-compiled public C caller before and after relocating the installation. Caller
-compilation inputs are removed before execution. Generated package sources
-remain installed.
-
-Calls cross the actual Component Model adapter, which requires
-the packaged native Lean host with 64-bit machine words. The full API checks
-per-site constructor selection and normalization, fixed-width wrapping, signed
-zero, refused non-finite floats, Unicode scalars, embedded NUL text, binary
-bytes, active branches, mixed `Fin` guards, host-level shape and encoding
-refusals, exact rejection paths, caller snapshots and recovery. The runs use
-Wasmtime 42.0.1 and wasm-tools 1.245.1 on Linux x64/glibc 2.36 with an explicit
-2.36 package floor; the retained archive records a 2 GiB memory floor and a
-local load-admission ceiling of 8.
-
-The [required WIT workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nominal-primitive-subtype-wit.yml)
-runs those four selections on the pinned Wasmtime 42.0.1 C API. The local
-archive does not establish its hosted glibc 2.38 result. Retained or asynchronous refined callbacks, owned callback positions, recursive graphs, dependent Subtypes, generic Subtypes beyond the closed `GenericNat` alias,
-plus constructor/source entry counts, remain separate work.
-
-The [hosted generic-Subtype matrix](../evidence/generic-subtype-promotion-20261023.md) installs the closed `GenericNat` alias of `GenericCarrier Nat` on ordinary-source and reviewed-IR packages across the sixteen non-PHP-Wasm consumer profiles. Its selected `Positive` field crosses as a proof-erased value beside a retained `Nat` marker, and the two named specializations keep their distinct `plusOne` and `plusTwo` constructors. Rejection preserves the caller record, a later valid call recovers, and copied results carry no constructor. PHP-Wasm, open generic host types, arbitrary type arguments or predicates, generic `Fin` fields, callback and owned positions, recursive generic graphs, dispatch cost and memory remain outside this evidence.
-
 ## Use a prepared release
 
 ### Ordinary project packages
@@ -845,6 +784,67 @@ covers both installed source paths, 24 nested Array levels, seven record types,
 independent Lean field inspectors, reproducible archives, and separate sanitizer
 probes. Recursive copied records use the typed helpers described below.
 These mappings also apply to acyclic callback arguments, replies and captured values.
+
+### Value-indexed checked records
+
+Closed `Bool`, `String`, and `Nat` indices are compile-time metadata; they do
+not become WIT fields. Pass only the generated record's payload fields. `Nat`
+payloads use exact little-endian `list<u32>` limbs, including values wider than
+64 bits. Full components apply the selected Lean constructor at each input
+site, preserve rejected caller values, and recover on the next valid call.
+Results and standalone result-only components expose the same payload records
+without proof fields or checked-input metadata.
+
+The [hosted installed acceptance](../evidence/checked-record-value-index-wit-promotion-20261020.md)
+covers ordinary and independently reviewed packages, full and result-only
+APIs, offline installation, source-free caller replay, and physical relocation
+through Wasmtime 42.0.1 at the glibc 2.38 package floor.
+
+### Subtypes in copied records
+
+Use the generated WIT record fields and active variant case to pass a `Subtype`
+inside a copied record, variant, alias, or nested container. A checked field
+takes its primitive's WIT value: the `unit` enum for `Unit`, `bool`, `u8` to
+`u64` and `s8` to `s64` for fixed-width integers, exact little-endian `list<u32>`
+limbs for `Nat` including values wider than 64 bits, a sign-and-limbs record for
+`Int`, `f32` and `f64`, `string`, `list<u8>` for `ByteArray`, `char`, and `u64`
+or `s64` for `USize` and `ISize` because the tested packages run on a 64-bit
+native host. Do not supply proof fields. Each input site retains the author's
+selected checked Lean constructor, including different normalizing choices for
+the same record. Only the active case runs its constructors. Rejection preserves
+your inputs; a later valid call can use the same package. Copied results project
+existing Lean values without an input constructor selection.
+
+The [original nominal checks](../evidence/nominal-subtype-wit-promotion-20261013.md)
+cover Nat fields, aliases, mixed Fin guards and constructor-free results. The
+[expanded installed checks](../evidence/nominal-primitive-subtype-wit-20261015/index.json)
+cover all nineteen primitive bases: `Unit`, `Bool`, unsigned and signed
+fixed-width integers, `Nat`, `Int`, `Float32`, `Float`, `String`, `ByteArray`,
+`Char`, `USize`, and `ISize`.
+
+Ordinary-source and independently reviewed packages,
+including standalone result-only APIs, reproduce complete archives from two
+author roots, install offline after deleting those roots, and execute one
+compiled public C caller before and after relocating the installation. Caller
+compilation inputs are removed before execution. Generated package sources
+remain installed.
+
+Calls cross the actual Component Model adapter, which requires
+the packaged native Lean host with 64-bit machine words. The full API checks
+per-site constructor selection and normalization, fixed-width wrapping, signed
+zero, refused non-finite floats, Unicode scalars, embedded NUL text, binary
+bytes, active branches, mixed `Fin` guards, host-level shape and encoding
+refusals, exact rejection paths, caller snapshots and recovery. The runs use
+Wasmtime 42.0.1 and wasm-tools 1.245.1 on Linux x64/glibc 2.36 with an explicit
+2.36 package floor; the retained archive records a 2 GiB memory floor and a
+local load-admission ceiling of 8.
+
+The [required WIT workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nominal-primitive-subtype-wit.yml)
+runs those four selections on the pinned Wasmtime 42.0.1 C API. The local
+archive does not establish its hosted glibc 2.38 result. Retained or asynchronous refined callbacks, owned callback positions, recursive graphs, dependent Subtypes, generic Subtypes beyond the closed `GenericNat` alias,
+plus constructor/source entry counts, remain separate work.
+
+The [hosted generic-Subtype matrix](../evidence/generic-subtype-promotion-20261023.md) installs the closed `GenericNat` alias of `GenericCarrier Nat` on ordinary-source and reviewed-IR packages across the sixteen non-PHP-Wasm consumer profiles. Its selected `Positive` field crosses as a proof-erased value beside a retained `Nat` marker, and the two named specializations keep their distinct `plusOne` and `plusTwo` constructors. Rejection preserves the caller record, a later valid call recovers, and copied results carry no constructor. PHP-Wasm, open generic host types, arbitrary type arguments or predicates, generic `Fin` fields, callback and owned positions, recursive generic graphs, dispatch cost and memory remain outside this evidence.
 
 ### Options, results, and products
 

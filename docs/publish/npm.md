@@ -16,7 +16,11 @@ Build the selected public API with the usual command:
 lean-bridge build --project /path/to/library --target npm --output /path/to/new-build
 ```
 
-The CLI captures the root project and locked dependency files without running Lean. It verifies cached Git objects and hashes local contents, then passes the snapshot and selected module names into the Nix or Docker engine. The engine resolves imports through Lake, compiles fresh interfaces, and derives the public signatures from Lean before generating adapters and linking one component Wasm. Aliases, notation, and inferred result types resolve through the compiler. It neither fetches packages nor updates your lock. Planning requires Node and Git; compilation uses the engine's Lean installation.
+The CLI uses Node and Git to capture the root project and locked dependencies without running Lean. It verifies cached Git objects and hashes local files. It neither fetches packages nor updates your lock.
+
+For copied values, the CLI passes the snapshot and selected modules to the [Docker or Nix engine](../lean/setup.md#select-the-build-backend). The engine uses its own Lean installation to resolve imports through Lake, compile fresh interfaces, and derive the public signatures before generating adapters and linking the Wasm component. The compiler resolves aliases, notation, and inferred result types.
+
+[Owned-value packages](#build-owned-value-npm-packages) use the local author SDK under `auto`. Select `docker` or `nix` explicitly to use the isolated engine. Synchronous IO, host imports, tasks, and async iterators require the local SDK.
 
 The build bundle includes captured sources under `bundle/lake/`. Its component and compilation plans record `source.lakeSnapshotSha256`; `locks/lean-target-c-manifest.json` records the snapshot, resolved order, compiler identity, and fresh interface hashes. Changed dependencies during the build reject its output. Installed JavaScript consumers need only the prepared component and its runtime package, without Lake or dependency checkouts.
 

@@ -1319,7 +1319,7 @@ These notes apply to the Alpha walkthrough above.
 - If `import lean_alpha` fails, run pip and the program through the same `.venv/bin/python`.
 - If loading the native library fails, keep the installed package intact and check the reported glibc and architecture requirements. Copying only its Python files omits the native component.
 
-#### Diagnose wheel compatibility
+### Diagnose wheel compatibility
 
 For the Alpha release, request its adjacent `python-wheel-preflight.mjs` for more detail before retrying installation. This optional diagnostic needs Node.js 22; normal wheel installation and Python calls do not. Ordinary wheels use pip's platform check and the generated loader instead.
 
