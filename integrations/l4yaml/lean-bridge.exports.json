@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "modules": ["Pilot"],
+  "exports": ["Pilot.normalize"],
+  "targets": { "pypi": { "name": "yaml-pilot", "version": "0.1.0" } }
+}

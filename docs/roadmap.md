@@ -1,16 +1,34 @@
 # Roadmap
 
-Lean Bridge turns a Lean library into packages you can install with familiar tools. The next release review focuses on three things: how values cross language boundaries, how much each call costs, and what happens when a call ends early.
+Lean Bridge turns a Lean library into packages you can install with familiar tools. The next release review covers the generated APIs, build reproducibility, runtime costs, and cleanup after interrupted calls.
 
 ## Available today
 
 Library authors can [adapt a Lean library](lean/existing-package.md) and [build packages for other languages](publishing.md). Application developers can [install a prepared release](consume/receive-package.md) without installing Lean.
 
-The [interactive demos](../demos/) use generated npm packages. Try [flood fill](../demos/lean-flood-fill/): pick up a key, watch the set of reachable rooms change, and inspect the proof and the JavaScript call on the same page.
+The [interactive demos](../demos/) use generated npm packages. The [adoption guide](concepts/adoption.md) shows three ways to use them:
+
+- Replace a calculation. Split a coupon and try a partial return in the [checkout](../demos/lean-discount/), or inspect an install order in the [dependency editor](../demos/lean-topological-sort/).
+- Keep your current implementation. The [checkout comparison](../demos/lean-discount/differential/README.md) installs the Lean reference only during development and saves a small replay when the results disagree.
+- Check another solver’s answer. The [gate assignment demo](../demos/lean-matching/) checks a proposed assignment and a certificate that no larger assignment exists.
 
 The project has tested the release archives in clean applications across 17 language and runtime configurations. The [cross-language test plan](architecture/cross-language-authoring.md) lists the checks for each family of Lean types.
 
 ## In progress
+
+### Library pilots
+
+The checkout examples use prepared npm, Composer, and Python packages. These are local release tests, not public registry listings.
+
+The [L4YAML pilot](../integrations/l4yaml/README.md) compared an installed Python wheel with the upstream indexed parser on 12 inputs. All results matched, including five errors. The separate resource-limited API still needs review. The pilot is for trusted fixtures only.
+
+The next example will model inherited permissions. A denial on a parent role will override a direct grant. The example will explain which roles contributed to a decision, leaving authentication and enforcement to the host.
+
+### Editor support
+
+The [TypeScript prototype](../integrations/guarantees/README.md) adds theorem links, assumptions, and runtime checks to three checkout functions. It checks the installed files before generating a local declaration snapshot. Regenerate it after changing dependencies.
+
+Next we’ll preserve parameter names and documentation across generated bindings, add structured rejection details, and test those APIs in installed packages. A general command for inspecting a symbol’s evidence is still planned.
 
 ### Type conversions
 
@@ -24,6 +42,10 @@ We’re measuring startup separately from repeated calls, including calls that c
 
 When two packages [share a runtime](concepts/shared-runtime.md), canceling a task in one package should leave the other usable. We’re checking that both packages release the resources they own, even when a callback fails or an application stops reading a stream early.
 
+### Reproducible builds
+
+The release work extends the locked Nix build to more package formats. The planned default will run the pinned build in Docker or use native Nix when Docker is unavailable. A local host build will require an explicit choice. The release check will require independent reproduction of the isolated build, not just a matching label on a receipt.
+
 ## Next: release review
 
 Before publishing Lean Bridge, reviewers will compare independent builds, verify the exact archives used in the installation tests, and check the documentation against those results. Each supported type must work everywhere the guide advertises it, including in callback arguments and return values.
@@ -31,7 +53,5 @@ Before publishing Lean Bridge, reviewers will compare independent builds, verify
 The [production release procedure](contributing/production-release.md) lists the approvals the project still needs. Library authors can already [publish their own packages](publishing.md).
 
 ## Research
-
-**Proofs in the editor.** Selecting a function could show which properties Lean proved, which assumptions the proof uses, and where the function calls code outside the proof.
 
 **Counterexamples from ordinary use.** An application could check a conjecture against inputs it already processes. A failed check would save a candidate counterexample locally. Sharing it would require consent, and an independent Lean proof would establish whether the example disproves the conjecture.

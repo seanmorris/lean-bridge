@@ -1,0 +1,61 @@
+{
+  "receipt": "2d0cbf894050b6becbf378be8c96a9a3c0328fd66751729b1098f28b2238da03",
+  "archive": {
+    "bytes": 52154232,
+    "path": "archives/yaml_pilot-0.1.0-py3-none-manylinux_2_38_x86_64.whl",
+    "sha256": "cf8c6c300bfecaa90073bf6fabe91a446b8aafa099e816fe8e256cbae37d2231"
+  },
+  "licenseSha256": "31927613c68fb756ca9751c763b3f307067e49115b6a92128b59f50021c5ae58",
+  "cases": 12,
+  "safeDifferences": [],
+  "actual": [
+    [
+      "ok",
+      "!!null \"\""
+    ],
+    [
+      "ok",
+      "hello"
+    ],
+    [
+      "ok",
+      "build:\n  tasks:\n    - lint\n    - test\n  jobs: 2"
+    ],
+    [
+      "ok",
+      "greeting: \"Bonjour, 世界\""
+    ],
+    [
+      "ok",
+      "roles: [read, write]"
+    ],
+    [
+      "ok",
+      "note: |\n  one\n  two\n"
+    ],
+    [
+      "ok",
+      "base: [a, b]\ncopy: [a, b]"
+    ],
+    [
+      "error",
+      "unterminated flow collection '[' at line 1"
+    ],
+    [
+      "error",
+      "unterminated double-quoted scalar at line 0"
+    ],
+    [
+      "error",
+      "unterminated double-quoted scalar at line 0"
+    ],
+    [
+      "error",
+      "expected single document, found 2"
+    ],
+    [
+      "error",
+      "undefined alias '*missing' at line 0, column 6 — no preceding '&missing' anchor in this document (§7.1)"
+    ]
+  ]
+}

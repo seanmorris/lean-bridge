@@ -2,7 +2,11 @@
 
 Start with the behavior being claimed, then trace it to the implementation that runs. The demo's proof panel exposes the statement and source; its receipt and the site build identity identify the files delivered to the browser.
 
-You do not need to accept a badge as the evidence. Each link below answers a different review question.
+## Inspect an installed function
+
+The [TypeScript checkout prototype](../../integrations/guarantees/README.md) connects three installed functions to Lean statements. For example, hover over `allocateDiscount`. The theorem assumes the call returned `ok`. It proves that the discounts sum to the coupon and that the paid amounts plus the coupon equal the gross total. The checks for ordered IDs and valid quantities answer a different question: which orders does the library accept?
+
+The offline reader compares both installed packages with a recorded build before generating the hover text. To see the full statement, axioms, and receipt digest, run the reader with the function name. Regenerate the snapshot after changing dependencies. Matching files establish consistency with the recorded example. They do not authenticate the publisher.
 
 ## Follow one claim
 

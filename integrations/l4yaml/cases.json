@@ -1,0 +1,14 @@
+[
+  ["empty stream", "ok", ""],
+  ["plain scalar", "ok", "hello\n"],
+  ["nested block", "ok", "build:\n  tasks:\n    - lint\n    - test\n  jobs: 2\n"],
+  ["unicode", "ok", "greeting: \"Bonjour, 世界\"\n"],
+  ["comment and flow", "ok", "# input\nroles: [read, write]\n"],
+  ["literal block", "ok", "note: |\n  one\n  two\n"],
+  ["anchor", "ok", "base: &base [a, b]\ncopy: *base\n"],
+  ["unterminated sequence", "error", "tasks: [lint, test\n"],
+  ["unterminated quote", "error", "name: \"unfinished\n"],
+  ["invalid escape", "error", "name: \"\\q\"\n"],
+  ["two documents", "error", "---\none\n---\ntwo\n"],
+  ["unknown alias", "error", "copy: *missing\n"]
+]
