@@ -2,6 +2,8 @@ name: Complete HostNull acceptance
 
 on:
   push:
+    branches: [master]
+    tags: ['**']
     paths:
       - ".github/workflows/host-null-complete.yml"
       - "docs/consume/**"

@@ -1,9 +1,11 @@
 /**
- * Exercise the React Myers workbench with real Wasm and client-side navigation.
+ * Exercise the React Myers workbench with real Wasm and static navigation.
  *
  * @file
  */
 
+import { instrumentRuntime } from "./graph-browser-helpers.mjs";
+import { observeExit, exitSnapshot } from "./static-audit.mjs";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 
@@ -27,6 +29,7 @@ try
 	const cancelBenchmark = () => page.locator("[data-benchmark-cancel]").evaluate(button => button.click());
 	const endings = () => page.locator(".diff-cell:nth-child(1) .ending").allTextContents();
 	const toDocs = async () => {
+		await observeExit(page);
 		await page.locator(".site-links a").filter({ hasText: /^Docs$/u }).click();
 		await page.waitForURL(docs);
 		await page.waitForSelector(".docs-layout");
@@ -37,6 +40,7 @@ try
 		await ready();
 		await cancelBenchmark();
 	};
+	await instrumentRuntime(page);
 	await page.goto(demo);
 	await ready();
 	await cancelBenchmark();
@@ -73,7 +77,7 @@ try
 	await toDocs();
 	assert.equal(await page.locator("#before-text").count(), 0);
 	await returnToDemo();
-	assert.equal(await page.evaluate(() => globalThis.__myersVisit), "same-document");
+	assert.equal(await page.evaluate(() => globalThis.__myersVisit), undefined);
 	assert.equal(await page.locator("#before-text").inputValue(), raw.replace(/\r\n?/gu, "\n"));
 	assert.deepEqual(await page.locator("#before-text").evaluate(element => [element.selectionStart, element.selectionEnd, element.selectionDirection]), [2, 7, "backward"]);
 	await page.locator('[data-undo="before"]').click();
@@ -118,32 +122,18 @@ try
 	assert.equal(await page.locator("#after-text").inputValue(), originalBefore);
 	assert.equal(await page.locator('[data-undo="after"]').isDisabled(), true);
 
-	await page.evaluate(async runtimeUrl => {
-		const runtime = await import(runtimeUrl);
-		const module = await runtime.initRuntime();
-		const live = new Set();
-		const prepare = module._lean_myers_prepare_c;
-		const release = module._lean_myers_release;
-		module._lean_myers_prepare_c = (...args) => {
-			const handle = prepare(...args);
-			if(handle) live.add(handle);
-			return handle;
-		};
-		module._lean_myers_release = handle => { live.delete(handle); return release(handle); };
-		globalThis.__myersLiveHandles = live;
-	}, new URL("lean-myers/runtime.mjs", base).href);
 	for(let index = 0; index < 6; index++)
 	{
 		await page.locator("#before-text").fill(`Visit ${index}\n`);
 		await toDocs();
-		await page.waitForFunction(() => globalThis.__myersLiveHandles.size === 0);
+		assert.equal((await exitSnapshot(page)).handles.live, 0);
 		await returnToDemo();
 		assert.equal(await page.locator("#before-text").inputValue(), `Visit ${index}\n`);
-		assert.ok(await page.evaluate(() => globalThis.__myersLiveHandles.size <= 1),
+		assert.ok(await page.evaluate(() => globalThis.__graphHandles().live <= 1),
 			"Only the mounted benchmark may retain its reusable prepared handle");
 	}
 	await toDocs();
-	await page.waitForFunction(() => globalThis.__myersLiveHandles.size === 0);
+	assert.equal((await exitSnapshot(page)).handles.live, 0);
 	await returnToDemo();
 	await page.reload();
 	await ready();

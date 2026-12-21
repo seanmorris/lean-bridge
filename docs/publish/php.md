@@ -2,14 +2,14 @@
 
 Build an ordinary Lake project with `--target php-native` for native PHP, or `--target php-wasm` for PHP hosted by Node or Chromium. The Alpha recipes below retain their separate Zend and loading profiles.
 
-For ordinary-source builds, declare the library's [description, authors and URLs](../publishing.md#declare-package-metadata) once in `lean-bridge.exports.json`.
+For ordinary-source builds, declare the library's [description, authors, and URLs](../publishing.md#declare-package-metadata) once in `lean-bridge.exports.json`.
 
 | Host | Build inputs | Package manager |
 | --- | --- | --- |
-| Ordinary PHP 8.2+ NTS CLI | Ordinary Lean source, the C author toolchain and PHP for syntax checks | Composer ZIP with bundled native libraries and automatic FFI loading |
+| Ordinary PHP 8.2+ NTS CLI | Ordinary Lean source, the C author toolchain, and PHP for syntax checks | Composer ZIP with bundled native libraries and automatic FFI loading |
 | Ordinary PHP 8.4 Wasm in Node or Chromium | Ordinary Lean source and the pinned PHP-Wasm compiler inputs | npm component and shared-runtime archives, plus a companion Composer ZIP |
-| Native PHP 8.2 NTS | Reviewed PHP package manifest, generated bindings, Zend extension and native Lean toolchain | Composer, plus the matching native extension/runtime |
-| Node-hosted PHP 8.4 Wasm | Reviewed profile manifest, pinned PHP source and Emscripten toolchain | npm, with Composer files installed inside PHP's virtual filesystem |
+| Native PHP 8.2 NTS | Reviewed PHP package manifest, generated bindings, Zend extension, and native Lean toolchain | Composer, plus the matching native extension/runtime |
+| Node-hosted PHP 8.4 Wasm | Reviewed profile manifest, pinned PHP source, and Emscripten toolchain | npm, with Composer files installed inside PHP's virtual filesystem |
 
 Select a PHP target explicitly. `--target npm` alone produces JavaScript packages. Neither PHP target has a CLI registry-upload adapter.
 
@@ -38,7 +38,7 @@ owned by this binding. Declare any OS effects used by the returned function
 in `nativeEffects`, just as for code run by the factory itself.
 
 To carry an imported class through a task or cursor, keep the same
-`hostImports` and declare `taskExports`, `taskIOErrors` or `asyncIterators`
+`hostImports` and declare `taskExports`, `taskIOErrors`, or `asyncIterators`
 as appropriate. See the [async Workshop configuration](../../tests/fixtures/php-host-tasks/lean-bridge.exports.json).
 The resulting Composer archive uses `native-php-host-task-v1` and requires
 Amp and Revolt. A worker can carry objects and call a retained PHP callback
@@ -48,7 +48,7 @@ methods on the same binding can still invoke imported members.
 Keep the PHP event loop available to deliver callbacks and cancellation. Return
 or compose a Lean `Task` rather than synchronously waiting for it. In this
 host-worker profile the compiler checks the native operations reachable from
-startup, exports, pulls and finalizers. It rejects an explicit blocking wait
+startup, exports, pulls, and finalizers. It rejects an explicit blocking wait
 such as `IO.wait`, even if that task happens to be ready at runtime. A filesystem
 or environment grant does not grant permission to block the owner. This rule
 does not turn a standalone synchronous IO package into an async package.
@@ -58,7 +58,7 @@ For a borrowed member result, name the object that must outlive it. Use
 `{"scope":"parameter","anchor":"parent"}` for a nominal argument named
 `parent`. The [peer example](../../tests/fixtures/php-host-members/Peer.lean)
 uses both contracts. See the [installed lifetime checks](../evidence/php-host-finalizers-20261124.md)
-for retention, finalization and failure behavior.
+for retention, finalization, and failure behavior.
 
 Generated copied-value Composer packages declare `brick/math: 1.0.0`; the 32-bit Alpha package declares it too. Consumers receive `Brick\Math\BigInteger` directly. Publish the generated dependency declaration unchanged. Composer resolves Brick Math through the application's repositories and records it in the application lockfile. For an offline release, supply that dependency through the same local repository or a prepared cache.
 
@@ -66,17 +66,17 @@ PHP-Wasm npm packages bundle the pinned Brick Math sources and MIT license for h
 
 ## Refinement checks and measurement probes
 
-Unmodified prepared PHP-Wasm packages enforce supported `Fin`, `Subtype` and
+Unmodified prepared PHP-Wasm packages enforce supported `Fin`, `Subtype`, and
 checked-record contracts with their ordinary generated adapters. They do not
-ship validator, constructor, adapter or Lean-source entry counters.
+ship validator, constructor, adapter, or Lean-source entry counters.
 
 [Hosted entry probes](../evidence/php-wasm-entry-hosted-20261025/index.json) cover 30 ordinary/reviewed routes in 27 retained artifacts, plus the aggregate verifier artifact, at producer `a003269808c43a2a3a509a23c8a8ab8def07b610`. The archive checker reconstructs the original artifacts and sources and reruns all thirty route verifiers. The 24 copied, owned and indexed routes count validator, constructor, adapter and Lean-source entries; six callback routes record callback control totals for Fin, selected Subtype and checked-record families. These separate instrumented fixture packages leave unmodified prepared packages and their supported types unchanged. The [promotion workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/php-wasm-refinement-entry-promotion.yml) defines the complete matrix.
 
 ## Build an ordinary Lean project
 
-Install the [C author toolchain](c.md#build-an-ordinary-lean-project) and PHP 8.2 or newer. Set `LEAN_BRIDGE_PHP` only if PHP is not on `PATH`. The package targets NTS CLI on Linux x86-64 with glibc 2.38 or newer and FFI enabled. PHP headers, `phpize` and a package-specific Zend extension are not required for this path.
+Install the [C author toolchain](c.md#build-an-ordinary-lean-project) and PHP 8.2 or newer. Set `LEAN_BRIDGE_PHP` only if PHP is not on `PATH`. The package targets NTS CLI on Linux x86-64 with glibc 2.38 or newer and FFI enabled. PHP headers, `phpize`, and a package-specific Zend extension are not required for this path.
 
-Configure the project in `lean-bridge.exports.json`, using your own modules, exports and Composer coordinate:
+Configure the project in `lean-bridge.exports.json`, using your own modules, exports, and Composer coordinate:
 
 ```json
 {
@@ -93,9 +93,9 @@ Build into a new directory:
 lean-bridge build --project ./clover --target php-native --output ./release-php
 ```
 
-The build compiles Lean and the shared C adapter, generates and syntax-checks PHP, verifies the native artifacts, then produces `release-php/archives/example-clover-api-2.0.0-RC.1-linux-x86_64.zip`. The ZIP includes `composer.json`, PHP sources, compiled libraries, license notices, source identities and `lean-bridge/package-receipt.json`. Repeat another supported `--target` to share compilation. Every requested target must succeed before the release directory appears.
+The build compiles Lean and the shared C adapter, generates and syntax-checks PHP, verifies the native artifacts, then produces `release-php/archives/example-clover-api-2.0.0-RC.1-linux-x86_64.zip`. The ZIP includes `composer.json`, PHP sources, compiled libraries, license notices, source identities, and `lean-bridge/package-receipt.json`. Repeat another supported `--target` to share compilation. Every requested target must succeed before the release directory appears.
 
-Use the [ordinary PHP consumer](../php.md#ordinary-project-packages) to install the ZIP with Composer and execute it outside the source tree. This path accepts copied primitives, arrays, Lists, records, concrete copied variants, options, results, nested binary products and synchronous callables with those payloads, including [finite recursive values](#export-recursive-callbacks). The [explicit ownership profile](#export-resource-containing-values) also accepts resources inside these values. Native CLI tasks use the [task package profile](#export-tasks-and-pull-streams). FPM and ZTS remain unsupported. The [copied-value record](../evidence/native-php-copied-20260915.md), [compound record](../evidence/php-native-compounds-20260920.md) and [structured callback record](../evidence/php-structured-callables-20260925.md) record installed checks and archive identities.
+Use the [ordinary PHP consumer](../php.md#ordinary-project-packages) to install the ZIP with Composer and execute it outside the source tree. This path accepts copied primitives, arrays, Lists, records, concrete copied variants, options, results, nested binary products, and synchronous callables with those payloads, including [finite recursive values](#export-recursive-callbacks). The [explicit ownership profile](#export-resource-containing-values) also accepts resources inside these values. Native CLI tasks use the [task package profile](#export-tasks-and-pull-streams). FPM and ZTS remain unsupported. The [copied-value record](../evidence/native-php-copied-20260915.md), [compound record](../evidence/php-native-compounds-20260920.md) and [structured callback record](../evidence/php-structured-callables-20260925.md) record installed checks and archive identities.
 
 Native PHP maps `Option` to `null` or a generated `Some`, `Except` to `Ok` or
 `Err`, and each `Prod` to exactly two consecutive array elements. Branch classes
@@ -160,7 +160,7 @@ The receipt identifies this package as `native-php-io-v1`. Distribute the
 Composer ZIP; the consumer needs neither Lean nor a C compiler.
 
 This profile copies the scalar arguments and results, including strings,
-byte arrays and arbitrary-precision integers. A returned `Except` and a
+byte arrays, and arbitrary-precision integers. A returned `Except` and a
 thrown `EIO` payload may each contain nested `Except` values. An undeclared
 filesystem effect prevents packaging. For direct nominal resources, name the
 declarations in `resources`, as below. Callbacks, tasks, and PHP-Wasm are
@@ -189,7 +189,7 @@ the pthread SDK used by the task profile.
 
 The PHP-Wasm worker only admits in-memory Lean IO. Do not request filesystem
 or environment grants for this target. The publisher checks initializers,
-sync exports, tasks, pulls and finalizers. Even when a promise is already
+sync exports, tasks, pulls, and finalizers. Even when a promise is already
 resolved, a finalizer cannot synchronously wait on the PHP-Wasm owner.
 
 Select functions with a real Lean `Task` result in `taskExports`; do not mark
@@ -229,7 +229,7 @@ lean-bridge build --project ./jobs --target php-wasm --output ./release
 lean-bridge verify --receipt ./release/package-set-receipt.json
 ```
 
-The `php-wasm-threaded-task-v1` receipt identifies three archives in `release/packages/php-wasm/`: the npm host component, its exact pthread runtime, and the matching Composer API. Distribute that set together. The installed application needs no compiler or author SDK. The [PHP consumer example](../php.md#await-a-task-in-php-wasm) shows awaiting, cancelling, and early iterator exit.
+The `php-wasm-threaded-task-v1` receipt identifies three archives in `release/packages/php-wasm/`: the npm host component, its exact pthread runtime, and the matching Composer API. Distribute that set together. The installed application needs no compiler or author SDK. The [PHP consumer example](../php.md#await-a-task-in-php-wasm) shows awaiting, canceling, and early iterator exit.
 
 For retained callbacks, give a selected task a parameter of type `α → IO β`, where both types are supported copied scalars. Use the callback-capable [pthread author SDK](npm.md#build-a-threaded-npm-handoff). A copied-task-only SDK lacks the callback entry points; the build rejects it before writing a handoff. Review the PHP interface, not the private JavaScript scheduler: a PHP callable returns a value, not a JavaScript promise. Independently built components must depend on the same runtime archive to share an executor. See [the PHP callback example](../php.md#pass-a-php-callback-to-a-lean-worker). Cross-heap resource leases are not supported by this profile.
 
@@ -465,7 +465,7 @@ declarations, runtime paths or a compilation step. Publish this ZIP using the
 [Composer repository procedure](#publish-to-the-private-https-repository).
 Distribute the release-root package-set receipt and its named archives unchanged.
 
-Records, variants, arrays, Lists, options, results, products, aliases and finite
+Records, variants, arrays, Lists, options, results, products, aliases, and finite
 recursive values may contain resources. Synchronous callbacks and returned Lean
 closures use the same generated value types. All nineteen primitive mappings
 apply inside these values. Ordinary source and compiler-checked reviewed
@@ -475,13 +475,12 @@ target, such as `--target c`, to reuse the compiled Lean component.
 Callback resource borrows expire when the callback returns. PHP consumers call
 `retain()` for a resource or Lean closure they need afterward; retaining a
 borrowed PHP callback does not extend its lifetime. Conversions allow 128 value
-levels, 262,144 visits and separate 16 MiB storage budgets. Calls run in the main
+levels, 262,144 visits, and separate 16 MiB storage budgets. Calls run in the main
 NTS CLI context, with checked process identity and deferred cleanup during active
 calls. Native packages also support [consuming inputs](#export-consuming-inputs)
-and [owner-anchored results](#anchor-a-result-to-an-input). Asynchronous callbacks
-remain unsupported. The
+and [owner-anchored results](#anchor-a-result-to-an-input). This ownership profile has no asynchronous callbacks; see [export a task that calls PHP](#export-a-task-that-calls-php). The
 [installed package checks](../evidence/owned-php-packages-20260928.md) cover native
-package loading, relocation, independent builds and mixed packages.
+package loading, relocation, independent builds, and mixed packages.
 
 Callback results can borrow from one of that callback's arguments. Put the
 lifetime on the callable result, using the zero-based callback argument in
@@ -589,7 +588,7 @@ For a native PHP or PHP-Wasm release, add this `contracts` map to the
 Build with `--target php-native` or `--target php-wasm`. This changes the ownership
 of the first argument without changing the Lean function or its PHP value type.
 The generated PHPDoc names the consuming argument. Source analysis, compiled
-receipts and the package adapter retain that decision. A compiler-checked
+receipts, and the package adapter retain that decision. A compiler-checked
 reviewed contract can select the same transfer policy.
 
 Use the [installed consumer example](../php.md#consuming-inputs). Inputs remain
@@ -685,7 +684,7 @@ descriptors support startup and first-call loading of the same member API.
 
 ### Export named copied aliases
 
-Native Composer and PHP-Wasm builds preserve concrete copied alias names, targets and chains
+Native Composer and PHP-Wasm builds preserve concrete copied alias names, targets, and chains
 from ordinary source or a compiler-checked reviewed contract:
 
 ```lean
@@ -700,7 +699,7 @@ end Scores
 Select `Scores.increment` and `Scores.reverse` in `exports`, then build with
 `--target php-native` or `--target php-wasm`. Distribute the generated archives
 unchanged. Their manifests contain both aliases, and the installed PHP source documents the original
-parameter, result and record-field contracts. PHPDoc uses PHP target types;
+parameter, result, and record-field contracts. PHPDoc uses PHP target types;
 the aliases create no wrapper classes. Consumers use the
 [ordinary PHP values](../php.md#named-copied-aliases).
 
@@ -740,12 +739,12 @@ Select `Variants.echo_signal` in `exports`, then build with
 ZIP. PHP-Wasm builds produce npm component/runtime archives and a companion
 Composer ZIP. Distribute the original archives and their receipts.
 Generated PHP contains an abstract readonly `Signal` family and final readonly
-`SignalIdle`, `SignalStopped`, `SignalData` and `SignalMarker` classes. Payload
-names remain `count`, `label` and `value`. Consumers construct these classes
+`SignalIdle`, `SignalStopped`, `SignalData`, and `SignalMarker` classes. Payload
+names remain `count`, `label`, and `value`. Consumers construct these classes
 without native tags or FFI declarations. The
 [consumer example](../php.md#named-copied-variants) shows the installed API.
 
-Payloads may mix primitives, admitted copied containers, records and variants.
+Payloads may mix primitives, admitted copied containers, records, and variants.
 Selected signatures must fit the existing schema-depth and conversion budgets.
 PHP reserved names and case-insensitive class/function collisions reject before
 generation. Use a Lean wrapper such as `echo_signal` for a function named
@@ -753,13 +752,13 @@ generation. Use a Lean wrapper such as `echo_signal` for a function named
 changing only the reviewed metadata is not sufficient.
 
 The same Lean API can target both PHP transports. PHP-Wasm uses `BigInteger`
-for `UInt32` and `Int64` payloads as well as `UInt64`, `Nat`, `Int` and `USize`;
+for `UInt32` and `Int64` payloads as well as `UInt64`, `Nat`, `Int`, and `USize`;
 its `ISize` uses a signed 32-bit PHP integer. Constructor names and field names
-remain the same. Generic, indexed, proof-bearing, recursive, callable and
+remain the same. Generic, indexed, proof-bearing, recursive, callable, and
 identity-bearing payloads remain separate work. The
 [native variant record](../evidence/php-native-variants-20260921.md) and
 [PHP-Wasm variant record](../evidence/php-wasm-variants-20260921.md) cover both
-source paths, weak and strict callers, relocation and conversion cleanup.
+source paths, weak and strict callers, relocation, and conversion cleanup.
 
 ### Export native callbacks and returned functions
 
@@ -775,7 +774,7 @@ end Clover
 
 Add `Clover.call_word` and `Clover.make_word` to `exports`. Set `"arities": { "Clover.make_word": 1 }` so `make_word` accepts the captured value and returns the remaining function. A reviewed Binding IR contract records that choice through its outer parameter count; do not also configure `arities` for that path.
 
-The native FFI adapter supports one to sixteen arguments and a result using primitive or finite copied types, including recursive records and variants. Its PHP API accepts callables and returns invokable `LeanClosure` objects with `close()` and `isClosed()`. Composer installs the same pinned Brick Math dependency used by copied values. The private C callable ABI handles borrowing and owned closures. See the [consumer example](../php.md#native-callbacks-and-returned-functions) for lifetime, exception and execution-context rules.
+The native FFI adapter supports one to sixteen arguments and a result using primitive or finite copied types, including recursive records and variants. Its PHP API accepts callables and returns invokable `LeanClosure` objects with `close()` and `isClosed()`. Composer installs the same pinned Brick Math dependency used by copied values. The private C callable ABI handles borrowing and owned closures. See the [consumer example](../php.md#native-callbacks-and-returned-functions) for lifetime, exception, and execution-context rules.
 
 The PHP-Wasm Zend adapter accepts the same primitive and finite copied signatures, including recursive values, and the same `arities` settings. It uses the 32-bit mappings in the [PHP conversion table](../php.md#type-conversions), including `BigInteger` for UInt32 and Int64. Both targets preserve the original callback `Throwable` after Lean cleanup. A combined build rejects signatures that any selected target cannot implement.
 
@@ -801,10 +800,10 @@ author project or Lean toolchain.
 PHP-Wasm infers host-callback versus returned-closure direction from the
 compiler-authenticated callable graph. Its [hosted Fin and checked-record
 archive](../evidence/callback-refinements-php-wasm-20261023/index.json) covers
-ordinary and reviewed package routes, exact nested failures, recovery, cleanup
+ordinary and reviewed package routes, exact nested failures, recovery, cleanup,
 and every startup/lazy Node and Chromium loading arrangement. This profile is
 synchronous and copied-value only; retained, asynchronous, owned,
-open-dependent and recursive refined callback boundaries require their own
+open-dependent, and recursive refined callback boundaries require their own
 package profiles.
 
 ### Export structured callbacks
@@ -833,9 +832,8 @@ separately from `None`.
 Arrays, Lists, options, results, products, acyclic records, variants and aliases
 compose in these signatures. Callbacks borrow their PHP callable for one
 synchronous call and copy its values. Returned functions own a lease and captured
-copies. Consumers need no C declarations, manual marshalling or JSON transport.
-Identity-bearing fields, async callbacks and retained host callbacks remain
-unsupported. Recursive payloads use each target's graph adapter below. PHP-Wasm
+copies. Consumers need no C declarations, manual marshalling, or JSON transport.
+Identity-bearing fields, async callbacks, and retained host callbacks are not part of this callable profile; see [export resource-containing values](#export-resource-containing-values) and [export a task that calls PHP](#export-a-task-that-calls-php). Recursive payloads use each target's graph adapter below. PHP-Wasm
 keeps nested reply storage alive until Lean finishes copying it.
 
 ### Export recursive callbacks
@@ -872,7 +870,7 @@ Use your own Composer coordinate for publication. Build with
 Consumers install the resulting ZIP with Composer and use
 [`call_recursive` and `make_recursive`](../php.md#recursive-callback-values).
 The package includes native libraries; consumers need no Lean compiler, C
-headers, FFI declarations or manual runtime setup.
+headers, FFI declarations, or manual runtime setup.
 
 To publish the same API for PHP-Wasm, add a `php-wasm` entry to `targets`:
 
@@ -891,11 +889,11 @@ ZIP together. Consumers choose [startup or lazy loading](../php.md#ordinary-php-
 from the same package; both expose the same PHP functions and copied classes.
 No target-specific Lean implementation is needed.
 
-Recursive records, variants and copied aliases compose with the existing
+Recursive records, variants, and copied aliases compose with the existing
 primitive and acyclic callback types. Returned functions own their captured
 values. Validation rejects cycles and preserves nominal classes and Option
 presence. Conversion uses the [documented graph bounds](../php.md#recursive-callback-values).
-Identity-bearing aggregate fields remain separate work.
+Identity-bearing aggregate fields use [export resource-containing values](#export-resource-containing-values).
 The Composer distribution and package-manager instructions below
 apply unchanged.
 
@@ -931,7 +929,7 @@ before entering the callback. You do not need to wrap or translate declared
 exceptions. The [installed two-package check](../evidence/php-wasm-io-callback-failures-20261123.md)
 shows how to test nested failure propagation and cleanup.
 
-PHP-Wasm compiles concrete copied variants, Lists, options, results and nested binary products on ordinary-source and reviewed-IR paths. These compose with primitives, arrays and acyclic records, including in synchronous callbacks and captured closures. Generated `Some`, `Ok` and `Err` classes preserve branch identity; products use two-element arrays. The [PHP consumer guide](../php.md#options-results-and-products) documents payload validation and 32-bit integer mappings.
+PHP-Wasm compiles concrete copied variants, Lists, options, results, and nested binary products on ordinary-source and reviewed-IR paths. These compose with primitives, arrays, and acyclic records, including in synchronous callbacks and captured closures. Generated `Some`, `Ok`, and `Err` classes preserve branch identity; products use two-element arrays. The [PHP consumer guide](../php.md#options-results-and-products) documents payload validation and 32-bit integer mappings.
 
 Install a [prepared CLI](../lean/setup.md#install-a-prepared-cli) whose inventory has `phpWasmInputsIncluded: true`. It contains the prebuilt PHP-Wasm runtime and configured PHP 8.4.1 headers. Leave `LEAN_BRIDGE_PHP_INPUTS` unset to use those bundled inputs.
 
@@ -944,7 +942,7 @@ export LEAN_BRIDGE_LEAN_PREFIX=/absolute/path/to/lean-4.32.2
 export LEAN_BRIDGE_PHP_EMSDK=/absolute/path/to/emsdk-3.1.68
 ```
 
-The Emsdk checkout must match the commit in `runtime/runtime.json`; the builder also checks compiler-file hashes. These inputs have been exercised on Linux x86-64. No Lean Bridge checkout, PHP configure tools or Lean target archives are needed for this prepared path. Consumers need none of these author tools.
+The Emsdk checkout must match the commit in `runtime/runtime.json`; the builder also checks compiler-file hashes. These inputs have been exercised on Linux x86-64. No Lean Bridge checkout, PHP configure tools, or Lean target archives are needed for this prepared path. Consumers need none of these author tools.
 
 If the CLI does not include PHP-Wasm inputs, obtain the separate compiler-input archive and its expected SHA-256 through your trusted release channel. Compare `sha256sum /absolute/path/to/inputs.tgz` with that expected hash before extracting it into a new directory:
 
@@ -954,9 +952,9 @@ tar -xzf /absolute/path/to/inputs.tgz -C "$LEAN_BRIDGE_PHP_INPUT_WORK"
 export LEAN_BRIDGE_PHP_INPUTS="$LEAN_BRIDGE_PHP_INPUT_WORK/php-wasm-compiler-inputs"
 ```
 
-`lean-bridge build` checks the bundle manifest, its hash sidecar, every file, runtime compatibility and configured header identity before compilation. The sidecar alone does not authenticate a publisher. Do not combine `LEAN_BRIDGE_PHP_INPUTS` with `LEAN_BRIDGE_PHP_SOURCE`, `LEAN_BRIDGE_PHP_COPIED_RUNTIME` or `LEAN_BRIDGE_PHP_LEAN_RUNTIME`. Explicit raw-input overrides select the [checkout-based contributor setup](../contributing/author-toolchain.md#php-wasm) when no bundle override is set.
+`lean-bridge build` checks the bundle manifest, its hash sidecar, every file, runtime compatibility, and configured header identity before compilation. The sidecar alone does not authenticate a publisher. Do not combine `LEAN_BRIDGE_PHP_INPUTS` with `LEAN_BRIDGE_PHP_SOURCE`, `LEAN_BRIDGE_PHP_COPIED_RUNTIME`, or `LEAN_BRIDGE_PHP_LEAN_RUNTIME`. Explicit raw-input overrides select the [checkout-based contributor setup](../contributing/author-toolchain.md#php-wasm) when no bundle override is set.
 
-The [compiler-input acceptance record](../evidence/php-wasm-inputs-20260915.md) covers bundled and separate inputs, relocated builds and installed execution.
+The [compiler-input acceptance record](../evidence/php-wasm-inputs-20260915.md) covers bundled and separate inputs, relocated builds, and installed execution.
 
 Give the npm component and Composer API separate coordinates in `lean-bridge.exports.json`:
 
@@ -984,7 +982,7 @@ The build checks fresh Lean metadata and wasm32 C layouts, compiles a PHP extens
 
 | Path under `release-php-wasm/` | Contents |
 | --- | --- |
-| `php-wasm-release.json` | Source, configuration, runtime and archive identities |
+| `php-wasm-release.json` | Source, configuration, runtime, and archive identities |
 | `php-wasm/runtime/` and `php-wasm/component/` | Verified compiled inputs and their evidence |
 | `packages/php-wasm/archives/` | npm runtime and component `.tgz` files, plus the Composer `.zip` |
 | `packages/php-wasm/php-wasm-package-set.json` | Exact package files and archive hashes |
@@ -992,9 +990,9 @@ The build checks fresh Lean metadata and wasm32 C layouts, compiles a PHP extens
 
 The npm component declares its exact shared-runtime dependency. Its default descriptor registers the extension and bundled PHP sources before startup. Its named `lazy` descriptor defers the extension and Lean runtime until the first valid API call. Consumers choose the loading mode from the same archive; no second build or author setting is needed. Composer applications use the companion ZIP with `extensions` or `lazy.extensions`. Follow the [installed consumer example](../php.md#ordinary-php-wasm-packages).
 
-`runtime/package/runtime-identity.json` binds the shared-runtime version to its compiled file bytes, loaders, package generator, notices and packing environment. The packing record includes the archive implementation, fixed timestamp, Node/zlib/ICU versions, platform, architecture and default collation locale. Keep that environment when reproducing the archives. Changing it, or even reformatting the packaged runtime manifest, produces a new runtime version and component dependency. Consumer installation and `lean-bridge verify` on the portable `package-set-receipt.json` need no matching producer environment. See the [runtime packing audit](../evidence/runtime-packing-identities-20260916.md).
+`runtime/package/runtime-identity.json` binds the shared-runtime version to its compiled file bytes, loaders, package generator, notices, and packing environment. The packing record includes the archive implementation, fixed timestamp, Node/zlib/ICU versions, platform, architecture, and default collation locale. Keep that environment when reproducing the archives. Changing it, or even reformatting the packaged runtime manifest, produces a new runtime version and component dependency. Consumer installation and `lean-bridge verify` on the portable `package-set-receipt.json` need no matching producer environment. See the [runtime packing audit](../evidence/runtime-packing-identities-20260916.md).
 
-Pure copied primitives, arrays and acyclic records are supported. On this 32-bit PHP host, `UInt32` and `Int64` use `BigInteger`, as do `UInt64`, `Nat` and `Int`. Startup and first-call loading execute in Node 22 and Chromium with `php-wasm` 0.1.0. The [browser example](../php.md#run-in-a-browser) bundles Lean assets with Vite and serves the PHP host unchanged. The [acceptance record](../evidence/php-wasm-lazy-20260915.md) covers deferred downloads, runtime sharing and loading failures.
+Pure copied primitives, arrays and acyclic records are supported. On this 32-bit PHP host, `UInt32` and `Int64` use `BigInteger`, as do `UInt64`, `Nat`, and `Int`. Startup and first-call loading execute in Node 22 and Chromium with `php-wasm` 0.1.0. The [browser example](../php.md#run-in-a-browser) bundles Lean assets with Vite and serves the PHP host unchanged. The [acceptance record](../evidence/php-wasm-lazy-20260915.md) covers deferred downloads, runtime sharing, and loading failures.
 
 Both native PHP and PHP-Wasm can compile an [explicit reviewed copied-value contract](../lean/existing-package.md#compile-a-reviewed-contract). Keep one `.binding-ir.json` file, select its source `modules`, and remove `exports` from the shared configuration. The builder compares the reviewed API with fresh Lean metadata before generating PHP. Receipts retain the review alongside the compiler evidence. The prepared Composer/npm packages and consumer loading steps remain the same.
 
@@ -1009,11 +1007,11 @@ lean-bridge build --project ./telemetry --output ./release-all \
 
 Lean compiles once for JavaScript-Wasm, once for native code, and once for PHP-Wasm. The builder compares their source API and captures one source/dependency snapshot. It exposes the release only after every requested target succeeds. Arrays and records can combine native targets with PHP-Wasm; adding npm currently requires the ordinary scalar API.
 
-`multi-profile-release.json` lists every profile, archive and receipt. Releases containing PHP-Wasm use manifest version 2. PHP-Wasm files live under `profiles/php-wasm/`; native files remain under `profiles/native/`, and JavaScript archives remain under `packages/npm/`. The three ABIs retain separate runtimes. The root `package-set-receipt.json` covers the combined archive tree; verify it with `lean-bridge verify --receipt ./release-all/package-set-receipt.json`. Give JavaScript and PHP-Wasm distinct npm names, and native PHP and PHP-Wasm distinct Composer names. A collision stops the build before exposing the release.
+`multi-profile-release.json` lists every profile, archive, and receipt. Releases containing PHP-Wasm use manifest version 2. PHP-Wasm files live under `profiles/php-wasm/`; native files remain under `profiles/native/`, and JavaScript archives remain under `packages/npm/`. The three ABIs retain separate runtimes. The root `package-set-receipt.json` covers the combined archive tree; verify it with `lean-bridge verify --receipt ./release-all/package-set-receipt.json`. Give JavaScript and PHP-Wasm distinct npm names, and native PHP and PHP-Wasm distinct Composer names. A collision stops the build before exposing the release.
 
 ### Distribute the ordinary packages
 
-Choose package names you control before building. Publish the approved npm runtime archive first if its exact version is absent, then the component archive, using the [npm ownership and upload procedure](npm.md#publish-to-the-public-npm-registry). Publishing the `@lean-bridge` runtime requires that scope's publisher; application authors use its approved runtime release. Keep the generated runtime name and content-bound version. Do not overwrite an existing version with different bytes.
+Choose package names you control before building. Publish the approved npm runtime archive first if its exact version is absent, then the component archive, using the [npm ownership, and upload procedure](npm.md#publish-to-the-public-npm-registry). Publishing the `@lean-bridge` runtime requires that scope's publisher; application authors use its approved runtime release. Keep the generated runtime name and content-bound version. Do not overwrite an existing version with different bytes.
 
 Publish the Composer ZIP through your authenticated artifact channel or a Composer repository, using its generated `composer.json` and immutable ZIP URL as described for [native packages](#build-an-ordinary-lean-project). Supply the root `package-set-receipt.json`, its `.json.sha256` sidecar, and all named archives with their original relative paths. Recipients run `lean-bridge verify --receipt ./release-php-wasm/package-set-receipt.json` using only Node. The existing `php-wasm-package-set.json` remains a producer inventory; the CLI accepts the new ecosystem-neutral receipt. Both records are unsigned.
 

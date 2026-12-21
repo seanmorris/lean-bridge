@@ -36,7 +36,7 @@ export const assertNominalSubtypeBrowserWorkflow = source => {
 		, "Enforce installed browser acceptance"
 	]);
 	const step = name => source.split("      - name: " + name + "\n")[1].split("      - name: ")[0];
-	assert.equal(step(names[0]), "        uses: actions/checkout@v6\n        with:\n          fetch-depth: 0\n          persist-credentials: false\n");
+	assert.equal(step(names[0]), "        uses: actions/checkout@v6\n        with:\n          fetch-depth: 0\n          persist-credentials: false\n          filter: blob:none\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /*\n            !/docs/evidence/*\n            /docs/evidence/*.json\n            /docs/evidence/*.md\n            /docs/evidence/*.xml\n            /docs/evidence/*/index.json\n");
 	assert.equal(step(names[1]), '        uses: actions/setup-node@v6\n        with:\n          node-version: "22"\n          cache: npm\n');
 	assert.equal(step(names[2]), "        uses: cachix/install-nix-action@v31\n");
 	assert.equal(step(names[3]), "        uses: ./.github/actions/bounded-apt\n        timeout-minutes: 1\n");
@@ -44,7 +44,7 @@ export const assertNominalSubtypeBrowserWorkflow = source => {
 	assert.equal(step(names[10]), "        if: always()\n        uses: actions/upload-artifact@v7\n        with:\n          name: nominal-subtype-browser-${{ github.sha }}\n          path: |\n            build/nominal-subtype-browser-ci/\n            build/nominal-subtype-browser-engine.log\n            build/nominal-subtype-browser-runtime.log\n          if-no-files-found: error\n          retention-days: 30\n");
 	const commands = workflowRunScalars(source).map(run => run.source.trim());
 	assert.deepEqual(commands, [
-		"sudo apt-get update\nsudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev pkg-config python3 ripgrep xz-utils zstd"
+		"bash scripts/prepare-browser-runner.sh\nsudo apt-get update\nsudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev pkg-config python3 ripgrep xz-utils zstd"
 		, "npm ci --ignore-scripts --no-audit --no-fund\nnode --test --test-name-pattern='Nix component engine source boundary|filtered Nix engine' tests/engine-execution-request.test.mjs\nbash scripts/bootstrap-toolchains.sh"
 		, "bash scripts/install-playwright-browsers.sh chromium firefox webkit"
 		, "set -euo pipefail\nmkdir -p build\nnix build .#component-build-engine --out-link build/locked-lake-engine 2>&1 | tee build/nominal-subtype-browser-engine.log\ntest -x build/locked-lake-engine/bin/lean-bridge-component-engine"

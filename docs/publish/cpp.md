@@ -2,7 +2,7 @@
 
 Prepare C++20 wrappers, C bindings, native libraries, and CMake metadata, then distribute the original archive through a release page or artifact server.
 
-For ordinary-source builds, declare the library's [description, authors and URLs](../publishing.md#declare-package-metadata) once in `lean-bridge.exports.json`.
+For ordinary-source builds, declare the library's [description, authors, and URLs](../publishing.md#declare-package-metadata) once in `lean-bridge.exports.json`.
 
 ## Build an ordinary Lean project
 
@@ -22,10 +22,10 @@ trailing underscore. See the [Parcel export](c.md#copied-arrays-and-records),
 [consumer example](../consume/cpp.md#arrays-and-records) and
 [installed collection checks](../evidence/native-collections-20260921.md).
 
-`Option T` uses `std::optional<T>`, including `std::optional<std::monostate>` for `Option Unit` and nested optionals for nested options. `Except E T` uses `Result<T, E>`, an alias for `std::variant<Ok<T>, Err<E>>`. Construct `Ok<T>{value}` or `Err<E>{error}` and read its `value` member with `std::get` or `std::visit`. Products use `std::pair<A, B>` and retain their binary nesting. All three can contain supported primitives, arrays, copied records and each other, including in synchronous callback signatures. The [installed compound checks](../evidence/native-compounds-20260920.md) cover ordinary-source and reviewed-IR packages.
+`Option T` uses `std::optional<T>`, including `std::optional<std::monostate>` for `Option Unit` and nested optionals for nested options. `Except E T` uses `Result<T, E>`, an alias for `std::variant<Ok<T>, Err<E>>`. Construct `Ok<T>{value}` or `Err<E>{error}` and read its `value` member with `std::get` or `std::visit`. Products use `std::pair<A, B>` and retain their binary nesting. All three can contain supported primitives, arrays, copied records, and each other, including in synchronous callback signatures. The [installed compound checks](../evidence/native-compounds-20260920.md) cover ordinary-source and reviewed-IR packages.
 
 Concrete copied aliases export source-named `using` declarations for the target's
-C++ type. Alias chains and aliases of supported primitives, records and containers
+C++ type. Alias chains and aliases of supported primitives, records, and containers
 preserve their compiler-checked identities without adding value wrappers. Public
 name collisions fail before packaging. See
 [named copied aliases](c.md#named-copied-aliases) for admission rules and
@@ -33,7 +33,7 @@ name collisions fail before packaging. See
 
 C++ results own their data. Scoped input views keep nested buffers alive through the call. Generated wrappers free intermediate C results on success and exceptions, including allocation failures partway through a nested result. Invalid UTF-8 or an exceeded copy budget raises the generated `Error` with the underlying status and code. C++ allocation failures propagate as `std::bad_alloc`. The [type conversion table](../consume/cpp.md#type-conversions) records installed coverage by position.
 
-Set `targets.cpp.name` and `targets.cpp.version` in `lean-bridge.exports.json` to choose archive coordinates. The package includes the C API, native libraries, matching runtime, CMake and pkg-config metadata. C++ does not require a separately installed C package or Lean runtime.
+Set `targets.cpp.name` and `targets.cpp.version` in `lean-bridge.exports.json` to choose archive coordinates. The package includes the C API, native libraries, matching runtime, CMake, and pkg-config metadata. C++ does not require a separately installed C package or Lean runtime.
 
 ## Export synchronous IO
 
@@ -44,7 +44,7 @@ using copied values has no coroutine or dispatcher header. If it returns
 nominal resources, it includes the ownership support needed to share leases
 with task packages and handle off-thread destruction. See [calling synchronous IO](../consume/cpp.md#call-synchronous-io).
 
-For a synchronous C++ range, declare the factory, the immediate pull and
+For a synchronous C++ range, declare the factory, the immediate pull, and
 the `BaseIO Unit` finalizer under `iterators`. Export the factory; the cursor
 type and helper declarations stay private. The C++ package includes the
 range and owner-thread cleanup support. Use `asyncIterators` for a pull
@@ -61,7 +61,7 @@ selects that contract with `hostImports` and names the functions to publish.
 
 Build the package with `lean-bridge build --project . --target cpp --output release-cpp`.
 The `native-cpp-host-v1` archive includes a C++20 header, the compiled
-libraries, CMake and pkg-config metadata. Distribute the archive and its
+libraries, CMake, and pkg-config metadata. Distribute the archive and its
 receipt.
 
 The consumer uses the actual class as a template argument: a
@@ -110,7 +110,7 @@ If the Lean code uses files, environment variables, or other OS facilities,
 Scheduling a task or waiting for its result does not require a grant.
 
 Declare a real Lean `Task` in `taskExports`. For a stream, put its factory,
-pull and close functions in `asyncIterators`. The compiler checks the same
+pull, and close functions in `asyncIterators`. The compiler checks the same
 [Lean signatures as the C task profile](c.md#export-tasks-and-pull-streams).
 A synchronous `IO` function stays synchronous. Use `targets.cpp.name` and
 `targets.cpp.version` for the archive coordinates and build one C++ release:
@@ -120,11 +120,11 @@ lean-bridge build --project ./pulse --target cpp --output ./release-cpp
 lean-bridge verify --receipt ./release-cpp/package-set-receipt.json
 ```
 
-The `native-cpp-task-v1` archive contains a C++20 header, the compiled component
+The `native-cpp-task-v1` archive contains a C++20 header, the compiled component,
 and its shared runtime. The producer typechecks the public header before
 packaging. Supplying a reviewed `.binding-ir.json` does not replace fresh
-elaboration. The manifest names the C++ namespace, CMake target and pkg-config
-package. The receipt’s archive digest covers the C++ headers, build metadata
+elaboration. The manifest names the C++ namespace, CMake target, and pkg-config
+package. The receipt’s archive digest covers the C++ headers, build metadata,
 and native libraries. Packages sharing a coroutine dispatcher should have the
 same `cppTaskSupportAbi` in their manifests. ABI 2 keeps its headers and C++
 types separate from the older completion-only dispatcher. An archive that
@@ -135,17 +135,17 @@ uses owning C++ values; no application code passes C handles or Lean pointers.
 
 Task and stream payloads can use exact `Nat` and `Int`, fixed-width and
 machine-word integers, `Char`, `Bool`, both float widths, `Unit`, strings,
-byte arrays and nested returned `Except`. For exact integers the archive
+byte arrays, and nested returned `Except`. For exact integers the archive
 includes pinned Boost.Multiprecision 1.90.0 headers and their license. It
 does not require a GMP installation. Declare a heap resource in `resources`
-to expose its move-only C++ class as a direct argument, result, item or typed
+to expose its move-only C++ class as a direct argument, result, item, or typed
 error. Independently built components share that class when the declaring
 Lean module, its transitive application imports and the compiler match.
 Host callbacks and resources nested inside copied sums are not supported on
 this path. The [resource release receipts](../evidence/resource-tasks-20261122.json)
-cover cross-package identity, cancellation and disposal. The [exact-integer receipts](../evidence/exact-task-integers-20261122.json)
-cover results, stream items and typed errors. The [task lifecycle evidence](../evidence/cpp-task-streams-20261122.json)
-records which archives, compilers and consumer builds were tested. It also shows
+cover cross-package identity, cancellation, and disposal. The [exact-integer receipts](../evidence/exact-task-integers-20261122.json)
+cover results, stream items, and typed errors. The [task lifecycle evidence](../evidence/cpp-task-streams-20261122.json)
+records which archives, compilers, and consumer builds were tested. It also shows
 how to repeat the checks from those archives without rebuilding Lean.
 
 ### Export a callback-taking task
@@ -179,7 +179,7 @@ the enclosing type. `Signal.data (count : UInt32) (label : String)` becomes
 `SignalData{count, label}`. Empty constructors have different types, even when
 they have no payload. `Unit` fields remain present as `std::monostate`.
 
-Generated Lean functions construct, identify and read each branch. The native
+Generated Lean functions construct, identify, and read each branch. The native
 adapter does not inspect Lean object tags or constructor offsets. Inputs and
 outputs share the 16 MiB copy budget and the 32-level type nesting limit.
 Payloads may nest supported copied records and containers. Case and field name
@@ -196,7 +196,7 @@ variant builds also admit [Python](pypi.md#export-tagged-variants),
 [Java/Kotlin](maven.md#export-copied-tagged-variants),
 [Ruby](rubygems.md#export-copied-tagged-variants) and
 [Perl](cpan.md#export-copied-tagged-variants) when each selected target accepts
-the full API. Native PHP, PHP-Wasm and WIT/WASI also support copied variants;
+the full API. Native PHP, PHP-Wasm, and WIT/WASI also support copied variants;
 structured callback signatures still require support from every selected target.
 The C transport included
 in a C++ archive is an implementation layer; use the C target for its public API
@@ -210,23 +210,23 @@ Ordinary-source and independently reviewed builds support synchronous callbacks 
 
 Generated trampolines catch C++ exceptions before returning to C and rethrow the original exception once the native call returns. The first failure suppresses later callbacks in the same call. Returned `LeanClosure<Result(Args...)>` values are move-only, provide `call`, `operator()`, `close` and `is_closed`, and release automatically on destruction. Invoke and explicitly close them on their creating thread. Moving them does not transfer thread ownership. Self-close during an active call defers disposal until the call returns.
 
-For an ordinary export that returns a function, set its outer parameter count in `arities`. Reviewed contracts carry that count in their declaration instead. Call-scoped host callbacks must not escape into a retained Lean closure. The adapter rejects expired borrows, calls after close, and post-fork use. Callables share the C adapter's 16 MiB conversion budget, 64-level call nesting limit and 4,096 live-closure capacity. See the [installed primitive acceptance record](../evidence/cpp-callables-20260919.md).
+For an ordinary export that returns a function, set its outer parameter count in `arities`. Reviewed contracts carry that count in their declaration instead. Call-scoped host callbacks must not escape into a retained Lean closure. The adapter rejects expired borrows, calls after close, and post-fork use. Callables share the C adapter's 16 MiB conversion budget, 64-level call nesting limit, and 4,096 live-closure capacity. See the [installed primitive acceptance record](../evidence/cpp-callables-20260919.md).
 
 ### Export copied callback payloads
 
-Arrays, Lists, options, results, products, acyclic records, tagged variants and aliases work in callback and returned-closure signatures on both authoring paths. Declare their Lean types directly. The [structured fixture](../../tests/fixtures/onboarding/structured-callables/Structured.lean) and [C++ consumer example](../consume/cpp.md#structured-callbacks-and-closures) show the generated API.
+Arrays, Lists, options, results, products, acyclic records, tagged variants, and aliases work in callback and returned-closure signatures on both authoring paths. Declare their Lean types directly. The [structured fixture](../../tests/fixtures/onboarding/structured-callables/Structured.lean) and [C++ consumer example](../consume/cpp.md#structured-callbacks-and-closures) show the generated API.
 
-C++ receives owned values in callbacks and copies the returned value into Lean. Consumers use standard containers and generated value types without C buffers or ownership hooks. Callback and closure results receive the same validation as ordinary arguments, including nonnegative `Nat`, valid UTF-8 and the conversion budget. Acyclic type nesting is limited to 32 levels. Packages containing recursive callback values use the graph conversion limits instead. Copied fields cannot hide resource or callback identities. Resource aggregates use the explicit ownership API below; asynchronous calls remain unsupported.
+C++ receives owned values in callbacks and copies the returned value into Lean. Consumers use standard containers and generated value types without C buffers or ownership hooks. Callback and closure results receive the same validation as ordinary arguments, including nonnegative `Nat`, valid UTF-8, and the conversion budget. Acyclic type nesting is limited to 32 levels. Packages containing recursive callback values use the graph conversion limits instead. Copied fields cannot hide resource or callback identities. Resource aggregates use the explicit ownership API below; tasks use [export tasks and streams](#export-tasks-and-streams).
 
-Select `--target cpp`, or combine `--target c --target cpp`. All seventeen consumer profiles accept acyclic copied callback signatures. The [installed structured acceptance](../evidence/cpp-structured-callables-20260924.md) includes typed compiler rejections, exception recovery, allocation-failure cleanup and runtime-only deployment.
+Select `--target cpp`, or combine `--target c --target cpp`. All seventeen consumer profiles accept acyclic copied callback signatures. The [installed structured acceptance](../evidence/cpp-structured-callables-20260924.md) includes typed compiler rejections, exception recovery, allocation-failure cleanup, and runtime-only deployment.
 
 ### Export recursive callbacks
 
 The [recursive publisher example](c.md#export-recursive-callbacks) builds C and
 C++ archives from one Lean tree definition. Select only `--target cpp` if no C
 archive is needed. The [C++ consumer](../consume/cpp.md#recursive-callbacks) uses
-named constructors, owned containers and move-only returned closures.
-Recursive callback payloads currently work in C, C++ and npm packages. A combined
+named constructors, owned containers, and move-only returned closures.
+Recursive callback payloads work in npm packages and in every native target: C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP and WIT/WASI. A combined
 release still requires every selected target to support every export.
 
 ## Resource-containing values
@@ -238,8 +238,8 @@ that ownership contract before they can join the same build.
 
 The [owned-value fixture](../../tests/fixtures/onboarding/owned-cpp-composition/lean-bridge.exports.json)
 selects `Owned.Ticket` as a resource and uses lease ownership with required
-disposal, queued finalization and cycle rejection. It exports resource-bearing
-collections, records, variants, boxed recursive chains and typed callbacks.
+disposal, queued finalization, and cycle rejection. It exports resource-bearing
+collections, records, variants, boxed recursive chains, and typed callbacks.
 Set `arities` to the outer argument count for exports returning functions.
 Independently reviewed version-4 contracts can select the same API after the
 builder reconciles them with fresh Lean metadata.
@@ -251,7 +251,7 @@ lean-bridge build --project /path/to/owned-package \
 
 C++ packages contain generated value/call headers, the shared C adapter, the
 compiled Lean component and runtime, GMP 6.3.0, and pinned Boost 1.90.0 headers
-when exact integers are used. The CMake target supplies C++20, threads and the
+when exact integers are used. The CMake target supplies C++20, threads, and the
 Boost standalone definition. pkg-config supplies matching include/link settings.
 The archive records its package and target names; the C++ CMake name ends in
 `Cpp` and its target ends in `_cpp`, so it can coexist with the C target.
@@ -276,8 +276,8 @@ ownership.
 Select `ownership: "transfer"` for the consuming parameter through
 [export contracts](c.md#transfer-input-ownership). Ordinary configuration and an
 independently reviewed version-4 API support the same selection. Build with
-`--target cpp`, or select a combination of C, C++, Cargo, PyPI, RubyGems, NuGet, Maven and CPAN.
-Other consumer targets still reject these transfer contracts.
+`--target cpp`, or select a combination of C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP and WIT/WASI.
+A combined native build accepts transfer contracts only when every selected target is in that list.
 
 C++ projects transferred arguments as rvalue references. Consumers pass
 `std::move(value)`; resource aliases close at the native handoff, before a host
@@ -286,7 +286,7 @@ preserve all inputs, while later failures leave them consumed. See
 [the C++ consumer rules](../consume/cpp.md#transferred-inputs).
 
 These packages use native model version 8, package manifest version 4,
-`ownedValues` version 3 and `cppValues` version 2. Packaging reconstructs both
+`ownedValues` version 3, and `cppValues` version 2. Packaging reconstructs both
 the native move contract and C++ alias/lifetime rules from compiler-authenticated
 metadata. Packages without input transfers or result anchors keep their original
 versions and header bytes.
@@ -306,8 +306,8 @@ that owner is released or transferred. `retain()` and `copy_value()` create
 independent owners. See the [consumer example](../consume/cpp.md#borrowed-results).
 
 These packages use native model version 9, package manifest version 5,
-`ownedValues` version 4 and `cppValues` version 3. Packaging authenticates the
-anchor parameters, whole-value ownership, canonical equality and original-owner
+`ownedValues` version 4, and `cppValues` version 3. Packaging authenticates the
+anchor parameters, whole-value ownership, canonical equality, and original-owner
 transfer contract against compiler metadata and regenerated source. Packages
 without result anchors retain their existing APIs and generated bytes.
 
@@ -325,8 +325,8 @@ the declared value or its whole-owner wrapper. See the
 [consumer example](../consume/cpp.md#callback-result-owners).
 
 These contracts use native model version 11, native component receipt version 7,
-package manifest version 7, `ownedValues` version 6 and `cppValues` version 5.
-Packaging regenerates the selected argument, expiry, retention and host-reply
+package manifest version 7, `ownedValues` version 6, and `cppValues` version 5.
+Packaging regenerates the selected argument, expiry, retention, and host-reply
 rules from compiler metadata and verifies the generated source. Callback-local
 anchors work without ordinary result anchors, methods, or host callbacks.
 Packages without callback-result anchors keep their existing contract versions.
@@ -340,7 +340,7 @@ type must be a configured resource or an owned nominal record or variant.
 
 Build with `--target cpp`, or combine C and C++. C++ exposes snake-case members
 on `Value<T>` and zero-argument const accessors for properties. Consuming
-receivers require rvalues. `close`, `is_closed`, `get` and `retain` are reserved
+receivers require rvalues. `close`, `is_closed`, `get`, and `retain` are reserved
 owner operations; exports with those member names are rejected. Record fields
 remain separate from exported properties. See the
 [consumer example](../consume/cpp.md#methods-and-properties).
@@ -351,8 +351,8 @@ positions, including the receiver: `arg1` names the first remaining argument.
 A consuming receiver cannot anchor its own borrowed result.
 
 Receiver packages use native model version 10, manifest version 6, `ownedValues`
-version 5 and `cppValues` version 4. Packaging checks the member names, receiver
-types, method/property kinds and ownership against fresh compiler metadata and
+version 5, and `cppValues` version 4. Packaging checks the member names, receiver
+types, method/property kinds, and ownership against fresh compiler metadata and
 regenerated headers. Packages without receiver exports keep their existing API.
 
 ## Build the reviewed Alpha example

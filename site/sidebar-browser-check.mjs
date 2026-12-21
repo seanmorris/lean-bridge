@@ -24,7 +24,7 @@ export const checkSidebarScroll = async (browser, baseURL) => {
 	const options = { viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" };
 	const errors = [];
 	const ready = page => page.waitForFunction(() =>
-		globalThis.performance.getEntriesByName("site-hydrated").length > 0);
+		globalThis.performance.getEntriesByName("site-ready").length > 0);
 	const atPosition = (page, position) => page.waitForFunction(expected =>
 		Math.abs(globalThis.document.querySelector(".docs-sidebar")?.scrollTop - expected) <= 1, position);
 	const chooseLowerGuide = async page => {
@@ -36,7 +36,7 @@ export const checkSidebarScroll = async (browser, baseURL) => {
 		await link.click();
 		await page.waitForURL(target("docs/contributing/testing/"));
 		await atPosition(page, position);
-		assert.equal(await page.evaluate(() => globalThis.sidebarDocument), "same-document");
+		assert.equal(await page.evaluate(() => globalThis.sidebarDocument), undefined);
 		return position;
 	};
 	const page = await browser.newPage(options);

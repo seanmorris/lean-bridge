@@ -1,5 +1,7 @@
 # Proven Lean A* search
 
+The [generated npm package](../packages.md) exposes [RouteSearch.lean](./RouteSearch.lean). See [example.mjs](./example.mjs) for an installed call. Run `bash demos/lean-a-star/build.sh --package` from the repository root to rebuild it after preparing the shared runtime.
+
 This demo compiles a generic directed, nonnegative weighted-graph search from Lean to WebAssembly. Every accepted request returns a lowest-cost path or a proof that no path exists. The browser turns editable terrain into a graph and compares A* with the same solver using a zero heuristic.
 
 ## Interaction
@@ -51,10 +53,10 @@ The combined solver has these checked guarantees:
 - `solve_total`: every well-formed graph with a valid heuristic prepares and returns a correct result, without a successful-search premise.
 - `solve_path_shortest`: every returned path is valid and costs no more than any alternative walk.
 - `solve_unreachable`: an unreachable result means no walk connects the source and goal.
-- `exported_search_correct`: those guarantees cover the exact serialized function called by the C bridge.
+- `exported_search_correct`: those guarantees cover the exact serialized function called by the generated package.
 - `searchLoop_stale`: discarding a stale heap entry changes no search-state field.
 
-The guarantees concern the generic graph received by Lean. The browser supplies terrain costs, endpoints, and coordinates. The C adapter owns memory copying; the page owns rendering and editing.
+The guarantees concern the generic graph received by Lean. The browser supplies terrain costs, endpoints, and coordinates. The generated package copies the input buffers; the page owns rendering and editing.
 
 `DijkstraCore.lean` and `Dijkstra.lean` are build-generated copies of the maintained graph specification and path lemmas in `../lean-dijkstra/`. Edit the maintained files, then rebuild. The A* core, heuristic lemmas, CSR checker proofs, reference solver, and export proofs live in this directory. All seven source modules appear in the checked receipt and both browser-checker payloads.
 

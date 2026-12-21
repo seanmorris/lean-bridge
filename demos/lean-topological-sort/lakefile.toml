@@ -1,0 +1,6 @@
+name = "topological-sort"
+version = "1.0.0"
+
+[[lean_lib]]
+name = "OrderingGraph"
+roots = ["GalleryWords","TopologicalSortCore","TopologicalSortOrderLemmas","TopologicalSortTotal","TopologicalSortChecks","TopologicalSortCycleLemmas","TopologicalSort","OrderingGraph"]

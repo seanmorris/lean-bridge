@@ -1,5 +1,7 @@
 # Proven Lean Myers shortest edit scripts
 
+The [generated npm package](../packages.md) exposes [TokenDiff.lean](./TokenDiff.lean). See [example.mjs](./example.mjs) for an installed call. Run `bash demos/lean-myers/build.sh --package` from the repository root to rebuild it after preparing the shared runtime.
+
 Myers finds a shortest insertion/deletion script between two finite sequences. Lean proves that the returned operations reconstruct the target and that every valid script has at least the returned edit cost. Keeping an equal item costs zero. Removing or adding an item costs one; replacing an item therefore costs two.
 
 ## Interaction
@@ -46,7 +48,7 @@ Both cursors end exactly at their input lengths. The compact output encodes inse
 
 `diffTokensTotal(before, after)` and `solve(true)` run the proved reference directly for diagnostics. The JavaScript adapter rejects explicit reference calls above twelve combined tokens before enumeration. Normal solves use the optimized certified implementation. A `usedFallback` result indicates that the Lean solver entered its exhaustive reference, not that it used the general band certificate.
 
-Lean serializes six header words: status (zero), edit distance, source length, target length, operation count, and the 0/1 reference flag. Operation words follow the header; the C bridge copies these words into the output buffer. Lean proves the decoded script is optimal and reconstructs the target, that the output fits `6 + sourceLength + targetLength` words, and that every word fits unsigned 32 bits under the adapter's input bound.
+Lean serializes six header words: status (zero), edit distance, source length, target length, operation count, and the 0/1 reference flag. Operation words follow the header; the generated package copies these words into the output buffer. Lean proves the decoded script is optimal and reconstructs the target, that the output fits `6 + sourceLength + targetLength` words, and that every word fits unsigned 32 bits under the adapter's input bound.
 
 ## Algorithm and proofs
 

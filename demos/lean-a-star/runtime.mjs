@@ -4,26 +4,15 @@
  * @file
  */
 
-import createModule from "./runtime/lean-a-star.mjs";
+import { packageLoader } from "../shared/package-loader.mjs";
+const loadModule = packageLoader("./runtime/lean-a-star.mjs", import.meta.url);
+import { pack, unpack } from "../shared/packed-words.mjs";
 
 const MAX_NAT = 0x7fff_ffff;
 const MAX_ALLOCATION_WORDS = 0x3fff_ffff;
-let modulePromise;
 
-/** Initialize the Lean runtime once. */
-export const initRuntime = () => {
-	const pending = modulePromise ??= createModule({
-		locateFile: path => path === "lean-a-star.wasm"
-			? new URL("./runtime/lean-a-star.wasm", import.meta.url).href : path
-	}).then(module => {
-		if(module._lean_astar_runtime_init() !== 1) throw new Error("Lean runtime initialization failed");
-		return module;
-	}).catch(error => {
-		if(modulePromise === pending) modulePromise = undefined;
-		throw error;
-	});
-	return pending;
-};
+/** Initialize the shared Lean package once. */
+export const initRuntime = () => loadModule();
 
 const validate = request => {
 	const { vertexCount, offsets, targets, weights, heuristic, start, target } = request;
@@ -62,9 +51,9 @@ const validate = request => {
 		throw new RangeError("Graph costs exceed the 31-bit wire-format bound");
 };
 
-const parse = (module, pointer, length) => {
+const parse = output => {
+	const length = output.length;
 	if(length === 0xffff_ffff || length < 5) throw new Error("Lean rejected the prepared search");
-	const output = module.HEAPU32.subarray(pointer >>> 2, (pointer >>> 2) + length);
 	const [tag, cost, fallback, pathLength, expansionLength] = output;
 	if(tag > 1 || 5 + pathLength + expansionLength !== length)
 		throw new Error("Invalid Lean search result encoding");
@@ -88,45 +77,16 @@ export const prepareSearch = async request => {
 	const targets = request.targets.slice();
 	const weights = request.weights.slice();
 	const heuristic = request.heuristic.slice();
-	const module = await initRuntime();
-	const words = offsets.length + targets.length + weights.length + heuristic.length;
-	const pointer = module._malloc(words * 4);
-	if(!pointer) throw new Error("Unable to allocate A* graph input");
-	let handle;
-	try
-	{
-		let cursor = pointer >>> 2;
-		for(const values of [offsets, targets, weights, heuristic])
-		{
-			module.HEAPU32.set(values, cursor);
-			cursor += values.length;
-		}
-		handle = module._lean_astar_prepare_c(vertexCount, start, target, pointer
-			, pointer + offsets.byteLength, pointer + offsets.byteLength + targets.byteLength
-			, pointer + offsets.byteLength + targets.byteLength + weights.byteLength, targets.length) >>> 0;
-	}
-	finally
-	{ module._free(pointer); }
-	if(!handle) throw new RangeError("Lean rejected the graph or heuristic: estimates must be consistent and zero at the goal");
-	const capacity = 2 * vertexCount + 6;
-	const output = module._malloc(capacity * 4);
-	if(!output)
-	{
-		module._lean_astar_release(handle);
-		throw new Error("Unable to allocate A* search output");
-	}
-	let disposed = false;
+	const api = await initRuntime();
+	const result = api.prepare(vertexCount, start, target, ...[offsets, targets, weights, heuristic].map(pack));
+	if(result.tag !== "some") throw new RangeError("Lean rejected the graph or heuristic: estimates must be consistent and zero at the goal");
+	const problem = result.value;
 	const search = (diagnostic = false) => {
-		if(disposed) throw new Error("Prepared A* search has been disposed");
+		if(problem.disposed) throw new Error("Prepared A* search has been disposed");
 		if(typeof diagnostic !== "boolean") throw new TypeError("diagnostic must be a boolean");
-		return parse(module, output, module._lean_astar_run(handle, diagnostic ? 1 : 0, output, capacity) >>> 0);
+		return parse(unpack(diagnostic ? api.solveTotal(problem) : api.solve(problem)));
 	};
-	search.dispose = () => {
-		if(disposed) return;
-		disposed = true;
-		module._lean_astar_release(handle);
-		module._free(output);
-	};
+	search.dispose = () => problem.dispose();
 	return search;
 };
 

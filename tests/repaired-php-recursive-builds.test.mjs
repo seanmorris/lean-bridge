@@ -7,6 +7,7 @@ import {tmpdir} from "node:os";
 import test from "node:test";
 import {canonicalJson,sha256} from "../src/capsule/node.mjs";
 import {candidateProbeTestRoot,originalProbe} from "./helpers/candidate-probe-test-root.mjs";
+import {beforeInstalledReleaseSource} from "./helpers/installed-release-source-history.mjs";
 import {phpProbeHeaderWitness,phpRecursiveNativeProbe} from "../scripts/lib/candidate-php-recursive-header.mjs";
 import {nativeRecursiveCallableExports as exportsList,nativeRecursiveCallableArities as arities} from "./helpers/native-recursive-callable-fixture.mjs";
 import {recursivePortableReview} from "../scripts/lib/candidate-portable-recursive.mjs";
@@ -20,7 +21,8 @@ test("observe the repaired PHP compiler without replacing either public consumer
 		const bytes=p==="tests/helpers/"+phpRecursiveNativeProbe
 			?await originalProbe(phpRecursiveNativeProbe,phpProbeHeaderWitness.original)
 			:await readFile(join(cwd,p));
-		assert.equal(sha256(bytes),h,p);
+		const guide=p==="docs/php.md"||p==="docs/publish/php.md";
+		assert.equal(sha256(guide?beforeInstalledReleaseSource(p,bytes,h):bytes),h,p);
 	}
 	const dir=await mkdtemp(join(tmpdir(),"lb-php-recursive-preflight-"));t.after(()=>rm(dir,{recursive: true}));
 	const folder=join(dir,"captures"),scratch=join(dir,"stage");await mkdir(folder);

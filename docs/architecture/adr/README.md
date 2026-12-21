@@ -30,7 +30,7 @@ The complete working ADR bodies are mirrored in Virtual Office. This index recor
 
 ## ADR 1: Generated native binding surface
 
-The narrow frame/symbol ABI and generic dispatcher are private implementation details. Every public Lean declaration projects to a direct named host callable with fully generated validation, marshalling, handle conversion, ownership, cleanup, async/iterator and error adaptation. Copied values project as idiomatic value types; identity-bearing values project as canonical classes/resources with constructors/factories, properties, methods and host-language lifecycle conventions. JavaScript and Python consumers require no manual wrappers or calling-convention knowledge. CI rejects raw dispatch, Wasm, ABI symbols, pointers, numeric handles, public `any`, or ownership flags in ordinary exports, declarations/stubs and docs.
+The narrow frame/symbol ABI and generic dispatcher are private implementation details. Every public Lean declaration projects to a direct named host callable with fully generated validation, marshalling, handle conversion, ownership, cleanup, async/iterator, and error adaptation. Copied values project as idiomatic value types; identity-bearing values project as canonical classes/resources with constructors/factories, properties, methods, and host-language lifecycle conventions. JavaScript and Python consumers require no manual wrappers or calling-convention knowledge. CI rejects raw dispatch, Wasm, ABI symbols, pointers, numeric handles, public `any`, or ownership flags in ordinary exports, declarations/stubs, and docs.
 
 ## ADR 13: Shared runtime and library loading
 
@@ -44,7 +44,7 @@ One content-addressed lock describes sources, tools, generators, flags, features
 
 ## ADR 15: Host-neutral core
 
-TypeScript is the first-class initial projection, not the only canonical interface. The portable schema covers copied values, resources, ownership, errors, package graphs, and assurance data. JS objects, prototypes, callbacks, Promises, DOM and Node APIs are explicit host capabilities. The implemented WIT/WASI projection packages and executes the portable subset without changing Lean declaration or proof identity.
+TypeScript is the first-class initial projection, not the only canonical interface. The portable schema covers copied values, resources, ownership, errors, package graphs, and assurance data. JS objects, prototypes, callbacks, Promises, DOM, and Node APIs are explicit host capabilities. The implemented WIT/WASI projection packages and executes the portable subset without changing Lean declaration or proof identity.
 
 ## ADR 16: AI-native reuse
 

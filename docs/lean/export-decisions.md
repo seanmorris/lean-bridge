@@ -22,7 +22,7 @@ declarations of the host methods they call.
 
 | Lean form | Author decision |
 | --- | --- |
-| `Unit`, `Bool`, fixed-width signed and unsigned integers | Preserve the unit value, Boolean meaning, and integer bounds. Reject invalid inputs before narrowing. |
+| `Unit`, `Bool`, fixed-width signed, and unsigned integers | Preserve the unit value, Boolean meaning, and integer bounds. Reject invalid inputs before narrowing. |
 | `Nat`, `Int`, `USize`, `ISize` | Keep arbitrary integers exact and use the compiled target's width for platform-sized integers. |
 | `Float32`, `Float` | Preserve the specified precision, infinities, NaN classification, and signed zero. |
 | `Char`, `String`, `ByteArray` | Separate Unicode scalar values, text, and binary data. Preserve embedded zero bytes. |
@@ -47,7 +47,7 @@ Choose where an error belongs in the Lean signature. `EIO ε (Task α)` can fail
 
 Use a host-null projection only when the public API deliberately gives one Lean
 constructor the meaning “host null.” Keep it distinct from `Option`, `Unit`, an
-omitted argument, a default and an unsupported value. For example:
+omitted argument, a default, and an unsupported value. For example:
 
 ```lean
 inductive HostNull (α : Type u) where
@@ -80,7 +80,7 @@ Authorize the exact generic wrapper and both constructors in
 Lean Bridge compiles fresh metadata and requires a unary generic wrapper with
 exactly the selected nullary and unary constructors. A matching name is not
 enough. The same selection accompanies an independently reviewed Binding IR;
-fresh Lean must reproduce the wrapper, constructors and every selected use.
+fresh Lean must reproduce the wrapper, constructors, and every selected use.
 The private Binding IR records the `host-null` type constructor but does not
 turn constructor names into a host-authored ABI claim.
 
@@ -252,14 +252,16 @@ select `kind: "variant"`, its qualified `name`, and every `cases` entry in sourc
 order. Each case has its source `name` and ordered `fields`, including an empty
 array for a payload-free case. Only the active case runs its constructors. The
 [selection fixture](../../tests/helpers/nominal-subtype-selection-fixture.mjs)
-shows variants, nested aliases and repeated records with different choices.
+shows variants, nested aliases, and repeated records with different choices.
+
+Compare the installed [C and C++](../evidence/nominal-subtype-native-acceptance-20261011.md), [browser](../evidence/nominal-subtype-browser-promotion-20261014.md) and [PHP-Wasm](../evidence/nominal-subtype-php-wasm-promotion-20261014.md) packages. The [Node checks](../evidence/nominal-primitive-subtype-npm-20261014/index.json) exercise all nineteen primitive bases.
 
 A reviewed API puts the same named record/case structure in the declaration's
 `lean-lang.org/refinements` tree. It includes exact Fin bounds, not a null
 selection in their place. Constructor-free result leaves use
 `{ "kind": "subtype", "constructor": null }`; input leaves must name a checked
 constructor. The null marker belongs to reviewed result metadata, not ordinary
-configuration syntax. Fresh Lean reconciles every member, bound and choice.
+configuration syntax. Fresh Lean reconciles every member, bound, and choice.
 
 ### Check callback inputs and replies
 
@@ -271,12 +273,14 @@ A refined callback result needs a recovery value. A bare `Fin 0` result has no p
 
 ### Choose an owner
 
+For a Subtype field inside an owned record, check the field before transferring ownership. The [hosted owned-Subtype matrix](../evidence/owned-subtype-promotion-20261023.md) shows how the caller keeps ownership when validation fails in the tested acyclic `Bundle` example.
+
 Use [input transfer](../publish/c.md#transfer-input-ownership) when a call consumes its argument. For a borrowed result, name the input that keeps it alive.
 
 C, C++, Rust, Python, Ruby, C#, Java, Kotlin, Perl, native PHP, PHP-Wasm, JavaScript/TypeScript and WIT/WASI packages also support [parameter-anchored function results](../publish/c.md#anchor-a-result-to-an-input). The [JavaScript/TypeScript owner API](../javascript-typescript.md#borrowed-results-and-whole-value-owners) uses `LeanValue<T>`; the [WIT/WASI API](../consume/wit-wasi.md#borrowed-results) carries the original owner through the Component Model call.
 The result expires with the selected input owner; callers explicitly retain or
 copy it when they need independent ownership. C, C++, Rust, Python, Ruby, C#, Java, Kotlin, Perl, native PHP, PHP-Wasm, JavaScript/TypeScript and WIT/WASI also support
-[methods, properties and receiver-bound results](../publish/c.md#export-methods-and-properties),
+[methods, properties, and receiver-bound results](../publish/c.md#export-methods-and-properties),
 with named members in [C++](../publish/cpp.md#export-methods-and-properties),
 [Rust](../publish/cargo.md#export-methods-and-properties),
 [Python](../publish/pypi.md#export-methods-and-properties),
@@ -294,12 +298,12 @@ For a borrowed callback reply, [anchor the result to a callback argument](existi
 
 If a proof relates two fields, such as the start and end of a span, use a [checked constructor over the payload fields](existing-package.md#export-a-record-with-proof-fields). The caller supplies the fields, not a proof. Lean checks them together and returns only the data.
 
-- **Nested records:** Select each constructor independently at each public input site. Only the active variant branch runs.
+- **Nested records:** Select each constructor independently at each public input site. Only the active variant branch runs. See the [C and C++ checks](../evidence/nested-checked-record-native-20261016/index.json) and [Java and Kotlin checks](../evidence/nested-checked-record-jvm-20261016/index.json).
 - **Inherited records:** The [`Span → Ticket → Stamped` example](../evidence/inherited-checked-record-promotion-20261018.md) uses independently selected parent and child constructors. It does not cover value-carrying receiver-dependent fields.
-- **Closed indices:** `Nat`, `Bool` and `String` indices stay in [type metadata](../evidence/checked-record-value-index-matrix-promotion-20261020.md). They are not host fields.
-- **Proof-only records:** Declare the record with `: Type` and select a nullary constructor such as `def mkWitness : Option Witness`. The host still passes an empty record, distinct from null, omission or a default. If the record also has a `Unit` field, keep it.
+- **Closed indices:** `Nat`, `Bool`, and `String` indices stay in [type metadata](../evidence/checked-record-value-index-matrix-promotion-20261020.md). They are not host fields.
+- **Proof-only records:** Declare the record with `: Type` and select a nullary constructor such as `def mkWitness : Option Witness`. The host still passes an empty record, distinct from null, omission, or a default. If the record also has a `Unit` field, keep it.
 
-The [zero-payload matrix](../evidence/zero-payload-checked-record-matrix-closure-20261022.md) covers copied parameters and results. It does not promote fields, callbacks, owned positions or other zero-payload shapes. See [checked-record evidence](../reference/types.md#checked-record-evidence) for nested, inherited and callback cases.
+The [zero-payload matrix](../evidence/zero-payload-checked-record-matrix-closure-20261022.md) covers copied parameters and results. It does not promote fields, callbacks, owned positions or other zero-payload shapes. See [checked-record evidence](../reference/types.md#checked-record-evidence) for nested, inherited, and callback cases.
 
 ## Owned checked records
 
@@ -350,13 +354,13 @@ Ordinary npm components support synchronous functions with zero to 32 arguments.
 | `Except ε α` | `{ ok: T }` or `{ error: E }`, exactly one own branch |
 | `α × β` | Exact two-element ordinary array; readonly TypeScript tuple retaining Lean's product nesting |
 
-Calls use typed binary frames. Integers cross as 32-bit limbs without narrowing; `Float32` rounds to IEEE single precision. Scalar-only calls limit each copied value to 16 MiB. Container calls share a 16 MiB budget across copied slots and payloads in all arguments and the result, with at most 32 container levels for the acyclic transport. Recursive graph calls allow 128 value edges and 262,144 value slots within the same byte budget. Returned copied values own their storage and need no disposal. Variants allow up to 1,024 constructors with at most 1,024 fields each, subject to the 4,096-node descriptor bound. `kind` is reserved for the discriminator. Generic, indexed and proof-bearing variants need further adapter work.
+Calls use typed binary frames. Integers cross as 32-bit limbs without narrowing; `Float32` rounds to IEEE single precision. Scalar-only calls limit each copied value to 16 MiB. Container calls share a 16 MiB budget across copied slots and payloads in all arguments and the result, with at most 32 container levels for the acyclic transport. Recursive graph calls allow 128 value edges and 262,144 value slots within the same byte budget. Returned copied values own their storage and need no disposal. Variants allow up to 1,024 constructors with at most 1,024 fields each, subject to the 4,096-node descriptor bound. `kind` is reserved for the discriminator. Generic, indexed, and proof-bearing variants need further adapter work.
 
 [Recursive npm values](../evidence/npm-recursive-20260922.md) have installed checks on both source paths. [C/C++](../evidence/native-recursive-packages-20260923.md), [Rust/Cargo](../evidence/rust-recursive-packages-20260923.md), [Python wheels](../evidence/python-recursive-packages-20260923.md), [Ruby gems](../evidence/ruby-recursive-packages-20260923.md), [Perl](../evidence/perl-recursive-packages-20260923.md), [C#/JVM/PHP](../evidence/recursive-managed-acceptance-20260924.md) and [WIT/WASI](../evidence/wit-recursive-acceptance-20260924.md) complete installed recursive copied-value coverage across all seventeen profiles. npm, C, C++, [Python](../evidence/python-recursive-callables-20260925.md), [Rust](../evidence/rust-recursive-callables-20260925.md), [Ruby](../evidence/ruby-recursive-callables-20260925.md), [Perl](../evidence/perl-recursive-callables-20260925.md), [C#](../evidence/dotnet-recursive-callables-20260926.md), [Java/Kotlin](../evidence/jvm-recursive-callables-20260926.md), [native PHP](../evidence/php-recursive-callables-20260926.md), [PHP-Wasm](../evidence/php-wasm-recursive-callables-20260926.md) and [WIT/WASI](../evidence/wit-recursive-callables-20260926.md) also accept recursive callback payloads. Resource-containing aggregates use the explicit ownership profiles described below; support varies by target.
 
-C, C++, Python, Rust, C#, Java, Kotlin, Ruby, Perl, native PHP, PHP-Wasm and WIT/WASI also compile options, results and products; concrete copied variants compile across all seventeen consumer profiles, including [WIT/WASI](../evidence/wit-variants-20260921.md). Combined builds require every selected target to support the API.
+C, C++, Python, Rust, C#, Java, Kotlin, Ruby, Perl, native PHP, PHP-Wasm and WIT/WASI also compile options, results, and products; concrete copied variants compile across all seventeen consumer profiles, including [WIT/WASI](../evidence/wit-variants-20260921.md). Combined builds require every selected target to support the API.
 
-`Char` is one Unicode scalar, including NUL and supplementary characters. Native and PHP-Wasm packages also support it in copied arrays and record fields. C uses `uint32_t`, C++ `char32_t`, Rust `char`, .NET `System.Text.Rune`, Java/Kotlin `int`/`Int` code points, and WIT `char`. Python, Ruby, Perl and PHP use one-scalar strings. Multi-scalar grapheme clusters require `String`. See the [conversion tables](../reference/types.md).
+`Char` is one Unicode scalar, including NUL and supplementary characters. Native and PHP-Wasm packages also support it in copied arrays and record fields. C uses `uint32_t`, C++ `char32_t`, Rust `char`, .NET `System.Text.Rune`, Java/Kotlin `int`/`Int` code points, and WIT `char`. Python, Ruby, Perl, and PHP use one-scalar strings. Multi-scalar grapheme clusters require `String`. See the [conversion tables](../reference/types.md).
 
 `USize` and `ISize` follow the compiled Lean target: 32 bits for npm and PHP-Wasm, 64 bits for native packages and native-backed WIT components. The consumer's architecture does not change that range. Adapters reject out-of-range inputs before narrowing; arithmetic inside Lean retains Lean's word-sized wraparound. Use a fixed-width integer when the same API must have the same range on both targets.
 
@@ -366,24 +370,24 @@ Compilation, packaging, and loading check the same ordinary-component capability
 
 Use [concrete specializations](existing-package.md#export-concrete-specializations) to bind a generic function's leading type parameters and resolve its following instance dictionaries. Each configured name becomes a concrete npm function with supported runtime arguments and results. CPAN accepts the same configuration against its native type profile, including [specialized returned closures](../publish/cpan.md#export-a-specialized-closure).
 
-A [schema-3 reviewed contract](existing-package.md#compile-a-reviewed-contract) can select those finite specializations and describe closed generic-record instantiations in its source extensions. Fresh Lean must reproduce the closed signature, alias identity, record fields and exact application, including resolved instances. The review owns the selection; configuration cannot override it. The [installed reviewed-specialization checks](../evidence/reviewed-specializations-20261008/receipt.json) cover C, C++ and npm with strict TypeScript.
+A [schema-3 reviewed contract](existing-package.md#compile-a-reviewed-contract) can select those finite specializations and describe closed generic-record instantiations in its source extensions. Fresh Lean must reproduce the closed signature, alias identity, record fields, and exact application, including resolved instances. The review owns the selection; configuration cannot override it. The [installed reviewed-specialization checks](../evidence/reviewed-specializations-20261008/receipt.json) cover C, C++, and npm with strict TypeScript.
 
 [Inherited records](existing-package.md#export-inherited-records) retain Lean's own parent subobjects and field order. A generic parent's unnamed type requires one matching alias in the compiled source closure. Missing or ambiguous aliases stop that export; explicitly named fields keep their chosen alias.
 
-Alias-named generic records can contain arrays and appear as array elements. The [native Array checks](../evidence/generic-record-array-rollout-20261009.md) exercise `Box (Array Nat)`, `Array NatBox` and `Box (Array NatBox)` across all eleven native profiles. Name each structure instantiation with an alias; generated consumers use concrete host record and array types.
+Alias-named generic records can contain arrays and appear as array elements. The [native Array checks](../evidence/generic-record-array-rollout-20261009.md) exercise `Box (Array Nat)`, `Array NatBox`, and `Box (Array NatBox)` across all eleven native profiles. Name each structure instantiation with an alias; generated consumers use concrete host record and array types.
 
 A selected Subtype field inside an alias-named generic record follows the same rule. The [hosted generic-Subtype matrix](../evidence/generic-subtype-promotion-20261023.md) installs the closed `GenericNat` alias of `GenericCarrier Nat` on ordinary-source and reviewed-IR packages across the sixteen non-PHP-Wasm consumer profiles. Its selected `Positive` field crosses as a proof-erased value beside a retained `Nat` marker, and the two named specializations keep their distinct `plusOne` and `plusTwo` constructors. Rejection preserves the caller record, a later valid call recovers, and copied results carry no constructor.
 
 PHP-Wasm, open generic host types, arbitrary type arguments or predicates, generic `Fin` fields, callback and owned positions, recursive generic graphs, dispatch cost and memory remain outside this evidence. Subtype fields in other generic records remain unfinished.
 
-Analysis reports separate reasons for unresolved implicit, instance, dependent, generic, effectful and unsupported value types. The [compiler metadata](../architecture/elaborated-export-metadata.md) retains the binder types and source positions for inspection. Theorem references record direct relationships in Lean's environment; assurance claims require separate verification.
+Analysis reports separate reasons for unresolved implicit, instance, dependent, generic, effectful, and unsupported value types. The [compiler metadata](../architecture/elaborated-export-metadata.md) retains the binder types and source positions for inspection. Theorem references record direct relationships in Lean's environment; assurance claims require separate verification.
 
 ## Declare native OS access
 
 A Lean `IO` result tells the caller how an operation can fail. It doesn't say
 whether that operation reads a file, checks an environment variable, or only
 updates an in-memory reference. Declare OS access separately for native synchronous
-IO, tasks and iterators in C, C++, Rust, Python, Ruby, .NET, JVM, Perl and native PHP
+IO, tasks and iterators in C, C++, Rust, Python, Ruby, .NET, JVM, Perl, and native PHP
 packages on Linux x86-64. Python host-import packages use the same grants.
 The [standalone synchronous WIT profile](../publish/wit-wasi.md#without-application-owned-objects)
 executes declared OS effects in the native Wasmtime host. [Guest-owned WIT packages](../publish/wit-wasi.md#when-the-application-owns-the-objects)
@@ -444,7 +448,7 @@ API. For example, `Journal.read : String → IO String` reads a file:
 ```
 
 Build one native target at a time: `c`, `cpp`, `cargo`, `pypi`, `rubygems`, `nuget`, `maven`,
-[`cpan`](../publish/cpan.md#export-synchronous-io) or [`php-native`](../publish/php.md#export-synchronous-io). No task, iterator or host import
+[`cpan`](../publish/cpan.md#export-synchronous-io) or [`php-native`](../publish/php.md#export-synchronous-io). No task, iterator, or host import
 is required. Source discovery alone cannot check OS access; use the build's
 `binding-ir.json` to review the compiled interface. The functions finish
 before returning. A thrown `EIO` error
@@ -454,7 +458,7 @@ out of a pure-only package to use its usual projection.
 
 The [four-target
 install checks](../evidence/native-sync-cpp-rust-20261122.json) include exact
-archives, toolchains and replay commands, as well as a C++ and Rust example
+archives, toolchains, and replay commands, as well as a C++ and Rust example
 that passes one Lean resource between a synchronous package and a task package.
 The [original C11 and CPython receipts](../evidence/native-sync-io-20261122.json)
 remain available for those earlier packages.
@@ -493,7 +497,7 @@ A selected npm task can take a function `α → IO β` over copied scalars. Call
 For Perl, [select synchronous IO explicitly](../publish/cpan.md#export-synchronous-io). A returned `Except` stays a Perl `Ok` or `Err` value; an `EIO` failure throws a declaration-specific exception with a typed payload. The prepared component depends on the ordinary shared CPAN runtime.
 
 The same distinction holds when a module also exports a task. In the
-[installed C, C++, Python and Rust example](../evidence/native-task-companions-20261122.json),
+[installed C, C++, Python, and Rust example](../evidence/native-task-companions-20261122.json),
 an application reads a pure result, updates Lean state, awaits a task, and
 updates the same state again. Only the task needs an await or poll. The
 [Ruby callers](../evidence/ruby-fiber-tasks-20261122.json) exercise direct
@@ -520,9 +524,9 @@ cover both ordinary and reviewed releases on all four native targets.
 
 ## Native C and C++ exports
 
-Ordinary `c` and `cpp` builds accept all 19 pure primitive parameter/result types above, including compiler-resolved aliases and concrete specializations. C uses exact-width scalars, copied buffers and GMP `mpz_t` for Nat/Int; C++ supplies owned standard-library values and Boost.Multiprecision cpp_int. Packages include and configure the exact-integer dependency. Both targets share one compiled native component and include the runtime automatically. Use the [C/C++ author recipe](../publish/c.md#build-an-ordinary-lean-project).
+Ordinary `c` and `cpp` builds accept all 19 pure primitive parameter/result types above, including compiler-resolved aliases and concrete specializations. C uses exact-width scalars, copied buffers, and GMP `mpz_t` for Nat/Int; C++ supplies owned standard-library values and Boost.Multiprecision cpp_int. Packages include and configure the exact-integer dependency. Both targets share one compiled native component and include the runtime automatically. Use the [C/C++ author recipe](../publish/c.md#build-an-ordinary-lean-project).
 
-The native C/C++ adapters also accept arrays, Lists and acyclic copied records, including nested combinations, Option/Except/product payloads and primitive record fields. [List inputs, results and fields](../evidence/native-lists-20260920.md) use typed C spans or owned C++ vectors. C uses typed spans and structs with generated deep cleanup; C++ uses owned vectors and structs. [Concrete copied aliases](../publish/c.md#named-copied-aliases) retain public names through C typedefs and C++ using declarations, including alias chains and nested containers. Both targets support synchronous primitive callbacks and returned closures: [C uses signature-specific function/context structs](../publish/c.md#export-callbacks-and-closures), while [C++ uses typed lambdas and move-only LeanClosure values](../publish/cpp.md#primitive-callbacks-and-returned-closures). Both targets additionally support acyclic copied callback payloads, including arrays, Lists, options, results, products, records, variants and aliases. Asynchronous functions remain unsupported. A selected unsupported signature stops the build at its Lean source location. Selecting npm alongside C/C++ requires an API admitted by both profiles.
+The native C/C++ adapters also accept arrays, Lists and acyclic copied records, including nested combinations, Option/Except/product payloads, and primitive record fields. [List inputs, results, and fields](../evidence/native-lists-20260920.md) use typed C spans or owned C++ vectors. C uses typed spans and structs with generated deep cleanup; C++ uses owned vectors and structs. [Concrete copied aliases](../publish/c.md#named-copied-aliases) retain public names through C typedefs and C++ using declarations, including alias chains and nested containers. Both targets support synchronous primitive callbacks and returned closures: [C uses signature-specific function/context structs](../publish/c.md#export-callbacks-and-closures), while [C++ uses typed lambdas and move-only LeanClosure values](../publish/cpp.md#primitive-callbacks-and-returned-closures). Both targets additionally support acyclic copied callback payloads, including arrays, Lists, options, results, products, records, variants and aliases. Tasks and pull streams use the [C](../publish/c.md#export-tasks-and-pull-streams) and [C++](../publish/cpp.md#export-tasks-and-streams) task sections. A selected unsupported signature stops the build at its Lean source location. Selecting npm alongside C/C++ requires an API admitted by both profiles.
 
 C and C++ builds also support [resource-containing aggregates](../publish/c.md#resource-containing-c-values) when the author selects resource identities and an explicit aggregate ownership policy. The version-4 transport exposes named values with session/result owners in C and checked RAII leases in [C++](../consume/cpp.md#resource-containing-values), including recursive values, captured Lean closures and call-scoped host callbacks. Both ordinary source and independently reviewed contracts compile into prepared archives. [Resource-containing callbacks](../consume/c.md#callbacks-containing-resources) use typed recovery and preserve resource identity through temporary reply cleanup. C++ copies of callback resource wrappers expire on return unless explicitly retained. Input transfers require an explicit export contract; C and C++ also support parameter-anchored borrowed results.
 
@@ -530,7 +534,7 @@ C and C++ builds also support [resource-containing aggregates](../publish/c.md#r
 
 ### C#
 
-Ordinary [C# / NuGet builds](../publish/nuget.md#build-an-ordinary-lean-project) use the same private native adapter. C# exposes exact-width scalars, `BigInteger`, `T[]` arrays and Lists, and sealed records. [Installed List checks](../evidence/dotnet-lists-20260920.md) cover inputs, results and record fields on both source paths. [Copied aliases](../publish/nuget.md#export-named-copied-aliases) keep ordinary CLR values and preserve their names and targets in installed metadata and XML API documentation. Synchronous primitive and [acyclic structured callbacks](../publish/nuget.md#structured-callback-values) use `Func`/`Action`; returned functions use disposable `LeanClosure<TDelegate>` values. Generated code handles native buffers, callback exception recovery, deep cleanup and compatible runtime loading. The [explicit ownership profile](../publish/nuget.md#export-resource-containing-values) also supports resources inside records, variants, recursive values and synchronous callback payloads. Sealed resource wrappers implement `IDisposable` and explicit `Retain`; callback borrows expire on return. Consumers call the installed assembly without unsafe C#, Lean, a native compiler or a separate runtime installation.
+Ordinary [C# / NuGet builds](../publish/nuget.md#build-an-ordinary-lean-project) use the same private native adapter. C# exposes exact-width scalars, `BigInteger`, `T[]` arrays and Lists, and sealed records. [Installed List checks](../evidence/dotnet-lists-20260920.md) cover inputs, results and record fields on both source paths. [Copied aliases](../publish/nuget.md#export-named-copied-aliases) keep ordinary CLR values and preserve their names and targets in installed metadata and XML API documentation. Synchronous primitive and [acyclic structured callbacks](../publish/nuget.md#structured-callback-values) use `Func`/`Action`; returned functions use disposable `LeanClosure<TDelegate>` values. Generated code handles native buffers, callback exception recovery, deep cleanup, and compatible runtime loading. The [explicit ownership profile](../publish/nuget.md#export-resource-containing-values) also supports resources inside records, variants, recursive values, and synchronous callback payloads. Sealed resource wrappers implement `IDisposable` and explicit `Retain`; callback borrows expire on return. Consumers call the installed assembly without unsafe C#, Lean, a native compiler, or a separate runtime installation.
 
 ### Java and Kotlin
 
@@ -538,41 +542,41 @@ Ordinary [Java/Kotlin Maven builds](../publish/maven.md#build-an-ordinary-lean-p
 
 The [Maven ownership profile](../publish/maven.md#owned-resources-and-aggregates)
 also supports resource leaves inside records, containers, variants, recursive
-values and synchronous callback payloads. Java and Kotlin use typed,
+values, and synchronous callback payloads. Java and Kotlin use typed,
 `AutoCloseable` wrappers with explicit retention. Callback borrows expire on
 return, and creating-thread exit drains native owners. The prepared JAR
-includes both language APIs, compatible shared libraries and private GMP.
+includes both language APIs, compatible shared libraries, and private GMP.
 
 ### Ruby
 
-Ordinary [RubyGems builds](../publish/rubygems.md#build-an-ordinary-lean-project) support those copied types through Ruby `Integer`, `Float`, `String`, `Array` and generated record classes. [Lists](../evidence/ruby-lists-20260921.md) use copied Arrays for inputs, results and fields on both source paths. [Copied aliases](../publish/rubygems.md#export-named-copied-aliases) retain target values and preserve their names and chains in gem metadata and API comments. The generated `UNIT` singleton represents Unit in every position; `nil` is valid only for Option.None. Options use `nil` or `Some`, results use `Ok` or `Err`, and binary products use two-element arrays. Fixed-width integers are range checked, Nat/Int remain exact, and consumers need no native declarations or extension build.
+Ordinary [RubyGems builds](../publish/rubygems.md#build-an-ordinary-lean-project) support those copied types through Ruby `Integer`, `Float`, `String`, `Array`, and generated record classes. [Lists](../evidence/ruby-lists-20260921.md) use copied Arrays for inputs, results, and fields on both source paths. [Copied aliases](../publish/rubygems.md#export-named-copied-aliases) retain target values and preserve their names and chains in gem metadata and API comments. The generated `UNIT` singleton represents Unit in every position; `nil` is valid only for Option.None. Options use `nil` or `Some`, results use `Ok` or `Err`, and binary products use two-element arrays. Fixed-width integers are range checked, Nat/Int remain exact, and consumers need no native declarations or extension build.
 
-Synchronous primitive, [structured](../publish/rubygems.md#structured-callback-values) and [recursive callbacks](../publish/rubygems.md#export-recursive-callbacks-and-closures) accept callables or blocks; returned `LeanClosure` values support `with` and `close`. The [explicit ownership profile](../publish/rubygems.md#export-resource-containing-values) also admits resources in records, variants, recursive values and synchronous callback payloads. Generated wrappers use checked leases and explicit retention; callback borrows expire on return. Prepared gems load their native libraries and private GMP automatically.
+Synchronous primitive, [structured](../publish/rubygems.md#structured-callback-values) and [recursive callbacks](../publish/rubygems.md#export-recursive-callbacks-and-closures) accept callables or blocks; returned `LeanClosure` values support `with` and `close`. The [explicit ownership profile](../publish/rubygems.md#export-resource-containing-values) also admits resources in records, variants, recursive values, and synchronous callback payloads. Generated wrappers use checked leases and explicit retention; callback borrows expire on return. Prepared gems load their native libraries and private GMP automatically.
 
 ### Python
 
-Ordinary [Python/PyPI builds](../publish/pypi.md#build-an-ordinary-lean-project) expose `None`, `bool`, exact `int`, `float`, `str`, `bytes`, arrays, Lists and frozen record classes. Arrays and Lists accept exact lists or tuples and return owned tuples. [Installed List checks](../evidence/python-lists-20260920.md) cover both source paths, including nested copied values. [Concrete copied aliases](../publish/pypi.md#export-named-copied-aliases) retain public names as `TypeAlias` declarations in modules, stubs, signatures and fields without adding wrappers. [Recursive records and variants](../consume/python.md#recursive-values) use named frozen constructor classes, finite runtime annotations and precise stubs, with bounded depth and storage. Generated private conversions validate values, clear native results and share the bundled runtime automatically. Consumers install a prepared wheel without Lean, native declarations or an extension build.
+Ordinary [Python/PyPI builds](../publish/pypi.md#build-an-ordinary-lean-project) expose `None`, `bool`, exact `int`, `float`, `str`, `bytes`, arrays, Lists, and frozen record classes. Arrays and Lists accept exact lists or tuples and return owned tuples. [Installed List checks](../evidence/python-lists-20260920.md) cover both source paths, including nested copied values. [Concrete copied aliases](../publish/pypi.md#export-named-copied-aliases) retain public names as `TypeAlias` declarations in modules, stubs, signatures, and fields without adding wrappers. [Recursive records and variants](../consume/python.md#recursive-values) use named frozen constructor classes, finite runtime annotations and precise stubs, with bounded depth and storage. Generated private conversions validate values, clear native results, and share the bundled runtime automatically. Consumers install a prepared wheel without Lean, native declarations, or an extension build.
 
-Synchronous primitive, [structured](../publish/pypi.md#structured-callback-values) and [recursive callbacks](../publish/pypi.md#export-recursive-callbacks-and-closures) accept Python callables; returned `LeanClosure` values support `with` and `close()`. The [explicit ownership profile](../publish/pypi.md#export-resource-containing-values) also supports resources inside records, variants, recursive values and callback payloads on both source paths. Generated resource wrappers use checked leases and explicit retention; callback borrows expire on return. The prepared wheel handles native loading and cleanup.
+Synchronous primitive, [structured](../publish/pypi.md#structured-callback-values) and [recursive callbacks](../publish/pypi.md#export-recursive-callbacks-and-closures) accept Python callables; returned `LeanClosure` values support `with` and `close()`. The [explicit ownership profile](../publish/pypi.md#export-resource-containing-values) also supports resources inside records, variants, recursive values, and callback payloads on both source paths. Generated resource wrappers use checked leases and explicit retention; callback borrows expire on return. The prepared wheel handles native loading and cleanup.
 
 ### Rust
 
-Ordinary [Rust/Cargo builds](../publish/cargo.md#build-an-ordinary-lean-project) expose typed functions returning `Result`, fixed-width Rust integers, `BigUint`/`BigInt`, `String`, `Vec` and named structs. [Lists](../evidence/rust-lists-20260920.md) borrow slices and return owned vectors, including nested copied values on both source paths. [Concrete copied aliases](../publish/cargo.md#export-named-copied-aliases) export `pub type` declarations, keeping alias chains and named fields without newtype wrappers. Aggregate inputs are borrowed; results own independent values. [Recursive values](../consume/rust.md#recursive-values) use owned enums, structs and Box fields, with depth, node and storage limits. Private C conversions and RAII guards handle native ownership. The crate embeds the native libraries and loads a shared runtime automatically.
+Ordinary [Rust/Cargo builds](../publish/cargo.md#build-an-ordinary-lean-project) expose typed functions returning `Result`, fixed-width Rust integers, `BigUint`/`BigInt`, `String`, `Vec`, and named structs. [Lists](../evidence/rust-lists-20260920.md) borrow slices and return owned vectors, including nested copied values on both source paths. [Concrete copied aliases](../publish/cargo.md#export-named-copied-aliases) export `pub type` declarations, keeping alias chains and named fields without newtype wrappers. Aggregate inputs are borrowed; results own independent values. [Recursive values](../consume/rust.md#recursive-values) use owned enums, structs and Box fields, with depth, node, and storage limits. Private C conversions and RAII guards handle native ownership. The crate embeds the native libraries and loads a shared runtime automatically.
 
-Synchronous primitive, [structured](../publish/cargo.md#structured-callback-values) and [recursive callbacks](../publish/cargo.md#export-recursive-callbacks-and-closures) use typed `FnMut` functions returning `Result`; returned `LeanClosure` values use `Drop` or explicit `close`. Rust prevents sending or sharing these closures across threads. The [explicit ownership profile](../publish/cargo.md#export-resource-containing-values) admits resource leaves in aggregates, recursive values and callable payloads on both source paths. Generated resource wrappers use checked leases and explicit retention; callback borrows expire on return.
+Synchronous primitive, [structured](../publish/cargo.md#structured-callback-values) and [recursive callbacks](../publish/cargo.md#export-recursive-callbacks-and-closures) use typed `FnMut` functions returning `Result`; returned `LeanClosure` values use `Drop` or explicit `close`. Rust prevents sending or sharing these closures across threads. The [explicit ownership profile](../publish/cargo.md#export-resource-containing-values) admits resource leaves in aggregates, recursive values, and callable payloads on both source paths. Generated resource wrappers use checked leases and explicit retention; callback borrows expire on return.
 
 ### WIT and WASI
 
-Ordinary [WIT/WASI builds](../publish/wit-wasi.md#build-an-ordinary-lean-project) support copied primitives, arrays, Lists, acyclic records, options, results, products, aliases and [named variants](../publish/wit-wasi.md#export-copied-variants) through Component Model functions and a packaged Wasmtime/native Lean host. Variant cases carry named payload records; empty cases and Unit fields remain distinct. [List parameters, results and fields](../evidence/wit-lists-20260921.md) use canonical WIT lists on both source paths; returned Wasmtime values own independent storage. Unit uses a single-case enum. Nat uses least-significant-first `u32` limbs; Int adds a sign flag. Empty records also use a single-case enum. Synchronous primitive, [acyclic structured](../publish/wit-wasi.md#export-structured-callbacks) and [recursive callbacks](../publish/wit-wasi.md#export-recursive-callbacks) use borrowed Component Model resources; returned Lean closures own resources with explicit close. Callback values preserve copied aliases, active branches and independent storage. Recursive packages expose typed C helpers that convert finite values to WIT node tables. Every selected function receives an executable adapter; the separate Alpha resource/callback fixture keeps its narrower WIT path.
+Ordinary [WIT/WASI builds](../publish/wit-wasi.md#build-an-ordinary-lean-project) support copied primitives, arrays, Lists, acyclic records, options, results, products, aliases, and [named variants](../publish/wit-wasi.md#export-copied-variants) through Component Model functions and a packaged Wasmtime/native Lean host. Variant cases carry named payload records; empty cases and Unit fields remain distinct. [List parameters, results and fields](../evidence/wit-lists-20260921.md) use canonical WIT lists on both source paths; returned Wasmtime values own independent storage. Unit uses a single-case enum. Nat uses least-significant-first `u32` limbs; Int adds a sign flag. Empty records also use a single-case enum. Synchronous primitive, [acyclic structured](../publish/wit-wasi.md#export-structured-callbacks) and [recursive callbacks](../publish/wit-wasi.md#export-recursive-callbacks) use borrowed Component Model resources; returned Lean closures own resources with explicit close. Callback values preserve copied aliases, active branches, and independent storage. Recursive packages expose typed C helpers that convert finite values to WIT node tables. Every selected function receives an executable adapter; the separate Alpha resource/callback fixture keeps its narrower WIT path.
 
 ### PHP
 
 Ordinary [native PHP builds](../publish/php.md#build-an-ordinary-lean-project) expose checked functions, readonly records, arrays, Lists, [named copied variants](../publish/php.md#export-copied-variants), and exact `Brick\Math\BigInteger` values through Composer. Generated packages declare the pinned Brick Math dependency. [List parameters, results and fields](../evidence/php-native-lists-20260921.md) use consecutive-key PHP arrays on both source paths. [Copied aliases](../publish/php.md#export-named-copied-aliases) retain target values and preserve their names and chains in installed metadata and PHPDoc. They use the shared C adapter and automatic FFI loading. Parameters carry precise PHPDoc and use runtime checks to prevent weak-mode PHP coercion. Synchronous primitive, [acyclic structured](../publish/php.md#export-structured-callbacks) and [recursive callbacks](../publish/php.md#export-recursive-callbacks) accept PHP callables; returned `LeanClosure` objects are invokable and provide `close()` and `isClosed()`. This path covers NTS CLI; the Alpha Zend and PHP-Wasm profiles retain their separate adapters.
 
-Ordinary [PHP-Wasm builds](../publish/php.md#build-an-ordinary-php-wasm-package) compile copied values, Lists and synchronous primitive, [acyclic structured](../publish/php.md#export-structured-callbacks) or [recursive callables](../publish/php.md#export-recursive-callbacks) for a separate wasm32 Zend adapter. [List inputs, results and fields](../evidence/php-wasm-lists-20260921.md) have installed checks on both source paths in Node and Chromium. `UInt32` and `Int64` use `Brick\Math\BigInteger` on this host, alongside `UInt64`, `Nat`, `Int` and 32-bit `USize`. Returned functions are invokable `LeanClosure` owners with explicit `close()`. Generated npm descriptors include Brick Math and register the shared runtime and component before PHP starts; the companion Composer ZIP supplies the same public PHP API. Installed startup and lazy-loading packages run in Node and Chromium with PHP 8.4.
+Ordinary [PHP-Wasm builds](../publish/php.md#build-an-ordinary-php-wasm-package) compile copied values, Lists and synchronous primitive, [acyclic structured](../publish/php.md#export-structured-callbacks) or [recursive callables](../publish/php.md#export-recursive-callbacks) for a separate wasm32 Zend adapter. [List inputs, results, and fields](../evidence/php-wasm-lists-20260921.md) have installed checks on both source paths in Node and Chromium. `UInt32` and `Int64` use `Brick\Math\BigInteger` on this host, alongside `UInt64`, `Nat`, `Int`, and 32-bit `USize`. Returned functions are invokable `LeanClosure` owners with explicit `close()`. Generated npm descriptors include Brick Math and register the shared runtime and component before PHP starts; the companion Composer ZIP supplies the same public PHP API. Installed startup and lazy-loading packages run in Node and Chromium with PHP 8.4.
 
 PHP's [explicit ownership profile](../publish/php.md#export-resource-containing-values)
-accepts resource leaves in records, variants, containers, finite recursive values
+accepts resource leaves in records, variants, containers, finite recursive values,
 and synchronous callback payloads. Native Composer packages load their checked
 leases and private native dependencies automatically. PHP-Wasm packages use a
 separately compiled 32-bit Zend extension and shared runtime. Callback borrows
@@ -585,16 +589,16 @@ can also [borrow its result from a callback argument](../php.md#callback-result-
 
 ## Native Perl exports
 
-The [native Perl backend](../publish/cpan.md) checks freshly elaborated declarations and the pinned Lean compiler's representations. It supports primitive values, finite acyclic copied records, arrays, Lists, options, results, binary products, configured identity resources, synchronous host callbacks, and returned Lean closures. [Lists](../evidence/perl-lists-20260921.md) use plain array references for inputs, results and fields on both source paths. [Copied aliases](../publish/cpan.md#export-named-copied-aliases) retain target values and preserve names and original targets in archive metadata and installed POD. Options use `undef` or `Some`, results use `Ok` or `Err`, and products use two-element array references. Unit uses `undef`; `Some(undef)` retains presence.
+The [native Perl backend](../publish/cpan.md) checks freshly elaborated declarations and the pinned Lean compiler's representations. It supports primitive values, finite acyclic copied records, arrays, Lists, options, results, binary products, configured identity resources, synchronous host callbacks, and returned Lean closures. [Lists](../evidence/perl-lists-20260921.md) use plain array references for inputs, results, and fields on both source paths. [Copied aliases](../publish/cpan.md#export-named-copied-aliases) retain target values and preserve names and original targets in archive metadata and installed POD. Options use `undef` or `Some`, results use `Ok` or `Err`, and products use two-element array references. Unit uses `undef`; `Some(undef)` retains presence.
 
-[Structured callbacks](../publish/cpan.md#export-structured-callbacks) also accept arrays, Lists, options, results, products, acyclic records, variants and transparent aliases. [Recursive callbacks](../publish/cpan.md#export-recursive-callbacks-and-closures) also accept finite recursive records and variants, including aliases nested only in callback signatures. CODE references receive independent copies; returned Lean closures keep captured copies and support explicit `close()`. Its shared compiler report preserves documentation, source ranges and theorem references alongside the native types; the C compiler checks the adapter prototypes against Lean's emitted definitions.
+[Structured callbacks](../publish/cpan.md#export-structured-callbacks) also accept arrays, Lists, options, results, products, acyclic records, variants and transparent aliases. [Recursive callbacks](../publish/cpan.md#export-recursive-callbacks-and-closures) also accept finite recursive records and variants, including aliases nested only in callback signatures. CODE references receive independent copies; returned Lean closures keep captured copies and support explicit `close()`. Its shared compiler report preserves documentation, source ranges, and theorem references alongside the native types; the C compiler checks the adapter prototypes against Lean's emitted definitions.
 
-Shared export configuration selects modules, optional exact exports, resources, closure arities and checked export contracts. The builder supports local modules, the pinned Lean standard library, and [locked Lake dependencies](../publish/cpan.md#build-with-locked-lake-dependencies), including generated public modules. For [copied tasks and streams](../publish/cpan.md#export-tasks-and-streams), select real task results or a Lean open/next/close protocol. Synchronous companions remain ordinary calls. [Tasks that call Perl](../publish/cpan.md#export-a-task-that-calls-perl) can retain a Perl callback until the task settles. Open generics and dependent signatures outside the supported direct earlier-Nat `Fin` parameter form are not admitted by these profiles.
+Shared export configuration selects modules, optional exact exports, resources, closure arities, and checked export contracts. The builder supports local modules, the pinned Lean standard library, and [locked Lake dependencies](../publish/cpan.md#build-with-locked-lake-dependencies), including generated public modules. For [copied tasks and streams](../publish/cpan.md#export-tasks-and-streams), select real task results or a Lean open/next/close protocol. Synchronous companions remain ordinary calls. [Tasks that call Perl](../publish/cpan.md#export-a-task-that-calls-perl) can retain a Perl callback until the task settles. Open generics and dependent signatures outside the supported direct earlier-Nat `Fin` parameter form are not admitted by these profiles.
 
 Use the [Perl conversion table](../consume/perl.md#type-conversions) for position-specific installed coverage. The compiler supplies native types and declaration selection; npm's primitive frame is a separate ABI.
 
 The [explicit ownership profile](../publish/cpan.md#export-resource-containing-values)
-also admits resource leaves in records, variants, containers and finite recursive
+also admits resource leaves in records, variants, containers, and finite recursive
 values, including synchronous callback payloads. Returned wrappers own checked
 leases; callback borrows expire on return unless retained. Ordinary-source and
 reviewed-IR builds emit CPAN archives with an authenticated private GMP library.
@@ -614,9 +618,9 @@ The compiler-backed analyzer projects:
 - `USize` and `ISize`, with the compiled target's width;
 - `Float32`, `Float`, `Char`, `String`, and `ByteArray`.
 
-Nested arrays, Lists, copied records, variants, aliases, bounded recursive values, Option, Except, nested binary products and synchronous callbacks and returned functions with those payloads are supported. Configure `arities` to separate an export's arguments from those of its returned function. `IO`, `Task` and unsupported collection constructors produce diagnostics that retain their elaborated types for inspection. Analysis uses the pinned Nix or Docker engine and does not compile consumer adapters.
+Nested arrays, Lists, copied records, variants, aliases, bounded recursive values, Option, Except, nested binary products, and synchronous callbacks and returned functions with those payloads are supported. Configure `arities` to separate an export's arguments from those of its returned function. `IO`, `Task` and unsupported collection constructors produce diagnostics that retain their elaborated types for inspection. Analysis uses the pinned Nix or Docker engine and does not compile consumer adapters.
 
-For resource-containing values, select `resources` and an explicit `ownedAggregates` policy. The analyzer then projects resource identities, owned records and variants, containers, recursive values and synchronous callbacks through the shared ownership model. Its schema-4 Binding IR records borrowed inputs and explicitly leased results. It also preserves explicit input-transfer decisions from ordinary configuration or a reviewed API. C packages compile those decisions into [owner-consuming calls](../consume/c.md#transferred-inputs); C++ packages use [rvalue references](../consume/cpp.md#transferred-inputs), Rust packages use [mutable references](../consume/rust.md#transferred-inputs), and the other implemented bindings consume checked resource leases ([Python](../consume/python.md#transferred-inputs), [Ruby](../consume/ruby.md#transferred-inputs), [C#](../consume/dotnet.md#consuming-inputs), [Java](../consume/java.md#consuming-inputs), [Kotlin](../consume/kotlin.md#consuming-inputs), [Perl](../consume/perl.md#consuming-inputs), [native PHP and PHP-Wasm](../php.md#consuming-inputs), [JavaScript/TypeScript](../javascript-typescript.md#consuming-inputs), [WIT/WASI](../consume/wit-wasi.md#consuming-inputs)). These profiles also preserve [owner-anchored borrowed results](../publish/c.md#anchor-a-result-to-an-input), including the [WIT/WASI Component Model path](../consume/wit-wasi.md#borrowed-results). C, C++, Rust, Python, Ruby, C#, Java, Kotlin, Perl, native PHP, PHP-Wasm, JavaScript/TypeScript and WIT/WASI also support [receiver-bound results](../publish/c.md#export-methods-and-properties).
+For resource-containing values, select `resources` and an explicit `ownedAggregates` policy. The analyzer then projects resource identities, owned records and variants, containers, recursive values, and synchronous callbacks through the shared ownership model. Its schema-4 Binding IR records borrowed inputs and explicitly leased results. It also preserves explicit input-transfer decisions from ordinary configuration or a reviewed API. C packages compile those decisions into [owner-consuming calls](../consume/c.md#transferred-inputs); C++ packages use [rvalue references](../consume/cpp.md#transferred-inputs), Rust packages use [mutable references](../consume/rust.md#transferred-inputs), and the other implemented bindings consume checked resource leases ([Python](../consume/python.md#transferred-inputs), [Ruby](../consume/ruby.md#transferred-inputs), [C#](../consume/dotnet.md#consuming-inputs), [Java](../consume/java.md#consuming-inputs), [Kotlin](../consume/kotlin.md#consuming-inputs), [Perl](../consume/perl.md#consuming-inputs), [native PHP and PHP-Wasm](../php.md#consuming-inputs), [JavaScript/TypeScript](../javascript-typescript.md#consuming-inputs), [WIT/WASI](../consume/wit-wasi.md#consuming-inputs)). These profiles also preserve [owner-anchored borrowed results](../publish/c.md#anchor-a-result-to-an-input), including the [WIT/WASI Component Model path](../consume/wit-wasi.md#borrowed-results). C, C++, Rust, Python, Ruby, C#, Java, Kotlin, Perl, native PHP, PHP-Wasm, JavaScript/TypeScript and WIT/WASI also support [receiver-bound results](../publish/c.md#export-methods-and-properties).
 
 For C, C++, Rust, Python, Ruby, C#, Java, Kotlin, Perl, native PHP, PHP-Wasm,
 JavaScript/TypeScript and WIT/WASI, a nested
@@ -636,7 +640,7 @@ WIT/WASI callers pass the selected argument's original result owner through the
 generated C API; the bundled host validates it before and after the Component
 Model call.
 
-Schema-3 reviewed Binding IR can be validated without a compiler. Schema-4 ownership reviews are checked against freshly compiled Lean types, including resource identity, field order, callbacks and lifetimes. Builds [reconcile reviewed APIs](existing-package.md#compile-a-reviewed-contract) before compiling adapters. Combined builds require every selected profile to admit the same API; analysis alone does not establish target or installed-package support. The [consumer support contract](../consumer-support.v1.json) records those runtime checks.
+Schema-3 reviewed Binding IR can be validated without a compiler. Schema-4 ownership reviews are checked against freshly compiled Lean types, including resource identity, field order, callbacks, and lifetimes. Builds [reconcile reviewed APIs](existing-package.md#compile-a-reviewed-contract) before compiling adapters. Combined builds require every selected profile to admit the same API; analysis alone does not establish target or installed-package support. The [consumer support contract](../consumer-support.v1.json) records those runtime checks.
 
 ### Store application-owned objects in a record
 
@@ -742,6 +746,6 @@ Required questions identify the declaration, reason, and closed choices. Current
 | Duplicate public names | Qualify, rename, or exclude the conflicting names. |
 | Several Binding IR documents | Select the intended component. |
 
-Analysis stays noninteractive unless `--interactive` is supplied. The CLI does not rewrite Lean source or generate a guessed adapter. Resolve required questions before `build`.
+Analysis never prompts. It reports each required decision in `prompts` and exits with code 2; `--interactive` is recorded in the result and changes nothing else. The CLI does not rewrite Lean source or generate a guessed adapter. Resolve each reported decision in `lean-bridge.exports.json` or the Lean source, then run `analyze` again before `build`.
 
 The [analyzer contract](../../src/analyze/README.md) and [Binding IR contract](../../src/binding-ir/README.md) define those boundaries. For a blocked command, use the [diagnostic table](diagnostics.md#match-the-diagnostic).

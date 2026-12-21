@@ -46,7 +46,7 @@ Use [archive distribution](publish/archives.md) for approved tarballs and [signe
 - [From proof to browser result](concepts/lean-to-wasm.md) follows a guarantee through compilation.
 - [Read the benchmarks](concepts/benchmarks.md) explains the measurements.
 - [Use a demo's local API](demo-api.md) calls a compiled solver without its webpage.
-- [Run the algorithm collection](../demos/index.html) to change inputs and inspect results.
+- [Run the algorithm collection](../demos/) to change inputs and inspect results.
 
 ## Look up a contract
 
@@ -58,6 +58,8 @@ Use [archive distribution](publish/archives.md) for approved tarballs and [signe
 Read [Combine Lean packages](concepts/shared-runtime.md) and [Ownership and cleanup](concepts/ownership.md) when integrating resource APIs.
 
 ## Contributor workflow
+
+The [roadmap](roadmap.md) covers current work, the next release review, and longer-term research.
 
 [Contributing](../CONTRIBUTING.md) covers implementation, documentation, tests, demos, Lean Bridge releases, and site deployment. These procedures maintain the bridge itself.
 

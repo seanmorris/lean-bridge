@@ -4,25 +4,15 @@
  * @file
  */
 
-import createModule from "./runtime/lean-sweep-and-prune.mjs";
+import { packageLoader } from "../shared/package-loader.mjs";
+const loadModule = packageLoader("./runtime/lean-sweep-and-prune.mjs", import.meta.url);
+import { pack, unpack, some } from "../shared/packed-words.mjs";
 
 export const MAX_BOXES = 1024;
 const HEADER_WORDS = 6;
-let modulePromise;
 
-/** Initialize the shared Lean/Wasm runtime once. */
-export const initRuntime = () => {
-	const pending = modulePromise ??= createModule({ locateFile: path => path === "lean-sweep-and-prune.wasm"
-		? new URL("./runtime/lean-sweep-and-prune.wasm", import.meta.url).href : path
-	}).then(module => {
-		if(module._lean_sweep_runtime_init() !== 1) throw new Error("Lean runtime initialization failed");
-		return module;
-	}).catch(error => {
-		if(modulePromise === pending) modulePromise = undefined;
-		throw error;
-	});
-	return pending;
-};
+/** Initialize the shared Lean package once. */
+export const initRuntime = () => loadModule();
 
 /**
  * Snapshot boxes before awaiting; each call sorts and sweeps the complete snapshot.
@@ -47,44 +37,22 @@ export const prepareSweep = async request => {
 		for(let dimension = 0; dimension < dimensions; dimension++)
 			if(boxes[index + dimension] > boxes[index + dimensions + dimension])
 				throw new RangeError(`Box ${index / stride} has a lower coordinate above its upper coordinate`);
-	const module = await initRuntime();
-	const input = module._malloc(Math.max(4, boxes.byteLength));
-	if(!input) throw new Error("Unable to allocate box input");
-	let handle;
-	try
-	{
-		module.HEAPU8.set(new Uint8Array(boxes.buffer, boxes.byteOffset, boxes.byteLength), input);
-		handle = module._lean_sweep_prepare_c(input, boxes.length, dimensions, axis) >>> 0;
-	}
-	finally
-	{ module._free(input); }
-	if(!handle) throw new Error("Lean rejected the box snapshot");
+	const api = await initRuntime();
+	const problem = some(api.prepare(dimensions, axis, pack(boxes)));
 	const maximumPairs = count * (count - 1) / 2;
 	const capacity = HEADER_WORDS + 4 * maximumPairs;
-	const pointer = module._malloc(capacity * 4);
-	if(!pointer)
-	{
-		module._lean_sweep_release(handle);
-		throw new Error("Unable to allocate pair output");
-	}
-	let disposed = false;
 	const solve = () => {
-		if(disposed) throw new Error("Prepared boxes have been disposed");
-		const length = module._lean_sweep_run(handle, pointer, capacity) >>> 0;
+		if(problem.disposed) throw new Error("Prepared boxes have been disposed");
+		const wire = unpack(api.solve(problem));
+		const length = wire.length;
 		if(length < HEADER_WORDS || length > capacity) throw new Error("Invalid Lean pair output length");
-		const wire = module.HEAPU32.subarray(pointer >>> 2, (pointer >>> 2) + length);
 		if(wire[0] !== 0 || wire[1] !== count || wire[2] !== dimensions || wire[3] !== axis
 			|| wire[4] > maximumPairs || wire[5] > wire[4] || length !== HEADER_WORDS + 2 * (wire[4] + wire[5]))
 			throw new Error("Invalid Lean pair output header");
 		const split = HEADER_WORDS + 2 * wire[4];
 		return { candidates: wire.slice(HEADER_WORDS, split), overlaps: wire.slice(split) };
 	};
-	solve.dispose = () => {
-		if(disposed) return;
-		disposed = true;
-		module._lean_sweep_release(handle);
-		module._free(pointer);
-	};
+	solve.dispose = () => problem.dispose();
 	return solve;
 };
 

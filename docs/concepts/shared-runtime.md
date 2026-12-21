@@ -50,7 +50,7 @@ A browser worker has its own JavaScript realm. Importing the package in both a p
 
 Different installed runtime versions, duplicated module URLs, or separate bundles can also create separate instances. Sharing is a property of module resolution and compatible package identities, not a global singleton spanning the whole browser.
 
-Standalone demo adapters bundle their own compiled runtime artifacts. Dijkstra and flood fill do not share a heap merely because they appear on one site. Their [local API reference](../reference/algorithms.md) is a different distribution path from prepared component packages.
+The [gallery adapters](../reference/algorithms.md) import components built against the same loader and Wasm runtime in `demos/shared/`. When Dijkstra and flood fill load in the same document, the browser can reuse that module. Navigating to another demo loads a new document with its own runtime instance.
 
 ## Package and operate it
 

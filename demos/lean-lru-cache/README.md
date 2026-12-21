@@ -1,5 +1,7 @@
 # Proven LRU cache
 
+The [generated npm package](../packages.md) exposes [RecentItems.lean](./RecentItems.lean). See [example.mjs](./example.mjs) for an installed call. Run `bash demos/lean-lru-cache/build.sh --package` from the repository root to rebuild it after preparing the shared runtime.
+
 An editable request timeline backed by a generic bounded Lean key/value cache.
 Click a resource to request it, step through a sequence, or run it automatically.
 Click any timeline entry to replay the cache up to that request. Change capacity

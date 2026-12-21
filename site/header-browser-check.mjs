@@ -34,6 +34,8 @@ export const checkSiteHeaders = async (browser, baseURL) => {
 			await page.goto(target(route));
 			await page.locator(".site-header").waitFor();
 			assert.equal(await page.locator(".site-header").count(), 1, `${route}: one header`);
+			await page.locator(".site-header #doc-search").waitFor();
+			assert.equal(await page.locator("#doc-search").count(), 1, `${route}: one documentation search`);
 			assert.equal(await page.locator(".portfolio-nav").count(), 0, `${route}: no legacy header`);
 			assert.equal(await page.locator(".site-brand").getAttribute("href"), new URL(baseURL).pathname);
 			assert.equal(await page.locator(".site-brand span").textContent(), "Lean Bridge");
@@ -58,7 +60,7 @@ export const checkSiteHeaders = async (browser, baseURL) => {
 				const appearance = await page.evaluate(desktop => {
 					const selectors = [
 						".site-header", ".site-header-inner", ".site-brand"
-						, ".site-brand b", ".site-brand span"
+						, ".site-brand b", ".site-brand span", "#doc-search"
 						, desktop ? ".site-links" : ".mobile-navigation summary"
 					];
 					return selectors.map(selector => {

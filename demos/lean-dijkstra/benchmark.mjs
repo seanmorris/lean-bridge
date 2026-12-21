@@ -5,16 +5,20 @@
  */
 
 import { performance } from "node:perf_hooks";
+import { runBenchmarkCases } from "../shared/node-benchmark.mjs";
 
 import { ready, shortestPath } from "./runtime.mjs";
 
 const workloads = [
-	{ width: 12, height: 8, samples: 30, maximumMedianMs: 0.75 }
-	, { width: 14, height: 9, samples: 20, maximumMedianMs: 0.75 }
-	, { width: 20, height: 12, samples: 12, maximumMedianMs: 1 }
-	, { width: 28, height: 18, samples: 6, maximumMedianMs: 1.5 }
+	{ width: 12, height: 8, maximumMedianMs: 0.75 }
+	, { width: 14, height: 9, maximumMedianMs: 0.75 }
+	, { width: 20, height: 12, maximumMedianMs: 1 }
+	, { width: 28, height: 18, maximumMedianMs: 1.5 }
 ];
 
+// A fresh side module tiers up during the first calls. Use a fixed warm-up
+// independent of measured times and sample every graph equally.
+const warmups = 50;
 const overriddenSamples = Number.parseInt(process.env.LEAN_DIJKSTRA_BENCH_ITERATIONS ?? "", 10);
 const invalidSampleOverride = process.env.LEAN_DIJKSTRA_BENCH_ITERATIONS !== undefined
 	&& (!Number.isInteger(overriddenSamples) || overriddenSamples < 1);
@@ -92,10 +96,14 @@ const runWorkload = async workload => {
 		, start: 0
 		, target: graph.vertexCount - 1
 	};
-	let warmPath;
-	for(let index = 0; index < 5; index += 1) warmPath = await shortestPath(request);
+	const warmPath = await shortestPath(request);
 	const expectedCost = validatePath(graph, warmPath);
-	const sampleCount = Number.isInteger(overriddenSamples) ? overriddenSamples : workload.samples;
+	for(let index = 1; index < warmups; index++)
+	{
+		if(validatePath(graph, await shortestPath(request)) !== expectedCost)
+			throw new Error("benchmark path cost changed during warm-up");
+	}
+	const sampleCount = Number.isInteger(overriddenSamples) ? overriddenSamples : 100;
 	const durations = [];
 	let checksum = 0;
 	for(let sample = 0; sample < sampleCount; sample += 1)
@@ -127,23 +135,13 @@ const initializationStarted = performance.now();
 await ready();
 const initializationMs = performance.now() - initializationStarted;
 const results = [];
-for(const workload of workloads)
-{
-	const result = await runWorkload(workload);
-	results.push(result);
-	if(process.argv.includes("--assert") && result.medianMs > result.maximumMedianMs)
-	{
-		throw new Error(
-			`${result.case} median ${result.medianMs.toFixed(2)} ms exceeds `
-			+ `${result.maximumMedianMs.toFixed(2)} ms regression budget`,
-		);
-	}
-}
+await runBenchmarkCases(workloads, async workload => { results.push(await runWorkload(workload)); });
 
 const report = {
 	schemaVersion: 1
 	, runtime: `Node ${process.versions.node}`
 	, scope: "warm end-to-end JS API: CSR copies, Lean Dijkstra, certificate check, result copy"
+	, warmups
 	, initializationMs
 	, results
 };
@@ -173,4 +171,12 @@ else
 		];
 		process.stdout.write(`${columns.join("  ")}\n`);
 	}
+}
+if(process.argv.includes("--assert"))
+{
+	const failures = results.filter(row => row.medianMs > row.maximumMedianMs);
+	if(failures.length)
+		throw new Error(failures.map(row =>
+			`${row.case} median ${row.medianMs.toFixed(2)} ms exceeds ${row.maximumMedianMs} ms regression budget`
+		).join("\n"));
 }

@@ -6,6 +6,7 @@
  * @file
  */
 
+import { auditChecks } from "../site/audit-checks.mjs";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { createServer } from "node:http";
@@ -15,6 +16,7 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { chromium, firefox, webkit } from "playwright";
 import { demos } from "../site/registry.mjs";
+import { waitForWorkbench } from "../site/workbench-readiness.mjs";
 import { checkUnionFindBenchmarkScheduling } from "../site/union-find-benchmark-check.mjs";
 
 const repository = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -60,6 +62,7 @@ const origin = `http://127.0.0.1:${server.address().port}`;
 const base = origin + prefix;
 const report = { createdAt: new Date().toISOString(), status: "running", engines: [], checks: [] };
 const execute = promisify(execFile);
+const audit = auditChecks(report);
 await mkdir(output, { recursive: true });
 
 const checkLayout = async (page, label) => {
@@ -106,7 +109,12 @@ const auditDemo = async (browser, engine, demo) => {
 		});
 		assert.deepEqual(duplicateIds, [], `${demo.slug}: unique IDs`);
 		await checkLayout(page, `${engine}/${demo.slug}`);
-		await page.locator("[data-benchmark-run]").scrollIntoViewIfNeeded();
+		// Mounting a package and loading fonts can move the panel after the
+		// viewport sweep. Center the observed panel, not just its run button.
+		await waitForWorkbench(page, demo.slug);
+		await page.evaluate(() => globalThis.document.fonts.ready.then(() => undefined));
+		await page.locator("#browser-benchmark").evaluate(panel =>
+			panel.scrollIntoView({ block: "center", behavior: "instant" }));
 		await page.waitForFunction(() => globalThis.document.querySelector("[data-benchmark-progress]").textContent
 			!== "Waiting to enter view");
 		await page.locator("[data-benchmark-cancel]").evaluate(button => { if(!button.disabled) button.click(); });
@@ -115,7 +123,7 @@ const auditDemo = async (browser, engine, demo) => {
 			globalThis.dispatchEvent(new globalThis.PageTransitionEvent("pagehide", { persisted: true }));
 			globalThis.dispatchEvent(new globalThis.PageTransitionEvent("pageshow", { persisted: true }));
 		});
-		assert.equal(await page.locator("[data-benchmark-progress]").textContent(), "Cancelled");
+		assert.equal(await page.locator("[data-benchmark-progress]").textContent(), "Canceled");
 		await page.locator("[data-benchmark-run]").click();
 		await page.waitForFunction(() => /Completed|failed/u.test(
 			globalThis.document.querySelector("[data-benchmark-progress]").textContent), null, { timeout: 120000 });
@@ -151,7 +159,13 @@ const auditDemo = async (browser, engine, demo) => {
 	}
 	catch(error)
 	{
-		await page.screenshot({ path: resolve(output, `${engine}-${demo.slug}.png`), fullPage: true });
+		// A stalled renderer can also block screenshots. Keep the original
+		// failure and browser errors even when the diagnostic capture fails.
+		console.error(`${engine}/${demo.slug}`, error, errors);
+		try
+		{ await page.screenshot({ path: resolve(output, `${engine}-${demo.slug}.png`), timeout: 5000 }); }
+		catch(captureError)
+		{ console.warn("Could not capture the failing viewport:", captureError.message); }
 		throw error;
 	}
 	finally
@@ -163,15 +177,21 @@ const auditFailures = async browser => {
 	const errors = [];
 	page.on("pageerror", error => errors.push(error.message));
 	await page.route("**/build-identity.json", route => route.abort());
-	await page.goto(base);
+	await page.goto(base + "demos/");
 	await page.waitForFunction(count => globalThis.document.querySelectorAll(".demo-card").length === count, manifest.demos.length);
 	await page.route("**/manifest.json", route => route.fulfill({ status: 503, body: "Unavailable" }));
 	await page.reload();
 	await page.waitForFunction(() => globalThis.document.querySelector("#build-identity").textContent.includes("Source"));
 	assert.equal(await page.locator(".demo-card").count(), manifest.demos.length);
+	const showSweepProof = async () => {
+		await page.locator(".proof-section").scrollIntoViewIfNeeded();
+		// Proof errors can arrive before Wasm finishes loading. Reloading then
+		// cancels the download, which WebKit reports as an access-control error.
+		await waitForWorkbench(page, "lean-sweep-and-prune");
+	};
 	await page.route("**/Sweep.lean", route => route.fulfill({ status: 404, body: "Missing" }));
 	await page.goto(base + "demos/lean-sweep-and-prune/");
-	await page.locator(".proof-section").scrollIntoViewIfNeeded();
+	await showSweepProof();
 	await page.waitForFunction(() => globalThis.document.querySelector("#audit-status").textContent === "Proof receipt unavailable");
 	assert.equal(await page.locator("#copy-source").isDisabled(), true);
 	assert.equal(await page.locator("#launch-wasm").isDisabled(), true);
@@ -181,7 +201,7 @@ const auditFailures = async browser => {
 		await route.fulfill({ response, body: (await response.text()) + "\n-- changed source\n" });
 	});
 	await page.reload();
-	await page.locator(".proof-section").scrollIntoViewIfNeeded();
+	await showSweepProof();
 	await page.waitForFunction(() => globalThis.document.querySelector("#audit-status").textContent === "Proof receipt unavailable");
 	assert.equal(await page.locator("#launch-lean-web").isDisabled(), true);
 	await page.unroute("**/Sweep.lean");
@@ -190,7 +210,7 @@ const auditFailures = async browser => {
 	await page.route("**/Sweep.lean", async route => { await delayed; await route.continue(); });
 	const requested = page.waitForRequest("**/Sweep.lean");
 	await page.reload({ waitUntil: "domcontentloaded" });
-	await page.locator(".proof-section").scrollIntoViewIfNeeded();
+	await showSweepProof();
 	await requested;
 	await page.waitForFunction(() => globalThis.document.querySelector("#proof-code").getAttribute("aria-busy") === "true");
 	assert.equal(await page.locator("#copy-source").isDisabled(), true);
@@ -203,7 +223,7 @@ const auditFailures = async browser => {
 	await page.unroute("**/Sweep.lean");
 	await page.route("**/Sweep.lean", route => route.fulfill({ status: 404, body: "Missing after reload" }));
 	await page.reload();
-	await page.locator(".proof-section").scrollIntoViewIfNeeded();
+	await showSweepProof();
 	await page.waitForFunction(() => globalThis.document.querySelector("#audit-status").textContent === "Proof receipt unavailable");
 	assert.equal(await page.locator("#copy-source").isDisabled(), true);
 	for(const tab of await page.locator(".source-tab").all()) assert.equal(await tab.isDisabled(), true);
@@ -213,7 +233,7 @@ const auditFailures = async browser => {
 	await page.unroute("**/Sweep.lean");
 	await page.addInitScript(() => { delete globalThis.CompressionStream; });
 	await page.reload();
-	await page.locator(".proof-section").scrollIntoViewIfNeeded();
+	await showSweepProof();
 	await page.waitForFunction(() => !globalThis.document.querySelector("#launch-lean-web").disabled);
 	assert.equal(await page.locator("#launch-wasm").isDisabled(), true);
 	assert.equal(await page.locator("#audit-status").textContent(), "Source matches checked build");
@@ -269,16 +289,21 @@ try
 		try
 		{
 			report.engines.push({ name: engine, version: browser.version() });
-			const noScript = await browser.newPage({ javaScriptEnabled: false });
-			await noScript.goto(base);
-			assert.equal(await noScript.locator(".demo-card").count(), manifest.demos.length);
-			await checkLayout(noScript, `${engine}/gallery-without-JS`);
-			await noScript.close();
-			for(const demo of manifest.demos) await auditDemo(browser, engine, demo);
-			const scheduling = await checkUnionFindBenchmarkScheduling(browser, base);
-			report.checks.push({ engine, script: "union-find-benchmark-scheduling", ...scheduling });
-			console.log(`PASS ${engine}: union-find benchmark waits for visibility and settled animation`);
-			await auditFailures(browser);
+			await audit.check(engine, "Static gallery", async () => {
+				const noScript = await browser.newPage({ javaScriptEnabled: false });
+				await noScript.goto(base + "demos/");
+				assert.equal(await noScript.locator(".demo-card").count(), manifest.demos.length);
+				await checkLayout(noScript, `${engine}/gallery-without-JS`);
+				await noScript.close();
+			});
+			for(const demo of manifest.demos)
+				await audit.check(engine, demo.slug, () => auditDemo(browser, engine, demo));
+			await audit.check(engine, "Union Find scheduling", async () => {
+				const scheduling = await checkUnionFindBenchmarkScheduling(browser, base);
+				report.checks.push({ engine, script: "union-find-benchmark-scheduling", ...scheduling });
+				console.log(`PASS ${engine}: union-find benchmark waits for visibility and settled animation`);
+			});
+			await audit.check(engine, "Failure recovery", () => auditFailures(browser));
 			if(engine === "chromium")
 			{
 				const checks = [
@@ -292,18 +317,21 @@ try
 				];
 				for(const [script, route] of checks)
 				{
-					const result = await execute(process.execPath, [resolve(repository, "demos", script), base + route], {
-						cwd: repository, timeout: 180000
-						, env: { ...process.env, CHROMIUM_PATH: executablePath ?? chromium.executablePath() }
+					await audit.check(engine, script, async () => {
+						const result = await execute(process.execPath, [resolve(repository, "demos", script), base + route], {
+							cwd: repository, timeout: 180000
+							, env: { ...process.env, CHROMIUM_PATH: executablePath ?? chromium.executablePath() }
+						});
+						process.stdout.write(result.stdout);
+						report.checks.push({ engine, script, status: "passed" });
 					});
-					process.stdout.write(result.stdout);
-					report.checks.push({ engine, script, status: "passed" });
 				}
 			}
 		}
 		finally
 		{ await browser.close(); }
 	}
+	audit.finish();
 	report.status = "passed";
 }
 catch(error)
@@ -314,6 +342,7 @@ catch(error)
 }
 finally
 {
-	await writeFile(resolve(output, "report.json"), JSON.stringify(report, null, 2) + "\n");
+	const name = process.env.PAGES_AUDIT_ENGINE ? `report-${report.engines[0]?.name}.json` : "report.json";
+	await writeFile(resolve(output, name), JSON.stringify(report, null, 2) + "\n");
 	await new Promise(resolve => server.close(resolve));
 }

@@ -22,7 +22,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		name, canvas: byId(`${name}-map`), result: null, elapsed: 0
 	}));
 	const colors = {
-		0: "#050b12", 1: "#1a2a3d", 4: "#294a36", 9: "#1d4663"
+		0: "#09111f", 1: "#10283d", 4: "#1f3a2e", 9: "#2a5f7d"
 	};
 	const toolDescriptions = {
 		wall: "Wall tool: drag on either map to paint walls. Choose Erase to remove them."
@@ -85,13 +85,13 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 			context.fillRect(x + .5, y + .5, tileWidth - 1, tileHeight - 1);
 			if(cost === TERRAIN.wall)
 			{
-				context.strokeStyle = "#243446";
+				context.strokeStyle = "#213148";
 				context.lineWidth = .7;
 				context.strokeRect(x + 1, y + 1, tileWidth - 2, tileHeight - 2);
 			}
 			else if(cost === TERRAIN.forest)
 			{
-				context.fillStyle = "#527959";
+				context.fillStyle = "#386546";
 				context.beginPath();
 				context.moveTo(x + tileWidth * .5, y + tileHeight * .27);
 				context.lineTo(x + tileWidth * .73, y + tileHeight * .7);
@@ -100,7 +100,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 			}
 			else if(cost === TERRAIN.water)
 			{
-				context.strokeStyle = "#4f7995";
+				context.strokeStyle = "#586a82";
 				context.lineWidth = Math.max(.7, unit * .055);
 				for(const offset of [.39, .62])
 				{
@@ -113,9 +113,9 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 			}
 			if(cost !== TERRAIN.wall && inspected.has(vertex))
 			{
-				context.fillStyle = name === "astar" ? "rgba(177,218,113,.23)" : "rgba(116,187,236,.24)";
+				context.fillStyle = name === "astar" ? "rgba(173,247,182,.23)" : "rgba(114,216,255,.24)";
 				context.fillRect(x + .5, y + .5, tileWidth - 1, tileHeight - 1);
-				context.fillStyle = name === "astar" ? "#b4d98c" : "#9ccbeb";
+				context.fillStyle = name === "astar" ? "#adf7b6" : "#a6e9ff";
 				context.beginPath();
 				context.arc(x + tileWidth * .5, y + tileHeight * .5, Math.max(.6, unit * .06), 0, Math.PI * 2);
 				context.fill();
@@ -123,6 +123,8 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		}
 		if(result?.kind === "path" && result.path.length > 1)
 		{
+			// Route caps, joins and shadows must not affect terrain on the next frame.
+			context.save();
 			context.beginPath();
 			result.path.forEach((vertex, index) => {
 				const x = (vertex % terrain.columns + .5) * tileWidth;
@@ -132,19 +134,19 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 			});
 			context.lineJoin = "round";
 			context.lineCap = "round";
-			context.strokeStyle = "#132232";
+			context.strokeStyle = "#101d31";
 			context.lineWidth = Math.max(4, unit * .42);
 			context.stroke();
-			context.strokeStyle = "#ffe9a4";
+			context.strokeStyle = "#ffe6a3";
 			context.lineWidth = Math.max(2, unit * .2);
-			context.shadowColor = "rgba(255,220,120,.55)";
+			context.shadowColor = "rgba(255,211,110,.55)";
 			context.shadowBlur = 7;
 			context.stroke();
-			context.shadowBlur = 0;
+			context.restore();
 		}
 		for(const [vertex, label, color] of [
-			[terrain.start, "S", "#d4f4a9"]
-			, [terrain.target, terrain.start === terrain.target ? "S/G" : "G", "#ffdda6"]
+			[terrain.start, "S", "#c5f5cd"]
+			, [terrain.target, terrain.start === terrain.target ? "S/G" : "G", "#ffe6a3"]
 		]) {
 			const x = (vertex % terrain.columns + .5) * tileWidth;
 			const y = (Math.floor(vertex / terrain.columns) + .5) * tileHeight;
@@ -153,9 +155,9 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 			context.fillStyle = color;
 			context.fill();
 			context.lineWidth = Math.max(1.2, unit * .08);
-			context.strokeStyle = "#071422";
+			context.strokeStyle = "#09111f";
 			context.stroke();
-			context.fillStyle = "#102331";
+			context.fillStyle = "#10283d";
 			context.font = `800 ${Math.max(7, unit * (label === "S/G" ? .4 : .57))}px ui-sans-serif, system-ui, sans-serif`;
 			context.textAlign = "center";
 			context.textBaseline = "middle";
@@ -163,7 +165,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		}
 		if(cursor !== null)
 		{
-			context.strokeStyle = "#f4f6e4";
+			context.strokeStyle = "#e3f8e6";
 			context.lineWidth = 1.5;
 			context.strokeRect((cursor % terrain.columns) * tileWidth + 1.2,
 				Math.floor(cursor / terrain.columns) * tileHeight + 1.2, tileWidth - 2.4, tileHeight - 2.4);
@@ -190,10 +192,13 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		byId("search-saving-label").textContent = `${savings < 0 ? "more" : "fewer"} tiles inspected`;
 		if(bothFound && astar.cost === dijkstra.cost)
 		{
+			// When A* inspected fewer tiles the title gives both counts, so the line under it does not repeat them.
+			const fewer = strength !== 0 && savings > 0;
 			byId("result-title").textContent = strength === 0
 				? "At 0%, A* searches like Dijkstra."
-				: savings > 0 ? `Same route cost. ${Math.round(savings)}% fewer tiles inspected.` : "Both searches found the lowest-cost route.";
-			byId("result-copy").textContent = `Both routes cost ${astar.cost}. A* inspected ${astar.expanded.length} tiles; Dijkstra inspected ${dijkstra.expanded.length}. Change the terrain or move the goal to compare another search.`;
+				: fewer ? `A* found a route of the same cost after inspecting ${astar.expanded.length} tiles instead of ${dijkstra.expanded.length}.`
+					: "Both searches found the lowest-cost route.";
+			byId("result-copy").textContent = `Both routes cost ${astar.cost}. ${fewer ? "" : `A* inspected ${astar.expanded.length} tiles; Dijkstra inspected ${dijkstra.expanded.length}. `}Change the terrain or move the goal to compare another search.`;
 		}
 		else if(astar.kind === "unreachable" && dijkstra.kind === "unreachable")
 		{

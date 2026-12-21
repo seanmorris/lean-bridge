@@ -1,6 +1,6 @@
 # Use a Lean package from C++
 
-Ordinary-source C++ releases include a generated header, C API, component library and matching Lean runtime. The package README and `lean-bridge-package.json` give its namespace, CMake target and pkg-config name. Loading the package initializes Lean automatically; no separate C package or Lean installation is needed. The walkthrough below uses Alpha's prepared example. Authors can [build C++ packages from ordinary Lean source](../publish/cpp.md#build-an-ordinary-lean-project).
+Ordinary-source C++ releases include a generated header, C API, component library, and matching Lean runtime. The package README and `lean-bridge-package.json` give its namespace, CMake target, and pkg-config name. Loading the package initializes Lean automatically; no separate C package or Lean installation is needed. The walkthrough below uses Alpha's prepared example. Authors can [build C++ packages from ordinary Lean source](../publish/cpp.md#build-an-ordinary-lean-project).
 
 The Alpha C++20 package provides typed values and move-only RAII wrappers over the compiled Lean component. CMake links the component and its shared runtime through one imported target. Ordinary-source and reviewed primitive packages also provide typed callbacks and move-only `LeanClosure` values.
 
@@ -183,7 +183,7 @@ both include the matching reference registry and Lean runtime.
 
 A record holding application objects is a value type nested in the binding.
 In the Gauge package, `Binding<Meter>::Pair` holds two `std::shared_ptr<Meter>`
-values, a byte vector and a multiprecision integer:
+values, a byte vector, and a multiprecision integer:
 
 ```cpp
 using Api = lean_bridge::workshop::Binding<Meter>;
@@ -245,13 +245,13 @@ wait is appropriate. A stream waits for `.next()` before requesting an item;
 only one pull can be outstanding. `std::nullopt` means exhaustion. A returned
 `Result<T,E>` is a variant of `Ok<T>` and `Err<E>`: either branch can be a
 stream item. Catch `IOError` for a Lean IO failure, `StartError<E>` for a typed
-factory failure and `StepError<E>` for a typed pull failure. Each carries the
+factory failure, and `StepError<E>` for a typed pull failure. Each carries the
 Lean declaration and its payload or message.
 
 Tasks and streams are move-only. Scope exit or explicit `.cancel()` / `.close()`
 requests cleanup without waiting for non-cooperative work. A pending waiter
 receives `Cancelled`; a second waiter on the same operation receives `Busy`.
-Start, await and resume on the process main thread. Dropping an owner on a
+Start, await, and resume on the process main thread. Dropping an owner on a
 worker sends cleanup to the main thread; it runs when the dispatcher pumps or
 the application next enters a generated function. `Routine<T>::get()` drives bridge waits with
 `poll(2)`, not a timer or one thread per task. A host with its own coroutine
@@ -275,7 +275,7 @@ queues release for the main dispatcher. See the [installed C++ example](../../te
 
 In packages that export `Nat` or `Int`, the namespace defines `Nat` and
 `Int` as `boost::multiprecision::cpp_int`. Pass an integer by const reference;
-the call copies it before returning. Task results, stream items and typed
+the call copies it before returning. Task results, stream items, and typed
 exceptions own their values. A negative `Nat` throws `std::invalid_argument`.
 Magnitudes count in 64-bit words toward the 16 MiB input copy budget shared
 by the call’s arguments; an oversized input or result throws `std::length_error`.
@@ -309,7 +309,7 @@ inline std::string guide_example() {
 
 The future owns the callable, including a move-only capture. For early
 revocation, pass a `RetainedCallback<R(A)>` and call its `.close()`. A call
-already executing can finish; the next one throws `CallbackClosed`. Cancelling
+already executing can finish; the next one throws `CallbackClosed`. Canceling
 the future releases its copy without invoking a queued callback.
 
 If Lean propagates a callback's original `std::exception`, the future rethrows
@@ -364,7 +364,7 @@ cover both source paths and verify cleanup when C++ result allocation throws.
 
 ### Lists
 
-Lean `List T` uses owned `std::vector<T>`, including `std::vector<bool>`. Lists preserve order, duplicates and nested copied values. Inputs stay alive for the call, and returned vectors own independent copies. The contract retains the distinction between Lean Lists and Arrays. The [installed List checks](../evidence/native-lists-20260920.md) cover both source paths. Lists also work as synchronous callback and returned-closure arguments and results.
+Lean `List T` uses owned `std::vector<T>`, including `std::vector<bool>`. Lists preserve order, duplicates, and nested copied values. Inputs stay alive for the call, and returned vectors own independent copies. The contract retains the distinction between Lean Lists and Arrays. The [installed List checks](../evidence/native-lists-20260920.md) cover both source paths. Lists also work as synchronous callback and returned-closure arguments and results.
 
 ### Named aliases
 
@@ -374,10 +374,10 @@ Aliases of copied records and containers reuse their generated C++ types, so an
 alias of `Array (List UInt32)` uses `std::vector<std::vector<uint32_t>>`.
 
 Use aliases as their target values. They add no wrapper or conversion and keep
-the target's validation, copying and automatic cleanup. An alias of `Nat` still
+the target's validation, copying, and automatic cleanup. An alias of `Nat` still
 rejects a negative input. The
 [installed alias checks](../evidence/native-aliases-20260921.md) cover all nineteen
-primitives, chains, records and nested containers on both build paths.
+primitives, chains, records, and nested containers on both build paths.
 
 ### Exact integers and callable APIs
 
@@ -408,7 +408,7 @@ Callbacks receive owned values and return the declared type exactly. The explici
 
 Returned `LeanClosure<Result(Args...)>` values are move-only. Use `call(...)` or `operator()`, let destruction release them, or call `close()` explicitly. Repeated close is safe; `is_closed()` also identifies moved-from values. Invocation and explicit close must stay on the creating thread. Moving a closure to another thread does not make it callable there. Shared-object access still follows C++ synchronization rules. Start a fresh process after `fork` before using Lean.
 
-The [installed primitive checks](../evidence/cpp-callables-20260919.md) cover all nineteen primitives, both source paths, invalid conversions, exceptions and allocation failures. Alpha's older named `Transform` wrapper below is a separate example API.
+The [installed primitive checks](../evidence/cpp-callables-20260919.md) cover all nineteen primitives, both source paths, invalid conversions, exceptions, and allocation failures. Alpha's older named `Transform` wrapper below is a separate example API.
 
 ### Bounded integers
 
@@ -437,7 +437,7 @@ For a host callback whose result contains a selected `Subtype`, use
 result type. It is validated before Lean or the callback runs; an invalid
 recovery throws `Error` without invoking the callback. Lean independently runs
 the selected constructor on the actual result. Rejection preserves the first
-error, suppresses later callbacks in that call and leaves the caller's output
+error, suppresses later callbacks in that call, and leaves the caller's output
 unchanged. The recovery completes Lean's failure path and is never returned as
 success. A returned Lean closure validates selected `Subtype` arguments before
 its body runs and remains usable after a rejected call.
@@ -452,7 +452,7 @@ reply that fails either constructor throws `Error` with
 later calls usable. Records Lean produces for the host, as callback arguments
 or returned-closure results, are the same value records without proof fields.
 A returned Lean closure constructs its checked-record arguments before its
-body runs, and records inside `std::optional`, `std::vector` or the generated
+body runs, and records inside `std::optional`, `std::vector`, or the generated
 result type keep the direction of their site. The
 `callback-checked-record-native` workflow describes the installed acceptance.
 
@@ -462,19 +462,19 @@ Use the generated value record with its payload fields: `Interval` has `lo` and 
 
 The constructor selected by the package validates each input site before Lean receives the record. It rejects invalid intervals, lengths and bounds, or normalizes a copied payload without changing your input. The same record type can use different constructors at different functions. Results expose fields from a record Lean already constructed, including packages with no checked input.
 
-The [top-level runs](../evidence/checked-records-20261008/receipt.json) cover these ordinary, reviewed and result-only mappings. The [nested C/C++ archive](../evidence/nested-checked-record-native-20261016/index.json) adds a `Packet` with `Fin 10` and checked `Nat` subtype fields. Full packages cover direct and repeated inputs, vectors, Lists, options, pairs, both result branches, enclosing record fields and active variant fields. Separate result-only packages return vectors and options of `Packet` without input constructors. Every input site keeps its own record and nested-field constructor.
+The [top-level runs](../evidence/checked-records-20261008/receipt.json) cover these ordinary, reviewed, and result-only mappings. The [nested C/C++ archive](../evidence/nested-checked-record-native-20261016/index.json) adds a `Packet` with `Fin 10` and checked `Nat` subtype fields. Full packages cover direct and repeated inputs, vectors, Lists, options, pairs, both result branches, enclosing record fields and active variant fields. Separate result-only packages return vectors and options of `Packet` without input constructors. Every input site keeps its own record and nested-field constructor.
 
 All four ordinary/reviewed and full/result-only selections reproduce complete packages from two author roots, install offline after author removal and replay the independent C++20 caller unchanged after physical relocation. Invalid graphs preserve caller values before a later valid call proves recovery. The local runs used Linux x64/glibc 2.36 and do not establish execution at the glibc 2.38 release floor. The [recurring workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nested-checked-record-native.yml) requires the same four selections at that floor. [Inherited checked-record acceptance](../evidence/inherited-checked-record-promotion-20261018.md) separately covers the tested proof-free `Span → Ticket → Stamped` chain.
 
-The [recursive checked-record acceptance](../evidence/recursive-checked-record-promotion-20261018.md) separately covers the tested finite self-recursive `Packet` and mutually recursive `Envelope`/`Step` graphs in C++ on both source routes. The retained full and result-only packages preserve aliases, vectors, options and active variants; validate checked `Nat` and `Fin 3` fields; erase proofs; preserve rejected values; recover on the next valid call; and return constructor-free copied results.
+The [recursive checked-record acceptance](../evidence/recursive-checked-record-promotion-20261018.md) separately covers the tested finite self-recursive `Packet` and mutually recursive `Envelope`/`Step` graphs in C++ on both source routes. The retained full and result-only packages preserve aliases, vectors, options, and active variants; validate checked `Nat` and `Fin 3` fields; erase proofs; preserve rejected values; recover on the next valid call; and return constructor-free copied results.
 
-The [hosted zero-payload archive](../evidence/zero-payload-checked-record-native-20261021.md) covers proof-only `Witness`, Unit-bearing `Token`, plain empty `Marker`, options, arrays and active/inactive variant branches at copied parameters and results. C++ exposes `Witness` and `Marker` as distinct nominal empty structures; `Token` still carries its Unit field. Full packages run the selected nullary Lean constructor, preserve rejected inputs and recover; result-only packages return the same proof-erased carriers without input-constructor metadata. The run passed on glibc 2.39 with a glibc 2.38 package floor.
+The [hosted zero-payload archive](../evidence/zero-payload-checked-record-native-20261021.md) covers proof-only `Witness`, Unit-bearing `Token`, plain empty `Marker`, options, arrays, and active/inactive variant branches at copied parameters and results. C++ exposes `Witness` and `Marker` as distinct nominal empty structures; `Token` still carries its Unit field. Full packages run the selected nullary Lean constructor, preserve rejected inputs, and recover; result-only packages return the same proof-erased carriers without input-constructor metadata. The run passed on glibc 2.39 with a glibc 2.38 package floor.
 
-Other recursive graph shapes, generic checked records, value-carrying receiver-dependent inherited fields, other index kinds, open dependent records, zero-payload callback forms, other recursive callback positions, owned positions, retained identity, cyclic host objects and other zero-payload shapes remain unreviewed.
+Other recursive graph shapes, generic checked records, value-carrying receiver-dependent inherited fields, other index kinds, open dependent records, zero-payload callback forms, other recursive callback positions, owned positions, retained identity, cyclic host objects, and other zero-payload shapes remain unreviewed.
 
 ### Structured callbacks and closures
 
-Callbacks and returned closures also accept arrays, Lists, options, results, products, copied records, tagged variants and their aliases. They use the same owned C++ types as ordinary calls. A callback can return a different constructor or container size. Returned Lean closures retain independent copies of captured values.
+Callbacks and returned closures also accept arrays, Lists, options, results, products, copied records, tagged variants, and their aliases. They use the same owned C++ types as ordinary calls. A callback can return a different constructor or container size. Returned Lean closures retain independent copies of captured values.
 
 For the [structured callable fixture](../../tests/fixtures/onboarding/structured-callables/Structured.lean), save `structured.cpp`:
 
@@ -502,12 +502,12 @@ int main() {
 
 Use the archive's CMake target or pkg-config flags to compile it. Callback results must have the declared value type, not a borrowed reference. C++ exceptions retain their original type when rethrown; partial conversions release their storage before the exception reaches the caller.
 
-The [installed structured checks](../evidence/cpp-structured-callables-20260924.md) cover all eight acyclic shapes on both source paths, nested empty and nonempty constructors, allocation failures and compiler-free deployment. These signatures allow acyclic copied types up to 32 levels deep and share the 16 MiB native conversion budget. Recursive callback values use the graph API below. Resources inside copied values, nested callback identities and asynchronous calls remain unsupported.
+The [installed structured checks](../evidence/cpp-structured-callables-20260924.md) cover all eight acyclic shapes on both source paths, nested empty and nonempty constructors, allocation failures, and compiler-free deployment. These signatures allow acyclic copied types up to 32 levels deep and share the 16 MiB native conversion budget. Recursive callback values use the graph API below. This structured-callable profile does not place callback identities inside copied values or make calls asynchronous. Values that carry resources use the [resource-containing values](#resource-containing-values) API, and tasks have [their own section](#await-a-task-or-pull-a-stream).
 
 ### Recursive callbacks
 
 Recursive callbacks use the same named variants and owned containers as ordinary
-recursive calls. Arguments, returned values and captured values own independent
+recursive calls. Arguments, returned values, and captured values own independent
 copies. For the [publisher example](../publish/c.md#export-recursive-callbacks),
 save `recursive-callables.cpp`:
 
@@ -536,14 +536,14 @@ int main() {
 
 Compile with the installed archive's CMake target or pkg-config flags. The program
 prints `43`. Recursive callbacks keep the same exact return-type checking,
-exception propagation and creator-thread closure rules as other C++ callbacks.
-They share the graph's 128-level, 262,144-node and 16 MiB native-copy limits across
-arguments, callbacks and results. Each constructor or container edge counts
+exception propagation, and creator-thread closure rules as other C++ callbacks.
+They share the graph's 128-level, 262,144-node, and 16 MiB native-copy limits across
+arguments, callbacks, and results. Each constructor or container edge counts
 toward depth; the 64-active-call and 4,096-live-identity limits still apply.
 C and C++ headers from the same release work in either include order and link to
 one runtime.
 
-### Options, results and products
+### Options, results, and products
 
 | Lean | C++ |
 | --- | --- |
@@ -552,7 +552,7 @@ one runtime.
 | `Except E T` | `Result<T, E>` (`std::variant<Ok<T>, Err<E>>`) |
 | `A × B` | `std::pair<A, B>` |
 
-`std::nullopt`, an engaged Unit value and an engaged empty optional remain distinct. `Ok<T>` and `Err<E>` each have a `value` member, so success and error remain distinct even when `T` and `E` are the same type. A domain error returns `Err<E>`; boundary failures throw the generated `Error`. Nested products remain nested pairs. These values can also appear inside arrays and generated record fields. Returned values own their contents and release them automatically. The [installed compound checks](../evidence/native-compounds-20260920.md) cover both build paths.
+`std::nullopt`, an engaged Unit value, and an engaged empty optional remain distinct. `Ok<T>` and `Err<E>` each have a `value` member, so success and error remain distinct even when `T` and `E` are the same type. A domain error returns `Err<E>`; boundary failures throw the generated `Error`. Nested products remain nested pairs. These values can also appear inside arrays and generated record fields. Returned values own their contents and release them automatically. The [installed compound checks](../evidence/native-compounds-20260920.md) cover both build paths.
 
 ### Tagged variants
 
@@ -577,25 +577,26 @@ int main() {
 }
 ```
 
-Use `std::get`, `std::holds_alternative` or `std::visit` with the named
+Use `std::get`, `std::holds_alternative`, or `std::visit` with the named
 alternatives. Empty constructors remain distinct types; a Unit payload uses
 `std::monostate`. You do not supply constructor numbers. Payloads can contain
-supported primitives, records, variants, arrays, Lists, options, results and
+supported primitives, records, variants, arrays, Lists, options, results, and
 products. Returned strings and containers own their storage, independently of
 the inputs and other returned fields. Constructor fields use snake_case; C++
 keywords gain a trailing underscore, as in `bool_` and `char_`. Naming collisions
 reject during generation.
 
 The [installed variant checks](../evidence/cpp-variants-20260921.md) cover both
-source paths, malformed inputs and allocation-failure cleanup. Variant callback
-payloads and identity-bearing fields remain separate work.
+source paths, malformed inputs, and allocation-failure cleanup. Variants also work
+as [callback payloads](#structured-callbacks-and-closures); variants that carry resources use the
+[resource-containing values](#resource-containing-values) API.
 
 ## Recursive copied values
 
 Packages containing recursive types expose named structs, owned standard
-containers and `Box<T>` where a recursive field needs indirection. Copying a box
+containers, and `Box<T>` where a recursive field needs indirection. Copying a box
 duplicates its contents. Variant constructors remain named types; inspect their
-`value` member with `std::get`, `std::holds_alternative` or `std::visit`.
+`value` member with `std::get`, `std::holds_alternative`, or `std::visit`.
 
 For the recursive acceptance package:
 
@@ -616,7 +617,7 @@ The package loads its shared Lean runtime automatically. Results own independent
 copies, including exact Boost integers. Required empty boxes reject; nested
 options preserve `None` versus `Some(None)`.
 
-Calls share limits of 128 levels, 262,144 visited nodes and 16 MiB native copied
+Calls share limits of 128 levels, 262,144 visited nodes, and 16 MiB native copied
 storage across inputs and result. C++ conversion storage has a separate 16 MiB
 budget. Invalid values and exceeded limits throw `Error` with status
 `INVALID_ARGUMENT`. C++ allocation failures propagate `std::bad_alloc`; scoped
@@ -626,15 +627,15 @@ See the [C++ conversion checks](../evidence/cpp-recursive-conversions-20260922.m
 ## Resource-containing values
 
 Packages built with an explicit [aggregate ownership policy](../publish/cpp.md#resource-containing-values)
-support resources inside records, variants and containers, including recursive
-values. They ship their C adapter, Lean runtime, GMP and any required Boost headers.
+support resources inside records, variants, and containers, including recursive
+values. They ship their C adapter, Lean runtime, GMP, and any required Boost headers.
 Use the package's CMake target or pkg-config flags; no separate runtime setup or
 Lean installation is needed.
 
 Containers own their copied storage. Resource leaves have named wrapper types,
 such as `Ticket`, and preserve their underlying identity. Copying a wrapper shares
 its result lease. `close()` releases that wrapper, while other owning copies stay
-usable. `retain()` creates an independent lease. Default-constructed, moved-from
+usable. `retain()` creates an independent lease. Default-constructed, moved-from,
 and closed wrappers reject calls.
 
 Resource arguments passed into a callback are borrowed until that invocation
@@ -664,7 +665,7 @@ int main() {
 ```
 
 Returned closures in this ownership API use function-call syntax, `close()`,
-`is_closed()` and `retain()`. They can receive typed host callbacks, including
+`is_closed()`, and `retain()`. They can receive typed host callbacks, including
 mutable function objects. A retained Lean closure cannot extend a captured host
 callback's call-scoped lifetime.
 
@@ -689,10 +690,10 @@ calls. Thread exit releases registered owners and invalidates escaped wrappers.
 Objects inherited through `fork` reject use.
 
 Each call shares 128-level, 262,144-visit and 16 MiB native/storage conversion
-budgets across inputs, callbacks and output. Boundary failures throw `Error` with
+budgets across inputs, callbacks, and output. Boundary failures throw `Error` with
 a `status` member; C++ allocation failures throw `std::bad_alloc`. The
 [owned-value checks](../evidence/owned-cpp-values-20260927.md) exercise both source
-paths, boxed recursion, nested options, retained resources and source-free installs.
+paths, boxed recursion, nested options, retained resources, and source-free installs.
 The inventory below retains its separately audited copied-value and Alpha cells.
 
 ### Transferred inputs
@@ -745,7 +746,7 @@ thread or process.
 
 Packages with [parameter-anchored results](../publish/cpp.md#anchor-a-result-to-an-input)
 return resource-containing values as `Value<T>`. This wrapper keeps the original
-result owner even for an empty vector, `None`, or an empty variant. `get()`, `*`
+result owner even for an empty vector, `None`, or an empty variant. `get()`, `*`,
 and `->` check that owner before exposing the C++ value.
 
 ```cpp file=cpp/owned-borrows.cpp
@@ -779,7 +780,9 @@ consume the original owner. Borrowed values must be retained before transfer. A
 call cannot transfer its own result's anchor or an ancestor of that anchor.
 
 Call `get()` again when you need a fresh lifetime check. A previously obtained
-C++ reference does not check later access automatically; copied resource wrappers
+C++ reference does not check later access automatically. It stays valid only
+while at least one `Value<T>` copy remains open: closing or destroying the last
+copy frees the storage the reference points into. Copied resource wrappers
 still reject use after their borrowed lifetime ends. Resource equality uses Lean
 identity, including when the two wrappers belong to different result owners.
 
@@ -869,15 +872,15 @@ independent owners; generated free functions remain available.
 
 ### Arrays of generic records
 
-Ordinary-source packages also accept Array-valued fields and arrays of alias-named generic records. Use the generated record types and the array representation listed below; no Lean type arguments are passed at runtime. The [native Array acceptance](../evidence/generic-record-array-rollout-20261009.md) covers round trips, empty arrays, invalid members and recovery while retaining the original List, Option and specialization checks. These are local installed-package results; the page records their exact runtime scope.
+Ordinary-source packages also accept Array-valued fields and arrays of alias-named generic records. Use the generated record types and the array representation listed below; no Lean type arguments are passed at runtime. The [native Array acceptance](../evidence/generic-record-array-rollout-20261009.md) covers round trips, empty arrays, invalid members, and recovery while retaining the original List, Option, and specialization checks. These are local installed-package results; the page records their exact runtime scope.
 
 ### Subtypes inside containers
 
 Ordinary-source and reviewed packages also accept checked `Subtype` leaves
-inside `Array`, `List`, `Option`, products and `Except`. Use the base value
+inside `Array`, `List`, `Option`, products, and `Except`. Use the base value
 inside each generated host container listed in the conversion table. The package
 runs the selected Lean constructor for each present leaf; absent options, empty
-containers and inactive branches need no value or proof. Accepted normalization
+containers, and inactive branches need no value or proof. Accepted normalization
 reaches the Lean export. Rejection leaves the caller's input unchanged, and a
 subsequent valid call can use the same package.
 
@@ -904,14 +907,14 @@ Copied results expose values Lean has already constructed. They need no input
 constructor selection, including in standalone result-only packages. The
 [installed C/C++ checks](../evidence/nominal-subtype-native-acceptance-20261011.md)
 cover repeated and nested records, active variants, transparent aliases,
-structural containers, mixed `Fin` guards, exact 100-bit results and recovery
+structural containers, mixed `Fin` guards, exact 100-bit results, and recovery
 after rejection.
 
 The [nineteen-base C/C++ checks](../evidence/nominal-primitive-subtype-native-20261014/index.json)
 extend these fields to all nineteen primitive bases, including signed and
-heap-backed integers, floats, Unicode text, bytes and 64-bit native machine
+heap-backed integers, floats, Unicode text, bytes, and 64-bit native machine
 words. Both source routes exercise per-site normalization, active variant
-branches, caller snapshots and recovery after rejection in the full API.
+branches, caller snapshots, and recovery after rejection in the full API.
 Standalone result-only packages project existing Lean payloads without input
 constructor selections. The [native CI workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nominal-primitive-subtype-native.yml)
 requires all four selections and retains complete original packages and reports.
@@ -920,7 +923,7 @@ Both source routes reproduce packages from two author roots, install without
 the author sources and replay unchanged callers after relocating the installed
 tree. These runs used Linux x64/glibc 2.36, GCC 12.2 and Lean 4.32.2. They do not
 measure constructor/source entries or memory, or establish hosted release-floor
-acceptance. Refined callbacks, owned, recursive and dependent Subtypes, plus
+acceptance. Retained or asynchronous refined callbacks, recursive owned graphs, owned callback positions, recursive and dependent Subtypes, plus
 generic Subtypes beyond the closed `GenericNat` alias, remain pending.
 
 The [hosted generic-Subtype matrix](../evidence/generic-subtype-promotion-20261023.md) installs the closed `GenericNat` alias of `GenericCarrier Nat` on ordinary-source and reviewed-IR packages across the sixteen non-PHP-Wasm consumer profiles. Its selected `Positive` field crosses as a proof-erased value beside a retained `Nat` marker, and the two named specializations keep their distinct `plusOne` and `plusTwo` constructors. Rejection preserves the caller record, a later valid call recovers, and copied results carry no constructor. PHP-Wasm, open generic host types, arbitrary type arguments or predicates, generic `Fin` fields, callback and owned positions, recursive generic graphs, dispatch cost and memory remain outside this evidence.
@@ -937,19 +940,7 @@ Profiles: C++. Installed checks apply only to the named positions and package pa
 
 The [conversion rules](../reference/types.md#full-type-surface) cover ranges, copying, ownership, nulls and errors. The [audit inventory](../type-surface.v1.json) records commands, source hashes, limitations and implementation owners.
 
-[Hosted zero-payload checked-record acceptance](../evidence/zero-payload-checked-record-matrix-closure-20261022.md) covers C++ in all four ordinary/reviewed full/result-only package routes from the independently retained host archives that name those profiles. The tested copied parameters and results distinguish proof-only Witness, Unit-bearing Token, plain empty Marker, Option presence, arrays and both Mark branches. Fields, callback positions, owned positions and other zero-payload shapes remain outside this evidence.
-
-[Hosted dependent checked-record acceptance](../evidence/dependent-checked-record-promotion.md) covers C++ in all four ordinary/reviewed full/result-only package routes from the independently retained host archives that name those profiles. The proof-free host value carries the tested runtime bound and bounded value. Full packages validate inputs with the selected dependent constructor before Lean execution; standalone result-only packages expose Lean-produced values without checked-input metadata. Fields, callbacks, owned positions, other dependent field kinds, nested or recursive dependent records and open or opaque indices remain outside this evidence.
-
-[Complete hosted dependent-signature acceptance](../evidence/dependent-signatures-hosted-20261028/index.json) covers C++ in installed ordinary-source and independently reviewed packages. The tested declaration takes an explicit `Nat` bound followed by `Fin bound`; the host passes both through its ordinary Nat representation, and the generated adapter rejects a value at or above the live earlier bound before Lean entry. The retained matrix covers this direct copied parameter dependency only. Dependent results, fields, callbacks, owned values, later or non-Nat bounds, arbitrary index expressions, and open dependent structures remain outside this evidence.
-
-[Hosted synchronous callback Subtype acceptance](../evidence/callback-subtype-promotion-20261022.md) covers C++ on ordinary-source and reviewed-IR packages. A selected Subtype produced by Lean crosses as its proof-erased base value. A host callback reply uses the generated exact typed recovery wrapper, and a returned Lean closure checks its selected Subtype input before entering the closure body. Missing or invalid recovery prevents callback entry, preserves caller values and does not prevent a later valid call. Retained or asynchronous callbacks, arbitrary predicates, checked-record or owned callback positions, recursive or generic refined payloads, dispatch cost and peak memory remain outside this evidence.
-
-[Hosted owned Subtype acceptance](../evidence/owned-subtype-promotion-20261023.md) covers C++ on ordinary-source and reviewed-IR packages. The tested acyclic Bundle carries one selected Nat Subtype field beside explicit resource identities. Its constructor validates host input before a successful ownership transfer; rejection leaves ownership with the caller. Leased or retained results preserve their owner lifetime, explicit close or release performs cleanup, and later valid calls recover. Recursive owned graphs, owned checked-record fields, owned callback positions, arbitrary predicates, dispatch cost and peak memory remain outside this evidence. PHP-Wasm keeps its separately audited owned-Subtype boundary.
-
-[Complete hosted HostNull acceptance](../evidence/host-null-complete-20261029/index.json) covers C++ in installed ordinary-source and independently reviewed packages. `HostNull.null` uses the target's declared null carrier; `HostNull.value x` carries `x` directly. This rule applies only to explicit `HostNull`: `Option.none`, `Unit`, erased proofs, and omitted or default arguments retain separate representations. The retained matrix exercises parameters, results, record fields, and synchronous callback parameters and results. Owned or asynchronous values and generic or dependent HostNull combinations remain outside this evidence.
-
-[Complete hosted direct proof-erasure acceptance](../evidence/direct-proof-erasure-hosted-20261030/index.json) covers C++ in installed ordinary-source and independently reviewed packages. Proof-only parameters, fields, callback arguments and callback results occupy no host slot; public signatures omit them. A declaration whose runtime result is itself a proof is refused instead of being represented by null, Unit, a default or fabricated evidence. Lean metadata retains theorem identity and assumptions, while runtime payloads and refinement checks remain intact. The retained matrix covers exactly these six direct positions; proof-bearing data structures, dependent runtime payloads and propositions that require host evidence keep their separate contracts.
+Tested scope for C++: [checked records](../reference/type-evidence.md#checked-records-cpp), [Subtypes](../reference/type-evidence.md#subtypes-cpp), [dependent signatures](../reference/type-evidence.md#dependent-signatures-cpp), [explicit null](../reference/type-evidence.md#explicit-null-cpp) and [proof erasure](../reference/type-evidence.md#proof-erasure-cpp). Each linked block states the hosted acceptance and what remains outside it.
 
 | Lean type or source form | Host representation | Current evidence | Conversion rules |
 | --- | --- | --- | --- |
@@ -983,16 +974,16 @@ The [conversion rules](../reference/types.md#full-type-surface) cover ranges, co
 | `USize` | `uint64_t` (input, result, field, callback input, callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | 64-bit compiled Lean target, 0..18446744073709551615. C++ conversions occur before API entry; check wider or signed values before conversion. Lean arithmetic wraps at the compiled width. Required: Bind width to the compiled Lean target, not the consumer process; reject out-of-range values. |
 | `ISize` | `int64_t` (input, result, field, callback input, callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | 64-bit compiled Lean target, -9223372036854775808..9223372036854775807. C++ conversions occur before API entry; check wider values before conversion. Lean arithmetic wraps at the compiled width. Required: Bind signed width to the compiled Lean target and record architecture explicitly. |
 | `Fin n` | `GMP mpz_srcptr (C) or boost::multiprecision::cpp_int (C++) checked against the declared bound` (input); `GMP mpz_ptr (C) or cpp_int (C++) below the declared bound` (result); `GMP integer (C) or cpp_int (C++) checked against the field's closed bound` (field); `boost::multiprecision::cpp_int values for arguments to returned Lean closures and Lean-produced arguments to host callbacks, constrained by the declared Fin bound` (callback input); `Ordinary source: boost::multiprecision::cpp_int values for Lean-produced leased-closure results and checked host replies inside the tested Fin-free-containment shapes, below the declared Fin bound` (callback result); `Reviewed IR: boost::multiprecision::cpp_int values for leased-closure results produced by Lean, below the declared Fin bound` (callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Use Nat values with their declared closed bounds through arrays, lists, options, products and active Except branches. Every present constrained leaf is checked; empty or absent Fin 0 containers remain valid. Record and active variant fields keep Nat values and exact closed bounds. Constraints also apply inside their structural containers; an inactive Fin 0 branch is not constructed or read. In the ordinary-source C/C++ inherited-parent checks, a parent record's Fin 10 field keeps its bound in the child. Ordinary source: Earlier callback evidence covers arguments to returned Lean closures, Lean-produced closure results and Lean-produced arguments to host callbacks. Ordinary C/C++ host-produced replies retain Fin bounds inside Option, Array, List, tested nested containers, products, records and active Except/variant branches when the selected failure value contains no Fin inhabitant. A rejected reply preserves the first boundary error, suppresses later host callbacks and leaves caller output unchanged. Lean may continue with a typed Fin-free containment value; earlier effects are not rolled back and no default Fin is substituted. Bare Fin replies and selected failure constructors needing a Fin remain refused, as do callback Subtype and checked records. This report does not establish reviewed host replies, other native hosts, recursive or generic refined replies, asynchronous or retained callbacks, or installed dispatch counters. Record and active variant fields keep Nat values and exact closed bounds. Constraints also apply inside their structural containers; an inactive Fin 0 branch is not constructed or read. Reviewed IR: Fin arguments to returned Lean closures, Lean-produced closure results and Lean-produced arguments to host callbacks. Native host-produced refined replies are not established by this evidence; callback-result coverage here means results produced by Lean. Required: Keep the bound and validate it before erasing proof fields. Fin 0 has no constructible value. |
-| `Subtype / {x // p x}` | `GMP mpz_t, const char and uint8_t spans or cpp_int, std::string and std::vector<uint8_t>, checked by the exported Lean validator and constructed by the adapter before dispatch; also in generated structural containers; also in tested acyclic records and variants` (input); `the base value projected from the proof-backed Lean result; also in generated structural containers; also in tested acyclic records and variants` (result); `declared primitive's host value in generated C structs or C++ records and variants across nineteen tested bases; no proof field; the closed GenericNat record carries its proof-erased Positive value beside a retained Nat marker; the tested acyclic owned Bundle preserves this checked field beside explicit resource identities` (field); `base values checked by the selected constructor in returned-closure inputs` (callback input); `base values from a host callback checked by Lean with an explicit typed recovery` (callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Pass the primitive base value, including inside Array, List, Option, Prod and Except containers using their generated host representations. Each present Subtype leaf uses the selected checked Lean constructor; accepted normalization reaches the export. A rejected leaf fails the call without changing the input; later valid calls still work. Results expose the proof-backed base values. Transparent aliases and the tested closed List specialization keep their constructor choices. In C/C++, checked fields retain the declared primitive's public host type across all nineteen tested bases. C structs use fixed-width scalars, GMP integers and length-aware string/byte spans with explicit ownership; C++ values use fixed-width scalars, boost::multiprecision::cpp_int, std::string and std::vector<uint8_t>. Unit, Bool, Char, floats and native words keep their ordinary generated representations. Each input site keeps its selected checked constructor and accepted normalization; only the active variant branch is checked. Rejection preserves caller values and later valid calls succeed. C also preserves existing output payloads, tags and ownership on rejection. Copied results project existing Lean payloads without proof fields or input constructor selections, including standalone result-only packages. Pass the primitive base value, including inside Array, List, Option, Prod and Except containers using their generated host representations. Each present Subtype leaf uses the selected checked Lean constructor; accepted normalization reaches the export. A rejected leaf fails the call without changing the input; later valid calls still work. Results expose the proof-backed base values. Transparent aliases and the tested closed List specialization keep their constructor choices. In C/C++, checked fields retain the declared primitive's public host type across all nineteen tested bases. C structs use fixed-width scalars, GMP integers and length-aware string/byte spans with explicit ownership; C++ values use fixed-width scalars, boost::multiprecision::cpp_int, std::string and std::vector<uint8_t>. Unit, Bool, Char, floats and native words keep their ordinary generated representations. Each input site keeps its selected checked constructor and accepted normalization; only the active variant branch is checked. Rejection preserves caller values and later valid calls succeed. C also preserves existing output payloads, tags and ownership on rejection. Copied results project existing Lean payloads without proof fields or input constructor selections, including standalone result-only packages. GenericNat is the concrete GenericCarrier Nat alias: its value field crosses without a proof, each named specialization retains its selected plusOne or plusTwo constructor, and copied results carry no constructor. In the tested acyclic owned Bundle, the selected constructor validates the checked field before a successful transferred-input handoff; rejection leaves ownership unchanged, and later valid calls recover. Host callback results require the generated typed recovery descriptor in C or with_recovery in C++; the recovery is checked before invocation and is never successful output. Returned Lean closures validate selected Subtype inputs before invoking their body. Required: Generate a checked constructor when validation is executable; require explicit decisions for non-decidable predicates. |
-| `Checked records and closed Nat indices` | `Generated value record with cpp_int and vector payload fields; also carries the tested proof-free inherited Span, Ticket and Stamped record chain with nested parent subobjects preserved; also carries the tested proof-free Envelope/Step mutually recursive graph with nominal identities and active variants preserved; Nominal empty C++ Witness carrier; Token keeps its Unit field and Marker remains a distinct nominal empty record; borrowed or transferred Booking/Claim payload with a live Ticket owner` (input); `Generated owning value record with cpp_int and vector payloads; also carries the tested proof-free inherited Span, Ticket and Stamped record chain with nested parent subobjects preserved; also carries the tested proof-free Envelope/Step mutually recursive graph with nominal identities and active variants preserved; Nominal empty C++ Witness result; Token keeps its Unit field and Marker remains a distinct nominal empty record; leased proof-free Booking/Claim payload; standalone result-only Claim` (result); `Nested generated C++ Packet value with cpp_int digit and word fields inside Holder and the active Choice branch; no proof fields; also carries the tested proof-free inherited Span, Ticket and Stamped record chain with nested parent subobjects preserved; also carries the tested proof-free Envelope/Step mutually recursive graph with nominal identities and active variants preserved; copied checked Window field inside the resource-bearing owned Booking` (field); `proof-free generated C structs or C++ value objects validated by the selected constructors when passed to returned Lean closures; proof-free Claim with a live Ticket owner at synchronous host arguments and checked returned-closure inputs` (callback input); `proof-free generated C structs or C++ value objects returned by host callbacks with an exact typed recovery value; checked host Claim reply or proof-free returned Lean closure result with the Ticket owner retained` (callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Pass only payload fields: Interval {lo, hi}, Triple {data} for Sized 3, and Percent {value} for Bounded 0 101. Input constructors validate cross-field predicates or normalize values inside Lean without changing caller input. Results expose payload fields, not proofs. A standalone result-only package works without any checked input. The tested Packet carries a Fin 10 digit and a checked Nat Subtype word as ordinary GMP integers in C and cpp_int values in C++. The generated adapter applies the exact constructor selected for Packet and its nested Word field through direct and repeated parameters, Array, List, Option, Product, Except, Holder.packet and the active Choice.packet.value branch. C callers initialize and clear generated records and owning results; C++ callers use Packet values, vectors, optionals, products, results, Holder and Choice. Rejected inputs leave the complete caller graph and existing C output unchanged, and later valid calls recover. Array and Option results contain proof-free Packet payloads without input-constructor selections. The tested Span, Ticket and Stamped inheritance chain remains a chain of nested parent subobjects rather than flattened fields. Generated adapters preserve the parent aliases and public nominal identities, erase the ordered, linked and stamped proof fields, apply the exact per-site Span, Word, Ticket and Stamped constructors in dependency order, retain independent choices for repeated parameters, check the nested Fin 8 mark, preserve rejected caller values and recover on the next valid call. Full packages check inputs and proof-free results; result-only packages project the same inherited payloads without input-constructor metadata. The tested checked-record graphs preserve nominal identity through a self-recursive Packet and a mutually recursive Envelope ↔ Step pair, including aliases, Array and Option wrappers, active variant branches, exact Nat Subtype constructors and Fin 3 fields. Generated adapters validate every selected input site in dependency order, erase proof fields, expose constructor-free copied results, preserve rejected caller graphs and recover on the next valid call. Closed Bool, String and Nat indices remain authenticated type metadata rather than host fields. The generated C/GMP, C++ multiprecision, C# BigInteger, Java BigInteger and Kotlin BigInteger records expose only proof-free payloads. Full packages validate all eight indexed inputs through the exact selected Lean constructors, preserve rejected caller values, recover on the next valid call and return all eight proof-free results. Standalone result-only packages expose the same results without checked-input metadata. Proof-only Witness crosses as a nominal empty carrier; C uses one non-semantic uint8_t storage byte solely to give the structure a legal nonzero size, while C++ uses an empty structure. Token keeps its Unit field, plain empty Marker remains an ordinary empty record, and Option presence, arrays, and the active or inactive Mark branches remain distinct. Full packages validate nullary checked constructors and exact rejection and recovery. Result-only packages project Lean-produced proof-erased values without input-constructor metadata. The proof-free host value carries bound and below as payload fields. Full packages validate each host input through the selected DependentRecords.mkDependent constructor, which rejects below >= bound before Lean code runs, preserve rejected caller values and return the exact proof-free result. Standalone result-only packages expose Lean-produced results without checked-input metadata. Independent owned checked-record acceptance adds the acyclic Booking/Window and Ticket/Claim forms only. Host-produced inputs use the selected mkWindow or mkClaim before ownership transfer or Lean entry; Lean-produced values omit proofs. Full packages also check synchronous host replies and returned-closure inputs, preserve rejected caller values and recover on later valid calls. Standalone result-only packages expose Claim results without input-constructor, transfer or callback metadata. Earlier composition limits still apply to those earlier fixtures. Pass only payload fields: Interval {lo, hi}, Triple {data} for Sized 3, and Percent {value} for Bounded 0 101. Input constructors validate cross-field predicates or normalize values inside Lean without changing caller input. Results expose payload fields, not proofs. A standalone result-only package works without any checked input. The tested Packet carries a Fin 10 digit and a checked Nat Subtype word as ordinary GMP integers in C and cpp_int values in C++. The generated adapter applies the exact constructor selected for Packet and its nested Word field through direct and repeated parameters, Array, List, Option, Product, Except, Holder.packet and the active Choice.packet.value branch. C callers initialize and clear generated records and owning results; C++ callers use Packet values, vectors, optionals, products, results, Holder and Choice. Rejected inputs leave the complete caller graph and existing C output unchanged, and later valid calls recover. Array and Option results contain proof-free Packet payloads without input-constructor selections. The tested Span, Ticket and Stamped inheritance chain remains a chain of nested parent subobjects rather than flattened fields. Generated adapters preserve the parent aliases and public nominal identities, erase the ordered, linked and stamped proof fields, apply the exact per-site Span, Word, Ticket and Stamped constructors in dependency order, retain independent choices for repeated parameters, check the nested Fin 8 mark, preserve rejected caller values and recover on the next valid call. Full packages check inputs and proof-free results; result-only packages project the same inherited payloads without input-constructor metadata. The tested checked-record graphs preserve nominal identity through a self-recursive Packet and a mutually recursive Envelope ↔ Step pair, including aliases, Array and Option wrappers, active variant branches, exact Nat Subtype constructors and Fin 3 fields. Generated adapters validate every selected input site in dependency order, erase proof fields, expose constructor-free copied results, preserve rejected caller graphs and recover on the next valid call. Independent owned checked-record acceptance adds the acyclic Booking/Window and Ticket/Claim forms only. Host-produced inputs use the selected mkWindow or mkClaim before ownership transfer or Lean entry; Lean-produced values omit proofs. Full packages also check synchronous host replies and returned-closure inputs, preserve rejected caller values and recover on later valid calls. Standalone result-only packages expose Claim results without input-constructor, transfer or callback metadata. Earlier composition limits still apply to those earlier fixtures. C uses generated checked-record structs and callback recovery pointers; C++ uses generated value types and with_recovery. Recovery is validated before callback entry and is never successful output. Returned Lean closures apply nested-field constructors before the enclosing record constructor. Independent owned checked-record acceptance adds the acyclic Booking/Window and Ticket/Claim forms only. Host-produced inputs use the selected mkWindow or mkClaim before ownership transfer or Lean entry; Lean-produced values omit proofs. Full packages also check synchronous host replies and returned-closure inputs, preserve rejected caller values and recover on later valid calls. Standalone result-only packages expose Claim results without input-constructor, transfer or callback metadata. Earlier composition limits still apply to those earlier fixtures. Required: Construct inputs only through the selected safe Lean constructor over the exact payload fields. Preserve closed indices and per-site choices; project proof-backed results without fabricating proofs. |
-| `Dependent parameters and results` | `the profile's ordinary Nat values for the bound and Fin payload; payload < the live earlier bound` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Pass the bound and Fin payload through the profile's ordinary Nat representation. The adapter enforces payload < the live earlier bound before Lean entry; no proof value crosses the host boundary. Required: Preserve the dependency through a checked lowering or a reviewed exclusion; never discard it as an implicit argument. |
+| `Subtype / {x // p x}` | `GMP mpz_t, const char and uint8_t spans or cpp_int, std::string and std::vector<uint8_t>, checked by the exported Lean validator and constructed by the adapter before dispatch; also in generated structural containers; also in tested acyclic records and variants` (input); `the base value projected from the proof-backed Lean result; also in generated structural containers; also in tested acyclic records and variants` (result); `declared primitive's host value in generated C structs or C++ records and variants across nineteen tested bases; no proof field; the closed GenericNat record carries its proof-erased Positive value beside a retained Nat marker; the tested acyclic owned Bundle preserves this checked field beside explicit resource identities` (field); `base values checked by the selected constructor in returned-closure inputs` (callback input); `base values from a host callback checked by Lean with an explicit typed recovery` (callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Required: Generate a checked constructor when validation is executable; require explicit decisions for non-decidable predicates. [Tested scope](../reference/type-evidence.md#subtypes-cpp) |
+| `Checked records and closed Nat indices` | `Generated value record with cpp_int and vector payload fields; also carries the tested proof-free inherited Span, Ticket and Stamped record chain with nested parent subobjects preserved; also carries the tested proof-free Envelope/Step mutually recursive graph with nominal identities and active variants preserved; Nominal empty C++ Witness carrier; Token keeps its Unit field and Marker remains a distinct nominal empty record; borrowed or transferred Booking/Claim payload with a live Ticket owner` (input); `Generated owning value record with cpp_int and vector payloads; also carries the tested proof-free inherited Span, Ticket and Stamped record chain with nested parent subobjects preserved; also carries the tested proof-free Envelope/Step mutually recursive graph with nominal identities and active variants preserved; Nominal empty C++ Witness result; Token keeps its Unit field and Marker remains a distinct nominal empty record; leased proof-free Booking/Claim payload; standalone result-only Claim` (result); `Nested generated C++ Packet value with cpp_int digit and word fields inside Holder and the active Choice branch; no proof fields; also carries the tested proof-free inherited Span, Ticket and Stamped record chain with nested parent subobjects preserved; also carries the tested proof-free Envelope/Step mutually recursive graph with nominal identities and active variants preserved; copied checked Window field inside the resource-bearing owned Booking` (field); `proof-free generated C structs or C++ value objects validated by the selected constructors when passed to returned Lean closures; proof-free Claim with a live Ticket owner at synchronous host arguments and checked returned-closure inputs` (callback input); `proof-free generated C structs or C++ value objects returned by host callbacks with an exact typed recovery value; checked host Claim reply or proof-free returned Lean closure result with the Ticket owner retained` (callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Required: Construct inputs only through the selected safe Lean constructor over the exact payload fields. Preserve closed indices and per-site choices; project proof-backed results without fabricating proofs. [Tested scope](../reference/type-evidence.md#checked-records-cpp) |
+| `Dependent parameters and results` | `the profile's ordinary Nat values for the bound and Fin payload; payload < the live earlier bound` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Required: Preserve the dependency through a checked lowering or a reviewed exclusion; never discard it as an implicit argument. [Tested scope](../reference/type-evidence.md#dependent-signatures-cpp) |
 | `Recursive copied structures` | `Named structs and variants, standard containers and deep-copy Box<T>` (input, result, field); `Named C++ variants, owned containers and recursive Box<T> values` (callback input, callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Owned standard containers and named alternatives retain recursive identities. Copying `Box<T>` makes an independent copy; missing required boxes reject. Scoped cleanup releases native output on exceptions. Invalid input or limits throw Error; C++ allocation failures throw std::bad_alloc. Callbacks receive owned recursive values and return the exact declared type. Exceptions retain their original type. Returned move-only LeanClosure values retain independent captures and stay bound to the creator thread lifetime. Standard containers and RAII release results and partial conversions. Required: Bound nesting and allocation; reject host cycles unless the declared identity model supports them. |
 | `Polymorphic exports` | `Concrete function; generated struct per alias-named record (GMP integers in C, cpp_int in C++)` (signature); `Concrete reviewed function over named structs and List/Option aliases` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Each configured type application becomes a distinct monomorphic host function. The unspecialized Lean declaration is absent. An alias-named instantiation is one monomorphic host record type per alias; no type argument crosses at runtime. Name a closed generic structure application with an abbrev to get a host record with instantiated fields. Configured functions over these records, List aliases and Option aliases use ordinary concrete signatures. Array-valued fields and arrays of alias-named records use the host's ordinary array representation with recursive element checks. Reviewed packages select finite applications from the authored Binding IR. Reviewed generic records retain each alias's name and compiler-resolved origin. Call the generated concrete function with the named record, List or Option value; no runtime type argument crosses the boundary. Required: Deliver checked finite specializations; record open-generic gaps without using an untyped transport. |
 | `Implicit arguments {α}` | `Concrete host signature with no runtime type argument` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Lean elaboration supplies configured type arguments before native compilation; the host passes no placeholder value. Reviewed record specializations fix the implicit type to a closed record or List/Option alias before compilation. Required: Separate erased type arguments from implicit runtime values; resolve them from elaborated information. |
 | `Instance arguments [C α]` | `Concrete host signature with the Lean-selected instance dictionary erased` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Lean synthesizes the selected dictionary before native compilation. The host cannot provide or replace it. Required: Specialize or supply the selected dictionary without changing runtime behavior. |
-| `Prop / theorem / proof arguments` | `erased; no host argument` (input); `no runtime result; a proof-valued export is refused` (result); `erased; no host field` (field); `erased; no host callback argument` (callback input); `erased; no host callback result` (callback result); `proof-free public signature` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Proof-only parameters, fields and synchronous callback positions consume no host storage; public signatures omit them, and proof-valued exports are rejected rather than represented by null, Unit, defaults or fabricated proofs. Required: Record theorem identity and assumptions. Erasure does not remove the need to check a runtime refinement. |
+| `Prop / theorem / proof arguments` | `erased; no host argument` (input); `no runtime result; a proof-valued export is refused` (result); `erased; no host field` (field); `erased; no host callback argument` (callback input); `erased; no host callback result` (callback result); `proof-free public signature` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Required: Record theorem identity and assumptions. Erasure does not remove the need to check a runtime refinement. [Tested scope](../reference/type-evidence.md#proof-erasure-cpp) |
 | `Optional parameter with default` | `Typed C++ default argument over a stable full-arity function` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Omit the argument to select the authenticated Lean default. Supplying the default explicitly remains a supplied value; Option.none, Unit and explicit host null keep their own representations and validation. Required: Apply only the declared default; distinguish omitted input from a supplied Option.none. |
-| `Explicit nullable host value` | `std::optional<T>; source HostNull and Option remain separate nested layers` (input, result, field, callback input, callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | `std::optional<T>; source HostNull and Option remain separate nested layers`. Only the declared HostNull null constructor uses the nullable branch; source Option, Unit, erased proofs and omitted/default arguments retain their own representations. Required: Select an explicit host projection; null does not stand for every missing, erased or unsupported value. |
+| `Explicit nullable host value` | `std::optional<T>; source HostNull and Option remain separate nested layers` (input, result, field, callback input, callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Required: Select an explicit host projection; null does not stand for every missing, erased or unsupported value. [Tested scope](../reference/type-evidence.md#explicit-null-cpp) |
 | `IO α` | No host mapping recorded | Ordinary source: Not audited. Reviewed IR: Not audited | Required: Executing IO is not automatically asynchronous. Preserve effect order and exceptions. |
 | `EIO ε α` | No host mapping recorded | Ordinary source: Not audited. Reviewed IR: Not audited | Required: Preserve typed failures separately from transport validation and unexpected traps. |
 | `Declared failure contract` | No host mapping recorded | Ordinary source: Not audited. Reviewed IR: Not audited | Required: Project every declared error and payload; preserve trap or poisoned-runtime handling separately. |
@@ -1023,7 +1014,7 @@ Its generated `lean_alpha.hpp` defines the available API.
 
 ## Types, errors, and cleanup
 
-`Payload` owns its `std::string` and `std::vector` fields. `round_trip` toggles `enabled`, increments `count`, and preserves the other values. Alpha adds two to the host callback result, giving 44 in the example. Scalar values use `std::uint32_t`.
+`Payload` owns its `std::string` and `std::vector` fields. `round_trip` toggles `enabled`, increments `count`, and preserves the other values. `with_callback` calls the host callback with the input plus one, then adds one to its result: `40 → 41 → 43 → 44` in the example. Scalar values use `std::uint32_t`.
 
 `Box` and returned `Transform` objects are move-only. Their destructors release the Lean resources, including when an exception unwinds the stack. Call `close()` for early release; repeated close is safe. `identity()` returns a reference to the same wrapper, so its lifetime cannot exceed the owning object. Copied payloads need no explicit cleanup.
 
@@ -1044,7 +1035,7 @@ the concrete exported function without passing a Lean type argument. Normal C++
 type rules apply; equal layouts do not make distinct struct types interchangeable.
 
 The [reviewed package checks](../evidence/reviewed-instantiations-20261008/receipt.json)
-cover direct record exports and nine specializations over records, List and Option
+cover direct record exports and nine specializations over records, List, and Option
 aliases. They preserve compiler-resolved fields and alias origins through
 source-free offline installation. These reviewed checks do not cover inherited,
 recursive, indexed or refined generic records, or instance dictionaries over records.

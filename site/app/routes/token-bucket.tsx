@@ -6,6 +6,9 @@
 import { WorkbenchHost } from "../components/WorkbenchHost";
 import { BenchmarkScaffold } from "../components/BenchmarkPanel";
 import { ProofViewer } from "../components/ProofViewer";
+import { DemoIntro } from "../components/DemoIntro";
+import { DemoNav } from "../components/DemoNav";
+import { DemoPackage } from "../components/PackageUsage";
 import { assetHref } from "../urls";
 import "../demos/token-bucket.css";
 const proofConfig = {
@@ -20,56 +23,24 @@ const proofConfig = {
 		, "LeanTokenBucket.exportedRun_no_over_admission"
 		, "LeanTokenBucket.retryDelay_earliest"
 	]
-	, "title": "Requests cannot spend"
-	, "emphasis": "tokens they do not have."
 	, "description": "Lean checks the bucket's capacity, elapsed-time refill, and admission decisions. A backward timestamp leaves the state unchanged. The returned retry delay comes from the same implementation."
 	, "coreTab": "TokenBucketCore.lean"
 };
 const benchmarkConfig = {
-	title: <>{"What does proven"}<br />{"rate limiting cost?"}</>
-	, description: "Lean/Wasm and JavaScript process the same 1,024 timestamped requests, including bursts and backward timestamps. Five excluded runs warm both implementations before 100 measured samples. Each comparison checks every returned decision."
+	description: "Lean/Wasm and JavaScript process the same 1,024 timestamped requests, including bursts and backward timestamps. Five excluded runs warm both implementations before 100 measured samples. Each comparison checks every returned decision."
 	, initialSummary: "Preparing the request benchmark."
 	, histogramLabel: "Histogram of compiled Lean token-bucket latency"
 };
 /** Preserve the demo title on direct loads and client navigation. */
-export const meta = () => [{ title: "Budget the burst · Proven Lean token bucket | Lean Bridge" }];
+export const meta = () => [{ title: "Token-bucket rate limiter | Lean Bridge" }];
 /** Mount the workbench without loading Wasm during prerender. */
 export default function Demo()
 {
 	const artifactBase = assetHref("/lean-token-bucket/");
 	return <main id="main-content" className="demo-page workbench-page token-bucket-page">
 		<WorkbenchHost artifactBase={artifactBase}>
-			<header className="hero">
-				<div>
-					<p className="eyebrow">
-						<span className="pulse"/>
-						{" Lean 4 → WebAssembly"}
-					</p>
-					<h1>
-						{"Let a burst through."}
-						<br />
-						<em>
-							{"Keep a steady limit."}
-						</em>
-					</h1>
-				</div>
-				<p className="lede">
-					{"An API can accept several requests at once without accepting an unlimited stream. A token bucket spends a shared balance on each request and refills that balance over time."}
-				</p>
-			</header>
-			<section className="reading-guide" aria-labelledby="guide-title">
-				<div>
-					<p className="label">
-						{"How to read it"}
-					</p>
-					<h2 id="guide-title">
-						{"Every request"}
-						<br />
-						<em>
-							{"spends tokens."}
-						</em>
-					</h2>
-				</div>
+			<DemoIntro slug="lean-token-bucket">{"An API can accept several requests at once without accepting an unlimited stream. A token bucket spends a shared balance on each request and refills that balance over time."}</DemoIntro>
+			<section className="demo-steps" aria-label="Steps for this demo">
 				<ol>
 					<li>
 						<span>
@@ -77,7 +48,7 @@ export default function Demo()
 						</span>
 						<div>
 							<b>
-								{"Capacity permits a burst"}
+								{"Send a burst"}
 							</b>
 							<p>
 								{"A full five-token bucket can accept five one-token requests together."}
@@ -90,7 +61,7 @@ export default function Demo()
 						</span>
 						<div>
 							<b>
-								{"Time restores the balance"}
+								{"Advance the clock"}
 							</b>
 							<p>
 								{"At two tokens per second, another token arrives every half second. The bucket never fills past capacity."}
@@ -103,7 +74,7 @@ export default function Demo()
 						</span>
 						<div>
 							<b>
-								{"Too little means throttled"}
+								{"Select a throttled request"}
 							</b>
 							<p>
 								{"A rejected request spends nothing. It must try again after enough tokens arrive."}
@@ -115,9 +86,6 @@ export default function Demo()
 			<section className="theme-lab bucket-lab" aria-labelledby="lab-title">
 				<div className="lab-heading">
 					<div>
-						<p className="label">
-							{"Interactive proof adapter"}
-						</p>
 						<h2 id="lab-title">
 							{"Request budget workbench"}
 						</h2>
@@ -133,7 +101,7 @@ export default function Demo()
 								{"Burst, then refill"}
 							</p>
 							<h3 id="result-title">
-								{"Eight requests. Five tokens."}
+								{"Eight requests arrive at a bucket of five tokens."}
 							</h3>
 							<p id="result-copy">
 								{"Lean will show which requests pass and which need to try again."}
@@ -298,7 +266,7 @@ export default function Demo()
 								{"Arrivals"}
 							</p>
 							<h3>
-								{"Each request gets its own decision."}
+								{"Requests in order of arrival"}
 							</h3>
 						</div>
 						<div className="request-legend">
@@ -369,14 +337,7 @@ export default function Demo()
 			</section>
 			<BenchmarkScaffold config={benchmarkConfig}/>
 		</WorkbenchHost>
-		<ProofViewer artifactBase={artifactBase} config={proofConfig}/>
-		<footer>
-			<p>
-				{"Lean handles generic integer credits and timestamps. This page displays 1,000 credits as one token and one tick as one millisecond."}
-			</p>
-			<a href={artifactBase + "TokenBucket.lean"}>
-				{"Read the proof →"}
-			</a>
-		</footer>
+		<DemoPackage slug="lean-token-bucket" /><ProofViewer artifactBase={artifactBase} config={proofConfig}/>
+		<DemoNav slug="lean-token-bucket" />
 	</main>;
 }

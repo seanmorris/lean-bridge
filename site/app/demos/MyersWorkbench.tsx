@@ -4,6 +4,7 @@
  * @file
  */
 
+import { DemoIntro } from "../components/DemoIntro";
 import { useEffect, useRef, useState } from "react";
 import { PRESETS, tokenize, textareaValue } from "../../../demos/lean-myers/scenario.mjs";
 import { createEditorSession, getBrowserEditorSession } from "../../../demos/lean-myers/editor-session.mjs";
@@ -146,17 +147,17 @@ export default function MyersWorkbench({ artifactBase }: { artifactBase: string 
 	const mode = snapshot.mode;
 	const units = mode === "lines" ? "line" : "character";
 	const resultTitle = failed ? limit ? "This comparison has too many items." : "The comparison did not finish."
-		: !ready ? "Finding the fewest edits…" : result!.answer.distance ? `${plural(result!.answer.distance, "edit")}. No shorter script exists.` : "The versions match. No edits needed.";
-	const previewTitle = failed ? "Edit the input to continue." : !result ? "Two lines change. The rest stays."
+		: !ready ? "Finding the fewest edits…" : result!.answer.distance ? `Before becomes After in ${plural(result!.answer.distance, "edit")}, and no script does it in fewer.` : "The two versions match, so the script has no edits.";
+	const previewTitle = failed ? "Edit the input to continue." : !result ? "Changed lines, with their original context."
 		: result.answer.distance ? result.input.mode === "lines" ? "Changed lines, with their original context." : "The edits inside each line." : "Every item is shared.";
 	const runtimeStatus = failed ? limit ? "Text exceeds this demo's comparison limit" : "Lean/Wasm could not complete the comparison"
 		: !ready ? "Comparing updated text with Lean…" : `Lean/Wasm ready · ${result!.milliseconds.toFixed(2)} ms ${units} solve`;
 
 	return <>
-		<header className="hero"><div><p className="eyebrow"><span className="pulse" /> Lean 4 → WebAssembly</p><h1>Compare two versions.<br /><em>Find the fewest edits.</em></h1></div><p className="lede">A diff keeps the shared text and identifies what to remove or add. Myers finds a shortest sequence of those edits, whether the items are lines of code, characters, or another kind of token.</p></header>
-		<section className="reading-guide" aria-labelledby="guide-title"><div><p className="label">How to read it</p><h2 id="guide-title">Keep, remove,<br /><em>or insert.</em></h2></div><ol><li><span>1</span><div><b>Edit either version</b><p>The compiled Lean solver updates the comparison as you type. Unchanged text stays visible for context.</p></div></li><li><span>2</span><div><b>Choose the unit</b><p>Line mode compares whole lines. Character mode exposes the smaller edits within them.</p></div></li><li><span>3</span><div><b>Count removals and additions</b><p>A replacement costs two edits: remove the old item, then insert the new one. Matching items cost nothing.</p></div></li></ol></section>
+		<DemoIntro slug="lean-myers">A diff keeps the shared text and identifies what to remove or add. Myers finds a shortest sequence of those edits, whether the items are lines of code, characters, or another kind of token.</DemoIntro>
+		<section className="demo-steps" aria-label="Steps for this demo"><ol><li><span>1</span><div><b>Edit either version</b><p>The compiled Lean solver updates the comparison as you type. Unchanged text stays visible for context.</p></div></li><li><span>2</span><div><b>Choose the unit</b><p>Line mode compares whole lines. Character mode exposes the smaller edits within them.</p></div></li><li><span>3</span><div><b>Count removals and additions</b><p>A replacement costs two edits: remove the old item, then insert the new one. Matching items cost nothing.</p></div></li></ol></section>
 		<section className="theme-lab diff-lab" aria-labelledby="lab-title">
-			<div className="lab-heading"><div><p className="label">Interactive proof adapter</p><h2 id="lab-title">Text comparison workbench</h2></div><p id="runtime-status" className={`runtime-status${failed ? " failed" : ""}`} role="status">{runtimeStatus}</p></div>
+			<div className="lab-heading"><div><h2 id="lab-title">Text comparison workbench</h2></div><p id="runtime-status" className={`runtime-status${failed ? " failed" : ""}`} role="status">{runtimeStatus}</p></div>
 			<div className="diff-workbench">
 				<div className="result-summary"><div><p className="label">Shortest insertion / deletion script</p><h3 id="result-title">{resultTitle}</h3><p id="result-copy">{failed ? errorMessage : !ready ? "The comparison updates as you type. No Run button is needed."
 					: mode === "lines" ? "The total counts line removals and additions. A changed line can appear opposite its replacement, but still costs two edits."

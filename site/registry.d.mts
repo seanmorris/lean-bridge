@@ -23,6 +23,22 @@ export interface Demo
 	theorems: readonly string[];
 	/** Gallery color token. */
 	accent: string;
+	/** Plain algorithm name used as the page title. */
+	algorithm: string;
+	/** Short phrase naming what the demo applies the algorithm to. */
+	scenario: string;
+	/** Gallery section. */
+	group: string;
+	/** One sentence stating what Lean proves about the result. */
+	guarantee: string;
+	/** Work the demo's application does around the Lean call. */
+	application: string;
+	/** Work this page asks the compiled Lean code to do. */
+	lean: string;
+	/** All gallery entries use generated packages. */
+	runtimeKind: 'package';
+	/** Lean module exported by a generated package. */
+	module: string;
 	/** Preferred user-facing route without the deployment prefix. */
 	canonicalPage: string;
 	/** Stable raw source, receipt, and runtime artifact directory. */
@@ -57,6 +73,8 @@ export interface DocPage
 }
 
 export const demos: readonly Demo[];
+export const galleryDemos: readonly Demo[];
+export const demoGroups: readonly string[];
 export const docPages: readonly DocPage[];
 export const documentationGroups: readonly string[];
 export const prerenderPaths: readonly string[];

@@ -1,0 +1,22 @@
+{
+  "name": "@lean-gallery/topological-sort",
+  "digests": {
+    "lean-topological-sort/GalleryWords.lean": "2e35db24158cd1cca3d8a4017c22006b1aff50320945e4ceda3591eaeec72480",
+    "lean-topological-sort/OrderingGraph.lean": "d676a56814430fa456d0c2ef70c7cd6f2a2b35a29937fa82b5724b919932084b",
+    "lean-topological-sort/TopologicalSort.lean": "254db0dd476e18f11640a5d41cf2d8c98e07fdf10b5c496c6fe3b37ce673363a",
+    "lean-topological-sort/TopologicalSortChecks.lean": "47a9a245a33238640d9356b8fdfd2ebb5a474f69ee145f5d7528346744f06648",
+    "lean-topological-sort/TopologicalSortCore.lean": "938c4c7097d46ccc230d33259d13d462bb14af0eb73e012c18f59d340402b8f2",
+    "lean-topological-sort/TopologicalSortCycleLemmas.lean": "2b7a4473ba25ca6f0228d3c02d4deeafa44c1f45e93554e31210964ca7656a3b",
+    "lean-topological-sort/TopologicalSortOrderLemmas.lean": "b092bb5421c423f9e4b59c99a2a2a19ff63caf074c0c5b0881d544a4d90b0bd3",
+    "lean-topological-sort/TopologicalSortTotal.lean": "b3ca8c2849400ae96db702c7bff9d1c50b87865287bff7c2358c5b6d5b07df01",
+    "lean-topological-sort/lakefile.toml": "51c25c6b19a1ca82912b8244f1bd46455ec857d9bf46a792579633651998ec1f",
+    "lean-topological-sort/lean-bridge.exports.json": "64d850247a33e7cc43624f268dfadf4d26c605b718a1f52bfb2cd8d2bb3603ae",
+    "lean-topological-sort/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "lean-topological-sort/runtime/lean-topological-sort.mjs": "6946c2288329539bc34bfd865efdd2cd707978fa7f7a4e6e7ee78dfef7b79699",
+    "lean-topological-sort/runtime/lean-topological-sort.wasm": "9bf71c5f3677e49cd10d6d604c17092831f4b22a548c9557cfe9d2f9a626b3d0",
+    "shared/gallery-B-HxJaYv.wasm": "bfcaecde6dba0584f8abb11ca1b22888ccabe3c7131583e9a751d5aae433e345",
+    "shared/gallery-eWKibnXT.mjs": "7ae6a0200df00d74f0a6f8342fbfc21e2b335faceedf0371ec19050d8632c738"
+  },
+  "receipt": "6b9e3b14a6e71698da4285cab9a881cf755a38d4e244ebcc61efc8ecfef4050b",
+  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean OrderingGraph.Graph. */\nexport interface Graph extends LeanLease {\n  readonly [leanResource]: \"lean:OrderingGraph.Graph\";\n}\n\n/** Each consecutive pair of words describes a directed edge.  */\nexport function prepare(arg0: number, arg1: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Graph }>);\n\n/** Call OrderingGraph.solve. */\nexport function solve(arg0: Graph): Uint8Array;\n\n/** Call OrderingGraph.solveTotal. */\nexport function solveTotal(arg0: Graph): Uint8Array;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  prepare: typeof prepare;\n  solve: typeof solve;\n  solveTotal: typeof solveTotal;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
+}

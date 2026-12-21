@@ -103,7 +103,7 @@ nix --extra-experimental-features nix-command store verify \
   "$LEAN_BRIDGE_BUNDLE_STORE" "$LEAN_BRIDGE_PACKAGES_STORE"
 ```
 
-`nix store sign --recursive` attaches signatures to the closure. `nix copy` already copies the closure, including its signatures; it does not take `--recursive`. The `file://` prefix selects a binary cache, while a bare directory selects a local Nix store. Node's `pathToFileURL` encodes spaces, `#` and other reserved characters in the cache path. [Store signing](https://nix.dev/manual/nix/2.24/command-ref/new-cli/nix3-store-sign), [Nix copy](https://nix.dev/manual/nix/2.24/command-ref/new-cli/nix3-copy), [file URLs](https://nodejs.org/docs/latest-v22.x/api/url.html#urlpathtofileurlpath-options).
+`nix store sign --recursive` attaches signatures to the closure. `nix copy` already copies the closure, including its signatures; it does not take `--recursive`. The `file://` prefix selects a binary cache, while a bare directory selects a local Nix store. Node's `pathToFileURL` encodes spaces, `#`, and other reserved characters in the cache path. [Store signing](https://nix.dev/manual/nix/2.24/command-ref/new-cli/nix3-store-sign), [Nix copy](https://nix.dev/manual/nix/2.24/command-ref/new-cli/nix3-copy), [file URLs](https://nodejs.org/docs/latest-v22.x/api/url.html#urlpathtofileurlpath-options).
 
 The file cache contains `nix-cache-info`, `.narinfo` metadata, and compressed NAR files. The administrator must configure the HTTPS host to serve `/srv/www/nix-cache` read-only, and permit the publisher account to create release subdirectories there. Keep signing keys and private publication records outside that root.
 

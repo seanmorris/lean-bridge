@@ -5,6 +5,7 @@
  */
 
 import { performance } from "node:perf_hooks";
+import { runBenchmarkCases } from "../shared/node-benchmark.mjs";
 import { partition, ready } from "./runtime.mjs";
 
 const flags = new Set(process.argv.slice(2));
@@ -77,8 +78,7 @@ const workloads = [
 	, { name: "medium redundant", count: 4096, degree: 4, budgetMs: 55 }
 ];
 const results = [];
-for(const workload of workloads)
-{
+await runBenchmarkCases(workloads, async workload => {
 	const links = makeLinks(workload.count, workload.degree, workload.count ^ 0xa53c9e1d);
 	const lean = await measure(() => partition({ elementCount: workload.count, links }));
 	const javascript = await measure(() => jsPartition(workload.count, links));
@@ -89,9 +89,10 @@ for(const workload of workloads)
 	results.push(result);
 	if(assertBudgets && lean.medianMs > workload.budgetMs)
 	{
-		throw new Error(`${workload.name} median exceeded ${workload.budgetMs}ms`);
+		console.error(`${workload.name} median exceeded ${workload.budgetMs}ms`);
+		process.exitCode = 1;
 	}
-}
+});
 if(json) process.stdout.write(`${JSON.stringify({ iterations, results }, null, 2)}\n`);
 else
 {

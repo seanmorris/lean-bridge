@@ -47,6 +47,14 @@ export const createBenchmark = async ({ vertexCount = 1024, blockSize = 8 } = {}
 	const request = makeWorkload(vertexCount, blockSize);
 	const solve = await prepareGraph(request);
 	const javascriptSolve = prepareJavascriptGraph(request);
+	const check = (left, right) => {
+		if(left.usedFallback) throw new Error("Tarjan benchmark unexpectedly used the reference closure");
+		if(left.componentCount !== right.componentCount
+			|| !sameArray(left.labels, right.labels)
+			|| !sameArray(left.condensation, right.condensation)
+			|| left.components.some((members, group) => !sameArray(members, right.components[group])))
+			throw new Error("Lean and JavaScript disagree on the component partition or condensation");
+	};
 	const sample = (index = 0) => {
 		let lean;
 		let javascript;
@@ -54,16 +62,11 @@ export const createBenchmark = async ({ vertexCount = 1024, blockSize = 8 } = {}
 		{ javascript = measureSyncBenchmark(javascriptSolve, 4); lean = measureSyncBenchmark(solve, 4); }
 		else
 		{ lean = measureSyncBenchmark(solve, 4); javascript = measureSyncBenchmark(javascriptSolve, 4); }
-		if(lean.result.usedFallback) throw new Error("Tarjan benchmark unexpectedly used the reference closure");
-		if(lean.result.componentCount !== javascript.result.componentCount
-			|| !sameArray(lean.result.labels, javascript.result.labels)
-			|| !sameArray(lean.result.condensation, javascript.result.condensation)
-			|| lean.result.components.some((members, group) => !sameArray(members, javascript.result.components[group])))
-			throw new Error("Lean and JavaScript disagree on the component partition or condensation");
+		check(lean.result, javascript.result);
 		return {
 			leanMs: lean.milliseconds, javascriptMs: javascript.milliseconds
 			, componentCount: lean.result.componentCount
 		};
 	};
-	return { sample, vertexCount, edgeCount: request.targets.length, dispose: solve.dispose };
+	return { sample, solve, javascript: javascriptSolve, check, vertexCount, edgeCount: request.targets.length, dispose: solve.dispose };
 };

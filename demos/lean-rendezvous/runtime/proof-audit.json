@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "checker": "Lean v4.32.2",
+  "assurance": "Only files on a removed drive must change owners. Adding a drive can only move files to that drive. These guarantees do not assume balanced loads.",
+  "sourceFiles": {
+    "Rendezvous.lean": {
+      "bytes": 851,
+      "sha256": "991ae2a15263029575d9821db676573c2e408f57222bcfeca79229fed72979e8"
+    },
+    "Proof.lean": {
+      "bytes": 2274,
+      "sha256": "33c09c918c83aeceb1eadcdab6abefbaafcc7d44f697f929f4c5b3eb8fc84485"
+    }
+  },
+  "theorems": [
+    "wins",
+    "stable",
+    "remove_only_owner",
+    "add_only_new",
+    "exported_owner"
+  ]
+}

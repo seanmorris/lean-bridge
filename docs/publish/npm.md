@@ -2,7 +2,7 @@
 
 An ordinary Lean component uses `lean-bridge publish` to reproduce, sign, and upload its exact npm archive. Consumers install the component; npm resolves its shared runtime automatically.
 
-For ordinary-source builds, declare the library's [description, authors and URLs](../publishing.md#declare-package-metadata) once in `lean-bridge.exports.json`.
+For ordinary-source builds, declare the library's [description, authors, and URLs](../publishing.md#declare-package-metadata) once in `lean-bridge.exports.json`.
 
 ## Build with locked Lake dependencies
 
@@ -16,7 +16,7 @@ Build the selected public API with the usual command:
 lean-bridge build --project /path/to/library --target npm --output /path/to/new-build
 ```
 
-The CLI captures the root project and locked dependency files without running Lean. It verifies cached Git objects and hashes local contents, then passes the snapshot and selected module names into the Nix or Docker engine. The engine resolves imports through Lake, compiles fresh interfaces, and derives the public signatures from Lean before generating adapters and linking one component Wasm. Aliases, notation and inferred result types resolve through the compiler. It neither fetches packages nor updates your lock. Planning requires Node and Git; compilation uses the engine's Lean installation.
+The CLI captures the root project and locked dependency files without running Lean. It verifies cached Git objects and hashes local contents, then passes the snapshot and selected module names into the Nix or Docker engine. The engine resolves imports through Lake, compiles fresh interfaces, and derives the public signatures from Lean before generating adapters and linking one component Wasm. Aliases, notation, and inferred result types resolve through the compiler. It neither fetches packages nor updates your lock. Planning requires Node and Git; compilation uses the engine's Lean installation.
 
 The build bundle includes captured sources under `bundle/lake/`. Its component and compilation plans record `source.lakeSnapshotSha256`; `locks/lean-target-c-manifest.json` records the snapshot, resolved order, compiler identity, and fresh interface hashes. Changed dependencies during the build reject its output. Installed JavaScript consumers need only the prepared component and its runtime package, without Lake or dependency checkouts.
 
@@ -26,13 +26,13 @@ This path supports Lean dependency imports, including transitive packages and cu
 
 Locked builds also accept [declared `lean-text-v1` generators](../lean/existing-package.md#generate-lean-and-c-sources). The engine runs selected pure tools and compiles their Lean/C/header outputs. `bundle/generated/lake-generated-sources.json` retains their bytes and receipts; the target-C and link manifests bind its digest. The publication dry run reproduces generation in both isolated builds. Installed npm users do not need Lean or generator tooling.
 
-A generator can also produce a [selected public entry module](../lean/existing-package.md#generate-the-public-entry-module). Captured and generated public modules use the same source-only request and compiler-owned signature discovery. `bundle/metadata/lake-entry-exports.json` binds those types to the capture, any generated outputs, compiler and interfaces; target compilation checks the record again. The same build and publication commands apply. npm accepts copied primitives, concrete copied aliases, nested arrays and Lists, copied records and tagged variants, Option, Except, nested binary products, [bounded recursive copied values](../javascript-typescript.md#recursive-values) and synchronous callbacks with primitive or copied payloads. Copied values and callables can share one component. Preparation and loading check the shared runtime's capabilities for the selected ABI, including recursive output ownership. Consumers get the matching runtime through the generated package dependency.
+A generator can also produce a [selected public entry module](../lean/existing-package.md#generate-the-public-entry-module). Captured and generated public modules use the same source-only request and compiler-owned signature discovery. `bundle/metadata/lake-entry-exports.json` binds those types to the capture, any generated outputs, compiler, and interfaces; target compilation checks the record again. The same build and publication commands apply. npm accepts copied primitives, concrete copied aliases, nested arrays and Lists, copied records and tagged variants, Option, Except, nested binary products, [bounded recursive copied values](../javascript-typescript.md#recursive-values) and synchronous callbacks with primitive or copied payloads. Copied values and callables can share one component. Preparation and loading check the shared runtime's capabilities for the selected ABI, including recursive output ownership. Consumers get the matching runtime through the generated package dependency.
 
 To compile an [explicit reviewed contract](../lean/existing-package.md#compile-a-reviewed-contract), keep one `.binding-ir.json` file and set `modules` in `lean-bridge.exports.json`. Put declaration selection in the review, not `exports` in the configuration. The engine checks reviewed copied-value and callable signatures against fresh Lean metadata, retains documentation and argument names, and binds the review into its compiler request and package evidence. `analyze` alone validates the document without checking source correspondence. Prepared npm packages use the same installation and automatic runtime loading as ordinary-source packages.
 
 To publish concrete versions of generic Lean functions, configure [finite specializations](../lean/existing-package.md#export-concrete-specializations). Lean checks the selected types and instance dictionaries; each configured name becomes a concrete JavaScript/TypeScript function. The source configuration and compiler applications travel with the build bundle and publication receipts.
 
-Optional [export contracts](../lean/existing-package.md#declare-export-contracts) can declare copied primitives and containers, call-scoped borrowed callbacks and explicitly owned returned functions. Lean checks ownership and effects against the implemented synchronous boundary. Unsupported requirements stop the build before linking; package assembly and publication retain the captured configuration.
+Optional [export contracts](../lean/existing-package.md#declare-export-contracts) can declare copied primitives and containers, call-scoped borrowed callbacks, and explicitly owned returned functions. Lean checks ownership and effects against the implemented synchronous boundary. Unsupported requirements stop the build before linking; package assembly and publication retain the captured configuration.
 
 Missing pins, source drift, symlinks, package overrides, ambiguous modules, undeclared custom targets, prebuilt native libraries, precompiled modules, and extra compiler/linker flags fail explicitly. Reviewed foreign-function contracts still need builder support. See the [locked npm build evidence](../evidence/lake-wasm-workspace-20260911.md), [C-input acceptance](../evidence/lake-c-inputs-20260911.md), and [generated-package acceptance](../evidence/lake-generated-packages-20260912.md).
 
@@ -190,7 +190,7 @@ the class once with `withHosts`.
 
 Threaded npm packages support in-memory Lean IO. A `nativeEffects` grant
 cannot enable filesystem or environment access on this target. The publisher
-checks selected tasks, cursor pulls and finalizers, synchronous exports and
+checks selected tasks, cursor pulls and finalizers, synchronous exports, and
 module initialization before emitting a handoff.
 
 Return or compose the Lean task instead of synchronously waiting for it.
@@ -201,7 +201,7 @@ in the compiled dependencies of a selected operation or initializer. The
 audit does not distinguish where a transitive function will run; it also
 does not establish that arbitrary application code terminates.
 
-For a task that uses an application-owned Lean object, list its fully qualified type in `resources`, as in the [Depot configuration](../../tests/fixtures/javascript-wasm-resource-tasks/lean-bridge.exports.json). The type must compile to a heap object. A worker may capture a borrowed argument; a returned object, yielded item, or typed error payload gives the caller an independent lease. Two components can exchange the type if they use the same runtime, compiler and defining Lean source, including its application imports.
+For a task that uses an application-owned Lean object, list its fully qualified type in `resources`, as in the [Depot configuration](../../tests/fixtures/javascript-wasm-resource-tasks/lean-bridge.exports.json). The type must compile to a heap object. A worker may capture a borrowed argument; a returned object, yielded item, or typed error payload gives the caller an independent lease. Two components can exchange the type if they use the same runtime, compiler, and defining Lean source, including its application imports.
 
 For a retained application callback, use a parameter of type `α → IO β` on a selected task. Each side can be a supported copied scalar or a JavaScript class declared in the package's host imports. These are two different contracts: a scalar is copied; a host object arrives as the original instance. The [Relay example](../../tests/fixtures/javascript-wasm-retained-tasks/Relay.lean) uses scalars. The [Workshop example](../../tests/fixtures/javascript-threaded-host-callbacks/Workshop.lean) passes a `Box` to JavaScript and accepts a different `Box` in reply. Listing a Lean-owned resource in `resources` does not itself admit that type as a host-class callback argument.
 
@@ -240,7 +240,7 @@ Distribute the two archives in `build/tasks/packages/npm` together. Different co
 An explicit `ownedAggregates` policy selects the ownership-aware npm compiler.
 Version 4 reviewed contracts use the same compiler after validation against
 fresh Lean metadata. This path supports resources inside records, arrays,
-Lists, options, results, aliases, variants and finite recursive values, plus
+Lists, options, results, aliases, variants, and finite recursive values, plus
 synchronous callbacks and returned functions. It preserves resource identity
 and requires explicit cleanup.
 
@@ -268,19 +268,19 @@ lean-bridge verify --receipt /path/to/new-release/package-set-receipt.json
 The release contains `javascript-wasm/component/`, its authenticated compiler
 inputs and metadata, and two archives in `packages/npm/`. The component archive
 includes generated JavaScript and TypeScript, the compiled Wasm side module,
-source notices and the exact shared-runtime dependency. It uses the same
+source notices, and the exact shared-runtime dependency. It uses the same
 runtime package assembler as copied npm components. Consumers install the
 archives together or let their registry resolve that dependency.
 
 `targets.npm.name` and `targets.npm.version` still set the downstream package
 coordinate. Source package metadata supplies the license; an undeclared license
 remains `UNLICENSED`. Add a supported native target to compile the same captured
-API for both widths. The combined build checks source, compiler, review and
+API for both widths. The combined build checks source, compiler, review, and
 semantic API agreement before exposing either release.
 
 Explicit `nix` and `docker` selections use a source-only ownership request
 through the component engine. The engine verifies the captured source,
-generated inputs, export selection and output inventory. Nix acceptance builds
+generated inputs, export selection, and output inventory. Nix acceptance builds
 ordinary and reviewed packages with unusable host SDK paths, then installs and
 executes them offline after removing their producer directories. The
 owned-specific Docker installed-package check remains open.
@@ -309,7 +309,7 @@ its last root or transferring it expires borrowed descendants, including empty
 containers.
 
 Packages with these declarations expose owned results as `LeanValue<T>`.
-Consumers use `get()`, `share()`, `retain()` and `dispose()` without importing a
+Consumers use `get()`, `share()`, `retain()`, and `dispose()` without importing a
 runtime or handling owner identifiers. The [consumer example](../javascript-typescript.md#borrowed-results-and-whole-value-owners)
 shows the lifetime rules and typed aggregate construction. Copied results keep
 their ordinary JavaScript representation. Returned functions can also declare
@@ -330,10 +330,10 @@ expiring the host argument frame. The [consumer example](../javascript-typescrip
 shows disposal and independent retention.
 
 Callback-result lifetimes are independent of export-result anchors, receiver
-methods and consuming inputs. A combined C/npm build checks the same declared
+methods, and consuming inputs. A combined C/npm build checks the same declared
 lifetimes against its native and wasm32 models. Selecting another consumer
 target that does not implement this capability rejects the build.
-Retained host callbacks, asynchronous invocation and callback input transfers
+Retained host callbacks, asynchronous invocation, and callback input transfers
 remain unsupported.
 
 ### Export methods and properties
@@ -356,7 +356,7 @@ has no remaining parameters and is read-only in JavaScript and TypeScript:
 }
 ```
 
-Merge these decisions with the package's existing exports, resource declarations
+Merge these decisions with the package's existing exports, resource declarations,
 and `ownedAggregates` policy. The compiler checks the receiver type. Consumers
 get named owner types with properties and methods, such as `ticket.serial` and
 `ticket.retainTicket()`. They do not construct resource handles or load a runtime.
@@ -370,7 +370,7 @@ shared roots and borrowed descendants.
 
 Receiver exports also work without callback declarations or borrowed results.
 The [consumer example](../javascript-typescript.md#methods-and-properties)
-shows member calls, independent retention and typed receiver construction.
+shows member calls, independent retention, and typed receiver construction.
 
 ### Publish the owned package
 
@@ -386,7 +386,7 @@ lean-bridge publish --manifest /path/to/new-candidate/publish-manifest.json
 The dry run compiles two independent clean checkouts and compares the complete
 release, including both npm archives. It validates the owned package-set receipt,
 reconstructs generated package bytes, and retains the ownership build plan,
-SBOM, compiler assurance and provenance. The execute command uses the same
+SBOM, compiler assurance, and provenance. The execute command uses the same
 signer configuration and immutable registry transaction described below.
 Its shared-runtime dependency must already be available at the exact recorded
 version and archive hash. Retrying a completed transaction does not republish it.
@@ -447,12 +447,12 @@ Lean function types are curried. Set the outer arity of `makeAdder` to one so th
 
 Build and publish with the same commands as a scalar component. The package declares its exact shared-runtime dependency; consumers do not register callback dispatchers or configure Wasm imports. Older prepared runtimes are rejected during packaging with a rebuild diagnostic.
 
-Callbacks are borrowed until the enclosing call returns. Returned functions own an explicit lease and expose `dispose()`, `disposed` and `Symbol.dispose`. Read [values and cleanup](../javascript-typescript.md#values-and-cleanup) for consumer usage. For a callback that outlives the call or replies asynchronously, [export a threaded task](#build-a-threaded-npm-handoff) with a supported scalar or host-class signature. A reviewed contract supplies the same arity through its parameter list and returned callable type; do not repeat export decisions in its configuration.
+Callbacks are borrowed until the enclosing call returns. Returned functions own an explicit lease and expose `dispose()`, `disposed`, and `Symbol.dispose`. Read [values and cleanup](../javascript-typescript.md#values-and-cleanup) for consumer usage. For a callback that outlives the call or replies asynchronously, [export a threaded task](#build-a-threaded-npm-handoff) with a supported scalar or host-class signature. A reviewed contract supplies the same arity through its parameter list and returned callable type; do not repeat export decisions in its configuration.
 
 ### Export structured callbacks
 
 Callback arguments and results can also use copied arrays, Lists, options,
-results, products, records, variants, aliases and finite recursive values.
+results, products, records, variants, aliases, and finite recursive values.
 Primitive and structured functions can share one npm component.
 
 For the [consumer example](../javascript-typescript.md#structured-callbacks),
@@ -514,31 +514,31 @@ lean-bridge build --project /path/to/library --target npm --target cpan --output
 
 Install the npm build engine and the [native CPAN toolchain](cpan.md#build-an-ordinary-lean-project). The command uses the CLI's prepared Wasm runtime and the selected native Lean compiler and Perl interpreters. Keep npm and CPAN package names under `targets.npm` and `targets.cpan` in the same `lean-bridge.exports.json`.
 
-The builder captures the source tree and Lake dependencies once, compiles one Wasm component and one native component, then checks that both profiles expose the same source API. That comparison includes types, ownership, effects, specialization choices and export contracts. Each profile also retains its compiler and artifact evidence. Both must succeed before the output directory appears; a failed or cancelled build releases neither package set.
+The builder captures the source tree and Lake dependencies once, compiles one Wasm component and one native component, then checks that both profiles expose the same source API. That comparison includes types, ownership, effects, specialization choices, and export contracts. Each profile also retains its compiler and artifact evidence. Both must succeed before the output directory appears; a failed or canceled build releases neither package set.
 
 | Output | Contents |
 | --- | --- |
-| `packages/npm/` | Component and runtime `.tgz` archives, npm receipt and standalone verifier |
+| `packages/npm/` | Component and runtime `.tgz` archives, npm receipt, and standalone verifier |
 | `profiles/wasm/` | Wasm bundle and compiler execution evidence |
 | `profiles/native/archives/` | Component and runtime CPAN `.tar.gz` archives and receipts |
-| `profiles/native/native/` | Compiled native component, runtime and checked metadata |
+| `profiles/native/native/` | Compiled native component, runtime, and checked metadata |
 | `multi-profile-release.json` | Shared source/API identity and both profiles' package and evidence hashes |
 
 Verify the npm handoff with `lean-bridge verify --receipt /path/to/new-release/packages/npm/component-package-receipt.json`. Install the CPAN archives using the [prepared-package instructions](../consume/perl.md).
 
 Add `--target c` or `--target cpp` to include [prepared native C/C++ archives](c.md#build-an-ordinary-lean-project). Those targets share the same native compilation with CPAN. You can also omit CPAN and build npm with either C-family target; no Perl installation is needed in that case.
 
-The selected exports must fit both profiles: copied primitives, arrays, Lists, options, results, products, acyclic records, variants, aliases and synchronous callbacks with those payloads, including supported concrete specializations. Source-configured closure arities still require separate target builds. Resources also use a separate native build. Unsupported targets or incompatible APIs fail explicitly. This command prepares archives; publish them using the npm instructions below and the [CPAN publication steps](cpan.md).
+The selected exports must fit both profiles: copied primitives, arrays, Lists, options, results, products, acyclic records, variants, aliases, and synchronous callbacks with those payloads, including supported concrete specializations. Source-configured closure arities still require separate target builds. Resources also use a separate native build. Unsupported targets or incompatible APIs fail explicitly. This command prepares archives; publish them using the npm instructions below and the [CPAN publication steps](cpan.md).
 
 ## Publish an ordinary component
 
-Install the prepared CLI candidate using [author setup](../lean/setup.md#install-a-prepared-cli), then complete [your first component](../lean/first-component.md). Set [shared license terms](../publishing.md#declare-license-terms) in `lean-bridge.exports.json` and commit the nonempty terms files. The publication check accepts declared `package.licenseFiles` paths, or conventional `LICENSE`, `LICENCE`, `COPYING` and `LICENSES/` files, including nested paths and case variations. A `NOTICE` or `COPYRIGHT` filename alone does not identify license terms. The source `package.json` remains an npm-only license fallback; if both declarations exist, they must match exactly.
+Install the prepared CLI candidate using [author setup](../lean/setup.md#install-a-prepared-cli), then complete [your first component](../lean/first-component.md). Set [shared license terms](../publishing.md#declare-license-terms) in `lean-bridge.exports.json` and commit the nonempty terms files. The publication check accepts declared `package.licenseFiles` paths, or conventional `LICENSE`, `LICENCE`, `COPYING`, and `LICENSES/` files, including nested paths and case variations. A `NOTICE` or `COPYRIGHT` filename alone does not identify license terms. The source `package.json` remains an npm-only license fallback; if both declarations exist, they must match exactly.
 
 The publication check matches every root notice and its bytes to the captured source inventory. It also binds the shared configuration and any source `package.json` license declaration to their captured bytes. Commit license changes and rebuild the candidate; editing the SBOM or release files invalidates the evidence.
 
 The runtime is published centrally by Lean Bridge. Your publisher checks that its exact dependency coordinate and tarball hash already exist in the selected registry. It does not upload the runtime under your credentials. A missing or different runtime blocks publication before the component upload.
 
-The generated runtime version binds its payload, package generator and packing environment. `runtime/package/runtime-identity.json` records the file hashes, fixed modes and timestamp, archive implementation, Node/zlib/ICU versions, platform, architecture and default collation locale. Reproduce archives in that recorded environment. A different environment selects a different runtime version, which must also exist in the chosen registry before component publication. Installing or verifying downloaded packages does not require the producer's packing environment. See the [runtime packing audit](../evidence/runtime-packing-identities-20260916.md).
+The generated runtime version binds its payload, package generator, and packing environment. `runtime/package/runtime-identity.json` records the file hashes, fixed modes and timestamp, archive implementation, Node/zlib/ICU versions, platform, architecture, and default collation locale. Reproduce archives in that recorded environment. A different environment selects a different runtime version, which must also exist in the chosen registry before component publication. Installing or verifying downloaded packages does not require the producer's packing environment. See the [runtime packing audit](../evidence/runtime-packing-identities-20260916.md).
 
 ### Choose the npm name and version
 
@@ -689,6 +689,8 @@ npm whoami --registry "$LEAN_BRIDGE_NPM_REGISTRY"
 ```
 
 Compare the printed name, version, dependencies, and hash with the reviewed record. Inspect `publishConfig`: its registry and access settings must agree with the selected sandbox. Correct a mismatch upstream and regenerate the candidate. `npm login` saves credentials in npm's user configuration; keep that file outside source control and release artifacts. [npm login](https://docs.npmjs.com/cli/v11/commands/npm-login/), [publishConfig](https://github.com/npm/cli/blob/latest/docs/lib/content/configuring-npm/package-json.md#publishconfig).
+
+The example coordinate is scoped. Run `npm config get @your-org:registry` with your own scope before the dry run. When a scope has a configured registry, npm sends that scope's packages there, and `--registry` does not override the mapping. If the command prints a registry, add `--@your-org:registry="$LEAN_BRIDGE_NPM_REGISTRY"` to every `npm publish`, `npm view`, `npm pack`, and `npm install` command below. The Lean Bridge release adapter passes both flags for the same reason.
 
 First check the proposed upload without writing:
 

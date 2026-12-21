@@ -4,25 +4,15 @@
  * @file
  */
 
-import createModule from "./runtime/lean-myers.mjs";
+import { packageLoader } from "../shared/package-loader.mjs";
+const loadModule = packageLoader("./runtime/lean-myers.mjs", import.meta.url);
+import { pack, unpack, some } from "../shared/packed-words.mjs";
 
 export const MAX_TOTAL_TOKENS = 4096;
 const HEADER_WORDS = 6;
-let modulePromise;
 
-/** Initialize the shared Lean/Wasm module once. */
-export const initRuntime = () => {
-	const pending = modulePromise ??= createModule({ locateFile: path => path === "lean-myers.wasm"
-		? new URL("./runtime/lean-myers.wasm", import.meta.url).href : path
-	}).then(module => {
-		if(module._lean_myers_runtime_init() !== 1) throw new Error("Lean runtime initialization failed");
-		return module;
-	}).catch(error => {
-		if(modulePromise === pending) modulePromise = undefined;
-		throw error;
-	});
-	return pending;
-};
+/** Initialize the shared Lean package once. */
+export const initRuntime = () => loadModule();
 
 /**
  * Snapshot generic uint32 token sequences and prepare an independently owned solver.
@@ -40,46 +30,23 @@ export const prepareDiff = async request => {
 	const total = before.length + after.length;
 	if(total > MAX_TOTAL_TOKENS)
 		throw new RangeError(`At most ${MAX_TOTAL_TOKENS.toLocaleString("en-US")} combined tokens are supported`);
-	const module = await initRuntime();
-	const input = module._malloc(Math.max(4, total * 4));
-	if(!input) throw new Error("Unable to allocate edit-script input");
-	let handle;
-	try
-	{
-		module.HEAPU32.set(before, input >>> 2);
-		module.HEAPU32.set(after, (input >>> 2) + before.length);
-		handle = module._lean_myers_prepare_c(input, before.length, input + before.byteLength, after.length) >>> 0;
-	}
-	finally
-	{ module._free(input); }
-	if(!handle) throw new Error("Lean could not prepare the token sequences");
+	const api = await initRuntime();
+	const problem = some(api.prepare(pack(before), pack(after)));
 	const capacity = HEADER_WORDS + total;
-	const pointer = module._malloc(capacity * 4);
-	if(!pointer)
-	{
-		module._lean_myers_release(handle);
-		throw new Error("Unable to allocate edit-script output");
-	}
-	let disposed = false;
 	const solve = (diagnostic = false) => {
-		if(disposed) throw new Error("Prepared edit sequences have been disposed");
+		if(problem.disposed) throw new Error("Prepared edit sequences have been disposed");
 		if(typeof diagnostic !== "boolean") throw new TypeError("diagnostic must be a boolean");
 		if(diagnostic && total > 12)
 			throw new RangeError("Exhaustive diagnostics require at most 12 combined tokens");
-		const length = module._lean_myers_run(handle, diagnostic ? 1 : 0, pointer, capacity) >>> 0;
+		const wire = unpack(diagnostic ? api.solveTotal(problem) : api.solve(problem));
+		const length = wire.length;
 		if(length < HEADER_WORDS || length > capacity) throw new Error("Invalid Lean edit-script result length");
-		const wire = module.HEAPU32.subarray(pointer >>> 2, (pointer >>> 2) + length);
 		if(wire[0] !== 0 || wire[1] > total || wire[2] !== before.length || wire[3] !== after.length
 			|| wire[4] !== length - HEADER_WORDS || wire[5] > 1)
 			throw new Error("Invalid Lean edit-script result header");
 		return { distance: wire[1], operations: wire.slice(HEADER_WORDS), usedFallback: wire[5] === 1 };
 	};
-	solve.dispose = () => {
-		if(disposed) return;
-		disposed = true;
-		module._lean_myers_release(handle);
-		module._free(pointer);
-	};
+	solve.dispose = () => problem.dispose();
 	return solve;
 };
 

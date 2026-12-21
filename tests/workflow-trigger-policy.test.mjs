@@ -15,6 +15,7 @@ const automaticEvents = new Set(["pull_request", "push"]);
 const approvedAutomaticEvents = new Map([
 	["checked-record-value-index-matrix.yml", ["pull_request", "push"]]
 	, ["consumer-matrix.yml", ["pull_request", "push"]]
+	, ["demo-benchmarks.yml", ["pull_request", "push"]]
 	, ["demos-pages.yml", ["pull_request", "push"]]
 	, ["dependent-checked-record-matrix.yml", ["pull_request", "push"]]
 	, ["dependent-signature-complete.yml", ["pull_request", "push"]]
@@ -24,17 +25,16 @@ const approvedAutomaticEvents = new Map([
 	, ["performance.yml", ["push"]]
 	, ["quality.yml", ["pull_request", "push"]]
 	, ["reproducible-release.yml", ["pull_request"]]
-	, ["reviewed-fin-wasm-entry.yml", ["push"]]
 ]);
 
 const pathScopedAutomaticWorkflows = new Set([
 	"checked-record-value-index-matrix.yml"
+	, "demo-benchmarks.yml"
 	, "dependent-checked-record-matrix.yml"
 	, "dependent-signature-complete.yml"
 	, "direct-proof-erasure-complete.yml"
 	, "host-null-complete.yml"
 	, "optional-parameter-complete.yml"
-	, "reviewed-fin-wasm-entry.yml"
 ]);
 
 const nonSweepWorkflows = new Set([
@@ -43,6 +43,7 @@ const nonSweepWorkflows = new Set([
 	, "candidate-npm-corpus.yml"
 	, "checked-record-value-index-matrix.yml"
 	, "consumer-matrix.yml"
+	, "demo-benchmarks.yml"
 	, "demos-pages.yml"
 	, "dependent-checked-record-matrix.yml"
 	, "dependent-signature-complete.yml"
@@ -114,6 +115,15 @@ const assertWorkflowTriggerPolicy = (name, source) => {
 	assert.deepEqual(actualAutomatic, expectedAutomatic
 		, `${name} has only reviewed push and pull-request activation`);
 
+	// PRs test the proposed merge. Do not also launch the branch copy.
+	// Gallery jobs are master-only; other workflows retain their existing tag coverage.
+	if(expectedAutomatic.includes("push"))
+	{
+		const filter = eventBody(block, "push").split("    paths:\n")[0].trimEnd();
+		const tags = ["demos-pages.yml", "demo-benchmarks.yml"].includes(name) ? "" : "\n    tags: ['**']";
+		assert.equal(filter, "    branches: [master]" + tags, `${name} push refs`);
+	}
+
 	if(pathScopedAutomaticWorkflows.has(name))
 	{
 		for(const event of expectedAutomatic)
@@ -155,7 +165,7 @@ const readWorkflows = async () => {
 		else sources.set(name, source);
 	}
 	assert.equal(names.length - sources.size, 187, "review new tag-only candidate producers");
-	assert.equal(sources.size, 130, "review every dispatchable workflow");
+	assert.equal(sources.size, 131, "review every dispatchable workflow");
 	return sources;
 };
 
@@ -171,7 +181,22 @@ test("all workflows obey the reviewed automatic-trigger budget", async () => {
 
 	assert.equal(approvedAutomaticEvents.size, 12);
 	assert.equal(pathScopedAutomaticWorkflows.size, 7);
-	assert.equal(nonSweepWorkflows.size, 18);
+	assert.equal(nonSweepWorkflows.size, 19);
+});
+
+test("feature pushes cannot duplicate PR checks or launch the performance suite", async () => {
+	const sources = await readWorkflows();
+	for(const [name, events] of approvedAutomaticEvents)
+	{
+		if(!events.includes("push")) continue;
+		const source = sources.get(name);
+		for(const replacement of ["", "    branches: ['**']\n"])
+		{
+			const changed = source.replace("    branches: [master]\n", replacement);
+			assert.notEqual(changed, source, name);
+			assert.throws(() => assertWorkflowTriggerPolicy(name, changed), /push refs/u);
+		}
+	}
 });
 
 test("candidate producers reject branch creation, arbitrary tags and bypassed jobs", async () => {

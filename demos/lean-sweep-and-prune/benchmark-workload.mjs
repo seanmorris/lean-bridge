@@ -47,6 +47,10 @@ export const createBenchmark = async configuration => {
 	const solve = await prepareSweep(request);
 	const javascript = prepareJavascript(request);
 	const expected = solveOracle(request);
+	const check = (left, right) => {
+		verifyResult(request, left, expected);
+		verifyResult(request, right, expected);
+	};
 	const sample = (index = 0) => {
 		let lean;
 		let js;
@@ -54,11 +58,11 @@ export const createBenchmark = async configuration => {
 		{ js = measureSyncBenchmark(javascript, 4); lean = measureSyncBenchmark(solve, 4); }
 		else
 		{ lean = measureSyncBenchmark(solve, 4); js = measureSyncBenchmark(javascript, 4); }
-		verifyResult(request, lean.result, expected);
-		verifyResult(request, js.result, expected);
+		check(lean.result, js.result);
 		return { leanMs: lean.milliseconds, javascriptMs: js.milliseconds };
 	};
-	return { sample, count: request.boxes.length / (request.dimensions * 2)
+	return { sample, solve, javascript, check
+		, count: request.boxes.length / (request.dimensions * 2)
 		, dimensions: request.dimensions
 		, candidateCount: expected.candidates.length / 2
 		, overlapCount: expected.overlaps.length / 2

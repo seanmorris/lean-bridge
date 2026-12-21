@@ -9,6 +9,7 @@ import type { MDXComponents } from "mdx/types";
 import { Link, useLocation } from "react-router";
 import { pages } from "../../../build/site-content/metadata.mjs";
 import { docPages } from "../../registry.mjs";
+import { opensNewTab } from "../../link-target.mjs";
 import { DocSidebar } from "./DocSidebar";
 import NotFound from "../routes/not-found";
 
@@ -18,6 +19,8 @@ export const meta = ({ location }: { location: { pathname: string } }) => [{ tit
 /** Keep links between converted guides inside React and preserve external source links. */
 const DocumentationLink = ({ href = "", children, ...props }: ComponentProps<"a">) => {
 	const location = useLocation();
+	if(!props.download && opensNewTab(href, "https://seanmorris.github.io"))
+		return <a {...props} href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
 	if(!href || /^(?:[a-z]+:|\/\/|#)/iu.test(href)) return <a {...props} href={href}>{children}</a>;
 	const resolved = new URL(href, `https://site.invalid${location.pathname.replace(/\/?$/u, "/")}`);
 	return <Link {...props} to={`${resolved.pathname}${resolved.search}${resolved.hash}`}>{children}</Link>;
@@ -42,7 +45,7 @@ export default function Documentation({ Content }: { Content: ComponentType<{ co
 		</article>{(previous || next) && <nav className="doc-pagination" aria-label="Continue reading">
 			{previous && <Link to={previous.route} rel="prev"><span>← Previous in {entry.group}</span>{previous.title}</Link>}
 			{next && <Link to={next.route} rel="next"><span>Next in {entry.group} →</span>{next.title}</Link>}
-		</nav>}{metadata && <footer className="doc-source"><a href={metadata.sourceUrl}>View canonical Markdown ↗</a><span>Built from {metadata.sourceSha256.slice(0, 12)}</span></footer>}</main>
+		</nav>}{metadata && <footer className="doc-source"><a href={metadata.sourceUrl} target="_blank" rel="noopener noreferrer">View canonical Markdown ↗</a><span>Built from {metadata.sourceSha256.slice(0, 12)}</span></footer>}</main>
 		<aside className="doc-outline"><nav aria-label="On this page"><h2>On this page</h2>{headings.filter(heading => heading.depth === 2).map(heading => <a href={`#${heading.id}`} key={heading.id}>{heading.text}</a>)}</nav></aside>
 	</div>;
 }

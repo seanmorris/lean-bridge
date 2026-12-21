@@ -21,7 +21,7 @@ Routes are relative to the configured site base. Canonical Markdown, route metad
 | `flood-fill/` | What do reachability and capability closure guarantee? | [Flood fill with keys and permissions](../docs/concepts/flood-fill.md) |
 | `benchmarks/` | What do the timing numbers measure? | [Read the benchmarks](../docs/concepts/benchmarks.md) |
 
-The homepage's three business cards link to the change-check, audit, and reuse guides. The explanation stays below the three cards. Deeper integration and adoption material lives in the guides.
+On the home page, three columns under the hero follow a library from Lean source to an installed package: Lean, Nix, the package. They have no heading of their own. Each column states what that step adds and links to the change-check guide, the audit guide, or the guide to using a published package. Links to the concepts overview, the benchmarks, and the adoption guide sit under the columns. Deeper integration and adoption material lives in the guides.
 
 ## Contract-backed reference
 

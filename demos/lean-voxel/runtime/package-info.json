@@ -1,0 +1,15 @@
+{
+  "name": "@lean-gallery/voxel",
+  "digests": {
+    "lean-voxel/Voxel.lean": "21cf1e2d3e675a10d0246abaa0290f71ace511cfa299c07c8ed60f510e3e509d",
+    "lean-voxel/lakefile.toml": "c066f348b1d09a7fbbb47a11416233741d32d68a377131308e9ffc9bb3679ba5",
+    "lean-voxel/lean-bridge.exports.json": "18c012a0e372c940ddd59abbbf17a3b0b86a5aa96a557f031681bf4f9c345194",
+    "lean-voxel/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "lean-voxel/runtime/lean-voxel.mjs": "97843fc567ceecb7de279ab4ad7b08ebef3548f7e0902e3e69650eab8d1c7b98",
+    "lean-voxel/runtime/lean-voxel.wasm": "3c9585d1f96b803f5508d00806a387087710c66bd4daceeacec3e206ce0b6c5f",
+    "shared/gallery-B-HxJaYv.wasm": "bfcaecde6dba0584f8abb11ca1b22888ccabe3c7131583e9a751d5aae433e345",
+    "shared/gallery-eWKibnXT.mjs": "7ae6a0200df00d74f0a6f8342fbfc21e2b335faceedf0371ec19050d8632c738"
+  },
+  "receipt": "bc5b5a2132fb5baa103e15e750956bd0acd6aa4422114cff6dda0566335675d5",
+  "types": "// Generated from Binding IR SHA-256 29ffd8a2597fbdd402a8e7bc3de4a688ac27bd8be51fd50cc2984770a292de81.\n/**\n * Typed synchronous failure of Voxel.trace.\n */\nexport declare class EIO_Voxel_trace extends Error {\n  readonly code: \"error:EIO.Voxel.trace\";\n  readonly payload: string;\n  constructor(payload: string, options?: ErrorOptions);\n}\n\n/**\n * Failure while pulling from Voxel.trace.\n */\nexport declare class Step_Voxel_trace extends Error {\n  readonly code: \"error:Step.Voxel.trace\";\n  readonly payload: string;\n  constructor(payload: string, options?: ErrorOptions);\n}\n\n/**\n * Pull elements from Voxel.trace; close on exhaustion or early exit.\n */\nexport declare function trace(x: number, y: number, z: number, u: number, v: number, w: number): IterableIterator<number> & { return(): IteratorResult<number> };\n\ndeclare const bindings: Readonly<{\n  readonly EIO_Voxel_trace: typeof EIO_Voxel_trace;\n  readonly Step_Voxel_trace: typeof Step_Voxel_trace;\n  readonly trace: typeof trace;\n}>;\nexport default bindings;\n"
+}

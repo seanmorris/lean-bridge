@@ -18,6 +18,14 @@ import workflowCompatibility from "../tests/fixtures/documentation/workflow-comp
 import typeSurface from "../docs/type-surface.v1.json" with { type: "json" };
 import { typeGuideProfiles } from "../scripts/generate-type-docs.mjs";
 
+// Pandoc emits relative links. Test their browser-resolved destinations.
+const articleLink = async (page, pathname) => {
+	const links = page.locator("article a[href]");
+	const index = await links.evaluateAll((items, path) => items.findIndex(link =>
+		link.origin === globalThis.location.origin && link.pathname === path), pathname);
+	assert.ok(index >= 0, "Article links to " + pathname);
+	return links.nth(index);
+};
 const base = new URL(process.argv[2] ?? process.env.SITE_BASE_URL ?? "http://127.0.0.1:39061/");
 assert.ok(base.pathname.endsWith("/"), "The site base URL must end with a slash");
 const variant = base.pathname === "/" ? "root" : "prefixed";
@@ -85,8 +93,8 @@ const checkPagination = async (page, guide) => {
 		await page.locator(".doc-pagination a").first().click();
 		await page.waitForURL(expected[0].href);
 		await page.locator("main article h1").waitFor();
-		assert.equal(await page.evaluate(() => globalThis.documentationVisit), "same-document",
-			`${guide.id}: pagination stays in the React document`);
+		assert.equal(await page.evaluate(() => globalThis.documentationVisit), undefined,
+			`${guide.id}: pagination loads a new document`);
 		await page.goBack();
 		await page.waitForURL(target(guide.route));
 		await page.locator("main article h1").waitFor();
@@ -103,7 +111,7 @@ const checkPagination = async (page, guide) => {
 const checkGuide = async (page, noScript, guide) => {
 	const response = await page.goto(target(guide.route));
 	assert.equal(response.status(), 200, `${guide.id}: direct load`);
-	await page.waitForFunction(() => globalThis.performance.getEntriesByName("site-hydrated").length > 0);
+	await page.waitForFunction(() => globalThis.performance.getEntriesByName("site-ready").length > 0);
 	assert.equal(await page.locator(".site-header").count(), 1, `${guide.id}: one site shell`);
 	assert.equal(await page.locator("main").count(), 1, `${guide.id}: one main landmark`);
 	assert.equal(await page.locator("h1").count(), 1, `${guide.id}: one page heading`);
@@ -197,7 +205,7 @@ const checkCompatibility = async (page, noScript) => {
 				assert.equal((await reader.goto(bookmark)).status(), 200);
 				assert.equal((await reader.reload()).status(), 200);
 				if(javaScriptEnabled) await reader.waitForFunction(() =>
-					globalThis.performance.getEntriesByName("site-hydrated").length > 0);
+					globalThis.performance.getEntriesByName("site-ready").length > 0);
 				assert.equal(reader.url(), bookmark, "Compatibility pages retain the bookmarked address on reload");
 				const heading = reader.locator(`article h${depth}[id="${id}"]`);
 				assert.equal(await heading.count(), 1, `${migration.id}: historical ${id}`);
@@ -210,8 +218,8 @@ const checkCompatibility = async (page, noScript) => {
 				const current = docPages.find(guide => guide.route === migration.target);
 				await reader.locator(`.doc-source a[href$="/${current.source}"]`).waitFor();
 				assert.equal(await reader.locator(`article [id="${targetId}"]`).count(), 1);
-				if(javaScriptEnabled) assert.equal(await reader.evaluate(() => globalThis.documentationVisit), "same-document",
-					"Compatibility links stay in the React document");
+				if(javaScriptEnabled) assert.equal(await reader.evaluate(() => globalThis.documentationVisit), undefined,
+					"Compatibility links load a new document");
 				report.compatibility.push({ from: bookmark, to: destination, javaScriptEnabled });
 			}
 		}
@@ -228,14 +236,14 @@ const checkCompatibility = async (page, noScript) => {
 const checkWorkflows = async (page, noScript) => {
 	const follow = async (route, heading) => {
 		const pathname = new URL(target(route)).pathname;
-		await page.locator(`article a[href="${pathname}"], article a[href^="${pathname}#"]`).first().click();
+		await (await articleLink(page, pathname)).click();
 		await page.waitForURL(url => url.pathname === pathname);
 		await page.getByRole("heading", { level: 1, name: heading, exact: true }).waitFor();
 	};
 	for(const reader of [page, noScript])
 	{
 		await reader.goto(base.href);
-		assert.deepEqual(await reader.locator(".workflow-cards a").evaluateAll(links => links.map(link => new URL(link.href).pathname)),
+		assert.deepEqual(await reader.locator(".start-path > .text-link").evaluateAll(links => links.map(link => new URL(link.href).pathname)),
 			["/docs/lean/", "/docs/consume/"].map(route => new URL(target(route)).pathname));
 		for(const width of [320, 390, 1440])
 		{
@@ -243,7 +251,7 @@ const checkWorkflows = async (page, noScript) => {
 			assert.ok(await reader.evaluate(() => globalThis.document.documentElement.scrollWidth <= globalThis.innerWidth));
 		}
 	}
-	await page.locator(".workflow-cards a").first().click();
+	await page.locator(".start-path > .text-link").first().click();
 	await page.waitForURL(target("/docs/lean/"));
 	await follow("/docs/lean/existing-package/", "Adapt an existing Lean library");
 	await follow("/docs/publish/", "Choose targets and package formats");
@@ -256,7 +264,7 @@ const checkWorkflows = async (page, noScript) => {
 	assert.equal(await page.locator(".doc-navigation a").filter({ hasText: /^PHP$/ }).count(), 2,
 		"One PHP page in each workflow");
 	await page.goto(base.href);
-	await page.locator(".workflow-cards a").last().click();
+	await page.locator(".start-path > .text-link").last().click();
 	await page.waitForURL(target("/docs/consume/"));
 	await follow("/docs/consume/python/", "Use a Lean package from Python");
 	assert.doesNotMatch(await page.locator("article").innerText(), /lean-bridge (?:analyze|build|publish)/);
@@ -284,8 +292,8 @@ try
 	await page.locator('.site-footer a[href$="/docs/contributing/"]').click();
 	await page.waitForURL(target("/docs/contributing/"));
 	assert.equal(await page.locator("article h1").isVisible(), true, "The shared footer opens Contributing");
-	assert.equal(await page.evaluate(() => globalThis.documentationVisit), "same-document",
-		"The contributor footer link stays in the React document");
+	assert.equal(await page.evaluate(() => globalThis.documentationVisit), undefined,
+		"The contributor footer link loads a new document");
 	assert.deepEqual(errors, [], "Guides render and navigate without browser errors");
 	assert.equal(requests.some(url => /\.wasm(?:\?|$)|\/runtime\/|benchmark-workload/u.test(url)), false,
 		"Documentation visits do not fetch algorithm runtimes");
@@ -312,15 +320,15 @@ try
 		const demo = demos.find(entry => entry.slug === slug);
 		assert.ok(guide && demo, `${id}: documented workbench exists`);
 		await page.goto(target(guide.route));
-		await page.waitForFunction(() => globalThis.performance.getEntriesByName("site-hydrated").length > 0);
+		await page.waitForFunction(() => globalThis.performance.getEntriesByName("site-ready").length > 0);
 		await page.evaluate(() => { globalThis.documentationVisit = "same-document"; });
-		const link = page.locator(`article a[href="${new URL(target(demo.canonicalPage)).pathname}"]`).first();
+		const link = await articleLink(page, new URL(target(demo.canonicalPage)).pathname);
 		assert.ok(await link.count(), `${guide.id}: a link opens the documented ${slug} workbench`);
 		await link.click();
 		await page.waitForURL(target(demo.canonicalPage));
 		await waitForWorkbench(page, slug);
-		assert.equal(await page.evaluate(() => globalThis.documentationVisit), "same-document",
-			`${guide.id}: the concept link stays in the React document`);
+		assert.equal(await page.evaluate(() => globalThis.documentationVisit), undefined,
+			`${guide.id}: the concept link loads a new document`);
 		report.conceptWorkbenches.push({ from: guide.route, to: demo.canonicalPage });
 	}
 	assert.deepEqual(errors, [], "Concept-to-demo navigation has no browser errors");

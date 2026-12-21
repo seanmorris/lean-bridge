@@ -14,6 +14,7 @@ import {
 	attachBrowserBenchmark, measureAsyncBenchmark, measureSyncBenchmark
 } from "./shared/browser-benchmark.mjs";
 import { renderGalleryCard } from "./shared/gallery-card.mjs";
+import { checkCorpus } from "../site-smgen/check-search.mjs";
 import { demos, docPages, prerenderPaths } from "../site/registry.mjs";
 import { normalizeBase, withBase } from "../site/paths.mjs";
 
@@ -87,7 +88,7 @@ const mockBenchmarkBrowser = context => {
 };
 
 const assertBenchmarkCancelled = browser => {
-	assert.equal(browser.elements.get("[data-benchmark-progress]").textContent, "Cancelled");
+	assert.equal(browser.elements.get("[data-benchmark-progress]").textContent, "Canceled");
 	assert.equal(browser.elements.get("[data-benchmark-summary]").textContent, "unchanged");
 	assert.equal(browser.elements.get("[data-benchmark-lean]").textContent, "unchanged");
 	assert.equal(browser.elements.get("[data-benchmark-run]").disabled, false);
@@ -239,13 +240,31 @@ test("benchmark reruns share preparation and pagehide invalidates the old lifeti
 
 test("gallery manifest preserves every published demo artifact directory", async () => {
 	const manifest = JSON.parse(await readFile(resolve(sourceRoot, "manifest.json"), "utf8"));
-	assert.deepEqual(manifest.demos.map(demo => demo.slug), ["lean-tutte", "lean-dijkstra", "lean-flood-fill", "lean-union-find", "lean-topological-sort", "lean-aho-corasick", "lean-lru-cache", "lean-a-star", "lean-tarjan", "lean-token-bucket", "lean-dinic", "lean-myers", "lean-sweep-and-prune"]);
+	assert.deepEqual(manifest.demos.map(demo => demo.slug), ["lean-tutte", "lean-dijkstra", "lean-flood-fill", "lean-union-find", "lean-topological-sort", "lean-aho-corasick", "lean-lru-cache", "lean-a-star", "lean-tarjan", "lean-token-bucket", "lean-dinic", "lean-myers", "lean-sweep-and-prune", "lean-rendezvous", "lean-ring", "lean-matching", "lean-voxel", "lean-backoff"]);
 	for(const demo of manifest.demos)
 	{
 		assert.equal(demo.entrypoint, `${demo.slug}/`);
 		assert.ok(demo.theorems.length >= 2);
 		await access(resolve(siteRoot, demo.slug, "index.html"));
 		await access(resolve(siteRoot, demo.slug, "runtime", `${demo.slug}.wasm`));
+	}
+});
+
+test("every workbench loads its installed package and publishes a matching example", async () => {
+	const codec = await readFile(resolve(sourceRoot, "lean-flood-fill/GalleryWords.lean"), "utf8");
+	for(const { slug, runtimeKind, module } of demos)
+	{
+		assert.equal(runtimeKind, "package", slug);
+		const read = file => readFile(resolve(siteRoot, slug, file), "utf8");
+		const info = JSON.parse(await read("runtime/package-info.json"));
+		assert.equal(info.name, "@lean-gallery/" + slug.slice(5));
+		assert.ok((await read("example.mjs")).includes(info.name), slug);
+		assert.ok((await read(module + ".lean")).includes("namespace " + module), slug);
+		const facade = await read("runtime.mjs");
+		assert.ok(facade.includes("./runtime/" + slug + ".mjs"), slug);
+		assert.doesNotMatch(facade, /_malloc|_free\(|HEAPU|\._lean_/u);
+		if(facade.includes("packed-words.mjs"))
+			assert.equal(await read("GalleryWords.lean"), codec, slug);
 	}
 });
 
@@ -494,13 +513,10 @@ test("published routes, static pages, and search retain exact output identities"
 	}
 	assert.ok(identity.staticFiles["404.html"]);
 	assert.ok(identity.staticFiles["routes.json"]);
-	assert.ok(identity.staticFiles["search-index.json"]);
+	assert.ok(identity.staticFiles["search.bin"]);
 	assert.equal(await readFile(resolve(siteRoot, "404.html"), "utf8"),
 		await readFile(resolve(siteRoot, "404/index.html"), "utf8"));
-	const search = JSON.parse(await readFile(resolve(siteRoot, "search-index.json"), "utf8"));
-	assert.deepEqual(search.map(page => page.id).sort(),
-		docPages.filter(page => page.source && !page.legacy).map(page => page.id).sort());
-	for(const entry of search) assert.equal(entry.source, docPages.find(page => page.id === entry.id)?.source);
+	await checkCorpus(siteRoot);
 });
 
 test("every canonical guide renders its content without hidden streaming fragments", async () => {
@@ -508,7 +524,7 @@ test("every canonical guide renders its content without hidden streaming fragmen
 	{
 		const html = await readFile(resolve(siteRoot, page.route.slice(1), "index.html"), "utf8");
 		assert.doesNotMatch(html, /Loading guide|<(?:div|template)\b[^>]*id="[SB]:/u, page.route);
-		assert.match(html, /<article><(?:!--\$-->|h1)/u, page.route);
+		assert.match(html, /<article>\s*<(?:!--\$-->|h1)/u, page.route);
 	}
 });
 

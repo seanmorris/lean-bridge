@@ -24,8 +24,12 @@ try
 		await page.goto(new URL(`demos/${slug}/`, base).href);
 		await page.getByRole("button", { name: "Retry workbench" }).waitFor();
 		await page.unroute(pattern);
+		await page.evaluate(() => { globalThis.retryDocument = true; });
+		const download = page.waitForResponse(response => response.url().endsWith(`/${slug}/runtime/${slug}.wasm`) && response.ok());
 		await page.getByRole("button", { name: "Retry workbench" }).click();
+		await download;
 		await waitForWorkbench(page, slug);
+		assert.equal(await page.evaluate(() => globalThis.retryDocument), true, `${slug}: same document`);
 		assert.equal(await page.locator(".workbench-error").count(), 0, `${slug}: retry clears the error`);
 		assert.equal(await page.locator(".site-header").count(), 1);
 		await page.close();

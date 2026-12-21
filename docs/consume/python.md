@@ -1,6 +1,6 @@
 # Use a Lean package from Python
 
-Install the publisher's platform wheel and import its generated Python module. The wheel includes the API, native adapter, compiled Lean component and runtime. Consumers need neither Lean nor a C compiler.
+Install the publisher's platform wheel and import its generated Python module. The wheel includes the API, native adapter, compiled Lean component, and runtime. Consumers need neither Lean nor a C compiler.
 
 ## Use a prepared release
 
@@ -27,7 +27,7 @@ assert array_u32([0, 2**32 - 1]) == (0, 2**32 - 1)
 print("42; exact integers and copied arrays")
 ```
 
-Run `./.venv/bin/python ordinary.py`. The wheel supplies type annotations, type stubs and a `py.typed` marker. Importing it verifies its native libraries and loads a compatible shared runtime automatically. There is no runtime path or `ctypes` setup in application code.
+Run `./.venv/bin/python ordinary.py`. The wheel supplies type annotations, type stubs, and a `py.typed` marker. Importing it verifies its native libraries and loads a compatible shared runtime automatically. There is no runtime path or `ctypes` setup in application code.
 
 pip also installs any Python dependencies declared by the wheel. Packages with
 deep or heavily repeated type annotations use `TypeAliasType` to avoid expanding
@@ -53,7 +53,7 @@ For deeply nested APIs, use a current static checker. The 24-level collection
 fixture passes strict checking with mypy 2.3.1. Mypy 1.17.1 expands its nested
 union aliases excessively, even when a consumer only imports the package.
 
-Ordinary packages support pure functions over 19 primitive types, concrete copied aliases, arrays, Lists, copied records, tagged variants, options, results and nested binary products, including bounded recursive values. `Unit` is `None`; integers are exact Python `int` values with fixed-width range checks. `Bool` requires `bool`, and floating-point inputs require `float`. `Char` requires a `str` containing exactly one Unicode scalar. `String` is strict Unicode `str`, including embedded NUL; `ByteArray` requires `bytes`. Arrays and Lists accept exact lists or tuples and return owned tuples. Records are generated frozen dataclasses; returned nested values are independent copies.
+Ordinary packages support pure functions over 19 primitive types, concrete copied aliases, arrays, Lists, copied records, tagged variants, options, results, and nested binary products, including bounded recursive values. `Unit` is `None`; integers are exact Python `int` values with fixed-width range checks. `Bool` requires `bool`, and floating-point inputs require `float`. `Char` requires a `str` containing exactly one Unicode scalar. `String` is strict Unicode `str`, including embedded NUL; `ByteArray` requires `bytes`. Arrays and Lists accept exact lists or tuples and return owned tuples. Records are generated frozen dataclasses; returned nested values are independent copies.
 
 Reserved Python field names gain a trailing underscore, such as Lean `bytes`
 becoming Python `bytes_`. Conflicting projected names stop generation. The native
@@ -61,7 +61,7 @@ layout keeps the original field meaning. Dataclasses provide field-by-field
 equality and pattern matching; fields containing input lists remain mutable,
 and list and tuple fields retain Python's normal comparison rules.
 
-Python conversion and native input/output copying each have a 16 MiB budget. Array and List conversion count at least eight bytes per element, and text counts encoding/decoding storage. These budgets do not bound all Python object overhead or the Lean algorithm's working memory. Inputs raise `TypeError`, `ValueError` or an encoding error when invalid. Native failures raise the package's `LeanBridgeError`. Native results and temporary buffers are released even if Python result conversion fails.
+Python conversion and native input/output copying each have a 16 MiB budget. Array and List conversion count at least eight bytes per element, and text counts encoding/decoding storage. These budgets do not bound all Python object overhead or the Lean algorithm's working memory. Inputs raise `TypeError`, `ValueError`, or an encoding error when invalid. Native failures raise the package's `LeanBridgeError`. Native results and temporary buffers are released even if Python result conversion fails.
 
 Calls can run on separate threads. Do not mutate inputs during conversion. The loader rejects free-threaded interpreters and calls after `fork`; start a fresh interpreter in the child process. Subinterpreters and non-CPython implementations have not been accepted. See the [installed-wheel evidence](../evidence/native-python-20260915.md) for tested versions and cases.
 
@@ -185,7 +185,7 @@ async def exchange():
 
 Use `async with` when a task or iterator can outlive the call that created it.
 Leaving the binding cancels its pending calls, closes its cursors, and waits
-for the cancelled operations to finish. A coroutine created in that binding
+for the canceled operations to finish. A coroutine created in that binding
 cannot start in a later binding, even if you bind the same class again.
 Already delivered objects are yours. A callback can call a synchronous Lean
 method, but it cannot close the binding while it is executing. The
@@ -220,7 +220,7 @@ with numbers(99) as values:
 ```
 
 The first `next()` opens the cursor. Each `next()` runs one Lean pull on
-the owning main thread; there is no prefetch, event loop or worker. A Lean
+the owning main thread; there is no prefetch, event loop, or worker. A Lean
 `Option.some ()` yields Python `None`; only `Option.none` ends iteration.
 Exhaustion and pull errors close the cursor. Use `with` for deterministic
 cleanup on an early `break`: Python does not notify a retained iterator
@@ -259,7 +259,7 @@ stops delivery and asks Lean to cancel; a computation that doesn't check
 If the shared runtime retires, every pending wait wakes and raises
 `RuntimeError`; it does not need another completion or a Python callback
 to arrive first.
-No Python worker thread, polling loop or manual runtime setup is required.
+No Python worker thread, polling loop, or manual runtime setup is required.
 
 ### Pass a callback to a Lean task
 
@@ -279,7 +279,7 @@ asyncio.run(main())
 
 The callable runs synchronously on your loop. It can call synchronous Lean
 APIs; it must return a value, not a coroutine. The package releases it when
-the exported task settles or is cancelled. To stop it sooner, wrap it in
+the exported task settles or is canceled. To stop it sooner, wrap it in
 `lean_retained.RetainedCallback(fn)` and call `close()`. A call already
 executing can finish; later calls fail. An escaped Lean closure cannot call
 back into an expired Python scope.
@@ -322,7 +322,7 @@ there is no prefetch. Use plain `async for` when reading to exhaustion. Use
 `async with` (or `contextlib.aclosing`) when you may break early: a bare
 `break` does not close a retained Python iterator. You can also `await ticks.aclose()`
 on the owning event loop, even during a pull. It wakes the pending reader
-without emitting a late item. Cancelling the reader propagates
+without emitting a late item. Canceling the reader propagates
 `asyncio.CancelledError` and closes the stream. If you cancel an `anext`
 already waiting on Lean, its close action runs before the reader gets that
 exception. A worker that ignores cancellation can still finish computing
@@ -408,10 +408,10 @@ Run `./.venv/bin/python arrays-records.py`. It prints `Seeds: 7, 2`.
 record and its list unchanged. Records use their declared field names and types;
 dicts and record subclasses are not interchangeable with the generated class.
 The [installed collection checks](../evidence/python-collections-20260922.md)
-cover all nineteen primitives, seven record types and 24 nested array levels on
+cover all nineteen primitives, seven record types, and 24 nested array levels on
 both source paths, including offline dependency resolution and strict typing.
 
-### Options, results and products
+### Options, results, and products
 
 `Option[T]` is `None` or `Some(value)`. Import `Some` from the installed package.
 `Some(None)` preserves a present Unit or an absent inner option; it never becomes
@@ -433,22 +433,22 @@ assert tuple_uint32((1, 2)) == (2, 1)
 ```
 
 Run `./.venv/bin/python compounds.py` after installing that package's wheel.
-Generated annotations use `Option[T]`, `Result[T, E]` and `tuple[A, B]`.
+Generated annotations use `Option[T]`, `Result[T, E]`, and `tuple[A, B]`.
 `A × (B × C)` remains `(a, (b, c))`, not a flat three-element tuple. Products
 require exactly two elements in a tuple; Python lists are accepted for Lean arrays and Lists.
 Options and results require their explicit wrappers, not bare payloads or dicts.
 An `Err` is a returned domain value; conversion and runtime failures raise
 exceptions separately.
 
-These types can contain arrays, Lists, copied records and each other, within the
+These types can contain arrays, Lists, copied records, and each other, within the
 32-level type limit and existing copy budgets. Resources and callbacks cannot
 be placed inside copied values. See the [installed compound checks](../evidence/python-compounds-20260920.md).
 
 ### Lists
 
 Lean `List T` accepts a Python `list[T]` or `tuple[T, ...]` and returns an owned
-`tuple[T, ...]`. Empty Lists, duplicates and order are preserved. Elements can
-contain the supported copied types, including arrays, options, results, products
+`tuple[T, ...]`. Empty Lists, duplicates, and order are preserved. Elements can
+contain the supported copied types, including arrays, options, results, products,
 and records. Lists and arrays remain distinct in the reviewed contract. Container
 subclasses and arbitrary iterators are rejected.
 
@@ -489,7 +489,7 @@ assert reverse_rows([[1, 2], []]) == ((2, 1), ())
 
 Run `./.venv/bin/python aliases.py` after installing its prepared wheel.
 The [installed alias checks](../evidence/python-aliases-20260921.md) exercise
-all nineteen primitive targets, chains, records and nested containers, including
+all nineteen primitive targets, chains, records, and nested containers, including
 strict checking of the installed stubs. Concrete aliases can also refer to the
 [recursive values](#recursive-values) below. Acyclic aliases also work in
 [structured callback values](#structured-callback-values).
@@ -518,15 +518,15 @@ match next(SignalData(41, "queued")):
 
 Run `./.venv/bin/python variants.py`. Each constructor's `kind` class attribute
 retains its Lean name, such as `"data"`; calls select cases by their exact
-generated class. Dictionaries, subclasses and numeric tags do not substitute
+generated class. Dictionaries, subclasses, and numeric tags do not substitute
 for constructor values. Calls validate payload types and ranges. Field names use
 snake_case; reserved names gain a trailing underscore, such as `bytes_`.
 
 Variant fields can contain supported copied records, arrays, Lists, options,
-results and products. Returned containers are independent tuples, even when
+results, and products. Returned containers are independent tuples, even when
 inputs use lists. The 32-level type limit and existing copy budgets apply.
 The [installed variant checks](../evidence/python-variants-20260921.md) cover
-both source paths, strict stubs, relocation and conversion-failure cleanup.
+both source paths, strict stubs, relocation, and conversion-failure cleanup.
 Recursive values use the graph adapter described below. Identity-bearing variant
 payloads require the explicit [ownership profile](#resource-containing-values).
 
@@ -567,7 +567,7 @@ values. A domain error returned as `Err` does not raise a bridge exception.
 Calls accept at most 128 levels and 262,144 visited nodes. Arguments and the
 result share a 16 MiB native-copy budget and a separate 16 MiB accounted Python
 conversion-storage budget. Cycles, invalid constructors, wrong scalar types,
-out-of-range integers and invalid Unicode are rejected. The adapter releases
+out-of-range integers, and invalid Unicode are rejected. The adapter releases
 native output and temporary buffers even if a Python conversion raises.
 Malformed native output retires the shared runtime; earlier copied Python
 results remain usable. Start a fresh interpreter after `fork`.
@@ -582,11 +582,11 @@ contain resource or callback identities.
 
 The [recursive wheel checks](../evidence/python-recursive-packages-20260923.md)
 exercise both source paths on CPython 3.11 and 3.12, strict typing, three-package
-runtime sharing, failed conversions and fork rejection with a held runtime lock.
+runtime sharing, failed conversions, and fork rejection with a held runtime lock.
 
 ### Callbacks and returned Lean closures
 
-Ordinary-source and compiler-checked reviewed wheels accept synchronous Python callables with primitive, structured and bounded recursive arguments and results. The same nineteen primitive conversions apply inside callbacks and returned closures, including exact integers and Unicode scalars.
+Ordinary-source and compiler-checked reviewed wheels accept synchronous Python callables with primitive, structured, and bounded recursive arguments and results. The same nineteen primitive conversions apply inside callbacks and returned closures, including exact integers and Unicode scalars.
 
 For the Callables acceptance package, save this as `callbacks.py`:
 
@@ -611,7 +611,7 @@ See the [Python callable acceptance record](../evidence/python-callables-2026091
 ### Structured callback values
 
 Callbacks and returned closures can carry arrays, Lists, options, results,
-products, acyclic records, variants and concrete aliases. They use the same
+products, acyclic records, variants, and concrete aliases. They use the same
 Python values as ordinary exported functions.
 
 Callback arguments own independent copies. Arrays and Lists arrive as tuples;
@@ -635,7 +635,7 @@ with make_array(result) as choose:
     assert choose(False, [Some("replacement")]) == (Some("replacement"),)
 ```
 
-`None`, `Some(None)` and `Some(Some(None))` retain separate meanings for nested
+`None`, `Some(None)`, and `Some(Some(None))` retain separate meanings for nested
 options. `Ok` and `Err` preserve Lean domain results; exceptions raised by the
 callback propagate as the original Python exception after native cleanup.
 Records and variants use their generated classes. Aliases reuse their target
@@ -646,17 +646,17 @@ Python call and its callbacks share a 16 MiB conversion allowance. Native
 conversions have a separate 16 MiB allowance; neither limit bounds the Lean
 algorithm's working memory or all Python allocator overhead. Resource-containing
 aggregates use the separate [ownership profile](#resource-containing-values).
-Asynchronous delivery and callbacks inside copied containers remain unsupported.
+This callable profile does not deliver results asynchronously or place callbacks inside copied containers: see [await a Lean task](#await-a-lean-task) and [calling a function stored in a record](#calling-a-function-stored-in-a-record).
 
 The [installed structured callback checks](../evidence/python-structured-callables-20260924.md)
 cover both source paths on CPython 3.11 and 3.12, strict typing, relocated wheels,
-nested allocation failures and unchanged installed files.
+nested allocation failures, and unchanged installed files.
 
 ### Recursive callback values
 
 The Structured acceptance package also exports a recursive `Tree`. Its generated
 `TreeLeaf` and `TreeBranch` classes work in ordinary calls, callback arguments,
-callback results and returned closures. Save this as `recursive-callbacks.py`:
+callback results, and returned closures. Save this as `recursive-callbacks.py`:
 
 ```python
 import lean_structured as api
@@ -686,20 +686,20 @@ thread even after that thread exits and the OS reuses its thread ID.
 The graph adapter rejects cyclic Python values. Each call shares a 16 MiB native
 copy budget across its inputs, callbacks and result, plus a separate 16 MiB
 accounted Python conversion budget. Values can visit at most 262,144 nodes and
-128 levels, counting each record, constructor, container and scalar edge.
+128 levels, counting each record, constructor, container, and scalar edge.
 Callback exceptions and conversion failures release temporary owners before
 propagating to the Python caller. Malformed native output retires the runtime.
 
 The [installed recursive callback checks](../evidence/python-recursive-callables-20260925.md)
 cover both source paths, Python 3.11/3.12, strict typing, allocation failures,
-creator-thread exit and closure-capacity recovery.
+creator-thread exit, and closure-capacity recovery.
 
 ### Resource-containing values
 
 When the publisher selects resource identities and an explicit ownership policy,
 ordinary wheels expose those resources inside records, variants, arrays, Lists,
-options, results, products and recursive values. Install the publisher's wheel
-normally. It includes the generated API, compatible Lean runtime and GMP;
+options, results, products, and recursive values. Install the publisher's wheel
+normally. It includes the generated API, compatible Lean runtime, and GMP;
 application code needs no native-library configuration.
 
 For the Owned acceptance package, save this as `owned-values.py`:
@@ -739,14 +739,14 @@ cleanup. Functions that require a failure-path value accept
 `with_recovery(function, typed_value)`; that value never turns a failed callback
 into a successful result. Async functions and awaitable replies are rejected.
 
-Returned Lean closures support `with`, `retain()` and `close()`. They can be
+Returned Lean closures support `with`, `retain()`, and `close()`. They can be
 passed back as callbacks, including higher-order arguments. Returning a closure
 that captures a call-scoped Python callback does not extend that callback's
 lifetime; invoking the expired callback raises `LeanBridgeError`.
 
 Each call shares limits of 128 levels, 262,144 visited nodes, 16 MiB of native
-conversion data and 16 MiB of accounted Python conversion storage across its
-inputs, callbacks and result. Cycles and invalid values are rejected. These
+conversion data, and 16 MiB of accounted Python conversion storage across its
+inputs, callbacks, and result. Cycles and invalid values are rejected. These
 limits do not bound Lean's working memory or every Python allocation overhead.
 See [owned-wheel acceptance](../evidence/owned-python-packages-20260927.md) and
 the [author configuration](../publish/pypi.md#export-resource-containing-values).
@@ -842,7 +842,7 @@ Borrow-only functions keep their existing behavior.
 ### Results borrowed from an input
 
 A publisher can tie a returned value to one input owner. Those packages expose
-resource-containing results as `Value[T]`, including empty arrays, `None` and
+resource-containing results as `Value[T]`, including empty arrays, `None`, and
 empty constructors. Call `get()` to access the checked value. Pass the `Value`
 itself to an anchored or consuming parameter; other parameters use ordinary
 Python values.
@@ -875,16 +875,16 @@ independent ownership.
 releases that wrapper. Resource wrappers extracted by `get()` can also share an
 owning lease. Releasing the last owning alias expires borrowed results and their
 descendants. A borrow does not keep its anchor alive. Checked access, resource
-operations and equality raise `LeanBridgeError` for expired owners. Equality
+operations, and equality raise `LeanBridgeError` for expired owners. Equality
 compares canonical resource identity; independently retained aliases compare
 equal. Already extracted ordinary fields remain Python data.
 
-Whole-value reads, retains and shallow copies capture their payload before
+Whole-value reads, retains, and shallow copies capture their payload before
 validation. If another thread closes the wrapper during an operation, that
 operation uses its captured payload or raises `LeanBridgeError` for expiration.
 Resource calls still run on the creating thread.
 
-Use `copy_value(record)` for generated records, variants and resources. For
+Use `copy_value(record)` for generated records, variants, and resources. For
 containers, `result_of=api.function` selects the function's exact result type,
 including when the value is empty. `parameter_of=(api.function, "arg2")` selects
 an argument type. Neither selector calls the function. `Value.retain()` already
@@ -1002,6 +1002,8 @@ Obtain `lean_bridge_alpha-0.0.0-py3-none-manylinux_2_38_x86_64.whl` from the pub
 
 ## Install the wheel
 
+This walkthrough installs the Alpha fixture wheel that this repository builds. For a published package, follow [ordinary project packages](#ordinary-project-packages). The Alpha wheel declares no dependencies, so the command below passes `--no-deps`; keep dependency resolution enabled for every other wheel.
+
 Put the original release wheel in your project directory, then install it in an isolated environment:
 
 ```sh
@@ -1074,7 +1076,7 @@ constructor. Results contain copied payloads with proofs erased.
 
 The [installed checked-record tests](../evidence/checked-record-native-promotion-20261011.md)
 cover ordinary-source and independently reviewed packages, including packages
-that only return checked records. They test `Interval`, `Sized 3` and
+that only return checked records. They test `Interval`, `Sized 3`, and
 `Bounded 0 101` on Python 3.11 and 3.12.
 
 The [closed value-index archive](../evidence/checked-record-value-index-python-promotion-20261020.md)
@@ -1083,7 +1085,7 @@ values. The index remains authenticated Lean metadata rather than a dataclass
 field; Python `int` carries every Nat payload field.
 
 The [nested checked-record archive](../evidence/nested-checked-record-python-20261016/index.json)
-adds the acyclic `Packet`, `Holder` and `ChoicePacket` forms. The nested `Packet`
+adds the acyclic `Packet`, `Holder`, and `ChoicePacket` forms. The nested `Packet`
 contains a `Fin 10` digit and a checked `Nat` word, both represented by exact
 Python `int` values. Installed wheels check direct and repeated inputs, arrays,
 lists, options, products, both `Result` branches, `Holder.packet`, and the active
@@ -1099,7 +1101,7 @@ complete Python object graph, and a later valid call succeeds. [Inherited
 checked-record acceptance](../evidence/inherited-checked-record-promotion-20261018.md)
 separately covers the tested proof-free `Span → Ticket → Stamped` chain.
 
-The [recursive checked-record acceptance](../evidence/recursive-checked-record-promotion-20261018.md) separately covers the tested finite self-recursive `Packet` and mutually recursive `Envelope`/`Step` graphs in Python on both source routes and both supported interpreter floors. The retained full and result-only wheels preserve aliases, lists, options and active variants; validate checked `Nat` and `Fin 3` fields; erase proofs; preserve rejected values; recover on the next valid call; and return constructor-free frozen dataclasses. Other recursive graph shapes, generic checked records, value-carrying receiver-dependent fields, other index kinds, open dependent or zero-payload combinations, callbacks, owned positions, retained identity and cyclic host objects remain separate work.
+The [recursive checked-record acceptance](../evidence/recursive-checked-record-promotion-20261018.md) separately covers the tested finite self-recursive `Packet` and mutually recursive `Envelope`/`Step` graphs in Python on both source routes and both supported interpreter floors. The retained full and result-only wheels preserve aliases, lists, options, and active variants; validate checked `Nat` and `Fin 3` fields; erase proofs; preserve rejected values; recover on the next valid call; and return constructor-free frozen dataclasses. Other recursive graph shapes, generic checked records, value-carrying receiver-dependent fields, other index kinds, open dependent or zero-payload combinations, callbacks, owned positions, retained identity, and cyclic host objects remain separate work.
 The [recurring workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nested-checked-record-python.yml)
 rebuilds all four selections on both supported Python floors.
 
@@ -1118,19 +1120,18 @@ proof-free dataclasses. Returned `LeanClosure` values run the selected record
 constructor on Python-supplied arguments before their body. This also works in
 the tested option, result and array containers, and for a record whose field has
 its own selected `Subtype` constructor. A rejected closure call leaves the
-closure open for reuse. Retained and asynchronous callbacks and owned checked
-records remain unsupported.
+closure open for reuse. Retained and asynchronous callbacks do not accept checked records. [Owned checked records](#owned-checked-records) have separate acceptance.
 
 The recurring [callback checked-record workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/callback-checked-record-languages.yml)
 builds ordinary-source and independently reviewed wheels, removes the author
-tree, installs without a registry and runs the independent 26-check consumer.
+tree, installs without a registry, and runs the independent 26-check consumer.
 
 ### Checked Lean values
 
 Independently reviewed packages support top-level primitive-base `Subtype`
 parameters and results. The [reviewed native checks](../evidence/reviewed-subtype-native-promotion-20261010.md)
 ran twelve exports with 2,025 checks on each of Python 3.11.16 and 3.12.14. They verify constructor selection,
-normalization, rejection recovery and replay after moving the installed package.
+normalization, rejection recovery, and replay after moving the installed package.
 Error messages use the parameter names in the reviewed API. These earlier runs cover top-level parameters and results and did not measure
 dispatch counts.
 
@@ -1138,27 +1139,27 @@ Ordinary-source and reviewed-IR packages map `Fin n` to exact Python `int` value
 
 A top-level `Subtype` uses its primitive base value. The package runs the author's checked Lean constructor; rejection raises `LeanBridgeError` with status 1 naming the parameter and constructor. A normalizing constructor can change the value passed to the export. See [authoring checked values](../lean/existing-package.md#export-a-checked-subtype).
 
-Finite function specializations become ordinary Python functions, such as `echo_nat`. Python passes neither type arguments nor instance dictionaries. A closed generic structure named by a Lean alias becomes a generated record class, such as `NatBox`. The [installed checks](../evidence/generic-record-specializations-20261007.md) cover direct record exports and configured functions over record, `List` and `Option` aliases on Python 3.11 and 3.12, in addition to the earlier scalar and `Array UInt32` cases.
+Finite function specializations become ordinary Python functions, such as `echo_nat`. Python passes neither type arguments nor instance dictionaries. A closed generic structure named by a Lean alias becomes a generated record class, such as `NatBox`. The [installed checks](../evidence/generic-record-specializations-20261007.md) cover direct record exports and configured functions over record, `List`, and `Option` aliases on Python 3.11 and 3.12, in addition to the earlier scalar and `Array UInt32` cases.
 
-The [earlier Python CI receipt](../evidence/python-refinements-20261007/receipt.json) records ordinary-source checks. Scalar `Fin` ran on Python 3.11 and 3.12 with source-free installation, relocation and Python dispatch probes. That receipt's container `Fin` and `Subtype` checks measured dispatch separately in C.
+The [earlier Python CI receipt](../evidence/python-refinements-20261007/receipt.json) records ordinary-source checks. Scalar `Fin` ran on Python 3.11 and 3.12 with source-free installation, relocation, and Python dispatch probes. That receipt's container `Fin` and `Subtype` checks measured dispatch separately in C.
 
 Separately, [reviewed scalar Fin](../evidence/reviewed-scalar-hosts-20261007/receipt.json) runs on Python 3.11 and 3.12, and [reviewed container Fin](../evidence/reviewed-fin-hosts-20261007/receipt.json) runs through installed Python packages. Both local reviewed reports measure source and adapter rejection inside the installed Python process.
 
 The newer [Python/Rust container CI receipt](../evidence/python-rust-container-dispatch-20261009/receipt.json) records 2,029 Python checks per source route, with author sources removed before offline installation and reproducible wheels retaining the `manylinux_2_38_x86_64` floor. Both ordinary-source and reviewed-IR packages measure `mirrorAll` and `orDefault` inside the installed Python process. Invalid public calls enter neither the adapter nor the Lean function; raw invalid calls enter the adapter but not the function. Valid calls enter both. These counters do not measure products, fields, callbacks or `Subtype`. The [original artifact membership](../evidence/python-rust-container-dispatch-20261009/artifact-membership.json) binds each report to its retained CI ZIP. The Python job succeeded; the parent workflow was cancelled. These reports do not claim a full installed-tree move.
 
-The [structural Fin receipt](../evidence/fin-python-ruby-20261008/receipt-v2.json) adds ordinary-source and reviewed-IR products, arrays of products, and record/variant fields on Python 3.11.16 and 3.12.14. Each interpreter has its own execution logs, although the report JSON is identical. The installed checks cover invalid inputs, unchanged caller data and recovery after rejection. These runs do not measure dispatch or establish recursive, generic or indexed refined fields, Subtype fields or callbacks.
+The [structural Fin receipt](../evidence/fin-python-ruby-20261008/receipt-v2.json) adds ordinary-source and reviewed-IR products, arrays of products, and record/variant fields on Python 3.11.16 and 3.12.14. Each interpreter has its own execution logs, although the report JSON is identical. The installed checks cover invalid inputs, unchanged caller data, and recovery after rejection. These runs do not measure dispatch or establish recursive, generic, or indexed refined fields, Subtype fields, or callbacks.
 
 ### Arrays of generic records
 
-Ordinary-source packages also accept Array-valued fields and arrays of alias-named generic records. Use the generated record types and the array representation listed below; no Lean type arguments are passed at runtime. The [native Array acceptance](../evidence/generic-record-array-rollout-20261009.md) covers round trips, empty arrays, invalid members and recovery while retaining the original List, Option and specialization checks. These are local installed-package results; the page records their exact runtime scope.
+Ordinary-source packages also accept Array-valued fields and arrays of alias-named generic records. Use the generated record types and the array representation listed below; no Lean type arguments are passed at runtime. The [native Array acceptance](../evidence/generic-record-array-rollout-20261009.md) covers round trips, empty arrays, invalid members, and recovery while retaining the original List, Option, and specialization checks. These are local installed-package results; the page records their exact runtime scope.
 
 ### Subtypes inside containers
 
 Ordinary-source and reviewed packages also accept checked `Subtype` leaves
-inside `Array`, `List`, `Option`, products and `Except`. Use the base value
+inside `Array`, `List`, `Option`, products, and `Except`. Use the base value
 inside each generated host container listed in the conversion table. The package
 runs the selected Lean constructor for each present leaf; absent options, empty
-containers and inactive branches need no value or proof. Accepted normalization
+containers, and inactive branches need no value or proof. Accepted normalization
 reaches the Lean export. Rejection leaves the caller's input unchanged, and a
 subsequent valid call can use the same package.
 
@@ -1182,7 +1183,7 @@ It is never substituted for successful output.
 
 Returned Lean closures accept the generated base Python types and check every
 selected `Subtype` leaf before their body runs. This includes the admitted
-copied containers, such as options, results and arrays. A rejected call leaves
+copied containers, such as options, results, and arrays. A rejected call leaves
 the closure open, so a later valid call can reuse it. Call `close()` when the
 closure is no longer needed. These directional callback checks are implemented for synchronous copied-value
 callbacks. Retained callbacks with refined payloads and asynchronous Python replies remain unsupported.
@@ -1203,7 +1204,7 @@ values unchanged; subsequent valid calls still work.
 Copied results contain existing Lean values projected into the generated
 dataclasses, without proof fields or an input-constructor call. A package that
 only returns those values needs no input constructor selections. Arrays and
-lists in these results are tuples, with nested `Some`, `Ok` and `Err` values
+lists in these results are tuples, with nested `Some`, `Ok`, and `Err` values
 preserving their branches.
 
 The [original nominal checks](../evidence/nominal-subtype-python-acceptance-20261012.md)
@@ -1211,15 +1212,14 @@ cover Nat fields, aliases, mixed Fin guards and constructor-free results.
 The [expanded installed checks](../evidence/nominal-primitive-subtype-python-20261014/index.json)
 cover all nineteen primitive bases: `Unit`, `Bool`, unsigned and signed
 fixed-width integers, `Nat`, `Int`, `Float32`, `Float`, `String`, `ByteArray`,
-`Char`, `USize` and `ISize`. Ordinary and reviewed packages reproduce the same
+`Char`, `USize`, and `ISize`. Ordinary and reviewed packages reproduce the same
 complete wheel from two author roots. Full and standalone result-only APIs
 install offline after author removal and replay unchanged callers after
 physical relocation on CPython 3.11.16 and 3.12.14, using Linux x64/glibc 2.36.
 
 The [required Python workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nominal-primitive-subtype-python.yml)
 runs those four selections on both interpreter floors. The local archive does
-not establish its hosted result. Refined callbacks, owned, recursive and dependent
-Subtypes, generic Subtypes beyond the closed `GenericNat` alias, plus constructor/source entry
+not establish its hosted result. Retained or asynchronous refined callbacks, recursive owned graphs, owned callback positions, recursive and dependent Subtypes, generic Subtypes beyond the closed `GenericNat` alias, plus constructor/source entry
 counts, remain separate work.
 
 The [hosted generic-Subtype matrix](../evidence/generic-subtype-promotion-20261023.md) installs the closed `GenericNat` alias of `GenericCarrier Nat` on ordinary-source and reviewed-IR packages across the sixteen non-PHP-Wasm consumer profiles. Its selected `Positive` field crosses as a proof-erased value beside a retained `Nat` marker, and the two named specializations keep their distinct `plusOne` and `plusTwo` constructors. Rejection preserves the caller record, a later valid call recovers, and copied results carry no constructor. PHP-Wasm, open generic host types, arbitrary type arguments or predicates, generic `Fin` fields, callback and owned positions, recursive generic graphs, dispatch cost and memory remain outside this evidence.
@@ -1232,19 +1232,7 @@ The [conversion rules](../reference/types.md#full-type-surface) cover ranges, co
 
 For native Python wheels, the [IO](#call-synchronous-io) and [asyncio](#await-a-lean-task) profiles also support [shared Lean resources](#share-a-lean-resource-across-packages). The general audit rows below are separate from those installed profiles.
 
-[Hosted zero-payload checked-record acceptance](../evidence/zero-payload-checked-record-matrix-closure-20261022.md) covers Python in all four ordinary/reviewed full/result-only package routes from the independently retained host archives that name those profiles. The tested copied parameters and results distinguish proof-only Witness, Unit-bearing Token, plain empty Marker, Option presence, arrays and both Mark branches. Fields, callback positions, owned positions and other zero-payload shapes remain outside this evidence.
-
-[Hosted dependent checked-record acceptance](../evidence/dependent-checked-record-promotion.md) covers Python in all four ordinary/reviewed full/result-only package routes from the independently retained host archives that name those profiles. The proof-free host value carries the tested runtime bound and bounded value. Full packages validate inputs with the selected dependent constructor before Lean execution; standalone result-only packages expose Lean-produced values without checked-input metadata. Fields, callbacks, owned positions, other dependent field kinds, nested or recursive dependent records and open or opaque indices remain outside this evidence.
-
-[Complete hosted dependent-signature acceptance](../evidence/dependent-signatures-hosted-20261028/index.json) covers Python in installed ordinary-source and independently reviewed packages. The tested declaration takes an explicit `Nat` bound followed by `Fin bound`; the host passes both through its ordinary Nat representation, and the generated adapter rejects a value at or above the live earlier bound before Lean entry. The retained matrix covers this direct copied parameter dependency only. Dependent results, fields, callbacks, owned values, later or non-Nat bounds, arbitrary index expressions, and open dependent structures remain outside this evidence.
-
-[Hosted synchronous callback Subtype acceptance](../evidence/callback-subtype-promotion-20261022.md) covers Python on ordinary-source and reviewed-IR packages. A selected Subtype produced by Lean crosses as its proof-erased base value. A host callback reply uses the generated exact typed recovery wrapper, and a returned Lean closure checks its selected Subtype input before entering the closure body. Missing or invalid recovery prevents callback entry, preserves caller values and does not prevent a later valid call. Retained or asynchronous callbacks, arbitrary predicates, checked-record or owned callback positions, recursive or generic refined payloads, dispatch cost and peak memory remain outside this evidence.
-
-[Hosted owned Subtype acceptance](../evidence/owned-subtype-promotion-20261023.md) covers Python on ordinary-source and reviewed-IR packages. The tested acyclic Bundle carries one selected Nat Subtype field beside explicit resource identities. Its constructor validates host input before a successful ownership transfer; rejection leaves ownership with the caller. Leased or retained results preserve their owner lifetime, explicit close or release performs cleanup, and later valid calls recover. Recursive owned graphs, owned checked-record fields, owned callback positions, arbitrary predicates, dispatch cost and peak memory remain outside this evidence. PHP-Wasm keeps its separately audited owned-Subtype boundary.
-
-[Complete hosted HostNull acceptance](../evidence/host-null-complete-20261029/index.json) covers Python in installed ordinary-source and independently reviewed packages. `HostNull.null` uses the target's declared null carrier; `HostNull.value x` carries `x` directly. This rule applies only to explicit `HostNull`: `Option.none`, `Unit`, erased proofs, and omitted or default arguments retain separate representations. The retained matrix exercises parameters, results, record fields, and synchronous callback parameters and results. Owned or asynchronous values and generic or dependent HostNull combinations remain outside this evidence.
-
-[Complete hosted direct proof-erasure acceptance](../evidence/direct-proof-erasure-hosted-20261030/index.json) covers Python in installed ordinary-source and independently reviewed packages. Proof-only parameters, fields, callback arguments and callback results occupy no host slot; public signatures omit them. A declaration whose runtime result is itself a proof is refused instead of being represented by null, Unit, a default or fabricated evidence. Lean metadata retains theorem identity and assumptions, while runtime payloads and refinement checks remain intact. The retained matrix covers exactly these six direct positions; proof-bearing data structures, dependent runtime payloads and propositions that require host evidence keep their separate contracts.
+Tested scope for Python: [checked records](../reference/type-evidence.md#checked-records-python), [Subtypes](../reference/type-evidence.md#subtypes-python), [dependent signatures](../reference/type-evidence.md#dependent-signatures-python), [explicit null](../reference/type-evidence.md#explicit-null-python) and [proof erasure](../reference/type-evidence.md#proof-erasure-python). Each linked block states the hosted acceptance and what remains outside it.
 
 | Lean type or source form | Host representation | Current evidence | Conversion rules |
 | --- | --- | --- | --- |
@@ -1278,16 +1266,16 @@ For native Python wheels, the [IO](#call-synchronous-io) and [asyncio](#await-a-
 | `USize` | `int` (input, result, field, callback input, callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | 64-bit compiled Lean target, 0..18446744073709551615. The range follows the compiled core, not the consuming process. Reject wrong types and out-of-range inputs before narrowing. Lean arithmetic retains word-width wraparound. int with range checks for the 64-bit compiled Lean target. Required: Bind width to the compiled Lean target, not the consumer process; reject out-of-range values. |
 | `ISize` | `int` (input, result, field, callback input, callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | 64-bit compiled Lean target, -9223372036854775808..9223372036854775807. The range follows the compiled core, not the consuming process. Reject wrong types and out-of-range inputs before narrowing. Lean arithmetic retains word-width wraparound. int with signed range checks for the 64-bit compiled Lean target. Required: Bind signed width to the compiled Lean target and record architecture explicitly. |
 | `Fin n` | `Exact int below the declared bound; declared list/tuple and Some carriers for containers` (input); `int below the bound; independent tuples and Some carriers for containers` (result); `Exact int checked against the field's closed bound` (field); `The target's Nat representation, checked against the declared bound before a returned Lean closure or host callback consumes it` (callback input); `The target's Nat representation, checked against the declared bound before a host reply is reconstructed or projected from Lean` (callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Use exact int values, rejecting bool and numeric coercions. Arrays/Lists accept lists or tuples and return independent tuples; products use pairs, Option uses None/Some, and Except uses Err/Ok. Record and active variant fields retain their declared bounds. Empty, absent and inactive Fin 0 payloads are valid; every present Fin 0 value is rejected. Host-produced Nat carriers are checked against the compiler-derived bound before Lean reconstructs Fin. Lean-produced Fin values cross as their proof-erased Nat carriers. Rejection never synthesizes a default Fin value or proof. Required: Keep the bound and validate it before erasing proof fields. Fin 0 has no constructible value. |
-| `Subtype / {x // p x}` | `Declared primitive base value checked by the named Lean constructor; also in generated structural containers; also in tested acyclic records and variants` (input); `Constructed subtype projected to its primitive base value; also in generated structural containers; also in tested acyclic records and variants` (result); `declared primitive's host value in generated frozen record and variant dataclasses across nineteen tested bases; no proof field; the closed GenericNat record carries its proof-erased Positive value beside a retained Nat marker; the tested acyclic owned Bundle preserves this checked field beside explicit resource identities` (field); `base values checked by the selected constructor in returned-closure inputs` (callback input); `base values from a host callback checked by Lean through with_recovery(callback, value)` (callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Pass the primitive base value, including inside Array, List, Option, Prod and Except containers using their generated host representations. Each present Subtype leaf uses the selected checked Lean constructor; accepted normalization reaches the export. A rejected leaf fails the call without changing the input; later valid calls still work. Results expose the proof-backed base values. Transparent aliases and the tested closed List specialization keep their constructor choices. In Python, checked fields retain the declared primitive's host representation across all nineteen tested bases: None for Unit, bool for Bool, int for every integer and native machine word, float for Float32 and Float, str for String and Char, and bytes for ByteArray. Generated frozen dataclasses carry the record and variant fields. Each input site keeps its selected checked constructor and accepted normalization; only the active variant branch is checked. Rejection preserves caller values and later valid calls succeed. Copied results project existing Lean payloads without proof fields or input constructor selections, including standalone result-only packages. Pass the primitive base value, including inside Array, List, Option, Prod and Except containers using their generated host representations. Each present Subtype leaf uses the selected checked Lean constructor; accepted normalization reaches the export. A rejected leaf fails the call without changing the input; later valid calls still work. Results expose the proof-backed base values. Transparent aliases and the tested closed List specialization keep their constructor choices. In Python, checked fields retain the declared primitive's host representation across all nineteen tested bases: None for Unit, bool for Bool, int for every integer and native machine word, float for Float32 and Float, str for String and Char, and bytes for ByteArray. Generated frozen dataclasses carry the record and variant fields. Each input site keeps its selected checked constructor and accepted normalization; only the active variant branch is checked. Rejection preserves caller values and later valid calls succeed. Copied results project existing Lean payloads without proof fields or input constructor selections, including standalone result-only packages. GenericNat is the concrete GenericCarrier Nat alias: its value field crosses without a proof, each named specialization retains its selected plusOne or plusTwo constructor, and copied results carry no constructor. In the tested acyclic owned Bundle, the selected constructor validates the checked field before a successful transferred-input handoff; rejection leaves ownership unchanged, and later valid calls recover. Python, Ruby and Rust require with_recovery(callback, value) for host callbacks returning selected Subtypes. Recovery is validated before callback entry and is never successful output. Returned Lean closures validate selected Subtype inputs before invoking their body. Required: Generate a checked constructor when validation is executable; require explicit decisions for non-decidable predicates. |
-| `Checked records and closed Nat indices` | `Generated record dataclass with int and tuple payload fields; also carries the tested proof-free inherited Span, Ticket and Stamped record chain with nested parent subobjects preserved; also carries the tested proof-free recursive Packet and Envelope/Step graphs with nominal identities and active variants preserved; Frozen slotted zero-field Python Witness dataclass; Token keeps tag: None and Marker remains a distinct frozen dataclass; borrowed or transferred Booking/Claim payload with a live Ticket owner` (input); `Generated record dataclass with int and tuple payload fields; also carries the tested proof-free inherited Span, Ticket and Stamped record chain with nested parent subobjects preserved; also carries the tested proof-free recursive Packet and Envelope/Step graphs with nominal identities and active variants preserved; Frozen slotted zero-field Python Witness dataclass; Token keeps tag: None and Marker remains a distinct frozen dataclass; leased proof-free Booking/Claim payload; standalone result-only Claim` (result); `Generated frozen Python Packet dataclass with int digit and word fields nested inside Holder and ChoicePacket; no proof field; also carries the tested proof-free inherited Span, Ticket and Stamped record chain with nested parent subobjects preserved; also carries the tested proof-free recursive Packet and Envelope/Step graphs with nominal identities and active variants preserved; copied checked Window field inside the resource-bearing owned Booking` (field); `generated proof-free record values checked by the selected constructor in returned-closure inputs; proof-free Claim with a live Ticket owner at synchronous host arguments and checked returned-closure inputs` (callback input); `generated proof-free record values from a host callback checked by Lean through with_recovery(callback, value); checked host Claim reply or proof-free returned Lean closure result with the Ticket owner retained` (callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Pass the generated record's runtime payload fields, without proof values. The selected Lean constructor checks each input and may normalize it; rejection identifies the parameter and constructor and preserves caller data. Results contain copied payload fields with proofs erased. Both ordinary and independently reviewed packages, including standalone result-only packages, passed installed checks. The tested frozen Packet dataclass carries a Fin 10 digit and a checked Nat Subtype word as exact Python int values. Holder nests Packet, and ChoicePacket carries it in the active Choice branch. Generated Python adapters apply the exact Packet and nested Word constructors selected at each direct, repeated, Array, List, Option, Product, Except, Holder and Choice input site. Rejected calls preserve the complete caller graph and later valid calls recover. Packet arrays and options returned by Lean contain proof-free payloads without input-constructor selections. The tested Span, Ticket and Stamped inheritance chain remains a chain of nested parent subobjects rather than flattened fields. Generated adapters preserve the parent aliases and public nominal identities, erase the ordered, linked and stamped proof fields, apply the exact per-site Span, Word, Ticket and Stamped constructors in dependency order, retain independent choices for repeated parameters, check the nested Fin 8 mark, preserve rejected caller values and recover on the next valid call. Full packages check inputs and proof-free results; result-only packages project the same inherited payloads without input-constructor metadata. The tested checked-record graphs preserve nominal identity through a self-recursive Packet and a mutually recursive Envelope ↔ Step pair, including aliases, Array and Option wrappers, active variant branches, exact Nat Subtype constructors and Fin 3 fields. Generated adapters validate every selected input site in dependency order, erase proof fields, expose constructor-free copied results, preserve rejected caller graphs and recover on the next valid call. Closed Bool, String and Nat indices remain authenticated metadata rather than Python dataclass fields. Generated frozen records use exact Python int values for `count`, `size` and every `EmptySized.data` element. Full wheels exercise exact per-site constructors, negative-Nat host refusal, unchanged rejected values, recovery and proof-free results; standalone result-only wheels expose the same copied records without checked-input metadata. Proof-only Witness crosses as a frozen, slotted Python dataclass with no fields. Token retains tag: None, Marker remains a distinct frozen dataclass, Some(Witness()) stays distinct from None, and sequences retain their length and Mark branch. Full wheels validate exact classes, the nullary constructor and recovery; result-only wheels project Lean-produced proof-erased values without input-constructor metadata. The proof-free host value carries bound and below as payload fields. Full packages validate each host input through the selected DependentRecords.mkDependent constructor, which rejects below >= bound before Lean code runs, preserve rejected caller values and return the exact proof-free result. Standalone result-only packages expose Lean-produced results without checked-input metadata. Independent owned checked-record acceptance adds the acyclic Booking/Window and Ticket/Claim forms only. Host-produced inputs use the selected mkWindow or mkClaim before ownership transfer or Lean entry; Lean-produced values omit proofs. Full packages also check synchronous host replies and returned-closure inputs, preserve rejected caller values and recover on later valid calls. Standalone result-only packages expose Claim results without input-constructor, transfer or callback metadata. Earlier composition limits still apply to those earlier fixtures. Pass the generated record's runtime payload fields, without proof values. The selected Lean constructor checks each input and may normalize it; rejection identifies the parameter and constructor and preserves caller data. Results contain copied payload fields with proofs erased. Both ordinary and independently reviewed packages, including standalone result-only packages, passed installed checks. The tested frozen Packet dataclass carries a Fin 10 digit and a checked Nat Subtype word as exact Python int values. Holder nests Packet, and ChoicePacket carries it in the active Choice branch. Generated Python adapters apply the exact Packet and nested Word constructors selected at each direct, repeated, Array, List, Option, Product, Except, Holder and Choice input site. Rejected calls preserve the complete caller graph and later valid calls recover. Packet arrays and options returned by Lean contain proof-free payloads without input-constructor selections. The tested Span, Ticket and Stamped inheritance chain remains a chain of nested parent subobjects rather than flattened fields. Generated adapters preserve the parent aliases and public nominal identities, erase the ordered, linked and stamped proof fields, apply the exact per-site Span, Word, Ticket and Stamped constructors in dependency order, retain independent choices for repeated parameters, check the nested Fin 8 mark, preserve rejected caller values and recover on the next valid call. Full packages check inputs and proof-free results; result-only packages project the same inherited payloads without input-constructor metadata. The tested checked-record graphs preserve nominal identity through a self-recursive Packet and a mutually recursive Envelope ↔ Step pair, including aliases, Array and Option wrappers, active variant branches, exact Nat Subtype constructors and Fin 3 fields. Generated adapters validate every selected input site in dependency order, erase proof fields, expose constructor-free copied results, preserve rejected caller graphs and recover on the next valid call. Independent owned checked-record acceptance adds the acyclic Booking/Window and Ticket/Claim forms only. Host-produced inputs use the selected mkWindow or mkClaim before ownership transfer or Lean entry; Lean-produced values omit proofs. Full packages also check synchronous host replies and returned-closure inputs, preserve rejected caller values and recover on later valid calls. Standalone result-only packages expose Claim results without input-constructor, transfer or callback metadata. Earlier composition limits still apply to those earlier fixtures. Python, Ruby and Rust require with_recovery(callback, value) for host callbacks returning checked records. Recovery is validated before callback entry and is never successful output. Lean-produced callback arguments carry only record payload fields; returned Lean closures apply the selected record and nested field constructors before their body. Independent owned checked-record acceptance adds the acyclic Booking/Window and Ticket/Claim forms only. Host-produced inputs use the selected mkWindow or mkClaim before ownership transfer or Lean entry; Lean-produced values omit proofs. Full packages also check synchronous host replies and returned-closure inputs, preserve rejected caller values and recover on later valid calls. Standalone result-only packages expose Claim results without input-constructor, transfer or callback metadata. Earlier composition limits still apply to those earlier fixtures. Required: Construct inputs only through the selected safe Lean constructor over the exact payload fields. Preserve closed indices and per-site choices; project proof-backed results without fabricating proofs. |
-| `Dependent parameters and results` | `the profile's ordinary Nat values for the bound and Fin payload; payload < the live earlier bound` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Pass the bound and Fin payload through the profile's ordinary Nat representation. The adapter enforces payload < the live earlier bound before Lean entry; no proof value crosses the host boundary. Required: Preserve the dependency through a checked lowering or a reviewed exclusion; never discard it as an implicit argument. |
+| `Subtype / {x // p x}` | `Declared primitive base value checked by the named Lean constructor; also in generated structural containers; also in tested acyclic records and variants` (input); `Constructed subtype projected to its primitive base value; also in generated structural containers; also in tested acyclic records and variants` (result); `declared primitive's host value in generated frozen record and variant dataclasses across nineteen tested bases; no proof field; the closed GenericNat record carries its proof-erased Positive value beside a retained Nat marker; the tested acyclic owned Bundle preserves this checked field beside explicit resource identities` (field); `base values checked by the selected constructor in returned-closure inputs` (callback input); `base values from a host callback checked by Lean through with_recovery(callback, value)` (callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Required: Generate a checked constructor when validation is executable; require explicit decisions for non-decidable predicates. [Tested scope](../reference/type-evidence.md#subtypes-python) |
+| `Checked records and closed Nat indices` | `Generated record dataclass with int and tuple payload fields; also carries the tested proof-free inherited Span, Ticket and Stamped record chain with nested parent subobjects preserved; also carries the tested proof-free recursive Packet and Envelope/Step graphs with nominal identities and active variants preserved; Frozen slotted zero-field Python Witness dataclass; Token keeps tag: None and Marker remains a distinct frozen dataclass; borrowed or transferred Booking/Claim payload with a live Ticket owner` (input); `Generated record dataclass with int and tuple payload fields; also carries the tested proof-free inherited Span, Ticket and Stamped record chain with nested parent subobjects preserved; also carries the tested proof-free recursive Packet and Envelope/Step graphs with nominal identities and active variants preserved; Frozen slotted zero-field Python Witness dataclass; Token keeps tag: None and Marker remains a distinct frozen dataclass; leased proof-free Booking/Claim payload; standalone result-only Claim` (result); `Generated frozen Python Packet dataclass with int digit and word fields nested inside Holder and ChoicePacket; no proof field; also carries the tested proof-free inherited Span, Ticket and Stamped record chain with nested parent subobjects preserved; also carries the tested proof-free recursive Packet and Envelope/Step graphs with nominal identities and active variants preserved; copied checked Window field inside the resource-bearing owned Booking` (field); `generated proof-free record values checked by the selected constructor in returned-closure inputs; proof-free Claim with a live Ticket owner at synchronous host arguments and checked returned-closure inputs` (callback input); `generated proof-free record values from a host callback checked by Lean through with_recovery(callback, value); checked host Claim reply or proof-free returned Lean closure result with the Ticket owner retained` (callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Required: Construct inputs only through the selected safe Lean constructor over the exact payload fields. Preserve closed indices and per-site choices; project proof-backed results without fabricating proofs. [Tested scope](../reference/type-evidence.md#checked-records-python) |
+| `Dependent parameters and results` | `the profile's ordinary Nat values for the bound and Fin payload; payload < the live earlier bound` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Required: Preserve the dependency through a checked lowering or a reviewed exclusion; never discard it as an implicit argument. [Tested scope](../reference/type-evidence.md#dependent-signatures-python) |
 | `Recursive copied structures` | `Named frozen dataclasses, constructor unions, transparent aliases and owned tuple/Some/Ok/Err values` (input, result, field); `Generated recursive constructor dataclasses and TypeAliasType aliases; typed Callable parameters and owned LeanClosure results` (callback input, callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Use exact generated constructor classes and scalar types. Arrays and Lists accept exact lists or tuples and return independent tuples. TypeAliasType bounds runtime hints; precise stubs preserve static recursive unions. Input validation precedes native allocation or initialization. Finally blocks release native results and temporary owners; malformed output retires the shared runtime. Constructor identity and recursive aliases survive independent copied values. Arrays and Lists accept lists/tuples and return tuples. Conversion scopes retain callback replies until native copying completes. Original callback errors return after cleanup; malformed native output retires the runtime. Captured values release on close or fallback finalization. Required: Bound nesting and allocation; reject host cycles unless the declared identity model supports them. |
 | `Polymorphic exports` | `Concrete Python function for each configured specialization` (signature); `A concrete exported function over the selected named record, List or Option specialization` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Each configured application produces a monomorphic Python function. The open declaration is absent. Name a closed generic structure application with an abbrev to get a host record with instantiated fields. Configured functions over these records, List aliases and Option aliases use ordinary concrete signatures. Array-valued fields and arrays of alias-named records use the host's ordinary array representation with recursive element checks. Call the concrete export with its selected value; Lean fixes the configured type before compilation and no runtime type token crosses the host boundary. Required: Deliver checked finite specializations; record open-generic gaps without using an untyped transport. |
 | `Implicit arguments {α}` | `Concrete host signature with no runtime type argument` (signature); `A concrete exported host signature whose implicit Lean type argument was fixed before compilation` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Lean resolves configured type arguments at build time; Python passes no placeholder. Call the concrete export with its selected value; Lean fixes the configured type before compilation and no runtime type token crosses the host boundary. Required: Separate erased type arguments from implicit runtime values; resolve them from elaborated information. |
 | `Instance arguments [C α]` | `Concrete host signature with the Lean-selected instance dictionary erased` (signature); `A concrete exported function whose selected type-class dictionary is compiled into the specialization` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Lean selects the dictionary before native compilation; Python cannot replace it. Call the concrete export normally; the configured dictionary is already selected and no dictionary token crosses the host boundary. Required: Specialize or supply the selected dictionary without changing runtime behavior. |
-| `Prop / theorem / proof arguments` | `erased; no host argument` (input); `no runtime result; a proof-valued export is refused` (result); `erased; no host field` (field); `erased; no host callback argument` (callback input); `erased; no host callback result` (callback result); `proof-free public signature` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Proof-only parameters, fields and synchronous callback positions consume no host storage; public signatures omit them, and proof-valued exports are rejected rather than represented by null, Unit, defaults or fabricated proofs. Required: Record theorem identity and assumptions. Erasure does not remove the need to check a runtime refinement. |
+| `Prop / theorem / proof arguments` | `erased; no host argument` (input); `no runtime result; a proof-valued export is refused` (result); `erased; no host field` (field); `erased; no host callback argument` (callback input); `erased; no host callback result` (callback result); `proof-free public signature` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Required: Record theorem identity and assumptions. Erasure does not remove the need to check a runtime refinement. [Tested scope](../reference/type-evidence.md#proof-erasure-python) |
 | `Optional parameter with default` | `Typed parameter with the Lean-declared Python default` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Omit the argument to select the authenticated Lean default. Supplying the default explicitly remains a supplied value; Option.none, Unit and explicit host null keep their own representations and validation. Required: Apply only the declared default; distinguish omitted input from a supplied Option.none. |
-| `Explicit nullable host value` | `None or T; Option remains generated None_/Some` (input, result, field, callback input, callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | None or T; Option remains generated None_/Some. Only the declared HostNull null constructor uses the nullable branch; source Option, Unit, erased proofs and omitted/default arguments retain their own representations. Required: Select an explicit host projection; null does not stand for every missing, erased or unsupported value. |
+| `Explicit nullable host value` | `None or T; Option remains generated None_/Some` (input, result, field, callback input, callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Required: Select an explicit host projection; null does not stand for every missing, erased or unsupported value. [Tested scope](../reference/type-evidence.md#explicit-null-python) |
 | `IO α` | No host mapping recorded | Ordinary source: Not audited. Reviewed IR: Not audited | Required: Executing IO is not automatically asynchronous. Preserve effect order and exceptions. |
 | `EIO ε α` | No host mapping recorded | Ordinary source: Not audited. Reviewed IR: Not audited | Required: Preserve typed failures separately from transport validation and unexpected traps. |
 | `Declared failure contract` | No host mapping recorded | Ordinary source: Not audited. Reviewed IR: Not audited | Required: Project every declared error and payload; preserve trap or poisoned-runtime handling separately. |
@@ -1318,11 +1306,13 @@ This table describes the prepared Alpha wheel used above. Names such as `Payload
 
 `Payload` is a frozen dataclass. It copies bytes and sequence inputs into `bytes` and `tuple`. Alpha uses unsigned 32-bit integers, so pass integers from 0 through 4,294,967,295. Generated validation rejects out-of-range inputs before calling Lean.
 
-Alpha's `round_trip` toggles `enabled`, increments `count`, and preserves the label, bytes, and values. Its callback fixture also adds two to the callback result: the example callback produces 42, and Lean returns 44.
+Alpha's `round_trip` toggles `enabled`, increments `count`, and preserves the label, bytes, and values. `with_callback` calls your callback with the input plus one, then adds one to its result: `40 → 41 → 43 → 44` in the example.
 
 Use `with` for `Box` and the `Transform` returned by `make_adder`. Both release their Lean resources when the block exits, including on exceptions. `close()` is idempotent; a closed `Box` raises `DisposedResourceError` on reuse. Ordinary copied `Payload` values need no cleanup.
 
 ## Troubleshooting
+
+These notes apply to the Alpha walkthrough above.
 
 - If `venv` is missing, install your distribution's Python venv package before creating the environment.
 - If pip rejects the wheel's platform, use a supported Linux environment. Updating pip cannot provide a missing glibc version.

@@ -98,7 +98,7 @@ npm run build:cli-package -- \
 ```
 
 The header archive contains five target headers, the pinned source stamp, the
-Lean license and a closed file manifest. It contains no compiler executable or
+Lean license, and a closed file manifest. It contains no compiler executable or
 target static archives. Packaging uses Node only and produces identical bytes
 for identical inputs. Its hash sidecar detects drift; distribute the expected
 archive hash through the trusted release channel.
@@ -114,9 +114,10 @@ instead of `LEAN_BRIDGE_JS_INPUTS`. Keep `LEAN_BRIDGE_RUNTIME_ROOT` for the
 prepared `main.mjs` and `main.wasm` directory. These are author inputs; the
 generated npm dependency handles runtime loading for application consumers.
 
-Owned npm builds currently use the pinned host SDK. Use the default backend or
-`LEAN_BRIDGE_BUILD_BACKEND=auto`. Explicit Nix/Docker selection and
-`--cache-directory` fail rather than being ignored. Each build compiles fresh
+Owned npm builds use the pinned host SDK with the default backend or
+`LEAN_BRIDGE_BUILD_BACKEND=auto`; that path rejects `--cache-directory`.
+Selecting `nix` or `docker` compiles in the isolated engine instead, where
+`--cache-directory` requires the native Nix backend. Each build compiles fresh
 Lean metadata and adapters. See [owned npm builds](../publish/npm.md#build-owned-value-npm-packages)
 and the [installed-package tests](testing.md#javascript-ownership-transport-and-generated-apis).
 
@@ -152,7 +153,7 @@ To reuse a runtime from a completed ordinary PHP-Wasm release, set `LEAN_BRIDGE_
 
 ### Package PHP-Wasm compiler inputs
 
-From a completed ordinary PHP-Wasm build, assemble the runtime, configured headers and retained license notices into a deterministic archive:
+From a completed ordinary PHP-Wasm build, assemble the runtime, configured headers, and retained license notices into a deterministic archive:
 
 ```sh
 node scripts/build-php-wasm-compiler-inputs.mjs \
@@ -161,7 +162,7 @@ node scripts/build-php-wasm-compiler-inputs.mjs \
   --output build/php-wasm-inputs
 ```
 
-Assembly uses Node only. It does not invoke Git, configure, Lean or Emscripten. The new output contains `php-wasm-compiler-inputs/`, a content-named `.tgz`, and the archive's SHA-256 sidecar. The extracted directory has its own versioned manifest and sidecar, runtime compiler identities, PHP source pins, file hashes and upstream notices. No PHP implementation sources, Git metadata, host compilers or target static archives are distributed.
+Assembly uses Node only. It does not invoke Git, configure, Lean, or Emscripten. The new output contains `php-wasm-compiler-inputs/`, a content-named `.tgz`, and the archive's SHA-256 sidecar. The extracted directory has its own versioned manifest and sidecar, runtime compiler identities, PHP source pins, file hashes, and upstream notices. No PHP implementation sources, Git metadata, host compilers, or target static archives are distributed.
 
 Include the verified directory in a standalone CLI candidate:
 

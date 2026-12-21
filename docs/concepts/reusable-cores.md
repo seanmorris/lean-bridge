@@ -1,4 +1,4 @@
-# Reuse the algorithm, not the screen
+# Reuse an algorithm in another application
 
 The demos turn an application problem into a compact input for a generic Lean algorithm. The webpage can change without turning the proof into a grid proof, a drawing proof, or a React proof.
 

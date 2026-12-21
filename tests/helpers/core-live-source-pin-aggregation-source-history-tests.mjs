@@ -8,6 +8,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { currentLiveSourceCount } from "./type-surface-contracts.mjs";
 import { typeSurfaceEvidenceFiles }
 	from "../../src/adoption/type-surface-evidence-receipt.mjs";
 import {
@@ -100,7 +101,7 @@ test("all current live-source pins match in one complete pass", async () => {
 					path: file.path, actual: actual[index], expected: file.sha256
 				});
 	}
-	assert.equal(files.length, 2661);
+	assert.equal(files.length, currentLiveSourceCount);
 	assert.deepEqual(missing, []);
 	assert.deepEqual(mismatches, []);
 });

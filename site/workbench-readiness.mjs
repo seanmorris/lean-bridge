@@ -16,7 +16,8 @@ export const waitForWorkbench = async (page, slug) => {
 		, "lean-tutte": [".tutte-verdict", "Lean accepts this construction"]
 		, "lean-flood-fill": ["#runtime", "^[0-9]"]
 		, "lean-union-find": ["#runtime", "^[0-9]"]
-		, "lean-aho-corasick": ["#match-count", "^[0-9]"]
+		// The matcher resets its count to zero while loading, before the first scan.
+		, "lean-aho-corasick": ["#scan-time", " ms$"]
 		, "lean-a-star": ["#runtime-status", "Both searches run"]
 		, "lean-tarjan": ["#runtime-status", "Groups computed"]
 	};

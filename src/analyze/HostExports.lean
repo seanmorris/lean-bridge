@@ -319,7 +319,11 @@ partial def checkDependencies (r : Request) (n : Name) (seen : NameSet) : MetaM 
     return seen
   if !r.modules.contains module then return seen
   let info ← getConstInfo n
-  if info.isUnsafe || info.isPartial || (env.find? (Compiler.mkUnsafeRecName n)).any (·.isPartial)
+  -- A partial worker alone does not imply a partial source definition.
+  let partialImplementation := (env.find? (Compiler.mkUnsafeRecName n)).any (·.isPartial) &&
+    (Elab.Structural.eqnInfoExt.find? env n (level := .private)).isNone &&
+    (Elab.WF.eqnInfoExt.find? env n (level := .private)).isNone
+  if info.isUnsafe || info.isPartial || partialImplementation
     || isExtern env n || (Compiler.getImplementedBy? env n).isSome then
     throwError "unreviewed unsafe, partial or foreign application declaration: {n}"
   if let some initFn := getInitFnNameFor? env n then

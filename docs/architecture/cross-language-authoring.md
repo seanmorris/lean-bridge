@@ -22,24 +22,24 @@ Stages can finish independently. Plan 1208 stays open until every required cell 
 
 For identity, effects and async, use the installed consumer records:
 
-- [Resources, objects and functions](../evidence/host-worker-qualification-20261125.md#installed-coverage-after-the-november-26-replays):
+- [Resources, objects, and functions](../evidence/host-worker-qualification-20261125.md#installed-coverage-after-the-november-26-replays):
   680 positions across the 17 profiles on both authoring routes. The
   [ownership review](../evidence/host-lifetime-acceptance-20261127.md)
-  distinguishes moves, shared owners, independent retains and borrowed results.
+  distinguishes moves, shared owners, independent retains, and borrowed results.
 - [Effects and failures](../evidence/effect-failure-crosswalk-20261126.md):
   102 signatures. Synchronous IO returns directly, not through a future. A returned error value,
-  a declared failure, an exception from a callback and a terminal fault have
+  a declared failure, an exception from a callback, and a terminal fault have
   different observable outcomes.
-- [Tasks, cancellation and iteration](../evidence/async-delivery-crosswalk-20261125.md):
+- [Tasks, cancellation, and iteration](../evidence/async-delivery-crosswalk-20261125.md):
   136 signatures. The records identify the event loop or polling interface,
-  how demand starts a read, who finalizes a cancelled cursor and what happens
+  how demand starts a read, who finalizes a canceled cursor and what happens
   to a late result.
 
 These results come from the packages named in each record. Task 1224 checks
 the complete matrix against the exact archives selected for a release.
 
 Task 1219 has installed arrays, Lists, products, Option, Except, copied records,
-aliases and variants across all seventeen consumer profiles. The
+aliases, and variants across all seventeen consumer profiles. The
 [structured-types record](../evidence/structured-types-20260921.md) links the
 ordinary-source and independently reviewed package checks.
 [Recursive npm values](../evidence/npm-recursive-20260922.md) also pass installed
@@ -65,7 +65,7 @@ calls methods implemented by a consumer's class. [Python host imports](../publis
 run in installed wheels. [Ruby host imports](../publish/rubygems.md#call-ruby-objects-from-lean)
 run in installed gems: two independent Lean components can call methods on the
 same Ruby instance without exposing a native handle. The [compiler check](../evidence/ruby-host-imports-20261124.md)
-checks which constructor, property and method each Lean function actually reaches.
+checks which constructor, property, and method each Lean function actually reaches.
 For an application-owned class in another runtime, see the
 [Maven](../publish/maven.md#import-an-application-owned-jvm-class),
 [NuGet](../publish/nuget.md#import-an-application-owned-c-class) and
@@ -88,8 +88,8 @@ Prepared [C/C++ packages](../evidence/native-compounds-20260920.md),
 results and binary products on both source paths.
 
 - Python uses explicit `Some`,
-`Ok` and `Err` wrappers.
-- Rust uses its standard `Option`, `Result` and tuples,
+`Ok`, and `Err` wrappers.
+- Rust uses its standard `Option`, `Result`, and tuples,
 with an outer `Result` for bridge failures.
 - C# uses generated `Option<T>` and
 `Result<T, E>` value types and native binary tuples; bridge failures throw
@@ -103,7 +103,7 @@ Its mutable branch objects preserve presence even when the payload is `undef`.
 - Native PHP and PHP-Wasm use `null` or `Some`, `Ok` or `Err`, and two-element arrays;
 final readonly branch wrappers retain present `null` payloads.
 These adapters preserve Unit and nested options.
-- WIT/WASI uses native option, result and tuple types, retaining explicit presence and binary nesting.
+- WIT/WASI uses native option, result, and tuple types, retaining explicit presence and binary nesting.
 
 All seventeen consumer profiles now have installed checks for this Option/Except/Prod round.
 
@@ -138,7 +138,7 @@ consumer profiles. Aliases, arbitrary and recursive variants, and compound
 callables remain open.
 
 The [structured-type implementation record](../evidence/structured-types-20260921.md)
-tracks the remaining compiler, transport, ownership and installed-package work.
+tracks the remaining compiler, transport, ownership, and installed-package work.
 Shared validation now rejects alias-only cycles, including cycles inside
 containers. A staged codec preserves alias identities and tagged variants in
 bounded copied descriptors. These transport tests do not advance installed
@@ -150,43 +150,43 @@ coverage; compiler adapters and per-profile package checks must follow.
 
 The shared configuration supplies `modules`, `exports`, `specializations`, `contracts`, `resources`, `arities`, and target metadata validation. Source analysis and builds hash the configuration. npm and CPAN implement finite specialization within their existing type profiles; npm and native builds implement closure arities; CPAN also implements resources and its module/version settings. npm packaging and publication use the sealed settings while preserving the compiled Lean identity. Other configured target settings fail when their projection does not implement them.
 
-[Export contracts](../lean/existing-package.md#declare-export-contracts) express ownership, lifetime, refinement and boundary-effect requirements for specific exports. Lean checks those constraints against compiled signatures; the request identity, metadata validators, target re-extraction and package model retain them. The selected profile must implement the declared contract. For example, a result borrowed from a parameter must expire with that parameter's owner. Declaring the borrow in configuration does not establish that behavior; the installed caller must exercise it.
+[Export contracts](../lean/existing-package.md#declare-export-contracts) express ownership, lifetime, refinement, and boundary-effect requirements for specific exports. Lean checks those constraints against compiled signatures; the request identity, metadata validators, target re-extraction, and package model retain them. The selected profile must implement the declared contract. For example, a result borrowed from a parameter must expire with that parameter's owner. Declaring the borrow in configuration does not establish that behavior; the installed caller must exercise it.
 
-The [contract acceptance record](../evidence/export-contracts-20260914.md) covers installed npm/CPAN packages, relocated builds, contract tampering, pre-link rejection and unchanged source inputs.
+The [contract acceptance record](../evidence/export-contracts-20260914.md) covers installed npm/CPAN packages, relocated builds, contract tampering, pre-link rejection, and unchanged source inputs.
 
 Perl uses the [shared configuration](../lean/existing-package.md#configure-exports). Native compilation, generated XS, the shared runtime, CPAN archives, and supplied-XS installation remain in use.
 
-Public analysis, ordinary npm builds and native CPAN use fresh elaboration through the shared compiler report, including projects without a Lake lockfile. Explicit reviewed Binding IR keeps its compiler-free analysis path. [Reviewed builds](../lean/existing-package.md#compile-a-reviewed-contract) require explicit source modules and reconcile the contract with fresh metadata before generating adapters. Copied primitives, nested arrays and Lists, acyclic records, Option, Except, nested products and synchronous primitive callables have installed checks across all seventeen consumer profiles, including PHP-Wasm and WIT/WASI. npm copied values and callables can share a component, including callbacks and returned functions with finite recursive payloads. Combined builds check the same reviewed input and source API across profiles. Native projections retain their compiler-checked C representations, resource selection and closure arities. Source-configured builds also accept [named concrete specializations](../lean/existing-package.md#export-concrete-specializations) with compiler-resolved type arguments and instance dictionaries. Public analysis projects the npm copied-value shapes and synchronous callables with primitive or copied payloads.
+Public analysis, ordinary npm builds, and native CPAN use fresh elaboration through the shared compiler report, including projects without a Lake lockfile. Explicit reviewed Binding IR keeps its compiler-free analysis path. [Reviewed builds](../lean/existing-package.md#compile-a-reviewed-contract) require explicit source modules and reconcile the contract with fresh metadata before generating adapters. Copied primitives, nested arrays and Lists, acyclic records, Option, Except, nested products, and synchronous primitive callables have installed checks across all seventeen consumer profiles, including PHP-Wasm and WIT/WASI. npm copied values and callables can share a component, including callbacks and returned functions with finite recursive payloads. Combined builds check the same reviewed input and source API across profiles. Native projections retain their compiler-checked C representations, resource selection, and closure arities. Source-configured builds also accept [named concrete specializations](../lean/existing-package.md#export-concrete-specializations) with compiler-resolved type arguments and instance dictionaries. Public analysis projects the npm copied-value shapes and synchronous callables with primitive or copied payloads.
 
 ## Shared semantic model and combined builds
 
 Task 1216's first adapter slice uses one compiler-metadata lowering function for scalar and native Binding IR. Source declarations retain Lean names; the Perl projection applies its own namespace validation and snake-case names. Native representations stay in the native adapter model. Callback type identities describe their semantic signatures, without including native boxing or C layout.
 
-The [combined npm/CPAN build](../publish/npm.md#build-npm-and-cpan-together) passes the same immutable Lake snapshot to both compiler profiles. It compares the resulting source API while retaining each profile's complete Binding IR, source positions, compiler evidence and artifact hashes. Source/API identity includes contracts, specializations and theorem references. It excludes source positions and producer hashes, which remain bound by the individual profile evidence.
+The [combined npm/CPAN build](../publish/npm.md#build-npm-and-cpan-together) passes the same immutable Lake snapshot to both compiler profiles. It compares the resulting source API while retaining each profile's complete Binding IR, source positions, compiler evidence, and artifact hashes. Source/API identity includes contracts, specializations, and theorem references. It excludes source positions and producer hashes, which remain bound by the individual profile evidence.
 
 The native adapter model is now version 2 because its canonical declaration names and semantic type identities changed. Binding IR remains version 3; native ABI 1 and scalar ABI 2 are unchanged. CPAN staging reconstructs the model from compiler metadata and rejects stale models. Existing Perl call names are unchanged.
 
-The combined builder compiles each profile once and stages its archives privately. Source drift, mismatched APIs, failure or cancellation prevents the final directory from appearing.
+The combined builder compiles each profile once and stages its archives privately. Source drift, mismatched APIs, failure, or cancellation prevents the final directory from appearing.
 
-Ordinary builds accept npm, CPAN, C, C++, NuGet, Maven, RubyGems, WIT/WASI, PyPI, Cargo and native PHP together when every selected profile admits the API. C/C++, C#, Java/Kotlin, Ruby, WIT, Python, Rust and native PHP support all 19 copied primitives, arrays and acyclic records in concrete, pure function signatures. These targets reuse the compiled native component; generated record accessors keep its object layout private.
+Ordinary builds accept npm, CPAN, C, C++, NuGet, Maven, RubyGems, WIT/WASI, PyPI, Cargo, and native PHP together when every selected profile admits the API. C/C++, C#, Java/Kotlin, Ruby, WIT, Python, Rust and native PHP support all 19 copied primitives, arrays and acyclic records in concrete, pure function signatures. These targets reuse the compiled native component; generated record accessors keep its object layout private.
 
-C#, Java, Ruby, Python, Rust and native PHP wrap the shared C adapter with private scoped conversions. NuGet and Maven contain compiled managed code; RubyGems and PyPI contain host-language sources and compiled native libraries without an extension build.
+C#, Java, Ruby, Python, Rust, and native PHP wrap the shared C adapter with private scoped conversions. NuGet and Maven contain compiled managed code; RubyGems and PyPI contain host-language sources and compiled native libraries without an extension build.
 
 Arrays and acyclic copied records can also target npm when every selected profile admits the API. All seventeen consumer profiles support synchronous primitive callbacks and returned closures on ordinary-source and reviewed paths. Source-configured closure arities still require separate target builds.
 
 C++ supplies pinned Boost cpp_int values, typed callbacks and move-only closure ownership. Configured native identity resources still require CPAN-only builds.
 
-The [ordinary WIT adapter](../evidence/native-wit-20260914.md) generates a native import interface, canonical-ABI forwarding component and public function interface. Its Wasmtime embedding library converts copied values through the same C adapter and automatically loads the shared Lean runtime. Canonical scratch memory resets after successful calls; trapped stores are replaced before reuse. The prepared archive includes the pinned Wasmtime C API and dependency licenses. It requires the packaged native host rather than an arbitrary WASI command runner. Other profile/type gaps and the shared corpus (1217) remain open.
+The [ordinary WIT adapter](../evidence/native-wit-20260914.md) generates a native import interface, canonical-ABI forwarding component, and public function interface. Its Wasmtime embedding library converts copied values through the same C adapter and automatically loads the shared Lean runtime. Canonical scratch memory resets after successful calls; trapped stores are replaced before reuse. The prepared archive includes the pinned Wasmtime C API and dependency licenses. It requires the packaged native host rather than an arbitrary WASI command runner. Other profile/type gaps and the shared corpus (1217) remain open.
 
-The [ordinary Python adapter](../evidence/native-python-20260915.md) generates source-named functions, type stubs and frozen dataclasses in deterministic platform wheels. Consumers use exact Python integers and owned copied values. A synchronized in-memory loader verifies bundled library hashes and shares one compatible runtime across independently installed wheels. No shared installed file is owned by multiple distributions.
+The [ordinary Python adapter](../evidence/native-python-20260915.md) generates source-named functions, type stubs, and frozen dataclasses in deterministic platform wheels. Consumers use exact Python integers and owned copied values. A synchronized in-memory loader verifies bundled library hashes and shares one compatible runtime across independently installed wheels. No shared installed file is owned by multiple distributions.
 
-The [ordinary Rust adapter](../evidence/native-rust-20260915.md) generates borrowed inputs, owned results, exact big integers and private RAII conversions. Checked crates embed compiled libraries in downstream binaries. A locked process registry coordinates compatible independently generated crates; temporary library files are removed after loading. Cargo compiles the generated Rust, not Lean or a C extension. Wider type coverage and the shared corpus remain open under the stages above.
+The [ordinary Rust adapter](../evidence/native-rust-20260915.md) generates borrowed inputs, owned results, exact big integers, and private RAII conversions. Checked crates embed compiled libraries in downstream binaries. A locked process registry coordinates compatible independently generated crates; temporary library files are removed after loading. Cargo compiles the generated Rust, not Lean or a C extension. Wider type coverage and the shared corpus remain open under the stages above.
 
-The [ordinary native PHP adapter](../evidence/native-php-copied-20260915.md) produces self-contained Composer ZIPs with checked PHP functions, readonly records and exact wide integers. Installed packages use FFI to load verified libraries into one process runtime. It covers PHP NTS CLI; server SAPIs remain open.
+The [ordinary native PHP adapter](../evidence/native-php-copied-20260915.md) produces self-contained Composer ZIPs with checked PHP functions, readonly records, and exact wide integers. Installed packages use FFI to load verified libraries into one process runtime. It covers PHP NTS CLI; server SAPIs remain open.
 
-The [ordinary PHP-Wasm CLI](../evidence/php-wasm-cli-20260915.md) compiles copied primitives, arrays and acyclic records into a separate wasm32 Zend adapter. `--target php-wasm` produces npm runtime/component archives and a companion Composer ZIP. Combined builds share one captured API across JavaScript-Wasm, native and PHP-Wasm profiles, compare compiler-derived meanings, and expose every package atomically. Installed checks cover bundled files, Composer autoloading and Vite asset URLs, with [startup and lazy loading](../evidence/php-wasm-lazy-20260915.md) in Node and Chromium. These builds include the generic package-set receipt described below.
+The [ordinary PHP-Wasm CLI](../evidence/php-wasm-cli-20260915.md) compiles copied primitives, arrays and acyclic records into a separate wasm32 Zend adapter. `--target php-wasm` produces npm runtime/component archives and a companion Composer ZIP. Combined builds share one captured API across JavaScript-Wasm, native and PHP-Wasm profiles, compare compiler-derived meanings, and expose every package atomically. Installed checks cover bundled files, Composer autoloading, and Vite asset URLs, with [startup and lazy loading](../evidence/php-wasm-lazy-20260915.md) in Node and Chromium. These builds include the generic package-set receipt described below.
 
-The [shared-model acceptance record](../evidence/shared-model-multi-profile-20260914.md) covers relocated builds, both installed languages, failed-build cleanup and existing native/npm regressions.
+The [shared-model acceptance record](../evidence/shared-model-multi-profile-20260914.md) covers relocated builds, both installed languages, failed-build cleanup, and existing native/npm regressions.
 
 ## Locked dependency milestones
 
@@ -206,15 +206,15 @@ The internal `lean-text-v1` generator runner compiles captured tool modules and 
 
 The [generated-workspace milestone](../evidence/lake-generated-workspace-20260912.md) stages those outputs beside the captured sources without changing the original snapshot identity. A second Lake pass resolves generated imports and binds every module and C input to its captured or generated origin. New prerequisites introduced by generated imports fail. Separate receipts retain the generator and output identities.
 
-Ordinary npm and CPAN builds now consume those generated sources. The bounded `lake-generated-sources.json` handoff carries exact output text and separate receipts through compilation, linking, bundle inventories and package archives. Its reader verifies captured recipes and source origins before restoring files. The [generated-package acceptance record](../evidence/lake-generated-packages-20260912.md) covers installed public APIs, relocation, transport tampering and publication dry runs.
+Ordinary npm and CPAN builds now consume those generated sources. The bounded `lake-generated-sources.json` handoff carries exact output text and separate receipts through compilation, linking, bundle inventories, and package archives. Its reader verifies captured recipes and source origins before restoring files. The [generated-package acceptance record](../evidence/lake-generated-packages-20260912.md) covers installed public APIs, relocation, transport tampering, and publication dry runs.
 
 Generated public entry modules now use compiler-free root intent, checked against declared root-owned recipes and Lake's actual module ownership. npm uses a source-only engine request, obtains supported component signatures from fresh Lean metadata inside the engine, and checks them again during target compilation. CPAN selects its public roots from the freshly compiled closure. The [generated-entry milestone](../evidence/lake-generated-entries-20260912.md) records the source-intent and elaboration contracts separately from the original capture.
 
-Captured public modules in locked npm projects now use the same compiler-owned path. Source intent carries no signatures; the engine discovers names and types before making the Binding IR or adapters, then checks fresh target interfaces again before linking. Native CPAN discovery also uses Lean instead of scanned declaration names. Alias, notation, inferred-result, relocation and rejected-signature cases are covered by the [ordinary-entry milestone](../evidence/lake-elaborated-entries-20260913.md).
+Captured public modules in locked npm projects now use the same compiler-owned path. Source intent carries no signatures; the engine discovers names and types before making the Binding IR or adapters, then checks fresh target interfaces again before linking. Native CPAN discovery also uses Lean instead of scanned declaration names. Alias, notation, inferred-result, relocation, and rejected-signature cases are covered by the [ordinary-entry milestone](../evidence/lake-elaborated-entries-20260913.md).
 
-Locked npm builds now use version 2 of the [rich compiler report](elaborated-export-metadata.md). It records elaborated binders, structural runtime types, documentation, UTF-16 source ranges, visibility, returned effects and direct theorem references. Binding IR uses the structural types. Interface identities include private/server sidecars, and target compilation must reproduce the complete report. The [rich metadata evidence](../evidence/elaborated-export-metadata-20260913.md) covers unsupported selections, namespace collisions, extractor faults and sidecar drift.
+Locked npm builds now use version 2 of the [rich compiler report](elaborated-export-metadata.md). It records elaborated binders, structural runtime types, documentation, UTF-16 source ranges, visibility, returned effects, and direct theorem references. Binding IR uses the structural types. Interface identities include private/server sidecars, and target compilation must reproduce the complete report. The [rich metadata evidence](../evidence/elaborated-export-metadata-20260913.md) covers unsupported selections, namespace collisions, extractor faults, and sidecar drift.
 
-Arbitrary hooks, prebuilt native libraries and additional compiler/linker options remain unsupported. Reviewed foreign implementations still need compiler and adapter support; export contracts cannot authorize them. `analyze` invokes the pinned engine for captured and generated sources; dependency-free projects need no lockfile. Ordinary npm and native CPAN builds use the same compiler report with their separate scalar and native projections. These milestones keep the current primitive npm and native CPAN types without advancing type/profile cells or completing the full extractor plan.
+Arbitrary hooks, prebuilt native libraries, and additional compiler/linker options remain unsupported. Reviewed foreign implementations still need compiler and adapter support; export contracts cannot authorize them. `analyze` invokes the pinned engine for captured and generated sources; dependency-free projects need no lockfile. Ordinary npm and native CPAN builds use the same compiler report with their separate scalar and native projections. These milestones keep the current primitive npm and native CPAN types without advancing type/profile cells or completing the full extractor plan.
 
 ## Package and consumer requirements
 
@@ -224,7 +224,7 @@ Use exact host integers and ecosystem numeric libraries. Preserve Unit, missing/
 
 Compile Lean once per compatible profile. Package assembly cannot invoke compilers, and consumer installation cannot compile Lean or rebuild its runtime. Perl may compile supplied XS; ordinary downstream-language compilation remains supported. Include runtime dependencies, licenses, notices, source identities, and provenance in prepared outputs.
 
-Ordinary npm, native, PHP-Wasm and combined builds now include ecosystem-neutral local package-set receipts. The [Node-only verifier](../consume/receive-package.md#verify-a-local-package-set) checks archive hashes, sidecars, declared package identities, exact in-set dependencies and per-profile runtime agreement. It retains npm and signed formats and reports unsigned local consistency separately from authenticated provenance. It does not inspect archive-internal metadata or replace installed-consumer acceptance.
+Ordinary npm, native, PHP-Wasm, and combined builds now include ecosystem-neutral local package-set receipts. The [Node-only verifier](../consume/receive-package.md#verify-a-local-package-set) checks archive hashes, sidecars, declared package identities, exact in-set dependencies, and per-profile runtime agreement. It retains npm and signed formats and reports unsigned local consistency separately from authenticated provenance. It does not inspect archive-internal metadata or replace installed-consumer acceptance.
 
 The [package-set acceptance record](../evidence/package-set-verification-20260915.md) covers relocated receipts across all ordinary target ecosystems, installed CLI verification, mixed-profile name collisions, and unchanged PHP-Wasm archive bytes.
 
@@ -248,15 +248,15 @@ gh workflow run perl-consumer.yml --ref BRANCH -f suite=standalone-resources
 One runner builds the shared runtime and three components, then installs the same archives
 on threaded and unthreaded Perl 5.36.3 and 5.38.2. The probes call the ordinary-source and
 reviewed components from relocated installs with no compiler on the consumer path. The
-artifact includes the original archives, package receipts, probe sources and all 24 TAP
+artifact includes the original archives, package receipts, probe sources, and all 24 TAP
 transcripts. These 400 assertions cover standalone resource identity, callback borrows,
-leases and returned closures; they do not establish host-object or async support.
+leases, and returned closures; they do not establish host-object or async support.
 The [four-ABI Perl evidence](../evidence/standalone-perl-resources-20261122.md)
 includes the original hosted ZIP and the verified result.
 
-To retain a successful run, use its run ID, the exact producer commit and a new
+To retain a successful run, use its run ID, the exact producer commit, and a new
 directory. Keep that commit in the local checkout. The first command checks the
-GitHub run and job, downloads the original ZIP and checks its GitHub SHA-256. The
+GitHub run and job, downloads the original ZIP, and checks its GitHub SHA-256. The
 second rechecks the saved evidence without contacting GitHub. Both compare all
 probes with the producer's tracked sources, validate the package receipts and
 check every TAP transcript.

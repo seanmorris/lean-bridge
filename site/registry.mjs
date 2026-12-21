@@ -5,13 +5,17 @@
  */
 
 import manifest from '../demos/manifest.json' with { type: 'json' };
+import { demoGroups, wordingFor } from './demo-presentation.mjs';
 
 export const documentationGroups = Object.freeze(['Start', 'Build and publish', 'Use a package', 'Concepts', 'Reference', 'Contributing']);
 
 const reactDemoSlugs = new Set(manifest.demos.map(demo => demo.slug));
 
+export { demoGroups };
+
 export const demos = Object.freeze(manifest.demos.map(demo => Object.freeze({
 	...demo
+	, ...wordingFor(demo.slug)
 	, canonicalPage: reactDemoSlugs.has(demo.slug)
 		? `/demos/${demo.slug}/`
 		: `/${demo.entrypoint}`
@@ -19,12 +23,22 @@ export const demos = Object.freeze(manifest.demos.map(demo => Object.freeze({
 	, renderingMode: reactDemoSlugs.has(demo.slug) ? 'react' : 'standalone'
 })));
 
+/** Gallery order: by group, then manifest order inside each group. */
+export const galleryDemos = Object.freeze(demoGroups.flatMap(group => demos.filter(demo => demo.group === group)));
+
 export const docPages = Object.freeze([
 	{
 		id: 'documentation'
 		, route: '/docs/'
 		, source: 'docs/README.md'
 		, title: 'Documentation map'
+		, group: 'Start'
+	}
+	, {
+		id: 'roadmap'
+		, route: '/roadmap/'
+		, source: 'docs/roadmap.md'
+		, title: 'Roadmap'
 		, group: 'Start'
 	}
 	, {
@@ -196,7 +210,7 @@ export const docPages = Object.freeze([
 		['concepts', '', 'index', 'Understand and adopt a verified core']
 		, ['change-risk', 'change-risk/', 'change-risk', 'Use proofs to check a change']
 		, ['auditable-claims', 'auditable-claims/', 'auditable-claims', 'Audit a correctness claim']
-		, ['reusable-cores', 'reusable-cores/', 'reusable-cores', 'Reuse the algorithm, not the screen']
+		, ['reusable-cores', 'reusable-cores/', 'reusable-cores', 'Reuse an algorithm in another application']
 		, ['trust-boundaries', 'trust-boundaries/', 'trust-boundaries', 'Check the integration']
 		, ['shared-runtime', 'shared-runtime/', 'shared-runtime', 'Combine Lean packages']
 		, ['ownership', 'ownership/', 'ownership', 'Ownership and cleanup']
@@ -230,6 +244,7 @@ export const docPages = Object.freeze([
 		['cli', 'CLI reference']
 		, ['package-api', 'Generated package API']
 		, ['types', 'Types and values']
+		, ['type-evidence', 'Type conversion evidence']
 		, ['algorithms', 'Algorithm APIs and proofs']
 	].map(([slug, title]) => ({
 		id: `reference-${slug}`
@@ -241,6 +256,7 @@ export const docPages = Object.freeze([
 			cli: ['CLI', 'Command line', 'Exit codes', 'Configuration']
 			, 'package-api': ['API', 'Generated API', 'Declarations']
 			, types: ['Types', 'Nat', 'bigint', 'Unicode', 'ByteArray']
+			, 'type-evidence': ['Type evidence', 'Tested scope']
 			, algorithms: ['Algorithms', 'Algorithm API', 'Theorems']
 		}[slug]
 	}))

@@ -60,7 +60,7 @@ import {verifiedRepairedCargoCases,verifiedRepairedNugetCases} from "./lib/repai
 import {verifiedRepairedScriptedCases} from "./lib/repaired-scripted-receipts.mjs";
 import {repairedFieldUploads,repairedSdkUploads,verifiedRepairedFieldCases,verifiedRepairedSdkCases} from "./lib/repaired-field-sdk-receipts.mjs";
 import {repairedCheckedUploads,repairedNpmCheckedCases} from "./lib/repaired-npm-checked-receipts.mjs";
-import {repairEvidenceWorklist,requireInstalledMatrix} from "./lib/repair-evidence-worklist.mjs";
+import {referenceReview,repairEvidenceWorklist,requireInstalledMatrix} from "./lib/repair-evidence-worklist.mjs";
 import {repairedPortableResultCases} from "./lib/repaired-portable-result.mjs";
 import {repairedPortableAliasCases} from "./lib/repaired-portable-alias.mjs";
 import {verifiedRepairedNestedCases} from "./lib/repaired-portable-nested-observations.mjs";
@@ -139,7 +139,8 @@ import {qualifyRepairedRecursiveNuget} from "./lib/repaired-nuget-recursive-inve
 import {installedNativeEffectReceipt,nativeEffectReceipts} from "./lib/repaired-native-effect-installs.mjs";
 const options=process.argv.slice(2),worklist=options[0]==="--worklist",check=options[0]==="--check";
 const processIndex=check&&options[1]==="--process-audits";
-if(processIndex)assert.ok(options.length===2||(options.length===3&&["--ids","--require-complete"].includes(options[2])));
+const review=processIndex&&options[2]==="--reference-review";
+if(processIndex)assert.ok(options.length===2||(options.length===3&&(review||["--ids","--require-complete"].includes(options[2]))));
 else assert.deepEqual(options,worklist?["--worklist"]:check?["--check"]:[]);
 const cwd=fileURLToPath(new URL("../",import.meta.url));
 const shape=rev=>execFileSync("git",["rev-parse",rev+":docs/type-surface.v1.json"],{cwd,encoding: "utf8"}).trim();
@@ -407,8 +408,16 @@ if(check)
 	if(processIndex)
 	{
 		const {reconcileProcessGroups,retainedProcessGroups,requireCompleteProcessAudit}=await import("./lib/stock-process-reconciliation.mjs");
-		report.processAuditIndex=reconcileProcessGroups(current,await retainedProcessGroups(),options[2]==="--ids");
-		if(options[2]==="--require-complete")requireCompleteProcessAudit(report.processAuditIndex,summary.installable);
+		const index=reconcileProcessGroups(current,await retainedProcessGroups(),review||options[2]==="--ids");
+		if(review||options[2]==="--require-complete")requireCompleteProcessAudit(index,summary.installable);
+		if(review)
+		{
+			const {readTypeSurfaceContract,typeSurfaceCells}=await import("../src/adoption/type-surface.mjs");
+			const {document,...contracts}=await readTypeSurfaceContract();
+			assert.deepEqual(document,inventory,"Type inventory changed during review");
+			report.referenceReview=referenceReview(typeSurfaceCells(document,contracts),index);
+		}
+		else report.processAuditIndex=index;
 	}
 }
 console.log(JSON.stringify(report,null,2));

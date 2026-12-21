@@ -15,6 +15,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import manifest from '../demos/manifest.json' with { type: 'json' };
 import contributingCompatibility from '../tests/fixtures/documentation/contributing-compatibility.json' with { type: 'json' };
 import { demos, docPages, prerenderPaths } from './registry.mjs';
+import { opensNewTab } from './link-target.mjs';
+import { fullGuide } from '../site-smgen/llms.mjs';
 import routes from './app/routes.ts';
 import {
 	compileDocumentationPage, generateSiteContent
@@ -27,6 +29,35 @@ import {
 const root = fileURLToPath(new URL('../', import.meta.url));
 const revision = '1234567890abcdef1234567890abcdef12345678';
 const page = docPages.find(entry => entry.id === 'javascript-typescript');
+
+test('external links and non-HTML files open separately from local pages', () => {
+	const origin = 'https://seanmorris.github.io';
+	for(const href of ['rss.xml', '../llms.txt?raw=1', '/build-identity.json#commit', origin + '/file.PDF', 'https://example.com/'])
+		assert.equal(opensNewTab(href, origin), true, href);
+	for(const href of ['#name.xml', '?q=spec.txt', '../docs/', '/v1.0/guide', './index.HTML', origin + '/index.htm', 'mailto:a@example.com'])
+		assert.equal(opensNewTab(href, origin), false, href);
+});
+
+test('full documentation resolves links without touching code or example URLs', () => {
+	const example = '```md\n[example](untracked.md)\n```';
+	const source = [
+		'# Roadmap', '[Docs](README.md)', '[Here](#roadmap)', '[Repo](../README.md)'
+		, '[See][status.md]', '[status.md]: status.md'
+		, '`[inline](README.md)`', example
+	];
+	const guide = docPages.find(entry => entry.id === 'roadmap');
+	for(const baseUrl of ['https://example.org', 'https://example.org/lean-bridge'])
+	{
+		const output = fullGuide(source.join('\n\n'), guide, { baseUrl, revision });
+		assert.equal(output, [
+			'---', 'Source: <' + baseUrl + '/roadmap/>', '# Roadmap'
+			, '[Docs](' + baseUrl + '/docs/)', '[Here](' + baseUrl + '/roadmap/#roadmap)'
+			, '[Repo](https://github.com/seanmorris/lean-bridge/blob/' + revision + '/README.md)'
+			, '[See][status.md]', '[status.md]: ' + baseUrl + '/status/'
+			, '`[inline](README.md)`', example
+		].join('\n\n'));
+	}
+});
 
 test('registry preserves all artifacts and routes every demo through React', () => {
 	assert.equal(demos.length, manifest.demos.length);
@@ -43,7 +74,7 @@ test('registry preserves all artifacts and routes every demo through React', () 
 	assert.equal(new Set(prerenderPaths).size, prerenderPaths.length);
 	assert.equal(new Set(docPages.map(entry => entry.id)).size, docPages.length);
 	assert.equal(prerenderPaths.length, docPages.length + demos.length + 3);
-	assert.equal(docPages.filter(entry => entry.source).length, 79);
+	assert.equal(docPages.filter(entry => entry.source).length, 81);
 	assert.equal(new Set(docPages.filter(entry => entry.source)
 		.map(entry => entry.source)).size, docPages.length);
 });
@@ -90,18 +121,19 @@ test('non-rendered source links pin a full revision and require tracked paths', 
 test('documentation links to maintained demos use canonical pages under both bases', () => {
 	for(const demo of demos)
 	{
-		for(const suffix of ['', 'index.html'])
+		const link = rewriteDocumentationLink(`../demos/${demo.entrypoint}#main-content`, page, { revision });
+		for(const base of ['/', '/lean-bridge/'])
 		{
-			const link = rewriteDocumentationLink(`../demos/${demo.entrypoint}${suffix}#main-content`, page, { revision });
-			for(const base of ['/', '/lean-bridge/'])
-			{
-				const target = new URL(link, `https://example.test${base}${page.route.slice(1)}`);
-				assert.equal(target.pathname, `${base}${demo.canonicalPage.slice(1)}`);
-				assert.equal(target.hash, '#main-content');
-			}
+			const target = new URL(link, `https://example.test${base}${page.route.slice(1)}`);
+			assert.equal(target.pathname, `${base}${demo.canonicalPage.slice(1)}`);
+			assert.equal(target.hash, '#main-content');
 		}
 	}
-	assert.equal(rewriteDocumentationLink('../demos/index.html', page, { revision }), '../../../demos/');
+	assert.equal(rewriteDocumentationLink('../demos/', page, { revision }), '../../../demos/');
+	// The source-preview pages are gone, so a guide can no longer link to one.
+	const options = { revision, trackedFiles: new Set() };
+	assert.throws(() => rewriteDocumentationLink('../demos/index.html', page, options), /Untracked/);
+	assert.throws(() => rewriteDocumentationLink('../demos/lean-dijkstra/index.html', page, options), /Untracked/);
 });
 
 test('unsafe, secret, escaping, and host-root links fail instead of being published', () => {

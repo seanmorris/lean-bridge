@@ -2,7 +2,7 @@
 
 Dijkstra chooses a least-cost route through a graph with nonnegative edge weights. In this example, a depot can send a delivery through a hub or take a more expensive direct connection. The same core can route through a maze, but nothing in the Lean API requires a grid.
 
-For the interactive version, open [Dijkstra's workbench](../../demos/lean-dijkstra/index.html). The example below uses its local compiled adapter from a repository checkout.
+For the interactive version, open [Dijkstra's workbench](../../demos/lean-dijkstra/). The example below uses its local compiled adapter from a repository checkout.
 
 ## Describe four locations
 

@@ -2,13 +2,13 @@
 
 Prepare WIT declarations, a Component Model adapter, a Wasmtime host, and native Lean libraries, then distribute the original archive through a release page or artifact server.
 
-For ordinary-source builds, declare the library's [description, authors and URLs](../publishing.md#declare-package-metadata) once in `lean-bridge.exports.json`.
+For ordinary-source builds, declare the library's [description, authors, and URLs](../publishing.md#declare-package-metadata) once in `lean-bridge.exports.json`.
 
 ## Build an ordinary Lean project
 
-The `wit-wasi` target accepts copied primitives, arrays, Lists, records, options, results, binary products, aliases and concrete tagged variants, including finite recursive values and synchronous callbacks and returned Lean functions carrying them. Consumers receive the compiled component, a generated Wasmtime embedding library, headers, shared native runtime, compiler evidence and dependency licenses. The target builds for Linux x86-64 with glibc 2.38 or newer.
+The `wit-wasi` target accepts copied primitives, arrays, Lists, records, options, results, binary products, aliases, and concrete tagged variants, including finite recursive values and synchronous callbacks and returned Lean functions carrying them. Consumers receive the compiled component, a generated Wasmtime embedding library, headers, shared native runtime, compiler evidence, and dependency licenses. The target builds for Linux x86-64 with glibc 2.38 or newer.
 
-Callable signatures support all nineteen primitives, copied containers and one through sixteen arguments. Use an [arity decision](../lean/export-decisions.md) when an export returns a partially applied function. Host callbacks are call-borrowed; returned Lean functions have explicit leases. Resource-containing values require the [explicit ownership configuration](#export-resource-containing-values) below. Retained host borrows and asynchronous results remain unsupported. The [consumer guide](../consume/wit-wasi.md#callbacks-and-returned-lean-functions) describes the copied-value session API and cleanup.
+Callable signatures support all nineteen primitives, copied containers, and one through sixteen arguments. Use an [arity decision](../lean/export-decisions.md) when an export returns a partially applied function. Host callbacks are call-borrowed; returned Lean functions have explicit leases. Resource-containing values require the [explicit ownership configuration](#export-resource-containing-values) below. This copied profile has no asynchronous results; see [export asynchronous tasks](#export-asynchronous-tasks). Retained host borrows remain unsupported. The [consumer guide](../consume/wit-wasi.md#callbacks-and-returned-lean-functions) describes the copied-value session API and cleanup.
 
 List parameters, results and record fields use canonical WIT `list<T>` values.
 Typed Lean helpers preserve the List semantics without inspecting cons-cell
@@ -17,7 +17,7 @@ ownership and limits; [installed checks](../evidence/wit-lists-20260921.md)
 cover ordinary-source and reviewed-IR archives. The compiled component uses
 the bundled native Lean host, not a standalone WASI runtime.
 
-Use Lean 4.32.2, a native C compiler, wasm-tools 1.245.1 and the [Wasmtime 42.0.1 x86-64 Linux C API archive](https://github.com/bytecodealliance/wasmtime/releases/download/v42.0.1/wasmtime-v42.0.1-x86_64-linux-c-api.tar.xz). Its SHA-256 is `2097a47351918a446b26c7e65f487278f63bc947591b71897db547cd90c05082`. Extract it and set `LEAN_BRIDGE_WASMTIME_C_API` to that directory. The builder checks the library, headers and license against the pinned archive before compilation. Wasmtime is an author-side build dependency and is included in the consumer package.
+Use Lean 4.32.2, a native C compiler, wasm-tools 1.245.1 and the [Wasmtime 42.0.1 x86-64 Linux C API archive](https://github.com/bytecodealliance/wasmtime/releases/download/v42.0.1/wasmtime-v42.0.1-x86_64-linux-c-api.tar.xz). Its SHA-256 is `2097a47351918a446b26c7e65f487278f63bc947591b71897db547cd90c05082`. Extract it and set `LEAN_BRIDGE_WASMTIME_C_API` to that directory. The builder checks the library, headers, and license against the pinned archive before compilation. Wasmtime is an author-side build dependency and is included in the consumer package.
 
 For a Lake package named `cobalt`, select its exports in `lean-bridge.exports.json`:
 
@@ -42,15 +42,15 @@ lean-bridge build --project /absolute/path/to/cobalt \
 
 The archive is `archives/cobalt-api-2.0.0-rc.1-wit-wasi.tar.gz`. Its WIT world imports `lean-bridge:cobalt-api/native@2.0.0-rc.1` and exports `lean-bridge:cobalt-api/api@2.0.0-rc.1`. The supplied host implements the native import with compiled Lean code. The component is not a standalone WASI command.
 
-Repeat `--target` to add C, C++, Cargo, PyPI, CPAN, NuGet, Maven, RubyGems, native PHP, PHP-Wasm or npm. Native targets reuse one Lean compilation; npm and PHP-Wasm add their Wasm compilation. No release directory appears unless every selected target succeeds. Unsupported signatures fail with the source declaration instead of being omitted.
+Repeat `--target` to add C, C++, Cargo, PyPI, CPAN, NuGet, Maven, RubyGems, native PHP, PHP-Wasm, or npm. Native targets reuse one Lean compilation; npm and PHP-Wasm add their Wasm compilation. No release directory appears unless every selected target succeeds. Unsupported signatures fail with the source declaration instead of being omitted.
 
-Run `lean-bridge verify --receipt /absolute/path/to/cobalt-release/package-set-receipt.json`, then the [ordinary prepared-package example](../consume/wit-wasi.md#ordinary-project-packages) against the original archive. Distribute the receipt, its `.json.sha256` sidecar and the original `archives/` paths for [Node-only verification](../consume/receive-package.md#verify-a-local-package-set). The receipt checks unsigned local consistency, not publisher identity. The [acceptance evidence](../evidence/native-wit-20260914.md) records relocated builds, installed calls and cleanup checks.
+Run `lean-bridge verify --receipt /absolute/path/to/cobalt-release/package-set-receipt.json`, then the [ordinary prepared-package example](../consume/wit-wasi.md#ordinary-project-packages) against the original archive. Distribute the receipt, its `.json.sha256` sidecar and the original `archives/` paths for [Node-only verification](../consume/receive-package.md#verify-a-local-package-set). The receipt checks unsigned local consistency, not publisher identity. The [acceptance evidence](../evidence/native-wit-20260914.md) records relocated builds, installed calls, and cleanup checks.
 
 ## Export synchronous IO
 
 ### When the application owns the objects
 
-Declare the application’s constructors, methods, properties and ownership in the `hostImports` file. Set the resource’s host target to `wit-wasi` and import the generated `LeanBridge.Host.WitWasi` module in Lean. For example:
+Declare the application’s constructors, methods, properties, and ownership in the `hostImports` file. Set the resource’s host target to `wit-wasi` and import the generated `LeanBridge.Host.WitWasi` module in Lean. For example:
 
 ```json
 {
@@ -87,11 +87,11 @@ You can select copied-value tasks and cursors alongside guest-object workers. Fo
 
 You can publish a single object task without a synchronous companion or callback provider. For example, for an echo factory over an application-owned box, select `["Jobs.echo"]` in both `exports` and `taskExports`. In the reviewed route the public selection may come from the Binding IR; keep the task selection and host contract in the configuration.
 
-To [compose two worker releases](../consume/wit-wasi.md#use-two-worker-packages-in-one-application), give each Lean package distinct WIT coordinates and publish each archive independently. Both must use the same defining object contract and compatible native toolchain and runtime. Distribute the complete archive: the package-specific shared library, Wasm adapters, runner and public WIT are already included. The downstream application supplies its object provider and any required callback providers; publishers do not need each other’s Lean source trees.
+To [compose two worker releases](../consume/wit-wasi.md#use-two-worker-packages-in-one-application), give each Lean package distinct WIT coordinates and publish each archive independently. Both must use the same defining object contract and compatible native toolchain and runtime. Distribute the complete archive: the package-specific shared library, Wasm adapters, runner, and public WIT are already included. The downstream application supplies its object provider and any required callback providers; publishers do not need each other’s Lean source trees.
 
 ### Without application-owned objects
 
-Use ordinary `exports` for `BaseIO`, `IO` or `EIO`. Declare the native host
+Use ordinary `exports` for `BaseIO`, `IO`, or `EIO`. Declare the native host
 capabilities the code actually needs. For example, the
 [Journal fixture](../../tests/fixtures/native-sync-io/Journal.lean)
 reads and writes files:
@@ -107,11 +107,11 @@ reads and writes files:
 
 For in-memory effects use `"nativeEffects": []`. Build with `--target wit-wasi`
 and the tools listed above. The resulting `native-wit-io-v1` archive contains
-the component, native host, verified libraries, WIT, headers and `pkg-config`
+the component, native host, verified libraries, WIT, headers, and `pkg-config`
 metadata. A reviewed project can supply its public `.binding-ir.json` instead
 of listing `exports`; the builder checks the review against compiled Lean.
 This profile takes one target per build. It also accepts synchronous iterators:
-list each factory in `exports` and name its checked `open`, `next` and `close`
+list each factory in `exports` and name its checked `open`, `next`, and `close`
 declarations in `iterators`. For example, [Dials](../../tests/fixtures/native-immediate-cursor/Dials.lean)
 uses `{"open":"Dials.sequence","next":"Dials.next","close":"Dials.finish"}`.
 The pull returns an immediate `Option`, not a `Task`. The finalizer's file
@@ -142,9 +142,9 @@ For a Wasm guest that consumes Component Model futures or streams, select `targe
 }
 ```
 
-Use the normal native Lean author toolchain and wasm-tools 1.245.1. Set `LEAN_BRIDGE_ASYNC_WASMTIME_C_API` to the extracted [Wasmtime 51.0.0 Linux x86-64 C SDK](https://github.com/bytecodealliance/wasmtime/releases/tag/v51.0.0), then build with `lean-bridge build --project . --target wit-wasi --output release/wit`. The builder verifies the SDK headers, shared library and license before compiling the launcher. The default profile’s Wasmtime 42 SDK is unchanged.
+Use the normal native Lean author toolchain and wasm-tools 1.245.1. Set `LEAN_BRIDGE_ASYNC_WASMTIME_C_API` to the extracted [Wasmtime 51.0.0 Linux x86-64 C SDK](https://github.com/bytecodealliance/wasmtime/releases/tag/v51.0.0), then build with `lean-bridge build --project . --target wit-wasi --output release/wit`. The builder verifies the SDK headers, shared library, and license before compiling the launcher. The default profile’s Wasmtime 42 SDK is unchanged.
 
-The canonical profile accepts `pure`, `BaseIO`, `IO` and `EIO` task factories and synchronous companion functions. Use `Bool`, `Char`, `String`, `ByteArray`, fixed-width integers and floats for inputs. Results and typed errors may also contain nested `Except` values. Use `ByteArray` for binary input, future results, stream items or typed errors: the WIT type is `list<u8>`, with no UTF-8 conversion. String and byte arguments share a 16 MiB limit per call.
+The canonical profile accepts `pure`, `BaseIO`, `IO`, and `EIO` task factories and synchronous companion functions. Use `Bool`, `Char`, `String`, `ByteArray`, fixed-width integers, and floats for inputs. Results and typed errors may also contain nested `Except` values. Use `ByteArray` for binary input, future results, stream items, or typed errors: the WIT type is `list<u8>`, with no UTF-8 conversion. String and byte arguments share a 16 MiB limit per call.
 
 Select `taskIOErrors` for a task whose worker can fail with `IO.Error`; this adds a result **inside** the future, distinct from the factory’s result. Each factory admits 64 outstanding futures; a write keeps its slot until read or dropped. For copied values, distribute the original archive and receipt; consumers get [a WIT world and ready-to-run launcher](../consume/wit-wasi.md#await-a-canonical-future-from-a-wasm-application). Tasks that take retained callbacks use a separate pair of guest worlds.
 
@@ -161,9 +161,9 @@ the guest returns an error. An unlisted parameter can be invoked repeatedly.
 
 The archive's `wit/application.wit` defines both `callback-provider` and
 `application`. Its methods return a future whose error variant distinguishes
-factory, worker, guest and invocation-policy failures as applicable. Even a
+factory, worker, guest, and invocation-policy failures as applicable. Even a
 factory failure arrives through the future on this route. Do not mix unrelated
-exports, cursors or synchronous companion functions into this standalone
+exports, cursors, or synchronous companion functions into this standalone
 callback package: the builder rejects a package it cannot represent in full.
 See [how to run both guest components](../consume/wit-wasi.md#use-a-guest-owned-callback-with-a-canonical-future).
 
@@ -200,7 +200,7 @@ lets its caller observe cursor cleanup separately from the worker's exit.
 
 ### Typed task resources
 
-Select Lean declarations returning `Task α`, `BaseIO (Task α)`, `IO (Task α)` or `EIO ε (Task α)` with `taskExports`. Arguments can be `Bool`, `Char`, `String`, `ByteArray`, fixed-width signed or unsigned integers (8–64 bits), `Float32`, or `Float`. Results and typed factory errors can also contain nested `Except` over those types. An `IO` or `EIO` factory has a fallible start operation: success yields an owned task, and failure yields the error without creating a task.
+Select Lean declarations returning `Task α`, `BaseIO (Task α)`, `IO (Task α)`, or `EIO ε (Task α)` with `taskExports`. Arguments can be `Bool`, `Char`, `String`, `ByteArray`, fixed-width signed, or unsigned integers (8–64 bits), `Float32`, or `Float`. Results and typed factory errors can also contain nested `Except` over those types. An `IO` or `EIO` factory has a fallible start operation: success yields an owned task, and failure yields the error without creating a task.
 
 `ByteArray` becomes WIT `list<u8>` in task and cursor results, typed errors, and retained callback arguments and replies. It is copied, not decoded as text. The pollable profile’s 16 MiB conversion budget counts Wasmtime’s tagged element storage as well as the packed bytes; it is not a 16 MiB payload allowance.
 
@@ -235,11 +235,11 @@ Build both packages against the same defining module and compiler. Lean Bridge d
 }
 ```
 
-Run `lean-bridge build --project . --target wit-wasi --output build/release` with the pinned Lean compiler, wasm-tools and Wasmtime C SDK described above. Verify the handoff with `lean-bridge verify --receipt build/release/package-set-receipt.json`. Distribute that receipt and the archive listed inside it. The prepared release includes the typed header, component, native libraries and `meter-wit.pc`; consumers do not repeat the producer build. A reviewed project can also supply a public `.binding-ir.json`; the CLI still checks it against fresh compiler output. See the [consumer example](../consume/wit-wasi.md#await-a-lean-task).
+Run `lean-bridge build --project . --target wit-wasi --output build/release` with the pinned Lean compiler, wasm-tools, and Wasmtime C SDK described above. Verify the handoff with `lean-bridge verify --receipt build/release/package-set-receipt.json`. Distribute that receipt and the archive listed inside it. The prepared release includes the typed header, component, native libraries, and `meter-wit.pc`; consumers do not repeat the producer build. A reviewed project can also supply a public `.binding-ir.json`; the CLI still checks it against fresh compiler output. See the [consumer example](../consume/wit-wasi.md#await-a-lean-task).
 
 ## Export a pull cursor
 
-Select the three Lean declarations that open, advance and close your cursor in `lean-bridge.exports.json`. A package containing only cursors needs neither `taskExports` nor an `exports` list.
+Select the three Lean declarations that open, advance, and close your cursor in `lean-bridge.exports.json`. A package containing only cursors needs neither `taskExports` nor an `exports` list.
 
 ```json
 {
@@ -252,20 +252,20 @@ Select the three Lean declarations that open, advance and close your cursor in `
 }
 ```
 
-The factory returns a concrete cursor type defined in your module, directly or in `BaseIO`, `IO` or `EIO`. For a cursor `C`, the other declarations have these signatures:
+The factory returns a concrete cursor type defined in your module, directly or in `BaseIO`, `IO`, or `EIO`. For a cursor `C`, the other declarations have these signatures:
 
 | Declaration | Lean signature | Consumer behavior |
 | --- | --- | --- |
 | `next`, no declared pull failure | `C → BaseIO (Task (Option α))` | `some` delivers an item; `none` ends the sequence. |
 | `next`, typed pull failure | `C → BaseIO (Task (Except ε (Option α)))` | `Except.error` ends the sequence with a typed failure. |
-| `close` | `C → BaseIO Unit` | Releases the cursor on exhaustion, failure, cancellation or early drop. |
+| `close` | `C → BaseIO Unit` | Releases the cursor on exhaustion, failure, cancellation, or early drop. |
 
 The [Meter declarations](../../tests/fixtures/wit-task-package/cursors.lean) use `UInt32` for a factory failure and `UInt16` for a failed pull. An item of type `Except String Int64` still arrives as an item, including its text-error arm. The build checks the three selected declarations against Lean compiler output and any supplied review. Use the same build and verification commands as for tasks. The [consumer example](../consume/wit-wasi.md#pull-an-asynchronous-sequence) uses the generated header.
 
 ## Export resource-containing values
 
 Declare resource types and opt into aggregate ownership when records, variants,
-containers or recursive values contain resource identities:
+containers, or recursive values contain resource identities:
 
 ```json
 {
@@ -287,9 +287,9 @@ containers or recursive values contain resource identities:
 
 Use the same `lean-bridge build --target wit-wasi` command. The builder compiles
 the selected Lean implementation, generates the owned Component Model and typed
-public C API, and bundles GMP, Wasmtime and the
+public C API, and bundles GMP, Wasmtime, and the
 shared Lean runtime. The archive includes pkg-config and CMake metadata,
-compiler receipts, generated sources, dependency licenses and GMP's corresponding
+compiler receipts, generated sources, dependency licenses, and GMP's corresponding
 source. Reassembling the archive from verified build artifacts requires no
 compiler and preserves its bytes.
 
@@ -297,7 +297,7 @@ The default build compiles pinned GMP and runs its upstream tests. A producer
 can reuse that checked build by supplying `LEAN_BRIDGE_TASK_GMP_ROOT` and
 an independently trusted `LEAN_BRIDGE_TASK_GMP_SHA256` for its receipt.
 Both are required together. The builder verifies the header, shared library,
-notices and corresponding source before packaging; a bad pin fails the build.
+notices, and corresponding source before packaging; a bad pin fails the build.
 Consumers do not set either variable.
 
 Ordinary source extraction and independently reviewed version-4 binding IR use
@@ -305,10 +305,9 @@ the same ownership-aware build path. Inputs borrow resource-containing values
 unless an export contract declares a transfer;
 results own independent leases and copied storage unless explicitly anchored
 to an input owner. Typed synchronous callbacks
-support resource arguments and replies, reentry and returned Lean closures.
+support resource arguments and replies, reentry, and returned Lean closures.
 The [consumer API](../consume/wit-wasi.md#packages-containing-resources) keeps
-Wasmtime handles private. Retained host callbacks and asynchronous callbacks
-remain unsupported.
+Wasmtime handles private. This ownership profile has no retained or asynchronous host callbacks; see [publish tasks that call back into a Wasm guest](#publish-tasks-that-call-back-into-a-wasm-guest).
 
 Ship the original archive and package-set receipt together. Consumers need a C11
 compiler, not Lean, Wasmtime headers from another installation, or a system GMP
@@ -335,7 +334,7 @@ caller's owner. For example, add `Owned.retainTicket` to `exports` and include:
 Both ordinary configuration and reviewed Binding IR preserve this decision.
 The generated C signature adds an owner-slot pointer for each consuming
 parameter. The WIT signature uses owned resources, including resource leaves
-inside records, containers, variants and recursive values. Borrowed parameters
+inside records, containers, variants, and recursive values. Borrowed parameters
 keep borrowed WIT resources.
 
 The adapter validates all inputs before consuming any owner. It consumes the
@@ -382,7 +381,7 @@ and its component together.
 
 The compiler model and package's `ownedValues.resultAnchors` record the exact
 export-to-parameter mapping. Package assembly regenerates that contract and
-rejects altered mappings, generated sources or dependency inventories. Combined
+rejects altered mappings, generated sources, or dependency inventories. Combined
 C and WIT/WASI builds use the same Lean compilation and ownership declarations.
 
 The [consumer example](../consume/wit-wasi.md#borrowed-results) demonstrates
@@ -489,7 +488,7 @@ Combined C and WIT/WASI builds use the same compiled Lean component.
 
 A consuming method declares transfer on its receiver. Consumption revokes the
 whole original owner before Lean runs; a later failure does not restore it.
-Receiver methods do not require callbacks, transfers or borrowed results unless
+Receiver methods do not require callbacks, transfers, or borrowed results unless
 their declarations use those capabilities. The
 [consumer example](../consume/wit-wasi.md#methods-and-properties) demonstrates
 receiver and parameter ownership through an installed package.
@@ -569,13 +568,13 @@ an independently copied tree. The [C example](../consume/wit-wasi.md#recursive-c
 registers that callback and invokes the returned Lean function.
 
 WIT cannot declare recursive types directly. The generated C helpers convert
-typed values to finite WIT node tables, cross the compiled component and copy
-the result back. Original declarations, aliases and proof metadata remain in
+typed values to finite WIT node tables, cross the compiled component, and copy
+the result back. Original declarations, aliases, and proof metadata remain in
 the manifest beside this transport description. Consumers use named types and
 export-specific helpers from the generated header.
 
 Recursive conversions reject cycles and enforce 128 nested levels, 262,144
-expanded node visits and separate 16 MiB input/output copy budgets. An invalid
+expanded node visits, and separate 16 MiB input/output copy budgets. An invalid
 input or limit error leaves the result unchanged and the session usable.
 Malformed native outputs retire the shared runtime. Resource-containing
 aggregates and nested callable fields require separate ownership support.
@@ -595,7 +594,7 @@ end Scores
 ```
 
 The archive preserves the alias names and chains in its WIT source, compiled
-component, binding manifest and README. API sites, record fields and variant payloads retain
+component, binding manifest, and README. API sites, record fields, and variant payloads retain
 their original references. Consumers pass
 [ordinary target values](../consume/wit-wasi.md#named-copied-aliases).
 
@@ -606,7 +605,8 @@ values within the existing depth bound. When an alias's WIT spelling matches
 a function, the alias receives an `alias-` prefix until its name is distinct.
 Other duplicate or reserved type spellings reject at build time.
 Acyclic aliases also work in callback signatures, including nested aliases used
-only by a callback. Recursive callback payloads and identity-bearing alias
+only by a callback. Recursive callback payloads use
+[export recursive callbacks](#export-recursive-callbacks). Identity-bearing alias
 targets still require separate support.
 
 ## Export copied variants
@@ -623,19 +623,20 @@ def echo (value : Signal) : Signal := value
 end Events
 ```
 
-The generated WIT declares `variant signal` with named `idle`, `data` and
+The generated WIT declares `variant signal` with named `idle`, `data`, and
 `marker` cases. Nonempty constructors carry named records such as
 `signal-data-fields`. A Unit field stays present; it does not collapse into an
-empty case. The component binary, binding manifest and README preserve the
+empty case. The component binary, binding manifest, and README preserve the
 same contract. Consumers use [named Wasmtime values](../consume/wit-wasi.md#named-copied-variants).
 
-Reviewed IR must retain each family, constructor, field name and original
+Reviewed IR must retain each family, constructor, field name, and original
 field type, including aliases. The build compares this contract with fresh
 compiler metadata. Payloads can nest copied primitives, arrays, Lists, records,
-options, results, products and other acyclic variants. Existing depth and copy
+options, results, products, and other acyclic variants. Existing depth and copy
 limits apply, including in acyclic callback payloads. Recursive copied values
-use the bounded helpers in the consumer guide. Recursive callback payloads and
-identity-bearing fields still need separate support.
+use the bounded helpers in the consumer guide. Recursive callback payloads use
+[export recursive callbacks](#export-recursive-callbacks). Identity-bearing fields use
+[resource-containing values](#export-resource-containing-values).
 
 The Lean compiler's datatype limits also apply. Lean 4.32.2 supports boxed
 constructor tags through 243. Empty constructors can use higher tags. The

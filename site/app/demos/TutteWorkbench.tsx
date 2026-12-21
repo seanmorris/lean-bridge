@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { DemoIntro } from "../components/DemoIntro";
 import { useEffect, useMemo, useState } from "react";
 import type { CSSProperties, KeyboardEvent } from "react";
 import { PRESETS, certificateInput, circuitLayout, createScene, findCompoundPart, wirePoints } from "../../../demos/lean-tutte/scenario.mjs";
@@ -10,8 +11,8 @@ import { availableScales } from "../../../demos/lean-tutte/constructions.mjs";
 import type { Checker, CertificateResult } from "../../../demos/lean-tutte/runtime.mjs";
 import "./tutte.css";
 
-const colors = ["#86d9c2", "#e9bf76", "#aaa4ed", "#79c9e6", "#e79d99", "#b3d080", "#dfb0df", "#f2d99f", "#83b5e4", "#aca6db", "#e7aa7d", "#97c2ac"];
-const steps = ["One square, one wire", "Why the lengths balance", "What makes it simple?"];
+const colors = ["#6fcfc4", "#ffd36e", "#c6a0ff", "#72d8ff", "#ffb1ac", "#adf7b6", "#d6bcff", "#ffe6a3", "#a6e9ff", "#a486c9", "#b79360", "#75a9a0"];
+const steps = ["Squares as wires", "Balance at a seam", "Simple and compound"];
 const simplePresets = PRESETS.filter(item => item.kind === "simple");
 const orders = [...new Set(simplePresets.map(item => item.order))];
 type Scene = ReturnType<typeof createScene>;
@@ -122,10 +123,7 @@ export default function TutteWorkbench({ artifactBase }: { artifactBase: string 
 	}, [playing, step]);
 
 	return <>
-		<header className="hero">
-			<div><p className="eyebrow">Tutte’s squared rectangles · Lean 4 → WebAssembly</p><h1>A rectangle.<br /><em>A circuit in disguise.</em></h1></div>
-			<p className="lede">Unequal squares fit exactly. Replace each square with a wire, and the fit becomes an electrical law. Follow the construction, then try to break it.</p>
-		</header>
+		<DemoIntro slug="lean-tutte">A perfect squared rectangle is tiled by squares that all differ in size. Replace each square with a one-ohm wire, and the side lengths become the currents in an electrical network. Step through the construction, then enlarge one square and see Lean reject the tiling.</DemoIntro>
 		<section className="tutte-lab" aria-label="Squared rectangle visual proof">
 			<div className="tutte-toolbar">
 				<div className="tutte-construction"><label htmlFor="tutte-construction">Construction · {simplePresets.length} simple tilings + compound comparison</label>
@@ -214,13 +212,13 @@ export default function TutteWorkbench({ artifactBase }: { artifactBase: string 
 						<div className="tutte-equation"><span>Add the external edge, then remove junctions</span><b data-testid="connectivity">{connected.count === 1 ? "Still connected" : `${connected.count} separate pieces`}</b><span>{result ? result.threeConnected ? "Lean checked every removal of 0, 1, or 2 junctions." : "This network has a separating pair." : "Checking the junction-removal cases…"}</span></div>
 						<div className="tutte-actions"><button className="secondary" onClick={() => setRemoved([])} disabled={removed.length === 0}>Restore junctions</button>{compound ? <button onClick={() => setRemoved([0, scene.nodes.length - 2])}>Show the separating pair</button> : <button onClick={() => changePreset("compound")}>Compare a compound rectangle</button>}</div>
 					</>}
-					{step < 2 && <button className="next-proof-step" onClick={() => chooseStep(step + 1)}>{step === 0 ? "See why the lengths balance →" : "See what simple means →"}</button>}
+					{step < 2 && <button className="next-proof-step" onClick={() => chooseStep(step + 1)}>{step === 0 ? "Next: balance at a seam →" : "Next: simple and compound →"}</button>}
 				</aside>
 			</div>
 			<div className={`tutte-verdict${result && (!result.tiling || !result.electrical) ? " failed" : ""}`} role="status" aria-live="polite">
 				{loadError ? <><b>Lean checker unavailable: {loadError}</b><button onClick={() => setAttempt(value => value + 1)}>Retry checker</button></> : !result ? <b>Loading the compiled Lean checker…</b> : <><b>{result.tiling && result.electrical ? "✓ Lean accepts this construction" : "× Lean rejects this construction"}</b><span>{result.tiling ? "Exact tiling" : "Tiling fails"} · {result.electrical ? "Currents balance" : "Electrical equations fail"}{result.tiling && result.electrical ? ` · ${result.simple ? "Simple" : "Compound"} · ${result.perfect ? "Perfect" : "Repeated sizes"}` : ""}</span></>}
 			</div>
 		</section>
-		<section className="tutte-theorem"><div><p className="eyebrow">The Brooks–Smith–Stone–Tutte construction</p><h2>Fit is conservation.</h2></div><div><p>Horizontal seams become vertices. Squares become unit-resistance edges. Voltage drops give square heights; currents give square widths. Ohm’s law makes the two equal, and Kirchhoff’s law makes neighboring rows fit.</p><p>For a simple perfect squared rectangle, adding the external edge between the poles gives a planar, 3-connected graph. The converse construction uses a plane electrical network with the poles on one face to recover a squared rectangle; zero-current edges must be treated as degeneracies, not positive squares.</p><p>The {simplePresets.length} simple examples come from <a href="https://www.squaring.net/sq/sr/spsr/spsr.html" target="_blank" rel="noreferrer">the low-order catalogue</a>, ordered by square count, then width and height. The page generates their coordinates from Bouwkamp codes; rotations and resized copies do not count as additional examples.</p><p>Lean checks the tiling, currents, simplicity, and vertex-removal cases shown here. The general planar-network correspondence is explained visually, not formalized in this demo. <a href="https://carlo-hamalainen.net/stuff/Brooks,%20Smith,%20Stone,%20Tutte%20-%20The%20dissection%20of%20rectangles%20into%20squares%20(1940).pdf" target="_blank" rel="noreferrer">Read the 1940 paper ↗</a></p></div></section>
+		<section className="tutte-theorem"><div><h2>The Brooks–Smith–Stone–Tutte construction</h2></div><div><p>Horizontal seams become vertices. Squares become unit-resistance edges. Voltage drops give square heights; currents give square widths. Ohm’s law makes the two equal, and Kirchhoff’s law makes neighboring rows fit.</p><p>For a simple perfect squared rectangle, adding the external edge between the poles gives a planar, 3-connected graph. The converse construction uses a plane electrical network with the poles on one face to recover a squared rectangle; zero-current edges must be treated as degeneracies, not positive squares.</p><p>The {simplePresets.length} simple examples come from <a href="https://www.squaring.net/sq/sr/spsr/spsr.html" target="_blank" rel="noreferrer">the low-order catalog</a>, ordered by square count, then width and height. The page generates their coordinates from Bouwkamp codes; rotations and resized copies do not count as additional examples.</p><p>Lean checks the tiling, currents, simplicity, and vertex-removal cases shown here. The general planar-network correspondence is explained visually, not formalized in this demo. <a href="https://carlo-hamalainen.net/stuff/Brooks,%20Smith,%20Stone,%20Tutte%20-%20The%20dissection%20of%20rectangles%20into%20squares%20(1940).pdf" target="_blank" rel="noreferrer">Read the 1940 paper ↗</a></p></div></section>
 	</>;
 }

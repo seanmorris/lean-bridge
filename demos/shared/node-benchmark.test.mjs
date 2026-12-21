@@ -6,7 +6,20 @@
 
 import assert from "node:assert/strict";
 import test from "node:test";
-import { measurePairedBenchmark } from "./node-benchmark.mjs";
+import { measurePairedBenchmark, runBenchmarkCases } from "./node-benchmark.mjs";
+
+test("a budget failure does not hide later benchmark configurations", async () => {
+	const visited = [];
+	await assert.rejects(runBenchmarkCases([256, 768, 128], async count => {
+		visited.push(count);
+		if(count !== 768) throw new Error("over budget");
+	}), error => {
+		assert.ok(error instanceof AggregateError);
+		assert.deepEqual(error.errors.map(failure => failure.message), ["256", "128"]);
+		return true;
+	});
+	assert.deepEqual(visited, [256, 768, 128]);
+});
 
 test("paired batches discard warmup timings and alternate order without timing result checks", async () => {
 	const events = [];

@@ -29,6 +29,7 @@ import {
 	assertHistoricalTypeSurfaceEvidence, historicalTypeSurfaceGitSources
 } from "./type-surface-historical-evidence.mjs";
 import { ownedCheckedRecordHostedLaneNames } from "./owned-checked-record-hosted-contracts.mjs";
+import { moduleSpecifiers } from "./module-closure.mjs";
 
 const directories = Object.freeze([
 	"owned-checked-record-native-hosted-20990101"
@@ -218,20 +219,33 @@ test("Core evidence planning follows documentation named by contracts", async ()
 				, resolve(dirname(reference), target)).replaceAll("\\", "/");
 			if(/^docs\/evidence\/[^/]+\//u.test(path)) expected.add(path);
 		}
-	assert.ok(expected.size > 20);
+	// The consolidated guide links to fewer archives. Check the distinct
+	// receipt and index forms rather than imposing a minimum on the prose.
+	assert.ok(expected.has(
+		"docs/evidence/nested-checked-record-browser-20261016/index.json"));
 	assert.ok(expected.has(
 		"docs/evidence/scalar-fin-source-entry-20261008/receipt.json"));
 	assert.ok(expected.has(
 		"docs/evidence/browser-callback-fin-20261008/receipt.json"));
 	const selected = new Set();
+	const tracked = [...expected, "docs/evidence/unrelated/index.json"];
 	for(const { reference, source: document } of documents)
 		for(const value of coreContractDocumentationEvidenceFiles(
-			document, reference, [...expected]))
+			document, reference, tracked))
 			selected.add(value);
 	assert.deepEqual([...selected].sort(), [...expected].sort());
 	assert.deepEqual([...await coreContractDocumentationReferences(
 		'const paths = ["docs/evidence/archive/report.md"'
 			+ ', "outside.md", "docs/missing.md"];', path)], []);
+});
+
+test("Core evidence planning follows deeply nested bundle expressions in source order", () => {
+	const nested = 'readTypeSurface(), import("./first.mjs")' + ",0".repeat(12000);
+	const source = nested + ', import("./last.mjs");';
+	assert.equal(coreContractReadsTypeSurface(source), true);
+	assert.equal(coreContractReadsTypeSurface(source.replace("readTypeSurface", "other")), false);
+	assert.deepEqual(coreContractEvidenceFragments(source), ["./first.mjs", "./last.mjs"]);
+	assert.deepEqual(moduleSpecifiers(source), ["./first.mjs", "./last.mjs"]);
 });
 
 test("Core evidence planning recognizes executable type-surface reads", () => {

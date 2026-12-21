@@ -6,6 +6,9 @@
 import { WorkbenchHost } from "../components/WorkbenchHost";
 import { BenchmarkScaffold } from "../components/BenchmarkPanel";
 import { ProofViewer } from "../components/ProofViewer";
+import { DemoIntro } from "../components/DemoIntro";
+import { DemoNav } from "../components/DemoNav";
+import { DemoPackage } from "../components/PackageUsage";
 import { assetHref } from "../urls";
 import "../demos/union-find.css";
 const proofConfig = {
@@ -18,56 +21,24 @@ const proofConfig = {
 		"LeanUnionFind.fastRepresentatives_correct"
 		, "LeanUnionFind.solvePartition_correct"
 	]
-	, "title": "Equal roots mean"
-	, "emphasis": "connected inputs."
 	, "description": "The checked result uses real input links as witnesses. Every input link remains inside one returned class, and every equal representative has a witnessed link path."
 	, "coreTab": "UnionFindCore.lean"
 };
 const benchmarkConfig = {
-	title: <>{"What does checked"}<br />{"connectivity cost?"}</>
-	, description: "The connected graph is prepared once. Five excluded runs warm both solvers, then Lean/Wasm and optimized typed-array JavaScript partition the same 653 elements and 2,611 links 100 times. Every result pair must describe the same connected components."
+	description: "The connected graph is prepared once. Five excluded runs warm both solvers, then Lean/Wasm and optimized typed-array JavaScript partition the same 653 elements and 2,611 links 100 times. Every result pair must describe the same connected components."
 	, initialSummary: "No benchmark run yet."
 	, histogramLabel: "Histogram of checked Lean partition latency"
 };
 /** Preserve the demo title on direct loads and client navigation. */
-export const meta = () => [{ title: "Percolation lab · Proven Lean union-find | Lean Bridge" }];
+export const meta = () => [{ title: "Union-find percolation | Lean Bridge" }];
 /** Mount the workbench without loading Wasm during prerender. */
 export default function Demo()
 {
 	const artifactBase = assetHref("/lean-union-find/");
 	return <main id="main-content" className="demo-page workbench-page union-find-page">
 		<WorkbenchHost artifactBase={artifactBase}>
-			<header className="hero">
-				<div>
-					<p className="eyebrow">
-						<span className="pulse"/>
-						{" Lean 4 → WebAssembly"}
-					</p>
-					<h1>
-						{"Will water"}
-						<br />
-						<em>
-							{"get through?"}
-						</em>
-					</h1>
-				</div>
-				<p className="lede">
-					{"Open pores in a material sample. Water enters connected pores from the top. Lean/Wasm identifies the first cluster that reaches the outlet."}
-				</p>
-			</header>
-			<section className="reading-guide" aria-labelledby="guide-title">
-				<div>
-					<p className="label">
-						{"How to read it"}
-					</p>
-					<h2 id="guide-title">
-						{"One partition,"}
-						<br />
-						<em>
-							{"two scales."}
-						</em>
-					</h2>
-				</div>
+			<DemoIntro slug="lean-union-find">{"Open pores in a material sample. Water enters connected pores from the top. Lean identifies the first cluster that reaches the outlet."}</DemoIntro>
+			<section className="demo-steps" aria-label="Steps for this demo">
 				<ol>
 					<li>
 						<span>
@@ -113,9 +84,6 @@ export default function Demo()
 			<section className="theme-lab" aria-labelledby="lab-title">
 				<div className="lab-heading">
 					<div>
-						<p className="label">
-							{"Interactive proof adapter"}
-						</p>
 						<h2 id="lab-title">
 							{"Percolation lab"}
 						</h2>
@@ -260,17 +228,7 @@ export default function Demo()
 			</section>
 			<BenchmarkScaffold config={benchmarkConfig}/>
 		</WorkbenchHost>
-		<ProofViewer artifactBase={artifactBase} config={proofConfig}/>
-		<footer>
-			<p>
-				<b>
-					{"The grid adapter remains browser code."}
-				</b>
-				{" Lean proves the finite-index partition returned for the pairs it receives."}
-			</p>
-			<a href={artifactBase + "UnionFind.lean"}>
-				{"Read the proof →"}
-			</a>
-		</footer>
+		<DemoPackage slug="lean-union-find" /><ProofViewer artifactBase={artifactBase} config={proofConfig}/>
+		<DemoNav slug="lean-union-find" />
 	</main>;
 }

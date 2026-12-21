@@ -9,8 +9,8 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import test from "node:test";
 import ts from "typescript";
-import { generateReferenceDocs } from "../scripts/generate-reference-docs.mjs";
-import { typeGuideProfiles } from "../scripts/generate-type-docs.mjs";
+import { generateReferenceDocs, referenceNames } from "../scripts/generate-reference-docs.mjs";
+import { typeEvidencePath, typeGuideProfiles } from "../scripts/generate-type-docs.mjs";
 import { sha256 } from "../src/capsule/node.mjs";
 import {
 	typeSurfaceCells, validateTypeSurface
@@ -265,8 +265,10 @@ test("dependent matrix generated references and consumer guides match their cont
 	const documents = await generateReferenceDocs({
 		inventory: { document, irSchema, consumers }
 	});
-	assert.equal(Object.keys(documents).length
-		, 4 + Object.keys(typeGuideProfiles).length);
+	assert.deepEqual(Object.keys(documents).sort(), [
+		...Object.keys(typeGuideProfiles), typeEvidencePath
+		, ...referenceNames.map(name => `docs/reference/${name}.md`)
+	].sort());
 	}
 );
 

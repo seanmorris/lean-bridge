@@ -30,7 +30,7 @@ export const mountBenchmark = () => {
 		, sample: index => benchmark.sample(index)
 		, summarize: ({ trialCount }) => `${trialCount} checked comparisons of ${benchmark.count} boxes: `
 			+ `${benchmark.candidateCount} axis candidates and ${benchmark.overlapCount} exact overlaps. `
-			+ "Both sort and return both complete pair lists. Snapshot setup, oracle checks and warmup are excluded."
+			+ "Both sort and return both complete pair lists. Snapshot setup, oracle checks, and warmup are excluded."
 	});
 	globalThis.addEventListener("pagehide", () => {
 		lifetime++;

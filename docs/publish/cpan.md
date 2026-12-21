@@ -2,7 +2,7 @@
 
 Prepare a `LeanBridge::Runtime` distribution and one generated distribution per Lean component. Each component declares the runtime dependency and checks its exact native identity when loaded.
 
-Set the library's description, authors and URLs in the shared [package metadata](../publishing.md#declare-package-metadata). CPAN emits them in `META.json` and retains them in the installation's `MYMETA` files. Without a declaration, the component uses `Author not declared` and no repository URL.
+Set the library's description, authors, and URLs in the shared [package metadata](../publishing.md#declare-package-metadata). CPAN emits them in `META.json` and retains them in the installation's `MYMETA` files. Without a declaration, the component uses `Author not declared` and no repository URL.
 
 Component archives retain [source-library and dependency notices](../publishing.md#retain-library-and-dependency-licenses) separately from Lean Bridge's MIT license. Set [shared license terms](../publishing.md#declare-license-terms) in `package.license`. The component uses CPAN's exact license mapping when available and `unknown` otherwise, retaining the complete expression in `x_spdx_expression`. Installation preserves it in `MYMETA.json`.
 
@@ -47,9 +47,9 @@ The Nix entry point supplies the pinned upstream toolchain:
 nix run .#perl-build-engine -- --project /path/to/project --output /path/to/new-release
 ```
 
-The ordinary native-library build contains `native/runtime`, `native/component`, prepared distributions under `packages`, and two `.tar.gz` files under `archives`. Its profile is `native-library-v1`. [Synchronous IO](#export-synchronous-io) uses `native-perl-io-v1`; [tasks and streams](#export-tasks-and-streams) use `native-perl-task-v1`. All three produce the same two-distribution handoff. Read `package-set-receipt.json` for the profile, exact archives and runtime dependency.
+The ordinary native-library build contains `native/runtime`, `native/component`, prepared distributions under `packages`, and two `.tar.gz` files under `archives`. Its profile is `native-library-v1`. [Synchronous IO](#export-synchronous-io) uses `native-perl-io-v1`; [tasks and streams](#export-tasks-and-streams) use `native-perl-task-v1`. All three produce the same two-distribution handoff. Read `package-set-receipt.json` for the profile, exact archives, and runtime dependency.
 
-For APIs that also fit npm's primitive profile, [select npm and CPAN together](npm.md#build-npm-and-cpan-together). The combined build uses one captured source tree and exposes both package sets only after their source APIs agree. Its CPAN archives live under `profiles/native/archives/`. Keep a CPAN-only build for native records, arrays, resources and callbacks.
+For APIs that also fit npm's primitive profile, [select npm and CPAN together](npm.md#build-npm-and-cpan-together). The combined build uses one captured source tree and exposes both package sets only after their source APIs agree. Its CPAN archives live under `profiles/native/archives/`. Keep a CPAN-only build for native records, arrays, resources, and callbacks.
 
 ### Export synchronous IO
 
@@ -71,7 +71,7 @@ The synchronous profile supports the 19 copied scalar types and nested returned 
 
 ### Call a Perl object from Lean
 
-Use a host import when the Perl application owns the object and Lean needs to call its methods. The [Workshop project](../../tests/fixtures/perl-host-project/Workshop.lean) imports `LeanBridge.Host.Perl`. Its [host contract](../../tests/fixtures/perl-host-project/lean-bridge.hosts.json) declares a `Box` constructor, a mutable `level` property, a read method and an identity method. Lean Bridge generates the imported module; do not add a source module with that name.
+Use a host import when the Perl application owns the object and Lean needs to call its methods. The [Workshop project](../../tests/fixtures/perl-host-project/Workshop.lean) imports `LeanBridge.Host.Perl`. Its [host contract](../../tests/fixtures/perl-host-project/lean-bridge.hosts.json) declares a `Box` constructor, a mutable `level` property, a read method, and an identity method. Lean Bridge generates the imported module; do not add a source module with that name.
 
 A selected IO factory can return a unary Lean function over the imported
 class. For example:
@@ -94,7 +94,7 @@ The [export configuration](../../tests/fixtures/perl-host-project/lean-bridge.ex
 lean-bridge build --project tests/fixtures/perl-host-project --target cpan --output release
 ```
 
-This produces a `native-perl-host-v1` component and its exact shared runtime distribution. Publish the two archives as described [below](#publish-to-cpan). The application [binds its own Perl class](../consume/perl.md#supply-a-perl-class-to-lean). Calls to the object's members run on the initiating interpreter thread.
+This produces a `native-perl-host-v1` component and its exact shared runtime distribution. [Verify the runtime before publishing your component](#publish-to-cpan). The application [binds its own Perl class](../consume/perl.md#supply-a-perl-class-to-lean). Calls to the object's members run on the initiating interpreter thread.
 
 ### Export a record that holds Perl objects
 
@@ -115,13 +115,13 @@ def flip (pair : Pair) : IO Pair := do
 
 Select the function by its qualified name in `exports`. Lean supplies the
 constructor and projections; the Perl author does not declare memory
-offsets. A reviewed API must preserve the field names, order and ownership.
+offsets. A reviewed API must preserve the field names, order, and ownership.
 The consumer receives a [generated Perl record class](../consume/perl.md#pass-a-record-containing-perl-objects).
 
 ### Export an immediate iterator
 
 For a synchronous pull, select the constructor under `exports` and its
-open, next and close declarations under `iterators`. For example, the
+open, next, and close declarations under `iterators`. For example, the
 [Dials source](../../tests/fixtures/native-immediate-cursor/Dials.lean)
 returns an immediate `Option UInt32` and writes a file when closed:
 
@@ -144,7 +144,7 @@ See the [list-context Perl loop](../consume/perl.md#read-an-immediate-iterator).
 
 ### Export tasks and streams
 
-Use `taskExports` for functions returning an actual Lean `Task` (directly or inside `BaseIO`, `IO` or `EIO`). Use `asyncIterators` for a demand-driven stream: select its open, next and close declarations together. For the [Pulse source](../../tests/fixtures/c-lean-tasks/Pulse.lean):
+Use `taskExports` for functions returning an actual Lean `Task` (directly or inside `BaseIO`, `IO`, or `EIO`). Use `asyncIterators` for a demand-driven stream: select its open, next, and close declarations together. For the [Pulse source](../../tests/fixtures/c-lean-tasks/Pulse.lean):
 
 ```json
 {
@@ -157,9 +157,9 @@ Use `taskExports` for functions returning an actual Lean `Task` (directly or ins
 }
 ```
 
-Build and publish the same two CPAN distributions as above. The `native-perl-task-v1` component adds `Future` and `IO::Async::Loop` to its runtime prerequisites; the shared runtime archive does not change. A synchronous companion such as `Pulse.release` stays synchronous. The [Perl consumer example](../consume/perl.md#wait-for-a-task-or-read-a-stream) calls the installed package.
+Build both CPAN distributions as above. The `native-perl-task-v1` component adds `Future` and `IO::Async::Loop` to its runtime prerequisites; the shared runtime archive does not change. A synchronous companion such as `Pulse.release` stays synchronous. The [Perl consumer example](../consume/perl.md#wait-for-a-task-or-read-a-stream) calls the installed package.
 
-The compiler checks the task result and cursor protocol against the Lean source on both ordinary and reviewed builds. An `EIO` factory error, an `IO` factory error, a step failure and a returned `Except` occupy different stages. Use `taskIOErrors` only for a selected task that returns `Except IO.Error α` and should fail the future on a terminal IO error. For a worker that needs to call Perl, [export its callback](#export-a-task-that-calls-perl). For a worker or stream that passes a Lean object by identity, select its resource type as shown below.
+The compiler checks the task result and cursor protocol against the Lean source on both ordinary and reviewed builds. An `EIO` factory error, an `IO` factory error, a step failure, and a returned `Except` occupy different stages. Use `taskIOErrors` only for a selected task that returns `Except IO.Error α` and should fail the future on a terminal IO error. For a worker that needs to call Perl, [export its callback](#export-a-task-that-calls-perl). For a worker or stream that passes a Lean object by identity, select its resource type as shown below.
 
 ### Carry a Perl object through a worker
 
@@ -182,7 +182,7 @@ end Jobs
 ```
 
 Add `Jobs` to the Lake libraries and the configuration's `modules`. Add
-`Jobs.relay` to `exports`, `taskExports` and `taskIOErrors`. Keep
+`Jobs.relay` to `exports`, `taskExports`, and `taskIOErrors`. Keep
 `hostImports` and the existing CPAN coordinates. Build with the same
 `lean-bridge build --target cpan` command. The resulting component uses the
 task profile; its synchronous companions remain synchronous. See the
@@ -292,13 +292,13 @@ print $add_seven->call(35), "\n"; # 42
 $add_seven->close;
 ```
 
-The contract requires a copied argument and a returned closure lease. An export taking a resource or callback instead uses `"ownership": "borrow"` with `"lifetime": { "scope": "call", "anchor": null }`. Callback arguments also require `["host-call", "fails"]` when `effects` is declared; returning a Lean closure alone does not. Lean and package staging check these requirements against the implemented adapter. A checked `Subtype` in a host callback result uses the selected constructor and generates a typed `Runtime::Callback` recovery wrapper; a checked `Subtype` in a returned closure argument is validated before the closure body runs. Retained host callbacks remain unsupported. [Input transfers](#transfer-input-ownership) and [borrowed results](#borrow-a-result-from-an-input) use the contracts below. Ordinary-source packages also accept [checked top-level Subtype constructors](../lean/existing-package.md#export-a-checked-subtype), with [installed acceptance on all four pinned Perl ABIs](../evidence/perl-refinements-20261009.md). See the [complete contract rules](../lean/existing-package.md#declare-export-contracts).
+The contract requires a copied argument and a returned closure lease. An export taking a resource or callback instead uses `"ownership": "borrow"` with `"lifetime": { "scope": "call", "anchor": null }`. Callback arguments also require `["host-call", "fails"]` when `effects` is declared; returning a Lean closure alone does not. Lean and package staging check these requirements against the implemented adapter. A checked `Subtype` in a host callback result uses the selected constructor and generates a typed `Runtime::Callback` recovery wrapper; a checked `Subtype` in a returned closure argument is validated before the closure body runs. This closure profile does not retain host callbacks; see [export a task that calls Perl](#export-a-task-that-calls-perl). [Input transfers](#transfer-input-ownership) and [borrowed results](#borrow-a-result-from-an-input) use the contracts below. Ordinary-source packages also accept [checked top-level Subtype constructors](../lean/existing-package.md#export-a-checked-subtype), with [installed acceptance on all four pinned Perl ABIs](../evidence/perl-refinements-20261009.md). See the [complete contract rules](../lean/existing-package.md#declare-export-contracts).
 
-Specializations can also use named aliases for supported copied arrays, records, resources and callbacks. Existing ownership rules still apply: a resource inside a copied array or record requires an explicit ownership policy, and callbacks inside copied containers require a retention policy. Those shapes remain rejected. The metadata records the concrete application and its original declaration; native compilation reproduces that report after compiling the adapter and before linking.
+Specializations can also use named aliases for supported copied arrays, records, resources, and callbacks. Existing ownership rules still apply: a resource inside a copied array or record requires an explicit ownership policy, and callbacks inside copied containers require a retention policy. Without those policies the build rejects such shapes. The metadata records the concrete application and its original declaration; native compilation reproduces that report after compiling the adapter and before linking.
 
 ### Compile a reviewed callable API
 
-CPAN builds also accept a [reviewed Binding IR](../lean/existing-package.md#compile-a-reviewed-contract) containing synchronous primitive, acyclic or finite recursive copied-value callbacks and returned closures. Put export signatures, call-scoped callback borrows and explicit closure leases in that document. A returned closure's outer parameter count supplies the compiler arity. Keep `exports`, `arities` and `contracts` out of `lean-bridge.exports.json` when a review is present. The builder checks the review against fresh Lean metadata before emitting native code.
+CPAN builds also accept a [reviewed Binding IR](../lean/existing-package.md#compile-a-reviewed-contract) containing synchronous primitive, acyclic, or finite recursive copied-value callbacks and returned closures. Put export signatures, call-scoped callback borrows, and explicit closure leases in that document. A returned closure's outer parameter count supplies the compiler arity. Keep `exports`, `arities`, and `contracts` out of `lean-bridge.exports.json` when a review is present. The builder checks the review against fresh Lean metadata before emitting native code.
 
 ### Export structured callbacks
 
@@ -340,12 +340,10 @@ method takes a Boolean and another payload. Captured and returned mutable
 values own independent copies.
 
 The same adapter supports acyclic arrays, Lists, options, results, binary
-products, records, variants and copied aliases inside callback signatures.
+products, records, variants, and copied aliases inside callback signatures.
 Callbacks remain synchronous call-scoped borrows; returned Lean closures
 remain explicit leases. [Recursive callback payloads](#export-recursive-callbacks-and-closures)
-use the bounded graph adapter. Retained host callbacks, asynchronous delivery
-and resources hidden inside copied aggregates remain
-unsupported. Both source paths have
+use the bounded graph adapter. Retained host callbacks, asynchronous delivery, and resources inside copied aggregates are not part of this callable profile; see [export a task that calls Perl](#export-a-task-that-calls-perl) and [export resource-containing values](#export-resource-containing-values). Both source paths have
 [installed CPAN checks](../evidence/perl-structured-callables-20260925.md).
 
 ### Export recursive callbacks and closures
@@ -382,21 +380,20 @@ reference; `make_recursive` returns a closure whose `call` takes a Boolean
 and a Tree. The [consumer example](../consume/perl.md#recursive-callback-values)
 uses the generated classes and automatic runtime loading.
 
-Callback payloads preserve finite recursive records, variants, aliases and
+Callback payloads preserve finite recursive records, variants, aliases, and
 nested copied containers. Replies stay alive until native copying finishes.
 Perl exceptions retain their identity and return after native cleanup.
 Malformed native results retire the shared runtime.
 
-Conversion permits 128 value levels, 262,144 visited nodes and 16 MiB of native
+Conversion permits 128 value levels, 262,144 visited nodes, and 16 MiB of native
 copied data, plus a separate 16 MiB conversion-storage budget. These bounds do
 not cover Lean working memory or every Perl allocation. Reentry permits 64
 active native calls; closures share 4,096 identity slots. Close a closure when
 finished; an active call defers native release until its borrow ends.
 
 Closures belong to their creating process and Perl interpreter thread. They
-cannot be serialized, cloned into another interpreter or used after a fork.
-Resource-containing aggregates, callable identities inside copied fields,
-retained host callbacks and asynchronous delivery remain unsupported.
+cannot be serialized, cloned into another interpreter, or used after a fork.
+Resource-containing aggregates, callable identities inside copied fields, retained host callbacks, and asynchronous delivery are not part of this callable profile; see [export resource-containing values](#export-resource-containing-values) and [export a task that calls Perl](#export-a-task-that-calls-perl).
 
 The [installed CPAN checks](../evidence/perl-recursive-callables-20260925.md)
 compile this example and execute its generated API on all four pinned Perl ABIs.
@@ -421,7 +418,7 @@ Missing pins, changed Git inputs, ambiguous modules, package overrides, symlinks
 
 Lake configuration and Lean elaboration execute code. Private staging keeps normal builds out of the author tree; it is not an operating-system sandbox for hostile source. Use an isolated build environment for projects you do not trust.
 
-## Export options, results and products
+## Export options, results, and products
 
 Add these definitions to `Compounds.lean`:
 
@@ -443,7 +440,7 @@ end Compounds
 
 Select `Compounds` in `modules` and its three functions in `exports`. Set `targets.cpan.module` to `LeanBridge::Compounds` and choose a decimal component version, then use the ordinary build command above. The [consumer example](../consume/perl.md#options-results-and-products) calls this API through the installed module.
 
-Perl uses `undef` or `Some` for options, distinct `Ok` and `Err` wrappers for results, and two-element array references for binary products. Constructors appear under the component namespace when needed; record or resource names that collide with them are rejected before linking. All nineteen primitives work inside these copied types, including `Math::BigInt`, Unit, Unicode strings and octet strings. Fields and arrays may contain compounds.
+Perl uses `undef` or `Some` for options, distinct `Ok` and `Err` wrappers for results, and two-element array references for binary products. Constructors appear under the component namespace when needed; record or resource names that collide with them are rejected before linking. All nineteen primitives work inside these copied types, including `Math::BigInt`, Unit, Unicode strings, and octet strings. Fields and arrays may contain compounds.
 
 Native input/output conversion shares a 16 MiB copied-value budget, with a maximum schema depth of 32 for acyclic schemas. [Recursive values](#export-recursive-values) use a bounded graph adapter. Compounds work in [callback arguments and results](#export-structured-callbacks). Resources and callbacks cannot be nested in copied values. Both ordinary source and compiler-checked reviewed contracts have [installed CPAN evidence](../evidence/perl-compounds-20260920.md).
 
@@ -461,9 +458,9 @@ conversion can invoke Perl. Generated Lean helpers construct and inspect the
 active payload without exposing runtime constructor numbers or object offsets.
 
 Payloads can contain all nineteen primitives and supported copied containers,
-records and other admitted variants. Constructors and payloads remain mutable;
+records, and other admitted variants. Constructors and payloads remain mutable;
 the bridge copies their contents at each call. Generic, indexed,
-proof-bearing, callable and identity-bearing payloads are not admitted by this
+proof-bearing, callable, and identity-bearing payloads are not admitted by this
 copied profile. Recursive families use the [recursive adapter](#export-recursive-values).
 Names that collide with Perl object methods or phase hooks such
 as `BEGIN` and `END` reject before compilation.
@@ -471,7 +468,7 @@ as `BEGIN` and `END` reject before compilation.
 Use the [consumer example](../consume/perl.md#tagged-variants). The build compiles
 Lean once for all selected Perl interpreters and produces a matching XS binary
 for each ABI. Combined native variant builds can select CPAN, C, C++, Python,
-Rust, .NET, JVM and Ruby when every selected target accepts the full API.
+Rust, .NET, JVM, and Ruby when every selected target accepts the full API.
 The [installed variant record](../evidence/perl-variants-20260921.md) covers both
 source paths, all four pinned Perl ABIs and failure cleanup.
 
@@ -502,8 +499,7 @@ replace Perl constructors, object methods or phase hooks fail before linking.
 The copied-value budget is 16 MiB per call and schema nesting is limited to
 32 levels. The [installed collection checks](../evidence/perl-collections-20260921.md)
 cover both source paths and all four pinned Perl ABIs. Recursive copied types
-use the [recursive adapter](#export-recursive-values). Resources hidden inside
-copied fields require an ownership contract and remain unsupported.
+use the [recursive adapter](#export-recursive-values). Resources inside copied fields require an ownership contract; see [export resource-containing values](#export-resource-containing-values).
 
 ## Export Lists
 
@@ -522,12 +518,11 @@ calls the installed package with a plain array reference.
 
 Copied Lists work in parameters, results and record fields on both source paths.
 They retain order, duplicates and nesting with all nineteen primitives, arrays,
-options, results, products and acyclic records. Typed Lean helpers convert Lists
+options, results, products, and acyclic records. Typed Lean helpers convert Lists
 without inspecting cons-cell layouts. The [installed record](../evidence/perl-lists-20260921.md)
 covers all four pinned Perl ABIs, independent output storage, malformed inputs,
-copy limits, exceptions during conversion and recovery. Lists also work as
-[callback arguments and results](#export-structured-callbacks). Copied resource
-identities remain unsupported.
+copy limits, exceptions during conversion, and recovery. Lists also work as
+[callback arguments and results](#export-structured-callbacks). Lists that carry resources use [export resource-containing values](#export-resource-containing-values).
 
 ## Export named copied aliases
 
@@ -547,11 +542,11 @@ above. No alias-specific configuration is required. The
 [consumer example](../consume/perl.md#named-copied-aliases) calls the installed
 function with an array reference.
 
-Concrete copied aliases retain their names, original targets and chains in
-the package's `binding-manifest.json` and generated POD. Parameter, result
+Concrete copied aliases retain their names, original targets, and chains in
+the package's `binding-manifest.json` and generated POD. Parameter, result,
 and record-field documentation preserves the original contract types. Perl
 callers use target values, without new packages or wrapper classes. Target
-ranges, exact integers, Unicode, branch presence, independent copies and
+ranges, exact integers, Unicode, branch presence, independent copies, and
 existing limits still apply.
 
 An independently reviewed contract must retain the same aliases and references;
@@ -594,17 +589,17 @@ shared configuration, as in [reviewed contracts](../lean/existing-package.md#com
 The generated module provides `Tree::Leaf` and `Tree::Next` classes under
 `LeanBridge::RecursiveDemo`. The [consumer example](../consume/perl.md#recursive-values)
 constructs a leaf, calls `wrap`, and changes the independent returned copy.
-Mutually recursive copied families, records, aliases and nested containers use
+Mutually recursive copied families, records, aliases, and nested containers use
 the same adapter. No runtime constructor numbers enter the public API.
 
 Each call limits conversion to depth 128, 262,144 nodes and 16 MiB of native
 copied data, with a separate 16 MiB conversion-storage allowance. Cycles,
-malformed values and over-limit copies reject. These limits do not bound the
+malformed values, and over-limit copies reject. These limits do not bound the
 whole Perl heap or Lean's working memory. [Recursive callback signatures](#export-recursive-callbacks-and-closures)
-use the same finite copied graph. Resource-containing aggregates remain unsupported.
+use the same finite copied graph. Resource-containing aggregates use [export resource-containing values](#export-resource-containing-values).
 
 The [recursive acceptance record](../evidence/perl-recursive-packages-20260923.md)
-records independent builds, source-free installations, failure cleanup and
+records independent builds, source-free installations, failure cleanup, and
 execution of the exact author and consumer examples.
 
 ## Export resource-containing values
@@ -661,7 +656,7 @@ Configure `lean-bridge.exports.json`:
 
 Build with the ordinary `--target cpan` command. Install both archives and run
 the [Perl example](../consume/perl.md#resource-containing-values).
-Records, variants, arrays, Lists, options, results, products, aliases and finite
+Records, variants, arrays, Lists, options, results, products, aliases, and finite
 recursive values can contain resources. Synchronous callbacks and returned Lean
 closures preserve the same value types. All nineteen primitive mappings apply
 inside these values and callback signatures.
@@ -669,7 +664,7 @@ inside these values and callback signatures.
 Host callbacks borrow for the call. A consumer can retain a resource from a
 callback using `retain`; that does not retain the host callback itself.
 Input transfers and borrowed results require the export contracts below.
-Asynchronous callbacks remain unsupported.
+This ownership profile has no asynchronous callbacks; see [export a task that calls Perl](#export-a-task-that-calls-perl).
 
 The CPAN component bundles a private GMP 6.3.0 library and its source and license
 notices. Each XS variant includes the generated ownership adapter. Both
@@ -679,9 +674,9 @@ compatible Lean runtime and private GMP across components. CPAN namespaces
 belong to the package projection, not the compiled Lean model, so a combined
 `--target c --target cpan` build reuses one Lean component.
 
-Conversions allow depth 128, 262,144 visits and 16 MiB of native conversion data,
+Conversions allow depth 128, 262,144 visits, and 16 MiB of native conversion data,
 plus a separate 16 MiB conversion-storage budget. Calls belong to their creating
-Perl interpreter, thread and process. See the
+Perl interpreter, thread, and process. See the
 [installed package checks](../evidence/owned-perl-packages-20260927.md).
 
 ## Transfer input ownership
@@ -737,7 +732,7 @@ expires the borrowed result, including empty values and transitive borrows.
 Build with `--target cpan`, or `--target c --target cpan` to share the native
 component. The version-3 CPAN ownership contract records the compiler-checked
 anchors and whole-value API. Package verification checks those declarations,
-native receipts, generated XS and Perl sources together.
+native receipts, generated XS, and Perl sources together.
 
 Resource-bearing results now return `Value` owners. Anchors and consuming
 parameters require those owners; ordinary non-anchoring parameters still take
@@ -786,9 +781,9 @@ Before publication:
 
 1. Build twice in independent directories and compare archive and native-library digests.
 2. Run the installed consumer suite for threaded and nonthreaded Perl 5.36.3 and 5.38.2. Exercise `prebuilt-only`, `auto`, and `build-xs`.
-3. Verify that prebuilt installation invokes no compiler and that fallback compiles XS only. Missing headers, corrupt artifacts and runtime mismatches must fail.
+3. Verify that prebuilt installation invokes no compiler and that fallback compiles XS only. Missing headers, corrupt artifacts, and runtime mismatches must fail.
 4. Run the warmed installed benchmark. Compare with direct C calls into the same Lean library; report conversion and callback costs separately from scalar calls.
-5. Review generated POD, `META.json`, `MANIFEST`, native input inventories and the install receipts. Archive assembly must have no compiler access.
+5. Review generated POD, `META.json`, `MANIFEST`, native input inventories, and the install receipts. Archive assembly must have no compiler access.
 
 The repository's [Perl acceptance matrix](../contributing/testing.md#perl-packages) uses checksummed Perl source releases. The compatibility versions do not replace your organization's supported-Perl security policy.
 
@@ -796,11 +791,11 @@ For a local handoff, distribute both archives and `package-set-receipt.json` wit
 
 ## Shared runtime versions
 
-The builder finishes every selected runtime XS variant before preparing components. It derives the runtime's version from the complete prepared payload: native libraries and headers, Perl modules, XS sources and binaries, build helper, platform floor, notices, metadata, and archive implementation. The packing identity also records Node/zlib/ICU versions, platform, architecture and default collation locale. Archive assembly requires that recorded environment and the fixed timestamp; consumer installation does not. Unchanged payloads in the same packing environment produce the same version and archive bytes. Changing a component's API, name, license or version does not change the shared runtime. See the [runtime packing audit](../evidence/runtime-packing-identities-20260916.md).
+The builder finishes every selected runtime XS variant before preparing components. It derives the runtime's version from the complete prepared payload: native libraries and headers, Perl modules, XS sources and binaries, build helper, platform floor, notices, metadata, and archive implementation. The packing identity also records Node/zlib/ICU versions, platform, architecture, and default collation locale. Archive assembly requires that recorded environment and the fixed timestamp; consumer installation does not. Unchanged payloads in the same packing environment produce the same version and archive bytes. Changing a component's API, name, license, or version does not change the shared runtime. See the [runtime packing audit](../evidence/runtime-packing-identities-20260916.md).
 
-The generated runtime version uses `0.002`, a fixed-width decimal encoding of its SHA-256 identity, and a final `1`. Treat the whole value as a string and copy it from the package receipt. Do not shorten it, convert it to a floating-point number, or choose it manually. `lib/LeanBridge/Runtime.pm`, `META.json`, the payload manifest and the archive filename contain the same version.
+The generated runtime version uses `0.002`, a fixed-width decimal encoding of its SHA-256 identity, and a final `1`. Treat the whole value as a string and copy it from the package receipt. Do not shorten it, convert it to a floating-point number, or choose it manually. `lib/LeanBridge/Runtime.pm`, `META.json`, the payload manifest, and the archive filename contain the same version.
 
-Each component requires `== <runtime version>` in both the configure and runtime phases. `MYMETA.json` retains those exact requirements. Configuration, XS compilation and module loading reject a different installed runtime version; the native/binding identity checks remain in place. Libraries used together must select the same completed runtime package. Rebuilding only XS during installation does not change that package version. [CPAN version requirements](https://metacpan.org/pod/CPAN::Meta::Spec#Version-Ranges)
+Each component requires `== <runtime version>` in both the configure and runtime phases. `MYMETA.json` retains those exact requirements. Configuration, XS compilation, and module loading reject a different installed runtime version; the native/binding identity checks remain in place. Libraries used together must select the same completed runtime package. Rebuilding only XS during installation does not change that package version. [CPAN version requirements](https://metacpan.org/pod/CPAN::Meta::Spec#Version-Ranges)
 
 Runtime versions identify content, not release chronology. PAUSE's main index requires non-decreasing module versions, so a new payload can be absent from that index even after a successful upload. Publish the exact runtime archive's author path and checksum with each component release. Retain that archive, and test installation by its exact URL or local filename before the component. Clients can query historical versions, but a latest-only mirror is insufficient. [PAUSE indexing rules](https://pause.perl.org/pause/query?ACTION=pause_operating_model), [cpanm version selection](https://metacpan.org/pod/cpanm)
 
@@ -808,11 +803,13 @@ Runtime versions identify content, not release chronology. PAUSE's main index re
 
 Create a [PAUSE account](https://pause.perl.org/pause/query?ACTION=request_id) and verify ownership or co-maintainer permission for **every public package namespace** in the distributions. Do not upload the example names as your own product. New namespaces acquire an owner on first upload; existing ones require permission. Review the [PAUSE operating model](https://pause.perl.org/pause/query?ACTION=pause_operating_model) before selecting names.
 
-Upload the reviewed runtime archive first through PAUSE's **Upload a file to CPAN** form. Review its indexing report and confirm the exact archive is available, then upload the component archive. Reuse an already published runtime only after verifying its archive digest. Use the exact candidate bytes; do not run another build during upload. PAUSE distributes uploaded files to CPAN mirrors and checks indexing permissions. [PAUSE publication guide](https://pause.perl.org/pause/query?ACTION=pause_04about)
+Check the exact `LeanBridge::Runtime` version and archive digest before uploading your component. Only authorized maintainers of `LeanBridge::Runtime` should upload the runtime. If it is missing, coordinate with them or distribute both prepared archives directly.
 
-Choose a new component version for every component release. A decimal version such as `0.001` is a normal release; an underscore version such as `0.001_01` marks a developer release. The generated module, metadata and archive filename must agree on the component version. The shared runtime uses the content-derived version above. The generated metadata distinguishes testing from stable releases. [Perl version documentation](https://perldoc.perl.org/version)
+Upload the component through PAUSE's **Upload a file to CPAN** form and review its indexing report. Use the exact candidate bytes; do not run another build during upload. PAUSE distributes uploaded files to CPAN mirrors and checks indexing permissions. [PAUSE publication guide](https://pause.perl.org/pause/query?ACTION=pause_04about)
 
-This backend creates archives; `lean-bridge publish` does not currently upload to PAUSE. A CI upload job needs a separately approved PAUSE credential and destination. Keep credentials out of source files, build receipts and logs. No publication is performed by the build or consumer CI.
+Choose a new component version for every component release. A decimal version such as `0.001` is a normal release; an underscore version such as `0.001_01` marks a developer release. The generated module, metadata, and archive filename must agree on the component version. The shared runtime uses the content-derived version above. The generated metadata distinguishes testing from stable releases. [Perl version documentation](https://perldoc.perl.org/version)
+
+This backend creates archives; `lean-bridge publish` does not currently upload to PAUSE. A CI upload job needs a separately approved PAUSE credential and destination. Keep credentials out of source files, build receipts, and logs. No publication is performed by the build or consumer CI.
 
 ## Download and consume the published bytes
 

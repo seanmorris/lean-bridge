@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    "TokenDiff",
+    "GalleryWords",
+    "EditSpec",
+    "EditProofs",
+    "EditReference",
+    "ArrayScriptCheck",
+    "ScoreCertificate",
+    "MyersCore",
+    "EditCertificate",
+    "Myers"
+  ],
+  "exports": [
+    "TokenDiff.prepare",
+    "TokenDiff.solve",
+    "TokenDiff.solveTotal"
+  ],
+  "targets": {
+    "npm": {
+      "name": "@lean-gallery/myers",
+      "version": "1.0.0"
+    }
+  },
+  "resources": [
+    "TokenDiff.Problem"
+  ],
+  "ownedAggregates": {
+    "ownership": "lease",
+    "disposal": "required",
+    "fallback": "queued-finalizer",
+    "cycles": "reject"
+  }
+}

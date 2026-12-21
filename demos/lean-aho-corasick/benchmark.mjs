@@ -111,8 +111,13 @@ const javascript = measure(() => javascriptScan(input));
 const chunks = Array.from({ length: Math.ceil(input.length / 256) }, (_, index) => input.slice(index * 256, (index + 1) * 256));
 const leanStreaming = measure(() => { const stream = matcher.createStream(); for(const chunk of chunks) stream.push(chunk); });
 const ratio = lean.medianMs / javascript.medianMs;
-if(assertBudgets && lean.medianMs > 10) throw new Error("batch median exceeded 10 ms");
-if(assertBudgets && leanStreaming.medianMs > 12) throw new Error("streaming median exceeded 12 ms");
-if(assertBudgets && ratio > 100) throw new Error("relative batch cost exceeded 100x");
 process.stdout.write(`${patterns.length} patterns / ${input.length} bytes: Lean batch ${lean.medianMs.toFixed(2)} ms, `
 	+ `Lean stream ${leanStreaming.medianMs.toFixed(2)} ms, JS ${javascript.medianMs.toFixed(2)} ms, ${ratio.toFixed(1)}x relative cost\n`);
+if(assertBudgets)
+{
+	const failures = [];
+	if(lean.medianMs > 10) failures.push("batch median exceeded 10 ms");
+	if(leanStreaming.medianMs > 12) failures.push("streaming median exceeded 12 ms");
+	if(!Number.isFinite(ratio) || ratio > 100) failures.push("relative batch cost exceeded 100x");
+	if(failures.length) throw new Error(failures.join("\n"));
+}

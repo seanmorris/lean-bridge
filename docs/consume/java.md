@@ -12,7 +12,7 @@ Follow [Use a prepared release](receive-package.md) to obtain and authenticate t
 
 ### Call an ordinary Lean package
 
-The package README names its Maven coordinate, Java package and functions. The local acceptance package uses `com.acme:maple-api:2.0.0-rc.1` and `org.leanbridge.maple.Api`. These coordinates identify a test archive, not a Maven Central release.
+The package README names its Maven coordinate, Java package, and functions. The local acceptance package uses `com.acme:maple-api:2.0.0-rc.1` and `org.leanbridge.maple.Api`. These coordinates identify a test archive, not a Maven Central release.
 
 Install the original JAR and POM into your local Maven repository:
 
@@ -46,15 +46,15 @@ javac --release 22 -encoding UTF-8 -cp "$LEAN_BRIDGE_JAR" Example.java
 java --enable-native-access=ALL-UNNAMED -cp ".:$LEAN_BRIDGE_JAR" Example
 ```
 
-UInt8 and UInt16 use range-checked `int`; UInt32 uses range-checked `long`. UInt64, Nat and Int use `BigInteger`. Signed integers and floating-point values use their corresponding Java primitives. Arrays and Lists use typed Java arrays, ByteArray uses `byte[]`, and copied structures become Java records. Unit inputs use the generated `Unit.INSTANCE`; Unit results return `void`.
+UInt8 and UInt16 use range-checked `int`; UInt32 uses range-checked `long`. UInt64, Nat, and Int use `BigInteger`. Signed integers and floating-point values use their corresponding Java primitives. Arrays and Lists use typed Java arrays, ByteArray uses `byte[]`, and copied structures become Java records. Unit inputs use the generated `Unit.INSTANCE`; Unit results return `void`.
 
-Calls copy nested inputs and outputs. Null, negative Nat, out-of-range unsigned values and malformed UTF-16 throw. Native input and output conversions share a 16 MiB budget; the Java input scratch budget is also bounded. An oversized result throws after Lean returns. Scoped native memory and deep owned results are released on failure. The loader checks bundled native hashes, shares a compatible runtime and removes its private extracted files at normal JVM shutdown.
+Calls copy nested inputs and outputs. Null, negative Nat, out-of-range unsigned values, and malformed UTF-16 throw. Native input and output conversions share a 16 MiB budget; the Java input scratch budget is also bounded. An oversized result throws after Lean returns. Scoped native memory and deep owned results are released on failure. The loader checks bundled native hashes, shares a compatible runtime, and removes its private extracted files at normal JVM shutdown.
 
 ### Bind an application-owned class
 
 If a prepared package imports a JVM class, pass the matching public class to
 its generated `Api.bindHosts`. For example, the Workshop fixture declares a
-constructor, a read method, a mutable level and an identity method. Its Java
+constructor, a read method, a mutable level, and an identity method. Its Java
 application can supply this class:
 
 ```java
@@ -81,7 +81,7 @@ try (var api = org.leanbridge.workshop.Api.bindHosts(Meter.class)) {
 Binding checks the member signatures before returning. Lean `UInt32` uses
 Java `long` in the range 0–4,294,967,295. If a method throws and Lean
 propagates the original error, Java receives the same exception object.
-Three exceptions to recovery are `VirtualMachineError`, `LinkageError` and
+Three exceptions to recovery are `VirtualMachineError`, `LinkageError`, and
 `ThreadDeath`. The throwing call preserves the original throwable and
 retires the shared Lean runtime. Catching it inside a host method cannot
 re-enable calls through this package or another package using that runtime.
@@ -157,7 +157,7 @@ as `Api.scalar(10)`, need no binding.
 
 ### Call synchronous IO
 
-An installed Maven package can expose Lean `BaseIO`, `IO` and `EIO` as
+An installed Maven package can expose Lean `BaseIO`, `IO`, and `EIO` as
 ordinary Java methods. A write finishes before the method returns. You don't
 create a future, attach a native thread, or start a scheduler.
 
@@ -273,7 +273,7 @@ class Example {
 }
 ```
 
-Call `future.cancel(false)` to release your interest in a task and ask its Lean worker to stop. Non-cooperative work can finish later; it cannot change the cancelled future. Call `subscription.cancel()` to close a cursor early. A nonpositive request fails the subscription. A failed factory, a failed task or stream step, and a returned `Result.Err` remain distinct. A retired runtime wakes pending calls. Synchronous companions stay ordinary methods.
+Call `future.cancel(false)` to release your interest in a task and ask its Lean worker to stop. Non-cooperative work can finish later; it cannot change the canceled future. Call `subscription.cancel()` to close a cursor early. A nonpositive request fails the subscription. A failed factory, a failed task or stream step, and a returned `Result.Err` remain distinct. A retired runtime wakes pending calls. Synchronous companions stay ordinary methods.
 
 Use `CompletionException.getCause()` when `join()` reports a Lean failure.
 A subscriber receives the original error in `onError`. A returned
@@ -334,7 +334,7 @@ class Example {
 }
 ```
 
-`close()` is safe during a callback: that invocation may finish, but later invocations fail. Cancelling one future does not revoke a registration shared with another package. The callback runs on a virtual thread, outside the native owner. It may call Lean again, but it cannot wait on its own unfinished future. If its exception escapes through Lean unchanged, `join()` reports that same throwable as the cause. If Lean catches or replaces it, the caller sees the result or replacement instead.
+`close()` is safe during a callback: that invocation may finish, but later invocations fail. Canceling one future does not revoke a registration shared with another package. The callback runs on a virtual thread, outside the native owner. It may call Lean again, but it cannot wait on its own unfinished future. If its exception escapes through Lean unchanged, `join()` reports that same throwable as the cause. If Lean catches or replaces it, the caller sees the result or replacement instead.
 
 ### Arrays and records
 
@@ -358,13 +358,13 @@ class Example {
 }
 ```
 
-Compile and run using the [prepared JAR commands](#call-an-ordinary-lean-package), with the collections archive installed and selected as `LEAN_BRIDGE_JAR`. Pass typed arrays, not `java.util.List` or JSON. Nulls, invalid element values, malformed text and copies over the 16 MiB conversion budget throw. The 32-level type limit applies to nested arrays and records.
+Compile and run using the [prepared JAR commands](#call-an-ordinary-lean-package), with the collections archive installed and selected as `LEAN_BRIDGE_JAR`. Pass typed arrays, not `java.util.List` or JSON. Nulls, invalid element values, malformed text, and copies over the 16 MiB conversion budget throw. The 32-level type limit applies to nested arrays and records.
 
-Generated records compare nested array contents and produce matching hash codes. Standalone arrays keep Java reference equality; use `Arrays.equals` or `Arrays.deepEquals` to compare their contents. Array contents remain mutable, so do not mutate a record's arrays while using that record as a map key or set member. The [installed collection checks](../evidence/java-collections-20260922.md) cover both source paths, compiler rejections, failure cleanup and runtime-only execution of this example.
+Generated records compare nested array contents and produce matching hash codes. Standalone arrays keep Java reference equality; use `Arrays.equals` or `Arrays.deepEquals` to compare their contents. Array contents remain mutable, so do not mutate a record's arrays while using that record as a map key or set member. The [installed collection checks](../evidence/java-collections-20260922.md) cover both source paths, compiler rejections, failure cleanup, and runtime-only execution of this example.
 
 ### Lists
 
-Lean `List T` uses a typed Java array in inputs, results and record fields. Primitive elements use primitive arrays, such as `long[]` for `List UInt32`. Reference elements use arrays such as `BigInteger[]` for `List Nat`. Lists can nest with arrays, records, options, results and products. Lean List and Array retain distinct contract identities.
+Lean `List T` uses a typed Java array in inputs, results and record fields. Primitive elements use primitive arrays, such as `long[]` for `List UInt32`. Reference elements use arrays such as `BigInteger[]` for `List Nat`. Lists can nest with arrays, records, options, results, and products. Lean List and Array retain distinct contract identities.
 
 For the `org.leanbridge:lists:1.0.0` acceptance archive, save `Example.java`:
 
@@ -383,15 +383,15 @@ class Example {
 }
 ```
 
-Compile and run using the [prepared JAR commands](#call-an-ordinary-lean-package). Pass arrays, not `java.util.List`, boxed numeric arrays or streams. Copies preserve order, duplicates and every nesting level; returned mutable values have independent storage. Nulls, invalid payloads and oversized copies throw. Native sequence lengths and buffer alignment are checked before allocation or element reads. The existing budgets and 32-level type limit apply. [Installed List checks](../evidence/jvm-lists-20260920.md) cover both source paths, compiler rejections, cleanup and runtime-only deployment. Acyclic Lists also work in [callbacks and returned closures](#structured-callback-values).
+Compile and run using the [prepared JAR commands](#call-an-ordinary-lean-package). Pass arrays, not `java.util.List`, boxed numeric arrays, or streams. Copies preserve order, duplicates, and every nesting level; returned mutable values have independent storage. Nulls, invalid payloads, and oversized copies throw. Native sequence lengths and buffer alignment are checked before allocation or element reads. The existing budgets and 32-level type limit apply. [Installed List checks](../evidence/jvm-lists-20260920.md) cover both source paths, compiler rejections, cleanup, and runtime-only deployment. Acyclic Lists also work in [callbacks and returned closures](#structured-callback-values).
 
 ### Named copied aliases
 
 Copied Lean aliases use ordinary Java target types. An alias of UInt32 uses
 checked `long`, an alias of Nat uses `BigInteger`, and an alias of
 `Array (List UInt32)` uses `long[][]`. The prepared JAR retains alias names,
-original targets and chains in its manifest, README and generated Java source
-documentation. Parameters, results and record components retain their contract
+original targets, and chains in its manifest, README, and generated Java source
+documentation. Parameters, results, and record components retain their contract
 names. Aliases add no wrapper classes.
 
 For the `org.leanbridge:aliases:1.0.0` acceptance archive, save `Example.java`:
@@ -416,9 +416,9 @@ Nat still rejects negative `BigInteger` values while Int accepts them; UInt32
 rejects values outside `0..4294967295`. Arrays and record contents remain copied.
 See the [installed alias checks](../evidence/jvm-aliases-20260921.md).
 
-### Options, results and products
+### Options, results, and products
 
-Ordinary-source and reviewed Maven packages support `Option`, `Except` and nested binary products, including mixtures with arrays, Lists and copied records. The JAR supplies sealed `Option<T>` and `Result<T, E>` interfaces with record branches, plus a `Pair<A, B>` record.
+Ordinary-source and reviewed Maven packages support `Option`, `Except` and nested binary products, including mixtures with arrays, Lists, and copied records. The JAR supplies sealed `Option<T>` and `Result<T, E>` interfaces with record branches, plus a `Pair<A, B>` record.
 
 For the `org.leanbridge:compounds:1.0.0` acceptance archive, save `Example.java`:
 
@@ -444,7 +444,7 @@ Compile and run using the [prepared JAR commands](#call-an-ordinary-lean-package
 
 `Option.none()` and `Option.some(Unit.INSTANCE)` are different values. Nested options retain every branch. Read `value()` when `isSome()` is true. `Result.ok(value)` and `Result.err(error)` preserve Lean `Except E T` as `Result<T, E>`; read `value()` when `isOk()` is true, otherwise `error()`. An inactive accessor throws `IllegalStateException`. Domain errors return `Err`; bridge failures throw exceptions. Both sealed hierarchies support exhaustive Java switches.
 
-Compound factories and constructors reject null payloads; calls reject null containers. A `Pair` always has two typed elements and retains product nesting. Returned arrays own independent copies. Generated records, `Option`, `Result` and `Pair` compare nested payloads by contents and produce matching hash codes, including array fields. The 32-level type limit and existing copy budgets apply to compounds. See the [installed Java/Kotlin checks](../evidence/jvm-compounds-20260920.md).
+Compound factories and constructors reject null payloads; calls reject null containers. A `Pair` always has two typed elements and retains product nesting. Returned arrays own independent copies. Generated records, `Option`, `Result`, and `Pair` compare nested payloads by contents and produce matching hash codes, including array fields. The 32-level type limit and existing copy budgets apply to compounds. See the [installed Java/Kotlin checks](../evidence/jvm-compounds-20260920.md).
 
 Standalone arrays retain Java reference equality. Use `Arrays.equals` for primitive arrays and `Arrays.deepEquals` for nested arrays. Generated value equality follows Java floating-point rules: NaNs compare equal and positive and negative zero differ. Do not mutate nested arrays while a containing value is a map key or set member.
 
@@ -479,9 +479,9 @@ trailing underscore, and existing trailing underscores remain when they
 distinguish source names. Name collisions reject during generation.
 
 Payloads can contain all nineteen primitives, copied records, arrays, Lists,
-options, results, products and other admitted variants. Only the active case
+options, results, products, and other admitted variants. Only the active case
 is converted. Empty cases and cases carrying `Unit.INSTANCE` remain distinct.
-Calls reject null cases, active null fields and invalid primitive values.
+Calls reject null cases, active null fields, and invalid primitive values.
 
 Record components are final, but contained arrays remain mutable. Results own
 independent copied storage. Generated records compare nested contents and retain
@@ -519,7 +519,7 @@ Use the [prepared JAR commands](#call-an-ordinary-lean-package) with the recursi
 archive. Java and Kotlin use the same JAR and native runtime. Package loading
 and result cleanup remain automatic.
 
-Calls support direct and mutual recursion, nested containers, options, results
+Calls support direct and mutual recursion, nested containers, options, results,
 and products. Results own independent copied storage. Arrays remain mutable;
 do not mutate an argument during a call. Cycles and uninhabited values reject.
 Generated equality and hashing traverse nested contents and reject cycles too.
@@ -531,7 +531,7 @@ that exceeds the JVM argument-slot limit becomes an immutable final class with
 typed accessors and a typed `builder()`. Set every field before `build()`.
 
 The [recursive Maven checks](../contributing/testing.md#recursive-java-and-kotlin-packages)
-execute this example on both compiler source paths. [Installed recursive acceptance](../evidence/recursive-managed-acceptance-20260924.md) covers copied inputs, results and fields. [Recursive callbacks](#recursive-callback-values) also have installed-package checks. For values containing resources, use the [owned profile](#owned-resources-and-aggregates).
+execute this example on both compiler source paths. [Installed recursive acceptance](../evidence/recursive-managed-acceptance-20260924.md) covers copied inputs, results, and fields. [Recursive callbacks](#recursive-callback-values) also have installed-package checks. For values containing resources, use the [owned profile](#owned-resources-and-aggregates).
 
 ### Callbacks and returned Lean functions
 
@@ -625,15 +625,15 @@ README names the functional interface for each signature; lambdas and `var`
 avoid spelling those generated names. The [author recipe](../publish/maven.md#structured-callback-values)
 defines the Lean API used here.
 
-The copy boundary preserves `None`, nested options, result branches and variant
+The copy boundary preserves `None`, nested options, result branches, and variant
 constructors. Java and Kotlin use distinct generated value types in the same
 JAR. Do not mix Java records with the companion Kotlin API. Both adapters share
 the native runtime, process guards and closure leases. The callback lifetime,
-thread and cleanup rules above also apply to structured payloads.
+thread, and cleanup rules above also apply to structured payloads.
 
 ### Recursive callback values
 
-Recursive values can cross callback arguments, callback results and returned
+Recursive values can cross callback arguments, callback results, and returned
 functions in the prepared Maven package. Import the Java API and its Java value
 classes together. For the `org.leanbridge:structured:1.0.0` acceptance package,
 save `RecursiveExample.java`:
@@ -678,11 +678,11 @@ calls finish.
 Recursive callable conversions allow 128 value levels and 262,144 visited
 values, with separate 16 MiB native-copy and accounted host-storage budgets.
 These budgets do not measure Lean working memory or every JVM allocation.
-Cycles, null values, negative Nat values and invalid branches reject. Callback
+Cycles, null values, negative Nat values, and invalid branches reject. Callback
 exceptions preserve the original Throwable after cleanup. Malformed native
 results retire the runtime; conversion limits and allocation failures allow
 later calls. Resources or callable identities inside copied aggregates,
-retained host callbacks and asynchronous delivery are not part of this callable profile.
+retained host callbacks, and asynchronous delivery are not part of this callable profile.
 
 When a synchronous Java or Kotlin callback returns a selected `Subtype` or
 checked record, pass a generated `WithRecovery<SAM, Result>` containing the
@@ -695,17 +695,17 @@ checked-record arguments before invoking Lean and stay open after rejection.
 
 The [required remaining-host workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/callback-checked-record-remaining.yml)
 builds ordinary-source and independently reviewed Maven packages, removes the
-author source, installs them offline, compiles strict Java 22 and Kotlin 2.2
+author source, installs them offline, compiles strict Java 22, and Kotlin 2.2
 callers with 30 checks each, and repeats both callers on a `jlink` runtime.
 
 [Installed recursive callback checks](../evidence/jvm-recursive-callables-20260926.md)
-cover both authoring paths, typed callers, failure cleanup and runtime-only execution.
+cover both authoring paths, typed callers, failure cleanup, and runtime-only execution.
 
 ### Owned resources and aggregates
 
 The owned-value Maven profile supports resources inside records, arrays, Lists,
-options, results, products and recursive variants. Its JAR contains the Java API,
-the Kotlin API and their native dependencies. Consumers do not install Lean or
+options, results, products, and recursive variants. Its JAR contains the Java API,
+the Kotlin API, and their native dependencies. Consumers do not install Lean or
 configure a shared-runtime path.
 
 For a package without borrowed-result declarations, save `OwnedExample.java`:
@@ -745,13 +745,13 @@ Call `retain()` inside the callback to keep an argument. A returned Lean closure
 for callbacks without a default result. A thrown callback still reaches the
 caller as the original exception; the recovery value is not a successful result.
 
-Calls, closure invocation and `retain()` require the creating platform thread.
+Calls, closure invocation, and `retain()` require the creating platform thread.
 Cross-thread close and Cleaner cleanup queue releases for that thread. Native
 thread-exit cleanup releases outstanding ownership even if Java still holds the
 wrappers. Virtual threads and use after fork reject.
 
 Conversions share a limit of 128 value levels, 262,144 visits, a 16 MiB
-native-copy budget and a separate 16 MiB accounted Java-storage budget per call.
+native-copy budget, and a separate 16 MiB accounted Java-storage budget per call.
 These limits do not measure Lean working memory or every JVM allocation.
 For parameter-anchored results, use the [whole-owner API](#borrowed-results-and-whole-owners).
 Asynchronous callbacks require separate lifetime support.
@@ -1139,9 +1139,9 @@ The package checks the bound before it calls Lean, so caller data is unchanged a
 
 Top-level parameters and results are supported, including inside `Array`, `List` and `Option` (for example `Array (Fin 10)` or `Option (List (Fin 10))`): every element is checked before Lean is called, an empty array or `none` is valid even for `Fin 0`, and a rejection names the parameter and the bound of the element that failed. Both ordinary-source and independently reviewed packages also check Fin inside pairs, active `Except` branches and plain record or variant fields, including Array/List/Option compositions. The [hosted product and field checks](../evidence/fin-native-hosted-20261010/receipt.json) exercise those shapes through the installed Java API.
 
-`Fin` in callback signatures is rejected at build time. See the [installed checks](../evidence/native-fin-hosts-20261006.md) and the [container checks](../evidence/native-fin-containers-20261006.md).
+Synchronous callbacks and returned Lean functions also accept `Fin`. A host callback receives each Lean-produced `Fin` as a `BigInteger` below its bound. A returned Lean function checks `Fin` arguments, including those inside arrays and record fields, before its body runs; a rejected call throws the same `IllegalArgumentException` and the function stays open. See the [hosted callback checks](../evidence/callback-fin-remaining-hosted-20261028/index.json), the [installed checks](../evidence/native-fin-hosts-20261006.md) and the [container checks](../evidence/native-fin-containers-20261006.md).
 
-The separate [scalar entry-counter receipt](../evidence/jvm-fin-dispatch-20261009/receipt.json) records ordinary-source and reviewed-IR JARs after source removal, offline installation and relocation, with Java and Kotlin callers in separate processes. Rejected `mirror`, `impossible` and `label` calls entered neither the Lean source nor its C adapter. Valid calls, including those after rejected ones, entered their own source and adapter once. Both Java consumers passed 2,023 checks on OpenJDK 22.0.2 with GDB 13.1 on x86-64 Linux and a glibc 2.36 package floor. GDB counted the entries in the one verified directory the JAR extracted, without changing the generated loader or the extracted files. It covers these top-level scalar calls, not containers, nested refinements or other platforms.
+The separate [scalar entry-counter receipt](../evidence/jvm-fin-dispatch-20261009/receipt.json) records ordinary-source and reviewed-IR JARs after source removal, offline installation and relocation, with Java and Kotlin callers in separate processes. Rejected `mirror`, `impossible`, and `label` calls entered neither the Lean source nor its C adapter. Valid calls, including those after rejected ones, entered their own source and adapter once. Both Java consumers passed 2,023 checks on OpenJDK 22.0.2 with GDB 13.1 on x86-64 Linux and a glibc 2.36 package floor. GDB counted the entries in the one verified directory the JAR extracted, without changing the generated loader or the extracted files. It covers these top-level scalar calls, not containers, nested refinements or other platforms.
 
 ## Values and cleanup
 
@@ -1155,15 +1155,15 @@ constructor. Results contain copied payloads with proofs erased.
 
 The [installed checked-record tests](../evidence/checked-record-native-promotion-20261011.md)
 cover ordinary-source and independently reviewed packages, including packages
-that only return checked records. They test `Interval`, `Sized 3` and
-`Bounded 0 101`. Nested records, callbacks, owned values and general dependent
+that only return checked records. They test `Interval`, `Sized 3`, and
+`Bounded 0 101`. Nested records, callbacks, owned values, and general dependent
 payloads are not included.
 
-The [recursive checked-record acceptance](../evidence/recursive-checked-record-promotion-20261018.md) separately covers the tested finite self-recursive `Packet` and mutually recursive `Envelope`/`Step` graphs in Java on both source routes. The retained full and result-only Maven packages preserve aliases, arrays, options and active sealed variants; validate checked `Nat` and `Fin 3` fields; erase proofs; preserve rejected values; recover on the next valid call; and return constructor-free copied results. Other recursive graph shapes, generic checked records, value-carrying receiver-dependent fields, other index kinds, open dependent or zero-payload combinations, callbacks, owned forms, retained identity and cyclic host objects remain separate work.
+The [recursive checked-record acceptance](../evidence/recursive-checked-record-promotion-20261018.md) separately covers the tested finite self-recursive `Packet` and mutually recursive `Envelope`/`Step` graphs in Java on both source routes. The retained full and result-only Maven packages preserve aliases, arrays, options, and active sealed variants; validate checked `Nat` and `Fin 3` fields; erase proofs; preserve rejected values; recover on the next valid call; and return constructor-free copied results. Other recursive graph shapes, generic checked records, value-carrying receiver-dependent fields, other index kinds, open dependent or zero-payload combinations, callbacks, owned forms, retained identity, and cyclic host objects remain separate work.
 
 A proof-only checked record remains a real nominal object. Construct the
 generated zero-component record, such as `new Witness()`, rather than passing
-`null`, omitting the argument or substituting another empty record. A record
+`null`, omitting the argument, or substituting another empty record. A record
 with a `Unit` field keeps that component, so `Token` takes
 `new Token(Unit.INSTANCE)`. Options still distinguish `None` from
 `Some(new Witness())`, arrays retain their lengths, and variant cases remain
@@ -1177,7 +1177,7 @@ values, recovery, source-free installation and relocation.
 Independently reviewed packages support top-level primitive-base `Subtype`
 parameters and results. The [reviewed native checks](../evidence/reviewed-subtype-native-promotion-20261010.md)
 ran twelve exports with 2,024 checks. They verify constructor selection,
-normalization, rejection recovery and replay after moving the installed package.
+normalization, rejection recovery, and replay after moving the installed package.
 Error messages use the parameter names in the reviewed API. These earlier runs cover top-level parameters and results and did not measure
 dispatch counts.
 
@@ -1185,15 +1185,15 @@ A Lean `Subtype` parameter or result over a primitive base, such as `{ value : S
 
 ### Arrays of generic records
 
-Ordinary-source packages also accept Array-valued fields and arrays of alias-named generic records. Use the generated record types and the array representation listed below; no Lean type arguments are passed at runtime. The [native Array acceptance](../evidence/generic-record-array-rollout-20261009.md) covers round trips, empty arrays, invalid members and recovery while retaining the original List, Option and specialization checks. These are local installed-package results; the page records their exact runtime scope.
+Ordinary-source packages also accept Array-valued fields and arrays of alias-named generic records. Use the generated record types and the array representation listed below; no Lean type arguments are passed at runtime. The [native Array acceptance](../evidence/generic-record-array-rollout-20261009.md) covers round trips, empty arrays, invalid members, and recovery while retaining the original List, Option, and specialization checks. These are local installed-package results; the page records their exact runtime scope.
 
 ### Subtypes inside containers
 
 Ordinary-source and reviewed packages also accept checked `Subtype` leaves
-inside `Array`, `List`, `Option`, products and `Except`. Use the base value
+inside `Array`, `List`, `Option`, products, and `Except`. Use the base value
 inside each generated host container listed in the conversion table. The package
 runs the selected Lean constructor for each present leaf; absent options, empty
-containers and inactive branches need no value or proof. Accepted normalization
+containers, and inactive branches need no value or proof. Accepted normalization
 reaches the Lean export. Rejection leaves the caller's input unchanged, and a
 subsequent valid call can use the same package.
 
@@ -1221,14 +1221,14 @@ relocation and after deleting consumer sources. Separate compiled probes check
 invalid callers and Kotlin nullability.
 
 The [nineteen-base installed checks](../evidence/nominal-primitive-subtype-jvm-20261015/index.json)
-extend the same records, sealed variant cases and constructor-free results to
+extend the same records, sealed variant cases, and constructor-free results to
 all nineteen primitive bases: `Unit`, `Bool`, unsigned and signed fixed-width
 integers, `Nat`, `Int`, `Float32`, `Float`, `String`, `ByteArray`, `Char`,
-`USize` and `ISize`. A checked field takes its primitive's Java value: the
+`USize`, and `ISize`. A checked field takes its primitive's Java value: the
 generated `Unit` singleton, `boolean`, `int` for `UInt8` and `UInt16`, `long`
 for `UInt32`, `BigInteger` for `UInt64`, `Nat`, `Int` and `USize`, `byte`,
 `short`, `int` and `long` for the signed fixed-width integers, `long` for
-`ISize`, `float` and `double`, `String`, `byte[]` for `ByteArray` and `int`
+`ISize`, `float` and `double`, `String`, `byte[]` for `ByteArray`, and `int`
 Unicode scalars for `Char`. The packages use 64-bit machine words.
 
 A Lean record
@@ -1247,8 +1247,7 @@ runs use JDK 22.0.2 and Kotlin 2.2.0 on Linux x64/glibc 2.36 with an explicit
 
 The [required JVM workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nominal-primitive-subtype-jvm.yml)
 runs those four selections. The local archive does not establish its hosted
-glibc 2.38 result. Synchronous `Fin` callbacks, retained or asynchronous refined callbacks, owned,
-recursive and dependent Subtypes, plus generic Subtypes beyond the closed `GenericNat` alias, still need
+glibc 2.38 result. Retained or asynchronous refined callbacks, recursive owned graphs, owned callback positions, recursive and dependent Subtypes, plus generic Subtypes beyond the closed `GenericNat` alias, still need
 acceptance. These runs do not measure constructor/source entry counts or memory.
 
 The [hosted generic-Subtype matrix](../evidence/generic-subtype-promotion-20261023.md) installs the closed `GenericNat` alias of `GenericCarrier Nat` on ordinary-source and reviewed-IR packages across the sixteen non-PHP-Wasm consumer profiles. Its selected `Positive` field crosses as a proof-erased value beside a retained `Nat` marker, and the two named specializations keep their distinct `plusOne` and `plusTwo` constructors. Rejection preserves the caller record, a later valid call recovers, and copied results carry no constructor. PHP-Wasm, open generic host types, arbitrary type arguments or predicates, generic `Fin` fields, callback and owned positions, recursive generic graphs, dispatch cost and memory remain outside this evidence.
@@ -1284,19 +1283,7 @@ The [conversion rules](../reference/types.md#full-type-surface) cover ranges, co
 
 The Maven [synchronous IO profile](#call-synchronous-io) has separate installed checks for typed errors, nested returned `Except` values and all nineteen scalar types. The separate [task profile](#await-tasks-and-consume-streams) uses Java futures and publishers or Kotlin suspend functions and flows. Tasks can [call back into the JVM](#pass-a-callback-to-a-lean-task) using copied scalar arguments and replies.
 
-[Hosted zero-payload checked-record acceptance](../evidence/zero-payload-checked-record-matrix-closure-20261022.md) covers Java in all four ordinary/reviewed full/result-only package routes from the independently retained host archives that name those profiles. The tested copied parameters and results distinguish proof-only Witness, Unit-bearing Token, plain empty Marker, Option presence, arrays and both Mark branches. Fields, callback positions, owned positions and other zero-payload shapes remain outside this evidence.
-
-[Hosted dependent checked-record acceptance](../evidence/dependent-checked-record-promotion.md) covers Java in all four ordinary/reviewed full/result-only package routes from the independently retained host archives that name those profiles. The proof-free host value carries the tested runtime bound and bounded value. Full packages validate inputs with the selected dependent constructor before Lean execution; standalone result-only packages expose Lean-produced values without checked-input metadata. Fields, callbacks, owned positions, other dependent field kinds, nested or recursive dependent records and open or opaque indices remain outside this evidence.
-
-[Complete hosted dependent-signature acceptance](../evidence/dependent-signatures-hosted-20261028/index.json) covers Java in installed ordinary-source and independently reviewed packages. The tested declaration takes an explicit `Nat` bound followed by `Fin bound`; the host passes both through its ordinary Nat representation, and the generated adapter rejects a value at or above the live earlier bound before Lean entry. The retained matrix covers this direct copied parameter dependency only. Dependent results, fields, callbacks, owned values, later or non-Nat bounds, arbitrary index expressions, and open dependent structures remain outside this evidence.
-
-[Hosted synchronous callback Subtype acceptance](../evidence/callback-subtype-promotion-20261022.md) covers Java on ordinary-source and reviewed-IR packages. A selected Subtype produced by Lean crosses as its proof-erased base value. A host callback reply uses the generated exact typed recovery wrapper, and a returned Lean closure checks its selected Subtype input before entering the closure body. Missing or invalid recovery prevents callback entry, preserves caller values and does not prevent a later valid call. Retained or asynchronous callbacks, arbitrary predicates, checked-record or owned callback positions, recursive or generic refined payloads, dispatch cost and peak memory remain outside this evidence.
-
-[Hosted owned Subtype acceptance](../evidence/owned-subtype-promotion-20261023.md) covers Java on ordinary-source and reviewed-IR packages. The tested acyclic Bundle carries one selected Nat Subtype field beside explicit resource identities. Its constructor validates host input before a successful ownership transfer; rejection leaves ownership with the caller. Leased or retained results preserve their owner lifetime, explicit close or release performs cleanup, and later valid calls recover. Recursive owned graphs, owned checked-record fields, owned callback positions, arbitrary predicates, dispatch cost and peak memory remain outside this evidence. PHP-Wasm keeps its separately audited owned-Subtype boundary.
-
-[Complete hosted HostNull acceptance](../evidence/host-null-complete-20261029/index.json) covers Java in installed ordinary-source and independently reviewed packages. `HostNull.null` uses the target's declared null carrier; `HostNull.value x` carries `x` directly. This rule applies only to explicit `HostNull`: `Option.none`, `Unit`, erased proofs, and omitted or default arguments retain separate representations. The retained matrix exercises parameters, results, record fields, and synchronous callback parameters and results. Owned or asynchronous values and generic or dependent HostNull combinations remain outside this evidence.
-
-[Complete hosted direct proof-erasure acceptance](../evidence/direct-proof-erasure-hosted-20261030/index.json) covers Java in installed ordinary-source and independently reviewed packages. Proof-only parameters, fields, callback arguments and callback results occupy no host slot; public signatures omit them. A declaration whose runtime result is itself a proof is refused instead of being represented by null, Unit, a default or fabricated evidence. Lean metadata retains theorem identity and assumptions, while runtime payloads and refinement checks remain intact. The retained matrix covers exactly these six direct positions; proof-bearing data structures, dependent runtime payloads and propositions that require host evidence keep their separate contracts.
+Tested scope for Java: [checked records](../reference/type-evidence.md#checked-records-java), [Subtypes](../reference/type-evidence.md#subtypes-java), [dependent signatures](../reference/type-evidence.md#dependent-signatures-java), [explicit null](../reference/type-evidence.md#explicit-null-java) and [proof erasure](../reference/type-evidence.md#proof-erasure-java). Each linked block states the hosted acceptance and what remains outside it.
 
 | Lean type or source form | Host representation | Current evidence | Conversion rules |
 | --- | --- | --- | --- |
@@ -1330,16 +1317,16 @@ The Maven [synchronous IO profile](#call-synchronous-io) has separate installed 
 | `USize` | `BigInteger` (input, result, field, callback input, callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | 64-bit compiled Lean target, 0..18446744073709551615. The range follows the compiled core, not the consuming process. Reject wrong types and out-of-range inputs before narrowing. Lean arithmetic retains word-width wraparound. Exact BigInteger for the 64-bit compiled Lean target, checked in 0..2^64-1. Required: Bind width to the compiled Lean target, not the consumer process; reject out-of-range values. |
 | `ISize` | `long` (input, result, field, callback input, callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | 64-bit compiled Lean target, -9223372036854775808..9223372036854775807. The range follows the compiled core, not the consuming process. Reject wrong types and out-of-range inputs before narrowing. Lean arithmetic retains word-width wraparound. Signed JVM value for the 64-bit compiled Lean target; both endpoints are preserved. Required: Bind signed width to the compiled Lean target and record architecture explicitly. |
 | `Fin n` | `java.math.BigInteger checked against the declared bound` (input); `BigInteger below the declared bound` (result); `java.math.BigInteger checked against the field's closed bound` (field); `The target's Nat representation, checked against the declared bound before a returned Lean closure or host callback consumes it` (callback input); `The target's Nat representation, checked against the declared bound before a host reply is reconstructed or projected from Lean` (callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Use BigInteger with the exact closed bound, including inside Array/List/Option/Prod/Except compositions, plain records and active variant fields. Empty containers, absent options and inactive Fin 0 branches are valid; present Fin 0 values are rejected. Rejections preserve caller values and name the failing path and bound. Host-produced Nat carriers are checked against the compiler-derived bound before Lean reconstructs Fin. Lean-produced Fin values cross as their proof-erased Nat carriers. Rejection never synthesizes a default Fin value or proof. Required: Keep the bound and validate it before erasing proof fields. Fin 0 has no constructible value. |
-| `Subtype / {x // p x}` | `BigInteger, String and byte[] or BigInteger, String and ByteArray, checked by the exported Lean validator and constructed by the adapter before dispatch; also in generated structural containers; also in tested acyclic records and variants` (input); `the base value projected from the proof-backed Lean result; also in generated structural containers; also in tested acyclic records and variants` (result); `corresponding Java or Kotlin primitive value in generated records and sealed variant cases across all nineteen tested bases; no proof field; the closed GenericNat record carries its proof-erased Positive value beside a retained Nat marker; the tested acyclic owned Bundle preserves this checked field beside explicit resource identities` (field); `base values checked by the selected constructor in returned-closure inputs` (callback input); `base values from a host callback checked by Lean with an explicit typed recovery` (callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Pass the primitive base value, including inside Array, List, Option, Prod and Except containers using their generated host representations. Each present Subtype leaf uses the selected checked Lean constructor; accepted normalization reaches the export. A rejected leaf fails the call without changing the input; later valid calls still work. Results expose the proof-backed base values. Transparent aliases and the tested closed List specialization keep their constructor choices. In Java and Kotlin, checked nominal fields preserve all nineteen tested primitive representations with 64-bit machine words: the generated Unit singleton, boolean, int for UInt8 and UInt16, long for UInt32, BigInteger for UInt64, Nat, Int and USize, byte, short, int and long for the signed fixed-width integers, long for ISize, float and double including signed zero, String, byte[] for ByteArray and int Unicode scalars for Char. Generated records and sealed variant cases carry the payloads without proof fields; the Lean Pair record is renamed PacketPair to avoid the generated tuple class. Host conversions reject out-of-range unsigned values, negative Nat values, surrogate characters, invalid UTF-16 text and null payloads before Lean runs. Each input site keeps its selected checked constructor, including distinct normalizing choices for the same record. Copied results project existing Lean values without selecting or running an input constructor. In Java and Kotlin, checked nominal fields preserve all nineteen tested primitive representations with 64-bit machine words: the generated Unit singleton, boolean, int for UInt8 and UInt16, long for UInt32, BigInteger for UInt64, Nat, Int and USize, byte, short, int and long for the signed fixed-width integers, long for ISize, float and double including signed zero, String, byte[] for ByteArray and int Unicode scalars for Char. Generated records and sealed variant cases carry the payloads without proof fields; the Lean Pair record is renamed PacketPair to avoid the generated tuple class. Host conversions reject out-of-range unsigned values, negative Nat values, surrogate characters, invalid UTF-16 text and null payloads before Lean runs. Each input site keeps its selected checked constructor, including distinct normalizing choices for the same record. Copied results project existing Lean values without selecting or running an input constructor. GenericNat is the concrete GenericCarrier Nat alias: its value field crosses without a proof, each named specialization retains its selected plusOne or plusTwo constructor, and copied results carry no constructor. In the tested acyclic owned Bundle, the selected constructor validates the checked field before a successful transferred-input handoff; rejection leaves ownership unchanged, and later valid calls recover. .NET and JVM use generated WithRecovery values; native PHP uses with_recovery(callback, value); WIT typed registration takes an owned copied recovery. Recovery is validated before application execution and is never successful output. Returned Lean closures validate selected Subtype inputs before invoking their body. Required: Generate a checked constructor when validation is executable; require explicit decisions for non-decidable predicates. |
-| `Checked records and closed Nat indices` | `Generated Java record with BigInteger and BigInteger[] payload fields; also carries the tested proof-free inherited Span, Ticket and Stamped record chain with nested parent subobjects preserved; also carries the tested proof-free Envelope/Step mutually recursive graph with nominal identities and active variants preserved; Nominal zero-component Java Witness record; Token keeps its generated Unit component and Marker remains a distinct zero-component record; borrowed or transferred Booking/Claim payload with a live Ticket owner` (input); `Generated Java record with BigInteger and BigInteger[] payload fields; also carries the tested proof-free inherited Span, Ticket and Stamped record chain with nested parent subobjects preserved; also carries the tested proof-free Envelope/Step mutually recursive graph with nominal identities and active variants preserved; Nominal zero-component Java Witness result; Token keeps its generated Unit component and Marker remains a distinct zero-component record; leased proof-free Booking/Claim payload; standalone result-only Claim` (result); `Generated Java Packet record with BigInteger digit and word fields nested inside Holder and ChoicePacket; no proof field; also carries the tested proof-free inherited Span, Ticket and Stamped record chain with nested parent subobjects preserved; also carries the tested proof-free Envelope/Step mutually recursive graph with nominal identities and active variants preserved; copied checked Window field inside the resource-bearing owned Booking` (field); `generated proof-free record values checked by the selected constructor in returned-closure inputs; proof-free Claim with a live Ticket owner at synchronous host arguments and checked returned-closure inputs` (callback input); `generated proof-free record values from a host callback checked by Lean through an explicit typed recovery; checked host Claim reply or proof-free returned Lean closure result with the Ticket owner retained` (callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Pass the generated record's runtime payload fields, without proof values. The selected Lean constructor checks each input and may normalize it; rejection identifies the parameter and constructor and preserves caller data. Results contain copied payload fields with proofs erased. Both ordinary and independently reviewed packages, including standalone result-only packages, passed installed checks. The tested Packet carries a Fin 10 digit and a checked Nat Subtype word as BigInteger values. Holder nests Packet, and ChoicePacket carries it in the active Choice branch. Generated Java and Kotlin adapters apply the exact Packet and nested Word constructors selected at each direct, repeated, array, list, option, tuple, result, Holder and Choice input site. Rejected calls preserve the complete caller graph and later valid calls recover. Packet arrays and options returned by Lean contain proof-free payloads without input-constructor selections. The tested Span, Ticket and Stamped inheritance chain remains a chain of nested parent subobjects rather than flattened fields. Generated adapters preserve the parent aliases and public nominal identities, erase the ordered, linked and stamped proof fields, apply the exact per-site Span, Word, Ticket and Stamped constructors in dependency order, retain independent choices for repeated parameters, check the nested Fin 8 mark, preserve rejected caller values and recover on the next valid call. Full packages check inputs and proof-free results; result-only packages project the same inherited payloads without input-constructor metadata. The tested checked-record graphs preserve nominal identity through a self-recursive Packet and a mutually recursive Envelope ↔ Step pair, including aliases, Array and Option wrappers, active variant branches, exact Nat Subtype constructors and Fin 3 fields. Generated adapters validate every selected input site in dependency order, erase proof fields, expose constructor-free copied results, preserve rejected caller graphs and recover on the next valid call. Closed Bool, String and Nat indices remain authenticated type metadata rather than host fields. The generated C/GMP, C++ multiprecision, C# BigInteger, Java BigInteger and Kotlin BigInteger records expose only proof-free payloads. Full packages validate all eight indexed inputs through the exact selected Lean constructors, preserve rejected caller values, recover on the next valid call and return all eight proof-free results. Standalone result-only packages expose the same results without checked-input metadata. Proof-only Witness crosses as a nominal, non-null JVM object with no application payload: Java exposes a zero-component record and Kotlin a zero-property class. Token keeps its generated Unit member, plain empty Marker remains a distinct nominal type, Option presence stays explicit, arrays retain length and independent elements, and active or inactive Mark branches remain distinct. Full packages validate nullary checked constructors and exact rejection and recovery. Result-only packages project Lean-produced proof-erased values without input-constructor metadata. The proof-free host value carries bound and below as payload fields. Full packages validate each host input through the selected DependentRecords.mkDependent constructor, which rejects below >= bound before Lean code runs, preserve rejected caller values and return the exact proof-free result. Standalone result-only packages expose Lean-produced results without checked-input metadata. Independent owned checked-record acceptance adds the acyclic Booking/Window and Ticket/Claim forms only. Host-produced inputs use the selected mkWindow or mkClaim before ownership transfer or Lean entry; Lean-produced values omit proofs. Full packages also check synchronous host replies and returned-closure inputs, preserve rejected caller values and recover on later valid calls. Standalone result-only packages expose Claim results without input-constructor, transfer or callback metadata. Earlier composition limits still apply to those earlier fixtures. Pass the generated record's runtime payload fields, without proof values. The selected Lean constructor checks each input and may normalize it; rejection identifies the parameter and constructor and preserves caller data. Results contain copied payload fields with proofs erased. Both ordinary and independently reviewed packages, including standalone result-only packages, passed installed checks. The tested Packet carries a Fin 10 digit and a checked Nat Subtype word as BigInteger values. Holder nests Packet, and ChoicePacket carries it in the active Choice branch. Generated Java and Kotlin adapters apply the exact Packet and nested Word constructors selected at each direct, repeated, array, list, option, tuple, result, Holder and Choice input site. Rejected calls preserve the complete caller graph and later valid calls recover. Packet arrays and options returned by Lean contain proof-free payloads without input-constructor selections. The tested Span, Ticket and Stamped inheritance chain remains a chain of nested parent subobjects rather than flattened fields. Generated adapters preserve the parent aliases and public nominal identities, erase the ordered, linked and stamped proof fields, apply the exact per-site Span, Word, Ticket and Stamped constructors in dependency order, retain independent choices for repeated parameters, check the nested Fin 8 mark, preserve rejected caller values and recover on the next valid call. Full packages check inputs and proof-free results; result-only packages project the same inherited payloads without input-constructor metadata. The tested checked-record graphs preserve nominal identity through a self-recursive Packet and a mutually recursive Envelope ↔ Step pair, including aliases, Array and Option wrappers, active variant branches, exact Nat Subtype constructors and Fin 3 fields. Generated adapters validate every selected input site in dependency order, erase proof fields, expose constructor-free copied results, preserve rejected caller graphs and recover on the next valid call. Independent owned checked-record acceptance adds the acyclic Booking/Window and Ticket/Claim forms only. Host-produced inputs use the selected mkWindow or mkClaim before ownership transfer or Lean entry; Lean-produced values omit proofs. Full packages also check synchronous host replies and returned-closure inputs, preserve rejected caller values and recover on later valid calls. Standalone result-only packages expose Claim results without input-constructor, transfer or callback metadata. Earlier composition limits still apply to those earlier fixtures. .NET and JVM use generated WithRecovery values; native PHP uses with_recovery(callback, value); WIT typed registration owns a copied recovery record. Recovery is checked before callback entry or application execution and is never successful output. Returned Lean closures apply the selected record and nested field constructors before their body. Independent owned checked-record acceptance adds the acyclic Booking/Window and Ticket/Claim forms only. Host-produced inputs use the selected mkWindow or mkClaim before ownership transfer or Lean entry; Lean-produced values omit proofs. Full packages also check synchronous host replies and returned-closure inputs, preserve rejected caller values and recover on later valid calls. Standalone result-only packages expose Claim results without input-constructor, transfer or callback metadata. Earlier composition limits still apply to those earlier fixtures. Required: Construct inputs only through the selected safe Lean constructor over the exact payload fields. Preserve closed indices and per-site choices; project proof-backed results without fabricating proofs. |
-| `Dependent parameters and results` | `the profile's ordinary Nat values for the bound and Fin payload; payload < the live earlier bound` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Pass the bound and Fin payload through the profile's ordinary Nat representation. The adapter enforces payload < the live earlier bound before Lean entry; no proof value crosses the host boundary. Required: Preserve the dependency through a checked lowering or a reviewed exclusion; never discard it as an implicit argument. |
+| `Subtype / {x // p x}` | `BigInteger, String and byte[] or BigInteger, String and ByteArray, checked by the exported Lean validator and constructed by the adapter before dispatch; also in generated structural containers; also in tested acyclic records and variants` (input); `the base value projected from the proof-backed Lean result; also in generated structural containers; also in tested acyclic records and variants` (result); `corresponding Java or Kotlin primitive value in generated records and sealed variant cases across all nineteen tested bases; no proof field; the closed GenericNat record carries its proof-erased Positive value beside a retained Nat marker; the tested acyclic owned Bundle preserves this checked field beside explicit resource identities` (field); `base values checked by the selected constructor in returned-closure inputs` (callback input); `base values from a host callback checked by Lean with an explicit typed recovery` (callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Required: Generate a checked constructor when validation is executable; require explicit decisions for non-decidable predicates. [Tested scope](../reference/type-evidence.md#subtypes-java) |
+| `Checked records and closed Nat indices` | `Generated Java record with BigInteger and BigInteger[] payload fields; also carries the tested proof-free inherited Span, Ticket and Stamped record chain with nested parent subobjects preserved; also carries the tested proof-free Envelope/Step mutually recursive graph with nominal identities and active variants preserved; Nominal zero-component Java Witness record; Token keeps its generated Unit component and Marker remains a distinct zero-component record; borrowed or transferred Booking/Claim payload with a live Ticket owner` (input); `Generated Java record with BigInteger and BigInteger[] payload fields; also carries the tested proof-free inherited Span, Ticket and Stamped record chain with nested parent subobjects preserved; also carries the tested proof-free Envelope/Step mutually recursive graph with nominal identities and active variants preserved; Nominal zero-component Java Witness result; Token keeps its generated Unit component and Marker remains a distinct zero-component record; leased proof-free Booking/Claim payload; standalone result-only Claim` (result); `Generated Java Packet record with BigInteger digit and word fields nested inside Holder and ChoicePacket; no proof field; also carries the tested proof-free inherited Span, Ticket and Stamped record chain with nested parent subobjects preserved; also carries the tested proof-free Envelope/Step mutually recursive graph with nominal identities and active variants preserved; copied checked Window field inside the resource-bearing owned Booking` (field); `generated proof-free record values checked by the selected constructor in returned-closure inputs; proof-free Claim with a live Ticket owner at synchronous host arguments and checked returned-closure inputs` (callback input); `generated proof-free record values from a host callback checked by Lean through an explicit typed recovery; checked host Claim reply or proof-free returned Lean closure result with the Ticket owner retained` (callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Required: Construct inputs only through the selected safe Lean constructor over the exact payload fields. Preserve closed indices and per-site choices; project proof-backed results without fabricating proofs. [Tested scope](../reference/type-evidence.md#checked-records-java) |
+| `Dependent parameters and results` | `the profile's ordinary Nat values for the bound and Fin payload; payload < the live earlier bound` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Required: Preserve the dependency through a checked lowering or a reviewed exclusion; never discard it as an implicit argument. [Tested scope](../reference/type-evidence.md#dependent-signatures-java) |
 | `Recursive copied structures` | `Named records and sealed constructor cases; typed arrays, Option<T>, Result<T, E> and Pair<A, B>` (input, result, field); `Named Java records and constructors, typed arrays, SAM callbacks and AutoCloseable LeanClosure values` (callback input, callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Named records and sealed cases preserve recursive fields without JSON or numeric tags. Wide constructors use typed builders. Arrays remain mutable; results own independent storage. Cycles, null payloads and invalid cases reject. Conversions enforce 128 value levels, 262,144 visited values and separate 16 MiB copy budgets; partial outputs are released on failure. Recursive records, variants and aliases retain distinct typed Java and Kotlin representations and independently copied storage. Reply scopes retain buffers until native copying finishes. Throwable identity survives cleanup. Malformed native output retires the shared runtime. Owned closures defer release during active calls and Cleaner reclamation releases abandoned identities. Required: Bound nesting and allocation; reject host cycles unless the declared identity model supports them. |
 | `Polymorphic exports` | `Concrete static JVM method for each configured specialization, called from Java and Kotlin` (signature); `A concrete exported function over the selected named record, List or Option specialization` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Each configured type application becomes a distinct monomorphic host function. The unspecialized Lean declaration is absent. Name a closed generic structure application with an abbrev to get a host record with instantiated fields. Configured functions over these records, List aliases and Option aliases use ordinary concrete signatures. Array-valued fields and arrays of alias-named records use the host's ordinary array representation with recursive element checks. Call the concrete export with its selected value; Lean fixes the configured type before compilation and no runtime type token crosses the host boundary. Required: Deliver checked finite specializations; record open-generic gaps without using an untyped transport. |
 | `Implicit arguments {α}` | `Concrete host signature with no runtime type argument` (signature); `A concrete exported host signature whose implicit Lean type argument was fixed before compilation` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Lean elaboration supplies configured type arguments before native compilation; the host passes no placeholder value. Call the concrete export with its selected value; Lean fixes the configured type before compilation and no runtime type token crosses the host boundary. Required: Separate erased type arguments from implicit runtime values; resolve them from elaborated information. |
 | `Instance arguments [C α]` | `Concrete host signature with the Lean-selected instance dictionary erased` (signature); `A concrete exported function whose selected type-class dictionary is compiled into the specialization` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Lean synthesizes the selected dictionary before native compilation. The host cannot provide or replace it. Call the concrete export normally; the configured dictionary is already selected and no dictionary token crosses the host boundary. Required: Specialize or supply the selected dictionary without changing runtime behavior. |
-| `Prop / theorem / proof arguments` | `erased; no host argument` (input); `no runtime result; a proof-valued export is refused` (result); `erased; no host field` (field); `erased; no host callback argument` (callback input); `erased; no host callback result` (callback result); `proof-free public signature` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Proof-only parameters, fields and synchronous callback positions consume no host storage; public signatures omit them, and proof-valued exports are rejected rather than represented by null, Unit, defaults or fabricated proofs. Required: Record theorem identity and assumptions. Erasure does not remove the need to check a runtime refinement. |
+| `Prop / theorem / proof arguments` | `erased; no host argument` (input); `no runtime result; a proof-valued export is refused` (result); `erased; no host field` (field); `erased; no host callback argument` (callback input); `erased; no host callback result` (callback result); `proof-free public signature` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Required: Record theorem identity and assumptions. Erasure does not remove the need to check a runtime refinement. [Tested scope](../reference/type-evidence.md#proof-erasure-java) |
 | `Optional parameter with default` | `Generated no-argument overload plus the full typed overload` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Omit the argument to select the authenticated Lean default. Supplying the default explicitly remains a supplied value; Option.none, Unit and explicit host null keep their own representations and validation. Required: Apply only the declared default; distinguish omitted input from a supplied Option.none. |
-| `Explicit nullable host value` | `boxed @Nullable T; Option<T> remains explicit None/Some` (input, result, field, callback input, callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | `boxed @Nullable T; Option<T> remains explicit None/Some`. Only the declared HostNull null constructor uses the nullable branch; source Option, Unit, erased proofs and omitted/default arguments retain their own representations. Required: Select an explicit host projection; null does not stand for every missing, erased or unsupported value. |
+| `Explicit nullable host value` | `boxed @Nullable T; Option<T> remains explicit None/Some` (input, result, field, callback input, callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Required: Select an explicit host projection; null does not stand for every missing, erased or unsupported value. [Tested scope](../reference/type-evidence.md#explicit-null-java) |
 | `IO α` | No host mapping recorded | Ordinary source: Not audited. Reviewed IR: Not audited | Required: Executing IO is not automatically asynchronous. Preserve effect order and exceptions. |
 | `EIO ε α` | No host mapping recorded | Ordinary source: Not audited. Reviewed IR: Not audited | Required: Preserve typed failures separately from transport validation and unexpected traps. |
 | `Declared failure contract` | No host mapping recorded | Ordinary source: Not audited. Reviewed IR: Not audited | Required: Project every declared error and payload; preserve trap or poisoned-runtime handling separately. |
@@ -1377,6 +1364,8 @@ Alpha's `roundTrip` flips the Boolean and increments the count while preserving 
 `Box` and `OwnedTransform` implement `AutoCloseable`. Use try-with-resources so an exception still releases both. Repeated `close()` is harmless; a later operation raises `DisposedResourceException`. `Box.identity()` returns the original wrapper.
 
 ## Errors and troubleshooting
+
+This section describes the Alpha fixture. `CallbackThrewException`, `DisposedResourceException`, and `LEAN_BRIDGE_NATIVE_ROOT` exist only in its generated code; ordinary packages report failures as their own sections above describe.
 
 - Callback failures raise `CallbackThrewException`; `getCause()` retains the original Java exception. The example verifies that cause.
 - Other reported Lean/native failures raise `LeanBridgeException` or its generated subclasses.

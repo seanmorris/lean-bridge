@@ -4,6 +4,8 @@
  * @file
  */
 
+import { instrumentRuntime } from "./graph-browser-helpers.mjs";
+import { observeExit, exitSnapshot } from "./static-audit.mjs";
 import assert from "node:assert/strict";
 import { access, mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -31,7 +33,7 @@ const report = {
 	, base: base.pathname, status: "running"
 	, browser: browser.version(), viewport
 	, method: "Each cold page uses a fresh Chromium context. Actual decoded response bodies are summed once per URL; JavaScript gzip estimates sum per-file gzip level 9 sizes. Timings use the browser navigation clock. Long tasks use PerformanceObserver. Load and heap measurements are observations, not cross-machine performance gates."
-	, moduleCachePolicy: "Myers keeps one imported runtime module and initialized Wasm instance per browser document. Route departure releases prepared solver handles, editor listeners, observers, and timers. The runtime module and Wasm linear memory remain cached for return visits; full reload creates a new document."
+	, moduleCachePolicy: "Myers keeps one imported runtime module and initialized Wasm instance per browser document. Route departure releases prepared solver handles, editor listeners, observers, and timers. Each new document initializes its own Wasm memory."
 	, benchmark: "The existing five-warmup, 100-sample Lean/JavaScript workload is unchanged and is checked by the integration suite. This audit leaves its section offscreen and does not run it."
 	, pages: [], memory: { snapshots: [] }
 };
@@ -85,7 +87,7 @@ const measurePage = async (path, hasWasm) => {
 	try
 	{
 		await page.goto(new URL(path, base).href);
-		await page.waitForFunction(() => globalThis.performance.getEntriesByName("site-hydrated").length > 0);
+		await page.waitForFunction(() => globalThis.performance.getEntriesByName("site-ready").length > 0);
 		if(hasWasm) await ready(page);
 		await page.waitForLoadState("networkidle");
 		await settle(page);
@@ -106,7 +108,7 @@ const measurePage = async (path, hasWasm) => {
 			const state = globalThis.__sitePerformance;
 			return {
 				wasmReadyMs: state.wasmReadyMs
-				, hydratedMs: globalThis.performance.getEntriesByName("site-hydrated")[0].startTime
+				, readyMs: globalThis.performance.getEntriesByName("site-ready")[0].startTime
 				, domContentLoadedMs: navigation.domContentLoadedEventEnd
 				, loadMs: navigation.loadEventEnd
 				, longTaskCount: state.longTasks.length
@@ -145,59 +147,39 @@ const measureMemory = async () => {
 	await cdp.send("HeapProfiler.enable");
 	try
 	{
+		await instrumentRuntime(page);
 		await page.goto(demo);
 		await ready(page);
 		await page.waitForLoadState("networkidle");
-		await page.evaluate(async runtimeUrl => {
-			const runtime = await import(runtimeUrl);
-			const module = await runtime.initRuntime();
-			const live = new Set();
-			const prepare = module._lean_myers_prepare_c;
-			const release = module._lean_myers_release;
-			const audit = { live, prepared: 0, released: 0, invalidReleases: 0, module, marker: "same-document" };
-			module._lean_myers_prepare_c = (...args) => {
-				const handle = prepare(...args);
-				if(handle)
-				{ live.add(handle); audit.prepared++; }
-				return handle;
-			};
-			module._lean_myers_release = handle => {
-				if(!live.delete(handle)) audit.invalidReleases++;
-				audit.released++;
-				return release(handle);
-			};
-			globalThis.__myersResourceAudit = audit;
-		}, new URL("lean-myers/runtime.mjs", base).href);
 		const leave = async () => {
 			assert.equal(await page.locator("[data-benchmark-progress]").textContent(), "Waiting to enter view");
+			await observeExit(page);
 			await page.locator(".site-links a").filter({ hasText: /^Docs$/u }).click();
 			await page.waitForURL(docs);
 			await page.locator(".docs-layout").waitFor();
 			await settle(page);
 			assert.equal(await page.locator("#before-text").count(), 0, "The editor DOM leaves with its route");
-			assert.equal(await page.evaluate(() => globalThis.__myersResourceAudit.live.size), 0, "No prepared handles remain on Docs");
+			assert.equal((await exitSnapshot(page)).handles.live, 0, "No prepared handles remain on Docs");
 		};
 		const returnToDemo = async () => {
 			await page.goBack();
 			await page.waitForURL(demo);
 			await ready(page);
-			assert.equal(await page.evaluate(() => globalThis.__myersResourceAudit.marker), "same-document", "Visits must use client navigation");
+			assert.equal(await page.evaluate(() => globalThis.performance.getEntriesByType("navigation")[0].type), "back_forward");
 		};
 		const snapshot = async label => {
 			await settle(page);
 			await cdp.send("HeapProfiler.collectGarbage");
 			const heap = await cdp.send("Runtime.getHeapUsage");
 			const dom = await cdp.send("Memory.getDOMCounters");
-			const handles = await page.evaluate(() => {
-				const audit = globalThis.__myersResourceAudit;
-				return {
-						livePreparedHandles: audit.live.size
-						, prepared: audit.prepared, released: audit.released
-						, invalidReleases: audit.invalidReleases
-						, wasmLinearMemoryBytes: audit.module.HEAPU8.buffer.byteLength
-					, attachedElements: globalThis.document.querySelectorAll("*").length
-				};
-			});
+			const audit = (await exitSnapshot(page)).handles;
+			const handles = {
+				livePreparedHandles: audit.live
+				, prepared: audit.prepared, released: audit.released
+				, invalidReleases: audit.invalidReleases
+				, wasmLinearMemoryBytes: audit.wasmLinearMemoryBytes
+				, attachedElements: await page.locator("*").count()
+			};
 			const result = { label, heap, dom, ...handles };
 			report.memory.snapshots.push(result);
 			return result;
@@ -214,6 +196,7 @@ const measureMemory = async () => {
 			await leave();
 			const current = await snapshot(`docs-after-cycle-${cycle}`);
 			assert.equal(current.livePreparedHandles, 0);
+			assert.ok(current.prepared > 0, "Observed generated Myers leases");
 			assert.equal(current.prepared, current.released, "Every prepared Wasm handle has one release");
 			assert.equal(current.invalidReleases, 0, "No double or unowned releases");
 			assert.equal(current.attachedElements, baseline.attachedElements, "Attached Docs DOM stays constant");
@@ -231,7 +214,7 @@ const measureMemory = async () => {
 			, domNodeDelta: last.dom.nodes - baseline.dom.nodes
 			, listenerDelta: last.dom.jsEventListeners - baseline.dom.jsEventListeners
 			, offscreenBenchmarkRequests: 0
-			, heapScope: "CDP reports collected JavaScript heap and backing storage. Wasm linear memory is reported separately and intentionally stays cached. Heap byte deltas are observations; the gate checks balanced handles, stable DOM, and stable listener counts."
+			, heapScope: "CDP reports collected JavaScript heap and backing storage. Wasm linear memory is measured in the departing document. Heap byte deltas are observations; the gate checks balanced handles, stable DOM, and stable listener counts."
 		};
 	}
 	finally

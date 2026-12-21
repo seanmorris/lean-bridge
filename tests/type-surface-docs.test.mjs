@@ -15,9 +15,10 @@ import { readTypeSurface, typeSurfaceCells } from "../src/adoption/type-surface.
 import {
 	cellTypeCoverage, dependentCheckedRecordMatrixEvidenceIds
 	, dependentCheckedRecordMatrixProfiles, markdownRawHtml, renderTypeDocuments
-	, renderTypeNote, renderTypeTable, replaceTypeSection
-	, typeGuideProfiles, zeroPayloadMatrixEvidenceIds
-	, zeroPayloadMatrixProfiles
+	, renderTypeEvidenceBlock, renderTypeNote, renderTypeTable, replaceTypeSection
+	, scopedTypeNotes, typeEvidenceForms, typeEvidenceFragment, typeEvidenceHeading
+	, typeEvidenceNote, typeEvidencePath, typeGuideProfiles, typeNoteSentences
+	, zeroPayloadMatrixEvidenceIds, zeroPayloadMatrixProfiles
 } from "../scripts/generate-type-docs.mjs";
 import {
 	auditTypeSurfaceArchivePins, reconcileTypeSurfaceArchivePins
@@ -99,7 +100,7 @@ test("immutable archive pins agree with their retained indices", async () => {
 	assert.deepEqual(repaired.inventory, document);
 });
 
-test("every consumer table is generated and includes all 48 source forms exactly once", async () => {
+test("every consumer table is generated and includes every inventory source form exactly once", async () => {
 	const rendered = await renderTypeDocuments({ root, inventory });
 	const reference = await readFile(path.join(root, "docs/reference/types.md"), "utf8");
 	assert.match(reference, /^# Types and values\n/u);
@@ -121,6 +122,60 @@ test("every consumer table is generated and includes all 48 source forms exactly
 		assert.ok(source.indexOf("### Type conversions") < source.indexOf("## Start from a raw Lean package"));
 		assert.match(source, /### (?:Alpha example API|Scalar package example|Workshop example API)/u);
 		assert.equal(replaceTypeSection(source, renderTypeTable(inventory, profiles, path.posix.relative(path.posix.dirname(filename), "docs/reference/types.md"))), source);
+	}
+});
+
+test("the evidence page states every moved note once, under its positions, and each guide links to it", async () => {
+	const rendered = await renderTypeDocuments({ root, inventory });
+	assert.ok(docPages.some(page => page.source === typeEvidencePath), typeEvidencePath);
+	assert.equal(await readFile(path.join(root, typeEvidencePath), "utf8"), rendered.evidence);
+	const forms = Object.keys(typeEvidenceForms);
+	assert.deepEqual(forms, ["checked-record", "subtype", "dependent", "host-null", "proof"]);
+	const headings = rendered.evidence.split("\n").filter(line => line.startsWith("### "));
+	assert.equal(headings.length, Object.keys(typeGuideProfiles).length * forms.length);
+	assert.equal(new Set(headings).size, headings.length);
+	for(const [filename, profiles] of Object.entries(typeGuideProfiles))
+	{
+		const source = rendered.documents[filename];
+		const reference = path.posix.relative(path.posix.dirname(filename), typeEvidencePath);
+		assert.match(section(source), /\n\nTested scope for [^\n]+: \[checked records\]\([^\n]+\. Each linked block states the hosted acceptance and what remains outside it\.\n\n\| Lean type or source form /u, filename);
+		assert.doesNotMatch(section(source), /acceptance\]\([^)]*\) covers /u, filename);
+		for(const shape of document.shapes)
+		{
+			const line = row(source, shape.lean);
+			const moved = forms.includes(shape.id);
+			// The same five forms link out in every guide, and no other row does.
+			assert.equal(line.includes("[Tested scope]("), moved, `${filename}: ${shape.id}`);
+			if(!moved) continue;
+			const target = `${reference}#${typeEvidenceFragment(shape.id, filename)}`;
+			assert.ok(line.endsWith(` [Tested scope](${target}) |`), `${filename}: ${shape.id}`);
+			assert.equal(line.split("|").at(-2).trim().indexOf("Required: "), 0, `${filename}: ${shape.id}`);
+			assert.ok(section(source).includes(`](${target})`), `${filename}: ${shape.id}`);
+			const block = renderTypeEvidenceBlock(inventory, filename, shape.id, cells);
+			assert.equal(rendered.evidence.split(block).length, 2, `${filename}: ${shape.id}`);
+			assert.ok(block.startsWith(`### ${typeEvidenceHeading(shape.id, filename)}\n\n[`), `${filename}: ${shape.id}`);
+			const selected = cells.filter(cell => cell.shape === shape.id && profiles.includes(cell.profile));
+			const groups = scopedTypeNotes(selected, profiles);
+			for(const cell of selected.filter(item => item.conversionNote))
+			{
+				// Rendering adds code formatting only.
+				assert.equal(typeEvidenceNote(cell).replaceAll("`", "")
+					, cell.conversionNote.replaceAll("`", "").replace(/\s+/gu, " ").trim(), cell.id);
+				// No claim lost: each sentence is stated once, under a scope that includes this cell.
+				for(const sentence of typeNoteSentences(typeEvidenceNote(cell)))
+				{
+					const stating = groups.filter(group => group.sentences.includes(sentence));
+					assert.equal(stating.length, 1, `${cell.id}: ${sentence}`);
+					assert.ok(stating[0].cells.some(member => member.id === cell.id), `${cell.id}: ${sentence}`);
+				}
+			}
+			// None added: the block's list items are exactly the grouped note sentences.
+			const items = block.split("\n").filter(item => item.startsWith("- ")).map(item => item.slice(2));
+			assert.deepEqual(items, groups.flatMap(group => group.sentences), `${filename}: ${shape.id}`);
+			assert.equal(new Set(items).size, items.length, `${filename}: ${shape.id}`);
+			const labels = block.split("\n").filter(item => /^\*\*.+\*\*$/u.test(item));
+			assert.deepEqual(labels, groups.map(group => `**${group.label}**`), `${filename}: ${shape.id}`);
+		}
 	}
 });
 
@@ -194,10 +249,12 @@ test("zero-payload matrix closure binds every lane, route and documented boundar
 
 	const rendered = await renderTypeDocuments({ root, inventory });
 	const link = /zero-payload-checked-record-matrix-closure-20261022\.md/u;
-	for(const [path, source] of Object.entries(rendered.documents))
+	for(const path of Object.keys(rendered.documents))
 	{
-		assert.match(source, link, path);
-		assert.match(source
+		const block = renderTypeEvidenceBlock(inventory, path, "checked-record", cells);
+		assert.equal(rendered.evidence.split(block).length, 2, path);
+		assert.match(block, link, path);
+		assert.match(block
 			, /Fields, callback positions, owned positions and other zero-payload shapes remain outside/u
 			, path);
 	}
@@ -214,6 +271,7 @@ test("zero-payload matrix closure binds every lane, route and documented boundar
 		.replaceAll(`"${omitted}"`, `"${replacement}"`));
 	const refused = await renderTypeDocuments({ root, inventory: incomplete });
 	assert.doesNotMatch(refused.reference, link);
+	assert.doesNotMatch(refused.evidence, link);
 	for(const source of Object.values(refused.documents))
 		assert.doesNotMatch(source, link);
 	const authorGuides = ["docs/lean/existing-package.md"
@@ -249,10 +307,12 @@ test("dependent checked-record matrix binds every route and documented boundary"
 		, new Set(dependentCheckedRecordMatrixProfiles));
 	const rendered = await renderTypeDocuments({ root, inventory });
 	const link = /dependent-checked-record-promotion\.md/u;
-	for(const [path, source] of Object.entries(rendered.documents))
+	for(const path of Object.keys(rendered.documents))
 	{
-		assert.match(source, link, path);
-		assert.match(source
+		const block = renderTypeEvidenceBlock(inventory, path, "checked-record", cells);
+		assert.equal(rendered.evidence.split(block).length, 2, path);
+		assert.match(block, link, path);
+		assert.match(block
 			, /Fields, callbacks, owned positions, other dependent field kinds/u
 			, path);
 	}
@@ -269,6 +329,7 @@ test("dependent checked-record matrix binds every route and documented boundary"
 		.replaceAll(`"${omitted}"`, `"${replacement}"`));
 	const refused = await renderTypeDocuments({ root, inventory: incomplete });
 	assert.doesNotMatch(refused.reference, link);
+	assert.doesNotMatch(refused.evidence, link);
 	for(const source of Object.values(refused.documents))
 		assert.doesNotMatch(source, link);
 	}

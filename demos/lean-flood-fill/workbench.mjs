@@ -31,7 +31,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		{ name: "Fern key", short: "Fern", color: "#adf7b6", glyph: "◆" }
 		, { name: "Tide key", short: "Tide", color: "#72d8ff", glyph: "●" }
 		, { name: "Sun key", short: "Sun", color: "#ffd36e", glyph: "▲" }
-		, { name: "Rose key", short: "Rose", color: "#ff9fba", glyph: "■" }
+		, { name: "Rose key", short: "Rose", color: "#ffb1ac", glyph: "■" }
 	];
 	const DIRECTIONS = [
 		{ key: "up", label: "↑", dx: 0, dy: -1 }
@@ -182,7 +182,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 			, statusLabel: door.closed ? "closed" : "open"
 			, requirementGlyph: key?.glyph ?? "—"
 			, requirementLabel: key ? `requires ${key.name}` : "requires no key"
-			, color: key?.color ?? (door.closed ? "#73859a" : "#adf7b6")
+			, color: key?.color ?? (door.closed ? "#7b8fa6" : "#adf7b6")
 		};
 	};
 

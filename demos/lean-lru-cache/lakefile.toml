@@ -1,0 +1,6 @@
+name = "lru-cache"
+version = "1.0.0"
+
+[[lean_lib]]
+name = "RecentItems"
+roots = ["GalleryWords","LruCore","RecentItems"]

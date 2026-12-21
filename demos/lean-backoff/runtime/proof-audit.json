@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "checker": "Lean v4.32.2",
+  "assurance": "The exponential ceiling increases until capped. Each seeded sample is positive and bounded by that ceiling. Individual delays need not increase.",
+  "sourceFiles": {
+    "Backoff.lean": {
+      "bytes": 620,
+      "sha256": "a65fe28d984b60f38b6c66875f3b67ef8cbc7f2219a2a52ac24051336869d6a3"
+    },
+    "Proof.lean": {
+      "bytes": 725,
+      "sha256": "5182f8394a1bac49e4f549961038b7fd61e7aff28ee2a6d9627f4f474d256287"
+    }
+  },
+  "theorems": [
+    "bounded",
+    "grows",
+    "saturated",
+    "jitter",
+    "exported_delay"
+  ]
+}

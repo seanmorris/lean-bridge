@@ -21,7 +21,7 @@ const browser = await chromium.launch({
 
 try
 {
-	for(const { slug, entrypoint } of manifest.demos)
+	for(const { slug, entrypoint, runtimeKind, packageAdapter } of manifest.demos)
 	{
 		const page = await browser.newPage();
 		const errors = [];
@@ -29,14 +29,12 @@ try
 		const root = new URL(entrypoint, base);
 		const runtime = new URL("runtime.mjs", root).href;
 		const wasm = new URL(`runtime/${slug}.wasm`, root).href;
-		const fixture = new URL("__runtime-retry-check__.html", base).href;
+		// Use an inert response from the actual server. A fulfilled navigation
+		// has no network address and Chromium blocks LAN imports from it.
+		const fixture = new URL("manifest.json", base).href;
 		let failing = true;
 		let rejectedFetches = 0;
 		let successfulFetches = 0;
-		await page.route(fixture, route => route.fulfill({
-			contentType: "text/html"
-			, body: "<!doctype html><title>Runtime retry check</title>"
-		}));
 		await page.route(wasm, route => {
 			if(failing)
 			{
@@ -49,34 +47,47 @@ try
 		try
 		{
 			await page.goto(fixture);
-			const first = await page.evaluate(async url => {
+			assert.equal(runtimeKind, "package");
+			// Concurrent callers must share one attempt, even when it fails.
+			const rejected = await page.evaluate(async url => {
+				const load = () => import(url).then(api => (api.ready ?? api.initRuntime)?.());
+				const results = await Promise.allSettled([load(), load()]);
+				return results.every(result => result.status === "rejected");
+			}, runtime);
+			assert(rejected && rejectedFetches === 1, slug);
+			failing = false;
+			if(!packageAdapter)
+			{
+				// Direct re-exports need a fresh module registry; lazy adapters do not.
+				await page.reload();
+				const matched = await page.evaluate(async url => {
+					const workload = await import(url);
+					const bench = await workload.createBenchmark();
+					try
+					{ return Number.isFinite(bench.sample(0).leanMs); }
+					finally
+					{ bench.dispose(); }
+				}, new URL("benchmark-workload.mjs", root).href);
+				assert(matched && successfulFetches === 1, slug);
+				assert.deepEqual(errors, []);
+				console.log(`Runtime retry passed: ${slug}, failed import, reload, installed execution.`);
+				continue;
+			}
+			const shared = await page.evaluate(async url => {
 				globalThis.retryRuntime = await import(url);
 				globalThis.retryLoad = globalThis.retryRuntime.initRuntime ?? globalThis.retryRuntime.ready;
-				const results = await Promise.allSettled([globalThis.retryLoad(), globalThis.retryLoad()]);
-				return results.map(result => result.status);
+				const modules = await Promise.all([globalThis.retryLoad(), globalThis.retryLoad(), globalThis.retryLoad()]);
+				return modules.every(api => api === modules[0]);
 			}, runtime);
-			assert.deepEqual(first, ["rejected", "rejected"], `${slug}: the first shared initialization must fail`);
-			assert.equal(rejectedFetches, 2, `${slug}: one initialization attempts streaming and ArrayBuffer fetches`);
-			failing = false;
-			const retried = await page.evaluate(async () => {
-				const results = await Promise.all([
-					globalThis.retryLoad(), globalThis.retryLoad(), globalThis.retryLoad()
-				]);
-				return results.every(module => module === results[0] && module.HEAPU32.length > 0);
-			});
-			assert.equal(retried, true, `${slug}: concurrent retries must share one initialized module`);
-			assert.equal(successfulFetches, 1, `${slug}: retries must fetch Wasm once`);
-
+			assert(shared, slug);
 			const works = await page.evaluate(async name => {
 				const api = globalThis.retryRuntime;
 				const words = (...values) => Uint32Array.of(...values);
 				switch(name)
 				{
 					case "lean-dijkstra":
-						return (await api.shortestPath({
-								vertexCount: 1, offsets: words(0, 0), targets: words()
-								, weights: words(), start: 0, target: 0
-						}))[0] === 0;
+						return (await api.shortestPath({ vertexCount: 1, offsets: words(0, 0)
+							, targets: words(), weights: words(), start: 0, target: 0 }))[0] === 0;
 					case "lean-flood-fill":
 						return (await api.reachable({
 							vertexCount: 1, offsets: words(0, 0), targets: words()
@@ -142,7 +153,7 @@ try
 			await page.evaluate(async () => { await globalThis.retryLoad(); });
 			assert.equal(successfulFetches, 1, `${slug}: successful initialization must remain cached`);
 			assert.deepEqual(errors, [], `${slug}: handled initialization failures must not escape as page errors`);
-			console.log(`Runtime retry passed: ${slug}, shared failed attempt, shared retry, compiled execution.`);
+			console.log(`Runtime retry passed: ${slug}, shared failure, in-page retry, compiled execution.`);
 		}
 		finally
 		{ await page.close(); }

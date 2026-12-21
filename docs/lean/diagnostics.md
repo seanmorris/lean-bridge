@@ -18,7 +18,7 @@ This emits one machine-readable result. Use `--json --progress json` when retain
 | 1 | The command ran and failed. |
 | 2 | A capability or required decision blocked the command. |
 | 64 | CLI syntax or CLI configuration was invalid. |
-| 130 | The command was cancelled. |
+| 130 | The command was canceled. |
 
 A first interrupt cancels the active process and returns 130.
 
@@ -40,8 +40,8 @@ A first interrupt cancels the active process and returns 130.
 | `invalid-compiler-analysis` | Engine output, invocation identity, or source inputs changed. | Keep inputs stable and rerun. Preserve the diagnostic if it repeats. |
 | `analysis-configuration-unsupported` | Resources were configured without an aggregate ownership policy supported by public analysis. | Select an explicit `ownedAggregates` policy for owned-value analysis, or use the target's resource-only build route. Closure arities are supported. |
 | `invalid-specialization` | Lean could not resolve a configured type application or its instance dictionaries, or found an admitted or unreviewed implementation. | Read the compiler message. Check the leading type arguments and instances in [the specialization configuration](existing-package.md#export-concrete-specializations). |
-| `export-contract-mismatch` | A declared parameter count, ownership, lifetime, refinement policy or effect set differs from the implemented adapter. | Check [export contracts](existing-package.md#declare-export-contracts) against the compiled signature and selected profile. Required unsupported behavior needs an adapter implementation. |
-| `unsupported-subtype-refinement` | A checked `Subtype` constructor reached a component ABI that cannot validate it before dispatch. | Check the [refinement support table](existing-package.md#refinement-support-by-target). Structural containers, plain fields, finite recursive PHP-Wasm copied graphs, directional callbacks on supported targets and the tested borrowed, retained and transferred JavaScript owned record have installed acceptance. Owned callbacks, recursive or generic owned graphs, other owned hosts and generic-record Subtype fields require further support. |
+| `export-contract-mismatch` | A declared parameter count, ownership, lifetime, refinement policy, or effect set differs from the implemented adapter. | Check [export contracts](existing-package.md#declare-export-contracts) against the compiled signature and selected profile. Required unsupported behavior needs an adapter implementation. |
+| `unsupported-subtype-refinement` | A checked `Subtype` constructor reached a component ABI that cannot validate it before dispatch. | Check the [refinement support table](existing-package.md#refinement-support-by-target). That table lists the installed acceptance for each site and target. A `Subtype` inside owned callbacks, recursive owned graphs or generic record fields other than the closed `GenericNat` alias is rejected. |
 | `unused-export-contract` | A contract names no selected declaration or specialization. | Correct the exact export name or module/export selection. |
 | `contracts-require-elaboration` | Internal source-scanning tooling received contracts it cannot check. | Use compiler-backed `lean-bridge analyze` or the target's build command. |
 | `source-not-git` | The dry-run project is outside Git. | Initialize Git and commit the project inputs. |
@@ -50,7 +50,7 @@ A first interrupt cancels the active process and returns 130.
 | `lean-compiler-drift` | Compiler and runtime Git identities differ. | Rebuild using the matching pinned toolchain and runtime. |
 | `lean-metadata-extractor-failed` | The compiler metadata process failed or returned malformed JSON. | Read the retained compiler error. Keep the source and pinned toolchain stable; report extractor faults with the failing command. |
 | `invalid-elaborated-metadata` | The compiler report has an invalid shape or differs from its measured invocation. | Rebuild from the intended source with a matching engine. Do not supply edited metadata as a replacement. |
-| `lean-entry-elaboration-drift` | Fresh target compilation differs from the metadata used to generate adapters. | Check for changed source, toolchain, extractor or interface files, then build in fresh staging. |
+| `lean-entry-elaboration-drift` | Fresh target compilation differs from the metadata used to generate adapters. | Check for changed source, toolchain, extractor, or interface files, then build in fresh staging. |
 | `native-constructor-allocation-unsupported` | A compiler-emitted constructor allocation exceeds the pinned native allocator's limits or has nonconstant sizes. | Reduce the fields stored directly in that constructor, for example with an Array. See the [native allocation checks](../evidence/native-allocation-guard-20260922.md). |
 | `shared-runtime-package-unavailable` | The package step cannot find `main.mjs` and `main.wasm`. | Reinstall a [prepared CLI with its bundled runtime](setup.md#install-a-prepared-cli). Checkout users must complete the manual runtime build and set `LEAN_BRIDGE_RUNTIME_ROOT` to its `lazy` directory. |
 | `package-dependency-download-failed` | The isolated builder could not fetch a pinned input. | Check access to the named source and retry the same locked build. |

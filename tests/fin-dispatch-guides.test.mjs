@@ -43,7 +43,7 @@ test("each consumer guide cites its scalar entry-counter receipt once, with the 
 	}
 });
 
-test("the Java and Kotlin guides cite installed product and field acceptance and keep callbacks rejected", async () => {
+test("the Java and Kotlin guides cite installed product, field and callback acceptance", async () => {
 	for(const guide of ["docs/consume/java.md", "docs/consume/kotlin.md"])
 	{
 		const text = await readFile(guide, "utf8");
@@ -51,7 +51,9 @@ test("the Java and Kotlin guides cite installed product and field acceptance and
 		assert.ok(text.includes("Top-level parameters and results are supported, including inside `Array`, `List` and `Option`"), guide);
 		assert.ok(text.includes("Both ordinary-source and independently reviewed packages also check Fin inside pairs, active `Except` branches and plain record or variant fields, including Array/List/Option compositions."), guide);
 		assert.ok(text.includes("[hosted product and field checks](../evidence/fin-native-hosted-20261010/receipt.json)"), guide);
-		assert.ok(text.includes("`Fin` in callback signatures is rejected at build time."), guide);
+		assert.ok(text.includes("Synchronous callbacks and returned Lean functions also accept `Fin`."), guide);
+		assert.ok(text.includes("[hosted callback checks](../evidence/callback-fin-remaining-hosted-20261028/index.json)"), guide);
+		assert.ok(!text.includes("`Fin` in callback signatures is rejected at build time."), guide);
 		assert.ok(!text.includes("installed acceptance for those shapes is not yet recorded"), guide);
 	}
 });

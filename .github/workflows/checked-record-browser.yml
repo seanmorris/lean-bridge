@@ -29,6 +29,15 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/*
+            /docs/evidence/*.json
+            /docs/evidence/*.md
+            /docs/evidence/*.xml
+            /docs/evidence/*/index.json
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -42,6 +51,7 @@ jobs:
       - name: Install compiler and archive dependencies
         timeout-minutes: 20
         run: |
+          bash scripts/prepare-browser-runner.sh
           sudo apt-get update
           sudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev pkg-config python3 ripgrep xz-utils zstd
       - name: Install dependencies and pinned compiler tools

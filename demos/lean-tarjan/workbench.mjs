@@ -133,7 +133,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 			const coordinates = collapsed ? groupPositions.get(item.nodes[0].id) || layout.positions[item.index] : item;
 			const card = element("button", collapsed ? "component-card" : "module-card");
 			card.type = "button";
-			card.style.setProperty("--group", group?.color || "#8fa7bf");
+			card.style.setProperty("--group", group?.color || "#9eb2c9");
 			card.style.left = `${coordinates.x * width}px`;
 			card.style.top = `${coordinates.y * height}px`;
 			const selected = collapsed ? focus === item.index : selectedId === item.id;
@@ -193,7 +193,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 			svg.append(path);
 		}
 		byId("graph-label").textContent = collapsed ? "Collapsed group graph" : "Original module graph";
-		byId("graph-title").textContent = collapsed ? "The dependencies between groups" : "Every module, every import";
+		byId("graph-title").textContent = collapsed ? "The dependencies between groups" : "All modules and their imports";
 		byId("graph-hint").textContent = collapsed
 			? "Each card stands for a whole group. Loops stay inside the cards; arrows between groups form a directed acyclic graph."
 			: "Select a module to edit its imports. Select a group to highlight all its members.";

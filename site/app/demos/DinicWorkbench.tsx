@@ -4,6 +4,7 @@
  * @file
  */
 
+import { DemoIntro } from "../components/DemoIntro";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { createNetworkSession, getBrowserNetworkSession } from "../../../demos/lean-dinic/network-session.mjs";
@@ -211,10 +212,10 @@ export default function DinicWorkbench({ artifactBase }: {artifactBase: string})
 					: "The total matches the initial example. The highlighted cut still limits throughput, despite the capacity edits.");
 
 	return <>
-		<header className="hero"><div><p className="eyebrow"><span className="pulse" /> Lean 4 → WebAssembly</p><h1>How much gets through?<br /><em>Find the bottleneck.</em></h1></div><p className="lede">Each link has a capacity. Dinic finds the most flow the network can carry from its source to its sink, then identifies a set of links that proves no larger total can get through.</p></header>
-		<section className="reading-guide" aria-labelledby="guide-title"><div><p className="label">How to read it</p><h2 id="guide-title">Follow the flow.<br /><em>Inspect the limit.</em></h2></div><ol><li><span>1</span><div><b>Read flow / capacity</b><p>A link marked 4 / 6 carries four units per second and has room for six.</p></div></li><li><span>2</span><div><b>Find the highlighted cut</b><p>These links cross from the source side to the sink side. Their total capacity equals the maximum flow.</p></div></li><li><span>3</span><div><b>Widen a bottleneck</b><p>Increase a highlighted link's capacity. Watch throughput change and see which links limit the new total.</p></div></li></ol></section>
+		<DemoIntro slug="lean-dinic">Each link has a capacity. Dinic finds the most flow the network can carry from its source to its sink, then identifies a set of links that proves no larger total can get through.</DemoIntro>
+		<section className="demo-steps" aria-label="Steps for this demo"><ol><li><span>1</span><div><b>Read flow / capacity</b><p>A link marked 4 / 6 carries four units per second and has room for six.</p></div></li><li><span>2</span><div><b>Find the highlighted cut</b><p>These links cross from the source side to the sink side. Their total capacity equals the maximum flow.</p></div></li><li><span>3</span><div><b>Widen a bottleneck</b><p>Increase a highlighted link's capacity. Watch throughput change and see which links limit the new total.</p></div></li></ol></section>
 		<section className="theme-lab flow-lab" aria-labelledby="lab-title">
-			<div className="lab-heading"><div><p className="label">Interactive proof adapter</p><h2 id="lab-title">Network capacity workbench</h2></div><p id="runtime-status" className={`runtime-status${state.status === "error" ? " failed" : ""}`} role="status">{state.status === "error" ? "Lean/Wasm could not solve this network" : ready ? `Lean/Wasm ready · ${result!.milliseconds.toFixed(2)} ms` : "Updating the Lean flow and cut…"}</p></div>
+			<div className="lab-heading"><div><h2 id="lab-title">Network capacity workbench</h2></div><p id="runtime-status" className={`runtime-status${state.status === "error" ? " failed" : ""}`} role="status">{state.status === "error" ? "Lean/Wasm could not solve this network" : ready ? `Lean/Wasm ready · ${result!.milliseconds.toFixed(2)} ms` : "Updating the Lean flow and cut…"}</p></div>
 			<div className={`flow-workbench${paused ? " motion-paused" : ""}`}>
 				<div className="result-summary" aria-live="polite"><div><p className="label">Maximum flow = minimum cut</p><h3 id="result-title">{resultTitle}</h3><p id="result-copy">{resultCopy}</p></div><dl className="summary-metrics"><div><dt>Maximum flow</dt><dd><span id="flow-value">{result?.answer.value ?? "—"}</span><small>units / s</small></dd></div><div><dt>Minimum cut</dt><dd><span id="cut-value">{result?.answer.cutCapacity ?? "—"}</span><small>units / s</small></dd></div></dl></div>
 				<div className="try-toolbar"><div><span className="try-label">Try one change</span><p id="try-copy">{widened.capacity >= 9 ? `C → Sink now has capacity ${widened.capacity}. Select any link to test the new limit, or reset the example.` : `Try raising C → Sink from ${widened.capacity} to 9. In the original example, this moves the bottleneck to the source links.`}</p></div><button id="widen-bottleneck" type="button" disabled={!ready || widened.capacity >= 9} onClick={() => session.current?.widen()}>Widen C → Sink to 9 <span aria-hidden="true">↗</span></button></div>
@@ -223,7 +224,7 @@ export default function DinicWorkbench({ artifactBase }: {artifactBase: string})
 						<p className="pan-note" hidden={!dimensions.overflowing}>Swipe the network sideways to see every relay.</p>
 						<div ref={scroll} className="network-scroll"><div ref={canvas} id="network-canvas" className="network-canvas" aria-busy={!ready}>
 							<svg ref={svg} id="network-svg" className="network-svg" viewBox="0 0 900 460" aria-hidden="true">
-								<defs>{[["flow", "#8dded9"], ["cut", "#ffad9e"], ["idle", "#617184"]].map(([name, color]) => <marker key={name} id={`dinic-arrow-${name}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L9,5 L1,9 Z" fill={color} /></marker>)}</defs>
+								<defs>{[["flow", "#9fe3d9"], ["cut", "#ffb1ac"], ["idle", "#586a82"]].map(([name, color]) => <marker key={name} id={`dinic-arrow-${name}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,1 L9,5 L1,9 Z" fill={color} /></marker>)}</defs>
 								{result && <>
 									{regions.map(({ vertex, ...box }) => <rect key={vertex} {...box} className={result.answer.sourceSide[vertex] ? "source-region" : "sink-region"} />)}
 									{boundaries.filter(([left, right]) => Boolean(result.answer.sourceSide[left]) !== Boolean(result.answer.sourceSide[right])).map(([, , path]) => <path key={path} d={path} className="cut-boundary" />)}
@@ -268,7 +269,7 @@ export default function DinicWorkbench({ artifactBase }: {artifactBase: string})
 					{state.status === "error" && <button type="button" className="retry-flow" onClick={() => controller.current?.schedule(snapshot.network, true)}>Retry Lean solver</button>}
 					</aside>
 				</div>
-				<div className="cut-explanation"><span className="cut-mark" aria-hidden="true">=</span><div><h3 id="equality-title">{result ? `${result.answer.value} units can get through. No flow can exceed ${result.answer.cutCapacity}.` : "Two ways to certify the same number."}</h3><p id="equality-copy">{result ? `Lean returned a flow that respects every link's capacity and balances each relay. The highlighted cut has capacity ${cutEdges(result).map(edge => edge.capacity).join(" + ") || "0"} = ${result.answer.cutCapacity}, which bounds every possible flow through this network.` : "The returned flow shows how much can get through. A cut with that capacity proves that no larger flow is possible."}</p></div></div>
+				<div className="cut-explanation"><span className="cut-mark" aria-hidden="true">=</span><div><h3 id="equality-title">{result ? `The flow carries ${result.answer.value} and the cut allows ${result.answer.cutCapacity}, so no larger flow exists.` : "A flow and a cut with the same total"}</h3><p id="equality-copy">{result ? `Lean returned a flow that respects every link's capacity and balances each relay. The highlighted cut has capacity ${cutEdges(result).map(edge => edge.capacity).join(" + ") || "0"} = ${result.answer.cutCapacity}, which bounds every possible flow through this network.` : "The returned flow shows how much can get through. A cut with that capacity proves that no larger flow is possible."}</p></div></div>
 			</div>
 		</section>
 	</>;

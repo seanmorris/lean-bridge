@@ -18,7 +18,7 @@ through Wasmtime 42.0.1 at the glibc 2.38 package floor.
 ### Subtypes in copied records
 
 Use the generated WIT record fields and active variant case to pass a `Subtype`
-inside a copied record, variant, alias or nested container. A checked field
+inside a copied record, variant, alias, or nested container. A checked field
 takes its primitive's WIT value: the `unit` enum for `Unit`, `bool`, `u8` to
 `u64` and `s8` to `s64` for fixed-width integers, exact little-endian `list<u32>`
 limbs for `Nat` including values wider than 64 bits, a sign-and-limbs record for
@@ -35,7 +35,7 @@ cover Nat fields, aliases, mixed Fin guards and constructor-free results. The
 [expanded installed checks](../evidence/nominal-primitive-subtype-wit-20261015/index.json)
 cover all nineteen primitive bases: `Unit`, `Bool`, unsigned and signed
 fixed-width integers, `Nat`, `Int`, `Float32`, `Float`, `String`, `ByteArray`,
-`Char`, `USize` and `ISize`.
+`Char`, `USize`, and `ISize`.
 
 Ordinary-source and independently reviewed packages,
 including standalone result-only APIs, reproduce complete archives from two
@@ -56,8 +56,7 @@ local load-admission ceiling of 8.
 
 The [required WIT workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nominal-primitive-subtype-wit.yml)
 runs those four selections on the pinned Wasmtime 42.0.1 C API. The local
-archive does not establish its hosted glibc 2.38 result. Synchronous `Fin` callbacks, retained or asynchronous refined callbacks, owned
-values, recursive graphs, dependent Subtypes, generic Subtypes beyond the closed `GenericNat` alias,
+archive does not establish its hosted glibc 2.38 result. Retained or asynchronous refined callbacks, owned callback positions, recursive graphs, dependent Subtypes, generic Subtypes beyond the closed `GenericNat` alias,
 plus constructor/source entry counts, remain separate work.
 
 The [hosted generic-Subtype matrix](../evidence/generic-subtype-promotion-20261023.md) installs the closed `GenericNat` alias of `GenericCarrier Nat` on ordinary-source and reviewed-IR packages across the sixteen non-PHP-Wasm consumer profiles. Its selected `Positive` field crosses as a proof-erased value beside a retained `Nat` marker, and the two named specializations keep their distinct `plusOne` and `plusTwo` constructors. Rejection preserves the caller record, a later valid call recovers, and copied results carry no constructor. PHP-Wasm, open generic host types, arbitrary type arguments or predicates, generic `Fin` fields, callback and owned positions, recursive generic graphs, dispatch cost and memory remain outside this evidence.
@@ -135,7 +134,7 @@ The program prints `42`. It calls `echo-u32` through the embedded component. The
 Keep the installed libraries together. Arguments borrow caller-owned Wasmtime values for one call; results own independent storage and remain valid after the session closes. Delete results with `wasmtime_component_val_delete` and errors with `wasmtime_error_delete`. An error leaves the result unchanged. Each session belongs to one calling thread; separate sessions share the native Lean runtime.
 
 At load time, the host checks the loaded native adapter, Lean component, shared
-runtime and Wasmtime libraries against its recorded sizes and SHA-256 hashes.
+runtime, and Wasmtime libraries against its recorded sizes and SHA-256 hashes.
 It rejects a conflicting package already loaded under the same library name,
 instead of calling that package's implementation. Keep installed library files
 unchanged while loading hosts. After `fork`, inherited hosts reject calls and
@@ -187,7 +186,7 @@ After `--`, pass the shared object provider first, one callback provider for eac
 
 When building the application, put the defining `objects.wit` in your WIT dependencies **once**. Keep each release’s public interfaces in its own dependency directory. The [example application world](../../tests/fixtures/static-host-workers/async-peer-world.wit) includes Workshop’s application world and imports Gauge’s API and task interface. The original `box` type comes from the same defining instance on both sides.
 
-Use matching host contracts, runtime identities and worker-adapter versions. Install only trusted native packages. A synchronous-only object archive uses a [different runner protocol](#share-a-guest-owned-object-between-synchronous-packages); it cannot substitute for a worker package in this command.
+Use matching host contracts, runtime identities, and worker-adapter versions. Install only trusted native packages. A synchronous-only object archive uses a [different runner protocol](#share-a-guest-owned-object-between-synchronous-packages); it cannot substitute for a worker package in this command.
 
 ### Call synchronous IO
 
@@ -305,7 +304,7 @@ int main(void) {
 }
 ```
 
-Build with `cc main.c $(pkg-config --cflags --libs meter-wit) -o main`. Open and use the session on the process main thread. `await` blocks that thread; if another task or a UI needs to run there, use the generated `poll` function instead. A pending poll returns a descriptor to register with your event loop. Do not read or close it. When it becomes readable, poll the task again.
+Create `"$METER_WIT_PACKAGE/bin"`, then build with `cc main.c $(pkg-config --cflags --libs meter-wit) -o "$METER_WIT_PACKAGE/bin/main"`; `METER_WIT_PACKAGE` is the extracted package directory. The SDK links with a run path of `$ORIGIN/../lib`, so the executable must sit in `bin/` next to the SDK's `lib/`. Open and use the session on the process main thread. `await` blocks that thread; if another task or a UI needs to run there, use the generated `poll` function instead. A pending poll returns a descriptor to register with your event loop. Do not read or close it. When it becomes readable, poll the task again.
 
 Each task delivers at most one value. Cancel stops delivery and returns whether this request won; it need not stop the Lean worker immediately. Drop a task to free its slot, or close the session to release all outstanding tasks. A session has 256 resource slots, including completed tasks not yet dropped. Packages that pass Lean objects reserve space for delivery; a borrow temporarily uses a slot. If a start returns `LIMIT`, drop owners you no longer need before retrying. A copied task refers to the same resource; it becomes stale on drop and cannot be used in another session. Returned strings are independent of the task and session; dispose them with the generated `string_dispose` function.
 
@@ -321,7 +320,7 @@ The generated signature tells you where a failure can occur:
 
 Zero-initialize outputs that can own strings. Dispose them with the generated function before reusing the slot. A declared failure does not retire the session. The [installed consumer](../../tests/fixtures/wit-task-package/effects.c) exercises all three cases.
 
-The WIT interface exposes nominal task resources with typed start, poll and cancel operations. This profile is not the canonical Component Model `future<T>` or `stream<T>`. See [publishing a task package](../publish/wit-wasi.md#export-asynchronous-tasks) for the admitted Lean types.
+The WIT interface exposes nominal task resources with typed start, poll, and cancel operations. This profile is not the canonical Component Model `future<T>` or `stream<T>`. See [publishing a task package](../publish/wit-wasi.md#export-asynchronous-tasks) for the admitted Lean types.
 
 ### Await a canonical future from a Wasm application
 
@@ -347,7 +346,7 @@ The command prints the signed 64-bit result of `run`. A trap or incompatible com
 
 ### Read a canonical stream from a Wasm application
 
-Lean `ByteArray` appears as `list<u8>` in a canonical world. Pass and receive bytes directly, including empty lists, NULs and non-UTF-8 data. Once a factory returns, you can reuse the input buffer: a pending future or stream retains its own bytes. In `stream<result<list<u8>, list<u8>>>`, the tag distinguishes a binary item from a binary step error. An empty item is not end-of-stream.
+Lean `ByteArray` appears as `list<u8>` in a canonical world. Pass and receive bytes directly, including empty lists, NULs, and non-UTF-8 data. Once a factory returns, you can reuse the input buffer: a pending future or stream retains its own bytes. In `stream<result<list<u8>, list<u8>>>`, the tag distinguishes a binary item from a binary step error. An empty item is not end-of-stream.
 
 Use the same `bin/<name>-run` launcher. Call the factory and check its outer result, if it has one. Opening a stream creates a cursor; it does not request the first item. Read with your guest’s Component Model stream API. The launcher calls Lean’s `next` on demand, with at most one outstanding pull per reader.
 
@@ -366,7 +365,7 @@ not the message. In `stream<result<result<u32, string>, string>>`,
 last element. The [installed guest](../../tests/fixtures/wit-cursor-io/application.wat)
 receives both from the same cursor.
 
-Cancel a pending **read** to stop waiting; you can read again later. Drop the **reader** to close the cursor on early exit and discard outstanding delivery. A read that already reached Lean may have started work; cancelling the read does not roll it back. The [installed stream checks](../evidence/wit-canonical-async-20261124.md#consume-a-compiled-pull-cursor-as-a-stream) exercise both cases.
+Cancel a pending **read** to stop waiting; you can read again later. Drop the **reader** to close the cursor on early exit and discard outstanding delivery. A read that already reached Lean may have started work; canceling the read does not roll it back. The [installed stream checks](../evidence/wit-canonical-async-20261124.md#consume-a-compiled-pull-cursor-as-a-stream) exercise both cases.
 
 Dropping the reader also requests cancellation of a pending Lean pull.
 That request is cooperative: the cursor can close before the worker
@@ -486,7 +485,7 @@ or an end-of-stream signal. Read it once and dispose it with the package's
 step failure uses `FAILED`, even if its payload is also a string. See the
 [native caller](../../tests/fixtures/wit-cursor-io/consumer.c) for both cases.
 
-`ITEM` can carry either arm of a returned Lean `Except`; you can request another item after either. `END` means the cursor was exhausted normally. After exhaustion or a terminal failure, another request returns `FINISHED`. Drop the cursor if you break early. Closing the session also releases pending and never-requested cursors. A borrowed descriptor expires on delivery, cancellation, drop or session close.
+`ITEM` can carry either arm of a returned Lean `Except`; you can request another item after either. `END` means the cursor was exhausted normally. After exhaustion or a terminal failure, another request returns `FINISHED`. Drop the cursor if you break early. Closing the session also releases pending and never-requested cursors. A borrowed descriptor expires on delivery, cancellation, drop, or session close.
 
 An unexpected runtime failure wakes a parked `await` with `UNAVAILABLE`. Close the session to release its owners. A Lean worker that ignores cancellation can keep the runtime alive until that worker finishes; it cannot publish another item to the closed session.
 
@@ -494,17 +493,17 @@ An unexpected runtime failure wakes a parked `await` with `UNAVAILABLE`. Close t
 
 If two packages use the same Lean resource declaration and runtime, their generated headers accept each other's values. For example, Depot issues a `depot_wit_lease_ticket`. Pass it directly to `peer_wit_start_bump` to update that Ticket in Peer. Depot will see the new count. The sessions remain separate; a task or cursor from one session cannot be polled in another.
 
-Put both packages' `lib/pkgconfig` directories on `PKG_CONFIG_PATH` and build the [two-package example](../../tests/fixtures/wit-task-package/leases.c) with `cc leases.c $(pkg-config --cflags --libs depot-wit peer-wit) -o leases`. The headers and shared libraries come from the releases. The consumer needs no Lean compiler or Wasmtime SDK.
+Put both packages' `lib/pkgconfig` directories on `PKG_CONFIG_PATH`. Create an application directory with `bin/` and `lib/`, and link each package's `lib/*.so*` files into that `lib/`. Then build the [two-package example](../../tests/fixtures/wit-task-package/leases.c) with `cc leases.c $(pkg-config --cflags --libs depot-wit peer-wit) -o app/bin/leases`. Each SDK links with a run path of `$ORIGIN/../lib`, so one executable finds both packages' libraries only through that shared `lib/`. The headers and shared libraries come from the releases. The consumer needs no Lean compiler or Wasmtime SDK.
 
 A task input is a borrow. Its result, an iterator item, and a typed failure can each hand back a separately owned Ticket. Initialize each output to zero; call `drop_lease_ticket` once for every owner you receive. To keep another owner, call `retain_lease_ticket`; assigning the C struct only copies the same lease. An owned Ticket outlives its session. `same_lease_ticket` compares object identity, not field values.
 
-Once `start` succeeds, you can drop your Ticket even if the worker is still waiting. Lean keeps the object it needs. Cancelling the task stops delivery to the caller; it does not undo mutations or guarantee that the worker has stopped. Closing the session invalidates its borrowed readiness descriptors.
+Once `start` succeeds, you can drop your Ticket even if the worker is still waiting. Lean keeps the object it needs. Canceling the task stops delivery to the caller; it does not undo mutations or guarantee that the worker has stopped. Closing the session invalidates its borrowed readiness descriptors.
 
-If the shared runtime retires, every package returns `UNAVAILABLE` for new work, even from a session that was idle when the failure occurred. A callback already on the stack can return, but its reply will not reach the worker. Drop the callback, task and Ticket owners you hold, then close their sessions. If a store trapped, close that session directly. Opening another session in the same process does not restart the runtime.
+If the shared runtime retires, every package returns `UNAVAILABLE` for new work, even from a session that was idle when the failure occurred. A callback already on the stack can return, but its reply will not reach the worker. Drop the callback, task, and Ticket owners you hold, then close their sessions. If a store trapped, close that session directly. Opening another session in the same process does not restart the runtime.
 
 ### Packages containing resources
 
-An ownership-aware package ships named C records, variants, sequences and opaque
+An ownership-aware package ships named C records, variants, sequences, and opaque
 resource handles in its `<package>_wasmtime.h` header. Call those typed functions;
 you do not construct Wasmtime values. Every exported call and returned Lean
 closure invocation still crosses the bundled Component Model binary.
@@ -569,15 +568,15 @@ owners transfer to the adapter and are released after conversion, including on
 failure. Reentrant calls use separate Wasmtime stores. Closing a session during
 a callback defers destruction until the active calls unwind.
 
-The archive includes GMP 6.3.0 headers, its shared library, corresponding source
+The archive includes GMP 6.3.0 headers, its shared library, corresponding source,
 and licenses. `Nat` and `Int` use exact GMP integers. The host verifies the loaded
-component, both Lean runtime libraries, GMP and Wasmtime against its receipt.
+component, both Lean runtime libraries, GMP, and Wasmtime against its receipt.
 Conflicting dependencies reject before calls. After `fork`, inherited calls and
 cleanup return a process error; start a fresh consumer with `exec`.
 
 This API does not expose raw Wasmtime handles or custom caller-owned stores.
 The supplied component requires its native host, not a standalone WASI runtime.
-Retained host callbacks and asynchronous callbacks remain unsupported.
+This resource profile has no retained or asynchronous host callbacks; see [give a task a host callback](#give-a-task-a-host-callback).
 
 ### Borrowed results
 
@@ -670,16 +669,16 @@ conversion. Packages built without host callback descriptors still support
 native Lean closures and the same callback-local lifetime checks.
 
 The installed acceptance covers ordinary source and reviewed IR, with and
-without host callbacks and combined with transfers, result anchors and receiver
+without host callbacks and combined with transfers, result anchors, and receiver
 exports. Every case is compiled, installed without producer sources, run through
-the public pkg-config API, relocated and run again. See the
+the public pkg-config API, relocated, and run again. See the
 [installed callback-result evidence](../evidence/owned-wit-callback-result-packages-20261003.md).
 
 ### Methods and properties
 
 Methods and read-only properties use typed functions in the WIT contract and
 public C header. Pass the receiver first, followed by the remaining arguments.
-The manifest retains each member's Lean owner, kind and receiver type. The
+The manifest retains each member's Lean owner, kind, and receiver type. The
 package's native host carries the original owner through every Component Model
 call, including calls on resource-containing records and recursive values.
 
@@ -749,7 +748,7 @@ Consuming methods take the receiver's owner slot by address and clear it at the
 handoff to Lean. The old owner becomes invalid and its borrowed descendants
 expire. A raw C resource handle denotes canonical identity; an independent owner
 can keep that identity usable. Do not read copied storage from a consumed owner.
-Methods, properties and Unit-valued getters also work in packages without
+Methods, properties, and Unit-valued getters also work in packages without
 callbacks or borrowed results; those packages return independent result owners.
 
 ### Consuming inputs
@@ -808,7 +807,7 @@ storage after the call returns. The adapter keeps that storage alive internally
 until the active call and callbacks finish.
 
 These rules apply to resource-containing records, variants, recursive values,
-containers and returned Lean closures. The bundled WIT contract uses `own`
+containers, and returned Lean closures. The bundled WIT contract uses `own`
 resources for consuming parameters and `borrow` resources for borrowed ones.
 The package's native session performs the handoff; caller-owned Wasmtime stores
 are not an alternative entry point.
@@ -821,7 +820,7 @@ enum `empty`. A record name remains part of its WIT declaration even when anothe
 record has the same fields.
 
 Build arguments with Wasmtime's public list and record values. Record entries
-must have the declared names, order and count. WIT labels use lowercase
+must have the declared names, order, and count. WIT labels use lowercase
 kebab-case. Keywords such as `u8` and `char` use a percent escape in WIT source,
 but runtime record entries use `u8` and `char` without the percent sign.
 The package's `binding-manifest.json` records the field mapping.
@@ -829,28 +828,28 @@ The package's `binding-manifest.json` records the field mapping.
 Arrays and record fields retain all nineteen primitive mappings. Nested empty
 arrays remain empty at their original depth; an empty record remains a value.
 `Nat` and `Int` keep arbitrary precision, and `USize` and `ISize` use the native
-Lean target's 64-bit range. Returned nested arrays, records and byte buffers
+Lean target's 64-bit range. Returned nested arrays, records, and byte buffers
 have independent storage, including repeated results from the same input.
 Compare their field and element contents, not allocation addresses. Floating
 point comparison should preserve the distinction between positive and negative
 zero and handle NaNs explicitly.
 
 The adapter rejects malformed boolean bytes, noncanonical integer signs,
-misaligned buffers, overflowing counts and invalid field values before reading
+misaligned buffers, overflowing counts, and invalid field values before reading
 them. Empty buffers do not dereference their pointers. Callers still supply
 valid native backing storage; pointer checks cannot establish an arbitrary
 allocation's size. The 32-level schema limit and 16 MiB conversion budgets apply.
 
 The [collection acceptance record](../evidence/wit-collections-20260922.md)
 covers both installed source paths, 24 nested Array levels, seven record types,
-independent Lean field inspectors, reproducible archives and separate sanitizer
+independent Lean field inspectors, reproducible archives, and separate sanitizer
 probes. Recursive copied records use the typed helpers described below.
 These mappings also apply to acyclic callback arguments, replies and captured values.
 
-### Options, results and products
+### Options, results, and products
 
 Prepared packages from ordinary source and reviewed IR use WIT's `option<T>`,
-`result<Success, Error>` and `tuple<A, B>` types. Products retain their binary
+`result<Success, Error>`, and `tuple<A, B>` types. Products retain their binary
 nesting. `Except Error Success` becomes `result<Success, Error>`; the error branch
 is a normal returned value, separate from a failed bridge call.
 
@@ -882,24 +881,24 @@ allocation. Delete the outer value once; it owns its nested payloads. Do not
 shallow-copy owned pointers into multiple values. Use
 `wasmtime_component_val_clone` when both copies must own their storage.
 
-These types compose with all nineteen primitives, arrays and acyclic copied
+These types compose with all nineteen primitives, arrays, and acyclic copied
 records. The compiled Lean target still uses 64-bit `USize` and `ISize`. Type
-nesting stops at 32. Input validation, host conversion and native copying enforce
+nesting stops at 32. Input validation, host conversion, and native copying enforce
 their conversion budgets; these do not bound all Lean or Wasmtime allocations.
 The host validates branch payloads and tuple arity before Wasmtime copies them.
 Caller-provided pointers must reference valid C storage for the call. Wasmtime's
 allocation API does not provide recoverable out-of-memory errors.
 
 The [compound acceptance record](../evidence/wit-compounds-20260920.md) includes
-both installed source paths, malformed inputs, copy independence and trap
-recovery. Callbacks preserve the same option, result and product constructors.
+both installed source paths, malformed inputs, copy independence, and trap
+recovery. Callbacks preserve the same option, result, and product constructors.
 
 ### Lean Lists
 
 Prepared packages accept `List T` in parameters, results and record fields on
 ordinary-source and reviewed-IR paths. WIT uses `list<T>` for both Lean Lists
 and Arrays; the source IR and native C types retain their separate identities.
-Empty sequences, order, duplicates and nesting are preserved.
+Empty sequences, order, duplicates, and nesting are preserved.
 
 Construct List arguments with Wasmtime's public list values. For the List
 acceptance package, after opening a `lists_wasmtime` session:
@@ -923,22 +922,22 @@ if (error) {
 }
 ```
 
-Lists compose with every supported primitive, arrays, records, options, results
+Lists compose with every supported primitive, arrays, records, options, results,
 and binary products. `Nat` and `Int` elements retain arbitrary precision;
 `USize` and `ISize` retain the native Lean target's 64-bit range. Results do not
 share mutable storage with inputs or sibling results and survive session close.
 
 The same 32-level type limit and conversion budgets apply. Callers must supply
 valid Wasmtime C storage. The adapter rejects wrong element types, missing
-buffers and excessive counts before Wasmtime copies them. A failed call leaves
+buffers, and excessive counts before Wasmtime copies them. A failed call leaves
 the output slot unchanged; the session can accept the next valid call.
 The [installed List checks](../evidence/wit-lists-20260921.md) cover both source
-paths, nested values, copy limits and cleanup. Callbacks use the same WIT list values.
+paths, nested values, copy limits, and cleanup. Callbacks use the same WIT list values.
 
 ### Named copied aliases
 
 Prepared packages preserve concrete Lean alias names and chains in both the WIT
-source and compiled component. Function signatures, record fields and variant
+source and compiled component. Function signatures, record fields, and variant
 payloads refer to
 the original named types. The installed `binding-manifest.json` records their
 Lean names and targets; the package README lists their WIT names.
@@ -949,7 +948,7 @@ wrapper object or resource to create. An alias of `List Count` uses the same
 Wasmtime list values described above, with `u32` elements.
 
 Aliases preserve target checks and copying rules, including Option presence,
-result branches, arbitrary-precision integers and independently owned outputs.
+result branches, arbitrary-precision integers, and independently owned outputs.
 Lean `USize` and `ISize` use 64-bit values in this native profile. The existing
 32-level type limit and conversion budgets still apply.
 
@@ -1012,9 +1011,9 @@ escape in source, but Wasmtime discriminants and record names omit that escape.
 Labels that cannot use kebab-case receive an unambiguous encoded spelling;
 normalization collisions reject at build time.
 
-Variants compose with aliases, arrays, Lists, records, options, results and
+Variants compose with aliases, arrays, Lists, records, options, results, and
 products, under the existing 32-level type limit and conversion budgets.
-Unknown cases, absent or extra payloads, wrong field order, names and types
+Unknown cases, absent or extra payloads, wrong field order, names, and types
 fail without changing the output slot. Caller pointers must still refer to
 valid C storage. Recursive copied values use a separate bounded representation
 described below. Acyclic variant callback payloads use these same constructors.
@@ -1022,7 +1021,7 @@ Identity-bearing fields still require separate ownership support.
 
 The [installed variant checks](../evidence/wit-variants-20260921.md) cover both
 source paths, empty and Unit cases, mixed integer/float payloads, a 257-case
-family, malformed inputs, independent copies and recovery after failure.
+family, malformed inputs, independent copies, and recovery after failure.
 
 ### Recursive copied values
 
@@ -1032,7 +1031,7 @@ Both ordinary-source and reviewed-IR archives passed
 [recursive acceptance](../evidence/wit-recursive-acceptance-20260924.md), including
 [installation and independent rebuild checks](../evidence/wit-recursive-packages-20260924.md).
 The [cross-package checks](../evidence/wit-recursive-composition-20260924.md)
-exercise result lifetimes, shared-runtime retirement, mixed C/WIT consumers and
+exercise result lifetimes, shared-runtime retirement, mixed C/WIT consumers, and
 the executable example below on both source paths.
 
 Use the package's generated `<prefix>_wasmtime.h` header. Its
@@ -1103,7 +1102,7 @@ automatically; consumers install no separate Lean toolchain. Keep the package's
 libraries installed alongside the application.
 
 Conversion rejects cycles and enforces a depth limit of 128, 262,144 expanded
-node visits and a 16 MiB copy budget. A limit error leaves the output unchanged
+node visits, and a 16 MiB copy budget. A limit error leaves the output unchanged
 and the session usable. A malformed native result retires the shared runtime,
 so later calls from every session fail. [Recursive callbacks](#recursive-callback-values)
 use these same typed values. Resource-containing aggregates require separate
@@ -1136,9 +1135,9 @@ Returned Lean functions use the same token representation. To invoke one, call i
 
 The callback borrows its arguments and transfers an independently owned result or error to the adapter. Do not return a shallow copy of a string or list argument; use `wasmtime_component_val_clone`. The adapter deletes the result and error, including a result populated before failure. Registration transfers callback data only on success. Its optional finalizer runs once after active calls finish; finalizers must not reenter their session.
 
-Tokens belong to their creating session, thread and process. Closing a token zeroes that variable and invalidates its aliases. Calls already in progress retain their inputs until return. Closing the session during a callback waits for the outer call to return an error. Do not use a session after close. A failed component call replaces its store after nested calls unwind; surviving Lean functions and host callbacks remain usable.
+Tokens belong to their creating session, thread, and process. Closing a token zeroes that variable and invalidates its aliases. Calls already in progress retain their inputs until return. Closing the session during a callback waits for the outer call to return an error. Do not use a session after close. A failed component call replaces its store after nested calls unwind; surviving Lean functions and host callbacks remain usable.
 
-Callable signatures support all nineteen primitives and copied arrays, Lists, records, options, results, products, variants and aliases, with one through sixteen arguments. Nested calls are limited to 64; each session holds at most 1,024 tokens and also uses the shared native identity registry. The acyclic adapter limits schema depth to 32 and conversion work to 16 MiB. [Recursive packages](#recursive-callback-values) supply typed C helpers and bounded node-table conversions. Nested functions, retained host borrows and asynchronous callbacks are rejected. If Lean captures a call-borrowed callback and invokes it later, that invocation fails.
+Callable signatures support all nineteen primitives and copied arrays, Lists, records, options, results, products, variants, and aliases, with one through sixteen arguments. Nested calls are limited to 64; each session holds at most 1,024 tokens and also uses the shared native identity registry. The acyclic adapter limits schema depth to 32 and conversion work to 16 MiB. [Recursive packages](#recursive-callback-values) supply typed C helpers and bounded node-table conversions. Nested functions, retained host borrows, and asynchronous callbacks are rejected. If Lean captures a call-borrowed callback and invokes it later, that invocation fails.
 
 Callable packages require the owning session API. Their `<prefix>_wasmtime_link` returns an error without changing a custom linker. Copied-only packages retain the custom-linker API shown above. The [installed callable checks](../contributing/testing.md#native-wit-callables) exercise both ordinary-source and independently reviewed packages.
 
@@ -1224,7 +1223,7 @@ cc main.c $(pkg-config --cflags --libs structured-wit) -o "$STRUCTURED_WIT_PACKA
 "$STRUCTURED_WIT_PACKAGE/bin/structured-example"
 ```
 
-The program prints `echo` after releasing the input, callback and session. Its empty `rows` list, zero `Nat` and absent `nested` option remain distinct fields. For other packages, use the resource and export names in their WIT declarations and generated header.
+The program prints `echo` after releasing the input, callback, and session. Its empty `rows` list, zero `Nat`, and absent `nested` option remain distinct fields. For other packages, use the resource and export names in their WIT declarations and generated header.
 
 Malformed nested replies and copy-limit errors leave the output unchanged. The session can accept a valid call afterward. The adapter owns both a callback's result and its error, including when the callback sets both before failing.
 
@@ -1326,7 +1325,7 @@ aggregate results. Release copied results with their `_clear` helper and tokens
 with `<prefix>_wasmtime_function_close`.
 
 Sessions and tokens belong to their creating thread and process. Stale,
-wrong-session and wrong-signature tokens fail before execution. Closing a token
+wrong-session, and wrong-signature tokens fail before execution. Closing a token
 invalidates its aliases and defers active cleanup. The [recursive limits](#recursive-copied-values)
 also apply to callback arguments, replies and captured values. Limits leave the
 session usable; malformed native outputs retire the shared runtime.
@@ -1353,7 +1352,7 @@ A Lean `Fin n` parameter or result uses the `Nat` representation: `list<u32>` li
 
 Both ordinary-source and reviewed-IR packages support Fin in nonrecursive, nongeneric record and active variant fields, including Array/List/Option/Prod/Except compositions. Parameter and result bounds also survive pairs and active Except branches through Array/List/Option compositions. WIT record and variant fields use the ordinary Nat limb carrier; the generated adapter enforces the bound, which WIT text does not express. Every present bounded leaf is checked. Empty containers, absent options and inactive branches are valid with Fin 0 payload types; a present Fin 0 value is rejected. These runs do not establish callback, recursive, generic, indexed or inherited Fin-field support. See the [structural Fin checks](../evidence/fin-wit-records-20261008/receipt.json), [scalar checks](../evidence/native-fin-hosts-20261006.md) and [container checks](../evidence/native-fin-containers-20261006.md).
 
-The separate [scalar entry-counter receipt](../evidence/wit-fin-dispatch-20261008/receipt.json) records ordinary-source and reviewed-IR Wasmtime host packages after source removal, offline installation and relocation of their local libraries. Rejected `mirror`, `impossible` and `label` calls entered neither the Lean source nor its C adapter. Valid calls, including those after rejected ones, entered their own source and adapter once. Both consumers passed 2,027 checks with the Wasmtime 42.0.1 C API and wasm-tools 1.245.1 on x86-64 Linux and a glibc 2.36 package floor. An `LD_PRELOAD` interposer counted the entries without changing the installed host. It covers these top-level scalar calls, not record or variant fields, containers or other platforms.
+The separate [scalar entry-counter receipt](../evidence/wit-fin-dispatch-20261008/receipt.json) records ordinary-source and reviewed-IR Wasmtime host packages after source removal, offline installation and relocation of their local libraries. Rejected `mirror`, `impossible`, and `label` calls entered neither the Lean source nor its C adapter. Valid calls, including those after rejected ones, entered their own source and adapter once. Both consumers passed 2,027 checks with the Wasmtime 42.0.1 C API and wasm-tools 1.245.1 on x86-64 Linux and a glibc 2.36 package floor. An `LD_PRELOAD` interposer counted the entries without changing the installed host. It covers these top-level scalar calls, not record or variant fields, containers or other platforms.
 
 ## Alpha prepared package
 
@@ -1376,11 +1375,11 @@ absent or default value.
 
 The [installed checked-record tests](../evidence/checked-record-native-promotion-20261011.md)
 cover ordinary-source and independently reviewed packages, including packages
-that only return checked records. They test `Interval`, `Sized 3` and
+that only return checked records. They test `Interval`, `Sized 3`, and
 `Bounded 0 101`.
 
 The [nested checked-record archive](../evidence/nested-checked-record-wit-20261016/index.json)
-adds the acyclic `Packet`, `Holder` and `Choice` forms. The nested `Packet` is a
+adds the acyclic `Packet`, `Holder`, and `Choice` forms. The nested `Packet` is a
 WIT record whose `Fin 10` digit and checked `Nat` word use canonical
 little-endian `list<u32>` limbs. Installed components check direct and repeated
 inputs, arrays, lists, options, products, both `Except` branches,
@@ -1399,7 +1398,7 @@ requires its packaged native Lean host; it is not a standalone WASI command.
 [Inherited checked-record acceptance](../evidence/inherited-checked-record-promotion-20261018.md)
 separately covers the tested proof-free `Span → Ticket → Stamped` chain.
 
-The [recursive checked-record acceptance](../evidence/recursive-checked-record-promotion-20261018.md) separately covers the tested finite self-recursive `Packet` and mutually recursive `Envelope`/`Step` graphs through WIT/WASI on both source routes. The retained full and result-only components preserve aliases, lists, options and active variants; validate checked `Nat` and `Fin 3` fields; erase proofs; preserve rejected value trees and output sentinels; recover on the next valid call; and return constructor-free copied values. Other recursive graph shapes, generic checked records, value-carrying receiver-dependent fields, other index kinds, open dependent or zero-payload combinations, callbacks, owned positions, retained identity and cyclic host objects remain separate work.
+The [recursive checked-record acceptance](../evidence/recursive-checked-record-promotion-20261018.md) separately covers the tested finite self-recursive `Packet` and mutually recursive `Envelope`/`Step` graphs through WIT/WASI on both source routes. The retained full and result-only components preserve aliases, lists, options, and active variants; validate checked `Nat` and `Fin 3` fields; erase proofs; preserve rejected value trees and output sentinels; recover on the next valid call; and return constructor-free copied values. Other recursive graph shapes, generic checked records, value-carrying receiver-dependent fields, other index kinds, open dependent or zero-payload combinations, callbacks, owned positions, retained identity, and cyclic host objects remain separate work.
 The [recurring workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nested-checked-record-wit.yml)
 rebuilds all four selections through the pinned Wasmtime host on Ubuntu 24.04.
 
@@ -1408,7 +1407,7 @@ rebuilds all four selections through the pinned Wasmtime host on Ubuntu 24.04.
 Independently reviewed packages support top-level primitive-base `Subtype`
 parameters and results. The [reviewed native checks](../evidence/reviewed-subtype-native-promotion-20261010.md)
 ran twelve exports with 2,031 checks. They verify constructor selection,
-normalization, rejection recovery and replay after moving the installed package.
+normalization, rejection recovery, and replay after moving the installed package.
 Error messages use the parameter names in the reviewed API. These earlier runs cover top-level parameters and results and did not measure
 dispatch counts.
 
@@ -1485,15 +1484,15 @@ for the difference and the generated retain and release calls.
 
 ### Arrays of generic records
 
-Ordinary-source packages also accept Array-valued fields and arrays of alias-named generic records. Use the generated record types and the array representation listed below; no Lean type arguments are passed at runtime. The [native Array acceptance](../evidence/generic-record-array-rollout-20261009.md) covers round trips, empty arrays, invalid members and recovery while retaining the original List, Option and specialization checks. These are local installed-package results; the page records their exact runtime scope.
+Ordinary-source packages also accept Array-valued fields and arrays of alias-named generic records. Use the generated record types and the array representation listed below; no Lean type arguments are passed at runtime. The [native Array acceptance](../evidence/generic-record-array-rollout-20261009.md) covers round trips, empty arrays, invalid members, and recovery while retaining the original List, Option, and specialization checks. These are local installed-package results; the page records their exact runtime scope.
 
 ### Subtypes inside containers
 
 Ordinary-source and reviewed packages also accept checked `Subtype` leaves
-inside `Array`, `List`, `Option`, products and `Except`. Use the base value
+inside `Array`, `List`, `Option`, products, and `Except`. Use the base value
 inside each generated host container listed in the conversion table. The package
 runs the selected Lean constructor for each present leaf; absent options, empty
-containers and inactive branches need no value or proof. Accepted normalization
+containers, and inactive branches need no value or proof. Accepted normalization
 reaches the Lean export. Rejection leaves the caller's input unchanged, and a
 subsequent valid call can use the same package.
 
@@ -1501,8 +1500,7 @@ The [installed structural checks](../evidence/structural-subtype-promotion-20261
 cover primitive `Nat`, `String` and `UInt8` bases, mixed `Fin`, transparent
 aliases with distinct constructor choices, and one closed `List` specialization.
 They cover both author routes.
-Synchronous `Fin` callbacks, retained or asynchronous refined callbacks and owned
-Subtypes remain unsupported. These local runs do not measure dispatch
+Retained or asynchronous refined callbacks, recursive owned graphs and owned Subtype callback positions remain unsupported. These local runs do not measure dispatch
 counts or establish hosted release-floor acceptance.
 
 ### Type conversions
@@ -1513,19 +1511,7 @@ The [conversion rules](../reference/types.md#full-type-surface) cover ranges, co
 
 Check the archive profile before using the table below. The prepared packages have separate installed checks for [synchronous IO](#call-synchronous-io), [typed task resources](#await-a-lean-task), [canonical futures](#await-a-canonical-future-from-a-wasm-application), [canonical streams](#read-a-canonical-stream-from-a-wasm-application), [native pull cursors](#pull-an-asynchronous-sequence), and [Lean objects shared between task packages](#pass-a-lean-object-between-task-packages). The Alpha audit rows do not describe these async profiles.
 
-[Hosted zero-payload checked-record acceptance](../evidence/zero-payload-checked-record-matrix-closure-20261022.md) covers WIT/WASI in all four ordinary/reviewed full/result-only package routes from the independently retained host archives that name those profiles. The tested copied parameters and results distinguish proof-only Witness, Unit-bearing Token, plain empty Marker, Option presence, arrays and both Mark branches. Fields, callback positions, owned positions and other zero-payload shapes remain outside this evidence.
-
-[Hosted dependent checked-record acceptance](../evidence/dependent-checked-record-promotion.md) covers WIT/WASI in all four ordinary/reviewed full/result-only package routes from the independently retained host archives that name those profiles. The proof-free host value carries the tested runtime bound and bounded value. Full packages validate inputs with the selected dependent constructor before Lean execution; standalone result-only packages expose Lean-produced values without checked-input metadata. Fields, callbacks, owned positions, other dependent field kinds, nested or recursive dependent records and open or opaque indices remain outside this evidence.
-
-[Complete hosted dependent-signature acceptance](../evidence/dependent-signatures-hosted-20261028/index.json) covers WIT/WASI in installed ordinary-source and independently reviewed packages. The tested declaration takes an explicit `Nat` bound followed by `Fin bound`; the host passes both through its ordinary Nat representation, and the generated adapter rejects a value at or above the live earlier bound before Lean entry. The retained matrix covers this direct copied parameter dependency only. Dependent results, fields, callbacks, owned values, later or non-Nat bounds, arbitrary index expressions, and open dependent structures remain outside this evidence.
-
-[Hosted synchronous callback Subtype acceptance](../evidence/callback-subtype-promotion-20261022.md) covers WIT/WASI on ordinary-source and reviewed-IR packages. A selected Subtype produced by Lean crosses as its proof-erased base value. A host callback reply uses the generated exact typed recovery wrapper, and a returned Lean closure checks its selected Subtype input before entering the closure body. Missing or invalid recovery prevents callback entry, preserves caller values and does not prevent a later valid call. Retained or asynchronous callbacks, arbitrary predicates, checked-record or owned callback positions, recursive or generic refined payloads, dispatch cost and peak memory remain outside this evidence.
-
-[Hosted owned Subtype acceptance](../evidence/owned-subtype-promotion-20261023.md) covers WIT/WASI on ordinary-source and reviewed-IR packages. The tested acyclic Bundle carries one selected Nat Subtype field beside explicit resource identities. Its constructor validates host input before a successful ownership transfer; rejection leaves ownership with the caller. Leased or retained results preserve their owner lifetime, explicit close or release performs cleanup, and later valid calls recover. Recursive owned graphs, owned checked-record fields, owned callback positions, arbitrary predicates, dispatch cost and peak memory remain outside this evidence. PHP-Wasm keeps its separately audited owned-Subtype boundary.
-
-[Complete hosted HostNull acceptance](../evidence/host-null-complete-20261029/index.json) covers WIT/WASI in installed ordinary-source and independently reviewed packages. `HostNull.null` uses the target's declared null carrier; `HostNull.value x` carries `x` directly. This rule applies only to explicit `HostNull`: `Option.none`, `Unit`, erased proofs, and omitted or default arguments retain separate representations. The retained matrix exercises parameters, results, record fields, and synchronous callback parameters and results. Owned or asynchronous values and generic or dependent HostNull combinations remain outside this evidence.
-
-[Complete hosted direct proof-erasure acceptance](../evidence/direct-proof-erasure-hosted-20261030/index.json) covers WIT/WASI in installed ordinary-source and independently reviewed packages. Proof-only parameters, fields, callback arguments and callback results occupy no host slot; public signatures omit them. A declaration whose runtime result is itself a proof is refused instead of being represented by null, Unit, a default or fabricated evidence. Lean metadata retains theorem identity and assumptions, while runtime payloads and refinement checks remain intact. The retained matrix covers exactly these six direct positions; proof-bearing data structures, dependent runtime payloads and propositions that require host evidence keep their separate contracts.
+Tested scope for WIT/WASI: [checked records](../reference/type-evidence.md#checked-records-wit-wasi), [Subtypes](../reference/type-evidence.md#subtypes-wit-wasi), [dependent signatures](../reference/type-evidence.md#dependent-signatures-wit-wasi), [explicit null](../reference/type-evidence.md#explicit-null-wit-wasi) and [proof erasure](../reference/type-evidence.md#proof-erasure-wit-wasi). Each linked block states the hosted acceptance and what remains outside it.
 
 | Lean type or source form | Host representation | Current evidence | Conversion rules |
 | --- | --- | --- | --- |
@@ -1559,16 +1545,16 @@ Check the archive profile before using the table below. The prepared packages ha
 | `USize` | `u64` (input, result, field, callback input, callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | 64-bit compiled Lean target, 0..18446744073709551615. The range follows the compiled core, not the consuming process. Reject wrong types and out-of-range inputs before narrowing. Lean arithmetic retains word-width wraparound. Unsigned u64 for the 64-bit compiled Lean target. Required: Bind width to the compiled Lean target, not the consumer process; reject out-of-range values. |
 | `ISize` | `s64` (input, result, field, callback input, callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | 64-bit compiled Lean target, -9223372036854775808..9223372036854775807. The range follows the compiled core, not the consuming process. Reject wrong types and out-of-range inputs before narrowing. Lean arithmetic retains word-width wraparound. Signed s64 for the 64-bit compiled Lean target. Required: Bind signed width to the compiled Lean target and record architecture explicitly. |
 | `Fin n` | `list<u32> little-endian limbs checked against the declared bound` (input); `list<u32> limbs below the declared bound` (result); `list<u32> little-endian limbs checked against the field's closed bound` (field); `The target's Nat representation, checked against the declared bound before a returned Lean closure or host callback consumes it` (callback input); `The target's Nat representation, checked against the declared bound before a host reply is reconstructed or projected from Lean` (callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Use `list<u32>` Nat limbs with the exact closed bound, including inside Array/List/Option/Prod/Except compositions, plain records and active variant fields. Empty containers, absent options and inactive Fin 0 branches are valid; present Fin 0 values are rejected. Rejections preserve caller values and name the failing path and bound. A Fin field uses the Nat carrier, a `list<u32>` of little-endian limbs. Generated records and the active variant payload keep each field's closed bound through Array/List/Option/Prod/Except compositions. Empty, absent and inactive Fin 0 payloads are valid; every present Fin 0 value is rejected. WIT's carrier text does not encode the bound. Host-produced Nat carriers are checked against the compiler-derived bound before Lean reconstructs Fin. Lean-produced Fin values cross as their proof-erased Nat carriers. Rejection never synthesizes a default Fin value or proof. Required: Keep the bound and validate it before erasing proof fields. Fin 0 has no constructible value. |
-| `Subtype / {x // p x}` | `the WIT value of each tested primitive base (the unit enum, bool, u8/u16/u32/u64, s8/s16/s32/s64, little-endian 'list<u32>' Nat limbs, the signed Int limb record, f32/f64, string, 'list<u8>' bytes, char, and u64/s64 for the 64-bit native USize/ISize), checked and constructed by the selected Lean constructor across all nineteen tested primitive bases; also in generated structural containers, acyclic records and active variant cases` (input); `the corresponding WIT primitive value projected from the proof-backed Lean result across all nineteen tested bases; also in generated structural containers, acyclic records and active variant cases` (result); `corresponding WIT primitive value in named record fields and active variant payloads across all nineteen tested bases; no proof field; the closed GenericNat record carries its proof-erased Positive value beside a retained Nat marker; the tested acyclic owned Bundle preserves this checked field beside explicit resource identities` (field); `base values checked by the selected constructor in returned-closure inputs` (callback input); `base values from a host callback checked by Lean with an explicit typed recovery` (callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Pass the primitive base value, including inside Array, List, Option, Prod and Except containers using their generated host representations. Each present Subtype leaf uses the selected checked Lean constructor; accepted normalization reaches the export. A rejected leaf fails the call without changing the input; later valid calls still work. Results expose the proof-backed base values. Transparent aliases and the tested closed List specialization keep their constructor choices. In WIT, checked nominal values preserve all nineteen tested primitive representations through the Component Model adapter and its 64-bit native Lean host: the unit enum for Unit; bool; u8, u16, u32 and u64; s8, s16, s32 and s64; exact little-endian `list<u32>` limbs for Nat; a record of sign and limbs for Int; f32 and f64 including signed zero; string with embedded NUL; `list<u8>` for ByteArray; char as a Unicode scalar; and u64/s64 for USize/ISize. Each input site keeps its selected checked constructor, including distinct normalizing choices for the same record, fixed-width wrapping, float negation, text and byte extension and the tested character replacement. The host rejects wrong kinds, malformed fields, non-canonical limbs, negative zero, surrogates and invalid UTF-8 before Lean runs. Rejected refinements leave caller values unchanged; a later valid call succeeds. Copied results project existing Lean values and require no input constructor selection. In WIT, checked nominal values preserve all nineteen tested primitive representations through the Component Model adapter and its 64-bit native Lean host: the unit enum for Unit; bool; u8, u16, u32 and u64; s8, s16, s32 and s64; exact little-endian `list<u32>` limbs for Nat; a record of sign and limbs for Int; f32 and f64 including signed zero; string with embedded NUL; `list<u8>` for ByteArray; char as a Unicode scalar; and u64/s64 for USize/ISize. Each input site keeps its selected checked constructor, including distinct normalizing choices for the same record, fixed-width wrapping, float negation, text and byte extension and the tested character replacement. The host rejects wrong kinds, malformed fields, non-canonical limbs, negative zero, surrogates and invalid UTF-8 before Lean runs. Rejected refinements leave caller values unchanged; a later valid call succeeds. Copied results project existing Lean values and require no input constructor selection. GenericNat is the concrete GenericCarrier Nat alias: its value field crosses without a proof, each named specialization retains its selected plusOne or plusTwo constructor, and copied results carry no constructor. In the tested acyclic owned Bundle, the selected constructor validates the checked field before a successful transferred-input handoff; rejection leaves ownership unchanged, and later valid calls recover. .NET and JVM use generated WithRecovery values; native PHP uses with_recovery(callback, value); WIT typed registration takes an owned copied recovery. Recovery is validated before application execution and is never successful output. Returned Lean closures validate selected Subtype inputs before invoking their body. Required: Generate a checked constructor when validation is executable; require explicit decisions for non-decidable predicates. |
-| `Checked records and closed Nat indices` | `WIT record with list<u32> natural-number limbs and lists of limb lists; also carries the tested proof-free inherited Span, Ticket and Stamped record chain with nested parent subobjects preserved; also carries the tested proof-free recursive Packet and Envelope/Step graphs with nominal identities and active variants preserved; WIT enum witness { empty } following the generator empty-carrier convention; Token keeps tag: unit and Marker remains a distinct empty enum; borrowed or transferred Booking/Claim payload with a live Ticket owner` (input); `WIT record with list<u32> natural-number limbs and lists of limb lists; also carries the tested proof-free inherited Span, Ticket and Stamped record chain with nested parent subobjects preserved; also carries the tested proof-free recursive Packet and Envelope/Step graphs with nominal identities and active variants preserved; WIT enum witness { empty } following the generator empty-carrier convention; Token keeps tag: unit and Marker remains a distinct empty enum; leased proof-free Booking/Claim payload; standalone result-only Claim` (result); `WIT record with list<u32> digit and word fields nested inside a Holder record and the packet case of a Choice variant; no proof field; also carries the tested proof-free inherited Span, Ticket and Stamped record chain with nested parent subobjects preserved; also carries the tested proof-free recursive Packet and Envelope/Step graphs with nominal identities and active variants preserved; copied checked Window field inside the resource-bearing owned Booking` (field); `generated proof-free record values checked by the selected constructor in returned-closure inputs; proof-free Claim with a live Ticket owner at synchronous host arguments and checked returned-closure inputs` (callback input); `generated proof-free record values from a host callback checked by Lean through an explicit typed recovery; checked host Claim reply or proof-free returned Lean closure result with the Ticket owner retained` (callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Pass the generated record's runtime payload fields, without proof values. The selected Lean constructor checks each input and may normalize it; rejection identifies the parameter and constructor and preserves caller data. Results contain copied payload fields with proofs erased. Both ordinary and independently reviewed packages, including standalone result-only packages, passed installed checks. The tested Component Model Packet is a WIT record whose Fin 10 digit and checked Nat Subtype word are canonical `list<u32>` limbs. A Holder record nests Packet, and the packet case of Choice carries it in its active branch. Generated WIT adapters apply the exact Packet and nested Word constructors selected at each direct, repeated, Array, List, Option, Product, Except, Holder and Choice input site. Rejected calls preserve the complete caller value tree and output sentinel, and later valid calls recover. Packet arrays and options returned by Lean contain proof-free WIT records without input-constructor selections. The tested Span, Ticket and Stamped inheritance chain remains a chain of nested parent subobjects rather than flattened fields. Generated adapters preserve the parent aliases and public nominal identities, erase the ordered, linked and stamped proof fields, apply the exact per-site Span, Word, Ticket and Stamped constructors in dependency order, retain independent choices for repeated parameters, check the nested Fin 8 mark, preserve rejected caller values and recover on the next valid call. Full packages check inputs and proof-free results; result-only packages project the same inherited payloads without input-constructor metadata. The tested checked-record graphs preserve nominal identity through a self-recursive Packet and a mutually recursive Envelope ↔ Step pair, including aliases, Array and Option wrappers, active variant branches, exact Nat Subtype constructors and Fin 3 fields. Generated adapters validate every selected input site in dependency order, erase proof fields, expose constructor-free copied results, preserve rejected caller graphs and recover on the next valid call. Closed Bool, String and Nat indices remain authenticated metadata rather than WIT record fields. Generated records expose Nat payloads such as `count`, `size` and every `EmptySized.data` element as exact little-endian `list<u32>` limbs. Full components exercise exact per-site constructors, malformed-Nat host refusal, unchanged rejected values, recovery and proof-free results; standalone result-only components expose the same copied records without checked-input metadata. Proof-only Witness follows the generator's WIT empty-carrier convention as enum witness { empty }; this is a representation choice, not a Lean semantic distinction. Token remains record token { tag: unit }, Marker uses its own empty enum, option presence, list length and Mark branches remain explicit. Full component packages validate the nullary checked constructor and recovery; result-only packages project Lean-produced proof-erased values without input-constructor metadata. The proof-free host value carries bound and below as payload fields. Full packages validate each host input through the selected DependentRecords.mkDependent constructor, which rejects below >= bound before Lean code runs, preserve rejected caller values and return the exact proof-free result. Standalone result-only packages expose Lean-produced results without checked-input metadata. Independent owned checked-record acceptance adds the acyclic Booking/Window and Ticket/Claim forms only. Host-produced inputs use the selected mkWindow or mkClaim before ownership transfer or Lean entry; Lean-produced values omit proofs. Full packages also check synchronous host replies and returned-closure inputs, preserve rejected caller values and recover on later valid calls. Standalone result-only packages expose Claim results without input-constructor, transfer or callback metadata. Earlier composition limits still apply to those earlier fixtures. Pass the generated record's runtime payload fields, without proof values. The selected Lean constructor checks each input and may normalize it; rejection identifies the parameter and constructor and preserves caller data. Results contain copied payload fields with proofs erased. Both ordinary and independently reviewed packages, including standalone result-only packages, passed installed checks. The tested Component Model Packet is a WIT record whose Fin 10 digit and checked Nat Subtype word are canonical `list<u32>` limbs. A Holder record nests Packet, and the packet case of Choice carries it in its active branch. Generated WIT adapters apply the exact Packet and nested Word constructors selected at each direct, repeated, Array, List, Option, Product, Except, Holder and Choice input site. Rejected calls preserve the complete caller value tree and output sentinel, and later valid calls recover. Packet arrays and options returned by Lean contain proof-free WIT records without input-constructor selections. The tested Span, Ticket and Stamped inheritance chain remains a chain of nested parent subobjects rather than flattened fields. Generated adapters preserve the parent aliases and public nominal identities, erase the ordered, linked and stamped proof fields, apply the exact per-site Span, Word, Ticket and Stamped constructors in dependency order, retain independent choices for repeated parameters, check the nested Fin 8 mark, preserve rejected caller values and recover on the next valid call. Full packages check inputs and proof-free results; result-only packages project the same inherited payloads without input-constructor metadata. The tested checked-record graphs preserve nominal identity through a self-recursive Packet and a mutually recursive Envelope ↔ Step pair, including aliases, Array and Option wrappers, active variant branches, exact Nat Subtype constructors and Fin 3 fields. Generated adapters validate every selected input site in dependency order, erase proof fields, expose constructor-free copied results, preserve rejected caller graphs and recover on the next valid call. Independent owned checked-record acceptance adds the acyclic Booking/Window and Ticket/Claim forms only. Host-produced inputs use the selected mkWindow or mkClaim before ownership transfer or Lean entry; Lean-produced values omit proofs. Full packages also check synchronous host replies and returned-closure inputs, preserve rejected caller values and recover on later valid calls. Standalone result-only packages expose Claim results without input-constructor, transfer or callback metadata. Earlier composition limits still apply to those earlier fixtures. .NET and JVM use generated WithRecovery values; native PHP uses with_recovery(callback, value); WIT typed registration owns a copied recovery record. Recovery is checked before callback entry or application execution and is never successful output. Returned Lean closures apply the selected record and nested field constructors before their body. Independent owned checked-record acceptance adds the acyclic Booking/Window and Ticket/Claim forms only. Host-produced inputs use the selected mkWindow or mkClaim before ownership transfer or Lean entry; Lean-produced values omit proofs. Full packages also check synchronous host replies and returned-closure inputs, preserve rejected caller values and recover on later valid calls. Standalone result-only packages expose Claim results without input-constructor, transfer or callback metadata. Earlier composition limits still apply to those earlier fixtures. Required: Construct inputs only through the selected safe Lean constructor over the exact payload fields. Preserve closed indices and per-site choices; project proof-backed results without fabricating proofs. |
-| `Dependent parameters and results` | `the profile's ordinary Nat values for the bound and Fin payload; payload < the live earlier bound` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Pass the bound and Fin payload through the profile's ordinary Nat representation. The adapter enforces payload < the live earlier bound before Lean entry; no proof value crosses the host boundary. Required: Preserve the dependency through a checked lowering or a reviewed exclusion; never discard it as an implicit argument. |
+| `Subtype / {x // p x}` | `the WIT value of each tested primitive base (the unit enum, bool, u8/u16/u32/u64, s8/s16/s32/s64, little-endian 'list<u32>' Nat limbs, the signed Int limb record, f32/f64, string, 'list<u8>' bytes, char, and u64/s64 for the 64-bit native USize/ISize), checked and constructed by the selected Lean constructor across all nineteen tested primitive bases; also in generated structural containers, acyclic records and active variant cases` (input); `the corresponding WIT primitive value projected from the proof-backed Lean result across all nineteen tested bases; also in generated structural containers, acyclic records and active variant cases` (result); `corresponding WIT primitive value in named record fields and active variant payloads across all nineteen tested bases; no proof field; the closed GenericNat record carries its proof-erased Positive value beside a retained Nat marker; the tested acyclic owned Bundle preserves this checked field beside explicit resource identities` (field); `base values checked by the selected constructor in returned-closure inputs` (callback input); `base values from a host callback checked by Lean with an explicit typed recovery` (callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Required: Generate a checked constructor when validation is executable; require explicit decisions for non-decidable predicates. [Tested scope](../reference/type-evidence.md#subtypes-wit-wasi) |
+| `Checked records and closed Nat indices` | `WIT record with list<u32> natural-number limbs and lists of limb lists; also carries the tested proof-free inherited Span, Ticket and Stamped record chain with nested parent subobjects preserved; also carries the tested proof-free recursive Packet and Envelope/Step graphs with nominal identities and active variants preserved; WIT enum witness { empty } following the generator empty-carrier convention; Token keeps tag: unit and Marker remains a distinct empty enum; borrowed or transferred Booking/Claim payload with a live Ticket owner` (input); `WIT record with list<u32> natural-number limbs and lists of limb lists; also carries the tested proof-free inherited Span, Ticket and Stamped record chain with nested parent subobjects preserved; also carries the tested proof-free recursive Packet and Envelope/Step graphs with nominal identities and active variants preserved; WIT enum witness { empty } following the generator empty-carrier convention; Token keeps tag: unit and Marker remains a distinct empty enum; leased proof-free Booking/Claim payload; standalone result-only Claim` (result); `WIT record with list<u32> digit and word fields nested inside a Holder record and the packet case of a Choice variant; no proof field; also carries the tested proof-free inherited Span, Ticket and Stamped record chain with nested parent subobjects preserved; also carries the tested proof-free recursive Packet and Envelope/Step graphs with nominal identities and active variants preserved; copied checked Window field inside the resource-bearing owned Booking` (field); `generated proof-free record values checked by the selected constructor in returned-closure inputs; proof-free Claim with a live Ticket owner at synchronous host arguments and checked returned-closure inputs` (callback input); `generated proof-free record values from a host callback checked by Lean through an explicit typed recovery; checked host Claim reply or proof-free returned Lean closure result with the Ticket owner retained` (callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Required: Construct inputs only through the selected safe Lean constructor over the exact payload fields. Preserve closed indices and per-site choices; project proof-backed results without fabricating proofs. [Tested scope](../reference/type-evidence.md#checked-records-wit-wasi) |
+| `Dependent parameters and results` | `the profile's ordinary Nat values for the bound and Fin payload; payload < the live earlier bound` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Required: Preserve the dependency through a checked lowering or a reviewed exclusion; never discard it as an implicit argument. [Tested scope](../reference/type-evidence.md#dependent-signatures-wit-wasi) |
 | `Recursive copied structures` | `Named C records and tagged unions through generated Wasmtime helpers; finite typed WIT tables` (input, result, field); `Named C records and tagged unions, typed borrowed callbacks and session-owned function tokens` (callback input, callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Inputs borrow named C storage for one call; results own independent copies. Initialize and clear result slots with generated helpers. Limit errors preserve outputs and session usability. Malformed native results retire the shared runtime; earlier results remain readable and clearable after all sessions close. Generated typed C helpers copy recursive constructors, records and aliases through finite WIT node tables. The manifest keeps original Lean signatures and proof metadata separate from transport. Fresh output slots remain unchanged on error. Callback reply owners live through the Lean copy and are released on success or failure. Returned functions capture independent values; copied results survive function and session closure. Malformed native results retire the shared runtime; depth and size limits remain recoverable. Required: Bound nesting and allocation; reject host cycles unless the declared identity model supports them. |
 | `Polymorphic exports` | `Concrete WIT export for each configured specialization` (signature); `A concrete exported function over the selected named record, List or Option specialization` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Each configured type application becomes a distinct monomorphic host function. The unspecialized Lean declaration is absent. Name a closed generic structure application with an abbrev to get a host record with instantiated fields. Configured functions over these records, List aliases and Option aliases use ordinary concrete signatures. Array-valued fields and arrays of alias-named records use the host's ordinary array representation with recursive element checks. Call the concrete export with its selected value; Lean fixes the configured type before compilation and no runtime type token crosses the host boundary. Required: Deliver checked finite specializations; record open-generic gaps without using an untyped transport. |
 | `Implicit arguments {α}` | `Concrete host signature with no runtime type argument` (signature); `A concrete exported host signature whose implicit Lean type argument was fixed before compilation` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Lean elaboration supplies configured type arguments before native compilation; the host passes no placeholder value. Call the concrete export with its selected value; Lean fixes the configured type before compilation and no runtime type token crosses the host boundary. Required: Separate erased type arguments from implicit runtime values; resolve them from elaborated information. |
 | `Instance arguments [C α]` | `Concrete host signature with the Lean-selected instance dictionary erased` (signature); `A concrete exported function whose selected type-class dictionary is compiled into the specialization` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Lean synthesizes the selected dictionary before native compilation. The host cannot provide or replace it. Call the concrete export normally; the configured dictionary is already selected and no dictionary token crosses the host boundary. Required: Specialize or supply the selected dictionary without changing runtime behavior. |
-| `Prop / theorem / proof arguments` | `erased; no host argument` (input); `no runtime result; a proof-valued export is refused` (result); `erased; no host field` (field); `erased; no host callback argument` (callback input); `erased; no host callback result` (callback result); `proof-free public signature` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Proof-only parameters, fields and synchronous callback positions consume no host storage; public signatures omit them, and proof-valued exports are rejected rather than represented by null, Unit, defaults or fabricated proofs. Required: Record theorem identity and assumptions. Erasure does not remove the need to check a runtime refinement. |
+| `Prop / theorem / proof arguments` | `erased; no host argument` (input); `no runtime result; a proof-valued export is refused` (result); `erased; no host field` (field); `erased; no host callback argument` (callback input); `erased; no host callback result` (callback result); `proof-free public signature` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Required: Record theorem identity and assumptions. Erasure does not remove the need to check a runtime refinement. [Tested scope](../reference/type-evidence.md#proof-erasure-wit-wasi) |
 | `Optional parameter with default` | `Named omission export beside the stable full-arity WIT function` (signature) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Omit the argument to select the authenticated Lean default. Supplying the default explicitly remains a supplied value; Option.none, Unit and explicit host null keep their own representations and validation. Required: Apply only the declared default; distinguish omitted input from a supplied Option.none. |
-| `Explicit nullable host value` | `WIT option<T>; source HostNull and Option remain separate nested layers` (input, result, field, callback input, callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | `WIT option<T>; source HostNull and Option remain separate nested layers`. Only the declared HostNull null constructor uses the nullable branch; source Option, Unit, erased proofs and omitted/default arguments retain their own representations. Required: Select an explicit host projection; null does not stand for every missing, erased or unsupported value. |
+| `Explicit nullable host value` | `WIT option<T>; source HostNull and Option remain separate nested layers` (input, result, field, callback input, callback result) | Ordinary source: Installed checks passed. Reviewed IR: Installed checks passed | Required: Select an explicit host projection; null does not stand for every missing, erased or unsupported value. [Tested scope](../reference/type-evidence.md#explicit-null-wit-wasi) |
 | `IO α` | No host mapping recorded | Ordinary source: Not audited. Reviewed IR: Not audited | Required: Executing IO is not automatically asynchronous. Preserve effect order and exceptions. |
 | `EIO ε α` | No host mapping recorded | Ordinary source: Not audited. Reviewed IR: Not audited | Required: Preserve typed failures separately from transport validation and unexpected traps. |
 | `Declared failure contract` | No host mapping recorded | Ordinary source: Not audited. Reviewed IR: Not audited | Required: Project every declared error and payload; preserve trap or poisoned-runtime handling separately. |

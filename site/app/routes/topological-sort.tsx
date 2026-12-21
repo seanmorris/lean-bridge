@@ -6,6 +6,9 @@
 import { WorkbenchHost } from "../components/WorkbenchHost";
 import { BenchmarkScaffold } from "../components/BenchmarkPanel";
 import { ProofViewer } from "../components/ProofViewer";
+import { DemoIntro } from "../components/DemoIntro";
+import { DemoNav } from "../components/DemoNav";
+import { DemoPackage } from "../components/PackageUsage";
 import { assetHref } from "../urls";
 import "../demos/topological-sort.css";
 const proofConfig = {
@@ -26,8 +29,6 @@ const proofConfig = {
 		, "LeanTopologicalSort.solve_order_correct"
 		, "LeanTopologicalSort.solve_cycle_correct"
 	]
-	, "title": "A full order,"
-	, "emphasis": "or a real loop."
 	, "description": "Every valid graph produces a result. Lean proves that a schedule contains every vertex exactly once with every edge pointing forward, or that a cycle closes through real input edges without repeated vertices."
 	, "coreTab": "TopologicalSortCore.lean"
 	, "sourceLabels": {
@@ -38,50 +39,20 @@ const proofConfig = {
 	}
 };
 const benchmarkConfig = {
-	title: <>{"What does a checked"}<br />{"build schedule cost?"}</>
-	, description: "The graph is prepared once. Five excluded runs warm both solvers, then Lean/Wasm and an optimized typed-array JavaScript Kahn solver schedule the same 512 tasks and 2,038 dependencies 100 times. Every returned order is validated."
+	description: "The graph is prepared once. Five excluded runs warm both solvers, then Lean/Wasm and an optimized typed-array JavaScript Kahn solver schedule the same 512 tasks and 2,038 dependencies 100 times. Every returned order is validated."
 	, initialSummary: "No benchmark run yet."
 	, histogramLabel: "Histogram of checked Lean topological-sort latency"
 };
 /** Preserve the demo title on direct loads and client navigation. */
-export const meta = () => [{ title: "Build graph · Proven Lean topological sort | Lean Bridge" }];
+export const meta = () => [{ title: "Topological sort | Lean Bridge" }];
 /** Mount the workbench without loading Wasm during prerender. */
 export default function Demo()
 {
 	const artifactBase = assetHref("/lean-topological-sort/");
 	return <main id="main-content" className="demo-page workbench-page topological-sort-page">
 		<WorkbenchHost artifactBase={artifactBase}>
-			<header className="hero">
-				<div>
-					<p className="eyebrow">
-						<span className="pulse"/>
-						{" Lean 4 → WebAssembly"}
-					</p>
-					<h1>
-						{"Ship in order."}
-						<br />
-						<em>
-							{"Catch every cycle."}
-						</em>
-					</h1>
-				</div>
-				<p className="lede">
-					{"Edit a build graph. Lean/Wasm returns a complete legal schedule, or isolates the exact dependency loop that makes one impossible."}
-				</p>
-			</header>
-			<section className="reading-guide" aria-labelledby="guide-title">
-				<div>
-					<p className="label">
-						{"How to use it"}
-					</p>
-					<h2 id="guide-title">
-						{"Select a task."}
-						<br />
-						<em>
-							{"Wire its inputs."}
-						</em>
-					</h2>
-				</div>
+			<DemoIntro slug="lean-topological-sort">{"Edit a build graph. Lean returns a complete legal schedule, or isolates the exact dependency loop that makes one impossible."}</DemoIntro>
+			<section className="demo-steps" aria-label="Steps for this demo">
 				<ol>
 					<li>
 						<span>
@@ -115,7 +86,7 @@ export default function Demo()
 						</span>
 						<div>
 							<b>
-								{"Read the verdict"}
+								{"Read the result"}
 							</b>
 							<p>
 								{"Get a legal build order, or a highlighted cycle you can remove."}
@@ -127,9 +98,6 @@ export default function Demo()
 			<section className="theme-lab build-lab" aria-labelledby="lab-title">
 				<div className="lab-heading">
 					<div>
-						<p className="label">
-							{"Interactive proof adapter"}
-						</p>
 						<h2 id="lab-title">
 							{"Dependency workbench"}
 						</h2>
@@ -142,7 +110,7 @@ export default function Demo()
 					<div className="verdict" role="status" aria-live="polite">
 						<div>
 							<p className="label">
-								{"Lean’s verdict"}
+								{"Lean’s result"}
 							</p>
 							<h3 id="verdict-title">
 								{"Checking the pipeline…"}
@@ -256,17 +224,7 @@ export default function Demo()
 			</section>
 			<BenchmarkScaffold config={benchmarkConfig}/>
 		</WorkbenchHost>
-		<ProofViewer artifactBase={artifactBase} config={proofConfig}/>
-		<footer>
-			<p>
-				<b>
-					{"The build editor remains browser code."}
-				</b>
-				{" Lean proves the finite directed-graph result returned for the endpoint pairs it receives."}
-			</p>
-			<a href={artifactBase + "TopologicalSort.lean"}>
-				{"Read the proof →"}
-			</a>
-		</footer>
+		<DemoPackage slug="lean-topological-sort" /><ProofViewer artifactBase={artifactBase} config={proofConfig}/>
+		<DemoNav slug="lean-topological-sort" />
 	</main>;
 }

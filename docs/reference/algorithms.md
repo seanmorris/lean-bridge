@@ -21,12 +21,19 @@ This catalog is generated from the demo manifest, each adapter's exported declar
 | [Maximum flow / minimum cut](#lean-dinic) | Change a connection's capacity and watch the bottleneck move. Lean returns a maximum flow and a minimum cut through a generic directed network. |
 | [Myers shortest edit script](#lean-myers) | Edit two documents and inspect their smallest insertion/deletion script. Lean proves that replay reaches the target and no shorter script exists. |
 | [Sweep-and-prune collision pairs](#lean-sweep-and-prune) | Drag moving boxes and see one-axis candidates narrowed to exact overlaps. Lean proves that no overlapping pair is missed or repeated. |
+| [Photo library · Rendezvous hashing](#lean-rendezvous) | Reassign 1,024 real pixel-art PNGs across virtual drives. Compare modulo placement with a stable score for every file and drive. |
+| [Rewind time · Ring buffer](#lean-ring) | Launch a ball, pause the simulation, and scrub back through its recorded states. Edit a past frame to start a different timeline. |
+| [Airport gates · Hopcroft–Karp matching](#lean-matching) | Park the aircraft at compatible gates. Large jets need wide stands; international flights need customs. Compare the first-free-gate rule with the largest assignment Lean finds. |
+| [Laser laboratory · Amanatides–Woo traversal](#lean-voxel) | Move the endpoints and place obstacles in a voxel grid. A fixed-step sampler can jump straight through a wall. Exact traversal visits each crossed cell. |
+| [Thundering herd · Exponential backoff with jitter](#lean-backoff) | Replay the same outage under three retry policies. Watch synchronized bursts spread out when each client gets a different delay. No real requests are made. |
 
 ## Call an adapter
 
 Keep each `runtime.mjs` beside its `runtime/` artifact directory. One-shot calls initialize their module as needed. Prepared solvers snapshot their input, can run repeatedly, and must be disposed by their owner. Cache and bucket factories return mutable resource objects; their method contracts are in their linked algorithm guides.
 
-The export listings below show public names and call parameters read from source. A parameter named `request` is an object, not an unspecified positional list. Follow its input contract for field types, bounds, and result interpretation. Initialization helpers are not extra requirements for ordinary calls.
+The export listings show public names and call parameters. A parameter named `request` is an object, not an unspecified positional list. Follow its input contract for field types, bounds, and result interpretation. Initialization helpers are not extra requirements for ordinary calls.
+
+Every demo uses a [generated npm package](../../demos/packages.md). Keep `demos/shared/` alongside the demo directories. The build checks each bundle against its installed TypeScript declarations. The tables below describe the local JavaScript API, which may wrap package calls to accept typed arrays or manage leases.
 
 Work through [Dijkstra on a delivery graph](../concepts/dijkstra.md), [flood fill with capabilities](../concepts/flood-fill.md), or the [box-overlap API recipe](../demo-api.md). No example requires React to run the core.
 
@@ -38,7 +45,7 @@ Turn a rectangle of unequal squares into a circuit. Inspect current balance, bre
 
 | Export / call parameters | Purpose |
 | --- | --- |
-| `initRuntime()` | Load and initialize the shared Lean runtime module. |
+| `initRuntime()` | Load the installed package. |
 | `createChecker()` | Load the Lean runtime and return a synchronous exact certificate checker. |
 
 Selected theorems: `exported_certificate`, `threeConnectedCheck_sound`, `closed_walk_zero`.
@@ -169,7 +176,7 @@ A checked heuristic guides a generic shortest-path search. Compare its route and
 
 | Export / call parameters | Purpose |
 | --- | --- |
-| `initRuntime()` | Initialize the Lean runtime once. |
+| `initRuntime()` | Initialize the shared Lean package once. |
 | `prepareSearch(request)` | Copy a generic graph and check its heuristic once. The returned synchronous search owns its input and output allocations; call search.dispose() when done. |
 | `solveGraph(request)` | Solve one request and release its prepared graph immediately afterward. |
 | `solveGraphTotal(request)` | Exercise the proved total fallback directly, for small diagnostic graphs. |
@@ -188,7 +195,7 @@ Find every group of mutually dependent modules, then collapse those groups into 
 
 | Export / call parameters | Purpose |
 | --- | --- |
-| `initRuntime()` | Initialize the Lean runtime once. |
+| `initRuntime()` | Initialize the shared Lean package once. |
 | `prepareGraph(request)` | Copy and prepare a generic CSR graph. The synchronous solver owns its graph until dispose() is called; independent handles may safely be interleaved. |
 | `solveGraph(request)` | Solve one directed graph and release its prepared handle. |
 | `solveGraphTotal(request)` | Exercise the proved cubic reference directly on small diagnostic graphs. |
@@ -207,7 +214,7 @@ Watch a request burst spend available tokens, then refill over time. Exact integ
 
 | Export / call parameters | Purpose |
 | --- | --- |
-| `initRuntime()` | Initialize the compiled Lean runtime once for all independent buckets. |
+| `initRuntime()` | Initialize the generated package. |
 | `createBucket(configuration)` | Create an independent bucket, initially full, in generic integer credits/ticks. |
 | `prepareTrace(configuration)` | Snapshot a trace for repeated independent runs from a full initial bucket. |
 
@@ -225,7 +232,7 @@ Change a connection's capacity and watch the bottleneck move. Lean returns a max
 
 | Export / call parameters | Purpose |
 | --- | --- |
-| `initRuntime()` | Initialize the shared Lean/Wasm module once. |
+| `initRuntime()` | Initialize the shared Lean package once. |
 | `prepareGraph(request)` | Snapshot a capacitated CSR network, preserving original edge order. |
 | `solveGraph(request)` | Solve one network and release its prepared handle. |
 | `solveGraphTotal(request)` | Exercise the proved reference directly on tiny diagnostic networks. |
@@ -245,7 +252,7 @@ Edit two documents and inspect their smallest insertion/deletion script. Lean pr
 | Export / call parameters | Purpose |
 | --- | --- |
 | `MAX_TOTAL_TOKENS` | Exported constant or initialization alias. |
-| `initRuntime()` | Initialize the shared Lean/Wasm module once. |
+| `initRuntime()` | Initialize the shared Lean package once. |
 | `prepareDiff(request)` | Snapshot generic uint32 token sequences and prepare an independently owned solver. |
 | `diffTokens(before, after)` | Compute a shortest edit script and release temporary prepared storage. |
 | `diffTokensTotal(before, after)` | Exercise the proved reference on tiny token sequences. |
@@ -265,7 +272,7 @@ Drag moving boxes and see one-axis candidates narrowed to exact overlaps. Lean p
 | Export / call parameters | Purpose |
 | --- | --- |
 | `MAX_BOXES` | Exported constant or initialization alias. |
-| `initRuntime()` | Initialize the shared Lean/Wasm runtime once. |
+| `initRuntime()` | Initialize the shared Lean package once. |
 | `prepareSweep(request)` | Snapshot boxes before awaiting; each call sorts and sweeps the complete snapshot. |
 | `findOverlaps(request)` | Find all projection candidates and exact box overlaps, releasing prepared storage. |
 
@@ -275,11 +282,107 @@ The [proof receipt](../../demos/lean-sweep-and-prune/runtime/proof-audit.json) r
 
 [Benchmark source](../../demos/lean-sweep-and-prune/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-sweep-and-prune/test.mjs)
 
+## lean-rendezvous
+
+Reassign 1,024 real pixel-art PNGs across virtual drives. Compare modulo placement with a stable score for every file and drive.
+
+[Open Photo library · Rendezvous hashing](../../demos/lean-rendezvous/) · [Input and result contract](../../demos/lean-rendezvous/README.md) · [Adapter source](../../demos/lean-rendezvous/runtime.mjs)
+
+| Export / call parameters | Purpose |
+| --- | --- |
+| `library(arg0)` | Returns `Library`. |
+| `place(arg0)` | Returns `ReadonlyArray<Placement>`. |
+| `score(arg0, arg1)` | Returns `number`. |
+| `close()` | Returns `boolean`. |
+| `withRecovery(operation, recovery)` | Returns `(...args: Args) => Result`. |
+
+Selected theorems: `wins`, `stable`, `remove_only_owner`, `add_only_new`, `exported_owner`.
+
+The [proof receipt](../../demos/lean-rendezvous/runtime/proof-audit.json) records 5 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+
+[Benchmark source](../../demos/lean-rendezvous/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-rendezvous/test.mjs)
+
+## lean-ring
+
+Launch a ball, pause the simulation, and scrub back through its recorded states. Edit a past frame to start a different timeline.
+
+[Open Rewind time · Ring buffer](../../demos/lean-ring/) · [Input and result contract](../../demos/lean-ring/README.md) · [Adapter source](../../demos/lean-ring/runtime.mjs)
+
+| Export / call parameters | Purpose |
+| --- | --- |
+| `create(arg0)` | Returns `Frame`. |
+| `edit(arg0, arg1, arg2)` | Returns `Frame`. |
+| `push(arg0, arg1)` | Returns `Frame`. |
+| `read(arg0, arg1)` | Returns `(Readonly<{ tag: "none" }> \| Readonly<{ tag: "some"; value: string }>)`. |
+| `close()` | Returns `boolean`. |
+| `withRecovery(operation, recovery)` | Returns `(...args: Args) => Result`. |
+
+Selected theorems: `capacity`, `newest`, `previous`, `resized`, `exported_push`.
+
+The [proof receipt](../../demos/lean-ring/runtime/proof-audit.json) records 5 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+
+[Benchmark source](../../demos/lean-ring/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-ring/test.mjs)
+
+## lean-matching
+
+Park the aircraft at compatible gates. Large jets need wide stands; international flights need customs. Compare the first-free-gate rule with the largest assignment Lean finds.
+
+[Open Airport gates · Hopcroft–Karp matching](../../demos/lean-matching/) · [Input and result contract](../../demos/lean-matching/README.md) · [Adapter source](../../demos/lean-matching/runtime.mjs)
+
+| Export / call parameters | Purpose |
+| --- | --- |
+| `graph(arg0)` | Returns `Graph`. |
+| `solve(arg0)` | Returns `(Readonly<{ ok: Answer }> \| Readonly<{ error: string }>)`. |
+| `close()` | Returns `boolean`. |
+| `withRecovery(operation, recovery)` | Returns `(...args: Args) => Result`. |
+
+Selected theorems: `cover_bound`, `exported_optimal`.
+
+The [proof receipt](../../demos/lean-matching/runtime/proof-audit.json) records 2 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+
+[Benchmark source](../../demos/lean-matching/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-matching/test.mjs)
+
+## lean-voxel
+
+Move the endpoints and place obstacles in a voxel grid. A fixed-step sampler can jump straight through a wall. Exact traversal visits each crossed cell.
+
+[Open Laser laboratory · Amanatides–Woo traversal](../../demos/lean-voxel/) · [Input and result contract](../../demos/lean-voxel/README.md) · [Adapter source](../../demos/lean-voxel/runtime.mjs)
+
+| Export / call parameters | Purpose |
+| --- | --- |
+| `EIO_Voxel_trace` | Generated error class. |
+| `Step_Voxel_trace` | Generated error class. |
+| `trace(x, y, z, u, v, w)` | Returns `IterableIterator<number> & { return(): IteratorResult<number> }`. |
+
+Selected theorems: `crossing`, `axis`, `axis_order`, `ordered`, `first_obstacle`, `exported_crossings`.
+
+The [proof receipt](../../demos/lean-voxel/runtime/proof-audit.json) records 6 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+
+[Benchmark source](../../demos/lean-voxel/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-voxel/test.mjs)
+
+## lean-backoff
+
+Replay the same outage under three retry policies. Watch synchronized bursts spread out when each client gets a different delay. No real requests are made.
+
+[Open Thundering herd · Exponential backoff with jitter](../../demos/lean-backoff/) · [Input and result contract](../../demos/lean-backoff/README.md) · [Adapter source](../../demos/lean-backoff/runtime.mjs)
+
+| Export / call parameters | Purpose |
+| --- | --- |
+| `EIO_Backoff_delay` | Generated error class. |
+| `ceiling_ms(base, cap, attempt)` | Returns `number`. |
+| `delay(base, cap, attempt, seed)` | Returns `number`. |
+
+Selected theorems: `bounded`, `grows`, `saturated`, `jitter`, `exported_delay`.
+
+The [proof receipt](../../demos/lean-backoff/runtime/proof-audit.json) records 5 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+
+[Benchmark source](../../demos/lean-backoff/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-backoff/test.mjs)
+
 ## Interpret the evidence
 
 A selected theorem names a specific property. Dijkstra certifies returned paths; its correctness theorem does not assert that every empty result proves unreachability. Flood fill has exact reachability and least stable capability closure. A* and topological sort have explicit total-result contracts. Follow each theorem and its assumptions instead of transferring one algorithm's guarantee to another.
 
-An adapter function called `ready` or `initRuntime` returns a cached runtime used internally by that demo. The generic prepared-package API does not expose it. Distinct standalone demos do not acquire a shared heap merely because they appear in this catalog.
+When present, `ready()` or `initRuntime()` loads the package ahead of the first call. Modules that resolve the same runtime in one document can share it. A separate page or worker gets its own instance.
 
 The source owner for each API is its linked adapter; the manifest owns the catalog selection. The demo tests exercise real compiled calls and independent comparisons. Contributors follow [reference generation](../../site/README.md#content-and-ownership) to update the page.
 

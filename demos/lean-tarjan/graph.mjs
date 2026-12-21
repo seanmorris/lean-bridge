@@ -5,7 +5,7 @@
  */
 
 /** Colors identify component membership throughout the graph and inspector. */
-export const GROUP_COLORS = ["#d3b2ff", "#f2bf82", "#89d9cd", "#91baff", "#e9a8c5", "#c6db85", "#e6d79b", "#9ed6ec"];
+export const GROUP_COLORS = ["#d6bcff", "#ffd36e", "#6fcfc4", "#72d8ff", "#ffb1ac", "#adf7b6", "#b79360", "#a6e9ff"];
 
 /**
  * Create an editable module graph with or without mutually dependent groups.

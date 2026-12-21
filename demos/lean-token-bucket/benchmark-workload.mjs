@@ -45,6 +45,10 @@ export const createBenchmark = async ({ operationCount = 1024 } = {}) => {
 	const expected = prepareOracleTrace(request)();
 	const counts = [0, 0, 0];
 	for(let offset = 0; offset < expected.length; offset += 7) counts[expected[offset]] += 1;
+	const check = (left, right) => {
+		if(!sameWire(left, expected) || !sameWire(right, expected))
+			throw new Error("Lean and JavaScript disagree with the BigInt oracle on token-bucket event records");
+	};
 	const sample = (index = 0) => {
 		let lean;
 		let javascript;
@@ -52,12 +56,11 @@ export const createBenchmark = async ({ operationCount = 1024 } = {}) => {
 		{ javascript = measureSyncBenchmark(javascriptSolve, 4); lean = measureSyncBenchmark(solve, 4); }
 		else
 		{ lean = measureSyncBenchmark(solve, 4); javascript = measureSyncBenchmark(javascriptSolve, 4); }
-		if(!sameWire(lean.result, expected) || !sameWire(javascript.result, expected))
-			throw new Error("Lean and JavaScript disagree with the BigInt oracle on token-bucket event records");
+		check(lean.result, javascript.result);
 		return { leanMs: lean.milliseconds, javascriptMs: javascript.milliseconds };
 	};
 	return {
-		sample
+		sample, solve, javascript: javascriptSolve, check
 		, operationCount
 		, allowedCount: counts[0]
 		, throttledCount: counts[1]

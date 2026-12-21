@@ -14,7 +14,7 @@ Every semantic contract, ABI, runtime object, proof record, metadata fragment, p
 2. Import and call using familiar host-language types and errors.
 3. Let generated wrappers handle initialization, assets, ownership, disposal, async work, and dependency loading.
 4. Inspect generated types, structured diagnostics, performance/resource claims, and assurance summaries when useful.
-5. Drill into theorem dependencies, assumptions, artifact hashes, Nix closure, ABI and Lean source only by choice.
+5. Drill into theorem dependencies, assumptions, artifact hashes, Nix closure, ABI, and Lean source only by choice.
 6. Author or extend verified Lean components only when the developer's task calls for it.
 
 Each level works without requiring knowledge from the next. Unsafe or advanced controls remain available, explicit, and outside the happy path.
@@ -59,7 +59,7 @@ Each layer publishes identities, compatibility rules, and a deterministic failur
 | proof/trust | theorem subjects, assumptions, trust roots, artifact identities | merged graph retains exact provenance and residual obligations |
 | metadata | schema/vocabulary versions and extension rules | independently produced fragments merge deterministically |
 | package | exact coordinates, features, licenses, capabilities | Nix/npm/Python projections resolve one compatible closure |
-| graph | versions, dependencies, initialization, content hashes | startup-side, lazy-side and final-static resolve the same canonical lock |
+| graph | versions, dependencies, initialization, content hashes | startup-side, lazy-side, and final-static resolve the same canonical lock |
 | host projection | portable contract plus explicit host capabilities | JS and Python fixtures observe equivalent portable behavior |
 
 “It composes” is not accepted from same-build monoliths alone. At least two inputs must be built independently, then composed through the published contract. Negative tests must prove incompatible components fail early and explain why.

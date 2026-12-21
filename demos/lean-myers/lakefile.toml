@@ -1,0 +1,6 @@
+name = "myers"
+version = "1.0.0"
+
+[[lean_lib]]
+name = "TokenDiff"
+roots = ["GalleryWords","EditSpec","EditProofs","EditReference","ArrayScriptCheck","ScoreCertificate","MyersCore","EditCertificate","Myers","TokenDiff"]

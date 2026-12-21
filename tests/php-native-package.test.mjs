@@ -144,7 +144,9 @@ test("clean native PHP package rebuilds are byte-identical and run without wrapp
       assert.equal(sha256(firstFiles[match[2]]), match[1]);
 }
 
-      const extension = join(first, "lib/php/lean_alpha.so");
+    const extension = join(first, "lib/php/lean_alpha.so");
+    const runtime = join(first, "lib/liblean_bridge_native.so");
+    assert.match((await run("readelf", ["-d", runtime])).stdout, /\(FLAGS_1\).*\bNODELETE\b/);
     const { stdout: dynamicSection } = await run("readelf", ["-d", extension]);
     assert.match(dynamicSection, /Shared library: \[liblean_bridge_native\.so\]/);
     assert.equal((await run("patchelf", ["--print-rpath", extension])).stdout.trim(), "$ORIGIN/..");

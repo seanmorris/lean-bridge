@@ -1,5 +1,7 @@
 # Proven union-find percolation lab
 
+The [generated npm package](../packages.md) exposes [Components.lean](./Components.lean). See [example.mjs](./example.mjs) for an installed call. Run `bash demos/lean-union-find/build.sh --package` from the repository root to rebuild it after preparing the shared runtime.
+
 This demo compiles a generic finite-index union-find implementation from Lean 4 to WebAssembly. The browser generates a braided maze, treats permanent wall cells as isolated vertices, and turns neighboring open passage cells into undirected pairs. Two additional vertices connect the eligible top and bottom boundary cells. Lean returns their exact partition.
 
 The page separates one editable material sample from a live browser benchmark. The benchmark warms both solvers with five excluded runs, measures 100 partitions of the same fixed connected graph through Lean/Wasm and an optimized typed-array JavaScript union-find, and verifies that their partitions agree. Maze generation, wall semantics, and the inlet and outlet adapter remain JavaScript.

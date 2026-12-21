@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    "Reachability",
+    "GalleryWords",
+    "FloodFillCore"
+  ],
+  "exports": [
+    "Reachability.reach",
+    "Reachability.prepare",
+    "Reachability.closure"
+  ],
+  "targets": {
+    "npm": {
+      "name": "@lean-gallery/flood-fill",
+      "version": "1.0.0"
+    }
+  },
+  "resources": [
+    "Reachability.Problem"
+  ],
+  "ownedAggregates": {
+    "ownership": "lease",
+    "disposal": "required",
+    "fallback": "queued-finalizer",
+    "cycles": "reject"
+  }
+}

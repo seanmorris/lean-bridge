@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    "StrongComponents",
+    "GalleryWords",
+    "TarjanCore",
+    "TarjanReachability",
+    "TarjanCertificate",
+    "TarjanChecks",
+    "TarjanTotal",
+    "Tarjan"
+  ],
+  "exports": [
+    "StrongComponents.prepare",
+    "StrongComponents.solve",
+    "StrongComponents.solveTotal"
+  ],
+  "targets": {
+    "npm": {
+      "name": "@lean-gallery/tarjan",
+      "version": "1.0.0"
+    }
+  },
+  "resources": [
+    "StrongComponents.Problem"
+  ],
+  "ownedAggregates": {
+    "ownership": "lease",
+    "disposal": "required",
+    "fallback": "queued-finalizer",
+    "cycles": "reject"
+  }
+}

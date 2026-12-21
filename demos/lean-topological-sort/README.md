@@ -1,5 +1,7 @@
 # Proven Lean topological sort
 
+The [generated npm package](../packages.md) exposes [OrderingGraph.lean](./OrderingGraph.lean). See [example.mjs](./example.mjs) for an installed call. Run `bash demos/lean-topological-sort/build.sh --package` from the repository root to rebuild it after preparing the shared runtime.
+
 This demo compiles a generic finite directed-graph solver from Lean 4 to WebAssembly. Every well-formed graph returns either a complete topological order or an explicit directed cycle. The build checks successful return and result correctness before compiling the same Lean implementation.
 
 The browser models a build pipeline, but names, positions, editing, and visualization remain JavaScript adapter concerns. Lean receives only a vertex count and flat directed endpoint pairs.

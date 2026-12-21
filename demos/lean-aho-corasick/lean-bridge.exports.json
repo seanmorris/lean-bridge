@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    "FindPatterns",
+    "GalleryWords",
+    "AhoCorasickCore"
+  ],
+  "exports": [
+    "FindPatterns.prepare",
+    "FindPatterns.scan"
+  ],
+  "targets": {
+    "npm": {
+      "name": "@lean-gallery/aho-corasick",
+      "version": "1.0.0"
+    }
+  },
+  "resources": [
+    "FindPatterns.Matcher"
+  ],
+  "ownedAggregates": {
+    "ownership": "lease",
+    "disposal": "required",
+    "fallback": "queued-finalizer",
+    "cycles": "reject"
+  }
+}

@@ -6,35 +6,25 @@
 
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createCache, prepareTrace, ready } from "./runtime.mjs";
+import { createCache, prepareTrace } from "./runtime.mjs";
 import { javascriptTrace, makeWorkload } from "./benchmark-workload.mjs";
 
-test("heap-backed operations survive memory growth during scratch allocation", async () => {
-	const module = await ready();
-	const cache = await createCache(2);
-	const allocate = module._malloc;
-	const pointer = allocate(24);
-	let padding = 0;
+test("prepared inputs survive growth of caller-owned Wasm memory", async () => {
+	const memory = new WebAssembly.Memory({ initial: 1 });
+	const input = new Uint32Array(memory.buffer, 0, 6);
+	input.set([1, 7, 9, 0, 7, 0]);
+	const pending = prepareTrace(2, input);
+	memory.grow(1);
+	assert.equal(input.byteLength, 0);
+	const prepared = await pending;
 	try
 	{
-		const input = module.HEAPU32.subarray(pointer >>> 2, (pointer >>> 2) + 6);
-		input.set([1, 7, 9, 0, 7, 0]);
-		const buffer = input.buffer;
-		module._malloc = bytes => {
-			padding = allocate(module.HEAPU32.byteLength);
-			return allocate(bytes);
-		};
-		const output = cache.run(input);
-		assert.notEqual(module.HEAPU32.buffer, buffer);
-		assert.equal(output.length, 8);
-		assert.deepEqual(cache.get(7), { hit: true, value: 9 });
+		const wire = prepared.run();
+		assert.equal(wire.length, 8);
+		assert.deepEqual([...wire.slice(-4, -2)], [1, 9]);
 	}
 	finally
-	{
-		module._malloc = allocate;
-		if(padding) module._free(padding);
-		module._free(pointer); cache.dispose();
-	}
+	{ prepared.dispose(); }
 });
 
 test("get promotes a hit; misses preserve order; eviction removes the least recent entry", async () => {

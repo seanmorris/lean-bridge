@@ -1,5 +1,7 @@
 # Proven Lean strongly connected components
 
+The [generated npm package](../packages.md) exposes [StrongComponents.lean](./StrongComponents.lean). See [example.mjs](./example.mjs) for an installed call. Run `bash demos/lean-tarjan/build.sh --package` from the repository root to rebuild it after preparing the shared runtime.
+
 Tarjan's algorithm groups a generic directed graph into strongly connected components. Two vertices belong to the same component exactly when each can reach the other. The implementation, certificate checker, and total reference solver compile from Lean to WebAssembly.
 
 ## Interaction

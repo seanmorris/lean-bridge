@@ -1,0 +1,23 @@
+{
+  "name": "@lean-gallery/a-star",
+  "digests": {
+    "lean-a-star/AStar.lean": "7d785fa18df3837b9801afe0f371b3062aaf1fbaba7386cf164e97ae203ff635",
+    "lean-a-star/AStarChecks.lean": "3311f69d534f641ced6d0aaa008ca152bbdc176f63df0b7f7bcb169db702a401",
+    "lean-a-star/AStarCore.lean": "2244018f511cd870380faf178b45145ab9c3d8ec675fb47f11e56910b7f05453",
+    "lean-a-star/AStarPotential.lean": "7c0867cb2961e8f7a9960e92da83035d559f03ca7ac13e3f7a1c9900be584de4",
+    "lean-a-star/AStarTotal.lean": "e4ad0bb890d2b0ff901de0cfea7d58c41d83dc4fd4479db4310d552be35d998a",
+    "lean-a-star/Dijkstra.lean": "3ab6a76651cf38bb51cf26b75056d42622acbc44c4614bc4c2410039f53d97e1",
+    "lean-a-star/DijkstraCore.lean": "605598c1fafae16185e2d6483d41b5a62e3e5f6060fdca08844324476f6f8423",
+    "lean-a-star/GalleryWords.lean": "2e35db24158cd1cca3d8a4017c22006b1aff50320945e4ceda3591eaeec72480",
+    "lean-a-star/RouteSearch.lean": "e5951825aae40efa16e8ea51ed9f72967f0eb4d5ce1e938fb399bb02c653af18",
+    "lean-a-star/lakefile.toml": "69ed052a83702b359e4dced44eae08a1034d8cc30266883184c5e529ad86a0c6",
+    "lean-a-star/lean-bridge.exports.json": "b29ab1329b1b9cb78ad509cda92b07d985effecfcab939ab7c0ee831e04d1ee3",
+    "lean-a-star/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "lean-a-star/runtime/lean-a-star.mjs": "25646cb2ca6cc35f0905a7c224f55e9a399d304eab0fcd38baf19212e762debe",
+    "lean-a-star/runtime/lean-a-star.wasm": "9bf7e4bf980631d445d1e416bdfb62dec569bce2abb891aa6ded435e533a00cc",
+    "shared/gallery-B-HxJaYv.wasm": "bfcaecde6dba0584f8abb11ca1b22888ccabe3c7131583e9a751d5aae433e345",
+    "shared/gallery-eWKibnXT.mjs": "7ae6a0200df00d74f0a6f8342fbfc21e2b335faceedf0371ec19050d8632c738"
+  },
+  "receipt": "2878966d96e94340c3e7417021ed2846d433bc8fd4b13c2ab77abf1327395b21",
+  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean RouteSearch.Problem. */\nexport interface Problem extends LeanLease {\n  readonly [leanResource]: \"lean:RouteSearch.Problem\";\n}\n\n/** Validate and snapshot packed 32-bit inputs for repeated queries.  */\nexport function prepare(arg0: number, arg1: number, arg2: number, arg3: Uint8Array, arg4: Uint8Array, arg5: Uint8Array, arg6: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Problem }>);\n\n/** Call RouteSearch.solve. */\nexport function solve(arg0: Problem): Uint8Array;\n\n/** Call RouteSearch.solveTotal. */\nexport function solveTotal(arg0: Problem): Uint8Array;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  prepare: typeof prepare;\n  solve: typeof solve;\n  solveTotal: typeof solveTotal;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
+}

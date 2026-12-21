@@ -14,11 +14,11 @@ import test from 'node:test';
 import { cliUsage, cliExitCodes, validateCliResult } from '../src/cli/contract.mjs';
 import { componentScalarTypes } from '../src/abi/component-scalars.mjs';
 import { docPages, demos } from '../site/registry.mjs';
-import { typeGuideProfiles } from '../scripts/generate-type-docs.mjs';
+import { typeEvidencePath, typeGuideProfiles } from '../scripts/generate-type-docs.mjs';
 import { renderReferenceApiCapture } from '../scripts/capture-reference-apis.mjs';
 import { canonicalJson } from '../src/capsule/node.mjs';
 import {
-	adapterExports, algorithmReferences, generateReferenceDocs, packageReference, renderReferenceDocuments
+	adapterExports, algorithmReferences, generateReferenceDocs, packageReference, referenceNames, renderReferenceDocuments
 } from '../scripts/generate-reference-docs.mjs';
 import { retainedContractScope } from './helpers/retained-contract-tests.mjs';
 
@@ -41,7 +41,10 @@ test('compiler API captures ignore JSON member order and still detect changed so
 
 retainedTest('generated references and consumer type sections match the current contracts exactly', async () => {
 	const documents = await generateReferenceDocs();
-	assert.equal(Object.keys(documents).length, 4 + Object.keys(typeGuideProfiles).length);
+	assert.deepEqual(Object.keys(documents).sort(), [
+		...Object.keys(typeGuideProfiles), typeEvidencePath
+		, ...referenceNames.map(name => `docs/reference/${name}.md`)
+	].sort());
 	assert.deepEqual(await renderReferenceDocuments(), documents, 'Generation is deterministic');
 	for(const [filename, content] of Object.entries(documents))
 	{

@@ -1,19 +1,23 @@
 # Publish the documentation and demos
 
-The Pages workflow deploys `build/github-pages/`. That directory contains prerendered documentation, the algorithm workbenches, their Lean sources, compiled browser runtimes, and proof receipts. It does not contain a registry release candidate or registry credentials.
+The Pages workflow deploys `build/github-pages/`. SMGen renders ordinary HTML pages. Only the interactive demos load React. The directory contains documentation, the algorithm workbenches, their Lean sources, compiled browser runtimes, and proof receipts. It does not contain a registry release candidate or registry credentials.
 
 ## Write a guide
 
 Start with the reader's next decision. Put the command or example beside the decision, and link to the reference for per-language evidence. Update generated content through its source in `site/reference/` or `scripts/generate-type-docs.mjs`, then run `npm run docs:reference:write`.
 
-`npm run site:test` reports every paragraph of 150 words or more with its source file and line. Markdown line wraps count as spaces. Use a blank line between ideas, a list for alternatives or a table for comparisons. The check counts visible prose, including link labels and inline code, but excludes fenced code and tables.
+`npm run site:test` reports every paragraph of 150 words or more with its source file and line. Markdown line wraps count as spaces. Use a blank line between ideas, a list for alternatives, or a table for comparisons. The check counts visible prose, including link labels and inline code, but excludes fenced code and tables.
 
 ## Build for the deployment path
 
 Use Node 22.23.2 to match the Pages workflow. The site scripts require Node 22.22.0 or newer. Run commands from the repository root.
 
+Install PHP 8.1 or newer with YAML and XMLWriter, Pandoc, Bash, and GNU findutils. Chromium renders the social preview image. Use a full Git history for guide dates in the sitemap and RSS feed. Pages fetches commit and tree metadata without historical blobs.
+
 ```sh
 npm ci --ignore-scripts
+npm --prefix site-smgen ci --ignore-scripts
+npx playwright install chromium
 export LEAN_BRIDGE_SITE_BASE=/lean-bridge/
 npm run site:typecheck
 npm run site:test
@@ -22,14 +26,16 @@ npm run test:docs
 npm run test:docs:proof
 npm run demos:verify
 git diff --exit-code -- demos
-npm run demos:site
+npm run site:check
 ```
 
 The base path must match the deployed URL. `/lean-bridge/` is the checked-in project-site setting. Use `/` for a domain-root deployment, or the actual repository path for another project site. Set the value before building, then test that same artifact.
 
 `test:docs:proof` checks the tutorial theorem with the pinned Lean compiler, confirms that it has no axioms, and rejects both a changed implementation and a `sorry` proof. It does not build a package or modify the tutorial fixture.
 
-`demos:verify` rebuilds the Lean demos, runs their runtime tests and benchmark assertions, and assembles the site. The diff check catches generated demo files that no longer match the committed sources. Inspect and review those changes; do not discard them to make the check pass. The final `demos:site` command rebuilds the documentation and assembles the deployment directory without recompiling Lean.
+`demos:verify` rebuilds the Lean demos, runs their runtime tests and benchmark assertions, and assembles the site. The diff check catches generated demo files that no longer match the committed sources. Inspect and review those changes; do not discard them to make the check pass. Run `npm run site:check` against that same output to check search, discovery files, and the interactive workbenches.
+
+For documentation-only edits, `npm run demos:site` rebuilds the documentation and assembles the deployment directory without recompiling Lean.
 
 Builds write generated directories and may download toolchains or dependencies. They do not deploy to Pages. The assembler stages a complete artifact before replacing the previous `build/github-pages/` directory.
 
@@ -52,7 +58,7 @@ JS
 
 Open the printed loopback URL. Stop the preview with Ctrl+C. This serves the built files with the correct JavaScript, Lean, and Wasm content types. It also serves the built 404 page for missing routes.
 
-`npm run site:dev` starts the development server instead. Use it while editing; use the static preview and browser checks to verify the deployable artifact.
+`npm run site:dev` starts the React workbench development server. For documentation edits, rebuild with `npm run demos:site` and refresh the static preview.
 
 ## Run the browser checks
 
@@ -82,7 +88,13 @@ The tar contains the exact inventory, including `.nojekyll` and React navigation
 
 ## Review the deployment workflow
 
-The [Pages workflow](../../.github/workflows/demos-pages.yml) runs on pull requests, pushes to `master`, and manual dispatches. Its build job installs dependencies, checks TypeScript and tests, rebuilds the demos, rejects stale generated files, assembles the site, and runs all three browser engines.
+The [Pages workflow](../../.github/workflows/demos-pages.yml) runs on pull requests, pushes to `master`, and manual dispatches. Its summary lists each check as passed, failed, or blocked. Independent checks continue after a failure. If the site fails to build, checks that need the assembled files are blocked. Packaging requires every check to pass.
+
+For guide Markdown, styles, layout templates, and selected documentation browser tests, CI compares the checkout with a successful Pages run on `master`. If only [allowlisted files](../../scripts/pages-demo-scope.mjs) changed since that ancestor, it reuses the identical committed Wasm and adapters. Lean still checks every proof and test and regenerates the receipts. Both paths check runtime behavior, generated files, and the assembled site in Chromium, Firefox, and WebKit.
+
+The separate **Demo benchmarks** workflow measures the committed packages when a pull request or a push to `master` changes the demos or the benchmark workflow. Run `node demos/check-benchmarks.mjs` to reproduce those checks locally. A timing regression fails that workflow without blocking Pages. Pages still checks benchmark behavior and enforces the page size limits.
+
+Any other change or an unavailable baseline triggers the full build. Use a manual dispatch to force recompilation, or run `npm run demos:verify` locally.
 
 Pull requests run the checks, package the site locally, and upload audit reports, but do not upload or deploy a Pages artifact. Non-pull-request runs upload the checked tar as `github-pages`, then a separate job deploys it to the `github-pages` environment. A manual dispatch can select a ref, so review that ref before starting a deployment.
 

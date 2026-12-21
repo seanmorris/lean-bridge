@@ -8,13 +8,14 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: demos-pages-${{ github.ref }}
   cancel-in-progress: true
 
 env:
-  # Keep this identical to Consumer Matrix's authenticated documentation input
+  # Add the SMGen publisher to Consumer Matrix’s documentation input
   # closure. The gallery checks current docs and defers retained-history replay
   # to Core and Consumer Matrix.
   LEAN_BRIDGE_DOCUMENTATION_SPARSE_CHECKOUT: |
@@ -32,6 +33,7 @@ env:
     /schema/
     /scripts/
     /site/
+    /site-smgen/
     /src/
     /tests/
     /docs/
@@ -85,36 +87,42 @@ jobs:
         with:
           node-version: 22.23.2
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            site-smgen/package-lock.json
+      - name: Read guide edit dates without historical file contents
+        run: git fetch --no-tags --filter=blob:none --unshallow origin "$GITHUB_SHA"
+      - name: Identify presentation-only changes since verified master
+        id: baseline
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/pages-demo-scope.mjs
       - name: Install dependencies
-        run: npm ci --ignore-scripts
-      - name: Check the React site and canonical documentation
-        run: npm run site:typecheck && npm run site:test
+        run: |
+          npm ci --ignore-scripts
+          npm --prefix site-smgen ci --ignore-scripts
       - name: Bootstrap pinned Lean and Wasm toolchains
+        if: steps.baseline.outputs.reuse != 'true'
         run: npm run bootstrap
-      - name: Check documentation snippets and author contracts
-        run: npm run test:docs:demo
-      - name: Check the tutorial proof and reject unsound variants
-        run: npm run test:docs:proof
-      - name: Build and verify demo artifacts
-        run: npm run demos:verify
-      - name: Reject stale generated artifacts
-        run: git diff --exit-code -- demos
-      - name: Assemble the static site
-        run: npm run demos:site
+      - name: Bootstrap only the pinned Lean compiler
+        if: steps.baseline.outputs.reuse == 'true'
+        run: bash scripts/bootstrap-toolchains.sh --lean-only
       - name: Bound apt network waits
         uses: ./.github/actions/bounded-apt
         timeout-minutes: 1
       - name: Install browser audit engines
         timeout-minutes: 20
         run: bash scripts/install-playwright-browsers.sh chromium firefox webkit
-      - name: Audit the assembled gallery in three browser engines
+      - name: Install SMGen render tools
+        timeout-minutes: 10
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends php-cli php-yaml php-xml pandoc
+          php -r 'exit(extension_loaded("yaml") && extension_loaded("xmlwriter") ? 0 : 1);'
+      - name: Check all proofs, packages, documentation, and browser engines
         env:
-          DEMO_BROWSERS: chromium,firefox,webkit
-        run: npm run demos:browser
-      - name: Audit static documentation and React navigation
-        env:
-          SITE_BROWSERS: chromium,firefox,webkit
-        run: npm run site:browser
+          REUSE_DEMOS: ${{ steps.baseline.outputs.reuse }}
+        run: node scripts/check-pages.mjs
       - name: Package the exact checked Pages inventory
         run: npm run demos:archive
       - name: Preserve browser audit evidence

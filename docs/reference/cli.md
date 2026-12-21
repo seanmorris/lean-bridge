@@ -75,13 +75,13 @@ Exit codes:
   130                   Command was cancelled
 ```
 
-`analyze` compiles fresh Lean interfaces in the pinned Nix or Docker engine without changing the source checkout. A dependency-free Lake project needs no lockfile; dependencies and generators require a reviewed lock. Missing backends or extraction faults never select a source-scanning fallback. Schema-3 reviewed Binding IR can be validated without a compiler. Schema-4 ownership reviews and ordinary `ownedAggregates` configuration require fresh compiler metadata; the report checks their resource identities, value shapes, callback signatures and lifetimes without building adapters.
+`analyze` compiles fresh Lean interfaces in the pinned Nix or Docker engine without changing the source checkout. A dependency-free Lake project needs no lockfile; dependencies and generators require a reviewed lock. Missing backends or extraction faults never select a source-scanning fallback. Schema-3 reviewed Binding IR can be validated without a compiler. Schema-4 ownership reviews and ordinary `ownedAggregates` configuration require fresh compiler metadata; the report checks their resource identities, value shapes, callback signatures, and lifetimes without building adapters.
 
 An explicit `--output` writes the version-2 analysis report, available Binding IR, and optional policy report. `requireCompiledExports` requires fresh compiler evidence. `build` creates local artifacts. `publish --dry-run` performs release preparation and verification without registry uploads; it can still build artifacts and invoke configured authorization providers.
 
 `verify --receipt <path>` checks an ordinary-source package set or an existing local npm handoff. Package sets require their adjacent `package-set-receipt.json.sha256` sidecar and every named archive. Add `--artifacts <directory>` when those archives are stored outside the receipt's directory, preserving their relative paths. Signed verification requires `--archive`, `--policy`, `--policy-sha256`, `--subject`, and `--coordinate` together, plus the signed receipt's matching `.sha256` sidecar. Do not combine signed options with `--artifacts`. Unknown receipt types and failed authentication are errors; they never select a weaker check. See [Use a prepared release](../consume/receive-package.md) for the commands and Node-only CLI installation.
 
-`--bundle` and `--authorization` are also accepted by the parser for an explicit bundle-and-authorization publication path. They are not prerequisites for the ordinary component workflow. Follow [Release Lean Bridge](../contributing/production-release.md) for that path rather than combining examples from different release modes.
+The parser also accepts `--bundle` and `--authorization`, but both `publish` modes return `blocked` when either is supplied: `publish` consumes one manifest, and `publish --dry-run` builds its own candidate. [Release Lean Bridge](../contributing/production-release.md) describes the universal release procedure.
 
 ## Defaults and configuration
 
@@ -135,9 +135,9 @@ The [result schema](../../schema/cli-result.schema.json) requires these fields:
 | `prompts` | `"array"` |
 | `nextActions` | `"array"` |
 
-The command-specific `result` contains analysis, build, publication, or verification data. A blocked command can return useful diagnostics without producing a usable package. Prompts require the explicit `--interactive` option; attaching a terminal does not authorize a release.
+The command-specific `result` contains analysis, build, publication, or verification data. A blocked command can return useful diagnostics without producing a usable package. The CLI never reads standard input. It reports required decisions in `prompts` and exits with code 2; `--interactive` is recorded in the result and does not change that. Attaching a terminal does not authorize a release.
 
-Verification results keep the version-two envelope with `project: null`, an empty target selection, and caching disabled. Successful package-set checks return `result.verificationType: "local-package-set"` and `result.authenticated: false`, plus the component, profiles, package coordinates, archive count and receipt hash. Existing npm receipts return `verificationType: "local-npm"`, `authenticated: false`, and their component/runtime identities. Signed checks use `verificationType: "signed-archive"` and `authenticated: true`, alongside the archive identity, trusted policy hash and signature counts. `verified: true` on an unsigned receipt establishes consistency with the declared metadata and file hashes, not signer authentication or archive-internal metadata inspection.
+Verification results keep the version-two envelope with `project: null`, an empty target selection, and caching disabled. Successful package-set checks return `result.verificationType: "local-package-set"` and `result.authenticated: false`, plus the component, profiles, package coordinates, archive count, and receipt hash. Existing npm receipts return `verificationType: "local-npm"`, `authenticated: false`, and their component/runtime identities. Signed checks use `verificationType: "signed-archive"` and `authenticated: true`, alongside the archive identity, trusted policy hash, and signature counts. `verified: true` on an unsigned receipt establishes consistency with the declared metadata and file hashes, not signer authentication or archive-internal metadata inspection.
 
 ## Exit codes
 

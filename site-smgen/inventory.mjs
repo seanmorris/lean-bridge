@@ -1,0 +1,117 @@
+/** @file Check the public demo sources and record the runtime inventory. */
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { cp, lstat, readFile, readdir, writeFile } from 'node:fs/promises';
+import { join, relative } from 'node:path';
+import { allowedDemoPath, demoRedirect } from '../scripts/build-demos-site.mjs';
+import { verifyPagesInventory } from '../scripts/package-pages-artifact.mjs';
+import { demos, docPages, prerenderPaths } from '../site/registry.mjs';
+
+/**
+ * Measure a published file.
+ *
+ * @param path - Local path.
+ */
+async function hash(path)
+{
+	const bytes = await readFile(path);
+	return { bytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') };
+}
+
+/**
+ * Add checked demo assets and bind all published bytes.
+ *
+ * @param options - Staging and rendering inputs.
+ * @param options.output - Destination for the assembled files.
+ * @param options.root - Lean Bridge checkout.
+ * @param options.base - Public URL prefix.
+ * @param options.context - Git revision and local modification state.
+ * @param options.tracked - Tracked paths in this checkout.
+ * @param options.render - Render a demo by slug.
+ */
+export async function assemble({ output, root, base, context, tracked, render })
+{
+	const source = join(root, 'demos');
+	await cp(source, output, {
+		recursive: true
+		, filter: async file => {
+			const name = relative(source, file);
+			if(!allowedDemoPath(name)) return false;
+			if((await lstat(file)).isSymbolicLink()) throw new Error('Symlink in demo: ' + name);
+			return !name.endsWith('.lean') || tracked.has('demos/' + name);
+		}
+	});
+	const routes = {
+		prerender: prerenderPaths, docs: docPages
+		, demos: demos.map(({ slug, canonicalPage, artifactBase, renderingMode }) =>
+			({ slug, canonicalPage, artifactBase, renderingMode }))
+	};
+	const artifacts = {};
+	const staticFiles = {};
+	for(const { slug, canonicalPage, runtimeKind, module } of demos)
+	{
+		const index = join(output, canonicalPage, 'index.html');
+		const html = await readFile(index, 'utf8');
+		assert(html.includes('<!--workbench-->'), slug);
+		const markup = await render(slug);
+		await writeFile(index, html.replace('<!--workbench-->', () => markup));
+		await writeFile(join(output, slug, 'index.html'), demoRedirect(base, slug));
+		const audit = JSON.parse(await readFile(join(output, slug, 'runtime/proof-audit.json')));
+		if(runtimeKind === 'package')
+		{
+			const info = JSON.parse(await readFile(join(output, slug, 'runtime/package-info.json')));
+			assert.match(info.receipt, /^[a-f0-9]{64}$/);
+			const config = JSON.parse(await readFile(join(source, slug, 'lean-bridge.exports.json')));
+			assert(config.modules.includes(module), slug);
+			const inputs = ['lakefile.toml', 'lean-toolchain', 'lean-bridge.exports.json'];
+			for(const name of config.modules)
+			{
+				assert.match(name, /^[A-Za-z][A-Za-z0-9_]*$/u);
+				inputs.push(name + '.lean');
+			}
+			for(const file of inputs)
+				assert.equal((await hash(join(source, slug, file))).sha256, info.digests[slug + '/' + file], file);
+			const runtime = slug + '/runtime/' + slug;
+			const published = [
+				runtime + '.wasm'
+				, runtime + '.mjs'
+				, 'shared/gallery-B-HxJaYv.wasm'
+				, 'shared/gallery-eWKibnXT.mjs'
+			];
+			for(const path of published)
+				assert.equal((await hash(join(output, path))).sha256, info.digests[path], path);
+		}
+		for(const [file, expected] of Object.entries(audit.sourceFiles))
+		{
+			assert.match(file, /^[a-zA-Z][\w]*\.lean$/);
+			assert.deepEqual(await hash(join(output, slug, file)), expected, slug + '/' + file);
+		}
+		for(const file of [slug + '.wasm', slug + '.mjs', 'proof-audit.json'])
+		{
+			const path = slug + '/runtime/' + file;
+			artifacts[path] = await hash(join(output, path));
+		}
+	}
+	await cp(join(output, '404/index.html'), join(output, '404.html'));
+	await writeFile(join(output, '.nojekyll'), '');
+	await writeFile(join(output, 'routes.json'), JSON.stringify(routes, null, 2));
+	for(const path of (await readdir(output, { recursive: true })).sort())
+	{
+		const stat = await lstat(join(output, path));
+		assert(!stat.isSymbolicLink(), path);
+		if(stat.isFile() && !Object.hasOwn(artifacts, path)) staticFiles[path] = await hash(join(output, path));
+	}
+	for(const route of prerenderPaths) assert(staticFiles[route.slice(1) + 'index.html'], route);
+	const identity = {
+		schemaVersion: 2
+		, commit: context.commit
+		, sourceState: context.modified ? 'modified' : 'clean'
+		, generatedAt: new Date().toISOString()
+		, siteBase: base
+		, routes
+		, demos: demos.map(d => d.slug)
+		, artifacts, staticFiles
+	};
+	await writeFile(join(output, 'build-identity.json'), JSON.stringify(identity, null, 2) + '\n');
+	if(!context.modified) await verifyPagesInventory(output, context.commit);
+}

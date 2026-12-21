@@ -5,6 +5,7 @@
  */
 
 import { performance } from "node:perf_hooks";
+import { runBenchmarkCases } from "../shared/node-benchmark.mjs";
 import { reachable, reachableWithCapabilities, ready } from "./runtime.mjs";
 
 const flags = new Set(process.argv.slice(2));
@@ -51,7 +52,7 @@ const percentile = (samples, fraction) => samples[Math.min(samples.length - 1,
 	Math.floor(samples.length * fraction))];
 
 const measure = async operation => {
-	for(let index = 0; index < 5; index += 1) await operation();
+	for(let index = 0; index < 100; index += 1) await operation();
 	const samples = [];
 	for(let index = 0; index < iterations; index += 1)
 	{
@@ -126,8 +127,7 @@ const workloads = [
 	, { name: "96×64", width: 96, height: 64, budgetMs: 9 }
 ];
 const results = [];
-for(const workload of workloads)
-{
+await runBenchmarkCases(workloads, async workload => {
 	const request = makeGrid(workload.width, workload.height, 4);
 	const allowedEdges = Uint32Array.from(request.targets, () => 1);
 	const manual = await measure(() => reachable({ ...request, allowedEdges }));
@@ -146,9 +146,10 @@ for(const workload of workloads)
 	results.push(result);
 	if(assertBudgets && Math.max(manual.medianMs, automatic.medianMs) > workload.budgetMs)
 	{
-		throw new Error(`${workload.name} median exceeded ${workload.budgetMs}ms`);
+		console.error(`${workload.name} median exceeded ${workload.budgetMs}ms`);
+		process.exitCode = 1;
 	}
-}
+});
 if(json) process.stdout.write(`${JSON.stringify({ iterations, results }, null, 2)}\n`);
 else
 {

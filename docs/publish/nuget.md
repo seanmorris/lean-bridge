@@ -2,7 +2,7 @@
 
 Build an ordinary Lean project into an installable NuGet package with `--target nuget`. Its generated C# API supports all 19 primitive types, nested arrays and Lists, copied records, tagged variants, options, results, binary products, and finite recursive values, including synchronous callback and closure payloads. Lean `Char` maps to `System.Text.Rune`. Consumers install the prepared archive without compiling Lean or writing marshalling code.
 
-For ordinary-source builds, declare the library's [description, authors and URLs](../publishing.md#declare-package-metadata) once in `lean-bridge.exports.json`.
+For ordinary-source builds, declare the library's [description, authors, and URLs](../publishing.md#declare-package-metadata) once in `lean-bridge.exports.json`.
 
 Build the NuGet projection, test the installed C# API, and upload the approved `.nupkg` to a feed controlled by your organization. Use a sandbox feed and sandbox credentials for the first external run.
 
@@ -30,11 +30,11 @@ lean-bridge build --project /absolute/path/to/aurora --target nuget \
   --output /absolute/path/to/aurora-release
 ```
 
-The result includes `archives/Acme.Aurora.2.0.0-rc.1.nupkg` and `native-release.json`, which records the exact archive digest. The archive contains the compiled .NET 8 assembly, native adapter, Lean component, shared runtime, generated sources, compiler evidence and dependency license notices. Its README identifies the generated namespace and API. A different NuGet package ID does not rename the Lean-derived C# namespace.
+The result includes `archives/Acme.Aurora.2.0.0-rc.1.nupkg` and `native-release.json`, which records the exact archive digest. The archive contains the compiled .NET 8 assembly, native adapter, Lean component, shared runtime, generated sources, compiler evidence, and dependency license notices. Its README identifies the generated namespace and API. A different NuGet package ID does not rename the Lean-derived C# namespace.
 
-The native profile accepts concrete functions with copied values and synchronous callbacks and returned closures, including finite recursive payloads. It supports finite specializations and compiler-checked record constructors/accessors, including records Lean represents as scalars. Acyclic nesting is bounded to 32 types; copies have a 16 MiB per-call budget. Unsupported signatures and conflicting generated names fail at the Lean declaration. [Recursive copied values](../consume/dotnet.md#recursive-values) and [recursive callbacks](#export-recursive-callbacks-and-closures) use separately documented depth and storage limits. Resource-containing aggregates use the [explicit ownership profile](#export-resource-containing-values). Asynchronous delivery remains unsupported.
+The native profile accepts concrete functions with copied values and synchronous callbacks and returned closures, including finite recursive payloads. It supports finite specializations and compiler-checked record constructors/accessors, including records Lean represents as scalars. Acyclic nesting is bounded to 32 types; copies have a 16 MiB per-call budget. Unsupported signatures and conflicting generated names fail at the Lean declaration. [Recursive copied values](../consume/dotnet.md#recursive-values) and [recursive callbacks](#export-recursive-callbacks-and-closures) use separately documented depth and storage limits. Resource-containing aggregates use the [explicit ownership profile](#export-resource-containing-values). This native profile does not deliver results asynchronously; see [export tasks and pull streams](#export-tasks-and-pull-streams).
 
-Repeat `--target` to produce C, C++, CPAN and NuGet from one native compilation. Add npm when the selected API fits its [supported shapes](../lean/export-decisions.md#start-with-the-runnable-npm-shapes), including nested arrays and acyclic copied records; that adds one WebAssembly compilation. Failed projections leave no partial release directory. See the [installed C# example](../consume/dotnet.md#call-an-ordinary-lean-package).
+Repeat `--target` to produce C, C++, CPAN, and NuGet from one native compilation. Add npm when the selected API fits its [supported shapes](../lean/export-decisions.md#start-with-the-runnable-npm-shapes), including nested arrays and acyclic copied records; that adds one WebAssembly compilation. Failed projections leave no partial release directory. See the [installed C# example](../consume/dotnet.md#call-an-ordinary-lean-package).
 
 NuGet archive assembly consumes verified compiled artifacts and does not invoke a compiler. Registry upload uses the native NuGet commands below. Verify the release with `lean-bridge verify --receipt /absolute/path/to/aurora-release/package-set-receipt.json`. Distribute this receipt, its `.json.sha256` sidecar and the named archives together. The receipt checks local file consistency; it is unsigned.
 
@@ -67,9 +67,9 @@ For a synchronous `IO` export, an application structure can contain both
 imported host classes and copied values. Export a function that takes or
 returns the structure; no C# layout annotation is needed. The
 [Gauge module](../../tests/fixtures/dotnet-host-record/Workshop.lean) uses two
-`Box` fields, a `ByteArray` and a `Nat`. Its generated NuGet API exposes
+`Box` fields, a `ByteArray`, and a `Nat`. Its generated NuGet API exposes
 `Pair<T>` with the application's class as `T`. A reviewed interface can edit
-field descriptions, but the constructor, field order and types must agree
+field descriptions, but the constructor, field order, and types must agree
 with the compiler.
 
 For a returned `Except` containing a bound class, the public IR marks the
@@ -125,13 +125,13 @@ Select the functions and declare the OS access they use in
 Build with `lean-bridge build --project . --target nuget --output release`.
 Use `nativeEffects: []` for an in-memory IO API. The build checks transitive
 Lean calls and refuses undeclared OS access. The `native-dotnet-io-v1` package
-accepts primitive arguments, including `Nat`, `Int`, `String` and `ByteArray`;
+accepts primitive arguments, including `Nat`, `Int`, `String`, and `ByteArray`;
 results and declared error payloads can also be nested `Except` values.
 Pure companions can share the assembly. A reviewed `.binding-ir.json` must
 match a fresh elaboration of the same project.
 
 The prepared archive includes the managed assembly, compiled component,
-runtime, licenses and package receipt. See [calling the installed package](../consume/dotnet.md#call-synchronous-io).
+runtime, licenses, and package receipt. See [calling the installed package](../consume/dotnet.md#call-synchronous-io).
 The [offline install results](../evidence/dotnet-sync-io-20261122.json) identify the
 ordinary and reviewed archives and record the matching public interface digest.
 Use the task profile below for task factories and asynchronous iterators. Both profiles
@@ -175,7 +175,7 @@ task, also select the declaration in `taskIOErrors`. Other supported returned
 `Except` values are data, not exceptions.
 
 This profile supports copied primitive arguments, primitive or nested result
-values, retained callbacks, and direct [resource arguments, results and errors](#export-a-shared-lean-resource).
+values, retained callbacks, and direct [resource arguments, results, and errors](#export-a-shared-lean-resource).
 See [calling the installed package](../consume/dotnet.md#await-tasks-and-pull-streams)
 and the [ordinary, reviewed and stream-only package receipts](../evidence/dotnet-tasks-20261122.json).
 
@@ -220,7 +220,7 @@ def once (n : UInt32) (f : UInt32 → IO UInt32) : BaseIO (Task (Except IO.Error
 C# gets `Func<A,B>` (or `Action<A>` for a `Unit` reply). Its delegate can
 run during the factory as well as during the inner task. The generated
 adapter copies each argument and reply; a Lean worker never enters the CLR.
-A reviewed API must preserve the callback lease, reentry policy and declared
+A reviewed API must preserve the callback lease, reentry policy, and declared
 .NET exception. See [using the delegate](../consume/dotnet.md#let-a-lean-task-call-c)
 and the [ordinary and reviewed package results](../evidence/dotnet-retained-tasks-20261122.json).
 
@@ -246,11 +246,11 @@ An independent [task and stream package](../../tests/fixtures/resource-tasks/Dep
 can import the same module and select the same resource. Build each with
 `lean-bridge build --project . --target nuget --output release`. Keep the
 module defining the type and its Lean dependencies identical in both builds:
-the compiler, declaration and source determine identity, not the NuGet name
+the compiler, declaration, and source determine identity, not the NuGet name
 or the other functions each component exports. Each archive includes the
 matching managed type and native ledger. Consumers need no extra reference.
 
-An input borrows the caller's lease. A direct result, stream item or declared
+An input borrows the caller's lease. A direct result, stream item, or declared
 error carrying the resource gives the caller a new disposable lease. A reviewed
 API must preserve the compiled kind and ownership at each site. See
 [using both packages from C#](../consume/dotnet.md#share-a-lean-resource-across-packages)
@@ -270,23 +270,23 @@ remain mutable. The existing 32-level type bound and 16 MiB accounting budgets
 apply. See the [consumer example](../consume/dotnet.md#arrays-and-records) and
 [installed NuGet collection checks](../evidence/dotnet-collections-20260922.md).
 
-## Export options, results and products
+## Export options, results, and products
 
 Both ordinary-source and reviewed-IR builds compile `Option T`, `Except E T` and nested `A × B` values. They can contain the admitted copied primitives, arrays and acyclic records. Consumers use generated readonly `Option<T>` and `Result<T, E>` value types and native C# `(A, B)` tuples. Default options mean None; default results have no branch and reject. Lean domain errors return `Err` values, while bridge failures throw exceptions.
 
-Select concrete exports in `lean-bridge.exports.json`, or supply a [reviewed contract](../lean/existing-package.md#compile-a-reviewed-contract). Both paths receive fresh Lean compiler checks before generating the C# adapter. See the [consumer example](../consume/dotnet.md#options-results-and-products) and [installed NuGet evidence](../evidence/dotnet-compounds-20260920.md). Compound signatures can be combined with C, C++, Python and Rust; every selected target must admit the complete API.
+Select concrete exports in `lean-bridge.exports.json`, or supply a [reviewed contract](../lean/existing-package.md#compile-a-reviewed-contract). Both paths receive fresh Lean compiler checks before generating the C# adapter. See the [consumer example](../consume/dotnet.md#options-results-and-products) and [installed NuGet evidence](../evidence/dotnet-compounds-20260920.md). Compound signatures can be combined with C, C++, Python, and Rust; every selected target must admit the complete API.
 
 ## Export named copied aliases
 
 Select concrete exports that use Lean `abbrev` or reducible type aliases. Both
 source paths preserve compiler-authenticated alias names, targets and chains.
-Aliases can refer to all nineteen primitives, copied records and nested copied
+Aliases can refer to all nineteen primitives, copied records, and nested copied
 containers. An independently reviewed contract must match the extracted aliases,
 including their use in parameters, results and fields.
 
 NuGet exposes the target's CLR value type. C# `using` aliases cannot be exported
 from an assembly, so Lean Bridge records alias identities in the installed binding
-manifest, README and XML API documentation. It does not create distinct wrapper
+manifest, README, and XML API documentation. It does not create distinct wrapper
 types or inject `global using` directives into consumer projects. Aliased `Nat`
 keeps its nonnegative-value check even though both `Nat` and `Int` use
 `BigInteger`. See the [consumer example](../consume/dotnet.md#named-aliases)
@@ -294,9 +294,9 @@ and [installed alias evidence](../evidence/dotnet-aliases-20260921.md).
 
 ## Export Lists
 
-Both ordinary-source and reviewed-IR builds accept `List T` in inputs, results and copied record fields. Elements can use all nineteen primitives, nested Lists and arrays, copied records, `Option`, `Except` and binary products. Select concrete Lean exports as usual; no List-specific configuration is required.
+Both ordinary-source and reviewed-IR builds accept `List T` in inputs, results and copied record fields. Elements can use all nineteen primitives, nested Lists and arrays, copied records, `Option`, `Except`, and binary products. Select concrete Lean exports as usual; no List-specific configuration is required.
 
-C# consumers pass and receive typed `T[]` values. Copies preserve empty Lists, order, duplicates and every nesting level. Returned arrays have independent storage. The existing 16 MiB accounting budgets and 32-level type limit apply. Lists also work in [structured callbacks](#structured-callback-values). See the [consumer example](../consume/dotnet.md#lists) and [installed NuGet List evidence](../evidence/dotnet-lists-20260920.md).
+C# consumers pass and receive typed `T[]` values. Copies preserve empty Lists, order, duplicates, and every nesting level. Returned arrays have independent storage. The existing 16 MiB accounting budgets and 32-level type limit apply. Lists also work in [structured callbacks](#structured-callback-values). See the [consumer example](../consume/dotnet.md#lists) and [installed NuGet List evidence](../evidence/dotnet-lists-20260920.md).
 
 ## Export copied tagged variants
 
@@ -312,10 +312,10 @@ names and inherited record members cannot collide. Private unmanaged unions
 carry values to C; consumers use only the named C# records.
 
 Payloads may contain all nineteen primitives, supported copied containers,
-records and other non-recursive variants. Unknown derived records, null cases
+records, and other non-recursive variants. Unknown derived records, null cases,
 and active null payloads reject. Generic, indexed, proof-bearing,
-callable and identity-bearing payloads are not admitted. Native multi-target
-variant builds currently accept C, C++, Python, Rust, .NET, Java, Kotlin, Ruby and Perl when
+callable, and identity-bearing payloads are not admitted. Native multi-target
+variant builds currently accept C, C++, Python, Rust, .NET, Java, Kotlin, Ruby, and Perl when
 every selected target accepts the entire API.
 
 No variant-specific author configuration is needed. Run the
@@ -337,7 +337,7 @@ end Aurora
 
 Include both exports and set `"arities": { "Aurora.make_word": 1 }` to leave the final argument on the returned closure. For a reviewed Binding IR, its outer parameter count supplies that decision; do not also configure `arities`.
 
-Callbacks accept one to sixteen primitive or admitted copied arguments and a primitive or copied result. They borrow one synchronous call. C# uses `Func` or `Action` delegates and `LeanClosure<TDelegate>` with `Invoke`, `IsClosed` and `Dispose`. `Nat`/`Int` stay exact `BigInteger` values, and temporary native buffers remain private. See [consumer ownership and exception behavior](../consume/dotnet.md#callbacks-and-returned-lean-functions).
+Callbacks accept one to sixteen primitive or admitted copied arguments and a primitive or copied result. They borrow one synchronous call. C# uses `Func` or `Action` delegates and `LeanClosure<TDelegate>` with `Invoke`, `IsClosed`, and `Dispose`. `Nat`/`Int` stay exact `BigInteger` values, and temporary native buffers remain private. See [consumer ownership and exception behavior](../consume/dotnet.md#callbacks-and-returned-lean-functions).
 
 A combined build rejects the complete request if any selected target does not support its callable signatures. Ordinary-source and reviewed NuGet packages run through the same private C callable ABI and shared runtime.
 
@@ -373,15 +373,14 @@ Select both exports and leave the final two arguments on the returned function:
 ```
 
 C# consumers use `Func` delegates and `LeanClosure<TDelegate>`. Callback
-arguments, results and captured values own independent copied storage. Scoped
+arguments, results, and captured values own independent copied storage. Scoped
 buffers retain callback results until native copying finishes. Exceptions retain
 their original object and stack after cleanup. Closures require creating-thread
 invocation and support deterministic `Dispose` through `using`.
 
 The 32-level acyclic type bound and 16 MiB per-call copy budget apply to this
 projection. [Recursive callback payloads](#export-recursive-callbacks-and-closures)
-use the finite-graph projection below. Copied callback identities,
-resource-containing aggregates and asynchronous delivery remain separate work. See the
+use the finite-graph projection below. Copied callback identities, resource-containing aggregates, and asynchronous delivery are not part of this callable projection; see [export resource-containing values](#export-resource-containing-values) and [export tasks and pull streams](#export-tasks-and-pull-streams). See the
 [installed consumer example](../consume/dotnet.md#structured-callback-values)
 and [NuGet acceptance record](../evidence/dotnet-structured-callables-20260924.md).
 
@@ -415,7 +414,7 @@ end Structured
 
 The exported arity of `makeRecursive` is one: Lean receives the captured tree and
 returns an owned function. Its C# type is `LeanClosure<Func<bool, Tree, Tree>>`.
-No constructor numbers, native pointers or handwritten marshalling appear in the
+No constructor numbers, native pointers, or handwritten marshalling appear in the
 consumer API.
 
 ## Export resource-containing values
@@ -477,7 +476,7 @@ They need the .NET SDK to compile their C# application; deployed applications
 need only the matching .NET 8 runtime.
 
 The ownership profile accepts resource-containing records, variants, recursive
-values and synchronous callback arguments and results. It preserves all nineteen
+values, and synchronous callback arguments and results. It preserves all nineteen
 primitive types inside these structures. Both ordinary source and reviewed
 Binding IR pass through the Lean compiler and the same checked native layout.
 Declare returned closures with their outer argument count in `arities`, as in
@@ -486,18 +485,17 @@ the [closure example](#export-recursive-callbacks-and-closures).
 Resource and closure results have explicit leases. Borrowed callback values
 expire at callback return; `Retain` creates an independent owner. A retained
 resource does not retain a host callback. Input-anchored function results use
-the whole-owner projection below. Retained host callbacks and asynchronous
-delivery remain unsupported.
+the whole-owner projection below. Retained host callbacks and asynchronous delivery are not part of this ownership profile; see [export a callback-taking task](#export-a-callback-taking-task).
 
-NuGet bundles the component, shared Lean runtime and a private GMP 6.3.0
+NuGet bundles the component, shared Lean runtime, and a private GMP 6.3.0
 library, together with source and license notices. Its loader checks native
-hashes, runtime identity and loading policy before use. The managed assembly
-uses a private C/C++ lifetime adapter; combined C, C++, Cargo, PyPI, RubyGems
+hashes, runtime identity, and loading policy before use. The managed assembly
+uses a private C/C++ lifetime adapter; combined C, C++, Cargo, PyPI, RubyGems,
 and NuGet builds still share the compiled Lean component.
 
 The generated API enforces creator-thread use, queues cross-thread/finalizer
 disposal, and drains native owners when the creator exits. Per-call conversion
-limits are depth 128, 262,144 values, 16 MiB native storage and a separate
+limits are depth 128, 262,144 values, 16 MiB native storage, and a separate
 16 MiB accounted managed-storage budget, including callbacks and results.
 These limits do not bound Lean working memory or all CLR allocation overhead.
 
@@ -517,16 +515,15 @@ Lean call boundary, while independent `Retain()` owners survive. See the
 [consumer example](../consume/dotnet.md#consuming-inputs).
 
 Transfer-enabled packages use `owned-dotnet-v2` and ownership contract version 2.
-Their private native adapter, compiled managed receipt and NuGet package receipt
+Their private native adapter, compiled managed receipt, and NuGet package receipt
 use version 2; the native ownership description uses `ownedValues` version 3.
 Packaging reconstructs the expected sources and ownership rules from compiler
 metadata before accepting the artifacts. Borrow-only packages keep their
 existing versions and generated APIs.
 
-A combined transfer build can select C, C++, Cargo, PyPI, RubyGems, NuGet, Maven and CPAN.
+A combined transfer build can select C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP and WIT/WASI.
 C# keeps its private thread-exit adapter and GMP library while sharing the
-compiled Lean component. Other consumer bindings still reject transfer
-contracts. Building a package does not publish it.
+compiled Lean component. Building a package does not publish it.
 
 ### Borrow a result from an input
 
@@ -537,9 +534,9 @@ The anchor names the original input owner; a copied argument snapshot cannot
 replace that owner.
 
 This projection uses `owned-dotnet-v3` and contract version 3. The private
-adapter, compiled managed receipt and NuGet receipt use version 3, while the
+adapter, compiled managed receipt, and NuGet receipt use version 3, while the
 native owned-value description uses version 4. Packaging reconstructs
-`resultAnchors`, generated C# sources and native artifacts before accepting
+`resultAnchors`, generated C# sources, and native artifacts before accepting
 them. Unanchored packages keep their existing APIs and receipt versions.
 
 Resource-containing results use `Value<T>`, including empty values. Anchor and
@@ -548,7 +545,7 @@ consuming parameters require that wrapper. `Get()` checks its lifetime;
 See the [consumer example](../consume/dotnet.md#results-borrowed-from-an-input)
 for disposal and declaration-selected copy factories.
 
-Combined anchored builds can select C, C++, Cargo, PyPI, RubyGems and NuGet.
+Combined anchored builds can select C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP and WIT/WASI.
 C# retains its private thread-exit adapter and GMP while sharing the compiled
 Lean component and runtime. [Callback-result anchors](#anchor-a-callback-result-to-its-argument)
 use their own nested contracts.
@@ -580,18 +577,18 @@ For example, contracts for the `Owned` fixture can include:
 
 Place these entries inside `contracts`, keep the normal `modules`, `exports`
 and `resources` selections, and build with `--target nuget`. Consumers receive
-nominal owners such as `TicketValue : Value<Ticket>`, PascalCase methods and
+nominal owners such as `TicketValue : Value<Ticket>`, PascalCase methods, and
 read-only C# properties. Unit-valued properties return `Unit`; Unit-valued
 functions and methods return `void`. See the
 [consumer example](../consume/dotnet.md#methods-and-properties).
 
 Receiver-enabled packages use `owned-dotnet-v4` and contract version 4. The
-adapter, compiled managed receipt and NuGet receipt use version 4; the native
+adapter, compiled managed receipt, and NuGet receipt use version 4; the native
 owned-value description uses version 5. Packaging verifies the receiver
 declarations and generated member sources against compiler metadata. Packages
 without receiver exports retain their existing versions and generated APIs.
 
-A receiver-enabled build can select C, C++, Cargo, PyPI, RubyGems and NuGet
+A receiver-enabled build can select C, C++, Cargo, PyPI, RubyGems, NuGet, Maven, CPAN, native PHP and WIT/WASI
 together. Each package shares the compiled Lean component and compatible
 runtime. The C# package also includes its private GMP library and thread-exit
 cleanup adapter. Building the archive does not publish it.

@@ -1,0 +1,6 @@
+name = "flood-fill"
+version = "1.0.0"
+
+[[lean_lib]]
+name = "Reachability"
+roots = ["GalleryWords","FloodFillCore","Reachability"]

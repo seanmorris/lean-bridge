@@ -1,0 +1,17 @@
+{
+  "name": "@lean-gallery/lru-cache",
+  "digests": {
+    "lean-lru-cache/GalleryWords.lean": "2e35db24158cd1cca3d8a4017c22006b1aff50320945e4ceda3591eaeec72480",
+    "lean-lru-cache/LruCore.lean": "701d904d5b3e23dc6967ba5087380c16c9a76f6ceea8fdd17641c58b13f9528a",
+    "lean-lru-cache/RecentItems.lean": "213bb0523d5a16cf7cd8505d2bb00c07e5e824abaf89f31dcbe972a3c7dc2d09",
+    "lean-lru-cache/lakefile.toml": "4415c5caf7608731d1ccf8c9ac49cd8d5b1bdb15905f7b2cffd60947d5ac2eea",
+    "lean-lru-cache/lean-bridge.exports.json": "689ecade338207e1c369578d80d1206afeaa86503d9456ac1f29228acd6af3cd",
+    "lean-lru-cache/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "lean-lru-cache/runtime/lean-lru-cache.mjs": "01ef5453488cad2609cc60587f665838f8a10dca900b6da813d3ff248fc31d43",
+    "lean-lru-cache/runtime/lean-lru-cache.wasm": "4e36029fa7a192f2ac590833b95629260d0a4f84a8edfd7ef24a58f059772503",
+    "shared/gallery-B-HxJaYv.wasm": "bfcaecde6dba0584f8abb11ca1b22888ccabe3c7131583e9a751d5aae433e345",
+    "shared/gallery-eWKibnXT.mjs": "7ae6a0200df00d74f0a6f8342fbfc21e2b335faceedf0371ec19050d8632c738"
+  },
+  "receipt": "1b8a55612f075d980d37ffad6b389e4ff36391e4b3e6ec5cbee61f44181be00e",
+  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean RecentItems.Session. */\nexport interface Session extends LeanLease {\n  readonly [leanResource]: \"lean:RecentItems.Session\";\n}\n\n/** Checked Lean RecentItems.Trace. */\nexport interface Trace extends LeanLease {\n  readonly [leanResource]: \"lean:RecentItems.Trace\";\n}\n\n/** Call RecentItems.applyTrace. */\nexport function applyTrace(arg0: Session, arg1: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Session }>);\n\n/** Call RecentItems.create. */\nexport function create(arg0: number): Session;\n\n/** Call RecentItems.insert. */\nexport function insert(arg0: Session, arg1: number, arg2: number): Session;\n\n/** Call RecentItems.lookup. */\nexport function lookup(arg0: Session, arg1: number): Session;\n\n/** Call RecentItems.outcome. */\nexport function outcome(arg0: Session): Uint8Array;\n\n/** Call RecentItems.prepare. */\nexport function prepare(arg0: number, arg1: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Trace }>);\n\n/** Call RecentItems.replay. */\nexport function replay(arg0: Trace): Uint8Array;\n\n/** Call RecentItems.snapshot. */\nexport function snapshot(arg0: Session): Uint8Array;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  applyTrace: typeof applyTrace;\n  create: typeof create;\n  insert: typeof insert;\n  lookup: typeof lookup;\n  outcome: typeof outcome;\n  prepare: typeof prepare;\n  replay: typeof replay;\n  snapshot: typeof snapshot;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
+}

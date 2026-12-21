@@ -24,17 +24,18 @@ const publicWorkflowReferences = new Set([
 ]);
 const sourcePages = new Map(docPages.filter(page => page.source)
 	.map(page => [page.source, page]));
+// Guides link to a demo by its source directory, which also resolves on GitHub.
 const demoPages = new Map([
-	['demos/index.html', '/demos/']
-	, ...demos.flatMap(demo => ['', 'index.html'].map(suffix =>
-		[`demos/${demo.entrypoint}${suffix}`, demo.canonicalPage]))
+	['demos/', '/demos/']
+	, ...demos.map(demo => [`demos/${demo.entrypoint}`, demo.canonicalPage])
 ]);
 const languages = [
 	'sh', 'js', 'ts', 'tsx', 'html', 'json', 'lean', 'toml', 'php', 'python'
 	, 'rust', 'c', 'cpp', 'csharp', 'java', 'kotlin', 'ruby', 'perl'
 	, 'xml', 'cmake', 'wit', 'nix', 'ini'
 ];
-const syntaxClasses = new Map([
+/** Class for each token color of the github-dark-default theme, so the stylesheet can color a token per theme. */
+export const syntaxClasses = new Map([
 	['#79c0ff', 'syntax-blue']
 	, ['#7ee787', 'syntax-green']
 	, ['#8b949e', 'syntax-muted']

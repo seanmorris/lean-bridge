@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    "SquareTiling",
+    "GalleryWords",
+    "TutteCore"
+  ],
+  "exports": [
+    "SquareTiling.check",
+    "SquareTiling.flags"
+  ],
+  "targets": {
+    "npm": {
+      "name": "@lean-gallery/tutte",
+      "version": "1.0.0"
+    }
+  },
+  "resources": [
+    "SquareTiling.Certificate"
+  ],
+  "ownedAggregates": {
+    "ownership": "lease",
+    "disposal": "required",
+    "fallback": "queued-finalizer",
+    "cycles": "reject"
+  }
+}

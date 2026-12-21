@@ -47,3 +47,51 @@ To reproduce these counts, load `readTypeSurfaceContract()` from
 `typeSurfaceCells(document, contracts)` by `owner`. Count null `hostType`
 and stages whose `state` is not `passed`. This checks the governing schema,
 not the cited artifact bytes. Use `readTypeSurface()` for that separate check.
+
+## Installed package review, 19 December 2026
+
+The [release comparison](../../scripts/compare-package-repair-coverage.mjs)
+now matches the installed positions on product
+`f3376a057d6bef9e0a88ea157d7e21c4245dfcf9` to the consumer reference
+by profile, shape, author route and position. Run from a checkout with the
+retained evidence and comparison commits:
+
+```sh
+node scripts/compare-package-repair-coverage.mjs --check --process-audits --reference-review |
+  jq '.referenceReview | del(.rows)'
+```
+
+The review found 6,698 installed positions, including proof parameters.
+The 34 proof results are compiler controls. Of the installed positions, 5,854
+have reference credit and 844 need review: 691 lack an observation and 153
+have an earlier observation. The SHA-256 of the canonical sorted pending IDs
+is `85c593f3dd604b076cb8e6ea8a78d1a40597f0d8f1615fdee0a1db62c0a89868`.
+These counts describe the inventory at review time, not a permanent target.
+
+Use `.referenceReview.rows[] | select(.group == "npm-exchange")` as the
+filter to inspect the largest group (170 positions). Each row identifies
+the process group, earlier observation, recorded host type and outstanding
+stages. Check the [process group definition](../../scripts/lib/stock-process-reconciliation.mjs)
+for the underlying receipts. The report rejects incomplete or overlapping
+process coverage. It does not award credit or change the inventory.
+
+### Example: a pending npm cursor signature
+
+The ordinary-source observation `ordinary-compiler-node-javascript-3`
+records a compilation rejection for five different effect shapes. The
+[installed cursor check](../../scripts/lib/repaired-cursor-inventory.mjs)
+identifies ten async-iterator signatures: five npm profiles on each author
+route. The [reinstall record](package-repair-f3376a0/async-cursor.json)
+preserves separate component, binding and declaration hashes for each route.
+
+The [typed caller](../../tests/fixtures/candidate-npm-gap-clients/cursor-pressure-typed.mts)
+assigns the result of `open_cursor` to `AsyncIterableIterator<Meter>` and
+requires a compile error for `Iterator<Meter>`. The [application](../../tests/fixtures/candidate-npm-gap-clients/cursor-pressure.mjs)
+checks demand, concurrent pulls, cancellation and finalization. The
+[validator](../../scripts/lib/installed-cursor-pressure.mjs) checks the
+installed Node, page, React and worker results before and after relocation.
+
+Review the exact generated declarations and compiler inputs for each route
+before splitting that signature out of the older observation. A typed caller
+shows assignability, not the complete declaration. Neither that caller nor
+the cursor receipts establish support for the other four effects.

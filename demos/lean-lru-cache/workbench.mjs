@@ -49,10 +49,10 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		, { key: 2, letter: "B", name: "Profile", color: "#c6a0ff" }
 		, { key: 3, letter: "C", name: "Icon set", color: "#adf7b6" }
 		, { key: 4, letter: "D", name: "Photo", color: "#ffd36e" }
-		, { key: 5, letter: "E", name: "Audio", color: "#ff9fba" }
-		, { key: 6, letter: "F", name: "Font", color: "#8ee6c1" }
-		, { key: 7, letter: "G", name: "Video", color: "#ff9d80" }
-		, { key: 8, letter: "H", name: "Catalog", color: "#a7b8ff" }
+		, { key: 5, letter: "E", name: "Audio", color: "#ffb1ac" }
+		, { key: 6, letter: "F", name: "Font", color: "#9fe3d9" }
+		, { key: 7, letter: "G", name: "Video", color: "#ff8b7b" }
+		, { key: 8, letter: "H", name: "Catalog", color: "#d6bcff" }
 	];
 	const scenarios = {
 		working: {
@@ -63,7 +63,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		, scan: {
 			requests: [1, 2, 3, 1, 2, 3, 4, 5, 6, 7, 8, 1, 2, 3, 1, 2, 3]
 			, title: "One-time requests push familiar resources out."
-			, explanation: "After A, B, and C warm up, a scan requests D through H once each. Watch what happens when the familiar resources return."
+			, explanation: "After A, B, and C are each requested twice, a scan requests D through H once each. By the time A, B, and C are requested again, each has been evicted, so all three miss."
 		}
 	};
 	const resource = key => resources[key - 1];

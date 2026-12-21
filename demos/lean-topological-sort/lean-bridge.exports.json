@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    "OrderingGraph",
+    "GalleryWords",
+    "TopologicalSortCore",
+    "TopologicalSortOrderLemmas",
+    "TopologicalSortTotal",
+    "TopologicalSortChecks",
+    "TopologicalSortCycleLemmas",
+    "TopologicalSort"
+  ],
+  "exports": [
+    "OrderingGraph.prepare",
+    "OrderingGraph.solve",
+    "OrderingGraph.solveTotal"
+  ],
+  "targets": {
+    "npm": {
+      "name": "@lean-gallery/topological-sort",
+      "version": "1.0.0"
+    }
+  },
+  "resources": [
+    "OrderingGraph.Graph"
+  ],
+  "ownedAggregates": {
+    "ownership": "lease",
+    "disposal": "required",
+    "fallback": "queued-finalizer",
+    "cycles": "reject"
+  }
+}

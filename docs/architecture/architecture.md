@@ -27,9 +27,9 @@ Success is measured with clean consumer fixtures: commands and configuration bef
 Composition is a tested relation, not a packaging claim. Every layer publishes compatibility identities and rules:
 
 - semantic contracts, types, effects, errors, and async protocols;
-- ABI version, symbols, value/handle ownership, runtime identity, memory/table and initialization;
+- ABI version, symbols, value/handle ownership, runtime identity, memory/table, and initialization;
 - theorem subjects, assumptions, trust roots, proof/artifact hashes, and residual obligations;
-- schema/metadata vocabulary, package coordinates, features, licenses, dependency lock and initialization order; and
+- schema/metadata vocabulary, package coordinates, features, licenses, dependency lock, and initialization order; and
 - startup-side, lazy-side, final-static, WASI/native/Python host projections where supported.
 
 CI must compose at least two independently built components through each supported layer. Runtime-loaded and final-static profiles consume the same canonical graph and expose equivalent contracts. A layer without independent composition evidence is unverified and blocks production approval.
@@ -68,9 +68,9 @@ Lean declarations and explicit bridge annotations produce:
 
 Generated outputs are deterministic and carry input hashes. CI regenerates from a clean tree and rejects drift.
 
-The generated host surface contains direct named functions and idiomatic value types/classes only. `ccall`, `cwrap`, a generic frame dispatcher, raw symbols, Wasm objects, calling-convention flags and numeric handles are private runtime machinery. The generator performs all validation, lowering/lifting, handle and wrapper conversion, ownership, callback, async/iterator, error and cleanup adaptation.
+The generated host surface contains direct named functions and idiomatic value types/classes only. `ccall`, `cwrap`, a generic frame dispatcher, raw symbols, Wasm objects, calling-convention flags, and numeric handles are private runtime machinery. The generator performs all validation, lowering/lifting, handle and wrapper conversion, ownership, callback, async/iterator, error, and cleanup adaptation.
 
-Copied Lean records/inductives become target value types. Identity-bearing values become canonical classes/resources with generated constructors or factories, properties, methods, identity behavior and host-native lifecycle. The same declared model projects host classes and objects into Lean. JavaScript and Python surfaces follow their own conventions while retaining one canonical declaration, semantic, proof and artifact identity.
+Copied Lean records/inductives become target value types. Identity-bearing values become canonical classes/resources with generated constructors or factories, properties, methods, identity behavior, and host-native lifecycle. The same declared model projects host classes and objects into Lean. JavaScript and Python surfaces follow their own conventions while retaining one canonical declaration, semantic, proof, and artifact identity.
 
 ## Value model
 
