@@ -19,7 +19,9 @@ import {
 	detectBuildBackend,
 	processBuildRunner,
 	readBuilderManifest,
+	resolveBuildPolicy,
 	resolveDockerGitMounts,
+	buildRouteCapabilities,
 } from "../src/build/canonical-build.mjs";
 import { executeComponentEngineRequest } from "../src/build/component-engine.mjs";
 import { canonicalJson } from "../src/capsule/node.mjs";
@@ -114,6 +116,109 @@ test("missing build tools stop before creating the requested output", async () =
       error => error.code === "build-tools-unavailable" && /Install and start Docker/.test(error.hint),
     );
     await assert.rejects(access(output, constants.F_OK), error => error.code === "ENOENT");
+} finally
+{
+    await rm(scratch, { recursive: true, force: true });
+}
+});
+
+test("the build policy decides every route before anything runs and never falls back", () => {
+  const expect = (routes, requested, outcome) => {
+    const environment = requested === undefined ? {} : { LEAN_BRIDGE_BUILD_BACKEND: requested };
+    const label = `${routes.join("+")} with ${requested ?? "no setting"}`;
+    if(outcome === "isolated" || outcome === "host")
+    {
+      assert.equal(resolveBuildPolicy({ environment, routes }).mode, outcome, label);
+      return;
+    }
+    assert.throws(() => resolveBuildPolicy({ environment, routes }), error => error instanceof CanonicalBuildError && error.code === outcome, label);
+  };
+  // Routes with a locked Docker or Nix build: every isolated request is accepted.
+  for(const route of ["universal-fixture", "primitive-npm", "owned-npm"])
+    for(const requested of [undefined, "auto", "docker", "nix"]) expect([route], requested, "isolated");
+  // Only owned npm also has a host build.
+  expect(["owned-npm"], "host", "host");
+  expect(["primitive-npm"], "host", "host-build-unsupported");
+  expect(["universal-fixture"], "host", "host-build-unsupported");
+  // Routes without a locked build yet: auto and explicit isolated requests are refused, not run on the host.
+  for(const route of ["npm-effects", "php-wasm", "native"])
+  {
+    for(const requested of [undefined, "auto", "docker", "nix"]) expect([route], requested, "isolated-build-unavailable");
+    expect([route], "host", "host");
+  }
+  // A combined set builds in one mode, so every member must support it.
+  expect(["native", "php-wasm", "owned-npm"], "host", "host");
+  expect(["native", "owned-npm"], "auto", "isolated-build-unavailable");
+  expect(["native", "primitive-npm"], "host", "host-build-unsupported");
+  expect(["native", "primitive-npm"], "auto", "isolated-build-unavailable");
+  expect(["native", "primitive-npm"], "nix", "isolated-build-unavailable");
+  // Settings and routes are closed.
+  expect(["native"], "podman", "invalid-build-backend");
+  expect(["native"], "HOST", "invalid-build-backend");
+  assert.throws(() => resolveBuildPolicy({ environment: {}, routes: ["wasm"] }), error => error.code === "invalid-build-route");
+  assert.throws(() => resolveBuildPolicy({ environment: {}, routes: [] }), error => error.code === "invalid-build-route");
+
+  const refused = (routes, requested) => {
+    try
+    { resolveBuildPolicy({ environment: { LEAN_BRIDGE_BUILD_BACKEND: requested }, routes, targets: ["c"] }); }
+    catch(error)
+    { return error; }
+    assert.fail("expected a refusal");
+  };
+  const native = refused(["native"], "auto");
+  assert.match(native.hint, /LEAN_BRIDGE_BUILD_BACKEND=host/);
+  assert.deepEqual(native.details, { requested: "auto", routes: ["native"], targets: ["c"], missing: ["native"] });
+  assert.match(refused(["native", "primitive-npm"], "auto").hint, /separately/);
+  const primitive = refused(["native", "primitive-npm"], "host");
+  assert.match(primitive.hint, /npm package separately/);
+  assert.deepEqual(primitive.details.missing, ["primitive-npm"]);
+  assert.match(refused(["primitive-npm"], "host").hint, /docker or nix/);
+  for(const [route, capability] of Object.entries(buildRouteCapabilities))
+    assert.ok(capability.isolated || capability.host, `${route} must have at least one build`);
+});
+
+test("the backend selector refuses host requests and native Nix off x86-64 Linux", async () => {
+  const calls = [];
+  const both = { capture: async ({ command }) => { calls.push(command); return { code: 0, stdout: command === "docker" ? "24.0.9\n" : "nix (Nix) 2.24.11\n", stderr: "" }; } };
+  const nixOnly = { capture: async ({ command }) => { if(command === "docker") throw unavailable(command); return { code: 0, stdout: "nix (Nix) 2.24.11\n", stderr: "" }; } };
+  await assert.rejects(detectBuildBackend({ runner: both, environment: { LEAN_BRIDGE_BUILD_BACKEND: "host" } }),
+    error => error.code === "host-build-unsupported" && /docker or nix/.test(error.hint));
+  assert.deepEqual(calls, [], "a host request is refused before probing");
+  await assert.rejects(detectBuildBackend({ runner: both, environment: { LEAN_BRIDGE_BUILD_BACKEND: "nix" }, platform: "darwin/arm64" }),
+    error => error.code === "nix-system-unsupported" && /LEAN_BRIDGE_BUILD_BACKEND=docker/.test(error.hint));
+  assert.deepEqual(calls, [], "an unsupported Nix platform is refused before probing");
+  await assert.rejects(detectBuildBackend({ runner: nixOnly, environment: {}, platform: "linux/arm64" }),
+    error => error.code === "build-tools-unavailable" && /Native Nix builds run only on x86-64 Linux/.test(error.hint) && error.details.platform === "linux/arm64");
+  assert.equal((await detectBuildBackend({ runner: both, environment: {}, platform: "darwin/arm64" })).backend, "docker");
+  assert.equal((await detectBuildBackend({ runner: nixOnly, environment: {}, platform: "linux/x64" })).backend, "nix");
+});
+
+test("refused build requests run nothing and write nothing", async () => {
+  const scratch = await mkdtemp(join(tmpdir(), "lean-bridge-build-policy-"));
+  const calls = [];
+  const runner = { capture: async request => { calls.push(request.command); throw unavailable(request.command); } };
+  try
+{
+    const project = join(scratch, "project");
+    await mkdir(project);
+    const cases = [
+      [["c"], "auto", "isolated-build-unavailable"]
+      , [["pypi", "cargo"], undefined, "isolated-build-unavailable"]
+      , [["perl"], "docker", "isolated-build-unavailable"]
+      , [["php-wasm"], "nix", "isolated-build-unavailable"]
+      , [["c", "php-wasm"], "auto", "isolated-build-unavailable"]
+      , [["c"], "podman", "invalid-build-backend"]
+    ];
+    for(const [targets, requested, code] of cases)
+    {
+      const output = join(scratch, `result-${targets.join("-")}-${requested}`);
+      const environment = requested === undefined ? {} : { LEAN_BRIDGE_BUILD_BACKEND: requested };
+      await assert.rejects(buildCanonicalProject({ projectRoot: project, outputRoot: output, runner, environment, targets }),
+        error => error.code === code, `${targets.join(",")} with ${requested ?? "no setting"}`);
+      await assert.rejects(access(output, constants.F_OK), error => error.code === "ENOENT");
+    }
+    assert.deepEqual(calls, [], "no probe, compiler, or engine ran");
+    assert.deepEqual(await readdir(project), []);
 } finally
 {
     await rm(scratch, { recursive: true, force: true });

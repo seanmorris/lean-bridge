@@ -95,6 +95,8 @@ const policyDiagnostics = report => {
 
 const blockedBuildCodes = new Set([
 	"build-tools-unavailable", "docker-unavailable", "nix-unavailable"
+	, "host-build-unsupported", "isolated-build-unavailable"
+	, "nix-system-unsupported"
 	, "cache-directory-unsupported"
 	, "php-wasm-toolchain-unavailable"
 	, "reviewed-ir-build-unsupported"
@@ -627,6 +629,9 @@ export const createCliHandlers = ({
 				, "build-tools-unavailable"
 				, "docker-unavailable"
 				, "nix-unavailable"
+				, "host-build-unsupported"
+				, "isolated-build-unavailable"
+				, "nix-system-unsupported"
 				, "reproducibility-cache-directory-unsupported"
 				, "cache-directory-unsupported"
 				, "unknown-package-target", "package-target-ineligible"

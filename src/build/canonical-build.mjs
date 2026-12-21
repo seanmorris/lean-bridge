@@ -56,6 +56,69 @@ export { CanonicalBuildError, processBuildRunner };
 
 const sha256 = value => createHash("sha256").update(value).digest("hex");
 const backendNames = new Set(["auto", "docker", "nix"]);
+const buildBackendNames = new Set([...backendNames, "host"]);
+// The flake defines the component engine and release outputs for x86-64 Linux only.
+// Elsewhere Docker runs the same build as linux/amd64.
+const nixBuildPlatforms = new Set(["linux/x64"]);
+const nativeBuildTargets = ["c", "cpp", "nuget", "maven", "rubygems", "wit-wasi", "pypi", "cargo", "php-native", "cpan"];
+
+/**
+ * What each build route can run on. `isolated` means the route has a Docker or Nix
+ * build; `host` means it can build with the Lean and compilers installed on the machine.
+ * A route gains `isolated` when its locked engine lands; until then `auto` refuses it.
+ */
+export const buildRouteCapabilities = Object.freeze({
+	"universal-fixture": Object.freeze({ label: "The reference release", isolated: true, host: false })
+	, "primitive-npm": Object.freeze({ label: "An npm package of primitive values", isolated: true, host: false })
+	, "owned-npm": Object.freeze({ label: "An owned npm package", isolated: true, host: true })
+	, "npm-effects": Object.freeze({ label: "An npm package with IO, tasks, or host imports", isolated: false, host: true })
+	, "php-wasm": Object.freeze({ label: "A PHP-Wasm package", isolated: false, host: true })
+	, native: Object.freeze({ label: "A native package", isolated: false, host: true })
+});
+
+/**
+ * Decide, before anything is compiled, whether a request builds in an isolated
+ * engine or with the host's tools. It runs no command. `auto`, `docker`, and `nix`
+ * need a route with an isolated build; `host` needs a route with a host build.
+ * Nothing ever falls back from one to the other.
+ *
+ * @param root0 - Request to classify.
+ * @param root0.environment - Environment carrying `LEAN_BRIDGE_BUILD_BACKEND`.
+ * @param root0.routes - Routes the request needs; a combined set lists one per member.
+ * @param root0.targets - Requested targets, reported in failures.
+ */
+export const resolveBuildPolicy = ({ environment = process.env, routes, targets = [] }) => {
+	const requested = environment.LEAN_BRIDGE_BUILD_BACKEND ?? "auto";
+	if(!buildBackendNames.has(requested))
+		fail("invalid-build-backend", `LEAN_BRIDGE_BUILD_BACKEND must be auto, docker, nix, or host; received ${requested}`);
+	if(!Array.isArray(routes) || !routes.length || routes.some(route => !Object.hasOwn(buildRouteCapabilities, route)))
+		fail("invalid-build-route", "A build request must name known routes");
+	const members = [...new Set(routes)];
+	const label = members.length === 1 ? buildRouteCapabilities[members[0]].label : "A combined package set";
+	const details = { requested, routes: members, targets };
+	if(requested === "host")
+	{
+		const missing = members.filter(route => !buildRouteCapabilities[route].host);
+		if(missing.length)
+			fail("host-build-unsupported", `${label} has no host build`, {
+				hint: members.length === 1 ? "Unset LEAN_BRIDGE_BUILD_BACKEND, or set it to docker or nix."
+					: "Build the npm package separately; it builds only in Docker or Nix."
+				, details: { ...details, missing }
+			});
+		return Object.freeze({ requested, mode: "host", routes: members });
+	}
+	const missing = members.filter(route => !buildRouteCapabilities[route].isolated);
+	if(missing.length)
+	{
+		const hostable = members.every(route => buildRouteCapabilities[route].host);
+		fail("isolated-build-unavailable", `${label} cannot be built in Docker or Nix yet`, {
+			hint: hostable ? "Set LEAN_BRIDGE_BUILD_BACKEND=host to build with the Lean and compilers installed on this machine. Host-built packages are for local use."
+				: "Build the npm package and the other targets separately until every target builds in Docker or Nix."
+			, details: { ...details, missing }
+		});
+	}
+	return Object.freeze({ requested, mode: "isolated", routes: members });
+};
 const installedEngineRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
 const componentEngineInstallable = async engineRoot => {
@@ -260,15 +323,30 @@ const probe = async ({ runner, command, args }) => {
  * @param root0 - Named inputs and dependency overrides used to detect build backend.
  * @param root0.environment - Environment variables used to resolve tools and policy.
  * @param root0.runner - Process runner used for isolated external commands.
+ * @param root0.platform - Host operating system and CPU as `os/arch`; native Nix builds need `linux/x64`.
  */
 export const detectBuildBackend = async ({
 	environment = process.env
 	, runner = processBuildRunner
+	, platform = `${process.platform}/${process.arch}`
 } = {}) => {
 	const requested = environment.LEAN_BRIDGE_BUILD_BACKEND ?? "auto";
+	if(requested === "host")
+	{
+		fail("host-build-unsupported", "This step runs only in Docker or native Nix", {
+			hint: "Unset LEAN_BRIDGE_BUILD_BACKEND, or set it to docker or nix."
+		});
+	}
 	if(!backendNames.has(requested))
 	{
-		fail("invalid-build-backend", `LEAN_BRIDGE_BUILD_BACKEND must be auto, docker, or nix; received ${requested}`);
+		fail("invalid-build-backend", `LEAN_BRIDGE_BUILD_BACKEND must be auto, docker, nix, or host; received ${requested}`);
+	}
+	if(requested === "nix" && !nixBuildPlatforms.has(platform))
+	{
+		fail("nix-system-unsupported", "Native Nix builds run only on x86-64 Linux", {
+			hint: "Use Docker, which runs the same locked build as linux/amd64: set LEAN_BRIDGE_BUILD_BACKEND=docker."
+			, details: { platform }
+		});
 	}
 	const dockerCommand = environment.LEAN_BRIDGE_DOCKER ?? "docker";
 	const nixCommand = environment.LEAN_BRIDGE_NIX ?? "nix";
@@ -295,13 +373,14 @@ export const detectBuildBackend = async ({
 	{
 		return Object.freeze({ backend: "docker", command: dockerCommand, version: docker.version, available });
 	}
-	if(requested === "nix" || (requested === "auto" && nix.available))
+	if(requested === "nix" || (requested === "auto" && nix.available && nixBuildPlatforms.has(platform)))
 	{
 		return Object.freeze({ backend: "nix", command: nixCommand, version: nix.version, available });
 	}
 	fail("build-tools-unavailable", "Lean Bridge requires Docker or native Nix to run the canonical flake", {
-		hint: "Install and start Docker, or install Nix and run with LEAN_BRIDGE_BUILD_BACKEND=nix."
-		, details: available
+		hint: nixBuildPlatforms.has(platform) ? "Install and start Docker, or install Nix and run with LEAN_BRIDGE_BUILD_BACKEND=nix."
+			: "Install and start Docker. Native Nix builds run only on x86-64 Linux."
+		, details: { ...available, platform }
 	});
 };
 
@@ -1018,7 +1097,7 @@ export const buildCanonicalProject = async ({
 		if(cache === null || typeof cache !== "object" || !["use", "refresh", "off"].includes(cache.policy)) fail("invalid-cache-policy", "Build cache policy must be use, refresh, or off");
 		if(cache.directory !== null && cache.directory !== undefined) fail("cache-directory-unsupported", "PHP-Wasm builds do not implement --cache-directory; use a verified LEAN_BRIDGE_PHP_COPIED_RUNTIME input for shared runtime reuse");
 	}
-	const sourceC = root !== engine && targets.some(target => ["c", "cpp", "nuget", "maven", "rubygems", "wit-wasi", "pypi", "cargo", "php-native"].includes(target));
+	const sourceC = root !== engine && targets.some(target => nativeBuildTargets.filter(native => native !== "cpan").includes(target));
 	const mixed = phpWasm || sourceC || targets.includes("cpan") || targets.includes("perl");
 	if(mixed && normalized.some(target => !["npm", "cpan", "c", "cpp", "nuget", "maven", "rubygems", "wit-wasi", "pypi", "cargo", "php-native", "php-wasm"].includes(target)))
 		fail("invalid-package-targets", "Combined ordinary builds support npm, cpan, c, cpp, nuget, maven, rubygems, wit-wasi, pypi, cargo, php-native, and php-wasm targets");
@@ -1032,10 +1111,18 @@ export const buildCanonicalProject = async ({
 		if(threaded || record.configuration.hostImports || Object.hasOwn(record.configuration, "nativeEffects"))
 		{
 			if(mixed || normalized.some(target => target !== "npm")) fail("invalid-package-targets", "Build JavaScript effects as a separate npm handoff");
-			return buildJavaScriptIOProject({projectRoot: root, engineRoot: engine, outputRoot, environment, runner, cache, signal, onProgress, lakeSnapshot, record,threaded});
+			const policy = resolveBuildPolicy({ environment, routes: ["npm-effects"], targets: normalized });
+			return buildJavaScriptIOProject({projectRoot: root, engineRoot: engine, outputRoot, environment, runner, cache, signal, onProgress, lakeSnapshot, record,threaded, policy});
 		}
 	}
 	const ownedNpm = selectsNpm && await usesOwnedJavaScript(root, signal);
+	// One decision for the whole request, before anything compiles. A combined set
+	// builds in one mode: every member must support it.
+	const routes = !mixed ? [ownedNpm ? "owned-npm" : root === engine ? "universal-fixture" : "primitive-npm"]
+		: [...(normalized.some(target => nativeBuildTargets.includes(target)) ? ["native"] : [])
+			, ...(phpWasm ? ["php-wasm"] : [])
+			, ...(normalized.includes("npm") ? [ownedNpm ? "owned-npm" : "primitive-npm"] : [])];
+	const policy = resolveBuildPolicy({ environment, routes, targets: normalized });
 	if(mixed)
 	{
 		// Both PHP-Wasm frontends check the review against their own source
@@ -1044,9 +1131,9 @@ export const buildCanonicalProject = async ({
 		{
 			const record=await readExportConfiguration(root,{signal});
 			if(record.configuration.taskExports?.length || record.configuration.asyncIterators?.length)
-				return buildJavaScriptIOProject({projectRoot: root,engineRoot: engine,outputRoot,environment,runner,cache,signal,onProgress,lakeSnapshot,record,threaded: true,phpWasm: true});
+				return buildJavaScriptIOProject({projectRoot: root,engineRoot: engine,outputRoot,environment,runner,cache,signal,onProgress,lakeSnapshot,record,threaded: true,phpWasm: true,policy});
 			if(record.configuration.hostImports)
-				return buildJavaScriptIOProject({projectRoot: root,engineRoot: engine,outputRoot,environment,runner,cache,signal,onProgress,lakeSnapshot,record,threaded: false,phpWasm: true});
+				return buildJavaScriptIOProject({projectRoot: root,engineRoot: engine,outputRoot,environment,runner,cache,signal,onProgress,lakeSnapshot,record,threaded: false,phpWasm: true,policy});
 			return buildPhpWasmProject({ projectRoot: root, engineRoot: engine, outputRoot, environment, signal, onProgress, lakeSnapshot });
 		}
 		if(normalized.includes("npm") || phpWasm)
@@ -1062,7 +1149,7 @@ export const buildCanonicalProject = async ({
 	if(ownedNpm)
 	{
 		if(normalized.some(target => target !== "npm")) fail("invalid-package-targets", "Owned JavaScript compilation requires the npm target");
-		return buildOwnedJavaScriptProject({ projectRoot: root, engineRoot: engine, outputRoot, environment, runner, cache, signal, onProgress, lakeSnapshot });
+		return buildOwnedJavaScriptProject({ projectRoot: root, engineRoot: engine, outputRoot, environment, runner, cache, signal, onProgress, lakeSnapshot, policy });
 	}
 	if(root !== engine) await preflightReview(root, signal);
 	if(cache === null || typeof cache !== "object" || !new Set(["use", "refresh", "off"]).has(cache.policy))
