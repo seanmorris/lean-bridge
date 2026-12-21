@@ -1,5 +1,10 @@
 # Lean Bridge
 
+[![Core CI](https://img.shields.io/github/actions/workflow/status/seanmorris/lean-bridge/quality.yml?branch=master&event=push&label=Core%20CI)](https://github.com/seanmorris/lean-bridge/actions/workflows/quality.yml?query=branch%3Amaster+event%3Apush)
+[![Consumer matrix](https://img.shields.io/github/actions/workflow/status/seanmorris/lean-bridge/consumer-matrix.yml?branch=master&event=push&label=consumers)](https://github.com/seanmorris/lean-bridge/actions/workflows/consumer-matrix.yml?query=branch%3Amaster+event%3Apush)
+[![GitHub Pages](https://img.shields.io/github/actions/workflow/status/seanmorris/lean-bridge/demos-pages.yml?branch=master&event=push&label=Pages)](https://github.com/seanmorris/lean-bridge/actions/workflows/demos-pages.yml?query=branch%3Amaster+event%3Apush)
+[![License](https://img.shields.io/github/license/seanmorris/lean-bridge)](LICENSE)
+
 [Documentation](https://seanmorris.github.io/lean-bridge/docs/) · [Interactive algorithm demos](https://seanmorris.github.io/lean-bridge/)
 
 Lean Bridge packages ordinary Lean declarations for direct use from host languages. The proof of concept compiles one runtime-free Lean component, generates typed bindings, and places the component beside a shared Lean runtime. Consumers install package archives and call named functions or classes without writing a Wasm loader or foreign-function wrapper.
