@@ -332,14 +332,15 @@ Park the aircraft at compatible gates. Large jets need wide stands; internationa
 
 | Export / call parameters | Purpose |
 | --- | --- |
+| `check(arg0)` | Returns `(Readonly<{ ok: ReadonlyArray<Edge> }> \| Readonly<{ error: string }>)`. |
 | `graph(arg0)` | Returns `Graph`. |
 | `solve(arg0)` | Returns `(Readonly<{ ok: Answer }> \| Readonly<{ error: string }>)`. |
 | `close()` | Returns `boolean`. |
 | `withRecovery(operation, recovery)` | Returns `(...args: Args) => Result`. |
 
-Selected theorems: `cover_bound`, `exported_optimal`.
+Selected theorems: `cover_bound`, `checked_optimal`, `exported_optimal`.
 
-The [proof receipt](../../demos/lean-matching/runtime/proof-audit.json) records 2 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+The [proof receipt](../../demos/lean-matching/runtime/proof-audit.json) records 3 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
 
 [Benchmark source](../../demos/lean-matching/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-matching/test.mjs)
 

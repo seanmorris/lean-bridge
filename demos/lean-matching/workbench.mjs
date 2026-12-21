@@ -1,5 +1,6 @@
 /** @file Explore greedy assignments, augmenting paths and a tight cover. */
-import { graph, solve } from "./runtime.mjs";
+import { check, graph, solve } from "./runtime.mjs";
+import { propose } from "./reference.mjs";
 import { createUndoLine } from "../shared/undo-line.mjs";
 const flights = ["LB 12", "LB 27", "LB 34", "LB 48", "LB 59"];
 const needs = [0, 1, 2, 1, 3]
@@ -18,7 +19,21 @@ export function mount(root, busy)
  <div class="surface" style="position:relative"><div class="row" style="justify-content:space-between"><strong>Aircraft</strong><strong>Gates</strong></div>
  <div style="display:grid;grid-template-columns:32% 36% 32%;align-items:stretch"><div class="planes"></div><svg viewBox="0 0 300 500" preserveAspectRatio="none" style="height:390px"></svg><div class="gates"></div></div></div>
  <div class="track"><div class="stat"></div><output aria-live="polite"></output></div>
- <p>Choose a flight, then a compatible gate. Select its current gate to release it. Blue lines show options; mint lines show assignments. Gold borders mark the minimum cover after solving.</p>`;
+ <p>Choose a flight, then a compatible gate. Select its current gate to release it. Blue lines show options; mint lines show assignments. Gold borders mark the minimum cover after solving.</p>
+ <section class="surface" aria-label="Independent certificate check">
+ <h2>Can we trust another scheduler?</h2>
+ <p>JavaScript proposes an assignment and marks enough flights or gates to touch every option. Each marked endpoint can serve only one pair. If the counts match, the assignment is as large as possible.</p>
+ <div class="row"><label>Proposal <select data-proposal>
+ <option value="original">As computed</option>
+ <option value="double">Double-book a gate</option>
+ <option value="invalid">Assign an incompatible gate</option>
+ <option value="cover">Remove a cover mark</option>
+ <option value="short">Drop one pair</option>
+ </select></label>
+ <button data-check>Check with Lean</button>
+ <button data-fallback hidden>Recompute with Lean</button></div>
+ <p data-verdict role="status">Only accepted proposals replace the board.</p>
+ </section>`;
 	const $ = (s) => root.querySelector(s);
 	let edges
 		,g
@@ -45,6 +60,13 @@ export function mount(root, busy)
 		clearInterval(timer);
 		busy(false);
 		certificate = null;
+		resetVerdict();
+	}
+	/** Never leave a previous verdict attached to an edited problem. */
+	function resetVerdict()
+	{
+		$("[data-fallback]").hidden = true;
+		$("[data-verdict]").textContent = "Only accepted proposals replace the board.";
 	}
 	/**
 	 * Label the graph vertices and mark the optimal cover.
@@ -194,10 +216,54 @@ export function mount(root, busy)
 				: "Gate A reopened.",
 		);
 	};
-	$("[data-solve]").onclick = () => {
+	$("[data-proposal]").onchange = resetVerdict;
+	$("[data-check]").onclick = () => {
+		const proposal = propose(edges);
+		const { pairs: proposed, left, right } = proposal;
+		switch($("[data-proposal]").value)
+		{
+			case "invalid":
+				// Gate E is a standard stand, and the last flight needs both services.
+				proposed[0] = { left: 4, right: 4 };
+				break;
+			case "double":
+				proposed.push(edges.find(e => proposed.some(p => p.right === e.right && p.left !== e.left)));
+				break;
+			case "cover":
+				(left.length ? left : right).pop();
+				break;
+			case "short":
+				proposed.pop();
+				break;
+		}
+		const result = check({ graph: g, pairs: proposed, left, right });
+		const counts = proposed.length + " pairs, " + (left.length + right.length) + " marks. ";
+		const verdict = $("[data-verdict]");
+		if("error" in result)
+		{
+			verdict.textContent = "Rejected: " + result.error + " " + counts + "The proposal was not applied.";
+			$("[data-fallback]").hidden = false;
+			return;
+		}
+		stop();
+		undo.replaced("Applied the checked assignment.", assignment());
+		pairs = result.ok;
+		certificate = proposal;
+		paint("Lean checked the assignment without running its own search.");
+		verdict.textContent = "Accepted: " + counts + "Every option touches a gold endpoint.";
+	};
+	$("[data-fallback]").onclick = () => runSolver([]);
+	$("[data-solve]").onclick = () => runSolver(pairs);
+	/**
+	 * Run a new search without using any rejected proposal as a seed.
+	 *
+	 * @param initial Previously accepted or manually edited pairs.
+	 */
+	function runSolver(initial)
+	{
 		stop();
 		const before = assignment();
-		const { ok, error } = solve({ graph: g, initial: pairs });
+		const { ok, error } = solve({ graph: g, initial });
 		if(error) return paint(error);
 		if(ok.steps.length) undo.replaced("Lean is reassigning flights.", before);
 		const queue = [];
@@ -232,7 +298,7 @@ export function mount(root, busy)
 		}
 		advance();
 		timer = setInterval(advance, 600);
-	};
+	}
 	preset(true);
 	return () => {
 		stop();

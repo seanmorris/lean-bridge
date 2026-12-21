@@ -79,8 +79,8 @@ export const demoPresentation = Object.freeze({
 		, scenario: 'Airport gate assignment'
 		, group: 'Graphs and routing'
 		, guarantee: 'Results contain compatible, disjoint pairs and a vertex cover of the same size, so no larger matching exists.'
-		, application: 'Draws the board, applies the compatibility rules, and makes the first-free-gate assignment.'
-		, lean: 'Enlarges the assignment as far as it can go and returns the cover that proves it.'
+		, application: 'Builds the graph of compatible gates. A separate JavaScript scheduler can propose an assignment and a cover.'
+		, lean: 'Checks the proposed pairs and cover against the original graph, or searches for an assignment itself.'
 	}
 	, 'lean-token-bucket': {
 		algorithm: 'Token-bucket rate limiter'

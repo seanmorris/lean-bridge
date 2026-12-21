@@ -44,7 +44,7 @@
   "lean-matching": {
     "method": "Assign flights to compatible gates, one flight per gate. An alternating path swaps existing assignments to make room for one more flight. A vertex cover as small as the final matching certifies that no larger assignment exists.",
     "cost": "The graph needs O(V + E) storage for V flights and gates and E compatible pairs. This small-graph search can revisit failed paths and take exponential time.",
-    "pitfall": "Choosing the first free gate can strand a flight that has only one option. Give a flexible flight another compatible gate instead.",
+    "pitfall": "Checking the assigned pairs alone tells you whether the schedule works, not whether another flight could fit. Remove a cover mark and see which check fails.",
     "related": "lean-dinic"
   },
   "lean-token-bucket": {

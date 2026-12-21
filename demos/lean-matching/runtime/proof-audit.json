@@ -4,16 +4,17 @@
   "assurance": "Successful results contain compatible, disjoint pairs and a vertex cover of equal size. Every possible matching fits within that bound.",
   "sourceFiles": {
     "Matching.lean": {
-      "bytes": 3272,
-      "sha256": "9ec489c31749568a911c2d199818e642aa0e59877a60b9b036dea5942e18b5f3"
+      "bytes": 3941,
+      "sha256": "4fd46b2ac780d6a4e0e2d0466b671d3efa101d2df8fc077a2e1481d837398899"
     },
     "Proof.lean": {
-      "bytes": 1960,
-      "sha256": "cdd02ed6201f278e5146cb5a21bc093d2c5106ea5d92b2c2ada69c354a3577ae"
+      "bytes": 2477,
+      "sha256": "eed0868dbf38ddf0da51464a35c64ebbf6b06cb5587b45e7eaa28bb933cea54d"
     }
   },
   "theorems": [
     "cover_bound",
+    "checked_optimal",
     "exported_optimal"
   ]
 }

@@ -20,7 +20,7 @@ const sharedFiles = new Set([
 	'packed-words.mjs'
 	, 'package-loader.mjs'
 	, 'gallery-Ozbhf3S5.wasm'
-	, 'gallery-C1T0Xxxh.mjs'
+	, 'gallery-XAuQCEWS.mjs'
 	, 'package-bench.mjs'
 	, 'sha256.mjs'
 	, 'browser-benchmark.mjs'

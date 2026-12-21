@@ -88,6 +88,30 @@ export async function checkLab(page, slug)
 			const links = await host.locator('svg').boundingBox();
 			const gates = await host.locator('.gates').boundingBox();
 			assert.equal(links.height, gates.height);
+			await click('[data-check]');
+			assert.match(await text('[data-verdict]'), /Accepted: 4 pairs, 4 marks/);
+			assert.match(await text('.stat'), /4 of 5 parked · Maximum reached/);
+			await click('[data-clear]');
+			const options = await host.locator('svg').innerHTML();
+			for(const [mode, reason] of [
+				['invalid', /not an edge/], ['double', /same endpoint/]
+				, ['cover', /misses an edge/], ['short', /size differ/]
+			]){
+				await host.locator('[data-proposal]').selectOption(mode);
+				await click('[data-check]');
+				assert.match(await text('[data-verdict]'), reason);
+				assert.match(await text('.stat'), /0 of 5/);
+				assert.equal(await host.locator('svg').innerHTML(), options);
+				assert(await host.locator('[data-fallback]').isVisible());
+			}
+			await click('[data-fallback]');
+			await settle();
+			assert.match(await text('.stat'), /4 of 5 parked · Maximum reached/);
+			assert(await host.locator('[data-fallback]').isHidden());
+			await click('input');
+			await host.locator('[data-proposal]').selectOption('original');
+			await click('[data-check]');
+			assert.match(await text('[data-verdict]'), /Accepted: 5 pairs, 5 marks/);
 			break;
 		}
 		case 'lean-voxel':

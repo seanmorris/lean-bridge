@@ -74,7 +74,7 @@ export async function assemble({ output, root, base, context, tracked, render })
 				runtime + '.wasm'
 				, runtime + '.mjs'
 				, 'shared/gallery-Ozbhf3S5.wasm'
-				, 'shared/gallery-C1T0Xxxh.mjs'
+				, 'shared/gallery-XAuQCEWS.mjs'
 			];
 			for(const path of published)
 				assert.equal((await hash(join(output, path))).sha256, facts.digests[path], path);
