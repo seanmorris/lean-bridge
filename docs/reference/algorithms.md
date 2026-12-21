@@ -27,6 +27,7 @@ This catalog is generated from the demo manifest, each adapter's exported declar
 | [Laser laboratory · Amanatides–Woo traversal](#lean-voxel) | Move the endpoints and place obstacles in a voxel grid. A fixed-step sampler can jump straight through a wall. Exact traversal visits each crossed cell. |
 | [Thundering herd · Exponential backoff with jitter](#lean-backoff) | Replay the same outage under three retry policies. Watch synchronized bursts spread out when each client gets a different delay. No real requests are made. |
 | [Conway’s Game of Life](#lean-life) | Draw a pattern, inspect a cell’s eight neighbors, and step forward to see which cells are born, survive, or die. |
+| [Discounts and partial refunds](#lean-discount) | Split a coupon across a cart, return part of a line, and retry the refund. Follow the last cent from checkout to the amount paid back. |
 
 ## Call an adapter
 
@@ -396,6 +397,28 @@ Selected theorems: `birth`, `survival`, `outside`, `block_stable`, `blinker_cycl
 The [proof receipt](../../demos/lean-life/runtime/proof-audit.json) records 6 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
 
 [Benchmark source](../../demos/lean-life/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-life/test.mjs)
+
+## lean-discount
+
+Split a coupon across a cart, return part of a line, and retry the refund. Follow the last cent from checkout to the amount paid back.
+
+[Open Discounts and partial refunds](../../demos/lean-discount/) · [Input and result contract](../../demos/lean-discount/README.md) · [Adapter source](../../demos/lean-discount/runtime.mjs)
+
+| Export / call parameters | Purpose |
+| --- | --- |
+| `allocateDiscount(arg0)` | Returns `(Readonly<{ ok: Allocation }> \| Readonly<{ error: string }>)`. |
+| `calculateRefund(arg0, arg1, arg2)` | Returns `(Readonly<{ ok: Refund }> \| Readonly<{ error: string }>)`. |
+| `prepare(arg0, arg1)` | Returns `(Readonly<{ ok: Checkout }> \| Readonly<{ error: string }>)`. |
+| `refundPrepared(arg0, arg1)` | Returns `(Readonly<{ ok: Refund }> \| Readonly<{ error: string }>)`. |
+| `validateAllocation(arg0, arg1)` | Returns `boolean`. |
+| `close()` | Returns `boolean`. |
+| `withRecovery(operation, recovery)` | Returns `(...args: Args) => Result`. |
+
+Selected theorems: `quota_step`, `distribute_spec`, `allocation_exact`, `validate_iff`, `prepared_equivalent`, `refund_checked`, `repeated_return`, `refunds_bounded`, `full_return`.
+
+The [proof receipt](../../demos/lean-discount/runtime/proof-audit.json) records 9 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+
+[Benchmark source](../../demos/lean-discount/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-discount/test.mjs)
 
 ## Interpret the evidence
 

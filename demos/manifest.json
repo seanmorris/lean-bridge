@@ -284,6 +284,19 @@
       "runtimeKind": "package",
       "module": "Life",
       "guarantee": "Every successful step preserves the board size and applies Conway’s rule simultaneously to all cells. Cells beyond the edges count as dead."
+    },
+    {
+      "slug": "lean-discount",
+      "title": "Discounts and partial refunds",
+      "category": "Business rules",
+      "status": "available",
+      "summary": "Split a coupon across a cart, return part of a line, and retry the refund. Follow the last cent from checkout to the amount paid back.",
+      "entrypoint": "lean-discount/",
+      "theorems": ["quota_step","distribute_spec","allocation_exact","validate_iff","prepared_equivalent","refund_checked","repeated_return","refunds_bounded","full_return"],
+      "accent": "gold",
+      "runtimeKind": "package",
+      "module": "Discount",
+      "guarantee": "Every accepted split assigns the exact discount within eligible prices. Cumulative refunds never exceed what the customer paid for a line when each request uses the saved return count."
     }
   ]
 }

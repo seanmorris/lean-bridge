@@ -5,10 +5,10 @@
     "lean-backoff/lakefile.toml": "6dc3a175adb492650947731a89adb9b10afb4894369c5412721c76becb23c1c5",
     "lean-backoff/lean-bridge.exports.json": "968eb49326def48fded465c98190cea6cc64a4d8e68aaedf7e3bee3a4e6efc86",
     "lean-backoff/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-backoff/runtime/lean-backoff.mjs": "5c43ad31afd5d3d9582abb179581baffd6afcd9634577069c3b509ef690da0d2",
+    "lean-backoff/runtime/lean-backoff.mjs": "f63d9782643fbb78dfc3a2b7d23a078bd061a7a39f4555459a99847d06e70fc4",
     "lean-backoff/runtime/lean-backoff.wasm": "7446782c46be591416acd85cf16c8353adc5239211303dd857566cb4f311f5cf",
-    "shared/gallery-Ozbhf3S5.wasm": "a3c9f0cda17dd189e529e8bdf039c6c3cdaa2da1a0a25e82377a9660c132f485",
-    "shared/gallery-XAuQCEWS.mjs": "a3d78e2ae861763de83feae0d146f82296412bed81c0f524a9503cb2e2750823"
+    "shared/gallery-C4Ybve2Z.mjs": "4b094ff751dd7b15e0c33150995d6b7c1a4d896d43ba2168009d7b6cc242d484",
+    "shared/gallery-DonJjU9Y.wasm": "4a90c2d9a05adbc8847ab4ba87e3cd90bde6f112b1f6b8805954258657a5d0c3"
   },
   "receipt": "65728cd4fddb55c64798cb7d7aa33bd45a85439cdd9d71fba3a7e77e9f30866c",
   "types": "// Generated from Binding IR SHA-256 847498b8fc6c539969b9817613421d743b895d552ff9d5828dd8ab162fee9071.\n/**\n * Typed synchronous failure of Backoff.delay.\n */\nexport declare class EIO_Backoff_delay extends Error {\n  readonly code: \"error:EIO.Backoff.delay\";\n  readonly payload: string;\n  constructor(payload: string, options?: ErrorOptions);\n}\n\n/**\n * Pure entry Backoff.ceilingMs.\n */\nexport declare function ceiling_ms(base: number, cap: number, attempt: number): number;\n\n/**\n * Synchronous EIO entry Backoff.delay.\n */\nexport declare function delay(base: number, cap: number, attempt: number, seed: number): number;\n\ndeclare const bindings: Readonly<{\n  readonly EIO_Backoff_delay: typeof EIO_Backoff_delay;\n  readonly ceiling_ms: typeof ceiling_ms;\n  readonly delay: typeof delay;\n}>;\nexport default bindings;\n"

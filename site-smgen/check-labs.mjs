@@ -24,6 +24,30 @@ export async function checkLab(page, slug)
 	await settle();
 	switch(slug)
 	{
+		case 'lean-discount':
+		{
+			assert.equal(await text('[data-paid="0"]'), '$18.49');
+			await click('[data-return="0"]');
+			assert.equal(await text('[data-credit]'), '$9.24');
+			await click('[data-retry]');
+			assert.equal(await text('[data-credit]'), '$9.24');
+			assert.match(await text('[data-log]'), /already refunded/);
+			await click('[data-return="0"]');
+			assert.equal(await text('[data-credit]'), '$18.49');
+			assert(await host.locator('[data-return="0"]').isDisabled());
+			await click('[data-equal]');
+			assert.equal(await text('[data-credit]'), '$0.00');
+			assert.deepEqual(await host.locator('[data-share]').allTextContents(), ['$3.34', '$3.33', '$3.33']);
+			await click('[data-tamper]');
+			assert.match(await text('[data-check-result]'), /Rejected/);
+			await host.locator('[data-slider]').fill('2500');
+			await host.locator('[data-cart] input').first().uncheck();
+			assert.match(await text('[data-note]'), /exceeds/);
+			assert(await host.locator('[data-return="1"]').isDisabled());
+			await click('[data-reset]');
+			assert.equal(await text('[data-coupon]'), '$10.00');
+			break;
+		}
 		case 'lean-life':
 		{
 			await click('[data-pattern="blinker"]');

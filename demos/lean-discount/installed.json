@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "lakefile.toml": "c954b5af589f7bac9a4159b9bb0a57e25a51026cb973f418aba15e47d6499767",
+    "Discount.lean": "42e1864232a0a962cc41a7b8333ca1769e1ee2fa8fb09d73296f04e8de65d60b",
+    "lean-bridge.exports.json": "b35a0214c1e540ac0709191e57f01e3947c35246cf7d4339761fd3483a6a5302"
+  },
+  "builds": [
+    {
+      "verified": true,
+      "component": "discount@1.0.0",
+      "receiptSha256": "165466381d06326887ee4d96f4f39a426d1d815a4c536fdfb902485e274d7be7",
+      "profiles": [
+        "javascript-wasm-owned-v1"
+      ],
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 1676916,
+              "path": "lean-bridge-runtime-0.0.0-abi2.ba2502a4c5f87a4e1aca59dc16565b78c4d192c2bacc0a7effba441605fe37f2.tgz",
+              "sha256": "4732a2211a75d05083e401947ed6bcb7d825751703089ccb2caa2c7594844b5b"
+            }
+          ],
+          "ecosystem": "npm",
+          "name": "@lean-bridge/runtime",
+          "profile": "javascript-wasm-owned-v1",
+          "requires": [],
+          "role": "runtime",
+          "runtimeDelivery": "provided",
+          "runtimeIdentity": "ba2502a4c5f87a4e1aca59dc16565b78c4d192c2bacc0a7effba441605fe37f2",
+          "target": "npm",
+          "version": "0.0.0-abi2.ba2502a4c5f87a4e1aca59dc16565b78c4d192c2bacc0a7effba441605fe37f2"
+        },
+        {
+          "artifacts": [
+            {
+              "bytes": 108131,
+              "path": "@lean-gallery-discount-1.0.0.tgz",
+              "sha256": "6a68c2af316766fdef72fd383a83e414d91b9701d51a197b301cb2bd5c98edde"
+            }
+          ],
+          "ecosystem": "npm",
+          "name": "@lean-gallery/discount",
+          "profile": "javascript-wasm-owned-v1",
+          "requires": [
+            {
+              "ecosystem": "npm",
+              "name": "@lean-bridge/runtime",
+              "version": "0.0.0-abi2.ba2502a4c5f87a4e1aca59dc16565b78c4d192c2bacc0a7effba441605fe37f2"
+            }
+          ],
+          "role": "component",
+          "runtimeDelivery": "dependency",
+          "runtimeIdentity": "ba2502a4c5f87a4e1aca59dc16565b78c4d192c2bacc0a7effba441605fe37f2",
+          "target": "npm",
+          "version": "1.0.0"
+        }
+      ],
+      "archives": 2
+    },
+    {
+      "verified": true,
+      "component": "discount@1.0.0",
+      "receiptSha256": "bfb543e57f0500593175fd08797b2bf3758222591b6ed4db0602a041c2fa9601",
+      "profiles": [
+        "native-library-v1"
+      ],
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 53952372,
+              "path": "archives/lean-gallery-discount-1.0.0-linux-x86_64.zip",
+              "sha256": "6cd7513ac855cc5bc2b1373eadc534e5ab0528e2b54e5b2be76d8e73706a6560"
+            }
+          ],
+          "ecosystem": "composer",
+          "name": "lean-gallery/discount",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "component",
+          "runtimeDelivery": "embedded",
+          "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+          "target": "php-native",
+          "version": "1.0.0"
+        },
+        {
+          "artifacts": [
+            {
+              "bytes": 53917850,
+              "path": "archives/lean_gallery_discount-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+              "sha256": "8bfc140abcb49fd619884797b26d505d2f95c2526169fdbd61b90a505e109821"
+            }
+          ],
+          "ecosystem": "pypi",
+          "name": "lean-gallery-discount",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "component",
+          "runtimeDelivery": "embedded",
+          "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+          "target": "pypi",
+          "version": "1.0.0"
+        }
+      ],
+      "archives": 2
+    }
+  ],
+  "consumers": {
+    "npm": {
+      "count": 9,
+      "version": "v22.24.0",
+      "test": "3d7828abda10dfb871e600b60d2ced21589280e57927c745768d4de722900cbd"
+    },
+    "Python": {
+      "count": 9,
+      "version": "Python 3.11.2",
+      "test": "310a97249e9185b0fe25a3045d3926dfe03a3e35161f7b9fc4793276786d19d7"
+    },
+    "PHP": {
+      "count": 9,
+      "version": "PHP 8.2.36 (cli) (built: Nov 18 2026 20:02:04) (NTS)",
+      "test": "23b71bf60e4604bb8b42815f72b7b9a90b284ce127d7d1282c9824ad1abc0e4b"
+    }
+  },
+  "vectors": "67e84495702814ce70404456b48a61df3d90a10621d7e51fdcbf7322839778e3",
+  "proof": {
+    "schemaVersion": 1,
+    "checker": "Lean v4.32.2",
+    "assurance": "Every accepted split assigns the exact discount within eligible prices. Cumulative refunds never exceed what the customer paid for a line when each request uses the saved return count.",
+    "sourceFiles": {
+      "Discount.lean": {
+        "bytes": 3468,
+        "sha256": "42e1864232a0a962cc41a7b8333ca1769e1ee2fa8fb09d73296f04e8de65d60b"
+      },
+      "Proof.lean": {
+        "bytes": 6762,
+        "sha256": "8059e44a890173dee6e80cccfee67cc5109dbfda566d2b1d8dd5d6c7b2f0308e"
+      }
+    },
+    "theorems": [
+      "quota_step",
+      "distribute_spec",
+      "allocation_exact",
+      "validate_iff",
+      "prepared_equivalent",
+      "refund_checked",
+      "repeated_return",
+      "refunds_bounded",
+      "full_return"
+    ]
+  },
+  "backend": {
+    "source": "9f277f9162eae4425927ecccbb333be830d417c84e703f9183ed2b785ecbc4b6",
+    "posted": [
+      "924",
+      "0",
+      "0",
+      "925"
+    ]
+  },
+  "glibc": "glibc 2.39"
+}

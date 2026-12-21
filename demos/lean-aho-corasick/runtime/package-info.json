@@ -7,10 +7,10 @@
     "lean-aho-corasick/lakefile.toml": "218e22d8507684205db4d17a7c831dd943193e741f614d6ac2daa8ca8e89895e",
     "lean-aho-corasick/lean-bridge.exports.json": "64d6a035ce75eebc738e9684050c2601775b09e850dea8a55decda64ebeaf49c",
     "lean-aho-corasick/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-aho-corasick/runtime/lean-aho-corasick.mjs": "33a31aacd5be4edf48757de903774f250965a082404778a79c287161fc5a0440",
+    "lean-aho-corasick/runtime/lean-aho-corasick.mjs": "874265910b16b48de06e2d8260ddd2e47029a71c0fdddd526a638c55a0a376dc",
     "lean-aho-corasick/runtime/lean-aho-corasick.wasm": "aa661fc347bd8de1eb5a09aa5f7603b5f3205cb5cf06b2b0bd36f405cf208057",
-    "shared/gallery-Ozbhf3S5.wasm": "a3c9f0cda17dd189e529e8bdf039c6c3cdaa2da1a0a25e82377a9660c132f485",
-    "shared/gallery-XAuQCEWS.mjs": "a3d78e2ae861763de83feae0d146f82296412bed81c0f524a9503cb2e2750823"
+    "shared/gallery-C4Ybve2Z.mjs": "4b094ff751dd7b15e0c33150995d6b7c1a4d896d43ba2168009d7b6cc242d484",
+    "shared/gallery-DonJjU9Y.wasm": "4a90c2d9a05adbc8847ab4ba87e3cd90bde6f112b1f6b8805954258657a5d0c3"
   },
   "receipt": "4be131494fadf7572b7d152c8b11746078e13bb4d00a1902aee0129b3fab3e96",
   "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean FindPatterns.Matcher. */\nexport interface Matcher extends LeanLease {\n  readonly [leanResource]: \"lean:FindPatterns.Matcher\";\n}\n\n/** Call FindPatterns.prepare. */\nexport function prepare(arg0: Uint8Array, arg1: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Matcher }>);\n\n/** Call FindPatterns.scan. */\nexport function scan(arg0: Matcher, arg1: Uint8Array): Uint8Array;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  prepare: typeof prepare;\n  scan: typeof scan;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"

@@ -19,8 +19,8 @@ const rootFiles = new Set(['manifest.json']);
 const sharedFiles = new Set([
 	'packed-words.mjs'
 	, 'package-loader.mjs'
-	, 'gallery-Ozbhf3S5.wasm'
-	, 'gallery-XAuQCEWS.mjs'
+	, 'gallery-DonJjU9Y.wasm'
+	, 'gallery-C4Ybve2Z.mjs'
 	, 'package-bench.mjs'
 	, 'sha256.mjs'
 	, 'browser-benchmark.mjs'

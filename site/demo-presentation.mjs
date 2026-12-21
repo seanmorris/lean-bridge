@@ -7,7 +7,8 @@
 
 /** Gallery sections in display order. */
 export const demoGroups = Object.freeze([
-	'Graphs and routing'
+	'Business rules'
+	, 'Graphs and routing'
 	, 'Systems'
 	, 'Text and sequences'
 	, 'Geometry and simulation'
@@ -18,7 +19,15 @@ export const demoGroups = Object.freeze([
  * sentences "In the application: …" and "In Lean: …".
  */
 export const demoPresentation = Object.freeze({
-	'lean-dijkstra': {
+	'lean-discount': {
+		algorithm: 'Proportional allocation'
+		, scenario: 'Discounts and partial refunds'
+		, group: 'Business rules'
+		, guarantee: 'The discount adds up exactly. A return can never refund more than the customer paid for the item.'
+		, application: 'Records the order and how many units have already been returned.'
+		, lean: 'Splits the coupon, checks the allocation, and calculates the refund due for each new return count.'
+	}
+	, 'lean-dijkstra': {
 		algorithm: 'Dijkstra shortest path'
 		, scenario: 'Routes on a grid'
 		, group: 'Graphs and routing'
@@ -195,7 +204,7 @@ export function wordingFor(slug, table = demoPresentation)
 
 /** Demos shown on the home page, in order. */
 export const featuredDemos = Object.freeze([
-	'lean-backoff'
+	'lean-discount'
 	, 'lean-matching'
 	, 'lean-myers'
 	, 'lean-ring'

@@ -1,0 +1,98 @@
+.coupon-lab {
+	font-variant-numeric: tabular-nums;
+}
+.coupon-columns {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+}
+.coupon-columns h2 {
+	margin: 0 0 16px;
+	font-size: 1.4rem;
+}
+.coupon-columns input[type="range"] {
+	width: 100%;
+	margin: 12px 0 18px;
+}
+.coupon-columns [data-coupon], .coupon-credit strong {
+	color: var(--stage-mint-4);
+}
+.coupon-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+	align-items: center;
+	gap: 4px;
+	padding: 14px 0;
+	border-bottom: 1px solid var(--stage-slate-6);
+}
+.coupon-grid span:not(:first-child) {
+	text-align: right;
+}
+.coupon-grid small {
+	display: block;
+	color: var(--stage-slate-11);
+}
+.coupon-grid [data-share] {
+	color: var(--stage-sky-4);
+}
+.coupon-total {
+	font-weight: 700;
+}
+.coupon-credit, .coupon-lab [data-actions] .row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	margin: 12px 0;
+}
+.coupon-credit {
+	padding-top: 12px;
+	border-top: 1px solid var(--stage-slate-6);
+}
+.coupon-lab [data-log] {
+	padding-left: 0;
+	list-style: none;
+}
+.coupon-lab [data-log] li {
+	padding: 4px 0;
+}
+.coupon-lab [data-log] li:first-child {
+	color: var(--stage-mint-4);
+}
+@media (max-width: 990px) {
+	.coupon-columns {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+@media (max-width: 550px) {
+	.coupon-lab .surface {
+		padding: 12px;
+	}
+	.coupon-grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		column-gap: 8px;
+		row-gap: 10px;
+	}
+	.coupon-columns .surface > .coupon-grid:not(.coupon-total) {
+		display: none;
+	}
+	.coupon-grid > :first-child {
+		grid-column: 1 / -1;
+	}
+	.coupon-grid small {
+		display: inline;
+		margin-left: 10px;
+	}
+	.coupon-grid > span:not(:first-child) {
+		text-align: left;
+	}
+	.coupon-grid span::before {
+		display: block;
+		color: var(--stage-slate-11);
+		font-size: 14px;
+		font-weight: 400;
+	}
+	.coupon-grid span:nth-child(2)::before { content: "Price"; }
+	.coupon-grid span:nth-child(3)::before { content: "Discount"; }
+	.coupon-grid span:nth-child(4)::before { content: "Paid"; }
+}

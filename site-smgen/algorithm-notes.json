@@ -101,6 +101,12 @@
     "pitfall": "Advance tied axes together. Moving one axis first invents a visit to a cell the ray touches only at a corner.",
     "related": "lean-sweep-and-prune"
   },
+  "lean-discount": {
+    "method": "Sort the lines by item ID. After each line, round the remaining share of the coupon down to whole cents. The difference between the previous balance and the new one is that line’s discount.",
+    "cost": "Allocation scans the order once. A refund checks the allocation and finds the returned item. You can keep a validated checkout for repeated requests.",
+    "pitfall": "Rounding each share of $10 to $3.33 leaves a cent unassigned. Reusing an old return count can also pay a refund twice. Save the updated count and the credit together.",
+    "related": "lean-token-bucket"
+  },
   "lean-life": {
     "method": "Count each cell’s eight live neighbors. Three neighbors cause a birth, and two or three keep a live cell alive. Every update reads the same generation. Try the blinker to see how the middle cell survives both orientations.",
     "cost": "One generation takes O(W × H) time and output space on a board of width W and height H, even if most cells are dead.",

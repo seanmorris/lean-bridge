@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "checker": "Lean v4.32.2",
+  "assurance": "Every accepted split assigns the exact discount within eligible prices. Cumulative refunds never exceed what the customer paid for a line when each request uses the saved return count.",
+  "sourceFiles": {
+    "Discount.lean": {
+      "bytes": 3468,
+      "sha256": "42e1864232a0a962cc41a7b8333ca1769e1ee2fa8fb09d73296f04e8de65d60b"
+    },
+    "Proof.lean": {
+      "bytes": 6762,
+      "sha256": "8059e44a890173dee6e80cccfee67cc5109dbfda566d2b1d8dd5d6c7b2f0308e"
+    }
+  },
+  "theorems": [
+    "quota_step",
+    "distribute_spec",
+    "allocation_exact",
+    "validate_iff",
+    "prepared_equivalent",
+    "refund_checked",
+    "repeated_return",
+    "refunds_bounded",
+    "full_return"
+  ]
+}
