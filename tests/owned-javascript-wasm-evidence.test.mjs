@@ -8,7 +8,7 @@ import { assertJsonEqual } from "./helpers/bounded-json-equality.mjs";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import "./helpers/ci-dependency-timeout-source-history-tests.mjs";
-import { assertOwnedJavaScriptWasmCi } from "./helpers/owned-javascript-wasm-ci.mjs";
+import { assertOwnedJavaScriptWasmCi, assertOwnedMutationRejected } from "./helpers/owned-javascript-wasm-ci.mjs";
 import { sha256 } from "../src/capsule/node.mjs";
 import { assertOwnedJavaScriptWasmExecution } from "./helpers/owned-javascript-wasm-evidence.mjs";
 import { ownedJavaScriptNpmHistoricalBytes } from "./helpers/owned-javascript-npm-source-history.mjs";
@@ -41,15 +41,10 @@ test("owned browser dependency timeout is mandatory without weakening execution"
 			, before + "        if: false\n"
 			, before + "        continue-on-error: true\n"];
 		for(const after of alternatives)
-		{
-			const changed = source.replace(before, after); assert.notEqual(changed, source);
-			assert.throws(() => assertOwnedJavaScriptWasmCi(changed));
-		}
+			assertOwnedMutationRejected(source, before, after);
 	}
 	const command = "sudo apt-get update\n          sudo apt-get install -y build-essential cmake";
-	const changed = source.replace(command, "sudo apt-get install -y build-essential cmake");
-	assert.notEqual(changed, source);
-	assert.throws(() => assertOwnedJavaScriptWasmCi(changed));
+	assertOwnedMutationRejected(source, command, "sudo apt-get install -y build-essential cmake");
 });
 
 test("JavaScript ownership authenticates every source change without rewriting PHP evidence", async () => {

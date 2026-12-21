@@ -27,6 +27,15 @@ test("matching PHP and Perl toolchain inputs share keys without mixing in candid
 	assert.equal(perl.size, 1);
 });
 
+test("consumer summary receives every upstream job exactly once", async () => {
+	const jobs = (await workflow("consumer-matrix")).split("\njobs:\n")[1];
+	const upstream = [...jobs.matchAll(/^ {2}([\w-]+):$/gmu)]
+		.map(match => match[1]).filter(id => id !== "support-summary");
+	const summary = jobs.split("\n  support-summary:\n")[1].split("    runs-on:")[0];
+	const needs = [...summary.matchAll(/^ {6}- ([\w-]+)$/gmu)].map(match => match[1]);
+	assert.deepEqual(needs.sort(), upstream.sort());
+});
+
 test("all eight installed callback jobs require the same verified run artifact", async () => {
 	const source = await workflow("consumer-matrix");
 	const jobs = source.split(/^ {2}(?=[\w-]+:$)/mu);
