@@ -423,3 +423,46 @@ test("missing, malformed, stripped, forged and conflicting builder identities cl
 	const other = await readBuilderIdentityClaim({ identityPath, receiptBytes: Buffer.from("{}\n"), receipt: handoff.receipt });
 	assert.deepEqual([other.status, other.claim], ["conflicting", "unknown"], "a valid record beside a different receipt");
 });
+
+test("verify reports the builder claim beside the archives without trusting it", async t => {
+	const handoff = await createPackageSetHandoff(t);
+	const targets = [...new Set(handoff.receipt.packages.map(pkg => pkg.target))];
+	const run = async () => {
+		const args = ["verify", "--receipt", handoff.receiptPath];
+		const json = await runCli({ argv: [...args, "--json"], handlers: { verify: verificationHandler }, environment: {} });
+		const human = await runCli({ argv: args, handlers: { verify: verificationHandler }, environment: {} });
+		assert.equal(json.exitCode, 0, "a builder record never decides whether the archives verify");
+		assert.equal(json.response.result.verified, true);
+		return {
+			builder: json.response.result.builder
+			, diagnostics: json.response.diagnostics
+			, stdout: human.stdout
+			, line: human.stdout.split("\n").find(line => line.startsWith("builder: "))
+		};
+	};
+	const absent = await run();
+	assert.deepEqual([absent.builder.status, absent.builder.claim, absent.builder.trusted], ["absent", "unknown", false]);
+	assert.equal(absent.line, "builder: unknown (this handoff has no builder-identity.json)");
+
+	await writeBuilderIdentity({ root: handoff.root, mode: "host", routes: handoffRoutes(targets), targets, source: handoff.receipt.source, toolchain: hostTools });
+	const host = await run();
+	assert.deepEqual([host.builder.status, host.builder.claim, host.builder.trusted], ["valid", "host", false]);
+	assert.deepEqual(host.builder.toolchain.map(tool => tool.tool), ["cc", "lean"]);
+	assert.equal(host.builder.definition, null);
+	assert.equal(host.line, "builder: host, as claimed by builder-identity.json (a claim, not proof)");
+
+	const identityPath = join(handoff.root, builderIdentityName);
+	const forged = JSON.parse(await readFile(identityPath, "utf8"));
+	forged.source.treeSha256 = "0".repeat(64);
+	await writeFile(identityPath, identityJson(forged));
+	const conflicting = await run();
+	assert.deepEqual([conflicting.builder.status, conflicting.builder.claim, conflicting.builder.trusted], ["conflicting", "unknown", false]);
+	assert.equal(conflicting.builder.toolchain, undefined, "a conflicting record reports no details");
+	assert.match(conflicting.line, /^builder: unknown \(builder-identity\.json is conflicting: Builder identity names a different source tree\)$/u);
+	assert.deepEqual(conflicting.diagnostics.map(item => [item.code, item.severity]), [["builder-identity-conflicting", "warning"]]);
+	assert.match(conflicting.stdout, /^warning: builder-identity-conflicting: builder-identity\.json is conflicting/mu);
+	assert.deepEqual([absent.diagnostics, host.diagnostics], [[], []], "a missing or valid record raises no warning");
+	await writeFile(identityPath, "{ not json");
+	const invalid = await run();
+	assert.deepEqual(invalid.diagnostics.map(item => item.code), ["builder-identity-invalid"]);
+});

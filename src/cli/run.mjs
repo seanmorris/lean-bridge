@@ -30,6 +30,14 @@ const configurationSources = Object.freeze({
 	, progress: "default"
 });
 
+// One line saying what the builder record claims and how far it can be believed.
+const builderLine = builder => {
+	if(!builder) return "unknown (not reported)";
+	if(builder.status === "valid") return `${builder.claim}, as claimed by builder-identity.json (a claim, not proof)`;
+	if(builder.status === "absent") return "unknown (this handoff has no builder-identity.json)";
+	return `unknown (builder-identity.json is ${builder.status}: ${builder.diagnostics.join("; ")})`;
+};
+
 const humanResult = response => {
 	const targets = response.selection.allTargets ? "all applicable targets" : response.selection.targets.join(", ");
 	const lines = [
@@ -49,7 +57,8 @@ const humanResult = response => {
 			);
 			else if(result.verificationType === "local-package-set") lines.push("verification: local package-set consistency (unsigned receipt)"
 				, `component: ${result.component}`, `archives: ${result.archives}`
-				, ...result.packages.map(pkg => `package: ${pkg.ecosystem}:${pkg.name}@${pkg.version} (${pkg.target})`));
+				, ...result.packages.map(pkg => `package: ${pkg.ecosystem}:${pkg.name}@${pkg.version} (${pkg.target})`)
+				, `builder: ${builderLine(result.builder)}`);
 			else lines.push("verification: local npm archive consistency (unsigned receipt)"
 				, `component: ${result.component}`, `runtime: ${result.runtime}`);
 			lines.push(`receipt sha256: ${result.receiptSha256}`);
