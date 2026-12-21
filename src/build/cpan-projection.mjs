@@ -100,6 +100,7 @@ export const projectCpanPackages = async ({
 		, glibcMinimumVersion: floor
 		, ownedGmpRoot
 		, ownedModuleName
+		, componentModuleName: ownedModuleName ? null : settings?.module ?? null
 		, syncIO
 		, hostImports });
 	const useView = Boolean(ownedModuleName || hostImports || syncIO?.wire?.methods.some(m => m.delivery === "iterator"));

@@ -39,6 +39,7 @@ import { compileCopiedPythonModel, validateOrdinaryPythonSettings } from "../bac
 import { compileCopiedRustModel, validateOrdinaryCargoSettings } from "../backends/rust/copied-model.mjs";
 import { compileCopiedPhpModel, validateOrdinaryPhpSettings } from "../backends/php/copied-model.mjs";
 import { validatePerlModel } from "../backends/perl/generate.mjs";
+import { cpanModuleName, perlModelView } from "../backends/perl/naming.mjs";
 import { writeNativePackageSet } from "../release/package-set-assembly.mjs";
 
 /**
@@ -169,8 +170,8 @@ export async function buildNativeProject({ projectRoot, outputRoot, environment 
 					return;
 				}
 				if(model.copiedGraph)
-				{ compileNativeGraphProjection(model.bindingIr, targets, model.moduleName); return; }
-				if(targets.includes("cpan")) validatePerlModel(model);
+				{ compileNativeGraphProjection(model.bindingIr, targets, model.moduleName ?? (targets.includes("cpan") ? cpanModuleName(config.targets?.cpan, model.component) : undefined)); return; }
+				if(targets.includes("cpan")) validatePerlModel(perlModelView(model, cpanModuleName(config.targets?.cpan, model.component)));
 				if(!cTargets.length) return;
 				const cSurface = compilePrimitiveCSurface(model.bindingIr, { structuredCallables: cTargets.every(target => ["c", "cpp", "cargo", "pypi", "rubygems", "nuget", "maven", "php-native", "wit-wasi"].includes(target)), variants: cTargets.every(target => ["c", "cpp", "pypi", "cargo", "nuget", "maven", "rubygems", "php-native", "wit-wasi"].includes(target)), lists: cTargets.every(target => ["c", "cpp", "pypi", "cargo", "nuget", "maven", "rubygems", "php-native", "wit-wasi"].includes(target)), compounds: cTargets.every(target => ["c", "cpp", "pypi", "cargo", "nuget", "maven", "rubygems", "php-native", "wit-wasi"].includes(target)), callables: cTargets.every(target => ["c", "cpp", "pypi", "rubygems", "cargo", "nuget", "maven", "php-native", "wit-wasi"].includes(target)) });
 				if(targets.includes("c")) validateGmpSurface(cSurface);

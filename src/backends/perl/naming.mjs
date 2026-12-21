@@ -35,3 +35,33 @@ export const projectPerlNames = (moduleName, declarations) => {
 		return { ...declaration, publicName };
 	});
 };
+
+/**
+ * The CPAN module a native component is published under: the configured
+ * `targets.cpan.module`, or `LeanBridge::` followed by the project name in Pascal case.
+ *
+ * @param settings - The export configuration's `targets.cpan`, if any.
+ * @param component - The native model's component identity.
+ */
+export const cpanModuleName = (settings, component) => settings?.module
+	?? `LeanBridge::${component.name.split(/[^A-Za-z0-9]+/).filter(Boolean).map(part => part[0].toUpperCase() + part.slice(1)).join("")}`;
+
+/**
+ * The Perl view of a native model. The shared model every native target packages from
+ * carries no Perl namespace and no Perl export names, so packages for other languages do
+ * not change when CPAN is built alongside them. The CPAN projection adds both here.
+ * Models written before that change already carry them; they are used as they are and
+ * must name the same module.
+ *
+ * @param model - Compiled native model.
+ * @param moduleName - CPAN module to project under.
+ */
+export const perlModelView = (model, moduleName) => {
+	if(model.moduleName !== undefined)
+	{
+		if(moduleName !== undefined && moduleName !== model.moduleName) throw new TypeError("native-library-v1: the model names a different Perl module");
+		return model;
+	}
+	if(moduleName === undefined) throw new TypeError("native-library-v1: a Perl projection needs a module name");
+	return { ...model, moduleName, exports: projectPerlNames(moduleName, model.exports) };
+};

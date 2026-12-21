@@ -11,7 +11,7 @@ import {
 	createElaboratedSemanticModel, createOwnedElaboratedSemanticModel, elaboratedComponent, sourceApiIdentity
 } from "../src/analyze/semantic-model.mjs";
 import { createNativeModel } from "../src/build/native-model.mjs";
-import { projectPerlNames } from "../src/backends/perl/naming.mjs";
+import { cpanModuleName, perlModelView, projectPerlNames } from "../src/backends/perl/naming.mjs";
 
 const component = elaboratedComponent({ name: "Sample", version: "1.0.0" });
 const native = () => ({ ...nativeMetadataFixture(), component, moduleName: "LeanBridge::Sample" });
@@ -47,6 +47,28 @@ test("native and scalar compiler profiles lower to the same source API", () => {
 	assert.deepEqual(sourceApiIdentity(n.bindingIr), sourceApiIdentity(s.document));
 	assert.equal(n.bindingIr.component.id, "sample@1.0.0");
 	assert.deepEqual(n.bindingIr.errors, [], "Pure APIs do not acquire callback errors");
+});
+
+test("the shared native model is language-neutral and CPAN adds Perl names in its own view", () => {
+	const { moduleName, ...neutralInput } = native();
+	const shared = createNativeModel(neutralInput);
+	assert.equal(shared.moduleName, undefined, "no Perl namespace in the model other targets package from");
+	assert.ok(shared.exports.every(item => item.publicName === undefined), "no Perl export names either");
+	const before = JSON.stringify(shared);
+	const view = perlModelView(shared, moduleName);
+	assert.equal(JSON.stringify(shared), before, "the view leaves the shared model untouched");
+	assert.equal(view.moduleName, moduleName);
+	assert.deepEqual(view.exports, projectPerlNames(moduleName, shared.exports));
+	// The view of a neutral model equals the model CPAN builds used to carry, so generated Perl is unchanged.
+	assert.deepEqual(view, createNativeModel(native()));
+	// Models written before the change carry their names already; they are used as they are.
+	const legacy = createNativeModel(native());
+	assert.equal(perlModelView(legacy, moduleName), legacy);
+	assert.equal(perlModelView(legacy, undefined), legacy);
+	assert.throws(() => perlModelView(legacy, "LeanBridge::Other"), /different Perl module/u);
+	assert.throws(() => perlModelView(shared, undefined), /needs a module name/u);
+	assert.equal(cpanModuleName(undefined, { name: "onboarding-small" }), "LeanBridge::OnboardingSmall");
+	assert.equal(cpanModuleName({ module: "LeanBridge::Chosen" }, { name: "onboarding-small" }), "LeanBridge::Chosen");
 });
 
 test("Perl names and module choices cannot change source semantics", () => {
