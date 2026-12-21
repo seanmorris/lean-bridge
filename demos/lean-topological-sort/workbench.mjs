@@ -62,7 +62,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 	scope.remember(() => ({ tasks, edges, selected, addedEdge }));
 
 	const edgeKey = (source, target) => `${source}:${target}`;
-	// Keep every card inside the canvas: a card's centre stays at least half a card from either edge.
+	// Keep every card inside the canvas: a card's center stays at least half a card from either edge.
 	const cardLeft = task => `clamp(var(--card-half), ${task.x * 100}%, calc(100% - var(--card-half)))`;
 	const hasEdge = ([source, target]) => edges.some(edge => edge[0] === source && edge[1] === target);
 	const copyGraph = () => ({
