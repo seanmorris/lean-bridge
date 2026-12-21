@@ -104,11 +104,14 @@ code { overflow-wrap: anywhere; }
 .steps-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .site-main { padding-block: 44px 64px; }
 /* Home hero: what the tool does and the languages it builds packages for, each linking to its guide. */
-.home-hero { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 24px 48px; padding: 26px 0 52px; }
+.home-hero { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: 24px 48px; padding: 0 0 52px; }
 /* The bridge model stands to the right of the text where the page is wide enough for both. It is drawn
    by hero-model.mjs; without script or WebGL the figure holds a picture of the same view. */
 .hero-model { display: none; margin: 0; aspect-ratio: 3 / 2; }
 .hero-model canvas { display: block; width: 100%; height: 100%; }
+/* The model can be dragged sideways to spin it; a vertical swipe still scrolls the page. */
+.hero-model canvas { cursor: grab; touch-action: pan-y; user-select: none; }
+.hero-model[data-dragging] canvas { cursor: grabbing; }
 @media (min-width: 1040px) {
 	.home-hero { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
 	.hero-model { display: block; }
@@ -124,29 +127,33 @@ code { overflow-wrap: anywhere; }
 .eyebrow { color: var(--cyan); font: 700 .75rem/1.6 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 14px; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 26px; }
 .action-link { display: inline-block; border: 1px solid var(--mint); color: var(--bg); background: var(--mint); border-radius: 5px; text-decoration: none; padding: 10px 18px; font-weight: 700; }
-.text-link { color: var(--mint); font-weight: 600; text-decoration: none; }
+/* A link that stands alone and leads onward is green and bold. A link inside a sentence or a list keeps the default blue underline. */
+.text-link, .value-steps li > a, .concept-links a, .hero-actions a:not(.action-link) { color: var(--mint); font-weight: 600; text-decoration: none; }
 .section-heading { margin-bottom: 24px; }
 .section-heading h2 { margin-bottom: 12px; }
 .section-heading p:not(.eyebrow) { max-width: 80ch; color: var(--muted); }
-.interval-example { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .9fr) minmax(0, 1fr); gap: 20px; margin-bottom: 40px; align-items: center; }
-.interval-example h2 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
-.interval-example p { margin: 10px 0; color: var(--muted); }
-.interval-example figure { min-width: 0; align-self: stretch; margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--site-code-bg, #0d1117); }
-.interval-example figcaption { margin-bottom: 10px; color: var(--muted); font-weight: 600; }
-.interval-example pre { margin: 0; overflow-x: auto; color: var(--site-code-text, #e6edf3); font-size: .9rem; line-height: 1.6; }
-.interval-example strong { color: var(--mint); }
-.interval-example .rejected { color: var(--site-syntax-coral, #ff988e); }
+/* Evidence blocks on the home page share this layout: a claim on the left, two panels of evidence on the right. */
+.home-evidence { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .9fr) minmax(0, 1fr); gap: 20px; margin-bottom: 40px; align-items: center; }
+.home-evidence h2 { margin: 0 0 10px; font-size: 1.5rem; line-height: 1.2; }
+/* A hyphenated term that must not break at its hyphens. */
+.nowrap { white-space: nowrap; }
+.home-evidence p { margin: 10px 0; color: var(--muted); }
+.home-evidence .concept-links { margin-top: 14px; }
+.home-evidence figure { min-width: 0; align-self: stretch; margin: 0; padding: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--site-code-bg, #0d1117); }
+.home-evidence figcaption { margin-bottom: 10px; color: var(--muted); font-weight: 600; }
+.home-evidence figcaption a { color: inherit; }
+.home-evidence pre { margin: 0; overflow-x: auto; color: var(--site-code-text, #e6edf3); font-size: .9rem; line-height: 1.6; }
+.home-evidence strong { color: var(--mint); }
+.home-evidence .rejected { color: var(--site-syntax-coral, #ff988e); }
 @media (max-width: 1060px) {
-	.interval-example { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-	.interval-example > div { grid-column: 1 / -1; }
+	.home-evidence { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.home-evidence > div { grid-column: 1 / -1; }
 }
 @media (max-width: 690px) {
-	.interval-example { grid-template-columns: 1fr; gap: 12px; }
+	.home-evidence { grid-template-columns: 1fr; gap: 12px; }
 }
-.home-steps, .home-trust, .audience-section { margin-bottom: 40px; padding-top: 30px; border-top: 1px solid var(--line); }
-.home-trust h2 { margin-bottom: 10px; }
-.home-trust > p:first-of-type { max-width: 85ch; color: var(--muted); }
-.home-trust .concept-links { margin-top: 14px; }
+/* The evidence blocks follow one another as a set, so no rule separates them. */
+.home-steps, .audience-section { margin-bottom: 40px; padding-top: 30px; border-top: 1px solid var(--line); }
 .value-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 56px; margin: 0; padding: 0; list-style: none; }
 .value-steps > li { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 4px 0; }
 .value-steps > li + li::before { content: ""; position: absolute; top: 0; bottom: 0; left: -28px; border-left: 1px solid var(--line); }
@@ -317,7 +324,6 @@ code { overflow-wrap: anywhere; }
 	.theme-toggle { width: 38px; height: 38px; margin-left: auto; }
 	.site-main, .site-footer, .docs-layout { width: calc(100% - 28px); }
 	.site-main { padding-top: 28px; }
-	.home-hero { padding-top: 12px; }
 	.demo-grid, .start-paths { grid-template-columns: 1fr; }
 	.gallery-search { flex-basis: 100%; }
 	.gallery-path ol { grid-template-columns: 1fr; }

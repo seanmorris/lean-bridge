@@ -1,6 +1,9 @@
 <div class="docs-layout">
 <aside class="docs-sidebar" aria-label="Documentation navigation">
-<details class="doc-navigation" open><summary>Browse guides</summary><nav aria-label="Guides">
+<details class="doc-navigation" open><summary>Browse guides</summary>
+<!-- Collapse before parsing the links, not after the first mobile paint. -->
+<script>if (!matchMedia('(min-width: 761px)').matches) document.currentScript.parentElement.open = false;</script>
+<nav aria-label="Guides">
 <?php foreach ($site['navigation'] as $group => $sections): ?>
 <section><h2><?= $escape($group) ?></h2>
 <?php foreach ($sections as $section => $entries): ?>

@@ -16,7 +16,7 @@ Try that change in the [sweep-and-prune workbench](../../demos/lean-sweep-and-pr
 | --- | --- | --- |
 | Lean elaboration | Definitions and proofs | Checked declarations and generated C for the implementation. |
 | Demo proof audit | Maintained source files and required theorem names | A source-hashed receipt; missing theorems and unchecked declaration forms stop this demo's build. |
-| Package build | Lean exports and the pinned toolchain | A component archive, its matching runtime archive and a package receipt. |
+| Package build | Lean exports and the pinned toolchain | A component archive, its matching runtime archive, and a package receipt. |
 | Browser bundle | The verified packages installed offline | A JavaScript module and a Wasm component that use the shared gallery runtime. |
 | Site assembly | Checked sources, receipt, loader, and binary | Published files plus a build identity containing their hashes. |
 | Browser solve | A validated box snapshot | Owned arrays of candidate and overlap IDs. |
