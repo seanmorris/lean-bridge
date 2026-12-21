@@ -92,7 +92,8 @@ const packageExports = async (root, demo, source) => {
 	for(const item of api.statements)
 	{
 		if(!item.modifiers?.some(m => m.kind === ts.SyntaxKind.ExportKeyword)) continue;
-		if(ts.isInterfaceDeclaration(item)) continue;
+		// Record interfaces and tagged-union aliases have no JavaScript export.
+		if(ts.isInterfaceDeclaration(item) || ts.isTypeAliasDeclaration(item)) continue;
 		assert.ok(ts.isFunctionDeclaration(item) || ts.isClassDeclaration(item), file);
 		const name = item.name.text;
 		if(ts.isClassDeclaration(item))

@@ -5,10 +5,10 @@
     "lean-life/lakefile.toml": "a9684af6da3bef7637b9820a6314c1936ae641db7d9650ec1196722234a52abf",
     "lean-life/lean-bridge.exports.json": "d54b6eeb549d84499d6c8fe2e6ed5948fa75bb80af01fb7b89088b8d57c61b2f",
     "lean-life/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-life/runtime/lean-life.mjs": "4254ba70540ae88ffa57802d761cdff48e392fc0ada3e7893c9e3f2c9222982f",
+    "lean-life/runtime/lean-life.mjs": "46fc8dbce5642a586815b354352b3caa360a8fb4ac3c1b3c98e9253bf266314d",
     "lean-life/runtime/lean-life.wasm": "250679dbd86f0f4558072319455a5128c391447ce0dce9cea84080ce362e3c5f",
-    "shared/gallery-C4Ybve2Z.mjs": "4b094ff751dd7b15e0c33150995d6b7c1a4d896d43ba2168009d7b6cc242d484",
-    "shared/gallery-DonJjU9Y.wasm": "4a90c2d9a05adbc8847ab4ba87e3cd90bde6f112b1f6b8805954258657a5d0c3"
+    "shared/gallery-DonJjU9Y.wasm": "4a90c2d9a05adbc8847ab4ba87e3cd90bde6f112b1f6b8805954258657a5d0c3",
+    "shared/gallery-r0oKQeDh.mjs": "6ab1911a5e13b7873c0fe9bfe3e53ad26eaa4d86781cc3bb84866d1220d50946"
   },
   "receipt": "b9585a0b27904b272647de61f070892f4eb05ee6ecbeb311eb0330905c8ebdc8",
   "types": "// Generated from Binding IR SHA-256 42f080ac392a84a773b1f2e1df7457e965064bd4d922b9b3e784c498f2b45e68.\n/**\n * Typed synchronous failure of Life.step.\n */\nexport declare class EIO_Life_step extends Error {\n  readonly code: \"error:EIO.Life.step\";\n  readonly payload: string;\n  constructor(payload: string, options?: ErrorOptions);\n}\n\n/**\n * Synchronous EIO entry Life.step.\n */\nexport declare function step(width: number, height: number, cells: Uint8Array): Uint8Array;\n\ndeclare const bindings: Readonly<{\n  readonly EIO_Life_step: typeof EIO_Life_step;\n  readonly step: typeof step;\n}>;\nexport default bindings;\n"

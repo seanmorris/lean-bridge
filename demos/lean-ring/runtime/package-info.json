@@ -5,10 +5,10 @@
     "lean-ring/lakefile.toml": "1cd2cccdb5dba6a9ba33ff21a5e2fc73cab570f101868b6cb9508075fda0e303",
     "lean-ring/lean-bridge.exports.json": "dadfdcf2f59cfd0ce007f6897c568a50e7f1c1a44c158ca705be9e2a57e7f3d7",
     "lean-ring/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-ring/runtime/lean-ring.mjs": "149802bf2c6e1be66fc958a54e68a8984c13240aca4e8fa7b3270af2ec79ec33",
+    "lean-ring/runtime/lean-ring.mjs": "a41d87354825740bbbcbaf3ba72918bbd29a63bb717c3beb1e163407d8515615",
     "lean-ring/runtime/lean-ring.wasm": "07afb5a284eef633af83917ec104360d7482990508b99e6cf19227e6be844a2f",
-    "shared/gallery-C4Ybve2Z.mjs": "4b094ff751dd7b15e0c33150995d6b7c1a4d896d43ba2168009d7b6cc242d484",
-    "shared/gallery-DonJjU9Y.wasm": "4a90c2d9a05adbc8847ab4ba87e3cd90bde6f112b1f6b8805954258657a5d0c3"
+    "shared/gallery-DonJjU9Y.wasm": "4a90c2d9a05adbc8847ab4ba87e3cd90bde6f112b1f6b8805954258657a5d0c3",
+    "shared/gallery-r0oKQeDh.mjs": "6ab1911a5e13b7873c0fe9bfe3e53ad26eaa4d86781cc3bb84866d1220d50946"
   },
   "receipt": "2762f0c15261dc9d152113565b232e830439e0b94d1b2a3bb53be41929ac9e5a",
   "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean Ring.Frame. */\nexport interface FrameInput {\n  readonly \"state\": History;\n  readonly \"size\": number;\n  readonly \"head\": number;\n}\n\nexport interface Frame {\n  readonly \"state\": History;\n  readonly \"size\": number;\n  readonly \"head\": number;\n}\n\n/** Checked Lean Ring.History. */\nexport interface History extends LeanLease {\n  readonly [leanResource]: \"lean:Ring.History\";\n}\n\n/** Call Ring.create. */\nexport function create(arg0: number): Frame;\n\n/** Call Ring.edit. */\nexport function edit(arg0: History, arg1: number, arg2: number): Frame;\n\n/** Call Ring.push. */\nexport function push(arg0: History, arg1: string): Frame;\n\n/** Call Ring.read. */\nexport function read(arg0: History, arg1: number): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: string }>);\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  create: typeof create;\n  edit: typeof edit;\n  push: typeof push;\n  read: typeof read;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"

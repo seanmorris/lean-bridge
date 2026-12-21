@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "source": {
+    "lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "lakefile.toml": "1f6c10073e5ed4d5decc957a5ecc963c4daf89d1ac9107ad20585bbf3e67b96a",
+    "Policy.lean": "61888f66035eb3dee573680e6d655dc0716ad839e00d3fe61623f3b60e3588f8",
+    "lean-bridge.exports.json": "f380ccad3911bbf148ba4546b2855a6e12bef33b5ed578a773912289ecddd4d4"
+  },
+  "builds": [
+    {
+      "verified": true,
+      "component": "policy@1.0.0",
+      "receiptSha256": "c03b47707e92e0f20122115fd99b9ca96cf7dba86702a6fd97f8cff3cf59f5b2",
+      "profiles": [
+        "javascript-wasm-owned-v1"
+      ],
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 1676916,
+              "path": "lean-bridge-runtime-0.0.0-abi2.ba2502a4c5f87a4e1aca59dc16565b78c4d192c2bacc0a7effba441605fe37f2.tgz",
+              "sha256": "4732a2211a75d05083e401947ed6bcb7d825751703089ccb2caa2c7594844b5b"
+            }
+          ],
+          "ecosystem": "npm",
+          "name": "@lean-bridge/runtime",
+          "profile": "javascript-wasm-owned-v1",
+          "requires": [],
+          "role": "runtime",
+          "runtimeDelivery": "provided",
+          "runtimeIdentity": "ba2502a4c5f87a4e1aca59dc16565b78c4d192c2bacc0a7effba441605fe37f2",
+          "target": "npm",
+          "version": "0.0.0-abi2.ba2502a4c5f87a4e1aca59dc16565b78c4d192c2bacc0a7effba441605fe37f2"
+        },
+        {
+          "artifacts": [
+            {
+              "bytes": 102388,
+              "path": "@lean-gallery-policy-1.0.0.tgz",
+              "sha256": "438c3c3e75084d24cc45cbbabb5f8a3c44858651c6955bec42b1e2b42b6cb4e5"
+            }
+          ],
+          "ecosystem": "npm",
+          "name": "@lean-gallery/policy",
+          "profile": "javascript-wasm-owned-v1",
+          "requires": [
+            {
+              "ecosystem": "npm",
+              "name": "@lean-bridge/runtime",
+              "version": "0.0.0-abi2.ba2502a4c5f87a4e1aca59dc16565b78c4d192c2bacc0a7effba441605fe37f2"
+            }
+          ],
+          "role": "component",
+          "runtimeDelivery": "dependency",
+          "runtimeIdentity": "ba2502a4c5f87a4e1aca59dc16565b78c4d192c2bacc0a7effba441605fe37f2",
+          "target": "npm",
+          "version": "1.0.0"
+        }
+      ],
+      "archives": 2
+    },
+    {
+      "verified": true,
+      "component": "policy@1.0.0",
+      "receiptSha256": "2946551c7896e34b45b7f48a0742f517cafb20bd25e4632ae640b1332e853cb6",
+      "profiles": [
+        "native-library-v1"
+      ],
+      "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 53919193,
+              "path": "archives/lean_gallery_policy-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+              "sha256": "f57237e6b06eae6b859e89967c8f32f00a135a5a82b698a9a5a8925c13a5aa44"
+            }
+          ],
+          "ecosystem": "pypi",
+          "name": "lean-gallery-policy",
+          "profile": "native-library-v1",
+          "requires": [],
+          "role": "component",
+          "runtimeDelivery": "embedded",
+          "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+          "target": "pypi",
+          "version": "1.0.0"
+        }
+      ],
+      "archives": 1
+    }
+  ],
+  "consumers": {
+    "npm": {
+      "count": 18,
+      "version": "v22.24.0",
+      "test": "8877e303873efc6a1a2420a5f0ac4a3f6ab84980f1be3657008190707f8acda6"
+    },
+    "Python": {
+      "count": 18,
+      "version": "Python 3.11.2",
+      "test": "bbce5328f7881373375860710daeafc3107a48d7918a9bcbf7358328a49f0dc8"
+    }
+  },
+  "vectors": "857cb3cc89843cff6b5d6bafb89b01b1aecbcdbc5ce0c2b6da72e1f09dea0300",
+  "proof": {
+    "schemaVersion": 1,
+    "checker": "Lean v4.32.2",
+    "assurance": "A valid policy allows an action exactly when a reachable role grants it and no reachable role denies it. The explanation lists all matching roles in strictly increasing order.",
+    "sourceFiles": {
+      "Policy.lean": {
+        "bytes": 2547,
+        "sha256": "61888f66035eb3dee573680e6d655dc0716ad839e00d3fe61623f3b60e3588f8"
+      },
+      "Proof.lean": {
+        "bytes": 8203,
+        "sha256": "38e4ec8eadba32c3d407f0e25d57cec6f96d4b83ea13840a87c16361856ae2e1"
+      }
+    },
+    "theorems": [
+      "effective_exact",
+      "prepared_equivalent",
+      "invalid_rejected",
+      "evaluate_exact",
+      "explanation_exact",
+      "explanation_sorted",
+      "verdict_exact",
+      "grant_preserves_access",
+      "deny_preserves_refusal"
+    ]
+  },
+  "glibc": "glibc 2.39"
+}

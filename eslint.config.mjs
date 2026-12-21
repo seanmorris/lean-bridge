@@ -119,7 +119,7 @@ export default [
 			, 'demos/lean-sweep-and-prune/runtime/lean-sweep-and-prune.mjs'
 			, 'demos/lean-tutte/runtime/lean-tutte.mjs'
 			, 'demos/lean-{backoff,life,matching,ring,rendezvous,voxel}/runtime/lean-*.mjs'
-			, 'demos/shared/gallery-C4Ybve2Z.mjs'
+			, 'demos/shared/gallery-r0oKQeDh.mjs'
 			, 'result*/**'
 		]
 	}

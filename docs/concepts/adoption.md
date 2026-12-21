@@ -7,6 +7,7 @@ Start with one decision your application makes. Which item gets the last penny o
 | What you want to keep | What to install | Where it runs |
 | --- | --- | --- |
 | Your storefront and order storage | [Discount and refund calculations](../../demos/lean-discount/README.md) | In your application |
+| Your sign-in and enforcement code | [A role policy evaluator](../../demos/lean-policy/README.md) | Before performing a protected action |
 | Your current discount algorithm | [A reference calculation](../../demos/lean-discount/differential/README.md) | In tests only |
 | Your scheduling solver | [A matching certificate checker](../../demos/lean-matching/README.md) | Before accepting a proposed assignment |
 
@@ -17,6 +18,8 @@ Try the [checkout](../../demos/lean-discount/). The [installed example](../../de
 For an accepted allocation, the discounts sum to the coupon and each line stays within its eligible price. The refund bound depends on the application carrying the previous count forward. Keep payment authorization and storage on the server.
 
 For build systems, the [dependency package](../../demos/lean-topological-sort/dependencies/README.md) takes resolved IDs and prerequisite edges. It returns a complete install order or one cycle. Its groups identify mutually reachable tasks, including any other cycles. Try adding and removing an edge in the [build editor](../../demos/lean-topological-sort/). The package does not choose versions.
+
+For permissions, try the [role editor](../../demos/lean-policy/). Remove the inherited freeze and watch the denial disappear. The [installed example](../../demos/lean-policy/example.mjs) checks an action against a snapshot. Only an explicit allow permits the operation. Discard the snapshot when assignments or rules change.
 
 ### Compare two implementations in CI
 
@@ -53,6 +56,8 @@ Use your input distribution, including empty, dense, disconnected, repeated, and
 For checkout, include conversion to integer minor units, the call, and copying the returned lines. Compare every line, not just the total. For matching, measure graph upload separately from checking a certificate against an existing graph. Two optimal assignments may differ. Check both witnesses and compare the number of valid pairs.
 
 Measure memory once with a single package and again with the set your app loads. The [shared runtime experiment](../evidence/library-scaling.md) measured 16.25 MiB of allocated Wasm linear memory for 50 small libraries sharing a runtime, compared with 812.5 MiB for isolated instances. Neither figure measures total process memory.
+
+When adapting an existing Lean project, compare the package with the original entry point on the same inputs. The [L4YAML pilot](../../integrations/l4yaml/README.md) tested a pinned parser on trusted fixtures. It compared errors as well as successful parses. It did not test the separate API for resource-limited parsing.
 
 ## Define acceptance before replacing the call
 

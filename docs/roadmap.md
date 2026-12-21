@@ -22,7 +22,7 @@ The checkout examples use prepared npm, Composer, and Python packages. These are
 
 The [L4YAML pilot](../integrations/l4yaml/README.md) compared an installed Python wheel with the upstream indexed parser on 12 inputs. All results matched, including five errors. The separate resource-limited API still needs review. The pilot is for trusted fixtures only.
 
-The next example will model inherited permissions. A denial on a parent role will override a direct grant. The example will explain which roles contributed to a decision, leaving authentication and enforcement to the host.
+In the [role editor](../demos/lean-policy/), a denial on a parent role overrides a direct grant. The [installed npm and Python packages](../demos/lean-policy/README.md) agreed on 18 policies, including cycles, conflicting rules, and invalid role IDs. The host still authenticates the user and enforces the decision.
 
 ### Editor support
 

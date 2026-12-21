@@ -27,6 +27,14 @@ export const demoPresentation = Object.freeze({
 		, application: 'Records the order and how many units have already been returned.'
 		, lean: 'Splits the coupon, checks the allocation, and calculates the refund due for each new return count.'
 	}
+	, 'lean-policy': {
+		algorithm: 'Role inheritance'
+		, scenario: 'Role permissions'
+		, group: 'Business rules'
+		, guarantee: 'A denial overrides every grant, even when the user inherits the denial through a cycle.'
+		, application: 'Identifies the user, supplies the roles and rules, and enforces the decision.'
+		, lean: 'Finds every inherited role and lists the grants and denials for the requested action.'
+	}
 	, 'lean-dijkstra': {
 		algorithm: 'Dijkstra shortest path'
 		, scenario: 'Routes on a grid'

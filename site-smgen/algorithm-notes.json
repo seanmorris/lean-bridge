@@ -101,6 +101,12 @@
     "pitfall": "Advance tied axes together. Moving one axis first invents a visit to a cell the ray touches only at a corner.",
     "related": "lean-sweep-and-prune"
   },
+  "lean-policy": {
+    "method": "Start with the assigned roles. Add a parent whenever its child is reachable. Stop when no more roles qualify, then collect the grants and denials for the requested action.",
+    "cost": "Each step removes one of at most 32 roles from consideration. A prepared snapshot saves this traversal. Each query still checks the rules for the reachable roles.",
+    "pitfall": "A direct grant cannot cancel an inherited denial. A missing grant also prevents access, but adding a grant only helps when no denial applies.",
+    "related": "lean-flood-fill"
+  },
   "lean-discount": {
     "method": "Sort the lines by item ID. After each line, round the remaining share of the coupon down to whole cents. The difference between the previous balance and the new one is that line’s discount.",
     "cost": "Allocation scans the order once. A refund checks the allocation and finds the returned item. You can keep a validated checkout for repeated requests.",

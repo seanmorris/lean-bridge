@@ -14,10 +14,10 @@
     "lean-myers/lakefile.toml": "61265b8a879f4acaec391fb2681256def87b508ab619dcbe0dc27fecc0c88174",
     "lean-myers/lean-bridge.exports.json": "a219ef9795eae3cc3f70f0b5511ec597a90d78012c622d55e1d126d7b590604f",
     "lean-myers/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-myers/runtime/lean-myers.mjs": "f9b8c38ff4216402b2a1d6fe2f5dfefea4ffe43a998efb310ed76241bae06c43",
+    "lean-myers/runtime/lean-myers.mjs": "88d06a682d86a6fd0332b16d7975b163b71cdc6940dcf3f26f7c673272843f5e",
     "lean-myers/runtime/lean-myers.wasm": "f53e661bd4ed60f1acb420bb567665e1f053bb39bd79b4c56cafe437aa8d5117",
-    "shared/gallery-C4Ybve2Z.mjs": "4b094ff751dd7b15e0c33150995d6b7c1a4d896d43ba2168009d7b6cc242d484",
-    "shared/gallery-DonJjU9Y.wasm": "4a90c2d9a05adbc8847ab4ba87e3cd90bde6f112b1f6b8805954258657a5d0c3"
+    "shared/gallery-DonJjU9Y.wasm": "4a90c2d9a05adbc8847ab4ba87e3cd90bde6f112b1f6b8805954258657a5d0c3",
+    "shared/gallery-r0oKQeDh.mjs": "6ab1911a5e13b7873c0fe9bfe3e53ad26eaa4d86781cc3bb84866d1220d50946"
   },
   "receipt": "e64cbe32f4e9570c8a09f656e7e259b79ab9d24d2d82181ea8166c9e257bd27e",
   "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean TokenDiff.Problem. */\nexport interface Problem extends LeanLease {\n  readonly [leanResource]: \"lean:TokenDiff.Problem\";\n}\n\n/** Validate and snapshot packed 32-bit inputs for repeated queries.  */\nexport function prepare(arg0: Uint8Array, arg1: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Problem }>);\n\n/** Call TokenDiff.solve. */\nexport function solve(arg0: Problem): Uint8Array;\n\n/** Call TokenDiff.solveTotal. */\nexport function solveTotal(arg0: Problem): Uint8Array;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  prepare: typeof prepare;\n  solve: typeof solve;\n  solveTotal: typeof solveTotal;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"

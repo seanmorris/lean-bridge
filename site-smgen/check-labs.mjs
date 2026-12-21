@@ -43,6 +43,26 @@ export async function checkLab(page, slug)
 	await settle();
 	switch(slug)
 	{
+		case 'lean-policy':
+		{
+			assert.equal(await text('[data-verdict]'), 'Denied by rule');
+			assert.equal(await text('[data-grants]'), 'Editor');
+			assert.equal(await text('[data-vetoes]'), 'Freeze');
+			await click('[data-key="0-2"]');
+			assert.equal(await text('[data-verdict]'), 'Allowed');
+			await click('[data-loop]');
+			assert.equal(await text('[data-effective]'), 'Editor, Writer');
+			assert.equal(await text('[data-verdict]'), 'Denied by default');
+			await click('[data-key="grant-1"]');
+			assert.equal(await text('[data-verdict]'), 'Allowed');
+			await click('[data-key="deny-1"]');
+			assert.equal(await text('[data-verdict]'), 'Denied by rule');
+			await click('[data-clear]');
+			assert.equal(await text('[data-effective]'), 'None');
+			await click('[data-freeze]');
+			assert.equal(await text('[data-vetoes]'), 'Freeze');
+			break;
+		}
 		case 'lean-discount':
 		{
 			assert.equal(await text('[data-paid="0"]'), '$18.49');

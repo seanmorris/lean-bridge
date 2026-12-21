@@ -28,6 +28,7 @@ This catalog is generated from the demo manifest, each adapter's exported declar
 | [Thundering herd · Exponential backoff with jitter](#lean-backoff) | Replay the same outage under three retry policies. Watch synchronized bursts spread out when each client gets a different delay. No real requests are made. |
 | [Conway’s Game of Life](#lean-life) | Draw a pattern, inspect a cell’s eight neighbors, and step forward to see which cells are born, survive, or die. |
 | [Discounts and partial refunds](#lean-discount) | Split a coupon across a cart, return part of a line, and retry the refund. Follow the last cent from checkout to the amount paid back. |
+| [Role permissions](#lean-policy) | Can an editor publish during a freeze? Change the assigned roles and follow each grant and denial back to its source. |
 
 ## Call an adapter
 
@@ -419,6 +420,26 @@ Selected theorems: `quota_step`, `distribute_spec`, `allocation_exact`, `validat
 The [proof receipt](../../demos/lean-discount/runtime/proof-audit.json) records 9 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
 
 [Benchmark source](../../demos/lean-discount/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-discount/test.mjs)
+
+## lean-policy
+
+Can an editor publish during a freeze? Change the assigned roles and follow each grant and denial back to its source.
+
+[Open Role permissions](../../demos/lean-policy/) · [Input and result contract](../../demos/lean-policy/README.md) · [Adapter source](../../demos/lean-policy/runtime.mjs)
+
+| Export / call parameters | Purpose |
+| --- | --- |
+| `evaluate(arg0, arg1)` | Returns `(Readonly<{ ok: Decision }> \| Readonly<{ error: string }>)`. |
+| `prepare(arg0)` | Returns `(Readonly<{ ok: Prepared }> \| Readonly<{ error: string }>)`. |
+| `query(arg0, arg1)` | Returns `Decision`. |
+| `close()` | Returns `boolean`. |
+| `withRecovery(operation, recovery)` | Returns `(...args: Args) => Result`. |
+
+Selected theorems: `effective_exact`, `prepared_equivalent`, `invalid_rejected`, `evaluate_exact`, `explanation_exact`, `explanation_sorted`, `verdict_exact`, `grant_preserves_access`, `deny_preserves_refusal`.
+
+The [proof receipt](../../demos/lean-policy/runtime/proof-audit.json) records 9 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+
+[Benchmark source](../../demos/lean-policy/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-policy/test.mjs)
 
 ## Interpret the evidence
 

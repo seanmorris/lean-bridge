@@ -7,10 +7,10 @@
     "lean-union-find/lakefile.toml": "0cd439501695c4a01039c7d2bcb8c23f58cae59b13667b5b33e7e487e212bd48",
     "lean-union-find/lean-bridge.exports.json": "cef34b7b088edef9f4dfb47dd0dbde11f42e7c8ed9bab6a2a9f97e9fb00dbe7d",
     "lean-union-find/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-union-find/runtime/lean-union-find.mjs": "438027d15bb4321f8e5cedfa5df72efe7c66d0bf3f2550b99f59850fc260031a",
+    "lean-union-find/runtime/lean-union-find.mjs": "545a4221a199310ff64e749983cdb8bf300226f6bad31ffec60dd1bd726f4043",
     "lean-union-find/runtime/lean-union-find.wasm": "9c8c5ecd0ce5cba89f726027cf1e399795908fd1619bdd060cadacbb71f1f75b",
-    "shared/gallery-C4Ybve2Z.mjs": "4b094ff751dd7b15e0c33150995d6b7c1a4d896d43ba2168009d7b6cc242d484",
-    "shared/gallery-DonJjU9Y.wasm": "4a90c2d9a05adbc8847ab4ba87e3cd90bde6f112b1f6b8805954258657a5d0c3"
+    "shared/gallery-DonJjU9Y.wasm": "4a90c2d9a05adbc8847ab4ba87e3cd90bde6f112b1f6b8805954258657a5d0c3",
+    "shared/gallery-r0oKQeDh.mjs": "6ab1911a5e13b7873c0fe9bfe3e53ad26eaa4d86781cc3bb84866d1220d50946"
   },
   "receipt": "a7fb30b896e92ecd7c9621c3d75da13cda11aba894142888227ae5456d9438cb",
   "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean Components.Graph. */\nexport interface Graph extends LeanLease {\n  readonly [leanResource]: \"lean:Components.Graph\";\n}\n\n/** Call Components.inspectGraph. */\nexport function inspectGraph(arg0: Graph): Uint8Array;\n\n/** Each consecutive pair of words describes an undirected link.  */\nexport function prepare(arg0: number, arg1: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Graph }>);\n\n/** Evaluate packed (opcode, endpoint, endpoint) triples.  */\nexport function run(arg0: number, arg1: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Uint8Array }>);\n\n/** Call Components.solve. */\nexport function solve(arg0: Graph): Uint8Array;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  inspectGraph: typeof inspectGraph;\n  prepare: typeof prepare;\n  run: typeof run;\n  solve: typeof solve;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
