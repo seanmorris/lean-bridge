@@ -118,11 +118,10 @@ code { overflow-wrap: anywhere; }
 .section-heading p:not(.eyebrow) { max-width: 80ch; color: var(--muted); }
 .home-steps, .audience-section { margin-bottom: 56px; padding-top: 30px; border-top: 1px solid var(--line); }
 /* Under the hero, with no heading of its own: the chain from Lean source to an installed package. One column per step, its value as the heading. */
-.value-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 56px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
-.value-steps > li { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 4px 0; counter-increment: step; }
+.value-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 56px; margin: 0; padding: 0; list-style: none; }
+.value-steps > li { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 4px 0; }
 .value-steps > li + li::before { content: ""; position: absolute; top: 0; bottom: 0; left: -28px; border-left: 1px solid var(--line); }
 .step-name { margin: 0 0 10px; color: var(--ink); font: 700 .95rem/1.4 ui-monospace, monospace; }
-.step-name::before { content: counter(step); margin-right: 10px; color: var(--cyan); }
 .value-steps h3 { margin-bottom: 10px; }
 .value-steps li > p:not(.step-name) { margin-bottom: 16px; color: var(--muted); }
 .value-steps li > a { margin-top: auto; align-self: start; }
