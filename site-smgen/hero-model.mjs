@@ -8,9 +8,8 @@
  */
 const { document } = globalThis;
 
-// The poster's camera, moved to the other side: an orthographic view from the right, above the deck.
-// It still faces the same side of the pylon, so the pylon reads as a λ. Do not mirror the picture instead.
-const azimuth = -Math.atan(Math.sqrt(.278 / .37));
+// The poster's camera: an orthographic view from the left, above the deck.
+const azimuth = Math.atan(Math.sqrt(.278 / .37));
 const elevation = Math.asin(Math.sqrt(.278 * .37));
 const pixelsPerUnit = 25 / Math.cos(azimuth);
 const aim = [0, .82 + 212 / (pixelsPerUnit * Math.cos(elevation)), 0];
