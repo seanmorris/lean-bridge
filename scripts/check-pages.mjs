@@ -70,6 +70,16 @@ export async function checkPages({ reuse = false, run = execute } = {})
 	return results;
 }
 
+/**
+ * Only a complete, passing inventory permits packaging.
+ *
+ * @param results Checks returned by checkPages.
+ */
+export function pagesExitCode(results)
+{
+	return results.length && results.every(row => row.status === "passed") ? 0 : 1;
+}
+
 if(process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url))
 {
 	const results = await checkPages({ reuse: process.env.REUSE_DEMOS === "true" });
@@ -79,5 +89,5 @@ if(process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url
 	].join("\n");
 	console.log(summary);
 	if(process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, summary);
-	if(results.some(row => row.status !== "passed")) process.exitCode = 1;
+	process.exitCode = pagesExitCode(results);
 }

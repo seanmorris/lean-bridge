@@ -1,8 +1,8 @@
 /** @file Keep the Pages shortcut conservative and both browser audits blocking. */
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
-import { readFile } from 'node:fs/promises';
+import { setImmediate } from 'node:timers/promises';
 import test from 'node:test';
+import { checkPages, pagesExitCode } from '../scripts/check-pages.mjs';
 import { verifiedBaseline } from '../scripts/pages-demo-scope.mjs';
 
 const repo = 'seanmorris/lean-bridge';
@@ -65,25 +65,31 @@ test('manual, missing, mismatched and inaccessible baselines require a full buil
 	}
 });
 
-test('Pages waits for both browser suites and fails if either fails', async () => {
-	const workflow = await readFile('.github/workflows/demos-pages.yml', 'utf8');
-	const step = workflow.split('      - name: Audit demos and static navigation')[1].split('      - name:')[0];
-	const script = step.split('        run: |\n')[1];
-	for(const fail of ['none', 'site:browser', 'demos:browser', 'both'])
+test('Pages waits for both browser suites and fails if either fails', async t => {
+	t.mock.method(console, 'log', () => {});
+	t.mock.method(console, 'error', () => {});
+	const gallery = 'demos/browser-check.mjs';
+	const navigation = 'site/browser-check.mjs';
+	const engines = ['chromium', 'firefox', 'webkit'];
+	for(const failures of [[], [gallery], [navigation], [gallery, navigation]])
 	{
-		const check = () => execFileSync('bash', ['-e', '-c'
-		, `
-			npm() {
-				printf '%s\\n' "$2"
-				[[ "$2" != "$fail" && "$fail" != both ]]
+		const completed = [];
+		const run = async ([, script], options) => {
+			if(script !== gallery && script !== navigation) return;
+			const engine = script === gallery ? options.DEMO_BROWSERS : options.SITE_BROWSERS;
+			// Let the other audit fail first so a premature return loses a result.
+			if(engine === 'firefox' && failures.includes(script))
+			{
+				completed.push([engine, script]);
+				throw new Error('deliberate browser failure');
 			}
-			${script}`], { env: { ...process.env, fail }, encoding: 'utf8' });
-		let output;
-		if(fail === 'none') output = check();
-		else assert.throws(check, error => {
-			output = error.stdout;
-			return error.status === 1;
-		});
-		assert.deepEqual(output.trim().split('\n').sort(), ['demos:browser', 'site:browser']);
+			await setImmediate();
+			completed.push([engine, script]);
+		};
+		const results = await checkPages({ run });
+		assert.deepEqual(completed.sort(), engines.flatMap(engine => [[engine, gallery], [engine, navigation]]).sort());
+		assert.deepEqual(results.filter(row => row.status !== 'passed').map(row => row.name),
+			failures.map(script => script === gallery ? 'Gallery: firefox' : 'Navigation: firefox'));
+		assert.equal(pagesExitCode(results), failures.length ? 1 : 0);
 	}
 });
