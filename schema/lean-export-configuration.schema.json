@@ -165,6 +165,11 @@
         "type": "object", "minProperties": 1, "additionalProperties": false,
         "properties": {
           "receiver": {"enum": ["method", "property"]},
+          "parameterNames": {
+            "type": "array", "minItems": 1, "maxItems": 1024,
+            "items": {"oneOf": [{"type": "null"}, {"type": "string", "maxLength": 128, "pattern": "^[A-Za-z_][A-Za-z0-9_]*(?![\\s\\S])"}]},
+            "contains": {"type": "string"}
+          },
           "parameters": {"type": "array", "maxItems": 1024, "items": {"$ref": "#/$defs/contractSite"}},
           "result": {"$ref": "#/$defs/contractSite"},
           "effects": {"type": "array", "uniqueItems": true, "items": {"enum": ["allocates", "reads-resource", "writes-resource", "fails", "host-call", "async", "nondeterministic"]}}

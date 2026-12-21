@@ -173,6 +173,16 @@ test("owned reconciliation preserves nested annotations and compiled provenance"
 	assert.deepEqual({ document, review, compiled, sourceIdentity }, before);
 });
 
+test("a reviewed public name replaces the Lean binder in the host signature", () => {
+	const { review, compiled, sourceIdentity } = fixture();
+	const key = "lean-lang.org/parameter-names";
+	const fn = compiled.declarations.find(item => item.name === "echoRecord");
+	fn.source.extensions[key] = ["input"];
+	const actual = reconcileReviewedOwnedSource(review, compiled, sourceIdentity);
+	assert.deepEqual(actual.declarations.find(item => item.name === "echoRecord").source.extensions[key], ["bundle"]);
+	assert.deepEqual(fn.source.extensions[key], ["input"]);
+});
+
 test("owned review preserves exact direct proof erasure without adding a payload field", () => {
 	const { document, compiled, sourceIdentity } = fixture();
 	const declaration = document.declarations[0];

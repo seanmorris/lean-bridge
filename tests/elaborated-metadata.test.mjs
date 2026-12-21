@@ -9,6 +9,7 @@ import { join } from "node:path";
 import test from "node:test";
 import { createMetadataRequest, identifyLeanInterface, validateElaboratedMetadata } from "../src/analyze/elaborated-metadata.mjs";
 import { projectElaboratedMetadata } from "../src/analyze/project-elaborated.mjs";
+import { generateJavaScriptPackage } from "../src/backends/javascript/generate.mjs";
 import { inspectLeanProject } from "../src/analyze/lean-project.mjs";
 import { prepareLakeEntryIntent } from "../src/build/lake-entry-intent.mjs";
 import { resolveLakeBuildWorkspace } from "../src/build/lake-build-workspace.mjs";
@@ -112,6 +113,34 @@ test("compiler metadata erases an exact closed True proof parameter without chan
 		assert.throws(() => validateElaboratedMetadata(invalid, request)
 			, { code: "invalid-elaborated-metadata" });
 	}
+});
+
+test("runtime names skip proof slots and survive optional arguments without renaming IR anchors", async () => {
+	const { request, report } = sample();
+	const declaration = report.modules[0].declarations[0];
+	const first = declaration.parameters[0];
+	first.anonymous = false;
+	declaration.parameters.push({ ...first, name: "h", typeExpression: "True" }
+		, { ...first, name: "unused", anonymous: true }, { ...first, name: "result" });
+	const projection = declaration.projection;
+	projection.erasedProofs = [{ sourceIndex: 1, name: "h", proposition: "True", witness: "True.intro" }];
+	const { type } = projection.parameters[0];
+	projection.parameters.push({ name: "unused", type }
+		, { name: "result", type, optional: true, default: { kind: "integer", value: "7" } });
+	await assertJsonSchema("elaborated-export-metadata", report);
+	const project = { name: "sample", version: "1.0.0", toolchain: request.metadata.toolchain };
+	const lower = () => projectElaboratedMetadata({ project, inputs: [], sourceTreeSha256: "e".repeat(64) }
+		, [{ module: "Sample", path: "Sample.lean" }], { request, metadata: report }).bindingIr.document;
+	const ir = lower();
+	assert.deepEqual(ir.declarations[0].parameters.map(p => p.name), ["arg0", "arg1", "arg2"]);
+	const files = generateJavaScriptPackage(ir);
+	assert.match(files["index.mjs"], /function keep\(value, arg1, _result\)/);
+	assert.match(files["index.d.ts"], /keep\(value: number, arg1: number, _result\?: number\)/);
+	assert.match(files["index.mjs"], /arguments.length <= 2\) _result = 7;/);
+	request.contracts = { "Sample.keep": { parameterNames: [null, "units", "limit"] } };
+	assert.match(generateJavaScriptPackage(lower())["index.mjs"], /function keep\(value, units, limit\)/);
+	request.contracts["Sample.keep"].parameterNames.pop();
+	assert.throws(lower, /contract/);
 });
 
 test("compiler-owned optional defaults remain typed and distinct from no default", async () => {
@@ -907,6 +936,10 @@ end Shop
 	assert.deepEqual(words.result.type, words.parameters[0].type);
 	assert.deepEqual(definitions.find(item => item.name === "firstWord").parameters.map(item => item.type.name), ["uint32", "string"]);
 	const keep = definitions.find(item => item.name === "keepWord");
+	const names = name => definitions.find(item => item.name === name).source.extensions["lean-lang.org/parameter-names"];
+	assert.deepEqual(names("keepWord"), ["value"]);
+	assert.deepEqual(names("firstWord"), ["a", "_b"]);
+	assert.deepEqual(names("pickWord"), ["useValue", "value"]);
 	assert.equal(keep.source.declaration, "Shop.keep");
 	assert.deepEqual(keep.source.extensions["lean-lang.org/theorem-references"], ["Shop.keep_eq"]);
 	assert.deepEqual(keep.assurance, []);

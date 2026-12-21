@@ -88,6 +88,7 @@
       "additionalProperties": false,
       "required": ["name", "binderInfo", "typeExpression"],
       "properties": {
+        "anonymous": { "type": "boolean" },
         "name": { "type": "string", "minLength": 1 },
         "binderInfo": {
           "enum": ["explicit", "implicit", "strict-implicit", "instance-implicit"]

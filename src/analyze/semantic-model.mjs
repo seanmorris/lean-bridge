@@ -9,6 +9,7 @@ import { hashBindingIr, canonicalizeJsonValue } from "../binding-ir/canonical.mj
 import { validateElaboratedMetadata } from "./elaborated-metadata.mjs";
 import { exportContractFor, exportContractOwnership, exportContractEffects } from "./export-configuration.mjs";
 import { callbackSemanticSignature } from "./callback-signature.mjs";
+import { parameterNameExtension } from "../binding-ir/public-parameters.mjs";
 
 const doc = summary => ({ summary, details: "" });
 const source = declaration => ({ producer: "lean", declaration, extensions: {} });
@@ -331,6 +332,7 @@ const lowerSemanticModel = ({ metadata, request, component, elaborationSha256, i
 			, source: { producer: "lean"
 				, declaration: item.specialization?.declaration ?? item.identity
 				, extensions: { "lean-lang.org/theorem-references": item.theoremReferences
+					, ...parameterNameExtension(item, contract)
 					, "lean-lang.org/source-position": item.source
 					, ...(projection.erasedProofs ? { "lean-lang.org/erased-proofs": {
 						parameters: structuredClone(projection.erasedProofs) } } : {})

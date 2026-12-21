@@ -162,7 +162,10 @@ export const validateElaboratedMetadata = (report, request) => {
 			if(!Array.isArray(declaration.parameters) || declaration.parameters.length > 1024) fail("Invalid elaborated parameters");
 			for(const parameter of declaration.parameters)
 			{
-				closed(parameter, ["name", "binderInfo", "typeExpression"]);
+				// Older producer reports predate the compiler's anonymous-binder flag.
+				const annotated = Object.hasOwn(declaration.parameters[0], "anonymous");
+				closed(parameter, ["name", "binderInfo", "typeExpression", ...annotated ? ["anonymous"] : []]);
+				if(annotated && typeof parameter.anonymous !== "boolean") fail("Invalid anonymous binder flag");
 				if(!text(parameter.name) || !text(parameter.typeExpression) || !["explicit", "implicit", "strict-implicit", "instance-implicit"].includes(parameter.binderInfo)) fail("Invalid elaborated binder");
 			}
 			const projection = declaration.projection;

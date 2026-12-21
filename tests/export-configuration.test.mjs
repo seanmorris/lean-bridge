@@ -82,6 +82,7 @@ test("export contracts and their schema agree on closed ownership, lifetime, ref
 	for(const value of [
 		{ schemaVersion: 1, contracts: {} }
 		, wrap({ parameters: [], effects: [] })
+		, wrap({ parameterNames: [null, "orderId", null] })
 		, wrap({ parameters: [copySite, borrowed], result: { ownership: "lease", lifetime: { scope: "explicit", anchor: null } } })
 		, wrap({ parameters: [borrowed], result: { ownership: "borrow", lifetime: { scope: "parameter", anchor: "arg0" } } })
 		, wrap({ result: { ...copySite, refinement: "reject" } })
@@ -95,6 +96,8 @@ test("export contracts and their schema agree on closed ownership, lifetime, ref
 		, { schemaVersion: 1, contracts: [] }
 		, { schemaVersion: 1, contracts: { "Library.run\n": { effects: [] } } }
 		, wrap({}), wrap({ guessedType: "UInt32" }), wrap({ parameters: {} })
+		, wrap({ parameterNames: [] }), wrap({ parameterNames: [null] })
+		, wrap({ parameterNames: ["x\n"] }), wrap({ parameterNames: ["a,b"] })
 		, wrap({ parameters: Array(1025).fill(copySite) })
 		, wrap({ effects: "pure" }), wrap({ effects: ["host-call", "host-call"] })
 		, wrap({ effects: ["trust-me"] }), wrap({ result: null })
@@ -116,6 +119,8 @@ test("export contracts and their schema agree on closed ownership, lifetime, ref
 	assert.throws(() => validateExportConfiguration({ ...wrap({ effects: [] }), exports: ["Library.other"] }), /selected export/);
 	assert.throws(() => validateExportConfiguration(wrap({ parameters: [copySite], result: { ownership: "borrow", lifetime: { scope: "parameter", anchor: "arg1" } } })), /outside its parameters/);
 	assert.deepEqual(compilerExportSelection({ contracts: {} }), {});
+	assert.throws(() => validateExportConfiguration(wrap({ parameterNames: ["x", "x"] })), /repeats/);
+	assert.match(exportContractProblem({ parameterNames: ["x"] }, { status: "supported", parameters: [] }), /count/);
 	assert.deepEqual(compilerExportSelection(wrap({ effects: ["host-call", "fails"] })), compilerExportSelection(wrap({ effects: ["fails", "host-call"] })));
 	assert.equal(exportContractFor({ other: { effects: [] } }, "constructor"), undefined);
 	assert.equal(exportContractFor({ other: { effects: [] } }, "toString"), undefined);

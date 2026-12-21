@@ -28,7 +28,11 @@ In the [role editor](../demos/lean-policy/), a denial on a parent role overrides
 
 The [TypeScript prototype](../integrations/guarantees/README.md) adds theorem links, assumptions, and runtime checks to three checkout functions. It checks the installed files before generating a local declaration snapshot. Regenerate it after changing dependencies.
 
-Next we’ll preserve parameter names and documentation across generated bindings, add structured rejection details, and test those APIs in installed packages. A general command for inspecting a symbol’s evidence is still planned.
+New npm builds use [Lean parameter names](lean/existing-package.md#name-the-arguments-in-an-npm-package) or the names in a reviewed API. We compared 70 exported functions across 21 demos. Parameter names changed in 66 signatures. Every function kept the same number of arguments. The gallery still uses its pinned packages, so you may see the old names there.
+
+The role policy pilot passed 18 checks with a freshly installed npm package.
+
+Other language bindings, editor documentation, and structured rejection details are next. A general command for inspecting a symbol’s evidence is still planned.
 
 ### Type conversions
 

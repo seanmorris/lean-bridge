@@ -405,6 +405,32 @@ reproduce across two builds and install offline after author/build deletion.
 These runs do not establish browser or reviewed inheritance, other native hosts,
 or configured generic function specializations over inherited records.
 
+### Name the arguments in an npm package
+
+The npm generator uses Lean’s runtime binders for function signatures in JavaScript and TypeScript. A reviewed API supplies its own names. To change the public spelling for an ordinary export without renaming a Lean binder, add `parameterNames` to that export’s contract. For example, `def query (p : Prepared) (action : UInt32)` can appear as `query(policy, action)`:
+
+```json
+{
+  "contracts": {
+    "Policy.query": { "parameterNames": ["policy", null] }
+  }
+}
+```
+
+List one entry per runtime input, including a receiver. Omit erased proofs and type arguments fixed by specialization. Use `null` to keep a binder. Explicit names must be distinct, start with an ASCII letter or underscore, and contain only ASCII letters, digits, and underscores. The limit is 128 characters per name.
+
+Anonymous inputs fall back to `arg0`, `arg1`, and so on. The generator escapes punctuation and non-ASCII characters, prefixes reserved names with an underscore, and resolves collisions with suffixes such as `_2`. Check the generated `index.d.ts` before publishing.
+
+JavaScript calls are positional. When upgrading from a package with indexed names, regenerate declarations and update examples. Keep lifetime anchors positional in the export configuration. For languages with named arguments, changing a public parameter name can break calls. Compare installed signatures and migrate keyword callers before replacing a package.
+
+To check two installed npm versions from a Lean Bridge checkout, run:
+
+```sh
+node scripts/compare-npm-signatures.mjs previous/index.d.ts candidate/index.d.ts
+```
+
+The command reads the declarations without loading either package. It prints each changed exported function’s previous and current argument names in order. A nonzero exit status flags a difference or an unreadable declaration file. Review types, methods, and ownership rules separately.
+
 ### Declare export contracts
 
 Use `contracts` to require specific ownership, lifetimes, refinement policies, or boundary effects. Each key names an exact exported declaration or configured specialization. Lean checks the decisions against the compiled signature and the selected adapter. A mismatch stops the build before linking.
@@ -429,7 +455,7 @@ For the `Library.echo` definition above, this configuration requires a copied `U
 }
 ```
 
-Each contract needs at least one of `parameters`, `result`, `effects`, or `receiver`. Omitted decisions keep the adapter's existing rules. If supplied, `parameters` covers every runtime argument in order, including a selected receiver, after specialization and configured closure arity. The file accepts at most 128 contracts. When `exports` is present, every contract key must appear there; otherwise it must name an export discovered by Lean.
+Each contract needs at least one of `parameterNames`, `parameters`, `result`, `effects`, or `receiver`. Omitted decisions keep the adapter's existing rules. If supplied, `parameters` covers every runtime argument in order, including a selected receiver, after specialization and configured closure arity. The file accepts at most 128 contracts. When `exports` is present, every contract key must appear there; otherwise it must name an export discovered by Lean.
 
 | Value at the boundary | Supported ownership and lifetime |
 | --- | --- |

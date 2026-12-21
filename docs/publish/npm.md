@@ -307,8 +307,9 @@ Declare the parameter that bounds a borrowed result's lifetime in `contracts`:
 ```
 
 Use this alongside the project's `resources` and `ownedAggregates` policy.
-The ordinary compiler names this parameter `arg0`; a reviewed API uses its
-authored parameter name. The result follows the original input owner. Releasing
+The ordinary contract uses `arg0` for the first runtime slot even if its
+[public name](../lean/existing-package.md#name-the-arguments-in-an-npm-package) changes.
+A reviewed API uses its authored parameter name. The result follows the original input owner. Releasing
 its last root or transferring it expires borrowed descendants, including empty
 containers.
 

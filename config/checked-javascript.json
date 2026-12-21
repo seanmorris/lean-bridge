@@ -4,7 +4,9 @@
 		"src/adoption/test-profiles.mjs",
 		"src/adoption/toolchain-preflight.mjs",
 		"src/analyze/callback-signature.mjs",
-		"src/backends/php/php-wasm-copied-loader.mjs"
+		"src/backends/javascript/parameter-names.mjs",
+		"src/backends/php/php-wasm-copied-loader.mjs",
+		"src/binding-ir/public-parameters.mjs"
 	],
 	"deferred": [
 		{ "path": "src/abi/component-host-io.mjs", "classification": "strict-migration-backlog" },

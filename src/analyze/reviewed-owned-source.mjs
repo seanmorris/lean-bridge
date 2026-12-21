@@ -6,6 +6,7 @@
  */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { reviewedParameterSource } from "../binding-ir/public-parameters.mjs";
 import { canonicalJson, sha256 } from "../capsule/node.mjs";
 import { canonicalizeJsonValue, BindingIrCanonicalError } from "../binding-ir/canonical.mjs";
 import { validateOwnedAggregateBindingIr } from "../binding-ir/contract.mjs";
@@ -462,6 +463,7 @@ const retainAnnotations = (reviewed, compiled) => {
 		: item.result;
 	return { ...compiled, documentation: structuredClone(reviewed.documentation)
 		, declarations: compiled.declarations.map(item => ({ ...item, documentation: structuredClone(declarations.get(item.id).documentation)
+			, source: reviewedParameterSource(item, declarations.get(item.id))
 			, result: result(item, declarations.get(item.id))
 			, parameters: parameters(item.parameters, declarations.get(item.id).parameters) }))
 		, errors: compiled.errors.map(item => ({ ...item, documentation: structuredClone(errors.get(item.id).documentation) }))

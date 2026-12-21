@@ -1455,6 +1455,7 @@ def describeScalarSignature (request : Request) (type : Expr) : MetaM (Array Jso
       let binder ← argument.fvarId!.getDecl
       let text ← expression binder.type
       parameters := parameters.push <| obj [("name", str binder.userName.toString),
+        ("anonymous", toJson (binder.userName.isAnonymous || binder.userName.hasMacroScopes)),
         ("binderInfo", str (binderName binder.binderInfo)), ("typeExpression", str text)]
       let proof ← isProp binder.type
       let reason := if binder.binderInfo == .instImplicit then some "instance-parameter"
@@ -1637,6 +1638,9 @@ partial def contractProblem (contract projection : Json) (owned : Bool := false)
     (depth : Nat := 0) : Option String := Id.run do
   let parameters := (projection.getObjValAs? (Array Json) "parameters").toOption.getD #[]
   let receiverKind := (contract.getObjValAs? String "receiver").toOption
+  if let .ok names := contract.getObjValAs? (Array Json) "parameterNames" then
+    if names.size != parameters.size then
+      return some "parameterNames must cover the exact runtime argument count"
   if let some kind := receiverKind then
     if !owned then return some "receiver exports require the explicit ownership-aware profile"
     let receiver := (parameters[0]?.bind fun p => (p.getObjVal? "type").toOption).getD Json.null

@@ -7,6 +7,7 @@
  */
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { reviewedParameterSource } from "../binding-ir/public-parameters.mjs";
 import { canonicalJson, sha256 } from "../capsule/node.mjs";
 import { hashBindingIr, parseBindingIr } from "../binding-ir/canonical.mjs";
 import { compilerExportSelection, validateExportConfiguration } from "./export-configuration.mjs";
@@ -481,6 +482,7 @@ export const reconcileReviewedSource = (review, compiled, sourceIdentity) => {
 	const types = new Map(document.types.map(item => [item.id, item]));
 	return { ...compiled, documentation: document.documentation
 		, declarations: compiled.declarations.map(item => ({ ...item
+			, source: reviewedParameterSource(item, declarations.get(item.id))
 			, documentation: declarations.get(item.id).documentation
 			, parameters: item.parameters.map((parameter, index) => ({ ...parameter, name: declarations.get(item.id).parameters[index].name })) }))
 		, types: compiled.types.map(item => ({ ...item, documentation: types.get(item.id).documentation

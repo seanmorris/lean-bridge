@@ -20,6 +20,7 @@ import { sha256 } from "../../capsule/node.mjs";
 import { emitCopiedValidators } from "./copied-validators.mjs";
 import { compileOwnedJavaScriptPackageModel, renderOwnedJavaScriptPackageLayout } from "./owned-package.mjs";
 import { emitJavaScriptDefaults } from "./default-value.mjs";
+import { javascriptSignatures } from "./parameter-names.mjs";
 import { javaScriptTaskAbi } from "../../abi/javascript-wasm-tasks.mjs";
 
 const fail = (code, message, details = {}) => {
@@ -314,9 +315,10 @@ const ensureUniqueSurface = ir => {
 	if(hostSubtypeCallbacks(ir).size) addExport("withRecovery", "generated checked-callback recovery helper");
 };
 
-const emitDeclarations = (ir, typeMap, threaded = false, immediate) => {
+const emitDeclarations = (original, typeMap, threaded = false, immediate) => {
+	const ir = javascriptSignatures(original);
 	const output = [
-		`// Generated from Binding IR SHA-256 ${hashBindingIr(ir)}.`
+		`// Generated from Binding IR SHA-256 ${hashBindingIr(original)}.`
 		, `import { runtime } from "./internal/runtime.mjs";`
 		, `import * as validate from "./internal/validators.mjs";`
 		, ""
@@ -762,9 +764,10 @@ const emitValidators = (ir, typeMap) => {
 	return `${lines.join("\n")}\n${emitCopiedValidators(ir, typeMap, validatorName)}`;
 };
 
-const emitTypeScript = (ir, typeMap, threaded = false, immediate) => {
+const emitTypeScript = (original, typeMap, threaded = false, immediate) => {
+	const ir = javascriptSignatures(original);
 	const lines = [
-		`// Generated from Binding IR SHA-256 ${hashBindingIr(ir)}.`
+		`// Generated from Binding IR SHA-256 ${hashBindingIr(original)}.`
 		, ...emitTypeDeclarations(ir, typeMap)
 	];
 	if(
