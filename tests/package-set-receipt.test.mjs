@@ -9,6 +9,7 @@ import { join } from "node:path";
 import test from "node:test";
 import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
 import { packageSetReceiptName, readReceiptBytes, validatePackageSetReceipt, verifyPackageSetReceipt, writePackageSetReceipt } from "../src/release/package-set-receipt.mjs";
+import { builderIdentityName, readBuilderIdentityClaim, validateBuilderIdentity, writeBuilderIdentity } from "../src/release/package-set-receipt.mjs";
 import { writeCombinedPackageSet } from "../src/release/package-set-assembly.mjs";
 import { runCli } from "../src/cli/run.mjs";
 import { verificationHandler } from "../src/cli/verify.mjs";
@@ -312,4 +313,113 @@ test("combined receipts reject cross-profile npm and Composer name collisions be
 		await assert.rejects(writeCombinedPackageSet({ root, roots, component: receipt.component, source: receipt.source }), { code: "package-set-coordinate-conflict" });
 		assert.deepEqual((await readdir(root)).sort(), roots.sort());
 	}
+});
+
+const identityJson = value => {
+	const sorted = item => Array.isArray(item) ? item.map(sorted)
+		: item && typeof item === "object" ? Object.fromEntries(Object.keys(item).sort().map(key => [key, sorted(item[key])])) : item;
+	return `${JSON.stringify(sorted(value), null, 2)}\n`;
+};
+const handoffRoutes = targets => [
+	...(targets.some(target => !["npm", "php-wasm"].includes(target)) ? ["native"] : [])
+	, ...(targets.includes("php-wasm") ? ["php-wasm"] : [])
+	, ...(targets.includes("npm") ? ["owned-npm"] : [])
+];
+const isolatedDefinition = { engineIdentitySha256: "b".repeat(64), flakeLockSha256: "c".repeat(64) };
+const hostTools = [{ tool: "lean", version: "Lean (version 4.32.2, commit f3b06c7)", sha256: "d".repeat(64) }, { tool: "cc", version: "gcc (Debian 14.2.0) 14.2.0", sha256: "e".repeat(64) }];
+
+test("builder identities bind a claimed mode to the receipt's exact bytes and never establish trust", async t => {
+	const handoff = await createPackageSetHandoff(t);
+	const targets = [...new Set(handoff.receipt.packages.map(pkg => pkg.target))];
+	const receiptBytes = await readReceiptBytes(handoff.receiptPath);
+	const identityPath = join(handoff.root, builderIdentityName);
+	const isolatedOptions = {
+		mode: "isolated"
+		, routes: handoffRoutes(targets)
+		, targets
+		, source: handoff.receipt.source
+		, lakeSnapshot: { sha256: "a".repeat(64) }
+		, definition: isolatedDefinition
+	};
+	const written = await writeBuilderIdentity({ root: handoff.root, ...isolatedOptions });
+	assert.equal(validateBuilderIdentity(written), true);
+	assert.equal(written.packageSetReceipt.sha256, sha256(receiptBytes));
+	const isolated = await readBuilderIdentityClaim({ identityPath, receiptBytes, receipt: handoff.receipt });
+	assert.deepEqual([isolated.status, isolated.claim, isolated.trusted], ["valid", "isolated", false]);
+	await assert.rejects(writeBuilderIdentity({ root: handoff.root, mode: "isolated", routes: handoffRoutes(targets), targets, source: handoff.receipt.source, definition: isolatedDefinition })
+		, error => error.code === "EEXIST", "an existing identity is never replaced");
+
+	// Order and aliases do not change the bytes, so Docker and Nix builds of one source agree.
+	const moved = join(handoff.root, "relocated");
+	await copyPackageSetHandoff(handoff.root, moved);
+	await rm(join(moved, builderIdentityName), { force: true });
+	await writeBuilderIdentity({
+		...isolatedOptions
+		, root: moved
+		, routes: [...handoffRoutes(targets)].reverse().concat("native")
+		, targets: [...targets].reverse().map(target => target === "cpan" ? "perl" : target)
+	});
+	assert.deepEqual(await readFile(join(moved, builderIdentityName)), await readFile(identityPath));
+
+	// A host build names the tools it used, sorted, with no paths.
+	await rm(join(moved, builderIdentityName));
+	const host = await writeBuilderIdentity({ root: moved, mode: "host", routes: handoffRoutes(targets), targets, source: handoff.receipt.source, toolchain: hostTools });
+	assert.deepEqual(host.toolchain.map(tool => tool.tool), ["cc", "lean"]);
+	assert.equal(host.definition, null);
+	const hostClaim = await readBuilderIdentityClaim({ identityPath: join(moved, builderIdentityName), receiptBytes, receipt: handoff.receipt });
+	assert.deepEqual([hostClaim.status, hostClaim.claim, hostClaim.trusted], ["valid", "host", false]);
+});
+
+test("missing, malformed, stripped, forged and conflicting builder identities claim unknown", async t => {
+	const handoff = await createPackageSetHandoff(t);
+	const targets = [...new Set(handoff.receipt.packages.map(pkg => pkg.target))].sort();
+	const receiptBytes = await readReceiptBytes(handoff.receiptPath);
+	const identityPath = join(handoff.root, builderIdentityName);
+	const claim = () => readBuilderIdentityClaim({ identityPath, receiptBytes, receipt: handoff.receipt });
+	const expectUnknown = async (status, label, pattern) => {
+		const result = await claim();
+		assert.deepEqual([result.status, result.claim, result.trusted], [status, "unknown", false], label);
+		if(pattern) assert.match(result.diagnostics.join("\n"), pattern, label);
+	};
+	await expectUnknown("absent", "a handoff from before builder identities", /No builder identity/u);
+
+	const host = await writeBuilderIdentity({ root: handoff.root, mode: "host", routes: handoffRoutes(targets), targets, source: handoff.receipt.source, toolchain: hostTools });
+	const place = async (edit, text = null) => {
+		const document = structuredClone(host);
+		edit(document);
+		await writeFile(identityPath, text ?? identityJson(document));
+	};
+	const malformed = [
+		["a host record relabelled isolated", d => { d.mode = "isolated"; }, /locked definition, not host tools/u]
+		, ["a forged isolated record with its tools stripped", d => { d.mode = "isolated"; d.toolchain = null; }, /builder definition fields must be closed/u]
+		, ["a host record with its tools stripped", d => { d.toolchain = null; }, /names the tools it used/u]
+		, ["a host record without lean", d => { d.toolchain = d.toolchain.filter(tool => tool.tool !== "lean"); }, /include lean/u]
+		, ["a host record claiming a primitive npm route", d => { d.routes = ["native", "php-wasm", "primitive-npm"]; }, /no host build/u]
+		, ["routes that do not cover the targets", d => { d.routes = ["native"]; }, /routes and targets disagree/u]
+		, ["unsorted targets", d => { d.targets.reverse(); }, /sorted and unique/u]
+		, ["an extra field", d => { d.trusted = true; }, /fields must be closed/u]
+		, ["a local path in place of a hash", d => { d.toolchain[0].sha256 = "/usr/bin/cc"; }, /Invalid builder tool identity/u]
+		, ["an unknown version", d => { d.schemaVersion = 2; }, /Unsupported builder identity/u]
+	];
+	for(const [label, edit, pattern] of malformed)
+	{
+		await place(edit);
+		await expectUnknown("invalid", label, pattern);
+	}
+	await place(() => {}, "{ not json");
+	await expectUnknown("invalid", "unreadable JSON");
+	await place(() => {}, JSON.stringify(host));
+	await expectUnknown("invalid", "non-canonical bytes", /canonical JSON/u);
+
+	await place(d => { d.packageSetReceipt.sha256 = "f".repeat(64); });
+	await expectUnknown("conflicting", "a record copied from another handoff", /different package-set receipt/u);
+	await place(d => { d.source.treeSha256 = "0".repeat(64); });
+	await expectUnknown("conflicting", "a record for another source", /different source tree/u);
+	await place(d => { d.targets = ["npm"]; d.routes = ["owned-npm"]; });
+	await expectUnknown("conflicting", "a record for fewer targets", /differ from the receipt/u);
+	await place(() => {});
+	const valid = await claim();
+	assert.deepEqual([valid.status, valid.claim, valid.trusted], ["valid", "host", false]);
+	const other = await readBuilderIdentityClaim({ identityPath, receiptBytes: Buffer.from("{}\n"), receipt: handoff.receipt });
+	assert.deepEqual([other.status, other.claim], ["conflicting", "unknown"], "a valid record beside a different receipt");
 });

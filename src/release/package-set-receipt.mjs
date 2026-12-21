@@ -265,3 +265,138 @@ export const writePackageSetReceipt = async options => {
 	await writeFile(join(directory, `${packageSetReceiptName}.sha256`), `${digest(bytes)}  ${packageSetReceiptName}\n`, { flag: "wx" });
 	return document;
 };
+
+export const builderIdentityName = "builder-identity.json";
+export const builderIdentityKind = "lean-bridge-builder-identity";
+const nativeIdentityTargets = ["c", "cpp", "nuget", "maven", "rubygems", "wit-wasi", "pypi", "cargo", "php-native", "cpan"];
+// Targets each build route produces. The reference release writes no package-set receipt.
+const identityRouteTargets = Object.freeze({
+	native: nativeIdentityTargets
+	, "php-wasm": ["php-wasm"]
+	, "owned-npm": ["npm"]
+	, "primitive-npm": ["npm"]
+	, "npm-effects": ["npm"]
+});
+const toolName = /^[a-z][a-z0-9+-]{0,31}$(?![\s\S])/;
+const toolVersion = value => typeof value === "string" && value.length > 0 && value.length <= 256 && !/[\n\r]/.test(value);
+const sortedUnique = values => json(values) === json([...new Set(values)].sort());
+const invalidIdentity = message => fail("invalid-builder-identity", message);
+const closedIdentity = (value, keys, label) => {
+	if(!value || typeof value !== "object" || Array.isArray(value) || json(Object.keys(value).sort()) !== json([...keys].sort())) invalidIdentity(`${label} fields must be closed`);
+};
+
+/**
+ * Check a builder identity record on its own: closed fields, sorted routes and targets that
+ * agree with each other, and a definition or a toolchain matching the claimed mode. It does
+ * not compare the record with a receipt; `readBuilderIdentityClaim` does that.
+ *
+ * @param identity - Parsed `builder-identity.json`.
+ */
+export const validateBuilderIdentity = identity => {
+	closedIdentity(identity, ["schemaVersion", "kind", "mode", "routes", "targets", "source", "lakeSnapshot", "definition", "toolchain", "packageSetReceipt"], "builder identity");
+	if(identity.schemaVersion !== 1 || identity.kind !== builderIdentityKind) invalidIdentity("Unsupported builder identity version or kind");
+	if(!["isolated", "host"].includes(identity.mode)) invalidIdentity("Builder mode must be isolated or host");
+	const { routes, targets } = identity;
+	if(!Array.isArray(routes) || !routes.length || !sortedUnique(routes) || routes.some(route => !Object.hasOwn(identityRouteTargets, route)))
+		invalidIdentity("Builder routes must be known, sorted and unique");
+	if(routes.filter(route => route.endsWith("npm")).length > 1) invalidIdentity("A build has at most one npm route");
+	if(!Array.isArray(targets) || !targets.length || !sortedUnique(targets) || targets.some(target => typeof target !== "string"))
+		invalidIdentity("Builder targets must be sorted and unique");
+	if(targets.some(target => !routes.some(route => identityRouteTargets[route].includes(target)))
+		|| routes.some(route => !identityRouteTargets[route].some(target => targets.includes(target))))
+		invalidIdentity("Builder routes and targets disagree");
+	if(identity.mode === "host" && routes.includes("primitive-npm")) invalidIdentity("A primitive npm package has no host build");
+	closedIdentity(identity.source, ["treeSha256"], "builder source");
+	if(!hash(identity.source.treeSha256)) invalidIdentity("Invalid builder source identity");
+	if(identity.lakeSnapshot !== null)
+	{
+		closedIdentity(identity.lakeSnapshot, ["sha256"], "builder Lake snapshot");
+		if(!hash(identity.lakeSnapshot.sha256)) invalidIdentity("Invalid builder Lake snapshot identity");
+	}
+	closedIdentity(identity.packageSetReceipt, ["sha256"], "builder receipt binding");
+	if(!hash(identity.packageSetReceipt.sha256)) invalidIdentity("Invalid builder receipt binding");
+	if(identity.mode === "isolated")
+	{
+		if(identity.toolchain !== null) invalidIdentity("An isolated build names its locked definition, not host tools");
+		closedIdentity(identity.definition, ["engineIdentitySha256", "flakeLockSha256"], "builder definition");
+		if(!hash(identity.definition.engineIdentitySha256) || !hash(identity.definition.flakeLockSha256)) invalidIdentity("Invalid builder definition identity");
+		return true;
+	}
+	if(identity.definition !== null) invalidIdentity("A host build has no locked definition");
+	if(!Array.isArray(identity.toolchain) || !identity.toolchain.length || identity.toolchain.length > 32) invalidIdentity("A host build names the tools it used");
+	for(const tool of identity.toolchain)
+	{
+		closedIdentity(tool, ["tool", "version", "sha256"], "builder tool");
+		if(!toolName.test(tool.tool) || !toolVersion(tool.version) || !hash(tool.sha256)) invalidIdentity("Invalid builder tool identity");
+	}
+	if(!sortedUnique(identity.toolchain.map(tool => tool.tool)) || !identity.toolchain.some(tool => tool.tool === "lean"))
+		invalidIdentity("Host tools must be sorted, unique and include lean");
+	return true;
+};
+
+/**
+ * Write `builder-identity.json` beside an existing package-set receipt and bind it to the
+ * receipt's exact bytes. Routes, targets and tools are sorted, so Docker and Nix builds of
+ * the same source write the same bytes. Nothing run-specific is recorded.
+ *
+ * @param options - Output root, claimed mode, routes, targets, source, Lake snapshot, and the
+ * locked definition (isolated) or the tools used (host).
+ */
+export const writeBuilderIdentity = async options => {
+	const { root, mode, routes, targets, source, lakeSnapshot = null, definition = null, toolchain = null, signal } = options;
+	const directory = await realpath(root);
+	const receiptBytes = await readReceiptBytes(join(directory, packageSetReceiptName), signal);
+	const document = {
+		schemaVersion: 1, kind: builderIdentityKind, mode
+		, routes: [...new Set(routes)].sort()
+		, targets: [...new Set(targets.map(target => target === "perl" ? "cpan" : target))].sort()
+		, source: { treeSha256: source?.treeSha256 }
+		, lakeSnapshot: lakeSnapshot === null ? null : { sha256: lakeSnapshot.sha256 }
+		, definition: definition === null ? null : { engineIdentitySha256: definition.engineIdentitySha256, flakeLockSha256: definition.flakeLockSha256 }
+		, toolchain: toolchain === null ? null : toolchain.map(({ tool, version, sha256 }) => ({ tool, version, sha256 })).sort((a, b) => compare(a.tool, b.tool))
+		, packageSetReceipt: { sha256: digest(receiptBytes) }
+	};
+	validateBuilderIdentity(document);
+	signal?.throwIfAborted();
+	await writeFile(join(directory, builderIdentityName), json(document), { flag: "wx" });
+	return document;
+};
+
+/**
+ * Read what a handoff claims about its builder. The claim is never proof: `trusted` is always
+ * false, because only the publication gate's own isolated runs establish isolation.
+ * `status` is `absent` for handoffs written before builder identities existed, `invalid` for
+ * an unreadable or malformed record, and `conflicting` for a record that disagrees with the
+ * receipt it sits beside. Only `valid` reports a mode; every other status claims `unknown`.
+ *
+ * @param options - Record path, the receipt's exact bytes and parsed receipt, and a signal.
+ */
+export const readBuilderIdentityClaim = async options => {
+	const { identityPath, receiptBytes, receipt, signal } = options;
+	const unknown = (status, diagnostics) => Object.freeze({ status, claim: "unknown", trusted: false, diagnostics: Object.freeze(diagnostics) });
+	let bytes;
+	try
+	{ bytes = await readReceiptBytes(identityPath, signal, 1024 * 1024); }
+	catch(error)
+	{
+		if(error.code === "ENOENT") return unknown("absent", ["No builder identity was recorded for this handoff"]);
+		signal?.throwIfAborted();
+		return unknown("invalid", [error.message]);
+	}
+	let identity;
+	try
+	{
+		identity = JSON.parse(bytes.toString("utf8"));
+		validateBuilderIdentity(identity);
+		if(!Buffer.from(json(identity)).equals(bytes)) invalidIdentity("Builder identity must use canonical JSON");
+	}
+	catch(error)
+	{ return unknown("invalid", [error.message]); }
+	const conflicts = [];
+	if(identity.packageSetReceipt.sha256 !== digest(receiptBytes)) conflicts.push("Builder identity is bound to a different package-set receipt");
+	if(identity.source.treeSha256 !== receipt.source.treeSha256) conflicts.push("Builder identity names a different source tree");
+	const receiptTargets = [...new Set(receipt.packages.map(pkg => pkg.target))].sort();
+	if(json(receiptTargets) !== json(identity.targets)) conflicts.push(`Builder identity targets ${identity.targets.join(", ")} differ from the receipt's ${receiptTargets.join(", ")}`);
+	if(conflicts.length) return unknown("conflicting", conflicts);
+	return Object.freeze({ status: "valid", claim: identity.mode, trusted: false, diagnostics: Object.freeze([]), identity: Object.freeze(identity) });
+};
