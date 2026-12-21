@@ -225,6 +225,28 @@ test("refused build requests run nothing and write nothing", async () => {
 }
 });
 
+test("a host build names its tools before compiling and stops when one is missing", async () => {
+  const scratch = await mkdtemp(join(tmpdir(), "lean-bridge-host-tools-"));
+  const calls = [];
+  const runner = { capture: async request => { calls.push([request.command, ...request.args].join(" ")); return { code: 0, stdout: "tool 1.0\n", stderr: "" }; } };
+  try
+{
+    const project = join(scratch, "project"), prefix = join(scratch, "lean"), output = join(scratch, "result");
+    await mkdir(project);
+    await mkdir(join(prefix, "bin"), { recursive: true });
+    await writeFile(join(prefix, "bin", "lean"), "#!/bin/sh\n", { mode: 0o755 });
+    const environment = { LEAN_BRIDGE_BUILD_BACKEND: "host", LEAN_BRIDGE_LEAN_PREFIX: prefix, CC: "lean-bridge-missing-cc", PATH: join(scratch, "empty") };
+    await assert.rejects(buildCanonicalProject({ projectRoot: project, outputRoot: output, runner, environment, targets: ["c"] }),
+      error => error.code === "host-tool-unavailable" && /lean-bridge-missing-cc/.test(error.message));
+    await assert.rejects(access(output, constants.F_OK), error => error.code === "ENOENT");
+    assert.deepEqual(calls, [`${await realpath(join(prefix, "bin", "lean"))} --version`], "only the tools already found were queried, and nothing compiled");
+    assert.deepEqual(await readdir(project), []);
+} finally
+{
+    await rm(scratch, { recursive: true, force: true });
+}
+});
+
 test("a plain project runs the isolated Nix engine without copying bridge infrastructure", async () => {
   const scratch = await mkdtemp(join(tmpdir(), "lean-bridge-plain-build-"));
   const output = join(scratch, "result");

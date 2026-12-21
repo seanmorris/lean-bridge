@@ -5,6 +5,7 @@
  */
 
 import { createHash } from "node:crypto";
+import { createReadStream } from "node:fs";
 import {
 	cp,
 	mkdir,
@@ -34,7 +35,8 @@ import { generateCompilerAdapters } from "./compiler-adapters.mjs";
 import { prepareComponentCompilationPlan, writeComponentCompilationInputs } from "./component-compilation-plan.mjs";
 import { captureLockedLakeProject } from "./lake-workspace.mjs";
 import { verifyLakeSnapshotProject } from "./lake-dependency-snapshot.mjs";
-import { writeEngineExecutionRequest } from "./engine-execution-request.mjs";
+import { identifyBuildEngine, writeEngineExecutionRequest } from "./engine-execution-request.mjs";
+import { packageSetReceiptName, writeBuilderIdentity } from "../release/package-set-receipt.mjs";
 import { canonicalJson } from "../capsule/node.mjs";
 import { hashBindingIr, parseBindingIr } from "../binding-ir/canonical.mjs";
 import { readVerifiedCanonicalBundle } from "../release/canonical-bundle-input.mjs";
@@ -118,6 +120,171 @@ export const resolveBuildPolicy = ({ environment = process.env, routes, targets 
 		});
 	}
 	return Object.freeze({ requested, mode: "isolated", routes: members });
+};
+
+const fileSha256 = async path => {
+	const hash = createHash("sha256");
+	for await(const chunk of createReadStream(path)) hash.update(chunk);
+	return hash.digest("hex");
+};
+
+const executableOnPath = async (command, environment) => {
+	if(command.includes("/")) return resolve(command);
+	for(const directory of (environment.PATH ?? "").split(":").filter(Boolean))
+	{
+		const candidate = join(directory, command);
+		const found = await stat(candidate).catch(error => {
+			if(["ENOENT", "ENOTDIR"].includes(error.code)) return null;
+			throw error;
+		});
+		if(found?.isFile()) return candidate;
+	}
+	return fail("host-tool-unavailable", `The host build needs ${command}, which is not on PATH`);
+};
+
+// Target tools a host build uses, resolved by the same rules the routes use. A tool is
+// recorded only when one of its targets is built and the author configured its path;
+// a packager that finds its tool on PATH by itself is not recorded.
+const configuredHostTools = [
+	["python", "LEAN_BRIDGE_PYTHON", "pypi"]
+	, ["ruby", "LEAN_BRIDGE_RUBY", "rubygems"]
+	, ["rustc", "LEAN_BRIDGE_RUSTC", "cargo"]
+	, ["cargo", "LEAN_BRIDGE_CARGO", "cargo"]
+	, ["dotnet", "LEAN_BRIDGE_DOTNET", "nuget"]
+	, ["javac", "LEAN_BRIDGE_JAVAC", "maven"]
+	, ["php", "LEAN_BRIDGE_PHP", "php-native"]
+	, ["wasm-tools", "LEAN_BRIDGE_WASM_TOOLS", "wit-wasi"]
+];
+
+const describeLockedDefinition = async engine => Object.freeze({
+	engineIdentitySha256: (await identifyBuildEngine(engine)).identitySha256
+	, flakeLockSha256: await fileSha256(join(engine, "flake.lock"))
+});
+
+// The executable's hash identifies a tool; the version line describes it. Emscripten's
+// launcher needs its own environment, so its version comes from the file it ships.
+const toolVersion = async ({ tool, executable, runner, environment, signal }) => {
+	if(tool.startsWith("emcc"))
+	{
+		const shipped = await readFile(join(dirname(executable), "emscripten-version.txt"), "utf8").catch(() => null);
+		if(shipped !== null) return `emcc ${shipped.trim().replaceAll('"', "")}`.slice(0, 256);
+	}
+	try
+	{
+		const { stdout, stderr } = await runner.capture({ command: executable, args: ["--version"], env: environment, signal, timeoutMs: 15_000 });
+		return (`${stdout || stderr}`.split("\n").map(line => line.trim()).find(Boolean) ?? "unknown").slice(0, 256);
+	}
+	catch
+	{
+		signal?.throwIfAborted();
+		return "unknown";
+	}
+};
+
+/**
+ * Name and hash each tool a host build will use, before it compiles anything, so the build
+ * stops early when a tool is missing. Versions come from each tool's `--version`; no path
+ * is recorded.
+ *
+ * @param options - Host build to describe.
+ * @param options.routes - Routes the build takes.
+ * @param options.targets - Requested targets.
+ * @param options.environment - Environment the routes read their tools from.
+ * @param options.runner - Process runner for `lean --print-prefix` and `--version`.
+ * @param options.project - Source project root.
+ * @param options.engine - Engine root holding the default Emscripten SDK.
+ * @param options.signal - Abort signal.
+ */
+const describeHostToolchain = async ({ routes, targets, environment, runner, project, engine, signal }) => {
+	const leanPrefix = environment.LEAN_BRIDGE_LEAN_PREFIX
+		?? (await runner.capture({ command: "lean", args: ["--print-prefix"], cwd: project, env: environment, signal })).stdout.trim();
+	const wanted = new Map([["lean", join(leanPrefix, "bin", "lean")]]);
+	if(routes.includes("native")) wanted.set("cc", environment.CC ?? "cc");
+	if(targets.includes("cpp")) wanted.set("c++", environment.CXX ?? "c++");
+	if(routes.some(route => route.endsWith("npm")))
+		wanted.set("emcc", join(environment.LEAN_BRIDGE_JS_EMSDK ?? join(engine, ".toolchains/emsdk"), "upstream/emscripten/emcc"));
+	if(routes.includes("php-wasm") && environment.LEAN_BRIDGE_PHP_EMSDK)
+		wanted.set("emcc-php", join(environment.LEAN_BRIDGE_PHP_EMSDK, "upstream/emscripten/emcc"));
+	for(const [tool, variable, target] of configuredHostTools)
+		if(environment[variable] && targets.includes(target)) wanted.set(tool, environment[variable]);
+	const tools = [];
+	for(const [tool, command] of wanted)
+	{
+		signal?.throwIfAborted();
+		const executable = await realpath(await executableOnPath(command, environment)).catch(error => {
+			if(!["ENOENT", "ENOTDIR"].includes(error.code)) throw error;
+			return fail("host-tool-unavailable", `The host build needs ${command}, which does not exist`);
+		});
+		tools.push({ tool, version: await toolVersion({ tool, executable, runner, environment, signal }), sha256: await fileSha256(executable) });
+	}
+	return tools;
+};
+
+/**
+ * Write the builder identity beside the route's package-set receipt and attach what only
+ * this run knows (the requested setting, the transport and the platform) to the result.
+ * Routes without a package-set receipt, such as primitive npm, return their result unchanged
+ * apart from the run details.
+ *
+ * @param options - Finished build to record.
+ * @param options.result - The route's result, with its `output` directory.
+ * @param options.policy - The request's build decision.
+ * @param options.routes - Routes the build took.
+ * @param options.prepared - Engine root and host tools from `prepareBuilderRecord`.
+ * @param options.lakeSnapshot - The caller's Lake snapshot, if any.
+ * @param options.environment - Environment carrying the requested setting.
+ * @param options.signal - Abort signal.
+ */
+/**
+ * Prepare what the builder record needs before anything compiles: for a host build, the
+ * identities of its tools, so a missing tool stops the build before any output exists.
+ *
+ * @param options - Build to prepare for.
+ * @param options.policy - The request's build decision.
+ * @param options.targets - Requested targets.
+ * @param options.environment - Environment the routes read their tools from.
+ * @param options.runner - Process runner for the tool queries.
+ * @param options.project - Source project root.
+ * @param options.engine - Engine root.
+ * @param options.signal - Abort signal.
+ */
+const prepareBuilderRecord = async ({ policy, targets, environment, runner, project, engine, signal }) => Object.freeze({
+	engine
+	, toolchain: policy.mode === "host"
+		? await describeHostToolchain({ routes: policy.routes, targets, environment, runner, project, engine, signal })
+		: null
+});
+
+const recordBuilder = async ({ result, policy, routes, prepared, lakeSnapshot, environment, signal }) => {
+	const output = result?.output;
+	const receipt = output && await stat(join(output, packageSetReceiptName)).catch(error => {
+		if(error.code === "ENOENT") return null;
+		throw error;
+	});
+	const transport = policy.mode === "host" ? "host" : result?.backend === "docker-nix" || result?.backend === "docker" ? "docker"
+		: result?.backend === "native-nix" || result?.backend === "nix" ? "nix" : "isolated";
+	const run = Object.freeze({
+		requested: environment.LEAN_BRIDGE_BUILD_BACKEND ?? "auto"
+		, transport
+		, reason: environment.LEAN_BRIDGE_BUILD_BACKEND === undefined || environment.LEAN_BRIDGE_BUILD_BACKEND === "auto" ? "auto" : "requested"
+		, platform: `${process.platform}/${process.arch}`
+	});
+	if(!receipt?.isFile()) return Object.freeze({ ...result, builder: Object.freeze({ mode: policy.mode, routes, identity: null, run }) });
+	const snapshotSha256 = lakeSnapshot?.sha256 ?? result.source?.lakeSnapshotSha256 ?? result.lakeSnapshotSha256 ?? null;
+	// The receipt is the authority on the source and targets the packages were built from.
+	const receiptDocument = JSON.parse(await readFile(join(output, packageSetReceiptName), "utf8"));
+	const identity = await writeBuilderIdentity({
+		root: output
+		, mode: policy.mode
+		, routes
+		, targets: receiptDocument.packages.map(pkg => pkg.target)
+		, source: receiptDocument.source
+		, lakeSnapshot: snapshotSha256 === null ? null : { sha256: snapshotSha256 }
+		, definition: policy.mode === "isolated" ? await describeLockedDefinition(prepared.engine) : null
+		, toolchain: prepared.toolchain
+		, signal
+	});
+	return Object.freeze({ ...result, builder: Object.freeze({ mode: policy.mode, routes, identity, run }) });
 };
 const installedEngineRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
@@ -1065,6 +1232,8 @@ export const inspectUniversalFixture = async (root, signal = undefined) => {
  * @param root0.signal - Abort signal used to cancel the operation.
  * @param root0.onProgress - Observer invoked when progress occurs.
  * @param root0.lakeSnapshot - Optional immutable capture authorized by the local reproducibility gate.
+ * @param root0.recordIdentity - Whether to write the builder identity beside the receipt. A combined
+ * build turns it off for its inner npm build, whose output it absorbs.
  */
 export const buildCanonicalProject = async ({
 	projectRoot
@@ -1077,6 +1246,7 @@ export const buildCanonicalProject = async ({
 	, signal = undefined
 	, onProgress = undefined
 	, lakeSnapshot = undefined
+	, recordIdentity = true
 } = {}) => {
 	const root = resolve(projectRoot ?? process.cwd());
 	const engine = resolve(engineRoot);
@@ -1112,7 +1282,9 @@ export const buildCanonicalProject = async ({
 		{
 			if(mixed || normalized.some(target => target !== "npm")) fail("invalid-package-targets", "Build JavaScript effects as a separate npm handoff");
 			const policy = resolveBuildPolicy({ environment, routes: ["npm-effects"], targets: normalized });
-			return buildJavaScriptIOProject({projectRoot: root, engineRoot: engine, outputRoot, environment, runner, cache, signal, onProgress, lakeSnapshot, record,threaded, policy});
+			const prepared = await prepareBuilderRecord({ policy, targets: normalized, environment, runner, project: root, engine, signal });
+			const result = await buildJavaScriptIOProject({projectRoot: root, engineRoot: engine, outputRoot, environment, runner, cache, signal, onProgress, lakeSnapshot, record,threaded, policy});
+			return recordIdentity ? recordBuilder({ result, policy, routes: policy.routes, prepared, lakeSnapshot, environment, signal }) : result;
 		}
 	}
 	const ownedNpm = selectsNpm && await usesOwnedJavaScript(root, signal);
@@ -1123,6 +1295,9 @@ export const buildCanonicalProject = async ({
 			, ...(phpWasm ? ["php-wasm"] : [])
 			, ...(normalized.includes("npm") ? [ownedNpm ? "owned-npm" : "primitive-npm"] : [])];
 	const policy = resolveBuildPolicy({ environment, routes, targets: normalized });
+	const prepared = await prepareBuilderRecord({ policy, targets: normalized, environment, runner, project: root, engine, signal });
+	const finish = async pending => recordIdentity
+		? recordBuilder({ result: await pending, policy, routes: policy.routes, prepared, lakeSnapshot, environment, signal }) : pending;
 	if(mixed)
 	{
 		// Both PHP-Wasm frontends check the review against their own source
@@ -1131,25 +1306,25 @@ export const buildCanonicalProject = async ({
 		{
 			const record=await readExportConfiguration(root,{signal});
 			if(record.configuration.taskExports?.length || record.configuration.asyncIterators?.length)
-				return buildJavaScriptIOProject({projectRoot: root,engineRoot: engine,outputRoot,environment,runner,cache,signal,onProgress,lakeSnapshot,record,threaded: true,phpWasm: true,policy});
+				return finish(buildJavaScriptIOProject({projectRoot: root,engineRoot: engine,outputRoot,environment,runner,cache,signal,onProgress,lakeSnapshot,record,threaded: true,phpWasm: true,policy}));
 			if(record.configuration.hostImports)
-				return buildJavaScriptIOProject({projectRoot: root,engineRoot: engine,outputRoot,environment,runner,cache,signal,onProgress,lakeSnapshot,record,threaded: false,phpWasm: true,policy});
-			return buildPhpWasmProject({ projectRoot: root, engineRoot: engine, outputRoot, environment, signal, onProgress, lakeSnapshot });
+				return finish(buildJavaScriptIOProject({projectRoot: root,engineRoot: engine,outputRoot,environment,runner,cache,signal,onProgress,lakeSnapshot,record,threaded: false,phpWasm: true,policy}));
+			return finish(buildPhpWasmProject({ projectRoot: root, engineRoot: engine, outputRoot, environment, signal, onProgress, lakeSnapshot }));
 		}
 		if(normalized.includes("npm") || phpWasm)
 			await preflightReview(root, signal, normalized.every(target => ["c", "cpp", "cargo", "pypi", "rubygems", "nuget", "maven", "cpan", "php-native", "php-wasm", "wit-wasi", ...(ownedNpm ? ["npm"] : [])].includes(target)));
 		if(!normalized.includes("npm") && !phpWasm)
-			return buildNativeProject({ projectRoot: root, outputRoot, environment, targets: normalized, signal, onProgress, lakeSnapshot });
-		return buildMultiProfileProject({ projectRoot: root, engineRoot: engine
+			return finish(buildNativeProject({ projectRoot: root, outputRoot, environment, targets: normalized, signal, onProgress, lakeSnapshot }));
+		return finish(buildMultiProfileProject({ projectRoot: root, engineRoot: engine
 			, outputRoot, environment, runner, cache, signal, onProgress, lakeSnapshot
 			, nativeTargets: normalized.filter(target => !["npm", "php-wasm"].includes(target))
 			, wasmTargets: normalized.filter(target => ["npm", "php-wasm"].includes(target))
-			, buildWasm: buildCanonicalProject });
+			, buildWasm: options => buildCanonicalProject({ ...options, recordIdentity: false }) }));
 	}
 	if(ownedNpm)
 	{
 		if(normalized.some(target => target !== "npm")) fail("invalid-package-targets", "Owned JavaScript compilation requires the npm target");
-		return buildOwnedJavaScriptProject({ projectRoot: root, engineRoot: engine, outputRoot, environment, runner, cache, signal, onProgress, lakeSnapshot, policy });
+		return finish(buildOwnedJavaScriptProject({ projectRoot: root, engineRoot: engine, outputRoot, environment, runner, cache, signal, onProgress, lakeSnapshot, policy }));
 	}
 	if(root !== engine) await preflightReview(root, signal);
 	if(cache === null || typeof cache !== "object" || !new Set(["use", "refresh", "off"]).has(cache.policy))
@@ -1196,11 +1371,11 @@ export const buildCanonicalProject = async ({
 	});
 	if(root !== engine)
 	{
-		return buildPlainComponentProject({
+		return finish(buildPlainComponentProject({
 			root, engine, output, componentPlan, entryIntent, lakeSnapshot
 			, selection, runner: selectedRunner
 			, environment, targets, cache: normalizedCache, signal, onProgress
-		});
+		}));
 	}
 	const builder = await readBuilderManifest(engine);
 	await mkdir(dirname(output), { recursive: true });
@@ -1231,7 +1406,7 @@ export const buildCanonicalProject = async ({
 		signal?.throwIfAborted();
 		onProgress?.({ phase: "validate", state: "completed", message: "Package identities and selected targets validated" });
 		await rename(staging, output);
-		return Object.freeze({
+		return finish(Object.freeze({
 			schemaVersion: 1
 			, backend: selection.backend
 			, backendVersion: selection.version
@@ -1253,7 +1428,7 @@ export const buildCanonicalProject = async ({
 			, componentPlanSha256: componentPlan.sha256
 			, sourceReadOnly: true
 			, componentBinariesRebuiltByProjection: false
-		});
+		}));
 	} catch(error)
 	{
 		await rm(staging, { recursive: true, force: true });
