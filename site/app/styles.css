@@ -112,7 +112,8 @@ code { overflow-wrap: anywhere; }
 .eyebrow { color: var(--cyan); font: 700 .75rem/1.6 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 14px; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 26px; }
 .action-link { display: inline-block; border: 1px solid var(--mint); color: var(--bg); background: var(--mint); border-radius: 5px; text-decoration: none; padding: 10px 18px; font-weight: 700; }
-.text-link { color: var(--mint); font-weight: 600; text-decoration: none; }
+/* A link that stands alone and leads onward is green and bold. A link inside a sentence or a list keeps the default blue underline. */
+.text-link, .value-steps li > a, .concept-links a, .hero-actions a:not(.action-link) { color: var(--mint); font-weight: 600; text-decoration: none; }
 .section-heading { margin-bottom: 24px; }
 .section-heading h2 { margin-bottom: 12px; }
 .section-heading p:not(.eyebrow) { max-width: 80ch; color: var(--muted); }
