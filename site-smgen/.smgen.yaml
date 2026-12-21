@@ -8,13 +8,15 @@ PAGES_DIR: .work/pages
 STATIC_DIR: .work/static
 LLMS:
   title: Lean Bridge
-  summary: Lean Bridge turns Lean libraries into packages that applications can use without installing Lean or writing bindings by hand.
+  summary: Lean Bridge turns a Lean 4 library and its proofs into packages for other languages, installed with npm, pip, Cargo, and other package managers, without writing bindings by hand.
   details: |
-    Library authors choose which functions to export, check their proofs, and build packages for their target languages. Application developers install a prepared package with their usual tools and call its generated API.
+    Library authors choose which functions to export, check their proofs, and build packages for their target languages. Developers install a prepared package with their usual tools and call its generated API. Using a package needs neither Lean nor Nix.
 
     For example, npm installs the matching Lean runtime as a dependency. Importing the package initializes the runtime, and compatible packages can share one instance.
 
-    Lean checks the properties stated in each theorem. Reviewers compare independent builds to check that they produce identical files. A package receipt lists the archives and their hashes so recipients can verify the files they received.
+    Lean checks every proof when it compiles the library, and a theorem holds for every input of the property it names, where a test covers only the inputs someone chose. A change that breaks a proof stops the build before any package is made. A record type can also require a proof, for example that an interval's endpoints are in order; the package checks such inputs when the caller supplies them.
+
+    Lean Bridge's own releases are built with Nix, which pins the sources, compilers, and build flags. Each release is built twice from clean sources, and the archives are compared byte-for-byte before anything is published. For an author's own library, the build tools depend on the target; the setup guide lists them. Every build writes a receipt that lists each archive with its hash, so recipients can verify the files they received.
 
     Authors can publish their own libraries. Lean Bridge itself is awaiting production release approval.
 

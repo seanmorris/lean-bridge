@@ -102,13 +102,22 @@ and build revisions cannot be packaged for deployment.
   appears first. Moving the pointer over the hero loads `hero-model.mjs`
   except over links, on touchscreens, or with reduced motion. It draws the bridge
   with WebGL and no library: flat colors under one sun, ink lines on hard
-  edges, and a turn of a few degrees toward the pointer. The cables, rails,
+  edges, and a turn of a few degrees toward the pointer. Dragging the model
+  sideways spins it to any angle; it eases back to the poster's angle when
+  the pointer leaves it. Seen nearly face on, the deck is wider than the
+  frame, so the model is drawn up to 6 percent smaller to fit. The cables, rails,
   balusters, and trim are each drawn as a line that fills every pixel by
   the share it covers, so they do not flicker as the model turns. Without
   script or WebGL the figure shows `hero/lean-bridge-dark.webp` or
   `hero/lean-bridge-light.webp`. After changing the model or how it is
   drawn, run `node site-smgen/hero-pictures.mjs` against a fresh preview
   build, review `hero/`, and rebuild.
+- Two of the home page's evidence blocks show code read from the repository
+  at build time: the hashes recorded in
+  `../demos/lean-backoff/runtime/package-info.json`, and the backoff demo's
+  `ceiling` and its theorem `bounded`. The build fails if either no longer
+  matches, so the page cannot show a hash or a theorem the site does not
+  check. The interval example is written into `templates/gallery.php`.
 - Edit interactive demos in `../site/app/`. Only demo pages load React.
   `app/components/DemoIntro.tsx`, `PackageUsage.tsx` and `DemoNav.tsx` are
   the shared page frame; `demo-frame.css` states its color rule.

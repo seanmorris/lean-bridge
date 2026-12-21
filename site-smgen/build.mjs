@@ -174,6 +174,39 @@ async function galleryPath()
 	return path;
 }
 
+/**
+ * The home page shows the backoff demo's `ceiling` and its theorem `bounded`. The build fails if the
+ * demo's Lean sources no longer contain them, so the page cannot show a theorem the demo does not prove.
+ */
+async function provedExample()
+{
+	const read = file => readFile(join(root, 'demos/lean-backoff', file), 'utf8');
+	const flat = text => text.replace(/\s+/gu, ' ');
+	const [definition, proof] = (await Promise.all([read('Backoff.lean'), read('Proof.lean')])).map(flat);
+	if(!definition.includes('def ceiling (base cap : Nat) (attempt : Nat) := min cap (base * 2 ^ attempt)')
+		|| !proof.includes('theorem bounded (b c i : Nat) : ceiling b c i ≤ c := Nat.min_le_left _ _'))
+		throw new Error('The home page theorem no longer matches the backoff demo');
+}
+
+/**
+ * The hashes recorded for the backoff demo's package, for the home page. They are read from the
+ * package record at build time, so the page cannot show a hash the site does not check.
+ */
+async function packageRecord()
+{
+	const slug = 'lean-backoff';
+	const { digests, receipt } = JSON.parse(await readFile(join(root, 'demos', slug, 'runtime/package-info.json'), 'utf8'));
+	const rows = [
+		['Backoff.lean', digests[slug + '/Backoff.lean']]
+		, ['lean-toolchain', digests[slug + '/lean-toolchain']]
+		, [slug + '.mjs', digests[slug + '/runtime/' + slug + '.mjs']]
+		, [slug + '.wasm', digests[slug + '/runtime/' + slug + '.wasm']]
+		, ['package receipt', receipt]
+	];
+	if(rows.some(([, hash]) => !/^[0-9a-f]{64}$/u.test(hash ?? ''))) throw new Error('The package record no longer matches ' + slug);
+	return { rows, page: demos.find(demo => demo.slug === slug).canonicalPage };
+}
+
 /** Produce isolated client chunks and server rendering for the demo routes. */
 async function workbenches()
 {
@@ -256,7 +289,9 @@ try
 	await writeFile(catalog, JSON.stringify({
 		base, revision, pages, navigation, demos, themeScript
 		, groups: demoGroups, featured: featuredDemos, path: await galleryPath()
+		, record: await packageRecord()
 	}));
+	await provedExample();
 	// Every gallery card shows its demo; a demo without a captured thumbnail cannot be published.
 	for(const { slug } of demos)
 		await cp(join(project, 'thumbnails', slug + '.jpg'), join(assets, 'thumbnails', slug + '.jpg'));
