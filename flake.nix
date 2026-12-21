@@ -390,7 +390,7 @@
                 LEAN_BRIDGE_LEAN_PREFIX='${wasmToolchain.leanHost}' \
                 CC='${pkgs.stdenv.cc}/bin/cc' CXX='${pkgs.stdenv.cc}/bin/c++' \
                 LEAN_BRIDGE_PYTHON='${pkgs.python3}/bin/python3' \
-                LEAN_BRIDGE_PERLS='["${pkgs.perl}/bin/perl"]' \
+                LEAN_BRIDGE_PERL_XS=source-only \
                 C_INCLUDE_PATH='${pkgs.lib.getDev pkgs.libxcrypt}/include' \
                 '${pkgs.nodejs_22}/bin/node' '${engineSource}/scripts/run-perl-engine.mjs' "$@"
             '';

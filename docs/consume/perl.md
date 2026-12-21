@@ -40,6 +40,8 @@ The runtime's long decimal version identifies its complete package contents. A n
 
 Corrupt artifacts and incompatible runtime identities are errors in every mode. They do not trigger fallback compilation.
 
+Packages built in Docker or Nix carry no prebuilt XS. Their Lean core is built in Nix, and their XS is supplied as source, as CPAN distributions usually are. Install them in `auto` or `build-xs` mode, with a C compiler and the headers for your Perl. `prebuilt-only` stops with "No compatible prebuilt XS for this Perl".
+
 ## Call Lean
 
 The Workshop example comes from an ordinary Lean project. Save this as `consumer.pl`:

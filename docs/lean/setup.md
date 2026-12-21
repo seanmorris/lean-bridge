@@ -58,12 +58,12 @@ Not every package builds in Docker or Nix yet. When yours does not, the build st
 | npm, primitive values | Docker or native Nix | Not available |
 | npm, owned values | Docker or native Nix | Local author SDK |
 | npm with IO, tasks, or host imports | Not yet | Local author SDK |
-| Python | Native Nix; Docker not yet | Installed tools |
-| CPAN, C, C++, Rust, .NET, Java, Kotlin, Ruby, native PHP, and WIT/WASI | Not yet | Installed tools |
+| Python and CPAN | Native Nix; Docker not yet | Installed tools |
+| C, C++, Rust, .NET, Java, Kotlin, Ruby, native PHP, and WIT/WASI | Not yet | Installed tools |
 | PHP-Wasm | Not yet | Installed tools |
 | Combined sets of these | Not yet | Installed tools, except for npm packages of primitive values |
 
-Native Nix builds run on x86-64 Linux. On other machines, use Docker. Compiler-backed `analyze` runs in Docker or native Nix and needs no shared Wasm runtime; it does not accept `host`.
+Native Nix builds run on x86-64 Linux. On other machines, use Docker. CPAN packages built in Docker or Nix ship their XS as source, as CPAN distributions usually do: the Lean core is still built in Nix, installing the package compiles the XS with a C compiler and the headers for the installing Perl, and `LEAN_BRIDGE_PERL_INSTALL_MODE=prebuilt-only` fails for them. Host builds still compile prebuilt XS for each Perl in `LEAN_BRIDGE_PERLS`. Compiler-backed `analyze` runs in Docker or native Nix and needs no shared Wasm runtime; it does not accept `host`.
 
 A host build is for local use. The build writes `builder-identity.json` beside its package-set receipt, recording that it was built on the host and with which tools, and `lean-bridge verify` reports that record.
 

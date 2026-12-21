@@ -24,6 +24,7 @@ import {
 	buildRouteCapabilities,
 } from "../src/build/canonical-build.mjs";
 import { executeComponentEngineRequest } from "../src/build/component-engine.mjs";
+import { cpanXsPerls } from "../src/build/cpan-projection.mjs";
 import { canonicalJson } from "../src/capsule/node.mjs";
 import { rehearseRelease } from "../src/release/release-rehearsal.mjs";
 import { buildUniversalReleaseBundle } from "../src/release/universal-release-bundle.mjs";
@@ -253,7 +254,7 @@ test("a host build names its tools before compiling and stops when one is missin
 }
 });
 
-test("Python packages build in the locked native engine with a pinned request", async () => {
+test("Python and CPAN packages build in the locked native engine with a pinned request", async () => {
   const scratch = await mkdtemp(join(tmpdir(), "lean-bridge-native-engine-"));
   try
 {
@@ -280,12 +281,12 @@ test("Python packages build in the locked native engine with a pinned request", 
     } });
 
     const output = join(scratch, "result");
-    await assert.rejects(buildCanonicalProject({ projectRoot: project, outputRoot: output, runner: runner(["nix"]), environment: {}, targets: ["pypi"] }));
+    await assert.rejects(buildCanonicalProject({ projectRoot: project, outputRoot: output, runner: runner(["nix"]), environment: {}, targets: ["pypi", "perl"] }));
     const run = calls.find(call => call.args.includes("run"));
     assert.ok(run, "the engine ran through native Nix");
     assert.match(run.args[run.args.indexOf("run") + 2], /#native-build-engine$/u, "only the closed native engine output runs");
     assert.deepEqual(Object.keys(run.request).sort(), ["configurationSha256", "kind", "lakeSnapshotSha256", "schemaVersion", "sourceTreeSha256", "targets"]);
-    assert.deepEqual([run.request.kind, run.request.targets], ["lean-bridge-native-build-request", ["pypi"]]);
+    assert.deepEqual([run.request.kind, run.request.targets], ["lean-bridge-native-build-request", ["pypi", "cpan"]]);
     assert.match(run.request.sourceTreeSha256, /^[a-f0-9]{64}$/u);
     assert.match(run.request.lakeSnapshotSha256, /^[a-f0-9]{64}$/u);
     assert.equal(run.args[run.args.indexOf("--component") + 1], project);
@@ -298,12 +299,19 @@ test("Python packages build in the locked native engine with a pinned request", 
     assert.equal(calls.some(call => call.args.includes("run")), false, "Docker does not run the native engine yet, and nothing falls back");
     await assert.rejects(buildCanonicalProject({ projectRoot: project, outputRoot: output, runner: runner(["nix"]), environment: {}, targets: ["pypi", "c"] }),
       error => error.code === "isolated-build-unavailable" && error.details.routes[0] === "native", "C still builds only on the host");
-    await assert.rejects(buildCanonicalProject({ projectRoot: project, outputRoot: output, runner: runner(["nix"]), environment: {}, targets: ["perl"] }),
-      error => error.code === "isolated-build-unavailable" && error.details.routes[0] === "native", "CPAN stays on the host until its glibc check is fixed");
 } finally
 {
     await rm(scratch, { recursive: true, force: true });
 }
+});
+
+test("CPAN XS ships as source only when asked for explicitly", () => {
+  assert.deepEqual(cpanXsPerls({}), ["perl"], "the host default still compiles prebuilt XS for perl on PATH");
+  assert.deepEqual(cpanXsPerls({ LEAN_BRIDGE_PERLS: JSON.stringify(["/usr/bin/perl", "/opt/perl/bin/perl"]) }), ["/usr/bin/perl", "/opt/perl/bin/perl"]);
+  assert.deepEqual(cpanXsPerls({ LEAN_BRIDGE_PERL_XS: "source-only" }), [], "the native engine asks for none");
+  assert.throws(() => cpanXsPerls({ LEAN_BRIDGE_PERLS: "[]" }), /JSON array of interpreter paths/u, "an empty list is not a way to ask for source only");
+  assert.throws(() => cpanXsPerls({ LEAN_BRIDGE_PERL_XS: "source-only", LEAN_BRIDGE_PERLS: "[\"perl\"]" }), /cannot be combined/u);
+  assert.throws(() => cpanXsPerls({ LEAN_BRIDGE_PERL_XS: "none" }), /prebuilt or source-only/u);
 });
 
 test("a plain project runs the isolated Nix engine without copying bridge infrastructure", async () => {
