@@ -1,8 +1,30 @@
 # Plan an adoption
 
-Start with one operation whose required behavior is easy to state and whose inputs already have a clear model. A useful pilot replaces that operation, measures the complete call path, and keeps an explicit rollback route.
+Start with one decision your application makes. Which item gets the last penny of a coupon? Can every build step run? Did a scheduler assign as many flights as possible? The answer you need determines where to call Lean.
 
-The goal is evidence for a shipping decision, not a rewrite of the application around a proof tool.
+## Choose where to call Lean
+
+| What you want to keep | What to install | Where it runs |
+| --- | --- | --- |
+| Your storefront and order storage | [Discount and refund calculations](../../demos/lean-discount/README.md) | In your application |
+| Your current discount algorithm | [A reference calculation](../../demos/lean-discount/differential/README.md) | In tests only |
+| Your scheduling solver | [A matching certificate checker](../../demos/lean-matching/README.md) | Before accepting a proposed assignment |
+
+### Replace one calculation
+
+Try the [checkout](../../demos/lean-discount/). The [installed example](../../demos/lean-discount/example.mjs) splits a $10 coupon between three $10 items. The split is $3.34, $3.33, and $3.33. Returning the first item credits $6.66. Retrying with the updated count credits nothing.
+
+For an accepted allocation, the discounts sum to the coupon and each line stays within its eligible price. The refund bound depends on the application carrying the previous count forward. Keep payment authorization and storage on the server.
+
+For build systems, the [dependency package](../../demos/lean-topological-sort/dependencies/README.md) takes resolved IDs and prerequisite edges. It returns a complete install order or one cycle. Its groups identify mutually reachable tasks, including any other cycles. Try adding and removing an edge in the [build editor](../../demos/lean-topological-sort/). The package does not choose versions.
+
+### Compare two implementations in CI
+
+The [checkout test](../../demos/lean-discount/differential/README.md) keeps the existing JavaScript function in production. It compares complete allocations, including rejected orders. Run `node run.mjs inject` in the prepared example to introduce a rounding mistake. Both totals still balance, but the implementations disagree about which item gets a penny. Replay the smaller order to decide which behavior you want. Passing the sampled cases does not prove the implementations equivalent.
+
+### Check a proposed answer
+
+In the [airport example](../../demos/lean-matching/), your application supplies the allowed flight and gate pairs. The solver supplies its assignment and a list of flights and gates that touch every allowed pair. This list is a vertex cover. The [installed checker](../../demos/lean-matching/example.mjs) verifies both the assignment and the cover. When their sizes agree, no valid assignment can use more pairs. A rejected proposal says nothing about whether a better assignment exists. Discard it and recompute from the original graph.
 
 ## Choose a bounded pilot
 
@@ -28,6 +50,10 @@ If you own the Lean source, follow the [author tutorial](../lean/first-component
 
 Use your input distribution, including empty, dense, disconnected, repeated, and maximum-size cases where applicable. Compare [startup and repeated calls](benchmarks.md) separately, then measure the complete feature.
 
+For checkout, include conversion to integer minor units, the call, and copying the returned lines. Compare every line, not just the total. For matching, measure graph upload separately from checking a certificate against an existing graph. Two optimal assignments may differ. Check both witnesses and compare the number of valid pairs.
+
+Measure memory once with a single package and again with the set your app loads. The [shared runtime experiment](../evidence/library-scaling.md) measured 16.25 MiB of allocated Wasm linear memory for 50 small libraries sharing a runtime, compared with 812.5 MiB for isolated instances. Neither figure measures total process memory.
+
 ## Define acceptance before replacing the call
 
 Record the target runtime and package version, input limits, expected error behavior, performance requirements, and memory observations. Compare results with the current implementation or an independent reference. Test the adapter's units and ID mapping separately.
@@ -40,4 +66,4 @@ A short adoption record should name the operation, theorem, prepared artifact, t
 
 The source owners are the algorithm's API and theorem files, the package's release metadata, and the application's adapter. The publisher owns the [release handoff](../publishing.md); the application team owns deployment and its integration tests.
 
-Next, run a small [Dijkstra](dijkstra.md) or [flood-fill](flood-fill.md) problem, or install the [prepared tutorial package](../javascript-typescript.md).
+Share the smallest example that exposed a problem. Include the package version, host language, installation command, expected result, and observed behavior. Remove customer data, credentials, and private package URLs before posting an [integration report](https://github.com/seanmorris/lean-bridge/issues/new).
