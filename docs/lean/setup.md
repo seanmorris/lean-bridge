@@ -49,7 +49,23 @@ The prepared CLI uses bundled inputs automatically. Leave `LEAN_BRIDGE_RUNTIME_R
 
 ## Select the build backend
 
-Compiler-backed `analyze` and npm builds for copied values try Docker first, then native Nix. Analysis needs no shared Wasm runtime. For owned npm values, select either backend explicitly to use it instead of the local SDK. These settings do not switch native packages or PHP-Wasm to an isolated builder. The separate [Nix builder for Perl](../publish/cpan.md#build-an-ordinary-lean-project) runs from a Lean Bridge checkout.
+`LEAN_BRIDGE_BUILD_BACKEND` chooses where a build runs. Leave it unset, or set it to `auto`, to build in Docker when its daemon is running and in native Nix otherwise. Set it to `docker` or `nix` to require one of them; the build stops if that one is unavailable. Set it to `host` to build with the Lean and compilers installed on this machine. A build never switches to the host on its own.
+
+Not every package builds in Docker or Nix yet. When yours does not, the build stops before compiling anything and names `LEAN_BRIDGE_BUILD_BACKEND=host` as the remedy:
+
+| Packages | `auto`, `docker`, or `nix` | `host` |
+| --- | --- | --- |
+| npm, primitive values | Docker or native Nix | Not available |
+| npm, owned values | Docker or native Nix | Local author SDK |
+| npm with IO, tasks, or host imports | Not yet | Local author SDK |
+| Python | Native Nix; Docker not yet | Installed tools |
+| CPAN, C, C++, Rust, .NET, Java, Kotlin, Ruby, native PHP, and WIT/WASI | Not yet | Installed tools |
+| PHP-Wasm | Not yet | Installed tools |
+| Combined sets of these | Not yet | Installed tools, except for npm packages of primitive values |
+
+Native Nix builds run on x86-64 Linux. On other machines, use Docker. Compiler-backed `analyze` runs in Docker or native Nix and needs no shared Wasm runtime; it does not accept `host`.
+
+A host build is for local use. The build writes `builder-identity.json` beside its package-set receipt, recording that it was built on the host and with which tools, and `lean-bridge verify` reports that record.
 
 For Docker, start the daemon and select it:
 

@@ -76,13 +76,14 @@ export const buildRouteCapabilities = Object.freeze({
 	, "npm-effects": Object.freeze({ label: "An npm package with IO, tasks, or host imports", isolated: false, host: true })
 	, "php-wasm": Object.freeze({ label: "A PHP-Wasm package", isolated: false, host: true })
 	, native: Object.freeze({ label: "A native package", isolated: false, host: true })
-	, "native-engine": Object.freeze({ label: "A Python or CPAN package", isolated: true, host: true })
+	, "native-engine": Object.freeze({ label: "A Python package", isolated: true, host: true })
 	// The combined route builds its native members on the host even when asked for an
 	// isolated build, so combined sets stay host-only until #2516 gives them the engine.
 	, combined: Object.freeze({ label: "A combined package set", isolated: false, host: true })
 });
-// Native targets the locked native engine builds. The rest stay host-only until #2515.
-const nativeEngineTargets = ["pypi", "cpan"];
+// Native targets the locked native engine builds. CPAN joins once its generated build stops
+// reading the host's glibc through /usr/bin/getconf; the rest stay host-only until #2515.
+const nativeEngineTargets = ["pypi"];
 
 /**
  * Decide, before anything is compiled, whether a request builds in an isolated
@@ -1234,7 +1235,7 @@ export const inspectUniversalFixture = async (root, signal = undefined) => {
 };
 
 /**
- * Build Python and CPAN packages in the locked native engine. The configuration, the source tree
+ * Build Python packages in the locked native engine. The configuration, the source tree
  * and the Lake snapshot (the project with the dependency sources its lock pins) are pinned by hash
  * in a closed request, and the engine refuses a source that hashes differently.
  * Native Nix runs it today; Docker needs the builder image to accept the native engine first,
@@ -1252,7 +1253,7 @@ export const inspectUniversalFixture = async (root, signal = undefined) => {
  */
 const buildNativeProjectInEngine = async ({ root, engine, outputRoot, environment, runner, targets, signal, onProgress }) => {
 	if(targets.some(target => !nativeEngineTargets.includes(target)))
-		fail("isolated-build-unavailable", "The native engine builds only Python and CPAN packages so far");
+		fail("isolated-build-unavailable", "The native engine builds only Python packages so far");
 	const output = await assertOutputIsAbsent({
 		projectRoot: root
 		, outputRoot: outputRoot ?? join(root, targets.length === 1 && targets[0] === "cpan" ? "build/lean-bridge-perl" : "build/lean-bridge-native")

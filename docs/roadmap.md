@@ -18,6 +18,12 @@ The goal is to answer a practical question before you write any code: which valu
 
 We’re checking the [conversion tables](reference/types.md) against calls to installed packages and running the examples in each [language guide](consume.md) as written.
 
+### Builds in Docker or Nix for every language
+
+Lean Bridge's own releases build in Nix. For your own library, npm packages build in Docker or Nix, and Python packages in native Nix, so far; the other languages build with the tools installed on your machine, and only when you ask for that with `LEAN_BRIDGE_BUILD_BACKEND=host`. We're moving CPAN next, then C, C++, Rust, .NET, Java, Kotlin, Ruby, native PHP, WIT/WASI, PHP-Wasm, and npm packages with effects.
+
+When that work is done, `lean-bridge publish` will accept only packages built twice in Docker or Nix and compared, and each package will record how it was built. Builds with your installed tools will stay available for local work.
+
 ### Performance and cleanup
 
 We’re measuring startup separately from repeated calls, including calls that copy large integers, pass nested records, or invoke callbacks. The [benchmark guide](concepts/benchmarks.md) explains how to read the timings.

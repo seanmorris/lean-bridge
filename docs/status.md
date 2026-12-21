@@ -31,6 +31,8 @@ The implemented build chain includes:
 - deterministic package projections that cannot rebuild the component; and
 - byte and file-mode comparison across clean rebuilds.
 
+Python packages build in a locked native Nix engine. It starts from an empty environment with its own Lean, C compiler, Perl, and Python, and refuses a source whose configuration, source tree, or Lake snapshot differs from the hashes in its build request. Its shared libraries carry no Nix store paths, and two builds of one source produce identical archives. Other native targets, PHP-Wasm, and npm packages with effects build only with the author's installed tools, and only when the author sets `LEAN_BRIDGE_BUILD_BACKEND=host`. Every build with a package-set receipt writes `builder-identity.json`, which `lean-bridge verify` reports as a claim.
+
 [Component engine evidence](evidence/native-component-engine.md), [Docker engine evidence](evidence/docker-component-engine.md), [side-module evidence](evidence/plain-component-side-module.md), and [artifact manifest evidence](evidence/component-artifact-manifest.md) retain the build details.
 
 ## Generated runtime behavior
@@ -107,6 +109,7 @@ The runtime measurements in the [README](../README.md#runtime-performance) link 
 Current blockers include:
 
 - passing clean-room sessions from a real Lean author, JavaScript consumer, and Python consumer;
+- builds in Docker or Nix for CPAN, C, C++, Rust, .NET, JVM, Ruby, native PHP, WIT/WASI, PHP-Wasm, and npm packages with effects;
 - an independent release reconstruction outside this repository's workflow boundary;
 - a reviewed production deployment profile and human assurance approval;
 - elaborator-backed extraction for the full supported Lean language surface;
