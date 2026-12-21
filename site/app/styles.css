@@ -97,6 +97,9 @@ code { overflow-wrap: anywhere; }
    by hero-model.mjs; without script or WebGL the figure holds a picture of the same view. */
 .hero-model { display: none; margin: 0; aspect-ratio: 3 / 2; }
 .hero-model canvas, .hero-model img { display: block; width: 100%; height: 100%; }
+/* The model can be dragged sideways to spin it; a vertical swipe still scrolls the page. */
+.hero-model canvas { cursor: grab; touch-action: pan-y; user-select: none; }
+.hero-model[data-dragging] canvas { cursor: grabbing; }
 .hero-model canvas { opacity: 0; transition: opacity .4s; }
 .hero-model[data-state="model"] canvas { opacity: 1; }
 @media (min-width: 1040px) {

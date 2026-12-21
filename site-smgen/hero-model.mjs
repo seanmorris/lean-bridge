@@ -1,6 +1,7 @@
 /**
  * Draw the Lean Bridge model in the home hero and turn it a few degrees
- * toward the pointer. The model is the poster's bridge: flat colors under one
+ * toward the pointer. Dragging it sideways spins it to any angle; it settles
+ * back when the pointer leaves it. The model is the poster's bridge: flat colors under one
  * sun, with ink lines on its hard edges. It needs no library; where WebGL is
  * missing, the figure shows a picture of the same view.
  *
@@ -330,6 +331,24 @@ function prepare(gl, meshes)
 		, 0, 0, -2 / 179.9, 0
 		, 0, 0, -180.1 / 179.9, 1
 	]);
+	// Every corner of the model, to find how much of the frame it fills from an angle.
+	const corners = meshes.map(mesh => mesh.positions);
+	// The poster's frame holds the model at the poster's angle and a little either side. Seen nearer to
+	// face on, the deck is wider than the frame, so the model is drawn smaller by just enough to fit.
+	const fitTo = view => {
+		let across = 0;
+		let upward = 0;
+		for(const positions of corners)
+		{
+			for(let index = 0; index < positions.length; index += 3)
+			{
+				const [x, y, z] = [positions[index], positions[index + 1], positions[index + 2]];
+				across = Math.max(across, Math.abs(view[0] * x + view[4] * y + view[8] * z + view[12]));
+				upward = Math.max(upward, Math.abs(view[1] * x + view[5] * y + view[9] * z + view[13]));
+			}
+		}
+		return Math.min(1, (halfWidth - .6) / across, (halfHeight - .6) / upward);
+	};
 	gl.enable(gl.DEPTH_TEST);
 	gl.depthFunc(gl.LEQUAL);
 	gl.enable(gl.CULL_FACE);
@@ -338,8 +357,11 @@ function prepare(gl, meshes)
 	gl.clearColor(0, 0, 0, 0);
 	return (turn, tilt, darkPage) => {
 		const view = viewMatrix(turn, tilt);
+		const fit = fitTo(view);
+		projection[0] = fit / halfWidth;
+		projection[5] = fit / halfHeight;
 		// Pixels of the canvas per model unit.
-		const scale = gl.drawingBufferWidth / (2 * halfWidth);
+		const scale = gl.drawingBufferWidth / (2 * halfWidth) * fit;
 		gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
 		gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 		gl.useProgram(surface.linked);
@@ -417,8 +439,10 @@ async function mountHeroModel(figure)
 		return picture();
 	}
 	const still = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
-	const now = { turn: 0, tilt: 0 };
-	const goal = { turn: 0, tilt: 0 };
+	// `turn` and `tilt` follow the pointer by a few degrees. `spin` is what a drag has added.
+	const now = { turn: 0, tilt: 0, spin: 0 };
+	const goal = { turn: 0, tilt: 0, spin: 0 };
+	let drag = null;
 	let pending = 0;
 	const frame = () => {
 		pending = 0;
@@ -427,13 +451,13 @@ async function mountHeroModel(figure)
 		if(width === 0 || height === 0) return;
 		if(canvas.width !== width || canvas.height !== height) Object.assign(canvas, { width, height });
 		let settled = true;
-		for(const axis of ['turn', 'tilt'])
+		for(const axis of ['turn', 'tilt', 'spin'])
 		{
 			const gap = goal[axis] - now[axis];
 			now[axis] = Math.abs(gap) < .0004 ? goal[axis] : now[axis] + gap * .08;
 			settled &&= now[axis] === goal[axis];
 		}
-		draw(now.turn, now.tilt, darkPage());
+		draw(now.turn + now.spin, now.tilt, darkPage());
 		figure.dataset.state = 'model';
 		if(!settled) pending = globalThis.requestAnimationFrame(frame);
 	};
@@ -443,16 +467,53 @@ async function mountHeroModel(figure)
 		if(seen) pending ||= globalThis.requestAnimationFrame(frame);
 	};
 	const point = event => {
-		if(still.matches || event.pointerType === 'touch') return;
+		if(drag || still.matches || event.pointerType === 'touch') return;
 		goal.turn = (event.clientX / globalThis.innerWidth - .5) * 2 * reach.turn;
 		goal.tilt = (event.clientY / globalThis.innerHeight - .5) * 2 * reach.tilt;
 		redraw();
 	};
 	globalThis.addEventListener('pointermove', point, { passive: true });
+	// Return to the poster's angle by the shorter way round.
+	const settle = () => {
+		now.spin -= Math.round(now.spin / (2 * Math.PI)) * 2 * Math.PI;
+		goal.spin = 0;
+		if(still.matches) now.spin = 0;
+		redraw();
+	};
 	// When the pointer leaves the window the model returns to the poster's angle.
 	root.addEventListener('pointerleave', () => {
 		Object.assign(goal, { turn: 0, tilt: 0 });
+		if(!drag) settle();
 		redraw();
+	});
+	// Dragging sideways spins the model to any angle: across its own width is half a turn.
+	canvas.addEventListener('pointerdown', event => {
+		if(event.button !== 0 || !event.isPrimary) return;
+		event.preventDefault();
+		drag = { id: event.pointerId, x: event.clientX };
+		canvas.setPointerCapture(event.pointerId);
+		figure.dataset.dragging = '';
+	});
+	canvas.addEventListener('pointermove', event => {
+		if(drag?.id !== event.pointerId) return;
+		now.spin += (event.clientX - drag.x) / canvas.clientWidth * Math.PI;
+		goal.spin = now.spin;
+		drag.x = event.clientX;
+		redraw();
+	});
+	const release = event => {
+		if(drag?.id !== event.pointerId) return;
+		drag = null;
+		delete figure.dataset.dragging;
+		const box = figure.getBoundingClientRect();
+		const outside = event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
+		if(outside || event.type === 'pointercancel') settle();
+	};
+	canvas.addEventListener('pointerup', release);
+	canvas.addEventListener('pointercancel', release);
+	// After a drag the model keeps its angle until the pointer leaves it, then settles back.
+	figure.addEventListener('pointerleave', () => {
+		if(!drag && goal.spin !== 0) settle();
 	});
 	new globalThis.IntersectionObserver(([entry]) => {
 		seen = entry.isIntersecting;
