@@ -52,12 +52,62 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 	let tasks = saved.tasks ?? healthyTasks();
 	let edges = saved.edges ?? healthyEdges();
 	let selected = saved.selected ?? 5;
+	// The dependency "Introduce a cycle" added, so the same button can take it out again.
+	let addedEdge = saved.addedEdge ?? null;
+	// The graph from before "Reset example" or "Random graph". It is kept until the next edit by hand.
+	let undo = null;
+	let notice = "";
 	let result = null;
 	let solveRevision = 0;
 	let drag = null;
-	scope.remember(() => ({ tasks, edges, selected }));
+	scope.remember(() => ({ tasks, edges, selected, addedEdge }));
 
 	const edgeKey = (source, target) => `${source}:${target}`;
+	const hasEdge = ([source, target]) => edges.some(edge => edge[0] === source && edge[1] === target);
+	const copyGraph = () => ({
+		tasks: tasks.map(task => ({ ...task }))
+		, edges: edges.map(edge => [...edge])
+		, selected
+		, addedEdge: addedEdge && [...addedEdge]
+	});
+	const sameGraph = next => JSON.stringify([tasks, edges.map(String).sort()])
+		=== JSON.stringify([next.tasks, next.edges.map(String).sort()]);
+	// A dependency order of the current graph, or null when the graph has a cycle.
+	const acyclicOrder = () => {
+		const indegree = tasks.map(() => 0);
+		for(const [, target] of edges) indegree[target] += 1;
+		const order = indegree.flatMap((count, vertex) => count ? [] : [vertex]);
+		for(let head = 0; head < order.length; head += 1)
+		{
+			for(const [source, target] of edges) if(source === order[head] && --indegree[target] === 0) order.push(target);
+		}
+		return order.length === tasks.length ? order : null;
+	};
+	// The longest chain of dependencies, first task first. Ties go to the lower task number.
+	// An edge from its last task back to its first closes a cycle through the reader's own tasks.
+	const longestChain = () => {
+		const order = acyclicOrder();
+		if(!order || !edges.length) return null;
+		const length = tasks.map(() => 0);
+		const previous = tasks.map(() => -1);
+		for(const vertex of order)
+		{
+			for(const [source, target] of edges)
+			{
+				if(source !== vertex) continue;
+				if(length[vertex] + 1 > length[target] || length[vertex] + 1 === length[target] && vertex < previous[target])
+				{
+					length[target] = length[vertex] + 1;
+					previous[target] = vertex;
+				}
+			}
+		}
+		let last = 0;
+		length.forEach((value, vertex) => { if(value > length[last]) last = vertex; });
+		const chain = [last];
+		while(previous[chain[0]] !== -1) chain.unshift(previous[chain[0]]);
+		return chain;
+	};
 	const cycleEdges = () => {
 		const values = new Set();
 		if(result?.kind !== "cycle") return values;
@@ -119,6 +169,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 					node.setAttribute("role", "button");
 					node.setAttribute("aria-label", `Remove ${tasks[source].name} to ${tasks[target].name}`);
 					scope.listen(node, "click", () => {
+						edited();
 						edges = edges.filter(edge => edge[0] !== source || edge[1] !== target);
 						void solve();
 					});
@@ -141,6 +192,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 			name.textContent = task.name;
 			button.append(name, document.createElement("i"));
 			scope.listen(button, "click", () => {
+				edited();
 				if(active) edges = edges.filter(([source, target]) => source !== index || target !== selected);
 				else edges.push([index, selected]);
 				void solve();
@@ -183,6 +235,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 			});
 			scope.listen(button, "pointermove", event => {
 				if(!drag || drag.id !== event.pointerId || drag.index !== index) return;
+				edited();
 				const box = elements.canvas.getBoundingClientRect();
 				task.x = Math.max(.07, Math.min(.93, (event.clientX - box.left) / box.width));
 				task.y = Math.max(.1, Math.min(.9, (event.clientY - box.top) / box.height));
@@ -228,12 +281,47 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		}
 	};
 
+	const renderControls = () => {
+		if(addedEdge && !hasEdge(addedEdge)) addedEdge = null;
+		const toggle = byId("cycle-preset");
+		const chain = addedEdge ? null : longestChain();
+		toggle.textContent = addedEdge ? "Remove added edge" : "Introduce a cycle";
+		toggle.disabled = !addedEdge && !chain;
+		byId("graph-status").textContent = notice
+			|| (!toggle.disabled ? "" : edges.length ? "The graph already has a cycle, so Introduce a cycle is off."
+				: "Introduce a cycle needs at least one dependency.");
+		byId("undo-replace").hidden = !undo;
+	};
+
+	// An edit by hand ends the offer to undo a replacement and clears the last notice.
+	const edited = () => {
+		if(!undo && !notice) return;
+		undo = null;
+		notice = "";
+		renderControls();
+	};
+
+	const replaceGraph = (next, message) => {
+		if(sameGraph(next))
+		{
+			if(!undo) notice = "The graph is already the example.";
+			renderControls();
+			return;
+		}
+		undo ??= copyGraph();
+		({ tasks, edges, selected } = next);
+		addedEdge = null;
+		notice = message;
+		void solve();
+	};
+
 	const render = () => {
 		elements.taskCount.textContent = String(tasks.length);
 		elements.edgeCount.textContent = String(edges.length);
 		renderCards();
 		renderEditor();
 		renderSchedule();
+		renderControls();
 		scope.requestAnimationFrame(renderEdges);
 	};
 
@@ -273,6 +361,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 
 	scope.listen(elements.name, "input", () => {
 		if(!tasks[selected]) return;
+		edited();
 		tasks[selected].name = elements.name.value || `Task ${selected + 1}`;
 		renderCards();
 		renderSchedule();
@@ -280,6 +369,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 	});
 	scope.listen(byId("add-task"), "click", () => {
 		const index = tasks.length;
+		edited();
 		tasks.push({ name: `Task ${index + 1}`, x: .5, y: .5 });
 		selected = index;
 		result = null;
@@ -287,32 +377,62 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 	});
 	scope.listen(byId("delete-task"), "click", () => {
 		if(tasks.length <= 1) return;
+		edited();
 		tasks.splice(selected, 1);
 		edges = edges.filter(([source, target]) => source !== selected && target !== selected)
 			.map(([source, target]) => [source - Number(source > selected), target - Number(target > selected)]);
+		addedEdge = addedEdge?.includes(selected) ? null : addedEdge?.map(vertex => vertex - Number(vertex > selected)) ?? null;
 		selected = Math.min(selected, tasks.length - 1);
 		void solve();
 	});
 	scope.listen(byId("healthy-preset"), "click", () => {
-		tasks = healthyTasks(); edges = healthyEdges(); selected = 5; void solve();
+		replaceGraph({ tasks: healthyTasks(), edges: healthyEdges(), selected: 5 }, "Loaded the example graph.");
 	});
 	scope.listen(byId("cycle-preset"), "click", () => {
-		tasks = healthyTasks(); edges = [...healthyEdges(), [7, 0]]; selected = 0; void solve();
+		if(addedEdge)
+		{
+			const [source, target] = addedEdge;
+			edited();
+			edges = edges.filter(edge => edge[0] !== source || edge[1] !== target);
+			addedEdge = null;
+			notice = `Removed ${tasks[source].name} → ${tasks[target].name}.`;
+		}
+		else
+		{
+			const chain = longestChain();
+			if(!chain) return;
+			const first = chain[0];
+			const last = chain[chain.length - 1];
+			edited();
+			addedEdge = [last, first];
+			edges.push([last, first]);
+			selected = first;
+			notice = `Added ${tasks[last].name} → ${tasks[first].name}. ${tasks[first].name} already had to run `
+				+ `before ${tasks[last].name}, so no order can satisfy both.`;
+		}
+		void solve();
 	});
 	scope.listen(byId("new-graph"), "click", () => {
 		const names = ["Parse", "Generate", "Compile", "Assets", "Tests", "Package", "Docs", "Deploy"];
-		tasks = names.map((name, index) => ({
-			name, x: .1 + (index % 4) * .27, y: .25 + Math.floor(index / 4) * .5
-		}));
-		edges = [];
-		for(let target = 1; target < tasks.length; target += 1)
+		const next = {
+			tasks: names.map((name, index) => ({ name, x: .1 + (index % 4) * .27, y: .25 + Math.floor(index / 4) * .5 }))
+			, edges: []
+			, selected: names.length - 1
+		};
+		for(let target = 1; target < names.length; target += 1)
 		{
 			for(let source = 0; source < target; source += 1)
 			{
-				if(Math.random() < .24) edges.push([source, target]);
+				if(Math.random() < .24) next.edges.push([source, target]);
 			}
 		}
-		selected = tasks.length - 1;
+		replaceGraph(next, "Loaded a random graph.");
+	});
+	scope.listen(byId("undo-replace"), "click", () => {
+		if(!undo) return;
+		({ tasks, edges, selected, addedEdge } = undo);
+		undo = null;
+		notice = "Restored the previous graph.";
 		void solve();
 	});
 	scope.resizeObserver(() => scope.requestAnimationFrame(renderEdges)).observe(elements.canvas);
