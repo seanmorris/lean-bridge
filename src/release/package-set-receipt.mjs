@@ -272,6 +272,7 @@ const nativeIdentityTargets = ["c", "cpp", "nuget", "maven", "rubygems", "wit-wa
 // Targets each build route produces. The reference release writes no package-set receipt.
 const identityRouteTargets = Object.freeze({
 	native: nativeIdentityTargets
+	, "native-engine": ["cpan", "pypi"]
 	, "php-wasm": ["php-wasm"]
 	, "owned-npm": ["npm"]
 	, "primitive-npm": ["npm"]

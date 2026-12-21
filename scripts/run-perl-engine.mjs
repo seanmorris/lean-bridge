@@ -1,16 +1,69 @@
 /**
- * Entry point for the pinned native Perl build environment.
+ * Entry point for the pinned native build environment. The flake runs it with its own Lean,
+ * C compiler, Perl, and Python, and nothing from the caller's PATH.
+ *
+ * Two invocations:
+ * - `--project SOURCE --output NEW_DIRECTORY [--targets cpan,pypi]`: the original Perl engine.
+ *   Without `--targets` it builds CPAN packages, as it always has.
+ * - `--request REQUEST --component SOURCE --output NEW_DIRECTORY [--engine ROOT] [--backend NAME]`:
+ *   the closed request the build front door sends through native Nix or Docker, the same shape
+ *   the component engine takes.
  *
  * @file
  */
+import { readFile } from "node:fs/promises";
 import { buildNativeProject } from "../src/build/native-project.mjs";
+import { inspectLeanProject } from "../src/analyze/lean-project.mjs";
+
+// Targets whose tools this environment supplies. The rest build on the host until #2515.
+const engineTargets = new Set(["cpan", "pypi"]);
+const requestKind = "lean-bridge-native-build-request";
+const legacy = new Set(["--project", "--output", "--targets"]);
+const closed = new Set(["--request", "--component", "--output", "--engine", "--backend"]);
+
 const flags = new Map();
 for(let i = 2; i < process.argv.length; i += 2)
 {
-	if(!["--project", "--output"].includes(process.argv[i]) || !process.argv[i + 1] || flags.has(process.argv[i])) throw new Error("Usage: lean-bridge-perl-engine --project SOURCE --output NEW_DIRECTORY");
-	flags.set(process.argv[i], process.argv[i + 1]);
+	const flag = process.argv[i];
+	if(!(legacy.has(flag) || closed.has(flag)) || !process.argv[i + 1] || flags.has(flag))
+		throw new Error("Usage: lean-bridge-perl-engine --project SOURCE --output NEW_DIRECTORY [--targets LIST]"
+			+ " | --request REQUEST --component SOURCE --output NEW_DIRECTORY");
+	flags.set(flag, process.argv[i + 1]);
 }
-if(!flags.has("--project") || !flags.has("--output")) throw new Error("project and output are required");
-console.log(JSON.stringify(await buildNativeProject({ projectRoot: flags.get("--project")
+
+const checkTargets = targets => {
+	const normalized = targets.map(target => target === "perl" ? "cpan" : target);
+	if(!normalized.length || new Set(normalized).size !== normalized.length || normalized.some(target => !engineTargets.has(target)))
+		throw new Error(`The native engine builds ${[...engineTargets].join(" and ")} targets; received ${targets.join(", ") || "none"}`);
+	return normalized;
+};
+
+let projectRoot, targets;
+if(flags.has("--request") || flags.has("--component"))
+{
+	if([...flags.keys()].some(flag => !closed.has(flag)) || !flags.has("--request") || !flags.has("--component") || !flags.has("--output"))
+		throw new Error("request, component and output are required, and project or target flags are not accepted with a request");
+	const request = JSON.parse(await readFile(flags.get("--request"), "utf8"));
+	if(!request || typeof request !== "object" || Array.isArray(request)
+		|| JSON.stringify(Object.keys(request).sort()) !== JSON.stringify(["configurationSha256", "kind", "schemaVersion", "sourceTreeSha256", "targets"])
+		|| request.schemaVersion !== 1 || request.kind !== requestKind || !Array.isArray(request.targets)
+		|| ![request.configurationSha256, request.sourceTreeSha256].every(value => typeof value === "string" && /^[a-f0-9]{64}$/u.test(value)))
+		throw new Error("The native build request must be closed: schemaVersion 1, kind, targets, configurationSha256 and sourceTreeSha256");
+	projectRoot = flags.get("--component");
+	targets = checkTargets(request.targets);
+	// Build only the source the front door pinned: the read-only copy must hash the same here.
+	const inventory = await inspectLeanProject(projectRoot);
+	if(inventory.configurationRecord.sha256 !== request.configurationSha256 || inventory.sourceTreeSha256 !== request.sourceTreeSha256)
+		throw new Error("The source given to the native engine differs from the source the build request pinned");
+}
+else
+{
+	if(!flags.has("--project") || !flags.has("--output")) throw new Error("project and output are required");
+	projectRoot = flags.get("--project");
+	targets = flags.has("--targets") ? checkTargets(flags.get("--targets").split(",")) : ["cpan"];
+}
+
+console.log(JSON.stringify(await buildNativeProject({ projectRoot
 	, outputRoot: flags.get("--output")
+	, targets
 	, onProgress: event => process.stderr.write(`${event.message}\n`) })));

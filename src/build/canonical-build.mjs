@@ -76,7 +76,13 @@ export const buildRouteCapabilities = Object.freeze({
 	, "npm-effects": Object.freeze({ label: "An npm package with IO, tasks, or host imports", isolated: false, host: true })
 	, "php-wasm": Object.freeze({ label: "A PHP-Wasm package", isolated: false, host: true })
 	, native: Object.freeze({ label: "A native package", isolated: false, host: true })
+	, "native-engine": Object.freeze({ label: "A Python or CPAN package", isolated: true, host: true })
+	// The combined route builds its native members on the host even when asked for an
+	// isolated build, so combined sets stay host-only until #2516 gives them the engine.
+	, combined: Object.freeze({ label: "A combined package set", isolated: false, host: true })
 });
+// Native targets the locked native engine builds. The rest stay host-only until #2515.
+const nativeEngineTargets = ["pypi", "cpan"];
 
 /**
  * Decide, before anything is compiled, whether a request builds in an isolated
@@ -288,7 +294,14 @@ const recordBuilder = async ({ result, policy, routes, prepared, lakeSnapshot, e
 };
 const installedEngineRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 
-const componentEngineInstallable = async engineRoot => {
+// Flake outputs the build may run as an engine, with their program names. Nothing else is accepted.
+const engineOutputs = Object.freeze({
+	"component-build-engine": "lean-bridge-component-engine"
+	, "native-build-engine": "lean-bridge-native-engine"
+});
+
+const componentEngineInstallable = async (engineRoot, output = "component-build-engine") => {
+	if(!Object.hasOwn(engineOutputs, output)) fail("invalid-engine-output", `Unknown engine output ${output}`);
 	const root = resolve(engineRoot);
 	let gitWorktree = false;
 	try
@@ -300,7 +313,7 @@ const componentEngineInstallable = async engineRoot => {
 		if(error.code !== "ENOENT") throw error;
 	}
 	const flake = gitWorktree ? `git+${pathToFileURL(root).href}` : `path:${root}`;
-	return `${flake}#component-build-engine`;
+	return `${flake}#${output}`;
 };
 
 const fail = (code, message, options) => {
@@ -703,6 +716,7 @@ const captureComponentEngine = (runner, command) => runner.capture(command).catc
  * @param root0.selection - Resolved build backend selection containing its command, environment, and provenance.
  * @param root0.runner - Process runner used for isolated external commands.
  * @param root0.environment - Environment variables used to resolve tools and policy.
+ * @param root0.engineOutput - Flake output to run, from the closed set of engine outputs.
  */
 export const runNativeComponentEngine = async ({
 	engineRoot
@@ -712,8 +726,9 @@ export const runNativeComponentEngine = async ({
 	, selection
 	, runner
 	, environment
+	, engineOutput = "component-build-engine"
 }) => {
-	const installable = await componentEngineInstallable(engineRoot);
+	const installable = await componentEngineInstallable(engineRoot, engineOutput);
 	const isolatedStore = environment.LEAN_BRIDGE_NIX_STORE ?? null;
 	const common = [
 		"--extra-experimental-features", "nix-command flakes"
@@ -1219,6 +1234,73 @@ export const inspectUniversalFixture = async (root, signal = undefined) => {
 };
 
 /**
+ * Build Python and CPAN packages in the locked native engine. The source and configuration are
+ * pinned by hash in a closed request, and the engine refuses a source that hashes differently.
+ * Native Nix runs it today; Docker needs the builder image to accept the native engine first,
+ * so a Docker selection stops here instead of falling back to the host.
+ *
+ * @param root0 - Build request.
+ * @param root0.root - Source project root.
+ * @param root0.engine - Engine root holding the flake.
+ * @param root0.outputRoot - Absent output directory, or null for the default.
+ * @param root0.environment - Environment carrying the backend selection.
+ * @param root0.runner - Process runner for the engine.
+ * @param root0.targets - Native targets, each one the engine builds.
+ * @param root0.signal - Abort signal.
+ * @param root0.onProgress - Progress observer.
+ */
+const buildNativeProjectInEngine = async ({ root, engine, outputRoot, environment, runner, targets, signal, onProgress }) => {
+	if(targets.some(target => !nativeEngineTargets.includes(target)))
+		fail("isolated-build-unavailable", "The native engine builds only Python and CPAN packages so far");
+	const output = await assertOutputIsAbsent({
+		projectRoot: root
+		, outputRoot: outputRoot ?? join(root, targets.length === 1 && targets[0] === "cpan" ? "build/lean-bridge-perl" : "build/lean-bridge-native")
+	});
+	const inventory = await inspectLeanProject(root, { signal });
+	const selectedRunner = signal === undefined ? runner : Object.freeze({ capture: request => runner.capture({ ...request, signal }) });
+	onProgress?.({ phase: "backend", state: "started", message: "Preparing the isolated build environment" });
+	const selection = await detectBuildBackend({ environment, runner: selectedRunner });
+	onProgress?.({ phase: "backend", state: "completed", message: "Isolated build environment ready" });
+	if(selection.backend === "docker")
+		fail("isolated-build-unavailable", "Docker cannot run the native engine yet", {
+			hint: "Set LEAN_BRIDGE_BUILD_BACKEND=nix to build these packages with native Nix."
+		});
+	await mkdir(dirname(output), { recursive: true });
+	const work = await mkdtemp(join(dirname(output), ".lean-bridge-native-engine-"));
+	try
+	{
+		const requestPath = join(work, "request", "native-build-request.json");
+		await mkdir(dirname(requestPath));
+		await writeFile(requestPath, canonicalJson({
+			schemaVersion: 1
+			, kind: "lean-bridge-native-build-request"
+			, targets
+			, configurationSha256: inventory.configurationRecord.sha256
+			, sourceTreeSha256: inventory.sourceTreeSha256
+		}), { flag: "wx" });
+		const engineOutput = join(work, "output");
+		onProgress?.({ phase: "compile", state: "started", message: "Building native packages in the locked engine" });
+		await runNativeComponentEngine({
+			engineRoot: engine
+			, inputRoot: root
+			, requestPath
+			, outputRoot: engineOutput
+			, selection
+			, runner: selectedRunner
+			, environment
+			, engineOutput: "native-build-engine"
+		});
+		signal?.throwIfAborted();
+		onProgress?.({ phase: "compile", state: "completed", message: "Native packages built" });
+		await rename(engineOutput, output);
+		const manifest = JSON.parse(await readFile(join(output, "native-release.json"), "utf8"));
+		return Object.freeze({ schemaVersion: 1, project: root, output, targets, ...manifest, backend: "native-nix" });
+	}
+	finally
+	{ await rm(work, { recursive: true, force: true }); }
+};
+
+/**
  * Builds canonical project from validated inputs with deterministic output suitable for the isolated component build pipeline.
  *
  * @param root0 - Named inputs and dependency overrides used to build canonical project.
@@ -1290,14 +1372,18 @@ export const buildCanonicalProject = async ({
 	const ownedNpm = selectsNpm && await usesOwnedJavaScript(root, signal);
 	// One decision for the whole request, before anything compiles. A combined set
 	// builds in one mode: every member must support it.
+	const nativeSelected = normalized.filter(target => nativeBuildTargets.includes(target));
+	const nativeRoute = nativeSelected.every(target => nativeEngineTargets.includes(target)) ? "native-engine" : "native";
 	const routes = !mixed ? [ownedNpm ? "owned-npm" : root === engine ? "universal-fixture" : "primitive-npm"]
-		: [...(normalized.some(target => nativeBuildTargets.includes(target)) ? ["native"] : [])
+		: [...(nativeSelected.length ? [nativeRoute] : [])
 			, ...(phpWasm ? ["php-wasm"] : [])
-			, ...(normalized.includes("npm") ? [ownedNpm ? "owned-npm" : "primitive-npm"] : [])];
+			, ...(normalized.includes("npm") ? [ownedNpm ? "owned-npm" : "primitive-npm"] : [])
+			, ...((normalized.includes("npm") || phpWasm) && normalized.length > 1 ? ["combined"] : [])];
 	const policy = resolveBuildPolicy({ environment, routes, targets: normalized });
 	const prepared = await prepareBuilderRecord({ policy, targets: normalized, environment, runner, project: root, engine, signal });
+	const recordedRoutes = policy.routes.filter(route => route !== "combined");
 	const finish = async pending => recordIdentity
-		? recordBuilder({ result: await pending, policy, routes: policy.routes, prepared, lakeSnapshot, environment, signal }) : pending;
+		? recordBuilder({ result: await pending, policy, routes: recordedRoutes, prepared, lakeSnapshot, environment, signal }) : pending;
 	if(mixed)
 	{
 		// Both PHP-Wasm frontends check the review against their own source
@@ -1314,7 +1400,9 @@ export const buildCanonicalProject = async ({
 		if(normalized.includes("npm") || phpWasm)
 			await preflightReview(root, signal, normalized.every(target => ["c", "cpp", "cargo", "pypi", "rubygems", "nuget", "maven", "cpan", "php-native", "php-wasm", "wit-wasi", ...(ownedNpm ? ["npm"] : [])].includes(target)));
 		if(!normalized.includes("npm") && !phpWasm)
-			return finish(buildNativeProject({ projectRoot: root, outputRoot, environment, targets: normalized, signal, onProgress, lakeSnapshot }));
+			return finish(policy.mode === "isolated"
+				? buildNativeProjectInEngine({ root, engine, outputRoot, environment, runner, cache, targets: normalized, signal, onProgress })
+				: buildNativeProject({ projectRoot: root, outputRoot, environment, targets: normalized, signal, onProgress, lakeSnapshot }));
 		return finish(buildMultiProfileProject({ projectRoot: root, engineRoot: engine
 			, outputRoot, environment, runner, cache, signal, onProgress, lakeSnapshot
 			, nativeTargets: normalized.filter(target => !["npm", "php-wasm"].includes(target))

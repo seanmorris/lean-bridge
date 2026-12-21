@@ -355,6 +355,48 @@
             meta.platforms = [ "x86_64-linux" ];
           };
 
+          # The locked native build for an author's library (VO #2514). It runs the Perl
+          # engine's script with its own Lean, C compiler, Perl and Python, and starts from an
+          # empty environment, so no tool, compiler override or library path leaks in from
+          # the caller. Nix's linker wrapper would add a RUNPATH for every library directory,
+          # including /nix/store paths and the build's temporary directory, so it is told not to:
+          # shipped libraries must load on a machine without Nix and build to the same bytes.
+          # Python and CPAN packages build here; other native targets follow.
+          native-build-engine = let
+            engineInputs = [
+              pkgs.nodejs_22 pkgs.stdenv.cc pkgs.binutils pkgs.perl pkgs.python3
+              pkgs.gnumake pkgs.gnutar pkgs.gzip pkgs.xz pkgs.m4
+              pkgs.gnused pkgs.gnugrep pkgs.gawk pkgs.diffutils pkgs.findutils
+              pkgs.coreutils pkgs.glibc.bin pkgs.git
+            ];
+            engineSource = builtins.path {
+              name = "lean-bridge-native-engine-source";
+              path = self;
+              filter = path: type:
+                let relative = relativeSourcePath path;
+                in if type == "directory" then relative == "" || pkgs.lib.any
+                  (file: pkgs.lib.hasPrefix "${relative}/" file) perlEngineSourceBoundary.includedFiles
+                else builtins.elem relative perlEngineSourceBoundary.includedFiles;
+            };
+          in pkgs.writeShellApplication {
+            name = "lean-bridge-native-engine";
+            runtimeInputs = engineInputs;
+            text = ''
+              work_home=''${TMPDIR:-/tmp}
+              exec env -i \
+                PATH='${pkgs.lib.makeBinPath engineInputs}' \
+                HOME="$work_home" TMPDIR="$work_home" LANG=C.UTF-8 LC_ALL=C.UTF-8 TZ=UTC \
+                NIX_STORE=/nix/store NIX_DONT_SET_RPATH_x86_64_unknown_linux_gnu=1 \
+                LEAN_BRIDGE_LEAN_PREFIX='${wasmToolchain.leanHost}' \
+                CC='${pkgs.stdenv.cc}/bin/cc' CXX='${pkgs.stdenv.cc}/bin/c++' \
+                LEAN_BRIDGE_PYTHON='${pkgs.python3}/bin/python3' \
+                LEAN_BRIDGE_PERLS='["${pkgs.perl}/bin/perl"]' \
+                C_INCLUDE_PATH='${pkgs.lib.getDev pkgs.libxcrypt}/include' \
+                '${pkgs.nodejs_22}/bin/node' '${engineSource}/scripts/run-perl-engine.mjs' "$@"
+            '';
+            meta.platforms = [ "x86_64-linux" ];
+          };
+
           component-build-engine = pkgs.writeShellApplication {
             name = "lean-bridge-component-engine";
             runtimeInputs = [ pkgs.coreutils pkgs.nodejs_22 pkgs.python3 ];

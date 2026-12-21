@@ -136,6 +136,12 @@ test("the build policy decides every route before anything runs and never falls 
   // Routes with a locked Docker or Nix build: every isolated request is accepted.
   for(const route of ["universal-fixture", "primitive-npm", "owned-npm"])
     for(const requested of [undefined, "auto", "docker", "nix"]) expect([route], requested, "isolated");
+  // Python and CPAN packages build in the locked native engine or, when asked, on the host.
+  for(const requested of [undefined, "auto", "docker", "nix"]) expect(["native-engine"], requested, "isolated");
+  expect(["native-engine"], "host", "host");
+  // Combined sets stay host-only until #2516, even when every member has an engine.
+  expect(["native-engine", "owned-npm", "combined"], "auto", "isolated-build-unavailable");
+  expect(["native-engine", "owned-npm", "combined"], "host", "host");
   // Only owned npm also has a host build.
   expect(["owned-npm"], "host", "host");
   expect(["primitive-npm"], "host", "host-build-unsupported");
@@ -204,7 +210,7 @@ test("refused build requests run nothing and write nothing", async () => {
     const cases = [
       [["c"], "auto", "isolated-build-unavailable"]
       , [["pypi", "cargo"], undefined, "isolated-build-unavailable"]
-      , [["perl"], "docker", "isolated-build-unavailable"]
+      , [["rubygems"], "docker", "isolated-build-unavailable"]
       , [["php-wasm"], "nix", "isolated-build-unavailable"]
       , [["c", "php-wasm"], "auto", "isolated-build-unavailable"]
       , [["c"], "podman", "invalid-build-backend"]
@@ -241,6 +247,56 @@ test("a host build names its tools before compiling and stops when one is missin
     await assert.rejects(access(output, constants.F_OK), error => error.code === "ENOENT");
     assert.deepEqual(calls, [`${await realpath(join(prefix, "bin", "lean"))} --version`], "only the tools already found were queried, and nothing compiled");
     assert.deepEqual(await readdir(project), []);
+} finally
+{
+    await rm(scratch, { recursive: true, force: true });
+}
+});
+
+test("Python and CPAN packages build in the locked native engine with a pinned request", async () => {
+  const scratch = await mkdtemp(join(tmpdir(), "lean-bridge-native-engine-"));
+  try
+{
+    const project = join(scratch, "project");
+    await mkdir(project);
+    for(const file of ["OnboardingSmall.lean", "lakefile.toml", "lean-toolchain"])
+      await writeFile(join(project, file), await readFile(join("tests/fixtures/onboarding/small", file)));
+    const targets = {
+      pypi: { name: "onboarding-small", version: "1.0.0" }
+      , cpan: { module: "LeanBridge::OnboardingSmall", version: "1.000" }
+    };
+    await writeFile(join(project, "lean-bridge.exports.json"), JSON.stringify({ schemaVersion: 1, modules: ["OnboardingSmall"], targets }));
+    const calls = [];
+    const runner = available => ({ capture: async request => {
+      calls.push(request);
+      if(request.args.includes("run"))
+      {
+        const requestPath = request.args[request.args.indexOf("--request") + 1];
+        calls.at(-1).request = JSON.parse(await readFile(requestPath, "utf8"));
+        throw Object.assign(new Error("engine stopped by the test"), { code: "test-stop" });
+      }
+      if(!available.includes(request.command)) throw unavailable(request.command);
+      return { code: 0, stdout: request.command === "docker" ? "24.0.9\n" : "nix (Nix) 2.24.11\n", stderr: "" };
+    } });
+
+    const output = join(scratch, "result");
+    await assert.rejects(buildCanonicalProject({ projectRoot: project, outputRoot: output, runner: runner(["nix"]), environment: {}, targets: ["pypi", "perl"] }));
+    const run = calls.find(call => call.args.includes("run"));
+    assert.ok(run, "the engine ran through native Nix");
+    assert.match(run.args[run.args.indexOf("run") + 2], /#native-build-engine$/u, "only the closed native engine output runs");
+    assert.deepEqual(Object.keys(run.request).sort(), ["configurationSha256", "kind", "schemaVersion", "sourceTreeSha256", "targets"]);
+    assert.deepEqual([run.request.kind, run.request.targets], ["lean-bridge-native-build-request", ["pypi", "cpan"]]);
+    assert.match(run.request.sourceTreeSha256, /^[a-f0-9]{64}$/u);
+    assert.equal(run.args[run.args.indexOf("--component") + 1], project);
+    await assert.rejects(access(output, constants.F_OK), error => error.code === "ENOENT");
+    assert.deepEqual((await readdir(scratch)).sort(), ["project"], "the engine's work directory is removed");
+
+    calls.length = 0;
+    await assert.rejects(buildCanonicalProject({ projectRoot: project, outputRoot: output, runner: runner(["docker", "nix"]), environment: {}, targets: ["pypi"] }),
+      error => error.code === "isolated-build-unavailable" && /LEAN_BRIDGE_BUILD_BACKEND=nix/.test(error.hint));
+    assert.equal(calls.some(call => call.args.includes("run")), false, "Docker does not run the native engine yet, and nothing falls back");
+    await assert.rejects(buildCanonicalProject({ projectRoot: project, outputRoot: output, runner: runner(["nix"]), environment: {}, targets: ["pypi", "c"] }),
+      error => error.code === "isolated-build-unavailable" && error.details.routes[0] === "native", "C still builds only on the host");
 } finally
 {
     await rm(scratch, { recursive: true, force: true });
