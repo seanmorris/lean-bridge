@@ -61,6 +61,8 @@
 .topological-sort-page .task-actions button { padding:9px 5px; font-size:11px; }
 .topological-sort-page .schedule-panel { grid-column:1/-1; min-height:112px; display:grid; grid-template-columns:180px 1fr; align-items:center; gap:18px; padding:18px 24px; border-top:1px solid var(--line); }
 .topological-sort-page .schedule-panel h3 { margin:6px 0 0; font:700 20px/1 Georgia,serif; }
+.topological-sort-page #cycle-groups { grid-column:1/-1; overflow-wrap:anywhere; }
+.topological-sort-page #cycle-groups p { margin:0; line-height:1.6; color:var(--muted); }
 .topological-sort-page .schedule { display:flex; align-items:center; gap:7px; overflow-x:auto; padding:6px 2px; }
 .topological-sort-page .schedule-step { display:flex; flex:0 0 auto; align-items:center; gap:7px; }
 .topological-sort-page .schedule-step span { padding:8px 10px; border:1px solid var(--stage-sky-2); border-radius:5px; background:var(--stage-slate-4); font-size:11px; font-weight:800; }

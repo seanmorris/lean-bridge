@@ -7,6 +7,11 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { prepareSort, sortGraph, sortGraphTotal } from "./runtime.mjs";
+import { analyzeDependencies } from "./graph.mjs";
+import { checkDependencies } from "./dependency-check.mjs";
+
+test("the dependency library combines order, witness and SCCs on stable IDs",
+	() => checkDependencies(analyzeDependencies));
 
 const pairs = values => Uint32Array.from(values.flat());
 const hasEdge = (edges, source, target) => {

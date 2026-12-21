@@ -9,6 +9,25 @@ import assert from 'node:assert/strict';
  */
 export async function checkLab(page, slug)
 {
+	if(slug === 'lean-topological-sort')
+	{
+		const order = page.locator('#schedule .order');
+		await order.first().waitFor();
+		const initial = await order.locator('span').allTextContents();
+		assert.equal(initial.length, 8);
+		assert(initial.indexOf('Schema') < initial.indexOf('API'));
+		await page.locator('#cycle-preset').click();
+		await page.locator('#cycle-groups p').first().waitFor();
+		assert.match(await page.locator('#cycle-groups').innerText(), /Schema.*API.*Release/);
+		const loop = await page.locator('#schedule .cycle span').allTextContents();
+		assert(loop.length > 2);
+		assert.equal(loop[0], loop.at(-1));
+		await page.locator('#cycle-preset').click();
+		await order.first().waitFor();
+		assert(await page.locator('#cycle-groups').isHidden());
+		assert.deepEqual(await order.locator('span').allTextContents(), initial);
+		return;
+	}
 	if(slug === 'lean-dijkstra')
 	{
 		await page.locator('#status.ready').waitFor();

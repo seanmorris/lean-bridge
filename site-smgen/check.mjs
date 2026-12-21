@@ -292,7 +292,7 @@ try
 			await page.locator('#use-it').scrollIntoViewIfNeeded();
 			await page.locator('#use-it .usage-receipt').waitFor();
 			assert.match(await page.locator('#use-it [aria-label="Generated function declarations"]').innerText(), /\w+\(/);
-			if(!packageAdapter || slug === 'lean-dijkstra') await checkLab(page, slug);
+			if(!packageAdapter || slug === 'lean-dijkstra' || slug === 'lean-topological-sort') await checkLab(page, slug);
 			await page.locator('#audit-status').scrollIntoViewIfNeeded();
 			await page.locator('#audit-status.verified').waitFor({ timeout: 15000 });
 			assert(requests.some(path => path.includes(slug + '.wasm')), slug);

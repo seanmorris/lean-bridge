@@ -4,7 +4,17 @@ The [generated npm package](../packages.md) exposes [OrderingGraph.lean](./Order
 
 This demo compiles a generic finite directed-graph solver from Lean 4 to WebAssembly. Every well-formed graph returns either a complete topological order or an explicit directed cycle. The build checks successful return and result correctness before compiling the same Lean implementation.
 
-The browser models a build pipeline, but names, positions, editing, and visualization remain JavaScript adapter concerns. Lean receives only a vertex count and flat directed endpoint pairs.
+The [dependency library](./dependencies/README.md) combines this package with [Tarjan](../lean-tarjan/README.md). In the editor, select **Introduce a cycle**. The highlighted arrows show one loop. The groups below it include every task caught in any loop. Remove the added edge to inspect the install order, or select a task and edit its prerequisites. The benchmark measures ordering alone.
+
+## Prepare the combined package
+
+Build both demos with `bash demos/lean-topological-sort/build.sh --package` and `bash demos/lean-tarjan/build.sh --package`. Set `ORDER_FEED` and `SCC_FEED` to their respective `release/packages/npm` directories. From the repository root, run:
+
+```sh
+node demos/lean-topological-sort/dependencies/pack.mjs "$ORDER_FEED" "$SCC_FEED"
+```
+
+The packer checks the receipts, package versions, and shared runtime digest. It installs all four archives in an empty consumer directory, runs [the same cases as the gallery](./dependency-check.mjs), and prints the archive paths. Give the consumer those four files together.
 
 ## Algorithm and provenance
 
