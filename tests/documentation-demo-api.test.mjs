@@ -42,6 +42,9 @@ test("the demo gallery uses the bounded current-documentation checkout", async (
 	assert.match(checkout
 		, /uses: actions\/checkout@v6\n {8}with:\n {10}fetch-depth: 1\n {10}filter: blob:none\n {10}persist-credentials: false\n {10}sparse-checkout: \|\n {12}\/site\/ci-scope\.mjs\n {12}\/scripts\/pages-demo-scope\.mjs\n {10}sparse-checkout-cone-mode: false\n/u);
 	assert.ok(demos.includes('git sparse-checkout set --no-cone --stdin <<< "$LEAN_BRIDGE_DOCUMENTATION_SPARSE_CHECKOUT"'));
+	const merged = demos.split('if [[ "$PAGES_MODE" == verified-merge ]]; then')[1]?.split("else")[0];
+	for(const input of ["/tests/", "/src/", "/schema/", "/docs/evidence/benchmark-runs.json"])
+		assert.ok(merged.includes("'" + input + "'"), input);
 	const cleanup = "Free hosted runner disk before bounded documentation checkout";
 	assert.equal(demos.split(cleanup).length - 1, 1);
 	assert.ok(demos.indexOf(cleanup)

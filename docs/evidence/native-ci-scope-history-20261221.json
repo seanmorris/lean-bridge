@@ -299,7 +299,7 @@
       "previousSha256": "2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1"
     },
     {
-      "currentSha256": "07af52a3c7be6cacef8099de22373ffa9acccfe4c8a17b155e3c8990e6f2581b",
+      "currentSha256": "d0ec4b1719f795378f15a5fae506eddb235152a4864dcbf01df321a46268104e",
       "edits": [
         {
           "current": "run-name: Pages ${{ github.sha }}\n",
@@ -322,44 +322,44 @@
           "start": 2171
         },
         {
-          "current": "      - name: Read guide edit dates without historical file contents\n        run: git fetch --no-tags --filter=blob:none --unshallow origin \"$GITHUB_SHA\"\n      - name: Check full change list against workflow coverage\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: node site/ci-scope.mjs\n      - name: Identify presentation-only changes since verified master\n        id: baseline\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: node scripts/pages-demo-scope.mjs\n      - name: Free hosted runner disk before bounded documentation checkout\n        run: |\n          df -h /\n          if (( $(df -Pk / | awk 'NR==2 {print $4}') >= 24 * 1024 * 1024 )); then exit 0; fi\n          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL\n          df -h /\n      - name: Materialize only the inputs for this check\n        env:\n          PAGES_MODE: ${{ steps.baseline.outputs.mode }}\n        run: |\n          if [[ \"$PAGES_MODE\" == verified-merge ]]; then\n            git sparse-checkout set --no-cone '/*' '!/*/' '/.github/' '/site/' '/site-smgen/' '/demos/' '/scripts/' '/src/' '/docs/' '!/docs/evidence/*' '/docs/evidence/benchmark-runs.json' '/integrations/vite/package-lock.json'\n          else\n            git sparse-checkout set --no-cone --stdin <<< \"$LEAN_BRIDGE_DOCUMENTATION_SPARSE_CHECKOUT\"\n          fi\n",
+          "current": "      - name: Read guide edit dates without historical file contents\n        run: git fetch --no-tags --filter=blob:none --unshallow origin \"$GITHUB_SHA\"\n      - name: Check full change list against workflow coverage\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: node site/ci-scope.mjs\n      - name: Identify presentation-only changes since verified master\n        id: baseline\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: node scripts/pages-demo-scope.mjs\n      - name: Free hosted runner disk before bounded documentation checkout\n        run: |\n          df -h /\n          if (( $(df -Pk / | awk 'NR==2 {print $4}') >= 24 * 1024 * 1024 )); then exit 0; fi\n          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL\n          df -h /\n      - name: Materialize only the inputs for this check\n        env:\n          PAGES_MODE: ${{ steps.baseline.outputs.mode }}\n        run: |\n          if [[ \"$PAGES_MODE\" == verified-merge ]]; then\n            git sparse-checkout set --no-cone '/*' '!/*/' '/.github/' '/site/' '/site-smgen/' '/demos/' '/scripts/' '/src/' '/docs/' '!/docs/evidence/*' '/docs/evidence/benchmark-runs.json' '/integrations/vite/package-lock.json' '/schema/' '/config/' '/tests/'\n          else\n            git sparse-checkout set --no-cone --stdin <<< \"$LEAN_BRIDGE_DOCUMENTATION_SPARSE_CHECKOUT\"\n          fi\n",
           "previous": "",
           "start": 2316
         },
         {
           "current": "            integrations/vite/package-lock.json\n",
           "previous": "      - name: Read guide edit dates without historical file contents\n        run: git fetch --no-tags --filter=blob:none --unshallow origin \"$GITHUB_SHA\"\n      - name: Identify presentation-only changes since verified master\n        id: baseline\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: node scripts/pages-demo-scope.mjs\n",
-          "start": 3950
+          "start": 3982
         },
         {
           "current": "          if [[ -f integrations/vite/package.json ]]; then npm --prefix integrations/vite ci --ignore-scripts; fi\n",
           "previous": "",
-          "start": 4136
+          "start": 4168
         },
         {
           "current": "        if: steps.baseline.outputs.mode == 'full'\n",
           "previous": "        if: steps.baseline.outputs.reuse != 'true'\n",
-          "start": 4306
+          "start": 4338
         },
         {
           "current": "",
           "previous": "      - name: Bootstrap only the pinned Lean compiler\n        if: steps.baseline.outputs.reuse == 'true'\n        run: bash scripts/bootstrap-toolchains.sh --lean-only\n",
-          "start": 4387
+          "start": 4419
         },
         {
           "current": "        if: steps.baseline.outputs.mode != 'verified-merge'\n",
           "previous": "",
-          "start": 4568
+          "start": 4600
         },
         {
           "current": "      - name: Install browser for merged site rendering and smoke tests\n        if: steps.baseline.outputs.mode == 'verified-merge'\n        timeout-minutes: 20\n        run: bash scripts/install-playwright-browsers.sh chromium\n",
           "previous": "",
-          "start": 4709
+          "start": 4741
         },
         {
           "current": "          PAGES_MODE: ${{ steps.baseline.outputs.mode }}\n",
           "previous": "          REUSE_DEMOS: ${{ steps.baseline.outputs.reuse }}\n",
-          "start": 5321
+          "start": 5353
         }
       ],
       "path": ".github/workflows/demos-pages.yml",
@@ -2683,7 +2683,7 @@
       "previousSha256": "03fb90240e7076a63830d681783562f9689c9d837b416e596008f0a1b1252a0f"
     },
     {
-      "currentSha256": "c12eb4c8feefb1d85003129b8d01efd5b885a4ec1d02d1b0812cd372da34eb05",
+      "currentSha256": "6544e434f32fcbb0b62bffd283d5160c98580a14ba3a9916d46dc81e2c4fba4c",
       "edits": [
         {
           "current": "\tassert.equal(sparse(demos), sparse(consumers)\n\t\t.replace(\"/site-smgen/README.md\", \"/site-smgen/\")\n\t\t.replace(\"    /demos/\\n\", \"    /demos/\\n    /integrations/vite/\\n\"));\n",
@@ -2696,44 +2696,44 @@
           "start": 1578
         },
         {
-          "current": "\t\t, /uses: actions\\/checkout@v6\\n {8}with:\\n {10}fetch-depth: 1\\n {10}filter: blob:none\\n {10}persist-credentials: false\\n {10}sparse-checkout: \\|\\n {12}\\/site\\/ci-scope\\.mjs\\n {12}\\/scripts\\/pages-demo-scope\\.mjs\\n {10}sparse-checkout-cone-mode: false\\n/u);\n\tassert.ok(demos.includes('git sparse-checkout set --no-cone --stdin <<< \"$LEAN_BRIDGE_DOCUMENTATION_SPARSE_CHECKOUT\"'));\n",
+          "current": "\t\t, /uses: actions\\/checkout@v6\\n {8}with:\\n {10}fetch-depth: 1\\n {10}filter: blob:none\\n {10}persist-credentials: false\\n {10}sparse-checkout: \\|\\n {12}\\/site\\/ci-scope\\.mjs\\n {12}\\/scripts\\/pages-demo-scope\\.mjs\\n {10}sparse-checkout-cone-mode: false\\n/u);\n\tassert.ok(demos.includes('git sparse-checkout set --no-cone --stdin <<< \"$LEAN_BRIDGE_DOCUMENTATION_SPARSE_CHECKOUT\"'));\n\tconst merged = demos.split('if [[ \"$PAGES_MODE\" == verified-merge ]]; then')[1]?.split(\"else\")[0];\n\tfor(const input of [\"/tests/\", \"/src/\", \"/schema/\", \"/docs/evidence/benchmark-runs.json\"])\n\t\tassert.ok(merged.includes(\"'\" + input + \"'\"), input);\n",
           "previous": "\t\t, /uses: actions\\/checkout@v6\\n {8}with:\\n {10}fetch-depth: 1\\n {10}filter: blob:none\\n {10}persist-credentials: false\\n {10}sparse-checkout: \\$\\{\\{ env\\.LEAN_BRIDGE_DOCUMENTATION_SPARSE_CHECKOUT \\}\\}\\n {10}sparse-checkout-cone-mode: false\\n/u);\n",
           "start": 2227
         },
         {
           "current": "\t\t< demos.indexOf(\"Materialize only the inputs for this check\"));\n",
           "previous": "\t\t< demos.indexOf(\"Check out the exact revision\"));\n",
-          "start": 2775
+          "start": 3023
         },
         {
           "current": "\tfor(const mode of [\"full\", \"presentation\"])\n",
           "previous": "\tfor(const reuse of [false, true])\n",
-          "start": 3755
+          "start": 4003
         },
         {
           "current": "\t\tconst results = await checkPages({ mode, run });\n\t\tassert.equal(commands.includes(\"npm --prefix integrations/vite test\"), mode === \"full\");\n\t\tassert.ok(commands.some(command => command.includes(\"eslint site site-smgen demos integrations/vite\")));\n",
           "previous": "\t\tconst results = await checkPages({ reuse, run });\n",
-          "start": 4130
+          "start": 4378
         },
         {
           "current": "\t\t\tmode === \"full\" ? [\"site:typecheck\", \"Proof: lean-dijkstra\", \"Navigation: firefox\"]\n\t\t\t\t: [\"site:typecheck\", \"Navigation: firefox\"]);\n",
           "previous": "\t\t\t[\"site:typecheck\", \"Proof: lean-dijkstra\", \"Navigation: firefox\"]);\n",
-          "start": 4467
+          "start": 4715
         },
         {
           "current": "\t\t\tassert.equal(commands.includes(\"bash demos/\" + slug + \"/build.sh\"), mode === \"full\");\n\t\t\tassert.equal(commands.some(command => command.includes(\"demos/\" + slug + \"/test.mjs\")), mode === \"full\");\n",
           "previous": "\t\t\tassert.ok(commands.includes(\"bash demos/\" + slug + \"/build.sh\" + (reuse ? \" --proof-only\" : \"\")));\n\t\t\tassert.ok(commands.some(command => command.includes(\"demos/\" + slug + \"/test.mjs\")));\n",
-          "start": 4642
+          "start": 4890
         },
         {
           "current": "\t\tfor(const script of [\"site:test:prepared\", \"test:docs:demo\", \"site:check\"])\n",
           "previous": "\t\tfor(const script of [\"site:test:prepared\", \"test:docs:demo\", \"test:docs:proof\", \"site:check\"])\n",
-          "start": 4844
+          "start": 5092
         },
         {
           "current": "\t\tassert.equal(commands.includes(\"npm run test:docs:proof\"), mode === \"full\");\n\t\tassert.ok(results.some(row => row.name === \"Navigation: webkit\" && row.status === \"passed\"));\n\t\tassert.equal(commands.includes(\"node site/tutte-browser-check.mjs\"), mode === \"full\");\n",
           "previous": "\t\tassert.ok(results.some(row => row.name === \"Gallery: webkit\" && row.status === \"passed\"));\n\t\tassert.ok(commands.includes(\"node site/tutte-browser-check.mjs\"));\n",
-          "start": 4976
+          "start": 5224
         }
       ],
       "path": "tests/documentation-demo-api.test.mjs",

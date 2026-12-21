@@ -103,7 +103,7 @@ jobs:
           PAGES_MODE: ${{ steps.baseline.outputs.mode }}
         run: |
           if [[ "$PAGES_MODE" == verified-merge ]]; then
-            git sparse-checkout set --no-cone '/*' '!/*/' '/.github/' '/site/' '/site-smgen/' '/demos/' '/scripts/' '/src/' '/docs/' '!/docs/evidence/*' '/docs/evidence/benchmark-runs.json' '/integrations/vite/package-lock.json'
+            git sparse-checkout set --no-cone '/*' '!/*/' '/.github/' '/site/' '/site-smgen/' '/demos/' '/scripts/' '/src/' '/docs/' '!/docs/evidence/*' '/docs/evidence/benchmark-runs.json' '/integrations/vite/package-lock.json' '/schema/' '/config/' '/tests/'
           else
             git sparse-checkout set --no-cone --stdin <<< "$LEAN_BRIDGE_DOCUMENTATION_SPARSE_CHECKOUT"
           fi
