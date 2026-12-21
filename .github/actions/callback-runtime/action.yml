@@ -1,0 +1,17 @@
+name: Restore callback runtime
+description: Verify the browser runtime produced for this run before installing its compiler inputs
+inputs:
+  sha256:
+    description: Archive digest from the prerequisite job
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/download-artifact@v8
+      with:
+        name: callback-runtime-${{ github.sha }}
+        path: ${{ runner.temp }}/callback-runtime
+    - shell: bash
+      env:
+        CALLBACK_RUNTIME_SHA256: ${{ inputs.sha256 }}
+      run: bash .github/actions/callback-runtime/archive.sh restore

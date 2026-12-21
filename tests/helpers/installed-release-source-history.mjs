@@ -10,6 +10,7 @@ import { sha256 } from "./source-history-digest.mjs";
 
 export const installedReleaseHistoryPath = "docs/evidence/installed-release-source-history-20261215.json";
 export const replayHistoryPath = "docs/evidence/installed-release-replay-history-20261215.json";
+export const nativeCiHistoryPath = "docs/evidence/native-ci-scope-history-20261221.json";
 let index;
 const transitions = () => {
 	if(index) return index;
@@ -27,6 +28,14 @@ const transitions = () => {
 		assert.ok(!grouped.has(path), path);
 		grouped.set(path, chain);
 	}
+	// Rewind only the exact CI scope, timeout, cache, and runtime handoff edits. Keep the
+	// earlier receipts and their source hashes intact for historical readers.
+	const ciBytes = readFileSync(new URL("../../" + nativeCiHistoryPath, import.meta.url));
+	assert.equal(sha256(ciBytes), "fa44645a41b67967a4860621bd9533e93c844ae45ec5962ea703dedc91573061");
+	const ci = JSON.parse(ciBytes);
+	assert.equal(ci.schemaVersion, 1);
+	for(const update of ci.updates)
+		grouped.set(update.path, [update, ...grouped.get(update.path) ?? []]);
 	for(const [path, chain] of grouped)
 		for(let i = 1; i < chain.length; ++i)
 			assert.equal(chain[i - 1].previousSha256, chain[i].currentSha256, path);

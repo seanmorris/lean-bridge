@@ -4,6 +4,15 @@ on:
   push:
     branches: [master]
     tags: ['**']
+    paths:
+      - '**'
+      - '!site/**'
+      - '!site-smgen/**'
+      - '!demos/**'
+      - '!integrations/vite/**'
+      - '!scripts/build-demos-site.mjs'
+      - '!docs/**/*.md'
+      - 'docs/evidence/**'
   workflow_dispatch:
 
 permissions:

@@ -56,7 +56,7 @@ export const assertOwnedJvmCallbackResultCi = (workflow, manifest) => {
 		, "dotnet-version: '8.0.424'"
 		, "download-pinned-release-asset.sh kotlin-compiler"
 		, "bash scripts/bootstrap-toolchains.sh", "bash scripts/bootstrap-rust-ci.sh"
-		, "bash scripts/build-lean-link-spike.sh"
+		, "uses: ./.github/actions/callback-runtime"
 		, "bash scripts/install-playwright-browsers.sh chromium firefox webkit"])
 		assert.ok(job.includes(setup), setup);
 	const runtime = job.split("      - name: Verify JVM callback-result lifetimes and installed consumers\n")[1]?.split("      - name: ")[0];

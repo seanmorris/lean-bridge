@@ -1,0 +1,978 @@
+{
+  "baseline": "ae4a2cf05adbf374e36e4bfd84e9e00145ba39e6",
+  "schemaVersion": 1,
+  "updates": [
+    {
+      "currentSha256": "8cfb760fdfc0d8e1a422eac56d076afe71015cd7c7a4a25ac6d722cf72e7cfa6",
+      "edits": [
+        {
+          "current": "          key: perl-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}\n",
+          "previous": "          key: perl-callback-abi-v2-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}\n",
+          "start": 2386
+        },
+        {
+          "current": "          key: perl-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}\n",
+          "previous": "          key: perl-callback-abi-v2-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}\n",
+          "start": 5815
+        }
+      ],
+      "path": ".github/workflows/callback-checked-record-perl.yml",
+      "previousSha256": "d8a17d1433385bf6414ae31e059260538c86bfad01ef059c50758b6397728018"
+    },
+    {
+      "currentSha256": "57d305956dccc34cde4dece4b7265b58ff6a86c73f09fd41cfa09232e65fcb0f",
+      "edits": [
+        {
+          "current": "          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "previous": "          key: callback-subtype-php-wasm-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "start": 1254
+        }
+      ],
+      "path": ".github/workflows/callback-refinements-php-wasm.yml",
+      "previousSha256": "ce5ae550d58bd779ada10809c355ab76d607936ff9fdd01d113d9c246f709e93"
+    },
+    {
+      "currentSha256": "bd67c46da0788af85574a2e30641f7aff77b33c3265c5cda7a121c190d80fe3c",
+      "edits": [
+        {
+          "current": "          key: perl-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}\n",
+          "previous": "          key: perl-callback-subtype-abi-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}\n",
+          "start": 1399
+        }
+      ],
+      "path": ".github/workflows/callback-subtype-perl.yml",
+      "previousSha256": "ae85c740b0954703a4481f17e55b8eac2d200afecfb47eb8f159a47eda85dec8"
+    },
+    {
+      "currentSha256": "e2d0f502a496852a3217846f6e20c54a2c481a2fdd1447b1273fc43767c79cae",
+      "edits": [
+        {
+          "current": "          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "previous": "          key: callback-subtype-php-wasm-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "start": 1227
+        }
+      ],
+      "path": ".github/workflows/callback-subtype-php-wasm.yml",
+      "previousSha256": "b0194e9edbae1a45a8ef9b703c6e720c9b355032f6d2ff351e37abe42a0c2736"
+    },
+    {
+      "currentSha256": "ebe8ff35013f815e2bb7941bdb61ebecad0a9218292daa972d219f1dcf54ae80",
+      "edits": [
+        {
+          "current": "          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "previous": "          key: checked-record-php-wasm-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "start": 1291
+        }
+      ],
+      "path": ".github/workflows/checked-record-php-wasm.yml",
+      "previousSha256": "2cd8a889f5c303750e6238b0d3548cbc840fc000820ab09ff419163d63edcc05"
+    },
+    {
+      "currentSha256": "62f658f775011211bf114a713d61d9141421768ade282c05cc4dc5ef3a5be2d0",
+      "edits": [
+        {
+          "current": "          key: perl-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}\n",
+          "previous": "          key: perl-value-index-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}\n",
+          "start": 1604
+        }
+      ],
+      "path": ".github/workflows/checked-record-value-index-perl.yml",
+      "previousSha256": "ffebe816436650881e4010748a9b3e558abecea11cddb2aaaff442e9f3473eb5"
+    },
+    {
+      "currentSha256": "db571b386d83e34da67663f2ec3be3eb81a2c5f696e43686b38f814a654791ab",
+      "edits": [
+        {
+          "current": "          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "previous": "          key: checked-record-value-index-php-wasm-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "start": 1258
+        }
+      ],
+      "path": ".github/workflows/checked-record-value-index-php-wasm.yml",
+      "previousSha256": "782f5099b3d7a4942a518a2aab15abf0c175d119249b1ef9fe176dd247b1fb92"
+    },
+    {
+      "currentSha256": "0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00",
+      "edits": [
+        {
+          "current": "    paths:\n      - '**'\n      - '!site/**'\n      - '!site-smgen/**'\n      - '!demos/**'\n      - '!integrations/vite/**'\n      - '!scripts/build-demos-site.mjs'\n      - '!docs/**/*.md'\n      - 'docs/evidence/**'\n",
+          "previous": "",
+          "start": 88
+        },
+        {
+          "current": "    paths:\n      - '**'\n      - '!site/**'\n      - '!site-smgen/**'\n      - '!demos/**'\n      - '!integrations/vite/**'\n      - '!scripts/build-demos-site.mjs'\n      - '!docs/**/*.md'\n      - 'docs/evidence/**'\n",
+          "previous": "",
+          "start": 315
+        },
+        {
+          "current": "  callback-runtime:\n    name: Prepare browser runtime for installed callback tests\n    runs-on: ubuntu-24.04\n    timeout-minutes: 60\n    env:\n      EMCC_CORES: \"2\"\n    outputs:\n      sha256: ${{ steps.pack.outputs.sha256 }}\n    steps:\n      - uses: actions/checkout@v6\n        with:\n          persist-credentials: false\n          sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}\n          sparse-checkout-cone-mode: false\n      - uses: actions/setup-node@v6\n        with:\n          node-version: ${{ env.NODE_VERSION }}\n          cache: npm\n      - uses: ./.github/actions/consumer-toolchains\n        with:\n          component: 'true'\n      - uses: ./.github/actions/bounded-apt\n      - name: Install runtime build prerequisites\n        timeout-minutes: 20\n        run: |\n          sudo apt-get update\n          sudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev m4 pkg-config python3 ripgrep zstd\n          npm ci --ignore-scripts --no-audit --no-fund\n          bash scripts/bootstrap-toolchains.sh\n      - name: Build and verify the callback runtime once\n        id: pack\n        shell: bash\n        run: |\n          mkdir -p build\n          bash scripts/build-lean-link-spike.sh 2>&1 | tee build/callback-runtime.log\n          bash .github/actions/callback-runtime/archive.sh pack\n      - uses: actions/upload-artifact@v7\n        with:\n          name: callback-runtime-${{ github.sha }}\n          path: ${{ runner.temp }}/callback-runtime/runtime.tar.gz\n          compression-level: 0\n          retention-days: 7\n          if-no-files-found: error\n          overwrite: true\n\n",
+          "previous": "",
+          "start": 2910
+        },
+        {
+          "current": "      - uses: ./.github/actions/consumer-toolchains\n        with:\n          component: 'true'\n",
+          "previous": "",
+          "start": 13493
+        },
+        {
+          "current": "      - uses: ./.github/actions/consumer-toolchains\n        with:\n          component: 'true'\n",
+          "previous": "",
+          "start": 26511
+        },
+        {
+          "current": "    needs: callback-runtime\n",
+          "previous": "",
+          "start": 30449
+        },
+        {
+          "current": "      - uses: ./.github/actions/consumer-toolchains\n        with:\n          component: 'true'\n          rust: 'true'\n",
+          "previous": "",
+          "start": 31292
+        },
+        {
+          "current": "      - name: Restore the verified callback runtime\n        uses: ./.github/actions/callback-runtime\n        with:\n          sha256: ${{ needs.callback-runtime.outputs.sha256 }}\n",
+          "previous": "      - name: Build the callback shared runtime\n        shell: bash\n        run: |\n          set -euo pipefail\n          mkdir -p build\n          bash scripts/build-lean-link-spike.sh 2>&1 | tee build/owned-dotnet-callback-result-runtime.log\n          test -s build/lean-link-spike/lazy/main.wasm\n",
+          "start": 33300
+        },
+        {
+          "current": "    needs: callback-runtime\n",
+          "previous": "",
+          "start": 37811
+        },
+        {
+          "current": "      - uses: ./.github/actions/consumer-toolchains\n        with:\n          component: 'true'\n          rust: 'true'\n          kotlin: 'true'\n",
+          "previous": "",
+          "start": 38653
+        },
+        {
+          "current": "          key: perl-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}\n",
+          "previous": "          key: perl-callback-abis-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}\n",
+          "start": 41090
+        },
+        {
+          "current": "      - name: Restore the verified callback runtime\n        uses: ./.github/actions/callback-runtime\n        with:\n          sha256: ${{ needs.callback-runtime.outputs.sha256 }}\n",
+          "previous": "      - name: Build the callback shared runtime\n        shell: bash\n        run: |\n          set -euo pipefail\n          mkdir -p build\n          bash scripts/build-lean-link-spike.sh 2>&1 | tee build/owned-perl-callback-result-runtime.log\n          test -s build/lean-link-spike/lazy/main.wasm\n",
+          "start": 41732
+        },
+        {
+          "current": "    needs: callback-runtime\n",
+          "previous": "",
+          "start": 47048
+        },
+        {
+          "current": "      - uses: ./.github/actions/consumer-toolchains\n        with:\n          component: 'true'\n          rust: 'true'\n          kotlin: 'true'\n",
+          "previous": "",
+          "start": 47891
+        },
+        {
+          "current": "      - name: Restore the verified callback runtime\n        uses: ./.github/actions/callback-runtime\n        with:\n          sha256: ${{ needs.callback-runtime.outputs.sha256 }}\n",
+          "previous": "      - name: Build the callback shared runtime\n        shell: bash\n        run: |\n          set -euo pipefail\n          mkdir -p build\n          bash scripts/build-lean-link-spike.sh 2>&1 | tee build/owned-jvm-callback-result-runtime.log\n          test -s build/lean-link-spike/lazy/main.wasm\n",
+          "start": 50355
+        },
+        {
+          "current": "    needs: callback-runtime\n",
+          "previous": "",
+          "start": 55103
+        },
+        {
+          "current": "      - uses: ./.github/actions/consumer-toolchains\n        with:\n          component: 'true'\n          rust: 'true'\n",
+          "previous": "",
+          "start": 55941
+        },
+        {
+          "current": "      - name: Restore the verified callback runtime\n        uses: ./.github/actions/callback-runtime\n        with:\n          sha256: ${{ needs.callback-runtime.outputs.sha256 }}\n",
+          "previous": "      - name: Build the callback shared runtime\n        shell: bash\n        run: |\n          set -euo pipefail\n          mkdir -p build\n          bash scripts/build-lean-link-spike.sh 2>&1 | tee build/owned-ruby-callback-result-runtime.log\n          test -s build/lean-link-spike/lazy/main.wasm\n",
+          "start": 57829
+        },
+        {
+          "current": "    needs: callback-runtime\n",
+          "previous": "",
+          "start": 60437
+        },
+        {
+          "current": "      - uses: ./.github/actions/consumer-toolchains\n        with:\n          component: 'true'\n          rust: 'true'\n",
+          "previous": "",
+          "start": 61279
+        },
+        {
+          "current": "      - name: Restore the verified callback runtime\n        uses: ./.github/actions/callback-runtime\n        with:\n          sha256: ${{ needs.callback-runtime.outputs.sha256 }}\n",
+          "previous": "      - name: Build the callback shared runtime\n        shell: bash\n        run: |\n          set -euo pipefail\n          mkdir -p build\n          bash scripts/build-lean-link-spike.sh 2>&1 | tee build/owned-python-callback-result-runtime.log\n          test -s build/lean-link-spike/lazy/main.wasm\n",
+          "start": 63057
+        },
+        {
+          "current": "    needs: callback-runtime\n",
+          "previous": "",
+          "start": 65868
+        },
+        {
+          "current": "      - uses: ./.github/actions/consumer-toolchains\n        with:\n          component: 'true'\n          rust: 'true'\n",
+          "previous": "",
+          "start": 66710
+        },
+        {
+          "current": "      - name: Restore the verified callback runtime\n        uses: ./.github/actions/callback-runtime\n        with:\n          sha256: ${{ needs.callback-runtime.outputs.sha256 }}\n",
+          "previous": "      - name: Build the callback shared runtime\n        shell: bash\n        run: |\n          set -euo pipefail\n          mkdir -p build\n          bash scripts/build-lean-link-spike.sh 2>&1 | tee build/owned-rust-callback-result-runtime.log\n          test -s build/lean-link-spike/lazy/main.wasm\n",
+          "start": 67575
+        },
+        {
+          "current": "    needs: callback-runtime\n",
+          "previous": "",
+          "start": 69721
+        },
+        {
+          "current": "      - uses: ./.github/actions/consumer-toolchains\n        with:\n          component: 'true'\n",
+          "previous": "",
+          "start": 70562
+        },
+        {
+          "current": "      - name: Restore the verified callback runtime\n        uses: ./.github/actions/callback-runtime\n        with:\n          sha256: ${{ needs.callback-runtime.outputs.sha256 }}\n",
+          "previous": "      - name: Build the callback shared runtime\n        shell: bash\n        run: |\n          set -euo pipefail\n          mkdir -p build\n          bash scripts/build-lean-link-spike.sh 2>&1 | tee build/owned-cpp-callback-result-runtime.log\n          test -s build/lean-link-spike/lazy/main.wasm\n",
+          "start": 71360
+        },
+        {
+          "current": "    needs: callback-runtime\n",
+          "previous": "",
+          "start": 73495
+        },
+        {
+          "current": "      - uses: ./.github/actions/consumer-toolchains\n        with:\n          component: 'true'\n",
+          "previous": "",
+          "start": 74342
+        },
+        {
+          "current": "      - name: Restore the verified callback runtime\n        uses: ./.github/actions/callback-runtime\n        with:\n          sha256: ${{ needs.callback-runtime.outputs.sha256 }}\n",
+          "previous": "      - name: Build the callback shared runtime\n        shell: bash\n        run: |\n          set -euo pipefail\n          mkdir -p build\n          bash scripts/build-lean-link-spike.sh 2>&1 | tee build/owned-callback-result-runtime.log\n          test -s build/lean-link-spike/lazy/main.wasm\n",
+          "start": 75140
+        },
+        {
+          "current": "      - uses: ./.github/actions/consumer-toolchains\n        with:\n          rust: 'true'\n          kotlin: 'true'\n",
+          "previous": "",
+          "start": 79679
+        },
+        {
+          "current": "          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "previous": "          key: consumer-php-receivers-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "start": 123787
+        },
+        {
+          "current": "          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "previous": "          key: consumer-php-callback-results-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "start": 130030
+        },
+        {
+          "current": "    # The four-hour job limit interrupted C/C++ (37873560469), Python (42435025687),\n    # and Rust (50706722572). Keep the individual step limits within this budget.\n    timeout-minutes: 360\n",
+          "previous": "    # Run 37873560469 cut the c-family Compare step off at 240 minutes while it was still\n    # passing tests. Run 42435025687 then cut Python off at the same whole-job ceiling\n    # after every completed corpus stage had passed. Give both history-heavy profiles\n    # the six-hour budget while keeping Rust at 240 minutes.\n    timeout-minutes: ${{ (matrix.profile == 'c-family' || matrix.profile == 'python') && 360 || 240 }}\n",
+          "start": 214225
+        },
+        {
+          "current": "      - uses: ./.github/actions/consumer-toolchains\n        with:\n          rust: ${{ matrix.profile != 'c-family' }}\n",
+          "previous": "",
+          "start": 216122
+        },
+        {
+          "current": "      - uses: ./.github/actions/consumer-toolchains\n        with:\n          rust: 'true'\n          kotlin: ${{ matrix.profile == 'jvm' }}\n",
+          "previous": "",
+          "start": 297467
+        },
+        {
+          "current": "      - uses: ./.github/actions/consumer-toolchains\n        with:\n          rust: 'true'\n          kotlin: 'true'\n",
+          "previous": "",
+          "start": 372217
+        },
+        {
+          "current": "      - name: Verify Maven plugin inputs for owned JVM consumers\n        uses: ./.github/actions/consumer-maven\n        timeout-minutes: 12\n",
+          "previous": "",
+          "start": 373937
+        },
+        {
+          "current": "          test -s \"$LEAN_BRIDGE_CONSUMER_MAVEN_FEED\"\n",
+          "previous": "",
+          "start": 374164
+        },
+        {
+          "current": "      - uses: ./.github/actions/consumer-toolchains\n        with:\n          rust: 'true'\n",
+          "previous": "",
+          "start": 382437
+        }
+      ],
+      "path": ".github/workflows/consumer-matrix.yml",
+      "previousSha256": "2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1"
+    },
+    {
+      "currentSha256": "64607cbec0dda73b6cdc758a0d31ec02de1bd180d993d5c342aa227235db1d4e",
+      "edits": [
+        {
+          "current": "    /integrations/vite/\n",
+          "previous": "",
+          "start": 555
+        },
+        {
+          "current": "            integrations/vite/package-lock.json\n",
+          "previous": "",
+          "start": 2744
+        },
+        {
+          "current": "      - name: Check full change list against workflow coverage\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: node site/ci-scope.mjs\n",
+          "previous": "",
+          "start": 2946
+        },
+        {
+          "current": "          npm --prefix integrations/vite ci --ignore-scripts\n",
+          "previous": "",
+          "start": 3428
+        }
+      ],
+      "path": ".github/workflows/demos-pages.yml",
+      "previousSha256": "63ff00004b07014f13d1c94bd1fab979c5761b579f13604d6afe708dcf455919"
+    },
+    {
+      "currentSha256": "3d5e008e5bb0067fd2f6479e870a8170dd634f208098e2e6150279b722faf123",
+      "edits": [
+        {
+          "current": "          key: perl-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}\n",
+          "previous": "          key: perl-dependent-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}\n",
+          "start": 2593
+        }
+      ],
+      "path": ".github/workflows/dependent-checked-record-perl.yml",
+      "previousSha256": "f2b3cd1f0189c53b0ec4f12b92c0890e77454a670f7e10a57742c9f2857ddebe"
+    },
+    {
+      "currentSha256": "65cd859ea92a9d70a805d1cc06179c9445f28e41a813d7f0937d80226d6647f3",
+      "edits": [
+        {
+          "current": "          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "previous": "          key: dependent-checked-record-php-wasm-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "start": 2251
+        }
+      ],
+      "path": ".github/workflows/dependent-checked-record-php-wasm.yml",
+      "previousSha256": "13dbe0981d40e92da4c2125a17257fc20909148878b726188e218dd5fbcf30d6"
+    },
+    {
+      "currentSha256": "d41ed5030ab94cf36083ee8a94600078d46a019ade35f9aeaed9efa2339c5299",
+      "edits": [
+        {
+          "current": "          key: perl-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}\n",
+          "previous": "          key: perl-inherited-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}\n",
+          "start": 1593
+        }
+      ],
+      "path": ".github/workflows/inherited-checked-record-perl.yml",
+      "previousSha256": "5ce201bfb5d9d6e4d7b8bb0cd2be67b23642baa0ac3bbcec5d2952c6b5ca36d6"
+    },
+    {
+      "currentSha256": "f1f9949b716588842b54994ea39a9d5800812d6b660a4b3c78d45b953f728cbd",
+      "edits": [
+        {
+          "current": "          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "previous": "          key: inherited-checked-record-php-wasm-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "start": 1360
+        }
+      ],
+      "path": ".github/workflows/inherited-checked-record-php-wasm.yml",
+      "previousSha256": "a69f5c317dce35ca71d616f344d3746989c114c08704bab4017b9d3b53edc200"
+    },
+    {
+      "currentSha256": "21566da2f9b0b4d362e2719e6d0b3a59151f4f3a7583c7062628ab1f175dc962",
+      "edits": [
+        {
+          "current": "          key: perl-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}\n",
+          "previous": "          key: perl-nested-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}\n",
+          "start": 1578
+        }
+      ],
+      "path": ".github/workflows/nested-checked-record-perl.yml",
+      "previousSha256": "42631b3cd4c5b15aa2d69e37853752bbfc020960c340c942de6f4732c5a69a78"
+    },
+    {
+      "currentSha256": "b7ee5fd68cfa74de5f18f6480ae37c9c3d3b0e85cf422271d0532dedb28989a4",
+      "edits": [
+        {
+          "current": "          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "previous": "          key: nested-checked-record-php-wasm-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "start": 1353
+        }
+      ],
+      "path": ".github/workflows/nested-checked-record-php-wasm.yml",
+      "previousSha256": "d2754ee5bcecbdc12b2317f2752572db23830f531b9408e1a74b94c314f85bfa"
+    },
+    {
+      "currentSha256": "12408c50ac9b75a39e5ccf7fa1528e3f79465ed7ba4c37689759eb9cd5e9adb2",
+      "edits": [
+        {
+          "current": "          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "previous": "          key: nominal-primitive-subtype-php-wasm-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "start": 4068
+        }
+      ],
+      "path": ".github/workflows/nominal-primitive-subtype-php-wasm.yml",
+      "previousSha256": "bbf18fa8c9d2ab56b5f1f4c401b65edf442981f250020a4ce648fb2ad0f04512"
+    },
+    {
+      "currentSha256": "ccd3181ca3a21d2c3c67679b819584542f7e2eada3f436206e00b5abbc85e24e",
+      "edits": [
+        {
+          "current": "          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "previous": "          key: nominal-subtype-php-wasm-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "start": 2302
+        }
+      ],
+      "path": ".github/workflows/nominal-subtype-php-wasm.yml",
+      "previousSha256": "31d80e9fb3eb1e660fb5f2a5b205778400039f365563aae6703cf25c5ae8fc95"
+    },
+    {
+      "currentSha256": "b940d5dde7a27d0782ec2c88d4c6a354d77ee0fe1706963e95154c51a51df48c",
+      "edits": [
+        {
+          "current": "          key: perl-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}\n",
+          "previous": "          key: perl-owned-checked-record-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}\n",
+          "start": 4511
+        }
+      ],
+      "path": ".github/workflows/owned-checked-record-native-perl.yml",
+      "previousSha256": "2ae854bdc56239091b0cf5f777ed6026401e9d88efa75da7ff6f796aaca29296"
+    },
+    {
+      "currentSha256": "1894f5a8b37642df714e80e46783c257dedb6419b63ed54db7c6de2cf77507e1",
+      "edits": [
+        {
+          "current": "          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "previous": "          key: owned-checked-record-php-wasm-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "start": 1251
+        }
+      ],
+      "path": ".github/workflows/owned-checked-record-php-wasm.yml",
+      "previousSha256": "950fbdd12ce36bf8f201848ee8687c1b1aab556f5ec85ae7ca596f621de15ed7"
+    },
+    {
+      "currentSha256": "49f8711a9bc38487b9fa25ebe7e58803887667ed2cbf824945089de1720a568c",
+      "edits": [
+        {
+          "current": "          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "previous": "          key: owned-subtype-php-wasm-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "start": 1229
+        }
+      ],
+      "path": ".github/workflows/owned-subtype-php-wasm.yml",
+      "previousSha256": "0ff4bfce395378822da28a5c0fae7db5ce44af5e5cd66f324ab63c5fd90d71ce"
+    },
+    {
+      "currentSha256": "4231b73f4ecb69cf33459a7abb25640bcf910471e56e0e8b274178eae5d8098f",
+      "edits": [
+        {
+          "current": "    paths:\n      - '**'\n      - '!site/**'\n      - '!site-smgen/**'\n      - '!demos/**'\n      - '!integrations/vite/**'\n      - '!scripts/build-demos-site.mjs'\n      - '!docs/**/*.md'\n      - 'docs/evidence/**'\n",
+          "previous": "",
+          "start": 89
+        }
+      ],
+      "path": ".github/workflows/performance.yml",
+      "previousSha256": "b8dfa706363ebbe96d91ee87d0ec9a1a05e16bb63267351a565911ae1ffc094f"
+    },
+    {
+      "currentSha256": "08f38ef3afca691b4c5dec539cb7d99e8ff6ce1b654e9eae3811049b81697c63",
+      "edits": [
+        {
+          "current": "          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "previous": "          key: php-wasm-callback-entry-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "start": 1432
+        }
+      ],
+      "path": ".github/workflows/php-wasm-callback-entry.yml",
+      "previousSha256": "f5b45b7ffbc00a204f121e79c097a7a28c85a2336c7cb98ab6d817a6893bc13a"
+    },
+    {
+      "currentSha256": "8669ae01e85a097f0f8845b741008e0989b9779fdd57e697410ca47c8af5210e",
+      "edits": [
+        {
+          "current": "          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "previous": "          key: php-wasm-refinement-entry-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "start": 1609
+        }
+      ],
+      "path": ".github/workflows/php-wasm-indexed-refinement-entry.yml",
+      "previousSha256": "d2a706949db013d3b3103a27f339c4275cddcde46170b0a760a16247e62d950e"
+    },
+    {
+      "currentSha256": "d3c85be930eecf88100f9312b7467fbbfda628d000935da9748d96112781d4c2",
+      "edits": [
+        {
+          "current": "          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "previous": "          key: php-wasm-owned-refinement-entry-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "start": 1478
+        }
+      ],
+      "path": ".github/workflows/php-wasm-owned-refinement-entry.yml",
+      "previousSha256": "da94d5177dda18f3f7b8edfd463217f8cb57e4b6f0fde77703488ad1fafe5231"
+    },
+    {
+      "currentSha256": "1c88256991e99519e66fbf38af596c1d4911e3102babcd0009062d48bc9033fc",
+      "edits": [
+        {
+          "current": "          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "previous": "          key: php-wasm-refinement-entry-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "start": 1531
+        }
+      ],
+      "path": ".github/workflows/php-wasm-refinement-entry.yml",
+      "previousSha256": "712cecbad1890492d0b256e9451032ff3b0d6b7f169d9ffa4a9199c079487711"
+    },
+    {
+      "currentSha256": "4dcaa74d722095c696e0f61859c15210f8591e161316c7455ae14d1e04766033",
+      "edits": [
+        {
+          "current": "    paths:\n      - '**'\n      - '!site/**'\n      - '!site-smgen/**'\n      - '!demos/**'\n      - '!integrations/vite/**'\n      - '!scripts/build-demos-site.mjs'\n      - '!docs/**/*.md'\n      - 'docs/evidence/**'\n",
+          "previous": "",
+          "start": 81
+        },
+        {
+          "current": "    paths:\n      - '**'\n      - '!site/**'\n      - '!site-smgen/**'\n      - '!demos/**'\n      - '!integrations/vite/**'\n      - '!scripts/build-demos-site.mjs'\n      - '!docs/**/*.md'\n      - 'docs/evidence/**'\n",
+          "previous": "",
+          "start": 308
+        }
+      ],
+      "path": ".github/workflows/quality.yml",
+      "previousSha256": "6802419f7d4b34f2fc3e2b7df6fb1474a9d1372f21c2ffb1687789e6cb102b24"
+    },
+    {
+      "currentSha256": "115f7229c906e58f72ca5e079f0ff903494dbe1dfba969c196b4748ca67ec784",
+      "edits": [
+        {
+          "current": "          key: perl-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}\n",
+          "previous": "          key: perl-recursive-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}\n",
+          "start": 1593
+        }
+      ],
+      "path": ".github/workflows/recursive-checked-record-perl.yml",
+      "previousSha256": "13e60f9df1afc7b7b3a2902ba2bf2b220114ca49f6d92afd0b86144917cd9dc3"
+    },
+    {
+      "currentSha256": "34f2d6af104efa169164debef3b53d5008a64739f06d5bae7757dbc8dbc55536",
+      "edits": [
+        {
+          "current": "          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "previous": "          key: recursive-checked-record-php-wasm-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "start": 1350
+        }
+      ],
+      "path": ".github/workflows/recursive-checked-record-php-wasm.yml",
+      "previousSha256": "099902477251ee7fc937cac2f51b6e2387d983c1943a1934de6cb902ec486efd"
+    },
+    {
+      "currentSha256": "1570e7ca30e1e30e8251213d21c0e4be3821420b5f3a9869679e78c0c92f389b",
+      "edits": [
+        {
+          "current": "          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "previous": "          key: recursive-subtype-php-wasm-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "start": 1222
+        }
+      ],
+      "path": ".github/workflows/recursive-subtype-php-wasm.yml",
+      "previousSha256": "7fce4678e01e9320abb86a7750c67075997f463032b9ed181a0e1ff9e7d60d8e"
+    },
+    {
+      "currentSha256": "6889fee401bf72110f6c83218d4b31195bae41afc933f09a6088fb662027a43b",
+      "edits": [
+        {
+          "current": "    paths:\n      - '**'\n      - '!site/**'\n      - '!site-smgen/**'\n      - '!demos/**'\n      - '!integrations/vite/**'\n      - '!scripts/build-demos-site.mjs'\n      - '!docs/**/*.md'\n      - 'docs/evidence/**'\n",
+          "previous": "",
+          "start": 62
+        }
+      ],
+      "path": ".github/workflows/reproducible-release.yml",
+      "previousSha256": "bbc948fa10b5eb10efe5866315ac413fbfeccc9cfb1350eef775554aecce678e"
+    },
+    {
+      "currentSha256": "3c165208d7f5174228c3408ea6be274ebef26cc7e0eb031a8f61888a7f4d3d1b",
+      "edits": [
+        {
+          "current": "          key: perl-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}\n",
+          "previous": "          key: perl-zero-payload-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}\n",
+          "start": 1608
+        }
+      ],
+      "path": ".github/workflows/zero-payload-checked-record-perl.yml",
+      "previousSha256": "b6c35e4e75a795dd25f162a8c00d37a079e94e44ba83382092db8095c56f2620"
+    },
+    {
+      "currentSha256": "9a4a78d517bc0ac58bddbc542656fbea204b8eedf029dafabbfb3fbb57b0ebc9",
+      "edits": [
+        {
+          "current": "          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "previous": "          key: zero-payload-checked-record-php-wasm-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\n",
+          "start": 1263
+        }
+      ],
+      "path": ".github/workflows/zero-payload-checked-record-php-wasm.yml",
+      "previousSha256": "c72267a73464c93496cca0d3b56054e7b5b031cd17d8b1d683e33b7a0702b49b"
+    },
+    {
+      "currentSha256": "a45863ddcc22e6920b1d551070a188b9a2ad93cf00cdb6e57623d353e32fd27e",
+      "edits": [
+        {
+          "current": "\t\t\t, 'site-smgen/dist/**'\n\t\t\t, 'site-smgen/constraints/bundle/**'\n",
+          "previous": "",
+          "start": 3458
+        },
+        {
+          "current": "\t\t\t, 'demos/lean-{backoff,life,matching,ring,rendezvous,voxel}/runtime/lean-*.mjs'\n\t\t\t, 'demos/shared/gallery-C1T0Xxxh.mjs'\n",
+          "previous": "\t\t\t, 'demos/lean-{backoff,matching,ring,rendezvous,voxel}/runtime/lean-*.mjs'\n\t\t\t, 'demos/shared/gallery-eWKibnXT.mjs'\n",
+          "start": 4277
+        },
+        {
+          "current": "\t\tfiles: ['site/**/*.{ts,tsx}', 'site/**/*.d.mts', 'demos/**/*.d.mts', 'integrations/vite/*.d.mts', 'tests/fixtures/component-consumer/**/*.{ts,tsx}', 'tests/fixtures/documentation/consumers/**/*.{ts,tsx}', 'tests/fixtures/javascript-{ledger,threaded-host,wasm-callback-io}/*.mts']\n",
+          "previous": "\t\tfiles: ['site/**/*.{ts,tsx}', 'site/**/*.d.mts', 'demos/**/*.d.mts', 'tests/fixtures/component-consumer/**/*.{ts,tsx}', 'tests/fixtures/documentation/consumers/**/*.{ts,tsx}', 'tests/fixtures/javascript-{ledger,threaded-host,wasm-callback-io}/*.mts']\n",
+          "start": 7614
+        }
+      ],
+      "path": "eslint.config.mjs",
+      "previousSha256": "75bd5edfb7bb6fd9ccf9acab1909e0992386e579684fd344fb344894c4c9dbdc"
+    },
+    {
+      "currentSha256": "bfe034805ef9f4903edee6b17f658491ca7e0c386640e3c65ffadda3db902e9d",
+      "edits": [
+        {
+          "current": "# Keep incident-response URL overrides independent of the CI cache.\ncache=\"\"\nif [[ \"$asset_name\" == kotlin-compiler && -z \"${LEAN_BRIDGE_RELEASE_PRIMARY_URL_OVERRIDE:-}${LEAN_BRIDGE_RELEASE_API_URL_OVERRIDE:-}\" ]]; then\n  cache=${LEAN_BRIDGE_KOTLIN_ARCHIVE:-}\nfi\nif [[ -n \"$cache\" && -f \"$cache\" ]]; then\n  cp -- \"$cache\" \"$partial\"\n  printf '%s  %s\\n' \"$expected_sha256\" \"$partial\" | sha256sum --check\n  mv -f -- \"$partial\" \"$destination\"\n  exit 0\nfi\n\n",
+          "previous": "",
+          "start": 1411
+        },
+        {
+          "current": "  if [[ -n \"$cache\" ]]; then\n    cp -- \"$partial\" \"$cache\" || return 1\n  fi\n",
+          "previous": "",
+          "start": 2420
+        }
+      ],
+      "path": "scripts/download-pinned-release-asset.sh",
+      "previousSha256": "f0a65dacb3baf9a394189cb3fb390026a56bfbd04986b4be1178125f4ba9b7ba"
+    },
+    {
+      "currentSha256": "84eb0164437f0c80c0fa1f01bd303a50f57984a361b6addaa8f7ec25376dfbbf",
+      "edits": [
+        {
+          "current": "\tassert.equal(sparse(demos), sparse(consumers)\n\t\t.replace(\"/site-smgen/README.md\", \"/site-smgen/\")\n\t\t.replace(\"    /demos/\\n\", \"    /demos/\\n    /integrations/vite/\\n\"));\n",
+          "previous": "\tassert.equal(sparse(demos), sparse(consumers).replace(\"/site-smgen/README.md\", \"/site-smgen/\"));\n",
+          "start": 1104
+        },
+        {
+          "current": "\t\tassert.ok(commands.includes(\"npm --prefix integrations/vite test\"));\n\t\tassert.ok(commands.some(command => command.includes(\"eslint site site-smgen demos integrations/vite\")));\n",
+          "previous": "",
+          "start": 4027
+        }
+      ],
+      "path": "tests/documentation-demo-api.test.mjs",
+      "previousSha256": "9dc529d75435532d51aeebd502e12def0ed248b350f32d5fd9fc97eaf2f17b8c"
+    },
+    {
+      "currentSha256": "dab345f97257e9f03cabdbce51af7a6883903d62fd0f058a47428c57c8beecab",
+      "edits": [
+        {
+          "current": "import \"./helpers/consumer-cache-tests.mjs\";\n",
+          "previous": "",
+          "start": 178
+        },
+        {
+          "current": "test(\"owned JVM tests use the verified Maven feed before running any consumers\", async () => {\n\tconst workflow = await readFile(\".github/workflows/consumer-matrix.yml\", \"utf8\");\n\tconst owned = workflow.split(\"\\n  owned-jvm-values:\\n\")[1].split(/^ {2}[\\w-]+:$/mu)[0];\n\tconst feed = owned.indexOf(\"uses: ./.github/actions/consumer-maven\");\n\tconst guard = owned.indexOf('test -s \"$LEAN_BRIDGE_CONSUMER_MAVEN_FEED\"');\n\tassert.ok(feed >= 0 && feed < guard && guard < owned.indexOf(\"node --test\"),\n\t\t\"Require the verified feed before the first owned JVM test so a missing feed cannot fall back to network access\");\n});\n\n",
+          "previous": "",
+          "start": 42226
+        }
+      ],
+      "path": "tests/documentation.test.mjs",
+      "previousSha256": "3ce7d5489005fbd9ed568ff01bdee4818bfac667992d860d1965166aa0579eea"
+    },
+    {
+      "currentSha256": "fcbd2198f2fc266cad5dad19e2ab8fe8c93984d645c2b5e1d76d63a8a673e156",
+      "edits": [
+        {
+          "current": "\tassert.equal(step(names[3]), \"        uses: actions/cache@v5\\n        with:\\n          path: |\\n            .toolchains\\n            build/php-wasm-sdk\\n            build/php-wasm-host\\n          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\\n\");\n",
+          "previous": "\tassert.equal(step(names[3]), \"        uses: actions/cache@v5\\n        with:\\n          path: |\\n            .toolchains\\n            build/php-wasm-sdk\\n            build/php-wasm-host\\n          key: checked-record-php-wasm-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\\n\");\n",
+          "start": 2663
+        }
+      ],
+      "path": "tests/helpers/checked-record-php-wasm-ci-workflow.mjs",
+      "previousSha256": "2e7f77e37990606a0cb4f1e9ff157e8e84dce1209f3511c6718153e694ad597c"
+    },
+    {
+      "currentSha256": "f4e58f42904a964659a27eb80e3d1f843fcafdc004691d4292ac612ef2de32d2",
+      "edits": [
+        {
+          "current": "\t, timeout: item.job === \"native-consumers\" || item.job === \"managed-consumers\"\n\t\t? \"360\" : item.job === \"wasi-consumer\" ? \"300\" : \"240\" })));\n",
+          "previous": "\t, timeout: item.job === \"native-consumers\"\n\t\t? \"${{ (matrix.profile == 'c-family' || matrix.profile == 'python') && 360 || 240 }}\"\n\t\t: item.job === \"managed-consumers\" ? \"360\"\n\t\t\t: item.job === \"wasi-consumer\" ? \"300\" : \"240\" })));\n",
+          "start": 1368
+        }
+      ],
+      "path": "tests/helpers/fin-container-edge-ci.mjs",
+      "previousSha256": "b773d62f763580db32f572337e15d19d105c8a22e737a4589e82a80ed5e1d707"
+    },
+    {
+      "currentSha256": "d95c9f27d8dd61d7350bdc879c8e098518fb1642dbda1fb49581aac193479a10",
+      "edits": [
+        {
+          "current": "\t, { job: \"native-consumers\", profiles: [\"c\", \"cpp\"], counted: [\"cpp\"], step: \"type_corpus_c_family\", timeout: \"360\", gdb: false }\n",
+          "previous": "\t, { job: \"native-consumers\", profiles: [\"c\", \"cpp\"], counted: [\"cpp\"], step: \"type_corpus_c_family\", timeout: \"${{ (matrix.profile == 'c-family' || matrix.profile == 'python') && 360 || 240 }}\", gdb: false }\n",
+          "start": 2246
+        }
+      ],
+      "path": "tests/helpers/fin-container-entry-ci.mjs",
+      "previousSha256": "4f2623f11b49a56ee2f102762ad9cc298afbb6af51e56b08e611e6b7564e9914"
+    },
+    {
+      "currentSha256": "aa8b3f9cfc30bb4c29053fc4893f4ebefe6c36e23a1d360da482234d9af5a040",
+      "edits": [
+        {
+          "current": "\tassert.equal(step(names[3]), \"        uses: actions/cache@v5\\n        with:\\n          path: |\\n            .toolchains\\n            build/php-wasm-sdk\\n            build/php-wasm-host\\n          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\\n\");\n",
+          "previous": "\tassert.equal(step(names[3]), \"        uses: actions/cache@v5\\n        with:\\n          path: |\\n            .toolchains\\n            build/php-wasm-sdk\\n            build/php-wasm-host\\n          key: inherited-checked-record-php-wasm-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\\n\");\n",
+          "start": 2821
+        }
+      ],
+      "path": "tests/helpers/inherited-checked-record-php-wasm-ci-workflow.mjs",
+      "previousSha256": "5831a4e7d7cba1f9b5de348529537d9cc6af855c6293630fa065a22eea87e431"
+    },
+    {
+      "currentSha256": "adf4bf05e77760cbf04dab465c1d8bf41ae2524e24990e20e7e120dc5a1ac738",
+      "edits": [
+        {
+          "current": " * Require the six-hour job limit for all three native profiles and retain\n * the earlier evidence for the original C/C++ timeout change.\n",
+          "previous": " * Keep the history-heavy native budgets raised without dropping any native\n * acceptance gate. Runs 37873560469 and 42435025687 cut the c-family and\n * Python comparison steps off while they were still passing tests.\n",
+          "start": 4
+        },
+        {
+          "current": "const newBudget = \"    timeout-minutes: 360\\n\";\n",
+          "previous": "const newBudget = \"    # Run 37873560469 cut the c-family Compare step off at 240 minutes while it was still\\n    # passing tests. Run 42435025687 then cut Python off at the same whole-job ceiling\\n    # after every completed corpus stage had passed. Give both history-heavy profiles\\n    # the six-hour budget while keeping Rust at 240 minutes.\\n    timeout-minutes: ${{ (matrix.profile == 'c-family' || matrix.profile == 'python') && 360 || 240 }}\\n\";\n",
+          "start": 769
+        },
+        {
+          "current": "\tassert.equal(lines[0][1], \"360\", \"one six-hour job budget for every native profile\");\n",
+          "previous": "\tconst expression = /^\\$\\{\\{ \\(matrix\\.profile == 'c-family' \\|\\| matrix\\.profile == 'python'\\) && ([0-9]+) \\|\\| ([0-9]+) \\}\\}$/u.exec(lines[0][1]);\n\tassert.ok(expression, \"the budget is the reviewed per-profile expression\");\n",
+          "start": 1593
+        },
+        {
+          "current": "\treturn Object.fromEntries(profiles.map(profile => [profile, Number(lines[0][1])]));\n",
+          "previous": "\treturn Object.fromEntries(profiles.map(profile => [profile\n\t\t, Number(profile === \"c-family\" || profile === \"python\"\n\t\t\t? expression[1] : expression[2])\n\t]));\n",
+          "start": 1772
+        },
+        {
+          "current": " * Check the live budget independently from the historical milestone.\n * Only authenticated edits may be reversed to reach the pinned digests.\n",
+          "previous": " * The only workflow changes are the native job's budget line with its explanatory comment, and the separately\n * gated FinContainers entry counters. Unwind the exact later Wasm CI transition, then remove the entry counters\n * before checking the original pinned digests. Unknown edits retain their bytes and fail the check.\n",
+          "start": 1865
+        },
+        {
+          "current": "\t\t, { \"c-family\": 360, python: 360, rust: 360 });\n",
+          "previous": "\t\t, { \"c-family\": 360, python: 360, rust: 240 });\n",
+          "start": 2324
+        },
+        {
+          "current": "test(\"all native profiles have 360-minute budgets; every native gate is unchanged\", async () => {\n",
+          "previous": "test(\"only history-heavy native shards gain 360-minute budgets; every native gate is unchanged\", async () => {\n",
+          "start": 3130
+        },
+        {
+          "current": "\t\tchangedJob(text => text.replace(newBudget, oldBudget))\n\t\t, changedJob(text => text.replace(newBudget, previousBudget))\n\t\t, changedJob(text => text.replace(newBudget, \"    timeout-minutes: 361\\n\"))\n\t\t, changedJob(text => text.replace(newBudget, \"\"))\n\t\t, changedJob(text => text.replace(newBudget, newBudget.repeat(2)))\n\t\t, changedJob(text => text.replace(newBudget, newBudget + \"    continue-on-error: true\\n\"))\n",
+          "previous": "\t\tchangedJob(text => text.replace(\"&& 360 ||\", \"&& 300 ||\"))\n\t\t, changedJob(text => text.replace(\"|| 240 }}\", \"|| 360 }}\"))\n\t\t, changedJob(text => text.replace(\" || matrix.profile == 'python'\", \"\"))\n\t\t, changedJob(text => text.replace(\"    timeout-minutes: ${{ (matrix.profile == 'c-family' || matrix.profile == 'python') && 360 || 240 }}\\n\", \"\"))\n\t\t, changedJob(text => text.replace(\"    timeout-minutes: ${{ (matrix.profile == 'c-family' || matrix.profile == 'python') && 360 || 240 }}\\n\", \"    timeout-minutes: 360\\n\"))\n\t\t, changedJob(text => text.replace(\"    timeout-minutes: ${{ (matrix.profile == 'c-family' || matrix.profile == 'python') && 360 || 240 }}\\n\", \"    timeout-minutes: ${{ (matrix.profile == 'c-family' || matrix.profile == 'python') && 360 || 240 }}\\n    continue-on-error: true\\n\"))\n",
+          "start": 3577
+        }
+      ],
+      "path": "tests/helpers/native-consumer-budget-tests.mjs",
+      "previousSha256": "8549d230fbcec609778f9d0c288a8b77052e39fcff95044a49201e289e1726aa"
+    },
+    {
+      "currentSha256": "929c46b23655bf5d815ef8d41ebf6c573dba7ebf31a25aaba26b24e77f42ef8f",
+      "edits": [
+        {
+          "current": "\tassert.equal(step(names[3]), \"        uses: actions/cache@v5\\n        with:\\n          path: |\\n            .toolchains\\n            build/php-wasm-sdk\\n            build/php-wasm-host\\n          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\\n\");\n",
+          "previous": "\tassert.equal(step(names[3]), \"        uses: actions/cache@v5\\n        with:\\n          path: |\\n            .toolchains\\n            build/php-wasm-sdk\\n            build/php-wasm-host\\n          key: nested-checked-record-php-wasm-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\\n\");\n",
+          "start": 2800
+        }
+      ],
+      "path": "tests/helpers/nested-checked-record-php-wasm-ci-workflow.mjs",
+      "previousSha256": "a22c554d0823e001112235876442fe89fe42735ac24f6bf9ddecd6348e092d8a"
+    },
+    {
+      "currentSha256": "0c4937e7b20137900bf8f79d75994fc6f69465b0763f334ae0e29f0c1e35da18",
+      "edits": [
+        {
+          "current": "\tassert.equal(step(names[3]), \"        uses: actions/cache@v5\\n        with:\\n          path: |\\n            .toolchains\\n            build/php-wasm-sdk\\n            build/php-wasm-host\\n          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\\n\");\n",
+          "previous": "\tassert.equal(step(names[3]), \"        uses: actions/cache@v5\\n        with:\\n          path: |\\n            .toolchains\\n            build/php-wasm-sdk\\n            build/php-wasm-host\\n          key: nominal-primitive-subtype-php-wasm-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\\n\");\n",
+          "start": 2854
+        }
+      ],
+      "path": "tests/helpers/nominal-primitive-subtype-php-wasm-ci-workflow.mjs",
+      "previousSha256": "955e3e9dd86c60fc10b307b91481c362578fd3e9960bec2ed9641cda21a9a94b"
+    },
+    {
+      "currentSha256": "e84ef22eb0f4fce036e39f08ce08080f7632d59a96ec7b264df095e3eb53456c",
+      "edits": [
+        {
+          "current": "\tassert.equal(step(names[4]), \"        uses: actions/cache@v5\\n        with:\\n          path: |\\n            .toolchains\\n            build/php-wasm-sdk\\n            build/php-wasm-host\\n          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\\n\");\n",
+          "previous": "\tassert.equal(step(names[4]), \"        uses: actions/cache@v5\\n        with:\\n          path: |\\n            .toolchains\\n            build/php-wasm-sdk\\n            build/php-wasm-host\\n          key: nominal-subtype-php-wasm-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\\n\");\n",
+          "start": 5299
+        }
+      ],
+      "path": "tests/helpers/nominal-subtype-php-wasm-ci-workflow.mjs",
+      "previousSha256": "c2b5c3ad396ffcf54c6fa8dac4ad0f5fb9391c8e3c707fd0e17991fcf854567f"
+    },
+    {
+      "currentSha256": "9f3981557fbb377d4bdf6638aadfe758065b79c2c85b1506073bdfb9a0bcc244",
+      "edits": [
+        {
+          "current": "\tfor(const [from, to] of [[\"fetch-depth: 0\", \"fetch-depth: 1\"], [\"rust-1.90.0\", \"rust-1.89.0\"], [\"timeout-minutes: 360\", \"timeout-minutes: 240\"]])\n",
+          "previous": "\tfor(const [from, to] of [[\"fetch-depth: 0\", \"fetch-depth: 1\"], [\"rust-1.90.0\", \"rust-1.89.0\"], [\"360 || 240\", \"360 || 1\"]])\n",
+          "start": 4334
+        }
+      ],
+      "path": "tests/helpers/nominal-subtype-rust-ci-workflow-tests.mjs",
+      "previousSha256": "dc436c0e1b85b016378777a5990460ec6984c3b8b02c85fa74ba96dd96bf779b"
+    },
+    {
+      "currentSha256": "ff6f6dcba5521ac8688ad04f435f47365f9a9bc999e754ec0b5b01453b4d3f7a",
+      "edits": [
+        {
+          "current": "\tassert.match(body, /^ {4}timeout-minutes: 360$/mu);\n",
+          "previous": "\tassert.ok(body.includes(\"    timeout-minutes: ${{ (matrix.profile == 'c-family' || matrix.profile == 'python') && 360 || 240 }}\\n\"));\n",
+          "start": 2823
+        }
+      ],
+      "path": "tests/helpers/nominal-subtype-rust-ci-workflow.mjs",
+      "previousSha256": "e0fefaa9c4ee896fb65e2c920f72d495e2015a8e664241af4c6fbaf7cfbead83"
+    },
+    {
+      "currentSha256": "9a3550a3c9f240e08b8fae3a5c51a5d8bcbf16d9942b6246c2b5521cf779a000",
+      "edits": [
+        {
+          "current": "\tassert.ok(job.includes(\"uses: ./.github/actions/callback-runtime\"));\n",
+          "previous": "\tassert.match(job, /bash scripts\\/build-lean-link-spike\\.sh/u);\n",
+          "start": 1858
+        }
+      ],
+      "path": "tests/helpers/owned-callback-result-ci.mjs",
+      "previousSha256": "350ebcf8d30c4806e9028eb6b36c629c09f1552e50c6c953bae113d46204164a"
+    },
+    {
+      "currentSha256": "8f0384308fe929d2ac3118e4de2654c6f089c061d9662d5e4aff4a93c8540f47",
+      "edits": [
+        {
+          "current": "\tassert.ok(job.includes(\"uses: ./.github/actions/callback-runtime\"));\n",
+          "previous": "\tassert.match(job, /bash scripts\\/build-lean-link-spike\\.sh/u);\n",
+          "start": 1655
+        }
+      ],
+      "path": "tests/helpers/owned-cpp-callback-result-ci.mjs",
+      "previousSha256": "6a65f393313581eee1bda11a0951d3a33a0f7ef3549850348cef4ed69dd8d28d"
+    },
+    {
+      "currentSha256": "e330e171c3dc319bc4b8f505d2ed4344f8c1839b3ea207a8321630f8a887bdb8",
+      "edits": [
+        {
+          "current": "\t\t, \"bash scripts/bootstrap-rust-ci.sh\"\n\t\t, \"uses: ./.github/actions/callback-runtime\"\n",
+          "previous": "\t\t, \"bash scripts/bootstrap-rust-ci.sh\", \"bash scripts/build-lean-link-spike.sh\"\n",
+          "start": 2670
+        }
+      ],
+      "path": "tests/helpers/owned-dotnet-callback-result-ci.mjs",
+      "previousSha256": "a066eb5b980f653a22e4324585c7e9d5cbbce97978088f4f3a0b51d049f51deb"
+    },
+    {
+      "currentSha256": "9e52856ce054467d17dee62faa45d80348f7627dcbb3aebdd60de9ed98ab1b7a",
+      "edits": [
+        {
+          "current": "\t\t, \"uses: ./.github/actions/callback-runtime\"\n",
+          "previous": "\t\t, \"bash scripts/build-lean-link-spike.sh\"\n",
+          "start": 3349
+        }
+      ],
+      "path": "tests/helpers/owned-jvm-callback-result-ci.mjs",
+      "previousSha256": "6c38ce35c2946c2e26547b91353497537665a612f1b00a46d776034ac81a30a4"
+    },
+    {
+      "currentSha256": "8be41a43377344ac80ce20379fbe3cc0fed4d388dec6b13df09e1f6e4e43b7e5",
+      "edits": [
+        {
+          "current": "\t, \"bash scripts/bootstrap-toolchains.sh\", \"bash scripts/bootstrap-rust-ci.sh\"];\n",
+          "previous": "\t, \"bash scripts/bootstrap-toolchains.sh\", \"bash scripts/bootstrap-rust-ci.sh\"\n\t, \"bash scripts/build-lean-link-spike.sh\"];\n",
+          "start": 2306
+        },
+        {
+          "current": "\tconst runtimeInput = legacy ? \"bash scripts/build-lean-link-spike.sh\" : \"uses: ./.github/actions/callback-runtime\";\n\tfor(const value of [...tools, ...setup, kotlin, browsers, runtimeInput])\n",
+          "previous": "\tfor(const value of [...tools, ...setup, kotlin, browsers])\n",
+          "start": 5122
+        },
+        {
+          "current": "\tconst cache = legacy ? \"perl-callback-abis-v1\" : \"perl-checked-record-abi-v1\";\n\tassert.ok(job.includes(\"key: \" + cache + \"-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}\"));\n",
+          "previous": "\tassert.ok(job.includes(\"key: perl-callback-abis-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}\"));\n",
+          "start": 5885
+        }
+      ],
+      "path": "tests/helpers/owned-perl-callback-result-ci.mjs",
+      "previousSha256": "d5cfd82ac59edd945b7831dee617af93e6559de84a9f4bfe7491357269984c9d"
+    },
+    {
+      "currentSha256": "0656b4c9c19f6c48737546a78ec2b01652c0e78d40969d0ecf6cab88dcb1ee64",
+      "edits": [
+        {
+          "current": "\tassert.ok(job.includes(\"uses: ./.github/actions/callback-runtime\"));\n",
+          "previous": "\tassert.match(job, /bash scripts\\/build-lean-link-spike\\.sh/u);\n",
+          "start": 2323
+        }
+      ],
+      "path": "tests/helpers/owned-python-callback-result-ci.mjs",
+      "previousSha256": "3b4b5e13f45f894f6a831bb9e16c7b8e54601539cd2c2faa7c056f26dfbfe30b"
+    },
+    {
+      "currentSha256": "248296558040ca6b96a90a545641f5e321528b2331d4e3dee98dbea290d5fe5b",
+      "edits": [
+        {
+          "current": "\tassert.ok(job.includes(\"uses: ./.github/actions/callback-runtime\"));\n",
+          "previous": "\tassert.match(job, /bash scripts\\/build-lean-link-spike\\.sh/u);\n",
+          "start": 1862
+        }
+      ],
+      "path": "tests/helpers/owned-ruby-callback-result-ci.mjs",
+      "previousSha256": "aa48f31cca00b030876a6a12568d38f91bab252db7d86af17101cbeb9ca58c08"
+    },
+    {
+      "currentSha256": "d7a18acfff9a831ce357ff7626a7490fc682c679554497e6b81c8b2e8076eae8",
+      "edits": [
+        {
+          "current": "\tassert.ok(job.includes(\"uses: ./.github/actions/callback-runtime\"));\n",
+          "previous": "\tassert.match(job, /bash scripts\\/build-lean-link-spike\\.sh/u);\n",
+          "start": 1755
+        }
+      ],
+      "path": "tests/helpers/owned-rust-callback-result-ci.mjs",
+      "previousSha256": "9bef9242c1ed91b5e48acfb51b796d50bf4fd1490c6656f8a192ee41faa03566"
+    },
+    {
+      "currentSha256": "a078b2ffb75ead462d378da8a445f72807b59fde53278335d6a23f50b2e349c1",
+      "edits": [
+        {
+          "current": "\tassert.equal(step(names[3]), \"        uses: actions/cache@v5\\n        with:\\n          path: |\\n            .toolchains\\n            build/php-wasm-sdk\\n            build/php-wasm-host\\n          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\\n\");\n",
+          "previous": "\tassert.equal(step(names[3]), \"        uses: actions/cache@v5\\n        with:\\n          path: |\\n            .toolchains\\n            build/php-wasm-sdk\\n            build/php-wasm-host\\n          key: recursive-checked-record-php-wasm-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}\\n\");\n",
+          "start": 2833
+        }
+      ],
+      "path": "tests/helpers/recursive-checked-record-php-wasm-ci-workflow.mjs",
+      "previousSha256": "f5fd1771a2a7b63cd19d4a9403f0533289f364e19a5a07765de2c0bc00f3e793"
+    },
+    {
+      "currentSha256": "0068f9550b20bea65d2dac258348bdcecf90a8cbdaa2f1514c8a862f3146046d",
+      "edits": [
+        {
+          "current": "\t, \"consumer-matrix.yml\"\n",
+          "previous": "",
+          "start": 1203
+        },
+        {
+          "current": "\t, \"performance.yml\"\n\t, \"quality.yml\"\n\t, \"reproducible-release.yml\"\n",
+          "previous": "",
+          "start": 1436
+        },
+        {
+          "current": "\tassert.equal(pathScopedAutomaticWorkflows.size, 11);\n",
+          "previous": "\tassert.equal(pathScopedAutomaticWorkflows.size, 7);\n",
+          "start": 7291
+        }
+      ],
+      "path": "tests/workflow-trigger-policy.test.mjs",
+      "previousSha256": "257d8732334914f1e0263ea04f83f391486ca5d6262a8ad8f64ec41c11c6a803"
+    }
+  ]
+}

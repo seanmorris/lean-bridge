@@ -62,7 +62,7 @@ test("nominal Rust CI rejects skipped gates, wrong toolchains and narrowed origi
 		assert.throws(() => assertNominalSubtypeRustWorkflow(changed), assert.AssertionError, `workflow mutation ${index}`);
 	}
 	const rustJob = source.split("\n  native-consumers:\n")[1].split(/\n {2}[a-z][a-z0-9-]*:\n/u)[0];
-	for(const [from, to] of [["fetch-depth: 0", "fetch-depth: 1"], ["rust-1.90.0", "rust-1.89.0"], ["360 || 240", "360 || 1"]])
+	for(const [from, to] of [["fetch-depth: 0", "fetch-depth: 1"], ["rust-1.90.0", "rust-1.89.0"], ["timeout-minutes: 360", "timeout-minutes: 240"]])
 	{
 		const changed = source.replace(rustJob, () => rustJob.replaceAll(from, to)); assert.notEqual(changed, source);
 		assert.throws(() => assertNominalSubtypeRustWorkflow(changed), assert.AssertionError);

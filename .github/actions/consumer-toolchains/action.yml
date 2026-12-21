@@ -1,0 +1,38 @@
+name: Restore consumer compilers
+description: Reuse pinned toolchains, never a package or test result. Run the normal bootstrap checks after restore.
+inputs:
+  component:
+    description: Restore the Core Lean and Emscripten toolchain
+    default: 'false'
+  rust:
+    description: Restore the installed Rust compiler
+    default: 'false'
+  kotlin:
+    description: Cache the Kotlin archive, checked by download-pinned-release-asset.sh
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - uses: actions/cache@v5
+      if: inputs.component == 'true'
+      with:
+        path: |
+          .toolchains/elan
+          .toolchains/elan-installer
+          .toolchains/lean4-src
+          .toolchains/emsdk
+          .toolchains/wabt
+        key: core-component-toolchain-v2-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'flake.lock', 'scripts/bootstrap-toolchains.sh') }}
+    - uses: actions/cache@v5
+      if: inputs.rust == 'true'
+      with:
+        path: .toolchains/rust-1.90.0
+        key: rust-toolchain-v1-${{ runner.os }}-${{ hashFiles('scripts/bootstrap-rust-ci.sh') }}
+    - uses: actions/cache@v5
+      if: inputs.kotlin == 'true'
+      with:
+        path: ${{ runner.temp }}/kotlin-compiler.zip
+        key: kotlin-compiler-${{ runner.os }}-${{ hashFiles('scripts/download-pinned-release-asset.sh') }}
+    - if: inputs.kotlin == 'true'
+      shell: bash
+      run: echo "LEAN_BRIDGE_KOTLIN_ARCHIVE=$RUNNER_TEMP/kotlin-compiler.zip" >> "$GITHUB_ENV"

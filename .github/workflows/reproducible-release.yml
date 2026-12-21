@@ -2,6 +2,15 @@ name: Reproducible release authorization
 
 on:
   pull_request:
+    paths:
+      - '**'
+      - '!site/**'
+      - '!site-smgen/**'
+      - '!demos/**'
+      - '!integrations/vite/**'
+      - '!scripts/build-demos-site.mjs'
+      - '!docs/**/*.md'
+      - 'docs/evidence/**'
   workflow_dispatch:
 
 permissions:

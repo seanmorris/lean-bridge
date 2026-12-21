@@ -42,7 +42,8 @@ export const assertOwnedDotnetCallbackResultCi = (workflow, manifest) => {
 	for(const dependency of ["build-essential", "m4", "ripgrep", "mypy==2.3.1", "typing_extensions==4.6.0", "typing_extensions==4.16.0"])
 		assert.ok(job.includes(dependency), dependency);
 	for(const command of ["bash scripts/bootstrap-toolchains.sh"
-		, "bash scripts/bootstrap-rust-ci.sh", "bash scripts/build-lean-link-spike.sh"
+		, "bash scripts/bootstrap-rust-ci.sh"
+		, "uses: ./.github/actions/callback-runtime"
 		, "bash scripts/install-playwright-browsers.sh chromium firefox webkit"])
 		assert.ok(job.includes(command), command);
 	const runtime = job.split("      - name: Verify .NET callback-result lifetimes\n")[1]?.split("      - name: ")[0];

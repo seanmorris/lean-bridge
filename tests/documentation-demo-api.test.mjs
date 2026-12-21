@@ -25,7 +25,9 @@ test("the demo gallery uses the bounded current-documentation checkout", async (
 		.exec(source)?.groups?.body;
 	assert.ok(sparse(demos));
 	assert.match(sparse(consumers), /^ {4}\/site-smgen\/README\.md$/mu);
-	assert.equal(sparse(demos), sparse(consumers).replace("/site-smgen/README.md", "/site-smgen/"));
+	assert.equal(sparse(demos), sparse(consumers)
+		.replace("/site-smgen/README.md", "/site-smgen/")
+		.replace("    /demos/\n", "    /demos/\n    /integrations/vite/\n"));
 	assert.match(demos, /git fetch --no-tags --filter=blob:none --unshallow origin "\$GITHUB_SHA"/u);
 	assert.equal(packageDocument.scripts["demos:site"], "node site-smgen/build.mjs --pages");
 	assert.equal(packageDocument.scripts["demos:verify"], "npm run build:demos && npm run demos:verify:artifacts");
@@ -70,6 +72,8 @@ test("Pages inventories independent failures without running timing gates", asyn
 				throw new Error("deliberate failure");
 		};
 		const results = await checkPages({ reuse, run });
+		assert.ok(commands.includes("npm --prefix integrations/vite test"));
+		assert.ok(commands.some(command => command.includes("eslint site site-smgen demos integrations/vite")));
 		assert.deepEqual(results.filter(row => row.status !== "passed").map(row => row.name),
 			["site:typecheck", "Proof: lean-dijkstra", "Navigation: firefox"]);
 		for(const { slug } of registry)

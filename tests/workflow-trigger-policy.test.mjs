@@ -29,12 +29,16 @@ const approvedAutomaticEvents = new Map([
 
 const pathScopedAutomaticWorkflows = new Set([
 	"checked-record-value-index-matrix.yml"
+	, "consumer-matrix.yml"
 	, "demo-benchmarks.yml"
 	, "dependent-checked-record-matrix.yml"
 	, "dependent-signature-complete.yml"
 	, "direct-proof-erasure-complete.yml"
 	, "host-null-complete.yml"
 	, "optional-parameter-complete.yml"
+	, "performance.yml"
+	, "quality.yml"
+	, "reproducible-release.yml"
 ]);
 
 const nonSweepWorkflows = new Set([
@@ -180,7 +184,7 @@ test("all workflows obey the reviewed automatic-trigger budget", async () => {
 		, "weekly sweep slots do not overlap");
 
 	assert.equal(approvedAutomaticEvents.size, 12);
-	assert.equal(pathScopedAutomaticWorkflows.size, 7);
+	assert.equal(pathScopedAutomaticWorkflows.size, 11);
 	assert.equal(nonSweepWorkflows.size, 19);
 });
 

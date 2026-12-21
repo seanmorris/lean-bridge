@@ -38,8 +38,7 @@ const tools = ["build-essential", "cmake", "libgmp-dev", "libuv1-dev"
 const setup = ["java-version: '22.0.2'", "python-version: \"3.11\""
 	, "python-version: \"3.12\"", "ruby-version: '3.3.12'"
 	, "dotnet-version: '8.0.424'"
-	, "bash scripts/bootstrap-toolchains.sh", "bash scripts/bootstrap-rust-ci.sh"
-	, "bash scripts/build-lean-link-spike.sh"];
+	, "bash scripts/bootstrap-toolchains.sh", "bash scripts/bootstrap-rust-ci.sh"];
 
 /**
  * Reject optional execution, narrowed matrices, missing reports and skipped tests.
@@ -78,7 +77,8 @@ export const assertOwnedPerlCallbackResultCi = (workflow, manifest, legacy = fal
 		: "bash scripts/install-playwright-browsers.sh chromium firefox webkit";
 	const kotlin = legacy ? "kotlin-compiler-2.2.0.zip"
 		: "download-pinned-release-asset.sh kotlin-compiler";
-	for(const value of [...tools, ...setup, kotlin, browsers])
+	const runtimeInput = legacy ? "bash scripts/build-lean-link-spike.sh" : "uses: ./.github/actions/callback-runtime";
+	for(const value of [...tools, ...setup, kotlin, browsers, runtimeInput])
 		assert.ok(job.includes(value), value);
 	const abi = job.split("      - name: Build every pinned Perl ABI\n")[1]?.split("      - name: ")[0];
 	assert.ok(abi); assert.doesNotMatch(abi, /^ {8}(?:if|continue-on-error):/mu);
@@ -89,7 +89,8 @@ export const assertOwnedPerlCallbackResultCi = (workflow, manifest, legacy = fal
 			.map(mode => `node scripts/build-perl-toolchains.mjs ${version} ${mode}`))
 	];
 	assert.equal(abi.split("        run: |\n")[1]?.trim().replace(/^ {10}/gmu, ""), abiCommands.join("\n"));
-	assert.ok(job.includes("key: perl-callback-abis-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}"));
+	const cache = legacy ? "perl-callback-abis-v1" : "perl-checked-record-abi-v1";
+	assert.ok(job.includes("key: " + cache + "-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}"));
 	const runtime = job.split("      - name: Verify Perl callback-result lifetimes and installed consumers\n")[1]?.split("      - name: ")[0];
 	const evidence = job.split("      - name: Reconstruct Perl callback execution evidence\n")[1]?.split("      - name: ")[0];
 	for(const [step, count, kind] of [[runtime, legacy ? 37 : 41, "results"], [evidence, legacy ? 14 : 16, "evidence"]])

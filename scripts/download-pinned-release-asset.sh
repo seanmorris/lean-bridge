@@ -43,6 +43,18 @@ cleanup() {
 }
 trap cleanup EXIT
 
+# Keep incident-response URL overrides independent of the CI cache.
+cache=""
+if [[ "$asset_name" == kotlin-compiler && -z "${LEAN_BRIDGE_RELEASE_PRIMARY_URL_OVERRIDE:-}${LEAN_BRIDGE_RELEASE_API_URL_OVERRIDE:-}" ]]; then
+  cache=${LEAN_BRIDGE_KOTLIN_ARCHIVE:-}
+fi
+if [[ -n "$cache" && -f "$cache" ]]; then
+  cp -- "$cache" "$partial"
+  printf '%s  %s\n' "$expected_sha256" "$partial" | sha256sum --check
+  mv -f -- "$partial" "$destination"
+  exit 0
+fi
+
 download_and_verify() {
   local route_name=$1
   local url=$2
@@ -68,6 +80,9 @@ download_and_verify() {
     return 1
   fi
 
+  if [[ -n "$cache" ]]; then
+    cp -- "$partial" "$cache" || return 1
+  fi
   mv -f -- "$partial" "$destination"
 }
 

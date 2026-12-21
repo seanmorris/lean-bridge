@@ -4,7 +4,25 @@ on:
   push:
     branches: [master]
     tags: ['**']
+    paths:
+      - '**'
+      - '!site/**'
+      - '!site-smgen/**'
+      - '!demos/**'
+      - '!integrations/vite/**'
+      - '!scripts/build-demos-site.mjs'
+      - '!docs/**/*.md'
+      - 'docs/evidence/**'
   pull_request:
+    paths:
+      - '**'
+      - '!site/**'
+      - '!site-smgen/**'
+      - '!demos/**'
+      - '!integrations/vite/**'
+      - '!scripts/build-demos-site.mjs'
+      - '!docs/**/*.md'
+      - 'docs/evidence/**'
   workflow_dispatch:
 
 permissions:
@@ -90,6 +108,51 @@ env:
     /docs/evidence/php-wasm-subtype-installed-20261010/
 
 jobs:
+  callback-runtime:
+    name: Prepare browser runtime for installed callback tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      EMCC_CORES: "2"
+    outputs:
+      sha256: ${{ steps.pack.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - uses: ./.github/actions/consumer-toolchains
+        with:
+          component: 'true'
+      - uses: ./.github/actions/bounded-apt
+      - name: Install runtime build prerequisites
+        timeout-minutes: 20
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev m4 pkg-config python3 ripgrep zstd
+          npm ci --ignore-scripts --no-audit --no-fund
+          bash scripts/bootstrap-toolchains.sh
+      - name: Build and verify the callback runtime once
+        id: pack
+        shell: bash
+        run: |
+          mkdir -p build
+          bash scripts/build-lean-link-spike.sh 2>&1 | tee build/callback-runtime.log
+          bash .github/actions/callback-runtime/archive.sh pack
+      - uses: actions/upload-artifact@v7
+        with:
+          name: callback-runtime-${{ github.sha }}
+          path: ${{ runner.temp }}/callback-runtime/runtime.tar.gz
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+          overwrite: true
+
   type-surface-authentication:
     name: Type-surface evidence authentication
     runs-on: ubuntu-24.04
@@ -310,6 +373,9 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
+      - uses: ./.github/actions/consumer-toolchains
+        with:
+          component: 'true'
       - name: Bound apt network waits
         uses: ./.github/actions/bounded-apt
         timeout-minutes: 1
@@ -550,6 +616,9 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
+      - uses: ./.github/actions/consumer-toolchains
+        with:
+          component: 'true'
       - name: Bound apt network waits
         uses: ./.github/actions/bounded-apt
         timeout-minutes: 1
@@ -620,6 +689,7 @@ jobs:
           retention-days: 30
 
   owned-dotnet-callback-results:
+    needs: callback-runtime
     name: Callback-result lifetimes in installed NuGet packages
     runs-on: ubuntu-24.04
     timeout-minutes: 240
@@ -643,6 +713,10 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
+      - uses: ./.github/actions/consumer-toolchains
+        with:
+          component: 'true'
+          rust: 'true'
       - name: Select Python 3.11 for backported type aliases
         id: callback_python311
         uses: actions/setup-python@v7
@@ -681,13 +755,10 @@ jobs:
       - name: Install all callback browser engines
         timeout-minutes: 20
         run: bash scripts/install-playwright-browsers.sh chromium firefox webkit
-      - name: Build the callback shared runtime
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p build
-          bash scripts/build-lean-link-spike.sh 2>&1 | tee build/owned-dotnet-callback-result-runtime.log
-          test -s build/lean-link-spike/lazy/main.wasm
+      - name: Restore the verified callback runtime
+        uses: ./.github/actions/callback-runtime
+        with:
+          sha256: ${{ needs.callback-runtime.outputs.sha256 }}
       - name: Verify .NET callback-result lifetimes
         shell: bash
         env:
@@ -758,6 +829,7 @@ jobs:
           retention-days: 30
 
   owned-perl-callback-results:
+    needs: callback-runtime
     name: Callback-result lifetimes in installed CPAN packages
     runs-on: ubuntu-24.04
     timeout-minutes: 240
@@ -781,6 +853,11 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
+      - uses: ./.github/actions/consumer-toolchains
+        with:
+          component: 'true'
+          rust: 'true'
+          kotlin: 'true'
       - name: Select Java 22
         uses: actions/setup-java@v4
         with:
@@ -830,7 +907,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .toolchains/perl
-          key: perl-callback-abis-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}
+          key: perl-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}
       - name: Build every pinned Perl ABI
         shell: bash
         run: |
@@ -842,13 +919,10 @@ jobs:
       - name: Install all callback browser engines
         timeout-minutes: 20
         run: bash scripts/install-playwright-browsers.sh chromium firefox webkit
-      - name: Build the callback shared runtime
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p build
-          bash scripts/build-lean-link-spike.sh 2>&1 | tee build/owned-perl-callback-result-runtime.log
-          test -s build/lean-link-spike/lazy/main.wasm
+      - name: Restore the verified callback runtime
+        uses: ./.github/actions/callback-runtime
+        with:
+          sha256: ${{ needs.callback-runtime.outputs.sha256 }}
       - name: Verify Maven plugin inputs for the combined CPAN release
         uses: ./.github/actions/consumer-maven
         timeout-minutes: 12
@@ -939,6 +1013,7 @@ jobs:
           retention-days: 30
 
   owned-jvm-callback-results:
+    needs: callback-runtime
     name: Callback-result lifetimes in installed Maven packages
     runs-on: ubuntu-24.04
     timeout-minutes: 240
@@ -962,6 +1037,11 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
+      - uses: ./.github/actions/consumer-toolchains
+        with:
+          component: 'true'
+          rust: 'true'
+          kotlin: 'true'
       - name: Select Java 22
         uses: actions/setup-java@v4
         with:
@@ -1010,13 +1090,10 @@ jobs:
       - name: Install all callback browser engines
         timeout-minutes: 20
         run: bash scripts/install-playwright-browsers.sh chromium firefox webkit
-      - name: Build the callback shared runtime
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p build
-          bash scripts/build-lean-link-spike.sh 2>&1 | tee build/owned-jvm-callback-result-runtime.log
-          test -s build/lean-link-spike/lazy/main.wasm
+      - name: Restore the verified callback runtime
+        uses: ./.github/actions/callback-runtime
+        with:
+          sha256: ${{ needs.callback-runtime.outputs.sha256 }}
       - name: Verify Maven plugin inputs for callback consumers
         uses: ./.github/actions/consumer-maven
         timeout-minutes: 12
@@ -1095,6 +1172,7 @@ jobs:
           retention-days: 30
 
   owned-ruby-callback-results:
+    needs: callback-runtime
     name: Callback-result lifetimes in installed Ruby gems
     runs-on: ubuntu-24.04
     timeout-minutes: 180
@@ -1118,6 +1196,10 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
+      - uses: ./.github/actions/consumer-toolchains
+        with:
+          component: 'true'
+          rust: 'true'
       - name: Select Python 3.11 for backported type aliases
         id: callback_python311
         uses: actions/setup-python@v7
@@ -1152,13 +1234,10 @@ jobs:
       - name: Install all callback browser engines
         timeout-minutes: 20
         run: bash scripts/install-playwright-browsers.sh chromium firefox webkit
-      - name: Build the callback shared runtime
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p build
-          bash scripts/build-lean-link-spike.sh 2>&1 | tee build/owned-ruby-callback-result-runtime.log
-          test -s build/lean-link-spike/lazy/main.wasm
+      - name: Restore the verified callback runtime
+        uses: ./.github/actions/callback-runtime
+        with:
+          sha256: ${{ needs.callback-runtime.outputs.sha256 }}
       - name: Verify Ruby callback-result lifetimes
         shell: bash
         env:
@@ -1202,6 +1281,7 @@ jobs:
           retention-days: 30
 
   owned-python-callback-results:
+    needs: callback-runtime
     name: Callback-result lifetimes in installed Python wheels
     runs-on: ubuntu-24.04
     timeout-minutes: 180
@@ -1225,6 +1305,10 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
+      - uses: ./.github/actions/consumer-toolchains
+        with:
+          component: 'true'
+          rust: 'true'
       - name: Select Python 3.11 for backported type aliases
         id: callback_python311
         uses: actions/setup-python@v7
@@ -1255,13 +1339,10 @@ jobs:
       - name: Install all callback browser engines
         timeout-minutes: 20
         run: bash scripts/install-playwright-browsers.sh chromium firefox webkit
-      - name: Build the callback shared runtime
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p build
-          bash scripts/build-lean-link-spike.sh 2>&1 | tee build/owned-python-callback-result-runtime.log
-          test -s build/lean-link-spike/lazy/main.wasm
+      - name: Restore the verified callback runtime
+        uses: ./.github/actions/callback-runtime
+        with:
+          sha256: ${{ needs.callback-runtime.outputs.sha256 }}
       - name: Verify Python callback-result lifetimes
         shell: bash
         env:
@@ -1306,6 +1387,7 @@ jobs:
           retention-days: 30
 
   owned-rust-callback-results:
+    needs: callback-runtime
     name: Callback-result lifetimes in installed Rust packages
     runs-on: ubuntu-24.04
     timeout-minutes: 150
@@ -1329,6 +1411,10 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
+      - uses: ./.github/actions/consumer-toolchains
+        with:
+          component: 'true'
+          rust: 'true'
       - name: Bound apt network waits
         uses: ./.github/actions/bounded-apt
         timeout-minutes: 1
@@ -1345,13 +1431,10 @@ jobs:
       - name: Install all callback browser engines
         timeout-minutes: 20
         run: bash scripts/install-playwright-browsers.sh chromium firefox webkit
-      - name: Build the callback shared runtime
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p build
-          bash scripts/build-lean-link-spike.sh 2>&1 | tee build/owned-rust-callback-result-runtime.log
-          test -s build/lean-link-spike/lazy/main.wasm
+      - name: Restore the verified callback runtime
+        uses: ./.github/actions/callback-runtime
+        with:
+          sha256: ${{ needs.callback-runtime.outputs.sha256 }}
       - name: Verify Rust callback-result lifetimes
         shell: bash
         run: |
@@ -1388,6 +1471,7 @@ jobs:
           retention-days: 30
 
   owned-cpp-callback-results:
+    needs: callback-runtime
     name: Callback-result lifetimes in installed C++ packages
     runs-on: ubuntu-24.04
     timeout-minutes: 150
@@ -1411,6 +1495,9 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
+      - uses: ./.github/actions/consumer-toolchains
+        with:
+          component: 'true'
       - name: Bound apt network waits
         uses: ./.github/actions/bounded-apt
         timeout-minutes: 1
@@ -1426,13 +1513,10 @@ jobs:
       - name: Install all callback browser engines
         timeout-minutes: 20
         run: bash scripts/install-playwright-browsers.sh chromium firefox webkit
-      - name: Build the callback shared runtime
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p build
-          bash scripts/build-lean-link-spike.sh 2>&1 | tee build/owned-cpp-callback-result-runtime.log
-          test -s build/lean-link-spike/lazy/main.wasm
+      - name: Restore the verified callback runtime
+        uses: ./.github/actions/callback-runtime
+        with:
+          sha256: ${{ needs.callback-runtime.outputs.sha256 }}
       - name: Verify C++ callback-result lifetimes
         shell: bash
         run: |
@@ -1469,6 +1553,7 @@ jobs:
           retention-days: 30
 
   owned-callback-results:
+    needs: callback-runtime
     name: Callback-result lifetimes in installed C and npm packages
     runs-on: ubuntu-24.04
     timeout-minutes: 150
@@ -1492,6 +1577,9 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
+      - uses: ./.github/actions/consumer-toolchains
+        with:
+          component: 'true'
       - name: Bound apt network waits
         uses: ./.github/actions/bounded-apt
         timeout-minutes: 1
@@ -1507,13 +1595,10 @@ jobs:
       - name: Install all callback browser engines
         timeout-minutes: 20
         run: bash scripts/install-playwright-browsers.sh chromium firefox webkit
-      - name: Build the callback shared runtime
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p build
-          bash scripts/build-lean-link-spike.sh 2>&1 | tee build/owned-callback-result-runtime.log
-          test -s build/lean-link-spike/lazy/main.wasm
+      - name: Restore the verified callback runtime
+        uses: ./.github/actions/callback-runtime
+        with:
+          sha256: ${{ needs.callback-runtime.outputs.sha256 }}
       - name: Verify callback-result lifetimes
         shell: bash
         run: |
@@ -1600,6 +1685,10 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
+      - uses: ./.github/actions/consumer-toolchains
+        with:
+          rust: 'true'
+          kotlin: 'true'
       - name: Install Nix
         uses: cachix/install-nix-action@v31
       - name: Install dependencies without lifecycle scripts
@@ -2395,7 +2484,7 @@ jobs:
             .toolchains
             build/php-wasm-sdk
             build/php-wasm-host
-          key: consumer-php-receivers-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}
+          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}
       - name: Install dependencies without lifecycle scripts
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Bound apt network waits
@@ -2516,7 +2605,7 @@ jobs:
             .toolchains
             build/php-wasm-sdk
             build/php-wasm-host
-          key: consumer-php-callback-results-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}
+          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}
       - name: Install dependencies without lifecycle scripts
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Bound apt network waits
@@ -3825,11 +3914,9 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       LEAN_BRIDGE_RETAINED_CONTRACTS: deferred
-    # Run 37873560469 cut the c-family Compare step off at 240 minutes while it was still
-    # passing tests. Run 42435025687 then cut Python off at the same whole-job ceiling
-    # after every completed corpus stage had passed. Give both history-heavy profiles
-    # the six-hour budget while keeping Rust at 240 minutes.
-    timeout-minutes: ${{ (matrix.profile == 'c-family' || matrix.profile == 'python') && 360 || 240 }}
+    # The four-hour job limit interrupted C/C++ (37873560469), Python (42435025687),
+    # and Rust (50706722572). Keep the individual step limits within this budget.
+    timeout-minutes: 360
     strategy:
       fail-fast: false
       matrix:
@@ -3873,6 +3960,9 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
+      - uses: ./.github/actions/consumer-toolchains
+        with:
+          rust: ${{ matrix.profile != 'c-family' }}
       - name: Install Nix
         uses: cachix/install-nix-action@v31
       - name: Install dependencies without lifecycle scripts
@@ -4913,6 +5003,10 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
+      - uses: ./.github/actions/consumer-toolchains
+        with:
+          rust: 'true'
+          kotlin: ${{ matrix.profile == 'jvm' }}
       - name: Install Nix
         uses: cachix/install-nix-action@v31
       - name: Install dependencies without lifecycle scripts
@@ -5911,6 +6005,10 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
+      - uses: ./.github/actions/consumer-toolchains
+        with:
+          rust: 'true'
+          kotlin: 'true'
       - name: Install Nix
         uses: cachix/install-nix-action@v31
       - name: Install dependencies without lifecycle scripts
@@ -5950,8 +6048,12 @@ jobs:
           mkdir -p build
           bash scripts/download-pinned-release-asset.sh kotlin-compiler "build/kotlin-compiler.zip"
           unzip -q build/kotlin-compiler.zip -d build/kotlin-tools
+      - name: Verify Maven plugin inputs for owned JVM consumers
+        uses: ./.github/actions/consumer-maven
+        timeout-minutes: 12
       - name: Verify owned JVM values, transfers, borrows and receivers
         run: |
+          test -s "$LEAN_BRIDGE_CONSUMER_MAVEN_FEED"
           bash scripts/bootstrap-rust-ci.sh
           export LEAN_BRIDGE_RUSTC="$PWD/.toolchains/rust-1.90.0/bin/rustc"
           export LEAN_BRIDGE_CARGO="$PWD/.toolchains/rust-1.90.0/bin/cargo"
@@ -6102,6 +6204,9 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
+      - uses: ./.github/actions/consumer-toolchains
+        with:
+          rust: 'true'
       - name: Install Nix
         uses: cachix/install-nix-action@v31
       - name: Install dependencies without lifecycle scripts

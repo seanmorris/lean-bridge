@@ -45,7 +45,7 @@ export const assertOwnedPythonCallbackResultCi = (workflow, manifest) => {
 	assert.match(job, /sudo apt-get install -y [^\n]*\bm4\b[^\n]*\bripgrep\b/u);
 	assert.match(job, /bash scripts\/bootstrap-toolchains\.sh/u);
 	assert.match(job, /bash scripts\/bootstrap-rust-ci\.sh/u);
-	assert.match(job, /bash scripts\/build-lean-link-spike\.sh/u);
+	assert.ok(job.includes("uses: ./.github/actions/callback-runtime"));
 	assert.match(job, /bash scripts\/install-playwright-browsers\.sh chromium firefox webkit/u);
 	for(const [id, version] of [["callback_python311", "3.11"], ["callback_python312", "3.12"]])
 		assert.ok(job.includes(`        id: ${id}\n        uses: actions/setup-python@v7\n        with:\n          python-version: "${version}"\n`));
