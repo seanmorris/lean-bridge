@@ -31,7 +31,7 @@ test("the demo gallery uses the bounded current-documentation checkout", async (
 	assert.match(demos, /git fetch --no-tags --filter=blob:none --unshallow origin "\$GITHUB_SHA"/u);
 	assert.equal(packageDocument.scripts["demos:site"], "node site-smgen/build.mjs --pages");
 	assert.equal(packageDocument.scripts["demos:verify"], "npm run build:demos && npm run demos:verify:artifacts");
-	assert.ok(demos.includes("REUSE_DEMOS: ${{ steps.baseline.outputs.reuse }}"));
+	assert.ok(demos.includes("PAGES_MODE: ${{ steps.baseline.outputs.mode }}"));
 	assert.match(demos, /run: node scripts\/check-pages\.mjs\n +- name: Package the exact checked Pages inventory\n +run: npm run demos:archive/u);
 	assert.doesNotMatch(demos, /check-benchmarks|demos:verify|continue-on-error/u);
 	const budgets = await readFile(".github/workflows/demo-benchmarks.yml", "utf8");
@@ -40,11 +40,12 @@ test("the demo gallery uses the bounded current-documentation checkout", async (
 	const checkout = demos.split("      - name: Check out the exact revision\n")[1]
 		?.split("      - name:")[0];
 	assert.match(checkout
-		, /uses: actions\/checkout@v6\n {8}with:\n {10}fetch-depth: 1\n {10}filter: blob:none\n {10}persist-credentials: false\n {10}sparse-checkout: \$\{\{ env\.LEAN_BRIDGE_DOCUMENTATION_SPARSE_CHECKOUT \}\}\n {10}sparse-checkout-cone-mode: false\n/u);
+		, /uses: actions\/checkout@v6\n {8}with:\n {10}fetch-depth: 1\n {10}filter: blob:none\n {10}persist-credentials: false\n {10}sparse-checkout: \|\n {12}\/site\/ci-scope\.mjs\n {12}\/scripts\/pages-demo-scope\.mjs\n {10}sparse-checkout-cone-mode: false\n/u);
+	assert.ok(demos.includes('git sparse-checkout set --no-cone --stdin <<< "$LEAN_BRIDGE_DOCUMENTATION_SPARSE_CHECKOUT"'));
 	const cleanup = "Free hosted runner disk before bounded documentation checkout";
 	assert.equal(demos.split(cleanup).length - 1, 1);
 	assert.ok(demos.indexOf(cleanup)
-		< demos.indexOf("Check out the exact revision"));
+		< demos.indexOf("Materialize only the inputs for this check"));
 	assert.match(demos
 		, /jobs:\n {2}build:\n {4}runs-on: ubuntu-24\.04\n {4}timeout-minutes: 45\n {4}env:\n {6}LEAN_BRIDGE_RETAINED_CONTRACTS: deferred/u);
 	assert.match(packageDocument.scripts["test:docs"], /type-surface-docs\.test\.mjs/u);
@@ -62,7 +63,7 @@ test("the demo gallery uses the bounded current-documentation checkout", async (
 test("Pages inventories independent failures without running timing gates", async t => {
 	t.mock.method(console, "error", () => {});
 	t.mock.method(console, "log", () => {});
-	for(const reuse of [false, true])
+	for(const mode of ["full", "presentation"])
 	{
 		const commands = [];
 		const run = async (command, env) => {
@@ -71,20 +72,22 @@ test("Pages inventories independent failures without running timing gates", asyn
 				|| command.includes("site/browser-check.mjs") && env.SITE_BROWSERS === "firefox")
 				throw new Error("deliberate failure");
 		};
-		const results = await checkPages({ reuse, run });
-		assert.ok(commands.includes("npm --prefix integrations/vite test"));
+		const results = await checkPages({ mode, run });
+		assert.equal(commands.includes("npm --prefix integrations/vite test"), mode === "full");
 		assert.ok(commands.some(command => command.includes("eslint site site-smgen demos integrations/vite")));
 		assert.deepEqual(results.filter(row => row.status !== "passed").map(row => row.name),
-			["site:typecheck", "Proof: lean-dijkstra", "Navigation: firefox"]);
+			mode === "full" ? ["site:typecheck", "Proof: lean-dijkstra", "Navigation: firefox"]
+				: ["site:typecheck", "Navigation: firefox"]);
 		for(const { slug } of registry)
 		{
-			assert.ok(commands.includes("bash demos/" + slug + "/build.sh" + (reuse ? " --proof-only" : "")));
-			assert.ok(commands.some(command => command.includes("demos/" + slug + "/test.mjs")));
+			assert.equal(commands.includes("bash demos/" + slug + "/build.sh"), mode === "full");
+			assert.equal(commands.some(command => command.includes("demos/" + slug + "/test.mjs")), mode === "full");
 		}
-		for(const script of ["site:test:prepared", "test:docs:demo", "test:docs:proof", "site:check"])
+		for(const script of ["site:test:prepared", "test:docs:demo", "site:check"])
 			assert.ok(commands.includes("npm run " + script));
-		assert.ok(results.some(row => row.name === "Gallery: webkit" && row.status === "passed"));
-		assert.ok(commands.includes("node site/tutte-browser-check.mjs"));
+		assert.equal(commands.includes("npm run test:docs:proof"), mode === "full");
+		assert.ok(results.some(row => row.name === "Navigation: webkit" && row.status === "passed"));
+		assert.equal(commands.includes("node site/tutte-browser-check.mjs"), mode === "full");
 		assert.ok(!commands.some(command => /benchmark\.mjs|check-benchmarks|demos:verify|demos:archive/u.test(command)));
 	}
 });

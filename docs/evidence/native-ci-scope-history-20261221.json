@@ -299,27 +299,67 @@
       "previousSha256": "2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1"
     },
     {
-      "currentSha256": "64607cbec0dda73b6cdc758a0d31ec02de1bd180d993d5c342aa227235db1d4e",
+      "currentSha256": "07af52a3c7be6cacef8099de22373ffa9acccfe4c8a17b155e3c8990e6f2581b",
       "edits": [
+        {
+          "current": "run-name: Pages ${{ github.sha }}\n",
+          "previous": "",
+          "start": 31
+        },
         {
           "current": "    /integrations/vite/\n",
           "previous": "",
-          "start": 555
+          "start": 589
+        },
+        {
+          "current": "",
+          "previous": "      - name: Free hosted runner disk before bounded documentation checkout\n        run: |\n          df -h /\n          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL\n          df -h /\n",
+          "start": 1990
+        },
+        {
+          "current": "          sparse-checkout: |\n            /site/ci-scope.mjs\n            /scripts/pages-demo-scope.mjs\n",
+          "previous": "          sparse-checkout: ${{ env.LEAN_BRIDGE_DOCUMENTATION_SPARSE_CHECKOUT }}\n",
+          "start": 2171
+        },
+        {
+          "current": "      - name: Read guide edit dates without historical file contents\n        run: git fetch --no-tags --filter=blob:none --unshallow origin \"$GITHUB_SHA\"\n      - name: Check full change list against workflow coverage\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: node site/ci-scope.mjs\n      - name: Identify presentation-only changes since verified master\n        id: baseline\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: node scripts/pages-demo-scope.mjs\n      - name: Free hosted runner disk before bounded documentation checkout\n        run: |\n          df -h /\n          if (( $(df -Pk / | awk 'NR==2 {print $4}') >= 24 * 1024 * 1024 )); then exit 0; fi\n          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL\n          df -h /\n      - name: Materialize only the inputs for this check\n        env:\n          PAGES_MODE: ${{ steps.baseline.outputs.mode }}\n        run: |\n          if [[ \"$PAGES_MODE\" == verified-merge ]]; then\n            git sparse-checkout set --no-cone '/*' '!/*/' '/.github/' '/site/' '/site-smgen/' '/demos/' '/scripts/' '/src/' '/docs/' '!/docs/evidence/*' '/docs/evidence/benchmark-runs.json' '/integrations/vite/package-lock.json'\n          else\n            git sparse-checkout set --no-cone --stdin <<< \"$LEAN_BRIDGE_DOCUMENTATION_SPARSE_CHECKOUT\"\n          fi\n",
+          "previous": "",
+          "start": 2316
         },
         {
           "current": "            integrations/vite/package-lock.json\n",
-          "previous": "",
-          "start": 2744
+          "previous": "      - name: Read guide edit dates without historical file contents\n        run: git fetch --no-tags --filter=blob:none --unshallow origin \"$GITHUB_SHA\"\n      - name: Identify presentation-only changes since verified master\n        id: baseline\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: node scripts/pages-demo-scope.mjs\n",
+          "start": 3950
         },
         {
-          "current": "      - name: Check full change list against workflow coverage\n        env:\n          GH_TOKEN: ${{ github.token }}\n        run: node site/ci-scope.mjs\n",
+          "current": "          if [[ -f integrations/vite/package.json ]]; then npm --prefix integrations/vite ci --ignore-scripts; fi\n",
           "previous": "",
-          "start": 2946
+          "start": 4136
         },
         {
-          "current": "          npm --prefix integrations/vite ci --ignore-scripts\n",
+          "current": "        if: steps.baseline.outputs.mode == 'full'\n",
+          "previous": "        if: steps.baseline.outputs.reuse != 'true'\n",
+          "start": 4306
+        },
+        {
+          "current": "",
+          "previous": "      - name: Bootstrap only the pinned Lean compiler\n        if: steps.baseline.outputs.reuse == 'true'\n        run: bash scripts/bootstrap-toolchains.sh --lean-only\n",
+          "start": 4387
+        },
+        {
+          "current": "        if: steps.baseline.outputs.mode != 'verified-merge'\n",
           "previous": "",
-          "start": 3428
+          "start": 4568
+        },
+        {
+          "current": "      - name: Install browser for merged site rendering and smoke tests\n        if: steps.baseline.outputs.mode == 'verified-merge'\n        timeout-minutes: 20\n        run: bash scripts/install-playwright-browsers.sh chromium\n",
+          "previous": "",
+          "start": 4709
+        },
+        {
+          "current": "          PAGES_MODE: ${{ steps.baseline.outputs.mode }}\n",
+          "previous": "          REUSE_DEMOS: ${{ steps.baseline.outputs.reuse }}\n",
+          "start": 5321
         }
       ],
       "path": ".github/workflows/demos-pages.yml",
@@ -636,7 +676,7 @@
       "previousSha256": "01184b3e64329202a15f249d48af61d611fcea4a5be4562c4f8b1f410ab414af"
     },
     {
-      "currentSha256": "93eca00a1e11b7e7498ea448a89d793922d849e57b0f631110bdef9a5b1bc884",
+      "currentSha256": "8b04e468bda2754241fa6ac36ae537576548d1bfd0b3af084df8c813c7aa4a05",
       "edits": [
         {
           "current": "Install PHP 8.1 or newer with YAML and XMLWriter, Pandoc, Bash, and GNU findutils. Chromium renders a social preview image for each public page. Use a full Git history for guide dates in the sitemap and RSS feed. Pages fetches commit and tree metadata without historical blobs.\n",
@@ -649,14 +689,19 @@
           "start": 1520
         },
         {
-          "current": "Changes confined to `site/`, `site-smgen/`, `demos/`, `integrations/vite/`, `scripts/build-demos-site.mjs`, and documentation Markdown outside `docs/evidence/` skip the repository-wide core, downstream consumer, reproducibility, and performance suites. Pages still runs site lint, Vite integration tests, type table checks, proof checks, and browser tests. Topic-specific workflows can still run.\n\nA library change, an evidence update, or an unrecognized path brings back the full applicable suites. Tags and manual runs keep their existing coverage. For changes larger than 300 paths, `site/ci-scope.mjs` compares the full Git diff with the workflows GitHub started. If a required workflow is missing, split the change before publishing.\n\nWasm reuse has a narrower rule. For guide Markdown, styles, layout templates, and selected documentation browser tests, CI compares the checkout with a successful Pages run on `master`. If only [allowlisted files](../../scripts/pages-demo-scope.mjs) changed since that ancestor, it reuses the identical committed Wasm and adapters. Lean still checks every proof and test and regenerates the receipts. Both paths check runtime behavior, generated files, and the assembled site in Chromium, Firefox, and WebKit.\n",
+          "current": "Changes confined to `site/`, `site-smgen/`, `demos/`, `integrations/vite/`, `scripts/build-demos-site.mjs`, and documentation Markdown outside `docs/evidence/` skip the repository-wide core, downstream consumer, reproducibility, and performance suites. Topic-specific workflows can still run.\n\nA library change, an evidence update, or an unrecognized path brings back the full applicable suites. Tags and manual runs keep their existing coverage. For changes larger than 300 paths, `site/ci-scope.mjs` compares the full Git diff with the workflows GitHub started. If a required workflow is missing, split the change before publishing.\n\nThe Pages summary names the checks that ran:\n\n- **Full.** Changes to demos, browser tests, build tools, or any other file outside the [presentation list](../../scripts/pages-demo-scope.mjs) run the proof, runtime, benchmark lifecycle, and browser suites. Manual dispatches and missing baselines also select this mode.\n- **Presentation.** If only guides, styles, or layout templates changed since a successful Pages deployment on `master`, CI reuses the committed proof receipts and packages. It checks the documentation, types, links, search, and layouts. Chromium, Firefox, and WebKit run concurrently on hosted runners.\n- **Verified merge.** For a presentation change, CI compares the Git tree and both parents on `master` with the successful PR test merge. An exact match lets it skip duplicate PR tests. If the comparison fails, it runs the presentation checks again.\n\nEvery mode renders a new site for the checkout’s commit, checks the assembled inventory, and runs the SMGen checks in Chromium, including loading each workbench and its proof. Only the archive built on `master` goes to the deployment gate.\n",
           "previous": "For guide Markdown, styles, layout templates, and selected documentation browser tests, CI compares the checkout with a successful Pages run on `master`. If only [allowlisted files](../../scripts/pages-demo-scope.mjs) changed since that ancestor, it reuses the identical committed Wasm and adapters. Lean still checks every proof and test and regenerates the receipts. Both paths check runtime behavior, generated files, and the assembled site in Chromium, Firefox, and WebKit.\n",
           "start": 6229
         },
         {
+          "current": "Run `npm run demos:verify` locally to rebuild the demo packages.\n",
+          "previous": "Any other change or an unavailable baseline triggers the full build. Use a manual dispatch to force recompilation, or run `npm run demos:verify` locally.\n",
+          "start": 8351
+        },
+        {
           "current": "## Check search visibility after deployment\n\n1. Compare the deployed `build-identity.json` with the approved artifact. Check that `sitemap.xml` returns XML and lists the public URLs under `/lean-bridge/`, excluding retired pages.\n2. Inspect the homepage, a consumer guide, and a demo with JavaScript disabled. Check the page title, description, canonical URL, social image, and links. The demo should show its code, caller, and proof before the interactive checker starts.\n3. Run Lighthouse in mobile mode on the same three pages. Compare the reports with the previous release, especially layout shifts on guides and main-thread work on demos. Local runs measure the build, not the production network.\n4. For a new property or a changed sitemap URL, submit the sitemap in Google Search Console and Bing Webmaster Tools using the site owner's verified accounts. Check crawl errors and indexing reports after the crawlers revisit the site.\n\n",
           "previous": "",
-          "start": 9451
+          "start": 9861
         }
       ],
       "path": "docs/contributing/github-pages.md",
@@ -2638,7 +2683,7 @@
       "previousSha256": "03fb90240e7076a63830d681783562f9689c9d837b416e596008f0a1b1252a0f"
     },
     {
-      "currentSha256": "84eb0164437f0c80c0fa1f01bd303a50f57984a361b6addaa8f7ec25376dfbbf",
+      "currentSha256": "c12eb4c8feefb1d85003129b8d01efd5b885a4ec1d02d1b0812cd372da34eb05",
       "edits": [
         {
           "current": "\tassert.equal(sparse(demos), sparse(consumers)\n\t\t.replace(\"/site-smgen/README.md\", \"/site-smgen/\")\n\t\t.replace(\"    /demos/\\n\", \"    /demos/\\n    /integrations/vite/\\n\"));\n",
@@ -2646,9 +2691,49 @@
           "start": 1104
         },
         {
-          "current": "\t\tassert.ok(commands.includes(\"npm --prefix integrations/vite test\"));\n\t\tassert.ok(commands.some(command => command.includes(\"eslint site site-smgen demos integrations/vite\")));\n",
-          "previous": "",
-          "start": 4027
+          "current": "\tassert.ok(demos.includes(\"PAGES_MODE: ${{ steps.baseline.outputs.mode }}\"));\n",
+          "previous": "\tassert.ok(demos.includes(\"REUSE_DEMOS: ${{ steps.baseline.outputs.reuse }}\"));\n",
+          "start": 1578
+        },
+        {
+          "current": "\t\t, /uses: actions\\/checkout@v6\\n {8}with:\\n {10}fetch-depth: 1\\n {10}filter: blob:none\\n {10}persist-credentials: false\\n {10}sparse-checkout: \\|\\n {12}\\/site\\/ci-scope\\.mjs\\n {12}\\/scripts\\/pages-demo-scope\\.mjs\\n {10}sparse-checkout-cone-mode: false\\n/u);\n\tassert.ok(demos.includes('git sparse-checkout set --no-cone --stdin <<< \"$LEAN_BRIDGE_DOCUMENTATION_SPARSE_CHECKOUT\"'));\n",
+          "previous": "\t\t, /uses: actions\\/checkout@v6\\n {8}with:\\n {10}fetch-depth: 1\\n {10}filter: blob:none\\n {10}persist-credentials: false\\n {10}sparse-checkout: \\$\\{\\{ env\\.LEAN_BRIDGE_DOCUMENTATION_SPARSE_CHECKOUT \\}\\}\\n {10}sparse-checkout-cone-mode: false\\n/u);\n",
+          "start": 2227
+        },
+        {
+          "current": "\t\t< demos.indexOf(\"Materialize only the inputs for this check\"));\n",
+          "previous": "\t\t< demos.indexOf(\"Check out the exact revision\"));\n",
+          "start": 2775
+        },
+        {
+          "current": "\tfor(const mode of [\"full\", \"presentation\"])\n",
+          "previous": "\tfor(const reuse of [false, true])\n",
+          "start": 3755
+        },
+        {
+          "current": "\t\tconst results = await checkPages({ mode, run });\n\t\tassert.equal(commands.includes(\"npm --prefix integrations/vite test\"), mode === \"full\");\n\t\tassert.ok(commands.some(command => command.includes(\"eslint site site-smgen demos integrations/vite\")));\n",
+          "previous": "\t\tconst results = await checkPages({ reuse, run });\n",
+          "start": 4130
+        },
+        {
+          "current": "\t\t\tmode === \"full\" ? [\"site:typecheck\", \"Proof: lean-dijkstra\", \"Navigation: firefox\"]\n\t\t\t\t: [\"site:typecheck\", \"Navigation: firefox\"]);\n",
+          "previous": "\t\t\t[\"site:typecheck\", \"Proof: lean-dijkstra\", \"Navigation: firefox\"]);\n",
+          "start": 4467
+        },
+        {
+          "current": "\t\t\tassert.equal(commands.includes(\"bash demos/\" + slug + \"/build.sh\"), mode === \"full\");\n\t\t\tassert.equal(commands.some(command => command.includes(\"demos/\" + slug + \"/test.mjs\")), mode === \"full\");\n",
+          "previous": "\t\t\tassert.ok(commands.includes(\"bash demos/\" + slug + \"/build.sh\" + (reuse ? \" --proof-only\" : \"\")));\n\t\t\tassert.ok(commands.some(command => command.includes(\"demos/\" + slug + \"/test.mjs\")));\n",
+          "start": 4642
+        },
+        {
+          "current": "\t\tfor(const script of [\"site:test:prepared\", \"test:docs:demo\", \"site:check\"])\n",
+          "previous": "\t\tfor(const script of [\"site:test:prepared\", \"test:docs:demo\", \"test:docs:proof\", \"site:check\"])\n",
+          "start": 4844
+        },
+        {
+          "current": "\t\tassert.equal(commands.includes(\"npm run test:docs:proof\"), mode === \"full\");\n\t\tassert.ok(results.some(row => row.name === \"Navigation: webkit\" && row.status === \"passed\"));\n\t\tassert.equal(commands.includes(\"node site/tutte-browser-check.mjs\"), mode === \"full\");\n",
+          "previous": "\t\tassert.ok(results.some(row => row.name === \"Gallery: webkit\" && row.status === \"passed\"));\n\t\tassert.ok(commands.includes(\"node site/tutte-browser-check.mjs\"));\n",
+          "start": 4976
         }
       ],
       "path": "tests/documentation-demo-api.test.mjs",
@@ -2670,6 +2755,18 @@
       ],
       "path": "tests/documentation.test.mjs",
       "previousSha256": "3ce7d5489005fbd9ed568ff01bdee4818bfac667992d860d1965166aa0579eea"
+    },
+    {
+      "currentSha256": "ae446a97ddf19599d2edfcc70463e5bdb7873deaeaced28e9d12215151646a58",
+      "edits": [
+        {
+          "current": "\t\tconst gate = path.endsWith(\"/demos-pages.yml\")\n\t\t\t? \"        if: steps.baseline.outputs.mode != 'verified-merge'\\n\" : \"\";\n\t\tassert.equal(step, `        timeout-minutes: 20\\n${gate}        run: ${installer}\\n`, `${path} ${job}`);\n",
+          "previous": "\t\tassert.equal(step, `        timeout-minutes: 20\\n        run: ${installer}\\n`, `${path} ${job}`);\n",
+          "start": 6914
+        }
+      ],
+      "path": "tests/helpers/bounded-apt-tests.mjs",
+      "previousSha256": "da360ca2b80f9494d846bbb347a599cc91dd96aa62f83412aa13b802fcef4c74"
     },
     {
       "currentSha256": "fcbd2198f2fc266cad5dad19e2ab8fe8c93984d645c2b5e1d76d63a8a673e156",

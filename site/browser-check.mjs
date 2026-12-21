@@ -21,6 +21,7 @@ import { checkHeroNavigation } from "./hero-browser-check.mjs";
 import { waitForWorkbench } from "./workbench-readiness.mjs";
 
 const root = resolve(process.env.SITE_ARTIFACT_ROOT ?? "build/github-pages");
+const presentation = process.env.PAGES_MODE === "presentation";
 const identity = JSON.parse(await readFile(resolve(root, "build-identity.json"), "utf8"));
 const server = await startSiteServer({ root, base: identity.siteBase });
 const report = { createdAt: new Date().toISOString(), base: identity.siteBase, status: "running", engines: [], checks: [], performance: [] };
@@ -108,7 +109,7 @@ const measurePage = async (browser, route, engine) => {
 		}));
 		report.performance.push({ engine, route, javascriptGzipBytes, javascriptBudgetBytes, ...timing });
 		await checkLayout(page);
-		if(engine === "chromium")
+		if(engine === "chromium" && !presentation)
 		{
 			const name = route.replaceAll("/", "-");
 			for(const width of [390, 1440])
@@ -247,14 +248,16 @@ try
 			});
 			if(engine === "chromium")
 			{
-				for(const script of [
+				const scripts = presentation ? ["site/search-browser-check.mjs", "site/docs-browser-check.mjs"] : [
 					"site/myers-browser-check.mjs", "site/proof-browser-check.mjs"
 					, "site/search-browser-check.mjs", "site/performance-check.mjs"
 					, "site/graph-browser-check.mjs"
 					, "site/workbench-browser-check.mjs"
 					, "site/workbench-recovery-check.mjs"
 					, "site/docs-browser-check.mjs"
-				]) {
+				];
+				for(const script of scripts)
+				{
 					await audit.check(engine, script, async () => {
 						const result = await execute(process.execPath, [resolve(script), server.url], {
 							timeout: /\/(?:workbench|docs)-browser-check/u.test(script) ? 600000 : 180000

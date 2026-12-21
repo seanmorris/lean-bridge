@@ -1,4 +1,5 @@
 name: Verified algorithm demos
+run-name: Pages ${{ github.sha }}
 
 on:
   push:
@@ -70,28 +71,16 @@ jobs:
       LEAN_BRIDGE_RETAINED_CONTRACTS: deferred
       LEAN_BRIDGE_SITE_BASE: /lean-bridge/
     steps:
-      - name: Free hosted runner disk before bounded documentation checkout
-        run: |
-          df -h /
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
-          df -h /
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
           fetch-depth: 1
           filter: blob:none
           persist-credentials: false
-          sparse-checkout: ${{ env.LEAN_BRIDGE_DOCUMENTATION_SPARSE_CHECKOUT }}
+          sparse-checkout: |
+            /site/ci-scope.mjs
+            /scripts/pages-demo-scope.mjs
           sparse-checkout-cone-mode: false
-      - name: Install Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: 22.23.2
-          cache: npm
-          cache-dependency-path: |
-            package-lock.json
-            site-smgen/package-lock.json
-            integrations/vite/package-lock.json
       - name: Read guide edit dates without historical file contents
         run: git fetch --no-tags --filter=blob:none --unshallow origin "$GITHUB_SHA"
       - name: Check full change list against workflow coverage
@@ -103,23 +92,49 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/pages-demo-scope.mjs
+      - name: Free hosted runner disk before bounded documentation checkout
+        run: |
+          df -h /
+          if (( $(df -Pk / | awk 'NR==2 {print $4}') >= 24 * 1024 * 1024 )); then exit 0; fi
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h /
+      - name: Materialize only the inputs for this check
+        env:
+          PAGES_MODE: ${{ steps.baseline.outputs.mode }}
+        run: |
+          if [[ "$PAGES_MODE" == verified-merge ]]; then
+            git sparse-checkout set --no-cone '/*' '!/*/' '/.github/' '/site/' '/site-smgen/' '/demos/' '/scripts/' '/src/' '/docs/' '!/docs/evidence/*' '/docs/evidence/benchmark-runs.json' '/integrations/vite/package-lock.json'
+          else
+            git sparse-checkout set --no-cone --stdin <<< "$LEAN_BRIDGE_DOCUMENTATION_SPARSE_CHECKOUT"
+          fi
+      - name: Install Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22.23.2
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            site-smgen/package-lock.json
+            integrations/vite/package-lock.json
       - name: Install dependencies
         run: |
           npm ci --ignore-scripts
           npm --prefix site-smgen ci --ignore-scripts
-          npm --prefix integrations/vite ci --ignore-scripts
+          if [[ -f integrations/vite/package.json ]]; then npm --prefix integrations/vite ci --ignore-scripts; fi
       - name: Bootstrap pinned Lean and Wasm toolchains
-        if: steps.baseline.outputs.reuse != 'true'
+        if: steps.baseline.outputs.mode == 'full'
         run: npm run bootstrap
-      - name: Bootstrap only the pinned Lean compiler
-        if: steps.baseline.outputs.reuse == 'true'
-        run: bash scripts/bootstrap-toolchains.sh --lean-only
       - name: Bound apt network waits
         uses: ./.github/actions/bounded-apt
         timeout-minutes: 1
       - name: Install browser audit engines
         timeout-minutes: 20
+        if: steps.baseline.outputs.mode != 'verified-merge'
         run: bash scripts/install-playwright-browsers.sh chromium firefox webkit
+      - name: Install browser for merged site rendering and smoke tests
+        if: steps.baseline.outputs.mode == 'verified-merge'
+        timeout-minutes: 20
+        run: bash scripts/install-playwright-browsers.sh chromium
       - name: Install SMGen render tools
         timeout-minutes: 10
         run: |
@@ -128,7 +143,7 @@ jobs:
           php -r 'exit(extension_loaded("yaml") && extension_loaded("xmlwriter") ? 0 : 1);'
       - name: Check all proofs, packages, documentation, and browser engines
         env:
-          REUSE_DEMOS: ${{ steps.baseline.outputs.reuse }}
+          PAGES_MODE: ${{ steps.baseline.outputs.mode }}
         run: node scripts/check-pages.mjs
       - name: Package the exact checked Pages inventory
         run: npm run demos:archive

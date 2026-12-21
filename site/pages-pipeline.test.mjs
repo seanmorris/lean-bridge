@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { setImmediate } from 'node:timers/promises';
 import test from 'node:test';
 import { checkPages, pagesExitCode } from '../scripts/check-pages.mjs';
-import { verifiedBaseline } from '../scripts/pages-demo-scope.mjs';
+import { checkedMerge, verifiedBaseline } from '../scripts/pages-demo-scope.mjs';
 
 const repo = 'seanmorris/lean-bridge';
 const sha = 'a'.repeat(40);
@@ -27,7 +27,7 @@ const commands = (files, run = baseline) => (command, args) => {
 test('only presentation changes after a successful master run can reuse tracked Wasm', () => {
 	const css = 'site/app/styles.css';
 	const files = [
-		css, 'site/docs-browser-check.mjs', 'docs/lean/setup.md'
+		css, 'docs/lean/setup.md'
 		, 'site-smgen/templates/gallery.php', 'demos/shared/site.css'
 	];
 	assert.equal(verifiedBaseline(env, commands(files)), baseline.head_sha);
@@ -38,7 +38,10 @@ test('only presentation changes after a successful master run can reuse tracked 
 		, 'demos/lean-myers/runtime/lean-myers.wasm'
 		, 'demos/lean-myers/runtime/proof-audit.json'
 		, 'scripts/bootstrap-toolchains.sh', 'lean-toolchain', 'package-lock.json'
-		, 'docs/evidence/receipt.md', 'new-file', 'site/app/x.css\nextra'
+		, 'docs/evidence/receipt.md'
+		, 'site/docs-browser-check.mjs'
+		, 'new-file'
+		, 'site/app/x.css\nextra'
 	])
 		assert.equal(verifiedBaseline(env, commands([file, css])), null, file);
 });
@@ -63,6 +66,67 @@ test('manual, missing, mismatched and inaccessible baselines require a full buil
 			return run(cmd, args);
 		}), null);
 	}
+});
+
+test('only the exact checked merge can skip repeat presentation audits', () => {
+	const tree = '1'.repeat(40), base = '2'.repeat(40), head = '3'.repeat(40);
+	const merge = '4'.repeat(40);
+	const context = { ...env, GITHUB_REF: 'refs/heads/master' };
+	const pr = { ...baseline, event: 'pull_request', head_sha: head, display_title: 'Pages ' + merge };
+	const commit = { sha: merge, tree: { sha: tree }, parents: [{ sha: base }, { sha: head }] };
+	const run = (row = pr, result = commit) => (cmd, args) => {
+		if(cmd === 'git') return [tree, base, head].join(' ');
+		return JSON.stringify(args[1].includes('git/commits') ? result : { workflow_runs: [row] });
+	};
+	assert.equal(checkedMerge(context, run()), true);
+	assert.equal(checkedMerge(env, run()), false);
+	for(const patch of [
+		{ conclusion: 'failure' }
+		, { head_repository: { full_name: 'other' } }
+		, { head_sha: sha }
+		, { display_title: 'Pages ../other' }
+		, { path: 'other' }
+		, { event: 'push' }
+	])
+		assert.equal(checkedMerge(context, run({ ...pr, ...patch })), false);
+	for(const patch of [{ tree: { sha } }, { parents: [{ sha: head }, { sha: base }] }, { sha }])
+		assert.equal(checkedMerge(context, run(pr, { ...commit, ...patch })), false);
+});
+
+test('a verified merge still assembles and checks its own artifact', async t => {
+	t.mock.method(console, 'log', () => {});
+	t.mock.method(console, 'error', () => {});
+	const results = await checkPages({
+		mode: 'verified-merge'
+		, run: async command => {
+			if(command.includes('site:check')) throw Error('invalid master build');
+		}
+	});
+	assert.deepEqual(results.map(r => r.name), [
+		'Site assembly', 'Site inventory'
+		, 'SMGen, search and discovery', 'Generated files'
+	]);
+	assert.equal(pagesExitCode(results), 1);
+	await assert.rejects(checkPages({ mode: 'no-checks' }), /Unknown Pages mode/u);
+});
+
+test('presentation audits use a bounded queue and drain it after a failure', async t => {
+	t.mock.method(console, 'log', () => {});
+	t.mock.method(console, 'error', () => {});
+	let peak = 0, active = 0;
+	const engines = [];
+	const run = async (args, options) => {
+		if(!args.includes('site/browser-check.mjs')) return;
+		engines.push(options.SITE_BROWSERS);
+		peak = Math.max(peak, ++active);
+		await setImmediate();
+		active--;
+		if(options.SITE_BROWSERS === 'firefox') throw Error('broken link');
+	};
+	const results = await checkPages({ mode: 'presentation', workers: 3, run });
+	assert.equal(peak, 3);
+	assert.deepEqual(engines.sort(), ['chromium', 'firefox', 'webkit']);
+	assert.equal(pagesExitCode(results), 1);
 });
 
 test('Pages waits for both browser suites and fails if either fails', async t => {

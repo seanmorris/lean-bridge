@@ -129,7 +129,9 @@ test("every three-engine browser step uses the bounded installer within 20 minut
 		const text = workflowJob(sources.get(path), job);
 		assert.ok(text, `${path} ${job}`);
 		const step = text.split(`      - name: ${name}\n`)[1]?.split("      - name: ")[0];
-		assert.equal(step, `        timeout-minutes: 20\n        run: ${installer}\n`, `${path} ${job}`);
+		const gate = path.endsWith("/demos-pages.yml")
+			? "        if: steps.baseline.outputs.mode != 'verified-merge'\n" : "";
+		assert.equal(step, `        timeout-minutes: 20\n${gate}        run: ${installer}\n`, `${path} ${job}`);
 	}
 	for(const [path, source] of sources)
 	{

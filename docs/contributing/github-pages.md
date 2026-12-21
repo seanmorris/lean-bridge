@@ -91,15 +91,21 @@ The tar contains the exact inventory, including `.nojekyll` and React navigation
 
 The [Pages workflow](../../.github/workflows/demos-pages.yml) runs on pull requests, pushes to `master`, and manual dispatches. Its summary lists each check as passed, failed, or blocked. Independent checks continue after a failure. If the site fails to build, checks that need the assembled files are blocked. Packaging requires every check to pass.
 
-Changes confined to `site/`, `site-smgen/`, `demos/`, `integrations/vite/`, `scripts/build-demos-site.mjs`, and documentation Markdown outside `docs/evidence/` skip the repository-wide core, downstream consumer, reproducibility, and performance suites. Pages still runs site lint, Vite integration tests, type table checks, proof checks, and browser tests. Topic-specific workflows can still run.
+Changes confined to `site/`, `site-smgen/`, `demos/`, `integrations/vite/`, `scripts/build-demos-site.mjs`, and documentation Markdown outside `docs/evidence/` skip the repository-wide core, downstream consumer, reproducibility, and performance suites. Topic-specific workflows can still run.
 
 A library change, an evidence update, or an unrecognized path brings back the full applicable suites. Tags and manual runs keep their existing coverage. For changes larger than 300 paths, `site/ci-scope.mjs` compares the full Git diff with the workflows GitHub started. If a required workflow is missing, split the change before publishing.
 
-Wasm reuse has a narrower rule. For guide Markdown, styles, layout templates, and selected documentation browser tests, CI compares the checkout with a successful Pages run on `master`. If only [allowlisted files](../../scripts/pages-demo-scope.mjs) changed since that ancestor, it reuses the identical committed Wasm and adapters. Lean still checks every proof and test and regenerates the receipts. Both paths check runtime behavior, generated files, and the assembled site in Chromium, Firefox, and WebKit.
+The Pages summary names the checks that ran:
+
+- **Full.** Changes to demos, browser tests, build tools, or any other file outside the [presentation list](../../scripts/pages-demo-scope.mjs) run the proof, runtime, benchmark lifecycle, and browser suites. Manual dispatches and missing baselines also select this mode.
+- **Presentation.** If only guides, styles, or layout templates changed since a successful Pages deployment on `master`, CI reuses the committed proof receipts and packages. It checks the documentation, types, links, search, and layouts. Chromium, Firefox, and WebKit run concurrently on hosted runners.
+- **Verified merge.** For a presentation change, CI compares the Git tree and both parents on `master` with the successful PR test merge. An exact match lets it skip duplicate PR tests. If the comparison fails, it runs the presentation checks again.
+
+Every mode renders a new site for the checkout’s commit, checks the assembled inventory, and runs the SMGen checks in Chromium, including loading each workbench and its proof. Only the archive built on `master` goes to the deployment gate.
 
 The separate **Demo benchmarks** workflow measures the committed packages when a pull request or a push to `master` changes the demos or the benchmark workflow. Run `node demos/check-benchmarks.mjs` to reproduce those checks locally. A timing regression fails that workflow without blocking Pages. Pages still checks benchmark behavior and enforces the page size limits.
 
-Any other change or an unavailable baseline triggers the full build. Use a manual dispatch to force recompilation, or run `npm run demos:verify` locally.
+Run `npm run demos:verify` locally to rebuild the demo packages.
 
 Pull requests run the checks, package the site locally, and upload audit reports, but do not upload or deploy a Pages artifact. Non-pull-request runs upload the checked tar as `github-pages`, then a separate job deploys it to the `github-pages` environment. A manual dispatch can select a ref, so review that ref before starting a deployment.
 

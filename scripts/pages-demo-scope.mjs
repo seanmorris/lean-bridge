@@ -9,7 +9,6 @@ const presentation = [
 	/^docs\/(?!evidence\/).+\.md$/u
 	, /^(?:site\/app|demos|site-smgen)\/.+\.css$/u
 	, /^site-smgen\/templates\/[^/]+\.php$/u
-	, /^site\/(?:docs|header|sidebar|search)-browser-check\.mjs$/u
 ];
 const execute = (cmd, args) => execFileSync(cmd, args, { encoding: 'utf8', timeout: 30000 });
 
@@ -46,9 +45,45 @@ export function verifiedBaseline(env, run = execute)
 	}
 }
 
+/**
+ * Reuse checks, never files, from this exact two-parent merge. The workflow
+ * title records the synthetic checkout SHA; Actions head_sha is the topic tip.
+ *
+ * @param env - GitHub Actions context.
+ * @param run - Read-only command runner.
+ */
+export function checkedMerge(env, run = execute)
+{
+	const { GITHUB_REPOSITORY: repo, GITHUB_EVENT_NAME: event, GITHUB_SHA: sha, GITHUB_REF: ref } = env;
+	if(event !== 'push' || ref !== 'refs/heads/master') return false;
+	try
+	{
+		const [tree, base, head, extra] = run('git', ['show', '-s', '--format=%T %P', sha]).trim().split(' ');
+		if(extra || ![tree, base, head].every(id => /^[a-f0-9]{40}$/u.test(id))) return false;
+		const api = path => JSON.parse(run('gh', ['api', 'repos/' + repo + '/' + path]));
+		const runs = api('actions/workflows/demos-pages.yml/runs?event=pull_request&head_sha=' + head + '&status=success&per_page=10');
+		for(const pr of runs.workflow_runs)
+		{
+			const match = /^Pages ([a-f0-9]{40})$/u.exec(pr.display_title);
+			if(!match || pr.event !== 'pull_request' || pr.head_repository?.full_name !== repo
+				|| pr.path !== '.github/workflows/demos-pages.yml' || pr.conclusion !== 'success'
+				|| pr.head_sha !== head) continue;
+			const tested = api('git/commits/' + match[1]);
+			if(tested.sha === match[1] && tested.tree.sha === tree && tested.parents.length === 2
+				&& tested.parents[0].sha === base && tested.parents[1].sha === head) return true;
+		}
+	}
+	catch
+	{
+		console.warn('Cannot confirm the PR tree; running presentation checks again.');
+	}
+	return false;
+}
+
 if(process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url))
 {
 	const baseline = verifiedBaseline(process.env);
-	console.log(baseline ? 'Recheck proofs and reuse tracked Wasm from ' + baseline : 'Full demo rebuild');
-	appendFileSync(process.env.GITHUB_OUTPUT, 'reuse=' + Boolean(baseline) + '\n');
+	const mode = !baseline ? 'full' : checkedMerge(process.env) ? 'verified-merge' : 'presentation';
+	console.log('Pages checks:', mode, baseline ?? '');
+	appendFileSync(process.env.GITHUB_OUTPUT, 'mode=' + mode + '\n');
 }

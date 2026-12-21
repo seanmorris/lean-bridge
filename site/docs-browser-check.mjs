@@ -170,6 +170,7 @@ const checkGuide = async (page, noScript, guide) => {
 			if(container.overflowing) assert.match(container.overflowX, /^(?:auto|scroll)$/u);
 		}
 		layouts.push({ ...dimensions, containers });
+		if(process.env.PAGES_MODE === "presentation") continue;
 		await page.screenshot({ path: resolve(output, `${guide.id}-${width}.png`) });
 		if(width === 390 && containers.length)
 		{

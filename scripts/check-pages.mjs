@@ -19,11 +19,14 @@ const execute = ([command, ...args], env) => new Promise((accept, reject) => {
  * checks that read the assembled site depend on successful assembly.
  *
  * @param options Check dependencies.
- * @param options.reuse Whether the verified baseline permits proof-only builds.
+ * @param options.mode Scope established by pages-demo-scope, defaulting to full.
+ * @param options.workers Maximum simultaneous browser suites on this runner.
  * @param options.run Child runner, injectable for failure-path tests.
  */
-export async function checkPages({ reuse = false, run = execute } = {})
+export async function checkPages({ mode = "full", workers = 2, run = execute } = {})
 {
+	if(!["full", "presentation", "verified-merge"].includes(mode)) throw Error("Unknown Pages mode");
+	if(!Number.isInteger(workers) || workers < 1 || workers > 3) throw Error("Invalid browser worker limit");
 	const results = [];
 	const check = async (name, command, env = {}, enabled = true) => {
 		const row = { name, status: "blocked" };
@@ -43,34 +46,48 @@ export async function checkPages({ reuse = false, run = execute } = {})
 			return false;
 		}
 	};
-	await check("Site lint", [
-		"npm", "exec", "--offline", "--", "eslint", "site", "site-smgen"
-		, "demos", "integrations/vite", "scripts/build-demos-site.mjs"
-	]);
-	await check("Vite integration", ["npm", "--prefix", "integrations/vite", "test"]);
-	for(const script of ["site:typecheck", "site:test:prepared", "test:docs:demo", "test:docs:proof"])
-		await check(script, ["npm", "run", script]);
-	for(const { slug } of demos)
-		await check("Proof: " + slug, ["bash", "demos/" + slug + "/build.sh", ...(reuse ? ["--proof-only"] : [])]);
-	const runtimes = demos.map(({ slug }) => "demos/" + slug + "/test.mjs");
-	await check("Demo runtimes", [
-		"node", "--test", "--test-concurrency=1"
-		, "demos/shared/node-benchmark.test.mjs", ...runtimes
-	]);
-	const built = await check("Site assembly", ["npm", "run", "demos:site"]);
-	await check("Site inventory", ["node", "--test", "demos/site.test.mjs"], {}, built);
-	await check("SMGen, search and discovery", ["npm", "run", "site:check"], {}, built);
-	// At most two browser processes at a time. A failure in one engine
-	// must not prevent running the other engines or the other audit.
-	for(const engine of ["chromium", "firefox", "webkit"])
+	if(mode !== "verified-merge")
 	{
-		const env = { DEMO_BROWSERS: engine, SITE_BROWSERS: engine, PAGES_AUDIT_ENGINE: engine };
-		await Promise.all([
-			check("Gallery: " + engine, ["node", "demos/browser-check.mjs"], env, built)
-			, check("Navigation: " + engine, ["node", "site/browser-check.mjs"], env, built)
+		await check("Site lint", [
+			"npm", "exec", "--offline", "--", "eslint", "site", "site-smgen"
+			, "demos", "integrations/vite", "scripts/build-demos-site.mjs"
+		]);
+		for(const script of ["site:typecheck", "site:test:prepared", "test:docs:demo"])
+			await check(script, ["npm", "run", script]);
+	}
+	if(mode === "full")
+	{
+		await check("Vite integration", ["npm", "--prefix", "integrations/vite", "test"]);
+		await check("test:docs:proof", ["npm", "run", "test:docs:proof"]);
+		for(const { slug } of demos)
+			await check("Proof: " + slug, ["bash", "demos/" + slug + "/build.sh"]);
+		const runtimes = demos.map(({ slug }) => "demos/" + slug + "/test.mjs");
+		await check("Demo runtimes", [
+			"node", "--test", "--test-concurrency=1"
+			, "demos/shared/node-benchmark.test.mjs", ...runtimes
 		]);
 	}
-	await check("Tutte interactions", ["node", "site/tutte-browser-check.mjs"], {}, built);
+	const built = await check("Site assembly", ["npm", "run", "demos:site"]);
+	await check("Site inventory", ["node", "--test", "demos/site.test.mjs"], {}, built);
+	// Start the longest audits first. Keep output filenames engine-specific
+	// and drain the queue even when an independent suite fails.
+	const queue = [];
+	if(mode !== "verified-merge")
+	{
+		for(const engine of ["chromium", "webkit", "firefox"])
+		{
+			const env = { DEMO_BROWSERS: engine, SITE_BROWSERS: engine, PAGES_AUDIT_ENGINE: engine };
+			if(mode === "full")
+				queue.push(() => check("Gallery: " + engine, ["node", "demos/browser-check.mjs"], env, built));
+			queue.push(() => check("Navigation: " + engine, ["node", "site/browser-check.mjs"],
+				{ ...env, PAGES_MODE: mode }, built));
+		}
+	}
+	queue.push(() => check("SMGen, search and discovery", ["npm", "run", "site:check"], {}, built));
+	if(mode === "full") queue.push(() => check("Tutte interactions", ["node", "site/tutte-browser-check.mjs"], {}, built));
+	await Promise.all(Array.from({ length: workers }, async () => {
+		while(queue.length) await queue.shift()();
+	}));
 	await check("Generated files", ["git", "diff", "--exit-code", "--", "demos"]);
 	return results;
 }
@@ -87,9 +104,10 @@ export function pagesExitCode(results)
 
 if(process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url))
 {
-	const results = await checkPages({ reuse: process.env.REUSE_DEMOS === "true" });
+	const mode = process.env.PAGES_MODE ?? "full";
+	const results = await checkPages({ mode, workers: process.env.GITHUB_ACTIONS === "true" ? 3 : 2 });
 	const summary = [
-		"### Pages verification", "", "| Check | Result |", "| --- | --- |"
+		"### Pages verification: " + mode, "", "| Check | Result |", "| --- | --- |"
 		, ...results.map(row => `| ${row.name} | ${row.status} |`), ""
 	].join("\n");
 	console.log(summary);
