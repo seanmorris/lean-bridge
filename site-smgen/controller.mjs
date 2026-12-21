@@ -16,7 +16,11 @@ let attempt = 0;
  */
 function start(element)
 {
+	// A rejected runtime call can also reject the enclosing mount promise.
+	let failed = false;
 	const dispose = mountSession(element, base, attempt, error => {
+		if(failed) return;
+		failed = true;
 		const message = document.createElement('div');
 		message.className = 'workbench-error';
 		message.setAttribute('role', 'alert');

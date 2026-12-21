@@ -31,7 +31,7 @@ assert.ok(base.pathname.endsWith("/"), "The site base URL must end with a slash"
 const variant = base.pathname === "/" ? "root" : "prefixed";
 const output = resolve("build/documentation-site-audit", variant);
 const groups = [...new Set(docPages.map(guide => guide.group))];
-const visibleGuides = docPages.filter(guide => !guide.legacy);
+const visibleGuides = docPages.filter(guide => !guide.legacy && !guide.demoGuide);
 const artifact = await fetch(new URL("build-identity.json", base), { signal: AbortSignal.timeout(30000) });
 assert.equal(artifact.status, 200, "The audit needs an assembled site identity");
 const identity = await artifact.json();
@@ -78,7 +78,7 @@ const checkContainedContent = async page => page.locator("article pre, article t
  * @param {typeof docPages[number]} guide Registry entry for the current guide.
  */
 const checkPagination = async (page, guide) => {
-	const sequence = guide.legacy ? [] : visibleGuides.filter(entry => entry.group === guide.group);
+	const sequence = visibleGuides.includes(guide) ? visibleGuides.filter(entry => entry.group === guide.group) : [];
 	const index = sequence.findIndex(entry => entry.route === guide.route);
 	const expected = [];
 	if(sequence[index - 1]) expected.push({ rel: "prev", href: target(sequence[index - 1].route) });
@@ -127,8 +127,8 @@ const checkGuide = async (page, noScript, guide) => {
 	}
 	assert.equal(await page.locator(".portfolio-nav").count(), 0, `${guide.id}: no legacy shell`);
 	const active = page.locator('.doc-navigation a[aria-current="page"]');
-	assert.equal(await active.count(), guide.legacy ? 0 : 1, `${guide.id}: active guide excludes compatibility pages`);
-	if(!guide.legacy) assert.equal(await active.getAttribute("href"), new URL(target(guide.route)).pathname);
+	assert.equal(await active.count(), visibleGuides.includes(guide) ? 1 : 0, `${guide.id}: only sidebar guides have active links`);
+	if(visibleGuides.includes(guide)) assert.equal(await active.getAttribute("href"), new URL(target(guide.route)).pathname);
 	assert.deepEqual(await page.locator(".doc-navigation nav > section > h2").allTextContents(), groups);
 	const article = normalize(await page.locator("main article").innerText());
 	assert.ok(article.length > (guide.legacy ? 100 : 500), `${guide.id}: complete article`);
@@ -180,7 +180,17 @@ const checkGuide = async (page, noScript, guide) => {
 	await checkPagination(page, guide);
 	assert.equal((await noScript.goto(target(guide.route))).status(), 200);
 	assert.equal(await noScript.locator("main article h1").isVisible(), true);
-	assert.equal(normalize(await noScript.locator("main article").innerText()), article,
+	// Only the interactive form needs JavaScript. Compare all remaining visible text.
+	let prose = article;
+	if(guide.id === "verified-data")
+	{
+		const lab = page.locator("main article form.constraint-lab");
+		assert.equal(await lab.isVisible(), true);
+		assert.equal(await noScript.locator("main article form.constraint-lab").getAttribute("hidden"), "");
+		await lab.evaluate(form => { form.hidden = true; });
+		prose = normalize(await page.locator("main article").innerText());
+	}
+	assert.equal(normalize(await noScript.locator("main article").innerText()), prose,
 		`${guide.id}: no-JS article matches the hydrated article`);
 	assert.equal(await noScript.locator(".doc-navigation").getAttribute("open"), "");
 	assert.equal(await noScript.locator(".doc-navigation a").count(), visibleGuides.length);

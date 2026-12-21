@@ -145,7 +145,9 @@ try
 		await hydrated(page);
 		const disclosure = page.locator(".doc-navigation");
 		const summary = disclosure.locator("summary");
-		assert.equal(await page.locator(".docs-sidebar nav a").count(), docPages.filter(guide => !guide.legacy).length, "One navigation tree without compatibility pages");
+		const sidebar = docPages.filter(guide => !guide.legacy && !guide.demoGuide);
+		assert.deepEqual(await page.locator(".docs-sidebar nav a").evaluateAll(links => links.map(link => link.href).sort()),
+			sidebar.map(guide => new URL(guide.route.slice(1), base).href).sort(), "Only sidebar guides appear in navigation");
 		await page.waitForFunction(() => !globalThis.document.querySelector(".doc-navigation").open);
 		assert.equal(await summary.isVisible(), true);
 		assert.equal(await page.locator("#doc-search").isVisible(), true);
