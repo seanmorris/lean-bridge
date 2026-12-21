@@ -72,4 +72,4 @@ Capabilities are reusable and never consumed. A puzzle with single-use keys, mut
 
 Documentation tests execute the example against compiled Lean and check all three outputs. The [demo suite](../../demos/lean-flood-fill/test.mjs) adds independent reachability and closure comparisons. The room editor's browser checks separately cover key placement, ledges, doors, and navigation restoration.
 
-Next, [check your graph adapter](trust-boundaries.md), [reuse the core](reusable-cores.md), or [inspect the live benchmark](benchmarks.md).
+Next, [check your graph adapter](trust-boundaries.md), [reuse the core](reusable-cores.md), or [try the flood fill demo](../../demos/lean-flood-fill/).

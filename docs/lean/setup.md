@@ -4,7 +4,7 @@ Choose the package backend before installing its build tools. All current source
 
 | Target | Author tools | Runtime preparation |
 | --- | --- | --- |
-| [JavaScript / TypeScript (npm)](../publish/npm.md) | Node 22, Git, and Nix or Docker. Use Lean 4.32.2 to check source locally. | The engine supplies the compiler. Use the prepared CLI's bundled Wasm runtime. |
+| [JavaScript / TypeScript (npm)](../publish/npm.md) | Node 22 and Git. Copied values use Docker or Nix. [Owned values](../publish/npm.md#build-owned-value-npm-packages) use the local SDK by default. IO, host imports, tasks, and async iterators require the local SDK. | Use the runtime for your npm profile. The isolated engine supplies its own compiler. |
 | Perl (CPAN) | Node 22, Lean 4.32.2, a C compiler, Git for locked Git dependencies, and the selected Perl interpreters on x86-64 Linux with glibc 2.38 or newer | The native build prepares its own matching Lean runtime and XS variants. |
 | Python | The C author tools plus Python 3.11 or newer; see [PyPI](../publish/pypi.md#build-an-ordinary-lean-project) | The wheel includes its native libraries and loads a shared runtime automatically. |
 | Rust | The C author tools, Rust 1.90+ and Cargo; see [Cargo](../publish/cargo.md#build-an-ordinary-lean-project) | The crate embeds its native libraries and loads a shared runtime automatically. |
@@ -49,7 +49,7 @@ The prepared CLI uses bundled inputs automatically. Leave `LEAN_BRIDGE_RUNTIME_R
 
 ## Select the build backend
 
-Compiler-backed `analyze` and npm component builds use Docker or Nix. Native Perl's build command uses its separate native engine. Analysis needs no shared Wasm runtime.
+Compiler-backed `analyze` and npm builds for copied values try Docker first, then native Nix. Analysis needs no shared Wasm runtime. For owned npm values, select either backend explicitly to use it instead of the local SDK. These settings do not switch native packages or PHP-Wasm to an isolated builder. The separate [Nix builder for Perl](../publish/cpan.md#build-an-ordinary-lean-project) runs from a Lean Bridge checkout.
 
 For Docker, start the daemon and select it:
 

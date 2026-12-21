@@ -26,7 +26,7 @@ If you own the Lean source, follow the [author tutorial](../lean/first-component
 | Long-lived session | Resource counts and memory after repeated creation and cleanup. |
 | Author or release workflow | Clean build, proof checks, package creation, and verification time. |
 
-Use your input distribution, including empty, dense, disconnected, repeated, and maximum-size cases where applicable. A warm solver microbenchmark cannot answer a cold-start or whole-feature question. The [benchmark guide](benchmarks.md) explains how to interpret the existing live results without inventing a general speedup.
+Use your input distribution, including empty, dense, disconnected, repeated, and maximum-size cases where applicable. Compare [startup and repeated calls](benchmarks.md) separately, then measure the complete feature.
 
 ## Define acceptance before replacing the call
 
