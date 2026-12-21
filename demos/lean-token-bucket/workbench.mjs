@@ -7,6 +7,7 @@
 import * as runtimeModule from "./runtime.mjs";
 import { mountBenchmark } from "./browser-benchmark.mjs";
 import { CREDITS_PER_TOKEN, EXAMPLE_CONFIG, EXAMPLE_REQUESTS, formatTime, formatTokens } from "./scenario.mjs";
+import { createUndoLine } from "../shared/undo-line.mjs";
 
 /**
  * Mount the existing editor within one route-owned scaffold.
@@ -392,6 +393,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 
 	const send = count => {
 		if(busy) return;
+		undo.edited();
 		try
 		{
 			example = null;
@@ -411,6 +413,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 	for(const button of root.querySelectorAll("[data-burst]")) scope.listen(button, "click", () => send(Number(button.dataset.burst)));
 	for(const button of root.querySelectorAll("[data-advance]")) scope.listen(button, "click", () => {
 		if(busy) return;
+		undo.edited();
 		stopClock();
 		example = null;
 		try
@@ -424,12 +427,33 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 	if(!scope.active) return; showError(error); }
 	});
 	scope.listen(elements["play-clock"], "click", () => {
+		undo.edited();
 		if(playing) stopClock();
 		else startClock();
 		renderBalance();
 	});
-	scope.listen(elements["reset-bucket"], "click", () => void reset());
-	scope.listen(elements["replay-example"], "click", () => void reset({ replay: true }));
+	const undo = createUndoLine(elements["scenario-copy"], {
+		text: elements["scenario-copy"]
+		, listen: scope.listen
+		, onDispose: scope.onDispose
+		, restored: "Restored the previous requests and settings."
+		, restore: snapshot => {
+			({ capacity, rate, cost } = snapshot);
+			elements.capacity.value = String(capacity);
+			elements.rate.value = String(rate);
+			elements["request-cost"].value = String(cost);
+			void reset({ restore: snapshot });
+		}
+	});
+	const keep = message => { if(requestCount) undo.replaced(message, structuredClone(snapshot())); };
+	scope.listen(elements["reset-bucket"], "click", () => {
+		keep("Refilled the bucket and cleared the requests.");
+		void reset();
+	});
+	scope.listen(elements["replay-example"], "click", () => {
+		keep("Replaying the example burst.");
+		void reset({ replay: true });
+	});
 	for(const name of ["capacity", "rate"])
 	{
 		scope.listen(elements[name], "input", () => {
@@ -437,12 +461,14 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 			elements[`${name}-value`].textContent = name === "capacity" ? `${value} tokens` : `${value} ${value === 1 ? "token" : "tokens"} / second`;
 		});
 		scope.listen(elements[name], "change", () => {
+			keep("The new setting starts a full bucket and clears the requests.");
 			capacity = Number(elements.capacity.value);
 			rate = Number(elements.rate.value);
 			void reset();
 		});
 	}
 	scope.listen(elements["request-cost"], "change", () => {
+		undo.edited();
 		cost = Math.min(20, Math.max(1, Math.round(Number(elements["request-cost"].value) || 1)));
 		elements["request-cost"].value = String(cost);
 		example = null;

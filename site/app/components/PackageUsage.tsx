@@ -5,14 +5,15 @@
  * @file
  */
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { StaticSources } from "./DemoSources";
+import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { highlightSource } from "../../../demos/shared/proof-services.mjs";
 import { assetHref } from "../urls";
 import { demoBySlug } from "./DemoIntro";
 import "./demo-frame.css";
 
-/** Text fetched from the demo's published artifacts once the page is running. */
-interface PackageFacts
+/** Walkthrough text read at build time or fetched in the standalone React site. */
+export interface PackageFacts
 {
 	/** Package name recorded by the generated-package build. */
 	name: string;
@@ -53,11 +54,11 @@ export function DemoPackage({ slug }: { slug: string })
 	const { module, artifactBase } = demoBySlug(slug);
 	const id = slug.replace(/^lean-/u, "");
 	const section = useRef<HTMLElement>(null);
-	const [facts, setFacts] = useState<PackageFacts>();
+	const [facts, setFacts] = useState<PackageFacts | undefined>(useContext(StaticSources)?.facts);
 	const [failed, setFailed] = useState(false);
 	useEffect(() => {
 		const target = section.current;
-		if(!target) return;
+		if(!target || facts) return;
 		const controller = new AbortController();
 		const base = assetHref(artifactBase);
 		const read = async (file: string) => {
@@ -95,7 +96,7 @@ export function DemoPackage({ slug }: { slug: string })
 			globalThis.removeEventListener("pagehide", hide);
 			globalThis.removeEventListener("pageshow", observe);
 		};
-	}, [artifactBase, module]);
+	}, [artifactBase, module, facts]);
 	const commands = "lean-bridge build --project demos/lean-" + id + " --target npm --output release\n"
 		+ "lean-bridge verify --receipt release/package-set-receipt.json\n"
 		+ "npm install ./release/packages/npm/*.tgz";
@@ -135,7 +136,7 @@ export function DemoPackage({ slug }: { slug: string })
 					<summary>All generated declarations</summary>
 					<pre tabIndex={0} aria-label="All generated TypeScript declarations">{facts?.types ?? pending}</pre>
 				</details>
-				<p><a href={assetHref("/docs/consume/javascript/")}>Use a package from JavaScript or TypeScript</a></p>
+				<p><a href={assetHref("/docs/consume/javascript-typescript/")}>Use a package from JavaScript or TypeScript</a></p>
 			</li>
 		</ol>
 		{facts && <p className="usage-receipt">Verified package receipt, SHA-256 <code>{facts.receipt}</code></p>}

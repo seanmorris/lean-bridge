@@ -4,7 +4,8 @@
  * @file
  */
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { StaticSources } from "./DemoSources";
+import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import {
 	buildLeanWebUrl, buildWasmUrl, highlightSource, loadProofSources
@@ -64,6 +65,7 @@ const ProofViewerMount = ({ artifactBase, config }: ProofViewerProps) => {
 	const coreTab = config.coreTab ?? config.core;
 	const tabs = [{ name: config.proof, label: "Proof" }, { name: coreTab, label: "Core" }];
 	const supporting = proofSourceNames(config).filter(name => name !== config.proof && name !== coreTab);
+	const preview = useContext(StaticSources)?.files[config.proof];
 	const source = state.sources.get(activeSource);
 	const highlighted = useMemo(() => source === undefined ? "" : highlightSource(source), [source]);
 
@@ -224,19 +226,20 @@ const ProofViewerMount = ({ artifactBase, config }: ProofViewerProps) => {
 					<option value="">Supporting sources</option>
 					{supporting.map(name => <option key={name} value={name}>{config.sourceLabels?.[name] ?? name}</option>)}
 				</select>}</div><div className="source-meta"><span id="source-label">{activeSource}</span>
-				<span id="source-stats">{source === undefined ? state.phase === "failed" ? "Source unavailable" : "Loading…"
+				<span id="source-stats">{source === undefined ? state.phase === "failed" ? "Source unavailable" : preview ? "Build source" : "Loading…"
 					: `${source.split("\n").length} lines · ${new TextEncoder().encode(source).length} bytes`}</span>
 				<button {...proofControlAttributes} id="copy-source" type="button" disabled={!available} title={copyTitle} onClick={() => void copy()}>{copyLabel}</button>
 			</div></div><pre id="proof-code" className="proof-code" role="tabpanel" tabIndex={0}
-				aria-label="Syntax-highlighted Lean source" aria-busy={state.phase === "loading"}
-				dangerouslySetInnerHTML={{ __html: source === undefined
-					? state.phase === "failed" ? "The Lean source could not be loaded. Reload to try again."
-						: '<span class="code-loading">Loading checked source…</span>' : highlighted }} />
+				aria-label="Lean source" aria-busy={state.phase === "loading"}
+				{...(source === undefined
+					? { children: state.phase === "failed" ? "The Lean source could not be loaded. Reload to try again."
+						: preview ?? "Loading checked source…" }
+					: { dangerouslySetInnerHTML: { __html: highlighted } })} />
 		</div><aside className="proof-audit"><div className="audit-mark" aria-hidden="true">✓</div>
 			<h3>Build receipt</h3>
 			<p className="audit-copy">The receipt binds this exact source to the proof-checking build. It is verified again in your browser with SHA-256.</p>
-			<dl><div><dt>Status</dt><dd id="audit-status" role="status" className={`audit-value ${state.phase === "verified" ? "verified" : state.phase === "failed" ? "failed" : ""}`} title={state.error}>
-				{state.phase === "verified" ? "Source matches checked build" : state.phase === "failed" ? "Proof receipt unavailable" : "Verifying source…"}</dd></div>
+			<dl><div><dt>Status</dt><dd id="audit-status" aria-live="polite" className={`audit-value ${state.phase === "verified" ? "verified" : state.phase === "failed" ? "failed" : ""}`} title={state.error}>
+				{state.phase === "verified" ? "Source matches checked build" : state.phase === "failed" ? "Proof receipt unavailable" : state.phase === "waiting" ? "Not checked in this browser" : "Verifying source…"}</dd></div>
 			<div><dt>Checker</dt><dd id="audit-checker">{state.checker}</dd></div>
 			<div><dt>Audited theorems</dt><dd id="theorem-count">{state.phase === "verified" ? state.count : "—"}</dd></div></dl>
 			<div className="checker-actions"><button {...proofControlAttributes} id="launch-wasm" type="button" className="launch-lean"
@@ -265,5 +268,7 @@ const ProofViewerMount = ({ artifactBase, config }: ProofViewerProps) => {
 export const ProofViewer = ({ artifactBase, config }: ProofViewerProps) => {
 	const identity = JSON.stringify(config);
 	const stableConfig = useMemo(() => JSON.parse(identity) as ProofViewerConfig, [identity]);
-	return <ProofViewerMount key={`${artifactBase}:${identity}`} artifactBase={artifactBase} config={stableConfig} />;
+	const viewer = <ProofViewerMount key={`${artifactBase}:${identity}`} artifactBase={artifactBase} config={stableConfig} />;
+	if(!useContext(StaticSources)?.standaloneProof) return viewer;
+	return <div style={{ display: "contents" }} data-proof-config={identity}>{viewer}</div>;
 };

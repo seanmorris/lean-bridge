@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    "Constraints"
+  ],
+  "exports": [
+    "Constraints.width",
+    "Constraints.remaining",
+    "Constraints.sumThree",
+    "Constraints.post",
+    "Constraints.allocated"
+  ],
+  "contracts": {
+    "Constraints.width": {
+      "parameters": [
+        {
+          "ownership": "copy",
+          "lifetime": null,
+          "refinement": {
+            "constructor": "Constraints.mkInterval"
+          }
+        }
+      ],
+      "result": {
+        "ownership": "copy",
+        "lifetime": null
+      }
+    },
+    "Constraints.remaining": {
+      "parameters": [
+        {
+          "ownership": "copy",
+          "lifetime": null,
+          "refinement": {
+            "constructor": "Constraints.mkPercent"
+          }
+        }
+      ],
+      "result": {
+        "ownership": "copy",
+        "lifetime": null
+      }
+    },
+    "Constraints.sumThree": {
+      "parameters": [
+        {
+          "ownership": "copy",
+          "lifetime": null,
+          "refinement": {
+            "constructor": "Constraints.mkTriple"
+          }
+        }
+      ],
+      "result": {
+        "ownership": "copy",
+        "lifetime": null
+      }
+    },
+    "Constraints.post": {
+      "parameters": [
+        {
+          "ownership": "copy",
+          "lifetime": null,
+          "refinement": {
+            "constructor": "Constraints.mkEntry"
+          }
+        }
+      ],
+      "result": {
+        "ownership": "copy",
+        "lifetime": null
+      }
+    },
+    "Constraints.allocated": {
+      "parameters": [
+        {
+          "ownership": "copy",
+          "lifetime": null,
+          "refinement": {
+            "constructor": "Constraints.mkSplit"
+          }
+        }
+      ],
+      "result": {
+        "ownership": "copy",
+        "lifetime": null
+      }
+    }
+  },
+  "targets": {
+    "npm": {
+      "name": "@lean-gallery/constraints",
+      "version": "1.0.0"
+    }
+  }
+}

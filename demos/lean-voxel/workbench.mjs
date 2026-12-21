@@ -1,6 +1,7 @@
 /** @file Isometric beam and an editable horizontal slice. */
 import { trace } from "./runtime.mjs";
 import { pack, unpack } from "./reference.mjs";
+import { createUndoLine } from "../shared/undo-line.mjs";
 
 /**
  * Attach controls and own the lifetime of the live simulation.
@@ -11,7 +12,7 @@ import { pack, unpack } from "./reference.mjs";
 export function mount(root, busy)
 {
 	root.innerHTML = `<div class="toolbar"><button class="primary" data-play>Replay</button><button data-step>Step</button>
- <button data-reset>Reset</button><button data-clear>Clear walls</button><button data-tie>Corner crossing</button></div>
+ <button data-reset>Reset</button><button data-clear>Clear walls</button><button data-tie>Corner-crossing example</button></div>
  <div class="split"><div class="surface"><h2>Exact traversal</h2><svg viewBox="0 0 520 365" aria-label="Isometric laser path"></svg>
  <output></output></div><div class="surface"><div class="toolbar"><select aria-label="Edit tool"><option>Wall</option><option>Emitter</option><option>Target</option></select>
  <label>Layer <input type="range" min="0" max="3" value="1"><b>1</b></label></div>
@@ -22,6 +23,18 @@ export function mount(root, busy)
 		,grid = $(".grid");
 	let a, b, walls, route, limit, timer, drawing;
 	const layer = () => +$("input").value;
+	const scene = () => ({ a: [...a], b: [...b], walls: new Set(walls), layer: layer() });
+	// Reset, Clear walls, and the example replace the reader's beam and walls; Undo brings them back.
+	const undo = createUndoLine($(".toolbar"), {
+		position: "afterend"
+		, restored: "Restored the previous beam and walls."
+		, restore: (before) => {
+			stop();
+			({ a, b, walls } = before);
+			$("input").value = before.layer;
+			update();
+		}
+	});
 	const project = ([x, y, z]) => [235 + (x - y) * 25, 116 + (x + y) * 12 - z * 23];
 	/** Stop playback and release the benchmark scheduler. */
 	function stop()
@@ -139,6 +152,7 @@ export function mount(root, busy)
 		const xyz = [i % 10, Math.floor(i / 10), layer()]
 			,id = pack(xyz);
 		stop();
+		undo.edited();
 		if($("select").selectedIndex)
 		{
 			const start = $("select").selectedIndex === 1;
@@ -173,12 +187,17 @@ export function mount(root, busy)
 	}
 	$("input").oninput = draw;
 	$("[data-clear]").onclick = () => {
+		undo.replaced("Cleared every wall.", scene());
 		stop();
 		walls.clear();
 		update();
 	};
-	$("[data-reset]").onclick = reset;
+	$("[data-reset]").onclick = () => {
+		undo.replaced("Reset the beam and walls to the start.", scene());
+		reset();
+	};
 	$("[data-tie]").onclick = () => {
+		undo.replaced("Loaded the corner-crossing example.", scene());
 		stop();
 		a = [0, 0, 1];
 		b = [7, 7, 1];

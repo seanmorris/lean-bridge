@@ -152,13 +152,13 @@ export default function Demo()
 							</div>
 							<div>
 								<button id="healthy-preset" className="secondary">
-									{"Healthy pipeline"}
+									{"Reset example"}
 								</button>
 								<button id="cycle-preset">
 									{"Introduce a cycle"}
 								</button>
 								<button id="new-graph" className="secondary">
-									{"New graph"}
+									{"Random graph"}
 								</button>
 							</div>
 						</div>
@@ -175,9 +175,11 @@ export default function Demo()
 							</svg>
 							<div id="task-layer" className="task-layer" data-workbench-leaf=""/>
 						</div>
-						<p className="graph-hint">
-							{"Drag cards to arrange them. Click any dependency line to remove it."}
-						</p>
+						<div className="graph-hint">
+							<p>
+								{"Drag cards to arrange them. Click any dependency line to remove it."}
+							</p>
+						</div>
 					</div>
 					<aside className="task-editor">
 						<div>

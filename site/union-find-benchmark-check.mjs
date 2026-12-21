@@ -33,7 +33,7 @@ export const checkUnionFindBenchmarkScheduling = async (browser, baseURL) => {
 				export * from "./runtime.mjs?original";
 				import { preparePartition as prepare } from "./runtime.mjs?original";
 				const audit = globalThis.unionBenchmarkAudit = { prepared: 0, released: 0, calls: 0, concurrent: 0, firstPreparation: null };
-				const running = () => !document.querySelector("#pause").disabled;
+				const running = () => !globalThis.document.querySelector("#pause").disabled;
 				export async function preparePartition(request) {
 					audit.prepared++;
 					audit.firstPreparation ??= { running: running(), filling: document.querySelectorAll(".site.filling").length };
@@ -52,12 +52,37 @@ export const checkUnionFindBenchmarkScheduling = async (browser, baseURL) => {
 		await page.locator('.demo-card a[href$="/demos/lean-union-find/"]').click();
 		await page.waitForFunction(() => /^\d/u.test(globalThis.document.querySelector("#runtime")?.textContent ?? ""));
 		await page.waitForFunction(() => globalThis.document.querySelector("#pause").disabled && globalThis.document.querySelectorAll(".site.filling").length === 0);
-		await page.waitForTimeout(250);
+		await page.waitForFunction(() => !globalThis.document.querySelector("#site-grid").hasAttribute("data-playing"));
+		const grid = page.locator("#site-grid");
+		const cell = grid.locator('[role="row"] > [role="gridcell"]').first();
+		assert.equal(await grid.locator('[role="row"]').count(), 21);
+		assert.equal(await grid.locator('[role="row"] > [role="gridcell"]').count(), 651);
+		assert.equal(await grid.locator('[role="gridcell"][aria-pressed]').count(), 0);
+		assert.notEqual(await cell.evaluate(tile => globalThis.getComputedStyle(tile).transitionDuration), "0s");
 		assert.ok(await page.locator("#browser-benchmark").evaluate(element => element.getBoundingClientRect().top > globalThis.innerHeight));
 		assert.equal(await page.evaluate(() => globalThis.unionBenchmarkAudit.prepared), 0, "No offscreen benchmark preparation");
 		assert.equal(await progress(), "Waiting to enter view");
 
-		await page.locator("#reset").click();
+		// Start from a closed maze so a single step only changes one cell.
+		// Avoid scrolling the benchmark into view while exercising the controls.
+		await page.locator("#apply-seed").evaluate(button => button.click());
+		await page.waitForFunction(() => !globalThis.document.querySelector("#site-grid .site.active"));
+		await grid.evaluate(element => {
+			const audit = globalThis.unionBenchmarkAudit;
+			audit.relabeled = 0;
+			const observer = new globalThis.MutationObserver(records => {
+				audit.relabeled += records.length;
+				observer.disconnect();
+			});
+			observer.observe(element, { subtree: true, attributes: true, attributeFilter: ["aria-label"] });
+		});
+		await page.locator("#step").evaluate(button => button.click());
+		await page.waitForFunction(() => globalThis.unionBenchmarkAudit.relabeled > 0);
+		const relabeled = await page.evaluate(() => globalThis.unionBenchmarkAudit.relabeled);
+		assert.equal(relabeled, 1, "One opening should not relabel the whole board");
+		await page.locator("#reset").evaluate(button => button.click());
+		await page.waitForFunction(() => globalThis.document.querySelector("#site-grid").hasAttribute("data-playing"));
+		assert.equal(await cell.evaluate(tile => globalThis.getComputedStyle(tile).transitionDuration), "0s");
 		await page.locator("#browser-benchmark").scrollIntoViewIfNeeded();
 		await page.waitForFunction(() => globalThis.document.querySelector("[data-benchmark-progress]").textContent === "Waiting for demo to settle");
 		assert.equal(await page.evaluate(() => globalThis.unionBenchmarkAudit.prepared), 0, "Visible benchmark waits for the run and its fill animations");

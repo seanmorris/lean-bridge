@@ -8,7 +8,7 @@ import { openBrowser } from './browser.mjs';
 import { docPages, demos, demoGroups } from '../site/registry.mjs';
 import { featuredDemos } from '../site/demo-presentation.mjs';
 import { startPreview } from './serve.mjs';
-import { checkIndexes, checkMetadata } from './check-discovery.mjs';
+import { checkIndexes, checkMetadata, checkStaticPages } from './check-discovery.mjs';
 import { checkLinks } from './check-links.mjs';
 import { checkCorpus, checkRetry } from './check-search.mjs';
 import { checkAssistant } from './check-assistant.mjs';
@@ -41,6 +41,7 @@ try
 	await check('Assistant', () => checkAssistant(browser, server.url, root, identity));
 	await check('Theme', () => checkTheme(browser, server.url));
 	const page = await browser.newPage({ viewport: { width: 1600, height: 900 } });
+	await check('Static search results', () => checkStaticPages(page, root, identity.siteBase));
 	const scripts = new Set();
 	const requests = [];
 	page.on('pageerror', error => errors.push(error.message));
@@ -81,6 +82,10 @@ try
 		await metadata();
 		assert.equal(await page.locator('.demo-card').count(), featuredDemos.length);
 		assert.equal(await page.locator('section.home-steps .value-steps > li').count(), 3);
+		const example = page.locator('.interval-example');
+		assert.equal(await example.locator('a').evaluate(link => link.href), url('/docs/concepts/dependent-types/'));
+		assert.match(await example.innerText(), /ordered : lo ≤ hi/);
+		assert.match(await example.innerText(), /width\(\{ lo: 3n, hi: 10n \}\)/);
 		for(const id of ['start-title', 'gallery-title'])
 			assert.equal(await page.locator('section[aria-labelledby="' + id + '"] h2#' + id).count(), 1);
 	});
@@ -92,6 +97,8 @@ try
 		await page.goto(url('/demos/'));
 		await metadata();
 		assert.equal(await page.locator('.demo-card').count(), demos.length);
+		assert.deepEqual(await page.locator('.demo-guides a').evaluateAll(nodes => nodes.map(node => node.href).sort()),
+			docPages.filter(item => item.demoGuide).map(item => url(item.route)).sort());
 		assert.equal(await page.locator('.demo-group').count(), demoGroups.length);
 		for(const card of await page.locator('.demo-card img').all())
 		{
@@ -112,13 +119,14 @@ try
 	});
 	const evidence = docPages.find(guide => guide.source === typeEvidencePath);
 	const targets = new Set();
-	for(const { route, legacy, source } of docPages)
+	for(const { route, legacy, source, demoGuide } of docPages)
 	{
 		await check(route, async () => {
 			await page.goto(url(route));
 			await metadata();
 			assert.equal(await page.locator('main article h1').count(), 1, route);
-			assert.equal(await page.locator('.docs-sidebar [aria-current]').count(), legacy ? 0 : 1, route);
+			assert.equal(await page.locator('.docs-sidebar [aria-current]').count(), legacy || demoGuide ? 0 : 1, route);
+			if(demoGuide) assert.equal(await page.locator('.docs-sidebar a[href$="' + route + '"]').count(), 0);
 			if(Object.hasOwn(typeGuideProfiles, source))
 			{
 				const links = await page.locator('article table a').filter({ hasText: /^Tested scope$/ })
@@ -148,12 +156,24 @@ try
 		await page.goto(url(evidence.route));
 		for(const target of targets) assert.equal(await page.locator('article h3' + target).count(), 1, target);
 	});
+	await check('Compare installed packages', async () => {
+		await page.goto(url('/docs/concepts/benchmarks/'));
+		const snapshot = await page.locator('article a[href$="benchmark-runs.json"]').evaluate(link => link.href);
+		assert.equal(snapshot, url('/benchmark-runs.json'));
+		assert.equal((await (await fetch(snapshot)).json()).runs.length, 3);
+		assert.equal(await page.locator('.run-comparison').count(), 2);
+		for(const [choice, count] of [['one', 1], ['two', 2], ['all', 3]])
+		{
+			await page.locator('.run-picker [value="' + choice + '"]').check();
+			assert.equal(await page.locator('.run-comparison tbody tr:first-child td:visible').count(), 2 * count);
+		}
+	});
 	await check('Guide scripts', async () => {
 		assert(!requests.some(path => /search-index\.json|search\.bin|\.wasm/.test(path)));
 		let bytes = 0;
 		for(const script of scripts)
 		{
-			assert.match(script, /\/(?:assets\/(?:links|navigation|gallery-filter|hero|hero-model)\.mjs|__smgen-assistant\/loader\.js)$/);
+			assert.match(script, /\/(?:assets\/(?:links|navigation|gallery-filter|hero|hero-model|constraints\/mount)\.mjs|__smgen-assistant\/loader\.js)$/);
 			// The gallery filter and the home page's poster and model aren't guide scripts.
 			if(/\/assets\/(?:gallery-filter|hero|hero-model)\.mjs$/.test(script)) continue;
 			bytes += await scriptBytes(script);
@@ -192,13 +212,82 @@ try
 		await plain.close();
 	});
 	await check('Page errors', () => assert.deepEqual(errors.splice(0), []));
+	await check('Checked inputs', async () => {
+		const lab = await browser.newPage({ viewport: { width: 390, height: 844 } });
+		try
+		{
+			const binaries = [];
+			lab.on('request', r => { if(r.url().endsWith('.wasm')) binaries.push(r.url()); });
+			await lab.goto(url('/docs/verified-data/'));
+			const form = lab.locator('.constraint-lab');
+			const result = form.locator('output');
+			await form.locator('[name="credits"]').fill('-1');
+			await form.locator('[type="submit"]').click();
+			await form.locator('[data-state="invalid"]').waitFor();
+			assert.equal(binaries.length, 0);
+			for(const [label, answer] of [
+				['Journal', '100¢']
+				, ['Budget', '100¢']
+				, ['Interval', '7']
+				, ['Percentage', '35%']
+				, ['Triple', '10']
+			]){
+				await form.getByRole('button', { name: label, exact: true }).click();
+				await form.locator('[name="invalid"]').click();
+				await form.locator('[data-state="rejected"]').waitFor();
+				await form.locator('[name="valid"]').click();
+				await form.locator('[type="submit"]').click();
+				await form.locator('[data-state="accepted"]').waitFor();
+				assert((await result.innerText()).endsWith(': ' + answer + '.'), label);
+			}
+			assert.equal(binaries.length, 2);
+		} finally
+		{
+			await lab.close();
+		}
+	});
+	await check('Controller retry', async () => {
+		const retry = await browser.newPage();
+		try
+		{
+			await retry.route(url('/lean-union-find/workbench.mjs'), route => route.abort(), { times: 1 });
+			await retry.goto(url('/demos/lean-union-find/'));
+			await retry.getByRole('button', { name: 'Retry workbench' }).click();
+			await waitForWorkbench(retry, 'lean-union-find');
+			assert.equal(await retry.locator('.workbench-error').count(), 0);
+			assert.equal(await retry.locator('[data-controller-base]').count(), 1);
+		}
+		finally
+		{
+			await retry.close();
+		}
+	});
 	for(const { slug, canonicalPage, packageAdapter } of demos)
 	{
 		await check(slug, async () => {
 			requests.length = 0;
+			scripts.clear();
 			await page.goto(url(canonicalPage));
 			await metadata();
 			await waitForWorkbench(page, slug);
+			if(await page.locator('[data-controller-base]').count())
+			{
+				// Count the site shell and controller loader, excluding algorithm
+				// modules and the shared runtime. Eager React alone exceeds this.
+				let bytes = 0;
+				for(const script of scripts)
+					if(script.startsWith(url('/assets/')) || script.startsWith(url('/__smgen-assistant/')))
+						bytes += await scriptBytes(script);
+				assert(bytes <= 18 * 1024, slug + ': initial UI scripts exceed 18 KiB gzip: ' + bytes);
+			}
+			const preloads = await page.evaluate(() => {
+				const pending = globalThis.document.querySelector('#workbench-wasm')?.content.children ?? [];
+				const started = globalThis.document.head.querySelectorAll('link[rel=preload][type="application/wasm"]');
+				return [...pending, ...started].map(link => new URL(link.getAttribute('href'), globalThis.location.href).href);
+			});
+			assert.equal(preloads.length, slug === 'lean-backoff' ? 0 : 2, slug);
+			for(const binary of preloads)
+				assert.equal(requests.filter(path => path === binary).length, 1, slug + ': load once: ' + binary);
 			assert(!requests.some(path => path.endsWith('.lean')), slug + ': sources stay offscreen until requested');
 			await page.locator('#use-it').scrollIntoViewIfNeeded();
 			await page.locator('#use-it .usage-receipt').waitFor();

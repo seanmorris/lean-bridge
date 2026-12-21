@@ -19,8 +19,8 @@ const rootFiles = new Set(['manifest.json']);
 const sharedFiles = new Set([
 	'packed-words.mjs'
 	, 'package-loader.mjs'
-	, 'gallery-B-HxJaYv.wasm'
-	, 'gallery-eWKibnXT.mjs'
+	, 'gallery-Ozbhf3S5.wasm'
+	, 'gallery-C1T0Xxxh.mjs'
 	, 'package-bench.mjs'
 	, 'sha256.mjs'
 	, 'browser-benchmark.mjs'
@@ -28,6 +28,7 @@ const sharedFiles = new Set([
 	, 'demo-page.mjs'
 	, 'proof-page.css', 'proof-viewer.mjs', 'proof-services.mjs'
 	, 'site-nav.mjs', 'site.css', 'gallery-card.mjs', 'workbench-scope.mjs'
+	, 'undo-line.mjs'
 ]);
 const demoFiles = new Set([
 	'benchmark-workload.mjs', 'browser-benchmark.mjs'

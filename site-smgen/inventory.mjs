@@ -53,14 +53,12 @@ export async function assemble({ output, root, base, context, tracked, render })
 		const index = join(output, canonicalPage, 'index.html');
 		const html = await readFile(index, 'utf8');
 		assert(html.includes('<!--workbench-->'), slug);
-		const markup = await render(slug);
-		await writeFile(index, html.replace('<!--workbench-->', () => markup));
 		await writeFile(join(output, slug, 'index.html'), demoRedirect(base, slug));
 		const audit = JSON.parse(await readFile(join(output, slug, 'runtime/proof-audit.json')));
+		const facts = JSON.parse(await readFile(join(output, slug, 'runtime/package-info.json')));
 		if(runtimeKind === 'package')
 		{
-			const info = JSON.parse(await readFile(join(output, slug, 'runtime/package-info.json')));
-			assert.match(info.receipt, /^[a-f0-9]{64}$/);
+			assert.match(facts.receipt, /^[a-f0-9]{64}$/);
 			const config = JSON.parse(await readFile(join(source, slug, 'lean-bridge.exports.json')));
 			assert(config.modules.includes(module), slug);
 			const inputs = ['lakefile.toml', 'lean-toolchain', 'lean-bridge.exports.json'];
@@ -70,22 +68,28 @@ export async function assemble({ output, root, base, context, tracked, render })
 				inputs.push(name + '.lean');
 			}
 			for(const file of inputs)
-				assert.equal((await hash(join(source, slug, file))).sha256, info.digests[slug + '/' + file], file);
+				assert.equal((await hash(join(source, slug, file))).sha256, facts.digests[slug + '/' + file], file);
 			const runtime = slug + '/runtime/' + slug;
 			const published = [
 				runtime + '.wasm'
 				, runtime + '.mjs'
-				, 'shared/gallery-B-HxJaYv.wasm'
-				, 'shared/gallery-eWKibnXT.mjs'
+				, 'shared/gallery-Ozbhf3S5.wasm'
+				, 'shared/gallery-C1T0Xxxh.mjs'
 			];
 			for(const path of published)
-				assert.equal((await hash(join(output, path))).sha256, info.digests[path], path);
+				assert.equal((await hash(join(output, path))).sha256, facts.digests[path], path);
 		}
+		const files = {};
 		for(const [file, expected] of Object.entries(audit.sourceFiles))
 		{
 			assert.match(file, /^[a-zA-Z][\w]*\.lean$/);
 			assert.deepEqual(await hash(join(output, slug, file)), expected, slug + '/' + file);
+			files[file] = await readFile(join(output, slug, file), 'utf8');
 		}
+		facts.example = await readFile(join(output, slug, 'example.mjs'), 'utf8');
+		facts.core = files[module + '.lean'] ?? await readFile(join(output, slug, module + '.lean'), 'utf8');
+		const markup = await render(slug, { facts, files });
+		await writeFile(index, html.replace('<!--workbench-->', () => markup));
 		for(const file of [slug + '.wasm', slug + '.mjs', 'proof-audit.json'])
 		{
 			const path = slug + '/runtime/' + file;

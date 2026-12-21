@@ -7,7 +7,7 @@
 import manifest from '../demos/manifest.json' with { type: 'json' };
 import { demoGroups, wordingFor } from './demo-presentation.mjs';
 
-export const documentationGroups = Object.freeze(['Start', 'Build and publish', 'Use a package', 'Concepts', 'Reference', 'Contributing']);
+export const documentationGroups = Object.freeze(['Start', 'Build and publish', 'Use a package', 'Verified data types', 'Concepts', 'Reference', 'Contributing']);
 
 const reactDemoSlugs = new Set(manifest.demos.map(demo => demo.slug));
 
@@ -231,6 +231,19 @@ export const docPages = Object.freeze([
 		}[id]
 	}))
 	, {
+		id: 'verified-data', route: '/docs/verified-data/'
+		, source: 'docs/verified-data.md', title: 'Try verified data types'
+		, group: 'Verified data types'
+		, searchAliases: ['Input validation', 'Balanced journal entry', 'Constraint playground']
+	}
+	, {
+		id: 'dependent-types', route: '/docs/concepts/dependent-types/'
+		, source: 'docs/concepts/dependent-types.md'
+		, title: 'Enforce input rules with dependent types'
+		, group: 'Verified data types'
+		, searchAliases: ['Dependent types', 'Checked records', 'Interval', 'Proof fields']
+	}
+	, {
 		id: 'proof-to-wasm', route: '/docs/concepts/lean-to-wasm/'
 		, source: 'docs/concepts/lean-to-wasm.md'
 		, title: 'From proof to browser result', group: 'Concepts'
@@ -238,7 +251,8 @@ export const docPages = Object.freeze([
 	, {
 		id: 'benchmarks', route: '/docs/concepts/benchmarks/'
 		, source: 'docs/concepts/benchmarks.md'
-		, title: 'Read the benchmarks', group: 'Concepts'
+		, title: 'Performance by language and runtime', group: 'Concepts'
+		, searchAliases: ['Benchmarks', 'Call overhead', 'Runtime benchmarks']
 	}
 	, ...[
 		['cli', 'CLI reference']
@@ -269,6 +283,7 @@ export const docPages = Object.freeze([
 	}
 ].map(page => ({
 	...page
+	, demoGuide: ['demo-api', 'reference-algorithms', 'proof-to-wasm', 'dijkstra-explained', 'flood-fill-explained'].includes(page.id)
 	, ...(page.group === 'Use a package' && !page.section ? { section: page.consumerIds ? 'Languages' : 'Integration' } : {})
 })).sort((left, right) => documentationGroups.indexOf(left.group) - documentationGroups.indexOf(right.group)
 	|| (['Get started', 'Languages', 'Integration'].indexOf(left.section) - ['Get started', 'Languages', 'Integration'].indexOf(right.section))

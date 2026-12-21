@@ -1,7 +1,7 @@
 # Lean Bridge on SMGen
 
-SMGen builds the published documentation and gallery. React hydrates only
-the workbench on each demo page. Navigation uses ordinary document loads.
+SMGen builds the published documentation and gallery. Demo pages start
+from server-rendered HTML. Navigation uses ordinary document loads.
 From the repository root, `npm run demos:site` stages `build/github-pages/`;
 `npm run site:check` audits that exact output. The preview commands below
 use a separate `site-smgen/dist/` so they never replace the Pages candidate.
@@ -36,9 +36,34 @@ and build revisions cannot be packaged for deployment.
 
 - Edit guides in their original Markdown files. The route list, navigation
   order, and demo metadata come from `../site/registry.mjs`.
+- The performance guide is generated from three successful consumer runs and
+  one successful performance run. Update the prose in `site/benchmark-results.mjs`.
+  From the repository root, with GitHub CLI access to Actions artifacts and
+  `unzip` installed, run `node scripts/import-benchmarks.mjs PERFORMANCE_ID CONSUMER_ID_1 CONSUMER_ID_2 CONSUMER_ID_3`.
+  Use the numeric run IDs while their artifacts are still available. Review
+  and commit both `docs/evidence/benchmark-runs.json` and
+  `docs/concepts/benchmarks.md`. Site builds use the saved results offline.
 - Edit the static layout in `templates/`. SMGen and Pandoc render the guides.
   `guides.mjs` preserves link targets and highlights code at build time.
   Guides work without JavaScript. Search loads its index on demand.
+- The verified data guide adds a form from `constraints/form.html`. Its first
+  action loads `playground.mjs`; only a well-formed submission loads Wasm.
+  This copied-record package uses the standard runtime, separate from the
+  gallery's specialized runtime. The site checks the source and bundle hashes
+  in `package-info.json` before copying the files.
+  To rebuild it, create an empty work directory outside the checkout. Copy
+  `Constraints.lean`, `lakefile.toml`, `lean-toolchain`, and
+  `lean-bridge.exports.json` from `site-smgen/constraints/` to its `source/`
+  subdirectory. From the repository root, run the following with
+  `work` set to that directory's absolute path:
+
+  ```sh
+  lean-bridge build --project "$work/source" --target npm --output "$work/release"
+  node demos/package-bundle.mjs --constraints "$work"
+  ```
+
+  The bundler verifies the handoff, installs both local archives offline,
+  and runs `constraints/example.mjs` before writing the browser assets.
 - `links.mjs` adapts SMGen’s hover and mouse-down behavior for internal
   pages. A 75 ms hover hints that the browser should fetch the HTML, unless
   the connection reports data saving or 2G. External web links and links to
@@ -48,6 +73,26 @@ and build revisions cannot be packaged for deployment.
   its name, what it applies to, what the demo's application does, what it
   asks Lean for, what Lean proves, its gallery group, and the home page picks.
   `templates/gallery.php` lays out the gallery and the home page from it.
+- Edit the worked explanations, costs, mistakes, and related demos in
+  `algorithm-notes.json`. Each key is a registered demo slug. The walkthrough
+  and proof come from the staged artifacts, not from these notes. The
+  browser checks the proof receipt independently when it comes into view.
+- Search titles are separate from navigation labels. `build.mjs` selects
+  them and `browser.mjs` draws the social cards. `npm run site:check` checks
+  the static HTML and the cards, then exercises the hydrated pages.
+- On routes with a `WorkbenchHost`, `controller.mjs` attaches the controller
+  directly to the static controls. React loads only as the proof approaches
+  the viewport. Keep the rest of those pages usable as HTML. Routes with
+  React-owned controls use `hydrate.mjs` for the entire demo. The build checks
+  the selected client against the rendered markup. The controller's initial
+  UI budget is 18 KiB gzip, including the assistant loader but excluding
+  algorithm modules and the Lean runtime.
+- Demo pages derive two Wasm hints from the installed package record.
+  `preload.mjs` activates them after first contentful paint only if the
+  workbench is still loading. Otherwise the package loader handles both
+  requests. Keep worker-only demos such as backoff out of this path:
+  the worker cannot rely on the document's preload cache. Check for
+  duplicate downloads on both cold and warm visits.
 - Every gallery card shows its demo. After changing how a workbench looks,
   run `node site-smgen/thumbnails.mjs` against a fresh preview build, review
   `thumbnails/`, and rebuild. Name slugs to recapture only those demos. A demo

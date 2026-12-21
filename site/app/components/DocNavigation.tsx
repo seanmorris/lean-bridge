@@ -41,7 +41,7 @@ export const DocNavigation = () => {
 	return <details className="doc-navigation" ref={disclosure} open>
 		<summary>Browse guides</summary>
 		<nav aria-label="Guides" onClick={navigate}>{documentationGroups.map(group => {
-			const pages = docPages.filter(page => page.group === group && !page.legacy);
+			const pages = docPages.filter(page => page.group === group && !page.legacy && !page.demoGuide);
 			const sections = [...new Set(pages.map(page => page.section))];
 			return <section key={group}><h2>{group}</h2>{sections.map(section => <div key={section ?? "guides"}>
 				{section && <h3>{section}</h3>}{pages.filter(page => page.section === section).map(page =>

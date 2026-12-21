@@ -6,6 +6,7 @@ Lean proofs let a team check a stated property across every input covered by tha
 
 | Your question | Guide | What to inspect next |
 | --- | --- | --- |
+| How can a Lean package reject invalid input from JavaScript? | [Dependent types](dependent-types.md) | An interval that requires its endpoints to be in order. |
 | What happens when a change breaks a guarantee? | [Proofs as a change check](change-risk.md) | A working theorem and two rejected edits. |
 | How can I review a correctness claim? | [Audit a claim](auditable-claims.md) | The theorem, source receipt, and compiled artifact. |
 | Is the algorithm tied to the demo? | [Reuse the core](reusable-cores.md) | A graph with no grid or webpage. |
@@ -25,4 +26,4 @@ For text, dependency, cache, limiter, and geometry problems, use the [algorithm 
 
 Application developers should begin with a [prepared package](../consume.md). Lean authors can [build a component](../lean/first-component.md) from their own source. The demo recipes use local compiled adapters and identify that separate path explicitly.
 
-The [benchmark guide](benchmarks.md) explains which costs the live charts include. Use it before turning a solver ratio into an application-level performance claim.
+[Performance by language and runtime](benchmarks.md) compares calls through installed packages and shows how startup, data conversion, and memory use differ.

@@ -6,6 +6,7 @@
 
 import * as runtimeModule from "./runtime.mjs";
 import { createBenchmark } from "./benchmark-workload.mjs";
+import { createUndoLine } from "../shared/undo-line.mjs";
 
 /**
  * Mount the existing editor within one route-owned scaffold.
@@ -281,6 +282,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 
 	const insertRequest = key => {
 		if(busy) return;
+		undo.edited();
 		stopPlayback();
 		requests.splice(history.length, 0, key);
 		step();
@@ -305,14 +307,37 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 	});
 	scope.listen(elements.replay, "click", () => void resetAt(0, true));
 	scope.listen(elements.capacity, "change", () => {
+		undo.edited();
 		capacity = Number(elements.capacity.value);
 		void resetAt(history.length);
 	});
-	for(const button of root.querySelectorAll("[data-scenario]")) scope.listen(button, "click", () => {
-		scenarioName = button.dataset.scenario;
-		requests = [...scenarios[scenarioName].requests];
+	const showScenario = () => {
 		elements.timelineTitle.textContent = scenarios[scenarioName].title;
 		elements.scenarioExplanation.textContent = scenarios[scenarioName].explanation;
+	};
+	const undo = createUndoLine(root.querySelector(".scenario-bar"), {
+		position: "afterend"
+		, listen: scope.listen
+		, onDispose: scope.onDispose
+		, restored: "Restored the previous requests."
+		, restore: snapshot => {
+			stopPlayback();
+			scenarioName = snapshot.scenarioName;
+			requests = [...snapshot.requests];
+			showScenario();
+			void resetAt(snapshot.position);
+		}
+	});
+	for(const button of root.querySelectorAll("[data-scenario]")) scope.listen(button, "click", () => {
+		const name = button.dataset.scenario;
+		const unchanged = name === scenarioName && history.length === 0
+			&& requests.join() === scenarios[name].requests.join();
+		if(unchanged) return;
+		undo.replaced(`Loaded the ${button.textContent.trim().toLowerCase()} requests.`
+			, { scenarioName, requests: [...requests], position: history.length });
+		scenarioName = name;
+		requests = [...scenarios[scenarioName].requests];
+		showScenario();
 		void resetAt(0);
 	});
 

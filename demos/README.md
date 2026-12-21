@@ -28,7 +28,7 @@ node demos/lean-sweep-and-prune/benchmark.mjs --assert
 npm run demos:site
 ```
 
-The [build script](lean-sweep-and-prune/build.sh) checks the maintained Lean modules and executable guards, and generates the proof receipt. With `--package`, it also builds the component, verifies the handoff, installs it offline and bundles the installed API for the browser. The JavaScript tests compare both complete pair sets with an independent quadratic oracle. The [algorithm guide](lean-sweep-and-prune/README.md#verification-and-benchmark) records its differential corpus, input rejection, and ownership checks.
+The [build script](lean-sweep-and-prune/build.sh) checks the maintained Lean modules and executable guards, and generates the proof receipt. With `--package`, it also builds the component, verifies the handoff, installs it offline, and bundles the installed API for the browser. The JavaScript tests compare both complete pair sets with an independent quadratic oracle. The [algorithm guide](lean-sweep-and-prune/README.md#verification-and-benchmark) records its differential corpus, input rejection, and ownership checks.
 
 Use each demo's own instructions for its proof graph and runtime tests:
 

@@ -1,0 +1,784 @@
+{
+  "runs": [
+    {
+      "run": 50596056962,
+      "attempt": 1,
+      "head": "e602068ab122992b1b2bd1b3e24b0d4bc1c12acf",
+      "date": "2026-12-20T07:22:43Z",
+      "sources": [
+        {
+          "id": 17366464332,
+          "sha256": "10656c70ad0ba20cd2366c9a5fc18186cff370addaf8d3628902efe74b5f322f"
+        }
+      ],
+      "revision": "070416a3c493354afae1000091cf2bf51617e945",
+      "calls": {
+        "node-javascript": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 42985532.99999998,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "AMD EPYC 7763 64-Core Processor"
+          },
+          "scope": "steady-state generated JavaScript API call through the Alpha npm package"
+        },
+        "node-typescript": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 45074957.00000004,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "AMD EPYC 7763 64-Core Processor"
+          },
+          "scope": "steady-state generated TypeScript API call through the Alpha npm package after compilation"
+        },
+        "browser-javascript": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 25299999.999813735,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "AMD EPYC 9V74 80-Core Processor"
+          },
+          "scope": "steady-state generated browser API call in Chromium"
+        },
+        "php-native": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 39461785,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "Intel(R) Xeon(R) 6975P-C"
+          },
+          "scope": "steady-state generated PHP API call through the native Zend extension"
+        },
+        "php-wasm": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 1133758623,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "AMD EPYC 9V74 80-Core Processor"
+          },
+          "scope": "steady-state generated PHP API call through the lazy PHP-Wasm transport, including BigInteger result and bounded checksum conversion"
+        },
+        "dotnet": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 50662310,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "AMD EPYC 7763 64-Core Processor"
+          },
+          "scope": "steady-state clean dotnet registry consumer"
+        },
+        "jvm": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 119033876,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "AMD EPYC 9V74 80-Core Processor"
+          },
+          "scope": "steady-state clean jvm registry consumer"
+        },
+        "ruby": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 218864953,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "Intel(R) Xeon(R) 6975P-C"
+          },
+          "scope": "steady-state clean ruby registry consumer"
+        },
+        "perl": {
+          "operation": "Generated XS call to Lean UInt32 addition",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 44287504.000294596,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "Intel(R) Xeon(R) 6975P-C"
+          },
+          "scope": "Perl 5.38.2 threaded; median of 9 warmed installed-API samples; runtime startup excluded"
+        },
+        "python": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 213956754,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "AMD EPYC 7763 64-Core Processor"
+          },
+          "scope": "steady-state generated Python API call"
+        },
+        "rust": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 30045037,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "Intel(R) Xeon(R) 6975P-C"
+          },
+          "scope": "steady-state generated Rust API call from a release-profile consumer"
+        },
+        "c": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 48546422,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "AMD EPYC 7763 64-Core Processor"
+          },
+          "scope": "steady-state generated C API call from a Release consumer"
+        },
+        "cpp": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 49084818,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "AMD EPYC 7763 64-Core Processor"
+          },
+          "scope": "steady-state generated C++ API call from a Release consumer"
+        },
+        "wit-wasi": {
+          "operation": "read-box host process",
+          "timingMode": "whole-invocation",
+          "iterations": 20,
+          "durationNanoseconds": 160414001,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "Intel(R) Xeon(R) 6975P-C"
+          },
+          "scope": "installed Wasmtime host process and component startup"
+        }
+      }
+    },
+    {
+      "run": 50571008665,
+      "attempt": 1,
+      "head": "2f7225de24f8c7fae1a06a5cf69fc709680e2330",
+      "date": "2026-12-20T02:33:54Z",
+      "sources": [
+        {
+          "id": 17353194356,
+          "sha256": "cc50248797ae761ca9387d4d3f0841e347987d2aaab06bc9ff03e1583bf583a9"
+        }
+      ],
+      "revision": "68ca1171f428591dca1bf2ab21fc11fc6d68031b",
+      "calls": {
+        "node-javascript": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 36726508.00000002,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "Intel(R) Xeon(R) 6975P-C"
+          },
+          "scope": "steady-state generated JavaScript API call through the Alpha npm package"
+        },
+        "node-typescript": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 36716891.99999997,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "Intel(R) Xeon(R) 6975P-C"
+          },
+          "scope": "steady-state generated TypeScript API call through the Alpha npm package after compilation"
+        },
+        "browser-javascript": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 41500000,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          "scope": "steady-state generated browser API call in Chromium"
+        },
+        "php-native": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 71303582,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "AMD EPYC 7763 64-Core Processor"
+          },
+          "scope": "steady-state generated PHP API call through the native Zend extension"
+        },
+        "php-wasm": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 1381127504,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "Intel(R) Xeon(R) 6973P-C"
+          },
+          "scope": "steady-state generated PHP API call through the lazy PHP-Wasm transport, including BigInteger result and bounded checksum conversion"
+        },
+        "dotnet": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 75046969,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "AMD EPYC 9V74 80-Core Processor"
+          },
+          "scope": "steady-state clean dotnet registry consumer"
+        },
+        "jvm": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 65168501,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "AMD EPYC 9V45 96-Core Processor"
+          },
+          "scope": "steady-state clean jvm registry consumer"
+        },
+        "ruby": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 320371240,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz"
+          },
+          "scope": "steady-state clean ruby registry consumer"
+        },
+        "perl": {
+          "operation": "Generated XS call to Lean UInt32 addition",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 120611831.999895,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "AMD EPYC 9V74 80-Core Processor"
+          },
+          "scope": "Perl 5.38.2 threaded; median of 9 warmed installed-API samples; runtime startup excluded"
+        },
+        "python": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 118717297,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "Intel(R) Xeon(R) 6975P-C"
+          },
+          "scope": "steady-state generated Python API call"
+        },
+        "rust": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 29292950,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "Intel(R) Xeon(R) 6975P-C"
+          },
+          "scope": "steady-state generated Rust API call from a release-profile consumer"
+        },
+        "c": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 35259641,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "AMD EPYC 9V45 96-Core Processor"
+          },
+          "scope": "steady-state generated C API call from a Release consumer"
+        },
+        "cpp": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 33300424,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "AMD EPYC 9V45 96-Core Processor"
+          },
+          "scope": "steady-state generated C++ API call from a Release consumer"
+        },
+        "wit-wasi": {
+          "operation": "read-box host process",
+          "timingMode": "whole-invocation",
+          "iterations": 20,
+          "durationNanoseconds": 198316680,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "Intel(R) Xeon(R) 6973P-C"
+          },
+          "scope": "installed Wasmtime host process and component startup"
+        }
+      }
+    },
+    {
+      "run": 50158980931,
+      "attempt": 1,
+      "head": "3c2ce174b2a9cd883e1e824365ceb617fb252643",
+      "date": "2026-12-17T21:13:12Z",
+      "sources": [
+        {
+          "id": 17188148070,
+          "sha256": "56ebd47b808f9f6e11e189feacc95b9097eaf5a83f09de46e8bb4c6477036c52"
+        }
+      ],
+      "revision": "3c2ce174b2a9cd883e1e824365ceb617fb252643",
+      "calls": {
+        "node-javascript": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 35069663.000000045,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "Intel(R) Xeon(R) 6975P-C"
+          },
+          "scope": "steady-state generated JavaScript API call through the Alpha npm package"
+        },
+        "node-typescript": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 28116333.999999996,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "Intel(R) Xeon(R) 6975P-C"
+          },
+          "scope": "steady-state generated TypeScript API call through the Alpha npm package after compilation"
+        },
+        "browser-javascript": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 26599999.9998603,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "Intel(R) Xeon(R) 6975P-C"
+          },
+          "scope": "steady-state generated browser API call in Chromium"
+        },
+        "php-native": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 49541709,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          "scope": "steady-state generated PHP API call through the native Zend extension"
+        },
+        "php-wasm": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 1440140264,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          "scope": "steady-state generated PHP API call through the lazy PHP-Wasm transport, including BigInteger result and bounded checksum conversion"
+        },
+        "dotnet": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 32540524,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "AMD EPYC 9V45 96-Core Processor"
+          },
+          "scope": "steady-state clean dotnet registry consumer"
+        },
+        "jvm": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 60940309,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "Intel(R) Xeon(R) 6975P-C"
+          },
+          "scope": "steady-state clean jvm registry consumer"
+        },
+        "ruby": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 235210171,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "AMD EPYC 9V45 96-Core Processor"
+          },
+          "scope": "steady-state clean ruby registry consumer"
+        },
+        "perl": {
+          "operation": "Generated XS call to Lean UInt32 addition",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 58045268.9998765,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "AMD EPYC 9V45 96-Core Processor"
+          },
+          "scope": "Perl 5.38.2 threaded; median of 9 warmed installed-API samples; runtime startup excluded"
+        },
+        "python": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 122788328,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "Intel(R) Xeon(R) 6975P-C"
+          },
+          "scope": "steady-state generated Python API call"
+        },
+        "rust": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 77154563,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "AMD EPYC 9V74 80-Core Processor"
+          },
+          "scope": "steady-state generated Rust API call from a release-profile consumer"
+        },
+        "c": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 25822315,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "Intel(R) Xeon(R) 6975P-C"
+          },
+          "scope": "steady-state generated C API call from a Release consumer"
+        },
+        "cpp": {
+          "operation": "retained Box read",
+          "timingMode": "steady-state",
+          "iterations": 100000,
+          "durationNanoseconds": 25941698,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "Intel(R) Xeon(R) 6975P-C"
+          },
+          "scope": "steady-state generated C++ API call from a Release consumer"
+        },
+        "wit-wasi": {
+          "operation": "read-box host process",
+          "timingMode": "whole-invocation",
+          "iterations": 20,
+          "durationNanoseconds": 227028679,
+          "environment": {
+            "platform": "linux",
+            "architecture": "x64",
+            "cpu": "INTEL(R) XEON(R) PLATINUM 8573C"
+          },
+          "scope": "installed Wasmtime host process and component startup"
+        }
+      }
+    }
+  ],
+  "performance": {
+    "run": 50746744274,
+    "attempt": 1,
+    "head": "974749823745c7ce9aff5fe57a4c176e8e1b0643",
+    "date": "2026-12-21T06:54:33Z",
+    "sources": [
+      {
+        "id": 17418606770,
+        "sha256": "7181f70f363b3cc8edbdca0d511b3e40e80831dc014162b38e786f12d1a1972e"
+      },
+      {
+        "id": 17417837047,
+        "sha256": "3f22496b01585b983e93f833e59f7f19ea739711871de213ba52453f64882736"
+      },
+      {
+        "id": 17417419011,
+        "sha256": "34159c1630938bef99a610a8e07df404ac1a72edb0cfdc4a78cf5e283d861b59"
+      }
+    ],
+    "revision": "974749823745c7ce9aff5fe57a4c176e8e1b0643",
+    "environment": {
+      "node": "v22.23.5",
+      "platform": "linux 7.0.0-1020-azure",
+      "architecture": "x64",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "logicalCpuCount": 4,
+      "clock": "process.hrtime.bigint",
+      "timingUnit": "nanoseconds",
+      "cacheState": "warm-runtime-and-filesystem-after-first-call-record"
+    },
+    "operations": {
+      "scalarLeanClosure": {
+        "samples": 40,
+        "medianNs": 365.7276,
+        "p95Ns": 653.5923
+      },
+      "retainedBoxRead": {
+        "samples": 40,
+        "medianNs": 284.4667,
+        "p95Ns": 329.9592
+      },
+      "boxConstructReadDispose": {
+        "samples": 40,
+        "medianNs": 3551.168,
+        "p95Ns": 8970.919
+      },
+      "canonicalIdentityCache": {
+        "samples": 40,
+        "medianNs": 1508.5552,
+        "p95Ns": 1559.2413
+      },
+      "copiedRecordSmall": {
+        "samples": 30,
+        "medianNs": 17142.66,
+        "p95Ns": 28020.92
+      },
+      "copiedRecord1024Items": {
+        "samples": 30,
+        "medianNs": 178346,
+        "p95Ns": 494017
+      },
+      "copiedRecordPerItem": {
+        "samples": 30,
+        "medianNs": 174.166015625,
+        "p95Ns": 482.4384765625
+      },
+      "callback": {
+        "samples": 40,
+        "medianNs": 1732.884,
+        "p95Ns": 5769.446
+      },
+      "nestedCallback": {
+        "samples": 40,
+        "medianNs": 4048.96,
+        "p95Ns": 7947.04
+      },
+      "iterator256Items": {
+        "samples": 30,
+        "medianNs": 663199,
+        "p95Ns": 1181022
+      },
+      "iteratorPerItem": {
+        "samples": 30,
+        "medianNs": 2590.62109375,
+        "p95Ns": 4613.3671875
+      },
+      "callbackException": {
+        "samples": 40,
+        "medianNs": 8581.65,
+        "p95Ns": 13177.99
+      },
+      "promiseLatency": {
+        "samples": 30,
+        "medianNs": 1073521,
+        "p95Ns": 2027663
+      },
+      "cancellationShutdown": {
+        "samples": 12,
+        "medianNs": 190397,
+        "p95Ns": 751063
+      }
+    },
+    "method": {
+      "scalarSamples": 40,
+      "scalarIterations": 10000,
+      "lifecycleSamples": 40,
+      "lifecycleIterations": 1000,
+      "copiedSamples": 30,
+      "copiedIterations": 100,
+      "batchSamples": 30,
+      "iteratorSamples": 30,
+      "callbackSamples": 40,
+      "callbackIterations": 1000,
+      "nestedCallbackIterations": 100,
+      "exceptionIterations": 100,
+      "promiseSamples": 30,
+      "cancellationSamples": 12,
+      "cancellationWidth": 16
+    },
+    "libraries": [
+      {
+        "count": 1,
+        "profile": "lazy",
+        "bytes": 1376362,
+        "memory": 17039360,
+        "factoryNs": 14129163,
+        "loadNs": 35137378,
+        "firstNs": 54051
+      },
+      {
+        "count": 1,
+        "profile": "isolated",
+        "bytes": 1376362,
+        "memory": 17039360,
+        "factoryNs": 14897648,
+        "loadNs": 30092699,
+        "firstNs": 16635
+      },
+      {
+        "count": 3,
+        "profile": "lazy",
+        "bytes": 1377514,
+        "memory": 17039360,
+        "factoryNs": 13253536,
+        "loadNs": 4780492,
+        "firstNs": 4507
+      },
+      {
+        "count": 3,
+        "profile": "isolated",
+        "bytes": 1377514,
+        "memory": 51118080,
+        "factoryNs": 9355065,
+        "loadNs": 2965348,
+        "firstNs": 3896
+      },
+      {
+        "count": 10,
+        "profile": "lazy",
+        "bytes": 1381546,
+        "memory": 17039360,
+        "factoryNs": 12996801,
+        "loadNs": 10406536,
+        "firstNs": 2644
+      },
+      {
+        "count": 10,
+        "profile": "isolated",
+        "bytes": 1381546,
+        "memory": 170393600,
+        "factoryNs": 7372995,
+        "loadNs": 2054910,
+        "firstNs": 3766
+      },
+      {
+        "count": 50,
+        "profile": "lazy",
+        "bytes": 1404586,
+        "memory": 17039360,
+        "factoryNs": 10660889,
+        "loadNs": 122141967,
+        "firstNs": 2684
+      },
+      {
+        "count": 50,
+        "profile": "isolated",
+        "bytes": 1404586,
+        "memory": 851968000,
+        "factoryNs": 8737947,
+        "loadNs": 1954413,
+        "firstNs": 7851
+      }
+    ],
+    "workload": {
+      "id": "interactive-clustered-2d",
+      "tier": "browser-safe",
+      "dimensions": 2,
+      "pointCount": 24,
+      "operationCount": 106,
+      "contentSha256": "0dda5dd91f97bf016c9d2477f6b2f7811695038d1b28baf0a199a3436458aba7",
+      "resultSha256": "f47be4b3eefe6ae3b7718e37d05a2f06a43b7a210c29d90a1f41868f12eb4390",
+      "manifestSha256": "a5b519b1380656be4441e3a9766a30873125037e9efa9630d4052c04fe2fd169"
+    },
+    "spatial": {
+      "nearest": {
+        "samples": 32,
+        "medianNs": 10923,
+        "p95Ns": 56108
+      },
+      "lowerBound": {
+        "samples": 32,
+        "medianNs": 21719,
+        "p95Ns": 67876
+      },
+      "range": {
+        "samples": 16,
+        "medianNs": 15379,
+        "p95Ns": 553617
+      },
+      "consumerRangeChecksum": {
+        "samples": 8,
+        "medianNs": 21279,
+        "p95Ns": 229626
+      },
+      "insert": {
+        "samples": 8,
+        "medianNs": 37124,
+        "p95Ns": 202843
+      }
+    }
+  }
+}

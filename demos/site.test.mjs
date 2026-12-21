@@ -6,6 +6,7 @@
 
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { gzipSync } from "node:zlib";
 import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 import { dirname, resolve } from "node:path";
@@ -240,7 +241,7 @@ test("benchmark reruns share preparation and pagehide invalidates the old lifeti
 
 test("gallery manifest preserves every published demo artifact directory", async () => {
 	const manifest = JSON.parse(await readFile(resolve(sourceRoot, "manifest.json"), "utf8"));
-	assert.deepEqual(manifest.demos.map(demo => demo.slug), ["lean-tutte", "lean-dijkstra", "lean-flood-fill", "lean-union-find", "lean-topological-sort", "lean-aho-corasick", "lean-lru-cache", "lean-a-star", "lean-tarjan", "lean-token-bucket", "lean-dinic", "lean-myers", "lean-sweep-and-prune", "lean-rendezvous", "lean-ring", "lean-matching", "lean-voxel", "lean-backoff"]);
+	assert.deepEqual(manifest.demos.map(demo => demo.slug), ["lean-tutte", "lean-dijkstra", "lean-flood-fill", "lean-union-find", "lean-topological-sort", "lean-aho-corasick", "lean-lru-cache", "lean-a-star", "lean-tarjan", "lean-token-bucket", "lean-dinic", "lean-myers", "lean-sweep-and-prune", "lean-rendezvous", "lean-ring", "lean-matching", "lean-voxel", "lean-backoff", "lean-life"]);
 	for(const demo of manifest.demos)
 	{
 		assert.equal(demo.entrypoint, `${demo.slug}/`);
@@ -248,6 +249,21 @@ test("gallery manifest preserves every published demo artifact directory", async
 		await access(resolve(siteRoot, demo.slug, "index.html"));
 		await access(resolve(siteRoot, demo.slug, "runtime", `${demo.slug}.wasm`));
 	}
+});
+
+test("all workbenches share one loader and Wasm within the compressed runtime budget", async () => {
+	let shared;
+	for(const { slug } of demos)
+	{
+		const info = JSON.parse(await readFile(resolve(siteRoot, slug, "runtime/package-info.json"), "utf8"));
+		const paths = Object.keys(info.digests).filter(path => path.startsWith("shared/")).sort();
+		shared ??= paths;
+		assert.deepEqual(paths, shared, slug);
+	}
+	assert.deepEqual(shared.map(file => file.split(".").pop()).sort(), ["mjs", "wasm"]);
+	let bytes = 0;
+	for(const path of shared) bytes += gzipSync(await readFile(resolve(siteRoot, path))).length;
+	assert.ok(bytes <= 700 * 1024, "Shared runtime compressed bytes: " + bytes);
 });
 
 test("every workbench loads its installed package and publishes a matching example", async () => {

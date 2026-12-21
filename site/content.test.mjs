@@ -17,6 +17,7 @@ import contributingCompatibility from '../tests/fixtures/documentation/contribut
 import { demos, docPages, prerenderPaths } from './registry.mjs';
 import { opensNewTab } from './link-target.mjs';
 import { fullGuide } from '../site-smgen/llms.mjs';
+import { renderTypeDocuments, typeEvidencePath } from '../scripts/generate-type-docs.mjs';
 import routes from './app/routes.ts';
 import {
 	compileDocumentationPage, generateSiteContent
@@ -74,7 +75,7 @@ test('registry preserves all artifacts and routes every demo through React', () 
 	assert.equal(new Set(prerenderPaths).size, prerenderPaths.length);
 	assert.equal(new Set(docPages.map(entry => entry.id)).size, docPages.length);
 	assert.equal(prerenderPaths.length, docPages.length + demos.length + 3);
-	assert.equal(docPages.filter(entry => entry.source).length, 81);
+	assert.equal(docPages.filter(entry => entry.source).length, 83);
 	assert.equal(new Set(docPages.filter(entry => entry.source)
 		.map(entry => entry.source)).size, docPages.length);
 });
@@ -235,6 +236,16 @@ test('broken local and cross-guide fragments fail the build', () => {
 	assert.doesNotThrow(() => validateDocumentationAnchors(results));
 	results[page.route].links = ['../../lean/#not-a-heading'];
 	assert.throws(() => validateDocumentationAnchors(results), /Missing documentation heading/u);
+});
+
+test('Pages checks generated consumer tables against the versioned type contract', async () => {
+	const inventory = await readTypeSurfaceContract({ repository: root });
+	const rendered = await renderTypeDocuments({ root, inventory });
+	for(const [filename, expected] of Object.entries(rendered.documents))
+		assert.equal(await readFile(path.join(root, filename), 'utf8'), expected, filename);
+	assert.equal(await readFile(path.join(root, typeEvidencePath), 'utf8'), rendered.evidence);
+	const reference = await readFile(path.join(root, 'docs/reference/types.md'), 'utf8');
+	assert.equal(reference.split('## Full type surface\n\n')[1]?.split('\n\n## Generated host types\n')[0], rendered.reference);
 });
 
 test('sparse site input validates the model without claiming retained evidence', async () => {

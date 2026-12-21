@@ -19,7 +19,7 @@ const readPage = page => {
 };
 
 test("two workflows own target guides while bridge release procedures belong to contributors", () => {
-	assert.deepEqual(documentationGroups, ["Start", "Build and publish", "Use a package", "Concepts", "Reference", "Contributing"]);
+	assert.deepEqual(documentationGroups, ["Start", "Build and publish", "Use a package", "Verified data types", "Concepts", "Reference", "Contributing"]);
 	assert.ok(docPages.every(page => documentationGroups.includes(page.group)));
 	for(const page of docPages.filter(page => page.id.startsWith("publish-") && !page.legacy))
 		assert.equal(page.group, "Build and publish", page.id);

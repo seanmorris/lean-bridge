@@ -6,6 +6,7 @@
 
 import * as runtimeModule from "./runtime.mjs";
 import { measureSyncBenchmark } from "../shared/browser-benchmark.mjs";
+import { createUndoLine } from "../shared/undo-line.mjs";
 
 /**
  * Mount the existing editor within one route-owned scaffold.
@@ -56,11 +57,15 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 	let updateTimer = 0;
 	let scanTimer = 0;
 	let alive = true;
+	// The reader's edits to each feed, kept while they switch between feeds.
+	const drafts = saved.drafts ?? {};
+	let feed = saved.scenario ?? "operations";
 	scope.remember(() => ({
 		patterns: elements.patterns.value
 		, input: elements.input.value
 		, selectedPattern
-		, scenario: root.querySelector('[data-scenario][aria-pressed="true"]')?.dataset.scenario
+		, scenario: feed
+		, drafts
 	}));
 
 	const readPatterns = () => elements.patterns.value.split("\n").filter(value => value.length > 0);
@@ -196,19 +201,55 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		updateTimer = scope.setTimeout(() => void compileAndScan(), 160);
 	};
 	const scheduleScan = () => { scope.clearTimeout(scanTimer); scanTimer = scope.setTimeout(scan, 55); };
-	const loadScenario = name => {
+	const feedNames = { operations: "operations log", moderation: "moderation queue", threats: "threat signatures" };
+	const sample = name => ({ patterns: scenarios[name].patterns.join("\n"), input: scenarios[name].text });
+	const showFeedControls = () => {
+		for(const button of root.querySelectorAll("[data-scenario]")) button.setAttribute("aria-pressed", String(button.dataset.scenario === feed));
+		byId("reset-feed").disabled = !drafts[feed];
+	};
+	const loadScenario = (name, text = drafts[name] ?? sample(name)) => {
 		scope.clearTimeout(updateTimer);
 		scope.clearTimeout(scanTimer);
-		const scenario = scenarios[name];
-		elements.patterns.value = scenario.patterns.join("\n");
-		elements.input.value = scenario.text;
-		for(const button of root.querySelectorAll("[data-scenario]")) button.setAttribute("aria-pressed", String(button.dataset.scenario === name));
+		feed = name;
+		elements.patterns.value = text.patterns;
+		elements.input.value = text.input;
+		showFeedControls();
 		void compileAndScan();
 	};
+	// Typing in either box records a draft for this feed; matching the sample again drops it.
+	const recordDraft = () => {
+		undo.edited();
+		const text = { patterns: elements.patterns.value, input: elements.input.value };
+		const original = sample(feed);
+		if(text.patterns === original.patterns && text.input === original.input) delete drafts[feed];
+		else drafts[feed] = text;
+		byId("reset-feed").disabled = !drafts[feed];
+	};
+	const undo = createUndoLine(root.querySelector(".scenario-bar"), {
+		position: "afterend"
+		, listen: scope.listen
+		, onDispose: scope.onDispose
+		, restored: "Restored your edits."
+		, restore: snapshot => {
+			drafts[snapshot.feed] = snapshot.text;
+			loadScenario(snapshot.feed);
+		}
+	});
 
-	for(const button of root.querySelectorAll("[data-scenario]")) scope.listen(button, "click", () => loadScenario(button.dataset.scenario));
-	scope.listen(elements.patterns, "input", scheduleCompile);
-	scope.listen(elements.input, "input", scheduleScan);
+	for(const button of root.querySelectorAll("[data-scenario]")) scope.listen(button, "click", () => {
+		const name = button.dataset.scenario;
+		if(name === feed) return;
+		loadScenario(name);
+		undo.say(drafts[name] ? `Showing your edited ${feedNames[name]}. Reset feed restores the sample.` : "");
+	});
+	scope.listen(byId("reset-feed"), "click", () => {
+		if(!drafts[feed]) return;
+		undo.replaced(`Reset the ${feedNames[feed]} to its sample patterns and text.`, { feed, text: drafts[feed] });
+		delete drafts[feed];
+		loadScenario(feed);
+	});
+	scope.listen(elements.patterns, "input", () => { recordDraft(); scheduleCompile(); });
+	scope.listen(elements.input, "input", () => { recordDraft(); scheduleScan(); });
 	scope.listen(elements.showAll, "click", () => { selectedPattern = null; render(); });
 	scope.listen(globalThis, "pagehide", () => {
 		alive = false;
@@ -310,7 +351,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 	{
 		elements.patterns.value = saved.patterns;
 		elements.input.value = saved.input;
-		for(const button of root.querySelectorAll("[data-scenario]")) button.setAttribute("aria-pressed", String(button.dataset.scenario === saved.scenario));
+		showFeedControls();
 		void compileAndScan(saved.selectedPattern);
 	}
 	else loadScenario("operations");
