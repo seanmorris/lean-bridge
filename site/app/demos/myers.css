@@ -23,7 +23,7 @@
 .myers-page .diff-workbench { overflow: hidden; border-radius: 6px; background: var(--stage-slate-2); }
 .myers-page .result-summary { display: flex; min-height: 125px; align-items: center; justify-content: space-between; gap: 28px; padding: 22px; border-bottom: 1px solid var(--line); background: linear-gradient(110deg, color-mix(in srgb, var(--stage-violet-3) 10%, transparent), transparent 70%); }
 .myers-page .result-summary .label { margin-bottom: 10px; }
-.myers-page .result-summary h3 { margin: 0 0 9px; font-size: 25px; letter-spacing: -.035em; }
+.myers-page .result-summary h3 { margin: 0 0 9px; font-size: 25px; letter-spacing: -.035em; text-wrap: balance; }
 .myers-page .result-summary p:not(.label) { max-width: 680px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
 .myers-page .summary-metrics { display: flex; flex: 0 0 auto; gap: 23px; margin: 0; }
 .myers-page .summary-metrics div + div { padding-left: 23px; border-left: 1px solid var(--line); }

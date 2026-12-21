@@ -22,9 +22,11 @@ const reach = { turn: .16, tilt: .05 };
 // Ink lines on these parts, with their widths in model units, as on the poster.
 const inked = { Lambda: .049, Footings: .022, Caps: .027, Deck: .025, Girder: .022 };
 const ink = [14 / 255, 34 / 255, 43 / 255];
-// These parts are near black, for a pale page. On the dark page they take a light slate.
+// The thin parts: cables, rails, balusters, and the trim under the deck. Each piece is a prism narrower
+// than a pixel or two, which flickers as it turns if drawn as a solid. They are drawn as lines along
+// their middles instead. Near black on the pale page, a light slate on the dark one.
 const fine = new Set(['Stays', 'Rails', 'Balusters', 'Trim']);
-const slate = [.33, .45, .6];
+const fineTone = { light: [16 / 255, 30 / 255, 44 / 255], dark: [148 / 255, 166 / 255, 190 / 255] };
 
 const surfaceVertex = `
 attribute vec3 position, normal, color;
@@ -48,12 +50,15 @@ void main()
 	vec3 lit = shade * (sky * 0.82 + vec3(1.0, 0.982, 0.939) * 2.85 * sun) / 3.14159;
 	gl_FragColor = vec4(pow(min(lit, 1.0), vec3(1.0 / 2.2)), 1.0);
 }`;
-// A line is a quad between its two ends, widened across its direction on screen.
+// A line is a quad between its two ends, widened across its direction on screen by half its width
+// and one more pixel. The fragment shader fills each pixel by the share of it the line covers, so a
+// line of any width, even under a pixel, has a smooth edge and does not flicker as it turns.
 const lineVertex = `
-attribute vec3 from, to;
-attribute vec3 corner;
+attribute vec3 from, to, corner;
+attribute float kind;
 uniform mat4 view, projection;
-uniform float gain;
+uniform float gain, scale;
+varying float across, radius, part;
 void main()
 {
 	vec3 a = (view * vec4(from, 1.0)).xyz;
@@ -61,18 +66,25 @@ void main()
 	vec2 along = b.xy - a.xy;
 	float span = length(along);
 	along = span > 0.00001 ? along / span : vec2(1.0, 0.0);
+	// Half the width in pixels; only ink lines are widened on a small canvas.
+	radius = corner.z * (kind > 0.5 ? 1.0 : gain) * scale * 0.5;
+	across = corner.y * (radius + 1.0);
+	part = kind;
 	vec3 point = mix(a, b, corner.x);
-	point.xy += (vec2(-along.y, along.x) * corner.y + along * (corner.x * 2.0 - 1.0)) * corner.z * gain * 0.5;
+	point.xy += (vec2(-along.y, along.x) * across + along * (corner.x * 2.0 - 1.0) * radius) / scale;
 	// Nearer by a hair, so a line is not lost in the face it borders.
 	point.z += 0.06;
 	gl_Position = projection * vec4(point, 1.0);
 }`;
 const lineFragment = `
 precision mediump float;
-uniform vec3 tone;
+uniform vec3 ink, fine;
+varying float across, radius, part;
 void main()
 {
-	gl_FragColor = vec4(tone, 1.0);
+	float off = abs(across);
+	float cover = clamp(min(off + 0.5, radius) - max(off - 0.5, -radius), 0.0, 1.0);
+	gl_FragColor = vec4((part > 0.5 ? fine : ink) * cover, cover);
 }`;
 
 /**
@@ -154,6 +166,68 @@ function hardEdges({ positions, indices })
 }
 
 /**
+ * Reduce a mesh of separate thin prisms to one line per prism: the middles of
+ * its two ends, and its width.
+ *
+ * @param mesh - One mesh from readModel.
+ * @param mesh.positions - Three coordinates per vertex.
+ * @param mesh.indices - Three vertex numbers per triangle.
+ */
+function middleLines({ positions, indices })
+{
+	const point = index => [positions[index * 3], positions[index * 3 + 1], positions[index * 3 + 2]];
+	// Corners at the same place are one corner; corners joined by a triangle are one piece.
+	const corners = new Map();
+	const owner = [];
+	const find = corner => {
+		while(owner[corner] !== corner) corner = owner[corner] = owner[owner[corner]];
+		return corner;
+	};
+	const cornerOf = index => {
+		const at = point(index);
+		const name = at.map(value => Math.round(value * 1e4)).join();
+		if(!corners.has(name))
+		{
+			corners.set(name, { at, number: owner.length });
+			owner.push(owner.length);
+		}
+		return corners.get(name).number;
+	};
+	for(let offset = 0; offset < indices.length; offset += 3)
+	{
+		const [a, b, c] = [0, 1, 2].map(step => cornerOf(indices[offset + step]));
+		owner[find(a)] = find(b);
+		owner[find(b)] = find(c);
+	}
+	const pieces = new Map();
+	for(const { at, number } of corners.values())
+	{
+		const piece = find(number);
+		if(!pieces.has(piece)) pieces.set(piece, []);
+		pieces.get(piece).push(at);
+	}
+	const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+	const farthest = (points, origin) => points.reduce((best, candidate) => distance(candidate, origin) > distance(best, origin) ? candidate : best);
+	const middle = points => [0, 1, 2].map(axis => points.reduce((sum, at) => sum + at[axis], 0) / points.length);
+	return [...pieces.values()].map(points => {
+		// The two corners farthest apart lie at opposite ends; every corner belongs to the nearer end.
+		const one = farthest(points, points[0]);
+		const other = farthest(points, one);
+		const from = middle(points.filter(at => distance(at, one) <= distance(at, other)));
+		const to = middle(points.filter(at => distance(at, one) > distance(at, other)));
+		const length = distance(from, to);
+		const axis = from.map((value, index) => (to[index] - value) / length);
+		const outward = points.map(at => {
+			const offset = at.map((value, index) => value - from[index]);
+			const run = offset[0] * axis[0] + offset[1] * axis[1] + offset[2] * axis[2];
+			return Math.sqrt(Math.max(0, offset[0] ** 2 + offset[1] ** 2 + offset[2] ** 2 - run ** 2));
+		});
+		// Corner to corner, and a tenth more: a flat line needs it to weigh what the lit prism did.
+		return { from, to, width: 2.2 * outward.reduce((sum, value) => sum + value, 0) / outward.length };
+	});
+}
+
+/**
  * Compile one shader program and look up its attributes and uniforms.
  *
  * @param gl - WebGL context.
@@ -216,37 +290,38 @@ function viewMatrix(turn, tilt)
 function prepare(gl, meshes)
 {
 	const surface = program(gl, surfaceVertex, surfaceFragment, { attributes: ['position', 'normal', 'color'], uniforms: ['view', 'projection'] });
-	const line = program(gl, lineVertex, lineFragment, { attributes: ['from', 'to', 'corner'], uniforms: ['view', 'projection', 'tone', 'gain'] });
-	const buffer = (target, data, usage = gl.STATIC_DRAW) => {
+	const line = program(gl, lineVertex, lineFragment, { attributes: ['from', 'to', 'corner', 'kind'], uniforms: ['view', 'projection', 'ink', 'fine', 'gain', 'scale'] });
+	const buffer = (target, data) => {
 		const made = gl.createBuffer();
 		gl.bindBuffer(target, made);
-		gl.bufferData(target, data, usage);
+		gl.bufferData(target, data, gl.STATIC_DRAW);
 		return made;
 	};
-	const parts = meshes.map(mesh => {
+	const parts = meshes.filter(mesh => !fine.has(mesh.name)).map(mesh => {
 		// A mesh without vertex colors is its base color at every vertex.
 		const colors = new Float32Array(mesh.positions.length);
 		for(let index = 0; index < colors.length; index++) colors[index] = (mesh.colors?.[index] ?? 1) * mesh.base[index % 3];
 		return {
-			name: mesh.name
-			, count: mesh.indices.length
-			, own: colors
+			count: mesh.indices.length
 			, position: buffer(gl.ARRAY_BUFFER, mesh.positions)
 			, normal: buffer(gl.ARRAY_BUFFER, mesh.normals)
-			, color: buffer(gl.ARRAY_BUFFER, colors, gl.DYNAMIC_DRAW)
+			, color: buffer(gl.ARRAY_BUFFER, colors)
 			, index: buffer(gl.ELEMENT_ARRAY_BUFFER, mesh.indices)
 		};
 	});
-	// Each edge is two triangles: its ends, the side of the line, and the line's width.
+	// Each line is two triangles: its ends, which end and side a corner is on, its width, and its kind.
 	const quads = [];
-	for(const mesh of meshes)
+	const add = (from, to, width, kind) => {
+		for(const [end, side] of [[0, -1], [1, -1], [1, 1], [0, -1], [1, 1], [0, 1]]) quads.push(...from, ...to, end, side, width, kind);
+	};
+	// Ink lines first, so a thin part in front of an edge is drawn over it.
+	for(const mesh of meshes.filter(candidate => inked[candidate.name] !== undefined))
 	{
-		const width = inked[mesh.name];
-		if(width === undefined) continue;
-		for(const [from, to] of hardEdges(mesh))
-		{
-			for(const [end, side] of [[0, -1], [1, -1], [1, 1], [0, -1], [1, 1], [0, 1]]) quads.push(...from, ...to, end, side, width);
-		}
+		for(const [from, to] of hardEdges(mesh)) add(from, to, inked[mesh.name], 0);
+	}
+	for(const mesh of meshes.filter(candidate => fine.has(candidate.name)))
+	{
+		for(const { from, to, width } of middleLines(mesh)) add(from, to, width, 1);
 	}
 	const lines = buffer(gl.ARRAY_BUFFER, new Float32Array(quads));
 	const projection = new Float32Array([
@@ -258,24 +333,19 @@ function prepare(gl, meshes)
 	gl.enable(gl.DEPTH_TEST);
 	gl.depthFunc(gl.LEQUAL);
 	gl.enable(gl.CULL_FACE);
+	// Colors leave the shaders already multiplied by their coverage.
+	gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 	gl.clearColor(0, 0, 0, 0);
-	let dark = null;
 	return (turn, tilt, darkPage) => {
-		if(dark !== darkPage)
-		{
-			dark = darkPage;
-			for(const part of parts.filter(candidate => fine.has(candidate.name)))
-			{
-				gl.bindBuffer(gl.ARRAY_BUFFER, part.color);
-				gl.bufferData(gl.ARRAY_BUFFER, dark ? part.own.map((unused, index) => slate[index % 3]) : part.own, gl.DYNAMIC_DRAW);
-			}
-		}
 		const view = viewMatrix(turn, tilt);
+		// Pixels of the canvas per model unit.
+		const scale = gl.drawingBufferWidth / (2 * halfWidth);
 		gl.viewport(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight);
 		gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 		gl.useProgram(surface.linked);
 		gl.uniformMatrix4fv(surface.uniforms.view, false, view);
 		gl.uniformMatrix4fv(surface.uniforms.projection, false, projection);
+		gl.disableVertexAttribArray(line.attributes.kind);
 		for(const part of parts)
 		{
 			for(const name of ['position', 'normal', 'color'])
@@ -290,18 +360,24 @@ function prepare(gl, meshes)
 		gl.useProgram(line.linked);
 		gl.uniformMatrix4fv(line.uniforms.view, false, view);
 		gl.uniformMatrix4fv(line.uniforms.projection, false, projection);
-		gl.uniform3fv(line.uniforms.tone, ink);
-		// On a small canvas the poster's widths fall under a pixel; keep the widest line at 1.25 pixels or more.
-		gl.uniform1f(line.uniforms.gain, Math.max(1, 1.25 / (inked.Lambda * gl.drawingBufferWidth / (2 * halfWidth))));
+		gl.uniform3fv(line.uniforms.ink, ink);
+		gl.uniform3fv(line.uniforms.fine, darkPage ? fineTone.dark : fineTone.light);
+		gl.uniform1f(line.uniforms.scale, scale);
+		// On a small canvas the poster's ink widths fall under a pixel; keep the widest at 1.25 pixels or more.
+		gl.uniform1f(line.uniforms.gain, Math.max(1, 1.25 / (inked.Lambda * scale)));
 		gl.bindBuffer(gl.ARRAY_BUFFER, lines);
-		for(const [name, offset] of [['from', 0], ['to', 12], ['corner', 24]])
+		for(const [name, size, offset] of [['from', 3, 0], ['to', 3, 12], ['corner', 3, 24], ['kind', 1, 36]])
 		{
 			gl.enableVertexAttribArray(line.attributes[name]);
-			gl.vertexAttribPointer(line.attributes[name], 3, gl.FLOAT, false, 36, offset);
+			gl.vertexAttribPointer(line.attributes[name], size, gl.FLOAT, false, 40, offset);
 		}
-		// A line faces the camera whichever way its edge runs.
+		// A line faces the camera whichever way it runs, and its soft edge must not hide what is behind it.
 		gl.disable(gl.CULL_FACE);
-		gl.drawArrays(gl.TRIANGLES, 0, quads.length / 9);
+		gl.enable(gl.BLEND);
+		gl.depthMask(false);
+		gl.drawArrays(gl.TRIANGLES, 0, quads.length / 10);
+		gl.depthMask(true);
+		gl.disable(gl.BLEND);
 		gl.enable(gl.CULL_FACE);
 	};
 }
@@ -311,8 +387,9 @@ function prepare(gl, meshes)
  *
  * @param figure - Element marked data-hero-model.
  * @param firstMove - Pointer movement that requested this module.
+ * @param signal - Cancels the model download when the reader navigates away.
  */
-export async function mountHeroModel(figure, firstMove)
+export async function mountHeroModel(figure, firstMove, signal)
 {
 	const root = document.documentElement;
 	const darkPage = () => !root.classList.contains('light');
@@ -326,12 +403,13 @@ export async function mountHeroModel(figure, firstMove)
 	let draw;
 	try
 	{
-		const response = await globalThis.fetch(figure.dataset.heroModel);
+		const response = await globalThis.fetch(figure.dataset.heroModel, { signal });
 		if(!response.ok) throw new Error('Model request failed: ' + response.status);
 		draw = prepare(gl, readModel(await response.arrayBuffer()));
 	}
 	catch(error)
 	{
+		if(signal.aborted) return;
 		globalThis.console.warn(error);
 		return picture();
 	}

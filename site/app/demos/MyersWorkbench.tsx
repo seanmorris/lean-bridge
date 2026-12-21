@@ -147,8 +147,8 @@ export default function MyersWorkbench({ artifactBase }: { artifactBase: string 
 	const mode = snapshot.mode;
 	const units = mode === "lines" ? "line" : "character";
 	const resultTitle = failed ? limit ? "This comparison has too many items." : "The comparison did not finish."
-		: !ready ? "Finding the fewest edits…" : result!.answer.distance ? `${plural(result!.answer.distance, "edit")}. No shorter script exists.` : "The versions match. No edits needed.";
-	const previewTitle = failed ? "Edit the input to continue." : !result ? "Two lines change. The rest stays."
+		: !ready ? "Finding the fewest edits…" : result!.answer.distance ? `Before becomes After in ${plural(result!.answer.distance, "edit")}, and no script does it in fewer.` : "The two versions match, so the script has no edits.";
+	const previewTitle = failed ? "Edit the input to continue." : !result ? "Changed lines, with their original context."
 		: result.answer.distance ? result.input.mode === "lines" ? "Changed lines, with their original context." : "The edits inside each line." : "Every item is shared.";
 	const runtimeStatus = failed ? limit ? "Text exceeds this demo's comparison limit" : "Lean/Wasm could not complete the comparison"
 		: !ready ? "Comparing updated text with Lean…" : `Lean/Wasm ready · ${result!.milliseconds.toFixed(2)} ms ${units} solve`;

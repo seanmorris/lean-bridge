@@ -1,11 +1,23 @@
 /** @file Enhance the static bridge only when a pointer can turn it. */
 const figure = globalThis.document.querySelector('[data-hero-model]');
+const hero = figure.parentElement;
 const start = event => {
-	if(event.pointerType === 'touch' || !figure.clientWidth
+	if(event.pointerType === 'touch' || event.target.closest('a') || !figure.clientWidth
 		|| globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches
 		|| figure.getBoundingClientRect().bottom <= 0) return;
-	globalThis.removeEventListener('pointermove', start);
-	import('./hero-model.mjs').then(({ mountHeroModel }) => mountHeroModel(figure, event))
-		.catch(error => globalThis.console.warn(error));
+	hero.removeEventListener('pointermove', start);
+	const controller = new AbortController();
+	const { signal } = controller;
+	const stop = () => controller.abort();
+	globalThis.addEventListener('pagehide', stop, { signal });
+	globalThis.addEventListener('click', e => {
+		if(e.target.closest('a[href]:not([target])')) stop();
+	}, { signal });
+	import('./hero-model.mjs').then(m => !signal.aborted && m.mountHeroModel(figure, event, signal))
+		.catch(error => { if(!signal.aborted) globalThis.console.warn(error); })
+		.finally(() => {
+			if(signal.aborted) hero.addEventListener('pointermove', start);
+			stop();
+		});
 };
-globalThis.addEventListener('pointermove', start, { passive: true });
+hero.addEventListener('pointermove', start);

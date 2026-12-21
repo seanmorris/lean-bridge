@@ -33,7 +33,7 @@ const benchmarkConfig = {
 	, histogramLabel: "Histogram of checked Lean Aho–Corasick latency"
 };
 /** Preserve the demo title on direct loads and client navigation. */
-export const meta = () => [{ title: "Signal scanner · Proven Lean Aho–Corasick | Lean Bridge" }];
+export const meta = () => [{ title: "Aho–Corasick multi-pattern search | Lean Bridge" }];
 /** Mount the workbench without loading Wasm during prerender. */
 export default function Demo()
 {
@@ -135,7 +135,7 @@ export default function Demo()
 								{"Sample feeds"}
 							</p>
 							<b>
-								{"Same algorithm, different rule sets"}
+								{"Each feed has its own patterns and text"}
 							</b>
 						</div>
 						<div className="scenario-tabs">

@@ -9,7 +9,7 @@ use a separate `site-smgen/dist/` so they never replace the Pages candidate.
 ## Preview locally
 
 Use a Git checkout with Node.js 22, PHP 8.1+ with YAML and XMLWriter, Pandoc,
-Bash, GNU findutils and Chromium.
+Bash, GNU findutils, and Chromium.
 Install the repository dependencies once with `npm ci`
 if they aren't already installed. Then, from the repository root:
 
@@ -32,36 +32,38 @@ If a linked file exists only locally, omit the flag to inspect the new guide.
 Pages builds pin links to the exact build commit. A preview with different link
 and build revisions cannot be packaged for deployment.
 
-## Where to edit
+## Files to edit
 
 - Edit guides in their original Markdown files. The route list, navigation
-  order and demo metadata come from `../site/registry.mjs`.
+  order, and demo metadata come from `../site/registry.mjs`.
 - Edit the static layout in `templates/`. SMGen and Pandoc render the guides.
   `guides.mjs` preserves link targets and highlights code at build time.
   Guides work without JavaScript. Search loads its index on demand.
 - `links.mjs` adapts SMGen’s hover and mouse-down behavior for internal
   pages. A 75 ms hover hints that the browser should fetch the HTML, unless
   the connection reports data saving or 2G. External web links and links to
-  non-HTML files open in a new tab even without JavaScript. Shortcuts, downloads, and same-page
-  fragments keep their native behavior.
+  non-HTML files open in a new tab even without JavaScript. Shortcuts,
+  downloads, and same-page fragments keep their native behavior.
 - Edit what each demo says about itself in `../site/demo-presentation.mjs`:
   its name, what it applies to, what the demo's application does, what it
-  asks Lean for, what Lean proves, its gallery group and the home page picks.
+  asks Lean for, what Lean proves, its gallery group, and the home page picks.
   `templates/gallery.php` lays out the gallery and the home page from it.
 - Every gallery card shows its demo. After changing how a workbench looks,
   run `node site-smgen/thumbnails.mjs` against a fresh preview build, review
-  `thumbnails/` and rebuild. Name slugs to recapture only those demos. A demo
+  `thumbnails/`, and rebuild. Name slugs to recapture only those demos. A demo
   without a thumbnail fails the build.
 - The home hero shows the bridge model `hero/lean-bridge.glb` beside the
   text where the page is at least 1040 px wide. A theme-matched picture
-  appears first. Pointer movement loads `hero-model.mjs` unless the reader
-  prefers reduced motion or is using a touchscreen. It draws the bridge
+  appears first. Moving the pointer over the hero loads `hero-model.mjs`
+  except over links, on touchscreens, or with reduced motion. It draws the bridge
   with WebGL and no library: flat colors under one sun, ink lines on hard
-  edges, and a turn of a few degrees toward the pointer. Without script or
-  WebGL the figure shows `hero/lean-bridge-dark.webp` or
+  edges, and a turn of a few degrees toward the pointer. The cables, rails,
+  balusters, and trim are each drawn as a line that fills every pixel by
+  the share it covers, so they do not flicker as the model turns. Without
+  script or WebGL the figure shows `hero/lean-bridge-dark.webp` or
   `hero/lean-bridge-light.webp`. After changing the model or how it is
   drawn, run `node site-smgen/hero-pictures.mjs` against a fresh preview
-  build, review `hero/` and rebuild.
+  build, review `hero/`, and rebuild.
 - Edit interactive demos in `../site/app/`. Only demo pages load React.
   `app/components/DemoIntro.tsx`, `PackageUsage.tsx` and `DemoNav.tsx` are
   the shared page frame; `demo-frame.css` states its color rule.
@@ -93,7 +95,7 @@ and build revisions cannot be packaged for deployment.
   inline color, so the stylesheet can color them in both themes. The build
   fails on a token color that has no class.
 - `check.mjs` exercises all guides and demos in Chromium, tests the generated
-  search index and checks the Pages inventory for clean builds.
+  search index, and checks the Pages inventory for clean builds.
   `check-theme.mjs` tests the theme switch.
 
 ## Guide search
@@ -104,7 +106,7 @@ search field fetches the binary index and reader in parallel. With data
 saving enabled, typing starts the fetch instead.
 
 Titles and aliases use the existing language-aware ranking, including short
-names such as C, C# and JS. To add a synonym, edit the guide's `searchAliases`
+names such as C, C#, and JS. To add a synonym, edit the guide's `searchAliases`
 in `../site/registry.mjs`. Body search checks all normalized query terms against
 per-guide Bloom filters. It can return an occasional false positive and does
 not require an exact phrase. Results link only to the registered guide routes.

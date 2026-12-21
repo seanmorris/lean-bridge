@@ -12,7 +12,7 @@
 .a-star-page .terrain-workbench { overflow:hidden; border-radius:6px; background:var(--stage-slate-2); }
 .a-star-page .result-summary { min-height:115px; display:flex; align-items:center; justify-content:space-between; gap:28px; padding:22px; border-bottom:1px solid var(--line); background:linear-gradient(110deg,color-mix(in srgb, var(--stage-mint-4) 10%, transparent),transparent 70%); }
 .a-star-page .result-summary .label { margin-bottom:8px; }
-.a-star-page .result-summary h3 { margin:0 0 6px; font-size:24px; letter-spacing:-.035em; }
+.a-star-page .result-summary h3 { margin:0 0 6px; font-size:24px; letter-spacing:-.035em; text-wrap:balance; }
 .a-star-page .result-summary p:not(.label) { max-width:760px; margin:0; color:var(--muted); font-size:13px; line-height:1.5; }
 .a-star-page .savings { min-width:150px; flex:0 0 auto; text-align:right; }
 .a-star-page .savings b { display:block; color:var(--accent); font-size:37px; font-weight:650; line-height:1.2; letter-spacing:-.06em; }

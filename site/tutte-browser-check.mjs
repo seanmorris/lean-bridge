@@ -45,7 +45,7 @@ try
 	await page.locator(".tile-picker").getByRole("button", { name: "1", exact: true }).focus();
 	await page.keyboard.press("Enter");
 	assert.match(await page.locator(".tutte-equation").innerText(), /10 − 9 = 1/u);
-	await page.getByRole("button", { name: "See why the lengths balance" }).click();
+	await page.getByRole("button", { name: "Next: balance at a seam" }).click();
 	assert.match(await page.locator(".tutte-equation").innerText(), /7 \+ 4 = 10 \+ 1/u);
 	const motion = await page.locator(".wire-motion").first().evaluate(async path => {
 		const first = globalThis.getComputedStyle(path).strokeDashoffset;
@@ -58,7 +58,7 @@ try
 	assert.match(await page.locator(".tutte-equation").innerText(), /8 \+ 4 ≠ 10 \+ 1/u);
 	await page.getByRole("button", { name: "Restore the exact fit" }).click();
 	await page.getByText("✓ Lean accepts this construction", { exact: true }).waitFor();
-	await page.getByRole("button", { name: "See what simple means" }).click();
+	await page.getByRole("button", { name: "Next: simple and compound" }).click();
 	await page.getByRole("button", { name: "Junction A, 17 volts, remove", exact: true }).click();
 	await page.getByRole("button", { name: "Junction C, 10 volts, remove", exact: true }).focus();
 	await page.keyboard.press("Space");
@@ -75,7 +75,7 @@ try
 	const lastSimple = PRESETS.filter(preset => preset.kind === "simple").at(-1);
 	await page.getByLabel("Construction", { exact: true }).selectOption(lastSimple.id);
 	assert.equal(await page.getByLabel("Voltage scale", { exact: true }).inputValue(), "1", "A larger construction clamps a previous 3× scale");
-	await page.getByRole("button", { name: "1 One square, one wire" }).click();
+	await page.getByRole("button", { name: "1 Squares as wires" }).click();
 	for(const preset of PRESETS)
 	{
 		await page.getByLabel("Construction", { exact: true }).selectOption(preset.id);
@@ -97,7 +97,7 @@ try
 	assert.equal(await page.getByRole("button", { name: "Next construction", exact: true }).isDisabled(), true);
 	await page.getByRole("button", { name: "Previous construction", exact: true }).click();
 	assert.equal(await page.getByLabel("Construction", { exact: true }).inputValue(), lastSimple.id);
-	await page.getByRole("button", { name: "See why the lengths balance" }).click();
+	await page.getByRole("button", { name: "Next: balance at a seam" }).click();
 	await page.getByRole("button", { name: /Enlarge the/u }).click();
 	await page.getByText("× Lean rejects this construction", { exact: true }).waitFor();
 	await page.getByRole("button", { name: "Next construction", exact: true }).click();
@@ -114,7 +114,7 @@ try
 	}
 	await page.setViewportSize({ width: 1440, height: 1000 });
 	await page.emulateMedia({ reducedMotion: "reduce" });
-	await page.getByRole("button", { name: "1 One square, one wire" }).click();
+	await page.getByRole("button", { name: "1 Squares as wires" }).click();
 	assert.equal(await page.locator(".wire-motion").first().evaluate(path => globalThis.getComputedStyle(path).animationName), "none");
 	await page.locator(".proof-section").scrollIntoViewIfNeeded();
 	await page.getByText("Source matches checked build", { exact: true }).waitFor();

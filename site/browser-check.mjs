@@ -17,6 +17,7 @@ import { demos, docPages, prerenderPaths } from "./registry.mjs";
 import { featuredDemos } from "./demo-presentation.mjs";
 import { checkSidebarScroll } from "./sidebar-browser-check.mjs";
 import { checkSiteHeaders } from "./header-browser-check.mjs";
+import { checkHeroNavigation } from "./hero-browser-check.mjs";
 import { waitForWorkbench } from "./workbench-readiness.mjs";
 
 const root = resolve(process.env.SITE_ARTIFACT_ROOT ?? "build/github-pages");
@@ -181,16 +182,22 @@ try
 				assert.equal(overBudget.length, 0, `${engine} JS budget exceeded:\n${overBudget.join("\n")}`);
 			});
 
+			await audit.check(engine, "Pending hero download", () => checkHeroNavigation(browser, server.url));
 			await audit.check(engine, "Navigation", async () => {
 				const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 				try
 				{
 					const errors = [];
+					const modelRequests = [];
+					page.on("request", request => {
+						if(/\/(?:hero-model\.mjs|lean-bridge\.glb)$/u.test(request.url())) modelRequests.push(request.url());
+					});
 					page.on("pageerror", error => errors.push(error.message));
 					await page.goto(server.url);
 					await page.waitForFunction(() => globalThis.performance.getEntriesByName("site-ready").length > 0);
 					await page.evaluate(() => { globalThis.siteDocumentMarker = "same-document"; });
 					await page.locator('.site-links a[href$="/docs/"]').click();
+					assert.deepEqual(modelRequests, [], "Following a header link must not start the hero renderer");
 					await page.locator('.docs-sidebar a[href$="/docs/lean/"]').click();
 					await page.waitForURL("**/docs/lean/");
 					assert.equal(await page.evaluate(() => globalThis.siteDocumentMarker), undefined, "Docs use static navigation");

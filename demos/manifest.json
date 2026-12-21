@@ -214,7 +214,7 @@
       "title": "Airport gates · Hopcroft–Karp matching",
       "category": "Resource assignment",
       "status": "available",
-      "summary": "Park the aircraft at compatible gates. Large jets need wide stands; international flights need customs. Can you do better than the first free gate?",
+      "summary": "Park the aircraft at compatible gates. Large jets need wide stands; international flights need customs. Compare the first-free-gate rule with the largest assignment Lean finds.",
       "entrypoint": "lean-matching/",
       "theorems": [
         "cover_bound",

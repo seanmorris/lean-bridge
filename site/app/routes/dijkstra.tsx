@@ -30,7 +30,7 @@ const benchmarkConfig = {
 	, histogramLabel: "Histogram of checked Dijkstra latency"
 };
 /** Preserve the demo title on direct loads and client navigation. */
-export const meta = () => [{ title: "Proven paths · Lean Dijkstra | Lean Bridge" }];
+export const meta = () => [{ title: "Dijkstra shortest path | Lean Bridge" }];
 /** Mount the workbench without loading Wasm during prerender. */
 export default function Demo()
 {

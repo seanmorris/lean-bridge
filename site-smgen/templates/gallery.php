@@ -33,7 +33,7 @@ $guide = static function (string $route) use ($site, $escape, $url) {
 <?php if ($kind === 'home'): ?>
 <header class="home-hero"><div class="home-hero-copy">
 <h1>Turn a Lean library into packages for other languages</h1>
-<p class="lede">Write and prove a library in Lean. Lean Bridge builds it into a package for each language you choose. An application installs that package with its usual tools and calls the Lean functions from its own code.</p>
+<p class="lede">Write and prove a library in Lean. Lean Bridge builds it into a package for each language you choose. Each package installs with that language’s usual tools and is called like any other library.</p>
 <ul class="hero-targets" aria-label="Languages Lean Bridge builds packages for">
 <?php foreach ($targets as $route => $target): ?>
 <li><a href="<?= $url($route) ?>"><?= $escape($target['navTitle'] ?? $target['title']) ?></a></li>
@@ -51,8 +51,8 @@ $guide = static function (string $route) use ($site, $escape, $url) {
 <li><p class="step-name">Nix</p><h3>The build can be repeated and checked</h3>
 <p>Nix locks the exact sources, compilers, and flags a build uses, so the result does not depend on what the machine has installed. A build that runs on it is repeated from clean sources and compared before anything is published. For every language, the build writes a receipt that lists each archive with its hash.</p>
 <a href="<?= $url('/docs/concepts/auditable-claims/') ?>">Audit a claim →</a></li>
-<li><p class="step-name">The package</p><h3>The application installs it like any other</h3>
-<p>Lean Bridge generates the binding code and an API in the application’s language, so none of it is written by hand. The application installs the package with its usual tools and calls the Lean functions from its own code. That side needs neither Lean nor Nix.</p>
+<li><p class="step-name">The package</p><h3>It installs like any other library</h3>
+<p>Lean Bridge generates the binding code and an API in each target language, so none of it is written by hand. The package installs with that language’s usual tools, and code that depends on it calls the Lean functions directly. Using it needs neither Lean nor Nix.</p>
 <a href="<?= $url('/docs/consume/') ?>">Use a published package →</a></li>
 </ol>
 <p class="concept-links"><a href="<?= $url('/docs/concepts/') ?>">Explore the concepts →</a><a href="<?= $url('/docs/concepts/benchmarks/') ?>">Read the benchmarks →</a><a href="<?= $url('/docs/concepts/adoption/') ?>">Plan an adoption →</a></p>
@@ -63,8 +63,8 @@ $guide = static function (string $route) use ($site, $escape, $url) {
 <p>Create a library or adapt an existing one, check its proofs, and publish packages for other languages.</p>
 <ol><li><?= $guide('/docs/lean/setup/') ?></li><li><?= $guide('/docs/lean/first-component/') ?>, or <?= $guide('/docs/lean/existing-package/') ?></li><li><?= $guide('/docs/publish/') ?></li></ol>
 <a class="text-link" href="<?= $url('/docs/lean/') ?>">All guides for building and publishing →</a></article>
-<article class="start-path"><h3>You have an application</h3>
-<p>Install a published package with your language’s tools, import its API, and call it from your application.</p>
+<article class="start-path"><h3>You have a project in another language</h3>
+<p>Install a published package with your language’s tools, import its API, and call it from your code.</p>
 <ol><li><?= $guide('/docs/consume/receive-package/') ?></li><li>Follow the guide for your language:
 <ul class="hero-targets" aria-label="Guides for using a package, by language">
 <?php foreach ($consumers as $route => $consumer): ?>

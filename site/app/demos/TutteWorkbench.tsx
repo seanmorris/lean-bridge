@@ -12,7 +12,7 @@ import type { Checker, CertificateResult } from "../../../demos/lean-tutte/runti
 import "./tutte.css";
 
 const colors = ["#6fcfc4", "#ffd36e", "#c6a0ff", "#72d8ff", "#ffb1ac", "#adf7b6", "#d6bcff", "#ffe6a3", "#a6e9ff", "#a486c9", "#b79360", "#75a9a0"];
-const steps = ["One square, one wire", "Why the lengths balance", "What makes it simple?"];
+const steps = ["Squares as wires", "Balance at a seam", "Simple and compound"];
 const simplePresets = PRESETS.filter(item => item.kind === "simple");
 const orders = [...new Set(simplePresets.map(item => item.order))];
 type Scene = ReturnType<typeof createScene>;
@@ -123,7 +123,7 @@ export default function TutteWorkbench({ artifactBase }: { artifactBase: string 
 	}, [playing, step]);
 
 	return <>
-		<DemoIntro slug="lean-tutte">Unequal squares fit exactly. Replace each square with a wire, and the fit becomes an electrical law. Follow the construction, then try to break it.</DemoIntro>
+		<DemoIntro slug="lean-tutte">A perfect squared rectangle is tiled by squares that all differ in size. Replace each square with a one-ohm wire, and the side lengths become the currents in an electrical network. Step through the construction, then enlarge one square and see Lean reject the tiling.</DemoIntro>
 		<section className="tutte-lab" aria-label="Squared rectangle visual proof">
 			<div className="tutte-toolbar">
 				<div className="tutte-construction"><label htmlFor="tutte-construction">Construction · {simplePresets.length} simple tilings + compound comparison</label>
@@ -212,7 +212,7 @@ export default function TutteWorkbench({ artifactBase }: { artifactBase: string 
 						<div className="tutte-equation"><span>Add the external edge, then remove junctions</span><b data-testid="connectivity">{connected.count === 1 ? "Still connected" : `${connected.count} separate pieces`}</b><span>{result ? result.threeConnected ? "Lean checked every removal of 0, 1, or 2 junctions." : "This network has a separating pair." : "Checking the junction-removal cases…"}</span></div>
 						<div className="tutte-actions"><button className="secondary" onClick={() => setRemoved([])} disabled={removed.length === 0}>Restore junctions</button>{compound ? <button onClick={() => setRemoved([0, scene.nodes.length - 2])}>Show the separating pair</button> : <button onClick={() => changePreset("compound")}>Compare a compound rectangle</button>}</div>
 					</>}
-					{step < 2 && <button className="next-proof-step" onClick={() => chooseStep(step + 1)}>{step === 0 ? "See why the lengths balance →" : "See what simple means →"}</button>}
+					{step < 2 && <button className="next-proof-step" onClick={() => chooseStep(step + 1)}>{step === 0 ? "Next: balance at a seam →" : "Next: simple and compound →"}</button>}
 				</aside>
 			</div>
 			<div className={`tutte-verdict${result && (!result.tiling || !result.electrical) ? " failed" : ""}`} role="status" aria-live="polite">

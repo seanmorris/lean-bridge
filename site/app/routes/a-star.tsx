@@ -45,7 +45,7 @@ const benchmarkConfig = {
 	, histogramLabel: "Histogram of compiled Lean A star latency"
 };
 /** Preserve the demo title on direct loads and client navigation. */
-export const meta = () => [{ title: "Fewer detours · Proven Lean A* | Lean Bridge" }];
+export const meta = () => [{ title: "A* heuristic search | Lean Bridge" }];
 /** Mount the workbench without loading Wasm during prerender. */
 export default function Demo()
 {
@@ -111,7 +111,7 @@ export default function Demo()
 					<div className="result-summary" role="status" aria-live="polite">
 						<div>
 							<p className="label">
-								{"One map, two searches"}
+								{"A* and Dijkstra on one map"}
 							</p>
 							<h3 id="result-title">
 								{"Preparing both routes…"}

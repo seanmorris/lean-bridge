@@ -47,7 +47,12 @@ export const assertBoundedAptWorkflow = source => {
 
 test("apt limits cover HTTP, HTTPS, retries and partial update failures", async () => {
 	const config = await readFile(".github/actions/bounded-apt/apt-network.conf", "utf8");
-	assert.equal(config, 'Acquire::http::Timeout "30";\nAcquire::https::Timeout "30";\nAcquire::Retries "2";\nAPT::Update::Error-Mode "any";\n');
+	assert.deepEqual(config.trim().split("\n").filter(line => !line.startsWith("//")), [
+		'Acquire::http::Timeout "30";', 'Acquire::https::Timeout "30";'
+		, 'Acquire::Retries "2";', 'APT::Update::Error-Mode "any";'
+		, 'Dir::Etc::sourcelist "/etc/apt/sources.list.d/ubuntu.sources";'
+		, 'Dir::Etc::sourceparts "-";'
+	]);
 	const source = await readFile(".github/actions/bounded-apt/action.yml", "utf8");
 	assert.match(source, /using: composite/u);
 	assert.match(source, /sudo install -m 0644 "\$\{\{ github\.action_path \}\}\/apt-network\.conf" \/etc\/apt\/apt\.conf\.d\/99lean-bridge-network/u);

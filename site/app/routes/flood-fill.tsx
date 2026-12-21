@@ -30,14 +30,14 @@ const benchmarkConfig = {
 	, histogramLabel: "Histogram of checked capability-closure latency"
 };
 /** Preserve the demo title on direct loads and client navigation. */
-export const meta = () => [{ title: "Open rooms · Proven Lean flood fill | Lean Bridge" }];
+export const meta = () => [{ title: "Flood fill with keys | Lean Bridge" }];
 /** Mount the workbench without loading Wasm during prerender. */
 export default function Demo()
 {
 	const artifactBase = assetHref("/lean-flood-fill/");
 	return <main id="main-content" className="demo-page workbench-page flood-fill-page">
 		<WorkbenchHost artifactBase={artifactBase}>
-			<DemoIntro slug="lean-flood-fill">{"Begin at "} <b> {"◎"} </b> {". Bright tiles are places the player can reach right now; dark rooms are cut off by walls or locked doors. Tell the solver which keys were found and watch the reachable world change."}</DemoIntro>
+			<DemoIntro slug="lean-flood-fill">{"Begin at "} <b> {"◎"} </b> {". Bright tiles are places the player can reach right now; dark rooms are cut off by walls or locked doors. Mark the keys the player has found, and the reachable rooms update."}</DemoIntro>
 			<section className="demo-steps" aria-label="Steps for this demo">
 				<ol>
 					<li>

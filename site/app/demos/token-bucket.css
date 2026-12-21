@@ -11,7 +11,7 @@
 .token-bucket-page .bucket-workbench { overflow:hidden; border-radius:6px; background:var(--stage-slate-2); }
 .token-bucket-page .result-summary { display:flex; min-height:120px; align-items:center; justify-content:space-between; gap:28px; padding:22px; border-bottom:1px solid var(--line); background:linear-gradient(110deg,color-mix(in srgb, var(--stage-teal-3) 10%, transparent),transparent 70%); }
 .token-bucket-page .result-summary .label { margin-bottom:10px; }
-.token-bucket-page .result-summary h3 { margin:0 0 8px; font-size:25px; letter-spacing:-.035em; }
+.token-bucket-page .result-summary h3 { margin:0 0 8px; font-size:25px; letter-spacing:-.035em; text-wrap:balance; }
 .token-bucket-page .result-summary p:not(.label) { max-width:670px; margin:0; color:var(--muted); font-size:13px; line-height:1.6; }
 .token-bucket-page .summary-metrics { display:flex; flex:0 0 auto; gap:26px; margin:0; }
 .token-bucket-page .summary-metrics div+div { padding-left:26px; border-left:1px solid var(--line); }
@@ -82,7 +82,7 @@
 .token-bucket-page .timeline-empty { grid-column:1/-1; align-self:center; margin:0; color:var(--muted); font-size:13px; line-height:1.6; }
 .token-bucket-page .decision-panel { display:grid; grid-template-columns:minmax(0,1fr) minmax(340px,.85fr); gap:30px; min-height:165px; padding:22px; border-top:1px solid var(--line); background:linear-gradient(115deg,var(--stage-teal-1),var(--stage-slate-3) 70%); }
 .token-bucket-page .decision-panel.throttled { background:linear-gradient(115deg,var(--stage-coral-1),var(--stage-slate-3) 70%); }
-.token-bucket-page .decision-copy .label { margin-bottom:9px; }.token-bucket-page .decision-copy h3 { margin:0 0 9px; color:var(--stage-mint-6); font-size:21px; letter-spacing:-.025em; }.token-bucket-page .decision-panel.throttled h3 { color:var(--stage-coral-6); }
+.token-bucket-page .decision-copy .label { margin-bottom:9px; }.token-bucket-page .decision-copy h3 { margin:0 0 9px; color:var(--stage-mint-6); font-size:21px; letter-spacing:-.025em; text-wrap:balance; }.token-bucket-page .decision-panel.throttled h3 { color:var(--stage-coral-6); }
 .token-bucket-page .decision-copy p:not(.label) { max-width:620px; min-height:42px; margin:0; color:var(--muted); font-size:13px; line-height:1.6; }
 .token-bucket-page .decision-metrics { display:grid; grid-template-columns:1fr 1fr; gap:18px 24px; align-content:center; margin:0; padding-left:28px; border-left:1px solid var(--line); }
 .token-bucket-page .decision-metrics dt { margin-bottom:6px; color:var(--muted); font-size:12px; }.token-bucket-page .decision-metrics dd { margin:0; color:var(--stage-ink); font:650 16px/1.25 ui-monospace,monospace; font-variant-numeric:tabular-nums; }

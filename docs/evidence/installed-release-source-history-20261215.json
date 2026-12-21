@@ -298,6 +298,32 @@
   "schemaVersion": 1,
   "updates": [
     {
+      "baseline": "d086905119bfc55c0c9f4e69988bc3ca49c3fe95",
+      "path": ".github/actions/bounded-apt/apt-network.conf",
+      "previousSha256": "f4c65517a6efa1d739350e3f783a05307c2b51eed4edcf7b3682a7c71164286f",
+      "currentSha256": "2cde737437e0df4bee33e4681172f17aba68179f13164343e85cc4a97a49a560",
+      "edits": [
+        {
+          "start": 112,
+          "current": "// Hosted Ubuntu 24.04 jobs need only the signed Ubuntu feeds, including\n// when Playwright invokes apt indirectly. Ignore unrelated vendor lists.\nDir::Etc::sourcelist \"/etc/apt/sources.list.d/ubuntu.sources\";\nDir::Etc::sourceparts \"-\";\n",
+          "previous": ""
+        }
+      ]
+    },
+    {
+      "baseline": "d086905119bfc55c0c9f4e69988bc3ca49c3fe95",
+      "path": "tests/helpers/bounded-apt-tests.mjs",
+      "previousSha256": "345c9ec76beaa871518dddc35b7be9f526ae5b0f4b454b94c010e2949058104f",
+      "currentSha256": "da360ca2b80f9494d846bbb347a599cc91dd96aa62f83412aa13b802fcef4c74",
+      "edits": [
+        {
+          "start": 2244,
+          "current": "\tassert.deepEqual(config.trim().split(\"\\n\").filter(line => !line.startsWith(\"//\")), [\n\t\t'Acquire::http::Timeout \"30\";', 'Acquire::https::Timeout \"30\";'\n\t\t, 'Acquire::Retries \"2\";', 'APT::Update::Error-Mode \"any\";'\n\t\t, 'Dir::Etc::sourcelist \"/etc/apt/sources.list.d/ubuntu.sources\";'\n\t\t, 'Dir::Etc::sourceparts \"-\";'\n\t]);\n",
+          "previous": "\tassert.equal(config, 'Acquire::http::Timeout \"30\";\\nAcquire::https::Timeout \"30\";\\nAcquire::Retries \"2\";\\nAPT::Update::Error-Mode \"any\";\\n');\n"
+        }
+      ]
+    },
+    {
       "baseline": "d28f600b7fa76261a307be3f4175b72eac135ee4",
       "path": ".github/workflows/demos-pages.yml",
       "previousSha256": "524ec28cee89ae0b9fb5cbf6f69630ee6ab175defa73f053a5631ab6f1572ae0",

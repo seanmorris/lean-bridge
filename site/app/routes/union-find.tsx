@@ -30,7 +30,7 @@ const benchmarkConfig = {
 	, histogramLabel: "Histogram of checked Lean partition latency"
 };
 /** Preserve the demo title on direct loads and client navigation. */
-export const meta = () => [{ title: "Percolation lab · Proven Lean union-find | Lean Bridge" }];
+export const meta = () => [{ title: "Union-find percolation | Lean Bridge" }];
 /** Mount the workbench without loading Wasm during prerender. */
 export default function Demo()
 {
