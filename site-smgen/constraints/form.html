@@ -1,0 +1,22 @@
+<form class="constraint-lab" aria-label="Try a checked input" hidden>
+<div class="constraint-choices" role="group" aria-label="Choose a rule">
+<button type="button" aria-pressed="true">Journal</button>
+<button type="button" aria-pressed="false">Budget</button>
+<button type="button" aria-pressed="false">Interval</button>
+<button type="button" aria-pressed="false">Percentage</button>
+<button type="button" aria-pressed="false">Triple</button>
+</div>
+<p>Lean requires <code>debits.sum = credits.sum</code></p>
+<div class="constraint-fields">
+<label>Debits (cents)<input name="debits" value="100" maxlength="256" autocomplete="off"></label>
+<label>Credits (cents)<input name="credits" value="60, 40" maxlength="256" autocomplete="off"></label>
+</div>
+<small>Separate list items with commas. Use nonnegative whole numbers.</small>
+<div class="constraint-actions">
+<button type="submit">Check in Lean</button>
+<button type="button" name="invalid">Try invalid input</button>
+<button type="button" name="valid">Reset</button>
+</div>
+<output role="status">Check these values or try an invalid example.</output>
+<a href="../../assets/constraints/lean-constraints/Constraints.lean" target="_blank" rel="noopener noreferrer">Read the Lean definitions and proofs ↗</a>
+</form>

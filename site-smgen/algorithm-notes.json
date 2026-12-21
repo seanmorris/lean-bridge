@@ -1,0 +1,116 @@
+{
+  "lean-dijkstra": {
+    "method": "A route planner can finalize the cheapest unsettled stop because every road adds a nonnegative cost. At each stop, compare the cost of reaching its neighbors through this stop with the best cost already known.",
+    "cost": "With V vertices, E edges, and maximum weight W up to 4,095, the bucket search takes O(E + WV) time and O(V + E + W) space. Larger weights select a heap instead.",
+    "pitfall": "A shorter route can appear after the first visit. Stop when the destination is settled, not when it first enters the queue.",
+    "related": "lean-a-star"
+  },
+  "lean-a-star": {
+    "method": "A* ranks each frontier cell by the cost already paid plus an estimate of the remaining cost. On a terrain map this can steer the search around expensive regions. Set the estimate to zero to recover Dijkstra’s ordering by cost.",
+    "cost": "For V vertices and E edges, the heap search uses O((V + E) log(V + E)) time and O(V + E) space, including stale queue entries.",
+    "pitfall": "A straight-line estimate in meters cannot be added to a travel time in minutes. Use the same units and check consistency on every edge.",
+    "related": "lean-dijkstra"
+  },
+  "lean-flood-fill": {
+    "method": "Start from the entrance and follow only the directed passages your keys open. A newly reachable pickup can unlock a door in a room you left earlier. Repeat until the inventory stops changing.",
+    "cost": "A graph traversal uses O(V + E) time for V tiles and E links, with O(V) visited and queue space. Repeating a traversal after each inventory change needs at most K + 1 passes for K keys.",
+    "pitfall": "Marking a locked door as permanently visited can hide an entire wing after you find its key.",
+    "related": "lean-union-find"
+  },
+  "lean-union-find": {
+    "method": "Give each pore its own group. Opening a passage joins the groups on either side. Water crosses the sample once the inlet and outlet have the same representative.",
+    "cost": "The parent table stores O(V) entries for V pores. Processing E open links requires O(E) union operations, whose cost depends on the depth of the parent trees.",
+    "pitfall": "Closing a passage can split a component. Rebuild connectivity after a deletion rather than treating it as another union.",
+    "related": "lean-flood-fill"
+  },
+  "lean-topological-sort": {
+    "method": "Count each task’s unfinished prerequisites. Schedule a ready task, remove its outgoing edges, and queue the tasks whose counts reach zero. This produces a build order even when several tasks could run first.",
+    "cost": "Kahn’s scan and the order check each take O(V + E) time, with O(V + E) graph and queue space for V tasks and E dependencies.",
+    "pitfall": "A blocked task may depend on a cycle without belonging to it. Follow the reported edges to locate the actual loop.",
+    "related": "lean-tarjan"
+  },
+  "lean-tarjan": {
+    "method": "Two modules belong to the same component if each can reach the other. A depth-first traversal tracks how far back an active module can reach. When a component closes, its modules leave the stack together.",
+    "cost": "Tarjan’s scan and the certificate check each use O(V + E) time and space for V modules and E imports. The fallback uses a separate quadratic reachability table.",
+    "pitfall": "An edge into a completed component does not join the two groups. Only active destinations can lower the current low-link value.",
+    "related": "lean-topological-sort"
+  },
+  "lean-dinic": {
+    "method": "Send traffic through a network in layers. Each round finds the shortest remaining routes by edge count, then pushes flow until those layers cannot carry more. The final cut explains which links limit throughput.",
+    "cost": "The standard blocking-flow algorithm takes O(V²E) time and O(V + E) space for V junctions and E links. Checking the flow and cut takes O(V + E) time.",
+    "pitfall": "A reverse residual edge lets the solver undo an earlier choice. Omitting it can make an underused network look full.",
+    "related": "lean-matching"
+  },
+  "lean-matching": {
+    "method": "Assign flights to compatible gates, one flight per gate. An alternating path swaps existing assignments to make room for one more flight. A vertex cover as small as the final matching certifies that no larger assignment exists.",
+    "cost": "The graph needs O(V + E) storage for V flights and gates and E compatible pairs. This small-graph search can revisit failed paths and take exponential time.",
+    "pitfall": "Choosing the first free gate can strand a flight that has only one option. Give a flexible flight another compatible gate instead.",
+    "related": "lean-dinic"
+  },
+  "lean-token-bucket": {
+    "method": "Time replenishes a finite supply of credits. An API call spends credits if the balance covers its cost. Capacity controls the largest burst, while the refill rate controls sustained traffic.",
+    "cost": "Each request needs a constant number of arithmetic operations and O(1) state per bucket. A trace of N decisions takes O(N) output space.",
+    "pitfall": "Discard excess credit when the bucket fills. Banking idle time beyond capacity would let the next burst exceed the configured limit.",
+    "related": "lean-backoff"
+  },
+  "lean-backoff": {
+    "method": "After an outage, each client doubles its retry ceiling until it reaches a cap. Jitter spreads requests across the interval so that a failed burst does not repeat in lockstep.",
+    "cost": "Each client keeps O(1) retry state. The simulation checks N clients per tick, taking O(NT) time over T ticks and O(N) client storage.",
+    "pitfall": "Giving every client the same random sequence can synchronize retries even when jitter is enabled.",
+    "related": "lean-token-bucket"
+  },
+  "lean-lru-cache": {
+    "method": "A cache hit moves an asset to the front. Inserting a new asset into a full cache evicts the entry whose last use was longest ago, even if it arrived recently.",
+    "cost": "This array stores O(C) entries and can scan or move O(C) entries per operation at capacity C. Repeated hits on the front entry take constant time.",
+    "pitfall": "A read changes recency. If only writes update the order, a frequently read asset can be the first one evicted.",
+    "related": "lean-ring"
+  },
+  "lean-rendezvous": {
+    "method": "Score each photo against every available drive. The highest score chooses its owner. Removing a drive leaves every comparison among the other drives unchanged.",
+    "cost": "Placing K photos on D drives takes O(KD) score calculations and O(K) space for the owners. One running winner per photo is enough.",
+    "pitfall": "Use stable drive IDs, not positions in a list. Renumbering the remaining drives changes their scores and can move unrelated photos.",
+    "related": "lean-lru-cache"
+  },
+  "lean-ring": {
+    "method": "Keep a fixed number of simulation snapshots. Move the head one slot for each new frame, wrapping at the end. Reading by age translates the requested offset into a physical slot.",
+    "cost": "A buffer of capacity C holds O(C) slots. Lookup takes O(1) before copying frame data. A push can copy O(C) slots if the array is shared.",
+    "pitfall": "A wrapped index may name an older recording. Check that the requested age is still in the retained history.",
+    "related": "lean-lru-cache"
+  },
+  "lean-aho-corasick": {
+    "method": "Store shared pattern prefixes in a trie. As log bytes arrive, follow a transition for each byte. Failure links carry shorter suffix matches forward, so one position can finish multiple patterns.",
+    "cost": "After construction, the dense automaton scans N bytes and emits M matches in O(N + M) time. Its transition table uses one slot per state and alphabet symbol. Certification adds separate work.",
+    "pitfall": "Do not stop after the longest match. At the end of “she”, both “she” and “he” can match.",
+    "related": "lean-myers"
+  },
+  "lean-myers": {
+    "method": "View two documents as axes on a grid. Insertions and deletions each cost one step, while equal tokens advance both axes for free. The first edit depth that reaches the opposite corner gives a shortest script.",
+    "cost": "For combined length N and edit distance D, the wavefront takes O(N(D + 1)) time. Its compact trace stores O((D + 1)²) entries before reconstruction.",
+    "pitfall": "A replacement costs two edits in this model. Changing from lines to characters also changes the unit of comparison.",
+    "related": "lean-aho-corasick"
+  },
+  "lean-sweep-and-prune": {
+    "method": "Sort boxes by their starting coordinate on one axis. Keep intervals that still overlap the current start, then test those candidates on the other axes to find actual collisions.",
+    "cost": "Sorting N boxes takes O(N log N) time. Testing K candidates across D dimensions takes O(KD) time. The active set uses O(N) space, and K can be quadratic.",
+    "pitfall": "Touching edges count here. Removing an interval when its end equals the next start drops valid collisions.",
+    "related": "lean-voxel"
+  },
+  "lean-voxel": {
+    "method": "A ray changes cells when it crosses a grid plane. Merge the exact crossing times from all three axes to list the voxels along a beam, even when a fixed sampling interval would miss a short visit.",
+    "cost": "For C crossings, the time lists use O(C) space. Filtering ties in this implementation can take O(C²) time.",
+    "pitfall": "Advance tied axes together. Moving one axis first invents a visit to a cell the ray touches only at a corner.",
+    "related": "lean-sweep-and-prune"
+  },
+  "lean-life": {
+    "method": "Count each cell’s eight live neighbors. Three neighbors cause a birth, and two or three keep a live cell alive. Every update reads the same generation. Try the blinker to see how the middle cell survives both orientations.",
+    "cost": "One generation takes O(W × H) time and output space on a board of width W and height H, even if most cells are dead.",
+    "pitfall": "Updating in place lets a birth affect its neighbors too early. The board also has fixed edges: a cell across the opposite edge is not a neighbor.",
+    "related": "lean-flood-fill"
+  },
+  "lean-tutte": {
+    "method": "Treat each horizontal seam as a junction and each square as a wire. Its side length gives both the voltage drop and the current. At an interior seam, the widths above and below must balance.",
+    "cost": "For area A and N squares, directly checking each unit cell against each square takes O(AN) time and a running count per cell. Electrical balance and simplicity are separate checks.",
+    "pitfall": "Matching total area can hide a gap and an overlap of equal size. Each cell must belong to exactly one square.",
+    "related": "lean-dinic"
+  }
+}

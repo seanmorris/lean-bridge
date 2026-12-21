@@ -44,7 +44,7 @@ Use [archive distribution](publish/archives.md) for approved tarballs and [signe
 - [Understand and adopt a verified core](concepts/index.md) connects change checks, evidence, reusable APIs, and integration.
 - [Dijkstra on a delivery graph](concepts/dijkstra.md) and [Flood fill with keys and permissions](concepts/flood-fill.md) include executable examples.
 - [From proof to browser result](concepts/lean-to-wasm.md) follows a guarantee through compilation.
-- [Read the benchmarks](concepts/benchmarks.md) explains the measurements.
+- [Performance by language and runtime](concepts/benchmarks.md) compares installed packages across CI runs.
 - [Use a demo's local API](demo-api.md) calls a compiled solver without its webpage.
 - [Run the algorithm collection](../demos/) to change inputs and inspect results.
 

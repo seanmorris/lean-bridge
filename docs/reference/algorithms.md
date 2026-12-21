@@ -26,6 +26,7 @@ This catalog is generated from the demo manifest, each adapter's exported declar
 | [Airport gates · Hopcroft–Karp matching](#lean-matching) | Park the aircraft at compatible gates. Large jets need wide stands; international flights need customs. Compare the first-free-gate rule with the largest assignment Lean finds. |
 | [Laser laboratory · Amanatides–Woo traversal](#lean-voxel) | Move the endpoints and place obstacles in a voxel grid. A fixed-step sampler can jump straight through a wall. Exact traversal visits each crossed cell. |
 | [Thundering herd · Exponential backoff with jitter](#lean-backoff) | Replay the same outage under three retry policies. Watch synchronized bursts spread out when each client gets a different delay. No real requests are made. |
+| [Conway’s Game of Life](#lean-life) | Draw a pattern, inspect a cell’s eight neighbors, and step forward to see which cells are born, survive, or die. |
 
 ## Call an adapter
 
@@ -377,6 +378,23 @@ Selected theorems: `bounded`, `grows`, `saturated`, `jitter`, `exported_delay`.
 The [proof receipt](../../demos/lean-backoff/runtime/proof-audit.json) records 5 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
 
 [Benchmark source](../../demos/lean-backoff/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-backoff/test.mjs)
+
+## lean-life
+
+Draw a pattern, inspect a cell’s eight neighbors, and step forward to see which cells are born, survive, or die.
+
+[Open Conway’s Game of Life](../../demos/lean-life/) · [Input and result contract](../../demos/lean-life/README.md) · [Adapter source](../../demos/lean-life/runtime.mjs)
+
+| Export / call parameters | Purpose |
+| --- | --- |
+| `EIO_Life_step` | Generated error class. |
+| `step(width, height, cells)` | Returns `Uint8Array`. |
+
+Selected theorems: `birth`, `survival`, `outside`, `block_stable`, `blinker_cycles`, `exported_step`.
+
+The [proof receipt](../../demos/lean-life/runtime/proof-audit.json) records 6 required declarations checked with Lean v4.32.2. This reference build verifies every listed source hash against the Lean files.
+
+[Benchmark source](../../demos/lean-life/benchmark-workload.mjs) · [Correctness tests](../../demos/lean-life/test.mjs)
 
 ## Interpret the evidence
 

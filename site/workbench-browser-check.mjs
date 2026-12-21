@@ -59,9 +59,15 @@ const edit = async (page, name) => {
 			await page.locator('[data-index="170"]').click();
 			break;
 		case "flood-fill":
+		{
 			await page.locator("#keys button").first().click();
 			await page.locator('#world [data-room="1"]').click();
+			const stable = await page.evaluateHandle(() =>
+				[...globalThis.document.querySelectorAll("#room-grid .tile, #world .room-card, #keys button")]);
 			await dragAcross(page, '#room-grid [data-tile="42"]', '#room-grid [data-tile="45"]');
+			assert.ok(await stable.evaluate(nodes => nodes.length && nodes.every(node => node.isConnected)),
+				"Painting should preserve tile, room, and key controls");
+			await stable.dispose();
 			for(const tile of [35, 47, 48, 49])
 			{
 				const cell = page.locator(`#room-grid [data-tile="${tile}"]`);
@@ -82,12 +88,23 @@ const edit = async (page, name) => {
 			await page.locator('[data-ledge-mode="up-left"]').click();
 			await page.locator('#room-grid [data-tile="48"]').click();
 			await page.locator("#room-grid .door-requirement").first().click();
-			await page.locator("#room-grid .door-status").first().click();
+			await settle(page);
+			const edited = await state(page, name);
+			await page.locator("#new-map").click();
+			await page.locator(".undo-line-button").click();
+			await settle(page);
+			assert.deepEqual(await state(page, name), edited, "Undo restores the edited map and its doors");
+			const door = page.locator("#room-grid .door-status").first();
+			const status = await door.getAttribute("aria-label");
+			await door.click();
+			await settle(page);
+			assert.notEqual(await door.getAttribute("aria-label"), status, "The restored door is still editable");
 			// Manual reachability is a direct call. Auto-find prepares a graph
 			// lease on every restored visit, even with the benchmark offscreen.
 			await page.locator('[data-inventory="auto"]').click();
 			await page.locator('#next-actions [data-action="reset"]').waitFor();
 			break;
+		}
 		case "union-find":
 			await page.locator("#pause").evaluate(button => { if(!button.disabled) button.click(); });
 			await page.locator("#seed").fill("1130cafe");

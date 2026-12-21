@@ -17,6 +17,7 @@ const palette = new Map([...styles.matchAll(/--stage-([a-z]+(?:-\d+)?):\s*(#[\da
 const stageStyles = [
 	...(await readdir(join(root, 'site/app/demos'))).filter(name => name.endsWith('.css')).map(name => 'site/app/demos/' + name)
 	, 'site/app/components/workbench-page.css'
+	, 'site/app/components/undo-line.css'
 ];
 const literal = /#(?:[\da-f]{8}|[\da-f]{6}|[\da-f]{3,4})\b(?![\w-])|rgba?\(\s*\d[^)]*\)/giu;
 

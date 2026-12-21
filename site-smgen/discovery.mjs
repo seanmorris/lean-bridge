@@ -3,6 +3,7 @@ import descriptions from './descriptions.json' with { type: 'json' };
 
 const sections = {
 	Start: 'start', 'Build and publish': 'build', 'Use a package': 'use'
+	, 'Verified data types': 'verified-data'
 	, Concepts: 'concepts', Reference: 'reference', Contributing: 'contributing'
 };
 const parents = {
@@ -86,7 +87,7 @@ export function discovery(route, page, { baseUrl, weight, dates })
 	const jsonld = {
 		'@context': 'https://schema.org', '@type': type[page.kind]
 		, name: page.title, url, description, inLanguage: 'en'
-		, image: baseUrl + '/assets/social.png', dateModified: modified
+		, image: baseUrl + '/assets/' + page.card, dateModified: modified
 	};
 	if(page.kind === 'guide' || page.kind === 'demo')
 	{

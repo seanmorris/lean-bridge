@@ -35,7 +35,7 @@ export default function Documentation({ Content }: { Content: ComponentType<{ co
 	if(!entry) return <NotFound />;
 	const metadata = pages[route];
 	const headings = metadata?.headings ?? [];
-	const sequence = entry.legacy ? [] : docPages.filter(page => page.group === entry.group && !page.legacy);
+	const sequence = entry.legacy || entry.demoGuide ? [] : docPages.filter(page => page.group === entry.group && !page.legacy && !page.demoGuide);
 	const position = sequence.findIndex(page => page.route === route);
 	const previous = sequence[position - 1];
 	const next = sequence[position + 1];

@@ -7,6 +7,7 @@
 import * as runtimeModule from "./runtime.mjs";
 import { mountBenchmark } from "./browser-benchmark.mjs";
 import { buildGraphRequest, collapsedLayout, createPreset, describePartition } from "./graph.mjs";
+import { createUndoLine } from "../shared/undo-line.mjs";
 
 /**
  * Mount the existing editor within one route-owned scaffold.
@@ -232,6 +233,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 			: `Group ${partition.groups[focus].number}: ${partition.groups[focus].nodes.map(node => node.name).join(", ")}.`;
 	};
 	const toggleEdge = (source, target) => {
+		undo.edited();
 		if(hasEdge(source, target)) scene.edges = scene.edges.filter(edge => edge[0] !== source || edge[1] !== target);
 		else scene.edges.push([source, target]);
 		scheduleSolve();
@@ -260,21 +262,66 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		}
 		byId("remove-module").disabled = scene.nodes.length === 1;
 		byId("add-module").disabled = scene.nodes.length >= 24;
+		const edge = feedbackEdge();
+		const toggle = byId("toggle-feedback");
+		toggle.disabled = !edge;
+		toggle.setAttribute("aria-pressed", String(Boolean(edge?.present)));
+		toggle.textContent = edge?.present ? "Remove feedback edge ↶" : "Add feedback edge ↶";
+		const name = id => scene.nodes.find(node => node.id === id).name;
+		byId("feedback-copy").textContent = edge
+			? edge.present ? `${name(edge.source)} → ${name(edge.target)} is present. Remove it to compare the groups.`
+				: `${name(edge.source)} → ${name(edge.target)} closes a loop across ${edge.groups} groups.`
+			: !partition ? "Waiting for Lean's groups."
+				: partition.groups.length < 2 ? "Every module is already in one group, so no edge can join two groups."
+					: "No group imports another, so no single edge can join two groups.";
+	};
+	// The feedback edge: the example's own while it still joins groups, otherwise one built from the reader's graph.
+	// It runs from the last group of the longest chain between groups back to the first, joining the whole chain.
+	const feedbackEdge = () => {
 		const [sourceId, targetId] = scene.feedback;
-		const source = scene.nodes.find(node => node.id === sourceId);
-		const target = scene.nodes.find(node => node.id === targetId);
-		const present = hasEdge(sourceId, targetId);
-		byId("toggle-feedback").disabled = !source || !target;
-		byId("toggle-feedback").setAttribute("aria-pressed", String(present));
-		byId("toggle-feedback").textContent = present ? "Remove feedback edge ↶" : "Add feedback edge ↶";
-		const returnPath = source && target ? feedbackPath(targetId, sourceId) : null;
-		const pathGroups = returnPath && partition
-			? new Set(returnPath.map(node => partition.nodeGroups.get(node))).size : 0;
-		byId("feedback-copy").textContent = !source || !target
-			? "Load an example to restore its feedback-edge endpoints."
-			: present ? `${source.name} → ${target.name} is present. Remove it to compare the groups.`
-				: !returnPath ? `${source.name} → ${target.name} has no return path, so it will not create a loop.`
-					: `${source.name} → ${target.name} closes a loop ${pathGroups > 1 ? `across ${pathGroups} groups` : "inside one group"}.`;
+		const exists = id => scene.nodes.some(node => node.id === id);
+		if(exists(sourceId) && exists(targetId) && hasEdge(sourceId, targetId))
+			return { source: sourceId, target: targetId, present: true };
+		if(!partition) return null;
+		const groupOf = id => partition.nodeGroups.get(id);
+		const returnPath = exists(sourceId) && exists(targetId) ? feedbackPath(targetId, sourceId) : null;
+		if(returnPath && groupOf(sourceId) !== groupOf(targetId))
+			return { source: sourceId, target: targetId, present: false, groups: new Set(returnPath.map(groupOf)).size };
+		const count = partition.groups.length;
+		const next = Array.from({ length: count }, () => []);
+		const indegree = new Array(count).fill(0);
+		for(const [from, to] of partition.links)
+		{
+			next[from].push(to);
+			indegree[to] += 1;
+		}
+		const order = indegree.flatMap((value, group) => value ? [] : [group]);
+		for(let head = 0; head < order.length; head += 1)
+			for(const to of next[order[head]]) if(--indegree[to] === 0) order.push(to);
+		const length = new Array(count).fill(0);
+		const previous = new Array(count).fill(-1);
+		for(const group of order)
+		{
+			for(const to of next[group])
+			{
+				if(length[group] + 1 > length[to] || length[group] + 1 === length[to] && group < previous[to])
+				{
+					length[to] = length[group] + 1;
+					previous[to] = group;
+				}
+			}
+		}
+		let last = 0;
+		length.forEach((value, group) => { if(value > length[last]) last = group; });
+		if(!length[last]) return null;
+		let first = last;
+		while(previous[first] !== -1) first = previous[first];
+		return {
+			source: partition.groups[last].nodes[0].id
+			, target: partition.groups[first].nodes[0].id
+			, present: false
+			, groups: length[last] + 1
+		};
 	};
 	const render = () => {
 		renderGraph();
@@ -351,7 +398,11 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		const x = Math.max(marginX, Math.min(1 - marginX, drag.x + (event.clientX - drag.clientX) / bounds.width));
 		const y = Math.max(.15, Math.min(.85, drag.y + (event.clientY - drag.clientY) / bounds.height));
 		if(drag.collapsed) groupPositions.set(drag.key, { x, y });
-		else Object.assign(scene.nodes.find(node => node.id === drag.key), { x, y });
+		else
+		{
+			undo.edited();
+			Object.assign(scene.nodes.find(node => node.id === drag.key), { x, y });
+		}
 		renderGraph();
 	});
 	const endDrag = event => {
@@ -372,13 +423,20 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 	});
 	scope.listen(byId("show-all"), "click", () => { groupAnchor = null; render(); });
 	scope.listen(byId("collapse-groups"), "click", () => { collapsed = !collapsed; renderGraph(); });
-	scope.listen(byId("toggle-feedback"), "click", () => toggleEdge(...scene.feedback));
+	scope.listen(byId("toggle-feedback"), "click", () => {
+		const edge = feedbackEdge();
+		if(!edge) return;
+		scene.feedback = [edge.source, edge.target];
+		toggleEdge(edge.source, edge.target);
+	});
 	scope.listen(byId("module-name"), "input", event => {
+		undo.edited();
 		selectedNode().name = event.target.value || "Unnamed module";
 		render();
 	});
 	scope.listen(byId("remove-module"), "click", () => {
 		if(scene.nodes.length < 2) return;
+		undo.edited();
 		scene.nodes = scene.nodes.filter(node => node.id !== selectedId);
 		scene.edges = scene.edges.filter(([source, target]) => source !== selectedId && target !== selectedId);
 		selectedId = scene.nodes[0].id;
@@ -388,6 +446,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 	});
 	scope.listen(byId("add-module"), "click", () => {
 		if(scene.nodes.length >= 24) return;
+		undo.edited();
 		const id = scene.nextId++;
 		const spots = Array.from({ length: 25 }, (_, index) => ({ x: .12 + (index % 5) * .19, y: .13 + Math.floor(index / 5) * .18 }));
 		const score = spot => Math.min(...scene.nodes.map(node => Math.max(
@@ -400,15 +459,28 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		partition = null;
 		scheduleSolve();
 	});
+	const undo = createUndoLine(root.querySelector(".graph-toolbar"), {
+		position: "afterend"
+		, listen: scope.listen
+		, onDispose: scope.onDispose
+		, restored: "Restored the previous graph."
+		, restore: snapshot => {
+			({ scene, selectedId } = snapshot);
+			groupAnchor = null;
+			partition = null;
+			groupPositions.clear();
+			scheduleSolve();
+		}
+	});
 	for(const button of root.querySelectorAll("[data-preset]"))
 		scope.listen(button, "click", () => {
+			undo.replaced(button.dataset.preset === "acyclic" ? "Loaded the example without loops." : "Loaded the example with loops."
+				, structuredClone({ scene, selectedId }));
 			scene = createPreset(button.dataset.preset);
 			selectedId = 1;
 			groupAnchor = null;
 			partition = null;
 			groupPositions.clear();
-			for(const choice of root.querySelectorAll("[data-preset]"))
-				choice.setAttribute("aria-pressed", String(choice === button));
 			scheduleSolve();
 		});
 	scope.resizeObserver(renderGraph).observe(canvas);

@@ -13,6 +13,7 @@ return static function (PageContext $context) use ($site, $escape, $url) {
         $breadcrumbs = str_replace('href="' . $context->assetUrl('/'), 'href="' . $url('/'), $context->renderBreadcrumbs());
     }
     $page = $site['pages'][$route];
+    $searchTitle = $page['searchTitle'] ?? $page['title'];
     $kind = $page['kind'];
     $active = match ($kind) {
         'guide' => '/docs/',
@@ -34,7 +35,7 @@ return static function (PageContext $context) use ($site, $escape, $url) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#09111f">
 <script><?= $site['themeScript'] ?></script>
-<title><?= $escape($page['title']) ?> | Lean Bridge</title>
+<title><?= $escape($searchTitle) ?> | Lean Bridge</title>
 <?php if ($context->llmsEnabled()): ?>
 <link rel="describedby" type="text/markdown" href="<?= $url('llms.txt') ?>">
 <?php endif ?>
@@ -47,13 +48,13 @@ return static function (PageContext $context) use ($site, $escape, $url) {
 <meta name="description" content="<?= $escape($meta['description-meta']) ?>">
 <meta property="og:site_name" content="Lean Bridge">
 <meta property="og:type" content="<?= $kind === 'guide' ? 'article' : 'website' ?>">
-<meta property="og:title" content="<?= $escape($page['title']) ?> | Lean Bridge">
+<meta property="og:title" content="<?= $escape($searchTitle) ?> | Lean Bridge">
 <meta property="og:description" content="<?= $escape($meta['description-meta']) ?>">
 <meta property="og:url" content="<?= $escape($meta['jsonld']['url']) ?>">
 <meta property="og:image" content="<?= $escape($meta['jsonld']['image']) ?>">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Lean Bridge: turn a Lean library into packages for other languages.">
+<meta property="og:image:alt" content="<?= $escape('Lean Bridge: ' . $searchTitle) ?>">
 <meta name="twitter:card" content="summary_large_image">
 <?= $context->renderJsonLd() ?>
 <?php else: ?>
@@ -67,9 +68,22 @@ return static function (PageContext $context) use ($site, $escape, $url) {
 <?php foreach ($page['styles'] as $style): ?>
 <link rel="stylesheet" href="<?= $url($style) ?>">
 <?php endforeach ?>
-<script type="module" src="<?= $url($site['client']) ?>"></script>
+<?php foreach ($page['imports'] as $module): ?>
+<link rel="modulepreload" href="<?= $url($module) ?>">
+<?php endforeach ?>
+<?php if (!empty($page['wasm'])): ?>
+<template id="workbench-wasm">
+<?php foreach ($page['wasm'] as $binary): ?>
+<link rel="preload" as="fetch" type="application/wasm" fetchpriority="low" crossorigin href="<?= $url($binary) ?>">
+<?php endforeach ?>
+</template>
+<?php endif ?>
+<script type="module" src="<?= $url($page['client']) ?>"></script>
 <?php elseif ($kind === 'gallery'): ?>
 <script type="module" src="<?= $url('assets/gallery-filter.mjs') ?>"></script>
+<?php elseif ($route === '/docs/verified-data/'): ?>
+<link rel="stylesheet" href="<?= $url('assets/constraints/playground.css') ?>">
+<script type="module" src="<?= $url('assets/constraints/mount.mjs') ?>"></script>
 <?php elseif ($kind === 'home'): ?>
 <script type="module" src="<?= $url('assets/hero.mjs') ?>"></script>
 <?php endif ?>
@@ -92,6 +106,15 @@ return static function (PageContext $context) use ($site, $escape, $url) {
 <?php elseif ($kind === 'demo'): ?>
 <?= $breadcrumbs ?>
 <div data-workbench="<?= $escape($page['slug']) ?>"><!--workbench--></div>
+<article class="site-main algorithm-notes" aria-labelledby="algorithm-notes-title">
+<h2 id="algorithm-notes-title"><?= $escape($page['algorithm']) ?> explained</h2>
+<div>
+<section><h3>Method</h3><p><?= $escape($page['note']['method']) ?></p></section>
+<section><h3>Time and space</h3><p><?= $escape($page['note']['cost']) ?></p></section>
+<section><h3>Common mistake</h3><p><?= $escape($page['note']['pitfall']) ?></p></section>
+</div>
+<p><a href="#proof-title">Proved in Lean</a> · Compare with <a href="<?= $url($page['related']['canonicalPage']) ?>"><?= $escape($page['related']['algorithm']) ?></a></p>
+</article>
 <?php elseif ($kind === 'missing'): ?>
 <main class="site-main not-found" id="main-content"><p class="eyebrow">404 / Page not found</p>
 <h1>There is no page at this address.</h1>

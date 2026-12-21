@@ -9,7 +9,9 @@ import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
 import { WORLD, BODY_COLORS } from "../../../demos/lean-sweep-and-prune/scenario.mjs";
 import { createSceneSession, getBrowserSceneSession } from "../../../demos/lean-sweep-and-prune/scene-session.mjs";
-import type { SceneSession } from "../../../demos/lean-sweep-and-prune/scene-session.mjs";
+import type { SceneSession, SceneSnapshot } from "../../../demos/lean-sweep-and-prune/scene-session.mjs";
+import { createUndoLine } from "../../../demos/shared/undo-line.mjs";
+import type { UndoLine } from "../../../demos/shared/undo-line.mjs";
 import { createFrameController } from "../../../demos/lean-sweep-and-prune/frame-controller.mjs";
 import type { ReadyFrame, SweepRuntime } from "../../../demos/lean-sweep-and-prune/frame-controller.mjs";
 import "./sweep.css";
@@ -28,6 +30,7 @@ interface Actions {
 	axis(axis: number): void;
 	replay(): void;
 	generate(example?: boolean): void;
+	restore(previous: SceneSnapshot): void;
 }
 const pairList = (values: Uint32Array | undefined): [number, number][] => {
 	const pairs: [number, number][] = [];
@@ -56,6 +59,21 @@ export default function SweepWorkbench({ artifactBase }: {artifactBase: string})
 	const seedInput = useRef<HTMLInputElement>(null);
 	const session = useRef<SceneSession | null>(null);
 	const actions = useRef<Actions | null>(null);
+	const undoSlot = useRef<HTMLDivElement>(null);
+	const undo = useRef<UndoLine<SceneSnapshot> | null>(null);
+
+	// "New scene", "Example", and a new box count replace the boxes; the shared status line offers Undo until the next drag.
+	useEffect(() => {
+		const line = createUndoLine<SceneSnapshot>(undoSlot.current!, {
+			restored: "Restored the previous scene."
+			, restore: previous => actions.current?.restore(previous)
+		});
+		undo.current = line;
+		return () => {
+			undo.current = null;
+			line.element.remove();
+		};
+	}, []);
 
 	useEffect(() => {
 		const svg = scene.current;
@@ -170,13 +188,18 @@ export default function SweepWorkbench({ artifactBase }: {artifactBase: string})
 			, move: event => {
 				if(!drag || event.pointerId !== drag.pointerId) return;
 				const location = point(event);
-				if(location) currentSession.move(drag.id, location.x - drag.offsetX, location.y - drag.offsetY);
+				if(location)
+				{
+					undo.current?.edited();
+					currentSession.move(drag.id, location.x - drag.offsetX, location.y - drag.offsetY);
+				}
 			}
 			, nudge: (direction, amount = 6) => {
 				if(!ready) return;
 				pause();
 				const { bodies, selected } = currentSession.getSnapshot();
 				const body = bodies[selected];
+				undo.current?.edited();
 				currentSession.move(selected, body.x + (direction === "left" ? -amount : direction === "right" ? amount : 0), body.y + (direction === "up" ? -amount : direction === "down" ? amount : 0));
 				currentSession.update({ hint: `Box ${body.label} moved ${direction}. Touching an edge counts as overlap.` });
 			}
@@ -206,10 +229,22 @@ export default function SweepWorkbench({ artifactBase }: {artifactBase: string})
 				ready = false;
 				setFrame(null);
 				setFrameNumber(0);
+				const before = currentSession.getSnapshot();
 				if(example) currentSession.reset(); else currentSession.generate();
 				replay();
 				const next = currentSession.getSnapshot();
+				undo.current?.replaced(example ? "Loaded the six-box example." : `Generated ${next.bodies.length} boxes with seed ${next.seed}.`, before);
 				announce(example ? "Six-box example restored. A and B are candidates; C and D overlap." : `Generated ${next.bodies.length} boxes with seed ${next.seed}. Motion is paused.`);
+			}
+			, restore: previous => {
+				finish();
+				pause();
+				ready = false;
+				setFrame(null);
+				setFrameNumber(0);
+				currentSession.update(previous, true);
+				replay();
+				announce("Restored the previous scene.");
 			}
 		};
 		const reconcile = () => {
@@ -324,7 +359,13 @@ export default function SweepWorkbench({ artifactBase }: {artifactBase: string})
 					<p className="motion-note">Boxes pass through each other. This demo finds pairs; it does not simulate a collision response.</p>
 					<div className="control-section"><p className="label">Choose the sweep axis</p><div className="axis-controls" role="group" aria-label="Sweep axis">{[0, 1].map(value => <button key={value} type="button" data-axis={value} aria-pressed={snapshot.axis === value} onClick={() => actions.current?.axis(value)}>{value === 0 ? "X" : "Y"} <span>{value === 0 ? "horizontal" : "vertical"}</span></button>)}</div><p className="control-note">Changing the axis can change the candidate count. The final overlap pairs stay the same.</p></div>
 					<div className="control-section selected-panel"><label className="label" htmlFor="selected-body">Inspect a box</label><div className="selection-controls"><select id="selected-body" value={snapshot.selected} aria-describedby="selection-help" onChange={event => actions.current?.select(Number(event.target.value))}>{snapshot.bodies.map(body => <option key={body.id} value={body.id}>Box {body.label}</option>)}</select><button id="show-all" className="secondary" type="button" aria-pressed={snapshot.allLinks} onClick={() => session.current?.update({ allLinks: !snapshot.allLinks })}>{snapshot.allLinks ? "All links ✓" : "All links"}</button></div><p id="selection-help" className="control-note">Select a box to focus its links. Arrow keys move the focused box; Shift moves farther.</p><div id="selection-summary" className="selection-summary">{frame ? summary : "Checking A's neighbors…"}</div><ul id="selected-pairs" className="selected-pairs">{selectedPairs.map(pair => <li key={pairKey(...pair)}><span className={`pair-badge${confirmed.has(pairKey(...pair)) ? " confirmed" : ""}`}>{pair.map(id => displayed[id].label).join("·")}</span><span>{confirmed.has(pairKey(...pair)) ? "Overlaps on X and Y" : `Gap on ${axis === 0 ? "Y" : "X"}; rejected`}</span></li>)}{frame && !selectedPairs.length && <li>No span overlaps on {axisName}. Lean skips all {displayed.length - 1} pairs for this box.</li>}</ul><div className="nudge-controls" role="group" aria-label="Move selected box">{(["left", "up", "down", "right"] as Direction[]).map((direction, index) => <button key={direction} data-nudge={direction} className="secondary" type="button" disabled={!ready} aria-label={`Move selected box ${direction}`} onClick={() => actions.current?.nudge(direction)}>{["←", "↑", "↓", "→"][index]}</button>)}</div></div>
-					<div className="control-section scene-generator"><p className="label">Try another arrangement</p><label htmlFor="scene-seed">Seed<input ref={seedInput} id="scene-seed" type="number" min="0" max="4294967295" step="1" required value={snapshot.seed} onInput={event => session.current?.update({ seed: event.currentTarget.value, seedEdited: true })} onChange={event => session.current?.update({ seed: event.target.value, seedEdited: true })} onKeyDown={event => { if(event.key === "Enter") actions.current?.generate(); }} /></label><label htmlFor="body-count">Boxes<select id="body-count" value={snapshot.count} onChange={event => session.current?.update({ count: Number(event.target.value) })}>{[6, 12, 18, 24].map(count => <option key={count} value={count}>{count} boxes</option>)}</select></label><div className="scene-actions"><button id="new-scene" type="button" onClick={() => actions.current?.generate()}>New scene ↻</button><button id="reset-scene" className="secondary" type="button" onClick={() => actions.current?.generate(true)}>Example</button></div><p id="seed-note" className="control-note">{snapshot.seedNote}</p></div>
+					<div className="control-section scene-generator"><p className="label">Try another arrangement</p><label htmlFor="scene-seed">Seed<input ref={seedInput} id="scene-seed" type="number" min="0" max="4294967295" step="1" required value={snapshot.seed} onInput={event => session.current?.update({ seed: event.currentTarget.value, seedEdited: true })} onChange={event => session.current?.update({ seed: event.target.value, seedEdited: true })} onKeyDown={event => { if(event.key === "Enter") actions.current?.generate(); }} /></label><label htmlFor="body-count">Boxes<select id="body-count" value={snapshot.count} onChange={event => {
+						// A new count redraws the scene from the same seed. A seed typed but not yet used stays pending for New scene.
+						const typed = session.current?.getSnapshot().seedEdited;
+						session.current?.update({ count: Number(event.target.value), seedEdited: true });
+						actions.current?.generate();
+						if(typed) session.current?.update({ seedEdited: true });
+					}}>{[6, 12, 18, 24].map(count => <option key={count} value={count}>{count} boxes</option>)}</select></label><div className="scene-actions"><button id="new-scene" type="button" onClick={() => actions.current?.generate()}>New scene ↻</button><button id="reset-scene" className="secondary" type="button" onClick={() => actions.current?.generate(true)}>Example</button></div><p id="seed-note" className="control-note">{snapshot.seedNote}</p><div ref={undoSlot} className="undo-slot" /></div>
 				</aside></div>
 				<div className="frame-receipt"><span className="frame-check" aria-hidden="true">{failure ? "!" : "✓"}</span><div><b id="frame-title">{failure ? "The current frame did not finish." : "Every displayed pair comes from compiled Lean."}</b><p id="frame-copy">{failure ? "No browser fallback decides the pairs. Reload to try the compiled solver again." : "The browser moves the boxes and draws the scene. Lean returns the candidate pairs and the exact current-frame overlaps."}</p></div><span id="frame-time">{frame ? `${frame.milliseconds < .01 ? "<0.01" : frame.milliseconds.toFixed(2)} ms` : "— ms"}</span></div>
 				<p id="interaction-status" className="sr-only" role="status" aria-live="polite">{announcement}</p>

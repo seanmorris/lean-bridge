@@ -8,7 +8,9 @@ import { DemoIntro } from "../components/DemoIntro";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import { createNetworkSession, getBrowserNetworkSession } from "../../../demos/lean-dinic/network-session.mjs";
-import type { Network, NetworkEdge, NetworkSession } from "../../../demos/lean-dinic/network-session.mjs";
+import type { Network, NetworkEdge, NetworkSession, NetworkSnapshot } from "../../../demos/lean-dinic/network-session.mjs";
+import { createUndoLine } from "../../../demos/shared/undo-line.mjs";
+import type { UndoLine } from "../../../demos/shared/undo-line.mjs";
 import { createFlowController } from "../../../demos/lean-dinic/flow-controller.mjs";
 import type { FlowController, FlowResult, FlowRuntime, FlowState } from "../../../demos/lean-dinic/flow-controller.mjs";
 import "./dinic.css";
@@ -84,6 +86,24 @@ export default function DinicWorkbench({ artifactBase }: {artifactBase: string})
 	const scroll = useRef<HTMLDivElement>(null);
 	const nodes = useRef<HTMLDivElement>(null);
 	const previousCut = useRef<string | null>(null);
+	const undoSlot = useRef<HTMLDivElement>(null);
+	const undo = useRef<UndoLine<NetworkSnapshot> | null>(null);
+
+	// "Reset example" replaces the reader's capacities; the shared status line offers Undo until the next edit.
+	useEffect(() => {
+		const line = createUndoLine<NetworkSnapshot>(undoSlot.current!, {
+			restored: "Restored the previous capacities."
+			, restore: previous => {
+				previousCut.current = null;
+				session.current?.restore(previous);
+			}
+		});
+		undo.current = line;
+		return () => {
+			undo.current = null;
+			line.element.remove();
+		};
+	}, []);
 	const result = state.status === "error" ? undefined : state.result;
 	const ready = state.status === "ready";
 	const motionPaused = snapshot.motionPaused ?? reducedMotion;
@@ -218,7 +238,7 @@ export default function DinicWorkbench({ artifactBase }: {artifactBase: string})
 			<div className="lab-heading"><div><h2 id="lab-title">Network capacity workbench</h2></div><p id="runtime-status" className={`runtime-status${state.status === "error" ? " failed" : ""}`} role="status">{state.status === "error" ? "Lean/Wasm could not solve this network" : ready ? `Lean/Wasm ready · ${result!.milliseconds.toFixed(2)} ms` : "Updating the Lean flow and cut…"}</p></div>
 			<div className={`flow-workbench${paused ? " motion-paused" : ""}`}>
 				<div className="result-summary" aria-live="polite"><div><p className="label">Maximum flow = minimum cut</p><h3 id="result-title">{resultTitle}</h3><p id="result-copy">{resultCopy}</p></div><dl className="summary-metrics"><div><dt>Maximum flow</dt><dd><span id="flow-value">{result?.answer.value ?? "—"}</span><small>units / s</small></dd></div><div><dt>Minimum cut</dt><dd><span id="cut-value">{result?.answer.cutCapacity ?? "—"}</span><small>units / s</small></dd></div></dl></div>
-				<div className="try-toolbar"><div><span className="try-label">Try one change</span><p id="try-copy">{widened.capacity >= 9 ? `C → Sink now has capacity ${widened.capacity}. Select any link to test the new limit, or reset the example.` : `Try raising C → Sink from ${widened.capacity} to 9. In the original example, this moves the bottleneck to the source links.`}</p></div><button id="widen-bottleneck" type="button" disabled={!ready || widened.capacity >= 9} onClick={() => session.current?.widen()}>Widen C → Sink to 9 <span aria-hidden="true">↗</span></button></div>
+				<div className="try-toolbar"><div><span className="try-label">Try one change</span><p id="try-copy">{widened.capacity >= 9 ? `C → Sink now has capacity ${widened.capacity}. Select any link to test the new limit, or reset the example.` : `Try raising C → Sink from ${widened.capacity} to 9. In the original example, this moves the bottleneck to the source links.`}</p></div><button id="widen-bottleneck" type="button" disabled={!ready || widened.capacity >= 9} onClick={() => { undo.current?.edited(); session.current?.widen(); }}>Widen C → Sink to 9 <span aria-hidden="true">↗</span></button></div>
 				<div className="flow-workspace">
 					<div className="network-panel"><div className="canvas-heading"><div><p className="label">Directed capacity network</p><h3>From Source to Sink</h3></div><button id="toggle-motion" className="secondary" type="button" aria-pressed={motionPaused} onClick={() => session.current?.pauseMotion(!motionPaused)}>{motionPaused ? "Play flow animation" : "Pause flow animation"}</button></div>
 						<p className="pan-note" hidden={!dimensions.overflowing}>Swipe the network sideways to see every relay.</p>
@@ -262,10 +282,16 @@ export default function DinicWorkbench({ artifactBase }: {artifactBase: string})
 						<div className="network-legend"><span><i className="legend-flow" aria-hidden="true" />Flow / capacity</span><span><i className="legend-cut" aria-hidden="true" />Links in one minimum cut</span><span><i className="legend-side" aria-hidden="true" />Source side</span></div><p className="network-hint">Select a link or its label to edit capacity. A full link is not necessarily part of the highlighted cut.</p>
 					</div>
 					<aside className="capacity-controls"><section className="edge-editor" aria-labelledby="edge-title"><p className="label">Selected link</p><h3 id="edge-title">{fullEdgeName(snapshot.network, selected)}</h3><p id="edge-membership" className={`edge-membership${result && shownEdge && isCut(result, shownEdge) ? " in-cut" : ""}`}>{!result || !shownEdge ? "Waiting for Lean's cut." : isCut(result, shownEdge) ? "In the highlighted minimum cut" : "Not in the highlighted minimum cut"}</p>
-						<label className="capacity-label" htmlFor="edge-capacity">Capacity <span><input id="edge-capacity" type="number" min="0" max="20" step="1" value={selected.capacity} disabled={!result} onChange={event => session.current?.setCapacity(event.target.value)} /> units / s</span></label><input id="capacity-slider" type="range" min="0" max="20" step="1" value={selected.capacity} aria-label="Selected link capacity" disabled={!result} onChange={event => session.current?.setCapacity(event.target.value)} /><div className="range-endpoints"><span>0 closes the link</span><span>20</span></div>
+						<label className="capacity-label" htmlFor="edge-capacity">Capacity <span><input id="edge-capacity" type="number" min="0" max="20" step="1" value={selected.capacity} disabled={!result} onChange={event => { undo.current?.edited(); session.current?.setCapacity(event.target.value); }} /> units / s</span></label><input id="capacity-slider" type="range" min="0" max="20" step="1" value={selected.capacity} aria-label="Selected link capacity" disabled={!result} onChange={event => { undo.current?.edited(); session.current?.setCapacity(event.target.value); }} /><div className="range-endpoints"><span>0 closes the link</span><span>20</span></div>
 						<dl className="edge-metrics"><div><dt>Flow through this link</dt><dd id="edge-flow">{result && shownEdge ? `${flowThrough(result, shownEdge)} units / s` : "—"}</dd></div><div><dt>Unused capacity</dt><dd id="edge-spare">{result && shownEdge ? `${shownEdge.capacity - flowThrough(result, shownEdge)} units / s` : "—"}</dd></div></dl><p id="edge-explanation" className="control-note">{result && shownEdge ? explainEdge(result, shownEdge) : "Editing capacity reruns the compiled Lean solver."}</p>
 					</section><section className="cut-inspector" aria-labelledby="cut-title"><p className="label">One minimum cut</p><h3 id="cut-title">The links setting this limit</h3><div id="cut-links" className="cut-links">{result && cutEdges(result).map(edge => <button key={edge.id} type="button" className="cut-link" aria-pressed={edge.id === snapshot.selected} aria-label={`${fullEdgeName(result.network, edge)}, capacity ${edge.capacity}. Select this cut link.`} onClick={() => selectEdge(edge.id)}><span>{edgeName(result.network, edge)}</span><b>{edge.capacity}</b></button>)}</div><div className="cut-total"><span>Total cut capacity</span><b id="cut-total">{result ? `${result.answer.cutCapacity} units / s` : "—"}</b></div><p className="control-note">Several cuts can tie. Lean highlights one whose capacity matches the returned flow.</p></section>
-					<button id="reset-network" className="secondary reset-network" type="button" disabled={!result && state.status !== "error"} onClick={() => { previousCut.current = null; session.current?.reset(); }}>Reset example</button>
+					<button id="reset-network" className="secondary reset-network" type="button" disabled={!result && state.status !== "error"} onClick={() => {
+						previousCut.current = null;
+						const current = session.current?.getSnapshot();
+						if(current?.hasEdits) undo.current?.replaced("Reset every capacity to the example.", current);
+						session.current?.reset();
+					}}>Reset example</button>
+					<div ref={undoSlot} className="undo-slot" />
 					{state.status === "error" && <button type="button" className="retry-flow" onClick={() => controller.current?.schedule(snapshot.network, true)}>Retry Lean solver</button>}
 					</aside>
 				</div>

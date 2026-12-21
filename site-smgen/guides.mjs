@@ -78,7 +78,8 @@ function processArticle(body, page, options, highlighter)
 			const href = node.attrs.find(a => a.name === 'href');
 			if(href)
 			{
-				href.value = rewriteDocumentationLink(href.value, page, options);
+				href.value = page.id === 'benchmarks' && href.value === '../evidence/benchmark-runs.json'
+					? '../../../benchmark-runs.json' : rewriteDocumentationLink(href.value, page, options);
 				// Repository paths may have become GitHub links during rewriting.
 				if(opensNewTab(href.value, options.origin) && !node.attrs.some(attr => attr.name === 'download'))
 				{
@@ -114,6 +115,34 @@ function processArticle(body, page, options, highlighter)
 		for(const child of node.childNodes ?? []) visit(child);
 	}
 	visit(article);
+	if(page.id === 'benchmarks')
+	{
+		const tables = article.childNodes.filter(node => node.tagName === 'table');
+		assert.equal(tables.length, 6, 'Benchmark table order changed');
+		for(const table of tables.slice(0, 2))
+		{
+			table.attrs.push({ name: 'class', value: 'run-comparison' });
+			const rows = table.childNodes.find(node => node.tagName === 'tbody').childNodes;
+			for(const row of rows.filter(node => node.tagName === 'tr'))
+			{
+				const [label, ...values] = row.childNodes.filter(node => node.tagName === 'td');
+				label.nodeName = label.tagName = 'th';
+				label.attrs.push({ name: 'scope', value: 'row' });
+				assert.equal(values.length, 3);
+				for(const cell of values)
+				{
+					const [, duration, cpu] = text(cell).match(/^(.+) \((.+)\)$/);
+					cell.childNodes = parseFragment('<b>' + escape(duration) + '</b><small>' + escape(cpu) + '</small>').childNodes;
+				}
+			}
+		}
+		const controls = parseFragment(`<fieldset class="run-picker"><legend>Compare consumer runs</legend>
+			<label><input type="radio" name="runs" value="one" checked> Most recent</label>
+			<label><input type="radio" name="runs" value="two"> Last two</label>
+			<label><input type="radio" name="runs" value="all"> All three</label>
+		</fieldset>`);
+		article.childNodes.splice(article.childNodes.indexOf(tables[0]), 0, ...controls.childNodes);
+	}
 	assert.equal(headings.filter(h => h.depth === 1).length, 1, page.source);
 	const outline = headings.filter(h => h.depth === 2)
 		.map(h => '<a href="#' + h.id + '">' + escape(h.text) + '</a>').join('\n');
@@ -142,6 +171,11 @@ export async function finishGuides(output, pages, revision, trackedFiles, origin
 			const article = html.match(/<article>([\s\S]*?)<\/article>/);
 			assert(article, guide.source);
 			const rendered = processArticle(article[1], guide, { revision, trackedFiles, origin }, highlighter);
+			if(guide.id === 'verified-data')
+			{
+				const form = await readFile(new URL('./constraints/form.html', import.meta.url), 'utf8');
+				rendered.body = rendered.body.replace('</p>', () => '</p>' + form);
+			}
 			const { headings, links, body, outline } = rendered;
 			const { sourceUrl, sourceSha256 } = pages[guide.route];
 			const metadata = { ...guide, sourceUrl, sourceSha256, headings };

@@ -43,6 +43,11 @@ export async function checkPages({ reuse = false, run = execute } = {})
 			return false;
 		}
 	};
+	await check("Site lint", [
+		"npm", "exec", "--offline", "--", "eslint", "site", "site-smgen"
+		, "demos", "integrations/vite", "scripts/build-demos-site.mjs"
+	]);
+	await check("Vite integration", ["npm", "--prefix", "integrations/vite", "test"]);
 	for(const script of ["site:typecheck", "site:test:prepared", "test:docs:demo", "test:docs:proof"])
 		await check(script, ["npm", "run", script]);
 	for(const { slug } of demos)

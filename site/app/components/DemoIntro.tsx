@@ -8,6 +8,7 @@
 import type { ReactNode } from "react";
 import { demos } from "../../registry.mjs";
 import "./demo-frame.css";
+import "./undo-line.css";
 
 /** Registered slug and the page's own opening paragraph. */
 interface DemoIntroProps { slug: string; children: ReactNode; }

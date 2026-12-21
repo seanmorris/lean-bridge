@@ -56,6 +56,14 @@ export const createNetworkSession = saved => {
 			baseline = { value, cut };
 			notify();
 		}
+		, restore: previous => {
+			network = copyNetwork(previous.network);
+			selected = previous.selected;
+			hasEdits = previous.hasEdits;
+			baseline = previous.baseline && { ...previous.baseline };
+			revision++;
+			notify();
+		}
 		, reset: () => {
 			network = createNetwork();
 			selected = WIDEN_EDGE_ID;

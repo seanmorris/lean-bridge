@@ -44,7 +44,7 @@
 .demo-page .usage-stage { min-width: 0; padding: 18px 18px 16px; }
 .demo-page .usage-stage + .usage-stage { position: relative; border-left: 1px solid var(--frame-line); }
 .demo-page .usage-stage + .usage-stage::before { content: "→"; position: absolute; top: 15px; left: -12px; width: 23px; height: 23px; display: grid; place-items: center; border: 1px solid var(--frame-line); border-radius: 50%; background: var(--frame-panel); color: var(--control); font: 700 12px/1 var(--frame-mono); }
-.demo-page .usage-lean .line-number { flex: 0 0 30px; padding-right: 12px; color: var(--site-faint, #43566d); text-align: right; user-select: none; }
+.demo-page .usage-lean .line-number { flex: 0 0 30px; padding-right: 12px; color: var(--site-note, #8599b2); text-align: right; user-select: none; }
 .demo-page .usage-stage h3 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px; font-size: 16px; letter-spacing: -.01em; }
 .demo-page .usage-stage h3 span { color: var(--control); font: 700 13px/1 var(--frame-mono); }
 .demo-page .usage-file { margin: 0; padding: 7px 12px; border: 1px solid var(--frame-line); border-bottom: 0; border-radius: 6px 6px 0 0; background: var(--site-raised, #101c2e); color: var(--frame-muted); font: 12px/1.4 var(--frame-mono); }

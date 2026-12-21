@@ -1,0 +1,14 @@
+{
+  "name": "@lean-bridge/vite",
+  "version": "0.0.0-dev",
+  "private": true,
+  "type": "module",
+  "description": "Opt-in closed-set runtime specialization for Lean Bridge browser applications.",
+  "engines": { "node": ">=22.22" },
+  "exports": "./index.mjs",
+  "files": ["index.mjs", "specialize.mjs", "index.d.mts"],
+  "scripts": { "test": "node --test test.mjs" },
+  "dependencies": { "binaryen": "131.0.0" },
+  "devDependencies": { "vite": "8.2.1" },
+  "peerDependencies": { "vite": "^8.2.0" }
+}

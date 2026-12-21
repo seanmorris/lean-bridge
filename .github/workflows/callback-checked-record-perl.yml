@@ -75,7 +75,7 @@ jobs:
         uses: actions/cache@v5
         with:
           path: .toolchains/perl
-          key: perl-callback-abi-v2-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}
+          key: perl-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}
           restore-keys: perl-callback-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}
       - name: Build or verify every pinned Perl interpreter
         run: |
@@ -165,7 +165,7 @@ jobs:
         uses: actions/cache@v5
         with:
           path: .toolchains/perl
-          key: perl-callback-abi-v2-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}
+          key: perl-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}
           restore-keys: perl-callback-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}
       - name: Build or verify every pinned Perl interpreter
         run: |

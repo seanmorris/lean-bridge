@@ -13,12 +13,14 @@ import { featuredDemos } from '../site/demo-presentation.mjs';
 import { normalizeBase } from '../site/paths.mjs';
 import { readBuildContext } from '../site/build-context.mjs';
 import { themeScript } from '../site/theme.mjs';
+import { benchmarkGuide } from '../site/benchmark-results.mjs';
 import { publishStagedSite } from '../scripts/build-demos-site.mjs';
 import { finishGuides } from './guides.mjs';
 import { fullGuide } from './llms.mjs';
 import { assemble } from './inventory.mjs';
 import { discovery, guideDates } from './discovery.mjs';
-import { renderCard } from './browser.mjs';
+import { renderCards } from './browser.mjs';
+import notes from './algorithm-notes.json' with { type: 'json' };
 
 const project = import.meta.dirname;
 const root = dirname(project);
@@ -48,11 +50,41 @@ const destination = process.argv.includes('--pages') ? join(root, 'build/github-
 await mkdir(dirname(destination), { recursive: true });
 const scratch = await mkdtemp(join(dirname(destination), '.work-'));
 const assets = join(scratch, 'static/assets');
+
+/** Check the guide's Lean source and the lazy browser package against the same receipt. */
+async function copyPlayground()
+{
+	const source = join(project, 'constraints');
+	const bundle = join(source, 'bundle');
+	const dest = join(assets, 'constraints');
+	const info = 'lean-constraints/runtime/package-info.json';
+	const { digests } = JSON.parse(await readFile(join(bundle, info)));
+	const files = ['Constraints.lean', 'lean-toolchain', 'lakefile.toml', 'lean-bridge.exports.json']
+		.map(file => 'lean-constraints/' + file);
+	for(const ext of ['mjs', 'wasm'])
+	{
+		files.push('lean-constraints/runtime/lean-constraints.' + ext);
+		const shared = Object.keys(digests).filter(key => /^shared\/gallery-[\w-]+\.(wasm|mjs)$/.test(key) && key.endsWith('.' + ext));
+		if(shared.length !== 1) throw Error('Missing or ambiguous guide runtime: ' + ext);
+		files.push(shared[0]);
+	}
+	for(const key of files)
+	{
+		const file = key.startsWith('lean-constraints/runtime/') || key.startsWith('shared/')
+			? join(bundle, key) : join(source, key.split('/')[1]);
+		if(createHash('sha256').update(await readFile(file)).digest('hex') !== digests[key])
+			throw Error('Constraint playground package is out of date: ' + key);
+		await cp(file, join(dest, key));
+	}
+	await cp(join(bundle, info), join(dest, info));
+	for(const file of ['playground.css', 'playground.mjs', 'mount.mjs']) await cp(join(source, file), join(dest, file));
+}
 const output = join(scratch, 'rendered');
 const pages = {
-	'/': { kind: 'home', title: 'Lean libraries as packages for other languages'
-		, summary: 'Write and prove a library in Lean. Lean Bridge builds it into packages that other languages install and call like any other library.' }
+	'/': { kind: 'home', title: 'Package Lean 4 libraries for other languages'
+		, summary: 'Lean Bridge builds a Lean 4 library and its proofs into Python wheels, npm packages, Rust crates, and packages for C, C++, .NET, the JVM, Ruby, Perl, PHP, and WASI.' }
 	, '/demos/': { kind: 'gallery', title: 'Demos'
+		, searchTitle: 'Interactive algorithms with Lean proofs'
 		, summary: 'Run algorithms compiled from Lean, change their inputs, inspect their proofs, and compare browser benchmarks.' }
 	, '/404/': { kind: 'missing', title: 'Page not found' }
 };
@@ -61,17 +93,29 @@ const navigation = {};
 /** Stage canonical inputs and navigation without copying unregistered files. */
 async function preparePages()
 {
-	for(const demo of demos) pages[demo.canonicalPage] = { ...demo, title: demo.algorithm, kind: 'demo' };
+	await mkdir(join(scratch, 'static'), { recursive: true });
+	for(const demo of demos)
+	{
+		const { slug, algorithm: title, canonicalPage } = demo;
+		const note = notes[slug];
+		if(!note) throw new Error('Missing algorithm notes for ' + slug);
+		const related = demos.find(other => other.slug === note.related);
+		if(!related || related.slug === slug) throw new Error('Invalid related demo for ' + slug);
+		pages[canonicalPage] = {
+			...demo, title, kind: 'demo', note, related
+			, searchTitle: title + ' demo with Lean proofs'
+		};
+	}
 	for(const guide of docPages)
 	{
 		const { route, group, title, section, legacy, source } = guide;
 		const neighbors = {};
-		if(!legacy)
+		if(!legacy && !guide.demoGuide)
 		{
 			const sections = navigation[group] ??= {};
 			const links = sections[section ?? ''] ??= {};
 			links[route] = guide.navTitle ?? title;
-			const sequence = docPages.filter(item => item.group === group && !item.legacy);
+			const sequence = docPages.filter(item => item.group === group && !item.legacy && !item.demoGuide);
 			const i = sequence.indexOf(guide);
 			neighbors.prev = sequence[i - 1]?.route;
 			neighbors.next = sequence[i + 1]?.route;
@@ -79,6 +123,9 @@ async function preparePages()
 		if(!tracked.has(source)) throw new Error('Untracked guide: ' + source);
 		if(!linkFiles.has(source)) throw new Error('Guide not available upstream: ' + source);
 		pages[route] = { ...guide, kind: 'guide', neighbors
+			, searchTitle: guide.id === 'wit-wasi' ? 'Run Lean 4 components with WIT and WASI'
+				: guide.id === 'php' ? 'Call Lean 4 from PHP and PHP-Wasm'
+					: guide.consumerIds ? 'Call Lean 4 from ' + title : title
 			, sourceUrl: 'https://github.com/seanmorris/lean-bridge/blob/' + linkCommit + '/' + source };
 	}
 	const dates = guideDates(git, docPages);
@@ -89,14 +136,21 @@ async function preparePages()
 		const dir = join(scratch, 'pages', route);
 		await mkdir(dir, { recursive: true });
 		const body = page.source ? await readFile(join(root, page.source), 'utf8') : '';
+		if(page.id === 'benchmarks')
+		{
+			const snapshot = await readFile(join(root, 'docs/evidence/benchmark-runs.json'));
+			if(body !== benchmarkGuide(JSON.parse(snapshot))) throw Error('Benchmark guide differs from the recorded measurements');
+			await writeFile(join(scratch, 'static/benchmark-runs.json'), snapshot);
+		}
 		if(page.source) page.sourceSha256 = createHash('sha256').update(body).digest('hex');
 		if(page.kind === 'guide' && !page.legacy)
 			manual.push(fullGuide(body, page, { baseUrl, revision: linkCommit, trackedFiles: linkFiles }));
+		if(!page.legacy && page.kind !== 'missing')
+			page.card = route === '/' ? 'social.png' : 'social/' + route.slice(1, -1) + '.png';
 		const fields = discovery(route, page, { baseUrl, weight: weight++, dates });
 		const metadata = Object.entries(fields).map(([key, value]) => key + ': ' + JSON.stringify(value));
 		await writeFile(join(dir, 'index.md'), ['---', ...metadata, '---', '', body].join('\n'));
 	}
-	await mkdir(join(scratch, 'static'), { recursive: true });
 	await writeFile(join(scratch, 'static/llms-full.txt'), manual.join('\n\n'));
 }
 
@@ -120,11 +174,44 @@ async function galleryPath()
 	return path;
 }
 
+/**
+ * The home page shows the backoff demo's `ceiling` and its theorem `bounded`. The build fails if the
+ * demo's Lean sources no longer contain them, so the page cannot show a theorem the demo does not prove.
+ */
+async function provedExample()
+{
+	const read = file => readFile(join(root, 'demos/lean-backoff', file), 'utf8');
+	const flat = text => text.replace(/\s+/gu, ' ');
+	const [definition, proof] = (await Promise.all([read('Backoff.lean'), read('Proof.lean')])).map(flat);
+	if(!definition.includes('def ceiling (base cap : Nat) (attempt : Nat) := min cap (base * 2 ^ attempt)')
+		|| !proof.includes('theorem bounded (b c i : Nat) : ceiling b c i ≤ c := Nat.min_le_left _ _'))
+		throw new Error('The home page theorem no longer matches the backoff demo');
+}
+
+/**
+ * The hashes recorded for the backoff demo's package, for the home page. They are read from the
+ * package record at build time, so the page cannot show a hash the site does not check.
+ */
+async function packageRecord()
+{
+	const slug = 'lean-backoff';
+	const { digests, receipt } = JSON.parse(await readFile(join(root, 'demos', slug, 'runtime/package-info.json'), 'utf8'));
+	const rows = [
+		['Backoff.lean', digests[slug + '/Backoff.lean']]
+		, ['lean-toolchain', digests[slug + '/lean-toolchain']]
+		, [slug + '.mjs', digests[slug + '/runtime/' + slug + '.mjs']]
+		, [slug + '.wasm', digests[slug + '/runtime/' + slug + '.wasm']]
+		, ['package receipt', receipt]
+	];
+	if(rows.some(([, hash]) => !/^[0-9a-f]{64}$/u.test(hash ?? ''))) throw new Error('The package record no longer matches ' + slug);
+	return { rows, page: demos.find(demo => demo.slug === slug).canonicalPage };
+}
+
 /** Produce isolated client chunks and server rendering for the demo routes. */
 async function workbenches()
 {
 	const config = { root: project, configFile: false, publicDir: false, base, logLevel: 'warn' };
-	const input = join(project, 'hydrate.mjs');
+	const input = [join(project, 'hydrate.mjs'), join(project, 'controller.mjs')];
 	const clientRoot = join(scratch, 'client');
 	await build({ ...config, build: {
 		outDir: clientRoot, emptyOutDir: false
@@ -132,47 +219,86 @@ async function workbenches()
 	} });
 	await cp(join(clientRoot, 'assets'), assets, { recursive: true });
 	const manifest = JSON.parse(await readFile(join(clientRoot, '.vite/manifest.json')));
-	const client = manifest['hydrate.mjs'].file;
-	// Include the workbench styles on first paint, even without JavaScript.
+	const controllers = new Set();
+	/**
+	 * Visit static imports in dependency order. Vite doesn't emit preload
+	 * links for JS entry points without HTML; don't include lazy imports.
+	 *
+	 * @param entry - Vite manifest key.
+	 */
+	function dependencies(entry)
+	{
+		const seen = new Set();
+		const result = [];
+		/**
+		 * Emit each dependency only once, before its importer.
+		 *
+		 * @param key - Vite manifest key.
+		 */
+		function visit(key)
+		{
+			if(seen.has(key)) return;
+			seen.add(key);
+			for(const child of manifest[key].imports ?? []) visit(child);
+			result.push(manifest[key]);
+		}
+		for(const key of manifest[entry].imports ?? []) visit(key);
+		return result;
+	}
 	for(const demo of demos)
 	{
+		const page = pages[demo.canonicalPage];
 		const route = demo.slug === 'lean-sweep-and-prune' ? 'sweep' : demo.slug.slice(5);
-		const styles = new Set();
-		/**
-		 * Visit dependencies before including the page styles.
-		 *
-		 * @param key - Vite manifest entry.
-		 */
-		function include(key)
+		const key = '../site/app/routes/' + route + '.tsx';
+		// Include all route styles on first paint, even without JavaScript.
+		const chunks = [...dependencies(key), manifest[key]];
+		page.styles = [...new Set(chunks.flatMap(chunk => chunk.css ?? []))];
+		// Package adapters with a workbench module own their controls directly.
+		const standalone = demo.packageAdapter && tracked.has('demos/' + demo.slug + '/workbench.mjs');
+		if(standalone) controllers.add(demo.slug);
+		const entry = standalone ? 'controller.mjs' : 'hydrate.mjs';
+		page.client = manifest[entry].file;
+		page.imports = dependencies(entry).map(chunk => chunk.file);
+		// Backoff loads in a worker, which has a separate preload cache.
+		if(demo.slug !== 'lean-backoff')
 		{
-			const chunk = manifest[key];
-			for(const dependency of chunk.imports ?? []) include(dependency);
-			for(const file of chunk.css ?? []) styles.add(file);
+			const { digests } = JSON.parse(await readFile(join(root, 'demos', demo.slug, 'runtime/package-info.json')));
+			const shared = Object.keys(digests).find(path => /^shared\/gallery-[\w-]+\.wasm$/u.test(path));
+			const component = demo.slug + '/runtime/' + demo.slug + '.wasm';
+			if(!shared || !digests[component]) throw Error('Missing Wasm assets for ' + demo.slug);
+			pages[demo.canonicalPage].wasm = [shared, component];
 		}
-		include('../site/app/routes/' + route + '.tsx');
-		pages[demo.canonicalPage].styles = [...styles];
 	}
 	const server = join(scratch, 'server');
 	await build({ ...config, build: { ssr: join(project, 'render.mjs'), outDir: server, emptyOutDir: false } });
 	const { render } = await import(join(server, 'render.js'));
-	return { client, render };
+	return async (slug, sources) => {
+		const standaloneProof = controllers.has(slug);
+		const markup = await render(slug, { ...sources, standaloneProof });
+		if(markup.includes('data-controller-base=') !== standaloneProof || markup.includes('data-proof-config=') !== standaloneProof)
+			throw new Error('Workbench and client disagree for ' + slug);
+		return markup;
+	};
 }
 
 try
 {
 	await preparePages();
-	const { client, render } = await workbenches();
+	const render = await workbenches();
 	const catalog = join(scratch, 'catalog.json');
 	await writeFile(catalog, JSON.stringify({
-		base, revision, pages, navigation, client, demos, themeScript
+		base, revision, pages, navigation, demos, themeScript
 		, groups: demoGroups, featured: featuredDemos, path: await galleryPath()
+		, record: await packageRecord()
 	}));
+	await provedExample();
 	// Every gallery card shows its demo; a demo without a captured thumbnail cannot be published.
 	for(const { slug } of demos)
 		await cp(join(project, 'thumbnails', slug + '.jpg'), join(assets, 'thumbnails', slug + '.jpg'));
 	await cp(join(project, 'navigation.mjs'), join(assets, 'navigation.mjs'));
 	await cp(join(project, 'gallery-filter.mjs'), join(assets, 'gallery-filter.mjs'));
 	await cp(join(project, 'links.mjs'), join(assets, 'links.mjs'));
+	await copyPlayground();
 	// The home hero's bridge: its script, the model, and the two pictures shown where WebGL is missing.
 	await cp(join(project, 'hero.mjs'), join(assets, 'hero.mjs'));
 	await cp(join(project, 'hero-model.mjs'), join(assets, 'hero-model.mjs'));
@@ -193,7 +319,7 @@ try
 	const crumbs = await readFile(join(project, 'breadcrumbs.css'), 'utf8');
 	const css = styles.replace(/^@import .*;$/m, () => shared) + '\n' + crumbs;
 	await writeFile(join(assets, 'site.css'), css);
-	await renderCard(join(assets, 'social.png'), css);
+	await renderCards(assets, pages);
 	execFileSync('php', ['node_modules/smgen/bin/smgen.php', 'build'], {
 		cwd: project, stdio: ['ignore', 'pipe', 'inherit']
 		, env: { ...process.env, BRIDGE_CATALOG: catalog

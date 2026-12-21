@@ -11,7 +11,7 @@ import { docPages } from "../site/registry.mjs";
 
 test("Contributing owns bridge maintenance under the two-workflow navigation", () => {
 	assert.deepEqual([...new Set(docPages.map(page => page.group))],
-		["Start", "Build and publish", "Use a package", "Concepts", "Reference", "Contributing"]);
+		["Start", "Build and publish", "Use a package", "Verified data types", "Concepts", "Reference", "Contributing"]);
 	assert.deepEqual(docPages.filter(page => page.group === "Contributing").map(page => [page.route, page.source]), [
 		["/docs/contributing/", "CONTRIBUTING.md"]
 		, ["/docs/contributing/documentation/", "site/README.md"]
@@ -26,7 +26,7 @@ test("Contributing owns bridge maintenance under the two-workflow navigation", (
 	]);
 	assert.deepEqual(docPages.filter(page => page.group === "Start" && !page.legacy).map(page => page.route),
 		["/docs/", "/roadmap/"]);
-	assert.equal(docPages.filter(page => !page.legacy).length, 68);
+	assert.equal(docPages.filter(page => !page.legacy).length, 70);
 	assert.ok(docPages.filter(page => page.group === "Contributing").every(page => !page.legacy));
 });
 

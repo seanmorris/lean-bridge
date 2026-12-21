@@ -26,6 +26,7 @@ env:
     /config/
     /containers/
     /demos/
+    /integrations/vite/
     /nix/
     /notices/
     /patches/
@@ -90,8 +91,13 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             site-smgen/package-lock.json
+            integrations/vite/package-lock.json
       - name: Read guide edit dates without historical file contents
         run: git fetch --no-tags --filter=blob:none --unshallow origin "$GITHUB_SHA"
+      - name: Check full change list against workflow coverage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node site/ci-scope.mjs
       - name: Identify presentation-only changes since verified master
         id: baseline
         env:
@@ -101,6 +107,7 @@ jobs:
         run: |
           npm ci --ignore-scripts
           npm --prefix site-smgen ci --ignore-scripts
+          npm --prefix integrations/vite ci --ignore-scripts
       - name: Bootstrap pinned Lean and Wasm toolchains
         if: steps.baseline.outputs.reuse != 'true'
         run: npm run bootstrap

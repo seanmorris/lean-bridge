@@ -6,6 +6,7 @@
 
 import * as runtimeModule from "./runtime.mjs";
 import { measureSyncBenchmark } from "../shared/browser-benchmark.mjs";
+import { createUndoLine } from "../shared/undo-line.mjs";
 
 /**
  * Mount the existing editor within one route-owned scaffold.
@@ -187,6 +188,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 	};
 
 	const cycleDoorRequirement = door => {
+		undo.edited();
 		if(door.requirement === NONE) door.requirement = 0;
 		else if(door.requirement + 1 < CAPABILITY_COUNT) door.requirement += 1;
 		else door.requirement = NONE;
@@ -194,6 +196,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 	};
 
 	const toggleDoor = door => {
+		undo.edited();
 		door.closed = !door.closed;
 		void solve();
 	};
@@ -286,51 +289,66 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		world.prepend(svg);
 	};
 
+	// Keep focus and listeners on the cards while the maze changes under them.
+	const cards = Array.from({ length: ROOM_COUNT }, (_, id) => {
+		const card = document.createElement("div");
+		card.tabIndex = 0;
+		card.dataset.room = String(id);
+		card.setAttribute("role", "button");
+		const select = () => { selectedRoom = id; render(); };
+		scope.listen(card, "click", select);
+		scope.listen(card, "keydown", event => {
+			if(event.key === "Enter" || event.key === " ")
+			{
+				event.preventDefault();
+				select();
+			}
+		});
+		const heading = document.createElement("div");
+		heading.className = "room-card-heading";
+		const title = document.createElement("h3");
+		const state = document.createElement("span");
+		state.className = "room-state";
+		heading.append(title, state);
+		const detail = document.createElement("p");
+		card.append(heading, detail);
+		world.append(card);
+		return { card, title, state, detail, layout: "" };
+	});
+	const setText = (element, text) => {
+		if(element.textContent !== text) element.textContent = text;
+	};
+	let lastConnections;
 	const renderWorld = () => {
-		const counts = rooms.map(() => ({ open: 0, total: 0 }));
 		for(const room of rooms)
 		{
+			let open = 0;
+			let total = 0;
 			for(let tile = 0; tile < ROOM_SIZE; tile += 1)
 			{
-				if(room.tiles[tile]) counts[room.id].total += 1;
-				if(reachableVertices.has(vertexIndex(room.id, tile))) counts[room.id].open += 1;
+				if(room.tiles[tile]) total++;
+				if(reachableVertices.has(vertexIndex(room.id, tile))) open++;
 			}
+			const view = cards[room.id];
+			const layout = room.tiles.join("");
+			if(view.layout !== layout)
+			{
+				view.card.querySelector(".room-preview")?.remove();
+				view.card.prepend(roomPreview(room));
+				view.layout = layout;
+			}
+			const classes = `room-card${room.id === selectedRoom ? " active" : ""}${open ? " open" : " blocked"}`;
+			if(view.card.className !== classes) view.card.className = classes;
+			setText(view.title, room.name);
+			setText(view.state, open ? "reachable" : "blocked");
+			setText(view.detail, open ? `${open} of ${total} floor tiles reachable` : "No path from the entrance");
 		}
-		world.replaceChildren(...rooms.map(room => {
-			const card = document.createElement("div");
-			const roomIsOpen = counts[room.id].open > 0;
-			card.className = `room-card${room.id === selectedRoom ? " active" : ""}${roomIsOpen ? " open" : " blocked"}`;
-			card.tabIndex = 0;
-			card.dataset.room = String(room.id);
-			card.setAttribute("role", "button");
-			card.setAttribute("aria-label", `${room.name}: ${roomIsOpen ? "reachable" : "not reachable"}`);
-			card.append(roomPreview(room));
-			const select = () => { selectedRoom = room.id; render(); };
-			scope.listen(card, "click", select);
-			scope.listen(card, "keydown", event => {
-				if(event.target !== card) return;
-				if(event.key === "Enter" || event.key === " ")
-				{
-					event.preventDefault();
-					select();
-				}
-			});
-			const heading = document.createElement("div");
-			heading.className = "room-card-heading";
-			const title = document.createElement("h3");
-			title.textContent = room.name;
-			const roomState = document.createElement("span");
-			roomState.className = "room-state";
-			roomState.textContent = roomIsOpen ? "reachable" : "blocked";
-			heading.append(title, roomState);
-			const detail = document.createElement("p");
-			detail.textContent = roomIsOpen
-				? `${counts[room.id].open} of ${counts[room.id].total} floor tiles reachable`
-				: "No path from the entrance";
-			card.append(heading, detail);
-			return card;
-		}));
-		scope.requestAnimationFrame(renderConnections);
+		// Connections change on door/key edits or a resize, not on every stroke.
+		const connections = doors.map(door =>
+			[door.roomA, door.roomB, door.closed, door.requirement, acquiredKeys.has(door.requirement)].join(":")
+		).join(";");
+		if(connections !== lastConnections) scope.requestAnimationFrame(renderConnections);
+		lastConnections = connections;
 	};
 
 	const ledgesAt = (room, tile) => {
@@ -371,6 +389,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 	const editTile = (tile, gesture = null) => {
 		const room = rooms[selectedRoom];
 		if(roomDoorsByTile(selectedRoom).has(tile)) return;
+		undo.edited();
 		if(editor === "wall")
 		{
 			if(selectedRoom === entrance.room && tile === entrance.tile) return;
@@ -428,58 +447,93 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		scheduleSolve();
 	};
 
+	const createTile = (tile, door) => {
+		const button = document.createElement(door ? "div" : "button");
+		button.dataset.tile = String(tile);
+		const glyph = document.createElement("span");
+		glyph.className = "glyph";
+		button.append(glyph);
+		if(door)
+		{
+			button.setAttribute("role", "group");
+			const { x, y } = tilePoint(tile);
+			button.dataset.edge = y === 0 ? "top" : y === ROOM_HEIGHT - 1 ? "bottom" : x === 0 ? "left" : "right";
+			const control = document.createElement("div");
+			control.className = "tile-door-control";
+			const destination = document.createElement("span");
+			destination.className = "door-destination";
+			destination.textContent = `R${String(doorDestination(door, selectedRoom) + 1).padStart(2, "0")}`;
+			const requirement = document.createElement("button");
+			requirement.type = "button";
+			requirement.className = "door-requirement";
+			scope.listen(requirement, "click", () => cycleDoorRequirement(door));
+			const doorStatus = document.createElement("button");
+			doorStatus.type = "button";
+			scope.listen(doorStatus, "click", () => toggleDoor(door));
+			control.append(destination, requirement, doorStatus);
+			button.append(control);
+			return { button, glyph, control, requirement, doorStatus, door };
+		}
+		scope.listen(button, "click", event => {
+			if(event.detail === 0) editTile(tile);
+		});
+		return { button, glyph };
+	};
+
+	let displayedRoom;
+	let tiles;
 	const renderRoom = () => {
 		const room = rooms[selectedRoom];
-		const roomDoors = roomDoorsByTile(selectedRoom);
+		// New maps and Undo replace door objects, even when the room ID is unchanged.
+		if(displayedRoom !== room)
+		{
+			const roomDoors = roomDoorsByTile(selectedRoom);
+			tiles = Array.from({ length: ROOM_SIZE }, (_, tile) => createTile(tile, roomDoors.get(tile)));
+			roomGrid.replaceChildren(...tiles.map(view => view.button));
+			displayedRoom = room;
+		}
 		const editing = editorDisclosure.open;
 		roomGrid.classList.toggle("editing", editing);
-		roomName.textContent = room.name;
+		setText(roomName, room.name);
 		let open = 0;
-		roomGrid.replaceChildren(...Array.from({ length: ROOM_SIZE }, (_, tile) => {
-			const door = roomDoors.get(tile);
-			const button = door ? document.createElement("div") : document.createElement("button");
-			if(button instanceof HTMLButtonElement) button.disabled = !editing;
-			button.dataset.tile = String(tile);
+		for(let tile = 0; tile < ROOM_SIZE; tile++)
+		{
+			const view = tiles[tile];
+			const { button, glyph, door } = view;
 			const reachableTile = reachableVertices.has(vertexIndex(selectedRoom, tile));
-			if(reachableTile) open += 1;
-			button.className = `tile ${room.tiles[tile] ? `floor ${reachableTile ? "reachable" : "unreachable"}` : "wall"}`;
-			if(selectedRoom === entrance.room && tile === entrance.tile) button.classList.add("entrance");
-			if(door) button.classList.add("door-tile");
-			const glyph = document.createElement("span");
-			glyph.className = "glyph";
+			if(reachableTile) open++;
 			const grant = room.grants[tile];
 			const ledges = ledgesAt(room, tile);
+			const start = selectedRoom === entrance.room && tile === entrance.tile;
+			const directions = ledges.map(item => item.direction.key).join(" + ");
+			const signature = [
+				room.tiles[tile], reachableTile, start, grant, directions
+				, editing, door?.closed, door?.requirement
+			].join(":");
+			if(view.signature === signature) continue;
+			view.signature = signature;
+
+			button.className = `tile ${room.tiles[tile] ? `floor ${reachableTile ? "reachable" : "unreachable"}` : "wall"}`;
+			if(start) button.classList.add("entrance");
 			if(ledges.length) button.classList.add("has-ledge");
-			glyph.textContent = selectedRoom === entrance.room && tile === entrance.tile ? "◎"
-				: grant < CAPABILITY_COUNT ? KEY_META[grant].glyph : "";
-			if(grant < CAPABILITY_COUNT) glyph.style.color = KEY_META[grant].color;
-			button.append(glyph);
+			setText(glyph, start ? "◎" : grant < CAPABILITY_COUNT ? KEY_META[grant].glyph : "");
+			glyph.style.color = grant < CAPABILITY_COUNT ? KEY_META[grant].color : "";
 			if(door)
 			{
+				button.classList.add("door-tile");
+				const { control, requirement, doorStatus } = view;
 				const state = doorState(door);
-				const control = document.createElement("div");
-				control.className = "tile-door-control";
 				control.style.setProperty("--door-state", state.color);
-				const destination = document.createElement("span");
-				destination.className = "door-destination";
-				destination.textContent = `R${String(doorDestination(door, selectedRoom) + 1).padStart(2, "0")}`;
-				const requirement = document.createElement("button");
-				requirement.type = "button";
-				requirement.className = "door-requirement";
-				requirement.textContent = state.requirementGlyph;
+				setText(requirement, state.requirementGlyph);
 				requirement.title = `${state.requirementLabel}. Click to change the required key.`;
 				requirement.setAttribute("aria-label", requirement.title);
-				scope.listen(requirement, "click", () => cycleDoorRequirement(door));
-				const doorStatus = document.createElement("button");
-				doorStatus.type = "button";
 				doorStatus.className = `door-status ${door.closed ? "closed" : "open"}`;
-				doorStatus.textContent = state.statusGlyph;
+				setText(doorStatus, state.statusGlyph);
 				doorStatus.title = `Door is ${state.statusLabel}. Click to ${door.closed ? "open" : "close"} it.`;
 				doorStatus.setAttribute("aria-label", doorStatus.title);
-				scope.listen(doorStatus, "click", () => toggleDoor(door));
-				control.append(destination, requirement, doorStatus);
-				button.append(control);
 			}
+			else button.disabled = !editing;
+			for(const marker of button.querySelectorAll(".ledge-rail, .ledge-marker")) marker.remove();
 			for(const ledge of ledges)
 			{
 				const rail = document.createElement("span");
@@ -491,9 +545,9 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 				button.append(rail, marker);
 			}
 			const features = [];
-			if(selectedRoom === entrance.room && tile === entrance.tile) features.push("start");
+			if(start) features.push("start");
 			if(grant < CAPABILITY_COUNT) features.push(KEY_META[grant].name);
-			if(ledges.length) features.push(`one-way ledge ${ledges.map(item => item.direction.key).join(" + ")}`);
+			if(ledges.length) features.push(`one-way ledge ${directions}`);
 			if(door)
 			{
 				const destination = rooms[doorDestination(door, selectedRoom)].name;
@@ -505,38 +559,37 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 				+ (door ? ". Use the key and status controls to edit this door."
 					: editing ? ". Click or drag to edit." : ". Open Room tile editor to edit tiles.");
 			button.setAttribute("aria-label", button.title);
-			if(door) button.setAttribute("role", "group");
-			else scope.listen(button, "click", event => {
-				if(event.detail === 0) editTile(tile);
-			});
-			return button;
-		}));
-		reachableCount.textContent = String(open);
+		}
+		setText(reachableCount, String(open));
 	};
 
+	const keyViews = KEY_META.map((key, index) => {
+		const button = document.createElement("button");
+		button.style.setProperty("--key", key.color);
+		const keyLabel = document.createElement("span");
+		keyLabel.className = "key-name";
+		keyLabel.innerHTML = `<span style="color:${key.color}">${key.glyph}</span> ${key.name}`;
+		const keyState = document.createElement("small");
+		keyState.className = "key-state";
+		button.append(keyLabel, keyState);
+		scope.listen(button, "click", () => {
+			if(selectedKeys.has(index)) selectedKeys.delete(index);
+			else selectedKeys.add(index);
+			void solve();
+		});
+		keys.append(button);
+		return { button, keyState };
+	});
 	const renderKeys = () => {
-		keys.replaceChildren(...KEY_META.map((key, index) => {
-			const button = document.createElement("button");
+		keyViews.forEach(({ button, keyState }, index) => {
 			const selected = selectedKeys.has(index);
 			const acquired = acquiredKeys.has(index);
-			button.className = `key-toggle${selected ? " selected" : ""}${acquired ? " acquired" : ""}`;
-			button.style.setProperty("--key", key.color);
-			button.setAttribute("aria-pressed", String(selected));
-			const keyLabel = document.createElement("span");
-			keyLabel.className = "key-name";
-			keyLabel.innerHTML = `<span style="color:${key.color}">${key.glyph}</span> ${key.name}`;
-			const keyState = document.createElement("small");
-			keyState.className = "key-state";
-			keyState.textContent = selected ? (inventoryMode === "auto" ? "starts held" : "found")
-				: acquired ? "auto-found" : "not found";
-			button.append(keyLabel, keyState);
-			scope.listen(button, "click", () => {
-				if(selectedKeys.has(index)) selectedKeys.delete(index);
-				else selectedKeys.add(index);
-				void solve();
-			});
-			return button;
-		}));
+			const classes = `key-toggle${selected ? " selected" : ""}${acquired ? " acquired" : ""}`;
+			if(button.className !== classes) button.className = classes;
+			if(button.getAttribute("aria-pressed") !== String(selected)) button.setAttribute("aria-pressed", String(selected));
+			setText(keyState, selected ? (inventoryMode === "auto" ? "starts held" : "found")
+				: acquired ? "auto-found" : "not found");
+		});
 	};
 
 	const render = () => { renderWorld(); renderRoom(); renderKeys(); };
@@ -840,13 +893,31 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 			setInventoryMode("manual");
 		}
 	});
+	const mapSnapshot = () => structuredClone({ seed, rooms, doors, entrance, selectedRoom, selectedKeys, acquiredKeys });
+	const undo = createUndoLine(root.querySelector("#new-map").parentElement, {
+		position: "afterend"
+		, listen: scope.listen
+		, onDispose: scope.onDispose
+		, restored: "Restored the previous map."
+		, restore: snapshot => {
+			({ seed, rooms, doors, entrance, selectedRoom, selectedKeys, acquiredKeys } = snapshot);
+			seedButton.textContent = seed.toString(16).padStart(8, "0");
+			render();
+			void solve();
+		}
+	});
 	scope.listen(root.querySelector("#new-map"), "click", () => {
 		const values = new Uint32Array(1);
 		crypto.getRandomValues(values);
+		undo.replaced(`Generated map ${values[0].toString(16).padStart(8, "0")}.`, mapSnapshot());
 		generateMap(values[0]);
 		void solve();
 	});
-	scope.listen(root.querySelector("#reset-edits"), "click", () => { generateMap(seed); void solve(); });
+	scope.listen(root.querySelector("#reset-edits"), "click", () => {
+		undo.replaced("Reset the map to its generated layout.", mapSnapshot());
+		generateMap(seed);
+		void solve();
+	});
 	scope.listen(seedButton, "click", async () => {
 		try
 		{

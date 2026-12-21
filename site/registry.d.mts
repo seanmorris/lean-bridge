@@ -66,6 +66,7 @@ export interface DocPage
 	section?: string;
 	/** Compatibility routes stay available without appearing in navigation or search. */
 	legacy?: boolean;
+	demoGuide?: boolean;
 	/** Supported consumer profiles whose primary documentation lives on this page. */
 	consumerIds?: readonly string[];
 	/** Alternate reader-facing names that locate a shared guide in search. */

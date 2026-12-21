@@ -263,6 +263,26 @@
       "runtimeKind": "package",
       "module": "Backoff",
       "guarantee": "The exponential ceiling increases until capped. Each seeded sample is positive and bounded by that ceiling. Individual delays need not increase."
+    },
+    {
+      "slug": "lean-life",
+      "title": "Conway’s Game of Life",
+      "category": "Games & simulation",
+      "status": "available",
+      "summary": "Draw a pattern, inspect a cell’s eight neighbors, and step forward to see which cells are born, survive, or die.",
+      "entrypoint": "lean-life/",
+      "theorems": [
+        "birth",
+        "survival",
+        "outside",
+        "block_stable",
+        "blinker_cycles",
+        "exported_step"
+      ],
+      "accent": "cyan",
+      "runtimeKind": "package",
+      "module": "Life",
+      "guarantee": "Every successful step preserves the board size and applies Conway’s rule simultaneously to all cells. Cells beyond the edges count as dead."
     }
   ]
 }

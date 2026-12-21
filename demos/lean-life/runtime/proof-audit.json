@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "checker": "Lean v4.32.2",
+  "assurance": "Every successful step preserves the board size and applies Conway’s rule simultaneously to all cells. Cells beyond the edges count as dead.",
+  "sourceFiles": {
+    "Life.lean": {
+      "bytes": 1176,
+      "sha256": "6ada68aac5273e8121846fe75027da22739801af632c5c556b80963101347746"
+    },
+    "Proof.lean": {
+      "bytes": 1508,
+      "sha256": "c3973b7d7138cdfa30866b1c2d9a1b1c3c6a46ef9007443f0a98d5b3046b960b"
+    }
+  },
+  "theorems": [
+    "birth",
+    "survival",
+    "outside",
+    "block_stable",
+    "blinker_cycles",
+    "exported_step"
+  ]
+}

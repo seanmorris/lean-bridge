@@ -24,6 +24,40 @@ export async function checkLab(page, slug)
 	await settle();
 	switch(slug)
 	{
+		case 'lean-life':
+		{
+			await click('[data-pattern="blinker"]');
+			assert.equal(await text('[data-count]'), '3');
+			assert.equal(await text('[data-plus]'), '+2');
+			await click('[data-step]');
+			assert.equal(await text('[data-tick]'), '1');
+			await click('[data-clear]');
+			const board = host.locator('canvas');
+			await board.press('Space');
+			assert.equal(await text('[data-count]'), '1');
+			await click('[data-step]');
+			assert.equal(await text('[data-count]'), '0');
+			await click('[data-reset]');
+			assert.equal(await text('[data-count]'), '1');
+			await click('[data-clear]');
+			await board.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+			const box = await board.boundingBox();
+			const y = box.y + box.height * 10.5 / 24;
+			for(const expected of ['6', '0'])
+			{
+				await page.mouse.move(box.x + box.width * 10.5 / 40, y);
+				await page.mouse.down();
+				await page.mouse.move(box.x + box.width * 15.5 / 40, y);
+				await page.mouse.up();
+				assert.equal(await text('[data-count]'), expected);
+			}
+			await click('[data-pattern="pulsars"]');
+			await click('[data-play]');
+			await host.locator('[data-tick]').filter({ hasText: /[1-9]/ }).waitFor();
+			await click('[data-play]');
+			await settle();
+			break;
+		}
 		case 'lean-rendezvous':
 			await click('[data-d="4"]');
 			await settle();
@@ -67,7 +101,10 @@ export async function checkLab(page, slug)
 		{
 			const result = await text('.track:last-of-type span');
 			assert.match(result, /served/);
-			await click('[data-start]');
+			// A changed value starts a new calculation; Cancel shows only while one runs.
+			const clients = host.locator('input[name=clients]');
+			await clients.fill('150');
+			await clients.dispatchEvent('change');
 			await click('[data-cancel]');
 			assert.equal(await text('output'), 'Canceled');
 			await click('[data-reset]');

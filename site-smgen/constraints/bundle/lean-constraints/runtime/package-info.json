@@ -1,0 +1,15 @@
+{
+  "name": "@lean-gallery/constraints",
+  "digests": {
+    "lean-constraints/Constraints.lean": "62dc47023d486b74d607fe8f48af448b16fd8c41ff2222221afe90c73ba55ffc",
+    "lean-constraints/lakefile.toml": "10ada4754aa5d82d355b6b1424516bb09ca6c9d2aabb68b860a8b04c2b037122",
+    "lean-constraints/lean-bridge.exports.json": "ad362b3212687fef720684b1743e71f3815579ec01da0d64c60d0addca48221d",
+    "lean-constraints/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "lean-constraints/runtime/lean-constraints.mjs": "04af2eddfc6a00565f175f46ed28bdd525ff6508d06bded216c7c5e7ab924e1f",
+    "lean-constraints/runtime/lean-constraints.wasm": "385ff4cc69cede99be67b5d800ec91436182c59a0ba51418eaf75a62718191b3",
+    "shared/gallery-B-HxJaYv.wasm": "bfcaecde6dba0584f8abb11ca1b22888ccabe3c7131583e9a751d5aae433e345",
+    "shared/gallery-eWKibnXT.mjs": "7ae6a0200df00d74f0a6f8342fbfc21e2b335faceedf0371ec19050d8632c738"
+  },
+  "receipt": "70443459792dbfa048b4308c305343b808b6194a307d68d6f844f48519bd2935",
+  "types": "// Generated from Binding IR SHA-256 0bca8b4ec5628e37559a5dd27674a7a09ada827018713c72180fe310fdee1cfd.\n/**\n * Checked Lean Constraints.Entry.\n */\nexport interface Entry {\n  readonly debits: ReadonlyArray<bigint>;\n  readonly credits: ReadonlyArray<bigint>;\n}\n\n/**\n * Checked Lean Constraints.Interval.\n */\nexport interface Interval {\n  readonly lo: bigint;\n  readonly hi: bigint;\n}\n\n/**\n * Checked Lean Constraints.Percent.\n */\nexport interface Percent {\n  readonly used: bigint;\n}\n\n/**\n * Checked Lean Constraints.Split.\n */\nexport interface Split {\n  readonly budget: bigint;\n  readonly shares: ReadonlyArray<bigint>;\n}\n\n/**\n * Checked Lean Constraints.Triple.\n */\nexport interface Triple {\n  readonly items: ReadonlyArray<bigint>;\n}\n\n/**\n * Call Constraints.allocated.\n */\nexport declare function allocated(arg0: Split): bigint;\n\n/**\n * Call Constraints.post.\n */\nexport declare function post(arg0: Entry): bigint;\n\n/**\n * Call Constraints.remaining.\n */\nexport declare function remaining(arg0: Percent): bigint;\n\n/**\n * Call Constraints.sumThree.\n */\nexport declare function sumThree(arg0: Triple): bigint;\n\n/**\n * Call Constraints.width.\n */\nexport declare function width(arg0: Interval): bigint;\n\ndeclare const bindings: Readonly<{\n  readonly allocated: typeof allocated;\n  readonly post: typeof post;\n  readonly remaining: typeof remaining;\n  readonly sumThree: typeof sumThree;\n  readonly width: typeof width;\n}>;\nexport default bindings;\n"
+}

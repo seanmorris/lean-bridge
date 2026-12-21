@@ -1,0 +1,16 @@
+.constraint-lab { margin: 24px 0; padding: clamp(14px, 3vw, 24px); border: 1px solid var(--line); border-radius: 8px; background: var(--site-surface, #0c1727); color: var(--ink); }
+.constraint-choices, .constraint-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.constraint-lab button, .constraint-lab input { font: inherit; border-radius: 5px; border: 1px solid var(--site-button-line, #425777); background: var(--site-field, #09111f); color: inherit; padding: 7px 12px; }
+.constraint-lab button { font-size: .94rem; font-weight: 600; cursor: pointer; }
+.constraint-lab button:hover { border-color: var(--mint); }
+.constraint-lab button[aria-pressed=true] { border-color: var(--cyan); color: var(--cyan); }
+.constraint-lab button[type=submit] { background: var(--mint); border-color: var(--mint); color: var(--site-on-accent, #08111f); }
+.constraint-lab p { margin: 18px 0; }
+.constraint-fields { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(185px, 100%), 1fr)); }
+.constraint-fields label { font-weight: 600; font-size: .95rem; min-width: 0; }
+.constraint-fields input { display: block; margin-top: 4px; width: 100%; font: 1rem/1.6 ui-monospace, monospace; }
+.constraint-lab small { display: block; color: var(--muted); margin: 8px 0 16px; font-size: .9rem; }
+.constraint-lab output { display: block; margin: 18px 0 14px; padding: 10px 14px; border-left: 3px solid; background: var(--site-sunken, #09111f); color: var(--muted); }
+.constraint-lab output[data-state=accepted] { color: var(--mint); }
+.constraint-lab output:is([data-state=rejected], [data-state=error], [data-state=invalid]) { color: var(--coral); }
+.constraint-lab a { font-size: .94rem; }

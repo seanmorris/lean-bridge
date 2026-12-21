@@ -13,10 +13,10 @@
     "lean-a-star/lakefile.toml": "69ed052a83702b359e4dced44eae08a1034d8cc30266883184c5e529ad86a0c6",
     "lean-a-star/lean-bridge.exports.json": "b29ab1329b1b9cb78ad509cda92b07d985effecfcab939ab7c0ee831e04d1ee3",
     "lean-a-star/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-a-star/runtime/lean-a-star.mjs": "25646cb2ca6cc35f0905a7c224f55e9a399d304eab0fcd38baf19212e762debe",
+    "lean-a-star/runtime/lean-a-star.mjs": "da2a228dfe4e070d7a18b5cf48b39b6de6c951d97717d6fda3ed19a9e9d02481",
     "lean-a-star/runtime/lean-a-star.wasm": "9bf7e4bf980631d445d1e416bdfb62dec569bce2abb891aa6ded435e533a00cc",
-    "shared/gallery-B-HxJaYv.wasm": "bfcaecde6dba0584f8abb11ca1b22888ccabe3c7131583e9a751d5aae433e345",
-    "shared/gallery-eWKibnXT.mjs": "7ae6a0200df00d74f0a6f8342fbfc21e2b335faceedf0371ec19050d8632c738"
+    "shared/gallery-C1T0Xxxh.mjs": "1eda85ebf585f960c503eb9e8e838bc29042f96e9e3e16fe0e0ed2b4b3c95ae1",
+    "shared/gallery-Ozbhf3S5.wasm": "a3c9f0cda17dd189e529e8bdf039c6c3cdaa2da1a0a25e82377a9660c132f485"
   },
   "receipt": "2878966d96e94340c3e7417021ed2846d433bc8fd4b13c2ab77abf1327395b21",
   "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean RouteSearch.Problem. */\nexport interface Problem extends LeanLease {\n  readonly [leanResource]: \"lean:RouteSearch.Problem\";\n}\n\n/** Validate and snapshot packed 32-bit inputs for repeated queries.  */\nexport function prepare(arg0: number, arg1: number, arg2: number, arg3: Uint8Array, arg4: Uint8Array, arg5: Uint8Array, arg6: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Problem }>);\n\n/** Call RouteSearch.solve. */\nexport function solve(arg0: Problem): Uint8Array;\n\n/** Call RouteSearch.solveTotal. */\nexport function solveTotal(arg0: Problem): Uint8Array;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  prepare: typeof prepare;\n  solve: typeof solve;\n  solveTotal: typeof solveTotal;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"

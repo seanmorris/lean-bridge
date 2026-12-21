@@ -10,11 +10,12 @@ import { sha256 } from "./source-history-digest.mjs";
 
 export const installedReleaseHistoryPath = "docs/evidence/installed-release-source-history-20261215.json";
 export const replayHistoryPath = "docs/evidence/installed-release-replay-history-20261215.json";
+export const nativeCiHistoryPath = "docs/evidence/native-ci-scope-history-20261221.json";
 let index;
 const transitions = () => {
 	if(index) return index;
 	const bytes = readFileSync(new URL("../../" + installedReleaseHistoryPath, import.meta.url));
-	assert.equal(sha256(bytes), "adb1adf422ccce67aa580d47f2e2a45db21979fda45a96e72440038070692884");
+	assert.equal(sha256(bytes), "0d7159f558c0049ad4dbaa509455266b1d8162dc1f2a391804f4387b35376e26");
 	const history = JSON.parse(bytes);
 	assert.equal(history.schemaVersion, 1);
 	const grouped = Map.groupBy(history.updates, update => update.path);
@@ -27,6 +28,14 @@ const transitions = () => {
 		assert.ok(!grouped.has(path), path);
 		grouped.set(path, chain);
 	}
+	// Rewind only the exact CI, site, guide, and inventory edits. Keep the
+	// earlier receipts and their source hashes intact for historical readers.
+	const ciBytes = readFileSync(new URL("../../" + nativeCiHistoryPath, import.meta.url));
+	assert.equal(sha256(ciBytes), "f8f38d83e3e2babe686e5ab989ae644bd9e03477805e0bd7a529ccafb9ca22a4");
+	const ci = JSON.parse(ciBytes);
+	assert.equal(ci.schemaVersion, 1);
+	for(const update of ci.updates)
+		grouped.set(update.path, [update, ...grouped.get(update.path) ?? []]);
 	for(const [path, chain] of grouped)
 		for(let i = 1; i < chain.length; ++i)
 			assert.equal(chain[i - 1].previousSha256, chain[i].currentSha256, path);

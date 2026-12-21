@@ -44,7 +44,7 @@ jobs:
             .toolchains
             build/php-wasm-sdk
             build/php-wasm-host
-          key: owned-subtype-php-wasm-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}
+          key: consumer-php-${{ runner.os }}-${{ hashFiles('flake.lock', 'lean-toolchain', 'scripts/bootstrap-toolchains.sh', 'scripts/bootstrap-php-wasm-ci.sh', 'poc/lean-link-spike/bindings/php-wasm.package.json') }}
       - name: Install dependencies without lifecycle scripts
         timeout-minutes: 20
         run: npm ci --ignore-scripts --no-audit --no-fund

@@ -537,6 +537,8 @@ Native packages have ordinary-source and reviewed installed checks for pairs, `E
 
 ### Export a record with proof fields
 
+A caller can supply two endpoints without supplying a proof. You choose the Lean constructor that checks their order before your function runs. [See the same interval from JavaScript](../concepts/dependent-types.md).
+
 The checked-record mapping has [installed acceptance](../evidence/checked-records-20261008/receipt.json) for ordinary-source and reviewed C/C++ and Node JavaScript packages, with strict TypeScript declaration checks. Separate ordinary-source result-only packages also pass. The [fixture](../../tests/fixtures/onboarding/checked-records/CheckedRecords.lean) and [checks](../../tests/checked-records.test.mjs) cover records whose proofs constrain their payload fields:
 
 ```lean

@@ -12,11 +12,12 @@ Start with the reader's next decision. Put the command or example beside the dec
 
 Use Node 22.23.2 to match the Pages workflow. The site scripts require Node 22.22.0 or newer. Run commands from the repository root.
 
-Install PHP 8.1 or newer with YAML and XMLWriter, Pandoc, Bash, and GNU findutils. Chromium renders the social preview image. Use a full Git history for guide dates in the sitemap and RSS feed. Pages fetches commit and tree metadata without historical blobs.
+Install PHP 8.1 or newer with YAML and XMLWriter, Pandoc, Bash, and GNU findutils. Chromium renders a social preview image for each public page. Use a full Git history for guide dates in the sitemap and RSS feed. Pages fetches commit and tree metadata without historical blobs.
 
 ```sh
 npm ci --ignore-scripts
 npm --prefix site-smgen ci --ignore-scripts
+npm --prefix integrations/vite ci --ignore-scripts
 npx playwright install chromium
 export LEAN_BRIDGE_SITE_BASE=/lean-bridge/
 npm run site:typecheck
@@ -90,7 +91,11 @@ The tar contains the exact inventory, including `.nojekyll` and React navigation
 
 The [Pages workflow](../../.github/workflows/demos-pages.yml) runs on pull requests, pushes to `master`, and manual dispatches. Its summary lists each check as passed, failed, or blocked. Independent checks continue after a failure. If the site fails to build, checks that need the assembled files are blocked. Packaging requires every check to pass.
 
-For guide Markdown, styles, layout templates, and selected documentation browser tests, CI compares the checkout with a successful Pages run on `master`. If only [allowlisted files](../../scripts/pages-demo-scope.mjs) changed since that ancestor, it reuses the identical committed Wasm and adapters. Lean still checks every proof and test and regenerates the receipts. Both paths check runtime behavior, generated files, and the assembled site in Chromium, Firefox, and WebKit.
+Changes confined to `site/`, `site-smgen/`, `demos/`, `integrations/vite/`, `scripts/build-demos-site.mjs`, and documentation Markdown outside `docs/evidence/` skip the repository-wide core, downstream consumer, reproducibility, and performance suites. Pages still runs site lint, Vite integration tests, type table checks, proof checks, and browser tests. Topic-specific workflows can still run.
+
+A library change, an evidence update, or an unrecognized path brings back the full applicable suites. Tags and manual runs keep their existing coverage. For changes larger than 300 paths, `site/ci-scope.mjs` compares the full Git diff with the workflows GitHub started. If a required workflow is missing, split the change before publishing.
+
+Wasm reuse has a narrower rule. For guide Markdown, styles, layout templates, and selected documentation browser tests, CI compares the checkout with a successful Pages run on `master`. If only [allowlisted files](../../scripts/pages-demo-scope.mjs) changed since that ancestor, it reuses the identical committed Wasm and adapters. Lean still checks every proof and test and regenerates the receipts. Both paths check runtime behavior, generated files, and the assembled site in Chromium, Firefox, and WebKit.
 
 The separate **Demo benchmarks** workflow measures the committed packages when a pull request or a push to `master` changes the demos or the benchmark workflow. Run `node demos/check-benchmarks.mjs` to reproduce those checks locally. A timing regression fails that workflow without blocking Pages. Pages still checks benchmark behavior and enforces the page size limits.
 
@@ -103,6 +108,13 @@ Configure the repository's Pages publishing source as GitHub Actions and apply t
 This repository allows only `master` to deploy to `github-pages` and requires approval by `seanmorris`. When the build passes, download that run's `github-pages` and `demo-browser-audit` artifacts. Check the tar against `pages-artifact.json`, restore it into a separate directory, and verify its recorded file hashes before approving the waiting deployment job. Approval deploys the existing uploaded artifact; it does not rebuild the site.
 
 If a check fails, inspect the uploaded audit artifacts and fix the source or generated output. Do not publish a different locally assembled directory to bypass the failed run.
+
+## Check search visibility after deployment
+
+1. Compare the deployed `build-identity.json` with the approved artifact. Check that `sitemap.xml` returns XML and lists the public URLs under `/lean-bridge/`, excluding retired pages.
+2. Inspect the homepage, a consumer guide, and a demo with JavaScript disabled. Check the page title, description, canonical URL, social image, and links. The demo should show its code, caller, and proof before the interactive checker starts.
+3. Run Lighthouse in mobile mode on the same three pages. Compare the reports with the previous release, especially layout shifts on guides and main-thread work on demos. Local runs measure the build, not the production network.
+4. For a new property or a changed sitemap URL, submit the sitemap in Google Search Console and Bing Webmaster Tools using the site owner's verified accounts. Check crawl errors and indexing reports after the crawlers revisit the site.
 
 ## Retain a rollback
 

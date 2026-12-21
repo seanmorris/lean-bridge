@@ -49,7 +49,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .toolchains/perl
-          key: perl-value-index-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}
+          key: perl-checked-record-abi-v1-${{ runner.os }}-${{ hashFiles('scripts/build-perl-toolchains.mjs') }}
       - name: Build or verify every pinned Perl interpreter
         timeout-minutes: 45
         shell: bash

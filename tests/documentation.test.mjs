@@ -6,6 +6,7 @@
 
 import assert from "node:assert/strict";
 import { consumerToolExportLines } from "./helpers/consumer-tool-lookups.mjs";
+import "./helpers/consumer-cache-tests.mjs";
 import { access, readFile, readdir, stat } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import test from "node:test";
@@ -771,6 +772,15 @@ test("live downstream workflows retain their required refinement gates", async (
     assert.ok(source.includes(script), script);
     assert.throws(() => check(source.replaceAll(script, "missing-required-producer.sh")), script);
   }
+});
+
+test("owned JVM tests use the verified Maven feed before running any consumers", async () => {
+	const workflow = await readFile(".github/workflows/consumer-matrix.yml", "utf8");
+	const owned = workflow.split("\n  owned-jvm-values:\n")[1].split(/^ {2}[\w-]+:$/mu)[0];
+	const feed = owned.indexOf("uses: ./.github/actions/consumer-maven");
+	const guard = owned.indexOf('test -s "$LEAN_BRIDGE_CONSUMER_MAVEN_FEED"');
+	assert.ok(feed >= 0 && feed < guard && guard < owned.indexOf("node --test"),
+		"Require the verified feed before the first owned JVM test so a missing feed cannot fall back to network access");
 });
 
 test("every Nix-backed consumer build reclaims hosted disk before checkout", async () => {

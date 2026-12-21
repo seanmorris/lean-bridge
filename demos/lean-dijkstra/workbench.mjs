@@ -6,6 +6,7 @@
 
 import * as runtimeModule from "./runtime.mjs";
 import { measureSyncBenchmark } from "../shared/browser-benchmark.mjs";
+import { createUndoLine } from "../shared/undo-line.mjs";
 
 /**
  * Mount the existing editor within one route-owned scaffold.
@@ -203,6 +204,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 	};
 
 	const edit = (index, solveAfter = true, renderAfter = true) => {
+		undo.edited();
 		if(mode === "wall")
 		{
 			if(index === start || index === target) return;
@@ -300,7 +302,20 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		scope.listen(button, "click", () => setMode(button.dataset.mode));
 	}
 
+	const undo = createUndoLine(root.querySelector(".actions"), {
+		position: "afterend"
+		, listen: scope.listen
+		, onDispose: scope.onDispose
+		, restored: "Restored the previous walls."
+		, restore: snapshot => {
+			walls.set(snapshot);
+			path = [];
+			render();
+			solve();
+		}
+	});
 	scope.listen(root.querySelector("#clear"), "click", () => {
+		undo.replaced("Cleared every wall.", walls.slice());
 		userEdited = true;
 		walls.fill(0);
 		render();
@@ -308,6 +323,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 	});
 
 	scope.listen(root.querySelector("#maze"), "click", () => {
+		undo.replaced("Drew a new random maze.", walls.slice());
 		userEdited = true;
 		installMaze();
 		render();

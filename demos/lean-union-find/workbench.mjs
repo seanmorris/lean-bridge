@@ -7,6 +7,7 @@
 import * as runtimeModule from "./runtime.mjs";
 import { measureSyncBenchmark } from "../shared/browser-benchmark.mjs";
 import { GRAPH_COUNT, HEIGHT, SITE_COUNT, WIDTH, activationOrder, activeFromPrefix, analyzePartition, inletDistances, linksForActive, mazeWalls } from "./percolation.mjs";
+import { createUndoLine } from "../shared/undo-line.mjs";
 
 /**
  * Mount the existing editor within one route-owned scaffold.
@@ -69,7 +70,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 	let benchmark;
 	const filling = new Set();
 	const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-	const previousWet = new Uint8Array(SITE_COUNT);
+	const rendered = new Array(SITE_COUNT);
 	scope.remember(() => order ? ({ active, walls, order, cursor, seed, firstSpanCount, sequenceIntact, drawTool }) : saved);
 	const activityChanged = () => {
 		if(!scope.active) return;
@@ -81,6 +82,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		// Let the final tile and boundary transitions finish before measuring.
 		settleTimer = scope.setTimeout(() => {
 			settleTimer = 0;
+			delete elements.grid.dataset.playing;
 			settled = true;
 			benchmark?.refresh();
 		}, 200);
@@ -90,6 +92,13 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		filling.delete(cell);
 	};
 
+	const rows = Array.from({ length: HEIGHT }, (_, index) => {
+		const row = document.createElement("div");
+		row.setAttribute("role", "row");
+		row.setAttribute("aria-rowindex", String(index + 1));
+		elements.grid.append(row);
+		return row;
+	});
 	const cells = Array.from({ length: SITE_COUNT }, (_, site) => {
 		const cell = document.createElement("button");
 		cell.className = "site";
@@ -97,14 +106,17 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		cell.dataset.site = String(site);
 		cell.tabIndex = site === 0 ? 0 : -1;
 		cell.setAttribute("role", "gridcell");
-		cell.setAttribute("aria-rowindex", String(Math.floor(site / WIDTH) + 1));
 		cell.setAttribute("aria-colindex", String(site % WIDTH + 1));
-		const finishFill = () => { clearFill(cell); activityChanged(); };
-		scope.listen(cell, "animationend", finishFill);
-		scope.listen(cell, "animationcancel", finishFill);
-		elements.grid.append(cell);
+		rows[Math.floor(site / WIDTH)].append(cell);
 		return cell;
 	});
+	const finishFill = event => {
+		if(!filling.has(event.target)) return;
+		clearFill(event.target);
+		if(!filling.size) activityChanged();
+	};
+	scope.listen(elements.grid, "animationend", finishFill);
+	scope.listen(elements.grid, "animationcancel", finishFill);
 	elements.grid.setAttribute("aria-rowcount", String(HEIGHT));
 	elements.grid.setAttribute("aria-colcount", String(WIDTH));
 	scope.listen(reducedMotion, "change", () => {
@@ -140,6 +152,13 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 			const inSpanningCluster = isActive && analysis.spanningRoots.has(root);
 			const outletContact = inSpanningCluster && site >= SITE_COUNT - WIDTH;
 			const minimumSite = analysis.minimumSite.get(root);
+			// A merge can recolor an entire dry cluster or change its outlet status.
+			// Compare the visible state, not the union-find representative.
+			const previous = rendered[site];
+			if(previous && previous.isWall === isWall && previous.isActive === isActive
+				&& previous.topConnected === topConnected && previous.inSpanningCluster === inSpanningCluster
+				&& previous.minimumSite === minimumSite) continue;
+			rendered[site] = { isWall, isActive, topConnected, inSpanningCluster, minimumSite };
 			cell.classList.toggle("wall", isWall);
 			cell.classList.toggle("active", isActive);
 			cell.classList.toggle("top-connected", topConnected);
@@ -149,15 +168,13 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 				cell.style.setProperty("--cluster-hue", String((minimumSite * 137.508 + 203) % 360));
 			}
 			else cell.style.removeProperty("--cluster-hue");
-			if(topConnected && !previousWet[site] && distances)
+			if(topConnected && !previous?.topConnected && distances)
 			{
 				cell.style.setProperty("--fill-delay", `${Math.min(480, Math.max(0, distances[site]) * 12)}ms`);
 				cell.classList.add("filling");
 				filling.add(cell);
 			}
 			else if(!topConnected) clearFill(cell);
-			previousWet[site] = Number(topConnected);
-			cell.setAttribute("aria-pressed", String(isActive));
 			cell.setAttribute("aria-label", `Row ${Math.floor(site / WIDTH) + 1}, column ${site % WIDTH + 1}: ${isWall ? "maze wall" : isActive ? "open passage" : "unopened passage"}${topConnected ? ", filled from inlet" : ""}${inSpanningCluster ? ", in spanning wet cluster" : ""}${outletContact ? ", touches outlet" : ""}`);
 		}
 		const spans = analysis.spans;
@@ -187,6 +204,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		}
 		elements.pause.disabled = !running;
 		elements.run.disabled = running || spans || cursor >= order.length;
+		showRunButton();
 	};
 
 	const solve = async () => {
@@ -211,6 +229,12 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		}
 	};
 
+	// Resume and Pause share one place: only the button that applies is shown.
+	const showRunButton = () => {
+		elements.pause.hidden = !running;
+		elements.run.hidden = running;
+	};
+
 	const activateNext = count => {
 		let changed = 0;
 		while(cursor < order.length && changed < count)
@@ -232,15 +256,18 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		{
 			pause("Every available passage is open.");
 			elements.run.disabled = true;
+			showRunButton();
 		}
 	};
 
 	const startRun = () => {
 		if(running || !order || cursor >= order.length) return;
+		elements.grid.dataset.playing = "";
 		running = true;
 		activityChanged();
 		elements.pause.disabled = false;
 		elements.run.disabled = true;
+		showRunButton();
 		runFrame = scope.requestAnimationFrame(runLoop);
 	};
 
@@ -249,6 +276,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		scope.cancelAnimationFrame(runFrame);
 		elements.pause.disabled = true;
 		elements.run.disabled = false;
+		showRunButton();
 		if(message) elements.editStatus.textContent = message;
 		activityChanged();
 	};
@@ -271,9 +299,34 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 		elements.editStatus.textContent = `Maze ${elements.seed.value} loaded.`;
 	};
 
-	const replaceMaterial = () => loadMaterial(freshSeed());
+	const materialSnapshot = () => ({
+		seed
+		, walls: walls.slice()
+		, order: order.slice()
+		, active: active.slice()
+		, cursor
+		, firstSpanCount
+		, sequenceIntact
+	});
+	const undo = createUndoLine(elements.editStatus, {
+		text: elements.editStatus
+		, listen: scope.listen
+		, onDispose: scope.onDispose
+		, restored: "Restored the previous sample."
+		, restore: async snapshot => {
+			pause();
+			({ seed, walls, order, active, cursor, firstSpanCount, sequenceIntact } = snapshot);
+			showSeed();
+			await solve();
+		}
+	});
+	const replaceMaterial = () => {
+		undo.replaced("Loading a new maze.", materialSnapshot());
+		return loadMaterial(freshSeed());
+	};
 
 	const paint = site => {
+		undo.edited();
 		const wasWall = Boolean(walls[site]);
 		const wasActive = Boolean(active[site]);
 		const nextWall = drawTool === "wall";
@@ -297,7 +350,8 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 			cells[site].style.setProperty("--cluster-hue", String((site * 137.508 + 203) % 360));
 		}
 		else cells[site].style.removeProperty("--cluster-hue");
-		previousWet[site] = 0;
+		// Drag feedback writes directly to the cell before the next solve.
+		rendered[site] = undefined;
 		elements.editStatus.textContent = drawTool === "wall"
 			? "Drawing maze walls. They will persist when the maze is re-run."
 			: drawTool === "open" ? "Drawing open passages." : "Closing passages.";
@@ -389,7 +443,11 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 	});
 	scope.listen(elements.pause, "click", () => pause("Sequence paused."));
 	scope.listen(elements.step, "click", async () => { pause(); activateNext(1); elements.editStatus.textContent = "Opened one site."; await solve(); });
-	scope.listen(elements.reset, "click", async () => { await reset(); startRun(); });
+	scope.listen(elements.reset, "click", async () => {
+		undo.replaced("Restarting the sequence.", materialSnapshot());
+		await reset();
+		startRun();
+	});
 	scope.listen(elements.newMaterial, "click", replaceMaterial);
 	const applySeed = async () => {
 		const normalized = elements.seed.value.trim().replace(/^0x/iu, "");
@@ -399,6 +457,7 @@ export const mountWorkbench = async (root, scope, saved = {}) => {
 			elements.editStatus.textContent = "Enter one to eight hexadecimal digits.";
 			return;
 		}
+		undo.replaced("Loading the maze for that seed.", materialSnapshot());
 		await loadMaterial(Number.parseInt(normalized, 16));
 	};
 	scope.listen(elements.applySeed, "click", applySeed);

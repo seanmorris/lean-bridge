@@ -99,6 +99,7 @@
 .flood-fill-page .controls .result-summary p { margin-top:6px; font-size:9px; line-height:1.5; }
 .flood-fill-page .controls .next-actions { position:absolute; right:12px; bottom:12px; left:12px; display:grid; grid-template-columns:1fr; gap:6px; margin:0; padding:0; }
 .flood-fill-page .controls .next-actions button { min-width:0; width:100%; white-space:normal; }
+@media (max-width:650px) { .flood-fill-page .controls .next-actions { width:auto; } }
 .flood-fill-page .controls .next-actions:has(button:nth-child(2)) { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .flood-fill-page .controls .result-summary:has(.next-actions button:nth-child(3)) { padding-bottom:89px; }
 .flood-fill-page .controls .result-summary:has(.next-actions button:nth-child(3)) p { display:none; }
@@ -127,3 +128,29 @@
 
 .flood-fill-page { background: none; min-height: 0; }
 .flood-fill-page .eyebrow, .flood-fill-page .label { font-size: 12px; }
+
+/* A door occupies an outer tile. On small grids put its second control in
+   the gutter instead of covering another editable tile. */
+.flood-fill-page .key-state { color:var(--stage-slate-10); font-size:10px; }
+.flood-fill-page .room-grid { container-type:inline-size; grid-template-columns:repeat(13,minmax(0,1fr)); padding:28px; margin-inline:-18px; }
+.flood-fill-page .room-grid .tile { min-width:0; min-height:0; }
+.flood-fill-page .tile-door-control { overflow:visible; inset:0; }
+.flood-fill-page .tile-door-control .door-status { width:24px; height:24px; font-size:15px; }
+.flood-fill-page .tile-door-control .door-requirement { inset:auto; width:24px; height:24px; }
+@container (width < 820px) {
+	.flood-fill-page .tile-door-control .door-status { inset:auto; }
+	.flood-fill-page [data-edge="top"] .door-status { bottom:calc(100% + 4px); }
+	.flood-fill-page [data-edge="bottom"] .door-status { top:calc(100% + 4px); }
+	.flood-fill-page [data-edge="left"] .door-status { right:calc(100% + 4px); }
+	.flood-fill-page [data-edge="right"] .door-status { left:calc(100% + 4px); }
+	.flood-fill-page .door-destination { font-size:8px; top:0; left:1px; }
+	.flood-fill-page .tile-door-control .door-requirement { padding-top:6px; font-size:13px; }
+}
+@container (width >= 820px) {
+	.flood-fill-page .tile-door-control .door-requirement { left:4px; bottom:4px; }
+	.flood-fill-page .tile-door-control .door-status { right:4px; top:4px; }
+}
+@media (max-width:480px) {
+	.flood-fill-page.workbench-page .theme-lab { margin-inline:4px; padding-inline:3px; }
+	.flood-fill-page .room-grid { gap:1px; padding:26px; margin-inline:-21px; }
+}

@@ -41,7 +41,7 @@ lean-bridge build --project /path/to/project --target cpan --output /path/to/new
 
 `LEAN_BRIDGE_LEAN_PREFIX` can select the installed Lean 4.32.2 toolchain. Set `LEAN_BRIDGE_PERLS` to a JSON array of absolute interpreter paths to include several prebuilt ABIs. The build compiles the Lean component once and reuses it for every XS variant. With no override it uses `perl` from `PATH`.
 
-The Nix entry point supplies the pinned upstream toolchain:
+The CLI command above uses the tools on your machine. To use the pinned Nix toolchain instead, run the following command from the root of a Lean Bridge checkout. Point `--project` at your own Lean project:
 
 ```sh
 nix run .#perl-build-engine -- --project /path/to/project --output /path/to/new-release

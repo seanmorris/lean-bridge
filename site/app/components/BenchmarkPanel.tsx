@@ -103,7 +103,12 @@ export function BenchmarkScaffold({ rootRef, config }: BenchmarkScaffoldProps)
 		<div className="browser-benchmark-copy">
 			<h2 id="benchmark-title">Performance in this browser</h2>
 			<p id="benchmark-description">{config.description}</p>
-			<p className="browser-benchmark-note">Relative cost is the median, over the paired runs, of Lean time divided by JavaScript time. It varies with your device and browser.</p>
+			<details className="browser-benchmark-note">
+				<summary>How to read the chart</summary>
+				<p>After five warmups, the demo compares 100 pairs of Lean and JavaScript runs. Each bar counts Lean samples in a time range. The line marks the median. At p95, about 95% of samples finished within the time shown.</p>
+				<p>Relative cost is the median of the Lean time divided by the JavaScript time for each pair. A value of 2× means Lean took twice as long. Pairs with a zero JavaScript time are excluded. If none remain, the display reads “Timer floor.”</p>
+				<p>These timings exclude the initial download and setup. Compare absolute times on the same device, and check which results each implementation returns.</p>
+			</details>
 			<div className="browser-benchmark-actions"><button type="button" data-benchmark-run>Run again</button>
 				<button type="button" data-benchmark-cancel className="secondary" disabled>Cancel</button></div></div>
 		<div className="browser-benchmark-card"><div className="browser-benchmark-summary">

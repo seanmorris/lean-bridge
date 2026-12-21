@@ -1,9 +1,75 @@
 /** @file Test the discovery files and their page-level links in a real browser. */
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { docPages, demos } from '../site/registry.mjs';
 
 const current = docPages.filter(p => !p.legacy);
 const publicPaths = ['/', '/demos/', ...current.map(p => p.route), ...demos.map(p => p.canonicalPage)];
+
+/**
+ * Inspect the unhydrated HTML, so JS cannot mask broken search results.
+ *
+ * @param page - Browser used only for its HTML parser.
+ * @param root - Assembled site directory.
+ * @param base - Deployment prefix.
+ */
+export async function checkStaticPages(page, root, base)
+{
+	const seen = { title: new Set(), description: new Set(), image: new Set() };
+	const legacy = docPages.filter(p => p.legacy).map(p => base + p.route.slice(1));
+	const problems = [];
+	for(const route of publicPaths)
+	{
+		try
+		{
+			const html = await readFile(root + route + 'index.html', 'utf8');
+			const data = await page.evaluate(({ html, legacy, route, base }) => {
+				const doc = new globalThis.DOMParser().parseFromString(html, 'text/html');
+				const text = selector => doc.querySelector(selector)?.textContent;
+				const retired = Array.from(doc.links).filter(link => {
+					const url = new URL(link.getAttribute('href'), 'https://seanmorris.github.io' + base + route.slice(1));
+					return url.origin === 'https://seanmorris.github.io' && legacy.includes(url.pathname);
+				});
+				return {
+					title: doc.title, headings: doc.querySelectorAll('h1').length
+					, description: doc.querySelector('meta[name=description]')?.content
+					, image: doc.querySelector('meta[property="og:image"]')?.content
+					, social: doc.querySelector('meta[property="og:title"]')?.content
+					, retired: retired.map(a => a.getAttribute('href'))
+					, example: text('[aria-label="Example caller"]')
+					, types: text('[aria-label="All generated TypeScript declarations"]')
+					, proof: text('#proof-code')
+					, related: doc.querySelector('.algorithm-notes a:last-child')?.getAttribute('href')
+				};
+			}, { html, route, legacy, base });
+			for(const [field, values] of Object.entries(seen))
+			{
+				assert(data[field] && !values.has(data[field]), 'Missing or duplicate ' + field);
+				values.add(data[field]);
+			}
+			assert.equal(data.headings, 1);
+			assert.equal(data.title, data.social);
+			assert.deepEqual(data.retired, []);
+			const image = new URL(data.image);
+			assert(image.pathname.startsWith(base + 'assets/'));
+			const card = await readFile(root + '/' + image.pathname.slice(base.length));
+			assert.deepEqual([card.readUInt32BE(16), card.readUInt32BE(20)], [1200, 630]);
+			const demo = demos.find(d => d.canonicalPage === route);
+			if(demo)
+			{
+				const dir = root + '/' + demo.slug + '/';
+				assert.equal(data.example, await readFile(dir + 'example.mjs', 'utf8'));
+				assert.equal(data.types, JSON.parse(await readFile(dir + 'runtime/package-info.json')).types);
+				assert.match(data.proof, /\btheorem\b/u);
+				assert(demos.some(d => d !== demo && base + d.canonicalPage.slice(1) === data.related));
+			}
+		} catch(error)
+		{
+			problems.push(route + ': ' + error.message);
+		}
+	}
+	assert.deepEqual(problems, []);
+}
 
 /**
  * Read public files using their actual response types and the browser's XML parser.
@@ -118,7 +184,8 @@ export async function checkMetadata(page, dates)
 	assert.equal(data.noindex, undefined);
 	assert.equal(data.canonical, expected);
 	assert.equal(data.ogUrl, expected);
-	assert.equal(data.ogImage, origin + data.base + 'assets/social.png');
+	assert.equal(data.ogImage, data.json.image);
+	assert(data.ogImage.startsWith(origin + data.base + 'assets/'));
 	assert.equal(data.json.url, expected);
 	assert(data.description);
 	assert.equal(data.description, data.json.description);

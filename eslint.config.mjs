@@ -101,6 +101,8 @@ export default [
 			, '.toolchains/**'
 			, 'build/**'
 			, 'site/.react-router/**'
+			, 'site-smgen/dist/**'
+			, 'site-smgen/constraints/bundle/**'
 			, 'coverage/**'
 			, 'docs/**'
 			, 'demos/lean-dijkstra/runtime/lean-dijkstra.mjs'
@@ -116,8 +118,8 @@ export default [
 			, 'demos/lean-myers/runtime/lean-myers.mjs'
 			, 'demos/lean-sweep-and-prune/runtime/lean-sweep-and-prune.mjs'
 			, 'demos/lean-tutte/runtime/lean-tutte.mjs'
-			, 'demos/lean-{backoff,matching,ring,rendezvous,voxel}/runtime/lean-*.mjs'
-			, 'demos/shared/gallery-eWKibnXT.mjs'
+			, 'demos/lean-{backoff,life,matching,ring,rendezvous,voxel}/runtime/lean-*.mjs'
+			, 'demos/shared/gallery-C1T0Xxxh.mjs'
 			, 'result*/**'
 		]
 	}
@@ -254,7 +256,7 @@ export default [
 		, rules: typedBindings
 	}
 	, {
-		files: ['site/**/*.{ts,tsx}', 'site/**/*.d.mts', 'demos/**/*.d.mts', 'tests/fixtures/component-consumer/**/*.{ts,tsx}', 'tests/fixtures/documentation/consumers/**/*.{ts,tsx}', 'tests/fixtures/javascript-{ledger,threaded-host,wasm-callback-io}/*.mts']
+		files: ['site/**/*.{ts,tsx}', 'site/**/*.d.mts', 'demos/**/*.d.mts', 'integrations/vite/*.d.mts', 'tests/fixtures/component-consumer/**/*.{ts,tsx}', 'tests/fixtures/documentation/consumers/**/*.{ts,tsx}', 'tests/fixtures/javascript-{ledger,threaded-host,wasm-callback-io}/*.mts']
 		, languageOptions: {
 			parser: tseslint.parser
 			, globals: { ...globals.browser }

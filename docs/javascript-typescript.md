@@ -25,13 +25,13 @@ For a release supplied as local archives, use the next two steps instead. Both a
 
 Use this option when the publisher supplies package files instead of a registry coordinate.
 
-#### Verify the handoff
+### Verify the handoff
 
 For a local archive release, [Use a prepared release](consume/receive-package.md#verify-the-local-npm-receipt) explains how to verify the supplied receipt and select its two archives. Keep `LEAN_BRIDGE_RUNTIME_ARCHIVE` and `LEAN_BRIDGE_COMPONENT_ARCHIVE` set to their absolute paths.
 
 The component archive supplies its generated module, TypeScript declarations, metadata, and binary. The runtime archive satisfies its exact `@lean-bridge/runtime` dependency.
 
-#### Install the exact archives
+### Install the exact archives
 
 For the local archive option, each setup below creates its own application directory and `package.json`. After creating those files, run this command from that directory:
 
@@ -88,6 +88,12 @@ Expected output:
 The import initializes the runtime and loads the component before the module body executes. Calls are synchronous after loading. `add` returns a `bigint`; `isEmpty` returns a `boolean`. Convert a `bigint` to a decimal string before JSON serialization.
 
 Both functions return copied primitives, so no disposal step is required. Imports in one JavaScript realm share the runtime module.
+
+### Pass a record with a mathematical constraint
+
+In the separate `checkedrecords` example, `width({ lo: 3n, hi: 10n })` returns `7n`. Swap the endpoints and the call throws. Both objects have the same TypeScript shape. The package calls a Lean constructor to check the relationship between their values.
+
+[See how dependent types enforce the rule](concepts/dependent-types.md).
 
 ### Synchronous Lean IO
 
@@ -386,7 +392,7 @@ node dist/index.js
 
 The program prints `{"sum":"42","empty":true}`. TypeScript resolves declarations from the installed package.
 
-#### Check rejected types
+### Check rejected types
 
 Optionally save `typecheck.ts`:
 
@@ -1366,7 +1372,7 @@ npm run dev
 
 Open the printed local URL at `/consumer-example/`. The page displays `Sum: 42. Empty string: true.`
 
-#### Build and serve browser assets
+### Build and serve browser assets
 
 For either the plain browser application or the React application below:
 
@@ -1376,6 +1382,8 @@ npm run preview
 ```
 
 Deploy the whole `dist` directory, including its generated binary assets. Set Vite's `base` to the deployed prefix, including a GitHub project Pages prefix when applicable. The server should return `.wasm` files as `application/wasm`. Load the page through HTTP, not a `file:` URL.
+
+If you know every Lean package the production app will load, including lazy imports, we strongly recommend [specializing the shared runtime](concepts/shared-runtime.md#specialize-a-browser-build). This optional Vite build step reduces the first download. Keep the default runtime if the app can discover new packages after deployment.
 
 ## React
 
@@ -1394,7 +1402,7 @@ Run the [registry](#install-from-a-registry) or [archive](#install-the-exact-arc
 
 The copied application imports the installed public package. It needs no compiler, repository runtime module, private symbol, or hand-written binary loader.
 
-#### Load from an effect
+### Load from an effect
 
 A dynamic import allows the component to display loading and failure states. This effect skips the state update if its owner has already unmounted:
 
@@ -1432,7 +1440,7 @@ exercises both operations through button clicks and unmount.
 
 For editable inputs, validate the [numeric range](#validate-numeric-inputs) and include submitted input in the effect's dependency list. Keep browser-only computation in the effect instead of importing it from a server-rendered module.
 
-#### Configure the React build
+### Configure the React build
 
 The copied fixture includes this Vite configuration, which retains both binaries and emits module workers:
 
@@ -1460,7 +1468,7 @@ The React application's Start worker button sends its current inputs to `lean-wo
 
 The addition example demonstrates loading and ownership. Worker startup costs more than this single addition; use a worker when computation would delay page interaction.
 
-#### Send inputs and return results
+### Send inputs and return results
 
 The worker source uses the fixture's local `lean.ts` helper to load the installed public API and validate inputs:
 
@@ -1504,7 +1512,7 @@ worker.postMessage({ left: "20", right: "22", text: "" });
 
 This example installs the message listener *before* loading Lean, so the page can post immediately. If you use static imports that await runtime startup, have the worker send a `ready` message after installing its listener; send the first request in response. A worker's constructor returning does not mean the application handler is ready.
 
-#### Terminate the worker with its owner
+### Terminate the worker with its owner
 
 In React, create the worker inside an effect and terminate it during cleanup:
 

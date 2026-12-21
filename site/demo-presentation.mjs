@@ -154,6 +154,14 @@ export const demoPresentation = Object.freeze({
 		, application: 'Provides the grid editor and the fixed-step sampler shown for comparison.'
 		, lean: 'Returns the exact list of cells the segment crosses.'
 	}
+	, 'lean-life': {
+		algorithm: 'Conway’s Game of Life'
+		, scenario: 'Cellular automata'
+		, group: 'Geometry and simulation'
+		, guarantee: 'Every cell follows the birth and survival rules using only the previous generation.'
+		, application: 'Lets you draw cells, inspect neighbors, and control playback.'
+		, lean: 'Computes the whole next generation from one snapshot of the board.'
+	}
 	, 'lean-tutte': {
 		algorithm: 'Tutte’s squared rectangles'
 		, scenario: 'A tiling checked as a circuit'

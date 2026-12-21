@@ -31,7 +31,7 @@
 .demo-page .source-tab.active { color: var(--cyan, #72d8ff); border-color: var(--cyan, #72d8ff); }
 .demo-page .source-meta { color: var(--page-muted); font: 9px/1 ui-monospace, monospace; }
 .demo-page .proof-code { height: 570px; margin: 0; overflow: auto; padding: 14px 0; color: var(--site-code-ink, #cad9e8); font: 11px/1.55 ui-monospace, monospace; }
-.demo-page .code-line { display: flex; }.demo-page .proof-code .line-number { flex: 0 0 46px; padding-right: 12px; color: var(--site-faint, #43566d); text-align: right; }.demo-page .line-source { white-space: pre; }
+.demo-page .code-line { display: flex; }.demo-page .proof-code .line-number { flex: 0 0 46px; padding-right: 12px; color: var(--site-note, #8599b2); text-align: right; }.demo-page .line-source { white-space: pre; }
 .demo-page .token-keyword { color: var(--site-token-keyword, #d39cff); }.demo-page .token-declaration { color: var(--cyan, #72d8ff); }.demo-page .token-type { color: var(--site-token-type, #ffd36e); }.demo-page .token-number,.demo-page .token-string { color: var(--page-good); }.demo-page .token-comment { color: var(--site-token-comment, #60758c); font-style: italic; }
 .demo-page .proof-audit { position: relative; padding: 24px 24px 22px; background: var(--site-raised, #101c2e); }
 .demo-page .audit-mark { float: right; width: 28px; height: 28px; display: grid; place-items: center; margin: -2px 0 0 12px; border-radius: 50%; background: var(--page-good); color: var(--site-on-accent, #07131e); font-size: 14px; font-weight: 900; }
@@ -70,7 +70,9 @@
 .demo-page .browser-benchmark-copy { padding: 20px; border-right: 1px solid var(--line); background: var(--site-raised, rgba(16, 29, 49, .6)); }
 .demo-page .browser-benchmark-copy h2 { margin: 0 0 10px; font-size: 19px; line-height: 1.2; letter-spacing: -.02em; }
 .demo-page .browser-benchmark-copy > p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
-.demo-page .browser-benchmark-copy > p.browser-benchmark-note { margin-top: 10px; font-size: 12px; }
+.demo-page .browser-benchmark-note { margin-top: 12px; color: var(--muted); font-size: .9rem; line-height: 1.55; }
+.demo-page .browser-benchmark-note summary { cursor: pointer; color: var(--cyan); }
+.demo-page .browser-benchmark-note p { margin: 10px 0 0; }
 .demo-page .browser-benchmark-actions { display: flex; gap: 7px; margin-top: 16px; }
 .demo-page .browser-benchmark-actions button { min-height: 36px; padding: 0 13px; color: var(--ink); border: 1px solid rgba(var(--benchmark-accent-rgb), .35); border-radius: var(--radius-control, 4px); background: rgba(var(--benchmark-accent-rgb), .12); cursor: pointer; font-size: 11px; font-weight: 750; }
 .demo-page .browser-benchmark-actions button.secondary { border-color: var(--line); background: transparent; }

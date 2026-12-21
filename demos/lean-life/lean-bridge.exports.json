@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "modules": ["Life"],
+  "exports": ["Life.step"],
+  "targets": {
+    "npm": {
+      "name": "@lean-gallery/life",
+      "version": "1.0.0"
+    }
+  },
+  "nativeEffects": []
+}

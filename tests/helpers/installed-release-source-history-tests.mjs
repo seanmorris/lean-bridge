@@ -12,10 +12,22 @@ import test from "node:test";
 import { installedReleaseStyle } from "../../scripts/lib/installed-release-style.mjs";
 import { resolveDotnetHost, runNativeTool } from "./native-effect-consumers.mjs";
 import { beforeFinRefinementSource, finRefinementNormalizationPaths } from "./fin-refinement-source-history.mjs";
-import { beforeInstalledReleaseSource, installedReleaseHistoryPath, replayHistoryPath } from "./installed-release-source-history.mjs";
+import { beforeInstalledReleaseSource, installedReleaseHistoryPath, nativeCiHistoryPath, replayHistoryPath } from "./installed-release-source-history.mjs";
 import { sha256, withInventoryDigest } from "./source-history-digest.mjs";
 
 const history = JSON.parse(await readFile(installedReleaseHistoryPath, "utf8"));
+test("CI scope, timeout, and shared input replay accepts only the recorded changes", async () => {
+	const { updates } = JSON.parse(await readFile(nativeCiHistoryPath, "utf8"));
+	for(const { path, currentSha256, previousSha256 } of updates)
+	{
+		const live = await readFile(path, "utf8");
+		assert.equal(sha256(live), currentSha256, path);
+		assert.equal(sha256(beforeInstalledReleaseSource(path, live, previousSha256)), previousSha256, path);
+		const drift = live + "\n";
+		assert.equal(beforeInstalledReleaseSource(path, drift, previousSha256), drift, path);
+	}
+});
+
 test("old receipt path filters see every installed release and replay transition", async () => {
 	const replay = JSON.parse(await readFile(replayHistoryPath, "utf8"));
 	for(const { path } of [...history.updates, ...replay.updates])
