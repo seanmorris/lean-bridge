@@ -34,7 +34,7 @@ import { analyzeLeanProject, inspectLeanProject } from "../analyze/lean-project.
 import { generateCompilerAdapters } from "./compiler-adapters.mjs";
 import { prepareComponentCompilationPlan, writeComponentCompilationInputs } from "./component-compilation-plan.mjs";
 import { captureLockedLakeProject } from "./lake-workspace.mjs";
-import { verifyLakeSnapshotProject } from "./lake-dependency-snapshot.mjs";
+import { prepareLakeDependencySnapshot, verifyLakeSnapshotProject } from "./lake-dependency-snapshot.mjs";
 import { identifyBuildEngine, writeEngineExecutionRequest } from "./engine-execution-request.mjs";
 import { packageSetReceiptName, writeBuilderIdentity } from "../release/package-set-receipt.mjs";
 import { canonicalJson } from "../capsule/node.mjs";
@@ -1234,8 +1234,9 @@ export const inspectUniversalFixture = async (root, signal = undefined) => {
 };
 
 /**
- * Build Python and CPAN packages in the locked native engine. The source and configuration are
- * pinned by hash in a closed request, and the engine refuses a source that hashes differently.
+ * Build Python and CPAN packages in the locked native engine. The configuration, the source tree
+ * and the Lake snapshot (the project with the dependency sources its lock pins) are pinned by hash
+ * in a closed request, and the engine refuses a source that hashes differently.
  * Native Nix runs it today; Docker needs the builder image to accept the native engine first,
  * so a Docker selection stops here instead of falling back to the host.
  *
@@ -1257,6 +1258,8 @@ const buildNativeProjectInEngine = async ({ root, engine, outputRoot, environmen
 		, outputRoot: outputRoot ?? join(root, targets.length === 1 && targets[0] === "cpan" ? "build/lean-bridge-perl" : "build/lean-bridge-native")
 	});
 	const inventory = await inspectLeanProject(root, { signal });
+	// The source tree covers the Lake lock; the snapshot also covers the dependency sources it pins.
+	const lakeSnapshot = await prepareLakeDependencySnapshot({ projectRoot: root, includeProject: true, allowMissingLock: true, signal });
 	const selectedRunner = signal === undefined ? runner : Object.freeze({ capture: request => runner.capture({ ...request, signal }) });
 	onProgress?.({ phase: "backend", state: "started", message: "Preparing the isolated build environment" });
 	const selection = await detectBuildBackend({ environment, runner: selectedRunner });
@@ -1277,6 +1280,7 @@ const buildNativeProjectInEngine = async ({ root, engine, outputRoot, environmen
 			, targets
 			, configurationSha256: inventory.configurationRecord.sha256
 			, sourceTreeSha256: inventory.sourceTreeSha256
+			, lakeSnapshotSha256: lakeSnapshot.sha256
 		}), { flag: "wx" });
 		const engineOutput = join(work, "output");
 		onProgress?.({ phase: "compile", state: "started", message: "Building native packages in the locked engine" });

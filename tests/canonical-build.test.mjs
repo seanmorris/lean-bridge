@@ -284,9 +284,10 @@ test("Python and CPAN packages build in the locked native engine with a pinned r
     const run = calls.find(call => call.args.includes("run"));
     assert.ok(run, "the engine ran through native Nix");
     assert.match(run.args[run.args.indexOf("run") + 2], /#native-build-engine$/u, "only the closed native engine output runs");
-    assert.deepEqual(Object.keys(run.request).sort(), ["configurationSha256", "kind", "schemaVersion", "sourceTreeSha256", "targets"]);
+    assert.deepEqual(Object.keys(run.request).sort(), ["configurationSha256", "kind", "lakeSnapshotSha256", "schemaVersion", "sourceTreeSha256", "targets"]);
     assert.deepEqual([run.request.kind, run.request.targets], ["lean-bridge-native-build-request", ["pypi", "cpan"]]);
     assert.match(run.request.sourceTreeSha256, /^[a-f0-9]{64}$/u);
+    assert.match(run.request.lakeSnapshotSha256, /^[a-f0-9]{64}$/u);
     assert.equal(run.args[run.args.indexOf("--component") + 1], project);
     await assert.rejects(access(output, constants.F_OK), error => error.code === "ENOENT");
     assert.deepEqual((await readdir(scratch)).sort(), ["project"], "the engine's work directory is removed");

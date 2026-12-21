@@ -14,6 +14,7 @@
 import { readFile } from "node:fs/promises";
 import { buildNativeProject } from "../src/build/native-project.mjs";
 import { inspectLeanProject } from "../src/analyze/lean-project.mjs";
+import { prepareLakeDependencySnapshot } from "../src/build/lake-dependency-snapshot.mjs";
 
 // Targets whose tools this environment supplies. The rest build on the host until #2515.
 const engineTargets = new Set(["cpan", "pypi"]);
@@ -45,15 +46,17 @@ if(flags.has("--request") || flags.has("--component"))
 		throw new Error("request, component and output are required, and project or target flags are not accepted with a request");
 	const request = JSON.parse(await readFile(flags.get("--request"), "utf8"));
 	if(!request || typeof request !== "object" || Array.isArray(request)
-		|| JSON.stringify(Object.keys(request).sort()) !== JSON.stringify(["configurationSha256", "kind", "schemaVersion", "sourceTreeSha256", "targets"])
+		|| JSON.stringify(Object.keys(request).sort()) !== JSON.stringify(["configurationSha256", "kind", "lakeSnapshotSha256", "schemaVersion", "sourceTreeSha256", "targets"])
 		|| request.schemaVersion !== 1 || request.kind !== requestKind || !Array.isArray(request.targets)
-		|| ![request.configurationSha256, request.sourceTreeSha256].every(value => typeof value === "string" && /^[a-f0-9]{64}$/u.test(value)))
-		throw new Error("The native build request must be closed: schemaVersion 1, kind, targets, configurationSha256 and sourceTreeSha256");
+		|| ![request.configurationSha256, request.sourceTreeSha256, request.lakeSnapshotSha256].every(value => typeof value === "string" && /^[a-f0-9]{64}$/u.test(value)))
+		throw new Error("The native build request must be closed: schemaVersion 1, kind, targets, configurationSha256, sourceTreeSha256 and lakeSnapshotSha256");
 	projectRoot = flags.get("--component");
 	targets = checkTargets(request.targets);
 	// Build only the source the front door pinned: the read-only copy must hash the same here.
 	const inventory = await inspectLeanProject(projectRoot);
-	if(inventory.configurationRecord.sha256 !== request.configurationSha256 || inventory.sourceTreeSha256 !== request.sourceTreeSha256)
+	const snapshot = await prepareLakeDependencySnapshot({ projectRoot, includeProject: true, allowMissingLock: true });
+	if(inventory.configurationRecord.sha256 !== request.configurationSha256 || inventory.sourceTreeSha256 !== request.sourceTreeSha256
+		|| snapshot.sha256 !== request.lakeSnapshotSha256)
 		throw new Error("The source given to the native engine differs from the source the build request pinned");
 }
 else
