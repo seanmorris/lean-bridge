@@ -6,6 +6,30 @@ import { readFileSync } from "node:fs";
 import * as api from "./runtime.mjs";
 import { verifyVectors } from "./verify-vectors.mjs";
 import { createBenchmark } from "./benchmark-workload.mjs";
+import { defaultSeed, orders, replay, search } from "./differential/compare.mjs";
+import { allocate } from "./differential/host.mjs";
+
+test("differential corpus matches full results including rejections and exact integers", () => {
+	for(const seed of [defaultSeed, 0, 0xffffffff])
+		assert.equal(search(api.allocateDiscount, { seed }), null);
+	assert.throws(() => [...orders(-1, 2)], RangeError);
+	assert.throws(() => [...orders(0, 0)], RangeError);
+});
+
+test("a rounding error that preserves totals shrinks to the checked-in penny replay", () => {
+	const record = JSON.parse(readFileSync(new URL("differential/penny.json", import.meta.url)));
+	assert.deepEqual(search(api.allocateDiscount, { inject: true }), record);
+	assert(record.original.items.length > 2);
+	const order = replay(api.allocateDiscount, record);
+	assert.equal(order.discount, 1n);
+	assert.deepEqual(order.items.map(i => i.price * i.quantity), [1n, 1n]);
+	assert.deepEqual(allocate(order), api.allocateDiscount(order));
+	assert.deepEqual(record.expected.ok.lines.map(l => l.discount), ["1", "0"]);
+	assert.deepEqual(record.actual.ok.lines.map(l => l.discount), ["0", "1"]);
+	assert.throws(() => replay(api.allocateDiscount, { ...record, inject: false }), /did not reproduce/);
+	record.expected.ok.lines[0].paid = "1";
+	assert.throws(() => replay(api.allocateDiscount, record), /did not reproduce/);
+});
 
 test("common checkout and return vectors", () => {
 	assert.equal(verifyVectors(api), 9);

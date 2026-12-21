@@ -27,6 +27,10 @@ Copy [example.mjs](example.mjs) into the installation directory first. The packa
 - `calculateRefund(order, allocation, request)` checks the allocation and computes the new credit. A request names an item ID, the previous return count, and the target cumulative count.
 - For a batch, `prepare` validates once. Pass the resulting checkout to `refundPrepared` and release the handle afterward. The checkout is immutable. It does not record payments.
 
+## Check an existing checkout in CI
+
+The [differential test](differential/README.md) installs the Lean package only for development. It compares a JavaScript checkout with Lean on generated orders and reduces a disagreement to a small JSON file. The example catches a rounding bug that leaves the total correct but changes which item receives a penny.
+
 ## Keep the order on the server
 
 The browser previews the calculation. The [SQLite example](checkout.py) reads the order and prior return count from the server’s own records. It saves the updated count and credit together. An identical request ID and payload adds no credit. Reusing the ID with a different payload fails. A new ID with an old count also adds nothing.
