@@ -87,6 +87,7 @@ export const buildCTaskPackage = async options => {
 		if(perl && !synchronous) config.perlDelivery = true;
 		if(php && !synchronous) config.phpDelivery = true;
 		if(dotnet && synchronous && entries.some(e=>e.delivery==="iterator")) config.dotnetCursorExit = true;
+		if(target === "c") config.api = api;
 		const skeleton = generateCTaskExports({ ...config, componentIdentity: "0".repeat(64) });
 		const wire = (ruby || dotnet || jvm || perl || php || canonicalCallbacks) && generateSyncWire(skeleton.prefix, entries, { tasks: !synchronous, resources, onceByDeclaration: config.onceByDeclaration, ...canonicalCallbacks?{witCallbacks: true}:{} });
 		const phpSurface = synchronous ? compilePhpSyncSurface : compilePhpTaskSurface;

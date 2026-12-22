@@ -49,6 +49,20 @@ for(const target of ["c","cpp","rust","ruby","dotnet","jvm","php","perl","wit"])
 	assert.doesNotMatch(plain.header+plain.source+plain.entryLean,/CALLBACK_ALREADY_INVOKED|cbBudgetClaim/u);
 	assert.match(built.entryLean,/Budget.probe v0 \(cbInvoke port 1\) \(cbInvokeOnce port used2 denied 2\)/u);
 	assert.match(built.header,/CALLBACK_ALREADY_INVOKED/u);
+	if(target==="c")
+	{
+		const emit=api=>generateCTaskExports({...opts,api,onceByDeclaration});
+		const visible=emit(api);
+		assert.match(visible.header,/lbc_budget_probe_start\(uint32_t n, \w+ f, \w+ g, lbc_budget_probe_handle \*out\)/u);
+		assert.match(visible.header,/Lean can call g at most once per task/u);
+		assert.match(visible.header,/callback failures from _take/u);
+		assert.doesNotMatch(visible.header,/Await the Lean task|at most once.*\n.*at most once/u);
+		assert.equal(visible.source,built.source);
+		assert.deepEqual(visible.symbols,built.symbols);
+		const stale=structuredClone(api);
+		stale.declarations[0].parameters[1].name="other";
+		assert.throws(()=>emit(stale),/signature differs/u);
+	}
 	if(target==="wit")
 	{
 		const make=(api,selection,observed=metadata)=>compileWitTaskResources({api

@@ -229,6 +229,11 @@ The [Dials client](../../tests/fixtures/native-immediate-cursor/consumer.c)
 uses the installed header. Open the cursor on the main thread; each call
 to `next` performs one Lean pull on that thread.
 
+The first argument to `lbc_dials_sequence_open` is `limit`. A limit
+of 3 lets you read 0, 1, and 2. The example below
+stops after the first value and closes the cursor. A return value of 1
+means the call succeeded; the first number is in `*value`.
+
 ```c
 #include <lbc_dials.h>
 
@@ -360,6 +365,12 @@ A C archive marked `native-c-task-v1` bundles the Lean runtime. Include the
 public header and link the pkg-config package or CMake target named in its
 manifest. No Lean installation or worker thread is needed in the application.
 
+Look at the comment above the function ending in `_start` in the installed
+header. It tells you whether to request each item with `_pull` or wait for
+one result. For example, `lbc_pulse_series_start` opens a stream, but
+`lbc_pulse_late_start` starts a single task. A successful start gives you a
+handle, not the result.
+
 Start a task on the process main thread with a zero-initialized handle. For the
 example package, `lbc_pulse_late_poll(handle, &fd)` returns `lbc_pulse_OK` if
 the result is ready, or `lbc_pulse_PENDING` and a descriptor otherwise.
@@ -408,6 +419,11 @@ typed stream failures, early exits, and normal completion.
 
 For a task that takes `UInt32 → IO UInt32`, create a typed C callback and
 pass it to the generated start function. The task keeps its own reference.
+You can release your reference as soon as the start succeeds. For this
+factory, `_take` reports both a failure to start the Lean work and a
+failure from the callback. Check the status of `_start` first: a rejected
+handle never starts the task.
+
 On the process main thread, `_poll` and `_take` service waiting callbacks. A
 single borrowed descriptor becomes readable for callback work, completion,
 or runtime retirement. Wait for readability; do not read or close it.

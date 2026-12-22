@@ -129,6 +129,11 @@ For [recursive C values](consume/c.md#recursive-copied-values), the
 header explains which inputs the function borrows and when to clear
 the tree it returns.
 
+The [C task and stream examples](consume/c.md#wait-for-a-task-or-pull-a-stream)
+show how to wait for one result or request one item at a time. The
+installed header explains when to close the handle and where to check
+for callback errors.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

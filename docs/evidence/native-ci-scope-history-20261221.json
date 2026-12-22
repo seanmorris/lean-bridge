@@ -748,7 +748,7 @@
       "previousSha256": "338cc860267c6defdb954b3fc229cb0887db2aae6387d4f69f71d23e25f6a8aa"
     },
     {
-      "currentSha256": "592f1db9fe92616bd743d7082a902bf013cf30360fbe533981722a858ddc9977",
+      "currentSha256": "f9369a4c850d1e598016358887b2a3e25f05a490e9e58b702132432e58eb2ade",
       "edits": [
         {
           "current": "## Check an interval before calculating its width\n\nAn interval has two endpoints. The example package checks that the lower\nendpoint is no greater than the upper one. Both endpoints are Lean natural\nnumbers, so this C package uses GMP integers.\n\nIf you just need the width, call `intervals_width`. It checks the endpoints\nand does the calculation in one call. Use `intervals_width_try_new` when\nyou want to check an entry now and calculate with it later. For example,\na form could highlight a reversed pair before someone submits a table.\n\nWith the [intervals example package](../../integrations/guarantees/consumers/README.md#check-intervals-in-c)\ninstalled, save this as `example.c`:\n\n```c\n#include <intervals.h>\n#include <stdio.h>\n\nint main(void) {\n    intervals_interval range;\n    intervals_interval_init(&range);\n    mpz_set_ui(range.lo, 3);\n    mpz_set_ui(range.hi, 10);\n\n    intervals_width_input input = {0};\n    intervals_issue issue;\n    intervals_error error;\n    intervals_status status = intervals_width_try_new(&range, &input, &issue, &error);\n    intervals_interval_clear(&range);\n    if (status != INTERVALS_STATUS_OK) {\n        if (issue.code[0]) printf(\"%s at %s\\n\", issue.code, issue.path);\n        else fprintf(stderr, \"Could not check the interval (status %d)\\n\", (int)status);\n        return 1;\n    }\n\n    mpz_t width;\n    mpz_init(width);\n    status = intervals_width_call(input, width, &error);\n    if (status == INTERVALS_STATUS_OK) gmp_printf(\"Width: %Zd\\n\", width);\n    mpz_clear(width);\n    intervals_status released = intervals_width_drop(&input);\n    return status != INTERVALS_STATUS_OK || released != INTERVALS_STATUS_OK;\n}\n```\n\nSet `SDK` to the extracted directory containing `include` and `lib`.\nBuild the program beside the supplied libraries:\n\n```sh\nexport PKG_CONFIG_PATH=\"$SDK/lib/pkgconfig\"\nmkdir -p \"$SDK/bin\"\ncc -std=c11 -Wall -Wextra -Werror example.c $(pkg-config --cflags --libs intervals) -o \"$SDK/bin/example\"\n\"$SDK/bin/example\"\n```\n\nThis prints `Width: 7`. Swap the two endpoint values and run it again.\nYou’ll see `interval.reversed at [\"hi\"]`. A negative endpoint fails during\nconversion to a natural number, before Lean checks the order. In that\ncase the issue code is empty. Use the status to distinguish a failed\ncall from a rejected value.\n\nFor a table, `intervals_widths_try_new` can return a path such as\n`[1,2,\"hi\"]`: the upper endpoint in the second row, third column.\n`issue.argument` counts from zero. The code, JSON path, and JSON parameters\nare bounded strings in your own `intervals_issue`. You can read them after\nthe next call.\n\nThe handle owns a snapshot, so clearing `range` before the calculation\nis safe. Use the same package on the main thread and release each\nsuccessful input once. Copying the handle gives you another name for\nthe same input. Dropping either copy invalidates both. One library can\nhold up to 4,096 live checked inputs. A handle lookup checks the ticket,\nbut you must still supply valid C pointers and initialize your GMP values.\n\nLook up `intervals_width` in `intervals.h` to see which theorems cover\nconstruction and which cover the calculation. These extra input handles\napply to refined copied arguments in the C/GMP interface. They don’t\nwrap callbacks, live resources, or result-only checks.\n\n",
@@ -756,49 +756,64 @@
           "start": 4830
         },
         {
+          "current": "The first argument to `lbc_dials_sequence_open` is `limit`. A limit\nof 3 lets you read 0, 1, and 2. The example below\nstops after the first value and closes the cursor. A return value of 1\nmeans the call succeeded; the first number is in `*value`.\n\n",
+          "previous": "",
+          "start": 9575
+        },
+        {
+          "current": "Look at the comment above the function ending in `_start` in the installed\nheader. It tells you whether to request each item with `_pull` or wait for\none result. For example, `lbc_pulse_series_start` opens a stream, but\n`lbc_pulse_late_start` starts a single task. A successful start gives you a\nhandle, not the result.\n\n",
+          "previous": "",
+          "start": 16452
+        },
+        {
+          "current": "You can release your reference as soon as the start succeeds. For this\nfactory, `_take` reports both a failure to start the Lean work and a\nfailure from the callback. Check the status of `_start` first: a rejected\nhandle never starts the task.\n\n",
+          "previous": "",
+          "start": 19861
+        },
+        {
           "current": "In the `recursive` example, a tree is either a leaf or a branch with a\nlist of children. This program creates a branch with no children, passes\nit to Lean, and frees both trees. The copy belongs to the caller.\n",
           "previous": "For the recursive acceptance package, this copies an empty branch through Lean:\n",
-          "start": 30405
+          "start": 31220
         },
         {
           "current": "",
           "previous": "    recursive_tree_t_select(&input, RECURSIVE_TREE_T_KIND_BRANCH);\n",
-          "start": 30769
+          "start": 31584
         },
         {
           "current": "    recursive_status status = recursive_tree_t_select(&input, RECURSIVE_TREE_T_KIND_BRANCH);\n    if (status == RECURSIVE_STATUS_OK)\n        status = recursive_tree(&input, &output, &error);\n    int copied = status == RECURSIVE_STATUS_OK &&\n        output.kind == RECURSIVE_TREE_T_KIND_BRANCH &&\n        output.cases.branch.children.length == 0;\n",
           "previous": "    recursive_status status = recursive_tree(&input, &output, &error);\n",
-          "start": 30802
+          "start": 31617
         },
         {
           "current": "    return !copied;\n",
           "previous": "    return status != RECURSIVE_STATUS_OK;\n",
-          "start": 31220
+          "start": 32035
         },
         {
           "current": "Look up `recursive_tree` in `recursive.h` to see its argument names and\ncleanup rules. Even a function with no inputs, such as `recursive_empty`,\ncan return a tree you must clear.\n\n",
           "previous": "",
-          "start": 31247
+          "start": 32062
         },
         {
           "current": "If the header declares an `_check` function, you can ask whether the call\nwould accept the inputs before handing them over. For example, suppose\n`echoRecord` takes ownership of a record. Pass `input_owner` to the check\nand `&input_owner` to the operation:\n",
           "previous": "For an `echoRecord` export with this contract, pass the owner beside the value:\n",
-          "start": 39803
+          "start": 40618
         },
         {
           "current": "owned_aggregates_status status = owned_aggregates_echo_record_check(\n    session, &input, input_owner);\nif (status == OWNED_AGGREGATES_OK) {\n    status = owned_aggregates_echo_record(\n        session, &input, &input_owner, &output, &output_owner);\n}\n",
           "previous": "owned_aggregates_status status = owned_aggregates_echo_record(\n    session, &input, &input_owner, &output, &output_owner);\n",
-          "start": 40065
+          "start": 40880
         },
         {
           "current": "The check leaves the owner with you. It doesn't call the operation, run\nyour callbacks, or extend the lifetime of a borrowed value. Skip it if\nyou're ready to hand over the record: the operation checks the inputs again.\n\n",
           "previous": "",
-          "start": 40320
+          "start": 41135
         },
         {
           "current": "### Find out why a callback failed\n\nSuppose a Lean function asks your C callback for a positive number. You\ngive it a fallback in `host.recovery` in case the callback fails. Both the\nfallback and the reply must be positive.\n\nIn the [callback example](../../integrations/guarantees/consumers/callbacks.c),\n`host` is a `callbacksubtypes_call_host_argument0_t`, and `out` is an\ninitialized GMP integer. Check the fallback without running the callback:\n\n```c\ncallbacksubtypes_issue issue = {0};\ncallbacksubtypes_error error = {0};\ncallbacksubtypes_status status = callbacksubtypes_call_host_check(&host, &issue, &error);\nif (status == CALLBACKSUBTYPES_STATUS_OK) {\n    status = callbacksubtypes_call_host_checked(&host, out, &issue, &error);\n}\n```\n\nOnly read `out` on success. If the call fails, check `issue.code`:\n\n| Code | What to correct |\n| --- | --- |\n| `validation.callback.recovery` | The fallback. Your callback hasn't run. |\n| `validation.callback.result` | The reply. Your callback ran, so account for any side effects before retrying. |\n| `validation.closure.argument` | An argument to a function Lean returned to you. |\n| Empty | Check the status and `error` for a failure outside these rules. |\n\n`issue.argument` counts from zero. The JSON path `[1,\"value\"]` means\nthe second element's optional value. Fix it and call the same function\nagain. You own the diagnostic; another call only replaces it if you pass\nthe same `issue` again.\n\nUse these helpers where the installed header declares them. The original\nfunctions still work if you only need a status and an error message.\n\n",
           "previous": "",
-          "start": 60247
+          "start": 61062
         }
       ],
       "path": "docs/consume/c.md",
@@ -1186,7 +1201,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "b84c06958f59fbcbac35fba71f5b516635e15bd78b6a0437f23e3bea87e35a4d",
+      "currentSha256": "793b0ca75297b4d237649e509de3e27b66ba5a7bafd4bc7fb1a2b619f642859a",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -1284,7 +1299,7 @@
           "start": 55892
         },
         {
-          "current": "          \"sha256\": \"1de50b833535961243bd96a665799c9601e7dc0f64faa1afab10c2575912a0d0\"\n",
+          "current": "          \"sha256\": \"403a726a9b1aee1396ed9ce81da0d2a6f8b050ed9c0d4a6b5850aad8c966c083\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 56786
         },
@@ -1404,7 +1419,7 @@
           "start": 78450
         },
         {
-          "current": "          \"sha256\": \"1de50b833535961243bd96a665799c9601e7dc0f64faa1afab10c2575912a0d0\"\n",
+          "current": "          \"sha256\": \"403a726a9b1aee1396ed9ce81da0d2a6f8b050ed9c0d4a6b5850aad8c966c083\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 79344
         },
@@ -1524,7 +1539,7 @@
           "start": 95645
         },
         {
-          "current": "          \"sha256\": \"1de50b833535961243bd96a665799c9601e7dc0f64faa1afab10c2575912a0d0\"\n",
+          "current": "          \"sha256\": \"403a726a9b1aee1396ed9ce81da0d2a6f8b050ed9c0d4a6b5850aad8c966c083\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 96547
         },
@@ -1644,7 +1659,7 @@
           "start": 111946
         },
         {
-          "current": "          \"sha256\": \"1de50b833535961243bd96a665799c9601e7dc0f64faa1afab10c2575912a0d0\"\n",
+          "current": "          \"sha256\": \"403a726a9b1aee1396ed9ce81da0d2a6f8b050ed9c0d4a6b5850aad8c966c083\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 112840
         },
@@ -1807,6 +1822,16 @@
           "current": "          \"sha256\": \"ac314f1071aa363aa275b712191bb92156c4ce4e7fabdac9a41e2310b7cc33ae\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 135836
+        },
+        {
+          "current": "          \"sha256\": \"2495598f971909efed83e3833f8e3ab1ec4c7baa86fa90b7017fa8b5822818bd\"\n",
+          "previous": "          \"sha256\": \"b25e7d76c1e7ca36e963bd228abbe2f584ea426cb14c8fb351a9851a9d2c0c2c\"\n",
+          "start": 136720
+        },
+        {
+          "current": "          \"sha256\": \"f7ba42300aca56293346fcc691de2efb64a44a14b7f8aca724a0c97fc287c341\"\n",
+          "previous": "          \"sha256\": \"ff0655e1e99be30a830338b25d2d980338e7e81c0f7ccbfe1d9a65e6efedfa71\"\n",
+          "start": 136879
         },
         {
           "current": "          \"sha256\": \"7668190472a26d2722d8178fc32f08297f59d6a8030ed56310df795fca30c2d0\"\n",
@@ -2234,7 +2259,7 @@
           "start": 256911
         },
         {
-          "current": "          \"sha256\": \"592f1db9fe92616bd743d7082a902bf013cf30360fbe533981722a858ddc9977\"\n",
+          "current": "          \"sha256\": \"f9369a4c850d1e598016358887b2a3e25f05a490e9e58b702132432e58eb2ade\"\n",
           "previous": "          \"sha256\": \"b7ea1873af7c8dd19aa60ca7477e50bf75490c616e2bb5bca7f6055150c3e777\"\n",
           "start": 257058
         },
@@ -2399,7 +2424,7 @@
           "start": 305205
         },
         {
-          "current": "          \"sha256\": \"1de50b833535961243bd96a665799c9601e7dc0f64faa1afab10c2575912a0d0\"\n",
+          "current": "          \"sha256\": \"403a726a9b1aee1396ed9ce81da0d2a6f8b050ed9c0d4a6b5850aad8c966c083\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 308551
         },
@@ -2824,7 +2849,7 @@
           "start": 432978
         },
         {
-          "current": "          \"sha256\": \"1de50b833535961243bd96a665799c9601e7dc0f64faa1afab10c2575912a0d0\"\n",
+          "current": "          \"sha256\": \"403a726a9b1aee1396ed9ce81da0d2a6f8b050ed9c0d4a6b5850aad8c966c083\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 433486
         },
@@ -3889,6 +3914,11 @@
           "start": 664785
         },
         {
+          "current": "          \"sha256\": \"2495598f971909efed83e3833f8e3ab1ec4c7baa86fa90b7017fa8b5822818bd\"\n",
+          "previous": "          \"sha256\": \"b25e7d76c1e7ca36e963bd228abbe2f584ea426cb14c8fb351a9851a9d2c0c2c\"\n",
+          "start": 665296
+        },
+        {
           "current": "          \"sha256\": \"7668190472a26d2722d8178fc32f08297f59d6a8030ed56310df795fca30c2d0\"\n",
           "previous": "          \"sha256\": \"df6ef2093c540f3e407e1b0b3886bcedcefa7eb85b2998a92f9a6634e9d5b606\"\n",
           "start": 665804
@@ -3954,6 +3984,11 @@
           "start": 674004
         },
         {
+          "current": "          \"sha256\": \"2495598f971909efed83e3833f8e3ab1ec4c7baa86fa90b7017fa8b5822818bd\"\n",
+          "previous": "          \"sha256\": \"b25e7d76c1e7ca36e963bd228abbe2f584ea426cb14c8fb351a9851a9d2c0c2c\"\n",
+          "start": 674511
+        },
+        {
           "current": "          \"sha256\": \"7668190472a26d2722d8178fc32f08297f59d6a8030ed56310df795fca30c2d0\"\n",
           "previous": "          \"sha256\": \"df6ef2093c540f3e407e1b0b3886bcedcefa7eb85b2998a92f9a6634e9d5b606\"\n",
           "start": 675019
@@ -4007,6 +4042,11 @@
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "previous": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
           "start": 681344
+        },
+        {
+          "current": "          \"sha256\": \"2495598f971909efed83e3833f8e3ab1ec4c7baa86fa90b7017fa8b5822818bd\"\n",
+          "previous": "          \"sha256\": \"b25e7d76c1e7ca36e963bd228abbe2f584ea426cb14c8fb351a9851a9d2c0c2c\"\n",
+          "start": 681849
         },
         {
           "current": "          \"sha256\": \"7668190472a26d2722d8178fc32f08297f59d6a8030ed56310df795fca30c2d0\"\n",
@@ -4794,7 +4834,7 @@
           "start": 1012468
         },
         {
-          "current": "          \"sha256\": \"1de50b833535961243bd96a665799c9601e7dc0f64faa1afab10c2575912a0d0\"\n",
+          "current": "          \"sha256\": \"403a726a9b1aee1396ed9ce81da0d2a6f8b050ed9c0d4a6b5850aad8c966c083\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 1013373
         },
@@ -5264,6 +5304,11 @@
           "start": 1139281
         },
         {
+          "current": "          \"sha256\": \"2495598f971909efed83e3833f8e3ab1ec4c7baa86fa90b7017fa8b5822818bd\"\n",
+          "previous": "          \"sha256\": \"b25e7d76c1e7ca36e963bd228abbe2f584ea426cb14c8fb351a9851a9d2c0c2c\"\n",
+          "start": 1139452
+        },
+        {
           "current": "          \"sha256\": \"0127433cdbea25ac0de766cac41554b4860c083b763771b2a4d755c600c8d177\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1139594
@@ -5404,7 +5449,7 @@
           "start": 1167660
         },
         {
-          "current": "          \"sha256\": \"1de50b833535961243bd96a665799c9601e7dc0f64faa1afab10c2575912a0d0\"\n",
+          "current": "          \"sha256\": \"403a726a9b1aee1396ed9ce81da0d2a6f8b050ed9c0d4a6b5850aad8c966c083\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 1168850
         },
@@ -5434,7 +5479,7 @@
           "start": 1177774
         },
         {
-          "current": "          \"sha256\": \"1de50b833535961243bd96a665799c9601e7dc0f64faa1afab10c2575912a0d0\"\n",
+          "current": "          \"sha256\": \"403a726a9b1aee1396ed9ce81da0d2a6f8b050ed9c0d4a6b5850aad8c966c083\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 1179110
         },
@@ -5529,7 +5574,7 @@
           "start": 1192432
         },
         {
-          "current": "          \"sha256\": \"1de50b833535961243bd96a665799c9601e7dc0f64faa1afab10c2575912a0d0\"\n",
+          "current": "          \"sha256\": \"403a726a9b1aee1396ed9ce81da0d2a6f8b050ed9c0d4a6b5850aad8c966c083\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 1193203
         },
@@ -5699,7 +5744,7 @@
           "start": 1224975
         },
         {
-          "current": "          \"sha256\": \"1de50b833535961243bd96a665799c9601e7dc0f64faa1afab10c2575912a0d0\"\n",
+          "current": "          \"sha256\": \"403a726a9b1aee1396ed9ce81da0d2a6f8b050ed9c0d4a6b5850aad8c966c083\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 1225747
         },
@@ -5904,7 +5949,7 @@
           "start": 1255254
         },
         {
-          "current": "          \"sha256\": \"1de50b833535961243bd96a665799c9601e7dc0f64faa1afab10c2575912a0d0\"\n",
+          "current": "          \"sha256\": \"403a726a9b1aee1396ed9ce81da0d2a6f8b050ed9c0d4a6b5850aad8c966c083\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 1256029
         },
@@ -6084,7 +6129,7 @@
           "start": 1288677
         },
         {
-          "current": "          \"sha256\": \"1de50b833535961243bd96a665799c9601e7dc0f64faa1afab10c2575912a0d0\"\n",
+          "current": "          \"sha256\": \"403a726a9b1aee1396ed9ce81da0d2a6f8b050ed9c0d4a6b5850aad8c966c083\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 1288992
         },
@@ -6269,7 +6314,7 @@
           "start": 1329931
         },
         {
-          "current": "          \"sha256\": \"1de50b833535961243bd96a665799c9601e7dc0f64faa1afab10c2575912a0d0\"\n",
+          "current": "          \"sha256\": \"403a726a9b1aee1396ed9ce81da0d2a6f8b050ed9c0d4a6b5850aad8c966c083\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 1330544
         },
@@ -6384,7 +6429,7 @@
           "start": 1355930
         },
         {
-          "current": "          \"sha256\": \"1de50b833535961243bd96a665799c9601e7dc0f64faa1afab10c2575912a0d0\"\n",
+          "current": "          \"sha256\": \"403a726a9b1aee1396ed9ce81da0d2a6f8b050ed9c0d4a6b5850aad8c966c083\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 1356096
         },
@@ -6494,7 +6539,7 @@
           "start": 1378159
         },
         {
-          "current": "          \"sha256\": \"1de50b833535961243bd96a665799c9601e7dc0f64faa1afab10c2575912a0d0\"\n",
+          "current": "          \"sha256\": \"403a726a9b1aee1396ed9ce81da0d2a6f8b050ed9c0d4a6b5850aad8c966c083\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 1378633
         },
@@ -6584,7 +6629,7 @@
           "start": 1397851
         },
         {
-          "current": "          \"sha256\": \"1de50b833535961243bd96a665799c9601e7dc0f64faa1afab10c2575912a0d0\"\n",
+          "current": "          \"sha256\": \"403a726a9b1aee1396ed9ce81da0d2a6f8b050ed9c0d4a6b5850aad8c966c083\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 1398325
         },
@@ -6669,7 +6714,7 @@
           "start": 1418336
         },
         {
-          "current": "          \"sha256\": \"1de50b833535961243bd96a665799c9601e7dc0f64faa1afab10c2575912a0d0\"\n",
+          "current": "          \"sha256\": \"403a726a9b1aee1396ed9ce81da0d2a6f8b050ed9c0d4a6b5850aad8c966c083\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 1418815
         },
@@ -9437,42 +9482,86 @@
       "previousSha256": "2b6fa56d0d1962d84ccc215fcfdb3aa35e44e8ebb719a772fa8750fd4ac17d9e"
     },
     {
-      "currentSha256": "1de50b833535961243bd96a665799c9601e7dc0f64faa1afab10c2575912a0d0",
+      "currentSha256": "2495598f971909efed83e3833f8e3ab1ec4c7baa86fa90b7017fa8b5822818bd",
       "edits": [
         {
-          "current": "    \"src/backends/jvm/callable-checked.mjs\",\n",
+          "current": "    \"src/binding-ir/editor-docs.mjs\",\n    \"src/binding-ir/public-parameters.mjs\",\n",
           "previous": "",
-          "start": 8043
+          "start": 2177
         },
         {
-          "current": "    \"src/backends/jvm/checked.mjs\",\n",
+          "current": "    \"src/backends/javascript/checked-inputs.mjs\",\n    \"src/backends/javascript/editor-docs.mjs\",\n    \"src/backends/javascript/parameter-names.mjs\",\n",
           "previous": "",
-          "start": 8326
-        },
+          "start": 4610
+        }
+      ],
+      "path": "nix/component-engine-source-boundary.json",
+      "previousSha256": "b25e7d76c1e7ca36e963bd228abbe2f584ea426cb14c8fb351a9851a9d2c0c2c"
+    },
+    {
+      "currentSha256": "f7ba42300aca56293346fcc691de2efb64a44a14b7f8aca724a0c97fc287c341",
+      "edits": [
         {
-          "current": "    \"src/backends/jvm/editor.mjs\",\n",
+          "current": "    \"src/backends/javascript/checked-inputs.mjs\",\n    \"src/backends/javascript/editor-docs.mjs\",\n    \"src/backends/javascript/parameter-names.mjs\",\n",
           "previous": "",
-          "start": 9189
-        },
-        {
-          "current": "    \"src/backends/php/checked-inputs.mjs\",\n",
-          "previous": "",
-          "start": 14335
-        },
-        {
-          "current": "    \"src/backends/rust/checked.mjs\",\n",
-          "previous": "",
-          "start": 21109
+          "start": 1737
         },
         {
           "current": "    \"src/binding-ir/editor-docs.mjs\",\n    \"src/binding-ir/public-parameters.mjs\",\n",
           "previous": "",
-          "start": 24617
+          "start": 2321
+        }
+      ],
+      "path": "nix/core-source-boundary.json",
+      "previousSha256": "ff0655e1e99be30a830338b25d2d980338e7e81c0f7ccbfe1d9a65e6efedfa71"
+    },
+    {
+      "currentSha256": "403a726a9b1aee1396ed9ce81da0d2a6f8b050ed9c0d4a6b5850aad8c966c083",
+      "edits": [
+        {
+          "current": "    \"src/backends/c/checked-callable.mjs\",\n    \"src/backends/c/checked-gmp.mjs\",\n",
+          "previous": "",
+          "start": 2740
+        },
+        {
+          "current": "    \"src/backends/c/editor.mjs\",\n",
+          "previous": "",
+          "start": 2867
+        },
+        {
+          "current": "    \"src/backends/jvm/callable-checked.mjs\",\n",
+          "previous": "",
+          "start": 8157
+        },
+        {
+          "current": "    \"src/backends/jvm/checked.mjs\",\n",
+          "previous": "",
+          "start": 8440
+        },
+        {
+          "current": "    \"src/backends/jvm/editor.mjs\",\n",
+          "previous": "",
+          "start": 9303
+        },
+        {
+          "current": "    \"src/backends/php/checked-inputs.mjs\",\n",
+          "previous": "",
+          "start": 14449
+        },
+        {
+          "current": "    \"src/backends/rust/checked.mjs\",\n",
+          "previous": "",
+          "start": 21223
+        },
+        {
+          "current": "    \"src/binding-ir/editor-docs.mjs\",\n    \"src/binding-ir/public-parameters.mjs\",\n",
+          "previous": "",
+          "start": 24731
         },
         {
           "current": "    \"src/release/maven-sources.mjs\",\n",
           "previous": "",
-          "start": 28593
+          "start": 28707
         }
       ],
       "path": "nix/perl-engine-source-boundary.json",
@@ -10427,6 +10516,45 @@
       ],
       "path": "src/backends/c/owned-values.mjs",
       "previousSha256": "8e582ed07f4c9ece42699315d7d67efbdea064b5dc31e2d85083869ba9d61d60"
+    },
+    {
+      "currentSha256": "37de8d8fd93ff6ed8e9f7c3a74537b500553d18bf97c14b9a8f3b5b02abe728b",
+      "edits": [
+        {
+          "current": "import { publicComment, publicSlots } from \"./editor.mjs\";\nimport { parameterNamesKey } from \"../../binding-ir/public-parameters.mjs\";\nimport { hostExportSummary } from \"../../analyze/host-export-model.mjs\";\n",
+          "previous": "",
+          "start": 622
+        },
+        {
+          "current": "const entryHelp = (entry, names, budgets) => {\n\tconst lines = [\"Call on the main thread.\"];\n\tif(!entry.delivery)\n\t{\n\t\tlines.push(\"This call finishes before returning. Read the output only on OK.\");\n\t\treturn lines;\n\t}\n\tlines.push(\"Start with a zero-initialized handle.\");\n\tif(entry.delivery === \"iterator\")\n\t\tlines.push(\"Call _next to read one item. END closes the cursor. Call _close to stop early.\");\n\telse\n\t{\n\t\tif(entry.delivery === \"async-iterator\") lines.push(\"Call _pull once per item. Wait for _take before the next pull.\");\n\t\tlines.push(\"Check _poll for readiness, then call _take. Use _close to stop waiting.\");\n\t}\n\tif(retainedTask(entry))\n\t{\n\t\tlines.push(\"The task retains the callbacks. Release your own references after starting it.\",\n\t\t\t\"Read Lean startup errors and callback failures from _take.\");\n\t\tfor(const slot of budgets?.get(entry.declaration) ?? [])\n\t\t\tlines.push(\"Lean can call \" + names[slot] + \" at most once per task, even if the call fails.\");\n\t}\n\telse if(entry.effect === \"EIO\" || entry.effect === \"IO\")\n\t\tlines.push(\"If startup fails, this call returns an error instead of a handle.\");\n\tif(entry.taskIO) lines.push(\"If the running task reports an IO error, _take returns TASK_IO_ERROR.\");\n\tif(entry.stepError || entry.stepIO) lines.push(\"A failed Lean step closes the sequence.\");\n\treturn lines;\n};\n\n",
+          "previous": "",
+          "start": 1044
+        },
+        {
+          "current": "\tconst declarationsByName = publicC && options.api\n\t\t? new Map(options.api.declarations.map(d => [d.source.declaration, d])) : null;\n\tconst fn = (name, args, body, entry) => {\n\t\tconst signature = params => `${p}_status ${name}(${params.join(\", \") || \"void\"})`;\n\t\tconst inputs = [...args];\n\t\tif(entry && declarationsByName)\n\t\t{\n\t\t\tconst d = declarationsByName.get(entry.declaration);\n\t\t\tif(!d || d.name !== entry.name || d.parameters.length !== entry.parameters.length\n\t\t\t\t|| d.parameters.some((a, i) => a.name !== entry.parameters[i].name))\n\t\t\t\tthrow new TypeError(\"C task signature differs from the public declaration: \" + entry.declaration);\n\t\t\t// Host exports already contain only the checked, live parameters.\n\t\t\tconst names = publicSlots({ ...d, source: { ...d.source, extensions: {\n\t\t\t\t...d.source.extensions, [parameterNamesKey]: d.parameters.map(a => a.name)\n\t\t\t} } }, p, false, [\"io_error\", \"intptr_t\", \"uintptr_t\"]);\n\t\t\tfor(const [i, slot] of names.entries())\n\t\t\t{\n\t\t\t\tconst suffix = \" v\" + i;\n\t\t\t\tif(!inputs[i].endsWith(suffix)) throw new TypeError(\"Unexpected C input slot for \" + entry.declaration);\n\t\t\t\tinputs[i] = inputs[i].slice(0, -suffix.length) + \" \" + slot;\n\t\t\t}\n\t\t\tconst doc = d.documentation.summary === hostExportSummary(entry)\n\t\t\t\t? { ...d, documentation: { ...d.documentation, summary: \"\" } } : d;\n\t\t\tprototypes.push(publicComment(options.api, doc, names, entryHelp(entry, names, budgets)));\n\t\t}\n\t\tsymbols.push(name); prototypes.push(signature(inputs) + \";\"); functions.push(`${signature(args)} {\\n    ${body}\\n}`);\n",
+          "previous": "\tconst fn = (name, args, body) => {\n\t\tconst signature = `${p}_status ${name}(${args.join(\", \") || \"void\"})`;\n\t\tsymbols.push(name); prototypes.push(signature + \";\"); functions.push(`${signature} {\\n    ${body}\\n}`);\n",
+          "start": 12385
+        },
+        {
+          "current": "    lean_dec(io); ${handle ? \"if (s == LB(OK)) { out->id = owner->id; out->domain = lb_domain; } else lb_drop(owner);\" : \"\"} return s;`, e);\n",
+          "previous": "    lean_dec(io); ${handle ? \"if (s == LB(OK)) { out->id = owner->id; out->domain = lb_domain; } else lb_drop(owner);\" : \"\"} return s;`);\n",
+          "start": 19626
+        }
+      ],
+      "path": "src/backends/c/task-exports.mjs",
+      "previousSha256": "b23cccf6c6c42c2a7ada8a73eb3a4dc4badbd7651731b45a1967eff79d056512"
+    },
+    {
+      "currentSha256": "b59146b37d83120dbdf44628812ba3bdf38d277dd8e2fcdd1318ccd0f3109099",
+      "edits": [
+        {
+          "current": "    lb_c_unref(o); return s;`, e);\n",
+          "previous": "    lb_c_unref(o); return s;`);\n",
+          "start": 6251
+        }
+      ],
+      "path": "src/backends/c/task-host-callback.mjs",
+      "previousSha256": "2e2b4b3a55041e74d30f3c2850fd64ae6a7ff2ff72f0bc113ee4a9ad7e52976b"
     },
     {
       "currentSha256": "b1301e98f29cee621d86552350d864e13f48c85a180c5bd77aea336d8fc8bc76",
@@ -13201,6 +13329,18 @@
       "previousSha256": "09d81b00651425314fd078976abafe4460294037f0de470931427db87ad07317"
     },
     {
+      "currentSha256": "79a269f6b84eeb14a252feb941ce8011fb47556a209dfc2d882c19bc8279b1a2",
+      "edits": [
+        {
+          "current": "\t\tif(target === \"c\") config.api = api;\n",
+          "previous": "",
+          "start": 7038
+        }
+      ],
+      "path": "src/release/c-task-package.mjs",
+      "previousSha256": "16bd169107a5d0ddc6ae58c0691f5d76aa18aea4f8d6f09733a9dfe55e0a1130"
+    },
+    {
       "currentSha256": "74551c59a5b907f4d2b5e0c18f352ae7a8444e2819fb94efd09b76168702fc8e",
       "edits": [
         {
@@ -14043,6 +14183,18 @@
       "previousSha256": "ecaaf59904d97076d94302464a1e511d2ba432822eebe73a4f10896ac63f5e8e"
     },
     {
+      "currentSha256": "b9a53b573f977c2e2a321e65a0e08278b0fb8fa6855ca8b4be3555b606a7ed05",
+      "edits": [
+        {
+          "current": "test(\"C task headers keep checked names distinct from keywords and output slots\", () => {\n\tconst parameters = [\"class\", \"class_\", \"out\", \"io_error\", \"intptr_t\"].map(name => ({ name, type: pr(\"uint32\") }));\n\tconst entry = { name: \"work\", declaration: \"Pulse.work\", effect: \"IO\", delivery: \"task\", parameters, result: pr(\"uint64\") };\n\tconst declaration = {\n\t\tname: entry.name, parameters\n\t\t, source: { declaration: entry.declaration, extensions: {} }\n\t\t, documentation: {\n\t\t\tsummary: \"Start work. */ /*\", details: \"Use a zeroed handle.\"\n\t\t}\n\t};\n\tconst api = { declarations: [declaration], assurance: [] };\n\tconst options = { ...base, entries: [entry], api, cCallbacks: true };\n\tconst generated = generateCTaskExports(options);\n\tassert.match(generated.header, /uint32_t class__2, uint32_t class_, uint32_t out_, uint32_t io_error_, uint32_t intptr_t_, lbc_pulse_work_handle \\*out, lbc_pulse_buffer \\*io_error/u);\n\tassert.match(generated.header, /Start work\\. \\* \\/ \\/ \\*/u);\n\tassert.match(generated.header, /Use a zeroed handle\\./u);\n\tassert.doesNotMatch(generateCTaskExports({ ...options, cCallbacks: false }).header, /Start work\\./u);\n});\n\n",
+          "previous": "",
+          "start": 2922
+        }
+      ],
+      "path": "tests/helpers/c-task-installed.mjs",
+      "previousSha256": "cee247d5d5d423a20a7ccd536777a1bf49d847ab1cedb90151477ec5ca20068e"
+    },
+    {
       "currentSha256": "fcbd2198f2fc266cad5dad19e2ab8fe8c93984d645c2b5e1d76d63a8a673e156",
       "edits": [
         {
@@ -14839,17 +14991,22 @@
       "previousSha256": "94f88b30a7bd9fa667b455a5f8aca9dbaf34392ab748e8d84fae077836591398"
     },
     {
-      "currentSha256": "a0c83b38ba0a888e555605e484f052647ccd017f1a45eaaf802f398718e5f695",
+      "currentSha256": "f2bb7b1fbbb5051f5ba087c26be0de9ffee1a6d1e6f79d543c1ae58d6d243b45",
       "edits": [
+        {
+          "current": "\tif(target===\"c\")\n\t{\n\t\tconst emit=api=>generateCTaskExports({...opts,api,onceByDeclaration});\n\t\tconst visible=emit(api);\n\t\tassert.match(visible.header,/lbc_budget_probe_start\\(uint32_t n, \\w+ f, \\w+ g, lbc_budget_probe_handle \\*out\\)/u);\n\t\tassert.match(visible.header,/Lean can call g at most once per task/u);\n\t\tassert.match(visible.header,/callback failures from _take/u);\n\t\tassert.doesNotMatch(visible.header,/Await the Lean task|at most once.*\\n.*at most once/u);\n\t\tassert.equal(visible.source,built.source);\n\t\tassert.deepEqual(visible.symbols,built.symbols);\n\t\tconst stale=structuredClone(api);\n\t\tstale.declarations[0].parameters[1].name=\"other\";\n\t\tassert.throws(()=>emit(stale),/signature differs/u);\n\t}\n",
+          "previous": "",
+          "start": 3871
+        },
         {
           "current": "\t\tconst emit=(api,wire,editor=false)=>generateJvmIO({api,wire,editor,invoke: \"budget_jvm_invoke\",retire: \"budget_retire\",task: \"budget_task\",watch: \"budget_watch\",evidence: null});\n",
           "previous": "\t\tconst emit=(api,wire)=>generateJvmIO({api,wire,invoke: \"budget_jvm_invoke\",retire: \"budget_retire\",task: \"budget_task\",watch: \"budget_watch\",evidence: null});\n",
-          "start": 11190
+          "start": 11900
         },
         {
           "current": "\t\tconst current=await emit(api,wire,true);\n\t\t// The public callback named f must not shadow the private frame lambda.\n\t\tassert.match(current.files[java+\"Api.java\"],/probe\\(long n, .* f, .* g\\) \\{ return _call0\\(n, f, g\\);/u);\n\t\tassert.match(enabled.files[java+\"Api.java\"],/probe\\(long a0,/u);\n\t\tfor(const path of [java+\"Api.java\",\"src/main/kotlin/org/leanbridge/budget/kotlin/Api.kt\"])\n\t\t\tassert.match(current.files[path],/Await the Lean task returned by Budget.probe\\./u);\n",
           "previous": "",
-          "start": 12274
+          "start": 12984
         }
       ],
       "path": "tests/native-callback-budget.test.mjs",

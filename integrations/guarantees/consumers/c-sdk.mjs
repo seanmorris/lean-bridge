@@ -45,7 +45,8 @@ export async function exerciseSdk(release, name, libraries, exercise)
 		await verifyNativeFiles(sdk, manifest.files);
 		assert.equal(manifest.pkgConfig, name);
 		assert.equal(manifest.bindingIrSha256, receipt.profiles[0].bindingIrSha256);
-		const ir = JSON.parse(await text(join(sdk, "share/lean-bridge/component/binding-ir.json")));
+		const delivery = ["native-c-io-v1", "native-c-task-v1"].includes(pkg.profile);
+		const ir = JSON.parse(await text(join(sdk, "share/lean-bridge", delivery ? "" : "component", "binding-ir.json")));
 		const components = Object.keys(manifest.files).filter(path => /^lib\/libcomponent_\w+\.so$/u.test(path));
 		if(manifest.ownedValues) assert.equal(components.length, 1);
 
@@ -56,10 +57,11 @@ export async function exerciseSdk(release, name, libraries, exercise)
 		const build = async (program, source, status = 0, defines = []) => {
 			const file = program + ".c", exe = join(bin, program);
 			await writeFile(join(workspace, file), source);
-			run("cc", [...options, ...defines, file, ...flags, "-pthread", "-o", exe]);
+			run("cc", [...options, ...defines, file, ...flags, "-pthread", ...delivery ? ["-ldl"] : [], "-o", exe]);
 			await assertSdkLibraries(run("ldd", [exe]).stdout, sdk, [
 				...libraries, ...components.map(path => path.slice(4))
-				, "libgmp.so.10", "liblean_bridge_native.so", "libleanshared.so"
+				, ...!delivery || manifest.exactIntegers ? ["libgmp.so.10"] : []
+				, "liblean_bridge_native.so", "libleanshared.so"
 			]);
 			const app = run(exe, [], status);
 			assert.equal(app.stderr, "");

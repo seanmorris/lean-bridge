@@ -9,12 +9,13 @@ import { publicParameterNames } from "../../binding-ir/public-parameters.mjs";
  * @param declaration - Checked export with runtime names and any receiver.
  * @param prefix - Package namespace.
  * @param owned - Reserve names for ownership arguments.
+ * @param reserved - Additional parameter names used by the adapter.
  */
-export const publicSlots = (declaration, prefix, owned = false) => publicParameterNames(declaration, raw => {
+export const publicSlots = (declaration, prefix, owned = false, reserved = []) => publicParameterNames(declaration, raw => {
 	const id = cIdentifier(raw) || "value";
 	if(/^\d/u.test(id)) return "p_" + id;
 	if(owned && (id === "owner" || id === "session" || id.endsWith("_owner"))) return id + "_input";
-	if(cKeywords.has(id) || /^(?:out|error|issue|self|errno|stdin|stdout|stderr|size_t|u?int\d+_t)$/u.test(id)
+	if(reserved.includes(id) || cKeywords.has(id) || /^(?:out|error|issue|self|errno|stdin|stdout|stderr|size_t|u?int\d+_t)$/u.test(id)
 		|| id.startsWith(prefix + "_") || /^(?:mp[zqfn]|gmp)_/u.test(id)) return id + "_";
 	return id;
 });

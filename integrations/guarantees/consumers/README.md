@@ -263,6 +263,41 @@ checks copies, nested records, invalid constructors, cycles, and depth
 limits. Passing a spine to a function that expects a tree must fail to
 compile. Compare both routes with the [recorded results](c-graph-evidence.json).
 
+To check callbacks that receive and return recursive values, run:
+
+```sh
+LEAN_BRIDGE_C_RECURSIVE_CALLABLE_TEST=1 node --test tests/c-recursive-callable-package.test.mjs
+```
+
+The [recursive callback results](c-recursive-callbacks-evidence.json)
+include the ordinary and reviewed packages. The client runs after the
+producer is removed, checks depth limits, rejects calls from another
+thread or process, and runs again without the archives.
+
+## Check C tasks, streams, and synchronous cursors
+
+Use a C11 compiler, pkg-config, CMake, and the native build tools above.
+Choose new directories for both builds.
+
+```sh
+clients=integrations/guarantees/consumers
+node "$clients/build.mjs" build/c-delivery c dials pulse
+node "$clients/c-delivery.mjs" build/c-delivery
+node "$clients/c-retained.mjs" build/c-retained --build
+```
+
+The [Dials and Pulse clients](c-delivery-evidence.json) check both
+routes for each package. The installed headers preserve the reviewed
+descriptions and tell you when to call `_next`, `_pull`, or `_take`.
+Each client also tries to pass the wrong kind of handle. The compiler
+must reject the call.
+
+The [callback client](c-retained-evidence.json) links both packages
+in one application with pkg-config and CMake. It runs the
+[guide example](../../../docs/consume/c.md#pass-a-callback-to-a-lean-task)
+and checks how the task releases callbacks after errors and cancellation.
+Omit `--build` to repeat that check with the same archives.
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

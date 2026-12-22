@@ -43,7 +43,8 @@ const selected = handoff ? process.argv.slice(5) : process.argv.length > 4 ? pro
 if(handoff && (!["cargo", "c"].includes(target) || !selected.length))
 	throw new TypeError("Use --handoff-only with cargo or c and explicit examples");
 const supported = [...examples];
-if(target === "cargo" && !handoff) supported.push("dials");
+if(["cargo", "c"].includes(target) && !handoff) supported.push("dials");
+if(target === "c" && !handoff) supported.push("pulse");
 if(target === "c") supported.push("recursive");
 if(selected.some(name => !supported.includes(name))) throw new TypeError("Unknown example");
 let callbackIr;
@@ -64,6 +65,19 @@ for(const route of ["ordinary", "reviewed"])
 			config = { schemaVersion: 1, modules: ["Recursive"] };
 			if(reviewed) review = ir;
 			else config.exports = ir.declarations.map(d => d.source.declaration);
+		}
+		else if(name === "pulse")
+		{
+			await mkdir(projectRoot, { recursive: true });
+			for(const file of ["Pulse.lean", "lean-toolchain", "lakefile.toml", configPath])
+				await copyFile(join("tests/fixtures/c-lean-tasks", file), join(projectRoot, file));
+			config = await read(join(projectRoot, configPath));
+			if(reviewed)
+			{
+				delete config.exports;
+				review = await read(join(root, "ordinary", name, "release/binding-ir.json"));
+				review.declarations.find(d => d.name === "series").documentation.summary = "Read the label first. The next pull returns 73 or reports a stream error.";
+			}
 		}
 		else if(name === "dials")
 		{
