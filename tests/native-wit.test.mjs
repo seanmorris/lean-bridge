@@ -99,6 +99,36 @@ test("ordinary WIT emits each source function without Alpha dispatch", async t =
 	}
 });
 
+test("WIT keeps checked public names and prose without changing the private ABI", async t => {
+	const ir = synthetic(), d = ir.declarations[0];
+	const binders = ["pageSize", "page_size", "borrow", "δ", null, "arg4"];
+	d.parameters = binders.map((_, i) => ({ ...d.parameters[0], name: "slot" + i }));
+	d.source.extensions["lean-lang.org/parameter-names"] = binders;
+	d.documentation.summary = "Count δ.\n  injected: func(); */";
+	const model = compileCopiedWitModel(ir);
+	const names = ["page-size", "page-size-2", "borrow-input", "input", "arg4-2", "arg4"];
+	assert.deepEqual(model.functions[0].parameters.map(p => p.name), d.parameters.map(p => p.name));
+	assert.deepEqual(model.functions[0].parameters.map(p => p.witName), names);
+	const working = await mkdtemp(join(tmpdir(), "lean-bridge-wit-names-"));
+	t.after(() => rm(working, { recursive: true, force: true }));
+	await saveLakeFile(working, "names.wat", model.wat);
+	await saveLakeFile(working, "names.wit", model.wit);
+	await run("wasm-tools", ["parse", "names.wat", "-o", "names.wasm"], working);
+	for(const file of ["names.wit", "names.wasm"])
+	{
+		const json = (await run("wasm-tools", ["component", "wit", file, "--json"], working)).stdout;
+		const api = JSON.parse(json).interfaces.find(i => i.name === "api").functions;
+		assert.deepEqual(Object.keys(api), ["increment"]);
+		assert.deepEqual(api.increment.params.map(p => p.name), names);
+		if(file === "names.wit")
+		{
+			assert.match(api.increment.docs.contents, /Count δ\./u);
+			assert.match(api.increment.docs.contents, /references only/u);
+			assert.doesNotMatch(api.increment.docs.contents, /\*\//u);
+		}
+	}
+});
+
 test("ordinary WIT admission rejects reserved names, partial projections and changed coordinates", () => {
 	assert.doesNotThrow(() => validateOrdinaryWasiSettings({ hostCallbacks: true }));
 	assert.doesNotThrow(() => validateOrdinaryWasiSettings({ hostCallbacks: false }));

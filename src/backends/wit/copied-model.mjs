@@ -7,6 +7,7 @@ import { compilePrimitiveCSurface } from "../c/primitive-surface.mjs";
 import { hashBindingIr } from "../../binding-ir/canonical.mjs";
 import { sha256 } from "../../capsule/node.mjs";
 import { renderCopiedWitComponent } from "./copied-component.mjs";
+import { witHelp, witSlots } from "./editor.mjs";
 import { compileCopiedWitAliases } from "./copied-aliases.mjs";
 import { witVariantMember, witVariantPayloads } from "./copied-variants.mjs";
 
@@ -130,9 +131,10 @@ export const compileCopiedWitModel = (ir, settings = {}, { callables = false, ca
 	{
 		fn.witName = admit(labelOf(fn), fn.declaration);
 		const parameters = new Set();
+		const slots = publicSites?.get(fn.declaration.id)?.parameters ?? witSlots(fn.declaration, reserved);
 		for(const [index, parameter] of fn.parameters.entries())
 		{
-			const label = publicSites?.get(fn.declaration.id)?.parameters[index] ?? parameter.name;
+			const label = slots?.[index] ?? parameter.name;
 			parameter.witName = admit(label, fn.declaration, parameters); parameter.copy = value(fn.declaration.parameters[index].type);
 		}
 		fn.resultCopy = value(fn.declaration.result.type, true);
@@ -200,10 +202,12 @@ export const compileCopiedWitModel = (ir, settings = {}, { callables = false, ca
 		return `(list ${copy.scalarName === "nat" ? "u32" : "u8"})`;
 	};
 	const packageName = `lean-bridge:${name}@${version}`, exportName = `lean-bridge:${name}/api@${version}`, importName = `lean-bridge:${name}/native@${version}`;
-	const signatures = functions.map(fn => `  ${fn.witName}: func(${fn.parameters.map(parameter => `${parameter.witName}: ${parameter.copy.wit}`).join(", ")}) -> ${fn.resultCopy.wit};`).join("\n");
+	const signature = fn => `  ${fn.witName}: func(${fn.parameters.map(parameter => `${parameter.witName}: ${parameter.copy.wit}`).join(", ")}) -> ${fn.resultCopy.wit};`;
+	const signatures = functions.map(signature).join("\n");
+	const documented = functions.map(fn => witHelp(ir, fn) + signature(fn)).join("\n");
 	const resourceWit = resources.length ? resources.map(resource => `  resource ${resource.witName};`).join("\n") + "\n" : "";
 	const exportedTypes = [...types, ...resources];
-	const wit = `package ${packageName};\n\ninterface native {\n${types.map(copy => `  ${witType(copy)}`).join("\n")}\n${resourceWit}${signatures}\n}\n\ninterface api {\n${exportedTypes.length ? `  use native.{${exportedTypes.map(copy => copy.witName).join(", ")}};\n` : ""}${signatures}\n}\n\nworld ${name} {\n  import native;\n  export api;\n}\n`;
+	const wit = `package ${packageName};\n\ninterface native {\n${types.map(copy => `  ${witType(copy)}`).join("\n")}\n${resourceWit}${signatures}\n}\n\ninterface api {\n${exportedTypes.length ? `  use native.{${exportedTypes.map(copy => copy.witName).join(", ")}};\n` : ""}${documented}\n}\n\nworld ${name} {\n  import native;\n  export api;\n}\n`;
 	const resourceWat = resources.length ? resources.map(resource => `    (export "${resource.witName}" (type $resource${resource.index} (sub resource)))\n    (type $borrow${resource.index} (borrow $resource${resource.index}))\n    (type $own${resource.index} (own $resource${resource.index}))`).join("\n") + "\n" : "";
 	const typeBody = `    (type $limbs (list u32))\n${types.map(copy => {
 		const index = copy.witIndex ?? copy.index;

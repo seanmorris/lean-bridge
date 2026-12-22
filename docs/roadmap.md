@@ -285,6 +285,10 @@ The [Perl task example](consume/perl.md#tell-a-failed-task-from-an-error-it-retu
 shows how to handle a failure to start separately from an error returned
 as data.
 
+The [WIT interval example](consume/wit-wasi.md#inspect-an-interval-before-calling-lean)
+shows where the component describes the record fields and where Lean
+checks the relationship between them.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

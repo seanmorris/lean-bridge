@@ -86,6 +86,28 @@ See the [installed library-isolation checks](../evidence/wit-host-isolation-2026
 
 See the [ordinary installed acceptance](../evidence/native-wit-20260914.md) for the exercised types and failure paths.
 
+### Inspect an interval before calling Lean
+
+The [Intervals example](../../integrations/guarantees/consumers/README.md#check-an-interval-in-wit)
+uses the same Wasmtime session API as Cobalt. Open `wit/intervals.wit`
+in the extracted package and find `width` in `interface api`. The
+ordinary package calls its input `value`. The reviewed package calls
+it `interval`. Both use a record with two natural numbers, `lo` and `hi`.
+
+The record describes the fields, but it can't say that `lo` must be
+less than or equal to `hi`. The comments above `width` name the Lean
+constructor that checks that rule. Three theorems describe how it
+accepts and preserves the endpoints. A fourth, `Intervals.distance`,
+states that adding the width to the lower endpoint gives the upper one.
+Find their statements and axioms in `share/lean-bridge/component/binding-ir.json`
+under `lean-lang.org/checked-claims` on the `width` declaration.
+
+The [C client](../../integrations/guarantees/consumers/intervals-wit.c)
+passes 10 and 3 in that order. The call fails and leaves the output
+slot untouched. The client then measures a valid interval on the same
+session. When both endpoints match, the width is zero. WIT represents
+that natural number as an empty list of 32-bit words.
+
 ### Run an async application with guest-owned objects
 
 If your receipt lists `native-wit-object-task-v1`, extract the whole archive. Build your object provider against the `owner` world in `wit/deps/objects.wit` and your application against the `application` world in `wit/`. Its `run: async func() -> s64` can await Lean futures, read streams, and call synchronous operations on the same objects.

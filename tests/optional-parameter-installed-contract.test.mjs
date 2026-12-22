@@ -13,6 +13,7 @@ import {
 	, optionalParameterPythonPatterns, optionalParameterRubyPatterns
 	, optionalParameterTypescriptPatterns
 	, optionalParameterWitPatterns
+	, legacyOptionalParameterWitPatterns
 } from "./helpers/optional-parameter-installed-contract.mjs";
 import {
 	validateOptionalParameterLanguageClosure
@@ -35,14 +36,18 @@ word: func(arg0: u32) -> u32;
 word-default: func() -> u32;
 `;
 
-test("optional-parameter WIT contracts retain route-specific binders", () => {
-	for(const pattern of optionalParameterWitPatterns("ordinary"))
+test("current WIT calls expose value0 on both routes and archived calls retain their original names", () => {
+	for(const pattern of legacyOptionalParameterWitPatterns("ordinary"))
 		assert.match(ordinary, pattern);
 	const reviewed = ordinary.replaceAll("arg0", "value0");
-	for(const pattern of optionalParameterWitPatterns("reviewed"))
+	for(const pattern of legacyOptionalParameterWitPatterns("reviewed"))
 		assert.match(reviewed, pattern);
+	for(const route of ["ordinary", "reviewed"])
+	{
+		for(const pattern of optionalParameterWitPatterns(route)) assert.match(reviewed, pattern);
+		assert.doesNotMatch(ordinary, optionalParameterWitPatterns(route).at(-2));
+	}
 	assert.throws(() => optionalParameterWitPatterns("foreign"), /unknown/u);
-	assert.doesNotMatch(ordinary, optionalParameterWitPatterns("reviewed").at(-2));
 });
 
 test("optional PHP and TypeScript calls expose value0 even when the ABI slot is arg0", () => {

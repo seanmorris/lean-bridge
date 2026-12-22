@@ -1105,6 +1105,26 @@ checks that the original Perl exception reaches the caller when Lean
 propagates it. It also checks that callbacks stop when the task loses
 its last owner. Compare the [Retained results](perl-retained-evidence.json).
 
+## Check an interval in WIT
+
+Use wasm-tools 1.245.1, the Wasmtime 42.0.1 C API, and a C11 compiler.
+Set `LEAN_BRIDGE_WASM_TOOLS` to the executable and
+`LEAN_BRIDGE_WASMTIME_C_API` to the extracted SDK directory.
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/wit-intervals
+node "$clients/build.mjs" "$out" wit-wasi intervals
+node "$clients/wit.mjs" "$out"
+```
+
+The [runner](wit.mjs) checks the names in both the WIT source and
+compiled component. It verifies the four theorem references and runs
+the [installed client](intervals-wit.c) before and after moving the SDK.
+Compare the [results](wit-intervals-evidence.json). These local checks
+used `LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR=2.36`. The release default
+remains 2.38.
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

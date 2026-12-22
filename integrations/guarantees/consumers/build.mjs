@@ -36,9 +36,9 @@ const nativePins = {
 };
 const root = resolve(process.argv[2]);
 const target = process.argv[3] ?? "npm";
-const native = ["cargo", "c", "cpp", "php-native", "maven", "nuget", "pypi", "rubygems", "cpan"].includes(target);
+const native = ["cargo", "c", "cpp", "php-native", "maven", "nuget", "pypi", "rubygems", "cpan", "wit-wasi"].includes(target);
 if(!native && target !== "npm" && target !== "php-wasm")
-	throw new TypeError("Expected npm, php-native, php-wasm, cargo, c, cpp, maven, nuget, pypi, rubygems, or cpan");
+	throw new TypeError("Expected npm, php-native, php-wasm, cargo, c, cpp, maven, nuget, pypi, rubygems, cpan, or wit-wasi");
 await mkdir(root);
 const owned = {
 	borrow: [ownedRustBorrowSource, ownedRustBorrowConfiguration, ownedRustBorrowReviewedIr]

@@ -30,8 +30,16 @@ const routeBinder = route => {
  *
  * @param route - Ordinary or independently reviewed authoring route.
  */
-export const optionalParameterWitPatterns = route => {
-	const argument = routeBinder(route);
+export const optionalParameterWitPatterns = route => witPatterns(publicBinder(route));
+
+/**
+ * Match only archived declarations that predate public binder metadata.
+ *
+ * @param route - Producer's authoring route.
+ */
+export const legacyOptionalParameterWitPatterns = route => witPatterns(routeBinder(route));
+
+const witPatterns = argument => {
 	return Object.freeze(witDeclarations.flatMap(([name, input, output]) => [
 		new RegExp(`${name}: func\\(${argument}: ${input}\\) -> ${output};`, "u")
 		, new RegExp(`${name}-default: func\\(\\) -> ${output};`, "u")
@@ -40,7 +48,7 @@ export const optionalParameterWitPatterns = route => {
 
 /**
  * Both the Lean fixture and the independent review call the input value0.
- * The ordinary IR slot arg0 is not the current public PHP or TypeScript name.
+ * The ordinary IR slot arg0 is not the public WIT, PHP or TypeScript name.
  *
  * @param route - Authoring route to validate.
  */
