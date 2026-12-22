@@ -36,7 +36,9 @@ TypeScript now shows [parameter constraints and source locations](javascript-typ
 
 New npm builds can [identify a rejected field](javascript-typescript.md#find-the-rejected-field), even inside nested arrays. The interval example reports the row, column, and endpoint without including the customer’s values.
 
-You can [check inputs before calling a function](javascript-typescript.md#check-inputs-before-calling-a-function). We’ve tested intervals, balanced journal entries, and budget splits in installed npm packages. You can also [check a resource before transferring it](javascript-typescript.md#check-a-resource-before-transferring-it). The package checks ownership again when you use the resource. Next we’ll work on callbacks and editor help for more languages.
+You can [check inputs before calling a function](javascript-typescript.md#check-inputs-before-calling-a-function). We’ve tested intervals, balanced journal entries, and budget splits in installed npm packages. You can also [check a resource before transferring it](javascript-typescript.md#check-a-resource-before-transferring-it). The package checks ownership again when you use the resource.
+
+Packages with resources now [check callback replies](javascript-typescript.md#what-if-the-function-takes-a-callback) without running a callback in advance. Next we’ll extend those checks to packages that only pass copied data and functions, then work on editor help for more languages.
 
 ### Type conversions
 

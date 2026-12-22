@@ -172,6 +172,28 @@ const pending = checked.serial.create(saved);
 saved.dispose();
 assert.throws(() => checked.serial(pending));
 result.dispose();
+const inputRoot = api.newTicket(7n, "borrowed");
+const record = api.copyValue({
+  primary: inputRoot.get(), spare: { tag: "none" }, peers: [], history: [],
+  payload: { count: 0n, bytes: new Uint8Array() }
+}, { resultOf: "echoRecord" });
+let calls = 0, escaped;
+const token = checked.callbackRecord.create(record, value => {
+  calls++;
+  escaped = value.primary;
+  assert.equal(api.serial(escaped), 7n);
+  return value;
+});
+assert.equal(calls, 0);
+const observed = checked.callbackRecord(token);
+assert.equal(calls, 1);
+assert.throws(() => api.serial(escaped));
+assert.equal(api.serial(observed.get().primary), 7n);
+record.dispose();
+assert.throws(() => checked.callbackRecord(token));
+assert.equal(calls, 1);
+assert.throws(() => observed.get());
+inputRoot.dispose();
 api.close();`);
 		await consume(process.execPath, ["checked.mjs"]);
 		const observed = JSON.parse((await consume(process.execPath, ["call.mjs"])).stdout);

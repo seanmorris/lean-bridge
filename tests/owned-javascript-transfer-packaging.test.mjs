@@ -160,6 +160,38 @@ assert.equal(output.primary,output.peers[0]);
 assert.equal(api.serial(output.primary),42n);
 assert.throws(()=>checked.echoRecord(transfer));
 output.primary.dispose();
+function bundle() {
+  const primary = api.newTicket(42n, "transfer");
+  return { primary, spare: { tag: "none" }, peers: [primary], history: [], payload: { count: 1n, bytes: Uint8Array.of(7) } };
+}
+const callbackInput = bundle();
+const closure = api.newRecordCallback();
+const invalid = {...callbackInput,payload:{count:1,bytes:Uint8Array.of(7)}};
+assert.throws(()=>closure(invalid),{code:"validation.closure.argument",argument:0,path:["payload","count"]});
+const bad = checked.callbackRecord.tryCreate(callbackInput, async value => value);
+assert.equal(bad.ok,false);
+assert.equal(bad.error.code,"validation.callback.input");
+let calls = 0;
+const pending = checked.callbackRecord.create(callbackInput,value=>{
+  calls++;
+  assert.equal(api.serial(value.primary),42n);
+  return {...value,payload:{count:1,bytes:value.payload.bytes}};
+});
+assert.equal(calls,0);
+assert.throws(()=>checked.callbackRecord(pending),{code:"validation.callback.result",argument:1,path:["result","payload","count"]});
+assert.equal(calls,1);
+assert.ok(callbackInput.primary.disposed);
+const failure = new TypeError("application");
+const throwing = checked.callbackRecord.create(bundle(),()=>{throw failure;});
+assert.throws(()=>checked.callbackRecord(throwing),error=>error===failure);
+const token = checked.transferCallback.create(closure);
+const transferred = checked.transferCallback(token);
+assert.equal(closure.disposed,true);
+assert.throws(()=>checked.transferCallback(token));
+const good = checked.callbackRecord.create(bundle(),transferred);
+const result = checked.callbackRecord(good);
+assert.equal(api.serial(result.primary),42n);
+result.primary.dispose();transferred.dispose();
 api.close();`);
 		await consume(process.execPath, ["checked.mjs"]);
 		const observed = JSON.parse((await consume(process.execPath, ["call.mjs"])).stdout);

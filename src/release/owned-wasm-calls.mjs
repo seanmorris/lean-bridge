@@ -5,6 +5,7 @@
  * @file
  */
 import { assertOwnedWasmSpan } from "./owned-wasm-scalars.mjs";
+import { callbackValidationFailure } from "../abi/component-callables.mjs";
 import { createOwnedWasmValueBudget, createOwnedWasmValueCodec, ownedWasmValueLimits } from "./owned-wasm-values.mjs";
 import { createOwnedWasmRegistry } from "./owned-wasm-registry.mjs";
 import { createOwnedWasmBorrowRegistry } from "./owned-wasm-borrow-registry.mjs";
@@ -116,9 +117,12 @@ export const createOwnedWasmCalls = (module, suppliedLayout, bindings, options =
 			arena.push(pointer); return pointer;
 		};
 		frame.allocate = allocate;
+		const closure = identity && !identity.copy && !identity.retain;
 		const controls = { allocate
+			, path: callbacks || closure ? [] : null
+			, argument: null
 			, toToken: (type, value) => transferIndex >= 0 ? transfers.toToken(transferIndex, type, value)
-				: callbacks ? callbacks.toToken(type, value, frame, scope) : scope.toToken(type, value)
+				: callbacks ? callbacks.toToken(type, value, frame, scope, controls.argument, controls.path) : scope.toToken(type, value)
 			, claim: (pointer, bytes) => requireNative(native(() => bindings.claimAllocation(owner, pointer, bytes)) === 1, "allocation claim")
 			, fromToken: (type, token) => output.project(type, token)
 		};
@@ -146,7 +150,18 @@ export const createOwnedWasmCalls = (module, suppliedLayout, bindings, options =
 				}
 				if(i === 0 && identity && !identity.copy)
 					new DataView(module.HEAP8.buffer).setBigUint64(pointer, identity.token, true);
-				else codec.write(module, id, pointer, input, controls, budget);
+				else
+				{
+					controls.argument = closure ? i - 1 : i;
+					if(controls.path) controls.path.length = 0;
+					try
+					{ codec.write(module, id, pointer, input, controls, budget); }
+					catch(error)
+					{
+						if(poisoned || !closure && types.get(id).kind !== "callback") throw error;
+						throw callbackValidationFailure(error, closure ? "closure.argument" : "callback.input", controls.argument, controls.path);
+					}
+				}
 				new DataView(module.HEAP8.buffer).setUint32(argumentsPointer + i * 4, pointer, true);
 			}
 			transferIndex = -1;

@@ -155,6 +155,11 @@ export const createOwnedWasmValueCodec = layout => {
 				view(module).setUint32(address, target, true); address = target;
 			}
 			const key = type.element ? index : keyFor(type, field, index, frame.branch);
+			if(controls.path)
+			{
+				controls.path.length = depth;
+				controls.path.push(key);
+			}
 			stack.push({ type: child, pointer: address, value: dataField(value, key), depth: depth + 1 });
 		}
 	};

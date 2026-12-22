@@ -12,6 +12,41 @@ export const componentCallableDispatch = "scalar-callable-frame-v1";
 export const componentCallableCapacity = 1024;
 export const componentCallableDepth = 64;
 
+const asyncFunction = Object.getPrototypeOf(async () => {});
+const asyncGenerator = Object.getPrototypeOf(
+	/** Identify asynchronous generators without running user code. */
+	async function*() {}
+);
+
+/**
+ * Reject known asynchronous implementations without calling them. Ordinary
+ * functions can still return a promise, so their replies must be checked too.
+ *
+ * @param value - Host function offered for a synchronous callback slot.
+ */
+export const assertSynchronousCallback = value => {
+	if(typeof value !== "function" || [asyncFunction, asyncGenerator].includes(Object.getPrototypeOf(value)))
+		throw new TypeError("Expected a synchronous callback");
+};
+
+/**
+ * Label conversion failures only. Exceptions from the application itself
+ * cross the call frame unchanged, even if the application throws a TypeError.
+ *
+ * @param cause - Original conversion failure.
+ * @param code - Direction in which the conversion failed.
+ * @param argument - Zero-based callback or closure argument position.
+ * @param path - Field names and indexes relative to that position.
+ */
+export const callbackValidationFailure = (cause, code, argument, path) => {
+	if(!(cause instanceof TypeError || cause instanceof RangeError) || cause.kind === "validation") return cause;
+	const Failure = cause instanceof RangeError ? RangeError : TypeError;
+	return Object.assign(new Failure(cause.message, { cause }), {
+		kind: "validation", code: "validation." + code, argument
+		, path: Object.freeze([...path])
+	});
+};
+
 /**
  * Canonical input for the shared signature-key digest.
  *

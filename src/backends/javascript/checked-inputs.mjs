@@ -33,24 +33,9 @@ export const copiedCheckSites = ir => {
 		&& !ir.declarations.some(other => other !== item && other.name === item.name));
 };
 
-// Owned calls use the same decoder for validation and execution. A callback
-// cannot be checked by calling it ahead of time.
-const ownedCheckSites = ir => {
-	const definitions = new Map(ir.types.map(type => [type.id, type]));
-	const callable = (type, seen) => {
-		if(type.kind === "apply") return type.arguments.some(child => callable(child, seen));
-		if(type.kind !== "named" || seen.has(type.id)) return false;
-		seen.add(type.id);
-		const definition = definitions.get(type.id);
-		if(definition.kind === "callback") return true;
-		if(definition.kind === "alias") return callable(definition.target, seen);
-		const fields = definition.kind === "variant"
-			? definition.cases.flatMap(item => item.fields) : definition.fields ?? [];
-		return fields.some(field => callable(field.type, seen));
-	};
-	return ir.declarations.filter(item => (item.receiver || item.parameters.length)
-		&& ![item.receiver, ...item.parameters].some(input => input && callable(input.type, new Set())));
-};
+// Registering a host callback validates its shape and recovery value. Its
+// body runs only when Lean calls it during the actual operation.
+const ownedCheckSites = ir => ir.declarations.filter(item => item.receiver || item.parameters.length);
 
 // Keep the raw copy private. Reapplying a pure constructor to that original
 // input is safe; applying it to its own normalized output need not be.

@@ -168,7 +168,19 @@ try {
 
 Checking copies ordinary fields, such as a list of prices, but keeps a reference to each resource. If two fields refer to the same ticket, they still do after the check. A rejected check leaves the ticket with you.
 
-The package checks ownership again when you use the token. A second transfer fails, as does a read after you close the owner of a borrowed ticket. If you need an independent ticket, call `retain()` while the original is still valid, then check that copy. For functions that take callbacks, use the regular entry point.
+The package checks ownership again when you use the token. A second transfer fails, as does a read after you close the owner of a borrowed ticket. If you need an independent ticket, call `retain()` while the original is still valid, then check that copy.
+
+#### What if the function takes a callback?
+
+In a package with resources, `create` checks that a callback can be passed to Lean. It doesn’t run the callback to find out what it returns. The package checks the reply when Lean asks for it. Use a synchronous function. A promise can’t serve as its reply.
+
+For example, suppose your callback is the second argument and returns a ticket record with a number where Lean expects a `bigint`. The error tells you where to look:
+
+- `code: "validation.callback.result"` identifies the callback’s return value.
+- `argument: 1` identifies the second argument, counting from zero.
+- `path: ["result", "payload", "count"]` points to the `count` field inside `payload`.
+
+If the callback throws, you get the original exception. If you call a function returned by Lean with the wrong field type, look for `validation.closure.argument` instead. A transfer that already happened before a callback failed still counts. Keep a separate copy with `retain()` if you need to retry.
 
 ### Synchronous Lean IO
 
