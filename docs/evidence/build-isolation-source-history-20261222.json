@@ -1,6 +1,6 @@
 {
   "baseline": "28cb74030df393d07bd3684759538bc86ee5ce13",
-  "release": "fabeab349e05d790e9a270374ae5866d27bc4177",
+  "release": "71febd7c1b86b9b03b38b8f241b5dfca1443415f",
   "schemaVersion": 1,
   "updates": [
     {
@@ -416,6 +416,23 @@
       ],
       "path": "containers/builder/manifest.json",
       "previousSha256": "43ddbf28f5fcb7cc3a40244676f778cb6d9bda8b3ff26718e68e685f349a2599"
+    },
+    {
+      "currentSha256": "0ee663ad0ab8cfc7532755c608cfa808bf5089818c22e6cb809f20a8a8459252",
+      "edits": [
+        {
+          "current": "The published gallery packages were built on the host with the local author SDK, so this rebuild selects `LEAN_BRIDGE_BUILD_BACKEND=host` to reproduce them. They are demonstration builds, not release builds, and have not yet been rebuilt in Docker or Nix.\n\n",
+          "previous": "",
+          "start": 814
+        },
+        {
+          "current": "export LEAN_BRIDGE_BUILD_BACKEND=host\n",
+          "previous": "export LEAN_BRIDGE_BUILD_BACKEND=auto\n",
+          "start": 1285
+        }
+      ],
+      "path": "demos/packages.md",
+      "previousSha256": "3bc4458cb38d5a53b44425e3407a6e7270964e8d5394d2c38a6c9367326a06d9"
     },
     {
       "currentSha256": "0760df86dcd09e9fb2eff4f14cfccbcef6567f686638c0d5dfab5a5241e7cddf",
