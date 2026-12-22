@@ -933,6 +933,11 @@
       "minutes": 0.25,
       "sampledInShard": 8
     },
+    "tests/ci-build-backend.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
     "tests/cli-contract.test.mjs": {
       "basis": "unobserved-under-sampling-interval",
       "job": 129026259239,
@@ -10241,7 +10246,7 @@
     "attempt": 1,
     "extractedAt": "2026-12-14T00:38:18Z",
     "extractedBy": "Codex (closed-profile repair; unobserved tests retain conservative default floor)",
-    "floorRows": 1093,
+    "floorRows": 1094,
     "headSha": "cbe7c6c5da156fb999660b65c883891b73438ef2",
     "jobs": {
       "1": 129651120931,
@@ -10283,6 +10288,7 @@
         "tests/candidate-wit-direct-fin-inputs.test.mjs",
         "tests/candidate-zend-direct-fin-inputs.test.mjs",
         "tests/candidate-zend-refined-callbacks.test.mjs",
+        "tests/ci-build-backend.test.mjs",
         "tests/component-nominal-subtype-history.test.mjs",
         "tests/component-nominal-subtype.test.mjs",
         "tests/dotnet-host-worker-wire.test.mjs",
