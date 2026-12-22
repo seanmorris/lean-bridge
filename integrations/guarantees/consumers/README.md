@@ -383,6 +383,19 @@ for the installed signatures and outputs. The client also distinguishes
 a zero group size from an oversized table, checks the saved copy after
 editing the original, and tries to pass a table where one group is required.
 
+## Check borrowed and transferred C++ values
+
+```sh
+clients=integrations/guarantees/consumers
+node "$clients/build.mjs" "$work/cpp-owned" cpp borrow transfer
+node "$clients/cpp-owned.mjs" "$work/cpp-owned"
+```
+
+The client compiles the [guide exercises](../../../docs/consume/cpp.md#transferred-inputs)
+and [ownership tests](tickets.cpp) with both sets of installed headers.
+It checks repeated references, expired tickets, nested resources, callback
+exceptions, and recovery. Compare the four [recorded results](cpp-owned-evidence.json).
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

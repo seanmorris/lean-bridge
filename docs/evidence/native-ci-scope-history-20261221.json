@@ -845,12 +845,22 @@
       "previousSha256": "b7ea1873af7c8dd19aa60ca7477e50bf75490c616e2bb5bca7f6055150c3e777"
     },
     {
-      "currentSha256": "9a4a8b05679fa91b53ea5e6b6a9df1f64a7206d74f3372e24848126ef53df0fb",
+      "currentSha256": "6924d5f49422f9def3a582b040c41d01c4d8c8e37908fc93a86218310f1a76d3",
       "edits": [
         {
           "current": "## Check an interval before using it\n\nThe [Intervals example](../../integrations/guarantees/intervals/Intervals.lean)\nexpects two natural numbers in order. If you need the width immediately,\ncall `api::width({3, 10})`. If you want to check an entry on a form and\ncalculate later, use `try_new`. You get either a private copy of the inputs\nor an issue you can show the user.\n\n```cpp\n#include <intervals.hpp>\n#include <iostream>\n\nnamespace api = lean_bridge::intervals;\nusing Width = api::checked::width_input;\n\nint main() {\n    api::Interval range{3, 10};\n    auto result = Width::try_new(range);\n    if (auto* issue = std::get_if<api::checked::Issue>(&result)) {\n        if (issue->code == \"interval.reversed\")\n            std::cerr << \"The upper endpoint is below the lower endpoint.\\n\";\n        return 1;\n    }\n    auto saved = std::get<Width>(std::move(result));\n    range.hi = 20;\n    std::cout << \"Saved width: \" << saved.call() << '\\n';\n    std::cout << \"Current width: \" << api::width(range) << '\\n';\n}\n```\n\nThe program prints `Saved width: 7` and `Current width: 17`. Move a checked\ninput to give it to another part of your program. You can’t copy it.\nCalling `call()` on the old object after a move throws `std::logic_error`.\nThe new owner releases the copy automatically, even when an exception\nleaves the function. The operation still runs its normal input checks.\n\nTry `{10, 3}`. The constructor rejects the pair before calculating a width.\nThe issue identifies argument zero, code `interval.reversed`, and field\n`hi`. For `api::checked::widths_input`, a path of `[1, 2, \"hi\"]` means the\nupper endpoint in the second row, third column. Use `std::get_if<size_t>`\nfor an index and `std::get_if<std::string>` for a field.\n\nOnly `Kind::rejected` means a Lean predicate failed. A negative natural\nnumber fails conversion first. If you prefer exceptions, `Width::make(range)`\nthrows `api::checked::Failure` with the same `issue` on failure.\nLook above `width` in `intervals.hpp` for the theorems about building an\ninterval and the separate theorem about calculating its width.\n\n## Use fixed-width integers\n\nThese examples use Lean’s `UInt32`. You pass ordinary `uint32_t` values.\nNeither package needs Boost.Multiprecision or GMP.\n\n### Reserve seats\n\nA group of ten wants a ride in an eight-seat van. The\n[Capacity package](../../integrations/guarantees/consumers/Capacity.lean)\ntakes the smaller of the group size and the available seats.\n\n```cpp\n#include <capacity.hpp>\n#include <iostream>\n\nnamespace api = lean_bridge::capacity;\n\nint main() {\n    auto seats = api::reserve(10, api::empty_van());\n    std::cout << \"Seats reserved: \" << seats << '\\n';\n}\n```\n\nThis prints `Seats reserved: 8`. In `capacity.hpp`, the comment above\n`reserve` names `Capacity.fits`, which proves the result never exceeds\nthe available seats. Both inputs can be any `UInt32`, so there’s no\nseparate input check.\n\n### Check a table of groups\n\nThe [Parties package](../../integrations/guarantees/consumers/Parties.lean)\nrequires at least one person per group. The leader takes one seat. How\nmany guests does each group bring?\n\n```cpp\n#include <parties.hpp>\n#include <iostream>\n\nnamespace api = lean_bridge::parties;\n\nint main() {\n    std::vector<std::vector<uint32_t>> bookings{{4, 1}, {3, 8}};\n    auto saved = api::checked::rows_input::make(bookings);\n    auto guests = saved.call();\n    std::cout << \"Guests in the last group: \" << guests[1][1] << '\\n';\n}\n```\n\nThe last group brings seven guests. Change `8` to `0` and `make` throws\n`api::checked::Failure`. Its issue has the code `validation.rejected` and\npath `[1, 1]`. Use `try_new` instead to handle it without an exception.\nIf the table is too large, the issue has kind `budget` and no rejection\ncode. Split the table into smaller batches before trying again.\n\n",
           "previous": "",
           "start": 3463
+        },
+        {
+          "current": "Use `checked::check_retain_ticket(input)` to check the ticket without\ngiving it up. Pass the ticket by reference, without `std::move`. The check\nreturns a status and does not run the operation or any callback. The\noperation checks again when you call it.\n\nTry inserting these lines before `auto output`:\n\n```cpp\n    assert(api::checked::check_retain_ticket(input) == OWNED_AGGREGATES_OK);\n    assert(api::serial(input) == 41);\n```\n\n",
+          "previous": "",
+          "start": 45820
+        },
+        {
+          "current": "Checking the borrowed ticket doesn't extend its lifetime. After the\nowner closes, the check reports `OWNED_AGGREGATES_CLOSED`. The independent\ncopy in `kept` still prints `42`.\n\nReplace `owner.close();` with these lines to see the change:\n\n```cpp\n    assert(api::checked::check_retain_ticket(borrowed) == OWNED_AGGREGATES_OK);\n    owner.close();\n    assert(api::checked::check_retain_ticket(borrowed) == OWNED_AGGREGATES_CLOSED);\n```\n\n",
+          "previous": "",
+          "start": 47709
         }
       ],
       "path": "docs/consume/cpp.md",
@@ -1238,7 +1248,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "642d9706639922039da107565d6ed687ab8250916228114152bf799ffb6f5acd",
+      "currentSha256": "04e5d88d6c298ece6e2d8173bbcd3499af3e52d05f4de7f680e664dddb748f5b",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -2366,7 +2376,7 @@
           "start": 257058
         },
         {
-          "current": "          \"sha256\": \"9a4a8b05679fa91b53ea5e6b6a9df1f64a7206d74f3372e24848126ef53df0fb\"\n",
+          "current": "          \"sha256\": \"6924d5f49422f9def3a582b040c41d01c4d8c8e37908fc93a86218310f1a76d3\"\n",
           "previous": "          \"sha256\": \"cb9805291411cb5c2321f63286d3f05655de75d45dad95042e94f51d6dab7402\"\n",
           "start": 257207
         },
@@ -5386,7 +5396,7 @@
           "start": 953210
         },
         {
-          "current": "          \"sha256\": \"8e1b826e4726ef55973cbe022adde4b37078b61147d263e4b6bc1fdfdc228778\"\n",
+          "current": "          \"sha256\": \"27a113904a4534fb023d09b5449c048d7a951035df54e810c9ddf14e66cdab08\"\n",
           "previous": "          \"sha256\": \"a3ee91f5f195665576f2639cf7b60de0d7f197df6f572c367e06aafcbe1d189e\"\n",
           "start": 954167
         },
@@ -11728,6 +11738,80 @@
       "previousSha256": "5d6606ec06aeed5971cde7d68aebfae0e71cff91c22d2c4eaa6bb3923d3336ea"
     },
     {
+      "currentSha256": "37859c37a6c8537bd5aafa10b4cd1ec56e4ec308d0fb79323f779d0ff4428245",
+      "edits": [
+        {
+          "current": "import { publicSlots, cComment } from \"../c/editor.mjs\";\nimport { editorOverview } from \"../../binding-ir/editor-docs.mjs\";\n\n// An owned argument is only valid for as long as its underlying lease.\n// Describe the real handoff separately from the non-consuming inspection.\nconst ownedHelp = (ir, declaration, names, item, sig, result) => {\n\tconst lines = editorOverview(ir, declaration, names);\n\tfor(const [i, name] of names.entries())\n\t{\n\t\tconst note = item.transfers?.includes(i) ? \"Transfers ownership when Lean receives the input, even if the call later fails.\"\n\t\t\t: item.anchor === i ? \"Keep this owner alive while using the borrowed result.\"\n\t\t\t\t: sig.host[i] || sig.records[i] ? \"Lean may call back during this operation. Callback arguments expire when it returns.\"\n\t\t\t\t\t: \"Read during the call.\";\n\t\tlines.push(\"@param \" + name + \" \" + note);\n\t}\n\tif(result !== \"void\") lines.push(item.anchor === undefined ? \"@return A value owned by the caller.\"\n\t\t: \"@return A view borrowed from \" + names[item.anchor] + \".\");\n\tlines.push(\"@throws Error for an expired owner, an invalid input, or a native failure.\");\n\tif(sig.host.some(Boolean) || sig.records.some(Boolean)) lines.push(\"Exceptions from the callback propagate to the caller.\");\n\treturn cComment(lines);\n};\n",
+          "previous": "",
+          "start": 548
+        },
+        {
+          "current": "\tconst signature = (item, offset = 0, qualified = \"\", names = null, inspect = false) => {\n\t\tconst name = i => names?.[i] ?? \"a\" + i;\n",
+          "previous": "\tconst signature = (item, offset = 0, qualified = \"\") => {\n",
+          "start": 8596
+        },
+        {
+          "current": "\t\t\t\treturn `${host[index + offset] || records[index + offset] ? `F${index + offset}&&` : !inspect && item.transfers?.includes(index + offset) ? `${hostType}&&` : `const ${hostType}&`} ${name(index + offset)}`;\n",
+          "previous": "\t\t\t\treturn `${host[index + offset] || records[index + offset] ? `F${index + offset}&&` : item.transfers?.includes(index + offset) ? `${hostType}&&` : `const ${hostType}&`} a${index + offset}`;\n",
+          "start": 9936
+        },
+        {
+          "current": "\t\t\t, arguments: params.slice(offset).map((_, index) => host[index + offset] || records[index + offset] ? `std::forward<F${index + offset}>(${name(index + offset)})` : !inspect && item.transfers?.includes(index + offset) ? `std::move(${name(index + offset)})` : name(index + offset)).join(\", \") };\n",
+          "previous": "\t\t\t, arguments: params.slice(offset).map((_, index) => host[index + offset] || records[index + offset] ? `std::forward<F${index + offset}>(a${index + offset})` : item.transfers?.includes(index + offset) ? `std::move(a${index + offset})` : `a${index + offset}`).join(\", \") };\n",
+          "start": 10163
+        },
+        {
+          "current": "\t\t\t, \"  auto *session = call.state->require();\"] : [];\n\t\tconst views = [\"  OwnedCall call(current_state());\"\n",
+          "previous": "\t\t\t, \"  auto *session = call.state->require();\", \"  moves.arm();\"] : [];\n\t\tcalls.push(...sig.prefix, `inline ${callResult(item)} owned_invoke${index}(${sig.parameters}) {`\n\t\t\t, \"  OwnedCall call(current_state());\"\n",
+          "start": 11340
+        },
+        {
+          "current": "\t\t\t\t: `  ${sig.descriptors[i] ? `OwnedCallbackView${param.index}<${sig.wrapped[i] ? `const ${param.hostName}` : `std::remove_reference_t<F${i}>`}> view${i}(${argument(i)}, call);` : `OwnedView${param.index} view${i}(${argument(i)}, call.state);`}`)];\n\t\tconst anchor = item.anchor !== undefined ? [`  auto *anchor = ValueAccess::lease(a${item.anchor}, call.state)->owner(call.state);`] : [];\n\t\tconst inputs = inspect => (moving.length ? \"session\" : \"call.state->require()\") + sig.params.map((param, i) => {\n\t\t\tif(!moving.includes(i))\n\t\t\t\treturn `, ${sig.descriptors[i] || !param.leaf ? \"&\" : \"\"}view${i}${sig.records[i] ? \"->\" : \".\"}value${item.anchor === i ? \", anchor\" : \"\"}`;\n\t\t\tconst slot = `moves.owner(${moving.indexOf(i)})`;\n\t\t\tconst owner = !inspect ? slot : wholeOwners ? `ValueAccess::lease(a${i}, call.state)->owner(call.state)` : \"*\" + slot;\n\t\t\treturn `, ${param.leaf ? \"\" : \"&\"}${wholeOwners ? `view${i}.value` : `moved${i}`}, ${owner}`;\n\t\t}).join(\"\");\n\t\tcalls.push(...sig.prefix, `inline ${callResult(item)} owned_invoke${index}(${sig.parameters}) {`\n\t\t\t, ...views\n",
+          "previous": "\t\t\t\t: `  ${sig.descriptors[i] ? `OwnedCallbackView${param.index}<${sig.wrapped[i] ? `const ${param.hostName}` : `std::remove_reference_t<F${i}>`}> view${i}(${argument(i)}, call);` : `OwnedView${param.index} view${i}(${argument(i)}, call.state);`}`)\n",
+          "start": 11928
+        },
+        {
+          "current": "\t\t\t, ...anchor, ...anchor.length ? [\"  output.anchored_result = true;\"] : []\n\t\t\t, ...prepare, ...moving.length ? [\"  moves.arm();\"] : []\n\t\t\t, `  const auto status = ${item.cName}(${inputs(false)}, &returned, &output.owner.value);`\n",
+          "previous": "\t\t\t, ...item.anchor !== undefined ? [`  auto *anchor = ValueAccess::lease(a${item.anchor}, call.state)->owner(call.state);`, \"  output.anchored_result = true;\"] : []\n\t\t\t, ...prepare\n\t\t\t, `  const auto status = ${item.cName}(${moving.length ? \"session\" : \"call.state->require()\"}${sig.params.map((param, i) => moving.includes(i)\n\t\t\t\t? `, ${param.leaf ? \"\" : \"&\"}${wholeOwners ? `view${i}.value` : `moved${i}`}, moves.owner(${moving.indexOf(i)})`\n\t\t\t\t: `, ${sig.descriptors[i] || !param.leaf ? \"&\" : \"\"}view${i}${sig.records[i] ? \"->\" : \".\"}value${item.anchor === i ? \", anchor\" : \"\"}`).join(\"\")}, &returned, &output.owner.value);`\n",
+          "start": 13075
+        },
+        {
+          "current": "",
+          "previous": "\t\t\tconst pub = signature(item, 0, \"detail::\").prefix;\n",
+          "start": 13806
+        },
+        {
+          "current": "\t\t\tconst name = entry.cName.slice(p.length + 1);\n\t\t\tconst declaration = ir.declarations.find(d => d.id === entry.id);\n\t\t\tconst names = publicSlots(declaration, p, true, [\"detail\", \"checked\", \"std\", \"boost\", \"intptr_t\", \"uintptr_t\"]);\n\t\t\tconst pub = signature(item, 0, \"detail::\", names);\n\t\t\tif(names) exports.push(ownedHelp(ir, declaration, names, item, sig, callResult(item)));\n\t\t\texports.push(...pub.prefix, `inline ${callResult(item)} ${name}(${pub.parameters}) {`\n\t\t\t\t, `  return detail::owned_invoke${index}(${pub.arguments});`, \"}\");\n\t\t\tif(!c.checks?.has(item.cName)) return;\n\t\t\tconst probe = signature(item, 0, \"\", null, true);\n\t\t\tcalls.push(...probe.prefix, `inline ${p}_status owned_probe${index}(${probe.parameters}) {`\n\t\t\t\t, ...views, ...anchor, ...prepare\n\t\t\t\t, `  return ${item.cName}_check(${inputs(true)});`, \"}\");\n\t\t\tconst check = signature(item, 0, \"detail::\", names, true);\n\t\t\texports.push(\"namespace checked {\"\n\t\t\t\t, \"/** Check inputs without running the operation, calling a callback, or moving an owner.\"\n\t\t\t\t, \" * A successful check does not extend a borrow. The operation checks again. */\"\n\t\t\t\t, ...check.prefix, `[[nodiscard]] inline ${p}_status check_${name}(${check.parameters}) noexcept {`\n\t\t\t\t, `  try { return detail::owned_probe${index}(${check.arguments}); }`\n\t\t\t\t, \"  catch (const Error& error) { return error.status; }\"\n\t\t\t\t, `  catch (const std::bad_alloc&) { return ${m}_ALLOCATION_FAILED; }`\n\t\t\t\t, `  catch (const std::length_error&) { return ${m}_LIMIT; }`\n\t\t\t\t, `  catch (...) { return ${m}_RUNTIME_UNAVAILABLE; }`, \"}\", \"}\");\n",
+          "previous": "\t\t\texports.push(...pub, `inline ${callResult(item)} ${entry.cName.slice(p.length + 1)}(${sig.parameters}) {`\n\t\t\t\t, `  return detail::owned_invoke${index}(${sig.arguments});`, \"}\");\n",
+          "start": 13896
+        }
+      ],
+      "path": "src/backends/cpp/owned-callables.mjs",
+      "previousSha256": "c82997c1fab05d712f3bfff8de8e0e9b00d9dd22ed92bc4641d3d85a72b5adde"
+    },
+    {
+      "currentSha256": "e0370228ecac92882d50f1dd1825afa8d5f278655fd60854dd8eb98fe3b3fe4f",
+      "edits": [
+        {
+          "current": "import { parameterNamesKey } from \"../../binding-ir/public-parameters.mjs\";\n",
+          "previous": "",
+          "start": 304
+        },
+        {
+          "current": "\tconst inputChecks = ir.declarations.some(d => d.source.extensions[parameterNamesKey]);\n\tconst options = { hostCallbacks, transferredInputs, anchoredResults, receiverExports, callbackResultAnchors, inputChecks };\n",
+          "previous": "\tconst options = { hostCallbacks, transferredInputs, anchoredResults, receiverExports, callbackResultAnchors };\n",
+          "start": 2121
+        },
+        {
+          "current": "\tif(c.checks?.size) occupied.add(\"checked\");\n",
+          "previous": "",
+          "start": 3318
+        }
+      ],
+      "path": "src/backends/cpp/owned-values.mjs",
+      "previousSha256": "aa05a19ff90f7c9f0dc44b59df233939d4d5a1b11583edc80ee4e3733f8e15e0"
+    },
+    {
       "currentSha256": "ca11d6ecff7c2a65a1e364b204793f9d71892b0372a80ad1177bb25d3d3ba7d1",
       "edits": [
         {
@@ -15280,12 +15364,22 @@
       "previousSha256": "03fb90240e7076a63830d681783562f9689c9d837b416e596008f0a1b1252a0f"
     },
     {
-      "currentSha256": "8e1b826e4726ef55973cbe022adde4b37078b61147d263e4b6bc1fdfdc228778",
+      "currentSha256": "27a113904a4534fb023d09b5449c048d7a951035df54e810c9ddf14e66cdab08",
       "edits": [
         {
-          "current": "test(\"C++ checked factories separate validation from calls and reject malformed diagnostics\", async t => {\n\tconst input = nativeMetadataFixture(), declaration = input.metadata.modules[0].declarations[0];\n\tconst base = declaration.projection.result;\n\tdeclaration.projection.parameters[0].type = {\n\t\tkind: \"refinement\", base, abi: base.abi\n\t\t, predicate: { kind: \"subtype\", constructor: \"Sample.check\" }\n\t};\n\tconst component = { id: \"sample@1.0.0\", name: \"sample\", version: \"1.0.0\" };\n\tconst { bindingIr: ir } = createNativeModel({ ...input, component }, { refinements: true });\n\tassert.doesNotMatch(generateCppBindingPackage(ir)[\"include/sample.hpp\"], /namespace checked/u);\n\tir.declarations[0].source.extensions[\"lean-lang.org/parameter-names\"] = [\"class\"];\n\tir.declarations[0].documentation.summary = \"A */ comment with @param injected.\";\n\tconst directory = await mkdtemp(join(tmpdir(), \"cpp-checked-\"));\n\tt.after(() => rm(directory, { recursive: true, force: true }));\n\tconst hpp = generateCppBindingPackage(ir)[\"include/sample.hpp\"];\n\tassert.match(hpp, /@param class_ Checked by Sample\\.check/u);\n\tassert.doesNotMatch(hpp, /@param injected/u);\n\tconst symbol = hpp.match(/extern \"C\" sample_status (lb_checked_\\w+)/u)[1];\n\tawait writeFile(join(directory, \"sample.h\"), generateCBindingPackage(ir)[\"include/sample.h\"]);\n\tawait writeFile(join(directory, \"sample.hpp\"), hpp);\n\tawait writeFile(join(directory, \"main.cpp\"), String.raw`#include \"sample.hpp\"\n#include <cassert>\nnamespace api = lean_bridge::sample;\nusing Input = api::checked::increment_input;\nusing api::checked::Kind;\nusing api::checked::Issue;\nint calls, checks;\nconst char* refusal;\nextern \"C\" sample_status ${symbol}(void*, uint32_t, uint32_t* out, sample_error*, int only, const char** issue) {\n  ++checks;\n  assert(!out && only == 1);\n  *issue = refusal;\n  return refusal ? SAMPLE_STATUS_INVALID_ARGUMENT : SAMPLE_STATUS_OK;\n}\nextern \"C\" sample_status sample_increment(uint32_t value, uint32_t* out, sample_error*) {\n  ++calls;\n  *out = value + 1;\n  return SAMPLE_STATUS_OK;\n}\nint main() {\n  auto saved = Input::make(4);\n  assert(checks == 1 && calls == 0);\n  assert(saved.call() == 5 && calls == 1);\n  for (auto bad : {\"\", \"[]\", R\"([1,\"validation.rejected\",[],{}])\",\n         R\"([0,\"unknown\",[\"hi\"],{}])\", R\"([0,\"validation.rejected\",[01],{}])\",\n         R\"([0,\"validation.fin\",[],{\"boundArgument\":0}])\",\n         R\"([0,\"validation.rejected\",[],{}]garbage)\"}) {\n    refusal = bad;\n    assert(std::get<Issue>(Input::try_new(3)).kind == Kind::malformed);\n  }\n  refusal = R\"([0,\"validation.rejected\",[2,\"value\"],{}])\";\n  auto issue = std::get<Issue>(Input::try_new(3));\n  assert(issue.kind == Kind::rejected && issue.path.size() == 2);\n  assert(std::get<size_t>(issue.path[0]) == 2 && std::get<std::string>(issue.path[1]) == \"value\");\n  auto fin = api::detail::decode_issue(R\"([1,\"validation.fin\",[],{\"boundArgument\":0}])\", 2, {});\n  assert(fin.kind == Kind::rejected && fin.bound_argument == 0);\n  assert(api::detail::decode_issue(R\"([0,\"validation.fin\",[],{\"bound\":\"42\"}])\", 1, {}).bound == \"42\");\n  assert(calls == 1);\n  refusal = nullptr;\n  assert(Input::make(8).call() == 9 && calls == 2);\n}\n`);\n\tconst executable = join(directory, \"consumer\");\n\tawait run(\"c++\", [\"-std=c++20\", \"-Wall\", \"-Wextra\", \"-Werror\", join(directory, \"main.cpp\"), \"-o\", executable]);\n\tawait run(executable);\n});\n\n",
+          "current": "import { dirname, join } from \"node:path\";\n",
+          "previous": "import { join } from \"node:path\";\n",
+          "start": 246
+        },
+        {
+          "current": "import { generateOwnedCppPackage } from \"../src/backends/cpp/owned-package.mjs\";\nimport { ownedCppBorrowReviewedIr } from \"./helpers/owned-cpp-borrow-fixture.mjs\";\n",
           "previous": "",
-          "start": 791
+          "start": 635
+        },
+        {
+          "current": "test(\"C++ owned checks keep names safe and validate without arming a move\", async t => {\n\tconst ir = ownedCppBorrowReviewedIr();\n\tconst flags = { transferredInputs: true, anchoredResults: true };\n\tassert.doesNotMatch(generateOwnedCppPackage(ir, flags).header, /namespace checked/u);\n\tfor(const d of ir.declarations)\n\t\td.source.extensions[\"lean-lang.org/parameter-names\"] = d.parameters.map((s, i) => [\"detail\", \"std\", \"checked\"][i] ?? s.name);\n\tconst generated = generateOwnedCppPackage(ir, flags);\n\tassert.match(generated.header, /check_mixed_ticket\\(const Value<Ticket>& detail_, const Value<Ticket>& std_\\) noexcept/u);\n\tconst probes = generated.header.match(/inline owned_aggregates_status owned_probe\\d+\\([^]*?\\n\\}/gu);\n\tassert.equal(probes.length, generated.c.checks.size);\n\tfor(const code of probes)\n\t{\n\t\tassert.match(code, /return owned_aggregates_\\w+_check\\(/u);\n\t\tassert.doesNotMatch(code, /moves\\.arm\\(|std::move\\(/u);\n\t}\n\tconst directory = await mkdtemp(join(tmpdir(), \"cpp-preflight-\"));\n\tt.after(() => rm(directory, { recursive: true, force: true }));\n\tfor(const [path, source] of Object.entries({ ...generated.files, [\"include/\" + generated.c.prefix + \".h\"]: generated.c.header }))\n\t{\n\t\tawait mkdir(dirname(join(directory, path)), { recursive: true });\n\t\tawait writeFile(join(directory, path), source);\n\t}\n\tawait run(\"c++\", [\n\t\t\"-std=c++20\", \"-Wall\", \"-Wextra\", \"-Werror\", \"-pthread\"\n\t\t, \"-I\", \"include\", \"-fsyntax-only\", \"src/\" + generated.c.prefix + \".cpp\"\n\t], { cwd: directory });\n});\n\ntest(\"C++ checked factories separate validation from calls and reject malformed diagnostics\", async t => {\n\tconst input = nativeMetadataFixture(), declaration = input.metadata.modules[0].declarations[0];\n\tconst base = declaration.projection.result;\n\tdeclaration.projection.parameters[0].type = {\n\t\tkind: \"refinement\", base, abi: base.abi\n\t\t, predicate: { kind: \"subtype\", constructor: \"Sample.check\" }\n\t};\n\tconst component = { id: \"sample@1.0.0\", name: \"sample\", version: \"1.0.0\" };\n\tconst { bindingIr: ir } = createNativeModel({ ...input, component }, { refinements: true });\n\tassert.doesNotMatch(generateCppBindingPackage(ir)[\"include/sample.hpp\"], /namespace checked/u);\n\tir.declarations[0].source.extensions[\"lean-lang.org/parameter-names\"] = [\"class\"];\n\tir.declarations[0].documentation.summary = \"A */ comment with @param injected.\";\n\tconst directory = await mkdtemp(join(tmpdir(), \"cpp-checked-\"));\n\tt.after(() => rm(directory, { recursive: true, force: true }));\n\tconst hpp = generateCppBindingPackage(ir)[\"include/sample.hpp\"];\n\tassert.match(hpp, /@param class_ Checked by Sample\\.check/u);\n\tassert.doesNotMatch(hpp, /@param injected/u);\n\tconst symbol = hpp.match(/extern \"C\" sample_status (lb_checked_\\w+)/u)[1];\n\tawait writeFile(join(directory, \"sample.h\"), generateCBindingPackage(ir)[\"include/sample.h\"]);\n\tawait writeFile(join(directory, \"sample.hpp\"), hpp);\n\tawait writeFile(join(directory, \"main.cpp\"), String.raw`#include \"sample.hpp\"\n#include <cassert>\nnamespace api = lean_bridge::sample;\nusing Input = api::checked::increment_input;\nusing api::checked::Kind;\nusing api::checked::Issue;\nint calls, checks;\nconst char* refusal;\nextern \"C\" sample_status ${symbol}(void*, uint32_t, uint32_t* out, sample_error*, int only, const char** issue) {\n  ++checks;\n  assert(!out && only == 1);\n  *issue = refusal;\n  return refusal ? SAMPLE_STATUS_INVALID_ARGUMENT : SAMPLE_STATUS_OK;\n}\nextern \"C\" sample_status sample_increment(uint32_t value, uint32_t* out, sample_error*) {\n  ++calls;\n  *out = value + 1;\n  return SAMPLE_STATUS_OK;\n}\nint main() {\n  auto saved = Input::make(4);\n  assert(checks == 1 && calls == 0);\n  assert(saved.call() == 5 && calls == 1);\n  for (auto bad : {\"\", \"[]\", R\"([1,\"validation.rejected\",[],{}])\",\n         R\"([0,\"unknown\",[\"hi\"],{}])\", R\"([0,\"validation.rejected\",[01],{}])\",\n         R\"([0,\"validation.fin\",[],{\"boundArgument\":0}])\",\n         R\"([0,\"validation.rejected\",[],{}]garbage)\"}) {\n    refusal = bad;\n    assert(std::get<Issue>(Input::try_new(3)).kind == Kind::malformed);\n  }\n  refusal = R\"([0,\"validation.rejected\",[2,\"value\"],{}])\";\n  auto issue = std::get<Issue>(Input::try_new(3));\n  assert(issue.kind == Kind::rejected && issue.path.size() == 2);\n  assert(std::get<size_t>(issue.path[0]) == 2 && std::get<std::string>(issue.path[1]) == \"value\");\n  auto fin = api::detail::decode_issue(R\"([1,\"validation.fin\",[],{\"boundArgument\":0}])\", 2, {});\n  assert(fin.kind == Kind::rejected && fin.bound_argument == 0);\n  assert(api::detail::decode_issue(R\"([0,\"validation.fin\",[],{\"bound\":\"42\"}])\", 1, {}).bound == \"42\");\n  assert(calls == 1);\n  refusal = nullptr;\n  assert(Input::make(8).call() == 9 && calls == 2);\n}\n`);\n\tconst executable = join(directory, \"consumer\");\n\tawait run(\"c++\", [\"-std=c++20\", \"-Wall\", \"-Wextra\", \"-Werror\", join(directory, \"main.cpp\"), \"-o\", executable]);\n\tawait run(executable);\n});\n\n",
+          "previous": "",
+          "start": 964
         }
       ],
       "path": "tests/cpp-generator.test.mjs",

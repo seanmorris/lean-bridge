@@ -832,6 +832,18 @@ Compile it with the package's CMake target or pkg-config flags. `retain_ticket`
 is this example's transfer-enabled Lean export; the wrapper's `retain()` method
 always creates an independent owner without consuming its input.
 
+Use `checked::check_retain_ticket(input)` to check the ticket without
+giving it up. Pass the ticket by reference, without `std::move`. The check
+returns a status and does not run the operation or any callback. The
+operation checks again when you call it.
+
+Try inserting these lines before `auto output`:
+
+```cpp
+    assert(api::checked::check_retain_ticket(input) == OWNED_AGGREGATES_OK);
+    assert(api::serial(input) == 41);
+```
+
 A host-assembled record or container may contain resources from several leases.
 The call consumes each submitted lease as a whole, including sibling resources
 outside the submitted value. Two transferred arguments cannot share a lease.
@@ -867,6 +879,18 @@ int main() {
     assert(borrowed.is_closed());
     std::cout << api::serial(kept) << '\n';
 }
+```
+
+Checking the borrowed ticket doesn't extend its lifetime. After the
+owner closes, the check reports `OWNED_AGGREGATES_CLOSED`. The independent
+copy in `kept` still prints `42`.
+
+Replace `owner.close();` with these lines to see the change:
+
+```cpp
+    assert(api::checked::check_retain_ticket(borrowed) == OWNED_AGGREGATES_OK);
+    owner.close();
+    assert(api::checked::check_retain_ticket(borrowed) == OWNED_AGGREGATES_CLOSED);
 ```
 
 Copying `Value<T>` shares its immutable storage and owner. `close()` releases that

@@ -154,6 +154,10 @@ The [C++ seat reservation examples](consume/cpp.md#use-fixed-width-integers)
 use ordinary 32-bit integers. One takes any group size. The other
 identifies the row and column of a group with no members.
 
+The C++ guide shows how to [check a ticket before giving it up](consume/cpp.md#transferred-inputs)
+and [see when a borrowed ticket expires](consume/cpp.md#borrowed-results).
+The check leaves the ticket with its owner and doesn't call application code.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

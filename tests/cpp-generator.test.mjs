@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { promisify } from "node:util";
 import test from "node:test";
 
@@ -16,6 +16,8 @@ import { alpha } from "../poc/lean-link-spike/descriptors.mjs";
 import { nativeMetadataFixture } from "./helpers/native-metadata.mjs";
 import { createNativeModel } from "../src/build/native-model.mjs";
 import { generateCBindingPackage } from "../src/backends/c/generate.mjs";
+import { generateOwnedCppPackage } from "../src/backends/cpp/owned-package.mjs";
+import { ownedCppBorrowReviewedIr } from "./helpers/owned-cpp-borrow-fixture.mjs";
 import {
 	compileCppPackageModel,
 	generateCppBindingPackage,
@@ -23,6 +25,34 @@ import {
 } from "../src/backends/cpp/generate.mjs";
 
 const run = promisify(execFile);
+
+test("C++ owned checks keep names safe and validate without arming a move", async t => {
+	const ir = ownedCppBorrowReviewedIr();
+	const flags = { transferredInputs: true, anchoredResults: true };
+	assert.doesNotMatch(generateOwnedCppPackage(ir, flags).header, /namespace checked/u);
+	for(const d of ir.declarations)
+		d.source.extensions["lean-lang.org/parameter-names"] = d.parameters.map((s, i) => ["detail", "std", "checked"][i] ?? s.name);
+	const generated = generateOwnedCppPackage(ir, flags);
+	assert.match(generated.header, /check_mixed_ticket\(const Value<Ticket>& detail_, const Value<Ticket>& std_\) noexcept/u);
+	const probes = generated.header.match(/inline owned_aggregates_status owned_probe\d+\([^]*?\n\}/gu);
+	assert.equal(probes.length, generated.c.checks.size);
+	for(const code of probes)
+	{
+		assert.match(code, /return owned_aggregates_\w+_check\(/u);
+		assert.doesNotMatch(code, /moves\.arm\(|std::move\(/u);
+	}
+	const directory = await mkdtemp(join(tmpdir(), "cpp-preflight-"));
+	t.after(() => rm(directory, { recursive: true, force: true }));
+	for(const [path, source] of Object.entries({ ...generated.files, ["include/" + generated.c.prefix + ".h"]: generated.c.header }))
+	{
+		await mkdir(dirname(join(directory, path)), { recursive: true });
+		await writeFile(join(directory, path), source);
+	}
+	await run("c++", [
+		"-std=c++20", "-Wall", "-Wextra", "-Werror", "-pthread"
+		, "-I", "include", "-fsyntax-only", "src/" + generated.c.prefix + ".cpp"
+	], { cwd: directory });
+});
 
 test("C++ checked factories separate validation from calls and reject malformed diagnostics", async t => {
 	const input = nativeMetadataFixture(), declaration = input.metadata.modules[0].declarations[0];
