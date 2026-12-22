@@ -44,7 +44,7 @@ if(handoff && (!["cargo", "c"].includes(target) || !selected.length))
 	throw new TypeError("Use --handoff-only with cargo or c and explicit examples");
 const supported = [...examples];
 if(["cargo", "c"].includes(target) && !handoff) supported.push("dials");
-if(target === "c" && !handoff) supported.push("pulse");
+if(target === "c" && !handoff) supported.push("pulse", "capacity");
 if(target === "c") supported.push("recursive");
 if(selected.some(name => !supported.includes(name))) throw new TypeError("Unknown example");
 let callbackIr;
@@ -65,6 +65,32 @@ for(const route of ["ordinary", "reviewed"])
 			config = { schemaVersion: 1, modules: ["Recursive"] };
 			if(reviewed) review = ir;
 			else config.exports = ir.declarations.map(d => d.source.declaration);
+		}
+		else if(name === "capacity")
+		{
+			await saveLakeFile(projectRoot, "Capacity.lean", await readFile(new URL("Capacity.lean", import.meta.url), "utf8"));
+			await saveLakeFile(projectRoot, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+			await saveLakeFile(projectRoot, "lakefile.toml", 'name = "capacity"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Capacity"\n');
+			config = { schemaVersion: 1, modules: ["Capacity"] };
+			if(reviewed)
+			{
+				review = await read(join(root, "ordinary", name, "release/native/component/binding-ir.json"));
+				review.producers[0].extensions = {};
+				for(const declaration of review.declarations) declaration.source.extensions = {};
+				const reserve = review.declarations.find(d => d.name === "reserve");
+				reserve.parameters[0].name = "requestedSeats";
+				reserve.parameters[1].name = "availableSeats";
+				reserve.source.extensions["lean-lang.org/claim-selection"] = [{
+					theorem: "Capacity.fits", specification: "Capacity.WithinCapacity"
+					, evidenceSha256: "ebc197678e8f4d7a8d8a39f9e993bf6608d67a6328d1455f7c3fd6cf72807bd4"
+				}];
+				reserve.documentation.summary = "Return the smaller of the group size and the remaining seat count.";
+			}
+			else
+			{
+				config.exports = ["Capacity.reserve", "Capacity.emptyVan"];
+				config.contracts = { "Capacity.reserve": { claims: [{ theorem: "Capacity.fits", specification: "Capacity.WithinCapacity" }] } };
+			}
 		}
 		else if(name === "pulse")
 		{

@@ -8,6 +8,7 @@ import { compileCallablePhpGraphPackageModel } from "../backends/php/callable-gr
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { generateCBindingPackage } from "../backends/c/generate.mjs";
+import { fixedWidthHelp } from "../backends/c/editor.mjs";
 import { generateCppBindingPackage } from "../backends/cpp/generate.mjs";
 import { boostSources } from "../backends/cpp/boost.mjs";
 import { generateGmpProjection } from "../backends/c/gmp-projection.mjs";
@@ -77,10 +78,12 @@ export const projectNativeCFamily = async ({ working, nativeRoot, runtimeRoot, l
 		, ...targets.includes("cpp") ? generateCallableCppGraphPackage(model.bindingIr).files : {}
 	} : null;
 	const refinementDiagnostics = !graph?.callableGraph && nativeGraphRefinementDiagnostics(model);
+	const fixedWidth = targets.includes("c") && !graph && !surface.copies.some(copy => ["nat", "int"].includes(copy.scalarName));
 	const files = graph ? { ...graph.callableGraph ? callableFiles
 		: cGraphTargets.length ? generateCopiedGraphPackage(model.bindingIr, cGraphTargets
 			, { refinementDiagnostics }).files : {} }
-		: { ...generateCBindingPackage(model.bindingIr), "src/native.c": generateNativePrimitiveC(model, receipt) };
+		: { ...generateCBindingPackage(model.bindingIr, fixedWidth ? fixedWidthHelp : undefined)
+			, "src/native.c": generateNativePrimitiveC(model, receipt) };
 	if(graph)
 	{
 		Object.assign(files, nativeGraphProjectionSources(model, receipt));

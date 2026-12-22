@@ -75,9 +75,12 @@ export const auditCPackage = (ir, files) => {
 		, ["private-symbol", /_bridge_|WebAssembly/i]
 		, ["raw-handle", /\b(?:uintptr_t|handle|token)\b/i]
 	];
+	// An author can describe a token or a handle without exposing one in the ABI.
+	// Skip only our line-delimited documentation blocks, never code after */.
+	const declarations = header.replace(/^\/\*\*\n[\s\S]*?\*\//gmu, "");
 	for(const [code, pattern] of forbidden)
 	{
-		if(pattern.test(header))
+		if(pattern.test(declarations))
 		{
 			fail(code, `the public C header exposes ${code.replaceAll("-", " ")}`, {
 				publicHeader: manifest.publicHeader

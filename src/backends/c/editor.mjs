@@ -21,6 +21,25 @@ export const publicSlots = (declaration, prefix, owned = false, reserved = []) =
 });
 
 /**
+ * Describe exports in the installed, fixed-width header. The internal adapter
+ * keeps its positional names. Its receiver, if present, is always called self.
+ *
+ * @param ir - Compiled package metadata.
+ * @param declaration - Export being rendered.
+ * @param prefix - Public C namespace.
+ */
+export const fixedWidthHelp = (ir, declaration, prefix) => {
+	const slots = publicSlots(declaration, prefix, false, [
+		"uintptr_t", "intptr_t", "handle", "token"
+		, "ccall", "cwrap", "invoke", "dispatch", "webassembly"
+	]);
+	if(!slots && declaration.parameters.length) return null;
+	const names = declaration.receiver ? slots?.slice(1) ?? [] : slots ?? [];
+	const visible = declaration.receiver ? ["self", ...names] : names;
+	return { names, comment: publicComment(ir, declaration, visible) };
+};
+
+/**
  * Host exports already contain only the checked, live parameters.
  *
  * @param prefix - Package namespace, without its separator.

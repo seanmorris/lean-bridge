@@ -125,6 +125,36 @@ Expected output:
 Box: 42; payload: 42; callback: 44; closure: 42
 ```
 
+## Reserve seats with fixed-width integers
+
+Suppose a group of ten wants a ride in an eight-seat van. The
+[Capacity example](../../integrations/guarantees/consumers/Capacity.lean)
+uses Lean's `UInt32`, so the C client passes ordinary `uint32_t` values.
+It doesn't need to initialize a GMP integer or free the result.
+
+```c
+#include <capacity.h>
+#include <stdio.h>
+
+int main(void) {
+    capacity_error error = {0};
+    uint32_t seats_left, booked;
+    if (capacity_empty_van(&seats_left, &error) != CAPACITY_STATUS_OK ||
+        capacity_reserve(10, seats_left, &booked, &error) != CAPACITY_STATUS_OK) {
+        fwrite(error.message, 1, error.message_length, stderr);
+        return 1;
+    }
+    printf("Seats reserved: %u\n", (unsigned)booked);
+    return 0;
+}
+```
+
+The program prints `Seats reserved: 8`. In `capacity.h`, the comment above
+`capacity_reserve` names `Capacity.fits`. That theorem proves the result never
+exceeds the seats available. It doesn't prove that the count you supplied
+matches the van. Pass the address of a writable result and check the status
+before reading it. A null result pointer returns `CAPACITY_STATUS_INVALID_ARGUMENT`.
+
 ## Check an interval before calculating its width
 
 An interval has two endpoints. The example package checks that the lower

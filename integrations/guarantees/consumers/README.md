@@ -181,6 +181,20 @@ The [callback results](php-wasm-callbacksubtypes-evidence.json) also show
 which argument Lean rejected inside a list passed to a returned function.
 The client corrects the input, calls the same function again, and closes it.
 
+## Check fixed-width integers in C
+
+```sh
+clients=integrations/guarantees/consumers
+node "$clients/build.mjs" "$work/fixed" c capacity
+node "$clients/c-fixed.mjs" "$work/fixed"
+```
+
+Compare the [recorded results](c-fixed-evidence.json) with your run.
+Both clients compile the example from the C guide and call the installed
+library again after a null output. The header must name the capacity
+theorem, use the argument names from the selected authoring route, and
+reject the wrong output type. Neither package should ship GMP.
+
 ## Check intervals in C
 
 Use a C11 compiler, pkg-config, and the native build tools on Linux x86-64.

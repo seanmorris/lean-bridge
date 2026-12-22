@@ -112,6 +112,10 @@ You can read that distinction in the help for each getter.
 For [recursive Rust values](consume/rust.md#recursive-values), the help
 shows the argument names and explains which inputs you can reuse.
 
+The [C seat reservation example](consume/c.md#reserve-seats-with-fixed-width-integers)
+shows where to find the Lean theorem in an installed header and how to
+call the function with ordinary C integers.
+
 The [C interval example](consume/c.md#check-an-interval-before-calculating-its-width)
 shows how to check the endpoints, keep a copy for later, and release it.
 The header lists the theorems about building an interval separately from
