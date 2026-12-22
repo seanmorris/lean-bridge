@@ -361,7 +361,9 @@ We ran four [installed examples](../integrations/guarantees/consumers/README.md#
 
 Some clients share the same files. Java and Kotlin, for example, installed the same Maven packages. You can [review their results separately](../integrations/guarantees/consumers/README.md#collect-the-results-of-an-installed-run). We also tested copies of all 96 package sets. The checks caught every missing receipt, outdated interface identifier, and single-byte change to an archive.
 
-These local runs used packages from different stages of development. For example, four Maven packages passed the Java and Kotlin tests, but their source records name PHP as the target. We still need to [rebuild those examples with the Maven settings](../integrations/guarantees/consumers/README.md#collect-the-results-of-an-installed-run) and compare two independent builds of every package from the same revision.
+The [source check](../integrations/guarantees/consumers/README.md#inventory-the-installed-examples) caught four Maven packages whose export settings named PHP. We rebuilt them with the Maven settings and ran the Java and Kotlin examples again. All eight checks passed.
+
+The local review combines packages from different stages of development. Before release, we still need to compare two independent builds of every package from the same revision.
 
 For npm, you can [compare two clean builds](../integrations/guarantees/consumers/README.md#check-two-clean-builds-before-installing) and install the archives they produced. That lets you test the same files you reviewed without rebuilding them during installation.
 

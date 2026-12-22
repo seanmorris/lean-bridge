@@ -154,10 +154,13 @@ The local review found a difference between testing an installed package
 and reproducing it. Java and Kotlin ran the `borrow` and `transfer` examples
 from both authoring routes. In each of the four JARs, the export settings
 in `META-INF/lean-bridge/licenses/source-notices.json` name `php-native`.
-The source hashes in their receipts match the PHP
-projects. Keep those results as tests of the original JARs. For a release,
-build both examples again with the Maven settings, compare the source
-hashes with the Maven projects, and rerun both clients on the new JARs.
+The source hashes in their receipts match the PHP projects. Comparing
+hashes alone would miss the wrong target.
+
+We kept the original results and [built all four packages again](#check-ticket-ownership)
+with the Maven settings. Each new receipt matches its Maven project,
+and both clients passed on each new JAR. These local builds check the
+examples. They do not replace the two independent builds for release.
 
 ## Reproduce the checks
 
