@@ -27,6 +27,24 @@ test("NuGet task signatures use managed awaitables only for genuine Lean deliver
 	const { files } = await gen();
 	assert.match(files["Api.cs"], /Task<uint> Wire\(uint @event, global::System.Threading.CancellationToken cancellationToken = default\)/u);
 	assert.match(files["Api.cs"], /global::LeanBridge.Example.Wire.Port0/u);
+	assert.match(files["Api.cs"], /<param name="event">Use a value from 0 through 4294967295\.<\/param>/u);
+	assert.match(files["Api.cs"], /<returns>A task you can await more than once\.<\/returns>/u);
+	const documented = structuredClone(api);
+	documented.assurance = [];
+	const [entry] = documented.declarations;
+	entry.source.extensions = {};
+	entry.documentation = { summary: "Count <items> & report.\n/// injected", details: "Before the next call." };
+	entry.parameters[0].name = "cancellationToken";
+	await assert.rejects(gen({ api: documented }), /Invalid .NET parameter names/u);
+	// The host export model spells Lean's cancellationToken as cancellation_token.
+	entry.parameters[0].name = "cancellation_token";
+	const code = (await gen({ api: documented })).files["Api.cs"];
+	assert.match(code, /<summary>Count ＜items＞ ＆ report\./u);
+	assert.doesNotMatch(code, /\n\/\/\/ injected/u);
+	assert.match(code, /<para>Before the next call\.<\/para>/u);
+	assert.match(code, /<param name="cancellation_token">Use a value/u);
+	assert.match(code, /<param name="cancellationToken">Cancel delivery/u);
+	assert.match(code, /CancellationToken cancellationToken = default/u);
 	assert.doesNotMatch(files["Api.cs"], /DllImport|stackalloc|Task\.FromResult/u);
 	await assert.rejects(gen({ wire: { ...wire, wait: null } }), /requires real native delivery/u);
 	await assert.rejects(gen({ wire: { ...wire, methods: [{ ...wire.methods[0], callbacks: [[0, "unit", "unit"]] }] } }), /callback contract/u);

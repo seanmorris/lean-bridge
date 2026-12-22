@@ -194,6 +194,10 @@ foreach (var n in Api.Sequence(4)) {
 }
 ```
 
+This prints `0` and `1`. Hover over `Sequence` in your editor. The
+tooltip explains that the cursor is single-use. To start again, call
+`Api.Sequence(limit: 4)` to open a new cursor.
+
 `break`, exhaustion, and leaving the loop through an exception close the
 cursor. Use `using var cursor = Api.Sequence(4);` if you call `MoveNext()`
 yourself. The cursor is single-pass. If its item is an owned resource,
@@ -310,6 +314,16 @@ LeanRuntime.Run(async () =>
         Console.WriteLine(item.IsError ? item.Error : item.Value.ToString()); // first, then 73
 });
 ```
+
+This prints `3`, `first`, and `73`. The label `first` is an error
+**value** returned by Lean. It doesn't end the stream. To see a failure
+that stops the loop, change the call to
+`Api.Series(fail: true, paused: false, label: "first")`. The next pull
+after the label throws `DeclaredError<ushort>` with payload `413`.
+
+Hover over `Bytes` and `Series` to compare when the work starts.
+Calling `Bytes` starts the task. Calling `Series` creates a sequence,
+but Lean doesn't open the stream until the first pull.
 
 A task can be awaited more than once. Canceling its token cancels delivery
 and asks Lean to stop; a worker that ignores cancellation cannot deliver a

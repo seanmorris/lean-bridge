@@ -600,6 +600,21 @@ and the original C# tests. It checks that a saved input uses the right
 constructor, even after another call fails. The
 [results](dotnet-mutual-evidence.json) include both installations.
 
+## Check C# cursors, tasks, and streams
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/dotnet-delivery
+node "$clients/build.mjs" "$out" nuget dials pulse
+node "$clients/dotnet-delivery.mjs" "$out"
+```
+
+The [runner](dotnet-delivery.mjs) compares the XML in each installation
+with the declaration in its package. [Dials](DialsChecks.cs) counts opens,
+pulls, and closes. [Pulse](PulseChecks.cs) checks repeat awaits, cancellation,
+and the difference between an error value and a failed pull. The
+[results](dotnet-delivery-evidence.json) include the output of both examples.
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the
