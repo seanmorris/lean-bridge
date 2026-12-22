@@ -91,7 +91,7 @@ export const writeRustTaskRelease = async o => {
 	const provider = pack(common, runtimeName, runtimeVersion);
 	const assets={ runtimeIdentity, library: lib, libraries };
 	const generated = host ? {"src/lib.rs": rustHostFacade({...host,entries,prefix,embedded: true}),"src/assets.rs": copiedRustAssets(assets,{task: true})}
-		: await generateRustTaskSources({ prefix, entries, synchronousIO: synchronous, resources: api.types.filter(t => t.kind === "resource"), evidence: assets, onceStatus: gen.onceStatus, onceByDeclaration: o.onceByDeclaration });
+		: await generateRustTaskSources({ prefix, entries, api, synchronousIO: synchronous, resources: api.types.filter(t => t.kind === "resource"), evidence: assets, onceStatus: gen.onceStatus, onceByDeclaration: o.onceByDeclaration });
 	for(const [f, s] of Object.entries(generated)) app.set(f, s);
 	const metadata = cargoPackageMetadata({ description: synchronous ? "Synchronous compiled Lean IO" : "Compiled Lean tasks and pull streams", ...projectContract.metadata });
 	const dependency = synchronous ? `{ version = "=${runtimeVersion}", default-features = false${host?', features = ["host-objects"]':""} }` : host ? `{ version = "=${runtimeVersion}", features = ["host-objects"] }` : `"=${runtimeVersion}"`;

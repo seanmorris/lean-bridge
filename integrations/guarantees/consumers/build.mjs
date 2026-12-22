@@ -39,7 +39,8 @@ const handoff = process.argv[4] === "--handoff-only";
 const selected = handoff ? process.argv.slice(5) : process.argv.length > 4 ? process.argv.slice(4) : examples;
 if(handoff && (target !== "cargo" || !selected.length))
 	throw new TypeError("Use --handoff-only with cargo and explicit examples");
-if(selected.some(name => !examples.includes(name))) throw new TypeError("Unknown example");
+const supported = target === "cargo" && !handoff ? [...examples, "dials"] : examples;
+if(selected.some(name => !supported.includes(name))) throw new TypeError("Unknown example");
 let callbackIr;
 for(const route of ["ordinary", "reviewed"])
 {
@@ -49,7 +50,21 @@ for(const route of ["ordinary", "reviewed"])
 		const projectRoot = join(base, "project"), outputRoot = join(base, "release");
 		const configPath = "lean-bridge.exports.json";
 		let config, review;
-		if(name === "intervals")
+		if(name === "dials")
+		{
+			await mkdir(projectRoot, { recursive: true });
+			for(const file of ["Dials.lean", "lean-toolchain", "lakefile.toml", configPath])
+				await copyFile(join("tests/fixtures/native-immediate-cursor", file), join(projectRoot, file));
+			config = await read(join(projectRoot, configPath));
+			if(reviewed)
+			{
+				delete config.exports;
+				review = await read(join(root, "ordinary", name, "release/binding-ir.json"));
+				const sequence = review.declarations.find(d => d.name === "sequence");
+				sequence.documentation.summary = "Count from zero up to, but not including, the limit.";
+			}
+		}
+		else if(name === "intervals")
 		{
 			await cp("integrations/guarantees/intervals", projectRoot, { recursive: true });
 			if(reviewed)

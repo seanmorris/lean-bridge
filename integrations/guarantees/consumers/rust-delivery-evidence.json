@@ -1,0 +1,125 @@
+{
+  "summaries": [
+    {
+      "route": "ordinary",
+      "profile": "native-rust-task-v1",
+      "functions": 41,
+      "receiptSha256": "b08f274043cba16ad88b65752629fb39be806791c5411260319349ffa1b3a781",
+      "bindingIrSha256": "15c2ffa73d0a9bcf77e08ec8a1daa6b4b8736cda2c5b59b5b045c8ab72c22818",
+      "consumerLockSha256": "9fb6d34825ef8d647b28679816c31d46c900914b73c15e6307a7a6f900d23f46",
+      "apiSha256": "816229f07b9c845f47d5a2c1f97a19206ab51887f8e32286686d7015211a7397",
+      "guideSha256": "b5f4480c6718117cc2dc9c3581668e51aee22a18672ccc0cb2af69dea8799411"
+    },
+    {
+      "route": "ordinary",
+      "profile": "native-rust-io-v1",
+      "functions": 4,
+      "receiptSha256": "19c4f8f30ac222bded892a9a3b1a119a69ebf9ff20a1da30f7326c75dfd09af8",
+      "bindingIrSha256": "690204944104c54efe4e18d5fc9acd5b451434b209e73d36142f5e55e53de7da",
+      "consumerLockSha256": "ca138ecb4b5934bc6d9e1861cf4c66b017e1a2ec41938da0836b5ab487cabd7d",
+      "apiSha256": "2946f126a89906f939ed8854ea4530bd0ee5626e1d83e3e87d88aa3c0fe4aeaf",
+      "guideSha256": "18ee6a64d3e1af6a02e36f00a33159dc28722b0a00ce3ea613fa91b7cd3fa9ac"
+    },
+    {
+      "route": "reviewed",
+      "profile": "native-rust-task-v1",
+      "functions": 41,
+      "receiptSha256": "8fbf90b65eca8eacbb51d72bf1348a151908dcb4758003735d7bbeef5372a64a",
+      "bindingIrSha256": "15c2ffa73d0a9bcf77e08ec8a1daa6b4b8736cda2c5b59b5b045c8ab72c22818",
+      "consumerLockSha256": "3a9ad65e50c3c23034bbe16c8f0507e443d39c502497054e53e8aea4fd26be4f",
+      "apiSha256": "816229f07b9c845f47d5a2c1f97a19206ab51887f8e32286686d7015211a7397",
+      "guideSha256": "b5f4480c6718117cc2dc9c3581668e51aee22a18672ccc0cb2af69dea8799411"
+    },
+    {
+      "route": "reviewed",
+      "profile": "native-rust-io-v1",
+      "functions": 4,
+      "receiptSha256": "25b4576b7c8bdd929b0f77e73a781d841aabdd4de977e0ecc554b21b7b04e34a",
+      "bindingIrSha256": "5a39435d63e45b72d20cb60e8df35995b9f0f7f6cfe21da3eb58a38678c1006b",
+      "consumerLockSha256": "ca138ecb4b5934bc6d9e1861cf4c66b017e1a2ec41938da0836b5ab487cabd7d",
+      "apiSha256": "4c4b33e0370d426a0b988d080cb22ab24d4d236801370720a43eef5577d8ead0",
+      "guideSha256": "18ee6a64d3e1af6a02e36f00a33159dc28722b0a00ce3ea613fa91b7cd3fa9ac"
+    }
+  ],
+  "owners": {
+    "callbackChecksSha256": "34038ee3e77a55a17de276bfe5604a8d411b8ba6c78144e26e52caae6253c437",
+    "consumerSha256": "1d2619a90f34378a5a28cead3ceec5991839350141f8aee73b4913b98f093245",
+    "guideSha256": "70ec368569740a936c612cc0704ad6c716837b63ebb36f3a62951f9c90c4dfed",
+    "output": "Rust: retained callback checks passed\nRust: parked executor, waker replacement, cancellation, fused streams, typed errors, exact integers and cross-crate resource cleanup passed",
+    "owners": {
+      "lockSha256": "bbdffea0522b71e06d126be70ab3e0f3625a887c3f87eee38e04cc8fdb2384f4",
+      "ordinary": {
+        "task_lab": "task-lab",
+        "task_lab_peer": "task-lab-peer"
+      },
+      "outputs": {
+        "ordinary": "Rust: retained callback checks passed\nRust: parked executor, waker replacement, cancellation, fused streams, typed errors, exact integers and cross-crate resource cleanup passed",
+        "reviewed": "Rust: retained callback checks passed\nRust: parked executor, waker replacement, cancellation, fused streams, typed errors, exact integers and cross-crate resource cleanup passed"
+      },
+      "reviewed": {
+        "task_lab": "task-lab-peer",
+        "task_lab_peer": "task-lab"
+      }
+    },
+    "reports": [
+      {
+        "bindingIrSha256": "15c2ffa73d0a9bcf77e08ec8a1daa6b4b8736cda2c5b59b5b045c8ab72c22818",
+        "componentArchive": {
+          "bytes": 127179,
+          "path": "archives/task-lab-1.0.0.crate",
+          "sha256": "5e5a7fbef8d8dc5d97134879f4a3192c2fbc5f7c72fecd128ebeee094f25d42b"
+        },
+        "componentIdentity": "d6fb2a4069b3e36983c02fcfe7db6b133591584e32cc667e8f64b0d1aa59c7dc",
+        "receiptSha256": "b08f274043cba16ad88b65752629fb39be806791c5411260319349ffa1b3a781",
+        "route": "ordinary",
+        "runtimeArchive": {
+          "bytes": 51323232,
+          "path": "archives/lean-bridge-task-runtime-1.0.0-r7983906a3a101535ce8ea2eff3153d454ebad08ddb39e08dc1a0b427f7507a1a.crate",
+          "sha256": "0268ea5d14bf07feaee87739372b0bbb30c66d063b981bdd53a94ac49d0c982d"
+        },
+        "runtimeVersion": "1.0.0-r7983906a3a101535ce8ea2eff3153d454ebad08ddb39e08dc1a0b427f7507a1a",
+        "sourceTreeSha256": "0e2a59500587d600ca7f8c81c67c70871cba0c8e3f8fd765b7a864ecaeecaa2b"
+      },
+      {
+        "bindingIrSha256": "15c2ffa73d0a9bcf77e08ec8a1daa6b4b8736cda2c5b59b5b045c8ab72c22818",
+        "componentArchive": {
+          "bytes": 127407,
+          "path": "archives/task-lab-peer-1.0.0.crate",
+          "sha256": "c29c207dc905b034637fc0e56e4ebebdf539bb6b3bc768472fe88ede71899181"
+        },
+        "componentIdentity": "cb8ddde9f9c10f8a69eb6389c4defcc0df6089a2809bb8cb4bcb8b370524c10a",
+        "receiptSha256": "8fbf90b65eca8eacbb51d72bf1348a151908dcb4758003735d7bbeef5372a64a",
+        "route": "reviewed",
+        "runtimeArchive": {
+          "bytes": 51323232,
+          "path": "archives/lean-bridge-task-runtime-1.0.0-r7983906a3a101535ce8ea2eff3153d454ebad08ddb39e08dc1a0b427f7507a1a.crate",
+          "sha256": "0268ea5d14bf07feaee87739372b0bbb30c66d063b981bdd53a94ac49d0c982d"
+        },
+        "runtimeVersion": "1.0.0-r7983906a3a101535ce8ea2eff3153d454ebad08ddb39e08dc1a0b427f7507a1a",
+        "sourceTreeSha256": "8248e92266098593ca376719ee41049dcaccbca37191f6af8c08f4956b18dba8"
+      }
+    ],
+    "wakeChecksSha256": "80430f603c37ba0eca879cc1138ed411122a8c6139c5f9077ecf09f6a55bda9c"
+  },
+  "parked": {
+    "clientSha256": "b5542c49d7ae8a4ff37fcd899918462c698f3379b106b6e9eaf1e55969b0ba22",
+    "orders": {
+      "ordinary-then-reviewed": [
+        "ordinary replace pulls=1 closes=1 observed=item",
+        "ordinary close pulls=1 closes=1 observed=end",
+        "ordinary drop pulls=1 closes=1 observed=owner-dropped",
+        "reviewed replace pulls=1 closes=1 observed=item",
+        "reviewed close pulls=1 closes=1 observed=end",
+        "reviewed drop pulls=1 closes=1 observed=owner-dropped"
+      ],
+      "reviewed-then-ordinary": [
+        "reviewed replace pulls=1 closes=1 observed=item",
+        "reviewed close pulls=1 closes=1 observed=end",
+        "reviewed drop pulls=1 closes=1 observed=owner-dropped",
+        "ordinary replace pulls=1 closes=1 observed=item",
+        "ordinary close pulls=1 closes=1 observed=end",
+        "ordinary drop pulls=1 closes=1 observed=owner-dropped"
+      ]
+    }
+  }
+}

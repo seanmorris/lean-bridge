@@ -824,7 +824,7 @@
       "previousSha256": "4c767f974613b27914d592351015450c2b961beac5776ff48fd53b2d6842f782"
     },
     {
-      "currentSha256": "d047cad6d9f197bf77a12447f32acda17db08b26b8000f6c9c76d7c3c1e13edf",
+      "currentSha256": "c51a47c0405ead51c8e473c848b54fb6c76dc8315d947e60592299e6949439cf",
       "edits": [
         {
           "current": "### Check an interval before calculating its width\n\nSuppose someone enters 10 as the lower endpoint and 3 as the upper one.\nBoth numbers fit in a `BigUint`. The problem is their order. The\n`intervals` example crate lets you check the pair before you calculate\nanything:\n\n```rust\nuse intervals::{Interval, checked::{CheckError, WidthInput}};\n\nfn main() -> Result<(), Box<dyn std::error::Error>> {\n    let range = Interval { lo: 3u32.into(), hi: 10u32.into() };\n    match WidthInput::try_new(&range) {\n        Ok(input) => println!(\"Width: {}\", input.call()?),\n        Err(CheckError::Rejected { code, path, .. }) => println!(\"{code}: {path:?}\"),\n        Err(CheckError::Bridge(error)) => return Err(error.into()),\n    }\n    Ok(())\n}\n```\n\nThis prints `Width: 7`. Swap the endpoints and you get the code\n`interval.reversed` and the field `hi`. For a table of intervals,\n`WidthsInput::try_new(&rows)` can report `[Index(1), Index(2), Field(\"hi\")]`:\nthe upper endpoint in the second row, third column. Indexes start at zero.\nIf the library fails to load, handle the bridge error separately. Changing\nthe endpoints won’t fix it.\n\n`WidthInput` borrows the interval. Rust prevents edits or moves while you\nstill need that borrow. Calling `input.call()` runs the ordinary function\nwith the original endpoints and checks them again. If you don’t need a\nseparate check, call `intervals::width(&range)` directly.\n\nOpen `width` in Rustdoc. The list under **Building** describes what Lean\nproved about accepting and preserving the endpoints. The **Calling** entry\ndescribes the width calculation. See the [installed Rust example](../../integrations/guarantees/consumers/intervals.rs)\nfor both failure and recovery. These input types are generated for copied\narguments with a validation entry point, not for callbacks or live handles.\n\n",
@@ -832,19 +832,29 @@
           "start": 4132
         },
         {
+          "current": "In Rustdoc, `next()` means the next item is available through a\nsynchronous call. If the help says `next().await`, you have a stream\ninstead. Either way, drop the iterator or stream to stop early.\n\n",
+          "previous": "",
+          "start": 6957
+        },
+        {
+          "current": "#### Where to handle an error\n\nRead the return type from the outside in. In `task_lab::checked`, each\nquestion mark handles a different failure. The last `Result` is the\nvalue the task computed.\n\n| Expression | What can go wrong |\n| --- | --- |\n| `checked(true, false, \"item\")?` | Lean declines to start the task. You get `Error::Start` and no task to await. |\n| `task.await?` | The task can fail to finish. For example, canceling it before you await it gives `Error::Boundary(Fault::Cancelled)`. |\n| `value` | Starting with `checked(false, true, \"item\")` gives an inner `Err(\"item\")` after both steps succeed. This is Lean’s `Except` value. |\n\nThe generated help for each function explains when to handle its errors.\nFor example, a task that accepts a retained callback can report a startup\nfailure **on await**, because Lean can call your code while starting up.\nThe [installed examples](../../integrations/guarantees/consumers/README.md#check-rust-tasks-and-iterators)\nrun both package versions and inspect their Rustdoc pages.\nThe [earlier task results](../evidence/rust-tasks-20261122.json) record the original release checks.\n",
+          "previous": "The [installed Rust task evidence](../evidence/rust-tasks-20261122.json) records both source routes, the exact archives, and the checks made by a consumer using both crates.\n",
+          "start": 14439
+        },
+        {
           "current": "#### Check a transfer before committing to it\n\nIn a new build of the transfer example, import `owned_transfers::checked`.\nThe difference between the two calls is visible in their signatures:\n\n```rust\nchecked::retain_ticket(&ticket)?;           // Check without moving the ticket.\nlet received = retain_ticket(&mut ticket)?; // Give Lean the original ticket.\n```\n\nThe check returns `Result<(), Error>`. Use it when you want to report a\nproblem before submitting a group of tickets. The real call checks again,\nso skip the first line if you’re ready to transfer them immediately.\n\nFor example, `bundle` takes ownership of both a primary ticket and a list\nof peers. If the same ticket appears in both arguments, `checked::bundle`\nreturns `Error::InvalidArgument`. You can still use the ticket. If two\nentries in the peer list refer to one ticket, they move together.\nSee the [transfer client](../../integrations/guarantees/consumers/transfer.rs)\nfor both cases.\n\n",
           "previous": "",
-          "start": 38540
+          "start": 39696
         },
         {
           "current": "The [borrow client](../../integrations/guarantees/consumers/borrow.rs)\nchecks a view, closes its last owner, and then tries to read the view.\nThe read returns `Error::Closed`. The earlier check didn’t extend the\nview’s lifetime. Rustdoc names the argument that keeps each result alive.\nYou can’t transfer that owner in the same call that borrows from it,\neven through another view.\n\n",
           "previous": "",
-          "start": 41189
+          "start": 42345
         },
         {
           "current": "#### Find a rejected callback value\n\nIn the [Rust callback example](../../integrations/guarantees/consumers/callbacksubtypes.rs),\nLean expects a positive number. There are two places you can give it\nzero: the fallback you supply up front or the reply your callback returns.\nThe checked API tells you which one failed.\n\n```rust\nuse callbacksubtypes::{checked, with_recovery, BigUint};\n\nfn main() -> Result<(), checked::CheckError> {\n    let reply = |_: BigUint| Ok(0u32.into());\n    let callback = with_recovery(reply, 1u32.into());\n    checked::validate_call_host(&callback)?; // Checks the fallback, not the reply.\n    match checked::call_host(callback) {\n        Err(checked::CheckError::Rejected { code, .. }) => println!(\"{code}\"),\n        Err(error) => return Err(error),\n        Ok(value) => println!(\"{value}\"),\n    }\n    Ok(())\n}\n```\n\nThis prints `validation.callback.result`. Change the fallback to zero\nand the first check returns `validation.callback.recovery` without\nrunning the callback. You can skip that first check if you’re ready to\nmake the call. An error returned by your own code stays inside\n`CheckError::Bridge`.\n\nFor a function returned by Lean, use `call_checked`. If the second item\nin a list is `Some(0)`, the example reports `validation.closure.argument`\nat argument 0 with the path `[Index(1), Field(\"value\")]`. Indexes start\nat zero. Correct the item and use the same function again.\n\n",
           "previous": "",
-          "start": 59504
+          "start": 60660
         }
       ],
       "path": "docs/consume/rust.md",
@@ -1069,7 +1079,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "f1ccaf5d52700b6db89e6c4117744e9002dd301a8e8c1c92347ff4be39656afe",
+      "currentSha256": "ef26550bfc1a34c28cfc856178742fc3ec3926f67b6b02f61e6a85891cc83227",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -1947,7 +1957,7 @@
           "start": 222557
         },
         {
-          "current": "          \"sha256\": \"d047cad6d9f197bf77a12447f32acda17db08b26b8000f6c9c76d7c3c1e13edf\"\n",
+          "current": "          \"sha256\": \"c51a47c0405ead51c8e473c848b54fb6c76dc8315d947e60592299e6949439cf\"\n",
           "previous": "          \"sha256\": \"b4f6805a14b6127bea1ebb6373d955f97cfface3fd6a1567380dc081d2b7bf79\"\n",
           "start": 222707
         },
@@ -9353,6 +9363,23 @@
       "previousSha256": "e51d6c9e833fae54fa01404a79592c2bbe7904ae1f9175d137194708ac437a91"
     },
     {
+      "currentSha256": "7b497bd3ffbc96c739750029ba28bbb11cc943f209ac5644998a14a32fd44781",
+      "edits": [
+        {
+          "current": "/**\n * A backend can replace this default description with target-specific help.\n *\n * @param e - Compiler-checked host export.\n */\nexport const hostExportSummary = e => e.protocol ? `Pull elements from ${e.declaration}; close on exhaustion or early exit.`\n\t: e.delivery === \"task\" ? `Await the Lean task returned by ${e.declaration}.`\n\t\t: `${e.effect === \"pure\" ? \"Pure\" : `Synchronous ${e.effect}`} entry ${e.declaration}.`;\n",
+          "previous": "",
+          "start": 802
+        },
+        {
+          "current": "\t\t\t, documentation: doc(hostExportSummary(e))\n",
+          "previous": "\t\t\t, documentation: doc(e.protocol ? `Pull elements from ${e.declaration}; close on exhaustion or early exit.` : e.delivery === \"task\" ? `Await the Lean task returned by ${e.declaration}.` : `${e.effect === \"pure\" ? \"Pure\" : `Synchronous ${e.effect}`} entry ${e.declaration}.`)\n",
+          "start": 35747
+        }
+      ],
+      "path": "src/analyze/host-export-model.mjs",
+      "previousSha256": "caeccafaa2add7cb2cea7ba432bb20a1282bf00d4113c602cf200047a996f795"
+    },
+    {
       "currentSha256": "f82c5108fd38b70710449c8cb2d01ae0e03cb31940af52265bb684f87ab1482b",
       "edits": [
         {
@@ -11578,6 +11605,89 @@
       "previousSha256": "446231a262cdea11e7961c88c1bd6e4d7ed52c9556bc66700f88c2b873ee4286"
     },
     {
+      "currentSha256": "8d5d4b6dc7d9920433e2c1db7f23ae13320db1f81d25e25d2e6618c4e802ad1f",
+      "edits": [
+        {
+          "current": "\tpub.push(`${options.docs ?? `/// Lean declaration: \\`${e.declaration}\\`. Starts without blocking the owner; factory failures arrive on await.`}\n",
+          "previous": "\tpub.push(`/// Lean declaration: \\`${e.declaration}\\`. Starts without blocking the owner; factory failures arrive on await.\n",
+          "start": 1110
+        }
+      ],
+      "path": "src/backends/rust/task-callback.mjs",
+      "previousSha256": "5d73e28f23854c2e8a25263b1542026472f046b39a8b2d5f96813457cec67f1e"
+    },
+    {
+      "currentSha256": "4d54316536f7f7c097a4cc5cb273506d0d652f304ecabb457cf2d4f53933a56f",
+      "edits": [
+        {
+          "current": "version = \"0.2.19\"\n",
+          "previous": "version = \"0.2.18\"\n",
+          "start": 5305
+        },
+        {
+          "current": "checksum = \"f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe\"\n",
+          "previous": "checksum = \"c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752\"\n",
+          "start": 5389
+        }
+      ],
+      "path": "src/backends/rust/task-component.lock",
+      "previousSha256": "cf5140abf01716771b6cf4f3033fca5f3ea819c5b7472e420da64b49cacfd09a"
+    },
+    {
+      "currentSha256": "e4ff92b290027589f4a53ee41cdba81388b2ca125060e79e93fe5cf4152c489a",
+      "edits": [
+        {
+          "current": "import { editorOverview } from \"../../binding-ir/editor-docs.mjs\";\nimport { rustDoc } from \"./checked.mjs\";\nimport { hostExportSummary } from \"../../analyze/host-export-model.mjs\";\n",
+          "previous": "",
+          "start": 510
+        },
+        {
+          "current": "// The public declaration carries reviewed prose. Only the compiled entry can\n// tell us whether errors arrive on the initial call, on await, or on a pull.\nconst taskDocs = (options, declaration, e) => {\n\tconst args = e.parameters.map(p => ident(p.name));\n\tif(!declaration || declaration.name !== e.name || declaration.parameters.length !== args.length\n\t\t|| declaration.parameters.some((p, i) => p.name !== e.parameters[i].name))\n\t\tthrow new TypeError(\"Rust task signature differs from the public declaration: \" + e.declaration);\n\tconst lines = editorOverview(options.api, declaration, args);\n\t// Replace the host-export model's stock summary with specific instructions.\n\t// A reviewed author's own summary and details always come through.\n\tif(declaration.documentation.summary === hostExportSummary(e)) lines.shift();\n\tif(lines.length) lines.push(\"\");\n\tif(e.delivery === \"iterator\") lines.push(\"Call next() to read one item. Use close() or drop the cursor to stop early.\");\n\tif(e.delivery === \"async-iterator\") lines.push(\"Use next().await to request one item. Use close() or drop the stream to stop early.\");\n\tif(e.stepError || e.stepIO) lines.push(\"A failed pull returns one error, then the sequence ends.\");\n\tif(e.delivery === \"task\")\n\t{\n\t\tlines.push(\"Await the task on the main thread. Use cancel() or drop the task to stop waiting.\");\n\t\tif(retainedTask(e))\n\t\t{\n\t\t\tlines.push(\"Callbacks run on the main thread. The task releases them on completion or cancellation.\"\n\t\t\t\t, \"If Lean fails to start the work, you receive the error on await.\");\n\t\t\tfor(const slot of options.onceByDeclaration?.get(e.declaration) ?? [])\n\t\t\t\tlines.push(\"Lean can call \" + args[slot] + \" at most once per task, even if that call fails.\");\n\t\t}\n\t\telse if(e.effect === \"IO\" || e.effect === \"EIO\")\n\t\t\tlines.push(\"If Lean fails to start the task, the call returns an error before you can await it.\");\n\t\tif(e.taskIO) lines.push(\"If the running task reports an IO error, awaiting it returns Fault::TaskIo inside Error::Boundary.\");\n\t}\n\telse if(!e.delivery)\n\t{\n\t\tlines.push(\"Call this function on the main thread. It finishes before returning, so there is no future to await.\");\n\t\tif(e.effect === \"EIO\") lines.push((options.synchronousIO ? \"CallError::Declared\" : \"Error::Start\") + \" contains the error value that Lean threw.\");\n\t\tif(e.effect === \"IO\") lines.push((options.synchronousIO ? \"CallError::Io\" : \"Fault::Io\") + \" contains the Lean error message.\");\n\t}\n\tif(e.result.constructor === \"result\") lines.push(\"Lean returns Except as a nested Result. An inner Err is data, not a failure of the call.\");\n\tfor(const [i, p] of e.parameters.entries())\n\t\tif(p.type.kind === \"named\") lines.push(\"This call borrows \" + args[i] + \". You keep the handle.\");\n\tif(e.result.kind === \"named\") lines.push(\"Use try_clone() for another handle to the same object. Close or drop each handle separately.\");\n\tif(lines.length && lines.at(-1)) lines.push(\"\");\n\tlines.push(\"Lean: \" + e.declaration + \".\");\n\treturn lines.map(rustDoc).join(\"\\n\");\n};\n\n",
+          "previous": "",
+          "start": 1575
+        },
+        {
+          "current": "\tconst declarations = new Map(options.api?.declarations.map(d => [d.source.declaration, d]));\n",
+          "previous": "",
+          "start": 10410
+        },
+        {
+          "current": "\t\tconst docs = options.api && taskDocs(options, declarations.get(e.declaration), e);\n",
+          "previous": "",
+          "start": 10547
+        },
+        {
+          "current": "\t\t\trustRetainedEntry({ e, i, name, prefix, ident, shape, guard, sym, bufFree, pub, funcs, onceStatus, docs }); continue;\n",
+          "previous": "\t\t\trustRetainedEntry({ e, i, name, prefix, ident, shape, guard, sym, bufFree, pub, funcs, onceStatus }); continue;\n",
+          "start": 10887
+        },
+        {
+          "current": "\t\tpub.push(`${docs ?? `/// Lean declaration: \\`${e.declaration}\\`.`}\\npub fn ${fn}(${args.map((x, j) => argNames[j] + \":\" + x.input).join(\",\")})->${returnType}{native::call${i}(${argNames.join(\",\")})}`);\n",
+          "previous": "\t\tpub.push(`/// Lean declaration: \\`${e.declaration}\\`.\\npub fn ${fn}(${args.map((x, j) => argNames[j] + \":\" + x.input).join(\",\")})->${returnType}{native::call${i}(${argNames.join(\",\")})}`);\n",
+          "start": 12230
+        }
+      ],
+      "path": "src/backends/rust/task-crate.mjs",
+      "previousSha256": "d5a75487af3469900ea61669a73ee670a0d85a91f149ccb473feb593fa6e4cc0"
+    },
+    {
+      "currentSha256": "68e05bc46236b22722f8145bbb9c77c9026d885fb6f38c6743d734dbc3091f99",
+      "edits": [
+        {
+          "current": "version = \"0.2.19\"\n",
+          "previous": "version = \"0.2.18\"\n",
+          "start": 3268
+        },
+        {
+          "current": "checksum = \"f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe\"\n",
+          "previous": "checksum = \"c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752\"\n",
+          "start": 3352
+        }
+      ],
+      "path": "src/backends/rust/task-runtime/Cargo.lock",
+      "previousSha256": "717e1042cafcb41a23e3b2347d178d1abf499817637ef0d0ce78794f0f2f6299"
+    },
+    {
       "currentSha256": "f6be1f37cda269549730d9ae853ccb6abc7623d8791c9efe987f51ad87811500",
       "edits": [
         {
@@ -12542,6 +12652,18 @@
       "previousSha256": "12e10dbd344900de88beb96af2ab1c72a9be433e296b85fd6974f26a5397aebe"
     },
     {
+      "currentSha256": "f0b5e3db27969aee824e5b57c1a52bf5ebd5ac2013b92c373dd924569a36c731",
+      "edits": [
+        {
+          "current": "\t\t: await generateRustTaskSources({ prefix, entries, api, synchronousIO: synchronous, resources: api.types.filter(t => t.kind === \"resource\"), evidence: assets, onceStatus: gen.onceStatus, onceByDeclaration: o.onceByDeclaration });\n",
+          "previous": "\t\t: await generateRustTaskSources({ prefix, entries, synchronousIO: synchronous, resources: api.types.filter(t => t.kind === \"resource\"), evidence: assets, onceStatus: gen.onceStatus, onceByDeclaration: o.onceByDeclaration });\n",
+          "start": 7203
+        }
+      ],
+      "path": "src/release/rust-task-package.mjs",
+      "previousSha256": "7c92de866e3e303e1741a7f28599775a610aec0e02e2a1a45558303eb077ae6d"
+    },
+    {
       "currentSha256": "7b07add51b8903999b1233bc1965c49f3cb987e785e23b4d041369c745c13d17",
       "edits": [
         {
@@ -13371,6 +13493,18 @@
       ],
       "path": "tests/helpers/recursive-checked-record-php-wasm-ci-workflow.mjs",
       "previousSha256": "f5fd1771a2a7b63cd19d4a9403f0533289f364e19a5a07765de2c0bc00f3e793"
+    },
+    {
+      "currentSha256": "fe024c948f327cfe94f94dafc31e7f9fbe86baf08a7081b3e6bd94838ef3d505",
+      "edits": [
+        {
+          "current": "\tconst optionsWithDocs = { api, prefix: gen.prefix, entries: [entry]\n\t\t, evidence: { library: \"liblbc_lab.so\", runtimeIdentity: id, libraries: { \"liblbc_lab.so\": id } } };\n\tconst current = await generateRustTaskSources(optionsWithDocs);\n\tassert.equal(current[\"src/native.rs\"], sources[\"src/native.rs\"]);\n\tassert.equal(current[\"src/assets.rs\"], sources[\"src/assets.rs\"]);\n\tconst docs = current[\"src/lib.rs\"];\n\tassert.match(docs, /Callbacks run on the main thread/u);\n\tassert.match(docs, /receive the error on await/u);\n\tassert.match(docs, /Lean: Lab.twice\\./u);\n\tassert.doesNotMatch(docs, /at most once|Await the Lean task returned/u);\n\tconst once = await generateRustTaskSources({ ...optionsWithDocs\n\t\t, onceByDeclaration: new Map([[entry.declaration, [0]]]), onceStatus: 12 });\n\tassert.match(once[\"src/lib.rs\"], /call f at most once per task/u);\n\tconst wrong = structuredClone(api);\n\twrong.declarations[0].parameters[0].name = \"other\";\n\tawait assert.rejects(generateRustTaskSources({ ...optionsWithDocs, api: wrong }), /signature differs/u);\n",
+          "previous": "",
+          "start": 3628
+        }
+      ],
+      "path": "tests/helpers/rust-task-installed.mjs",
+      "previousSha256": "1b7e2735e04f235fce87ea7ee57a1591f0d4c16ea3a486e48fb4d2230e210e94"
     },
     {
       "currentSha256": "a1553095dddc45e7c1f69b9700443ffad30189b2e6c179233eff063117e475b1",

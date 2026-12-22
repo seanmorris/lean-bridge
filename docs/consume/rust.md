@@ -112,6 +112,10 @@ to the other package just like a successful return value.
 
 ### Iterate without an executor
 
+In Rustdoc, `next()` means the next item is available through a
+synchronous call. If the help says `next().await`, you have a stream
+instead. Either way, drop the iterator or stream to stop early.
+
 The Dials package returns a standard Rust `Iterator`. Opening can fail;
 once it succeeds, each `next()` runs one Lean step. For example:
 
@@ -235,7 +239,24 @@ If a timeout drops only the future returned by `next()`, polling the stream agai
 
 When the API includes a named resource, pass it by reference. A returned resource owns its own lease. Use `try_clone()` to keep a second lease and `same_object()` to compare Lean identity, even between compatible crates. Dropping an owner releases its lease; an already-started Lean task keeps its own reference.
 
-The [installed Rust task evidence](../evidence/rust-tasks-20261122.json) records both source routes, the exact archives, and the checks made by a consumer using both crates.
+#### Where to handle an error
+
+Read the return type from the outside in. In `task_lab::checked`, each
+question mark handles a different failure. The last `Result` is the
+value the task computed.
+
+| Expression | What can go wrong |
+| --- | --- |
+| `checked(true, false, "item")?` | Lean declines to start the task. You get `Error::Start` and no task to await. |
+| `task.await?` | The task can fail to finish. For example, canceling it before you await it gives `Error::Boundary(Fault::Cancelled)`. |
+| `value` | Starting with `checked(false, true, "item")` gives an inner `Err("item")` after both steps succeed. This is Lean’s `Except` value. |
+
+The generated help for each function explains when to handle its errors.
+For example, a task that accepts a retained callback can report a startup
+failure **on await**, because Lean can call your code while starting up.
+The [installed examples](../../integrations/guarantees/consumers/README.md#check-rust-tasks-and-iterators)
+run both package versions and inspect their Rustdoc pages.
+The [earlier task results](../evidence/rust-tasks-20261122.json) record the original release checks.
 
 ### Pass a callback to a Lean task
 

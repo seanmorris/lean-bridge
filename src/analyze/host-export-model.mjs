@@ -13,6 +13,14 @@ import {callbackHostName} from "../abi/host-member-names.mjs";
 import {hostPublicHash, hostRecordPolicy, hostRecordTypes, parseHostPublic} from "./host-records.mjs";
 
 const doc = summary => ({ summary, details: "" });
+/**
+ * A backend can replace this default description with target-specific help.
+ *
+ * @param e - Compiler-checked host export.
+ */
+export const hostExportSummary = e => e.protocol ? `Pull elements from ${e.declaration}; close on exhaustion or early exit.`
+	: e.delivery === "task" ? `Await the Lean task returned by ${e.declaration}.`
+		: `${e.effect === "pure" ? "Pure" : `Synchronous ${e.effect}`} entry ${e.declaration}.`;
 const fail = message => { throw Object.assign(new TypeError(message), { code: "host-export-contract-mismatch" }); };
 const resources = (ir, target) => ir?.types.filter(t => t.kind === "resource" && t.host?.targets.includes(target)) ?? [];
 const importedMembers = (ir, types, hostModule) => new Map(types.flatMap(t =>
@@ -429,7 +437,7 @@ export const reconcileHostExports = options => {
 			, failure: { mode: errorIds(e).length ? "declared" : "none", errors: errorIds(e), unexpected: "poison-runtime" }
 			, resultMode: e.delivery === "task" ? "promise" : e.delivery ?? "value"
 			, capabilities: capabilities(e), assurance: []
-			, documentation: doc(e.protocol ? `Pull elements from ${e.declaration}; close on exhaustion or early exit.` : e.delivery === "task" ? `Await the Lean task returned by ${e.declaration}.` : `${e.effect === "pure" ? "Pure" : `Synchronous ${e.effect}`} entry ${e.declaration}.`)
+			, documentation: doc(hostExportSummary(e))
 			, source: { producer: "lean", declaration: e.declaration
 				, extensions: {
 					"lean-lang.org/effect": e.effect

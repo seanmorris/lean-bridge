@@ -239,6 +239,36 @@ function. The [recorded results](rust-callbacksubtypes-evidence.json) include
 the guide example and the expected compiler errors. Both installations also
 run the [original 17 checks](../../../tests/fixtures/callback-subtype-consumers/rust.rs).
 
+## Check Rust tasks and iterators
+
+Use a new output directory and set `CARGO_HOME` to the absolute path of
+your Cargo cache. Run the first command online to fetch the pinned
+dependencies. The remaining commands can run offline.
+
+```sh
+node scripts/warm-rust-task-deps.mjs
+out="$PWD/build/rust-delivery"
+clients=integrations/guarantees/consumers
+LEAN_BRIDGE_RUST_TASK_TEST=1 \
+LEAN_BRIDGE_RUST_TASK_EVIDENCE="$out/tasks" \
+LEAN_BRIDGE_RUST_TASK_DUAL_OUTPUT="$out/tasks/dual" \
+LEAN_BRIDGE_RUST_TASK_PARKED_OUTPUT="$out/tasks/parked" \
+node --test tests/helpers/rust-task-installed.mjs
+node "$clients/build.mjs" "$out/cursors" cargo dials
+node "$clients/rust-delivery.mjs" "$out/tasks" "$out/cursors"
+```
+
+The installed task test builds and installs both task crates. It swaps the
+primary dependency, then runs each executable without Cargo or Lean.
+The Dials example uses ordinary synchronous iterators. Its reviewed
+package adds an author’s description of where the count stops.
+The [final check](rust-delivery.mjs) reads both sets of Rustdoc pages,
+runs the guide examples, and checks that Dials pulls in no asynchronous
+executor. It also checks that the four packages share one runtime archive.
+It creates a new consumer lockfile because Cargo can replay a lockfile
+that contains a yanked crate even when a new project can’t select it.
+Compare the [recorded results](rust-delivery-evidence.json).
+
 ## Check intervals in Java and Kotlin
 
 Use JDK 22, Kotlin 2.2.0, and Maven. Set `LEAN_BRIDGE_CONSUMER_MAVEN_FEED`

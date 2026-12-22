@@ -10,6 +10,9 @@ import { cTaskValues } from "../c/task-values.mjs";
 import { retainedTask } from "../c/task-callback-exports.mjs";
 import { rustRetainedEntry } from "./task-callback.mjs";
 import { copiedRustAssets } from "./copied-assets.mjs";
+import { editorOverview } from "../../binding-ir/editor-docs.mjs";
+import { rustDoc } from "./checked.mjs";
+import { hostExportSummary } from "../../analyze/host-export-model.mjs";
 
 const reserved = new Set("as async await break const continue dyn else enum extern false fn for gen if impl in let loop match mod move mut pub ref return static struct super trait true type unsafe use where while yield abstract become box do final macro override priv try typeof unsized virtual".split(" "));
 const ident = s => {
@@ -21,6 +24,50 @@ const widths = { unit: ["()", "u8"], bool: ["bool", "bool"], char: ["char", "u32
 for(const n of [8, 16, 32, 64])
 	for(const [p, r] of [["u", "u"], ["", "i"]]) widths[p + "int" + n] = [r + n, r + n];
 const quote = JSON.stringify;
+
+// The public declaration carries reviewed prose. Only the compiled entry can
+// tell us whether errors arrive on the initial call, on await, or on a pull.
+const taskDocs = (options, declaration, e) => {
+	const args = e.parameters.map(p => ident(p.name));
+	if(!declaration || declaration.name !== e.name || declaration.parameters.length !== args.length
+		|| declaration.parameters.some((p, i) => p.name !== e.parameters[i].name))
+		throw new TypeError("Rust task signature differs from the public declaration: " + e.declaration);
+	const lines = editorOverview(options.api, declaration, args);
+	// Replace the host-export model's stock summary with specific instructions.
+	// A reviewed author's own summary and details always come through.
+	if(declaration.documentation.summary === hostExportSummary(e)) lines.shift();
+	if(lines.length) lines.push("");
+	if(e.delivery === "iterator") lines.push("Call next() to read one item. Use close() or drop the cursor to stop early.");
+	if(e.delivery === "async-iterator") lines.push("Use next().await to request one item. Use close() or drop the stream to stop early.");
+	if(e.stepError || e.stepIO) lines.push("A failed pull returns one error, then the sequence ends.");
+	if(e.delivery === "task")
+	{
+		lines.push("Await the task on the main thread. Use cancel() or drop the task to stop waiting.");
+		if(retainedTask(e))
+		{
+			lines.push("Callbacks run on the main thread. The task releases them on completion or cancellation."
+				, "If Lean fails to start the work, you receive the error on await.");
+			for(const slot of options.onceByDeclaration?.get(e.declaration) ?? [])
+				lines.push("Lean can call " + args[slot] + " at most once per task, even if that call fails.");
+		}
+		else if(e.effect === "IO" || e.effect === "EIO")
+			lines.push("If Lean fails to start the task, the call returns an error before you can await it.");
+		if(e.taskIO) lines.push("If the running task reports an IO error, awaiting it returns Fault::TaskIo inside Error::Boundary.");
+	}
+	else if(!e.delivery)
+	{
+		lines.push("Call this function on the main thread. It finishes before returning, so there is no future to await.");
+		if(e.effect === "EIO") lines.push((options.synchronousIO ? "CallError::Declared" : "Error::Start") + " contains the error value that Lean threw.");
+		if(e.effect === "IO") lines.push((options.synchronousIO ? "CallError::Io" : "Fault::Io") + " contains the Lean error message.");
+	}
+	if(e.result.constructor === "result") lines.push("Lean returns Except as a nested Result. An inner Err is data, not a failure of the call.");
+	for(const [i, p] of e.parameters.entries())
+		if(p.type.kind === "named") lines.push("This call borrows " + args[i] + ". You keep the handle.");
+	if(e.result.kind === "named") lines.push("Use try_clone() for another handle to the same object. Close or drop each handle separately.");
+	if(lines.length && lines.at(-1)) lines.push("");
+	lines.push("Lean: " + e.declaration + ".");
+	return lines.map(rustDoc).join("\n");
+};
 
 /**
  * Generate from authenticated entries and the verified native library inventory.
@@ -107,15 +154,17 @@ export const generateRustTaskSources = async options => {
 		models.set(key, v); return v;
 	};
 	const guard = (v, name) => `let mut ${name}:Guard<${v.raw}>=unsafe{Guard::zero(${v.clear})};`;
+	const declarations = new Map(options.api?.declarations.map(d => [d.source.declaration, d]));
 	for(const [i, e] of entries.entries())
 	{
+		const docs = options.api && taskDocs(options, declarations.get(e.declaration), e);
 		if(retainedTask(e))
 		{
 			const name = ident(e.name);
 			if(names.has(name)) throw new TypeError("Rust export name collides: " + name);
 			names.add(name);
 			const onceStatus=options.onceByDeclaration?.has(e.declaration)?options.onceStatus:undefined;
-			rustRetainedEntry({ e, i, name, prefix, ident, shape, guard, sym, bufFree, pub, funcs, onceStatus }); continue;
+			rustRetainedEntry({ e, i, name, prefix, ident, shape, guard, sym, bufFree, pub, funcs, onceStatus, docs }); continue;
 		}
 		// Match the C generator's traversal (including nested Except) so aggregate
 		// disposers and their ABI layouts agree with the compiled component.
@@ -130,7 +179,7 @@ export const generateRustTaskSources = async options => {
 		if(names.has(fn)) throw new TypeError("Rust export name collides: " + fn); names.add(fn);
 		const argNames = e.parameters.map(p => ident(p.name));
 		if(new Set(argNames).size !== argNames.length) throw new TypeError("Colliding Rust parameter names");
-		pub.push(`/// Lean declaration: \`${e.declaration}\`.\npub fn ${fn}(${args.map((x, j) => argNames[j] + ":" + x.input).join(",")})->${returnType}{native::call${i}(${argNames.join(",")})}`);
+		pub.push(`${docs ?? `/// Lean declaration: \`${e.declaration}\`.`}\npub fn ${fn}(${args.map((x, j) => argNames[j] + ":" + x.input).join(",")})->${returnType}{native::call${i}(${argNames.join(",")})}`);
 		const start = sym(base + (direct ? "_open" : handle ? "_start" : "_call"), [...args.map(x => x.arg), "*mut " + (handle ? "Handle" : value.raw), ...error ? ["*mut " + error.raw] : io ? ["*mut Buffer"] : []]);
 		const prepared = args.map((v, j) => v.prepare("v" + j));
 		const call = `let s=unsafe{(a.${start})(${[...prepared.map(p => p[1]), handle ? "&mut h" : "&mut out.v", ...error || io ? ["&mut err.v"] : []].join(",")})};`;
