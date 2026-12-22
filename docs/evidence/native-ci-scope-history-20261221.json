@@ -729,7 +729,7 @@
       "previousSha256": "e077a6cb213ae1bc123949b7fe7f6046b1a7985f8b5bba6bb15bac8f7e457c55"
     },
     {
-      "currentSha256": "d22298308abfc7b0f91fd493b831dedf48c61a4d93213e7b585119611c1de40a",
+      "currentSha256": "37a26689dc57a6e50da60fd4b3a74a45c6faade6af1240e550bab77fd4b1e1eb",
       "edits": [
         {
           "current": "### Verify the handoff\n",
@@ -747,39 +747,39 @@
           "start": 5180
         },
         {
-          "current": "### Read the constraints in your editor\n\nIn the [dependent index example](lean/existing-package.md#export-a-direct-value-dependent-fin-parameter), `mirror` counts backward from the last index. With eight positions numbered 0 through 7, `mirror(8n, 2n)` returns `5n`.\n\nHover over `mirror` to see the [Lean author’s description](../integrations/guarantees/mirror/DependentFin.lean), the source location, and the rule for each argument. These screenshots show Monaco reading the installed `dependentfin` package’s TypeScript declarations. No Lean plugin is required.\n\n![Hovering over mirror shows two bigint arguments, the Lean source location, the return type, and when the call throws.](images/typescript-hover.png)\n\nMove the cursor to the second argument to see its constraint. Both arguments are `bigint` values, so TypeScript also accepts `mirror(8n, 8n)`. The package rejects that call at runtime because the index must be smaller than the bound.\n\n![Signature help highlights the second argument, value, and explains that it must be nonnegative and below bound.](images/typescript-signature.png)\n\n### Check rejected types\n",
+          "current": "If a bundler handles your imports, use `\"module\": \"ESNext\"` and `\"moduleResolution\": \"Bundler\"` instead. Keep `strict` on and `skipLibCheck` off so TypeScript checks the package declarations, too.\n\nNew packages that expose `Symbol.dispose` include a reference to its TypeScript definitions. If an older package reports that `dispose` is missing from `SymbolConstructor`, add `\"lib\": [\"ES2022\", \"DOM\", \"ESNext.Disposable\"]` to the example above. This tells TypeScript about the symbol. It doesn’t add runtime support. You can call `dispose()` directly to release a resource.\n\n### Read the constraints in your editor\n\nIn the [dependent index example](lean/existing-package.md#export-a-direct-value-dependent-fin-parameter), `mirror` counts backward from the last index. With eight positions numbered 0 through 7, `mirror(8n, 2n)` returns `5n`.\n\nHover over `mirror` to see the [Lean author’s description](../integrations/guarantees/mirror/DependentFin.lean), the source location, and the rule for each argument. These screenshots show Monaco reading the installed `dependentfin` package’s TypeScript declarations. No Lean plugin is required.\n\n![Hovering over mirror shows two bigint arguments, the Lean source location, the return type, and when the call throws.](images/typescript-hover.png)\n\nMove the cursor to the second argument to see its constraint. Both arguments are `bigint` values, so TypeScript also accepts `mirror(8n, 8n)`. The package rejects that call at runtime because the index must be smaller than the bound.\n\n![Signature help highlights the second argument, value, and explains that it must be nonnegative and below bound.](images/typescript-signature.png)\n\n### Check rejected types\n",
           "previous": "#### Check rejected types\n",
           "start": 23679
         },
         {
           "current": "### Build and serve browser assets\n",
           "previous": "#### Build and serve browser assets\n",
-          "start": 112337
+          "start": 112912
         },
         {
           "current": "If you know every Lean package the production app will load, including lazy imports, we strongly recommend [specializing the shared runtime](concepts/shared-runtime.md#specialize-a-browser-build). This optional Vite build step reduces the first download. Keep the default runtime if the app can discover new packages after deployment.\n\n",
           "previous": "",
-          "start": 112771
+          "start": 113346
         },
         {
           "current": "### Load from an effect\n",
           "previous": "#### Load from an effect\n",
-          "start": 114106
+          "start": 114681
         },
         {
           "current": "### Configure the React build\n",
           "previous": "#### Configure the React build\n",
-          "start": 115905
+          "start": 116480
         },
         {
           "current": "### Send inputs and return results\n",
           "previous": "#### Send inputs and return results\n",
-          "start": 116938
+          "start": 117513
         },
         {
           "current": "### Terminate the worker with its owner\n",
           "previous": "#### Terminate the worker with its owner\n",
-          "start": 118659
+          "start": 119234
         }
       ],
       "path": "docs/javascript-typescript.md",
@@ -859,7 +859,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "fd1f25252078ec39b8d32a296b75018d13dd22065c945819e43025bdbf8700b9",
+      "currentSha256": "12e5a04eb806eaf6365a990a6ca87e822861b9a969aad2b21463ab152e7f14c3",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -1087,7 +1087,7 @@
           "start": 138215
         },
         {
-          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
+          "current": "          \"sha256\": \"957b5175ff436913fad8a144b1345a9f50a5044ced63d0fabbf09094618922fa\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 138381
         },
@@ -1667,7 +1667,7 @@
           "start": 467367
         },
         {
-          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
+          "current": "          \"sha256\": \"957b5175ff436913fad8a144b1345a9f50a5044ced63d0fabbf09094618922fa\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 467533
         },
@@ -1982,7 +1982,7 @@
           "start": 578149
         },
         {
-          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
+          "current": "          \"sha256\": \"957b5175ff436913fad8a144b1345a9f50a5044ced63d0fabbf09094618922fa\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 578481
         },
@@ -2237,7 +2237,7 @@
           "start": 667264
         },
         {
-          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
+          "current": "          \"sha256\": \"957b5175ff436913fad8a144b1345a9f50a5044ced63d0fabbf09094618922fa\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 667596
         },
@@ -2292,7 +2292,7 @@
           "start": 675998
         },
         {
-          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
+          "current": "          \"sha256\": \"957b5175ff436913fad8a144b1345a9f50a5044ced63d0fabbf09094618922fa\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 676164
         },
@@ -2347,7 +2347,7 @@
           "start": 683683
         },
         {
-          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
+          "current": "          \"sha256\": \"957b5175ff436913fad8a144b1345a9f50a5044ced63d0fabbf09094618922fa\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 683849
         },
@@ -2380,6 +2380,11 @@
           "current": "          \"sha256\": \"0a5abeb352d6b0b46e8c967e35d40a488df16b88248e02e571114793e615332e\"\n",
           "previous": "          \"sha256\": \"48b46f17c39cff52e6736b17d0187b13b3843a84fd8ec6c2ab9844fe2140433f\"\n",
           "start": 690130
+        },
+        {
+          "current": "          \"sha256\": \"32bc6ff9252ab8f22062bcf4109ae6a616775bb1d84b669fd1c63dee3962bf97\"\n",
+          "previous": "          \"sha256\": \"ce1a8e160184277b3e5b6cb86269589ab5824e48bc23e8c35c81490a78310332\"\n",
+          "start": 690302
         },
         {
           "current": "          \"sha256\": \"128e6be20e08e498c233749adf2774e790b72ef5272f99d0e6c44ff441631407\"\n",
@@ -2547,7 +2552,7 @@
           "start": 826738
         },
         {
-          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
+          "current": "          \"sha256\": \"957b5175ff436913fad8a144b1345a9f50a5044ced63d0fabbf09094618922fa\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 828064
         },
@@ -2602,7 +2607,7 @@
           "start": 857674
         },
         {
-          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
+          "current": "          \"sha256\": \"957b5175ff436913fad8a144b1345a9f50a5044ced63d0fabbf09094618922fa\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 857840
         },
@@ -2717,7 +2722,7 @@
           "start": 978651
         },
         {
-          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
+          "current": "          \"sha256\": \"957b5175ff436913fad8a144b1345a9f50a5044ced63d0fabbf09094618922fa\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 990428
         },
@@ -2732,7 +2737,7 @@
           "start": 990919
         },
         {
-          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
+          "current": "          \"sha256\": \"957b5175ff436913fad8a144b1345a9f50a5044ced63d0fabbf09094618922fa\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 1001480
         },
@@ -2792,7 +2797,7 @@
           "start": 1024452
         },
         {
-          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
+          "current": "          \"sha256\": \"957b5175ff436913fad8a144b1345a9f50a5044ced63d0fabbf09094618922fa\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 1024784
         },
@@ -3070,6 +3075,11 @@
           "current": "          \"sha256\": \"4f29f6fb6bf6c7a834a3301db86a8769b29153756ea1ec1e02fa8bd1d818e088\"\n",
           "previous": "          \"sha256\": \"e16c6a143c0bf07b87ba5dad5af721f310b6eca4802440779e545a9ca9437585\"\n",
           "start": 1142654
+        },
+        {
+          "current": "          \"sha256\": \"32bc6ff9252ab8f22062bcf4109ae6a616775bb1d84b669fd1c63dee3962bf97\"\n",
+          "previous": "          \"sha256\": \"ce1a8e160184277b3e5b6cb86269589ab5824e48bc23e8c35c81490a78310332\"\n",
+          "start": 1142826
         },
         {
           "current": "          \"sha256\": \"128e6be20e08e498c233749adf2774e790b72ef5272f99d0e6c44ff441631407\"\n",
@@ -3557,7 +3567,7 @@
           "start": 1435008
         },
         {
-          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
+          "current": "          \"sha256\": \"957b5175ff436913fad8a144b1345a9f50a5044ced63d0fabbf09094618922fa\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 1435174
         },
@@ -3597,7 +3607,7 @@
           "start": 1438747
         },
         {
-          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
+          "current": "          \"sha256\": \"957b5175ff436913fad8a144b1345a9f50a5044ced63d0fabbf09094618922fa\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 1438913
         },
@@ -3667,7 +3677,7 @@
           "start": 1444574
         },
         {
-          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
+          "current": "          \"sha256\": \"957b5175ff436913fad8a144b1345a9f50a5044ced63d0fabbf09094618922fa\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 1444740
         },
@@ -3717,6 +3727,11 @@
           "start": 1447281
         },
         {
+          "current": "          \"sha256\": \"32bc6ff9252ab8f22062bcf4109ae6a616775bb1d84b669fd1c63dee3962bf97\"\n",
+          "previous": "          \"sha256\": \"ce1a8e160184277b3e5b6cb86269589ab5824e48bc23e8c35c81490a78310332\"\n",
+          "start": 1447789
+        },
+        {
           "current": "          \"sha256\": \"ff3c775bcc74fdb366f77527ef6c9ee8ab04f896ea4f724876a93a3a133ac182\"\n",
           "previous": "          \"sha256\": \"ed76c2bb4bbbe923169283a2d1b03a31c4e1c1013f01e28bc4b11981b811910f\"\n",
           "start": 1448142
@@ -3727,7 +3742,7 @@
           "start": 1451788
         },
         {
-          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
+          "current": "          \"sha256\": \"957b5175ff436913fad8a144b1345a9f50a5044ced63d0fabbf09094618922fa\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 1452114
         },
@@ -3887,7 +3902,7 @@
           "start": 1490832
         },
         {
-          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
+          "current": "          \"sha256\": \"957b5175ff436913fad8a144b1345a9f50a5044ced63d0fabbf09094618922fa\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 1490998
         },
@@ -6295,7 +6310,7 @@
       "previousSha256": "f7a694f3ed27601be11790e276ec230bf4bb7cc6b1fcd1b61b04944ce241ea9e"
     },
     {
-      "currentSha256": "162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2",
+      "currentSha256": "957b5175ff436913fad8a144b1345a9f50a5044ced63d0fabbf09094618922fa",
       "edits": [
         {
           "current": "import { checkedInputFiles } from \"./checked-inputs.mjs\";\n",
@@ -6368,49 +6383,54 @@
           "start": 29896
         },
         {
-          "current": "const emitTypeScript = (original, typeMap, threaded = false, immediate) => {\n\tconst ir = javascriptSignatures(original);\n",
+          "current": "const emitTypeScript = (original, typeMap, threaded = false, immediate) => {\n\tconst ir = javascriptSignatures(original);\n\tconst ownedCallable = ir.declarations.some(declaration =>\n\t\tdeclaration.result.type.kind === \"named\"\n\t\t&& typeMap.get(declaration.result.type.id)?.kind === \"callback\"\n\t\t&& declaration.result.ownership === \"lease\");\n\tconst disposable = ownedCallable || ir.types.some(type => type.kind === \"resource\");\n",
           "previous": "const emitTypeScript = (ir, typeMap, threaded = false, immediate) => {\n",
           "start": 35600
         },
         {
-          "current": "\t\t`// Generated from Binding IR SHA-256 ${hashBindingIr(original)}.`\n",
+          "current": "\t\t`// Generated from Binding IR SHA-256 ${hashBindingIr(original)}.`\n\t\t, ...disposable ? ['/// <reference lib=\"esnext.disposable\" />'] : []\n",
           "previous": "\t\t`// Generated from Binding IR SHA-256 ${hashBindingIr(ir)}.`\n",
-          "start": 35738
+          "start": 36040
+        },
+        {
+          "current": "\tif(ownedCallable)\n\t{\n",
+          "previous": "\tif(\n\t\tir.declarations.some(\n\t\t\tdeclaration =>\n\t\t\t\tdeclaration.result.type.kind === \"named\"\n        && typeMap.get(declaration.result.type.id)?.kind === \"callback\"\n        && declaration.result.ownership === \"lease\",\n\t\t)\n\t) {\n",
+          "start": 36225
         },
         {
           "current": "\t\tlines.push(editorComment(ir, declaration) ?? docComment(declaration.documentation));\n",
           "previous": "\t\tlines.push(docComment(declaration.documentation));\n",
-          "start": 38987
+          "start": 39156
         },
         {
           "current": "const emitInputChecks = (output, declaration, typeMap, refinements) => {\n\tconst expressions = declaration.parameters.map(parameter => parameter.name);\n\temitJavaScriptDefaults(output, declaration.parameters, typeMap, \"  \");\n\tdeclaration.parameters.forEach((parameter, index) => {\n\t\tconst path = `${declaration.name}.${parameter.name}`;\n\t\toutput.push(`  validate.${validatorName(parameter.type, typeMap)}(${parameter.name}, ${quote(path)});`);\n\t\temitFinCheck(output, refinements.parameters[index], parameter.name, path, \"  \", expressions);\n\t});\n};\n\n",
           "previous": "",
-          "start": 42569
+          "start": 42738
         },
         {
           "current": "\tconst checked = checkedInputFiles(javascriptSignatures(ir), (output, item) =>\n\t\temitInputChecks(output, item, typeMap, declarationRefinements(item, ir.types)));\n",
           "previous": "",
-          "start": 43539
+          "start": 43708
         },
         {
           "current": "\t\t\t, ...checked[\"checked.mjs\"] ? { \"./checked\": {\n\t\t\t\ttypes: \"./checked.d.ts\", import: \"./checked.mjs\", default: \"./checked.mjs\"\n\t\t\t} } : {}\n",
           "previous": "",
-          "start": 43941
+          "start": 44110
         },
         {
           "current": "\t\t\t, ...Object.keys(checked)\n",
           "previous": "",
-          "start": 44194
+          "start": 44363
         },
         {
           "current": "\t\t, ...Object.keys(checked)\n",
           "previous": "",
-          "start": 44381
+          "start": 44550
         },
         {
           "current": "\t\t, ...checked\n",
           "previous": "",
-          "start": 45066
+          "start": 45235
         }
       ],
       "path": "src/backends/javascript/generate.mjs",
@@ -7454,6 +7474,23 @@
       ],
       "path": "tests/cli-verification.test.mjs",
       "previousSha256": "6c24b04aae8306c129762e1352042a90c349951c8663db0d59c70664adc07293"
+    },
+    {
+      "currentSha256": "32bc6ff9252ab8f22062bcf4109ae6a616775bb1d84b669fd1c63dee3962bf97",
+      "edits": [
+        {
+          "current": "import { generateJavaScriptPackage } from \"../src/backends/javascript/generate.mjs\";\n",
+          "previous": "",
+          "start": 245
+        },
+        {
+          "current": "test(\"leased callbacks declare their Symbol.dispose dependency for strict ES2022 clients\", () => {\n\tconst types = generateJavaScriptPackage(source())[\"index.d.ts\"];\n\tassert.match(types, /\\[Symbol\\.dispose\\]\\(\\)/u);\n\tassert.equal(types.split(\"\\n\")[1], '/// <reference lib=\"esnext.disposable\" />');\n});\n\n",
+          "previous": "",
+          "start": 2132
+        }
+      ],
+      "path": "tests/component-callable-contract.test.mjs",
+      "previousSha256": "ce1a8e160184277b3e5b6cb86269589ab5824e48bc23e8c35c81490a78310332"
     },
     {
       "currentSha256": "128e6be20e08e498c233749adf2774e790b72ef5272f99d0e6c44ff441631407",

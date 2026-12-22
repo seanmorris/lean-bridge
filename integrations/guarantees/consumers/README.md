@@ -1,6 +1,6 @@
 # Check installed npm packages
 
-These clients use JavaScript, so TypeScript cannot catch a mistake before a call runs. Each example imports the public package and its `/checked` entry. Start with [intervals.mjs](intervals.mjs): the user edits the form, but the calculation still uses the endpoints they checked.
+Start with [intervals.mjs](intervals.mjs): the user edits the form, but the calculation still uses the endpoints they checked. Each example imports the public package and its `/checked` entry. Run the JavaScript clients first to see what happens without a type checker. Then compare [intervals.mts](intervals.mts) to see which mistakes TypeScript can catch before the program runs.
 
 | Client | What to look for |
 | --- | --- |
@@ -23,5 +23,18 @@ node "$clients/node.mjs" "$out"
 ```
 
 The installer verifies the receipts, installs offline with lifecycle scripts disabled, moves each client, and compares installed files with the handoff. The last command checks all eight clients and writes `node-javascript.json` only if they all pass.
+
+## Check TypeScript and editor help
+
+Use the installation directory printed by `demos/package-bundle.mjs --specialize` as “Bundling in …”. Its `node_modules` directory must contain the gallery packages that match the checked-in demos.
+
+```sh
+gallery=/path/to/installed/gallery
+node "$clients/typescript.mjs" "$out" "$gallery"
+```
+
+This checks and runs each client with both NodeNext and Bundler resolution. The compiler checks library declarations without ambient Node types. An unused `@ts-expect-error` fails the run. The language service checks the interval’s argument name and theorem links, then checks hover text and parameter names for every gallery function. The gallery check reads declarations only. It doesn’t execute the demos or require the older packages to have the new tooltips.
+
+The output is `node-typescript.json`. It includes the JavaScript results, the TypeScript client hashes, and the gallery declaration hashes.
 
 [Recorded results](node-evidence.json) identify the archives, receipts, declarations, checks, and Lean evidence used in this run. The components were built with pinned local Lean and Emscripten through the test transport. This run checks installed behavior, not isolation in Nix or Docker. Compare the identities from your own build; changing the toolchain or source can change the hashes.

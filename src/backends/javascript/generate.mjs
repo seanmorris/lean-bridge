@@ -764,18 +764,18 @@ const emitValidators = (ir, typeMap) => {
 
 const emitTypeScript = (original, typeMap, threaded = false, immediate) => {
 	const ir = javascriptSignatures(original);
+	const ownedCallable = ir.declarations.some(declaration =>
+		declaration.result.type.kind === "named"
+		&& typeMap.get(declaration.result.type.id)?.kind === "callback"
+		&& declaration.result.ownership === "lease");
+	const disposable = ownedCallable || ir.types.some(type => type.kind === "resource");
 	const lines = [
 		`// Generated from Binding IR SHA-256 ${hashBindingIr(original)}.`
+		, ...disposable ? ['/// <reference lib="esnext.disposable" />'] : []
 		, ...emitTypeDeclarations(ir, typeMap)
 	];
-	if(
-		ir.declarations.some(
-			declaration =>
-				declaration.result.type.kind === "named"
-        && typeMap.get(declaration.result.type.id)?.kind === "callback"
-        && declaration.result.ownership === "lease",
-		)
-	) {
+	if(ownedCallable)
+	{
 		lines.push(
 			"export interface LeanOwnedCallable {",
 			"  readonly disposed: boolean;",

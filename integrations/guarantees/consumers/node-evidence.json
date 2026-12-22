@@ -1,4 +1,5 @@
 {
+  "typescript": "5.9.3",
   "node": "v22.24.0",
   "runtimeSha256": "09cc997531191e09b247295e4291a8186693131ed053510cc825ff256188eb5a",
   "evidence": [
@@ -16,17 +17,19 @@
         "510f5515c08cff00fc04843430c3be4556d76965e286a749347a21f0f9e49b9b"
       ],
       "bindingIrSha256": "00efbdac6435504420ad69efbf033279b48cd8d68835fdc3b80b81930e06c01f",
-      "checkSha256": "3c0a062e1c051f4ff9b793b4862aef3e89994dde4494ec36044844fe776fc524"
+      "checkSha256": "3c0a062e1c051f4ff9b793b4862aef3e89994dde4494ec36044844fe776fc524",
+      "typescriptSha256": "6909b8b56e1b16810a200d2e319a562c7a758fa4df22b085104b957305cd6c44"
     },
     {
       "route": "ordinary",
       "coordinate": "callbacksubtypes",
       "version": "1.0.0",
-      "componentSha256": "a535e4c16cbb60d3df1678fcc79211baa4feaf4063f35c8b9eed28e555ab736e",
-      "receiptSha256": "ad34a773de71315982d63d620eb6f5efb5e61fc1c4046a11920674745e3cdcca",
+      "componentSha256": "88cca364def190490a8110d8213746c85009f5686878105f5d8e9477858e69dc",
+      "receiptSha256": "24bef159866bf317b9a4bdd22fc073bd4a4d696a72020196a3a71b51289b3efa",
       "checkedSha256": "998e5be8ac3219320dc2b58c1624583ccf969fe32f1a85696b3c2ca4d6c622e1",
       "bindingIrSha256": "85774b52e33c41a497ca236609b32d60153d75a547baef47d16a2f93d2160954",
-      "checkSha256": "27524a458782898999b5ea1357bcbd74c4ccf5b6410e8c6c342c2549433854b5"
+      "checkSha256": "27524a458782898999b5ea1357bcbd74c4ccf5b6410e8c6c342c2549433854b5",
+      "typescriptSha256": "3d08cb612d2b6e38bc8a9e7cae1a3d397b06df444206ada6f6c11fe8c7bcf637"
     },
     {
       "route": "ordinary",
@@ -36,7 +39,8 @@
       "receiptSha256": "0c259c5a71a2543a0c85e7fdac813c46c1ad85ba3c87d272baaa1b0164ab2f7b",
       "checkedSha256": "ba4047db5280cffad92753e5e3284fd94310f1c73a9d3b18a920ad19ee53df72",
       "bindingIrSha256": "5aca92c54074029e5710e511f134f47ed44484ddb8d167c65534750da851f36e",
-      "checkSha256": "bdc25adc4ff38e82b2f525260558328357104e52cbc81d1d087ade163a5eda9f"
+      "checkSha256": "bdc25adc4ff38e82b2f525260558328357104e52cbc81d1d087ade163a5eda9f",
+      "typescriptSha256": "ed46af9b30e7001717440178afceda721f8f3c07adc73b6d4e48a98f56654ec4"
     },
     {
       "route": "ordinary",
@@ -46,7 +50,8 @@
       "receiptSha256": "952eb480da81b38287da1ffebec31316dd24e2d23c916a0d3f9841a29da5529c",
       "checkedSha256": "a8e4e349bd88e316fa8e9d59c18fdec6ab4b3fc7c944d84b1b43d17b801de792",
       "bindingIrSha256": "841c555beca26bb87e656b2d5c3234db6b2061e5e60646fdfadc76217c9712c4",
-      "checkSha256": "1ef4052d06448575bb6b6251d198695e7648dfd3195f12457bd152f3611083c0"
+      "checkSha256": "1ef4052d06448575bb6b6251d198695e7648dfd3195f12457bd152f3611083c0",
+      "typescriptSha256": "e0a16432862721af3c2254051f577957cc4dbd554499bd45538b927de20ecbf6"
     },
     {
       "route": "reviewed",
@@ -62,17 +67,19 @@
         "510f5515c08cff00fc04843430c3be4556d76965e286a749347a21f0f9e49b9b"
       ],
       "bindingIrSha256": "23f5072e8c6a12ea0b76a9e5cb784838f3bfcf083a3cff055b6ca8f3f8c4ceef",
-      "checkSha256": "3c0a062e1c051f4ff9b793b4862aef3e89994dde4494ec36044844fe776fc524"
+      "checkSha256": "3c0a062e1c051f4ff9b793b4862aef3e89994dde4494ec36044844fe776fc524",
+      "typescriptSha256": "6909b8b56e1b16810a200d2e319a562c7a758fa4df22b085104b957305cd6c44"
     },
     {
       "route": "reviewed",
       "coordinate": "callbacksubtypes",
       "version": "1.0.0",
-      "componentSha256": "b10baf1ed423483032cceceabe08d7da280216434e20935720174ce0455e618d",
-      "receiptSha256": "257ed350cbebead1a0693fa8bdc899ddd28e6e9538d0cd9a27782031159e0c76",
+      "componentSha256": "6ab03d01118b40b08f78ebc3b3c6293611a61012a5ab88c25ba4174919a000a6",
+      "receiptSha256": "86a6eb865c968e31e03859e0a2db08ffbf8ebf8f133e57bb83a0c7cdab699b4a",
       "checkedSha256": "aa19f44e29894c4f24c772677c4a9dd31ef03d363fe33eda5d12f7d2a180f168",
       "bindingIrSha256": "409869c24f32ac8d13c75d54095940031a89b64b4648198b64e3eaeac603fca1",
-      "checkSha256": "27524a458782898999b5ea1357bcbd74c4ccf5b6410e8c6c342c2549433854b5"
+      "checkSha256": "27524a458782898999b5ea1357bcbd74c4ccf5b6410e8c6c342c2549433854b5",
+      "typescriptSha256": "3d08cb612d2b6e38bc8a9e7cae1a3d397b06df444206ada6f6c11fe8c7bcf637"
     },
     {
       "route": "reviewed",
@@ -82,7 +89,8 @@
       "receiptSha256": "7a4136a1e3ed221084d52b39d11fd24eb87d42ccf347821221ee39b56cfb6f13",
       "checkedSha256": "7490f89c7d78d02372e7658d4a56e4074a81b37d68cf8db46c5a245070078c6f",
       "bindingIrSha256": "d7e5477bc7e6123f38209eaaa139db1e6e2d2fcb7847506eba11d720b3b61bba",
-      "checkSha256": "bdc25adc4ff38e82b2f525260558328357104e52cbc81d1d087ade163a5eda9f"
+      "checkSha256": "bdc25adc4ff38e82b2f525260558328357104e52cbc81d1d087ade163a5eda9f",
+      "typescriptSha256": "ed46af9b30e7001717440178afceda721f8f3c07adc73b6d4e48a98f56654ec4"
     },
     {
       "route": "reviewed",
@@ -92,7 +100,215 @@
       "receiptSha256": "1018374c744b55ee8fb8dcbb5a9b1282d8c04ca940fbd643c7c3320e18fa409b",
       "checkedSha256": "7b52e3f626b564011f6e33772425145636c7a79b08f97a2fd8a1c5a9b31c3a68",
       "bindingIrSha256": "cb5f353b78cf10cbed65bb6cc93249a1cac0bd698b909702fe387ce26ebb3503",
-      "checkSha256": "1ef4052d06448575bb6b6251d198695e7648dfd3195f12457bd152f3611083c0"
+      "checkSha256": "1ef4052d06448575bb6b6251d198695e7648dfd3195f12457bd152f3611083c0",
+      "typescriptSha256": "e0a16432862721af3c2254051f577957cc4dbd554499bd45538b927de20ecbf6"
     }
-  ]
+  ],
+  "gallery": [
+    {
+      "slug": "lean-tutte",
+      "declarations": "5c71d31d54c96a9badd0c842d68396d699cde0a987655f368d822b258b91aac9",
+      "exports": [
+        "check",
+        "flags"
+      ]
+    },
+    {
+      "slug": "lean-dijkstra",
+      "declarations": "45955ba44d90bbd340d42612b979686b16b6301947b69c74681b8c954ad55c2c",
+      "exports": [
+        "prepare",
+        "prepareBytes",
+        "query"
+      ]
+    },
+    {
+      "slug": "lean-flood-fill",
+      "declarations": "ca1b21a283192bacf9787765bc75c29bef0f94d461c69485f290d5981f0af70a",
+      "exports": [
+        "closure",
+        "prepare",
+        "reach"
+      ]
+    },
+    {
+      "slug": "lean-union-find",
+      "declarations": "aa04d5b168b58fac5a815689419004dab52f3861e28d61181c78958a6d512a5b",
+      "exports": [
+        "inspectGraph",
+        "prepare",
+        "run",
+        "solve"
+      ]
+    },
+    {
+      "slug": "lean-topological-sort",
+      "declarations": "ce3204120c707dcdee0154339c24a8fd2a2b4e543020736f9d7136861c04e28f",
+      "exports": [
+        "prepare",
+        "solve",
+        "solveTotal"
+      ]
+    },
+    {
+      "slug": "lean-aho-corasick",
+      "declarations": "01ab1babb6fd110c7e8c0f52e589ddcf96389a58b577c4d744c73ac8b7f09fab",
+      "exports": [
+        "prepare",
+        "scan"
+      ]
+    },
+    {
+      "slug": "lean-lru-cache",
+      "declarations": "479deec7094628022e39ab00b4ff8dcc63ffe8f137715804c2e4f3ddd0becf8f",
+      "exports": [
+        "applyTrace",
+        "create",
+        "insert",
+        "lookup",
+        "outcome",
+        "prepare",
+        "replay",
+        "snapshot"
+      ]
+    },
+    {
+      "slug": "lean-a-star",
+      "declarations": "7b76c8f6f96c3ea9365f8a312d8d44283d6832555574af9840afea2fbfe046d3",
+      "exports": [
+        "prepare",
+        "solve",
+        "solveTotal"
+      ]
+    },
+    {
+      "slug": "lean-tarjan",
+      "declarations": "11470f89e8f2c5b5253da3b50ad9465cad88b5d35836d7bb8bc8c68da8b1cf2b",
+      "exports": [
+        "prepare",
+        "solve",
+        "solveTotal"
+      ]
+    },
+    {
+      "slug": "lean-token-bucket",
+      "declarations": "60ae463be08663b205db7b8ec0b691e92104feaa1d47a88032e1ec12cfee1123",
+      "exports": [
+        "applyTrace",
+        "create",
+        "evaluate",
+        "outcome",
+        "page",
+        "prepare",
+        "replay",
+        "request",
+        "snapshot"
+      ]
+    },
+    {
+      "slug": "lean-dinic",
+      "declarations": "0dce62a045d9641f0f30f50a27aaba67b33feaec708bb065134c0bedc064c67d",
+      "exports": [
+        "prepare",
+        "solve",
+        "solveTotal"
+      ]
+    },
+    {
+      "slug": "lean-myers",
+      "declarations": "8a77270ba4928653a72c2236a0b225a6546fb3d4a422d0bda440ad7462e72693",
+      "exports": [
+        "prepare",
+        "solve",
+        "solveTotal"
+      ]
+    },
+    {
+      "slug": "lean-sweep-and-prune",
+      "declarations": "d18b96903542b5b43580adae15f3a8b5d1ce4c151b34d337d5a3a0ca17b81251",
+      "exports": [
+        "prepare",
+        "solve"
+      ]
+    },
+    {
+      "slug": "lean-rendezvous",
+      "declarations": "5603cf061f5481f7e8a2fae52b64ab01bcc719b33908316089dbbbe501db0394",
+      "exports": [
+        "library",
+        "place",
+        "score"
+      ]
+    },
+    {
+      "slug": "lean-ring",
+      "declarations": "8f411842cc3d3e58b39e2b1685ec93cf33e42595b438da419d23d9c06874dbb9",
+      "exports": [
+        "create",
+        "edit",
+        "push",
+        "read"
+      ]
+    },
+    {
+      "slug": "lean-matching",
+      "declarations": "de2f740b27b36f47d1d8f0f1cf5651d5b4feb97b98b0d90b6bedac047b7f9490",
+      "exports": [
+        "check",
+        "graph",
+        "solve"
+      ]
+    },
+    {
+      "slug": "lean-voxel",
+      "declarations": "d8e9ed5a0dd5b7fac7627b23d7f3caa86690d3fcc74d289ae121035e4b89a733",
+      "exports": [
+        "trace"
+      ]
+    },
+    {
+      "slug": "lean-backoff",
+      "declarations": "df996c3523093aedbe7a51d4cf2c3b222ae5d5754f93094e1cdc7d0997304498",
+      "exports": [
+        "ceiling_ms",
+        "delay"
+      ]
+    },
+    {
+      "slug": "lean-life",
+      "declarations": "54d4f466821e91c4c4b35b75507b7b97ce03def5c9d737874a6faec387beccb2",
+      "exports": [
+        "step"
+      ]
+    },
+    {
+      "slug": "lean-discount",
+      "declarations": "cae88c09fd73d7f594e090ad3e5b644275753a1a8cc99be4dd466eaf0e5c55bb",
+      "exports": [
+        "allocateDiscount",
+        "calculateRefund",
+        "prepare",
+        "refundPrepared",
+        "validateAllocation"
+      ]
+    },
+    {
+      "slug": "lean-policy",
+      "declarations": "8f1c1d466bf3d6ccef52faf9d717a158fda1429c667b7f14f5056a934b2842b2",
+      "exports": [
+        "evaluate",
+        "prepare",
+        "query"
+      ]
+    }
+  ],
+  "compiler": {
+    "modes": [
+      "NodeNext",
+      "Bundler"
+    ],
+    "strict": true,
+    "skipLibCheck": false,
+    "types": []
+  }
 }

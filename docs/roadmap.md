@@ -40,7 +40,9 @@ You can [check inputs before calling a function](javascript-typescript.md#check-
 
 The npm packages [check callback replies](javascript-typescript.md#what-if-the-function-takes-a-callback) without running a callback in advance. We’ve tested numbers, records, and borrowed resources.
 
-In Node.js, we [installed four examples](../integrations/guarantees/consumers/README.md) twice: once with the author’s export settings and once with a reviewed interface. Both versions rejected copied tokens, caught invalid callback replies, and accepted valid calls afterward. Next we’ll check TypeScript, browsers, React, and workers, then extend editor help to more languages.
+In Node.js, we [installed four examples](../integrations/guarantees/consumers/README.md) twice: once with the author’s export settings and once with a reviewed interface. Both versions rejected copied tokens, caught invalid callback replies, and accepted valid calls afterward.
+
+All eight installations passed strict TypeScript checks with NodeNext and Bundler. We also checked hover text and parameter names for 70 functions across 21 gallery packages. Next we’ll check browsers, React, and workers, then extend editor help to more languages.
 
 ### Type conversions
 

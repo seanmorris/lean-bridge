@@ -500,6 +500,10 @@ node dist/index.js
 
 The program prints `{"sum":"42","empty":true}`. TypeScript resolves declarations from the installed package.
 
+If a bundler handles your imports, use `"module": "ESNext"` and `"moduleResolution": "Bundler"` instead. Keep `strict` on and `skipLibCheck` off so TypeScript checks the package declarations, too.
+
+New packages that expose `Symbol.dispose` include a reference to its TypeScript definitions. If an older package reports that `dispose` is missing from `SymbolConstructor`, add `"lib": ["ES2022", "DOM", "ESNext.Disposable"]` to the example above. This tells TypeScript about the symbol. It doesn’t add runtime support. You can call `dispose()` directly to release a resource.
+
 ### Read the constraints in your editor
 
 In the [dependent index example](lean/existing-package.md#export-a-direct-value-dependent-fin-parameter), `mirror` counts backward from the last index. With eight positions numbered 0 through 7, `mirror(8n, 2n)` returns `5n`.

@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { sha256 } from "../src/capsule/node.mjs";
+import { generateJavaScriptPackage } from "../src/backends/javascript/generate.mjs";
 import { assertComponentCallableBindings } from "../src/abi/component-callables.mjs";
 import { createComponentPrivateAbi, generateComponentCallableAdapters } from "../src/build/component-callable-adapters.mjs";
 import { generateCompilerAdapters, validateCompilerAdapterPlan } from "../src/build/compiler-adapters.mjs";
@@ -32,6 +33,12 @@ test("callable compiler plans and schemas agree on carriers and closed signature
 	assert.match(c, /bridge_callable_store\(result, "[0-9a-f]{40}", lean_bridge_/);
 	assert.match(c, /bridge_callable_frame_clear\(frame\)/);
 	assert.match(c, /if \(status\) \{ lean_dec\(closure\); return status; \}/);
+});
+
+test("leased callbacks declare their Symbol.dispose dependency for strict ES2022 clients", () => {
+	const types = generateJavaScriptPackage(source())["index.d.ts"];
+	assert.match(types, /\[Symbol\.dispose\]\(\)/u);
+	assert.equal(types.split("\n")[1], '/// <reference lib="esnext.disposable" />');
 });
 
 test("callable packages reject checked scalar inputs and release decoded closures", () => {
