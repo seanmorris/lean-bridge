@@ -1026,6 +1026,22 @@ caller unchanged. It locates a bad argument in a nested array and checks
 that the function still accepts a valid argument afterward. Compare the
 [installed results](perl-callbacksubtypes-evidence.json).
 
+## Check linked envelopes in Perl
+
+Use the same four Perl interpreters:
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/perl-envelopes
+node "$clients/build.mjs" "$out" cpan mutualcheckedrecords
+node "$clients/cpan.mjs" "$out" both mutualcheckedrecords
+```
+
+The [caller](mutualcheckedrecords.pl) checks bounds inside linked records,
+separates two constructors for the same record, and mutates the original
+and returned data to test the saved copy. Compare the
+[installed results](perl-mutualcheckedrecords-evidence.json).
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

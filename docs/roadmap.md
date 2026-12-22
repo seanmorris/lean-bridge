@@ -271,6 +271,9 @@ with keeping an independent handle.
 The [Perl callback example](consume/perl.md#find-out-why-a-callback-failed)
 shows how to distinguish a bad recovery value from a rejected reply and
 locate a rejected argument inside an array.
+The [nested envelope example](consume/perl.md#check-a-rule-inside-a-nested-record)
+traces a failed check through several records and shows what a checked
+copy preserves.
 
 ### Type conversions
 

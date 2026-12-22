@@ -8,7 +8,8 @@ import { hashBindingIr } from "../../binding-ir/canonical.mjs";
 import { nominalRefinementEntries } from "../../abi/refinements.mjs";
 import { nativeGraphCarrierAbi } from "../../build/native-graph-model.mjs";
 import { generateNativeCopiedGraphAdapters } from "../c/native-graph-adapters.mjs";
-import { generateCopiedPerlGraphValues } from "./copied-graph-values.mjs";
+import { editorOverview } from "../../binding-ir/editor-docs.mjs";
+import { generateCopiedPerlGraphValues, perlCheckedApi, perlSlots } from "./copied-graph-values.mjs";
 import { generateCopiedPerlGraphXs } from "./copied-graph-xs.mjs";
 import { perlStringLiteral } from "./naming.mjs";
 
@@ -34,7 +35,6 @@ export const compileCopiedPerlGraphPackageModel = (ir, moduleName) => {
 export const generateCopiedPerlGraphPackage = (model, receipt) => {
 	const ir = model.bindingIr, moduleName = model.moduleName;
 	const publicModel = compileCopiedPerlGraphPackageModel(ir, moduleName);
-	const generated = generateCopiedPerlGraphXs(ir, moduleName);
 	const abi = nativeGraphCarrierAbi(model);
 	const reviewedParameterNames = item => {
 		if(!model.sourceIdentity?.reviewedBindingIr) return null;
@@ -60,6 +60,9 @@ export const generateCopiedPerlGraphPackage = (model, receipt) => {
 		, nominalRefinements: nominalRefinementEntries(ir.types)
 	});
 	const prefix = native.layout.prefix, publicModule = `lib/${moduleName.replaceAll("::", "/")}.pm`;
+	const validators = new Set(native.layout.roots.filter(root =>
+		native.header.includes(`uint32_t ${root.name}_graph_validate(`)).map(root => root.name));
+	const generated = generateCopiedPerlGraphXs(ir, moduleName, validators);
 	if(canonicalJson(generated.layout) !== canonicalJson(native.layout)) throw new TypeError("Perl and native graph layouts differ");
 	if(Boolean(generated.refinementDiagnostics) !== Boolean(native.refinementDiagnostics))
 		throw new TypeError("Perl and native graph refinement diagnostics differ");
@@ -71,13 +74,29 @@ export const generateCopiedPerlGraphPackage = (model, receipt) => {
 		if(header.split(declaration).length !== 2) throw new TypeError("Native graph root declaration is missing or ambiguous");
 		header = header.replace(declaration, `__attribute__((visibility("hidden"))) ${declaration}`);
 	}
+	if(validators.size) header = header.replace(/^(?:uint32_t \w+_graph_validate\(|const char \*\w+_graph_error(?:_location)?\()/gmu
+		, '__attribute__((visibility("hidden"))) $&');
+	const help = item => {
+		const name = item.publicName, names = perlSlots(item);
+		const title = `=head2 ${name}\n\nCalls C<${item.source.declaration}> in the compiled Lean component.\n`;
+		if(!names) return title;
+		const args = names.map(n => "$" + n).join(", ");
+		const lines = [title, `    ${moduleName}::${name}(${args})`];
+		if(generated.checked.some(entry => entry.item.id === item.id))
+			lines.push(`    my ($inputs, $error) = ${moduleName}::Checked::try_${name}(${args});`
+				, `    my $result = ${moduleName}::Checked::call_${name}($inputs) unless $error;`);
+		for(const line of editorOverview(ir, item, names))
+			if(line) lines.push("", line.replace(/^=/u, "E<61>"));
+		return lines.join("\n") + "\n";
+	};
 	const lifecycle = `static void lpg_check_context(pTHX) { lbp_check_interpreter(aTHX); }
 static uint32_t lpg_initialize(void) { return lean_bridge_native_component_initialize(${JSON.stringify(model.component.id)}, ng_initialize) ? 0 : 5; }
 static int lpg_ready(void) { return ng_ready(); }
 static void lpg_retire(void) { lean_bridge_native_runtime_retire(); }
 `;
 	const sources = model.sourceIdentity.modules.map(item => `${perlStringLiteral(item.module)} => ${perlStringLiteral(item.source.sha256)}`).join(", ");
-	const pm = `${generated.valuesSource}
+	const pm = `${generated.valuesSource}${generated.checked.length
+		? "\n" + perlCheckedApi(model, generated.checked).join("\n") + "\n" : ""}
 package ${moduleName};
 use LeanBridge::Runtime;
 use XSLoader;
@@ -94,7 +113,15 @@ ${moduleName} - Generated recursive copied values from ${model.component.name}
 
 =head1 API
 
-${publicModel.functions.map(item => `=head2 ${item.publicName}\n\nCalls C<${item.source.declaration}> in the compiled Lean component.\n`).join("\n")}
+${publicModel.functions.map(help).join("\n")}${generated.checked.length ? `
+=head1 CHECKED INPUTS
+
+Use try_ in list context for a private copy or a rejection with code, path,
+and parameters. Use check_ to throw instead. Pass the copy to the matching
+call_ function. Editing the original cannot change the saved inputs.
+The copy preserves the supplied data, before Lean applies any normalization.
+Type errors, cycles, and conversion limits still raise exceptions.
+` : ""}
 =head1 COPIED VALUES
 
 Records use mutable named-field classes. Variants use named constructor classes.

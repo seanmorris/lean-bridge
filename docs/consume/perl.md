@@ -660,6 +660,49 @@ callbacks, and asynchronous delivery are not part of this callable profile; see
 The [installed acceptance record](../evidence/perl-recursive-callables-20260925.md)
 covers both source paths, all four Perl ABIs and both installation modes.
 
+### Check a rule inside a nested record
+
+In the Mutualcheckedrecords package, an envelope can contain a link to
+another envelope. Every envelope needs a `mode` of 0, 1, or 2. The outer
+envelope below has mode 1, but the inner one has mode 3.
+
+```perl
+use strict;
+use warnings;
+use Math::BigInt;
+use LeanBridge::Mutualcheckedrecords;
+
+sub envelope {
+    my ($mode, $next) = @_;
+    return LeanBridge::Mutualcheckedrecords::Envelope->new(
+        value => Math::BigInt->new(40),
+        mode => Math::BigInt->new($mode),
+        next => $next
+    );
+}
+my $inner = envelope(3);
+my $step = LeanBridge::Mutualcheckedrecords::Step::More->new(packet => $inner);
+my $outer = envelope(1, LeanBridge::Mutualcheckedrecords::Some->new($step));
+my ($copy, $error) = LeanBridge::Mutualcheckedrecords::Checked::try_first($outer);
+print join(".", @{$error->path}), ": below ", $error->parameters->{bound}, "\n";
+
+my $fixed = envelope(1);
+my $saved = LeanBridge::Mutualcheckedrecords::Checked::check_first($fixed);
+$fixed->value->binc;
+print LeanBridge::Mutualcheckedrecords::Checked::call_first($saved)->bstr, "\n";
+print LeanBridge::Mutualcheckedrecords::first($fixed)->bstr, "\n";
+```
+
+The path ends in `next.value.more.packet.mode`. The first part names
+the argument. The next parts trace the link through `Some` and the
+`More` case to the inner envelope. The bound, 3, is the first number
+outside the range.
+
+The last two lines print `41` and `42`. The `first` operation adds one
+to the supplied value. The private copy still holds 40, while the
+original now holds 41. The copy belongs to `first`: another operation
+may use a different rule even when its fields look identical.
+
 ### Recursive values
 
 For the package in the [author example](../publish/cpan.md#export-recursive-values),

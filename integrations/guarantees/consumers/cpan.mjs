@@ -72,6 +72,20 @@ const examples = {
 			assert.ok(pod.includes("Keep " + slot + " open while using the borrowed result."));
 		}
 	}
+	, mutualcheckedrecords: {
+		title: "Check a rule inside a nested record", tests: 16
+		, ordinary: ["value", "values"], reviewed: ["value0", "value0"]
+		, expected: ([slot]) => [slot + ".next.value.more.packet.mode: below 3\n41\n42"]
+		, check: (pod, [one, many]) => {
+			for(const fn of ["first", "second", "echo", "groups", "echo_groups"])
+			{
+				const slot = fn.endsWith("groups") ? many : one;
+				assert.ok(pod.includes("Checked::try_" + fn + "($" + slot + ")"));
+				assert.ok(pod.includes("Checked::call_" + fn + "($inputs)"));
+			}
+			assert.ok(pod.replace(/\s+/gu, " ").includes("Editing the original cannot change the saved inputs."));
+		}
+	}
 	, callbacksubtypes: {
 		title: "Find out why a callback failed", tests: 25
 		, ordinary: ["callback", "_seed"], reviewed: ["handler", "seed"]

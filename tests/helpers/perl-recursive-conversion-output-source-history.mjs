@@ -7,6 +7,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { sha256 } from "./source-history-digest.mjs";
+import { beforeInstalledReleaseSource } from "./installed-release-source-history.mjs";
 
 export const perlRecursiveConversionOutputHistoryPath
 	= "docs/evidence/perl-recursive-conversion-output-source-history-20261018.json";
@@ -126,7 +127,10 @@ export const assertPerlRecursiveConversionOutputTransition = (
 			, ["currentSha256", "path", "previousSha256"]);
 		assert.equal(input.previousSha256, receipt.sourceHashes[input.path]
 			, input.path);
-		assert.equal(sha256(readFileSync(input.path)), input.currentSha256
-			, input.path);
+		// This receipt predates checked Perl inputs. Replay only exact, pinned
+		// source edits; the live generator output is compared directly above.
+		const source = readFileSync(input.path, "utf8");
+		const original = beforeInstalledReleaseSource(input.path, source, input.currentSha256);
+		assert.equal(sha256(original), input.currentSha256, input.path);
 	}
 };

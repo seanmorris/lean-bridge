@@ -15,7 +15,7 @@ import { renderPerlDefault } from "./default-value.mjs";
 import { perlStringLiteral } from "./naming.mjs";
 import { nativeFinBoundPaths } from "../native/fin-refinements.mjs";
 import { constructorRefinementLeaves } from "../../build/component-refinements.mjs";
-import { publicParameterNames } from "../../binding-ir/public-parameters.mjs";
+import { perlSlots, perlCheckedApi } from "./copied-graph-values.mjs";
 import { editorOverview, constraints } from "../../binding-ir/editor-docs.mjs";
 
 const q = JSON.stringify;
@@ -706,41 +706,6 @@ export const validatePerlModel = model => {
 	}
 	validatePerlVariants(model, classes);
 	return branches;
-};
-
-const perlSlots = declaration => publicParameterNames(declaration, raw => {
-	const name = raw.replace(/[^a-zA-Z0-9_]/gu, "_");
-	return /^[A-Za-z]/u.test(name) ? name : "arg_" + name;
-});
-const perlCheckedApi = (model, checked) => {
-	const ns = model.moduleName + "::Checked";
-	return [`package ${ns}::Error;`
-		, "sub code { $_[0]->{code} }"
-		, "sub path { $_[0]->{path} }"
-		, "sub parameters { $_[0]->{parameters} }"
-		, `package ${ns}::Inputs;`, "sub CLONE_SKIP { 1 }", `package ${ns};`
-		, "use Hash::Util::FieldHash qw(fieldhash);"
-		, ...checked.map(({ item: { publicName: fn } }) => `{
-  fieldhash my %inputs;
-  sub try_${fn} {
-    die "try_${fn} expects list context\\n" unless wantarray;
-    my $copy = _prepare_${fn}(@_);
-    return (undef, $copy) if ref($copy) eq '${ns}::Error';
-    my $token = bless \\do { my $slot }, '${ns}::Inputs';
-    $inputs{$token} = $copy;
-    return ($token, undef);
-  }
-  sub check_${fn} {
-    my ($token, $error) = try_${fn}(@_);
-    die $error if defined $error;
-    return $token;
-  }
-  sub call_${fn} {
-    die "expected checked inputs for ${fn}\\n"
-      unless @_ == 1 && ref($_[0]) eq '${ns}::Inputs' && exists $inputs{$_[0]};
-    return ${model.moduleName}::${fn}(@{$inputs{$_[0]}});
-  }
-}`)];
 };
 
 /**

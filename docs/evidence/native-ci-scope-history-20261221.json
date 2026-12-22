@@ -1103,7 +1103,7 @@
       "previousSha256": "321a6c9bef620219652953e5d3008cf3577720a2c8eb0154ee9aea4c9e23ba81"
     },
     {
-      "currentSha256": "8863babbe54218ae06561b3e02ad5437a1ed063224e9767f6a764f3b453f9a13",
+      "currentSha256": "9d3d5ae3dc4ad001b029269612b3d4772a8dfb499fcd441300db6461044b336b",
       "edits": [
         {
           "current": "### Find out why a callback failed\n\nIn the Callbacksubtypes example, Lean passes the number 1 to a Perl\nfunction and expects a positive integer back. What happens if Perl\nreturns zero or throws an exception?\n\nSupply a positive recovery value so Lean can finish the call safely.\nThe caller still gets the error. The recovery value never replaces the\nanswer. Use `InputChecks` to check it without running your function.\n\n```perl\nuse strict;\nuse warnings;\nuse Math::BigInt;\nuse LeanBridge::Callbacksubtypes;\n\nmy $increment = sub { $_[0]->copy->binc };\nmy $callback = LeanBridge::Callbacksubtypes::Runtime::Callback->new(\n    code => $increment, recovery => Math::BigInt->new(0)\n);\neval { LeanBridge::Callbacksubtypes::InputChecks::call_host($callback) };\nif (my $error = $@) {\n    die $error unless ref($error) eq 'LeanBridge::Callbacksubtypes::Checked::Error';\n    print $error->code, \"\\n\";\n}\n\nmy $ready = LeanBridge::Callbacksubtypes::Runtime::Callback->new(\n    code => $increment, recovery => Math::BigInt->new(1)\n);\nprint LeanBridge::Callbacksubtypes::Checked::call_host($ready)->bstr, \"\\n\";\n```\n\nThis prints `validation.callback.recovery` and then `2`. The checked call\ntests the recovery value again because the Perl object can change. If the\nfunction itself returns zero, the code is `validation.callback.result`.\nIf it throws an exception, you get the original exception back.\n\nWhen Lean returns a function, `call_checked` can tell you which argument\nit rejected. Here, each array entry is either absent (`undef`) or a\npositive integer wrapped in `Some`.\n\n```perl\nuse strict;\nuse warnings;\nuse Math::BigInt;\nuse LeanBridge::Callbacksubtypes;\n\nmy $f = LeanBridge::Callbacksubtypes::make_container_closure(Math::BigInt->new(0));\nmy $zero = LeanBridge::Callbacksubtypes::Some->new(Math::BigInt->new(0));\neval { $f->call_checked([undef, $zero]) };\nmy $error = $@;\n$f->close;\ndie $error unless ref($error) eq 'LeanBridge::Callbacksubtypes::Checked::Error';\nprint $error->code, \": \", join(\".\", $error->argument, @{$error->path}), \"\\n\";\n```\n\nThe result is `validation.closure.argument: 0.1.value`. Counting from\nzero, that means the first argument, the second array entry, and the\nvalue inside `Some`. Wrong Perl types and closed functions raise separate\nerrors. Use the ordinary `call` method if you don't need a location.\n\n",
@@ -1111,19 +1111,24 @@
           "start": 27555
         },
         {
+          "current": "### Check a rule inside a nested record\n\nIn the Mutualcheckedrecords package, an envelope can contain a link to\nanother envelope. Every envelope needs a `mode` of 0, 1, or 2. The outer\nenvelope below has mode 1, but the inner one has mode 3.\n\n```perl\nuse strict;\nuse warnings;\nuse Math::BigInt;\nuse LeanBridge::Mutualcheckedrecords;\n\nsub envelope {\n    my ($mode, $next) = @_;\n    return LeanBridge::Mutualcheckedrecords::Envelope->new(\n        value => Math::BigInt->new(40),\n        mode => Math::BigInt->new($mode),\n        next => $next\n    );\n}\nmy $inner = envelope(3);\nmy $step = LeanBridge::Mutualcheckedrecords::Step::More->new(packet => $inner);\nmy $outer = envelope(1, LeanBridge::Mutualcheckedrecords::Some->new($step));\nmy ($copy, $error) = LeanBridge::Mutualcheckedrecords::Checked::try_first($outer);\nprint join(\".\", @{$error->path}), \": below \", $error->parameters->{bound}, \"\\n\";\n\nmy $fixed = envelope(1);\nmy $saved = LeanBridge::Mutualcheckedrecords::Checked::check_first($fixed);\n$fixed->value->binc;\nprint LeanBridge::Mutualcheckedrecords::Checked::call_first($saved)->bstr, \"\\n\";\nprint LeanBridge::Mutualcheckedrecords::first($fixed)->bstr, \"\\n\";\n```\n\nThe path ends in `next.value.more.packet.mode`. The first part names\nthe argument. The next parts trace the link through `Some` and the\n`More` case to the inner envelope. The bound, 3, is the first number\noutside the range.\n\nThe last two lines print `41` and `42`. The `first` operation adds one\nto the supplied value. The private copy still holds 40, while the\noriginal now holds 41. The copy belongs to `first`: another operation\nmay use a different rule even when its fields look identical.\n\n",
+          "previous": "",
+          "start": 32266
+        },
+        {
           "current": "### Check a ticket before handing it off\n\nThe Transfer example gives Lean ownership of a ticket when you call\n`retain_ticket`. Once that happens, every Perl variable pointing to the\noriginal ticket sees it as closed. What if you want to check the ticket\nwithout giving it up?\n\n```perl\nuse strict;\nuse warnings;\nuse Math::BigInt;\nuse LeanBridge::Transfer;\n\nmy $ticket = LeanBridge::Transfer::new_ticket(Math::BigInt->new(42), \"receipt\");\nmy $alias = $ticket;\nLeanBridge::Transfer::InputChecks::retain_ticket($ticket);\nprint LeanBridge::Transfer::serial($alias), \"\\n\";\n\nmy $moved = LeanBridge::Transfer::retain_ticket($ticket);\nprint \"closed\\n\" if $alias->closed;\nprint LeanBridge::Transfer::serial($moved), \"\\n\";\n$moved->close;\n```\n\nThe first `42` shows that the check left the original ticket open.\nThe operation then closes the original and gives you a new handle to\nticket `42`. If you need an independent handle, call `$ticket->retain`\nbefore handing it off. Assigning the ticket to another variable just\ncreates an alias.\n\nAn `InputChecks` call takes the same arguments as the operation, returns\nnothing on success, and throws on failure. It doesn’t run callbacks or\nkeep resources alive. The operation checks the arguments again. If a\ncallback throws after Lean takes ownership, the original stays closed.\n\n",
           "previous": "",
-          "start": 37145
+          "start": 38812
         },
         {
           "current": "### Can I transfer a borrowed ticket?\n\nNo. In the Borrow package, `retain_ticket` gives you a view of the\noriginal ticket. To keep a ticket after the owner closes, call\n`$view->retain` while the view is still valid.\n\n```perl\nuse strict;\nuse warnings;\nuse Math::BigInt;\nuse LeanBridge::Borrow;\n\nmy $owner = LeanBridge::Borrow::new_ticket(Math::BigInt->new(42), \"receipt\");\nmy $view = LeanBridge::Borrow::retain_ticket($owner);\nmy $ok = eval { LeanBridge::Borrow::InputChecks::transfer_ticket($view); 1 };\nprint \"Cannot transfer a view.\\n\" unless $ok;\n\nmy $kept = $view->retain;\n$owner->close;\nprint \"View expired.\\n\" if $view->closed;\nprint LeanBridge::Borrow::serial($kept->get), \"\\n\";\n$view->close;\n$kept->close;\n```\n\nThe failed check leaves the original ticket open. Closing the owner\nexpires the view, but the independent handle still gives you ticket `42`.\nCompare this with [the Transfer package](#check-a-ticket-before-handing-it-off).\nBoth export a function called `retain_ticket`. The installed help tells\nyou whether that function borrows or takes ownership of the ticket.\n\n",
           "previous": "",
-          "start": 40334
+          "start": 42001
         },
         {
           "current": "### Save a group size before adding a guide\n\nSome Lean constructors change a value when they accept it. The Parties\nexample adds one seat for a guide. Save a booking for three visitors,\nthen ask for the total twice:\n\n```perl\nuse strict;\nuse warnings;\nuse LeanBridge::Parties;\n\nmy $saved = LeanBridge::Parties::Checked::check_total(3);\nprint LeanBridge::Parties::Checked::call_total($saved), \"\\n\";\nprint LeanBridge::Parties::Checked::call_total($saved), \"\\n\";\n```\n\nBoth lines print `4`. The saved copy contains the three visitors you\nentered. Each call starts with those three visitors, so the second call\ndoesn’t add another guide to the first result.\n\nThe `rows` function uses a different rule. Each group already includes\nits leader, so the function subtracts one to count the guests. An empty\ngroup has no leader:\n\n```perl\nuse LeanBridge::Parties;\n\nmy ($saved, $error) = LeanBridge::Parties::Checked::try_rows([[2], [4, 0]]);\nprint $error->code, \": \", join(\".\", @{$error->path}), \"\\n\" if $error;\n```\n\nThe last zero fails the check. The path is `bookings.1.1` in the ordinary\npackage and `groups.1.1` in the reviewed one. Both report\n`validation.rejected` because the constructor doesn’t supply a more\nspecific reason.\n\n### Check a seat index\n\nThe Bounds example uses `Fin seats` for a seat index. The first seat\nhas index zero. An index of four is too large for a row of four seats,\nbut it works in a row of five:\n\n```perl\nuse strict;\nuse warnings;\nuse Math::BigInt;\nuse LeanBridge::Bounds;\n\nmy $index = Math::BigInt->new(4);\nmy ($inputs, $error) = LeanBridge::Bounds::Checked::try_seat(\n    Math::BigInt->new(4), $index\n);\nprint $error->code, \"\\n\" if $error;\nmy $saved = LeanBridge::Bounds::Checked::check_seat(\n    Math::BigInt->new(5), $index\n);\nprint LeanBridge::Bounds::Checked::call_seat($saved), \"\\n\";\n```\n\nThe first line prints `validation.fin`. The last prints `5`, the number\non the seat. To find the argument that sets the limit, read\n`$error->parameters->{boundParameter}`. It's `seats` in the ordinary\npackage and `seatCount` in the reviewed one.\n\nFor a fixed limit such as `Fin 7`, `try_day` reports the exclusive limit\nas `$error->parameters->{bound}` instead. It’s a decimal string, so even\na limit larger than a machine integer keeps every digit.\n\n### Check an interval before using it\n\nAn interval has two endpoints. Lean accepts it if the first endpoint is\nless than or equal to the second. With the example `LeanBridge::Intervals`\ndistribution installed, try measuring a row of intervals:\n\n```perl\nuse strict;\nuse warnings;\nuse Math::BigInt;\nuse LeanBridge::Intervals;\n\nmy $item = LeanBridge::Intervals::Interval->new(\n    lo => Math::BigInt->new(3), hi => Math::BigInt->new(10)\n);\nmy $rows = [[$item]];\nmy ($inputs, $error) = LeanBridge::Intervals::Checked::try_widths($rows);\ndie $error->code if $error;\n\n$item->hi->badd(10);\nprint LeanBridge::Intervals::Checked::call_widths($inputs)->[0][0], \"\\n\"; # 7\nprint LeanBridge::Intervals::widths($rows)->[0][0], \"\\n\";               # 17\n```\n\n`try_widths` checks the endpoints and saves a private copy. It doesn’t\nmeasure anything. The later edit changes what the ordinary call sees,\nbut `call_widths` still uses the original endpoints. You can reuse\n`$inputs` with `call_widths`, but you can’t pass it to `call_width`.\n\nReverse the endpoints and put the interval in the second row:\n\n```perl\nuse LeanBridge::Intervals;\nuse Math::BigInt;\n\nmy $bad = LeanBridge::Intervals::Interval->new(\n    lo => Math::BigInt->new(10), hi => Math::BigInt->new(3)\n);\nmy ($inputs, $error) = LeanBridge::Intervals::Checked::try_widths([[], [$bad]]);\nprint $error->code, \": \", join(\".\", @{$error->path}), \"\\n\" if $error;\n```\n\nThe output is `interval.reversed: rows.1.0.hi`. Array indices start at\nzero, so the last endpoint of the first interval in the second row needs\nattention. The library author chose the code and field. Your application\nchooses what to tell the user.\n\nUse `check_widths` to throw the same error instead. Passing the wrong Perl\nrepresentation, such as a string instead of a `Math::BigInt`, throws an\nexception even with `try_widths`.\n\nRun `perldoc LeanBridge::Intervals` to read the installed signatures and\ntheorems. Three theorems describe which inputs `Intervals.make` accepts\nand what it preserves. `Intervals.distance` describes the calculation\nthat runs afterward.\n\n",
           "previous": "",
-          "start": 51506
+          "start": 53173
         }
       ],
       "path": "docs/consume/perl.md",
@@ -1604,7 +1609,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "af9ea3478099322f3d816437f3edbe70d26495bf2a30eeffefa5455a46392b02",
+      "currentSha256": "477c3e166fc693ca57570d3b8119f030dbf36ce892453f60ff549d5b78113310",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -1807,7 +1812,27 @@
           "start": 61194
         },
         {
-          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "current": "          \"sha256\": \"fa218061a6f93f1f00286af3483de84986524ab65225f492cf666fd3c4c0eed6\"\n",
+          "previous": "          \"sha256\": \"2cd30b3a161a5e6ff4b9c4e08c538ed8085b1c813ba25a53e824b2004dd4d46e\"\n",
+          "start": 62185
+        },
+        {
+          "current": "          \"sha256\": \"ef1c7a6013e540db48700ba43f29feb82e1cc8660c37a5dac7ffa6645cde682b\"\n",
+          "previous": "          \"sha256\": \"cd2f2b345c66a7f5f1a82f4e75a47985ce5b5dd8dd464f05bc24982e4f2e325f\"\n",
+          "start": 62357
+        },
+        {
+          "current": "          \"sha256\": \"e63090534796eac485f449a20126296ea40f897876a2a98ad9c180834de98f60\"\n",
+          "previous": "          \"sha256\": \"9e690e9e28018094f3e798eef0449b333a0d750b317b2704b6594086aecef0ca\"\n",
+          "start": 62528
+        },
+        {
+          "current": "          \"sha256\": \"cf52fd41d8cf3c9b3ad06611a7135460bdbc1d115a4bb7a951dee658a820f713\"\n",
+          "previous": "          \"sha256\": \"15212a9e3fb7a4d68bf18232bb5380bf7de5dc6bc662a470dcd9d6831b898a54\"\n",
+          "start": 62695
+        },
+        {
+          "current": "          \"sha256\": \"2a8a05892ae760d80c61515b4f549a1782218f8f791af2be42ecfc22b8c53171\"\n",
           "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
           "start": 62855
         },
@@ -2952,7 +2977,7 @@
           "start": 259960
         },
         {
-          "current": "          \"sha256\": \"8863babbe54218ae06561b3e02ad5437a1ed063224e9767f6a764f3b453f9a13\"\n",
+          "current": "          \"sha256\": \"9d3d5ae3dc4ad001b029269612b3d4772a8dfb499fcd441300db6461044b336b\"\n",
           "previous": "          \"sha256\": \"ed95897630c2faf3a10e28930d0fedd449c9fed19848026a5e95ad72376d6ed9\"\n",
           "start": 266932
         },
@@ -2972,7 +2997,7 @@
           "start": 268067
         },
         {
-          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "current": "          \"sha256\": \"2a8a05892ae760d80c61515b4f549a1782218f8f791af2be42ecfc22b8c53171\"\n",
           "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
           "start": 268227
         },
@@ -3132,7 +3157,7 @@
           "start": 309190
         },
         {
-          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "current": "          \"sha256\": \"2a8a05892ae760d80c61515b4f549a1782218f8f791af2be42ecfc22b8c53171\"\n",
           "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
           "start": 309841
         },
@@ -3567,7 +3592,7 @@
           "start": 409103
         },
         {
-          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "current": "          \"sha256\": \"2a8a05892ae760d80c61515b4f549a1782218f8f791af2be42ecfc22b8c53171\"\n",
           "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
           "start": 409587
         },
@@ -4197,7 +4222,7 @@
           "start": 514673
         },
         {
-          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "current": "          \"sha256\": \"2a8a05892ae760d80c61515b4f549a1782218f8f791af2be42ecfc22b8c53171\"\n",
           "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
           "start": 515305
         },
@@ -4522,7 +4547,7 @@
           "start": 570694
         },
         {
-          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "current": "          \"sha256\": \"2a8a05892ae760d80c61515b4f549a1782218f8f791af2be42ecfc22b8c53171\"\n",
           "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
           "start": 570854
         },
@@ -4732,7 +4757,7 @@
           "start": 603882
         },
         {
-          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "current": "          \"sha256\": \"2a8a05892ae760d80c61515b4f549a1782218f8f791af2be42ecfc22b8c53171\"\n",
           "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
           "start": 604514
         },
@@ -5057,7 +5082,7 @@
           "start": 659323
         },
         {
-          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "current": "          \"sha256\": \"2a8a05892ae760d80c61515b4f549a1782218f8f791af2be42ecfc22b8c53171\"\n",
           "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
           "start": 659483
         },
@@ -5657,7 +5682,7 @@
           "start": 811208
         },
         {
-          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "current": "          \"sha256\": \"2a8a05892ae760d80c61515b4f549a1782218f8f791af2be42ecfc22b8c53171\"\n",
           "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
           "start": 812172
         },
@@ -5707,7 +5732,7 @@
           "start": 828396
         },
         {
-          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "current": "          \"sha256\": \"2a8a05892ae760d80c61515b4f549a1782218f8f791af2be42ecfc22b8c53171\"\n",
           "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
           "start": 828556
         },
@@ -5792,7 +5817,7 @@
           "start": 846567
         },
         {
-          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "current": "          \"sha256\": \"2a8a05892ae760d80c61515b4f549a1782218f8f791af2be42ecfc22b8c53171\"\n",
           "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
           "start": 846727
         },
@@ -6227,7 +6252,7 @@
           "start": 978651
         },
         {
-          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "current": "          \"sha256\": \"2a8a05892ae760d80c61515b4f549a1782218f8f791af2be42ecfc22b8c53171\"\n",
           "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
           "start": 980097
         },
@@ -6462,7 +6487,27 @@
           "start": 1027977
         },
         {
-          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "current": "          \"sha256\": \"fa218061a6f93f1f00286af3483de84986524ab65225f492cf666fd3c4c0eed6\"\n",
+          "previous": "          \"sha256\": \"2cd30b3a161a5e6ff4b9c4e08c538ed8085b1c813ba25a53e824b2004dd4d46e\"\n",
+          "start": 1028827
+        },
+        {
+          "current": "          \"sha256\": \"ef1c7a6013e540db48700ba43f29feb82e1cc8660c37a5dac7ffa6645cde682b\"\n",
+          "previous": "          \"sha256\": \"cd2f2b345c66a7f5f1a82f4e75a47985ce5b5dd8dd464f05bc24982e4f2e325f\"\n",
+          "start": 1028999
+        },
+        {
+          "current": "          \"sha256\": \"e63090534796eac485f449a20126296ea40f897876a2a98ad9c180834de98f60\"\n",
+          "previous": "          \"sha256\": \"9e690e9e28018094f3e798eef0449b333a0d750b317b2704b6594086aecef0ca\"\n",
+          "start": 1029170
+        },
+        {
+          "current": "          \"sha256\": \"cf52fd41d8cf3c9b3ad06611a7135460bdbc1d115a4bb7a951dee658a820f713\"\n",
+          "previous": "          \"sha256\": \"15212a9e3fb7a4d68bf18232bb5380bf7de5dc6bc662a470dcd9d6831b898a54\"\n",
+          "start": 1029337
+        },
+        {
+          "current": "          \"sha256\": \"2a8a05892ae760d80c61515b4f549a1782218f8f791af2be42ecfc22b8c53171\"\n",
           "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
           "start": 1029664
         },
@@ -6907,7 +6952,7 @@
           "start": 1126949
         },
         {
-          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "current": "          \"sha256\": \"2a8a05892ae760d80c61515b4f549a1782218f8f791af2be42ecfc22b8c53171\"\n",
           "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
           "start": 1127595
         },
@@ -8072,7 +8117,7 @@
           "start": 1295595
         },
         {
-          "current": "          \"sha256\": \"669ef017f8ee277d010694d51b8a4a9bdf32271fe12e48e250d13b464f8a4baf\"\n",
+          "current": "          \"sha256\": \"7547647d348a0a917443f4c48d4bcefbd8f2dddceb8e2cd1b04870bec0acbc90\"\n",
           "previous": "          \"sha256\": \"05fc0e3decaf5ce8145e723d211ac984493ef3105c5adb80fe0b227cad8d0140\"\n",
           "start": 1295769
         },
@@ -8082,7 +8127,27 @@
           "start": 1295938
         },
         {
-          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "current": "          \"sha256\": \"fa218061a6f93f1f00286af3483de84986524ab65225f492cf666fd3c4c0eed6\"\n",
+          "previous": "          \"sha256\": \"2cd30b3a161a5e6ff4b9c4e08c538ed8085b1c813ba25a53e824b2004dd4d46e\"\n",
+          "start": 1296452
+        },
+        {
+          "current": "          \"sha256\": \"ef1c7a6013e540db48700ba43f29feb82e1cc8660c37a5dac7ffa6645cde682b\"\n",
+          "previous": "          \"sha256\": \"cd2f2b345c66a7f5f1a82f4e75a47985ce5b5dd8dd464f05bc24982e4f2e325f\"\n",
+          "start": 1296624
+        },
+        {
+          "current": "          \"sha256\": \"e63090534796eac485f449a20126296ea40f897876a2a98ad9c180834de98f60\"\n",
+          "previous": "          \"sha256\": \"9e690e9e28018094f3e798eef0449b333a0d750b317b2704b6594086aecef0ca\"\n",
+          "start": 1296795
+        },
+        {
+          "current": "          \"sha256\": \"cf52fd41d8cf3c9b3ad06611a7135460bdbc1d115a4bb7a951dee658a820f713\"\n",
+          "previous": "          \"sha256\": \"15212a9e3fb7a4d68bf18232bb5380bf7de5dc6bc662a470dcd9d6831b898a54\"\n",
+          "start": 1296962
+        },
+        {
+          "current": "          \"sha256\": \"2a8a05892ae760d80c61515b4f549a1782218f8f791af2be42ecfc22b8c53171\"\n",
           "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
           "start": 1297122
         },
@@ -15072,22 +15137,22 @@
       "previousSha256": "e876d9ab89efaa5c453457f83c9519f40b6cf0b13ecb23d82301561e802a267f"
     },
     {
-      "currentSha256": "669ef017f8ee277d010694d51b8a4a9bdf32271fe12e48e250d13b464f8a4baf",
+      "currentSha256": "7547647d348a0a917443f4c48d4bcefbd8f2dddceb8e2cd1b04870bec0acbc90",
       "edits": [
         {
-          "current": "/**\n * Decode a bounded native location, never the text of an exception.\n *\n * @param moduleName - CPAN module that owns the error class.\n */\nexport const perlCallableRejection = moduleName => `\nstatic void lpc_reject(pTHX_ lpc_frame *frame, uint32_t argument, const char *code, const char *path) {\n  lpg_scope *scope = frame->scope;\n  HV *issue = lpg_hash(aTHX_ scope);\n  AV *parts = lpg_array(aTHX_ scope, 0);\n  SV *index = lpg_sv(aTHX_ scope); sv_setuv(index, argument);\n  lpg_store(aTHX_ scope, issue, \"argument\", index);\n  lpg_store(aTHX_ scope, issue, \"code\", lpg_text(aTHX_ scope, code, strlen(code), 0));\n  size_t depth = 0;\n  while (*path) {\n    char kind = *path++;\n    SV *part;\n    if (kind == '?') part = lpg_text(aTHX_ scope, \"value\", 5, 0);\n    else {\n      if (kind != '.' && kind != '[') lpg_invalid(aTHX_ scope, \"rejection path\");\n      const char *start = path;\n      while (isWORDCHAR_A(*path)) ++path;\n      if (start == path) lpg_invalid(aTHX_ scope, \"empty rejection field\");\n      if (kind == '[' || isDIGIT_A(*start)) {\n        UV number = 0;\n        while (start < path) {\n          if (!isDIGIT_A(*start)) lpg_invalid(aTHX_ scope, \"rejection index\");\n          number = number * 10 + (*start++ - '0');\n          if (number > INT32_MAX) lpg_invalid(aTHX_ scope, \"rejection index\");\n        }\n        if (kind == '[' && *path++ != ']') lpg_invalid(aTHX_ scope, \"rejection index\");\n        part = lpg_sv(aTHX_ scope); sv_setuv(part, number);\n      } else part = lpg_text(aTHX_ scope, start, path - start, 0);\n    }\n    lpg_append(aTHX_ parts, depth++, part);\n  }\n  lpg_store(aTHX_ scope, issue, \"path\", lpg_reference(aTHX_ scope, (SV *)parts, NULL));\n  croak_sv(lpg_reference(aTHX_ scope, (SV *)issue, \"${moduleName}::Checked::Error\"));\n}\n`;\n\n/**\n * Preserve callback exceptions and guard the active closure.\n *\n * @param checked - Track the callback responsible for a rejected reply.\n */\nexport const perlCallableGraphRuntime = checked => `\n",
+          "current": "import { perlGraphPath } from \"./copied-graph-runtime.mjs\";\n\n/**\n * Decode a bounded native location, never the text of an exception.\n *\n * @param moduleName - CPAN module that owns the error class.\n */\nexport const perlCallableRejection = moduleName => `\nstatic void lpc_reject(pTHX_ lpc_frame *frame, uint32_t argument, const char *code, const char *path) {\n  lpg_scope *scope = frame->scope;\n  HV *issue = lpg_hash(aTHX_ scope);\n  AV *parts = lpg_array(aTHX_ scope, 0);\n  SV *index = lpg_sv(aTHX_ scope); sv_setuv(index, argument);\n  lpg_store(aTHX_ scope, issue, \"argument\", index);\n  lpg_store(aTHX_ scope, issue, \"code\", lpg_text(aTHX_ scope, code, strlen(code), 0));\n  size_t depth = 0;\n${perlGraphPath}\n  lpg_store(aTHX_ scope, issue, \"path\", lpg_reference(aTHX_ scope, (SV *)parts, NULL));\n  croak_sv(lpg_reference(aTHX_ scope, (SV *)issue, \"${moduleName}::Checked::Error\"));\n}\n`;\n\n/**\n * Preserve callback exceptions and guard the active closure.\n *\n * @param checked - Track the callback responsible for a rejected reply.\n */\nexport const perlCallableGraphRuntime = checked => `\n",
           "previous": "export const perlCallableGraphRuntime = `\n",
           "start": 109
         },
         {
           "current": "  SV *replacement;${checked ? \"\\n  const void *last_callback;\" : \"\"}\n",
           "previous": "  SV *replacement;\n",
-          "start": 2125
+          "start": 1249
         },
         {
           "current": "  if (frame->error) return 6;${checked ? \"\\n  frame->last_callback = callback;\" : \"\"}\n",
           "previous": "  if (frame->error) return 6;\n",
-          "start": 3395
+          "start": 2519
         }
       ],
       "path": "src/backends/perl/callable-graph-runtime.mjs",
@@ -15146,92 +15211,200 @@
       "previousSha256": "6e5000d885e18f43f27d429bec879416154e302947ce50d1a624f0ca3a8d8fc7"
     },
     {
-      "currentSha256": "22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9",
+      "currentSha256": "fa218061a6f93f1f00286af3483de84986524ab65225f492cf666fd3c4c0eed6",
       "edits": [
         {
-          "current": "import { publicParameterNames } from \"../../binding-ir/public-parameters.mjs\";\nimport { editorOverview, constraints } from \"../../binding-ir/editor-docs.mjs\";\n",
+          "current": "import { editorOverview } from \"../../binding-ir/editor-docs.mjs\";\nimport { generateCopiedPerlGraphValues, perlCheckedApi, perlSlots } from \"./copied-graph-values.mjs\";\n",
+          "previous": "import { generateCopiedPerlGraphValues } from \"./copied-graph-values.mjs\";\n",
+          "start": 455
+        },
+        {
+          "current": "",
+          "previous": "\tconst generated = generateCopiedPerlGraphXs(ir, moduleName);\n",
+          "start": 1812
+        },
+        {
+          "current": "\tconst validators = new Set(native.layout.roots.filter(root =>\n\t\tnative.header.includes(`uint32_t ${root.name}_graph_validate(`)).map(root => root.name));\n\tconst generated = generateCopiedPerlGraphXs(ir, moduleName, validators);\n",
+          "previous": "",
+          "start": 3045
+        },
+        {
+          "current": "\tif(validators.size) header = header.replace(/^(?:uint32_t \\w+_graph_validate\\(|const char \\*\\w+_graph_error(?:_location)?\\()/gmu\n\t\t, '__attribute__((visibility(\"hidden\"))) $&');\n\tconst help = item => {\n\t\tconst name = item.publicName, names = perlSlots(item);\n\t\tconst title = `=head2 ${name}\\n\\nCalls C<${item.source.declaration}> in the compiled Lean component.\\n`;\n\t\tif(!names) return title;\n\t\tconst args = names.map(n => \"$\" + n).join(\", \");\n\t\tconst lines = [title, `    ${moduleName}::${name}(${args})`];\n\t\tif(generated.checked.some(entry => entry.item.id === item.id))\n\t\t\tlines.push(`    my ($inputs, $error) = ${moduleName}::Checked::try_${name}(${args});`\n\t\t\t\t, `    my $result = ${moduleName}::Checked::call_${name}($inputs) unless $error;`);\n\t\tfor(const line of editorOverview(ir, item, names))\n\t\t\tif(line) lines.push(\"\", line.replace(/^=/u, \"E<61>\"));\n\t\treturn lines.join(\"\\n\") + \"\\n\";\n\t};\n",
+          "previous": "",
+          "start": 3998
+        },
+        {
+          "current": "\tconst pm = `${generated.valuesSource}${generated.checked.length\n\t\t? \"\\n\" + perlCheckedApi(model, generated.checked).join(\"\\n\") + \"\\n\" : \"\"}\n",
+          "previous": "\tconst pm = `${generated.valuesSource}\n",
+          "start": 5412
+        },
+        {
+          "current": "${publicModel.functions.map(help).join(\"\\n\")}${generated.checked.length ? `\n=head1 CHECKED INPUTS\n\nUse try_ in list context for a private copy or a rejection with code, path,\nand parameters. Use check_ to throw instead. Pass the copy to the matching\ncall_ function. Editing the original cannot change the saved inputs.\nThe copy preserves the supplied data, before Lean applies any normalization.\nType errors, cycles, and conversion limits still raise exceptions.\n` : \"\"}\n",
+          "previous": "${publicModel.functions.map(item => `=head2 ${item.publicName}\\n\\nCalls C<${item.source.declaration}> in the compiled Lean component.\\n`).join(\"\\n\")}\n",
+          "start": 6060
+        }
+      ],
+      "path": "src/backends/perl/copied-graph-package.mjs",
+      "previousSha256": "2cd30b3a161a5e6ff4b9c4e08c538ed8085b1c813ba25a53e824b2004dd4d46e"
+    },
+    {
+      "currentSha256": "ef1c7a6013e540db48700ba43f29feb82e1cc8660c37a5dac7ffa6645cde682b",
+      "edits": [
+        {
+          "current": "// Decode only the bounded path from the native checker, never exception text.\nexport const perlGraphPath = `  while (*path) {\n    char kind = *path++;\n    SV *part;\n    if (kind == '?') part = lpg_text(aTHX_ scope, \"value\", 5, 0);\n    else {\n      if (kind != '.' && kind != '[') lpg_invalid(aTHX_ scope, \"rejection path\");\n      const char *start = path;\n      while (isWORDCHAR_A(*path)) ++path;\n      if (start == path) lpg_invalid(aTHX_ scope, \"empty rejection field\");\n      if (kind == '[' || isDIGIT_A(*start)) {\n        UV number = 0;\n        while (start < path) {\n          if (!isDIGIT_A(*start)) lpg_invalid(aTHX_ scope, \"rejection index\");\n          number = number * 10 + (*start++ - '0');\n          if (number > INT32_MAX) lpg_invalid(aTHX_ scope, \"rejection index\");\n        }\n        if (kind == '[' && *path++ != ']') lpg_invalid(aTHX_ scope, \"rejection index\");\n        part = lpg_sv(aTHX_ scope); sv_setuv(part, number);\n      } else part = lpg_text(aTHX_ scope, start, path - start, 0);\n    }\n    lpg_append(aTHX_ parts, depth++, part);\n  }`;\n\n",
+          "previous": "",
+          "start": 173
+        }
+      ],
+      "path": "src/backends/perl/copied-graph-runtime.mjs",
+      "previousSha256": "cd2f2b345c66a7f5f1a82f4e75a47985ce5b5dd8dd464f05bc24982e4f2e325f"
+    },
+    {
+      "currentSha256": "e63090534796eac485f449a20126296ea40f897876a2a98ad9c180834de98f60",
+      "edits": [
+        {
+          "current": "import { publicParameterNames } from \"../../binding-ir/public-parameters.mjs\";\n\n/**\n * Spell a declaration's public parameters as Perl variables.\n *\n * @param declaration - Projected Lean declaration.\n */\nexport const perlSlots = declaration => publicParameterNames(declaration, raw => {\n\tconst name = raw.replace(/[^a-zA-Z0-9_]/gu, \"_\");\n\treturn /^[A-Za-z]/u.test(name) ? name : \"arg_\" + name;\n});\n/**\n * Store validated copies by token identity and keep them private to each call.\n *\n * @param model - Package namespace.\n * @param checked - Operations exposing a checked copy.\n */\nexport const perlCheckedApi = (model, checked) => {\n\tconst ns = model.moduleName + \"::Checked\";\n\treturn [`package ${ns}::Error;`\n\t\t, \"sub code { $_[0]->{code} }\"\n\t\t, \"sub path { $_[0]->{path} }\"\n\t\t, \"sub parameters { $_[0]->{parameters} }\"\n\t\t, `package ${ns}::Inputs;`, \"sub CLONE_SKIP { 1 }\", `package ${ns};`\n\t\t, \"use Hash::Util::FieldHash qw(fieldhash);\"\n\t\t, ...checked.map(({ item: { publicName: fn } }) => `{\n  fieldhash my %inputs;\n  sub try_${fn} {\n    die \"try_${fn} expects list context\\\\n\" unless wantarray;\n    my $copy = _prepare_${fn}(@_);\n    return (undef, $copy) if ref($copy) eq '${ns}::Error';\n    my $token = bless \\\\do { my $slot }, '${ns}::Inputs';\n    $inputs{$token} = $copy;\n    return ($token, undef);\n  }\n  sub check_${fn} {\n    my ($token, $error) = try_${fn}(@_);\n    die $error if defined $error;\n    return $token;\n  }\n  sub call_${fn} {\n    die \"expected checked inputs for ${fn}\\\\n\"\n      unless @_ == 1 && ref($_[0]) eq '${ns}::Inputs' && exists $inputs{$_[0]};\n    return ${model.moduleName}::${fn}(@{$inputs{$_[0]}});\n  }\n}`)];\n};\n",
+          "previous": "",
+          "start": 267
+        }
+      ],
+      "path": "src/backends/perl/copied-graph-values.mjs",
+      "previousSha256": "9e690e9e28018094f3e798eef0449b333a0d750b317b2704b6594086aecef0ca"
+    },
+    {
+      "currentSha256": "cf52fd41d8cf3c9b3ad06611a7135460bdbc1d115a4bb7a951dee658a820f713",
+      "edits": [
+        {
+          "current": "import { perlGraphPath } from \"./copied-graph-runtime.mjs\";\nimport { perlSlots } from \"./copied-graph-values.mjs\";\n\nconst graphIssue = model => `static SV *lpg_issue(pTHX_ lpg_scope *scope, const char *const *names, uint32_t count) {\n  uint32_t argument = 0, dependency = UINT32_MAX;\n  const char *bound = NULL;\n  const char *path = ${model.layout.prefix}_graph_error_location(&argument, &bound, &dependency);\n  if (!path) return NULL;\n  if (argument >= count || (dependency != UINT32_MAX && (bound || dependency >= argument)))\n    lpg_invalid(aTHX_ scope, \"refinement argument\");\n  HV *issue = lpg_hash(aTHX_ scope), *parameters = lpg_hash(aTHX_ scope);\n  AV *parts = lpg_array(aTHX_ scope, 1);\n  lpg_append(aTHX_ parts, 0, lpg_text(aTHX_ scope, names[argument], strlen(names[argument]), 0));\n  size_t depth = 1;\n${perlGraphPath}\n  const char *code = bound || dependency != UINT32_MAX ? \"validation.fin\" : \"validation.rejected\";\n  if (bound) lpg_store(aTHX_ scope, parameters, \"bound\", lpg_text(aTHX_ scope, bound, strlen(bound), 0));\n  if (dependency != UINT32_MAX)\n    lpg_store(aTHX_ scope, parameters, \"boundParameter\", lpg_text(aTHX_ scope, names[dependency], strlen(names[dependency]), 0));\n  lpg_store(aTHX_ scope, issue, \"code\", lpg_text(aTHX_ scope, code, strlen(code), 0));\n  lpg_store(aTHX_ scope, issue, \"path\", lpg_reference(aTHX_ scope, (SV *)parts, NULL));\n  lpg_store(aTHX_ scope, issue, \"parameters\", lpg_reference(aTHX_ scope, (SV *)parameters, NULL));\n  return lpg_reference(aTHX_ scope, (SV *)issue, \"${model.moduleName}::Checked::Error\");\n}`;\n",
+          "previous": "",
+          "start": 241
+        },
+        {
+          "current": " * @param validators - Roots with an emitted check-only native entry point.\n",
+          "previous": "",
+          "start": 2154
+        },
+        {
+          "current": "export const generateCopiedPerlGraphXs = (ir, moduleName, validators = new Set()) => {\n",
+          "previous": "export const generateCopiedPerlGraphXs = (ir, moduleName) => {\n",
+          "start": 2234
+        },
+        {
+          "current": "\tconst checked = [], prepare = [];\n",
+          "previous": "",
+          "start": 3424
+        },
+        {
+          "current": "\t\tconst item = model.functions.find(fn => fn.id === root.bindingId);\n\t\tconst name = item.publicName, names = perlSlots(item);\n",
+          "previous": "\t\tconst name = model.functions.find(item => item.id === root.bindingId).publicName;\n",
+          "start": 3501
+        },
+        {
+          "current": "\t\tconst start = fn => `void\n${fn}(...)\n",
+          "previous": "\t\txs.push(`void\n${name}(...)\n",
+          "start": 3849
+        },
+        {
+          "current": "    lpg_read${node.index}(aTHX_ scope, argument${index}, input${index}, 0, 1);`).join(\"\\n    \")}`;\n\t\txs.push(`${start(name)}\n",
+          "previous": "    lpg_read${node.index}(aTHX_ scope, argument${index}, input${index}, 0, 1);`).join(\"\\n    \")}\n",
+          "start": 4315
+        },
+        {
+          "current": "\t\tif(!parameters.length || !names) continue;\n\t\tconst validate = validators.has(root.name);\n\t\tif(!validate && model.refinementDiagnostics) continue;\n\t\tchecked.push({ item, names, validate });\n\t\tprepare.push(`${start(\"_prepare_\" + name)}\n    lpg_check_context(aTHX);\n    lpg_status(aTHX_ scope, lpg_initialize());\n    SV *out = NULL;${validate ? `\n    static const char *const names[] = {${names.map(n => JSON.stringify(n)).join(\", \")}};\n    uint32_t status = ${root.name}_graph_validate(${parameters.map((_, i) => \"input\" + i).join(\", \")});\n    if (status == 1) out = lpg_issue(aTHX_ scope, names, ${names.length});\n    if (!out) lpg_status(aTHX_ scope, status);` : \"\"}\n    if (!out) {\n      AV *copy = lpg_array(aTHX_ scope, ${parameters.length});\n      ${parameters.map((node, i) => `lpg_append(aTHX_ copy, ${i}, lpg_write${node.index}(aTHX_ scope, input${i}, 0, 1));`).join(\"\\n      \")}\n      out = lpg_reference(aTHX_ scope, (SV *)copy, NULL);\n    }\n    lpg_check_context(aTHX);\n    lpg_status(aTHX_ scope, lpg_ready() ? 0 : 5);\n    lpg_close(scope);\n    LEAVE;\n    SPAGAIN; SP -= items; EXTEND(SP, 1); XPUSHs(out);\n`);\n\t}\n\tif(checked.some(entry => entry.validate)) declarations.push(graphIssue(model));\n\tif(checked.length)\n\t{\n\t\tif(ir.types.some(t => t.name === \"Checked\")) throw new TypeError(\"Reserved Perl graph type: Checked\");\n\t\txs.push(`MODULE = ${moduleName} PACKAGE = ${moduleName}::Checked`, ...prepare);\n",
+          "previous": "",
+          "start": 5168
+        },
+        {
+          "current": "\treturn { ...model, checked, source: declarations.join(\"\\n\"), xs: xs.join(\"\\n\") };\n",
+          "previous": "\treturn { ...model, source: declarations.join(\"\\n\"), xs: xs.join(\"\\n\") };\n",
+          "start": 6588
+        }
+      ],
+      "path": "src/backends/perl/copied-graph-xs.mjs",
+      "previousSha256": "15212a9e3fb7a4d68bf18232bb5380bf7de5dc6bc662a470dcd9d6831b898a54"
+    },
+    {
+      "currentSha256": "2a8a05892ae760d80c61515b4f549a1782218f8f791af2be42ecfc22b8c53171",
+      "edits": [
+        {
+          "current": "import { perlSlots, perlCheckedApi } from \"./copied-graph-values.mjs\";\nimport { editorOverview, constraints } from \"../../binding-ir/editor-docs.mjs\";\n",
           "previous": "",
           "start": 1193
         },
         {
           "current": "\tif(refinement.kind === \"fin\")\n\t{\n\t\tif(!parameters.reject) return finLeaf(value, refinement.bound, name, path);\n\t\treturn `{ lean_object *bound = lean_cstr_to_nat(${q(refinement.bound)}); int below = lean_nat_lt(${value}, bound); lean_dec(bound);\n      if (!below) ${parameters.reject(name, path, refinement)} }`;\n\t}\n",
           "previous": "\tif(refinement.kind === \"fin\") return finLeaf(value, refinement.bound, name, path);\n",
-          "start": 27936
+          "start": 27928
         },
         {
           "current": "\t\tif(parameters.reject) return `if (!lean_nat_lt(${value}, ${bound})) ${parameters.reject(name, path, refinement)}`;\n",
           "previous": "",
-          "start": 28557
+          "start": 28549
         },
         {
           "current": "\t\tif(path.reject) return `${retain(type, current)} if (!${validator}(${current})) ${path.reject(name, currentPath, tree)}`;\n",
           "previous": "",
-          "start": 34372
+          "start": 34364
         },
         {
           "current": "      ${structuralConstructorGuard(field.type, tree, local, symbol + `_${index}`, name, depth + 1, { ...path, format: path.format + `.${field.name}` })}`;\n",
           "previous": "      ${structuralConstructorGuard(field.type, tree, local, symbol + `_${index}`, name, depth + 1, { format: path.format + `.${field.name}`, indices: path.indices })}`;\n",
-          "start": 35478
+          "start": 35470
         },
         {
           "current": "      ${structuralConstructorGuard(field.type, tree, local, symbol + suffix, name, depth + 1, { ...path, format: path.format + segment })}`;\n",
           "previous": "      ${structuralConstructorGuard(field.type, tree, local, symbol + suffix, name, depth + 1, { format: path.format + segment, indices: path.indices })}`;\n",
-          "start": 36153
+          "start": 36145
         },
         {
           "current": "\tconst child = (index, expression, segment, indices = path.indices) => structuralConstructorGuard(type.arguments?.[index] ?? type.element, refinement.arguments[index], expression, `${symbol}_${index}`, name, depth + 1, { ...path, format: path.format + segment, indices });\n",
           "previous": "\tconst child = (index, expression, segment, indices = path.indices) => structuralConstructorGuard(type.arguments?.[index] ?? type.element, refinement.arguments[index], expression, `${symbol}_${index}`, name, depth + 1, { format: path.format + segment, indices });\n",
-          "start": 36980
+          "start": 36972
         },
         {
           "current": "// The checked XS entry point reports the failed guard directly. Never parse\n// croak text: conversion, budget, and interpreter errors must stay exceptions.\nconst checkedRejection = (model, declaration, names) => (name, path, tree) => {\n\tconst labels = declaration.source.extensions[\"lean-lang.org/rejections\"] ?? [];\n\tconst label = labels.find(entry => entry.constructor === tree.constructor);\n\tconst fin = tree.kind === \"fin\" || tree.kind === \"fin-parameter\";\n\tconst code = fin ? \"validation.fin\" : label?.code ?? \"validation.rejected\";\n\tconst text = value => `newSVpv(${q(value)}, 0)`;\n\tconst parts = [text(name)];\n\tlet slot = 0;\n\tfor(const [, field, index] of path.format.matchAll(/\\.(\\w+)|(\\[%zu\\])|\\?/gu))\n\t\tparts.push(index ? `newSVuv(${path.indices[slot++]})` : field && /^\\d+$/u.test(field) ? `newSVuv(${field})` : text(field ?? \"some\"));\n\tif(label?.field) parts.push(text(label.field));\n\tconst parameter = tree.kind === \"fin\" ? [\"bound\", tree.bound] : tree.kind === \"fin-parameter\" ? [\"boundParameter\", names[tree.parameter]] : null;\n\treturn `{\n      HV *issue = newHV(), *params = newHV();\n      AV *path = newAV();\n      ${parts.map(part => `av_push(path, ${part});`).join(\" \")}\n      ${parameter ? `hv_stores(params, ${q(parameter[0])}, ${text(parameter[1])});` : \"\"}\n      hv_stores(issue, \"code\", ${text(code)});\n      hv_stores(issue, \"path\", newRV_noinc((SV *)path));\n      hv_stores(issue, \"parameters\", newRV_noinc((SV *)params));\n      SV *error = sv_bless(newRV_noinc((SV *)issue), gv_stashpv(\"${model.moduleName}::Checked::Error\", GV_ADD));\n      LBP_LEAVE();\n      ST(0) = sv_2mortal(error);\n      XSRETURN(1);\n    }`;\n};\nconst publicXsub = (name, symbol, parameters, result, refinements, names, finish, reject = null) => {\n",
           "previous": "const publicXsub = (name, symbol, parameters, result, refinements, names, finish) => {\n",
-          "start": 38796
+          "start": 38788
         },
         {
           "current": "\t\tvalues: parameters.map((_, index) => `a${index}`), names, reject\n",
           "previous": "\t\tvalues: parameters.map((_, index) => `a${index}`), names\n",
-          "start": 40706
+          "start": 40698
         },
         {
           "current": "\t\t\t\t, `a${index}`, `${symbol}_refinement_${index}`, names[index], 0, { format: \"\", indices: [], reject }))];\n",
           "previous": "\t\t\t\t, `a${index}`, `${symbol}_refinement_${index}`, names[index]))];\n",
-          "start": 41255
+          "start": 41247
         },
         {
           "current": "\tif(reject) return `\nvoid\n${name}(...)\n  PPCODE:\n    if (items != ${parameters.length}) croak(\"${name} expects ${parameters.length} arguments\");\n    lbp_check_interpreter(aTHX);\n    lbp_component_ready(aTHX);\n    LBP_ENTER();\n    ${parameters.map((type, i) => `${nativeCType(type)} a${i} = ${read(type)}(aTHX_ scope, ST(${i}));`).join(\"\\n    \")}\n    ${guards.join(\"\\n    \")}\n    AV *snapshot = newAV();\n    SV *out = sv_2mortal(newRV_noinc((SV *)snapshot));\n    ${parameters.map((type, i) => `av_push(snapshot, SvREFCNT_inc(${write(type)}(aTHX_ scope, a${i})));`).join(\"\\n    \")}\n    lbp_component_ready(aTHX);\n    SvREFCNT_inc(out);\n    LBP_LEAVE();\n    ST(0) = sv_2mortal(out);\n    XSRETURN(1);\n`;\n",
           "previous": "",
-          "start": 41602
-        },
-        {
-          "current": "const perlSlots = declaration => publicParameterNames(declaration, raw => {\n\tconst name = raw.replace(/[^a-zA-Z0-9_]/gu, \"_\");\n\treturn /^[A-Za-z]/u.test(name) ? name : \"arg_\" + name;\n});\nconst perlCheckedApi = (model, checked) => {\n\tconst ns = model.moduleName + \"::Checked\";\n\treturn [`package ${ns}::Error;`\n\t\t, \"sub code { $_[0]->{code} }\"\n\t\t, \"sub path { $_[0]->{path} }\"\n\t\t, \"sub parameters { $_[0]->{parameters} }\"\n\t\t, `package ${ns}::Inputs;`, \"sub CLONE_SKIP { 1 }\", `package ${ns};`\n\t\t, \"use Hash::Util::FieldHash qw(fieldhash);\"\n\t\t, ...checked.map(({ item: { publicName: fn } }) => `{\n  fieldhash my %inputs;\n  sub try_${fn} {\n    die \"try_${fn} expects list context\\\\n\" unless wantarray;\n    my $copy = _prepare_${fn}(@_);\n    return (undef, $copy) if ref($copy) eq '${ns}::Error';\n    my $token = bless \\\\do { my $slot }, '${ns}::Inputs';\n    $inputs{$token} = $copy;\n    return ($token, undef);\n  }\n  sub check_${fn} {\n    my ($token, $error) = try_${fn}(@_);\n    die $error if defined $error;\n    return $token;\n  }\n  sub call_${fn} {\n    die \"expected checked inputs for ${fn}\\\\n\"\n      unless @_ == 1 && ref($_[0]) eq '${ns}::Inputs' && exists $inputs{$_[0]};\n    return ${model.moduleName}::${fn}(@{$inputs{$_[0]}});\n  }\n}`)];\n};\n\n",
-          "previous": "",
-          "start": 46861
+          "start": 41594
         },
         {
           "current": "\tconst api = model.exports.map(item => {\n\t\t// Older low-level models have only positional XS slots. Don't invent\n\t\t// source names or attach a different export's documentation to them.\n\t\tconst declaration = model.bindingIr.declarations.find(d => d.id === `lean:${item.name}`);\n\t\tconst names = declaration ? perlSlots(declaration) : null;\n\t\tif(names && names.length !== item.parameters.length)\n\t\t\tthrow new TypeError(\"Mismatched Perl signature for \" + item.name);\n\t\tconst checked = names && item.refinements?.parameters.some(Boolean)\n\t\t\t&& item.parameters.every(p => ![\"resource\", \"callback\"].includes(p.type.kind));\n\t\treturn { item, declaration, names, checked };\n\t});\n\tconst checked = api.filter(operation => operation.checked);\n\tif(checked.length && model.types.some(t => t.name?.split(\".\").at(-1) === \"Checked\"))\n\t\tthrow new TypeError(\"Perl class name collision: \" + model.moduleName + \"::Checked\");\n",
           "previous": "",
-          "start": 48613
+          "start": 47358
         },
         {
           "current": "\tif(checked.length) lines.push(`MODULE = ${model.moduleName}    PACKAGE = ${model.moduleName}::Checked`, \"\");\n\tfor(const { item, declaration, names } of checked)\n\t\tlines.push(publicXsub(\"_prepare_\" + item.publicName, item.symbol, item.parameters.map(p => p.type),\n\t\t\titem.result, item.refinements, names, finish, checkedRejection(model, declaration, names)));\n",
           "previous": "",
-          "start": 54970
+          "start": 53715
         },
         {
           "current": "\tif(checked.length) pm.push(...perlCheckedApi(model, checked));\n",
           "previous": "",
-          "start": 56076
+          "start": 54821
         },
         {
           "current": "\tif(api.some(op => op.names)) pm.splice(pm.indexOf(\"=head1 NAME\"), 0, \"\", \"=encoding utf8\", \"\");\n\tfor(const { item, declaration, names, checked: available } of api)\n",
           "previous": "\tfor(const item of model.exports)\n",
-          "start": 57962
+          "start": 56707
         },
         {
           "current": "\t\tif(names)\n\t\t{\n\t\t\tconst args = names.map(n => \"$\" + n).join(\", \");\n\t\t\tconst fn = item.publicName;\n\t\t\tpm.push(`    ${model.moduleName}::${fn}(${args})`, \"\");\n\t\t\tfor(const line of editorOverview(model.bindingIr, declaration, names))\n\t\t\t\tif(line) pm.push(line.replace(/^=/u, \"E<61>\"), \"\");\n\t\t\tfor(const [i, slot] of names.entries())\n\t\t\t\tfor(const rule of constraints(item.refinements?.parameters[i], names, slot)) pm.push(rule + \".\", \"\");\n\t\t\tif(available) pm.push(`    my ($inputs, $error) = ${model.moduleName}::Checked::try_${fn}(${args});`\n\t\t\t\t, `    my $result = ${model.moduleName}::Checked::call_${fn}($inputs) unless $error;`, \"\"\n\t\t\t\t, `Use C<check_${fn}> instead of C<try_${fn}> to throw the error. The check copies the arguments without calling the operation. The call uses this private copy. A rejection has C<code>, C<path>, and C<parameters> methods. Invalid Perl representations still throw exceptions.`, \"\");\n\t\t}\n",
           "previous": "",
-          "start": 58235
+          "start": 56980
         }
       ],
       "path": "src/backends/perl/generate.mjs",
@@ -19827,6 +20000,23 @@
       ],
       "path": "tests/helpers/owned-rust-callback-result-ci.mjs",
       "previousSha256": "9bef9242c1ed91b5e48acfb51b796d50bf4fd1490c6656f8a192ee41faa03566"
+    },
+    {
+      "currentSha256": "f298741b1fe2af64845decaf89eb4c51252bdfd82b89984490fe5be1aff38640",
+      "edits": [
+        {
+          "current": "import { beforeInstalledReleaseSource } from \"./installed-release-source-history.mjs\";\n",
+          "previous": "",
+          "start": 309
+        },
+        {
+          "current": "\t\t// This receipt predates checked Perl inputs. Replay only exact, pinned\n\t\t// source edits; the live generator output is compared directly above.\n\t\tconst source = readFileSync(input.path, \"utf8\");\n\t\tconst original = beforeInstalledReleaseSource(input.path, source, input.currentSha256);\n\t\tassert.equal(sha256(original), input.currentSha256, input.path);\n",
+          "previous": "\t\tassert.equal(sha256(readFileSync(input.path)), input.currentSha256\n\t\t\t, input.path);\n",
+          "start": 5388
+        }
+      ],
+      "path": "tests/helpers/perl-recursive-conversion-output-source-history.mjs",
+      "previousSha256": "9af7e475587b5a68d46bf908c112db1401ab5d85ea56ba746ea9e57a8a799ac1"
     },
     {
       "currentSha256": "cd64dc07d0412143c1e373ed3f4741c9158806d356f6867dd1a486bbfb2bf888",

@@ -3,6 +3,8 @@
  *
  * @file
  */
+import { perlGraphPath } from "./copied-graph-runtime.mjs";
+
 /**
  * Decode a bounded native location, never the text of an exception.
  *
@@ -17,28 +19,7 @@ static void lpc_reject(pTHX_ lpc_frame *frame, uint32_t argument, const char *co
   lpg_store(aTHX_ scope, issue, "argument", index);
   lpg_store(aTHX_ scope, issue, "code", lpg_text(aTHX_ scope, code, strlen(code), 0));
   size_t depth = 0;
-  while (*path) {
-    char kind = *path++;
-    SV *part;
-    if (kind == '?') part = lpg_text(aTHX_ scope, "value", 5, 0);
-    else {
-      if (kind != '.' && kind != '[') lpg_invalid(aTHX_ scope, "rejection path");
-      const char *start = path;
-      while (isWORDCHAR_A(*path)) ++path;
-      if (start == path) lpg_invalid(aTHX_ scope, "empty rejection field");
-      if (kind == '[' || isDIGIT_A(*start)) {
-        UV number = 0;
-        while (start < path) {
-          if (!isDIGIT_A(*start)) lpg_invalid(aTHX_ scope, "rejection index");
-          number = number * 10 + (*start++ - '0');
-          if (number > INT32_MAX) lpg_invalid(aTHX_ scope, "rejection index");
-        }
-        if (kind == '[' && *path++ != ']') lpg_invalid(aTHX_ scope, "rejection index");
-        part = lpg_sv(aTHX_ scope); sv_setuv(part, number);
-      } else part = lpg_text(aTHX_ scope, start, path - start, 0);
-    }
-    lpg_append(aTHX_ parts, depth++, part);
-  }
+${perlGraphPath}
   lpg_store(aTHX_ scope, issue, "path", lpg_reference(aTHX_ scope, (SV *)parts, NULL));
   croak_sv(lpg_reference(aTHX_ scope, (SV *)issue, "${moduleName}::Checked::Error"));
 }
