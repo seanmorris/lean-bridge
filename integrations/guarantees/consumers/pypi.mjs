@@ -7,6 +7,31 @@ import { join } from "node:path";
 import { sha256 } from "../../../src/capsule/node.mjs";
 import { readVerifiedPackageSetReceipt } from "../../../src/release/package-set-receipt.mjs";
 import { installPythonWheel } from "../../../tests/helpers/python-wheel-install.mjs";
+import { runCopied } from "../../../tests/helpers/copied-fixture-install.mjs";
+
+// pip must find the pinned runtime automatically from the component's metadata.
+const installWithRuntime = async (root, release, python, pkg, runtime) => {
+	const command = join(root, "venv/bin/python");
+	await runCopied(python, ["-I", "-m", "venv", join(root, "venv")], root);
+	const pip = ["-I", "-m", "pip", "--isolated", "--disable-pip-version-check"];
+	await runCopied(command, [
+		...pip, "install", "--no-index", "--find-links", join(release, "archives")
+		, "--only-binary=:all:", "--no-cache-dir", "--no-compile"
+		, "--report", "installed.json", pkg.name + "==" + pkg.version
+	], root);
+	const { install } = JSON.parse(await readFile(join(root, "installed.json"), "utf8"));
+	assert.equal(install.length, 2);
+	for(const expected of [pkg, runtime])
+	{
+		const item = install.find(i => i.metadata.name === expected.name);
+		assert.equal(item.requested, expected === pkg);
+		assert.equal(item.metadata.version, expected.version);
+		assert.equal(item.download_info.archive_info.hashes.sha256, expected.artifacts[0].sha256);
+	}
+	await runCopied(command, [...pip, "check"], root);
+	const version = await runCopied(command, ["-I", "-c", "import platform; print(platform.python_version())"], root);
+	return { command, python: version.stdout.trim() };
+};
 
 /**
  * Compare a compiled release with its installed documentation and client behavior.
@@ -21,20 +46,21 @@ export async function exerciseWheel(release, name, exercise, moduleName = "lean_
 	const { receipt, result } = await readVerifiedPackageSetReceipt({
 		receiptPath: join(release, "package-set-receipt.json")
 	});
-	const pkg = receipt.packages.find(p => p.ecosystem === "pypi");
+	const pkg = receipt.packages.find(p => p.ecosystem === "pypi" && p.name === name);
+	const runtime = receipt.packages.find(p => p.ecosystem === "pypi" && p.role === "runtime");
 	assert.equal(pkg.name, name);
 	const archive = pkg.artifacts[0];
 	const root = await mkdtemp(join(tmpdir(), "python-consumer-"));
 	try
 	{
-		const installation = await installPythonWheel({
-			root, archive: join(release, archive.path)
-			, python: process.env.LEAN_BRIDGE_PYTHON ?? "/usr/bin/python3"
-		});
+		const interpreter = process.env.LEAN_BRIDGE_PYTHON ?? "/usr/bin/python3";
+		const installation = runtime ? await installWithRuntime(root, release, interpreter, pkg, runtime)
+			: await installPythonWheel({ root, archive: join(release, archive.path), python: interpreter });
 		const { command, python } = installation;
 		const run = (exe, args, status = 0) => {
 			const p = spawnSync(exe, ["-I", "-B", ...args], {
-				cwd: root, env: { PATH: "/unavailable" }, encoding: "utf8", timeout: 120000
+				cwd: root, env: { PATH: "/unavailable", LEAN_NUM_THREADS: "1" }
+				, encoding: "utf8", timeout: 120000
 			});
 			if(p.error) throw p.error;
 			assert.equal(p.status, status, p.stdout + p.stderr);
@@ -50,9 +76,14 @@ export async function exerciseWheel(release, name, exercise, moduleName = "lean_
 		const module = join(root, "venv/lib/python" + python.split(".").slice(0, 2).join("."), "site-packages", moduleName);
 		const stub = await readFile(join(module, "__init__.pyi"), "utf8");
 		const source = await readFile(join(module, "__init__.py"), "utf8");
-		const test = async (code, typed = true) => {
+		const test = async (code, typed = true, observer = null) => {
 			await writeFile(join(root, "client.py"), code);
 			if(typed) check(["client.py"]);
+			if(observer)
+			{
+				await writeFile(join(root, "observe.py"), observer);
+				return run(command, ["-c", "import runpy, sys; sys.path.append('.'); runpy.run_path('client.py', run_name='__main__')"]);
+			}
 			return run(command, ["client.py"]);
 		};
 		const reject = async (code, reasons) => {
@@ -65,7 +96,8 @@ export async function exerciseWheel(release, name, exercise, moduleName = "lean_
 		await writeFile(join(root, "published.pyi"), stub);
 		check(["published.pyi"]);
 		return {
-			python, mypy, receiptSha256: result.receiptSha256, archives: pkg.artifacts
+			python, mypy, receiptSha256: result.receiptSha256
+			, archives: runtime ? [...pkg.artifacts, ...runtime.artifacts] : pkg.artifacts
 			, bindingIrSha256: receipt.profiles[0].bindingIrSha256
 			, sourceSha256: sha256(source), stubSha256: sha256(stub)
 			, ...await exercise({ test, reject, source, stub })

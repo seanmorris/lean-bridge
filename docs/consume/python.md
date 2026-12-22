@@ -321,12 +321,17 @@ For the [Counting example](../../tests/fixtures/python-sync-iterator/Counting.le
 ```python
 from lean_counting import numbers
 
-with numbers(99) as values:
+with numbers(at_error=99) as values:
     for value in values:
         print(value)
         if value == 1:
             break
 ```
+
+This prints `0` and `1`. The `numbers` example always counts from zero to
+two. Its companion, `checked`, uses `at_error` to demonstrate failures:
+`checked(0)` raises `LeanEIOError` when the cursor opens, while `checked(1)`
+yields zero and then raises `LeanStreamError` on the next pull.
 
 The first `next()` opens the cursor. Each `next()` runs one Lean pull on
 the owning main thread; there is no prefetch, event loop, or worker. A Lean
@@ -354,11 +359,15 @@ Save this as `timers.py`:
 import asyncio
 import lean_timers
 
-async def main():
-    print(await lean_timers.later(14))  # 42
+async def main() -> None:
+    print(await lean_timers.later(n=14))  # 42
 
 asyncio.run(main())
 ```
+
+Hover over `later` in a Python editor or run `help(lean_timers.later)`.
+The installed help names the Lean function (`Timers.later`) and explains
+when it starts. The type stub shows that `n` and the result are integers.
 
 Calling `later` creates a coroutine; awaiting or scheduling it starts the
 call. Lean notifies the event loop when the result is ready. Use
@@ -379,8 +388,8 @@ calls it twice on the same asyncio loop that started the task:
 import asyncio
 import lean_retained
 
-async def main():
-    result = await lean_retained.repeat_call("start", lambda s: s + "!")
+async def main() -> None:
+    result = await lean_retained.repeat_call(s="start", f=lambda s: s + "!")
     print(result)  # start!!
 
 asyncio.run(main())
@@ -417,8 +426,8 @@ The same Timers wheels export async iterators. Save this as `stream.py`:
 import asyncio
 import lean_timers
 
-async def main():
-    async with lean_timers.units(10) as ticks:
+async def main() -> None:
+    async with lean_timers.units(n=10) as ticks:
         async for tick in ticks:
             print(tick)  # None is a Unit item, not the end of the stream.
             break

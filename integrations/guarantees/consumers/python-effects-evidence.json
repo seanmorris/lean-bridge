@@ -1,0 +1,288 @@
+[
+  {
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "1c11c1f69726393a7f54a8e47472d15bc221bda6a39349b6d4d4234af1998266",
+    "archives": [
+      {
+        "bytes": 27752,
+        "path": "archives/lean_counting-1.0.0-cp311-cp311-linux_x86_64.whl",
+        "sha256": "fe2a9f3e6211d8f94d2e442ad75833c614ad6409dd04c1d37773cf750d40b07b"
+      },
+      {
+        "bytes": 51310803,
+        "path": "archives/lean_bridge_host_runtime-1+435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358-py3-none-linux_x86_64.whl",
+        "sha256": "29684f9b6e49a8723dd242712b60197ebf9414d1206537d00194679a0af2d0fd"
+      }
+    ],
+    "bindingIrSha256": "d7f1161a1f99795f46536ec88e3d266eb3e77b142c9211939ea6d449c4bea11c",
+    "sourceSha256": "2ee697047dbd615f33f0146e72ef9f9919c98ddbff193f0665b9152d3059c787",
+    "stubSha256": "bb58c96bb8081ffb8eaf00df47db270cea616857b73962a2a4e0a65f27ab3501",
+    "route": "ordinary",
+    "name": "counting",
+    "signatures": 4,
+    "help": "The first next() opens the iterator. Use a with block to close it if you stop early.\nLean: Counting.numbers.",
+    "examples": [
+      {
+        "title": "Pull from a synchronous Lean iterator",
+        "sha256": "cdd1f8f5df3fa4bbb54b6501ef4ffa6ca653aa52dc3d4d17b6fde1d304b82cef",
+        "output": "0\n1"
+      }
+    ],
+    "rejected": "api.numbers(at_error=\"bad\")",
+    "clients": [
+      {
+        "path": "tests/fixtures/python-sync-iterator/client.py",
+        "sha256": "9a1d4cd6e13596a017c5480a1aed4e07c9a98f44bd27e341aa8f2243fe9540d3",
+        "observerSha256": null,
+        "output": "immediate native pulls, both failure phases, affinity and seven finalizers passed\nshutdown closed the final live cursor exactly once"
+      }
+    ]
+  },
+  {
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "14e3d0fbb564e6b114a991927cd51cd691e16e5f8374dbb0468630e34402938a",
+    "archives": [
+      {
+        "bytes": 45300,
+        "path": "archives/lean_timers-1.0.0-cp311-cp311-linux_x86_64.whl",
+        "sha256": "cd3c1b3a3ba4f3f0c25bb50beb69725aef062656a559f2b8f395eac34ea4cb82"
+      },
+      {
+        "bytes": 51310803,
+        "path": "archives/lean_bridge_host_runtime-1+435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358-py3-none-linux_x86_64.whl",
+        "sha256": "29684f9b6e49a8723dd242712b60197ebf9414d1206537d00194679a0af2d0fd"
+      }
+    ],
+    "bindingIrSha256": "368dc2780d4d5c35c2ad66c11f89b7ab5996b9c2ec27bd80d0f123b8528c8c23",
+    "sourceSha256": "e75724e82f4af20204d0fc745a73be8a7420086131ed2804e11567bab0cf2d9e",
+    "stubSha256": "06f2fc8f5ff44d813df12c696d4b3866d6b332e143b122ead283ff20f25e151c",
+    "route": "ordinary",
+    "name": "timers",
+    "signatures": 14,
+    "help": "Await this call or schedule it with asyncio.create_task to start the Lean task.\nLean: Timers.later.",
+    "examples": [
+      {
+        "title": "Await a Lean task",
+        "sha256": "2e6be292ea497845cb655e577cfd3300422a49f6b07bda7278419303942e2143",
+        "output": "42"
+      },
+      {
+        "title": "Read a Lean stream",
+        "sha256": "7b295714c6a315db2dbb8f74432ec67ec9db12dba069c2ab55c2aaab199d5f60",
+        "output": "None"
+      }
+    ],
+    "rejected": "await api.later(n=\"bad\")",
+    "clients": [
+      {
+        "path": "tests/fixtures/python-lean-tasks/installed.py",
+        "sha256": "6cdce0e3e34e41d92cb74fcaec66d0b085f96fef7824fc80bdb0733502ee7e57",
+        "observerSha256": null,
+        "output": "real Lean tasks: completion, typed startup and returned errors, ordered cancellation, late result, loop shutdown, fork rejection and descriptor baseline"
+      },
+      {
+        "path": "tests/fixtures/python-lean-tasks/streams.py",
+        "sha256": "b3194aae35522603a3695c0daba1033137a1dfb3b7480cc76e36ab4af3d23a3e",
+        "observerSha256": null,
+        "output": "compiled streams: demand, exhaustion, scoped break, error ordering, pending close/cancel, late result and loop shutdown"
+      },
+      {
+        "path": "tests/fixtures/python-lean-tasks/cancel_pull.py",
+        "sha256": "552a6eacb6d1413ceebcbf09c5d7c61bfdf0f10108c6a25e5af200d33c098004",
+        "observerSha256": "3011e674f70f097847a7e52900dbcd8b2df609001cdad8c6f683b44a255839d3",
+        "output": "parked cooperative and noncooperative pulls: one cancellation, finalized before aclose, no late item, zero owner and selector delta"
+      },
+      {
+        "path": "tests/fixtures/python-lean-tasks/loop_ownership.py",
+        "sha256": "ef4d4cb5aa5e55389274f69781caf7213e47c8372d3713d36334caa553145393",
+        "observerSha256": "3011e674f70f097847a7e52900dbcd8b2df609001cdad8c6f683b44a255839d3",
+        "output": "{\"foreignLoop\": {\"rejected\": [\"anext\", \"aclose\"], \"settled\": [41], \"finalizers\": 1, \"owners\": 0}, \"refusedReader\": {\"registrationAttempts\": 1, \"finalizersBeforeClose\": 1, \"fresh\": 73, \"owners\": 0}}"
+      }
+    ]
+  },
+  {
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "0bfe844ab40e85c4d0bada16db11ac55df613473a1fbe5cda405ba93b7bd2cd8",
+    "archives": [
+      {
+        "bytes": 64382,
+        "path": "archives/lean_retained-1.0.0-cp311-cp311-linux_x86_64.whl",
+        "sha256": "b33d01e848bf475f9f69aec6b234386a77bda66e1616fea86184049c629c379e"
+      },
+      {
+        "bytes": 51310803,
+        "path": "archives/lean_bridge_host_runtime-1+435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358-py3-none-linux_x86_64.whl",
+        "sha256": "29684f9b6e49a8723dd242712b60197ebf9414d1206537d00194679a0af2d0fd"
+      }
+    ],
+    "bindingIrSha256": "ccc6e924a5a284bfcd28b802231b876c0bcaeb265755305ab5f2739ccb69483e",
+    "sourceSha256": "6769c319f72a1cdb7c5a5592f3748fd527e47516757f60d244a0318b5cd7fea5",
+    "stubSha256": "df4d862e84c3cf4236897bd309e91ea6a4fdbaf80aa277d1bc3b1066ce5ffc39",
+    "route": "ordinary",
+    "name": "retained",
+    "signatures": 16,
+    "help": "Await this call or schedule it with asyncio.create_task to start the Lean task.\nPass a synchronous function for f.\nCallbacks run on your event loop until the task finishes or is canceled.\nAn IO error from the task raises LeanTaskError.\nLean: Retained.repeatCall.",
+    "examples": [
+      {
+        "title": "Pass a callback to a Lean task",
+        "sha256": "9a8afa62b5ea270548c1ce11d28cf85bd84ff523502705da98e2c5b88687eb40",
+        "output": "start!!"
+      }
+    ],
+    "rejected": "await api.repeat_call(s=\"ok\", f=lambda s: 3)",
+    "clients": [
+      {
+        "path": "tests/fixtures/python-retained-tasks/installed.py",
+        "sha256": "a7e58ac80db9d0abb0cb308a4b2480c5577d58168b7ede764b034c79c5e52def",
+        "observerSha256": null,
+        "output": "installed retained callbacks: owner-loop and factory reentry, exact exceptions, typed errors, self-close, expiry, cancellation and descriptor baseline passed"
+      }
+    ]
+  },
+  {
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "3765a9a8358a5546ab7b3e2940f5caf02515aac57534c1ef3753e7652ab906fb",
+    "archives": [
+      {
+        "bytes": 27865,
+        "path": "archives/lean_counting-1.0.0-cp311-cp311-linux_x86_64.whl",
+        "sha256": "ce04cbbc2bcbd1d643d2d4aac1b5012676cacbbfaaa4e32d1d505e26187be3ac"
+      },
+      {
+        "bytes": 51310803,
+        "path": "archives/lean_bridge_host_runtime-1+435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358-py3-none-linux_x86_64.whl",
+        "sha256": "29684f9b6e49a8723dd242712b60197ebf9414d1206537d00194679a0af2d0fd"
+      }
+    ],
+    "bindingIrSha256": "aeebb152e34beede4400ca6fa341d9e8e0b13c8b0d8d0d3afbe067db3c8dfefa",
+    "sourceSha256": "554cf08f0c106589228f0d246952162fefbe31c76151a6bf9575523b18584eef",
+    "stubSha256": "ebff6692e51caa6574ba50465aeece5c4ebee1e7a95a73541df921cc3e39b48b",
+    "route": "reviewed",
+    "name": "counting",
+    "signatures": 4,
+    "help": "Count from zero, stopping before three.\nThe first next() opens the iterator. Use a with block to close it if you stop early.\nLean: Counting.numbers.",
+    "examples": [
+      {
+        "title": "Pull from a synchronous Lean iterator",
+        "sha256": "cdd1f8f5df3fa4bbb54b6501ef4ffa6ca653aa52dc3d4d17b6fde1d304b82cef",
+        "output": "0\n1"
+      }
+    ],
+    "rejected": "api.numbers(at_error=\"bad\")",
+    "clients": [
+      {
+        "path": "tests/fixtures/python-sync-iterator/client.py",
+        "sha256": "9a1d4cd6e13596a017c5480a1aed4e07c9a98f44bd27e341aa8f2243fe9540d3",
+        "observerSha256": null,
+        "output": "immediate native pulls, both failure phases, affinity and seven finalizers passed\nshutdown closed the final live cursor exactly once"
+      }
+    ]
+  },
+  {
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "9bcec7c64bbdfa86b9b4b3f0c501a6a2922162d7c26b1db99b39a545ee7695b1",
+    "archives": [
+      {
+        "bytes": 45418,
+        "path": "archives/lean_timers-1.0.0-cp311-cp311-linux_x86_64.whl",
+        "sha256": "c6347b8b24de82e7040bb7821783b387776b4122094137a39478e9dd5b282ef0"
+      },
+      {
+        "bytes": 51310803,
+        "path": "archives/lean_bridge_host_runtime-1+435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358-py3-none-linux_x86_64.whl",
+        "sha256": "29684f9b6e49a8723dd242712b60197ebf9414d1206537d00194679a0af2d0fd"
+      }
+    ],
+    "bindingIrSha256": "5afc31c169341b587f0553500098dcee0d5d8ef0c7e3463b03afc42edaf91bfa",
+    "sourceSha256": "b89d8102e16335ba171bf2e019efd6d5e021e9fed50d65650cb25675155dc520",
+    "stubSha256": "2cfb3cd2e4849358c54da06582e779012653512b517336b958630d7f124bd743",
+    "route": "reviewed",
+    "name": "timers",
+    "signatures": 14,
+    "help": "Triple the input after a short delay.\nAwait this call or schedule it with asyncio.create_task to start the Lean task.\nLean: Timers.later.",
+    "examples": [
+      {
+        "title": "Await a Lean task",
+        "sha256": "2e6be292ea497845cb655e577cfd3300422a49f6b07bda7278419303942e2143",
+        "output": "42"
+      },
+      {
+        "title": "Read a Lean stream",
+        "sha256": "7b295714c6a315db2dbb8f74432ec67ec9db12dba069c2ab55c2aaab199d5f60",
+        "output": "None"
+      }
+    ],
+    "rejected": "await api.later(n=\"bad\")",
+    "clients": [
+      {
+        "path": "tests/fixtures/python-lean-tasks/installed.py",
+        "sha256": "6cdce0e3e34e41d92cb74fcaec66d0b085f96fef7824fc80bdb0733502ee7e57",
+        "observerSha256": null,
+        "output": "real Lean tasks: completion, typed startup and returned errors, ordered cancellation, late result, loop shutdown, fork rejection and descriptor baseline"
+      },
+      {
+        "path": "tests/fixtures/python-lean-tasks/streams.py",
+        "sha256": "b3194aae35522603a3695c0daba1033137a1dfb3b7480cc76e36ab4af3d23a3e",
+        "observerSha256": null,
+        "output": "compiled streams: demand, exhaustion, scoped break, error ordering, pending close/cancel, late result and loop shutdown"
+      },
+      {
+        "path": "tests/fixtures/python-lean-tasks/cancel_pull.py",
+        "sha256": "552a6eacb6d1413ceebcbf09c5d7c61bfdf0f10108c6a25e5af200d33c098004",
+        "observerSha256": "3011e674f70f097847a7e52900dbcd8b2df609001cdad8c6f683b44a255839d3",
+        "output": "parked cooperative and noncooperative pulls: one cancellation, finalized before aclose, no late item, zero owner and selector delta"
+      },
+      {
+        "path": "tests/fixtures/python-lean-tasks/loop_ownership.py",
+        "sha256": "ef4d4cb5aa5e55389274f69781caf7213e47c8372d3713d36334caa553145393",
+        "observerSha256": "3011e674f70f097847a7e52900dbcd8b2df609001cdad8c6f683b44a255839d3",
+        "output": "{\"foreignLoop\": {\"rejected\": [\"anext\", \"aclose\"], \"settled\": [41], \"finalizers\": 1, \"owners\": 0}, \"refusedReader\": {\"registrationAttempts\": 1, \"finalizersBeforeClose\": 1, \"fresh\": 73, \"owners\": 0}}"
+      }
+    ]
+  },
+  {
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "44fce5c6cc549ccfb60c191774c3a847ee6758d881437e5fa584cd4e044566bf",
+    "archives": [
+      {
+        "bytes": 64556,
+        "path": "archives/lean_retained-1.0.0-cp311-cp311-linux_x86_64.whl",
+        "sha256": "c672d0616a98630ba46f6fb5df47071feeccfc8fc6b79cd53a65cd2512a0604a"
+      },
+      {
+        "bytes": 51310803,
+        "path": "archives/lean_bridge_host_runtime-1+435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0.f2967c3ae67781788ad876a69a4073264c437fa85d82a60b6c1cce02df38b358-py3-none-linux_x86_64.whl",
+        "sha256": "29684f9b6e49a8723dd242712b60197ebf9414d1206537d00194679a0af2d0fd"
+      }
+    ],
+    "bindingIrSha256": "ec7b263c0ead4910965f01dcc7a5232191337220e9cf7f67c559bbdbd835a81c",
+    "sourceSha256": "47451cb3c2f51e2c28c5eb8a3888cbf615c3cda2749dd76ef1e4cfc2f09fc9ff",
+    "stubSha256": "a8812d2468a0246562997ea93f6931f3b9608d39a2913e54e84db8e675d20c77",
+    "route": "reviewed",
+    "name": "retained",
+    "signatures": 16,
+    "help": "Apply the same Python function twice, passing its first reply into the second call.\nAwait this call or schedule it with asyncio.create_task to start the Lean task.\nPass a synchronous function for f.\nCallbacks run on your event loop until the task finishes or is canceled.\nAn IO error from the task raises LeanTaskError.\nLean: Retained.repeatCall.",
+    "examples": [
+      {
+        "title": "Pass a callback to a Lean task",
+        "sha256": "9a8afa62b5ea270548c1ce11d28cf85bd84ff523502705da98e2c5b88687eb40",
+        "output": "start!!"
+      }
+    ],
+    "rejected": "await api.repeat_call(s=\"ok\", f=lambda s: 3)",
+    "clients": [
+      {
+        "path": "tests/fixtures/python-retained-tasks/installed.py",
+        "sha256": "a7e58ac80db9d0abb0cb308a4b2480c5577d58168b7ede764b034c79c5e52def",
+        "observerSha256": null,
+        "output": "installed retained callbacks: owner-loop and factory reentry, exact exceptions, typed errors, self-close, expiry, cancellation and descriptor baseline passed"
+      }
+    ]
+  }
+]

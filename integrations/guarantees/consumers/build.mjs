@@ -49,7 +49,8 @@ if(handoff && (!["cargo", "c"].includes(target) || !selected.length))
 const supported = [...examples];
 if(["cargo", "c", "cpp"].includes(target) && !handoff) supported.push("dials");
 if(target === "c" && !handoff) supported.push("pulse", "capacity", "parties");
-if(target === "pypi") supported.push("capacity", "parties", "recursive", "mutualcheckedrecords");
+const pythonEffects = ["timers", "counting", "retained"];
+if(target === "pypi") supported.push("capacity", "parties", "recursive", "mutualcheckedrecords", ...pythonEffects);
 if(["c", "cpp", "nuget"].includes(target)) supported.push("recursive");
 if(target === "cpp") supported.push("borrow", "transfer", "callbacksubtypes", "pulse");
 if(target === "nuget") supported.push("workshop", "workers", "gauge", "dials", "pulse", "borrow", "transfer", "callbacksubtypes", "mutualcheckedrecords");
@@ -63,7 +64,42 @@ for(const route of ["ordinary", "reviewed"])
 		const projectRoot = join(base, "project"), outputRoot = join(base, "release");
 		const configPath = "lean-bridge.exports.json";
 		let config, review;
-		if(["workshop", "workers", "gauge"].includes(name))
+		if(pythonEffects.includes(name))
+		{
+			await mkdir(projectRoot, { recursive: true });
+			await copyFile("LICENSE", join(projectRoot, "LICENSE"));
+			if(name === "counting")
+			{
+				await copyFile("tests/fixtures/python-sync-iterator/Counting.lean", join(projectRoot, "Counting.lean"));
+				await saveLakeFile(projectRoot, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+				await saveLakeFile(projectRoot, "lakefile.toml", 'name = "counting"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Counting"\n');
+				const iterators = [["numbers", "next"], ["checked", "checkedNext"], ["units", "nextUnit"]]
+					.map(([open, next]) => ({ open: "Counting." + open, next: "Counting." + next, close: "Counting.finish" }));
+				config = {
+					schemaVersion: 1, modules: ["Counting"], nativeEffects: [], iterators
+					, exports: ["Counting.counts", ...iterators.map(p => p.open)]
+				};
+			}
+			else
+			{
+				const fixture = name === "timers" ? "python-lean-tasks" : "python-retained-tasks";
+				for(const file of ["lean-toolchain", "lakefile.toml", name === "timers" ? "Timers.lean" : "Retained.lean"])
+					await copyFile(join("tests/fixtures", fixture, file), join(projectRoot, file));
+				config = await read(join("tests/fixtures", fixture, configPath));
+			}
+			if(reviewed)
+			{
+				delete config.exports;
+				review = await read(join(root, "ordinary", name, "release/binding-ir.json"));
+				const [operation, help] = {
+					timers: ["later", "Triple the input after a short delay."]
+					, retained: ["repeat_call", "Apply the same Python function twice, passing its first reply into the second call."]
+					, counting: ["numbers", "Count from zero, stopping before three."]
+				}[name];
+				review.declarations.find(d => d.name === operation).documentation.summary = help;
+			}
+		}
+		else if(["workshop", "workers", "gauge"].includes(name))
 		{
 			await prepareNativeHostFixture(projectRoot, "dotnet");
 			await copyFile("LICENSE", join(projectRoot, "LICENSE"));
@@ -239,7 +275,7 @@ for(const route of ["ordinary", "reviewed"])
 		if(native)
 		{
 			config ??= await read(join(projectRoot, configPath));
-			const prefix = target === "maven" ? "org.leanbridge:" : target === "php-native" ? "example/" : "";
+			const prefix = target === "maven" ? "org.leanbridge:" : target === "php-native" ? "example/" : pythonEffects.includes(name) ? "lean-" : "";
 			config.targets = { [target]: { name: prefix + name, version: "1.0.0" } };
 		}
 		if(target === "php-wasm")

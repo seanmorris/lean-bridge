@@ -720,6 +720,30 @@ checks which constructor runs, what it changes, and where it failed.
 The [results](python-graphs-evidence.json) include a separate run of the
 existing recursive client on each installed Recursive wheel.
 
+## Check Python tasks, callbacks, and iterators
+
+Use a CPython 3.11 interpreter with matching development headers and the
+separate mypy interpreter from the interval example. Start in a fresh output
+directory:
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/python-effects
+node "$clients/build.mjs" "$out" pypi counting timers retained
+node "$clients/python-effects.mjs" "$out"
+```
+
+The runner asks pip for just the component in a fresh environment. It checks
+that pip installs the matching runtime from the same offline directory and
+that both archives match the release receipt. It compares the installed
+functions with their stubs, type-checks and runs the [Python guide examples](../../../docs/consume/python.md#await-a-lean-task),
+and checks that mypy rejects a bad argument or callback result.
+
+The [results](python-effects-evidence.json) record both ordinary and reviewed
+packages. The clients distinguish opening a cursor from pulling an item,
+cancel a pending read, check when the cursor closes, and confirm that a
+callback exception reaches the caller as the same Python object.
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

@@ -222,6 +222,11 @@ The Python guide also shows how to [find a cycle](consume/python.md#find-a-cycle
 and [locate an invalid field](consume/python.md#check-a-rule-inside-a-nested-record)
 several levels inside a record.
 
+Python’s installed help explains when a [task starts](consume/python.md#await-a-lean-task),
+where [callbacks run](consume/python.md#pass-a-callback-to-a-lean-task), and
+how to close a [stream](consume/python.md#read-a-lean-stream) or
+[iterator](consume/python.md#pull-from-a-synchronous-lean-iterator) if you stop early.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

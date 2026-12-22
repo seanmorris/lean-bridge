@@ -5,6 +5,8 @@
  */
 import { readFileSync } from "node:fs";
 import { hashBindingIr } from "../../binding-ir/canonical.mjs";
+import { editorOverview } from "../../binding-ir/editor-docs.mjs";
+import { hostExportSummary } from "../../analyze/host-export-model.mjs";
 import { sha256 } from "../../capsule/node.mjs";
 import { taskResourceTypes } from "../c/task-resources.mjs";
 import { generatePythonHostProvider } from "./host-provider.mjs";
@@ -13,6 +15,46 @@ import { streamCodec, streamEntryLean, streamStub } from "./stream-exports.mjs";
 import { iteratorEntryLean } from "../native/pull-entry.mjs";
 import { budgetHeader, callbackLean, callbackMethods, callbackPrototypes, ioOutcome, ioPython, retainedEntry } from "./task-callback.mjs";
 import {pythonHostRecords} from "./host-records.mjs";
+
+// Describe the same call in help(), the editor, and the installed stub.
+// Low-level probes without a compiler-checked public API keep their old text.
+const entryDoc = (api, entry, scoped) => {
+	const d = api?.declarations.find(item => item.source.declaration === entry.declaration);
+	if(!d?.source.extensions?.["lean-bridge.dev/host-members"]) return "";
+	const lines = editorOverview(api, d, entry.parameters.map(p => p.name));
+	if(d.documentation.summary === hostExportSummary(entry)) lines.shift();
+	if(entry.delivery === "iterator")
+		lines.push("The first next() opens the iterator. Use a with block to close it if you stop early.");
+	else if(entry.delivery === "async-iterator")
+		lines.push("The first async pull opens the stream. Use async with to close it if you stop early.");
+	else if(entry.delivery === "task")
+		lines.push("Await this call or schedule it with asyncio.create_task to start the Lean task.");
+	else if(entry.result.kind === "io-closure")
+		lines.push("Call the returned function inside its host binding. Use a with block or call close() when finished.");
+	else if(!lines.length) lines.push("Call " + entry.declaration + " synchronously.");
+	const callbacks = [], once = [];
+	for(const [i, p] of entry.parameters.entries())
+	{
+		if(p.type.kind !== "io-callback") continue;
+		const type = api.types.find(t => t.id === d.parameters[i].type.id);
+		callbacks.push(p.name);
+		if(type?.callable?.invocation === "once") once.push(p.name);
+	}
+	if(callbacks.length)
+	{
+		lines.push(callbacks.length === 1 ? "Pass a synchronous function for " + callbacks[0] + "."
+			: "Pass synchronous functions for " + callbacks.join(", ") + ".");
+		lines.push("Callbacks run on your event loop until the task finishes or is canceled.");
+	}
+	if(once.length) lines.push("At most one invocation per registration: " + once.join(", ") + ".");
+	if(scoped) lines.push("Keep the host binding open for the entire call.");
+	if(entry.effect === "EIO") lines.push("A typed Lean error raises LeanEIOError. Read its payload for the reason.");
+	if(entry.taskIO) lines.push("An IO error from the task raises LeanTaskError.");
+	if(entry.stepError) lines.push("A typed error during a pull raises LeanStreamError.");
+	if(entry.stepIO) lines.push("An IO error during a pull raises LeanStreamIOError.");
+	lines.push("Lean: " + entry.declaration + ".");
+	return JSON.stringify(lines.join("\n"));
+};
 
 const scalars = {
 	unit: ["Unit"], bool: ["Bool", "uint8_t", "lean_unbox"]
@@ -319,6 +361,7 @@ export const generatePythonHostExtension = options => {
 	}
 	const codecs = new Map(), slots = new Map(), onceSlots = new Set();
 	const contract = options.callbackContract;
+	const docs = entries.map(entry => entryDoc(contract, entry, scoped));
 	for(const e of entries) for(const [index,p] of e.parameters.entries()) if(p.type.kind === "io-callback")
 	{
 		if(e.delivery !== "task" || ![p.type.argument, p.type.reply].every(t => t?.kind === "primitive" && Object.hasOwn(scalars, t.name) || scoped && t?.kind==="named" && imported.some(r=>r.id===t.id)))
@@ -346,6 +389,8 @@ export const generatePythonHostExtension = options => {
 		? retainedEntry({ entry: e, i, scalar: t => carrier(resources, t), returned: t => returned(resources, t, codecs), slots, onceSlots, owned: scoped?resources:owned, scoped })
 		: e.result?.kind==="io-closure"?closureEntry(resources,e,i,codecs,immediate,scoped)
 			: emit(resources, e, i, codecs, synchronous, immediate, scoped,{collect: closures, ...records.lower(e)}));
+	for(const [i, doc] of docs.entries())
+		if(doc) functions[i].python = functions[i].python.replace("\n", () => "\n    " + doc + "\n");
 	const callbackCodecs = callbacks ? [...slots].map(([p, id]) => {
 		const a = carrier(resources, p.type.argument);
 		const b=carrier(resources,p.type.reply);
@@ -480,7 +525,7 @@ class ${r.name}(_Protocol):
 		, ...(errorTypes ? [resultTypes, `class LeanEIOError(Exception):\n    declaration: str\n    payload: ${startPayload}\n    def __init__(self, declaration: str, payload: ${startPayload}) -> None: ...\n`] : [])
 		, ...(ir ? [`from .host_types import ${provider.resources.map(n => `${n} as ${n}`).join(", ")}`, `def bind_hosts(*, ${provider.resources.map(n => `${n}: type[${n}]`).join(", ")}) -> ${scoped ? "_LBHostBinding" : "_ContextManager[None]"}: ...`] : [])
 		, ...records.stubs
-		, ...entries.map(e => `${e.delivery === "task" ? "async " : ""}def ${e.name}(${e.parameters.map(p => `${p.name}: ${render(p.type)}`).join(", ")}) -> ${e.delivery === "iterator" ? `_LBIterator[${render(e.result)}]` : e.delivery === "async-iterator" ? `_LBStream[${render(e.result)}]` : render(e.result)}: ...`)
+		, ...entries.map((e, i) => `${e.delivery === "task" ? "async " : ""}def ${e.name}(${e.parameters.map(p => `${p.name}: ${render(p.type)}`).join(", ")}) -> ${e.delivery === "iterator" ? `_LBIterator[${render(e.result)}]` : e.delivery === "async-iterator" ? `_LBStream[${render(e.result)}]` : render(e.result)}:${docs[i] ? "\n    " + docs[i] + "\n   " : ""} ...`)
 		, ""
 	].join("\n");
 	const types = ["from __future__ import annotations", "from typing import Protocol as _Protocol", ""];

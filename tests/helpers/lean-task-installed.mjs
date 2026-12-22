@@ -25,6 +25,34 @@ import { assertJsonSchema } from "./json-schema.mjs";
 
 const exec = promisify(execFile), fixture = resolve("tests/fixtures/python-lean-tasks");
 const enabled = process.env.LEAN_BRIDGE_HOST_OBJECT_TEST === "1";
+
+test("Python task help preserves reviewed text without changing Lean or the native entry", () => {
+	const nat = { kind: "primitive", name: "nat" };
+	const entry = {
+		declaration: "Probe.later", name: "later"
+		, parameters: [{ name: "n", type: nat }]
+		, effect: "BaseIO", delivery: "task", result: nat
+	};
+	const config = { module: "Probe", runtimeIdentity: "0".repeat(64), componentIdentity: "1".repeat(64), entries: [entry] };
+	const plain = generatePythonHostExtension(config);
+	const summary = 'Return the "total" in $1 units.';
+	const declaration = {
+		source: { declaration: entry.declaration, extensions: { "lean-bridge.dev/host-members": [] } }
+		, documentation: { summary, details: "This call finishes later." }
+	};
+	const documented = generatePythonHostExtension({
+		...config, callbackContract: { declarations: [declaration], assurance: [], types: [] }
+	});
+	assert.equal(documented.source, plain.source);
+	assert.equal(documented.entryLean, plain.entryLean);
+	assert.ok(!plain.stub.includes("asyncio.create_task"));
+	const doc = JSON.stringify([summary, declaration.documentation.details
+		, "Await this call or schedule it with asyncio.create_task to start the Lean task."
+		, "Lean: Probe.later."].join("\n"));
+	for(const code of [documented.python, documented.stub])
+		assert.ok(code.includes("    " + doc + "\n"));
+});
+
 const leanPrefix = resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
 const python = resolve(process.env.LEAN_BRIDGE_HOST_PYTHON ?? ".toolchains/python311/bin/python3");
 const env = { ...process.env, LEAN_BRIDGE_LEAN_PREFIX: leanPrefix, LEAN_BRIDGE_PYTHON: python };
