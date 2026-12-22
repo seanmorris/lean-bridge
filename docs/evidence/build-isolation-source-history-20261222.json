@@ -1,6 +1,6 @@
 {
   "baseline": "28cb74030df393d07bd3684759538bc86ee5ce13",
-  "release": "53a4045d844d4278668feb9201082a55ea6d0b2f",
+  "release": "cdf8a9c91b65310268cb09e3ef14429849dbdb2a",
   "schemaVersion": 1,
   "updates": [
     {
@@ -208,22 +208,27 @@
       "previousSha256": "1a644002fe5a6d382cf732ef3a70cc32bcb56b40d0a35609007d80a4ae384f43"
     },
     {
-      "currentSha256": "b09f5175b1899ec064aa31fa3841869964beef51bccc98cc5b32619b3bc9c1dc",
+      "currentSha256": "d200aab7f3bf4565522b67750608b30692dcb087feb7d2561d19fc9c0fea0a88",
       "edits": [
         {
-          "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
+          "current": "      - uses: ./.github/actions/consumer-toolchains\n        with:\n          component: 'true'\n",
           "previous": "",
-          "start": 3830
+          "start": 2513
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 5836
+          "start": 3924
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 9305
+          "start": 5930
+        },
+        {
+          "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
+          "previous": "",
+          "start": 9399
         }
       ],
       "path": ".github/workflows/owned-checked-record-npm-browser.yml",
