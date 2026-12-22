@@ -89,6 +89,7 @@ export async function exerciseWheel(release, name, exercise, moduleName = "lean_
 				, encoding: "utf8", timeout: 120000
 			});
 			if(p.error) throw p.error;
+			if(status === null) return p;
 			assert.equal(p.status, status, p.stdout + p.stderr);
 			return p.stdout.trim();
 		};
@@ -117,6 +118,20 @@ export async function exerciseWheel(release, name, exercise, moduleName = "lean_
 			const errors = check(["negative.py"], 1);
 			for(const reason of reasons) assert.match(errors, reason);
 		};
+		const diagnose = async code => {
+			await writeFile(join(root, "negative.py"), code);
+			const probe = check(["--output=json", "negative.py"], null);
+			assert.equal(probe.stderr, "");
+			const diagnostics = probe.stdout.trim().split("\n").filter(Boolean).map(line => JSON.parse(line))
+				.filter(d => d.severity !== "note")
+				.map(d => ({
+					file: d.file
+					, line: d.line
+					, column: d.column + 1
+					, code: d.severity === "error" ? d.code : d.severity
+				}));
+			return { file: "negative.py", status: probe.status, diagnostics };
+		};
 		// Passing a path inside site-packages makes mypy treat unrelated
 		// dependencies such as typing_extensions as local source modules.
 		const hostTypes = stub.includes("from .host_types import ") ? await readFile(join(module, "host_types.py"), "utf8") : null;
@@ -130,7 +145,7 @@ export async function exerciseWheel(release, name, exercise, moduleName = "lean_
 			, bindingIrSha256: receipt.profiles[0].bindingIrSha256
 			, sourceSha256: sha256(source), stubSha256: sha256(stub)
 			, ...hostTypes ? { hostTypesSha256: sha256(hostTypes) } : {}
-			, ...await exercise({ test, reject, source, stub })
+			, ...await exercise({ test, reject, diagnose, source, stub })
 		};
 	}
 	finally

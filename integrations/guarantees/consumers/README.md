@@ -727,6 +727,22 @@ neither consumes the ticket nor invokes a callback. Once the real call
 takes ownership, a callback failure leaves the ticket closed and returns
 the original exception to the caller. See the [results for both build routes](python-owned-evidence.json).
 
+## Audit the Python stubs
+
+Keep the Python, mypy, and offline wheel paths from the two examples
+above. Use the exact interval and ticket archives from those runs:
+
+```sh
+node integrations/guarantees/consumers/python-rejections.mjs build/python-consumers build/python-tickets
+```
+
+The [runner](python-rejections.mjs) checks the installed stubs with
+strict mypy and records the file, line, and error code for each
+[invalid call](python-rejections-evidence.json). The [interval client](intervals.py)
+also checks inputs that pass static typing, such as `Interval(True, 4)`.
+A [separate client](intervals-forged.py) tries to call a method with
+an uninitialized object or a token for a different operation.
+
 ## Check Python callbacks and returned functions
 
 Use the Python interpreters and offline dependencies from the ticket example.

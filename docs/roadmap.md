@@ -216,6 +216,9 @@ from the NuGet archive.
 The [Python interval example](consume/python.md#check-an-interval-before-using-it)
 shows how to find a reversed interval in a list of rows. It also shows how to
 save a checked copy so an edit to the original list won't change the answer.
+The [Python rejection audit](../integrations/guarantees/consumers/README.md#audit-the-python-stubs)
+shows why a type check alone isn't enough. Python treats `True` as an
+integer, but the package rejects it as an interval endpoint.
 
 The [Python ticket examples](consume/python.md#check-before-transferring-a-ticket)
 show how to check a transfer without giving up the ticket. Compare a borrowed

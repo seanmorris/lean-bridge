@@ -1,0 +1,336 @@
+[
+  {
+    "label": "python/ordinary/intervals",
+    "issues": [],
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "e3a81cbce65fc08afed870c6bb8d97cfa85c5fb1e824c210ec0d37eb66a0b19c",
+    "archives": [
+      {
+        "bytes": 51361716,
+        "path": "archives/intervals-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "sha256": "7a9605311307ed35eafa991ece789c891531d46a4f10f38f1756b32382c8b104"
+      }
+    ],
+    "bindingIrSha256": "f31f083ddecb4fe67a9d9fa986a2762dccd4ab5e4e1728ae771bff6a74479b78",
+    "sourceSha256": "0bcee3a4ba2bda9d2527079182a412874e3763e0ae96590bb129dca21915f2fe",
+    "stubSha256": "535d9d3b891216616a990ed737b118276248c9c176451c04dc0cb1a2bb4a4923",
+    "parameter": "value",
+    "clientSha256": "3892096c3ac205f32ba0c36b6ea9537e8de4628e17ab788941785cd935c5cf84",
+    "observed": [
+      {
+        "position": "width.name",
+        "file": "negative.py",
+        "line": 2,
+        "column": 1,
+        "code": "call-arg",
+        "sourceSha256": "83e431dd87dc34db08d8caae173ce43e50996675155bc0fa17202be3b2403c9d"
+      },
+      {
+        "position": "width.constructor",
+        "file": "negative.py",
+        "line": 3,
+        "column": 1,
+        "code": "call-arg",
+        "sourceSha256": "ad2a8656401a0884c8089e79489ed54c5c74f55bc19d6bba7a33daeb9f93f36e"
+      },
+      {
+        "position": "width.type",
+        "file": "negative.py",
+        "line": 4,
+        "column": 27,
+        "code": "arg-type",
+        "sourceSha256": "1b9d2a25eebc53a4d5cb475bedc1b51e4fb3299174198e3cf0a2c287f33c0ed4"
+      },
+      {
+        "position": "width.snapshot",
+        "file": "negative.py",
+        "line": 5,
+        "column": 25,
+        "code": "arg-type",
+        "sourceSha256": "53512c5c0d5822402b463b99f8139546e917a01bf8795eb87e0ad74988532e3f"
+      },
+      {
+        "position": "widths.rows",
+        "file": "negative.py",
+        "line": 6,
+        "column": 28,
+        "code": "arg-type",
+        "sourceSha256": "4fac9d9198373b3122ef563439b096e4f9b5a6b05a1f702caa39b247e135cf52"
+      }
+    ]
+  },
+  {
+    "label": "python/ordinary/borrow",
+    "issues": [],
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "2a528305da37d1e4d459d9e52a3e80537f5724429f428d72ce251d03678578c1",
+    "archives": [
+      {
+        "bytes": 54011521,
+        "path": "archives/borrow-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "sha256": "b99ea426505639c9734925e3fd6be3e8bcd40706e04473056b0429fa2db94417"
+      }
+    ],
+    "bindingIrSha256": "d9ce1b317298c54b3e31a9ff29abb4e5f403bdfe185681eeda2173383c5c8003",
+    "sourceSha256": "89146022e1dadcf3d6eefb405954b403a8479ae7dc8ce488fcdbf514aa887e4b",
+    "stubSha256": "a00228c3b10de2ca393d270fa8b2e77955e90eaba933baf30ad2936c6964edde",
+    "parameter": "ticket",
+    "clientSha256": "753bfa6b165b5276793c0f61a7891c2cc9665fca7daef8d1a8359155541bbf1b",
+    "observed": [
+      {
+        "position": "retainTicket.name",
+        "file": "negative.py",
+        "line": 2,
+        "column": 1,
+        "code": "call-arg",
+        "sourceSha256": "b3f8278d09136666a1526ef6a0bc17251c4caead2022756f247d56c1aa54c5e3"
+      },
+      {
+        "position": "retainTicket.type",
+        "file": "negative.py",
+        "line": 3,
+        "column": 28,
+        "code": "arg-type",
+        "sourceSha256": "1ed7b2727643de13b6f0dd7cdbca2be8673597922786e95e250da5cfdd9082cb"
+      },
+      {
+        "position": "retainTicket.null",
+        "file": "negative.py",
+        "line": 4,
+        "column": 28,
+        "code": "arg-type",
+        "sourceSha256": "b4170b032b7f602c0b2cf4930e0edb03ea72ad0d0254b25a3201012e76b2a566"
+      },
+      {
+        "position": "retainTicket.resource",
+        "file": "negative.py",
+        "line": 5,
+        "column": 28,
+        "code": "arg-type",
+        "sourceSha256": "4e432552e3aaa129dcffe4f0798e04b1b26f703438d9410a357e829179b14d17"
+      }
+    ]
+  },
+  {
+    "label": "python/ordinary/transfer",
+    "issues": [],
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "ae977cfe59187e09b9145a48061a30c803610ff135d04f293e365e5ca2188636",
+    "archives": [
+      {
+        "bytes": 54042594,
+        "path": "archives/transfer-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "sha256": "0cd134f6795e9eb05820df09f265438972a746bdf1215812673b19d3fab5c39e"
+      }
+    ],
+    "bindingIrSha256": "80d099cb649f912a0ab4df4f5dad51128bb85a73d084b95f5b2475884da8ae2e",
+    "sourceSha256": "170522a3acba2f6b235d4385adf4c29d3bb5842914938bef571701746d3d2de4",
+    "stubSha256": "8c80b751df88b5a57b79eb3553e4c5e12fe495886451ad087684dccc42187af2",
+    "parameter": "ticket",
+    "clientSha256": "147b9440f5d4375024cc298ded1cb06dea4f1631d15b9764c90a4f94a3cf957c",
+    "observed": [
+      {
+        "position": "retainTicket.name",
+        "file": "negative.py",
+        "line": 2,
+        "column": 1,
+        "code": "call-arg",
+        "sourceSha256": "89fac138479fea4a069a99318226a7aa04a11df1b0c97a17ff2a08e296e96cae"
+      },
+      {
+        "position": "retainTicket.type",
+        "file": "negative.py",
+        "line": 3,
+        "column": 28,
+        "code": "arg-type",
+        "sourceSha256": "1ed7b2727643de13b6f0dd7cdbca2be8673597922786e95e250da5cfdd9082cb"
+      },
+      {
+        "position": "retainTicket.null",
+        "file": "negative.py",
+        "line": 4,
+        "column": 28,
+        "code": "arg-type",
+        "sourceSha256": "b4170b032b7f602c0b2cf4930e0edb03ea72ad0d0254b25a3201012e76b2a566"
+      },
+      {
+        "position": "retainTicket.resource",
+        "file": "negative.py",
+        "line": 5,
+        "column": 28,
+        "code": "arg-type",
+        "sourceSha256": "4e432552e3aaa129dcffe4f0798e04b1b26f703438d9410a357e829179b14d17"
+      }
+    ]
+  },
+  {
+    "label": "python/reviewed/intervals",
+    "issues": [],
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "60d73b6c497a2474a95804415a16fbf3defc9c2ab94a16c4d983b20adc17eae1",
+    "archives": [
+      {
+        "bytes": 51364994,
+        "path": "archives/intervals-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "sha256": "e52b4a48c4462a1047f58986a9688cced8a1ccc80a9f8d6038bb61dd45df2425"
+      }
+    ],
+    "bindingIrSha256": "f58d61d033db715b65d3ce302bf9c343bfb7d1989b4425c0d33c8a1aa46302dd",
+    "sourceSha256": "fa83af53a69665c2a0ee0c6964b48b60a5472f2b78b55f0aefcdd8aebc1f4c99",
+    "stubSha256": "54809ee9702b2966fa3d8829772fdc3a3b68c2b35907294bf81bbc2eb48814ac",
+    "parameter": "interval",
+    "clientSha256": "65c5d3bea32486d9b91919cc6b99030eac5182206468c1e425ea55734a202e3c",
+    "observed": [
+      {
+        "position": "width.name",
+        "file": "negative.py",
+        "line": 2,
+        "column": 1,
+        "code": "call-arg",
+        "sourceSha256": "db5d0d835981eb4ae5a7f99d6e6bbc68d35c75ce50f103d2b0b4b6bf8d1dbf14"
+      },
+      {
+        "position": "width.constructor",
+        "file": "negative.py",
+        "line": 3,
+        "column": 1,
+        "code": "call-arg",
+        "sourceSha256": "ad2a8656401a0884c8089e79489ed54c5c74f55bc19d6bba7a33daeb9f93f36e"
+      },
+      {
+        "position": "width.type",
+        "file": "negative.py",
+        "line": 4,
+        "column": 27,
+        "code": "arg-type",
+        "sourceSha256": "1b9d2a25eebc53a4d5cb475bedc1b51e4fb3299174198e3cf0a2c287f33c0ed4"
+      },
+      {
+        "position": "width.snapshot",
+        "file": "negative.py",
+        "line": 5,
+        "column": 25,
+        "code": "arg-type",
+        "sourceSha256": "53512c5c0d5822402b463b99f8139546e917a01bf8795eb87e0ad74988532e3f"
+      },
+      {
+        "position": "widths.rows",
+        "file": "negative.py",
+        "line": 6,
+        "column": 28,
+        "code": "arg-type",
+        "sourceSha256": "4fac9d9198373b3122ef563439b096e4f9b5a6b05a1f702caa39b247e135cf52"
+      }
+    ]
+  },
+  {
+    "label": "python/reviewed/borrow",
+    "issues": [],
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "97b948bc9ddac64eb50c33e7a4c49e7a122c764cbdead32b036aa1c15cf00b89",
+    "archives": [
+      {
+        "bytes": 54018792,
+        "path": "archives/borrow-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "sha256": "e82be7ca9782073ac5ed39ecebbd0d6f6b85502e3963aeed8e6e6ad9f2e16181"
+      }
+    ],
+    "bindingIrSha256": "a1cf7fa54297997fe4de17e2cc38deef646da715c74d0152b7e8b14a03c486e2",
+    "sourceSha256": "ae62feaa5cca066093d9f4a59d1b27efc308a5feb5306f0d83da7bd5e09f0adf",
+    "stubSha256": "679887a42c68ca20035c7a03c9ccfef1abef6838f17dd8caa32d22b8759cd48f",
+    "parameter": "owner0",
+    "clientSha256": "4964709554b346da8a06c9121c8ebb6f7b6dab9a8bdb5b1420fc19e02e543852",
+    "observed": [
+      {
+        "position": "retainTicket.name",
+        "file": "negative.py",
+        "line": 2,
+        "column": 1,
+        "code": "call-arg",
+        "sourceSha256": "ee887a6c7a81bf47fb9bdd27899a448b23f28cf46a88db4ea31c34fcbc733db9"
+      },
+      {
+        "position": "retainTicket.type",
+        "file": "negative.py",
+        "line": 3,
+        "column": 28,
+        "code": "arg-type",
+        "sourceSha256": "1ed7b2727643de13b6f0dd7cdbca2be8673597922786e95e250da5cfdd9082cb"
+      },
+      {
+        "position": "retainTicket.null",
+        "file": "negative.py",
+        "line": 4,
+        "column": 28,
+        "code": "arg-type",
+        "sourceSha256": "b4170b032b7f602c0b2cf4930e0edb03ea72ad0d0254b25a3201012e76b2a566"
+      },
+      {
+        "position": "retainTicket.resource",
+        "file": "negative.py",
+        "line": 5,
+        "column": 28,
+        "code": "arg-type",
+        "sourceSha256": "4e432552e3aaa129dcffe4f0798e04b1b26f703438d9410a357e829179b14d17"
+      }
+    ]
+  },
+  {
+    "label": "python/reviewed/transfer",
+    "issues": [],
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "b9e7fd48bb7d0c90fefbf9a012372c64ebecc8dfb8c01293232ca5ae0098c89b",
+    "archives": [
+      {
+        "bytes": 54050881,
+        "path": "archives/transfer-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "sha256": "16c9a60ae3a3d0ca3ea11b608bcd6bf4a29aa4f02dab1d84b5a7843599196c1b"
+      }
+    ],
+    "bindingIrSha256": "ce9bf76399cca142cd18eb1728988a80295c935ae076cfe544e055cd5db39aad",
+    "sourceSha256": "a7ff95c61a3d427bafb67f9e8ad25568d011564b320902642037c4dd540e6a6a",
+    "stubSha256": "e6bfd29e69133a66faa64bbdc629b9d6a25842765721369ef102ef02e349a6b7",
+    "parameter": "arg0",
+    "clientSha256": "897b04e93428cd17ba548d293f55338650928050a0801adecb6f193325c394a7",
+    "observed": [
+      {
+        "position": "retainTicket.name",
+        "file": "negative.py",
+        "line": 2,
+        "column": 1,
+        "code": "call-arg",
+        "sourceSha256": "ee887a6c7a81bf47fb9bdd27899a448b23f28cf46a88db4ea31c34fcbc733db9"
+      },
+      {
+        "position": "retainTicket.type",
+        "file": "negative.py",
+        "line": 3,
+        "column": 28,
+        "code": "arg-type",
+        "sourceSha256": "1ed7b2727643de13b6f0dd7cdbca2be8673597922786e95e250da5cfdd9082cb"
+      },
+      {
+        "position": "retainTicket.null",
+        "file": "negative.py",
+        "line": 4,
+        "column": 28,
+        "code": "arg-type",
+        "sourceSha256": "b4170b032b7f602c0b2cf4930e0edb03ea72ad0d0254b25a3201012e76b2a566"
+      },
+      {
+        "position": "retainTicket.resource",
+        "file": "negative.py",
+        "line": 5,
+        "column": 28,
+        "code": "arg-type",
+        "sourceSha256": "4e432552e3aaa129dcffe4f0798e04b1b26f703438d9410a357e829179b14d17"
+      }
+    ]
+  }
+]
