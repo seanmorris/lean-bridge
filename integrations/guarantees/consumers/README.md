@@ -57,4 +57,14 @@ node "$clients/browser.mjs" "$out" react
 
 The [React component](react.mjs) deliberately finishes one request after a newer one and another after unmount. Both completions must be ignored. It also checks rejection, recovery, and remount. The [results](react-evidence.json) count effect cleanups and released tickets. Cancellation here means skipping a pending update, not interrupting a synchronous Lean call.
 
+### Dedicated workers
+
+```sh
+node "$clients/browser.mjs" "$out" worker
+```
+
+The [worker template](worker.mts) imports the installed package. The [build script](worker-build.mjs) substitutes its name and operation, checks the program with ES2022 and WebWorker types, and bundles it with Vite. A temporary loopback server serves only the worker assets for that installation.
+
+The [page](worker-page.mjs) waits for the worker’s ready message before sending input. It changes the original immediately after sending it. The worker should still see the original endpoints but reject a copied token or ticket. The page checks that its own ticket still works after it terminates the worker and starts another one. The [results](worker-evidence.json) record both starts for each case.
+
 [Recorded results](node-evidence.json) identify the archives, receipts, declarations, checks, and Lean evidence used in this run. The components were built with pinned local Lean and Emscripten through the test transport. This run checks installed behavior, not isolation in Nix or Docker. Compare the identities from your own build; changing the toolchain or source can change the hashes.

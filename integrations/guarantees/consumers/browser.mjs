@@ -1,18 +1,22 @@
 /** @file Exercise installed ESM browser entry points without remote assets. */
 import assert from "node:assert/strict";
+import { once } from "node:events";
+import { createServer } from "node:http";
 import { readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium, firefox, webkit } from "playwright";
 import { build } from "vite";
 import { sha256 } from "../../../src/capsule/node.mjs";
+import { workerAssets } from "./worker-build.mjs";
 
-const root = resolve(process.argv[2]), origin = "http://localhost";
+const root = resolve(process.argv[2]);
 const read = async path => JSON.parse(await readFile(path, "utf8"));
 const report = await read(join(root, "node-javascript.json"));
 const profile = process.argv[3] ?? "javascript";
-assert.ok(["javascript", "react"].includes(profile));
-const entry = new URL(profile === "react" ? "react.mjs" : "web-calls.mjs", import.meta.url);
+const entries = { javascript: "web-calls.mjs", react: "react.mjs", worker: "worker-page.mjs" };
+assert.ok(Object.hasOwn(entries, profile));
+const entry = new URL(entries[profile], import.meta.url);
 const source = await readFile(entry);
 let calls = source;
 if(profile === "react")
@@ -27,6 +31,7 @@ if(profile === "react")
 	calls = Buffer.from(chunk.output[0].code);
 }
 const runs = [], failures = [];
+const workers = new Map();
 
 /**
  * Serve only this client's installed modules at a local origin.
@@ -39,6 +44,9 @@ async function exercise(page, item)
 	const { route, coordinate } = item;
 	const name = coordinate.split("/").at(-1);
 	const modules = join(root, route, name, "client/node_modules");
+	if(profile === "worker" && !workers.has(modules))
+		workers.set(modules, await workerAssets(join(modules, ".."), coordinate));
+	const worker = workers.get(modules);
 	assert.equal(sha256(await readFile(join(modules, coordinate, "checked.d.ts"))), item.checkedSha256);
 	const imports = {};
 	for(const pkg of [coordinate, "@lean-bridge/runtime"])
@@ -50,12 +58,28 @@ async function exercise(page, item)
 		{
 			const entry = manifest.exports[key];
 			const file = entry.browser ?? entry.import;
-			imports[pkg + key.slice(1)] = new URL(file, origin + "/" + pkg + "/").pathname;
+			imports[pkg + key.slice(1)] = new URL(file, "http://localhost/" + pkg + "/").pathname;
 		}
 	}
-	const failed = [], wasm = new Set();
+	const failed = [], wasm = new Set(), workerWasm = new Set();
+	// Some browser engines fetch worker dependencies outside page routing.
+	const server = createServer((request, response) => {
+		const path = request.url.slice(1);
+		if(!worker?.assets.has(path)) return response.writeHead(404).end();
+		const binary = path.endsWith(".wasm");
+		if(binary) workerWasm.add(path);
+		response.setHeader("Content-Type", binary ? "application/wasm" : "text/javascript");
+		response.end(worker.assets.get(path));
+	});
+	server.listen(0, "127.0.0.1");
+	await once(server, "listening");
+	const origin = "http://127.0.0.1:" + server.address().port;
+	page.once("close", () => {
+		server.close();
+		server.closeAllConnections();
+	});
 	page.on("pageerror", error => failed.push(error.message));
-	await page.route("**/*", async r => {
+	await page.context().route("**/*", async r => {
 		const url = new URL(r.request().url()), path = url.pathname.slice(1);
 		if(url.origin !== origin || path.split("/").includes(".."))
 		{
@@ -65,6 +89,7 @@ async function exercise(page, item)
 		if(!path) return r.fulfill({ contentType: "text/html"
 			, body: '<script type="importmap">' + JSON.stringify({ imports }) + "</script>" });
 		if(path === "exercise.mjs") return r.fulfill({ contentType: "text/javascript", body: calls });
+		if(worker?.assets.has(path)) return r.continue();
 		if(!path.startsWith(coordinate + "/") && !path.startsWith("@lean-bridge/runtime/"))
 		{
 			failed.push(path);
@@ -82,10 +107,12 @@ async function exercise(page, item)
 		return exercise(pkg, api, checked);
 	}, coordinate);
 	assert.deepEqual(failed, []);
+	if(worker) assert.equal(workerWasm.size, 2);
 	assert.ok([...wasm].some(path => path.startsWith(coordinate + "/")));
 	assert.ok([...wasm].some(path => path.startsWith("@lean-bridge/runtime/")));
 	return { route, coordinate, componentSha256: item.componentSha256
-		, ...profile === "react" ? rejection : { rejection } };
+		, ...profile === "javascript" ? { rejection } : rejection
+		, ...worker ? { workerSha256: worker.sourceSha256, workerModules: workerWasm.size } : {} };
 }
 
 const expected = ["intervals", "callbacksubtypes", "@owned/borrow", "@owned/transfer"];

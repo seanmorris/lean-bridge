@@ -15,12 +15,12 @@ const check = (ok, reason) => {
  * @param name Public package coordinate.
  * @param api Installed ordinary exports.
  * @param checked Installed checked exports.
+ * @param form Local or cloned endpoints.
  */
-export function exercise(name, api, checked)
+export function exercise(name, api, checked, form = { lo: 3n, hi: 10n })
 {
 	if(name === "intervals")
 	{
-		const form = { lo: 3n, hi: 10n };
 		const input = checked.width.create(form);
 		check(checked.width(input) === 7n, "Unexpected width");
 		form.hi = 1n;

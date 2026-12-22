@@ -44,7 +44,9 @@ In Node.js, we [installed four examples](../integrations/guarantees/consumers/RE
 
 All eight installations passed strict TypeScript checks with NodeNext and Bundler. We also checked hover text and parameter names for 70 functions across 21 gallery packages.
 
-Chromium, Firefox, and WebKit each ran the eight installed examples. We checked that a rejected input leaves the component usable and that borrowed values expire when you dispose of their owner. In [React](javascript-typescript.md#load-from-an-effect), we checked that cleanup releases tickets and prevents outdated results from replacing newer ones. Next we’ll check workers, then extend editor help to more languages.
+Chromium, Firefox, and WebKit each ran the eight installed examples. We checked that a rejected input leaves the component usable and that borrowed values expire when you dispose of their owner.
+
+In [React](javascript-typescript.md#load-from-an-effect), cleanup released tickets and prevented outdated results from replacing newer ones. [Browser workers](javascript-typescript.md#send-inputs-and-return-results) accepted copied data and rejected tokens and tickets from the page. Next we’ll extend editor help and input checks to PHP.
 
 ### Type conversions
 
