@@ -877,6 +877,26 @@ also tries to call an expired callback and checks that Ruby gets the original
 exception back when a callback fails. Compare the
 [installed results](ruby-structured-evidence.json).
 
+## Check Ruby cursors, tasks, and streams
+
+Build the Ruby versions of the Python examples, then run each installed
+gem in a separate process:
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/ruby-effects
+node "$clients/build.mjs" "$out" rubygems counting timers retained
+node "$clients/ruby-effects.mjs" "$out"
+```
+
+The runner checks the [guide examples](../../../docs/consume/ruby.md#read-a-cursor-or-task-signature)
+and the names, descriptions, and return types in the installed files. The
+[cursor client](counting.rb) checks errors at open and during a read.
+The [task client](timers.rb) distinguishes a returned error value from a
+failed stream and checks cancellation. The [callback client](retained.rb)
+awaits the same task twice and counts calls to the Ruby function. Compare
+the [six installed results](ruby-effects-evidence.json).
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

@@ -53,9 +53,10 @@ const supported = [...examples];
 if(["cargo", "c", "cpp"].includes(target) && !handoff) supported.push("dials");
 if(target === "c" && !handoff) supported.push("pulse", "capacity", "parties");
 if(target === "rubygems") supported.push("capacity", "parties", "bounds", "recursive", "mutualcheckedrecords", "structured");
-const pythonEffects = ["timers", "counting", "retained"];
+const effects = ["timers", "counting", "retained"];
+if(target === "rubygems") supported.push(...effects);
 const pythonMeters = ["rack", "closures", "meters"];
-if(target === "pypi") supported.push("capacity", "parties", "recursive", "mutualcheckedrecords", ...pythonEffects, ...pythonMeters);
+if(target === "pypi") supported.push("capacity", "parties", "recursive", "mutualcheckedrecords", ...effects, ...pythonMeters);
 if(["c", "cpp", "nuget"].includes(target)) supported.push("recursive");
 if(target === "cpp") supported.push("borrow", "transfer", "callbacksubtypes", "pulse");
 if(target === "nuget") supported.push("workshop", "workers", "gauge", "dials", "pulse", "borrow", "transfer", "callbacksubtypes", "mutualcheckedrecords");
@@ -106,7 +107,7 @@ for(const route of ["ordinary", "reviewed"])
 				review.declarations.find(d => d.name === operation).documentation.summary = summary;
 			}
 		}
-		else if(pythonEffects.includes(name))
+		else if(effects.includes(name))
 		{
 			await mkdir(projectRoot, { recursive: true });
 			await copyFile("LICENSE", join(projectRoot, "LICENSE"));
@@ -135,7 +136,7 @@ for(const route of ["ordinary", "reviewed"])
 				review = await read(join(root, "ordinary", name, "release/binding-ir.json"));
 				const [operation, help] = {
 					timers: ["later", "Triple the input after a short delay."]
-					, retained: ["repeat_call", "Apply the same Python function twice, passing its first reply into the second call."]
+					, retained: ["repeat_call", "Apply the same " + (target === "rubygems" ? "Ruby" : "Python") + " function twice, passing its first reply into the second call."]
 					, counting: ["numbers", "Count from zero, stopping before three."]
 				}[name];
 				review.declarations.find(d => d.name === operation).documentation.summary = help;
@@ -339,7 +340,7 @@ for(const route of ["ordinary", "reviewed"])
 		if(native && !pythonMeters.includes(name))
 		{
 			config ??= await read(join(projectRoot, configPath));
-			const prefix = target === "maven" ? "org.leanbridge:" : target === "php-native" ? "example/" : pythonEffects.includes(name) ? "lean-" : "";
+			const prefix = target === "maven" ? "org.leanbridge:" : target === "php-native" ? "example/" : target === "pypi" && effects.includes(name) ? "lean-" : "";
 			config.targets = { [target]: { name: prefix + name, version: "1.0.0" } };
 		}
 		if(target === "php-wasm")

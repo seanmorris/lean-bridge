@@ -8,6 +8,7 @@ import {nativeOnceWireStatus} from "../c/task-wire.mjs";
 import { copiedRubyRuntime, rubyLiteral } from "./copied-assets.mjs";
 import { isReservedRubyName } from "./copied-model.mjs";
 import { verifiedRubyAssets } from "./verified-assets.mjs";
+import { rubyWireHelp, rubyWireSignatures } from "./editor.mjs";
 
 const bind = (name, params, result = "INT") => `::Fiddle::Function.new(LIBRARY[${rubyLiteral(name)}], [${params}], ::Fiddle::TYPE_${result})`;
 const literal = v => v == null ? "nil" : rubyLiteral(v);
@@ -87,7 +88,8 @@ export const generateRubySyncSources = async options => {
 	const methods = wire.methods.map((m, i) => {
 		const field = isReservedRubyName(m.name) ? m.name + "_" : m.name;
 		if(seen.has(field)) throw new TypeError("Ruby export name collides: " + field);
-		const names = m.args.map((_, n) => "v" + n), params = names.join(", "), last = names.at(-1);
+		const { names, help } = rubyWireHelp(options.api, m);
+		const params = names.join(", "), last = names.at(-1);
 		const trailing = m.callbacks && m.args.at(-1) === "callback";
 		const signature = trailing ? [...names.slice(0, -1), last + " = nil", "&block"].join(", ") : params;
 		const block = trailing ? `      raise ::ArgumentError, "Pass a callable or a block, not both" if block && !${last}.nil?
@@ -95,7 +97,7 @@ export const generateRubySyncSources = async options => {
 ` : m.callbacks ? '      raise ::ArgumentError, "Pass callbacks in their declared positions" if block_given?\n' : "";
 		if(provider && (provider.names.includes(field) || ["bind_hosts", "name","singleton_class"].includes(field) || field.startsWith("__"))) throw new TypeError("Ruby host and worker operations collide: " + field);
 		const scoped = [m.args,m.result,m.error,m.terminal,m.callbacks].flat(Infinity).some(t => typeof t === "string" && t.startsWith("host:"));
-		seen.add(field); return { ...m, scoped, field, i, params, signature, block };
+		seen.add(field); return { ...m, scoped, field, i, params, signature, block, slots: names, help };
 	});
 	const retained = methods.some(m => m.callbacks);
 	const pub = `# frozen_string_literal: true
@@ -128,7 +130,7 @@ module LeanBridge
         super("Lean EIO failed in #{declaration}")
       end
     end`}
-${methods.map(m => `    def self.${m.field}(${m.signature})
+${methods.map(m => `${m.help}    def self.${m.field}(${m.signature})
       raise WrongContext, "Lean calls require the main Ractor and main thread" unless ::Ractor.current.equal?(::Ractor.main) && ::Thread.current.equal?(::Thread.main)
 ${m.block}${leases.length ? "      Native.drain_resources\n" : ""}      Native.call${m.i}(${m.params})
     end`).join("\n")}
@@ -180,6 +182,7 @@ end
 	return { namespace: "LeanBridge::" + ns, requirePath: path
 		, files: { [`lib/${path}.rb`]: (provider?.ruby ?? "") + pub + (provider ? 'require_relative "' + slug + '/native/linux-x64/' + provider.extension + '"\n' + provider.privateMethods : "")
 			, [`lib/${path}/native.rb`]: native
+			, ...options.api ? { [`sig/${path}.rbs`]: rubyWireSignatures(ns, methods, leases) } : {}
 			, ...direct ? { [`lib/${path}/sync_iterator.rb`]: (await readFile(new URL("sync-iterator.rb", import.meta.url), "utf8")).replaceAll("LeanBridge::GeneratedSyncComponent", "LeanBridge::" + ns) } : {}
 			, "lib/lean_bridge/native_copied_runtime_v1.rb": copiedRubyRuntime
 			, ...leases.length ? { "lib/lean_bridge/native_resource_lease_v1.rb": await readFile(new URL("resource-lease.rb", import.meta.url), "utf8") } : {}

@@ -49,6 +49,36 @@ test("only a real callback-taking Ruby task exposes block or callable delivery",
 	assert.ok(!(await generateRubySyncSources({ name: "sample", wire: plain })).files["lib/lean_bridge/sample/retained_task.rb"]);
 	await assert.rejects(generateRubySyncSources({ name: "retained-callback", wire }), /Reserved Ruby task namespace/u);
 });
+test("Ruby task help and RBS use the same safe names as the generated method", async () => {
+	const scalar = { kind: "primitive", name: "uint32" };
+	const callback = { kind: "io-callback", argument: scalar, reply: scalar };
+	const entry = {
+		name: "map", declaration: "A.map", delivery: "task", effect: "BaseIO"
+		, result: scalar, parameters: [{ type: scalar }, { type: callback }]
+	};
+	const wire = generateSyncWire("lbc_a", [entry], { tasks: true });
+	const d = {
+		source: { declaration: "A.map", extensions: {} }
+		, documentation: { summary: "Apply the function to the count.", details: "" }
+		, parameters: [{ name: "itemCount" }, { name: "block" }]
+	};
+	const api = { declarations: [d], assurance: [] };
+	const build = () => generateRubySyncSources({ name: "sample", wire, api });
+	const { files } = await build();
+	const sig = files["sig/lean_bridge/sample.rbs"];
+	const source = files["lib/lean_bridge/sample.rb"];
+	assert.ok(source.includes("def self.map(item_count, block_ = nil, &block)"));
+	assert.ok(source.includes("Native.call0(item_count, block_)"));
+	assert.ok(sig.includes("def self.map: (::Integer item_count, _Callback[::Integer, ::Integer] block_) -> Task[::Integer]"));
+	assert.ok(sig.includes("| (::Integer item_count) { (::Integer) -> ::Integer } -> Task[::Integer]"));
+	for(const text of [sig, source])
+	{
+		assert.ok(text.includes(d.documentation.summary));
+		assert.ok(text.includes("Keep the callback available until the task finishes"));
+	}
+	d.parameters.pop();
+	await assert.rejects(build(), /argument count disagrees/u);
+});
 test("Ruby immediate iterators expose no scheduler entrypoints", async () => {
 	const entry = {
 		name: "sequence"

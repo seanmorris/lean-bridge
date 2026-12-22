@@ -302,6 +302,49 @@ A thrown `EIO` raises the package's `DeclaredError` with its Lean
 the package's `Unavailable`; another call cannot restart it. See the
 [installed Ruby caller](../../tests/fixtures/ruby-sync-io/consumer.rb).
 
+### Read a cursor or task signature
+
+Look at the return type in your editor. `Cursor[::Integer]` gives you one
+integer per call to `next`. `Task[::Integer]` gives you one integer when you
+call `await`. The [Counting](../../tests/fixtures/python-sync-iterator/Counting.lean)
+and [Timers](../../tests/fixtures/python-lean-tasks/Timers.lean) examples use
+the same Lean source as the Python examples. Install the Ruby gems to run
+these snippets.
+
+```ruby
+require "lean_bridge/counting"
+
+cursor = LeanBridge::Counting.checked(2)
+begin
+  cursor.each { |n| puts n }  # 0, then 1
+rescue LeanBridge::Counting::DeclaredError => error
+  puts error.payload         # step
+end
+```
+
+The argument tells Lean when to fail. With `2`, Lean opens the cursor,
+returns two numbers, and then raises the error on the third read. With
+`0`, opening the cursor itself fails with the payload `"factory"`. Put the
+call to `checked` inside `begin` if you want to handle both failures there.
+
+```ruby
+require "lean_bridge/timers"
+
+task = LeanBridge::Timers.later(14)
+puts task.await  # 42
+```
+
+For a task that calls Ruby, keep your callback available until the task
+finishes. In the [Retained example](../../tests/fixtures/python-retained-tasks/Retained.lean),
+Lean passes the first reply back to the block for a second call:
+
+```ruby
+require "lean_bridge/retained"
+
+task = LeanBridge::Retained.repeat_call("go") { |text| text + "!" }
+puts task.await  # go!!
+```
+
 ### Read a synchronous iterator
 
 When the gem exposes a synchronous Lean iterator, use Ruby's `Enumerable`

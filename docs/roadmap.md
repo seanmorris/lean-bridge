@@ -248,6 +248,8 @@ The [tree](consume/ruby.md#find-a-cycle-in-a-tree) and
 examples show how Ruby reports a cycle or a field that breaks a Lean rule.
 The [Ruby callback signatures](consume/ruby.md#read-a-callback-signature)
 show when you can pass a block and how long Lean can use it.
+The [cursor and task examples](consume/ruby.md#read-a-cursor-or-task-signature)
+show how to tell whether to read one item at a time or wait for one result.
 
 ### Type conversions
 

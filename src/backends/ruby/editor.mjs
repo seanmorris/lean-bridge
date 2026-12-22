@@ -5,17 +5,48 @@ import { nativeFinRefinements } from "../native/fin-refinements.mjs";
 import { isReservedRubyName } from "./copied-model.mjs";
 import { ownedCallbackRecovery } from "../../build/owned-callback-carriers.mjs";
 
+const rubySlot = raw => {
+	const s = raw.replace(/([A-Z]+)([A-Z][a-z])/gu, "$1_$2").replace(/([a-z0-9])([A-Z])/gu, "$1_$2")
+		.replace(/[^a-zA-Z0-9_]/gu, "_").replace(/^_+/u, "").toLowerCase();
+	if(!/^[a-z]/u.test(s)) return "arg_" + s;
+	return isReservedRubyName(s) || ["block", "it", "raise", "throw", "fail"].includes(s) ? s + "_" : s;
+};
+
 /**
  * Name visible Ruby slots, leaving native argument order unchanged.
  *
  * @param declaration - Compiled or reviewed function.
  */
-export const rubyParameters = declaration => publicParameterNames(declaration, raw => {
-	const s = raw.replace(/([A-Z]+)([A-Z][a-z])/gu, "$1_$2").replace(/([a-z0-9])([A-Z])/gu, "$1_$2")
-		.replace(/[^a-zA-Z0-9_]/gu, "_").replace(/^_+/u, "").toLowerCase();
-	if(!/^[a-z]/u.test(s)) return "arg_" + s;
-	return isReservedRubyName(s) || ["block", "it", "raise", "throw", "fail"].includes(s) ? s + "_" : s;
-});
+export const rubyParameters = declaration => publicParameterNames(declaration, rubySlot);
+
+/**
+ * Match an exported IO operation to its checked wire slots. Low-level
+ * generators without a public API keep their positional names.
+ *
+ * @param api - Compiler-checked host declarations.
+ * @param method - Admitted synchronous or deferred operation.
+ */
+export function rubyWireHelp(api, method)
+{
+	const d = api?.declarations.find(candidate => candidate.source.declaration === method.declaration);
+	if(!api) return { names: method.args.map((_, i) => "v" + i), help: "" };
+	if(!d || d.parameters.length !== method.args.length)
+		throw new TypeError("Ruby IO argument count disagrees with " + method.declaration);
+	const names = publicParameterNames(d, rubySlot)
+		?? publicParameterNames({ ...d, source: { extensions: {
+			"lean-lang.org/parameter-names": d.parameters.map(p => p.name)
+		} } }, rubySlot);
+	const lines = editorOverview(api, d, names);
+	if(method.delivery === "task") lines.push("Call await to get the result. Call cancel to stop waiting for it.");
+	if(method.delivery === "iterator" || method.delivery === "async-iterator")
+		lines.push("Use each to read the items. If you use next instead, call close when you stop early.");
+	if(method.callbacks)
+		lines.push("Keep the callback available until the task finishes or you cancel it.");
+	if(method.once) lines.push("A second callback invocation raises CallbackAlreadyInvoked.");
+	if(method.effect === "EIO") lines.push("A declared error raises DeclaredError. Read payload for the Lean error value.");
+	if(method.effect === "IO") lines.push("A Lean IO failure raises IOError.");
+	return { names, help: lines.map(line => "    #" + (line ? " " + line : "") + "\n").join("") };
+}
 
 /**
  * Render the same description above the Ruby method and the RBS signature.
@@ -139,6 +170,114 @@ export function rubySignatures(model, factories)
       class ValidationError < ::RangeError
         attr_reader issue: Issue
       end`, ...checked, "    end");
+	return [...lines, "  end", "end", ""].join("\n");
+}
+
+const wireOwner = `      def with: [A] () { (self) -> A } -> A
+      def close: () -> bool`;
+
+const iteratorRbs = name => `    class ${name}[T]
+      include ::Enumerable[T]
+      def next: () -> T
+      def each: () -> ::Enumerator[T, self]
+              | () { (T) -> void } -> self
+${name === "Cursor" ? "      def close: () -> void" : wireOwner}
+    end`;
+
+/**
+ * Match the Ruby wrappers that deliver immediate values, tasks, and items.
+ *
+ * @param ns - Component constant.
+ * @param methods - Named public wire operations.
+ * @param leases - Resource classes exposed by this component.
+ */
+export function rubyWireSignatures(ns, methods, leases)
+{
+	const lines = [`module LeanBridge
+  module ${ns}
+    UNIT: ::Object
+    class Ok[T]
+      attr_reader value: T
+    end
+    class Err[E]
+      attr_reader value: E
+    end
+    class BoundaryError < ::StandardError
+    end
+    class WrongContext < BoundaryError
+    end
+    class Unavailable < BoundaryError
+    end
+    class IOError < ::IOError
+      attr_reader declaration: ::String
+    end
+    class DeclaredError < ::StandardError
+      attr_reader declaration: ::String
+      attr_reader payload: ::Object
+    end`];
+	if(methods.some(m => m.delivery === "iterator")) lines.push(iteratorRbs("Cursor"));
+	if(methods.some(m => m.delivery === "task" || m.delivery === "async-iterator"))
+		lines.push(`    class Busy < BoundaryError
+    end
+    class Cancelled < BoundaryError
+    end
+    class TaskIOError < IOError
+    end
+    class StepError < DeclaredError
+    end
+    class Task[T]
+      def await: () -> T
+      def cancel: () -> bool
+${wireOwner}
+    end`, iteratorRbs("PullStream"));
+	if(methods.some(m => m.once)) lines.push(`    class CallbackAlreadyInvoked < BoundaryError
+      attr_reader declaration: ::String
+    end`);
+	if(methods.some(m => m.callbacks)) lines.push(`    class CallbackClosed < BoundaryError
+    end
+    interface _Callback[A, R]
+      def call: (A) -> R
+    end
+    class RetainedCallback[A, R]
+      def initialize: (_Callback[A, R] callable) -> void
+                    | () { (A) -> R } -> void
+      def call: (A value) -> R
+      def close: () -> bool
+      def closed?: () -> bool
+    end`);
+	if(leases.length) lines.push("    class ClosedResource < BoundaryError", "    end");
+	for(const r of leases) lines.push(`    class ${r.name}
+      def retain: () -> self
+      def closed?: () -> bool
+      def same_resource?: (::Object other) -> bool
+${wireOwner}
+    end`);
+	const type = t => {
+		if(Array.isArray(t)) return "(Ok[" + type(t[0]) + "] | Err[" + type(t[1]) + "])";
+		if(t.startsWith("lease:")) return leases.find(l => l.type === t).name;
+		if(t.startsWith("host:")) throw new TypeError("Host class needs an explicit Ruby provider");
+		return {
+			bool: "bool", unit: "::Object", char: "::String", string: "::String"
+			, bytes: "::String", float32: "::Float", float64: "::Float"
+		}[t] ?? "::Integer";
+	};
+	for(const m of methods)
+	{
+		const owner = { task: "Task", iterator: "Cursor", "async-iterator": "PullStream" }[m.delivery];
+		const output = owner ? owner + "[" + type(m.result) + "]" : type(m.result);
+		const params = m.args.map((t, i) => {
+			const name = m.slots[i];
+			if(t !== "callback") return type(t) + " " + name;
+			const [, arg, reply] = m.callbacks.find(([j]) => j === i);
+			return "_Callback[" + type(arg) + ", " + type(reply) + "] " + name;
+		});
+		lines.push(m.help + `    def self.${m.field}: (${params.join(", ")}) -> ${output}`);
+		if(m.callbacks && m.args.at(-1) === "callback")
+		{
+			const [, arg, reply] = m.callbacks.at(-1);
+			lines.push(`      | (${params.slice(0, -1).join(", ")}) { (${type(arg)}) -> ${type(reply)} } -> ${output}`);
+		}
+	}
 	return [...lines, "  end", "end", ""].join("\n");
 }
 
