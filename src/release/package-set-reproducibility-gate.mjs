@@ -132,10 +132,17 @@ export const runPackageSetReproducibilityGate = async ({
 				, transport: item.result.builder.run?.transport ?? null
 				, outputs: item.result.builder.identity?.definition?.outputs ?? null
 			}
+			// npm packages with effects embed the CLI's prepared runtime, pinned by hash.
+			, sharedRuntime: item.result.sharedRuntime ?? null
 			, receiptSha256: item.receipt.receiptSha256 ?? null
 			, artifacts: item.inventory.size
 			, durationMs: item.durationMs
 		}));
+		const [leftRuntime, rightRuntime] = report.builds.map(item => item.sharedRuntime);
+		if(canonicalJson(leftRuntime) !== canonicalJson(rightRuntime))
+			fail("shared-runtime-drift", "The two clean builds embedded different shared JavaScript runtimes", {
+				hint: "Run the dry run again with one installed Lean Bridge CLI and no LEAN_BRIDGE_RUNTIME_ROOT change between builds."
+			});
 		report.artifacts = records(left.inventory);
 		report.differences = compareReleaseInventories(left.inventory, right.inventory).differences;
 		if(report.differences.length)

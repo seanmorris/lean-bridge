@@ -20,7 +20,7 @@ The CLI uses Node and Git to capture the root project and locked dependencies wi
 
 For copied values, the CLI passes the snapshot and selected modules to the [Docker or Nix engine](../lean/setup.md#select-the-build-backend). The engine uses its own Lean installation to resolve imports through Lake, compile fresh interfaces, and derive the public signatures before generating adapters and linking the Wasm component. The compiler resolves aliases, notation, and inferred result types.
 
-[Owned-value packages](#build-owned-value-npm-packages) use the local author SDK under `auto`. Select `docker` or `nix` explicitly to use the isolated engine. Synchronous IO, host imports, tasks, and async iterators require the local SDK.
+Under `auto`, every npm build except one with tasks or async iterators runs in Docker, or in native Nix when Docker is unavailable: [owned-value packages](#build-owned-value-npm-packages), [synchronous IO](#export-synchronous-lean-io), and [host imports](#export-functions-that-call-javascript-objects) included. Tasks and async iterators still need the local author SDK, which runs only when you set `LEAN_BRIDGE_BUILD_BACKEND=host`; `publish` refuses what it builds.
 
 The build bundle includes captured sources under `bundle/lake/`. Its component and compilation plans record `source.lakeSnapshotSha256`; `locks/lean-target-c-manifest.json` records the snapshot, resolved order, compiler identity, and fresh interface hashes. Changed dependencies during the build reject its output. Installed JavaScript consumers need only the prepared component and its runtime package, without Lake or dependency checkouts.
 
@@ -79,9 +79,17 @@ lean-bridge verify --receipt build/ledger-release/package-set-receipt.json
 
 The `packages/npm/` directory contains the component archive, its exact
 shared-runtime dependency, and their receipt. Install both archives for a
-local handoff. This profile currently builds npm separately with the local
-SDK; an explicit Nix or Docker request does not fall back to a host build.
+local handoff. This profile builds npm separately, in the npm effects engine.
+The engine compiles your Lean code; the shared runtime it embeds is the one
+your installed Lean Bridge CLI ships, passed in pinned by its SHA-256.
 See [calling synchronous IO from JavaScript](../javascript-typescript.md#synchronous-lean-io).
+
+`lean-bridge publish --project . --target npm --dry-run --output <new directory>`
+builds this package twice from clean checkouts and compares every file, as for
+[other package sets](../publishing.md#build-and-approve-the-same-artifacts). The report
+records the runtime hashes for both builds, and two builds that embedded
+different runtimes are refused. The result is a checked handoff: publish the
+two authorized archives with `npm publish`, runtime first.
 
 ### Export an immediate iterator
 

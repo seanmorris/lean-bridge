@@ -12,7 +12,7 @@ import { verificationHandler } from "./verify.mjs";
 import { analyzeCompilerProject } from "../analyze/compiler-analysis.mjs";
 import { AnalysisOutputError, writeAnalysisOutput } from "../analyze/output.mjs";
 import { evaluateAnalysisPolicy } from "../analyze/policy.mjs";
-import { buildCanonicalProject, CanonicalBuildError } from "../build/canonical-build.mjs";
+import { buildCanonicalProject, CanonicalBuildError, selectsNpmEffects } from "../build/canonical-build.mjs";
 import {
 	ReproducibilityGateError,
 	runReproducibilityGate,
@@ -61,14 +61,16 @@ const deferred = (command, node) => ({
 });
 
 const installedEngineRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-// The reference release, npm (published through its adapter), or any other package set (a
-// checked handoff: Lean Bridge authorizes the bytes and the author uploads them).
-const runSelectedReproducibilityGate = options =>
-	resolve(options.projectRoot) === installedEngineRoot
-		? runReproducibilityGate(options)
-		: (options.targets ?? []).some(target => target !== "npm")
-			? runPackageSetReproducibilityGate(options)
-			: runComponentReproducibilityGate({ ...options, engineRoot: installedEngineRoot });
+// The reference release, npm components (published through its adapter), or any other package
+// set, npm packages with effects included (a checked handoff: Lean Bridge authorizes the bytes
+// and the author uploads them).
+const runSelectedReproducibilityGate = async options => {
+	const project = resolve(options.projectRoot ?? process.cwd());
+	if(project === installedEngineRoot) return runReproducibilityGate(options);
+	if((options.targets ?? []).some(target => target !== "npm") || await selectsNpmEffects({ projectRoot: project, signal: options.signal }))
+		return runPackageSetReproducibilityGate(options);
+	return runComponentReproducibilityGate({ ...options, engineRoot: installedEngineRoot });
+};
 
 const portablePolicyPath = (project, path) => path === null
 	? null

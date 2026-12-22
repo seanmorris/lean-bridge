@@ -20,6 +20,14 @@ import { processBuildRunner } from "../src/build/process-runner.mjs";
 import { buildJavaScriptIOProject } from "../src/build/javascript-wasm-io-project.mjs";
 import { resolveBuildPolicy } from "../src/build/canonical-build.mjs";
 
+// Two runtimes, kept apart: the flake gives the compiler's Lean runtime closure as
+// LEAN_BRIDGE_JS_TARGET_RUNTIME, and LEAN_BRIDGE_RUNTIME_ROOT below names only the packaged
+// main.mjs and main.wasm. Without the first, compiler code would fall back to the second.
+if(!process.env.LEAN_BRIDGE_JS_TARGET_RUNTIME)
+	throw new Error("The npm effects engine needs LEAN_BRIDGE_JS_TARGET_RUNTIME, the compiler's Lean runtime from the flake");
+if(process.env.LEAN_BRIDGE_RUNTIME_ROOT !== undefined)
+	throw new Error("The npm effects engine sets LEAN_BRIDGE_RUNTIME_ROOT itself, to the staged runtime the request pins");
+
 const requestKind = "lean-bridge-npm-effects-build-request";
 const allowed = new Set(["--request", "--component", "--output", "--engine", "--backend"]);
 const flags = new Map();

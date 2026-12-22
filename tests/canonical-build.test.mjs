@@ -22,6 +22,7 @@ import {
 	resolveBuildPolicy,
 	resolveDockerGitMounts,
 	buildRouteCapabilities,
+	selectsNpmEffects,
 } from "../src/build/canonical-build.mjs";
 import { executeComponentEngineRequest } from "../src/build/component-engine.mjs";
 import { cpanXsPerls } from "../src/build/cpan-projection.mjs";
@@ -202,6 +203,22 @@ test("the backend selector refuses host requests and native Nix off x86-64 Linux
     error => error.code === "build-tools-unavailable" && /Native Nix builds run only on x86-64 Linux/.test(error.hint) && error.details.platform === "linux/arm64");
   assert.equal((await detectBuildBackend({ runner: both, environment: {}, platform: "darwin/arm64" })).backend, "docker");
   assert.equal((await detectBuildBackend({ runner: nixOnly, environment: {}, platform: "linux/x64" })).backend, "nix");
+});
+
+test("npm dry runs of packages with effects are recognized from the export configuration", async t => {
+  // The CLI sends these to the package-set gate: their output is a package set, not a component bundle.
+  for(const [fixture, expected] of [
+    ["javascript-host-meter", true]
+    , ["native-sync-io", true]
+    , ["javascript-wasm-generated-tasks", true]
+    , ["onboarding/owned-subtypes", false]
+  ])
+    assert.equal(await selectsNpmEffects({ projectRoot: `tests/fixtures/${fixture}` }), expected, fixture);
+  const root = await mkdtemp(join(tmpdir(), "lean-bridge-effects-route-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  assert.equal(await selectsNpmEffects({ projectRoot: root }), false, "no configuration is a component package");
+  await writeFile(join(root, "lean-bridge.exports.json"), "{");
+  assert.equal(await selectsNpmEffects({ projectRoot: root }), false, "an unreadable configuration is left for the build to report");
 });
 
 test("a test run that requires a declared backend refuses a build that declares none", () => {
@@ -631,6 +648,14 @@ test("the npm effects engine boundary holds its entry script's import closure in
     }
 }
   for(const notice of [...cli].filter(path => path.startsWith("notices/runtime/"))) assert.ok(included.has(notice), notice);
+  // The compiler's Lean runtime and the packaged runtime stay separate variables in the engine.
+  const flake = await readFile("flake.nix", "utf8");
+  const engine = flake.slice(flake.indexOf("npm-effects-build-engine = let"), flake.indexOf("run-npm-effects-engine.mjs"));
+  assert.match(engine, /LEAN_BRIDGE_JS_TARGET_RUNTIME='\$\{component-runtime\}'/);
+  assert.doesNotMatch(engine, /LEAN_BRIDGE_RUNTIME_ROOT/);
+  const script = await readFile("scripts/run-npm-effects-engine.mjs", "utf8");
+  assert.match(script, /if\(!process\.env\.LEAN_BRIDGE_JS_TARGET_RUNTIME\)/);
+  assert.match(script, /if\(process\.env\.LEAN_BRIDGE_RUNTIME_ROOT !== undefined\)/);
   // Files the build reads by path rather than by import.
   for(const path of ["src/build/ResolveLakeWorkspace.lean", "src/analyze/NativeExports.lean"]) assert.ok(included.has(path), path);
 });

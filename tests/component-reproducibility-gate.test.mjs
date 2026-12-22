@@ -233,4 +233,25 @@ test("a package set is reproduced twice in Docker or Nix and handed off as exact
   assert.equal(failed.result, "failed");
   assert.deepEqual(failed.differences.map(item => item.path), ["builder-identity.json"]);
   await assert.rejects(readFile(join(driftOutput, "release-authorization.json")), error => error.code === "ENOENT");
+
+  // npm packages with effects embed the CLI's prepared runtime: both builds record its pinned
+  // hashes, and two builds that embedded different runtimes are never authorized.
+  const runtime = { mainModuleSha256: "a".repeat(64), mainWasmSha256: "b".repeat(64) };
+  const withRuntime = (pinned, change = null) => async options => ({ ...await build(isolated, change)(options), sharedRuntime: pinned(options) });
+  const runtimeOutput = join(handoff.root, "..", `gate-runtime-${process.pid}`);
+  t.after(() => rm(runtimeOutput, { recursive: true, force: true }));
+  const effects = await run({ build: withRuntime(() => runtime) }, runtimeOutput);
+  const effectsReport = JSON.parse(await readFile(effects.report, "utf8"));
+  assert.deepEqual(effectsReport.builds.map(item => item.sharedRuntime), [runtime, runtime]);
+  assert.deepEqual(JSON.parse(await readFile(effects.authorization, "utf8")).builds.map(item => item.sharedRuntime), [runtime, runtime]);
+  assert.deepEqual(report.builds.map(item => item.sharedRuntime), [null, null], "a set without effects records no runtime");
+  let pinned = 0;
+  const runtimeDriftOutput = join(handoff.root, "..", `gate-runtime-drift-${process.pid}`);
+  t.after(() => rm(runtimeDriftOutput, { recursive: true, force: true }));
+  await assert.rejects(run({ build: withRuntime(() => (pinned += 1) === 1 ? runtime : { ...runtime, mainWasmSha256: "c".repeat(64) }) }, runtimeDriftOutput),
+    error => error.code === "shared-runtime-drift");
+  const runtimeDrift = JSON.parse(await readFile(join(runtimeDriftOutput, "evidence", "reproducibility.json"), "utf8"));
+  assert.equal(runtimeDrift.failure.code, "shared-runtime-drift");
+  assert.deepEqual(runtimeDrift.builds.map(item => item.sharedRuntime.mainWasmSha256), ["b".repeat(64), "c".repeat(64)]);
+  await assert.rejects(readFile(join(runtimeDriftOutput, "release-authorization.json")), error => error.code === "ENOENT");
 });

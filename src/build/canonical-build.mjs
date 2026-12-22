@@ -1398,6 +1398,27 @@ const buildNativeProjectInEngine = async ({ root, engine, outputRoot, environmen
 // Release manifests the npm effects build writes, one per profile.
 const npmEffectsManifests = ["javascript-wasm-io-release.json", "javascript-wasm-host-release.json"];
 
+// npm packages with synchronous IO, host imports, tasks, or async iterators build on the effects
+// route and embed the shared JavaScript runtime; everything else is a component package.
+const npmEffectsConfiguration = configuration => Boolean(configuration.taskExports?.length || configuration.asyncIterators?.length
+	|| configuration.hostImports || Object.hasOwn(configuration, "nativeEffects"));
+
+/**
+ * Whether an npm build of this project takes the effects route. A configuration that cannot be
+ * read answers false, so the build itself reports the problem.
+ *
+ * @param root0 - Project to inspect.
+ * @param root0.projectRoot - Lean project root.
+ * @param root0.signal - Abort signal.
+ */
+export const selectsNpmEffects = async ({ projectRoot, signal = undefined }) => {
+	const record = await readExportConfiguration(projectRoot, { signal }).catch(() => {
+		signal?.throwIfAborted();
+		return null;
+	});
+	return record !== null && npmEffectsConfiguration(record.configuration);
+};
+
 /**
  * Build an npm package with synchronous IO or host imports in the locked npm effects engine.
  * Threaded tasks have no locked build yet and stop before anything runs.
@@ -1442,7 +1463,8 @@ const buildNpmEffectsInEngine = async ({ root, engine, outputRoot, environment, 
 		if(await stat(join(output, name)).catch(error => { if(error.code === "ENOENT") return null; throw error; })) present.push(name);
 	if(present.length !== 1) fail("invalid-engine-output", "The npm effects engine must write exactly one release manifest");
 	const manifest = JSON.parse(await readFile(join(output, present[0]), "utf8"));
-	return Object.freeze({ ...manifest, output, targets: ["npm"], backend });
+	// The runtime is an input the engine did not build; the gate records it for both builds.
+	return Object.freeze({ ...manifest, output, targets: ["npm"], backend, sharedRuntime: Object.freeze(runtime) });
 };
 
 /**
@@ -1508,7 +1530,7 @@ export const buildCanonicalProject = async ({
 			signal?.throwIfAborted(); throw new CanonicalBuildError(error.code ?? "invalid-export-configuration", error.message);
 		});
 		const threaded=Boolean(record.configuration.taskExports?.length || record.configuration.asyncIterators?.length);
-		if(threaded || record.configuration.hostImports || Object.hasOwn(record.configuration, "nativeEffects"))
+		if(npmEffectsConfiguration(record.configuration))
 		{
 			if(mixed || normalized.some(target => target !== "npm")) fail("invalid-package-targets", "Build JavaScript effects as a separate npm handoff");
 			const policy = resolveBuildPolicy({ environment, routes: ["npm-effects"], targets: normalized });
