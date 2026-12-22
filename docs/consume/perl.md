@@ -1498,6 +1498,8 @@ For the standalone effect profiles, see [synchronous IO and errors](#call-synchr
 
 ### Type conversions
 
+In the [interval example](#check-an-interval-before-using-it), `widths` checks the endpoints and calculates the width in one call. Use `try_widths` to check the input now and calculate later.
+
 Profiles: Perl. Installed checks apply only to the named positions and package path. Generator inspection records syntax without compiled acceptance. Not audited means type-specific evidence is missing.
 
 The [conversion rules](../reference/types.md#full-type-surface) cover ranges, copying, ownership, nulls and errors. The [audit inventory](../type-surface.v1.json) records commands, source hashes, limitations and implementation owners.

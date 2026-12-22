@@ -1430,6 +1430,8 @@ The [hosted value-index matrix](../evidence/checked-record-value-index-matrix-pr
 
 ### Type conversions
 
+In the [interval example](#check-an-interval-before-calculating-its-width), `intervals_width` checks the endpoints and calculates the width in one call. Use `intervals_width_try_new` to check the input now and calculate later.
+
 Profiles: C. Installed checks apply only to the named positions and package path. Generator inspection records syntax without compiled acceptance. Not audited means type-specific evidence is missing.
 
 The [conversion rules](../reference/types.md#full-type-surface) cover ranges, copying, ownership, nulls and errors. The [audit inventory](../type-surface.v1.json) records commands, source hashes, limitations and implementation owners.

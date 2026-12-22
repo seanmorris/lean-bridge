@@ -2549,6 +2549,8 @@ See the [host-class install checks](evidence/php-host-imports-20261124.md#instal
 
 ### Type conversions
 
+In the [interval example](#check-an-interval-before-calculating-its-width), `width` checks the endpoints and calculates the width in one call. Use `WidthInput::tryCreate` to check the input now and calculate later. If you use named arguments, [compare parameter names](lean/existing-package.md#migrate-named-arguments) before upgrading.
+
 Profiles: Native PHP, PHP-Wasm. Installed checks apply only to the named positions and package path. Generator inspection records syntax without compiled acceptance. Not audited means type-specific evidence is missing.
 
 The [conversion rules](reference/types.md#full-type-surface) cover ranges, copying, ownership, nulls and errors. The [audit inventory](type-surface.v1.json) records commands, source hashes, limitations and implementation owners.

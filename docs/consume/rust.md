@@ -1242,6 +1242,8 @@ The [hosted generic-Subtype matrix](../evidence/generic-subtype-promotion-202610
 
 ### Type conversions
 
+In the [interval example](#check-an-interval-before-calculating-its-width), `intervals::width` checks the endpoints and calculates the width in one call. Use `WidthInput::try_new` to check the input now and calculate later.
+
 The general audit table below describes the ordinary native projection. A
 separate [task release](#await-a-task-or-pull-a-stream) maps real Lean tasks to
 Rust [futures](https://doc.rust-lang.org/std/future/trait.Future.html), demand-driven

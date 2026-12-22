@@ -967,6 +967,8 @@ these local IO results.
 
 ### Type conversions
 
+In the [interval example](#check-inputs-before-calling-a-function), `width` checks the endpoints and calculates the width in one call. Use `width.tryCreate` to check the input now and calculate later.
+
 Profiles: Node JavaScript, TypeScript, Browser, React, Worker. Installed checks apply only to the named positions and package path. Generator inspection records syntax without compiled acceptance. Not audited means type-specific evidence is missing.
 
 The [conversion rules](reference/types.md#full-type-surface) cover ranges, copying, ownership, nulls and errors. The [audit inventory](type-surface.v1.json) records commands, source hashes, limitations and implementation owners.

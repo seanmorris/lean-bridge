@@ -663,6 +663,39 @@ export function renderTypeEvidence(inventory)
 	].join("\n");
 }
 
+const beforeWidth = "check-an-interval-before-calculating-its-width";
+const beforeUse = "check-an-interval-before-using-it";
+const intervalCalls = {
+	"javascript-typescript": ["width", "width.tryCreate", "check-inputs-before-calling-a-function"]
+	, php: ["width", "WidthInput::tryCreate", beforeWidth]
+	, c: ["intervals_width", "intervals_width_try_new", beforeWidth]
+	, cpp: ["api::width", "Width::try_new", beforeUse]
+	, dotnet: ["Api.Widths", "WidthsInput.TryCreate", beforeUse]
+	, java: ["Api.width", "Api.WidthInput.create", beforeWidth]
+	, kotlin: ["Api.width", "Api.WidthInput.create", beforeWidth]
+	, perl: ["widths", "try_widths", beforeUse]
+	, python: ["widths", "checked.WidthsInput.try_create", beforeUse]
+	, ruby: ["widths", "Checked::WidthsInput.try_create", beforeUse]
+	, rust: ["intervals::width", "WidthInput::try_new", beforeWidth]
+	, "wit-wasi": ["width", "try-width", "save-a-checked-interval-for-later"]
+};
+
+/**
+ * Link the conversion rules to the installed example in the same guide.
+ *
+ * @param filename - Canonical guide source path.
+ */
+function intervalNote(filename)
+{
+	const guide = typeGuideId(filename);
+	const [direct, check, heading] = intervalCalls[guide];
+	const migration = path.posix.relative(path.posix.dirname(filename), "docs/lean/existing-package.md");
+	const named = ["php", "dotnet", "python", "kotlin"].includes(guide)
+		? ` If you use named arguments, [compare parameter names](${migration}#migrate-named-arguments) before upgrading.`
+		: "";
+	return `In the [interval example](#${heading}), ${inline(direct)} checks the endpoints and calculates the width in one call. Use ${inline(check)} to check the input now and calculate later.${named}`;
+}
+
 /**
  * Render every inventoried shape for an exact set of consumer profiles.
  *
@@ -694,6 +727,7 @@ export function renderTypeTable({ document, ...contracts }, profiles, reference)
 		.map(shape => `[${typeEvidenceLabel(shape)}](${evidence}#${typeEvidenceFragment(shape, filename)})`));
 	return [
 		"### Type conversions"
+		, ...(document.shapes.some(shape => shape.id === "checked-record") ? ["", intervalNote(filename)] : [])
 		, ...(profiles.length === 1 && profiles[0] === "rust" ? [""
 			, "The general audit table below describes the ordinary native projection. A"
 			, "separate [task release](#await-a-task-or-pull-a-stream) maps real Lean tasks to"

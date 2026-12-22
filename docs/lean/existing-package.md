@@ -487,6 +487,22 @@ node scripts/compare-npm-signatures.mjs previous/index.d.ts candidate/index.d.ts
 
 The command reads the declarations without loading either package. It prints each changed exported function’s previous and current argument names in order. A nonzero exit status flags a difference or an unreadable declaration file. Review types, methods, and ownership rules separately.
 
+### Migrate named arguments
+
+If a caller spells out an argument name, renaming it can break the call even when the type stays the same. For example, the PHP addition example used to take `$arg0` and `$arg1`. The new names are `$left` and `$right`. In a call, change `add(arg0: $a, arg1: $b)` to `add(left: $a, right: $b)`. The positional call `add($a, $b)` works with either signature.
+
+Here are the names in the [installed examples](../../integrations/guarantees/consumers/README.md). The ordinary and reviewed packages are alternatives, not successive releases. A reviewed API can choose different public names.
+
+| Example and argument | Ordinary | Reviewed |
+| --- | --- | --- |
+| Interval passed to `width` in PHP, Python, and Kotlin, or `Width` in C# | `value` | `interval` |
+| Borrowed ticket passed to `retain_ticket` in Python or `RetainTicket` in C# | `ticket` | `owner0` |
+| Ticket passed to `transfer_ticket` in the PHP borrowing example or `transferTicket` in Kotlin | `value` | `owner0` |
+| Ticket passed to the transfer example’s `retain_ticket`, `retainTicket`, or `RetainTicket` | `ticket` | `arg0` |
+| Callback passed to `call_host` in PHP or `callHost` in Kotlin | `callback` | `handler` |
+
+For example, switch from `width(value=span)` to `width(interval=span)` in Python. In Kotlin, use `Api.width(interval = span)`. The field names `lo` and `hi` stay the same. The Java, JavaScript, TypeScript, C, C++, Perl, Ruby, and Rust examples pass arguments by position. Check their order and ownership rules even when no call needs renaming.
+
 ### Declare export contracts
 
 Use `contracts` to require specific ownership, lifetimes, refinement policies, or boundary effects. Each key names an exact exported declaration or configured specialization. Lean checks the decisions against the compiled signature and the selected adapter. A mismatch stops the build before linking.

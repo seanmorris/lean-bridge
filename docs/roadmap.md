@@ -355,7 +355,7 @@ the callback's reply, or an argument to a returned function.
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.
 
-We’re checking the [conversion tables](reference/types.md) against calls to installed packages and running the examples in each [language guide](consume.md) as written.
+Each [language guide](consume.md) now links its conversion table to an interval example. You can [compare a direct call with a separate input check](concepts/auditable-claims.md#try-both-calls) and [look up the argument names](lean/existing-package.md#migrate-named-arguments) before changing packages.
 
 ### Performance and cleanup
 

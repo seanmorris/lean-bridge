@@ -67,6 +67,17 @@ This checks and runs each client with both NodeNext and Bundler resolution. The 
 
 The output is `node-typescript.json`. It includes the JavaScript results, the TypeScript client hashes, and the gallery declaration hashes.
 
+To replay the [interval walkthrough](../../../docs/concepts/auditable-claims.md#try-both-calls) on both installations, run:
+
+```sh
+node "$clients/check-walkthrough.mjs" "$out"
+```
+
+This runs the JavaScript from the guide, reads the tooltip from TypeScript,
+and checks the CLI output with and without the package receipt. The printed
+digest in the guide comes from the ordinary benchmark package. The replay
+uses each installation’s own receipt.
+
 ## Audit rejected npm calls
 
 Run the Node and TypeScript examples above, followed by all three

@@ -1364,6 +1364,8 @@ The [hosted value-index matrix](../evidence/checked-record-value-index-matrix-pr
 
 ### Type conversions
 
+In the [interval example](#check-an-interval-before-calculating-its-width), `Api.width` checks the endpoints and calculates the width in one call. Use `Api.WidthInput.create` to check the input now and calculate later.
+
 Profiles: Java. Installed checks apply only to the named positions and package path. Generator inspection records syntax without compiled acceptance. Not audited means type-specific evidence is missing.
 
 The [conversion rules](../reference/types.md#full-type-surface) cover ranges, copying, ownership, nulls and errors. The [audit inventory](../type-surface.v1.json) records commands, source hashes, limitations and implementation owners.
