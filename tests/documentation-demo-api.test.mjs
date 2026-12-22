@@ -24,6 +24,8 @@ test("the demo gallery uses the bounded current-documentation checkout", async (
 	const sparse = source => /^ {2}LEAN_BRIDGE_DOCUMENTATION_SPARSE_CHECKOUT: \|\n(?<body>(?: {4}.*\n)+)/mu
 		.exec(source)?.groups?.body;
 	assert.ok(sparse(demos));
+	for(const section of ["adoption", "guarantees", "l4yaml"])
+		assert.ok(sparse(consumers).includes("    /integrations/" + section + "/\n"), "Missing documentation inputs for " + section);
 	assert.match(sparse(consumers), /^ {4}\/site-smgen\/README\.md$/mu);
 	assert.equal(sparse(demos), sparse(consumers)
 		.replace("/site-smgen/README.md", "/site-smgen/")
