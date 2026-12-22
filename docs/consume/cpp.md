@@ -136,6 +136,60 @@ throws `api::checked::Failure` with the same `issue` on failure.
 Look above `width` in `intervals.hpp` for the theorems about building an
 interval and the separate theorem about calculating its width.
 
+## Use fixed-width integers
+
+These examples use Lean’s `UInt32`. You pass ordinary `uint32_t` values.
+Neither package needs Boost.Multiprecision or GMP.
+
+### Reserve seats
+
+A group of ten wants a ride in an eight-seat van. The
+[Capacity package](../../integrations/guarantees/consumers/Capacity.lean)
+takes the smaller of the group size and the available seats.
+
+```cpp
+#include <capacity.hpp>
+#include <iostream>
+
+namespace api = lean_bridge::capacity;
+
+int main() {
+    auto seats = api::reserve(10, api::empty_van());
+    std::cout << "Seats reserved: " << seats << '\n';
+}
+```
+
+This prints `Seats reserved: 8`. In `capacity.hpp`, the comment above
+`reserve` names `Capacity.fits`, which proves the result never exceeds
+the available seats. Both inputs can be any `UInt32`, so there’s no
+separate input check.
+
+### Check a table of groups
+
+The [Parties package](../../integrations/guarantees/consumers/Parties.lean)
+requires at least one person per group. The leader takes one seat. How
+many guests does each group bring?
+
+```cpp
+#include <parties.hpp>
+#include <iostream>
+
+namespace api = lean_bridge::parties;
+
+int main() {
+    std::vector<std::vector<uint32_t>> bookings{{4, 1}, {3, 8}};
+    auto saved = api::checked::rows_input::make(bookings);
+    auto guests = saved.call();
+    std::cout << "Guests in the last group: " << guests[1][1] << '\n';
+}
+```
+
+The last group brings seven guests. Change `8` to `0` and `make` throws
+`api::checked::Failure`. Its issue has the code `validation.rejected` and
+path `[1, 1]`. Use `try_new` instead to handle it without an exception.
+If the table is too large, the issue has kind `budget` and no rejection
+code. Split the table into smaller batches before trying again.
+
 ## Call synchronous IO
 
 A `native-cpp-io-v1` function runs on the process main thread and finishes

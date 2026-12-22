@@ -369,6 +369,20 @@ inputs, nested rejections, and a 131-bit endpoint. The installer also
 compiles the example from the C++ guide and rejects an attempted copy.
 Compare the [recorded results](cpp-intervals-evidence.json) with your run.
 
+## Check fixed-width integers in C++
+
+```sh
+clients=integrations/guarantees/consumers
+node "$clients/build.mjs" "$work/cpp-fixed" cpp capacity parties
+node "$clients/cpp-fixed.mjs" "$work/cpp-fixed"
+```
+
+Both routes compile the [seat reservation examples](../../../docs/consume/cpp.md#use-fixed-width-integers)
+from the guide. Check the [recorded results](cpp-fixed-evidence.json)
+for the installed signatures and outputs. The client also distinguishes
+a zero group size from an oversized table, checks the saved copy after
+editing the original, and tries to pass a table where one group is required.
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the
