@@ -266,6 +266,8 @@ original number of visitors.
 The [Perl ticket example](consume/perl.md#check-a-ticket-before-handing-it-off)
 shows when a transfer closes the original ticket and how to check the
 inputs without giving up ownership.
+Compare [borrowing a ticket](consume/perl.md#can-i-transfer-a-borrowed-ticket)
+with keeping an independent handle.
 
 ### Type conversions
 

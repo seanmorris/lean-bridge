@@ -63,6 +63,15 @@ const examples = {
 			assert.ok(pod.includes("takes ownership of " + slot));
 		}
 	}
+	, borrow: {
+		title: "Can I transfer a borrowed ticket?", tests: 21
+		, ordinary: ["ticket"], reviewed: ["owner0"]
+		, expected: () => ["Cannot transfer a view.\nView expired.\n42"]
+		, check: (pod, [slot]) => {
+			checkOwnership(pod, slot, 26);
+			assert.ok(pod.includes("Keep " + slot + " open while using the borrowed result."));
+		}
+	}
 };
 assert.ok(Object.hasOwn(examples, name));
 const spec = examples[name];

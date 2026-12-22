@@ -993,6 +993,22 @@ handoff. The original ticket stays closed, a retained ticket still works,
 and the number of live identities returns to its starting value. The
 [installed results](perl-transfer-evidence.json) cover both authoring routes.
 
+## Check borrowed tickets in Perl
+
+Use the Perl interpreters configured above:
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/perl-borrow
+node "$clients/build.mjs" "$out" cpan borrow
+node "$clients/cpan.mjs" "$out" both borrow
+```
+
+The [caller](borrow.pl) checks borrowed views, conflicting uses of the
+same ticket, and an empty array whose owner closes between the check and
+the call. It also verifies that an independent handle survives the original
+owner’s transfer. Compare the [installed results](perl-borrow-evidence.json).
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

@@ -794,6 +794,37 @@ from one returned aggregate can share an owner, so consuming one can close its
 siblings. Retain any resource you need independently. Callback arguments are
 borrowed and need an explicit `retain` before a consuming call.
 
+### Can I transfer a borrowed ticket?
+
+No. In the Borrow package, `retain_ticket` gives you a view of the
+original ticket. To keep a ticket after the owner closes, call
+`$view->retain` while the view is still valid.
+
+```perl
+use strict;
+use warnings;
+use Math::BigInt;
+use LeanBridge::Borrow;
+
+my $owner = LeanBridge::Borrow::new_ticket(Math::BigInt->new(42), "receipt");
+my $view = LeanBridge::Borrow::retain_ticket($owner);
+my $ok = eval { LeanBridge::Borrow::InputChecks::transfer_ticket($view); 1 };
+print "Cannot transfer a view.\n" unless $ok;
+
+my $kept = $view->retain;
+$owner->close;
+print "View expired.\n" if $view->closed;
+print LeanBridge::Borrow::serial($kept->get), "\n";
+$view->close;
+$kept->close;
+```
+
+The failed check leaves the original ticket open. Closing the owner
+expires the view, but the independent handle still gives you ticket `42`.
+Compare this with [the Transfer package](#check-a-ticket-before-handing-it-off).
+Both export a function called `retain_ticket`. The installed help tells
+you whether that function borrows or takes ownership of the ticket.
+
 ### Borrowed results
 
 An author can tie a result to an input owner's lifetime. In these packages,
