@@ -13,6 +13,9 @@ import {
 } from "../../../tests/helpers/mutual-checked-record-fixture.mjs";
 import { nativeRecursiveSource } from "../../../tests/helpers/native-recursive-transport.mjs";
 import {
+	structuredCallableArities, structuredCallableExports, structuredCallableReviewedIr
+} from "../../../tests/helpers/structured-callable-fixture.mjs";
+import {
 	callbackSubtypeFixture, callbackSubtypeConfiguration, callbackSubtypeReviewedIr
 } from "../../../tests/helpers/callback-subtype-fixture.mjs";
 import {
@@ -49,7 +52,7 @@ if(handoff && (!["cargo", "c"].includes(target) || !selected.length))
 const supported = [...examples];
 if(["cargo", "c", "cpp"].includes(target) && !handoff) supported.push("dials");
 if(target === "c" && !handoff) supported.push("pulse", "capacity", "parties");
-if(target === "rubygems") supported.push("capacity", "parties", "bounds", "recursive", "mutualcheckedrecords");
+if(target === "rubygems") supported.push("capacity", "parties", "bounds", "recursive", "mutualcheckedrecords", "structured");
 const pythonEffects = ["timers", "counting", "retained"];
 const pythonMeters = ["rack", "closures", "meters"];
 if(target === "pypi") supported.push("capacity", "parties", "recursive", "mutualcheckedrecords", ...pythonEffects, ...pythonMeters);
@@ -294,6 +297,18 @@ for(const route of ["ordinary", "reviewed"])
 					for(const claim of review.declarations[0].source.extensions["lean-lang.org/claim-selection"])
 						claim.evidenceSha256 = nativePins[claim.theorem];
 				}
+			}
+		}
+		else if(name === "structured")
+		{
+			await cp("tests/fixtures/onboarding/structured-callables", projectRoot, { recursive: true });
+			config = { schemaVersion: 1, modules: ["Structured"] };
+			if(reviewed) review = structuredCallableReviewedIr();
+			else
+			{
+				config.exports = structuredCallableExports();
+				config.arities = Object.fromEntries(Object.entries(structuredCallableArities)
+					.filter(([key]) => config.exports.includes(key)));
 			}
 		}
 		else if(name === "callbacksubtypes")

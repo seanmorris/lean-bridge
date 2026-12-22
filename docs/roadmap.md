@@ -246,6 +246,8 @@ reply, or an argument passed to a function that Lean returned.
 The [tree](consume/ruby.md#find-a-cycle-in-a-tree) and
 [nested record](consume/ruby.md#check-a-rule-inside-a-nested-record)
 examples show how Ruby reports a cycle or a field that breaks a Lean rule.
+The [Ruby callback signatures](consume/ruby.md#read-a-callback-signature)
+show when you can pass a block and how long Lean can use it.
 
 ### Type conversions
 

@@ -49,7 +49,12 @@ export async function exerciseGem(release, name, exercise)
 		const rbs = await read(sig);
 		const check = ["-rrbs", "-rrbs/cli", "-e", "RBS::CLI.new(stdout: STDOUT, stderr: STDERR).run(ARGV.dup)", "--"];
 		await runCopied(command, [...check, "-I", join(installed, "sig"), "validate"], root);
-		const test = async code => {
+		const test = async (code, helpers = {}) => {
+			for(const [file, contents] of Object.entries(helpers))
+			{
+				assert.match(file, /^[a-z][a-z0-9_-]*\.rb$/u);
+				await writeFile(join(root, file), contents, { flag: "wx" });
+			}
 			await writeFile(join(root, "client.rb"), code);
 			return ruby(["client.rb"]);
 		};

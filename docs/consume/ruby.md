@@ -782,8 +782,30 @@ The same lifetime and exception rules apply. Scoped buffers retain nested
 callback results until native copying finishes. This callable profile does not
 carry resources or asynchronous callbacks: see [resource-containing values](#resource-containing-values)
 and [pass a callback to a Lean task](#pass-a-callback-to-a-lean-task).
+
 The [installed checks](../evidence/ruby-structured-callables-20260924.md) cover
 both source paths, the example above, nested mutation, and exception cleanup.
+
+### Read a callback signature
+
+In the ordinary gem, the RBS file lists two ways to call `call_record`.
+Both take a `Payload` and return a `Payload`. The first takes a function as
+its second argument. The second takes a block instead:
+
+```rbs
+def self.call_record: (Payload value, ^(Payload) -> Payload callback) -> Payload
+  | (Payload value) { (Payload) -> Payload } -> Payload
+```
+
+Read `^(Payload) -> Payload` as “a function that takes one payload and
+returns one payload.” The braces describe the same rule for a block. Pass
+one or the other. Ruby raises `ArgumentError` if you pass both.
+
+Lean can use that callback only while `call_record` runs. By contrast,
+`make_record` returns a function that owns a copy of the payload. Use
+`with` to close the function when you finish, as in the array example above.
+The reviewed gem names the two arguments `value0` and `value1`. Their order
+and types stay the same.
 
 ### Recursive callback values
 

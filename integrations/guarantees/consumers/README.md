@@ -858,6 +858,25 @@ original tree leave the saved copy intact. The [record client](envelopes.rb)
 locates the field that failed a Lean check inside a nested record. Compare
 the [installed results](ruby-graphs-evidence.json) for both package routes.
 
+## Check Ruby blocks and callable objects
+
+Build the ordinary and reviewed gems and check their
+[callback signatures](../../../docs/consume/ruby.md#read-a-callback-signature):
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/ruby-structured
+node "$clients/build.mjs" "$out" rubygems structured
+node "$clients/ruby-structured.mjs" "$out"
+```
+
+The runner installs each gem offline, moves it, and runs the array example
+from the guide. The [installed client](../../../tests/fixtures/structured-callable-consumers/ruby.rb)
+checks eight kinds of data, including records, variants, and aliases. It
+also tries to call an expired callback and checks that Ruby gets the original
+exception back when a callback fails. Compare the
+[installed results](ruby-structured-evidence.json).
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

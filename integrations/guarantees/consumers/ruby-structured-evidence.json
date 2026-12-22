@@ -1,0 +1,68 @@
+[
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "6c16faefb9e344b5b6ed291a5d5c8a680c5e729b4960fb5a22f58253698bac2c",
+    "archive": {
+      "bytes": 50203136,
+      "path": "archives/structured-1.0.0-x86_64-linux.gem",
+      "sha256": "a9164823f559c18593ff03c3373a4dabef8e9a2973ecf8f70de1e3c6c8faba44"
+    },
+    "bindingIrSha256": "5858e6a6d341a19f7aeb64f9c69b296221e314b0769d10fcc0c9f7da8fc224de",
+    "sourceSha256": "5c9a77fe7bef4bef3bafb85d4ee6c558d3ad0ae15929180333c5d11527b26f6c",
+    "rbsSha256": "aafef0ee86e280cf7deef50f1ed407fd1a107cd06b4fdb7860fa61e13d585ac1",
+    "name": "structured",
+    "route": "ordinary",
+    "value": "value",
+    "callback": "callback",
+    "checks": 51335,
+    "calls": 1536,
+    "rejected": 457,
+    "shapes": [
+      "array",
+      "list",
+      "option",
+      "result",
+      "tuple",
+      "record",
+      "variant",
+      "alias"
+    ],
+    "guideSha256": "a1bd5c80592d771d5baa17b534efc18ecddc746db38de753e1bdf3aac381468e",
+    "clientSha256": "550f0d5a42f2b13cade1121425e85c3d9d159916001aa17b8af24293d76b568a",
+    "valuesSha256": "f705c6dc191d505717099902801f086a5193dcb7413e2edc4b4527ae160fdd40"
+  },
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "b823e39330b3e2d44c697273833038365ee492dfd75018115d9b6e9f9653a459",
+    "archive": {
+      "bytes": 50212864,
+      "path": "archives/structured-1.0.0-x86_64-linux.gem",
+      "sha256": "dcb2bf3ecfcf2ec9f055985ee46a15d05e9be0af1fd96db489fee53d7a726b6f"
+    },
+    "bindingIrSha256": "d3695c6b20397b62693dbf93c5c1764cbd5cfce687f6febaaa3eb71bdd21c1f8",
+    "sourceSha256": "5f53408c2f8217ba756c756002ec2c40e2a340178d334f3af4b8504543fe5535",
+    "rbsSha256": "f1e63f736dbae3a333eb75606f954b4f9b90929b9f90bb67e00670fc78acdd21",
+    "name": "structured",
+    "route": "reviewed",
+    "value": "value0",
+    "callback": "value1",
+    "checks": 51335,
+    "calls": 1536,
+    "rejected": 457,
+    "shapes": [
+      "array",
+      "list",
+      "option",
+      "result",
+      "tuple",
+      "record",
+      "variant",
+      "alias"
+    ],
+    "guideSha256": "a1bd5c80592d771d5baa17b534efc18ecddc746db38de753e1bdf3aac381468e",
+    "clientSha256": "550f0d5a42f2b13cade1121425e85c3d9d159916001aa17b8af24293d76b568a",
+    "valuesSha256": "f705c6dc191d505717099902801f086a5193dcb7413e2edc4b4527ae160fdd40"
+  }
+]

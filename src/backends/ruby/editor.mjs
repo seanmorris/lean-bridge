@@ -34,6 +34,15 @@ export function rubyHelp(model, fn, names)
 	for(const [i, name] of slots.entries()) lines.push(...constraints(rules?.parameters[i], slots, name));
 	lines.push(...constraints(rules?.result, slots, "The result"));
 	if(rules?.parameters.some(Boolean)) lines.push("An input outside its Lean constraint raises RangeError.");
+	for(const [i, p] of d.parameters.entries())
+	{
+		if(!model.surface.callbacks.has(p.type.id)) continue;
+		lines.push(i === slots.length - 1 ? "Pass " + slots[i] + " as a callable or a block, but not both."
+			: "Pass a callable for " + slots[i] + ".");
+		lines.push("Lean can use this callback only until the call returns.");
+	}
+	if(model.surface.callbacks.has(d.result.type.id))
+		lines.push("Call the returned function on this thread. Use with to close it when the block ends.");
 	return lines.map(line => "    #" + (line ? " " + line : "") + "\n").join("");
 }
 
@@ -67,7 +76,7 @@ const describe = (model, copy) => {
 export function rubySignatures(model, factories)
 {
 	const { surface } = model;
-	if(surface.callbacks.size || !surface.functions.some(fn => rubyParameters(fn.declaration)
+	if(!surface.functions.some(fn => rubyParameters(fn.declaration)
 		|| fn.declaration.source.extensions["lean-lang.org/source-position"])) return "";
 	const lines = ["module LeanBridge", "  module " + model.componentName
 		, "    UNIT: ::Object"
@@ -94,14 +103,23 @@ export function rubySignatures(model, factories)
 			for(const branch of c.cases) record(branch.publicName + " < " + c.publicName, branch.fields);
 		}
 	}
+	const value = site => describe(model, surface.copy(site.type));
+	const callback = site => surface.callbacks.get(site.type.id)?.type.callable;
+	const callable = cb => "(" + cb.parameters.map(value).join(", ") + ") -> " + value(cb.result);
 	const checked = [];
 	for(const [i, fn] of surface.functions.entries())
 	{
 		const d = fn.declaration, names = rubyParameters(d);
-		const type = site => describe(model, surface.copy(site.type));
-		const args = d.parameters.map((p, j) => (p.optional ? "?" : "") + type(p) + " " + (names?.[j] ?? "arg" + j)).join(", ");
-		const result = type(d.result);
+		const type = site => callback(site) ? "^" + callable(callback(site)) : value(site);
+		const params = d.parameters.map((p, j) => (p.optional ? "?" : "") + type(p) + " " + (names?.[j] ?? "arg" + j));
+		const args = params.join(", ");
+		const cb = callback(d.result);
+		const result = cb ? "_" + fn.field.split("_").map(s => s.charAt(0).toUpperCase() + s.slice(1)).join("") + "Closure"
+			: value(d.result);
+		if(cb) lines.push(closureSignature(result, callable(cb)));
 		lines.push(rubyHelp(model, fn, names) + "    def self." + fn.field + ": (" + args + ") -> " + result);
+		const block = d.parameters.length && callback(d.parameters.at(-1));
+		if(block) lines.push(`      | (${params.slice(0, -1).join(", ")}) { ${callable(block)} } -> ${result}`);
 		const name = factories.get(i);
 		if(name) checked.push(`      class ${name}
         def self.create: (${args}) -> ${name}
@@ -123,6 +141,13 @@ export function rubySignatures(model, factories)
       end`, ...checked, "    end");
 	return [...lines, "  end", "end", ""].join("\n");
 }
+
+const closureSignature = (result, signature) => `    interface ${result}
+      def call: ${signature}
+      def closed?: () -> bool
+      def close: () -> nil
+      def with: [A] () { (self) -> A } -> A
+    end`;
 
 const lease = `      def retain: () -> self
       def closed?: () -> bool
@@ -214,12 +239,7 @@ export function rubyGraphSignatures(model)
 		const cb = fn.result.callback;
 		const result = cb ? "_" + fn.publicName.split("_").map(s => s.charAt(0).toUpperCase() + s.slice(1)).join("") + "Closure"
 			: describe(fn.result.node);
-		if(cb) lines.push(`    interface ${result}
-      def call: ${callable(cb)}
-      def closed?: () -> bool
-      def close: () -> nil
-      def with: [A] () { (self) -> A } -> A
-    end`);
+		if(cb) lines.push(closureSignature(result, callable(cb)));
 		const args = fn.parameters.map((site, i) => input(site) + " " + (fn.slots?.[i] ?? "arg" + i));
 		lines.push(rubyGraphHelp(model.ir, fn) + `    def self.${fn.publicName}: (${args.join(", ")}) -> ${result}`);
 		const block = fn.parameters.at(-1)?.callback;
