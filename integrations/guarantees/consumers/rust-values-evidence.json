@@ -1,0 +1,84 @@
+{
+  "record": [
+    {
+      "guideSha256": "09825c08ec0a85e6a07ac01df754a302f8dab7143862634083c8e6d214dc24c7",
+      "receipt": "51566e67720f9ff68a758d7c24b70b262be11184b1687a25a1a47d1bcaea7617",
+      "route": "ordinary",
+      "types": [
+        "ReturnedChoose",
+        "Pair",
+        "Reading"
+      ],
+      "execution": {
+        "consumerSha256": "8e5ff5e294c8d3f311fd5ef45a51106bfb7d26fd8192c7ef5fa96b068e77d7e7",
+        "observations": [
+          {
+            "observed": "workshop-first: original Rc and error, copied fields, partial export rollback, independent peer retains final owner",
+            "order": "workshop-first"
+          },
+          {
+            "observed": "peer-first: original Rc and error, copied fields, partial export rollback, independent peer retains final owner",
+            "order": "peer-first"
+          }
+        ],
+        "packageSetSha256": "51566e67720f9ff68a758d7c24b70b262be11184b1687a25a1a47d1bcaea7617",
+        "peerReceiptSha256": "38880a6f1680b6477956333ba3b67d8d4a368f2f3360970e790a1ff2cfbf1c76",
+        "reviewedSourceSha256": null,
+        "route": "ordinary"
+      }
+    },
+    {
+      "guideSha256": "09825c08ec0a85e6a07ac01df754a302f8dab7143862634083c8e6d214dc24c7",
+      "receipt": "86c69c8c23b0b21386d94258d628c3803c3adfce36987cd410416d93688079a9",
+      "route": "reviewed",
+      "types": [
+        "ReturnedChoose",
+        "Pair",
+        "Reading"
+      ],
+      "execution": {
+        "consumerSha256": "8e5ff5e294c8d3f311fd5ef45a51106bfb7d26fd8192c7ef5fa96b068e77d7e7",
+        "observations": [
+          {
+            "observed": "workshop-first: original Rc and error, copied fields, partial export rollback, independent peer retains final owner",
+            "order": "workshop-first"
+          },
+          {
+            "observed": "peer-first: original Rc and error, copied fields, partial export rollback, independent peer retains final owner",
+            "order": "peer-first"
+          }
+        ],
+        "packageSetSha256": "86c69c8c23b0b21386d94258d628c3803c3adfce36987cd410416d93688079a9",
+        "peerReceiptSha256": "38880a6f1680b6477956333ba3b67d8d4a368f2f3360970e790a1ff2cfbf1c76",
+        "reviewedSourceSha256": "8182c615952eede9ddd397264687f7c7e18f6346507d4addfd11ea12ff36996a",
+        "route": "reviewed"
+      }
+    }
+  ],
+  "closures": [
+    {
+      "guideSha256": "39b3f852ebb745d1e0ec0b8f7637d37859e8d44fde861647e819cb6add9f87b8",
+      "receipt": "aa00c73237cee504b5b7e430c48cc3b52d5c829ee6dc592b6faba732ff8e1126",
+      "route": "ordinary",
+      "types": [
+        "ReturnedRemember"
+      ]
+    },
+    {
+      "guideSha256": "39b3f852ebb745d1e0ec0b8f7637d37859e8d44fde861647e819cb6add9f87b8",
+      "receipt": "0fbb58849986a3c9d486e749b6bf35d3510abdb76f7099ef57a7306a7fbdbae9",
+      "route": "reviewed",
+      "types": [
+        "ReturnedRemember"
+      ]
+    },
+    {
+      "guideSha256": "39b3f852ebb745d1e0ec0b8f7637d37859e8d44fde861647e819cb6add9f87b8",
+      "receipt": "ce9e0b8514ace308f9f173997937876870ce863502f857644dfe1da70ed5a18f",
+      "route": "worker",
+      "types": [
+        "ReturnedRemember"
+      ]
+    }
+  ]
+}

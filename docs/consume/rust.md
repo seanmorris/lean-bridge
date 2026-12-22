@@ -188,17 +188,22 @@ assert!(result.ptr_eq(&first));
 remember.close()?;
 ```
 
-The function can be called repeatedly on the binding thread. Dropping it
-releases its capture; call `close()` to release it earlier. Closing or dropping
-the binding revokes its functions. A call already inside a member can finish,
-but a later call returns `HostCallError::Boundary(Fault::Closed)`.
-The function is not `Send` and does not keep a discarded binding alive.
+Here, `remember` keeps a handle to `first`. The `value` argument in the
+tooltip for `call` is the meter you pass each time. This example reads
+both meters and returns the first one.
+
+You can call the function repeatedly on the binding thread. Drop it or
+call `close()` to release its handle. Closing or dropping the binding
+also disables its functions. A call already inside a member can finish,
+but the next call returns `HostCallError::Boundary(Fault::Closed)`.
+The function is not `Send`, so Rust won't let you move it to another thread.
 
 ### Pass a record containing your Rust objects
 
-The generated record constructor takes your original objects by reference.
-For example, the Gauge package accepts two application-owned meters, a byte
-vector, and a natural number:
+Hover over `Pair::new` in the Gauge package. The signature names four
+fields in order: `lead`, `sample`, `sequence`, and `spare`. The record
+keeps handles to the two meters and owns the byte vector and the number.
+Here, `flip` exchanges the meters and advances the sequence:
 
 ```rust
 let pair = workshop::Pair::<App>::new(&left, vec![9, 8], 42u8.into(), &right);
@@ -214,6 +219,8 @@ record. A function returned by `api.choose(&pair)` can outlive the input
 record, but closing its binding revokes the function. See the
 [complete application](../../tests/fixtures/rust-host-record/consumer.rs)
 for both lifetimes and a call through a second installed crate.
+The [installed guide checks](../../integrations/guarantees/consumers/README.md#check-rust-records-and-returned-functions)
+run both examples and inspect the help for each field and returned function.
 
 ### Await a task or pull a stream
 

@@ -119,7 +119,7 @@ export const rustHostFacade = pkg => {
 		, "bool", "char", "str", "usize", "isize", "u8", "u16", "u32", "u64"
 		, "i8", "i16", "i32", "i64", "f32", "f64"
 	]);
-	const {records,definitions}=rustHostRecords(sync,{ident,ref,track,subject,encode,readScalar,typeNames});
+	const {records,definitions}=rustHostRecords(sync,{ident,ref,track,subject,encode,readScalar,typeNames,api: pkg.api});
 	const parameter=v=>nominal(v)?"&impl AsHost<H::Object"+v+">":v==="string"?"&str":v==="bytes"?"&[u8]":(isBig(v)?"&":"")+primitive(v);
 	const input=(v,i,port)=>nominal(v)?port+".input("+v+",v"+i+",&mut scratch)?":encode(v,"v"+i,"scratch",false);
 	const scratch=vs=>vs.some(v=>nominal(v)||["string","bytes","int","nat"].includes(v))?"let mut scratch=Scratch::default();":"";
@@ -145,10 +145,13 @@ export const rustHostFacade = pkg => {
 			if(typeNames.has(cls) || cls==="ReturnedOwner") throw new TypeError("Reserved Rust returned-function type: "+cls);typeNames.add(cls);
 			const a=track(ref(e.result.argument)),r=decode(e.result.reply,0,"h.port"),decl=JSON.stringify(e.declaration);
 			returned.push("pub struct "+cls+"<H:Host>{owner:std::rc::Weak<ReturnedOwner>,ticket:std::cell::Cell<u64>,_types:PhantomData<H>} impl<H:Host> "+cls+"<H>{"
-				+"pub fn call(&self,v0:"+parameter(a)+")->Result<"+r.ty+",HostCallError>{"
+				+(pkg.api ? "\n/// Call this function on the binding thread while the binding is open.\n" : "")
+				+"pub fn call(&self,"+(pkg.api ? "value" : "v0")+":"+parameter(a)+")->Result<"+r.ty+",HostCallError>{"
+				+(pkg.api ? "let v0=value;" : "")
 				+"let h=self.owner.upgrade().ok_or(Fault::Closed)?;let id=self.ticket.get();if id==0{return Err(Fault::Closed.into())}"
 				+scratch([a])+"let ws=[[id,0,0],"+input(a,0,"h.port")+"];let (o,failed)=unsafe{h.port.execute("+(sync.length+j)+",&ws,"+decl+")?};"
 				+"if failed{return Err(Fault::Protocol.into())}Ok("+r.expr+")}"
+				+(pkg.api ? "\n/// Release the captured values. After close succeeds, calling again returns HostCallError::Boundary(Fault::Closed).\n" : "")
 				+"pub fn close(&self)->Result<(),Fault>{let Some(h)=self.owner.upgrade()else{return Ok(())};lean_bridge_host_runtime::owner::check_context()?;"
 				+"let id=self.ticket.replace(0);if id==0{return Ok(())}match unsafe{h.port.execute::<Infallible>("+(2*sync.length+j)+",&[[id,0,0]],"+decl+")}{"
 				+"Ok((_,false))|Err(HostCallError::Boundary(Fault::Closed))=>Ok(()),Err(HostCallError::Boundary(e))=>{self.ticket.set(id);Err(e)},_=>Err(Fault::Protocol)}}}"

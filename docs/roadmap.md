@@ -105,6 +105,10 @@ The [Rust object example](consume/rust.md#let-lean-call-your-rust-objects)
 shows why names matter when two arguments have the same type. One meter
 receives the call, and the returned dial keeps the other meter alive.
 
+The [Rust record example](consume/rust.md#pass-a-record-containing-your-rust-objects)
+shows which fields keep the original object alive and which return a copy.
+You can read that distinction in the help for each getter.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

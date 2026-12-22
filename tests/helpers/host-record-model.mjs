@@ -43,6 +43,30 @@ const record = {
 };
 const site = t => ({module: "Workshop", effect: "IO", parameters: [], result: t});
 
+test("Rust record constructors and help use the corresponding public field", () => {
+	const id = "a".repeat(64), [definition] = hostRecordTypes([site(record)], selection, [box]);
+	const entry = {...site(record), name: "rack", declaration: "Workshop.rack"};
+	const fn = {
+		name: entry.name, parameters: [], documentation: {summary: "Open the rack."}
+		, source: {declaration: entry.declaration, extensions: {}}
+	};
+	const pkg = {
+		ir: {types: [box]}, model: {kinds: [{...box, key: id}], members: []}
+		, entries: [entry], domainId: id, prefix: "lb_rust_host_" + id
+	};
+	const emit = () => rustHostFacade({...pkg, api: {types: [definition], declarations: [fn], assurance: []}});
+	definition.fields[0].documentation.summary = "The [active] meter.\n/// # Hidden";
+	const source = emit();
+	assert.ok(source.includes("pub fn new(primary_meter:&impl AsHost"));
+	assert.ok(source.includes("/// The \\[active］ meter. /// \\# Hidden"));
+	assert.ok(!source.includes("/// # Hidden"));
+	assert.ok(rustHostFacade(pkg).includes("pub fn new(x0:"));
+	definition.fields[0].name = "wrong_meter";
+	assert.throws(emit, /field differs/u);
+	definition.fields = [];
+	assert.throws(emit, /record differs/u);
+});
+
 test("public host records use the compiler's projections and declared host identities", () => {
 	const [definition] = hostRecordTypes([site(record), site(record)], selection, [box]);
 	assert.equal(definition.representation, "owned");

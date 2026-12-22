@@ -3,8 +3,55 @@ import assert from "node:assert/strict";
 import {copyFile,mkdir,mkdtemp,readFile,readdir,rename,rm,writeFile} from "node:fs/promises";
 import {homedir} from "node:os";
 import {join} from "node:path";
+import {canonicalJson, sha256} from "../../src/capsule/node.mjs";
 import {runNativeTool as run} from "./native-effect-consumers.mjs";
 import {installVerifiedRustCrate,rustLockPackages} from "./rust-task-install.mjs";
+
+// Use the installed crate and the same application types as the runtime
+// checks. No producer source or second implementation of the guide example.
+const inspectDocs = async ({worker, peer, src, cargo, ce, component, route, receipt, dest}) => {
+	const records = Boolean(peer);
+	const guide = await readFile("docs/consume/rust.md","utf8");
+	const heading = records ? "Pass a record containing your Rust objects" : "Call a function returned by Lean";
+	const snippet = guide.split("### " + heading + "\n")[1].split("```rust\n")[1].split("```")[0];
+	await run(cargo,["doc","--locked","--offline","--no-deps","-p",component],src,{...ce, RUSTDOCFLAGS: "-Dwarnings"});
+	const page = async name => {
+		const file = join(ce.CARGO_TARGET_DIR,"doc",component,"struct." + name + ".html");
+		return (await readFile(file,"utf8")).replace(/<[^>]*>/gu,"").replace(/\s+/gu," ");
+	};
+	const closure = await page(records ? "ReturnedChoose" : "ReturnedRemember");
+	assert.ok(closure.includes("value:") && closure.includes("on the binding thread"));
+	assert.ok(closure.includes("HostCallError::Boundary(Fault::Closed)"));
+	if(records)
+	{
+		const pair = await page("Pair");
+		assert.match(pair,/lead:.*sample:.*sequence:.*spare:/u);
+		assert.ok(pair.includes("after you drop the record"));
+		assert.ok(pair.includes("Changing it leaves the record unchanged"));
+		assert.equal(pair.includes("Original Rust application meter."),route === "reviewed");
+		assert.match(await page("Reading"),/held:.*source_meter:.*spare_bytes:/u);
+	}
+	await mkdir(join(src,"examples"));
+	await writeFile(join(src,"examples/guide.rs"), `#[allow(dead_code)]
+mod example {
+	include!("../src/main.rs");
+	pub fn run() -> Result<(), Box<dyn std::error::Error>> {
+		let api = Binding::<App>::new()?;
+		${records ? "let left = Meter::create(23); let right = Meter::create(9);" : ""}
+		${snippet}
+		api.close()?;
+		Ok(())
+	}
+}
+fn main() { example::run().unwrap(); }
+`);
+	await run(cargo,["run","--locked","--offline","--example","guide",...worker ? ["--features","worker"] : []],src,ce);
+	await mkdir(dest,{recursive: true});
+	await writeFile(join(dest,route + ".json"),canonicalJson({
+		route, receipt, guideSha256: sha256(snippet)
+		, types: records ? ["ReturnedChoose","Pair","Reading"] : ["ReturnedRemember"]
+	}));
+};
 
 /**
  * Install the verified component and runtime in a fresh offline Cargo project.
@@ -51,6 +98,8 @@ export const installRustHostApp=async options=>{
 	await run(cargo,["generate-lockfile","--offline"],src,ce);
 	const flags=worker?["--features","worker"]:[];
 	await run(cargo,["build","--locked","--offline","-j1",...flags],src,ce);
+	if(options.docs && env.LEAN_BRIDGE_RUST_VALUE_DOCS_OUTPUT)
+		await inspectDocs({worker, peer, src, cargo, ce, component, ...options.docs, dest: env.LEAN_BRIDGE_RUST_VALUE_DOCS_OUTPUT});
 	const bin=join(runtime,"application");await rename(join(target,"debug/host-consumer"),bin);
 	const isolate=async()=>{
 		for(const path of [src,target,ce.CARGO_HOME,vendor])await rm(path,{recursive: true,force: true});

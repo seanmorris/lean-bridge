@@ -294,6 +294,29 @@ The worker package also runs the example that awaits a callback and
 pulls one item from a stream. Compare the receipt hashes and method
 counts with the [recorded results](rust-host-evidence.json).
 
+## Check Rust records and returned functions
+
+With the same Cargo cache, run these tests separately. Each installs
+the Workshop package using an offline registry, generates Rustdoc with
+warnings treated as errors, and runs the corresponding Rust guide
+example with the application's own meter type.
+
+```sh
+out="$PWD/build/rust-values"
+LEAN_BRIDGE_RUST_VALUE_DOCS_OUTPUT="$out/record/docs" \
+LEAN_BRIDGE_RUST_HOST_RECORD_OUTPUT="$out/record/executions" \
+node --test tests/helpers/rust-host-record-installed.mjs
+LEAN_BRIDGE_RUST_VALUE_DOCS_OUTPUT="$out/closures/docs" \
+node --test tests/helpers/rust-host-closures-installed.mjs
+```
+
+The record test checks the constructor's field order, the difference
+between an object handle and a copy, and an author's description in the
+reviewed package. The returned-function test checks the binding lifetime
+and repeats the example in a package with worker support. The
+[results](rust-values-evidence.json) identify the installed receipts,
+the examples, and the types inspected.
+
 ## Check intervals in Java and Kotlin
 
 Use JDK 22, Kotlin 2.2.0, and Maven. Set `LEAN_BRIDGE_CONSUMER_MAVEN_FEED`

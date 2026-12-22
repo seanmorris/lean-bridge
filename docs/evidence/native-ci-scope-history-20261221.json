@@ -824,7 +824,7 @@
       "previousSha256": "4c767f974613b27914d592351015450c2b961beac5776ff48fd53b2d6842f782"
     },
     {
-      "currentSha256": "a13cf9a2334cbbed83f63df97edc5263c5c086fea8ab6172dd243e80befe43f0",
+      "currentSha256": "2efb71e00e88d9f1c9dd64b1e3e218cecec1c3058b2425708413df8d335dfa63",
       "edits": [
         {
           "current": "### Check an interval before calculating its width\n\nSuppose someone enters 10 as the lower endpoint and 3 as the upper one.\nBoth numbers fit in a `BigUint`. The problem is their order. The\n`intervals` example crate lets you check the pair before you calculate\nanything:\n\n```rust\nuse intervals::{Interval, checked::{CheckError, WidthInput}};\n\nfn main() -> Result<(), Box<dyn std::error::Error>> {\n    let range = Interval { lo: 3u32.into(), hi: 10u32.into() };\n    match WidthInput::try_new(&range) {\n        Ok(input) => println!(\"Width: {}\", input.call()?),\n        Err(CheckError::Rejected { code, path, .. }) => println!(\"{code}: {path:?}\"),\n        Err(CheckError::Bridge(error)) => return Err(error.into()),\n    }\n    Ok(())\n}\n```\n\nThis prints `Width: 7`. Swap the endpoints and you get the code\n`interval.reversed` and the field `hi`. For a table of intervals,\n`WidthsInput::try_new(&rows)` can report `[Index(1), Index(2), Field(\"hi\")]`:\nthe upper endpoint in the second row, third column. Indexes start at zero.\nIf the library fails to load, handle the bridge error separately. Changing\nthe endpoints won’t fix it.\n\n`WidthInput` borrows the interval. Rust prevents edits or moves while you\nstill need that borrow. Calling `input.call()` runs the ordinary function\nwith the original endpoints and checks them again. If you don’t need a\nseparate check, call `intervals::width(&range)` directly.\n\nOpen `width` in Rustdoc. The list under **Building** describes what Lean\nproved about accepting and preserving the endpoints. The **Calling** entry\ndescribes the width calculation. See the [installed Rust example](../../integrations/guarantees/consumers/intervals.rs)\nfor both failure and recovery. These input types are generated for copied\narguments with a validation entry point, not for callbacks or live handles.\n\n",
@@ -847,24 +847,39 @@
           "start": 8785
         },
         {
+          "current": "Here, `remember` keeps a handle to `first`. The `value` argument in the\ntooltip for `call` is the meter you pass each time. This example reads\nboth meters and returns the first one.\n\nYou can call the function repeatedly on the binding thread. Drop it or\ncall `close()` to release its handle. Closing or dropping the binding\nalso disables its functions. A call already inside a member can finish,\nbut the next call returns `HostCallError::Boundary(Fault::Closed)`.\nThe function is not `Send`, so Rust won't let you move it to another thread.\n",
+          "previous": "The function can be called repeatedly on the binding thread. Dropping it\nreleases its capture; call `close()` to release it earlier. Closing or dropping\nthe binding revokes its functions. A call already inside a member can finish,\nbut a later call returns `HostCallError::Boundary(Fault::Closed)`.\nThe function is not `Send` and does not keep a discarded binding alive.\n",
+          "start": 10466
+        },
+        {
+          "current": "Hover over `Pair::new` in the Gauge package. The signature names four\nfields in order: `lead`, `sample`, `sequence`, and `spare`. The record\nkeeps handles to the two meters and owns the byte vector and the number.\nHere, `flip` exchanges the meters and advances the sequence:\n",
+          "previous": "The generated record constructor takes your original objects by reference.\nFor example, the Gauge package accepts two application-owned meters, a byte\nvector, and a natural number:\n",
+          "start": 11056
+        },
+        {
+          "current": "The [installed guide checks](../../integrations/guarantees/consumers/README.md#check-rust-records-and-returned-functions)\nrun both examples and inspect the help for each field and returned function.\n",
+          "previous": "",
+          "start": 12084
+        },
+        {
           "current": "#### Where to handle an error\n\nRead the return type from the outside in. In `task_lab::checked`, each\nquestion mark handles a different failure. The last `Result` is the\nvalue the task computed.\n\n| Expression | What can go wrong |\n| --- | --- |\n| `checked(true, false, \"item\")?` | Lean declines to start the task. You get `Error::Start` and no task to await. |\n| `task.await?` | The task can fail to finish. For example, canceling it before you await it gives `Error::Boundary(Fault::Cancelled)`. |\n| `value` | Starting with `checked(false, true, \"item\")` gives an inner `Err(\"item\")` after both steps succeed. This is Lean’s `Except` value. |\n\nThe generated help for each function explains when to handle its errors.\nFor example, a task that accepts a retained callback can report a startup\nfailure **on await**, because Lean can call your code while starting up.\nThe [installed examples](../../integrations/guarantees/consumers/README.md#check-rust-tasks-and-iterators)\nrun both package versions and inspect their Rustdoc pages.\nThe [earlier task results](../evidence/rust-tasks-20261122.json) record the original release checks.\n",
           "previous": "The [installed Rust task evidence](../evidence/rust-tasks-20261122.json) records both source routes, the exact archives, and the checks made by a consumer using both crates.\n",
-          "start": 15051
+          "start": 15515
         },
         {
           "current": "#### Check a transfer before committing to it\n\nIn a new build of the transfer example, import `owned_transfers::checked`.\nThe difference between the two calls is visible in their signatures:\n\n```rust\nchecked::retain_ticket(&ticket)?;           // Check without moving the ticket.\nlet received = retain_ticket(&mut ticket)?; // Give Lean the original ticket.\n```\n\nThe check returns `Result<(), Error>`. Use it when you want to report a\nproblem before submitting a group of tickets. The real call checks again,\nso skip the first line if you’re ready to transfer them immediately.\n\nFor example, `bundle` takes ownership of both a primary ticket and a list\nof peers. If the same ticket appears in both arguments, `checked::bundle`\nreturns `Error::InvalidArgument`. You can still use the ticket. If two\nentries in the peer list refer to one ticket, they move together.\nSee the [transfer client](../../integrations/guarantees/consumers/transfer.rs)\nfor both cases.\n\n",
           "previous": "",
-          "start": 40308
+          "start": 40772
         },
         {
           "current": "The [borrow client](../../integrations/guarantees/consumers/borrow.rs)\nchecks a view, closes its last owner, and then tries to read the view.\nThe read returns `Error::Closed`. The earlier check didn’t extend the\nview’s lifetime. Rustdoc names the argument that keeps each result alive.\nYou can’t transfer that owner in the same call that borrows from it,\neven through another view.\n\n",
           "previous": "",
-          "start": 42957
+          "start": 43421
         },
         {
           "current": "#### Find a rejected callback value\n\nIn the [Rust callback example](../../integrations/guarantees/consumers/callbacksubtypes.rs),\nLean expects a positive number. There are two places you can give it\nzero: the fallback you supply up front or the reply your callback returns.\nThe checked API tells you which one failed.\n\n```rust\nuse callbacksubtypes::{checked, with_recovery, BigUint};\n\nfn main() -> Result<(), checked::CheckError> {\n    let reply = |_: BigUint| Ok(0u32.into());\n    let callback = with_recovery(reply, 1u32.into());\n    checked::validate_call_host(&callback)?; // Checks the fallback, not the reply.\n    match checked::call_host(callback) {\n        Err(checked::CheckError::Rejected { code, .. }) => println!(\"{code}\"),\n        Err(error) => return Err(error),\n        Ok(value) => println!(\"{value}\"),\n    }\n    Ok(())\n}\n```\n\nThis prints `validation.callback.result`. Change the fallback to zero\nand the first check returns `validation.callback.recovery` without\nrunning the callback. You can skip that first check if you’re ready to\nmake the call. An error returned by your own code stays inside\n`CheckError::Bridge`.\n\nFor a function returned by Lean, use `call_checked`. If the second item\nin a list is `Some(0)`, the example reports `validation.closure.argument`\nat argument 0 with the path `[Index(1), Field(\"value\")]`. Indexes start\nat zero. Correct the item and use the same function again.\n\n",
           "previous": "",
-          "start": 61272
+          "start": 61736
         }
       ],
       "path": "docs/consume/rust.md",
@@ -1089,7 +1104,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "99d6d738478cbfd200a92f7360f95484fa9b66403bf0c93880c1cf0e4bc497bb",
+      "currentSha256": "85272f4c8ea169d8d5618122aec09546841d653d35793f8c547d35c02cdc1e44",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -1967,7 +1982,7 @@
           "start": 222557
         },
         {
-          "current": "          \"sha256\": \"a13cf9a2334cbbed83f63df97edc5263c5c086fea8ab6172dd243e80befe43f0\"\n",
+          "current": "          \"sha256\": \"2efb71e00e88d9f1c9dd64b1e3e218cecec1c3058b2425708413df8d335dfa63\"\n",
           "previous": "          \"sha256\": \"b4f6805a14b6127bea1ebb6373d955f97cfface3fd6a1567380dc081d2b7bf79\"\n",
           "start": 222707
         },
@@ -9390,6 +9405,23 @@
       "previousSha256": "caeccafaa2add7cb2cea7ba432bb20a1282bf00d4113c602cf200047a996f795"
     },
     {
+      "currentSha256": "9c8db57e9d3491befa2f0464d8d22aa112b03150a1d7c3e468b24772a4cf11e8",
+      "edits": [
+        {
+          "current": "/**\n * Derive the public field name from its checked Lean projection.\n *\n * @param s - Field name from the Lean declaration.\n */\nexport const hostRecordFieldName = s => s.replace(/([A-Z]+)([A-Z][a-z])/gu, \"$1_$2\").replace(/([a-z0-9])([A-Z])/gu, \"$1_$2\").toLowerCase();\n",
+          "previous": "const snake = s => s.replace(/([A-Z]+)([A-Z][a-z])/gu, \"$1_$2\").replace(/([a-z0-9])([A-Z])/gu, \"$1_$2\").toLowerCase();\n",
+          "start": 487
+        },
+        {
+          "current": "\t\t\treturn {name: hostRecordFieldName(f.name), type: f.type, mutability: \"immutable\", documentation: doc(\"Field \" + f.projection + \".\")};\n",
+          "previous": "\t\t\treturn {name: snake(f.name), type: f.type, mutability: \"immutable\", documentation: doc(\"Field \" + f.projection + \".\")};\n",
+          "start": 4333
+        }
+      ],
+      "path": "src/analyze/host-records.mjs",
+      "previousSha256": "77fe807c06d0949653445d5729f7def37653e58ca9e2960be53a187ee83b7124"
+    },
+    {
       "currentSha256": "f82c5108fd38b70710449c8cb2d01ae0e03cb31940af52265bb684f87ab1482b",
       "edits": [
         {
@@ -11484,7 +11516,7 @@
       "previousSha256": "023e04388229e75641395f20152bb6f9ceb52f46a583f0fd72250c80ceab2ec9"
     },
     {
-      "currentSha256": "c8096b7efd43e1700c6529c9cfa2587d85f5b5ee3fd6b9a3e2b791e614edf673",
+      "currentSha256": "a41f69e7bf3ec531f9dd3741754d8ee478ee3ba8f804f0f8daa670a0eea4c5cd",
       "edits": [
         {
           "current": "import { parameterNamesKey } from \"../../binding-ir/public-parameters.mjs\";\nimport { rustNames } from \"./checked.mjs\";\nimport { rustEntryDocs } from \"./task-crate.mjs\";\n",
@@ -11502,38 +11534,85 @@
           "start": 4000
         },
         {
+          "current": "\tconst {records,definitions}=rustHostRecords(sync,{ident,ref,track,subject,encode,readScalar,typeNames,api: pkg.api});\n",
+          "previous": "\tconst {records,definitions}=rustHostRecords(sync,{ident,ref,track,subject,encode,readScalar,typeNames});\n",
+          "start": 7649
+        },
+        {
           "current": "\t\tconst { names: params, docs, bind } = signature(e);\n\t\tconst ps=args.map((v,i)=>params[i]+\":\"+(v?.ty?\"&\"+v.ty:parameter(v)));\n",
           "previous": "\t\tconst ps=args.map((v,i)=>\"v\"+i+\":\"+(v?.ty?\"&\"+v.ty:parameter(v)));\n",
-          "start": 8377
+          "start": 8390
         },
         {
           "current": "\t\tconst prepare=bind+(args.some(v=>v?.ty)?\"let mut scratch=Scratch::default();\":scratch(args));\n",
           "previous": "\t\tconst prepare=args.some(v=>v?.ty)?\"let mut scratch=Scratch::default();\":scratch(args);\n",
-          "start": 8583
+          "start": 8596
         },
         {
           "current": "\t\t\texports.push(docs+\"pub fn \"+n+\"(&self\"+(ps.length?\",\"+ps.join(\",\"):\"\")+\")->Result<\"+record.ty+\",HostCallError>{\"+prepare+\"let ws=[\"+ws.join(\",\")+\"];\"\n",
           "previous": "\t\t\texports.push(\"pub fn \"+n+\"(&self\"+(ps.length?\",\"+ps.join(\",\"):\"\")+\")->Result<\"+record.ty+\",HostCallError>{\"+prepare+\"let ws=[\"+ws.join(\",\")+\"];\"\n",
-          "start": 8746
+          "start": 8759
+        },
+        {
+          "current": "\t\t\t\t+(pkg.api ? \"\\n/// Call this function on the binding thread while the binding is open.\\n\" : \"\")\n\t\t\t\t+\"pub fn call(&self,\"+(pkg.api ? \"value\" : \"v0\")+\":\"+parameter(a)+\")->Result<\"+r.ty+\",HostCallError>{\"\n\t\t\t\t+(pkg.api ? \"let v0=value;\" : \"\")\n",
+          "previous": "\t\t\t\t+\"pub fn call(&self,v0:\"+parameter(a)+\")->Result<\"+r.ty+\",HostCallError>{\"\n",
+          "start": 9704
+        },
+        {
+          "current": "\t\t\t\t+(pkg.api ? \"\\n/// Release the captured values. After close succeeds, calling again returns HostCallError::Boundary(Fault::Closed).\\n\" : \"\")\n",
+          "previous": "",
+          "start": 10277
         },
         {
           "current": "\t\t\texports.push(docs+\"pub fn \"+n+\"(&self\"+(ps.length?\",\"+ps.join(\",\"):\"\")+\")->Result<\"+cls+\"<H>,HostCallError>{\"+prepare+\"let ws=[\"+ws.join(\",\")+\"];\"\n",
           "previous": "\t\t\texports.push(\"pub fn \"+n+\"(&self\"+(ps.length?\",\"+ps.join(\",\"):\"\")+\")->Result<\"+cls+\"<H>,HostCallError>{\"+prepare+\"let ws=[\"+ws.join(\",\")+\"];\"\n",
-          "start": 10639
+          "start": 10963
         },
         {
           "current": "\t\texports.push(docs+\"pub fn \"+n+\"(&self\"+(ps.length?\",\"+ps.join(\",\"):\"\")+\")->Result<\"+ret.ty+\",HostCallError<\"+(err?err.ty:\"Infallible\")+\">>{\"\n",
           "previous": "\t\texports.push(\"pub fn \"+n+\"(&self\"+(ps.length?\",\"+ps.join(\",\"):\"\")+\")->Result<\"+ret.ty+\",HostCallError<\"+(err?err.ty:\"Infallible\")+\">>{\"\n",
-          "start": 11146
+          "start": 11470
         },
         {
           "current": "\tconst workers=pkg.wire?rustHostWorkers(pkg,{signature,track,ref,subject,readScalar,encode,primitive,isBig,names,name: s=>ident(cIdentifier(s))}):null;\n",
           "previous": "\tconst workers=pkg.wire?rustHostWorkers(pkg,{track,ref,subject,readScalar,encode,primitive,isBig,names,name: s=>ident(cIdentifier(s))}):null;\n",
-          "start": 11617
+          "start": 11941
         }
       ],
       "path": "src/backends/rust/host-facade.mjs",
       "previousSha256": "2bbbfeb097c4c25293c694c78122cc716060640f75a839ef57e23d6cf5b99c67"
+    },
+    {
+      "currentSha256": "18dbf2e4d4178e09c2e01962140b9ec744248f2766b063089fde9d2d87158ae4",
+      "edits": [
+        {
+          "current": "import {hostRecordFieldName} from \"../../analyze/host-records.mjs\";\nimport {editorText} from \"../../binding-ir/editor-docs.mjs\";\nimport {rustDoc} from \"./checked.mjs\";\n",
+          "previous": "",
+          "start": 145
+        },
+        {
+          "current": "\t\tconst apiType = o.api?.types.find(d => d.kind === \"record\" && d.source.declaration === t.declaration);\n\t\tif(o.api && apiType?.fields.length !== t.fields.length)\n\t\t\tthrow new TypeError(\"Rust host record differs from its public fields: \" + t.declaration);\n",
+          "previous": "",
+          "start": 1070
+        },
+        {
+          "current": "\t\t\tif(apiType && apiType.fields[i].name !== hostRecordFieldName(f.name))\n\t\t\t\tthrow new TypeError(\"Rust host field differs from its public name: \" + f.projection);\n\t\t\tconst param = apiType ? getter : \"x\" + i;\n\t\t\treturn {key: \"lb_field_\" + i, getter, param, n, object, type: subject(n, \"H\", \"HostRef\")};\n",
+          "previous": "\t\t\treturn {key: \"lb_field_\" + i, getter, n, object, type: subject(n, \"H\", \"HostRef\")};\n",
+          "start": 1623
+        },
+        {
+          "current": "\t\tconst params = fields.map(f => f.param + \":\" + (f.object ? \"&impl AsHost<H::Object\" + f.n + \">\" : f.type)).join(\",\");\n\t\tconst init = fields.map(f => f.key + \":\" + f.param + (f.object ? \".host_ref()\" : \"\")).join(\",\");\n",
+          "previous": "\t\tconst params = fields.map((f, i) => \"x\" + i + \":\" + (f.object ? \"&impl AsHost<H::Object\" + f.n + \">\" : f.type)).join(\",\");\n\t\tconst init = fields.map((f, i) => f.key + \":x\" + i + (f.object ? \".host_ref()\" : \"\")).join(\",\");\n",
+          "start": 1997
+        },
+        {
+          "current": "\t\tconst getters = fields.map((f, i) => {\n\t\t\tconst method = \"pub fn \" + f.getter + \"(&self)->\" + f.type + \"{self.\" + f.key + \".clone()}\";\n\t\t\tif(!apiType) return method;\n\t\t\tconst {summary, details} = apiType.fields[i].documentation;\n\t\t\tconst notes = [summary, details].filter(Boolean).map(editorText);\n\t\t\tnotes.push(f.object ? \"This handle keeps the same application object alive after you drop the record.\"\n\t\t\t\t: \"This returns a copy. Changing it leaves the record unchanged.\");\n\t\t\treturn notes.map(rustDoc).join(\"\\n\") + \"\\n\" + method;\n\t\t}).join(\"\\n\");\n\t\tconst docs = apiType ? \"\\n/// The record keeps a handle to each object. It owns the other fields.\\n\" : \"\";\n\t\tdefinitions.push(\"pub struct \" + name + \"<H:Host>{\" + values + \"} impl<H:Host> \" + name + \"<H>{\" + docs + \"pub fn new(\" + params + \")->Self{Self{\" + init + \"}}\" + (apiType ? \"\\n\" : \"\") + getters + \"}\"\n",
+          "previous": "\t\tconst getters = fields.map(f => \"pub fn \" + f.getter + \"(&self)->\" + f.type + \"{self.\" + f.key + \".clone()}\").join(\"\\n\");\n\t\tdefinitions.push(\"pub struct \" + name + \"<H:Host>{\" + values + \"} impl<H:Host> \" + name + \"<H>{pub fn new(\" + params + \")->Self{Self{\" + init + \"}}\" + getters + \"}\"\n",
+          "start": 2298
+        }
+      ],
+      "path": "src/backends/rust/host-records.mjs",
+      "previousSha256": "60c75d1ed8811b9a8a3865f4e63dd1bab7e3c6ac45dee30e895e5e8594333f22"
     },
     {
       "currentSha256": "5f5e9f5767a958ce152a87ea2d5bcd4b85e94e2820394fd9b6aa7e8da17627b8",
@@ -13240,12 +13319,17 @@
       "previousSha256": "4f2623f11b49a56ee2f102762ad9cc298afbb6af51e56b08e611e6b7564e9914"
     },
     {
-      "currentSha256": "480b526fc431a5ae07021a71043c7acf3352108944eb2b46f0e643abbab13847",
+      "currentSha256": "75e0037f0ff1e1e2a07d21bdc91d622ec3aeb9843082c1efc03d5be6548d00d4",
       "edits": [
         {
           "current": "test(\"Rust binding names do not capture positional slots or collide after escaping\", () => {\n\tconst id = \"a\".repeat(64), result = {kind: \"primitive\", name: \"uint32\"};\n\tconst parameters = [\"v1\", \"v0\", \"box\", \"box_\", \"self\", \"scratch\"].map(name => ({name, type: result}));\n\tconst entry = {name: \"combine\", declaration: \"Meter.combine\", effect: \"IO\", parameters, result};\n\tconst d = {\n\t\tname: entry.name, parameters\n\t\t, source: {declaration: entry.declaration, extensions: {}}\n\t\t, documentation: {summary: \"Combine two readings.\"}\n\t};\n\tconst pkg = {\n\t\tir: {types: []}, model: {kinds: [], members: []}, entries: [entry]\n\t\t, domainId: id, prefix: \"lb_rust_host_\" + id\n\t};\n\tconst emit = params => rustHostFacade({...pkg, api: {declarations: [{...d, parameters: params}], assurance: []}});\n\tconst generated = emit(parameters);\n\tassert.ok(generated.includes(\"/// Combine two readings.\"));\n\tassert.ok(generated.includes(\"let (v0,v1,v2,v3,v4,v5,)=(v1,v0,box__2,box_,self_,scratch,);\"));\n\tassert.ok(rustHostFacade(pkg).includes(\"combine(&self,v0:u32,v1:u32\"));\n\tassert.throws(() => emit(parameters.slice(1)), /signature differs/u);\n});\n\n",
           "previous": "",
           "start": 1016
+        },
+        {
+          "current": "test(\"Rust record constructors and help use the corresponding public field\", () => {\n\tconst id = \"a\".repeat(64), [definition] = hostRecordTypes([site(record)], selection, [box]);\n\tconst entry = {...site(record), name: \"rack\", declaration: \"Workshop.rack\"};\n\tconst fn = {\n\t\tname: entry.name, parameters: [], documentation: {summary: \"Open the rack.\"}\n\t\t, source: {declaration: entry.declaration, extensions: {}}\n\t};\n\tconst pkg = {\n\t\tir: {types: [box]}, model: {kinds: [{...box, key: id}], members: []}\n\t\t, entries: [entry], domainId: id, prefix: \"lb_rust_host_\" + id\n\t};\n\tconst emit = () => rustHostFacade({...pkg, api: {types: [definition], declarations: [fn], assurance: []}});\n\tdefinition.fields[0].documentation.summary = \"The [active] meter.\\n/// # Hidden\";\n\tconst source = emit();\n\tassert.ok(source.includes(\"pub fn new(primary_meter:&impl AsHost\"));\n\tassert.ok(source.includes(\"/// The \\\\[active］ meter. /// \\\\# Hidden\"));\n\tassert.ok(!source.includes(\"/// # Hidden\"));\n\tassert.ok(rustHostFacade(pkg).includes(\"pub fn new(x0:\"));\n\tdefinition.fields[0].name = \"wrong_meter\";\n\tassert.throws(emit, /field differs/u);\n\tdefinition.fields = [];\n\tassert.throws(emit, /record differs/u);\n});\n\n",
+          "previous": "",
+          "start": 2593
         }
       ],
       "path": "tests/helpers/host-record-model.mjs",
@@ -13596,6 +13680,45 @@
       "previousSha256": "f5fd1771a2a7b63cd19d4a9403f0533289f364e19a5a07765de2c0bc00f3e793"
     },
     {
+      "currentSha256": "7cb9b3360b035f43eab703aa0030819605e0520266d14b5142104f070d192ac4",
+      "edits": [
+        {
+          "current": "const exercise=async (root,out,receipt,worker,env,docs)=>{\n\tconst {temp,src,runtime,cargo,ce,bin,isolate}=await installRustHostApp({root,out,receipt,worker,env,docs,source: \"tests/fixtures/rust-host-closures/consumer.rs\"});\n",
+          "previous": "const exercise=async (root,out,receipt,worker,env)=>{\n\tconst {temp,src,runtime,cargo,ce,bin,isolate}=await installRustHostApp({root,out,receipt,worker,env,source: \"tests/fixtures/rust-host-closures/consumer.rs\"});\n",
+          "start": 795
+        },
+        {
+          "current": "\t\tawait exercise(root,out,receipt,route===\"worker\",env,{route,receipt: result.receiptSha256});\n",
+          "previous": "\t\tawait exercise(root,out,receipt,route===\"worker\",env);\n",
+          "start": 4705
+        }
+      ],
+      "path": "tests/helpers/rust-host-closures-installed.mjs",
+      "previousSha256": "8feda4516ec8899dd8b9656f04ff607ffbeac03fa5443ae339b768f953aac9ee"
+    },
+    {
+      "currentSha256": "aa883cf366cdc6db18dd554afd8bb19cc35dab529ebd809ed535e7ee264ff18d",
+      "edits": [
+        {
+          "current": "import {canonicalJson, sha256} from \"../../src/capsule/node.mjs\";\n",
+          "previous": "",
+          "start": 293
+        },
+        {
+          "current": "// Use the installed crate and the same application types as the runtime\n// checks. No producer source or second implementation of the guide example.\nconst inspectDocs = async ({worker, peer, src, cargo, ce, component, route, receipt, dest}) => {\n\tconst records = Boolean(peer);\n\tconst guide = await readFile(\"docs/consume/rust.md\",\"utf8\");\n\tconst heading = records ? \"Pass a record containing your Rust objects\" : \"Call a function returned by Lean\";\n\tconst snippet = guide.split(\"### \" + heading + \"\\n\")[1].split(\"```rust\\n\")[1].split(\"```\")[0];\n\tawait run(cargo,[\"doc\",\"--locked\",\"--offline\",\"--no-deps\",\"-p\",component],src,{...ce, RUSTDOCFLAGS: \"-Dwarnings\"});\n\tconst page = async name => {\n\t\tconst file = join(ce.CARGO_TARGET_DIR,\"doc\",component,\"struct.\" + name + \".html\");\n\t\treturn (await readFile(file,\"utf8\")).replace(/<[^>]*>/gu,\"\").replace(/\\s+/gu,\" \");\n\t};\n\tconst closure = await page(records ? \"ReturnedChoose\" : \"ReturnedRemember\");\n\tassert.ok(closure.includes(\"value:\") && closure.includes(\"on the binding thread\"));\n\tassert.ok(closure.includes(\"HostCallError::Boundary(Fault::Closed)\"));\n\tif(records)\n\t{\n\t\tconst pair = await page(\"Pair\");\n\t\tassert.match(pair,/lead:.*sample:.*sequence:.*spare:/u);\n\t\tassert.ok(pair.includes(\"after you drop the record\"));\n\t\tassert.ok(pair.includes(\"Changing it leaves the record unchanged\"));\n\t\tassert.equal(pair.includes(\"Original Rust application meter.\"),route === \"reviewed\");\n\t\tassert.match(await page(\"Reading\"),/held:.*source_meter:.*spare_bytes:/u);\n\t}\n\tawait mkdir(join(src,\"examples\"));\n\tawait writeFile(join(src,\"examples/guide.rs\"), `#[allow(dead_code)]\nmod example {\n\tinclude!(\"../src/main.rs\");\n\tpub fn run() -> Result<(), Box<dyn std::error::Error>> {\n\t\tlet api = Binding::<App>::new()?;\n\t\t${records ? \"let left = Meter::create(23); let right = Meter::create(9);\" : \"\"}\n\t\t${snippet}\n\t\tapi.close()?;\n\t\tOk(())\n\t}\n}\nfn main() { example::run().unwrap(); }\n`);\n\tawait run(cargo,[\"run\",\"--locked\",\"--offline\",\"--example\",\"guide\",...worker ? [\"--features\",\"worker\"] : []],src,ce);\n\tawait mkdir(dest,{recursive: true});\n\tawait writeFile(join(dest,route + \".json\"),canonicalJson({\n\t\troute, receipt, guideSha256: sha256(snippet)\n\t\t, types: records ? [\"ReturnedChoose\",\"Pair\",\"Reading\"] : [\"ReturnedRemember\"]\n\t}));\n};\n\n",
+          "previous": "",
+          "start": 511
+        },
+        {
+          "current": "\tif(options.docs && env.LEAN_BRIDGE_RUST_VALUE_DOCS_OUTPUT)\n\t\tawait inspectDocs({worker, peer, src, cargo, ce, component, ...options.docs, dest: env.LEAN_BRIDGE_RUST_VALUE_DOCS_OUTPUT});\n",
+          "previous": "",
+          "start": 5744
+        }
+      ],
+      "path": "tests/helpers/rust-host-installed-app.mjs",
+      "previousSha256": "7b332cadb09c696c929c9d2671359b4b11d13370ed3803cb8a0087d11c1cd6c2"
+    },
+    {
       "currentSha256": "89ab30f0589445aada7597051dfa2c06bb9a2452087e16a3aa25e6d319f74c9a",
       "edits": [
         {
@@ -13611,6 +13734,18 @@
       ],
       "path": "tests/helpers/rust-host-packages.mjs",
       "previousSha256": "de7af5e3e5832b5afd561f3a5979aa91724709fa3d7bc7e4c102fd6e390def14"
+    },
+    {
+      "currentSha256": "2c24b894242920d9b77fb20985af79ba18fb018e7b4f3a83bdbaf56019919ced",
+      "edits": [
+        {
+          "current": "\t\tconst app=await installRustHostApp({root,out,receipt,env,source,peer,docs: {route,receipt: result.receiptSha256}});\n",
+          "previous": "\t\tconst app=await installRustHostApp({root,out,receipt,env,source,peer});\n",
+          "start": 4535
+        }
+      ],
+      "path": "tests/helpers/rust-host-record-installed.mjs",
+      "previousSha256": "769792a4ea08419e4f95081fcb3f593b7be80949350b3ec4035e657a147090b7"
     },
     {
       "currentSha256": "fe024c948f327cfe94f94dafc31e7f9fbe86baf08a7081b3e6bd94838ef3d505",
