@@ -172,6 +172,7 @@
           componentEngineSourceBoundary = builtins.fromJSON (builtins.readFile ./nix/component-engine-source-boundary.json);
           npmEffectsEngineSourceBoundary = builtins.fromJSON (builtins.readFile ./nix/npm-effects-engine-source-boundary.json);
           phpWasmEngineSourceBoundary = builtins.fromJSON (builtins.readFile ./nix/php-wasm-engine-source-boundary.json);
+          taskSdkSourceBoundary = builtins.fromJSON (builtins.readFile ./nix/task-sdk-source-boundary.json);
           perlEngineSourceBoundary = builtins.fromJSON (builtins.readFile ./nix/perl-engine-source-boundary.json);
           # The native engine: one locked definition that native Nix runs directly and the
           # Docker builder runs through its entrypoint. `profile` names the targets its tools
@@ -292,6 +293,26 @@
                 then includedDirectory || parentDirectory || parentFile
                 else includedDirectory || builtins.elem relative coreSourceBoundary.includedFiles;
           };
+          # The threaded SDK's inputs: the core runtime sources plus the two SDK scripts, the
+          # threaded C sources they compile, and the reviewed Init source manifest.
+          taskSdkSource = builtins.path {
+            name = "lean-bridge-task-sdk-source";
+            path = self;
+            filter = path: type:
+              let
+                relative = relativeSourcePath path;
+                includedDirectory = pkgs.lib.any (directory: isWithin directory relative)
+                  taskSdkSourceBoundary.includedDirectoryPrefixes;
+                parentDirectory = relative == "" || pkgs.lib.any
+                  (directory: pkgs.lib.hasPrefix "${relative}/" directory)
+                  taskSdkSourceBoundary.includedDirectoryPrefixes;
+                parentFile = relative == "" || pkgs.lib.any
+                  (file: pkgs.lib.hasPrefix "${relative}/" file)
+                  taskSdkSourceBoundary.includedFiles;
+              in if type == "directory"
+                then includedDirectory || parentDirectory || parentFile
+                else includedDirectory || builtins.elem relative taskSdkSourceBoundary.includedFiles;
+          };
           componentEngineSource = builtins.path {
             name = "lean-bridge-component-engine-source";
             path = self;
@@ -403,6 +424,61 @@
                 "$out/cmake/lib/lean/"
               cp -a "$runtime_root/source/src/include/." "$out/source/src/include/"
               cp "$runtime_root/source/.lean-wasm-patched" "$runtime_root/source/LICENSE" "$out/source/"
+              runHook postInstall
+            '';
+          };
+
+          # The threaded npm author SDK, built with the npm engine's own Emscripten so its recorded
+          # compiler is the one that compiles task packages (javascript-wasm-task-component.mjs
+          # refuses any other). The same three steps as CI: the threaded-task Lean runtime, the
+          # pinned Init archive, then the SDK.
+          task-sdk = pkgs.stdenvNoCC.mkDerivation {
+            pname = "lean-bridge-task-sdk";
+            version = "0.0.0";
+            src = taskSdkSource;
+            nativeBuildInputs = with pkgs; [
+              bash
+              cmake
+              file
+              gawk
+              git
+              gnumake
+              gnused
+              nodejs_22
+              patch
+              python3
+              libuv
+              llvm
+            ];
+
+            dontConfigure = true;
+            buildPhase = ''
+              runHook preBuild
+              export LEAN_WASM_HOST_LEAN_PREFIX='${wasmToolchain.leanHost}'
+              export LEAN_WASM_LEAN_SOURCE='${wasmToolchain.leanSource}'
+              export LEAN_WASM_LIBUV_SOURCE='${wasmToolchain.libuvSource}'
+              export LEAN_WASM_EMSDK='${wasmToolchain.emsdk}'
+              export LEAN_WASM_RUNTIME_PROFILE=threaded-task
+              export EM_CACHE="$TMPDIR/emscripten-cache"
+              cp -a '${wasmToolchain.emscriptenUpstream}/emscripten/cache' "$EM_CACHE"
+              chmod -R u+w "$EM_CACHE"
+              bash scripts/build-lean-runtime.sh
+              core=$(find build/lean-runtime -mindepth 1 -maxdepth 1 -type d -name '*+core' -print -quit)
+              if [ -z "$core" ]; then
+                echo "threaded-task Lean runtime was not built" >&2
+                exit 1
+              fi
+              node scripts/prepare-javascript-task-init.mjs '${wasmToolchain.leanSource}' "$core" '${wasmToolchain.emsdk}' "$TMPDIR/task-init"
+              LEAN_BRIDGE_JS_EMSDK='${wasmToolchain.emsdk}' LEAN_BRIDGE_JS_THREAD_CORE="$core" \
+                LEAN_BRIDGE_JS_THREAD_INIT="$TMPDIR/task-init/libTaskInit.a" \
+                node scripts/prepare-javascript-task-sdk.mjs "$TMPDIR/task-sdk"
+              runHook postBuild
+            '';
+
+            installPhase = ''
+              runHook preInstall
+              mkdir -p "$out"
+              cp -a "$TMPDIR/task-sdk/." "$out/"
               runHook postInstall
             '';
           };
@@ -598,7 +674,7 @@
           # npm packages with synchronous IO or host imports build here, from an empty environment
           # with the component engine's pinned Lean, Emscripten and Lean runtime. The shared runtime
           # the package embeds arrives beside the request, pinned by hash. Emscripten writes to its
-          # cache, so each run gets a private copy. Threaded tasks are not built here yet.
+          # cache, so each run gets a private copy. Threaded packages use the flake's task-sdk.
           npm-effects-build-engine = let
             engineInputs = [
               pkgs.nodejs_22 pkgs.python3 pkgs.bash pkgs.coreutils pkgs.gnutar pkgs.gzip
@@ -637,6 +713,7 @@
                 LEAN_BRIDGE_LEAN_PREFIX='${wasmToolchain.leanHost}' \
                 LEAN_BRIDGE_JS_EMSDK='${wasmToolchain.emsdk}' \
                 LEAN_BRIDGE_JS_TARGET_RUNTIME='${component-runtime}' \
+                LEAN_BRIDGE_JS_TASK_INPUTS='${task-sdk}' \
                 LEAN_BRIDGE_EMCC='${wasmToolchain.emsdk}/upstream/emscripten/emcc' \
                 '${pkgs.nodejs_22}/bin/node' '${engineSource}/scripts/run-npm-effects-engine.mjs' "$@"
             '';

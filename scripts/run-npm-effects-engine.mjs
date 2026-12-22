@@ -5,7 +5,7 @@
  * `--request REQUEST --component SOURCE --output NEW_DIRECTORY [--engine ROOT] [--backend NAME]`
  * builds the npm package of a project with synchronous IO or host imports. The request is
  * closed, and the engine recomputes the configuration, source tree, and Lake snapshot hashes it
- * names before compiling anything. Threaded tasks are not built here yet.
+ * names before compiling anything. Tasks and async iterators use the flake's threaded SDK.
  *
  * @file
  */
@@ -67,8 +67,11 @@ if(inventory.configurationRecord.sha256 !== request.configurationSha256 || inven
 	throw new Error("The source given to the npm effects engine differs from the source the build request pinned");
 const record = await readExportConfiguration(projectRoot);
 if(record.sha256 !== request.configurationSha256) throw new Error("The export configuration changed after the request was checked");
-if(record.configuration.taskExports?.length || record.configuration.asyncIterators?.length)
-	throw new Error("The npm effects engine does not build threaded tasks yet");
+// Tasks and async iterators build against the flake's threaded SDK, made with this engine's
+// Emscripten so the compiler it records is the one compiling here.
+const threaded = Boolean(record.configuration.taskExports?.length || record.configuration.asyncIterators?.length);
+if(threaded && !process.env.LEAN_BRIDGE_JS_TASK_INPUTS)
+	throw new Error("The npm effects engine needs LEAN_BRIDGE_JS_TASK_INPUTS, the flake's threaded SDK, to build tasks");
 
 // Inside the engine the only tools are the engine's own, so its host route is the locked build.
 const policy = resolveBuildPolicy({ environment: { LEAN_BRIDGE_BUILD_BACKEND: "host" }, routes: ["npm-effects"] });
@@ -81,7 +84,7 @@ const result = await buildJavaScriptIOProject({
 	, runner: processBuildRunner
 	, cache: { policy: "off", directory: null }
 	, record
-	, threaded: false
+	, threaded
 	, lakeSnapshot: snapshot
 	, policy
 	, onProgress: event => process.stderr.write(`${event.message}\n`)

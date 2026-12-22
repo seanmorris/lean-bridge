@@ -76,8 +76,8 @@ export const buildRouteCapabilities = Object.freeze({
 	"universal-fixture": Object.freeze({ label: "The reference release", isolated: true, host: false })
 	, "primitive-npm": Object.freeze({ label: "An npm package of primitive values", isolated: true, host: false })
 	, "owned-npm": Object.freeze({ label: "An owned npm package", isolated: true, host: true })
-	// Synchronous IO and host imports build in the npm effects engine; threaded tasks have no
-	// locked build yet and stop when an isolated build is asked for.
+	// Synchronous IO, host imports, threaded tasks and async iterators build in the npm effects
+	// engine, which builds its own threaded SDK with its own Emscripten.
 	, "npm-effects": Object.freeze({ label: "An npm package with IO, tasks, or host imports", isolated: true, host: true })
 	// Ordinary and owned PHP-Wasm build in the PHP-Wasm engine; tasks and host imports have no
 	// locked build yet and stop when an isolated build is asked for.
@@ -1595,10 +1595,6 @@ export const buildCanonicalProject = async ({
 		{
 			if(mixed || normalized.some(target => target !== "npm")) fail("invalid-package-targets", "Build JavaScript effects as a separate npm handoff");
 			const policy = resolveBuildPolicy({ environment, routes: ["npm-effects"], targets: normalized });
-			if(policy.mode === "isolated" && threaded)
-				fail("isolated-build-unavailable", "npm packages with threaded tasks cannot build in Docker or Nix yet", {
-					hint: "Set LEAN_BRIDGE_BUILD_BACKEND=host to build them with the local author SDK."
-				});
 			const prepared = await prepareBuilderRecord({ policy, targets: normalized, environment, runner, project: root, engine, signal });
 			const result = policy.mode === "isolated"
 				? await buildNpmEffectsInEngine({ root, engine, outputRoot, environment, runner, signal, onProgress })

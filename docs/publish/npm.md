@@ -6,7 +6,7 @@ For ordinary-source builds, declare the library's [description, authors, and URL
 
 ## Build with locked Lake dependencies
 
-For a package that exports Lean tasks or on-demand iterators, see [Build a threaded npm handoff](#build-a-threaded-npm-handoff). That profile uses a pinned local author SDK.
+For a package that exports Lean tasks or on-demand iterators, see [Build a threaded npm handoff](#build-a-threaded-npm-handoff). In Docker or Nix it compiles against a threaded SDK the engine builds with its own Emscripten; with `LEAN_BRIDGE_BUILD_BACKEND=host` it uses a pinned local author SDK.
 
 Keep the project's reviewed `lake-manifest.json` and exact `lean-toolchain` in source control. Populate its dependency cache during normal Lean development before invoking the bridge. Git entries must identify full commits, and cached checkouts must match those pins without modified or untracked source files. Local path dependencies must be relative and available when you start the build.
 
@@ -20,7 +20,7 @@ The CLI uses Node and Git to capture the root project and locked dependencies wi
 
 For copied values, the CLI passes the snapshot and selected modules to the [Docker or Nix engine](../lean/setup.md#select-the-build-backend). The engine uses its own Lean installation to resolve imports through Lake, compile fresh interfaces, and derive the public signatures before generating adapters and linking the Wasm component. The compiler resolves aliases, notation, and inferred result types.
 
-Under `auto`, every npm build except one with tasks or async iterators runs in Docker, or in native Nix when Docker is unavailable: [owned-value packages](#build-owned-value-npm-packages), [synchronous IO](#export-synchronous-lean-io), and [host imports](#export-functions-that-call-javascript-objects) included. Tasks and async iterators still need the local author SDK, which runs only when you set `LEAN_BRIDGE_BUILD_BACKEND=host`; `publish` refuses what it builds.
+Under `auto`, every npm build runs in Docker, or in native Nix when Docker is unavailable: [owned-value packages](#build-owned-value-npm-packages), [synchronous IO](#export-synchronous-lean-io), [host imports](#export-functions-that-call-javascript-objects), and [tasks and async iterators](#build-a-threaded-npm-handoff) included. The local author SDK runs only when you set `LEAN_BRIDGE_BUILD_BACKEND=host`, and `publish` refuses what it builds.
 
 The build bundle includes captured sources under `bundle/lake/`. Its component and compilation plans record `source.lakeSnapshotSha256`; `locks/lean-target-c-manifest.json` records the snapshot, resolved order, compiler identity, and fresh interface hashes. Changed dependencies during the build reject its output. Installed JavaScript consumers need only the prepared component and its runtime package, without Lake or dependency checkouts.
 

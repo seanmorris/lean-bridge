@@ -6,8 +6,9 @@
 
 import assert from "node:assert/strict";
 import { constants } from "node:fs";
-import { access, cp, mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFile } from "node:fs/promises";
+import { access, cp, mkdir, mkdtemp, readFile, readdir, realpath, rm, symlink, writeFile } from "node:fs/promises";
 import { execFile } from "node:child_process";
+import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import { promisify } from "node:util";
 import { dirname, join, relative, resolve } from "node:path";
@@ -28,6 +29,7 @@ import {
 } from "../src/build/canonical-build.mjs";
 import { executeComponentEngineRequest } from "../src/build/component-engine.mjs";
 import { phpWasmToolchain } from "../src/build/php-wasm-copied-component.mjs";
+import { verifyLeanInitArchive } from "../src/build/lean-init-sources.mjs";
 import { phpWasmCopiedCompilerFiles, phpWasmCopiedPins } from "../src/build/php-wasm-copied-artifacts.mjs";
 import { cpanXsPerls } from "../src/build/cpan-projection.mjs";
 import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
@@ -263,6 +265,104 @@ test("the PHP-Wasm engine boundary holds its entry script's imports and keeps it
   await refused({}, /needs LEAN_BRIDGE_PHP_EMSDK from the flake/);
   await refused({ LEAN_BRIDGE_PHP_EMSDK: "/sdk", LEAN_BRIDGE_LEAN_PREFIX: "/lean", LEAN_BRIDGE_PHP_INPUTS: "/inputs" }, /only from the request, not LEAN_BRIDGE_PHP_INPUTS/);
   await refused({ LEAN_BRIDGE_PHP_EMSDK: "/sdk", LEAN_BRIDGE_LEAN_PREFIX: "/lean" }, /ENOENT|no such file/);
+});
+
+test("the threaded SDK derivation reads only boundary files, all shipped in the CLI package", async () => {
+  const { includedFiles, includedDirectoryPrefixes } = JSON.parse(await readFile("nix/task-sdk-source-boundary.json", "utf8"));
+  const cli = new Set(JSON.parse(await readFile("config/cli-package.v1.json", "utf8")).files);
+  assert.deepEqual(includedFiles, [...new Set(includedFiles)].sort(), "sorted and unique");
+  assert.deepEqual(includedFiles.filter(path => !cli.has(path)), [], "an installed CLI can build its own threaded SDK");
+  const core = JSON.parse(await readFile("nix/core-source-boundary.json", "utf8"));
+  assert.deepEqual(includedDirectoryPrefixes, core.includedDirectoryPrefixes);
+  for(const path of core.includedFiles) assert.ok(includedFiles.includes(path), path);
+  const queue = ["scripts/prepare-javascript-task-init.mjs", "scripts/prepare-javascript-task-sdk.mjs"], seen = new Set();
+  while(queue.length)
+  {
+    const path = queue.pop();
+    if(seen.has(path)) continue;
+    seen.add(path);
+    assert.ok(includedFiles.includes(path), `${path} is reached but not in the boundary`);
+    if(!path.endsWith(".mjs")) continue;
+    for(const match of (await readFile(path, "utf8")).matchAll(/(?:from|import\()\s*["'](\.{1,2}\/[^"']+\.m?js)["']/g))
+      queue.push(relative(process.cwd(), resolve(dirname(path), match[1])));
+  }
+  // Files the SDK build reads by path, and the reviewed Init manifest.
+  for(const path of ["config/lean-init-sources.v1.json", "poc/lean-link-spike/component_scalar.cpp", "src/backends/javascript/threaded-task-runtime.c", "src/backends/javascript/task-notification.h"])
+    assert.ok(includedFiles.includes(path), path);
+  const flake = await readFile("flake.nix", "utf8");
+  const sdk = flake.slice(flake.indexOf("task-sdk = pkgs.stdenvNoCC.mkDerivation"), flake.indexOf("wasm-poc = pkgs.stdenvNoCC.mkDerivation"));
+  assert.match(sdk, /src = taskSdkSource;/);
+  assert.match(sdk, /LEAN_WASM_RUNTIME_PROFILE=threaded-task/);
+  assert.match(sdk, /LEAN_WASM_EMSDK='\$\{wasmToolchain\.emsdk\}'/, "the npm engine's own Emscripten");
+});
+
+test("the reviewed Init source manifest is the pinned Lean commit's tree", async t => {
+  const manifest = JSON.parse(await readFile("config/lean-init-sources.v1.json", "utf8"));
+  assert.equal(manifest.kind, "lean-bridge-lean-init-sources");
+  assert.equal(manifest.tree, "stage0/stdlib/Init");
+  assert.deepEqual(Object.keys(manifest.entries), Object.keys(manifest.entries).sort());
+  const checkout = ".toolchains/lean4-src";
+  const available = await access(join(checkout, ".git"), constants.F_OK).then(() => true, () => false);
+  if(!available)
+  {
+    t.skip("no pinned Lean checkout in .toolchains/lean4-src");
+    return;
+  }
+  const run = promisify(execFile);
+  const { stdout } = await run("git", ["-C", checkout, "ls-tree", "-r", manifest.leanCommit, "--", manifest.tree], { maxBuffer: 4 << 20 });
+  const tree = Object.fromEntries(stdout.trimEnd().split("\n").map(row => {
+    const [meta, path] = row.split("\t");
+    const [mode, , sha1] = meta.split(" ");
+    return [path, { mode, sha1 }];
+  }));
+  assert.deepEqual(manifest.entries, tree);
+  // A changed source is caught by the same blob identity the script checks.
+  const [path, item] = Object.entries(manifest.entries)[0];
+  const bytes = Buffer.concat([await readFile(join(checkout, path)), Buffer.from("\n")]);
+  const blob = createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
+  assert.notEqual(blob, item.sha1);
+});
+
+test("a Lean source archive passes the Init check only when its whole tree matches the manifest", async t => {
+  const commit = "f3b06c705e6c85f5314019d5d3baab0fec5b580c";
+  const root = await mkdtemp(join(tmpdir(), "lean-bridge-init-archive-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const blob = bytes => createHash("sha1").update(`blob ${bytes.length}\0`).update(bytes).digest("hex");
+  const files = { "stage0/stdlib/Init/Prelude.c": "// Lean compiler output\n", "stage0/stdlib/Init/Data/Nat.c": "// nat\n" };
+  const entries = Object.fromEntries(Object.entries(files).sort()
+    .map(([path, text]) => [path, { mode: "100644", sha1: blob(Buffer.from(text)) }]));
+  const manifest = {
+    schemaVersion: 1
+    , kind: "lean-bridge-lean-init-sources"
+    , leanCommit: commit
+    , tree: "stage0/stdlib/Init"
+    , entries
+  };
+  const fresh = async name => {
+    const source = join(root, name);
+    for(const [path, text] of Object.entries(files))
+    {
+      await mkdir(dirname(join(source, path)), { recursive: true });
+      await writeFile(join(source, path), text);
+    }
+    await writeFile(join(source, ".lean-wasm-source-commit"), `${commit}\n`);
+    return source;
+  };
+  assert.deepEqual([...(await verifyLeanInitArchive({ source: await fresh("good"), commit, manifest })).keys()], Object.keys(manifest.entries));
+  const refused = async (name, change, pattern) => {
+    const source = await fresh(name);
+    await change(source);
+    await assert.rejects(verifyLeanInitArchive({ source, commit, manifest }), pattern, name);
+  };
+  await refused("missing", source => rm(join(source, "stage0/stdlib/Init/Data/Nat.c")), /missing 1/);
+  await refused("extra", source => writeFile(join(source, "stage0/stdlib/Init/Extra.c"), "x"), /extra 1/);
+  await refused("changed", source => writeFile(join(source, "stage0/stdlib/Init/Prelude.c"), "// edited\n"), /Changed Init source/);
+  await refused("symlink", async source => {
+    await rm(join(source, "stage0/stdlib/Init/Data/Nat.c"));
+    await symlink(join(source, "stage0/stdlib/Init/Prelude.c"), join(source, "stage0/stdlib/Init/Data/Nat.c"));
+  }, /symbolic link/);
+  await refused("revision", source => writeFile(join(source, ".lean-wasm-source-commit"), `${"0".repeat(40)}\n`), /not the pinned/);
+  await assert.rejects(verifyLeanInitArchive({ source: await fresh("manifest"), commit, manifest: { ...manifest, leanCommit: "0".repeat(40) } }), /does not describe the pinned/);
 });
 
 test("the PHP-Wasm SDK check accepts a release archive that names its emsdk commit, and nothing else", async t => {
@@ -685,7 +785,7 @@ test("a plain project runs the same closed request through separate Docker mount
 }
 });
 
-test("npm packages with IO or host imports build in the npm effects engine, and threaded tasks stop", async () => {
+test("npm packages with IO, host imports, or threaded tasks build in the npm effects engine", async () => {
   const scratch = await mkdtemp(join(tmpdir(), "lean-bridge-npm-effects-engine-"));
   try
 {
@@ -724,13 +824,16 @@ test("npm packages with IO or host imports build in the npm effects engine, and 
     assert.ok(docker.args.some(argument => argument.endsWith(",target=/workspace/component,readonly")), "the source is mounted read-only");
     await assert.rejects(access(output, constants.F_OK), error => error.code === "ENOENT");
 
-    // A threaded project has no locked build yet: it stops before any probe, and never falls back.
+    // A threaded project builds in the same engine, whose flake supplies its own threaded SDK.
     calls.length = 0;
+    staged = null;
     const threaded = join(scratch, "threaded");
     await cp("tests/fixtures/javascript-wasm-retained-tasks", threaded, { recursive: true });
-    await assert.rejects(buildCanonicalProject({ projectRoot: threaded, outputRoot: join(scratch, "threaded-result"), runner, environment: {}, targets: ["npm"] }),
-      error => error.code === "isolated-build-unavailable" && /LEAN_BRIDGE_BUILD_BACKEND=host/.test(error.hint));
-    assert.deepEqual(calls, [], "nothing ran");
+    await assert.rejects(buildCanonicalProject({ projectRoot: threaded, outputRoot: join(scratch, "threaded-result"), runner, environment: { LEAN_BRIDGE_BUILDER_IMAGE: image, LEAN_BRIDGE_RUNTIME_ROOT: runtime }, targets: ["npm"] }));
+    const threadedRun = calls.find(call => call.command === "docker" && call.args[0] === "run");
+    assert.ok(threadedRun?.args.includes("LEAN_BRIDGE_ENGINE_OUTPUT=npm-effects-build-engine"), "the threaded build ran through the npm effects engine");
+    assert.equal(staged.request.kind, "lean-bridge-npm-effects-build-request");
+    await assert.rejects(access(join(scratch, "threaded-result"), constants.F_OK), error => error.code === "ENOENT");
 } finally
 {
     await rm(scratch, { recursive: true, force: true });
@@ -768,6 +871,8 @@ test("the npm effects engine boundary holds its entry script's import closure in
   const script = await readFile("scripts/run-npm-effects-engine.mjs", "utf8");
   assert.match(script, /if\(!process\.env\.LEAN_BRIDGE_JS_TARGET_RUNTIME\)/);
   assert.match(script, /if\(process\.env\.LEAN_BRIDGE_RUNTIME_ROOT !== undefined\)/);
+  // The engine's threaded SDK is the flake's own, built with the same Emscripten.
+  assert.match(engine, /LEAN_BRIDGE_JS_TASK_INPUTS='\$\{task-sdk\}'/);
   // Files the build reads by path rather than by import.
   for(const path of ["src/build/ResolveLakeWorkspace.lean", "src/analyze/NativeExports.lean"]) assert.ok(included.has(path), path);
 });
