@@ -5,6 +5,8 @@
  */
 import { generateOwnedCValues, ownedCProjectionRequiresValueCopies } from "../c/owned-values.mjs";
 import { cIdentifier } from "../c/generate.mjs";
+import { rubyParameters } from "./editor.mjs";
+import { editorOverview } from "../../binding-ir/editor-docs.mjs";
 
 const constant = name => name.split("_").filter(Boolean).map(part => part[0].toUpperCase() + part.slice(1)).join("") + (name.match(/_+$/u)?.[0] ?? "");
 const reservedConstants = new Set("Native Owned OwnedValues Unit UNIT LeanBridgeError Some Ok Err WithRecovery Object BasicObject String Array Integer Float Fiddle Gem File Digest Thread Mutex Ractor Encoding RangeError TypeError StandardError Exception Kernel Struct Data Module Class Scope Lease Monitor Process ObjectSpace ArgumentError LocalJumpError EncodingError NoMemoryError LoadError NativeCopiedRuntimeV1 NativeResourceLeaseV1 RUBY_ENGINE RUBY_VERSION RUBY_PLATFORM".split(" "));
@@ -53,7 +55,7 @@ ${fields.map(field => `        @${field.publicName} = ${field.publicName}`).join
  * @param options.hostCallbacks - The adapter provides callback and copy helpers.
  */
 export const generateOwnedRubyValues = (ir, { transferredInputs = false, anchoredResults = false, receiverExports = false, callbackResultAnchors = false, hostCallbacks = true } = {}) => {
-	const options = { hostCallbacks, transferredInputs, anchoredResults, receiverExports, callbackResultAnchors };
+	const options = { hostCallbacks, transferredInputs, anchoredResults, receiverExports, callbackResultAnchors, inputChecks: true };
 	let c = generateOwnedCValues(ir, options);
 	if(!c.copies && ownedCProjectionRequiresValueCopies(c))
 		c = generateOwnedCValues(ir, { ...options, valueCopies: true });
@@ -117,7 +119,23 @@ export const generateOwnedRubyValues = (ir, { transferredInputs = false, anchore
 		if(fn.receiver === 0 && (reservedMembers.has(publicName)
 			|| ["get", "retain", "close", "closed", "call", "with", "lease", "checked_payload", "same_identity"].includes(publicName)))
 			throw new TypeError(`Owned Ruby receiver member is reserved: ${publicName}`);
+		const declaration = ir.declarations.find(item => item.id === fn.id);
+		const slots = rubyParameters(declaration);
+		const help = slots || declaration.source.extensions["lean-lang.org/source-position"]
+			? editorOverview(ir, declaration, slots ?? []) : [];
+		if(slots && fn.anchor !== undefined)
+			help.push("Keep " + slots[fn.anchor] + " open while using the result. To keep an independent copy, call retain.");
+		if(slots && fn.transfers?.length)
+			help.push("Transfer " + fn.transfers.map(i => slots[i]).join(", ") + " when Lean takes the inputs.",
+				"An invalid input leaves the owner open. A later callback error does not undo the transfer.");
+		if(slots && fn.parameters.some((_, i) => c.hostArgument?.(fn, i)))
+			help.push("Callback arguments expire on return. Call retain inside the callback to keep a resource.");
+		if(wholeOwners && slots?.some((name, i) => /^arg\d+$/u.test(name)
+			&& Number(name.slice(3)) < slots.length && name !== "arg" + i))
+			throw new TypeError("Ruby parameter conflicts with a positional copy selector: " + publicName);
 		return { ...fn, publicName
+			, ...help.length ? { help: help.map(line => "    #" + (line ? " " + line : "") + "\n").join("") } : {}
+			, ...slots ? { slots, inputCheck: c.checks.has(fn.cName) } : {}
 			, ...fn.receiver === 0 ? { receiverKind: ir.declarations.find(item => item.id === fn.id).kind } : {} };
 	});
 	const aliases = c.native.aliases.map(alias => ({ ...alias
@@ -127,18 +145,23 @@ export const generateOwnedRubyValues = (ir, { transferredInputs = false, anchore
 	const wrappers = [...types.some(node => node.kind === "option") ? ["Some"] : []
 		, ...types.some(node => node.kind === "result") ? ["Ok", "Err"] : []];
 	const nominal = types.filter(node => names.has(node.id));
+	const checks = functions.some(fn => fn.inputCheck);
+	if(checks) claim("InputChecks");
 	const exports = ["UNIT", "LeanBridgeError", ...wrappers
+		, ...checks ? ["InputChecks"] : []
 		, ...wholeOwners ? ["Value", "copy_value"] : []
 		, ...nominal.flatMap(node => [node.publicType, ...node.hostInput ? [node.hostInput.publicType] : [], ...node.cases.map(branch => branch.publicName)])
 		, ...hostCallbacks && c.callbacks.length ? ["WithRecovery", "with_recovery"] : []
 		, ...functions.map(fn => fn.publicName)];
 	const receiverMember = (fn, whole) => {
-		const node = table.get(fn.parameters[0]), args = fn.parameters.slice(1).map((_, i) => `arg${i + 1}`);
+		const node = table.get(fn.parameters[0]);
+		const args = fn.slots?.slice(1) ?? fn.parameters.slice(1).map((_, i) => `arg${i + 1}`);
 		const nominal = node.kind === "variant" ? node.cases.map(branch => branch.publicName) : [node.publicType];
-		const receiver = whole ? fn.anchor === 0 || fn.transfers?.includes(0) ? "self" : "receiver" : "self";
+		const payload = fn.slots ? "_receiver" : "receiver";
+		const receiver = whole ? fn.anchor === 0 || fn.transfers?.includes(0) ? "self" : payload : "self";
 		return `      def ${fn.publicName}(${args.join(", ")})
-${whole ? `        receiver = get
-        unless ${nominal.map(name => `OwnedValues::EXACT.bind_call(receiver, ${name})`).join(" || ")}
+${whole ? `        ${payload} = ${fn.slots ? "self.get" : "get"}
+        unless ${nominal.map(name => `OwnedValues::EXACT.bind_call(${payload}, ${name})`).join(" || ")}
           raise NoMethodError, "${fn.publicName} requires ${node.publicType}"
         end
 ` : ""}\
@@ -177,11 +200,17 @@ ${functions.filter(fn => fn.receiver === 0 && fn.parameters[0] === node.id
 		return `    class ${node.publicType}\n      private_class_method :new\n    end\n${node.cases.map(branch => valueClass(branch.publicName, branch.fields, node.publicType)).join("\n")}`;
 	});
 	const methods = functions.map((fn, index) => {
-		const args = fn.parameters.map((_, i) => `arg${i}`).join(", ");
+		const args = (fn.slots ?? fn.parameters.map((_, i) => `arg${i}`)).join(", ");
+		if(fn.help) return fn.help + `    def self.${fn.publicName}(${args}); Native.call${index}(${args}); end`;
 		return `${fn.transfers?.length ? `    # Consumes resource leases in ${fn.transfers.map(i => `arg${i}`).join(", ")} at the Lean call boundary.
     # Shared aliases close together; independently retained owners stay usable.
     # Validation failures preserve ownership; post-handoff failures consume it.
 ` : ""}    def self.${fn.publicName}(${args}); Native.call${index}(${args}); end`;
+	});
+	const preflight = functions.flatMap((fn, i) => {
+		if(!fn.inputCheck) return [];
+		const args = fn.slots.join(", ");
+		return [`      def self.${fn.publicName}(${args}); Native.call${i}(${args}, check_only: true); end`];
 	});
 	const source = `# frozen_string_literal: true
 module LeanBridge
@@ -214,6 +243,12 @@ ${functions.filter(fn => fn.receiver === 0).map(fn => receiverMember(fn, true)).
     end
 ` : ""}\
 ${methods.join("\n")}
+${checks ? `    # Check current inputs without running the operation, transferring an owner,
+    # or invoking a callback. The operation checks again when you call it.
+    module InputChecks
+${preflight.join("\n")}
+    end
+` : ""}\
     private_constant :OwnedValues
   end
 end

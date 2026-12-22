@@ -1205,12 +1205,22 @@
       "previousSha256": "4c767f974613b27914d592351015450c2b961beac5776ff48fd53b2d6842f782"
     },
     {
-      "currentSha256": "fd27087022294d972e25bcd469f709c5e9ba2df0cfd7026a12a8f11ad35cf375",
+      "currentSha256": "cdc6f1217a2cc903d5430f856753a990b201e2309fee633eea2cdbcd71ba95f1",
       "edits": [
         {
           "current": "### Check an interval before using it\n\nInstall the Intervals gem from the [package examples](../../integrations/guarantees/consumers/README.md).\nAn interval has two endpoints. Lean can only measure its width if the lower\nendpoint is less than or equal to the upper one.\n\nUse `width` for a single calculation. If you want to check a whole table\nnow and measure it later, save a checked copy:\n\n```ruby\nrequire \"lean_bridge/intervals\"\n\napi = LeanBridge::Intervals\nrows = [[api::Interval.new(lo: 3, hi: 10)]]\nsaved = api::Checked::WidthsInput.create(rows)\nrows[0][0] = api::Interval.new(lo: 3, hi: 20)\n\np saved.call       # [[7]]\np api.widths(rows) # [[17]]\n```\n\n`create` saves the inputs, not the answer. Each `call` runs the operation\non that copy. Use `try_create` to find a problem without raising an exception:\n\n```ruby\nrequire \"lean_bridge/intervals\"\n\napi = LeanBridge::Intervals\nbad = api::Interval.new(lo: 10, hi: 3)\nresult = api::Checked::WidthsInput.try_create([[], [bad]])\nif result.is_a?(api::Checked::Issue)\n  p [result.code, result.path]\nelse\n  p result.call\nend\n```\n\nThis prints `[\"interval.reversed\", [1, 0, \"hi\"]]`. Starting at zero, go to\nrow 1, then interval 0, then the upper endpoint. For the same input, `create`\nraises `Checked::ValidationError` with the issue in `error.issue`. Check\n`issue.kind` to distinguish a Lean rejection (`:rejected`) from a Ruby value\nthat can't be converted (`:conversion`) or a copy that's too large (`:budget`).\n\n### Read a Ruby signature\n\nLook up `LeanBridge::Intervals.width` in an editor that reads RBS, or open\n`sig/lean_bridge/intervals.rbs` in the installed gem. The ordinary signature\ncalls the argument `value`. The reviewed one calls it `interval`. Both take\nthe interval by position. The comments separate the three theorems about\nbuilding an interval from `Intervals.distance`, which says that adding the\nwidth to the lower endpoint gives the upper endpoint.\n\n### Reserve seats\n\nIn the Capacity gem, `reserve` takes the group size first and the available\nseats second. The van has eight seats, so the call below returns `8`:\n\n```ruby\nrequire \"lean_bridge/capacity\"\n\napi = LeanBridge::Capacity\nputs api.reserve(10, api.empty_van)\n```\n\nThe Parties gem has a different rule: every group must include a leader.\n`rows` subtracts one leader per group. A group of zero fails the check:\n\n```ruby\nrequire \"lean_bridge/parties\"\n\napi = LeanBridge::Parties\nresult = api::Checked::RowsInput.try_create([[2], [4, 0]])\np result.path if result.is_a?(api::Checked::Issue)\np api.rows([[2], [4, 1]])\n```\n\nThe path `[1, 1]` points to the second group in the second row. After the\ncorrection, the guest counts are `[[1], [3, 0]]`. This constructor reports\n`validation.rejected` because it doesn't supply a more specific reason.\n\n### Check a seat index\n\nIn a row of four seats, the index starts at zero, but the printed numbers\nstart at one. The Bounds gem takes the number of seats first and the index\nsecond. Both arguments are Ruby integers. Lean's `Fin seats` means the\nindex must be at least zero and less than the number of seats in this call.\n\n```ruby\nrequire \"lean_bridge/bounds\"\n\napi = LeanBridge::Bounds\nputs api.seat(4, 3)\nresult = api::Checked::SeatInput.try_create(4, 4)\nif result.is_a?(api::Checked::Issue)\n  p [result.code, result.argument, result.bound_argument]\nend\nputs api::Checked::SeatInput.create(5, 4).call\n```\n\nThe first call prints `4`. The next index is out of range, so you get\n`[\"validation.fin\", 1, 0]`. The two numbers are argument positions, counted\nfrom zero: the second argument failed the limit set by the first. The same\nindex works with five seats, so the last call prints `5`.\n\nFor a fixed limit, `api.day(0)` returns `1` for Monday. An index of seven\nwould fall outside the week. In that case, `api::Checked::DayInput.try_create(7)`\nreports the limit as the string `\"7\"` in `bound` and sets `bound_argument` to `nil`.\nCalling either operation directly with an out-of-range index raises `RangeError`.\n\n",
           "previous": "",
           "start": 2252
+        },
+        {
+          "current": "#### Check before transferring a ticket\n\nIn the transfer example, `InputChecks.retain_ticket` checks whether you\ncan give up the ticket. It returns `nil` on success. You can still read the\nticket or change your mind:\n\n```ruby\nrequire \"lean_bridge/owned_aggregates\"\n\napi = LeanBridge::OwnedAggregates\napi.new_ticket(42, \"shipment\").with do |ticket|\n  api::InputChecks.retain_ticket(ticket)\n  puts api.serial(ticket)\n  api.retain_ticket(ticket).with { |received| puts api.serial(received) }\n  puts ticket.closed?\nend\n```\n\nThe example prints `42` twice, then `true`. Only the call to the operation\ntransfers the ticket. A check doesn't reserve it. If the owner closes\nbetween those two calls, the operation rejects the closed ticket.\n\n",
+          "previous": "",
+          "start": 39665
+        },
+        {
+          "current": "#### Can I transfer a borrowed ticket?\n\nUse the borrowing gem for this example, in a separate Ruby process from\nthe transfer example. The two gems use the same module name but define\ndifferent ownership rules. This time, `retain_ticket` returns a view.\nYou can read the ticket through that view, but only its owner can give it up:\n\n```ruby\nrequire \"lean_bridge/owned_aggregates\"\n\napi = LeanBridge::OwnedAggregates\napi.new_ticket(42, \"shipment\").with do |owner|\n  api.retain_ticket(owner).with do |view|\n    begin\n      api::InputChecks.transfer_ticket(view)\n    rescue api::LeanBridgeError => error\n      raise unless error.status == 1\n      puts \"A view cannot transfer its owner.\"\n    end\n    api::InputChecks.transfer_ticket(owner)\n    puts api.serial(view.get)\n  end\nend\n```\n\nNeither check closes the owner, so the last line inside the block prints\n`42`. A check on a callback argument doesn't invoke the callback. The\noperation checks the inputs again before it runs.\n\n#### How long does a view last?\n\n",
+          "previous": "",
+          "start": 41490
         }
       ],
       "path": "docs/consume/ruby.md",
@@ -1507,7 +1517,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "2e455f7f93d0a44e24ddece421a64dfbda792270d2d2c5cfe5823b204eb8b605",
+      "currentSha256": "c264cd0f2f2c1f0dc0a6e2ce65f99275cca6ddc422e45148e7040d348bef0055",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -2745,7 +2755,7 @@
           "start": 248537
         },
         {
-          "current": "          \"sha256\": \"fd27087022294d972e25bcd469f709c5e9ba2df0cfd7026a12a8f11ad35cf375\"\n",
+          "current": "          \"sha256\": \"cdc6f1217a2cc903d5430f856753a990b201e2309fee633eea2cdbcd71ba95f1\"\n",
           "previous": "          \"sha256\": \"f951b01a49135006cfa3f52102b8c62a9ae4219799a8ddf838e2c8f9299ffb28\"\n",
           "start": 248687
         },
@@ -15986,6 +15996,156 @@
       "previousSha256": "f69ddb6f39efaa6659384bc83cd9dc13cd56dcf4a37d60a021bb500e3c96c074"
     },
     {
+      "currentSha256": "a4e7e803007dbc2f37adb343798b49897bd6196bce7c5e13cfffd48b7404cb38",
+      "edits": [
+        {
+          "current": "\tconst checkArgs = [\"state.require_open\"\n\t\t, ...parameters.flatMap((_, i) => [\n\t\t\t`input${i}`, ...wraps(i) ? [`owner${i}.owner(state)`] : []\n\t\t])\n\t];\n\treturn `      def ${fn.name}(${[...args, ...helper ? [\"whole: false\"] : fn.inputCheck ? [\"check_only: false\"] : []].join(\", \")})\n",
+          "previous": "\treturn `      def ${fn.name}(${[...args, ...helper ? [\"whole: false\"] : []].join(\", \")})\n",
+          "start": 6415
+        },
+        {
+          "current": "${fn.inputCheck ? `            if check_only\n              frame.finish(@functions[:${fn.name}_check].call(${checkArgs.join(\", \")}))\n              next nil\n            end\n` : \"\"}\\\n",
+          "previous": "",
+          "start": 7298
+        },
+        {
+          "current": "\t\t: [...new Set([\"arg\" + i, fn.slots?.[i] ?? \"arg\" + i])]\n\t\t\t.map(name => `            [:${fn.publicName}, :${name}] => :${copy(id)}`)));\n",
+          "previous": "\t\t: [`            [:${fn.publicName}, :arg${i}] => :${copy(id)}`]));\n",
+          "start": 9396
+        }
+      ],
+      "path": "src/backends/ruby/owned-borrows.mjs",
+      "previousSha256": "0c61c7cd1212469a5a825ad37f80ddb3339c3324344a4ebd8d78e5191441b07e"
+    },
+    {
+      "currentSha256": "0920506c42dd83a4f13f9d0aa767ff6485a9f3e4917986bdd0d6f919a4f26543",
+      "edits": [
+        {
+          "current": "\t\tconst slots = check => parameters.flatMap((_, i) => [`void${fn.hostRecordSlots?.some(s => s.index === i) ? \"\" : \" const\"} *arg${i}`\n\t\t\t, ...fn.transfers?.includes(i) ? [`${p}_result ${check ? \"*\" : \"**\"}input_owner${i}`] : []\n\t\t\t, ...fn.anchor === i ? [`${p}_result *anchor${i}`] : []]);\n\t\tif(fn.inputCheck)\n\t\t{\n\t\t\tclaim(symbol + \"_check\");\n\t\t\tsources.push(`uint32_t ${symbol}_check(${p}_session *session, ${slots(true).join(\", \")}) {\n${setup.join(\"\\n\")}\n  return (uint32_t)${fn.cName}_check(session, ${arguments_.join(\", \")});\n}`);\n\t\t}\n\t\tsources.push(`uint32_t ${symbol}(${p}_session *session, ${slots(false).concat(\"void *output\", `${p}_result **owner`).join(\", \")}) {\n",
+          "previous": "\t\tsources.push(`uint32_t ${symbol}(${p}_session *session, ${parameters.flatMap((_, i) => [`void${fn.hostRecordSlots?.some(s => s.index === i) ? \"\" : \" const\"} *arg${i}`\n\t\t\t, ...fn.transfers?.includes(i) ? [`${p}_result **input_owner${i}`] : []\n\t\t\t, ...fn.anchor === i ? [`${p}_result *anchor${i}`] : []]).concat(\"void *output\", `${p}_result **owner`).join(\", \")}) {\n",
+          "start": 4470
+        }
+      ],
+      "path": "src/backends/ruby/owned-call-boundary.mjs",
+      "previousSha256": "45d2ac7b816ed1e67bf01c606519c54d69d7ca46c54d44956c2ba794111f4305"
+    },
+    {
+      "currentSha256": "57c317434fb12c14f82c18fa9c574923b1712df08e0bc3d227b49d4b72615970",
+      "edits": [
+        {
+          "current": "\t\tif(fn.inputCheck)\n\t\t{\n\t\t\tconst count = parameters.length + moving.length + 1 + Number(fn.anchor !== undefined);\n\t\t\tconst inputs = Array(count).fill(\"::Fiddle::TYPE_VOIDP\").join(\", \");\n\t\t\tbindings.push(`        functions[:${fn.name}_check] = ::Fiddle::Function.new(runtime.library[\"${fn.symbol}_check\"], [${inputs}], ::Fiddle::TYPE_INT, need_gvl: true)`);\n\t\t}\n",
+          "previous": "",
+          "start": 13234
+        },
+        {
+          "current": "\t\tconst checkArgs = [\"state.require_open\"\n\t\t\t, ...args.flatMap((_, i) => moving.includes(i)\n\t\t\t\t? [`moved${i}`, `moves.owners.fetch(${moving.indexOf(i)}).slot.value`] : [`input${i}`])];\n\t\tmethods.push(`      def ${fn.name}(${args.join(\", \")}${fn.inputCheck ? \", check_only: false\" : \"\"})\n",
+          "previous": "\t\tmethods.push(`      def ${fn.name}(${args.join(\", \")})\n",
+          "start": 15463
+        },
+        {
+          "current": "${fn.inputCheck ? `            if check_only\n              frame.finish(@functions[:${fn.name}_check].call(${checkArgs.join(\", \")}))\n              next nil\n            end\n` : \"\"}\\\n",
+          "previous": "",
+          "start": 16556
+        }
+      ],
+      "path": "src/backends/ruby/owned-conversions.mjs",
+      "previousSha256": "e476a3b37934843964509e41924996fa0c15f2a58176943fb73f73434acd96a7"
+    },
+    {
+      "currentSha256": "6d5b5688531a35ae6abc88edc598f5d6c3b1def3ca4e053257b56a660bebb3ad",
+      "edits": [
+        {
+          "current": "import { ownedRubySignatures } from \"./editor.mjs\";\n",
+          "previous": "",
+          "start": 463
+        },
+        {
+          "current": "\tconst signatures = ownedRubySignatures(generated);\n",
+          "previous": "",
+          "start": 5492
+        },
+        {
+          "current": "\t\t...signatures ? { [`sig/${requirePath}.rbs`]: signatures } : {}\n\t\t, [entry]: `require_relative \"${prefix}/owned\"\\n${generated.valuesSource}\\nrequire_relative \"${prefix}/native\"\\n`\n",
+          "previous": "\t\t[entry]: `require_relative \"${prefix}/owned\"\\n${generated.valuesSource}\\nrequire_relative \"${prefix}/native\"\\n`\n",
+          "start": 5561
+        },
+        {
+          "current": "${generated.exports.includes(\"InputChecks\") ? `\nInputChecks offers the same positional arguments as each operation with\ninputs. A successful check returns nil without moving a resource, calling\nthe operation, or invoking your callback. It does not keep an owner open.\nThe operation checks again. See sig/${requirePath}.rbs for the signatures.\n` : \"\"}\\\n",
+          "previous": "",
+          "start": 6402
+        }
+      ],
+      "path": "src/backends/ruby/owned-package.mjs",
+      "previousSha256": "6ee2d14a53ee017466d77ec7cee02427232a6f83082aa141394f8abf679a542b"
+    },
+    {
+      "currentSha256": "b1bace0b0fc3ac7adbb4bc03c9b60964525d3a03b125a08dbb206e6881ed145e",
+      "edits": [
+        {
+          "current": "import { rubyParameters } from \"./editor.mjs\";\nimport { editorOverview } from \"../../binding-ir/editor-docs.mjs\";\n",
+          "previous": "",
+          "start": 235
+        },
+        {
+          "current": "\tconst options = { hostCallbacks, transferredInputs, anchoredResults, receiverExports, callbackResultAnchors, inputChecks: true };\n",
+          "previous": "\tconst options = { hostCallbacks, transferredInputs, anchoredResults, receiverExports, callbackResultAnchors };\n",
+          "start": 4092
+        },
+        {
+          "current": "\t\tconst declaration = ir.declarations.find(item => item.id === fn.id);\n\t\tconst slots = rubyParameters(declaration);\n\t\tconst help = slots || declaration.source.extensions[\"lean-lang.org/source-position\"]\n\t\t\t? editorOverview(ir, declaration, slots ?? []) : [];\n\t\tif(slots && fn.anchor !== undefined)\n\t\t\thelp.push(\"Keep \" + slots[fn.anchor] + \" open while using the result. To keep an independent copy, call retain.\");\n\t\tif(slots && fn.transfers?.length)\n\t\t\thelp.push(\"Transfer \" + fn.transfers.map(i => slots[i]).join(\", \") + \" when Lean takes the inputs.\",\n\t\t\t\t\"An invalid input leaves the owner open. A later callback error does not undo the transfer.\");\n\t\tif(slots && fn.parameters.some((_, i) => c.hostArgument?.(fn, i)))\n\t\t\thelp.push(\"Callback arguments expire on return. Call retain inside the callback to keep a resource.\");\n\t\tif(wholeOwners && slots?.some((name, i) => /^arg\\d+$/u.test(name)\n\t\t\t&& Number(name.slice(3)) < slots.length && name !== \"arg\" + i))\n\t\t\tthrow new TypeError(\"Ruby parameter conflicts with a positional copy selector: \" + publicName);\n",
+          "previous": "",
+          "start": 8139
+        },
+        {
+          "current": "\t\t\t, ...help.length ? { help: help.map(line => \"    #\" + (line ? \" \" + line : \"\") + \"\\n\").join(\"\") } : {}\n\t\t\t, ...slots ? { slots, inputCheck: c.checks.has(fn.cName) } : {}\n",
+          "previous": "",
+          "start": 9232
+        },
+        {
+          "current": "\tconst checks = functions.some(fn => fn.inputCheck);\n\tif(checks) claim(\"InputChecks\");\n",
+          "previous": "",
+          "start": 9945
+        },
+        {
+          "current": "\t\t, ...checks ? [\"InputChecks\"] : []\n",
+          "previous": "",
+          "start": 10089
+        },
+        {
+          "current": "\t\tconst node = table.get(fn.parameters[0]);\n\t\tconst args = fn.slots?.slice(1) ?? fn.parameters.slice(1).map((_, i) => `arg${i + 1}`);\n",
+          "previous": "\t\tconst node = table.get(fn.parameters[0]), args = fn.parameters.slice(1).map((_, i) => `arg${i + 1}`);\n",
+          "start": 10497
+        },
+        {
+          "current": "\t\tconst payload = fn.slots ? \"_receiver\" : \"receiver\";\n\t\tconst receiver = whole ? fn.anchor === 0 || fn.transfers?.includes(0) ? \"self\" : payload : \"self\";\n",
+          "previous": "\t\tconst receiver = whole ? fn.anchor === 0 || fn.transfers?.includes(0) ? \"self\" : \"receiver\" : \"self\";\n",
+          "start": 10740
+        },
+        {
+          "current": "${whole ? `        ${payload} = ${fn.slots ? \"self.get\" : \"get\"}\n        unless ${nominal.map(name => `OwnedValues::EXACT.bind_call(${payload}, ${name})`).join(\" || \")}\n",
+          "previous": "${whole ? `        receiver = get\n        unless ${nominal.map(name => `OwnedValues::EXACT.bind_call(receiver, ${name})`).join(\" || \")}\n",
+          "start": 10953
+        },
+        {
+          "current": "\t\tconst args = (fn.slots ?? fn.parameters.map((_, i) => `arg${i}`)).join(\", \");\n\t\tif(fn.help) return fn.help + `    def self.${fn.publicName}(${args}); Native.call${index}(${args}); end`;\n",
+          "previous": "\t\tconst args = fn.parameters.map((_, i) => `arg${i}`).join(\", \");\n",
+          "start": 12964
+        },
+        {
+          "current": "\tconst preflight = functions.flatMap((fn, i) => {\n\t\tif(!fn.inputCheck) return [];\n\t\tconst args = fn.slots.join(\", \");\n\t\treturn [`      def self.${fn.publicName}(${args}); Native.call${i}(${args}, check_only: true); end`];\n\t});\n",
+          "previous": "",
+          "start": 13544
+        },
+        {
+          "current": "${checks ? `    # Check current inputs without running the operation, transferring an owner,\n    # or invoking a callback. The operation checks again when you call it.\n    module InputChecks\n${preflight.join(\"\\n\")}\n    end\n` : \"\"}\\\n",
+          "previous": "",
+          "start": 15210
+        }
+      ],
+      "path": "src/backends/ruby/owned-values.mjs",
+      "previousSha256": "c21d09397f55f371147582d19a0eac3a283d5c83b86b73dd76a68f4a3ebb476c"
+    },
+    {
       "currentSha256": "47543410edbfaeb4f928ecf9941f7d01411faddbf1260ac6d6abbd5eaf2a5b6f",
       "edits": [
         {
@@ -19323,6 +19483,23 @@
       ],
       "path": "tests/owned-python-borrows.test.mjs",
       "previousSha256": "882861b7cb24691e27a64ce13517af861a2db531255df4a7568ec748893c17cb"
+    },
+    {
+      "currentSha256": "6709edaac3af7d84b29d258ea24861c66430fd3c0c3d89857e59fccede3617b9",
+      "edits": [
+        {
+          "current": "import { ownedRustBorrowReviewedIr } from \"./helpers/owned-rust-borrow-fixture.mjs\";\nimport { ownedRubyReceiverReviewedIr } from \"./helpers/owned-ruby-receiver-fixture.mjs\";\nimport { ownedRustTransferReviewedIr } from \"./helpers/owned-rust-transfer-fixture.mjs\";\n",
+          "previous": "",
+          "start": 938
+        },
+        {
+          "current": "test(\"Ruby signatures keep record fields separate from operations on owners\", () => {\n\tconst ir = ownedRubyReceiverReviewedIr();\n\tfor(const d of ir.declarations.filter(item => item.receiver))\n\t\td.source.extensions[\"lean-lang.org/parameter-names\"] = [\"receiver\", ...d.parameters.map(p => p.name)];\n\tconst model = generateOwnedRubyPackage(ir, null, { anchoredResults: true, transferredInputs: true, receiverExports: true });\n\tconst rbs = model.files[\"sig/\" + model.requirePath + \".rbs\"];\n\tassert.ok(rbs.split(\"class Value[T]\")[1].split(\"\\n    end\")[0].includes(\"def payload: () -> Payload\"));\n\tconst record = rbs.split(\"class Bundle\\n\")[1].split(\"\\n    end\")[0];\n\tassert.ok(record.includes(\"attr_reader payload: Payload\") && !record.includes(\"def payload:\"));\n\tassert.ok(model.valuesSource.includes(\"def mixed_ticket(owner1)\"));\n});\n\nfor(const anchoredResults of [true, false]) test(`Ruby checks preserve ${anchoredResults ? \"borrow\" : \"transfer\"} inputs`, () => {\n\tconst ir = anchoredResults ? ownedRustBorrowReviewedIr() : ownedRustTransferReviewedIr();\n\tconst options = { transferredInputs: true, anchoredResults };\n\tconst legacy = generateOwnedRubyPackage(ir, null, options);\n\tassert.ok(!legacy.exports.includes(\"InputChecks\"));\n\tconst declaration = ir.declarations.find(d => d.name === \"retainTicket\");\n\tdeclaration.source.extensions[\"lean-lang.org/parameter-names\"] = [\"passHolder\"];\n\tconst model = generateOwnedRubyPackage(ir, null, options);\n\tconst type = anchoredResults ? \"Value[Ticket]\" : \"Ticket\";\n\tconst signature = \"def self.retain_ticket: (\" + type + \" pass_holder) -> \";\n\tconst [api, checks] = model.files[\"sig/\" + model.requirePath + \".rbs\"].split(\"module InputChecks\");\n\tassert.ok(api.includes(signature + type) && checks.includes(signature + \"nil\"));\n\tassert.equal(model.functions.filter(fn => fn.inputCheck).length, 1);\n\tassert.match(model.valuesSource, /def self\\.retain_ticket\\(pass_holder\\); Native\\.call\\d+\\(pass_holder, check_only: true\\)/u);\n\tassert.ok(model.cSource.includes(\"owned_aggregates_retain_ticket_check(session,\"));\n\tassert.ok(model.cSource.includes(anchoredResults ? \"result *anchor0\" : \"result *input_owner0\"));\n\tassert.ok(model.source.includes(anchoredResults ? \"owner0.owner(state)\" : \"moves.owners.fetch(0).slot.value\"));\n\tassert.ok(model.source.includes(\"if check_only\"));\n});\n\n",
+          "previous": "",
+          "start": 2940
+        }
+      ],
+      "path": "tests/owned-ruby-package.test.mjs",
+      "previousSha256": "951e6b11a5147e1799dae544336da3531ea15f3934f6d2cb040dc3a8da54b679"
     },
     {
       "currentSha256": "860f52a12e6aff8d0a23035a9341f52b8ced51696a992d63236c3b601d1dd771",

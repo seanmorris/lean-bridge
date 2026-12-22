@@ -801,6 +801,26 @@ the [guide example](../../../docs/consume/ruby.md#check-a-seat-index),
 the argument names and limits in both signatures, and the errors for invalid
 indices. Compare the [two installed gems](ruby-bounds-evidence.json).
 
+## Check Ruby ticket ownership
+
+Use the same Ruby setup to compare two versions of a ticket library. Each
+gem uses the module `LeanBridge::OwnedAggregates`. Install them separately
+so Ruby loads the version you intend to test:
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/ruby-tickets
+node "$clients/build.mjs" "$out" rubygems borrow transfer
+node "$clients/ruby-owned.mjs" "$out"
+```
+
+The runner starts a fresh process for each
+[guide example](../../../docs/consume/ruby.md#check-before-transferring-a-ticket).
+It compares every check signature with its operation in Ruby and RBS.
+The [ticket client](tickets.rb) tries to transfer an alias twice, use a
+borrow after its owner closes, and return an invalid callback result.
+Compare the [four installed gems](ruby-owned-evidence.json).
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

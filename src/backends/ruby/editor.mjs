@@ -3,6 +3,7 @@ import { publicParameterNames } from "../../binding-ir/public-parameters.mjs";
 import { editorOverview, constraints } from "../../binding-ir/editor-docs.mjs";
 import { nativeFinRefinements } from "../native/fin-refinements.mjs";
 import { isReservedRubyName } from "./copied-model.mjs";
+import { ownedCallbackRecovery } from "../../build/owned-callback-carriers.mjs";
 
 /**
  * Name visible Ruby slots, leaving native argument order unchanged.
@@ -120,5 +121,112 @@ export function rubySignatures(model, factories)
       class ValidationError < ::RangeError
         attr_reader issue: Issue
       end`, ...checked, "    end");
+	return [...lines, "  end", "end", ""].join("\n");
+}
+
+const lease = `      def retain: () -> self
+      def closed?: () -> bool
+      def close: () -> nil
+      def with: [A] () { (self) -> A } -> A`;
+
+/**
+ * Distinguish a whole result owner from the value returned by its get method.
+ *
+ * @param model - Generated Ruby ownership and callback layouts.
+ */
+export function ownedRubySignatures(model)
+{
+	const { functions, types, c } = model;
+	if(!functions.some(fn => fn.slots || fn.help)) return "";
+	const whole = model.exports.includes("Value");
+	const nodes = new Map(types.map(n => [n.id, n]));
+	const callbacks = new Map(c.callbacks.map(fn => [fn.id, fn]));
+	const describe = id => {
+		const node = nodes.get(id);
+		if(node.element) return "::Array[" + describe(node.element) + "]";
+		if(node.kind === "primitive")
+			return {
+				unit: "::Object", bool: "bool", string: "::String", char: "::String"
+				, bytes: "::String", float32: "::Float", float64: "::Float"
+			}[node.name] ?? "::Integer";
+		if(node.kind === "tuple") return "[" + node.fields.map(f => describe(f.type)).join(", ") + "]";
+		if(node.kind === "option") return "(Some[" + describe(node.fields[0].type) + "] | nil)";
+		if(node.kind === "result") return "(Ok[" + describe(node.fields[0].type) + "] | Err[" + describe(node.fields[1].type) + "])";
+		return node.publicType;
+	};
+	const owner = id => "Value[" + describe(id) + "]";
+	const result = id => whole && nodes.get(id).representation !== "copied" ? owner(id) : describe(id);
+	const host = id => {
+		const callback = callbacks.get(id);
+		const args = callback.parameters.slice(1).map(describe).join(", ");
+		const reply = describe(callback.result);
+		const output = callback.anchor !== undefined ? "(" + reply + " | " + owner(callback.result) + ")" : reply;
+		const callable = "^(" + args + ") -> " + output;
+		const choices = [describe(id), "WithRecovery[" + callable + ", " + output + "]"];
+		if(whole) choices.push(owner(id));
+		if(ownedCallbackRecovery(c.native.model, nodes.get(id), key => key) !== null) choices.push(callable);
+		return "(" + choices.join(" | ") + ")";
+	};
+	const lines = ["module LeanBridge", "  module " + model.componentName
+		, "    UNIT: ::Object", "    class LeanBridgeError < ::RuntimeError"
+		, "      attr_reader status: ::Integer", "    end"];
+	for(const name of ["Some", "Ok", "Err"].filter(k => model.exports.includes(k)))
+		lines.push("    class " + name + "[T]", "      def self.new: [A] (A value) -> " + name + "[A]"
+			, "      attr_reader value: T", "    end");
+	if(model.exports.includes("WithRecovery"))
+		lines.push(`    class WithRecovery[F, R]
+      attr_reader function: F
+      attr_reader recovery: R
+    end
+    def self.with_recovery: [F, R] (F function, R recovery) -> WithRecovery[F, R]`);
+	const slots = fn => fn.parameters.map((id, i) => {
+		const field = fn.hostRecordSlots?.find(s => s.index === i);
+		const type = field ? "(" + describe(id) + " | " + nodes.get(id).hostInput.publicType + ")"
+			: c.hostArgument?.(fn, i) ? host(id)
+				: whole && (fn.anchor === i || fn.transfers?.includes(i)) ? owner(id) : describe(id);
+		return type + " " + (fn.slots?.[i] ?? "arg" + i);
+	});
+	const members = id => functions.filter(fn => fn.receiver === 0 && (id === null
+		|| (fn.parameters[0] === id && fn.anchor !== 0 && !fn.transfers?.includes(0))))
+		.map(fn => "      def " + fn.publicName + ": (" + slots(fn).slice(1).join(", ") + ") -> " + result(fn.result));
+	if(whole)
+		lines.push("    class Value[T]", "      def get: () -> T", lease, ...members(null), "    end"
+			, "    def self.copy_value: [A] (A value, ?result_of: ::Symbol, ?parameter_of: [::Symbol, ::Symbol]) -> Value[A]");
+	const record = (node, name, base = "") => {
+		const fields = node.fields.map(f => f.publicName + ": " + (f.host ? host(f.type) : describe(f.type)));
+		lines.push("    class " + name + base, "      def initialize: (" + fields.join(", ") + ") -> void");
+		for(const field of fields) lines.push("      attr_reader " + field);
+		lines.push("    end");
+	};
+	for(const node of types)
+	{
+		if(node.identity)
+		{
+			lines.push("    class " + node.publicType, lease, ...members(node.id));
+			const callback = callbacks.get(node.id);
+			if(callback)
+			{
+				const params = callback.parameters.slice(1).map((id, i) => callback.anchor === i + 1 ? owner(id) : describe(id));
+				lines.push("      def call: (" + params.join(", ") + ") -> " + result(callback.result));
+			}
+			lines.push("    end");
+		}
+		if(node.kind === "record") record(node, node.publicType);
+		if(node.hostInput) record(node.hostInput, node.hostInput.publicType);
+		if(node.kind === "variant")
+		{
+			lines.push("    class " + node.publicType, "    end");
+			for(const branch of node.cases) record(branch, branch.publicName, " < " + node.publicType);
+		}
+	}
+	for(const fn of functions)
+		lines.push((fn.help ?? "") + "    def self." + fn.publicName + ": (" + slots(fn).join(", ") + ") -> " + result(fn.result));
+	if(functions.some(fn => fn.inputCheck))
+	{
+		lines.push("    module InputChecks");
+		for(const fn of functions.filter(f => f.inputCheck))
+			lines.push("      def self." + fn.publicName + ": (" + slots(fn).join(", ") + ") -> nil");
+		lines.push("    end");
+	}
 	return [...lines, "  end", "end", ""].join("\n");
 }

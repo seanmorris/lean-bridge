@@ -880,6 +880,28 @@ usable. Retain a callback borrow before transferring it. Two consuming arguments
 cannot share a resource lease; use independent retains. Borrow-only functions
 keep their existing behavior.
 
+#### Check before transferring a ticket
+
+In the transfer example, `InputChecks.retain_ticket` checks whether you
+can give up the ticket. It returns `nil` on success. You can still read the
+ticket or change your mind:
+
+```ruby
+require "lean_bridge/owned_aggregates"
+
+api = LeanBridge::OwnedAggregates
+api.new_ticket(42, "shipment").with do |ticket|
+  api::InputChecks.retain_ticket(ticket)
+  puts api.serial(ticket)
+  api.retain_ticket(ticket).with { |received| puts api.serial(received) }
+  puts ticket.closed?
+end
+```
+
+The example prints `42` twice, then `true`. Only the call to the operation
+transfers the ticket. A check doesn't reserve it. If the owner closes
+between those two calls, the operation rejects the closed ticket.
+
 ### Results borrowed from an input
 
 A publisher can tie a result to an input's original owner. In these packages,
@@ -909,6 +931,37 @@ independent.close
 Run `ruby owned-borrows.rb`. It prints `42`. Releasing or transferring the
 original owner expires its borrowed results and all their descendants.
 `view.get` then raises `LeanBridgeError`. An independent retain stays usable.
+
+#### Can I transfer a borrowed ticket?
+
+Use the borrowing gem for this example, in a separate Ruby process from
+the transfer example. The two gems use the same module name but define
+different ownership rules. This time, `retain_ticket` returns a view.
+You can read the ticket through that view, but only its owner can give it up:
+
+```ruby
+require "lean_bridge/owned_aggregates"
+
+api = LeanBridge::OwnedAggregates
+api.new_ticket(42, "shipment").with do |owner|
+  api.retain_ticket(owner).with do |view|
+    begin
+      api::InputChecks.transfer_ticket(view)
+    rescue api::LeanBridgeError => error
+      raise unless error.status == 1
+      puts "A view cannot transfer its owner."
+    end
+    api::InputChecks.transfer_ticket(owner)
+    puts api.serial(view.get)
+  end
+end
+```
+
+Neither check closes the owner, so the last line inside the block prints
+`42`. A check on a callback argument doesn't invoke the callback. The
+operation checks the inputs again before it runs.
+
+#### How long does a view last?
 
 `dup` and `clone` share a whole owner with separate close guards. Closing one
 wrapper leaves the others usable. Closing the last whole-owner wrapper also

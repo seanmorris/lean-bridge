@@ -208,6 +208,12 @@ ${output.map(line => `          ${line}`).join("\n")}
 	{
 		const { parameters, result, hosts } = fn, args = parameters.map((_, i) => `arg${i}`);
 		const moving = fn.transfers ?? [];
+		if(fn.inputCheck)
+		{
+			const count = parameters.length + moving.length + 1 + Number(fn.anchor !== undefined);
+			const inputs = Array(count).fill("::Fiddle::TYPE_VOIDP").join(", ");
+			bindings.push(`        functions[:${fn.name}_check] = ::Fiddle::Function.new(runtime.library["${fn.symbol}_check"], [${inputs}], ::Fiddle::TYPE_INT, need_gvl: true)`);
+		}
 		const input = (node, i, checking) => rubyCallableInput(fn, i, checking) ?? `input${node.index}(arg${i}, ${checking ? "checked" : "scope"})`;
 		bindings.push(`        functions[:${fn.name}] = ::Fiddle::Function.new(runtime.library[${JSON.stringify(fn.symbol)}], [${Array(parameters.length + moving.length + 3 + Number(fn.anchor !== undefined)).fill("::Fiddle::TYPE_VOIDP").join(", ")}], ::Fiddle::TYPE_INT, need_gvl: true)`);
 		if(wholeOwners)
@@ -233,7 +239,10 @@ ${output.map(line => `          ${line}`).join("\n")}
 			, "raw", "owner.pointer"];
 		const cleanup = ["begin", "  frame&.close", "ensure", "  scope&.close", "end"]
 			.map(line => `${moving.length ? "              " : "            "}${line}`).join("\n");
-		methods.push(`      def ${fn.name}(${args.join(", ")})
+		const checkArgs = ["state.require_open"
+			, ...args.flatMap((_, i) => moving.includes(i)
+				? [`moved${i}`, `moves.owners.fetch(${moving.indexOf(i)}).slot.value`] : [`input${i}`])];
+		methods.push(`      def ${fn.name}(${args.join(", ")}${fn.inputCheck ? ", check_only: false" : ""})
         raise RuntimeError, "Build the native adapter before calling this API" unless @runtime
         Owned.atomic do
           state = @runtime.current_state
@@ -251,6 +260,11 @@ ${parameters.map((node, i) => `            ${input(node, i, true)}`).join("\n")}
             scope.moves = moves` : ""}
 ${inputs.join("\n")}
 ${moving.length ? `            scope.move_group = nil\n${snapshots.join("\n")}\n` : ""}\
+${fn.inputCheck ? `            if check_only
+              frame.finish(@functions[:${fn.name}_check].call(${checkArgs.join(", ")}))
+              next nil
+            end
+` : ""}\
             raw = scope.allocate(${result.size})
             state.with_result do |owner|
 ${moving.length ? `              session = state.require_open

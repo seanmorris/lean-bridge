@@ -237,6 +237,9 @@ shows how to save a checked copy and locate a rejected field. Compare the
 reviewed gems: parameter names can change without changing call order.
 The [seat index example](consume/ruby.md#check-a-seat-index) shows how to
 read a rejection when another argument sets the limit.
+Compare [transferring a ticket](consume/ruby.md#check-before-transferring-a-ticket)
+with [borrowing one](consume/ruby.md#can-i-transfer-a-borrowed-ticket).
+Both gems let you check the inputs while you still own the ticket.
 
 ### Type conversions
 
