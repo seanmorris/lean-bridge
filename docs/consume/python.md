@@ -717,6 +717,52 @@ If a callback raises, the caller receives the original Python exception after na
 
 See the [Python callable acceptance record](../evidence/python-callables-20260918.md) for installed-wheel boundary and lifetime checks.
 
+### Find out why a callback failed
+
+In the CallbackSubtypes wheel, Lean calls your Python function with `1`
+and expects a positive integer back. A fallback lets Lean finish unwinding
+the call if your function fails. You still get the error, not the fallback.
+
+```python
+from lean_callbacksubtypes import checked, with_recovery
+
+
+def add_one(value: int) -> int:
+    return value + 1
+
+
+request = checked.CallHostInput.try_create(with_recovery(add_one, 0))
+if isinstance(request, checked.Issue):
+    print(request.code, request.path)
+
+ready = checked.CallHostInput.create(with_recovery(add_one, 1))
+print(ready.call())
+```
+
+The first check reports `validation.callback.recovery` at `("recovery",)`.
+Zero isn't positive. Neither check calls `add_one`. The last line calls it
+once and prints `2`. If it returns zero instead, `call()` raises
+`checked.ValidationError` with code `validation.callback.result` at
+`("result",)`. A Python exception passes through unchanged.
+
+A function returned by Lean can also reject an argument. Use a `with`
+block to release the function when you're done:
+
+```python
+from lean_callbacksubtypes import checked, make_closure
+
+with make_closure(seed=9) as positive:
+    try:
+        positive(0)
+    except checked.ValidationError as error:
+        print(error.issue.code, error.issue.argument)
+    print(positive(3))
+```
+
+The first call reports `validation.closure.argument` at argument `0`.
+Argument numbers and list indices start at zero. The same function still
+works after rejection: the next call prints `3`.
+
 ### Structured callback values
 
 Callbacks and returned closures can carry arrays, Lists, options, results,

@@ -14,7 +14,7 @@ export function pythonKeywords(declaration, reserved)
 {
 	return publicParameterNames(declaration, raw => {
 		const text = raw.replace(/([a-z0-9])([A-Z])/gu, "$1_$2")
-			.replace(/[^a-zA-Z0-9_]/gu, "_").toLowerCase();
+			.replace(/[^a-zA-Z0-9_]/gu, "_").replace(/^_+(?=[a-zA-Z])/u, "").toLowerCase();
 		if(!/^[a-z]/u.test(text)) return "arg_" + text;
 		return reserved.has(text) ? text + "_" : text;
 	});
@@ -68,29 +68,7 @@ export function pythonChecks(model, parameter, result)
 		const labels = (d.source.extensions["lean-lang.org/rejections"] ?? []).map(r => [r.code, r.field]);
 		const signature = fn.parameters.map((p, i) => parameter(model, fn, p, i)).join(", ");
 		const args = fn.parameters.map(p => p.name).join(", ");
-		factories.push(stub => `
-    @_final
-    class ${type}:
-        """A checked copy of the inputs to ${fn.field}. Use create or try_create."""
-        __slots__ = ("__weakref__",)
-
-        def __new__(cls, _private: _Never) -> checked.${type}:
-            ${stub ? "..." : 'raise TypeError("Use create or try_create")'}
-
-        @staticmethod
-        def try_create(${signature}) -> checked.${type} | checked.Issue:
-            """Return a snapshot or a description of the rejected input."""
-            ${stub ? "..." : `return _native._prepare${index}(False, ${args})`}
-
-        @staticmethod
-        def create(${signature}) -> checked.${type}:
-            """Save a copy or raise checked.ValidationError."""
-            ${stub ? "..." : `return _native._prepare${index}(True, ${args})`}
-
-        def call(self) -> ${result(model, d.result.type)}:
-            """Run ${fn.field} on the saved inputs, checking them again."""
-            ${stub ? "..." : `return _native._saved_call${index}(self)`}
-`);
+		factories.push(pythonFactory({ type, field: fn.field, index, signature, args, output: result(model, d.result.type) }));
 		const unit = fn.resultType === "void";
 		const nativeArgs = inputs.map((v, i) => v.aggregate ? `_c.byref(input${i})` : `input${i}`);
 		adapters.push(`
@@ -134,7 +112,17 @@ def _saved_call${index}(item):
 	}
 	if(!factories.length) return null;
 	return {
-		source: stub => `
+		source: pythonCheckedSurface(factories)
+		, native: diagnostics + adapters.join("")
+	};
+}
+
+/**
+ * Share the public validation types across copied and callable packages.
+ *
+ * @param factories - Renderers for the individual public input classes.
+ */
+export const pythonCheckedSurface = factories => stub => `
 from typing import Literal as _Reason, Never as _Never, final as _final
 
 class checked:
@@ -154,10 +142,43 @@ class checked:
         issue: checked.Issue
         def __init__(self, issue: checked.Issue) -> None:
             ${stub ? "..." : 'super().__init__(1, issue.code or issue.kind)\n            self.issue = issue'}
-${factories.map(make => make(stub)).join("")}`
-		, native: diagnostics + adapters.join("")
-	};
-}
+${factories.map(make => make(stub)).join("")}`;
+
+/**
+ * Keep one typed create/try_create/call interface for checked input snapshots.
+ *
+ * @param options - Public names, private call index, and return annotation.
+ * @param options.type - Generated class name.
+ * @param options.field - Public operation.
+ * @param options.index - Native dispatch slot.
+ * @param options.signature - Typed parameters.
+ * @param options.args - Positional forwarding list.
+ * @param options.output - Return annotation.
+ * @param options.callback - Whether the snapshot retains a host function.
+ */
+export const pythonFactory = ({ type, field, index, signature, args, output, callback = false }) => stub => `
+    @_final
+    class ${type}:
+        """${callback ? "Keep the callable and copy its fallback without calling it." : `A checked copy of the inputs to ${field}.`} Use create or try_create."""
+        __slots__ = ("__weakref__",)
+
+        def __new__(cls, _private: _Never) -> checked.${type}:
+            ${stub ? "..." : 'raise TypeError("Use create or try_create")'}
+
+        @staticmethod
+        def try_create(${signature}) -> checked.${type} | checked.Issue:
+            """Return a snapshot or a description of the rejected input."""
+            ${stub ? "..." : `return _native._prepare${index}(False, ${args})`}
+
+        @staticmethod
+        def create(${signature}) -> checked.${type}:
+            """Save a copy or raise checked.ValidationError."""
+            ${stub ? "..." : `return _native._prepare${index}(True, ${args})`}
+
+        def call(self) -> ${output}:
+            """Run ${field} on the saved inputs, checking them again."""
+            ${stub ? "..." : `return _native._saved_call${index}(self)`}
+`;
 
 const diagnostics = `
 from . import checked

@@ -11,6 +11,34 @@ import { generateCallablePythonGraphPackage } from "../src/backends/python/calla
 import { compileNativeGraphProjection } from "../src/build/native-graph-projection.mjs";
 import { auditPythonPackage } from "../src/backends/python/package-audit.mjs";
 import { nativeRecursiveCallableReviewedIr } from "./helpers/native-recursive-callable-fixture.mjs";
+import { callbackFinReviewedIr } from "./helpers/callback-fin-fixture.mjs";
+
+test("Python callback checks use public names and never call the host to validate a fallback", () => {
+	const ir = callbackFinReviewedIr();
+	const legacy = generateCallablePythonGraphPackage(ir);
+	const base = "lean_reviewedcallbacks/";
+	assert.doesNotMatch(legacy[base + "_native.py"], /_validate_recovery|_graph_error_location/u);
+	for(const d of ir.declarations)
+		d.source.extensions["lean-lang.org/parameter-names"] = d.parameters.map((_, i) =>
+			d.name === "apply" ? ["nextDigit", "class"][i] : "_seed");
+	const files = generateCallablePythonGraphPackage(ir);
+	assert.ok(auditPythonPackage(ir, files).exports.includes("checked"));
+	for(const file of ["__init__.py", "__init__.pyi"])
+	{
+		const code = files[base + file];
+		assert.match(code, /def scaler\(seed: int\) -> LeanClosure\[\[int\], int\]:/u);
+		assert.match(code, /def apply\(next_digit: \w+, class_: int\) -> int:/u);
+		assert.match(code, /def try_create\(next_digit: \w+, class_: int\) -> checked.ApplyInput \| checked.Issue:/u);
+		assert.ok(code.includes("Use with_recovery."));
+	}
+	const native = files[base + "_native.py"];
+	const prepare = native.split("\ndef _prepare").filter(block => block.includes("_validate_recovery(_validate"))
+		.map(block => block.split("\ndef _saved_call")[0]);
+	assert.ok(prepare.some(body => body.includes("_validate_recovery(_validate")));
+	for(const body of prepare) assert.doesNotMatch(body, /_callback\d+\(|_fn\d+\(/u);
+	for(const code of ["closure.argument", "callback.result", "callback.recovery"])
+		assert.ok(native.includes("validation." + code));
+});
 
 test("recursive Python callable packages share the C-family layout without requiring a C package", () => {
 	const ir = nativeRecursiveCallableReviewedIr(), before = canonicalJson(ir);

@@ -681,6 +681,25 @@ neither consumes the ticket nor invokes a callback. Once the real call
 takes ownership, a callback failure leaves the ticket closed and returns
 the original exception to the caller. See the [results for both build routes](python-owned-evidence.json).
 
+## Check Python callbacks and returned functions
+
+Use the Python interpreters and offline dependencies from the ticket example.
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/python-callbacks
+node "$clients/build.mjs" "$out" pypi callbacksubtypes
+node "$clients/python-callbacks.mjs" "$out"
+```
+
+The runner installs both wheels and checks the [guide examples](../../../docs/consume/python.md#find-out-why-a-callback-failed)
+with strict mypy. The [client](callbacks.py) counts calls, makes a nested call
+into Lean, and tests what happens when a callback returns zero or raises a
+Python exception. It also checks the index of a bad value inside a list,
+reuses a function after rejection, and confirms that closing it prevents
+further calls. The [recorded results](python-callbacks-evidence.json) include
+both the ordinary `callback` keyword and the reviewed `handler` keyword.
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

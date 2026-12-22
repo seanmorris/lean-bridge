@@ -1,0 +1,58 @@
+[
+  {
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "60f2cdc23a84b66b1870cb6b9f954675488693524f1fead4c834d85ebca1ece6",
+    "archives": [
+      {
+        "bytes": 51410436,
+        "path": "archives/callbacksubtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "sha256": "80b6c535e172be4eea0e3721b9de147997d2ad0d47657c32fa900857f8c6e580"
+      }
+    ],
+    "bindingIrSha256": "d08c5c9a5894262f8e1f4b91bd9beaf91587e34edad9b614cb65dd8b7bcb3cb7",
+    "sourceSha256": "dd43a2f9aced103facd40e56b58b7acc5f99a9c43802f3a96e94334fdf32cc1c",
+    "stubSha256": "dcac761249621aaa82debc80ece4adf92575dbe31088d7f09fe678928a147ace",
+    "route": "ordinary",
+    "keyword": "callback",
+    "output": [
+      "validation.callback.recovery ('recovery',)\n2",
+      "validation.closure.argument 0\n3"
+    ],
+    "ordinary": "callback-subtype-language-ok:15",
+    "guideSha256": [
+      "43b53947790b262eaf1f6a965ea07d1de6b085d92afdb421fcec06209dda4736",
+      "280d839a8cc3336467c9d059e7b1f2dd669c9185aace73b6665d4d0169c8ce3f"
+    ],
+    "clientSha256": "4344b0d7b2908ba300a5e858a5ab6e45c18b6b695d895ede01d9f859c171be75",
+    "baselineSha256": "c13ae1064d82e9c0b1c0c41d8678c8b47a9876fef3e7cf3ad1f4a8ad5cdcfa3b"
+  },
+  {
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "1e0800217107840ae67c6d87f226fa950f62ad3b6740b76230d963a3f0642a47",
+    "archives": [
+      {
+        "bytes": 51415344,
+        "path": "archives/callbacksubtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "sha256": "92e3a61afa4c8a73831ebde67ecca7262de404c6e077d224142abf5612788470"
+      }
+    ],
+    "bindingIrSha256": "c9ed415ef6c05363a4f548f1108673e7a8b18e7a784cafec26fb08b389c7c26a",
+    "sourceSha256": "dc5456a2b42b855e31c67796d4d343a85dce29e4fe4df67135e6e7b8dee13a30",
+    "stubSha256": "085399417f74d2b3aa175754e77677dc9f0c41447793a0e4e7d44549da5ed029",
+    "route": "reviewed",
+    "keyword": "handler",
+    "output": [
+      "validation.callback.recovery ('recovery',)\n2",
+      "validation.closure.argument 0\n3"
+    ],
+    "ordinary": "callback-subtype-language-ok:15",
+    "guideSha256": [
+      "43b53947790b262eaf1f6a965ea07d1de6b085d92afdb421fcec06209dda4736",
+      "280d839a8cc3336467c9d059e7b1f2dd669c9185aace73b6665d4d0169c8ce3f"
+    ],
+    "clientSha256": "74d26ef52815dcd8952badfdd732bfc3ff3ddc5db6a901d7e58917d403f85fbe",
+    "baselineSha256": "c13ae1064d82e9c0b1c0c41d8678c8b47a9876fef3e7cf3ad1f4a8ad5cdcfa3b"
+  }
+]

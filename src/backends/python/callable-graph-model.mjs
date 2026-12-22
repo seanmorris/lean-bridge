@@ -10,6 +10,8 @@ import { createNativeCallableGraphDescriptor } from "../../build/native-callable
 import { compileNativeCallableGraphPayloads } from "../c/native-callable-graph-payloads.mjs";
 import { compileCopiedPythonGraphPackageModel } from "./copied-graph-package.mjs";
 import { cIdentifier } from "../c/generate.mjs";
+import { callableChecks } from "../c/checked-callable.mjs";
+import { pythonKeywords } from "./checked.mjs";
 
 const reserved = new Set("False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield match case type list tuple str bytes bytearray int float bool object dict set frozenset len range super property staticmethod classmethod isinstance getattr setattr dataclass abs ord chr sum min max enumerate callable BaseException Exception RuntimeError TypeError ValueError MemoryError ImportError LeanBridgeError LeanClosure WithRecovery with_recovery Some Option Ok Err Result invoke dispatch handle token".split(" "));
 
@@ -51,10 +53,14 @@ export const compileCallablePythonGraphPackageModel = ir => {
 			, call: `${values.prefix}_callback_${signature.key}_lease_call`
 			, dispose: `${values.prefix}_callback_${signature.key}_lease_dispose` }];
 	}));
+	const checks = callableChecks(ir, { callbacks, descriptor, prefix: values.prefix });
+	if(checks.enabled) claim("checked");
+	const factories = new Set(["Issue", "ValidationError"]);
 	const functions = ir.declarations.map((declaration, index) => {
 		const publicName = claim(cIdentifier(declaration.name)), seen = new Set();
-		const parameters = declaration.parameters.map(parameter => {
-			const name = cIdentifier(parameter.name);
+		const keywords = pythonKeywords(declaration, reserved);
+		const parameters = declaration.parameters.map((parameter, i) => {
+			const name = keywords?.[i] ?? cIdentifier(parameter.name);
 			if(reserved.has(name) || seen.has(name))
 				throw new TypeError(`Python callable graph parameter name is reserved or duplicated: ${name}`);
 			seen.add(name);
@@ -63,16 +69,24 @@ export const compileCallablePythonGraphPackageModel = ir => {
 				, annotation: callback ? callback.publicName : copiedType(parameter.type, true) };
 		});
 		const callback = callbacks.get(declaration.result.type.id);
-		return { index, declaration, publicName, parameters
+		let inputClass;
+		if(checks.enabled && parameters.length)
+		{
+			inputClass = publicName.split("_").map(s => s.charAt(0).toUpperCase() + s.slice(1)).join("") + "Input";
+			if(factories.has(inputClass)) throw new TypeError("Duplicate Python callable input class: " + inputClass);
+			factories.add(inputClass);
+		}
+		return { index, declaration, publicName, parameters, keywords, inputClass
 			, signature: parameters.map(parameter => `${parameter.name}: ${parameter.annotation}`).join(", ")
 			, result: { callback, node: callback ? null : copied(declaration.result.type)
 				, annotation: callback ? callback.closureType : copiedType(declaration.result.type) }
 			, native: `${descriptor.exports.find(entry => entry.bindingId === declaration.id).symbol}_graph` };
 	});
-	return { ...values, ir, descriptor, payloads, callbacks, functions
+	return { ...values, ir, descriptor, payloads, callbacks, functions, checks
 		, callableGraph: true
 		, layoutSha256: sha256(canonicalJson({ layout: values.layout, descriptor }))
 		, exports: ["LeanBridgeError", "LeanClosure"
+			, ...checks.enabled ? ["checked"] : []
 			, ...[...callbacks.values()].some(callback => callback.direction === "host") ? ["WithRecovery", "with_recovery"] : []
 			, ...values.exports
 			, ...[...callbacks.values()].map(callback => callback.publicName)

@@ -214,6 +214,10 @@ The [Python ticket examples](consume/python.md#check-before-transferring-a-ticke
 show how to check a transfer without giving up the ticket. Compare a borrowed
 view with a copy that stays usable after the original owner closes.
 
+The [Python callback examples](consume/python.md#find-out-why-a-callback-failed)
+show how to tell a bad fallback from a bad reply and how to reuse a Lean
+function after it rejects an argument.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.
