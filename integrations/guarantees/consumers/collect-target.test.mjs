@@ -8,7 +8,7 @@ import test from "node:test";
 import { verifyPackageSetReceipt } from "../../../src/release/package-set-receipt.mjs";
 import { copyPackageSetHandoff, createPackageSetHandoff } from "../../../tests/helpers/package-set.mjs";
 import { collectTarget } from "./collect-target.mjs";
-import { targets } from "./check-client-sets.mjs";
+import { reconcileCollections, targets } from "./check-client-sets.mjs";
 import { inventoryInstalled, sourceFor } from "./installed-inventory.mjs";
 import { saveInventory } from "./save-inventory.mjs";
 
@@ -52,6 +52,47 @@ test("collect both JVM clients, isolate errors, and never overwrite another job"
 	assert.equal(JSON.parse(await readFile(join(out, "jvm-ownership-evidence.json"))).length, 7);
 	await assert.rejects(collectTarget("maven", root, out, run), { code: "EEXIST" });
 	assert.equal(calls.length, 16);
+});
+
+test("collected job failures and missing or stale summaries survive a complete row inventory", () => {
+	const read = name => JSON.parse(readFileSync(new URL(name + "-evidence.json", import.meta.url)));
+	const data = inventoryInstalled(read, { historical: true });
+	const jobs = new Map(), matches = [];
+	for(const { family, rows } of data.reports)
+	{
+		if(family === "npm") continue;
+		for(const { profile, route, name, identity } of rows)
+		{
+			const target = family === "php" ? profile : targets[family];
+			if(!jobs.has(target))
+				jobs.set(target, { family, target, issues: [], matches: [], handoffs: 8, dedicated: [] });
+			const job = jobs.get(target);
+			const entry = { target, label: [profile, route, name].join("/"), binding: identity.binding };
+			matches.push(entry);
+			job.matches.push({ ...entry });
+			const dedicated = data.dedicated.find(item => item.profile === profile);
+			if(dedicated && !job.dedicated.includes(dedicated)) job.dedicated.push(dedicated);
+		}
+	}
+	const checked = { matches, issues: [] };
+	const check = () => reconcileCollections(data, checked, target => {
+		if(!jobs.has(target)) throw new Error("Missing summary");
+		return jobs.get(target);
+	});
+	check();
+	assert.deepEqual(checked.issues, []);
+	jobs.get("maven").dedicated.pop();
+	jobs.get("php-native").matches[0].binding = "stale";
+	jobs.get("php-wasm").issues.push({ label: "php-wasm/ordinary/borrow", message: "Client failed" });
+	jobs.delete("cargo");
+	check();
+	assert.deepEqual(checked.issues.map(issue => issue.label), [
+		"php-native/checks"
+		, "php-wasm/ordinary/borrow"
+		, "maven/checks"
+		, "cargo/checks"
+	]);
+	assert.match(checked.issues[1].message, /Client failed/u);
 });
 
 test("the review index requires all families, shared profiles, and handoff controls", async t => {

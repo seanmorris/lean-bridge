@@ -5,6 +5,7 @@ import { verifyComponentPackageReceipt } from "../../../src/release/component-pa
 import {
 	packageSetReceiptName, readVerifiedPackageSetReceipt
 } from "../../../src/release/package-set-receipt.mjs";
+import { families } from "./installed-inventory.mjs";
 
 export const targets = {
 	npm: "npm", jvm: "maven", rust: "cargo", c: "c", cpp: "cpp"
@@ -76,4 +77,42 @@ export async function checkClientSets(inventory, locate)
 		}
 	}
 	return { matches, issues, handoffs: seen.size };
+}
+
+/**
+ * Check each non-npm job's summary against a fresh read of its observations
+ * and package sets. Don't let a failed job disappear behind copied JSON rows.
+ *
+ * @param data - Installed inventory for the requested families.
+ * @param checked - Matches and issues from the independent handoff check.
+ * @param read - Read the target's checks.json.
+ */
+export function reconcileCollections(data, checked, read)
+{
+	for(const { family } of data.reports)
+	{
+		if(family === "npm") continue;
+		for(const target of family === "php" ? families.php : [targets[family]])
+		{
+			const label = target + "/checks";
+			try
+			{
+				const report = read(target);
+				assert.equal(report.target, target, "Wrong collected target");
+				assert.equal(report.family, family, "Wrong collected family");
+				for(const issue of report.issues)
+					if(!checked.issues.some(item => item.label === issue.label))
+						checked.issues.push({ label: issue.label, message: "Collector: " + issue.message });
+				const profiles = family === "php" ? [target] : families[family];
+				const dedicated = data.dedicated.filter(item => profiles.includes(item.profile));
+				assert.deepEqual(report.dedicated, dedicated, "Different profile coverage");
+				const matches = checked.matches.filter(item => item.target === target);
+				assert.deepEqual(report.matches, matches, "Different installed handoffs");
+				assert.equal(report.handoffs, 8, "Expected eight handoffs");
+				assert.equal(matches.length, profiles.length * 8, "Incomplete installed results");
+			}
+			catch(error)
+			{ checked.issues.push({ label, message: error.message }); }
+		}
+	}
 }

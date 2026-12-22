@@ -1,7 +1,10 @@
 /** @file Inventory installed results before comparing them with release builds. */
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
+import { sha256 } from "../../../src/capsule/node.mjs";
 import { checkedRecordPerlConfigurations } from "../../../tests/helpers/checked-record-perl-install.mjs";
+import { workerSource } from "./worker-source.mjs";
 
 export const families = {
 	npm: ["node-javascript", "node-typescript", "browser-javascript", "browser-react", "browser-worker"]
@@ -40,7 +43,30 @@ const engines = ["chromium", "firefox", "webkit"];
 const rejection = {
 	intervals: "interval.reversed"
 	, callbacksubtypes: "validation.callback.recovery"
-	, borrow: "1", transfer: "TypeError"
+	, borrow: 1, transfer: "TypeError"
+};
+const browserSources = { browser: "web-calls.mjs", react: "react.mjs", worker: "worker-page.mjs" };
+const sourceHash = file => sha256(readFileSync(new URL(file, import.meta.url)));
+
+const checkBrowser = (client, engine, profile, name) => {
+	const react = profile === "browser-react";
+	const owned = coordinates[name].startsWith("@owned/");
+	assert.equal(client.rejection, react ? String(rejection[name]) : rejection[name], engine + ": incorrect rejection");
+	if(react)
+	{
+		assert.equal(client.cleanups, 6, engine + ": missed React cleanup");
+		assert.equal(client.canceled, 2, engine + ": wrong canceled effect count");
+		assert.equal(client.released, owned ? 6 : 0, engine + ": incorrect released owner count");
+	}
+	if(profile === "browser-worker")
+	{
+		assert.equal(client.workerSha256, sha256(workerSource(coordinates[name])), engine + ": stale worker source");
+		assert.equal(client.workers, 2, engine + ": expected two workers");
+		assert.equal(client.workerModules, 2, engine + ": expected runtime and component Wasm");
+		assert.equal(client.foreignToken, "rejected", engine + ": foreign token was not rejected");
+		if(owned) assert.ok(["uncloneable", "rejected"].includes(client.ticket), engine + ": ticket crossed worker boundary");
+		else assert.equal(client.ticket, null, engine + ": unexpected ticket");
+	}
 };
 
 const npmClient = (read, profile, route, name) => {
@@ -49,9 +75,9 @@ const npmClient = (read, profile, route, name) => {
 	const row = select(node.evidence, matches);
 	for(const hash of [node.runtimeSha256, row.componentSha256, row.checkedSha256, row.bindingIrSha256, row.receiptSha256])
 		digest(hash);
+	assert.equal(row.checkSha256, sourceHash(name + ".mjs"), "Stale JavaScript example");
 	if(profile === "node-javascript")
 	{
-		digest(row.checkSha256);
 		if(name === "intervals")
 		{
 			assert.equal(new Set(row.claims).size, 4);
@@ -60,12 +86,13 @@ const npmClient = (read, profile, route, name) => {
 	}
 	else if(profile === "node-typescript")
 	{
-		digest(row.typescriptSha256);
+		assert.equal(row.typescriptSha256, sourceHash(name + ".mts"), "Stale TypeScript example");
 		same(node.compiler, { modes: ["NodeNext", "Bundler"], strict: true, skipLibCheck: false, types: [] }, "Unexpected TypeScript options");
 	}
 	else
 	{
 		const browser = read(browsers[profile], profile, "npm");
+		assert.equal(browser.checksSha256, sourceHash(browserSources[browsers[profile]]), "Stale browser example");
 		assert.equal(browser.runtimeSha256, node.runtimeSha256, "Different runtime from Node");
 		assert.equal(browser.runs.length, engines.length);
 		for(const engine of engines)
@@ -75,7 +102,7 @@ const npmClient = (read, profile, route, name) => {
 			const client = select(run.clients, matches);
 			if(row.gate || client.gate) same(client.gate, row.gate, engine + ": different release candidate from Node");
 			assert.equal(client.componentSha256, row.componentSha256, engine + ": different component from Node");
-			assert.equal(String(client.rejection), rejection[name], engine + ": incorrect rejection");
+			checkBrowser(client, engine, profile, name);
 		}
 	}
 	assert.equal(node.evidence.length, 8);

@@ -1,10 +1,11 @@
 /** @file Compile the installed module worker using only worker platform types. */
 import assert from "node:assert/strict";
-import { copyFile, readFile, writeFile } from "node:fs/promises";
+import { copyFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import ts from "typescript";
 import { build } from "vite";
 import { sha256 } from "../../../src/capsule/node.mjs";
+import { workerSource } from "./worker-source.mjs";
 
 /**
  * Build once per client and serve the exact output to each browser.
@@ -14,10 +15,8 @@ import { sha256 } from "../../../src/capsule/node.mjs";
  */
 export async function workerAssets(root, coordinate)
 {
-	const template = await readFile(new URL("worker.mts", import.meta.url), "utf8");
 	const input = join(root, "worker.mts");
-	const method = coordinate.startsWith("@owned/") ? "serial" : coordinate === "intervals" ? "width" : "callHost";
-	const source = template.replaceAll("@fixture", coordinate).replace("@method", method);
+	const source = workerSource(coordinate);
 	await writeFile(input, source);
 	await copyFile(new URL("web-calls.mjs", import.meta.url), join(root, "web-calls.mjs"));
 	const program = ts.createProgram([input], {

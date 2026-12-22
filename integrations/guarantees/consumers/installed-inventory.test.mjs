@@ -73,7 +73,7 @@ test("the npm inventory distinguishes stale browser and TypeScript reports from 
 	assert.equal(good.reports[0].rows.length, 40);
 	assert.equal(good.dedicated.length, 5);
 	const stale = reports.get("ts").evidence[0];
-	delete stale.typescriptSha256;
+	stale.typescriptSha256 = "b".repeat(64);
 	const browser = reports.get("browser").runs[0].clients[0];
 	browser.gate = { candidateId: "b".repeat(64) };
 	const result = inventoryNpm(collect);
@@ -82,6 +82,48 @@ test("the npm inventory distinguishes stale browser and TypeScript reports from 
 		, "browser-javascript/" + browser.route + "/" + browser.coordinate.split("/").at(-1)
 	]);
 	assert.equal(result.reports[0].rows.length, 38);
+});
+
+test("the common inventory detects mismatched browser and JavaScript sources", () => {
+	const { issues } = inventory({
+		node: report => { report.evidence[0].checkSha256 = "e".repeat(64); }
+		, react: report => { report.checksSha256 = "a".repeat(64); }
+	});
+	assert.equal(issues.length, 12);
+	assert.equal(issues.filter(i => i.message.includes("Stale JavaScript example")).length, 5);
+	assert.equal(issues.filter(i => i.message.includes("Stale browser example")).length, 7);
+});
+
+test("browser inventory checks the actual worker, isolation, React cleanup, and rejection types", () => {
+	const { issues, reports } = inventory({
+		worker: ({ runs: [chromium, firefox, webkit] }) => {
+			chromium.clients[0].workerSha256 = "1".repeat(64);
+			firefox.clients[1].workerModules = 1;
+			webkit.clients[2].ticket = "accepted";
+			chromium.clients[3].foreignToken = "accepted";
+			firefox.clients[4].workers = 1;
+			// Both refused cloning and rejection in the worker keep the ticket local.
+			webkit.clients[6].ticket = "uncloneable";
+		}
+		, react: ({ runs }) => {
+			runs[0].clients[0].cleanups = 5;
+			runs[1].clients[1].canceled = 0;
+			runs[2].clients[6].released = 0;
+		}
+		, browser: ({ runs }) => { runs[0].clients[6].rejection = "1"; }
+	});
+	assert.deepEqual(issues.map(issue => issue.label), [
+		"browser-javascript/reviewed/borrow"
+		, "browser-react/ordinary/intervals"
+		, "browser-react/ordinary/callbacksubtypes"
+		, "browser-react/reviewed/borrow"
+		, "browser-worker/ordinary/intervals"
+		, "browser-worker/ordinary/callbacksubtypes"
+		, "browser-worker/ordinary/borrow"
+		, "browser-worker/ordinary/transfer"
+		, "browser-worker/reviewed/intervals"
+	]);
+	assert.equal(reports.flatMap(report => report.rows).length, 127);
 });
 
 test("report unrelated failures together and keep the unaffected checks", () => {

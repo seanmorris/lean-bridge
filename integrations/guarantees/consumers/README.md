@@ -41,6 +41,13 @@ an ordinary and a reviewed package. The eleven generator families cover 17
 profiles. The report lists the five npm profiles, both PHP transports, and
 both JVM languages separately so that a missing result stays visible.
 
+The npm checks compare the saved results with the JavaScript, TypeScript,
+and browser examples in your checkout. For each browser, the inventory
+checks how many effects React canceled and cleaned up. It also checks
+the generated worker source, the two Wasm modules it loaded, and whether
+the worker refused a checked input or ticket from the page. These checks
+read the results of the browser runs. They don't start a browser.
+
 By default, the command reads the saved client reports next to the script.
 Use `--reports directory` to read fresh reports with the same filenames.
 To check the actual files offline, add `--handoffs handoffs.json`. Map
@@ -109,6 +116,12 @@ installed. Use the [handoff map](#inventory-the-installed-examples) above:
 node "$clients/inventory.mjs" --collected build/observed \
   --handoffs handoffs.json --controls --output build/installed-review
 ```
+
+Keep each target's `checks.json` alongside its results. With both
+`--collected` and `--handoffs`, the inventory checks those summaries
+against the individual observations and the archives. A missing summary,
+a reported failure, or a mismatch stops the review files from being written.
+The npm clients use their five individual reports instead of a summary.
 
 If all cases and controls pass, the new output directory contains one
 report per family and one per profile for the five npm clients, both PHP

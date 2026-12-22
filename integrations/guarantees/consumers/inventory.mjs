@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { checkClientSets, targets } from "./check-client-sets.mjs";
+import { checkClientSets, reconcileCollections, targets } from "./check-client-sets.mjs";
 import { inventoryInstalled } from "./installed-inventory.mjs";
 
 const { values } = parseArgs({ options: {
@@ -42,6 +42,9 @@ if(values.handoffs)
 		return path && resolve(dir, path);
 	};
 	const result = await checkClientSets(data, locate);
+	if(values.collected)
+		reconcileCollections(data, result, target =>
+			JSON.parse(readFileSync(resolve(root, target, "checks.json"), "utf8")));
 	issues = result.issues;
 	checked = { handoffs: result.handoffs, matches: result.matches };
 	if(values.controls)
