@@ -203,6 +203,8 @@ const initialReport = createdAt => ({
 	, failure: null
 });
 
+const hostPublicationHint = "Unset LEAN_BRIDGE_BUILD_BACKEND, or set it to auto, docker, or nix, and run the dry run again. Host builds stay available for local work.";
+
 /**
  * Publication accepts only packages built in Docker or Nix. The build decides its mode before it
  * compiles anything; a recorded identity, when the build writes one, must agree. A host build, or
@@ -214,9 +216,18 @@ const initialReport = createdAt => ({
 export const assertPublishableBuild = (result, name) => {
 	const builder = result?.builder;
 	if(builder?.mode !== "isolated" || (builder.identity && builder.identity.mode !== "isolated"))
-		fail("host-build-not-publishable", `Clean build ${name} was not built in Docker or Nix, so it cannot be published`, {
-			hint: "Unset LEAN_BRIDGE_BUILD_BACKEND, or set it to auto, docker, or nix, and run the dry run again. Host builds stay available for local work."
-		});
+		fail("host-build-not-publishable", `Clean build ${name} was not built in Docker or Nix, so it cannot be published`, { hint: hostPublicationHint });
+};
+
+/**
+ * An explicit host backend is refused before any checkout, build, or output exists, so a dry run
+ * never spends a host build it would refuse to publish.
+ *
+ * @param environment - The environment the clean builds would read.
+ */
+export const refuseHostPublication = environment => {
+	if(environment?.LEAN_BRIDGE_BUILD_BACKEND === "host")
+		fail("host-build-not-publishable", "LEAN_BRIDGE_BUILD_BACKEND=host builds for local work only, so it cannot be published", { hint: hostPublicationHint });
 };
 
 /**
@@ -266,6 +277,7 @@ export const runComponentReproducibilityGate = async ({
 			hint: "Remove --cache-directory and run the dry run again."
 		});
 	}
+	refuseHostPublication(environment);
 	const output = await outputAbsent({
 		projectRoot: project
 		, outputRoot: outputRoot ?? join(project, "build", "lean-bridge-dry-run")

@@ -13,7 +13,7 @@ import { prepareLakeDependencySnapshot } from "../build/lake-dependency-snapshot
 import { canonicalJson } from "../capsule/node.mjs";
 import { collectReleaseInventory, compareReleaseInventories, hashReleaseInventory } from "./reproducibility.mjs";
 import { boundedCommandFailureDetails, ReproducibilityGateError } from "./reproducibility-gate.mjs";
-import { assertPublishableBuild, prepareCleanComponentSources } from "./component-reproducibility-gate.mjs";
+import { assertPublishableBuild, prepareCleanComponentSources, refuseHostPublication } from "./component-reproducibility-gate.mjs";
 import { packageSetReceiptName, readVerifiedPackageSetReceipt } from "./package-set-receipt.mjs";
 
 export const packageSetReportKind = "lean-bridge-package-set-reproducibility-report";
@@ -67,6 +67,7 @@ export const runPackageSetReproducibilityGate = async ({
 	if(cache.directory !== null)
 		fail("reproducibility-cache-directory-unsupported", "The reproducibility gate creates its own build outputs", { hint: "Remove --cache-directory and run the dry run again." });
 	if(!Array.isArray(targets) || !targets.length) fail("unknown-package-target", "Name the package targets to reproduce");
+	refuseHostPublication(environment);
 	const output = await outputAbsent({ projectRoot: project, outputRoot: outputRoot ?? join(project, "build", "lean-bridge-dry-run") });
 	await mkdir(dirname(output), { recursive: true });
 	const scratch = await mkdtemp(join(dirname(output), ".lean-bridge-package-set-repro-"));

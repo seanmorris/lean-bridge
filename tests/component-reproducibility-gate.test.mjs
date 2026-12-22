@@ -5,7 +5,7 @@
  */
 
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -155,6 +155,30 @@ test("a host build is never published, even when two host builds would match", a
 {
       await rm(item.root, { recursive: true, force: true });
 }
+  }
+});
+
+test("an explicit host backend is refused before any checkout, build, or output", async () => {
+  const item = await fixture();
+  const calls = [];
+  const spy = name => async () => { calls.push(name); throw new Error(`${name} must not run`); };
+  const environment = { LEAN_BRIDGE_BUILD_BACKEND: "host", LEAN_BRIDGE_RUNTIME_ROOT: item.runtime };
+  const common = { projectRoot: item.project, outputRoot: item.output, environment, now: () => 0 };
+  common.build = spy("build");
+  common.sourcePreparer = spy("sourcePreparer");
+  try
+  {
+    for(const [gate, options] of [[runComponentReproducibilityGate, { engineRoot: item.root, targets: ["npm"] }], [runPackageSetReproducibilityGate, { targets: ["c", "pypi"] }]])
+    {
+      await assert.rejects(gate({ ...common, ...options }), error => error instanceof ReproducibilityGateError
+        && error.code === "host-build-not-publishable" && /local work only/.test(error.message) && /LEAN_BRIDGE_BUILD_BACKEND/.test(error.hint));
+      await assert.rejects(readFile(join(item.output, "evidence", "reproducibility.json")), { code: "ENOENT" });
+    }
+    assert.deepEqual(calls, [], "no checkout or build ran");
+    assert.deepEqual((await readdir(item.root)).sort(), ["project", "runtime"], "no gate output or scratch was created");
+  } finally
+  {
+    await rm(item.root, { recursive: true, force: true });
   }
 });
 
