@@ -73,7 +73,9 @@ jobs:
           esac
           engine=$(nix build --no-link --print-out-paths ".#$ENGINE")
           image=$(nix build --no-link --print-out-paths ".#$ENGINE-image")
-          skopeo=$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#skopeo)
+          # skopeo also has a man output; select the program's output so exactly one path prints.
+          skopeo=$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#skopeo.out)
+          test -x "$skopeo/bin/skopeo"
           # The engine's store path names its exact inputs, so it also names the image.
           {
             echo "engine=$engine"

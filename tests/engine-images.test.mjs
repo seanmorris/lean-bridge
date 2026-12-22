@@ -52,6 +52,8 @@ const auditEngineImageWorkflow = (workflow, engines) => {
 	const accepted = /^ {12}([a-z-]+(?:\|[a-z-]+)*)\) ;;$/mu.exec(build);
 	assert.ok(accepted);
 	assert.deepEqual(accepted[1].split("|"), engines);
+	// One skopeo path: the package also has a man output, which once became the program path.
+	assert.match(build, /--inputs-from \. nixpkgs#skopeo\.out\)\n {10}test -x "\$skopeo\/bin\/skopeo"\n/u);
 
 	// Two identical streams, then one compression by the pinned skopeo, give the digest.
 	const digest = stepOf(workflow, "Stream the image twice and compute its registry digest");
@@ -90,6 +92,7 @@ test("the engine image workflow builds the entrypoint's engines and publishes on
 		, workflow.replace("php-wasm-build-engine) ;;", "php-wasm-build-engine|perl-build-engine) ;;")
 		, workflow.replace("\"php-wasm-build-engine\"]'", "\"php-wasm-build-engine\", \"perl-build-engine\"]'")
 		, workflow.replace("          set -euo pipefail\n", "          set -euo pipefail\n          false || true\n")
+		, workflow.replace("nixpkgs#skopeo.out", "nixpkgs#skopeo")
 	];
 	for(const [index, changed] of mutations.entries())
 	{
