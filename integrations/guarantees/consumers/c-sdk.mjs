@@ -1,4 +1,4 @@
-/** @file Exercise the actual installed C headers and libraries in an offline C11 application. */
+/** @file Exercise installed headers and libraries in offline C11 and C++20 applications. */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtemp, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
@@ -17,13 +17,16 @@ const text = file => readFile(file, "utf8");
  * @param name - Expected pkg-config name.
  * @param libraries - Package-specific libraries to verify in addition to the runtime.
  * @param exercise - Client checks to run before removing the installation.
+ * @param language - Target and compiler to use for the client.
  */
-export async function exerciseSdk(release, name, libraries, exercise)
+export async function exerciseSdk(release, name, libraries, exercise, language = "c")
 {
+	assert.ok(["c", "cpp"].includes(language));
+	const cpp = language === "cpp", compiler = cpp ? "c++" : "cc";
 	const { receipt, result } = await readVerifiedPackageSetReceipt({
 		receiptPath: join(release, "package-set-receipt.json")
 	});
-	const pkg = receipt.packages.find(p => p.ecosystem === "c");
+	const pkg = receipt.packages.find(p => p.ecosystem === language);
 	assert.equal(pkg.name, name);
 	assert.equal(pkg.artifacts.length, 1);
 	const workspace = await mkdtemp(join(tmpdir(), name + "-c-"));
@@ -53,12 +56,12 @@ export async function exerciseSdk(release, name, libraries, exercise)
 
 		env.PKG_CONFIG_PATH = join(sdk, "lib/pkgconfig");
 		const flags = run("pkg-config", ["--cflags", "--libs", manifest.pkgConfig]).stdout.trim().split(/\s+/);
-		const options = ["-std=c11", "-Wall", "-Wextra", "-Werror"];
+		const options = [cpp ? "-std=c++20" : "-std=c11", "-Wall", "-Wextra", "-Werror"];
 		const bin = await prepareSdkBin(join(workspace, "deployment"), sdk);
 		const build = async (program, source, status = 0, defines = []) => {
-			const file = program + ".c", exe = join(bin, program);
+			const file = program + "." + language, exe = join(bin, program);
 			await writeFile(join(workspace, file), source);
-			run("cc", [...options, ...defines, file, ...flags, "-pthread", ...delivery ? ["-ldl"] : [], "-o", exe]);
+			run(compiler, [...options, ...defines, file, ...flags, "-pthread", ...delivery ? ["-ldl"] : [], "-o", exe]);
 			await assertSdkLibraries(run("ldd", [exe]).stdout, sdk, [
 				...libraries, ...components.map(path => path.slice(4))
 				, ...gmp ? ["libgmp.so.10"] : []
@@ -68,11 +71,12 @@ export async function exerciseSdk(release, name, libraries, exercise)
 			assert.equal(app.stderr, "");
 			return app.stdout.trim();
 		};
-		const reject = async source => {
-			await writeFile(join(workspace, "wrong.c"), source);
-			const probe = run("cc", [...options, "-fsyntax-only", "wrong.c", ...flags], 1);
-			assert.match(probe.stderr, /wrong\.c/);
-			assert.match(probe.stderr, /incompatible type|incompatible pointer type/);
+		const reject = async (source, expected = /incompatible type|incompatible pointer type/) => {
+			const file = "wrong." + language;
+			await writeFile(join(workspace, file), source);
+			const probe = run(compiler, [...options, "-fsyntax-only", file, ...flags], 1);
+			assert.ok(probe.stderr.includes(file));
+			assert.match(probe.stderr, expected);
 		};
 		return await exercise({ sdk, ir, manifest, pkg, result, build, reject });
 	}

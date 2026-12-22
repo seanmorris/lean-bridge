@@ -1,4 +1,4 @@
-# Check installed npm and Composer packages
+# Check installed packages
 
 Start with [intervals.mjs](intervals.mjs): the user edits the form, but the calculation still uses the endpoints they checked. Each example imports the public package and its `/checked` entry. Run the JavaScript clients first to see what happens without a type checker. Then compare [intervals.mts](intervals.mts) to see which mistakes TypeScript can catch before the program runs.
 
@@ -354,6 +354,20 @@ the [meter, reader, and record examples](../../../docs/consume/c.md#supply-c-obj
 The worker client also checks callback cleanup and borrowed references
 between two packages, linked in both orders. The returned-function
 test includes a third package that combines the reader with a task.
+
+## Check intervals in C++
+
+```sh
+clients=integrations/guarantees/consumers
+node "$clients/build.mjs" "$work/cpp" cpp intervals
+node "$clients/cpp-intervals.mjs" "$work/cpp"
+```
+
+Both authoring routes supply a C++20 SDK with Boost.Multiprecision.
+The [client](intervals.cpp) checks moves, cleanup on exceptions, negative
+inputs, nested rejections, and a 131-bit endpoint. The installer also
+compiles the example from the C++ guide and rejects an attempted copy.
+Compare the [recorded results](cpp-intervals-evidence.json) with your run.
 
 ## Check intervals in Rust
 

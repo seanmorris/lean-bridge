@@ -28,16 +28,16 @@ const nativePins = {
 };
 const root = resolve(process.argv[2]);
 const target = process.argv[3] ?? "npm";
-const native = ["cargo", "c", "php-native", "maven"].includes(target);
+const native = ["cargo", "c", "cpp", "php-native", "maven"].includes(target);
 if(!native && target !== "npm" && target !== "php-wasm")
-	throw new TypeError("Expected npm, php-native, php-wasm, cargo, c, or maven");
+	throw new TypeError("Expected npm, php-native, php-wasm, cargo, c, cpp, or maven");
 await mkdir(root);
 const owned = {
 	borrow: [ownedRustBorrowSource, ownedRustBorrowConfiguration, ownedRustBorrowReviewedIr]
 	, transfer: [ownedRustTransferSource, ownedRustTransferConfiguration, ownedRustTransferReviewedIr]
 };
 const read = async path => JSON.parse(await readFile(path, "utf8"));
-const examples = ["intervals", "callbacksubtypes", ...Object.keys(owned)];
+const examples = target === "cpp" ? ["intervals", "capacity", "parties"] : ["intervals", "callbacksubtypes", ...Object.keys(owned)];
 const handoff = process.argv[4] === "--handoff-only";
 const selected = handoff ? process.argv.slice(5) : process.argv.length > 4 ? process.argv.slice(4) : examples;
 if(handoff && (!["cargo", "c"].includes(target) || !selected.length))
@@ -46,7 +46,7 @@ const supported = [...examples];
 if(["cargo", "c"].includes(target) && !handoff) supported.push("dials");
 if(target === "c" && !handoff) supported.push("pulse", "capacity", "parties");
 if(target === "c") supported.push("recursive");
-if(selected.some(name => !supported.includes(name))) throw new TypeError("Unknown example");
+if(selected.some(name => !supported.includes(name))) throw new TypeError("Choose from: " + supported.join(", "));
 let callbackIr;
 for(const route of ["ordinary", "reviewed"])
 {

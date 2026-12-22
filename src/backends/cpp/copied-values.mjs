@@ -34,8 +34,9 @@ export const cppCopiedNamespace = surface => [...surface.callbacks.values()].som
  * Generate dependency-ordered records and per-type C views/converters.
  *
  * @param surface - Admitted C surface with copied type dependencies.
+ * @param checked - Preserve the budget failure category for nonthrowing factories.
  */
-export const renderCppCopiedValues = surface => {
+export const renderCppCopiedValues = (surface, checked = false) => {
 	const p = surface.prefix;
 	const qualifier = cppCopiedNamespace(surface), type = copy => copiedCppType(copy, qualifier);
 	const records = surface.copies.filter(copy => copy.record || copy.variant).map(copy => copy.variant
@@ -139,7 +140,7 @@ export const renderCppCopiedValues = surface => {
   throw Error(${p.toUpperCase()}_STATUS_INVALID_ARGUMENT, error);
 }
 inline void charge(size_t& budget, size_t count, size_t width) {
-  if (count > budget / width) {
+  if (count > budget / width) {${checked ? "\n    budget = SIZE_MAX;" : ""}
     const ${p}_error error{${p.toUpperCase()}_ERROR_INVALID_ARGUMENT, "16 MiB call limit exceeded", 26};
     throw Error(${p.toUpperCase()}_STATUS_INVALID_ARGUMENT, error);
   }

@@ -146,6 +146,10 @@ The [C object examples](consume/c.md#supply-c-objects-to-lean) show
 how Lean reads an application's meter. The header identifies which
 handles you keep and how to call a function that Lean returns.
 
+The [C++ interval example](consume/cpp.md#check-an-interval-before-using-it)
+shows how to keep a checked copy of a value, move it to another owner,
+and find the field that Lean rejected.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

@@ -24,6 +24,73 @@ import {
 
 const run = promisify(execFile);
 
+test("C++ checked factories separate validation from calls and reject malformed diagnostics", async t => {
+	const input = nativeMetadataFixture(), declaration = input.metadata.modules[0].declarations[0];
+	const base = declaration.projection.result;
+	declaration.projection.parameters[0].type = {
+		kind: "refinement", base, abi: base.abi
+		, predicate: { kind: "subtype", constructor: "Sample.check" }
+	};
+	const component = { id: "sample@1.0.0", name: "sample", version: "1.0.0" };
+	const { bindingIr: ir } = createNativeModel({ ...input, component }, { refinements: true });
+	assert.doesNotMatch(generateCppBindingPackage(ir)["include/sample.hpp"], /namespace checked/u);
+	ir.declarations[0].source.extensions["lean-lang.org/parameter-names"] = ["class"];
+	ir.declarations[0].documentation.summary = "A */ comment with @param injected.";
+	const directory = await mkdtemp(join(tmpdir(), "cpp-checked-"));
+	t.after(() => rm(directory, { recursive: true, force: true }));
+	const hpp = generateCppBindingPackage(ir)["include/sample.hpp"];
+	assert.match(hpp, /@param class_ Checked by Sample\.check/u);
+	assert.doesNotMatch(hpp, /@param injected/u);
+	const symbol = hpp.match(/extern "C" sample_status (lb_checked_\w+)/u)[1];
+	await writeFile(join(directory, "sample.h"), generateCBindingPackage(ir)["include/sample.h"]);
+	await writeFile(join(directory, "sample.hpp"), hpp);
+	await writeFile(join(directory, "main.cpp"), String.raw`#include "sample.hpp"
+#include <cassert>
+namespace api = lean_bridge::sample;
+using Input = api::checked::increment_input;
+using api::checked::Kind;
+using api::checked::Issue;
+int calls, checks;
+const char* refusal;
+extern "C" sample_status ${symbol}(void*, uint32_t, uint32_t* out, sample_error*, int only, const char** issue) {
+  ++checks;
+  assert(!out && only == 1);
+  *issue = refusal;
+  return refusal ? SAMPLE_STATUS_INVALID_ARGUMENT : SAMPLE_STATUS_OK;
+}
+extern "C" sample_status sample_increment(uint32_t value, uint32_t* out, sample_error*) {
+  ++calls;
+  *out = value + 1;
+  return SAMPLE_STATUS_OK;
+}
+int main() {
+  auto saved = Input::make(4);
+  assert(checks == 1 && calls == 0);
+  assert(saved.call() == 5 && calls == 1);
+  for (auto bad : {"", "[]", R"([1,"validation.rejected",[],{}])",
+         R"([0,"unknown",["hi"],{}])", R"([0,"validation.rejected",[01],{}])",
+         R"([0,"validation.fin",[],{"boundArgument":0}])",
+         R"([0,"validation.rejected",[],{}]garbage)"}) {
+    refusal = bad;
+    assert(std::get<Issue>(Input::try_new(3)).kind == Kind::malformed);
+  }
+  refusal = R"([0,"validation.rejected",[2,"value"],{}])";
+  auto issue = std::get<Issue>(Input::try_new(3));
+  assert(issue.kind == Kind::rejected && issue.path.size() == 2);
+  assert(std::get<size_t>(issue.path[0]) == 2 && std::get<std::string>(issue.path[1]) == "value");
+  auto fin = api::detail::decode_issue(R"([1,"validation.fin",[],{"boundArgument":0}])", 2, {});
+  assert(fin.kind == Kind::rejected && fin.bound_argument == 0);
+  assert(api::detail::decode_issue(R"([0,"validation.fin",[],{"bound":"42"}])", 1, {}).bound == "42");
+  assert(calls == 1);
+  refusal = nullptr;
+  assert(Input::make(8).call() == 9 && calls == 2);
+}
+`);
+	const executable = join(directory, "consumer");
+	await run("c++", ["-std=c++20", "-Wall", "-Wextra", "-Werror", join(directory, "main.cpp"), "-o", executable]);
+	await run(executable);
+});
+
 test("nested C++ result allocations release every owned C child on exceptions", async t => {
 	const input = nativeMetadataFixture(), declaration = input.metadata.modules[0].declarations[0];
 	const abi = { cType: "lean_object*", box: "lean_box", unbox: "lean_unbox", heap: true };

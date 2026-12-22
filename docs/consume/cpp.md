@@ -88,6 +88,54 @@ Expected output:
 Box: 42; payload: 42; callback: 44; closure: 42
 ```
 
+## Check an interval before using it
+
+The [Intervals example](../../integrations/guarantees/intervals/Intervals.lean)
+expects two natural numbers in order. If you need the width immediately,
+call `api::width({3, 10})`. If you want to check an entry on a form and
+calculate later, use `try_new`. You get either a private copy of the inputs
+or an issue you can show the user.
+
+```cpp
+#include <intervals.hpp>
+#include <iostream>
+
+namespace api = lean_bridge::intervals;
+using Width = api::checked::width_input;
+
+int main() {
+    api::Interval range{3, 10};
+    auto result = Width::try_new(range);
+    if (auto* issue = std::get_if<api::checked::Issue>(&result)) {
+        if (issue->code == "interval.reversed")
+            std::cerr << "The upper endpoint is below the lower endpoint.\n";
+        return 1;
+    }
+    auto saved = std::get<Width>(std::move(result));
+    range.hi = 20;
+    std::cout << "Saved width: " << saved.call() << '\n';
+    std::cout << "Current width: " << api::width(range) << '\n';
+}
+```
+
+The program prints `Saved width: 7` and `Current width: 17`. Move a checked
+input to give it to another part of your program. You can’t copy it.
+Calling `call()` on the old object after a move throws `std::logic_error`.
+The new owner releases the copy automatically, even when an exception
+leaves the function. The operation still runs its normal input checks.
+
+Try `{10, 3}`. The constructor rejects the pair before calculating a width.
+The issue identifies argument zero, code `interval.reversed`, and field
+`hi`. For `api::checked::widths_input`, a path of `[1, 2, "hi"]` means the
+upper endpoint in the second row, third column. Use `std::get_if<size_t>`
+for an index and `std::get_if<std::string>` for a field.
+
+Only `Kind::rejected` means a Lean predicate failed. A negative natural
+number fails conversion first. If you prefer exceptions, `Width::make(range)`
+throws `api::checked::Failure` with the same `issue` on failure.
+Look above `width` in `intervals.hpp` for the theorems about building an
+interval and the separate theorem about calculating its width.
+
 ## Call synchronous IO
 
 A `native-cpp-io-v1` function runs on the process main thread and finishes
