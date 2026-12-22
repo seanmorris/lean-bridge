@@ -18,6 +18,7 @@ import {
 	runReproducibilityGate,
 } from "../release/reproducibility-gate.mjs";
 import { runComponentReproducibilityGate } from "../release/component-reproducibility-gate.mjs";
+import { runPackageSetReproducibilityGate } from "../release/package-set-reproducibility-gate.mjs";
 import {
 	PublishManifestError,
 	verifyPublishManifest,
@@ -60,10 +61,14 @@ const deferred = (command, node) => ({
 });
 
 const installedEngineRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+// The reference release, npm (published through its adapter), or any other package set (a
+// checked handoff: Lean Bridge authorizes the bytes and the author uploads them).
 const runSelectedReproducibilityGate = options =>
 	resolve(options.projectRoot) === installedEngineRoot
 		? runReproducibilityGate(options)
-		: runComponentReproducibilityGate({ ...options, engineRoot: installedEngineRoot });
+		: (options.targets ?? []).some(target => target !== "npm")
+			? runPackageSetReproducibilityGate(options)
+			: runComponentReproducibilityGate({ ...options, engineRoot: installedEngineRoot });
 
 const portablePolicyPath = (project, path) => path === null
 	? null
@@ -583,7 +588,7 @@ export const createCliHandlers = ({
 			});
 			signal?.throwIfAborted();
 			emitProgress?.({ phase: "reproducibility", state: "completed", message: "Release candidate is reproducible and authorized" });
-			if(result.kind === "lean-bridge-component-reproducibility-gate")
+			if(["lean-bridge-component-reproducibility-gate", "lean-bridge-package-set-reproducibility-gate"].includes(result.kind))
 			{
 				return {
 					status: "ok"

@@ -203,10 +203,15 @@ const initialReport = createdAt => ({
 	, failure: null
 });
 
-// Publication accepts only packages built in Docker or Nix. The build decides its mode before it
-// compiles anything; a recorded identity, when the build writes one, must agree. A host build, or
-// one that reports no mode, stops before anything is compared or authorized.
-const assertPublishableBuild = (result, name) => {
+/**
+ * Publication accepts only packages built in Docker or Nix. The build decides its mode before it
+ * compiles anything; a recorded identity, when the build writes one, must agree. A host build, or
+ * one that reports no mode, stops before anything is compared or authorized.
+ *
+ * @param result - One clean build's result, with its builder record.
+ * @param name - The build's name in the report, A or B.
+ */
+export const assertPublishableBuild = (result, name) => {
 	const builder = result?.builder;
 	if(builder?.mode !== "isolated" || (builder.identity && builder.identity.mode !== "isolated"))
 		fail("host-build-not-publishable", `Clean build ${name} was not built in Docker or Nix, so it cannot be published`, {

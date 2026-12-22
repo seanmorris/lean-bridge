@@ -13,6 +13,8 @@ import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
 
 import { runComponentReproducibilityGate } from "../src/release/component-reproducibility-gate.mjs";
 import { assertIsolatedBuilds } from "../src/release/component-publication.mjs";
+import { runPackageSetReproducibilityGate } from "../src/release/package-set-reproducibility-gate.mjs";
+import { copyPackageSetHandoff, createPackageSetHandoff } from "./helpers/package-set.mjs";
 import { ReproducibilityGateError } from "../src/release/reproducibility-gate.mjs";
 
 const hash = character => character.repeat(64);
@@ -183,4 +185,52 @@ test("a package byte difference blocks component publication with retained evide
 {
     await rm(item.root, { recursive: true, force: true });
 }
+});
+
+test("a package set is reproduced twice in Docker or Nix and handed off as exact bytes", async t => {
+  const handoff = await createPackageSetHandoff(t);
+  const targets = [...new Set(handoff.receipt.packages.map(pkg => pkg.target))].sort();
+  const isolated = { mode: "isolated", routes: ["native-engine"], identity: { mode: "isolated", definition: { outputs: ["native-build-engine-full"] } }, run: { transport: "docker" } };
+  const build = (builder, change = null) => async ({ outputRoot }) => {
+    await copyPackageSetHandoff(handoff.root, outputRoot);
+    if(change) await change(outputRoot);
+    return { backend: "docker-nix", builder };
+  };
+  const run = async (options, output) => runPackageSetReproducibilityGate({
+    projectRoot: handoff.root
+    , outputRoot: output
+    , sourcePreparer
+    , now: () => 0
+    , targets
+    , ...options
+  });
+
+  const passed = await run({ build: build(isolated) }, join(handoff.root, "..", `gate-pass-${process.pid}`));
+  t.after(() => rm(passed.output, { recursive: true, force: true }));
+  assert.equal(passed.result, "passed");
+  assert.equal(passed.externalRegistryWrites, false);
+  const report = JSON.parse(await readFile(passed.report, "utf8"));
+  assert.equal(report.kind, "lean-bridge-package-set-reproducibility-report");
+  const recorded = { mode: "isolated", transport: "docker", outputs: ["native-build-engine-full"] };
+  assert.deepEqual(report.builds.map(item => item.builder), [recorded, recorded]);
+  const authorization = JSON.parse(await readFile(passed.authorization, "utf8"));
+  assert.equal(authorization.kind, "lean-bridge-package-set-authorization");
+  assert.equal(authorization.handoff, "manual");
+  assert.equal(authorization.candidate.inventorySha256, report.candidate.inventorySha256);
+  assert.equal(authorization.reportSha256, sha256(await readFile(passed.report)));
+  assert.equal(await readFile(join(passed.release, "package-set-receipt.json"), "utf8"), await readFile(handoff.receiptPath, "utf8"));
+
+  // A host build stops before comparison, and a byte difference is reported, not authorized.
+  const hostOutput = join(handoff.root, "..", `gate-host-${process.pid}`);
+  t.after(() => rm(hostOutput, { recursive: true, force: true }));
+  await assert.rejects(run({ build: build({ ...isolated, mode: "host", identity: null }) }, hostOutput), error => error.code === "host-build-not-publishable");
+  let builds = 0;
+  const drift = async root => { builds += 1; if(builds === 2) await writeFile(join(root, "builder-identity.json"), "drift\n"); };
+  const driftOutput = join(handoff.root, "..", `gate-drift-${process.pid}`);
+  t.after(() => rm(driftOutput, { recursive: true, force: true }));
+  await assert.rejects(run({ build: build(isolated, drift) }, driftOutput), error => error.code === "release-not-reproducible");
+  const failed = JSON.parse(await readFile(join(driftOutput, "evidence", "reproducibility.json"), "utf8"));
+  assert.equal(failed.result, "failed");
+  assert.deepEqual(failed.differences.map(item => item.path), ["builder-identity.json"]);
+  await assert.rejects(readFile(join(driftOutput, "release-authorization.json")), error => error.code === "ENOENT");
 });
