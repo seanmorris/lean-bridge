@@ -59,6 +59,9 @@ jobs:
         id: acceptance
         timeout-minutes: 125
         shell: bash
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
         run: |
           set -euo pipefail
           source scripts/env.sh

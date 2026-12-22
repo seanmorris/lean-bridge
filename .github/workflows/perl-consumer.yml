@@ -492,6 +492,8 @@ jobs:
           test -s build/recursive/perl-documentation.json
       - name: Verify owned Perl values and installed CPAN archives
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           CORPUS_PERL_CONFIGURATION: ${{ matrix.configuration }}
         run: |
           export LEAN_BRIDGE_CORPUS_PERL="$PWD/.toolchains/perl/$CORPUS_PERL_CONFIGURATION/bin/perl"

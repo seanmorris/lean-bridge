@@ -23,6 +23,33 @@ predecessor, with a 64 MiB string budget and at most 1,024 entries. Changed text
 is checked again. Unknown text and failed checks are not cached. Verifiers still
 authenticate every recorded source transition and installed execution receipt.
 
+## Choose where test packages build
+
+Author builds use `auto`: Docker, or native Nix when Docker is unavailable. Many
+repository tests instead compile with the Lean and compilers this checkout
+installs under `.toolchains`, and they must say so. Tests that build through the
+shared fixture helpers already ask for the host. When you run any other native,
+PHP-Wasm, owned npm, or npm-with-effects build test directly, set the host
+yourself:
+
+```sh
+LEAN_BRIDGE_BUILD_BACKEND=host node --test tests/owned-subtype-perl-packaging.test.mjs
+```
+
+Without it, the build runs in Docker or Nix. PHP-Wasm, which has no isolated
+build yet, stops with `isolated-build-unavailable`.
+
+CI declares the host on each step that compiles with host tools, never for a
+whole workflow. Those steps also set `LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND=1`,
+so a build inside them that names no backend stops with
+`undeclared-build-backend` instead of quietly taking the default. Steps that run
+refusal tests, which build from deliberately empty environments, declare the
+host without that requirement. Set the requirement locally to check a new test:
+
+```sh
+LEAN_BRIDGE_BUILD_BACKEND=host LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND=1 node --test tests/YOUR.test.mjs
+```
+
 ## Choose a CI run
 
 Open a pull request for automatic Core, Consumer Matrix, and Pages checks.

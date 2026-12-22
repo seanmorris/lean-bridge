@@ -107,6 +107,9 @@ jobs:
       - name: Exercise application-owned record fields in five installed npm clients
         shell: bash
         timeout-minutes: 20
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
         run: |
           set -euo pipefail
           source scripts/env.sh
@@ -141,6 +144,9 @@ jobs:
           rg '^# skipped 0$' build/owned-javascript-wasm/execution.log
       - name: Build and install owned npm packages through the standalone CLI
         shell: bash
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
         run: |
           set -euo pipefail
           source scripts/env.sh
@@ -193,6 +199,9 @@ jobs:
           test -s build/owned-javascript-transfer-packaging/report.json
       - name: Verify owner-anchored JavaScript results
         shell: bash
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
         run: |
           set -euo pipefail
           source scripts/env.sh
