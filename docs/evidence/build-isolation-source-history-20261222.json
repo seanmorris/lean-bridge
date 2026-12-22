@@ -1,6 +1,6 @@
 {
   "baseline": "28cb74030df393d07bd3684759538bc86ee5ce13",
-  "release": "453e230250e2e0e7b49cc848aeecf848e593ff17",
+  "release": "bc1a9b75c96b451fb0329c93597a88c6276b9879",
   "schemaVersion": 1,
   "updates": [
     {
@@ -621,10 +621,10 @@
       "previousSha256": "7c4c7a72cd073c6ca976d2cfc808a37965a8aed456557caa7f4aeccd68890b9e"
     },
     {
-      "currentSha256": "81211c6f00d9d273cc9687943606e76707867167e2d709c86557bae4575f7f6b",
+      "currentSha256": "6d0c9c809fe86300e14988004e6ac14475b5d991bc6abce2931685902054f5c7",
       "edits": [
         {
-          "current": "### Builds in Docker or Nix for every language\n\nLean Bridge's own releases build in Nix. For your own library, npm packages of primitive and owned values and packages for every native language (C, C++, Python, Perl, Ruby, native PHP, .NET, Java, Kotlin, Rust, and WIT/WASI) build in Docker or Nix. So do sets that combine native packages with npm, and npm packages with IO or host imports. PHP-Wasm and npm packages with threaded tasks still build only with the tools installed on your machine, and only when you ask for that with `LEAN_BRIDGE_BUILD_BACKEND=host`. They're next.\n\nWhen that work is done, `lean-bridge publish` will accept only packages built twice in Docker or Nix and compared, and each package will record how it was built. Builds with your installed tools will stay available for local work.\n\n",
+          "current": "### Faster builds in Docker or Nix\n\nEvery package now builds in Docker or native Nix by default. `lean-bridge publish` builds a package twice from clean checkouts, compares every file, and refuses packages built with locally installed tools. The first build in Docker or Nix still compiles part of the toolchain: about 18 minutes for an npm package with tasks, on two cores. We’re testing prebuilt toolchains, so that a first build downloads them instead. The demo gallery's packages were built with locally installed tools and will be rebuilt in Docker or Nix.\n\n",
           "previous": "",
           "start": 1410
         }
