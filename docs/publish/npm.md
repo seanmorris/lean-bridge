@@ -387,8 +387,8 @@ lean-bridge publish --project /path/to/library --target npm \
 lean-bridge publish --manifest /path/to/new-candidate/publish-manifest.json
 ```
 
-The dry run compiles two independent clean checkouts and compares the complete
-release, including both npm archives. It validates the owned package-set receipt,
+The dry run compiles two independent clean checkouts in Docker or Nix and
+compares the complete release, including both npm archives. It validates the owned package-set receipt,
 reconstructs generated package bytes, and retains the ownership build plan,
 SBOM, compiler assurance, and provenance. The execute command uses the same
 signer configuration and immutable registry transaction described below.
@@ -620,6 +620,8 @@ lean-bridge publish --project . --target npm --dry-run \
 ```
 
 The dry run builds two independent copies, compares their bytes, and binds the registry, tag, access level, authentication mode, and public signer policy into the version-two manifest. It reads no registry credentials or private key and performs no registry upload.
+
+Both copies must build in Docker or Nix. With `LEAN_BRIDGE_BUILD_BACKEND=host`, the dry run stops with `host-build-not-publishable` before it compares or authorizes anything, even when the two host builds match. The reproducibility report records how each copy was built, and `publish` refuses a manifest whose report does not show two Docker or Nix builds, including one from a dry run made before this check. Host builds remain available for local work.
 
 Review the candidate. For token mode, supply `NPM_TOKEN` through your secret manager and export `COMPONENT_SIGNING_KEY_FILE`. Then execute the same manifest from the project directory:
 
