@@ -69,6 +69,11 @@ and [Kotlin](consume/kotlin.md#borrowed-results-and-whole-owners) show how
 to read ownership rules in your editor. You can see which argument keeps a
 result alive and when you need an independent handle.
 
+The [Java](consume/java.md#which-value-did-lean-reject) and
+[Kotlin](consume/kotlin.md#which-value-did-lean-reject) callback examples
+show how to tell a bad fallback from a bad reply and how to correct an
+argument without closing the function Lean returned.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

@@ -4,10 +4,12 @@
  * @file
  */
 import { jvmParameterNames } from "./editor.mjs";
+import { parameterNamesKey } from "../../binding-ir/public-parameters.mjs";
+import { componentStructuredClosureRefusals } from "../../build/component-structured-callable-lean.mjs";
 import { basename } from 'node:path';
 import { canonicalJson, sha256 } from '../../capsule/node.mjs';
 import { componentStructuredCallbackDirection } from '../../abi/component-structured-callables.mjs';
-import { createNativeCallableGraphDescriptor } from '../../build/native-callable-graph.mjs';
+import { createNativeCallableGraphDescriptor, nativeCallableGraphCarrierAbi } from '../../build/native-callable-graph.mjs';
 import { compileNativeCallableGraphPayloads } from '../c/native-callable-graph-payloads.mjs';
 import { compileCopiedJvmGraphPackageModel } from './copied-graph-package.mjs';
 import { cIdentifier } from '../c/generate.mjs';
@@ -87,5 +89,9 @@ export const compileCallableJvmGraphPackageModel = ir => {
 	}
 	for(const fn of functions) bytes += 8192 + fn.parameterNames.reduce((total, name) => total + name.length * 16, 0);
 	if(bytes > 16 * 1024 * 1024) throw new TypeError('JVM callable source exceeds its 16 MiB generation budget');
-	return { ...generated, ir, descriptor, payloads, nodes, callbacks, functions, layoutSha256: sha256(canonicalJson({ layout: generated.layout, descriptor })) };
+	// Older installed packages lack the private probe and location symbols.
+	const current = ir.declarations.some(fn => fn.source.extensions[parameterNamesKey]);
+	const recovery = current && [...callbacks.values()].some(cb => cb.direction === 'host');
+	const locations = current && Boolean(componentStructuredClosureRefusals(nativeCallableGraphCarrierAbi(descriptor, ir), { finDirections: true }));
+	return { ...generated, ir, descriptor, payloads, nodes, callbacks, functions, recovery, locations, layoutSha256: sha256(canonicalJson({ layout: generated.layout, descriptor })) };
 };

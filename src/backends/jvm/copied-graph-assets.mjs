@@ -16,7 +16,9 @@ export const jvmGraphAssets = (model, evidence, callable = false) => {
 	const diagnostics = !callable && Boolean(model.refinementDiagnostics);
 	const className = callable ? "_CallableGraphNative" : "_GraphNative";
 	const resultType = callable ? "Links" : "_GraphRuntime.Target[]";
-	const links = callable ? "    record Links(java.lang.invoke.MethodHandle[] exports, java.lang.invoke.MethodHandle[] invokes,\n        java.lang.invoke.MethodHandle[] drops, java.lang.invoke.MethodHandle clear, _GraphRuntime.Lifecycle lifecycle) { }\n" : "";
+	const extra = (model.recovery ? "java.lang.invoke.MethodHandle[] validators, " : "")
+		+ (model.locations ? "java.lang.invoke.MethodHandle location, " : "");
+	const links = callable ? "    record Links(java.lang.invoke.MethodHandle[] exports, java.lang.invoke.MethodHandle[] invokes,\n        java.lang.invoke.MethodHandle[] drops, " + extra + "java.lang.invoke.MethodHandle clear, _GraphRuntime.Lifecycle lifecycle) { }\n" : "";
 	const address = "java.lang.foreign.ValueLayout.ADDRESS", long = "java.lang.foreign.ValueLayout.JAVA_LONG";
 	const descriptor = (arity, lease = false) => "java.lang.foreign.FunctionDescriptor.of(java.lang.foreign.ValueLayout.JAVA_INT, " + [...lease ? [long] : [], ...Array(arity + 1).fill(address)].join(", ") + ")";
 	const lookup = (symbol, desc) => "downcall(lookup, " + JSON.stringify(symbol) + ", " + desc + ")";
@@ -25,6 +27,9 @@ export const jvmGraphAssets = (model, evidence, callable = false) => {
 		+ array(model.functions.map(fn => lookup(fn.native, descriptor(fn.parameters.length)))) + ", "
 		+ array([...model.callbacks.values()].map(cb => cb.direction === "host" ? "null" : lookup(cb.call, descriptor(cb.parameters.length, true)))) + ", "
 		+ array([...model.callbacks.values()].map(cb => cb.direction === "host" ? "null" : lookup(cb.dispose, "java.lang.foreign.FunctionDescriptor.ofVoid(" + long + ")")))
+		+ (model.recovery ? ", " + array([...model.callbacks.values()].map(cb => cb.direction === "host"
+			? lookup(model.prefix + "_callback_" + cb.key + "_validate_recovery", descriptor(0)) : "null")) : "")
+		+ (model.locations ? ", " + lookup(model.prefix + "_callable_graph_error_location", "java.lang.foreign.FunctionDescriptor.of(" + address + ", " + address + ")") : "")
 		+ ", clear, lifecycle);" : `                var resolved = new _GraphRuntime.Target[${model.functions.length}];
 ${model.functions.map((fn, index) => `                resolved[${index}] = new _GraphRuntime.Target(downcall(lookup, "${fn.name}_graph", java.lang.foreign.FunctionDescriptor.of(java.lang.foreign.ValueLayout.JAVA_INT, ${Array.from({ length: fn.parameters.length + 1 }, () => "java.lang.foreign.ValueLayout.ADDRESS").join(", ")})), ${diagnostics ? "diagnostic, " : ""}clear, lifecycle);`).join("\n")}`;
 	if(evidence === null) return `package ${model.namespace};

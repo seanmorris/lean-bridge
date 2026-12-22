@@ -238,6 +238,27 @@ source attachment, and client. Status 1 means the input was rejected,
 status 4 means a handle expired, and 42 is the serial number read from the
 independently retained ticket.
 
+## Check synchronous JVM callbacks
+
+Use the [interval example’s tools and offline feed](#check-intervals-in-java-and-kotlin).
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/jvm-callbacks
+node "$clients/build.mjs" "$out" maven callbacksubtypes
+for route in ordinary reviewed; do
+  for language in java kotlin; do
+    node "$clients/jvm.mjs" "$out/$route/callbacksubtypes/release" "$route" "$language" callbacksubtypes
+  done
+done
+```
+
+The [Java](Callbacks.java) and [Kotlin](Callbacks.kt) clients count calls
+to a callback that returns zero instead of a positive number. An invalid
+fallback prevents the call. A valid fallback lets the callback run once,
+but the caller still gets the error. The [results](jvm-callbacks-evidence.json)
+also record a nested rejection, a successful retry, and closure cleanup.
+
 ## Run the npm packages in a browser
 
 With the repository’s Playwright browsers and system dependencies installed, run:

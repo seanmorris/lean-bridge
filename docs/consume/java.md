@@ -739,6 +739,35 @@ callers with 30 checks each, and repeats both callers on a `jlink` runtime.
 [Installed recursive callback checks](../evidence/jvm-recursive-callables-20260926.md)
 cover both authoring paths, typed callers, failure cleanup, and runtime-only execution.
 
+#### Which value did Lean reject?
+
+In the callback example, Lean expects a positive number. The fallback is a
+number Lean can use to finish cleanup if the callback returns an invalid
+reply. Your application still gets an exception.
+
+```java
+var input = Api.CallHostInput.create(
+    new WithRecovery<>(value -> BigInteger.ZERO, BigInteger.ONE));
+input.run(); // Lean rejects the zero returned by the callback.
+```
+
+With a fallback of zero, `create()` throws `Api.ValidationException` before
+the callback runs. With a fallback of one, the example reaches `run()`.
+The callback runs once, and `Api.CallbackResultException` reports the bad
+reply. Both exceptions implement `Api.ValidationIssue`:
+
+| Code | What to correct |
+| --- | --- |
+| `validation.callback.recovery` | The fallback supplied with the callback |
+| `validation.callback.result` | The callback’s return value |
+| `validation.closure.argument` | An argument passed to a function returned by Lean |
+
+Read `argument()` and `path()` to find the value. For example, argument
+zero and path `[1, "value"]` point to the value inside the second option
+in the first argument. Correct it and call the same function again.
+The [Java client](../../integrations/guarantees/consumers/Callbacks.java)
+uses try-with-resources to close the function after the retry.
+
 ### Owned resources and aggregates
 
 The owned-value Maven profile supports resources inside records, arrays, Lists,

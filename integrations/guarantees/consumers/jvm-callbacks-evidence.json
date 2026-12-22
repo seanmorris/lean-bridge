@@ -1,0 +1,102 @@
+[
+  {
+    "name": "callbacksubtypes",
+    "language": "java",
+    "route": "ordinary",
+    "parameter": "callback",
+    "receiptSha256": "d47a4c1754815a59a023ce8839ebdf8dae207a98e3868cb04086be7c611303e2",
+    "archives": [
+      {
+        "bytes": 51580056,
+        "path": "archives/callbacksubtypes-1.0.0.jar",
+        "sha256": "d84a92de73a28681fa4ad3b69ad63d4a524886f6c9d5b0de66946da511ab64ad"
+      },
+      {
+        "bytes": 626,
+        "path": "archives/callbacksubtypes-1.0.0.pom",
+        "sha256": "a50c73026fd2c41f796b5764dd32f5c83b92e7e31d8bdd99e38dc257ccfd0981"
+      }
+    ],
+    "bindingIrSha256": "02882721c7998f5fbe648cc4c302b76f7b71c18e173d72e1b83a9d40645d3714",
+    "sourcesSha256": "c3b4600bb6492384e7ce27c02bc547483fefd8a1f114fabeff34533c26da3b71",
+    "apiSha256": "b2b63b2e3c8ba64457e1d83c7ed20ea06ca23d09c142401f8d10d5ab18ebaf4a",
+    "clientSha256": "a35059e5c23309c2a3f2613d4fbc24caa215f1f7e253ce37cabbd544619a7546",
+    "rejected": [],
+    "output": "fallback=0 replies=1 path=[1, value] recovered=1 closed=true"
+  },
+  {
+    "name": "callbacksubtypes",
+    "language": "kotlin",
+    "route": "ordinary",
+    "parameter": "callback",
+    "receiptSha256": "d47a4c1754815a59a023ce8839ebdf8dae207a98e3868cb04086be7c611303e2",
+    "archives": [
+      {
+        "bytes": 51580056,
+        "path": "archives/callbacksubtypes-1.0.0.jar",
+        "sha256": "d84a92de73a28681fa4ad3b69ad63d4a524886f6c9d5b0de66946da511ab64ad"
+      },
+      {
+        "bytes": 626,
+        "path": "archives/callbacksubtypes-1.0.0.pom",
+        "sha256": "a50c73026fd2c41f796b5764dd32f5c83b92e7e31d8bdd99e38dc257ccfd0981"
+      }
+    ],
+    "bindingIrSha256": "02882721c7998f5fbe648cc4c302b76f7b71c18e173d72e1b83a9d40645d3714",
+    "sourcesSha256": "c3b4600bb6492384e7ce27c02bc547483fefd8a1f114fabeff34533c26da3b71",
+    "apiSha256": "2a4f38369375f4d630989efbaac95e3e3518e9b5b86933196968dd1a7bf74762",
+    "clientSha256": "8766cf4ebb5dce90eef31e0d23eb0e68f1186d8a0f94f9e0bc536e38167e2352",
+    "rejected": [],
+    "output": "fallback=0 replies=1 path=[1, value] recovered=1 closed=true"
+  },
+  {
+    "name": "callbacksubtypes",
+    "language": "java",
+    "route": "reviewed",
+    "parameter": "handler",
+    "receiptSha256": "446b24701b886601bc90384ef574865944e7fa00aa26ecec65e087f8ccd888de",
+    "archives": [
+      {
+        "bytes": 51584984,
+        "path": "archives/callbacksubtypes-1.0.0.jar",
+        "sha256": "b5e68d6b3f97d428c1d656a085f4960cd4adc47f7d36684c660c0dd9219a316e"
+      },
+      {
+        "bytes": 626,
+        "path": "archives/callbacksubtypes-1.0.0.pom",
+        "sha256": "a50c73026fd2c41f796b5764dd32f5c83b92e7e31d8bdd99e38dc257ccfd0981"
+      }
+    ],
+    "bindingIrSha256": "e32eb9276f9057a59e975ebc4adcc9fa3e63145ddd91fcc17c307b0a74f21981",
+    "sourcesSha256": "4261ebf21d751d2c19ad82a28478c16300c6e6ddf293470d06d6aa589944164c",
+    "apiSha256": "9b57d00e67589c921f36026f573cad40145c4dd811b36fb15a452cc232175b7e",
+    "clientSha256": "a35059e5c23309c2a3f2613d4fbc24caa215f1f7e253ce37cabbd544619a7546",
+    "rejected": [],
+    "output": "fallback=0 replies=1 path=[1, value] recovered=1 closed=true"
+  },
+  {
+    "name": "callbacksubtypes",
+    "language": "kotlin",
+    "route": "reviewed",
+    "parameter": "handler",
+    "receiptSha256": "446b24701b886601bc90384ef574865944e7fa00aa26ecec65e087f8ccd888de",
+    "archives": [
+      {
+        "bytes": 51584984,
+        "path": "archives/callbacksubtypes-1.0.0.jar",
+        "sha256": "b5e68d6b3f97d428c1d656a085f4960cd4adc47f7d36684c660c0dd9219a316e"
+      },
+      {
+        "bytes": 626,
+        "path": "archives/callbacksubtypes-1.0.0.pom",
+        "sha256": "a50c73026fd2c41f796b5764dd32f5c83b92e7e31d8bdd99e38dc257ccfd0981"
+      }
+    ],
+    "bindingIrSha256": "e32eb9276f9057a59e975ebc4adcc9fa3e63145ddd91fcc17c307b0a74f21981",
+    "sourcesSha256": "4261ebf21d751d2c19ad82a28478c16300c6e6ddf293470d06d6aa589944164c",
+    "apiSha256": "61377ea3284abd0a1107afac094308964bfa73f099d193afef20fcc53d362733",
+    "clientSha256": "2d65b15a94dc43f47d212838cdeefab614ed08befed1fc0913f856519558a292",
+    "rejected": [],
+    "output": "fallback=0 replies=1 path=[1, value] recovered=1 closed=true"
+  }
+]

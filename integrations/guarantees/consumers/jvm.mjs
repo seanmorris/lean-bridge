@@ -16,12 +16,14 @@ const kotlin = language === "kotlin";
 const name = process.argv[5] ?? "intervals";
 const examples = {
 	intervals: ["Intervals", "width", "value", "interval"]
+	, callbacksubtypes: ["Callbacks", "callHost", "callback", "handler"]
 	, borrow: ["Borrow", "transferTicket", "value", "owner0"]
 	, transfer: ["Transfer", "retainTicket", "ticket", "arg0"]
 };
 assert.ok(Object.hasOwn(examples, name));
 const [client, operation, ordinary, reviewed] = examples[name];
 const intervals = name === "intervals";
+const callbacks = name === "callbacksubtypes";
 const receiptPath = join(root, "package-set-receipt.json");
 const { receipt } = await readVerifiedPackageSetReceipt({ receiptPath });
 const pkg = receipt.packages.find(p => p.ecosystem === "maven");
@@ -79,10 +81,11 @@ try
 	for(const file of originals)
 		assert.equal(await digest(path(embedded + file)), await digest(path("sources/" + file.replace(/^(?:java|kotlin)\//u, ""))));
 	const parameter = route === "reviewed" ? reviewed : ordinary;
-	const names = "org/leanbridge/" + (intervals ? "intervals" : "owned_aggregates") + "/";
+	const names = "org/leanbridge/" + (intervals || callbacks ? name : "owned_aggregates") + "/";
 	const api = "sources/" + names + (kotlin ? "kotlin/Api.kt" : "Api.java");
 	const docs = await text(api);
-	const hint = intervals ? "Calling width — Intervals.distance" : "Once Lean receives " + parameter;
+	const hint = intervals ? "Calling width — Intervals.distance"
+		: callbacks ? "CallbackSubtypes.callHost" : "Once Lean receives " + parameter;
 	assert.ok(docs.includes(hint));
 	if(intervals)
 	{
@@ -131,7 +134,8 @@ try
 		, kotlin ? client + "Kt" : client, parameter]);
 	assert.equal(output, intervals ? "interval.reversed [hi]\n".repeat(2)
 		+ "interval.reversed [1, 2, hi]\n".repeat(2) + "width=7 snapshot=7"
-		: "rejected=1 expired=4 retained=42");
+		: callbacks ? "fallback=0 replies=1 path=[1, value] recovered=1 closed=true"
+			: "rejected=1 expired=4 retained=42");
 	console.log(JSON.stringify({
 		language, route, parameter, receiptSha256: await digest(receiptPath)
 		, archives: pkg.artifacts

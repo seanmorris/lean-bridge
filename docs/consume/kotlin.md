@@ -657,6 +657,27 @@ before invocation and remain usable after rejection. The
 [remaining-host workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/callback-checked-record-remaining.yml)
 runs the ordinary and reviewed Kotlin packages beside their Java projections.
 
+#### Which value did Lean reject?
+
+The callback example expects a positive number. This fallback passes,
+but the callback itself returns zero:
+
+```kotlin
+val input = Api.CallHostInput.create(
+    callback = WithRecovery(FnNatToNatHost { ZERO }, ONE))
+input.run() // Lean rejects the reply, not the fallback.
+```
+
+Here `ZERO` and `ONE` are `java.math.BigInteger` constants. The factory
+checks the fallback without running the callback. A bad fallback stops
+the call at `create()`. A bad reply stops it at `run()`.
+
+The [Kotlin client](../../integrations/guarantees/consumers/Callbacks.kt)
+imports `ValidationIssue` from the package’s Java `Api`. Its
+[rejection codes](java.md#which-value-did-lean-reject) identify which
+value failed. The client also uses `use` to keep a returned function open
+while it corrects a rejected argument and tries again.
+
 ### Owned resources and aggregates
 
 Import the companion `.kotlin` API and value types from the prepared owned-value
