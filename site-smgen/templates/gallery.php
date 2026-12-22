@@ -115,15 +115,17 @@ theorem bounded (b c i : Nat) :
 </section>
 <section class="home-evidence editor-example" aria-labelledby="editor-title">
 <div>
-<h2 id="editor-title">Lean documentation in TypeScript</h2>
-<p>This TypeScript example also runs as JavaScript. As you type the third argument to <code>prepare</code>, the editor highlights <code>weights</code> and shows the Lean author’s note. Both come from the npm package’s <code>index.d.ts</code> file.</p>
-<p>Read <code>targets</code> and <code>weights</code> in pairs. From node 0, reaching node 1 costs 1. Going straight to node 2 costs 5.</p>
-<p>The last pair gives you a shortcut. From node 1, reaching node 2 costs 2. Dijkstra’s algorithm picks the cheaper route: <code>1 + 2 = 3</code>.</p>
-<p class="concept-links"><a href="<?= $url('/demos/lean-dijkstra/') ?>#use-it">See the Dijkstra example →</a><a href="<?= $url('/docs/consume/javascript-typescript/') ?>#read-the-constraints-in-your-editor">TypeScript editor help →</a></p>
+<h2 id="editor-title">Lean documentation in your editor</h2>
+<p>Lean Bridge includes parameter names and the Lean author’s notes in the package for your language. Your editor can show them as you write a function call.</p>
+<p>Here, the editor highlights <code>weights</code>, the third argument to <code>prepare</code>. Each weight is the cost of reaching the corresponding node in <code>targets</code>.</p>
+<p>Going straight from node 0 to node 2 costs 5. Going through node 1 costs <code>1 + 2 = 3</code>, so Dijkstra’s algorithm chooses that route.</p>
+<p class="concept-links"><a href="<?= $url('/demos/lean-dijkstra/') ?>#use-it">See the Dijkstra example →</a><a href="<?= $url('/docs/consume/') ?>#choose-your-language">Find your language guide →</a></p>
 </div>
-<a class="editor-shot" href="<?= $url('assets/dijkstra-tooltip.png') ?>" target="_blank" rel="noopener noreferrer">
-<img src="<?= $url('assets/dijkstra-tooltip.png') ?>" alt="TypeScript highlights weights in prepare(offsets, targets, weights). The note from ShortestPath.lean says to prepare the graph once and reuse it for multiple queries." width="1380" height="696" loading="lazy" decoding="async">
+<?php foreach (['dark' => 'dijkstra-tooltip.png', 'light' => 'dijkstra-tooltip-light.png'] as $theme => $file): ?>
+<a class="editor-shot" data-lightbox data-shot="<?= $theme ?>" href="<?= $url('assets/' . $file) ?>" aria-haspopup="dialog">
+<img src="<?= $url('assets/' . $file) ?>" alt="TypeScript highlights weights in prepare(offsets, targets, weights) from @lean-bridge/dijkstra. The note from ShortestPath.lean says to prepare the graph once and reuse it for multiple queries." width="1380" height="696" loading="lazy" decoding="async">
 </a>
+<?php endforeach ?>
 </section>
 <section class="audience-section" aria-labelledby="start-title"><div class="section-heading"><h2 id="start-title">Getting started</h2></div>
 <div class="start-paths">

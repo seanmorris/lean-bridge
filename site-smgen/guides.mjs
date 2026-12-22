@@ -104,7 +104,7 @@ function processArticle(body, page, options, highlighter)
 				, { name: 'loading', value: 'lazy' }, { name: 'decoding', value: 'async' }];
 			const parent = node.parentNode;
 			assert.notEqual(parent.tagName, 'a', 'Screenshots already link to the full image');
-			const link = parseFragment('<a target="_blank" rel="noopener noreferrer"></a>').childNodes[0];
+			const link = parseFragment('<a data-lightbox aria-haspopup="dialog"></a>').childNodes[0];
 			link.attrs.push({ name: 'href', value: src }, { name: 'aria-label', value: 'Open full-size image: ' + alt });
 			link.childNodes.push(node);
 			link.parentNode = parent;

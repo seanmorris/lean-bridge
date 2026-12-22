@@ -2,6 +2,34 @@
 const { document, location, navigator } = globalThis;
 const base = document.documentElement.dataset.siteBase;
 const prefetched = new Set();
+const viewer = document.querySelector('.image-viewer');
+if(viewer?.showModal)
+{
+	const frame = viewer.querySelector('div');
+	const zoom = viewer.querySelector('[aria-pressed]');
+	zoom.onclick = () => zoom.setAttribute('aria-pressed', String(zoom.getAttribute('aria-pressed') !== 'true'));
+	let opener;
+	document.addEventListener('click', event => {
+		const link = event.target.closest?.('a[data-lightbox]');
+		if(!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey
+			|| event.metaKey || event.shiftKey || event.altKey) return;
+		event.preventDefault();
+		opener = link;
+		const image = new globalThis.Image();
+		image.alt = link.querySelector('img').alt;
+		image.src = link.href;
+		frame.replaceChildren(image);
+		viewer.showModal();
+	});
+	viewer.addEventListener('click', event => {
+		if(event.target === viewer) viewer.close();
+	});
+	viewer.addEventListener('close', () => {
+		zoom.setAttribute('aria-pressed', 'false');
+		frame.replaceChildren();
+		opener.focus({ preventScroll: true });
+	});
+}
 let timer;
 let pressed;
 

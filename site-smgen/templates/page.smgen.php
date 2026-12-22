@@ -126,6 +126,10 @@ return static function (PageContext $context) use ($site, $escape, $url) {
 <?php else: ?>
 <?php require __DIR__ . '/gallery.php'; ?>
 <?php endif ?>
+<dialog class="image-viewer" aria-label="Full-size image">
+<form method="dialog"><button type="button" aria-label="Actual size" aria-pressed="false">1:1</button><button type="submit" aria-label="Close image" autofocus>×</button></form>
+<div></div>
+</dialog>
 <footer class="site-footer"><div><b>Lean Bridge</b><p>Turns a Lean library into packages for other languages.</p></div>
 <div class="footer-links"><a href="<?= $url('/docs/contributing/') ?>">Contributing</a>
 <a href="<?= $url('/roadmap/') ?>">Roadmap</a>

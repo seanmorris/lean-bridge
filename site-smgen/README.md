@@ -67,7 +67,9 @@ and build revisions cannot be packaged for deployment.
 - `links.mjs` adapts SMGen’s hover and mouse-down behavior for internal
   pages. A 75 ms hover hints that the browser should fetch the HTML, unless
   the connection reports data saving or 2G. External web links and links to
-  non-HTML files open in a new tab even without JavaScript. Shortcuts,
+  non-HTML files open in a new tab even without JavaScript, except for
+  screenshots. Those open in a dialog with a 1:1 zoom control or link
+  directly to the image when JavaScript is off. Shortcuts,
   downloads, and same-page fragments keep their native behavior.
 - Edit what each demo says about itself in `../site/demo-presentation.mjs`:
   its name, what it applies to, what the demo's application does, what it
@@ -97,12 +99,13 @@ and build revisions cannot be packaged for deployment.
   run `node site-smgen/thumbnails.mjs` against a fresh preview build, review
   `thumbnails/`, and rebuild. Name slugs to recapture only those demos. A demo
   without a thumbnail fails the build.
-- The homepage screenshot `dijkstra-tooltip.png` shows Monaco 0.52.2
-  reading the installed `@lean-gallery/dijkstra` declarations. To refresh
-  it, use the arrays from `demos/lean-dijkstra/example.mjs` as named
-  constants and trigger TypeScript signature help on the third argument
-  of `prepare(offsets, targets, weights)`. Capture at 690 × 348 CSS pixels
-  and 2× resolution. The site serves the screenshot without loading Monaco.
+- The homepage shows Monaco 0.52.2 reading the installed
+  `@lean-bridge/dijkstra` declarations. To refresh both themes, build a copy
+  of the Dijkstra example with that npm target name. Install the component
+  and runtime archives alongside `monaco-editor@0.52.2`, then run
+  `node site-smgen/editor-shot.mjs /path/to/node_modules`. The script checks
+  the import, highlights `weights`, and captures the call at 690 × 348 CSS
+  pixels and 2× resolution. The site serves the screenshots without loading Monaco.
 - The home hero shows the bridge model `hero/lean-bridge.glb` beside the
   text where the page is at least 1040 px wide. A theme-matched picture
   appears first. Moving the pointer over the hero loads `hero-model.mjs`

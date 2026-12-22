@@ -83,20 +83,54 @@ try
 		await metadata();
 		assert.equal(await page.locator('.demo-card').count(), featuredDemos.length);
 		assert.equal(await page.locator('section.home-steps .value-steps > li').count(), 3);
-		const shot = page.locator('.home-proofs + .editor-example .editor-shot');
-		assert.equal(await shot.getAttribute('target'), '_blank');
+		const shot = page.locator('.home-proofs + .editor-example .editor-shot:visible');
+		assert.equal(await page.locator('.editor-example .concept-links a:last-child').evaluate(link => link.href),
+			url('/docs/consume/') + '#choose-your-language');
+		assert.equal(await shot.getAttribute('aria-haspopup'), 'dialog');
 		await shot.scrollIntoViewIfNeeded();
 		const dimensions = await shot.locator('img').evaluate(async image => {
 			await image.decode();
 			return [image.naturalWidth, image.naturalHeight, image.currentSrc === image.parentElement.href];
 		});
 		assert.deepEqual(dimensions, [1380, 696, true]);
+		for(const theme of ['light', 'dark'])
+		{
+			await page.emulateMedia({ colorScheme: theme });
+			await page.locator('.editor-shot[data-shot="' + theme + '"]').waitFor();
+			assert.equal(await shot.count(), 1);
+			assert(await shot.locator('img').evaluate(async image => {
+				await image.decode();
+				return image.naturalWidth === 1380 && image.currentSrc === image.parentElement.href;
+			}));
+			await shot.focus();
+			await page.keyboard.press('Enter');
+			const dialog = page.getByRole('dialog', { name: 'Full-size image' });
+			await dialog.waitFor();
+			assert.equal(await dialog.locator('img').getAttribute('src'), await shot.evaluate(link => link.href));
+			await dialog.getByRole('button', { name: 'Actual size' }).click();
+			assert.equal(await dialog.locator('img').evaluate(image => image.width), 1380);
+			if(theme === 'light') await page.keyboard.press('Escape');
+			else await dialog.getByRole('button', { name: 'Close image' }).click();
+			await dialog.waitFor({ state: 'hidden' });
+			assert(await shot.evaluate(link => link === globalThis.document.activeElement));
+		}
 		const example = page.locator('.interval-example');
 		assert.equal(await example.locator('a').evaluate(link => link.href), url('/docs/concepts/dependent-types/'));
 		assert.match(await example.innerText(), /ordered : lo ≤ hi/);
 		assert.match(await example.innerText(), /width\(\{ lo: 3n, hi: 10n \}\)/);
 		for(const id of ['start-title', 'gallery-title'])
 			assert.equal(await page.locator('section[aria-labelledby="' + id + '"] h2#' + id).count(), 1);
+	});
+	await check('Documentation image viewer', async () => {
+		await page.goto(url('/docs/consume/javascript-typescript/'));
+		const link = page.locator('article a[data-lightbox]').first();
+		await link.click();
+		const dialog = page.getByRole('dialog', { name: 'Full-size image' });
+		await dialog.waitFor();
+		assert.equal(await dialog.locator('img').getAttribute('alt'), await link.locator('img').getAttribute('alt'));
+		await page.mouse.click(2, 2);
+		await dialog.waitFor({ state: 'hidden' });
+		assert.equal(await page.context().pages().length, 1);
 	});
 	await check('404', async () => {
 		await page.goto(url('/404/'));
