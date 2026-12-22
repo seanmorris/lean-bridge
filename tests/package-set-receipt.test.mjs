@@ -410,6 +410,15 @@ test("missing, malformed, stripped, forged and conflicting builder identities cl
 		await place(edit);
 		await expectUnknown("invalid", label, pattern);
 	}
+	// The locked engines: the native engines build every native target, and the npm effects engine
+	// also builds PHP-Wasm packages with tasks or host imports.
+	const isolated = (routes, targetList) => ({ ...structuredClone(host), mode: "isolated", toolchain: null, definition: isolatedDefinition, routes, targets: targetList });
+	for(const target of ["c", "cpp", "cargo", "cpan", "maven", "nuget", "php-native", "pypi", "rubygems", "wit-wasi"])
+		assert.equal(validateBuilderIdentity(isolated(["native-engine"], [target])), true, target);
+	assert.equal(validateBuilderIdentity(isolated(["native-engine", "php-wasm", "primitive-npm"], ["c", "npm", "php-wasm"])), true);
+	assert.equal(validateBuilderIdentity(isolated(["npm-effects"], ["php-wasm"])), true);
+	assert.throws(() => validateBuilderIdentity(isolated(["native-engine"], ["npm"])), /routes and targets disagree/u);
+	assert.throws(() => validateBuilderIdentity(isolated(["php-wasm"], ["c", "php-wasm"])), /routes and targets disagree/u);
 	await place(() => {}, "{ not json");
 	await expectUnknown("invalid", "unreadable JSON");
 	await place(() => {}, JSON.stringify(host));

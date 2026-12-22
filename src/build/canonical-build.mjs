@@ -1639,8 +1639,13 @@ export const buildCanonicalProject = async ({
 			const effects = record.configuration.taskExports?.length || record.configuration.asyncIterators?.length || record.configuration.hostImports;
 			// Tasks and host imports make PHP class bindings over the JavaScript-Wasm runtime, so they
 			// build with the npm effects engine's toolchain and threaded SDK.
+			// The builder record names the route the build took: the npm effects engine.
 			if(policy.mode === "isolated" && effects)
-				return finish(buildNpmEffectsInEngine({ root, engine, outputRoot, environment, runner, signal, onProgress, target: "php-wasm" }));
+			{
+				const built = buildNpmEffectsInEngine({ root, engine, outputRoot, environment, runner, signal, onProgress, target: "php-wasm" });
+				if(!recordIdentity) return built;
+				return recordBuilder({ result: await built, policy, routes: ["npm-effects"], prepared, lakeSnapshot, environment, signal });
+			}
 			if(policy.mode === "isolated")
 				return finish(buildPhpWasmInEngine({ root, engine, outputRoot, environment, runner, signal, onProgress }));
 			if(record.configuration.taskExports?.length || record.configuration.asyncIterators?.length)

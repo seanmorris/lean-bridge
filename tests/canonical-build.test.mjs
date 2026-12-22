@@ -451,7 +451,26 @@ test("every npm effects profile, npm or PHP-Wasm, returns its release through th
     assert.deepEqual(result.targets, [target]);
     assert.equal(result.profile, manifest.replace(/-release\.json$/u, ""));
     assert.equal(result.builder.mode, "isolated");
+    assert.deepEqual(result.builder.routes, ["npm-effects"], "the record names the engine route the build took");
     assert.ok(await access(join(output, manifest), constants.F_OK).then(() => true));
+  }
+});
+
+test("every engine builds from the Lake snapshot its request pins", async () => {
+  // A combined set compares each member's recorded snapshot with the front door's capture, so an
+  // engine that verified the snapshot but built without it fails multi-profile agreement.
+  const builds = [
+    ["scripts/run-perl-engine.mjs", "buildNativeProject({"]
+    , ["scripts/run-php-wasm-engine.mjs", "buildPhpWasmProject({"]
+    , ["scripts/run-npm-effects-engine.mjs", "buildJavaScriptIOProject({"]
+  ];
+  for(const [script, call] of builds)
+  {
+    const source = await readFile(script, "utf8");
+    assert.match(source, /snapshot\.sha256 !== request\.lakeSnapshotSha256/u, `${script} checks the pinned snapshot`);
+    const start = source.lastIndexOf(call);
+    const argumentsText = source.slice(start, source.indexOf("})", start));
+    assert.ok(start >= 0 && argumentsText.includes("lakeSnapshot"), `${script} builds from it`);
   }
 });
 

@@ -272,11 +272,13 @@ const nativeIdentityTargets = ["c", "cpp", "nuget", "maven", "rubygems", "wit-wa
 // Targets each build route produces. The reference release writes no package-set receipt.
 const identityRouteTargets = Object.freeze({
 	native: nativeIdentityTargets
-	, "native-engine": ["cpan", "pypi"]
+	// The locked native engines build every native target.
+	, "native-engine": nativeIdentityTargets
 	, "php-wasm": ["php-wasm"]
 	, "owned-npm": ["npm"]
 	, "primitive-npm": ["npm"]
-	, "npm-effects": ["npm"]
+	// PHP-Wasm with tasks or host imports is PHP class bindings over the same JavaScript-Wasm runtime.
+	, "npm-effects": ["npm", "php-wasm"]
 });
 const toolName = /^[a-z][a-z0-9+-]{0,31}$(?![\s\S])/;
 const flakeOutputName = /^[a-z][a-z0-9-]{0,63}$(?![\s\S])/;

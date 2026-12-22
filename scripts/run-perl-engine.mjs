@@ -51,7 +51,7 @@ const checkTargets = targets => {
 	return normalized;
 };
 
-let projectRoot, targets;
+let projectRoot, targets, lakeSnapshot;
 if(flags.has("--request") || flags.has("--component"))
 {
 	if([...flags.keys()].some(flag => !closed.has(flag)) || !flags.has("--request") || !flags.has("--component") || !flags.has("--output"))
@@ -70,6 +70,9 @@ if(flags.has("--request") || flags.has("--component"))
 	if(inventory.configurationRecord.sha256 !== request.configurationSha256 || inventory.sourceTreeSha256 !== request.sourceTreeSha256
 		|| snapshot.sha256 !== request.lakeSnapshotSha256)
 		throw new Error("The source given to the native engine differs from the source the build request pinned");
+	// Build from the snapshot the request pins, so the model records it as a host multi-profile
+	// build does; the front door compares it across the members of a combined set.
+	lakeSnapshot = snapshot;
 }
 else
 {
@@ -81,4 +84,5 @@ else
 console.log(JSON.stringify(await buildNativeProject({ projectRoot
 	, outputRoot: flags.get("--output")
 	, targets
+	, ...(lakeSnapshot ? { lakeSnapshot } : {})
 	, onProgress: event => process.stderr.write(`${event.message}\n`) })));
