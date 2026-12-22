@@ -1,0 +1,564 @@
+[
+  {
+    "label": "node-typescript/ordinary/NodeNext",
+    "issues": [],
+    "observed": [
+      {
+        "name": "intervals",
+        "position": "width.raw",
+        "file": "typed.mts",
+        "line": 17,
+        "column": 9,
+        "code": 2345,
+        "reason": "Argument of type '{ lo: bigint; hi: bigint; }' is not assignable to parameter of type 'CheckedInputs<\"lean:Intervals.width\">'.",
+        "sourceSha256": "1cf8ffa34f9582f823c6e44564957d8e5260390218794de323193e3c1bd7565e"
+      },
+      {
+        "name": "intervals",
+        "position": "width.empty",
+        "file": "typed.mts",
+        "line": 19,
+        "column": 9,
+        "code": 2345,
+        "reason": "Argument of type '{}' is not assignable to parameter of type 'CheckedInputs<\"lean:Intervals.width\">'.",
+        "sourceSha256": "a3a176b16e8f7db8774e939efe97610b6b49dff467843c92f42a750a594b21a7"
+      },
+      {
+        "name": "intervals",
+        "position": "width.batch",
+        "file": "typed.mts",
+        "line": 21,
+        "column": 9,
+        "code": 2345,
+        "reason": "Argument of type 'CheckedInputs<\"lean:Intervals.widths\">' is not assignable to parameter of type 'CheckedInputs<\"lean:Intervals.width\">'.",
+        "sourceSha256": "b8710ae2f810f6ebd37ad4310ac2c4e05613371a8f180321bbc3db0d63c748cf"
+      },
+      {
+        "name": "intervals",
+        "position": "width.lo",
+        "file": "typed.mts",
+        "line": 23,
+        "column": 18,
+        "code": 2322,
+        "reason": "Type 'number' is not assignable to type 'bigint'.",
+        "sourceSha256": "b53ac48ccbd4ba94e7769a66471bebd312a490126bcc4874196c3282fef96f2e"
+      },
+      {
+        "name": "intervals",
+        "position": "width.hi",
+        "file": "typed.mts",
+        "line": 23,
+        "column": 25,
+        "code": 2322,
+        "reason": "Type 'number' is not assignable to type 'bigint'.",
+        "sourceSha256": "b53ac48ccbd4ba94e7769a66471bebd312a490126bcc4874196c3282fef96f2e"
+      },
+      {
+        "name": "borrow",
+        "position": "transferTicket.read",
+        "file": "typed.mts",
+        "line": 19,
+        "column": 18,
+        "code": 2345,
+        "reason": "Argument of type 'CheckedInputs<\"lean:Owned.serial\">' is not assignable to parameter of type 'CheckedInputs<\"lean:Owned.transferTicket\">'.",
+        "sourceSha256": "ab3be83da7cfe83f0bbb43e1b29d5072a59e761d1cded5079cce92383bd30140"
+      },
+      {
+        "name": "borrow",
+        "position": "transferTicket.owner",
+        "file": "typed.mts",
+        "line": 21,
+        "column": 25,
+        "code": 2345,
+        "reason": "Argument of type 'Ticket' is not assignable to parameter of type 'LeanValue<Ticket>'.",
+        "sourceSha256": "954a942db773006cd0df772505c83a8686c92e34bc2fd14af2f60cc12bb3c711"
+      },
+      {
+        "name": "transfer",
+        "position": "bundle.token",
+        "file": "typed.mts",
+        "line": 20,
+        "column": 10,
+        "code": 2345,
+        "reason": "Argument of type 'CheckedInputs<\"lean:Owned.echoRecord\">' is not assignable to parameter of type 'CheckedInputs<\"lean:Owned.bundle\">'.",
+        "sourceSha256": "4f87ef945c05a63dfbb956f6856a7bfb7c5065db4a668ca49a9c5513d28d6438"
+      },
+      {
+        "name": "callbacksubtypes",
+        "position": "callHost.reply",
+        "file": "typed.mts",
+        "line": 14,
+        "column": 25,
+        "code": 2322,
+        "reason": "Type 'string' is not assignable to type 'bigint'.",
+        "sourceSha256": "f16cabd761d04a46446f800a561938ac677422390e070eaea59e001b590baff3"
+      }
+    ],
+    "typescript": "5.9.3"
+  },
+  {
+    "label": "node-typescript/ordinary/Bundler",
+    "issues": [],
+    "observed": [
+      {
+        "name": "intervals",
+        "position": "width.raw",
+        "file": "typed.mts",
+        "line": 17,
+        "column": 9,
+        "code": 2345,
+        "reason": "Argument of type '{ lo: bigint; hi: bigint; }' is not assignable to parameter of type 'CheckedInputs<\"lean:Intervals.width\">'.",
+        "sourceSha256": "1cf8ffa34f9582f823c6e44564957d8e5260390218794de323193e3c1bd7565e"
+      },
+      {
+        "name": "intervals",
+        "position": "width.empty",
+        "file": "typed.mts",
+        "line": 19,
+        "column": 9,
+        "code": 2345,
+        "reason": "Argument of type '{}' is not assignable to parameter of type 'CheckedInputs<\"lean:Intervals.width\">'.",
+        "sourceSha256": "a3a176b16e8f7db8774e939efe97610b6b49dff467843c92f42a750a594b21a7"
+      },
+      {
+        "name": "intervals",
+        "position": "width.batch",
+        "file": "typed.mts",
+        "line": 21,
+        "column": 9,
+        "code": 2345,
+        "reason": "Argument of type 'CheckedInputs<\"lean:Intervals.widths\">' is not assignable to parameter of type 'CheckedInputs<\"lean:Intervals.width\">'.",
+        "sourceSha256": "b8710ae2f810f6ebd37ad4310ac2c4e05613371a8f180321bbc3db0d63c748cf"
+      },
+      {
+        "name": "intervals",
+        "position": "width.lo",
+        "file": "typed.mts",
+        "line": 23,
+        "column": 18,
+        "code": 2322,
+        "reason": "Type 'number' is not assignable to type 'bigint'.",
+        "sourceSha256": "b53ac48ccbd4ba94e7769a66471bebd312a490126bcc4874196c3282fef96f2e"
+      },
+      {
+        "name": "intervals",
+        "position": "width.hi",
+        "file": "typed.mts",
+        "line": 23,
+        "column": 25,
+        "code": 2322,
+        "reason": "Type 'number' is not assignable to type 'bigint'.",
+        "sourceSha256": "b53ac48ccbd4ba94e7769a66471bebd312a490126bcc4874196c3282fef96f2e"
+      },
+      {
+        "name": "borrow",
+        "position": "transferTicket.read",
+        "file": "typed.mts",
+        "line": 19,
+        "column": 18,
+        "code": 2345,
+        "reason": "Argument of type 'CheckedInputs<\"lean:Owned.serial\">' is not assignable to parameter of type 'CheckedInputs<\"lean:Owned.transferTicket\">'.",
+        "sourceSha256": "ab3be83da7cfe83f0bbb43e1b29d5072a59e761d1cded5079cce92383bd30140"
+      },
+      {
+        "name": "borrow",
+        "position": "transferTicket.owner",
+        "file": "typed.mts",
+        "line": 21,
+        "column": 25,
+        "code": 2345,
+        "reason": "Argument of type 'Ticket' is not assignable to parameter of type 'LeanValue<Ticket>'.",
+        "sourceSha256": "954a942db773006cd0df772505c83a8686c92e34bc2fd14af2f60cc12bb3c711"
+      },
+      {
+        "name": "transfer",
+        "position": "bundle.token",
+        "file": "typed.mts",
+        "line": 20,
+        "column": 10,
+        "code": 2345,
+        "reason": "Argument of type 'CheckedInputs<\"lean:Owned.echoRecord\">' is not assignable to parameter of type 'CheckedInputs<\"lean:Owned.bundle\">'.",
+        "sourceSha256": "4f87ef945c05a63dfbb956f6856a7bfb7c5065db4a668ca49a9c5513d28d6438"
+      },
+      {
+        "name": "callbacksubtypes",
+        "position": "callHost.reply",
+        "file": "typed.mts",
+        "line": 14,
+        "column": 25,
+        "code": 2322,
+        "reason": "Type 'string' is not assignable to type 'bigint'.",
+        "sourceSha256": "f16cabd761d04a46446f800a561938ac677422390e070eaea59e001b590baff3"
+      }
+    ],
+    "typescript": "5.9.3"
+  },
+  {
+    "label": "browser-worker/ordinary/Bundler",
+    "issues": [],
+    "observed": [
+      {
+        "name": "intervals",
+        "position": "operation.token",
+        "file": "worker.mts",
+        "line": 22,
+        "column": 15,
+        "code": 2345,
+        "reason": "Argument of type 'unknown' is not assignable to parameter of type 'CheckedInputs<\"lean:Intervals.width\">'.",
+        "sourceSha256": "8262b063b0dd6fbc1e0f58cf9ac1de5680f202e58db98dfb682cf0a9764e30f2"
+      },
+      {
+        "name": "intervals",
+        "position": "operation.input",
+        "file": "worker.mts",
+        "line": 29,
+        "column": 70,
+        "code": 2345,
+        "reason": "Argument of type '{}' is not assignable to parameter of type 'Interval'.",
+        "sourceSha256": "f5c9d6172f24ed4b77a35a3af3158af76a703f6b1ad7df4f15595d69f611524c"
+      },
+      {
+        "name": "borrow",
+        "position": "operation.token",
+        "file": "worker.mts",
+        "line": 22,
+        "column": 15,
+        "code": 2345,
+        "reason": "Argument of type 'unknown' is not assignable to parameter of type 'CheckedInputs<\"lean:Owned.serial\">'.",
+        "sourceSha256": "8262b063b0dd6fbc1e0f58cf9ac1de5680f202e58db98dfb682cf0a9764e30f2"
+      },
+      {
+        "name": "borrow",
+        "position": "operation.input",
+        "file": "worker.mts",
+        "line": 29,
+        "column": 70,
+        "code": 2345,
+        "reason": "Argument of type '{}' is not assignable to parameter of type 'Ticket | LeanValue<Ticket>'.",
+        "sourceSha256": "f5c9d6172f24ed4b77a35a3af3158af76a703f6b1ad7df4f15595d69f611524c"
+      },
+      {
+        "name": "transfer",
+        "position": "operation.token",
+        "file": "worker.mts",
+        "line": 22,
+        "column": 15,
+        "code": 2345,
+        "reason": "Argument of type 'unknown' is not assignable to parameter of type 'CheckedInputs<\"lean:Owned.serial\">'.",
+        "sourceSha256": "8262b063b0dd6fbc1e0f58cf9ac1de5680f202e58db98dfb682cf0a9764e30f2"
+      },
+      {
+        "name": "transfer",
+        "position": "operation.input",
+        "file": "worker.mts",
+        "line": 29,
+        "column": 70,
+        "code": 2345,
+        "reason": "Argument of type '{}' is not assignable to parameter of type 'Ticket'.",
+        "sourceSha256": "f5c9d6172f24ed4b77a35a3af3158af76a703f6b1ad7df4f15595d69f611524c"
+      },
+      {
+        "name": "callbacksubtypes",
+        "position": "operation.token",
+        "file": "worker.mts",
+        "line": 22,
+        "column": 15,
+        "code": 2345,
+        "reason": "Argument of type 'unknown' is not assignable to parameter of type 'CheckedInputs<\"lean:CallbackSubtypes.callHost\">'.",
+        "sourceSha256": "8262b063b0dd6fbc1e0f58cf9ac1de5680f202e58db98dfb682cf0a9764e30f2"
+      },
+      {
+        "name": "callbacksubtypes",
+        "position": "operation.input",
+        "file": "worker.mts",
+        "line": 29,
+        "column": 70,
+        "code": 2345,
+        "reason": "Argument of type '{}' is not assignable to parameter of type 'Callbacke84eef4c26bca64196e6'.",
+        "sourceSha256": "f5c9d6172f24ed4b77a35a3af3158af76a703f6b1ad7df4f15595d69f611524c"
+      }
+    ],
+    "typescript": "5.9.3"
+  },
+  {
+    "label": "node-typescript/reviewed/NodeNext",
+    "issues": [],
+    "observed": [
+      {
+        "name": "intervals",
+        "position": "width.raw",
+        "file": "typed.mts",
+        "line": 17,
+        "column": 9,
+        "code": 2345,
+        "reason": "Argument of type '{ lo: bigint; hi: bigint; }' is not assignable to parameter of type 'CheckedInputs<\"lean:Intervals.width\">'.",
+        "sourceSha256": "1cf8ffa34f9582f823c6e44564957d8e5260390218794de323193e3c1bd7565e"
+      },
+      {
+        "name": "intervals",
+        "position": "width.empty",
+        "file": "typed.mts",
+        "line": 19,
+        "column": 9,
+        "code": 2345,
+        "reason": "Argument of type '{}' is not assignable to parameter of type 'CheckedInputs<\"lean:Intervals.width\">'.",
+        "sourceSha256": "a3a176b16e8f7db8774e939efe97610b6b49dff467843c92f42a750a594b21a7"
+      },
+      {
+        "name": "intervals",
+        "position": "width.batch",
+        "file": "typed.mts",
+        "line": 21,
+        "column": 9,
+        "code": 2345,
+        "reason": "Argument of type 'CheckedInputs<\"lean:Intervals.widths\">' is not assignable to parameter of type 'CheckedInputs<\"lean:Intervals.width\">'.",
+        "sourceSha256": "b8710ae2f810f6ebd37ad4310ac2c4e05613371a8f180321bbc3db0d63c748cf"
+      },
+      {
+        "name": "intervals",
+        "position": "width.lo",
+        "file": "typed.mts",
+        "line": 23,
+        "column": 18,
+        "code": 2322,
+        "reason": "Type 'number' is not assignable to type 'bigint'.",
+        "sourceSha256": "b53ac48ccbd4ba94e7769a66471bebd312a490126bcc4874196c3282fef96f2e"
+      },
+      {
+        "name": "intervals",
+        "position": "width.hi",
+        "file": "typed.mts",
+        "line": 23,
+        "column": 25,
+        "code": 2322,
+        "reason": "Type 'number' is not assignable to type 'bigint'.",
+        "sourceSha256": "b53ac48ccbd4ba94e7769a66471bebd312a490126bcc4874196c3282fef96f2e"
+      },
+      {
+        "name": "borrow",
+        "position": "transferTicket.read",
+        "file": "typed.mts",
+        "line": 19,
+        "column": 18,
+        "code": 2345,
+        "reason": "Argument of type 'CheckedInputs<\"lean:Owned.serial\">' is not assignable to parameter of type 'CheckedInputs<\"lean:Owned.transferTicket\">'.",
+        "sourceSha256": "ab3be83da7cfe83f0bbb43e1b29d5072a59e761d1cded5079cce92383bd30140"
+      },
+      {
+        "name": "borrow",
+        "position": "transferTicket.owner",
+        "file": "typed.mts",
+        "line": 21,
+        "column": 25,
+        "code": 2345,
+        "reason": "Argument of type 'Ticket' is not assignable to parameter of type 'LeanValue<Ticket>'.",
+        "sourceSha256": "954a942db773006cd0df772505c83a8686c92e34bc2fd14af2f60cc12bb3c711"
+      },
+      {
+        "name": "transfer",
+        "position": "bundle.token",
+        "file": "typed.mts",
+        "line": 20,
+        "column": 10,
+        "code": 2345,
+        "reason": "Argument of type 'CheckedInputs<\"lean:Owned.echoRecord\">' is not assignable to parameter of type 'CheckedInputs<\"lean:Owned.bundle\">'.",
+        "sourceSha256": "4f87ef945c05a63dfbb956f6856a7bfb7c5065db4a668ca49a9c5513d28d6438"
+      },
+      {
+        "name": "callbacksubtypes",
+        "position": "callHost.reply",
+        "file": "typed.mts",
+        "line": 14,
+        "column": 25,
+        "code": 2322,
+        "reason": "Type 'string' is not assignable to type 'bigint'.",
+        "sourceSha256": "f16cabd761d04a46446f800a561938ac677422390e070eaea59e001b590baff3"
+      }
+    ],
+    "typescript": "5.9.3"
+  },
+  {
+    "label": "node-typescript/reviewed/Bundler",
+    "issues": [],
+    "observed": [
+      {
+        "name": "intervals",
+        "position": "width.raw",
+        "file": "typed.mts",
+        "line": 17,
+        "column": 9,
+        "code": 2345,
+        "reason": "Argument of type '{ lo: bigint; hi: bigint; }' is not assignable to parameter of type 'CheckedInputs<\"lean:Intervals.width\">'.",
+        "sourceSha256": "1cf8ffa34f9582f823c6e44564957d8e5260390218794de323193e3c1bd7565e"
+      },
+      {
+        "name": "intervals",
+        "position": "width.empty",
+        "file": "typed.mts",
+        "line": 19,
+        "column": 9,
+        "code": 2345,
+        "reason": "Argument of type '{}' is not assignable to parameter of type 'CheckedInputs<\"lean:Intervals.width\">'.",
+        "sourceSha256": "a3a176b16e8f7db8774e939efe97610b6b49dff467843c92f42a750a594b21a7"
+      },
+      {
+        "name": "intervals",
+        "position": "width.batch",
+        "file": "typed.mts",
+        "line": 21,
+        "column": 9,
+        "code": 2345,
+        "reason": "Argument of type 'CheckedInputs<\"lean:Intervals.widths\">' is not assignable to parameter of type 'CheckedInputs<\"lean:Intervals.width\">'.",
+        "sourceSha256": "b8710ae2f810f6ebd37ad4310ac2c4e05613371a8f180321bbc3db0d63c748cf"
+      },
+      {
+        "name": "intervals",
+        "position": "width.lo",
+        "file": "typed.mts",
+        "line": 23,
+        "column": 18,
+        "code": 2322,
+        "reason": "Type 'number' is not assignable to type 'bigint'.",
+        "sourceSha256": "b53ac48ccbd4ba94e7769a66471bebd312a490126bcc4874196c3282fef96f2e"
+      },
+      {
+        "name": "intervals",
+        "position": "width.hi",
+        "file": "typed.mts",
+        "line": 23,
+        "column": 25,
+        "code": 2322,
+        "reason": "Type 'number' is not assignable to type 'bigint'.",
+        "sourceSha256": "b53ac48ccbd4ba94e7769a66471bebd312a490126bcc4874196c3282fef96f2e"
+      },
+      {
+        "name": "borrow",
+        "position": "transferTicket.read",
+        "file": "typed.mts",
+        "line": 19,
+        "column": 18,
+        "code": 2345,
+        "reason": "Argument of type 'CheckedInputs<\"lean:Owned.serial\">' is not assignable to parameter of type 'CheckedInputs<\"lean:Owned.transferTicket\">'.",
+        "sourceSha256": "ab3be83da7cfe83f0bbb43e1b29d5072a59e761d1cded5079cce92383bd30140"
+      },
+      {
+        "name": "borrow",
+        "position": "transferTicket.owner",
+        "file": "typed.mts",
+        "line": 21,
+        "column": 25,
+        "code": 2345,
+        "reason": "Argument of type 'Ticket' is not assignable to parameter of type 'LeanValue<Ticket>'.",
+        "sourceSha256": "954a942db773006cd0df772505c83a8686c92e34bc2fd14af2f60cc12bb3c711"
+      },
+      {
+        "name": "transfer",
+        "position": "bundle.token",
+        "file": "typed.mts",
+        "line": 20,
+        "column": 10,
+        "code": 2345,
+        "reason": "Argument of type 'CheckedInputs<\"lean:Owned.echoRecord\">' is not assignable to parameter of type 'CheckedInputs<\"lean:Owned.bundle\">'.",
+        "sourceSha256": "4f87ef945c05a63dfbb956f6856a7bfb7c5065db4a668ca49a9c5513d28d6438"
+      },
+      {
+        "name": "callbacksubtypes",
+        "position": "callHost.reply",
+        "file": "typed.mts",
+        "line": 14,
+        "column": 25,
+        "code": 2322,
+        "reason": "Type 'string' is not assignable to type 'bigint'.",
+        "sourceSha256": "f16cabd761d04a46446f800a561938ac677422390e070eaea59e001b590baff3"
+      }
+    ],
+    "typescript": "5.9.3"
+  },
+  {
+    "label": "browser-worker/reviewed/Bundler",
+    "issues": [],
+    "observed": [
+      {
+        "name": "intervals",
+        "position": "operation.token",
+        "file": "worker.mts",
+        "line": 22,
+        "column": 15,
+        "code": 2345,
+        "reason": "Argument of type 'unknown' is not assignable to parameter of type 'CheckedInputs<\"lean:Intervals.width\">'.",
+        "sourceSha256": "8262b063b0dd6fbc1e0f58cf9ac1de5680f202e58db98dfb682cf0a9764e30f2"
+      },
+      {
+        "name": "intervals",
+        "position": "operation.input",
+        "file": "worker.mts",
+        "line": 29,
+        "column": 70,
+        "code": 2345,
+        "reason": "Argument of type '{}' is not assignable to parameter of type 'Interval'.",
+        "sourceSha256": "f5c9d6172f24ed4b77a35a3af3158af76a703f6b1ad7df4f15595d69f611524c"
+      },
+      {
+        "name": "borrow",
+        "position": "operation.token",
+        "file": "worker.mts",
+        "line": 22,
+        "column": 15,
+        "code": 2345,
+        "reason": "Argument of type 'unknown' is not assignable to parameter of type 'CheckedInputs<\"lean:Owned.serial\">'.",
+        "sourceSha256": "8262b063b0dd6fbc1e0f58cf9ac1de5680f202e58db98dfb682cf0a9764e30f2"
+      },
+      {
+        "name": "borrow",
+        "position": "operation.input",
+        "file": "worker.mts",
+        "line": 29,
+        "column": 70,
+        "code": 2345,
+        "reason": "Argument of type '{}' is not assignable to parameter of type 'Ticket | LeanValue<Ticket>'.",
+        "sourceSha256": "f5c9d6172f24ed4b77a35a3af3158af76a703f6b1ad7df4f15595d69f611524c"
+      },
+      {
+        "name": "transfer",
+        "position": "operation.token",
+        "file": "worker.mts",
+        "line": 22,
+        "column": 15,
+        "code": 2345,
+        "reason": "Argument of type 'unknown' is not assignable to parameter of type 'CheckedInputs<\"lean:Owned.serial\">'.",
+        "sourceSha256": "8262b063b0dd6fbc1e0f58cf9ac1de5680f202e58db98dfb682cf0a9764e30f2"
+      },
+      {
+        "name": "transfer",
+        "position": "operation.input",
+        "file": "worker.mts",
+        "line": 29,
+        "column": 70,
+        "code": 2345,
+        "reason": "Argument of type '{}' is not assignable to parameter of type 'Ticket'.",
+        "sourceSha256": "f5c9d6172f24ed4b77a35a3af3158af76a703f6b1ad7df4f15595d69f611524c"
+      },
+      {
+        "name": "callbacksubtypes",
+        "position": "operation.token",
+        "file": "worker.mts",
+        "line": 22,
+        "column": 15,
+        "code": 2345,
+        "reason": "Argument of type 'unknown' is not assignable to parameter of type 'CheckedInputs<\"lean:CallbackSubtypes.callHost\">'.",
+        "sourceSha256": "8262b063b0dd6fbc1e0f58cf9ac1de5680f202e58db98dfb682cf0a9764e30f2"
+      },
+      {
+        "name": "callbacksubtypes",
+        "position": "operation.input",
+        "file": "worker.mts",
+        "line": 29,
+        "column": 70,
+        "code": 2345,
+        "reason": "Argument of type '{}' is not assignable to parameter of type 'Callbacke84eef4c26bca64196e6'.",
+        "sourceSha256": "f5c9d6172f24ed4b77a35a3af3158af76a703f6b1ad7df4f15595d69f611524c"
+      }
+    ],
+    "typescript": "5.9.3"
+  }
+]

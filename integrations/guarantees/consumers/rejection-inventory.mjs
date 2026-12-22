@@ -18,6 +18,7 @@ export function rejectionInventory(target)
 	for(const d of diagnostics)
 	{
 		const expected = controls.find(c => c.line === d.line && d.file === file
+			&& (c.column === undefined || c.column === d.column)
 			&& c.code === d.code && c.reason === d.reason);
 		const validColumn = Number.isSafeInteger(d.column) && d.column >= 1 && d.column <= expected?.source.length;
 		if(!expected || !remaining.has(expected) || !validColumn)

@@ -37,6 +37,31 @@ This checks and runs each client with both NodeNext and Bundler resolution. The 
 
 The output is `node-typescript.json`. It includes the JavaScript results, the TypeScript client hashes, and the gallery declaration hashes.
 
+## Audit rejected npm calls
+
+Run the Node and TypeScript examples above, followed by all three
+[browser clients](#run-the-npm-packages-in-a-browser), in the same output
+directory. Then run:
+
+```sh
+node "$clients/typescript-rejections.mjs" "$out"
+node "$clients/npm-rejections.mjs" "$out"
+```
+
+The [TypeScript audit](typescript-rejections.mjs) removes the example
+clients’ `@ts-expect-error` comments in memory. It checks the location and
+reason for each error. For example, when both endpoints use `number`
+instead of `bigint`, the compiler must flag both fields. A missing import
+doesn’t count. The [diagnostics](typescript-rejections-evidence.json)
+cover both resolution modes in Node and the Bundler mode in a worker.
+
+Well-typed values can still break a rule. The compiler accepts
+`{ lo: 10n, hi: 3n }`, but the installed package rejects the reversed
+interval at runtime. The [runtime audit](npm-rejections.mjs) reruns the
+Node clients and compares the three browser reports with the expected
+errors, cleanup counts, and worker behavior. The [observations](npm-rejections-evidence.json)
+show the result for each package, route, and environment.
+
 ## Check native PHP named arguments
 
 From the repository root, build a fresh native package and run the client:

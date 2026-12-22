@@ -46,6 +46,19 @@ test("a second error on the same call must identify a distinct constraint", () =
 	assert.equal(check([errors[0]]).length, 1);
 });
 
+test("two invalid endpoints on one line must fail at separate columns", () => {
+	const source = "width.create({ lo: 1, hi: 2 });";
+	const sites = ["lo", "hi"].map(position => ({
+		position, source, line: 5, code: "TS2322"
+		, column: source.indexOf(position) + 1
+	}));
+	const errors = sites.map(({ line, column, code }) => ({ file: "typed.mts", line, column, code }));
+	const check = rows => inventory({ file: "typed.mts", controls: sites, diagnostics: rows }).issues;
+	assert.deepEqual(check(errors.toReversed()), []);
+	assert.equal(check([errors[0], errors[0]]).length, 2);
+	assert.match(check(errors.slice(0, 1))[0], /\(hi\)/u);
+});
+
 test("an unavailable compiler and an unrelated import never hide missing checks", async () => {
 	const results = await collectChecks([
 		["missing tool", async () => {
