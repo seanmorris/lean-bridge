@@ -23,6 +23,7 @@ import {
 	, reversePerlRecursiveConversionOutputUpdate
 } from "./helpers/perl-recursive-conversion-output-source-history.mjs";
 import { finRefinementNormalizationPaths } from "./helpers/fin-refinement-source-history.mjs";
+import { beforeInstalledReleaseSource } from "./helpers/installed-release-source-history.mjs";
 import {
 	assertHistoryHubPerlOutputEdit
 } from "./helpers/history-hub-reachability-repair-source-history.mjs";
@@ -83,8 +84,11 @@ test("Perl recursive conversion output repair has one exact reversible lineage",
 	}
 	for(const addition of record.additions)
 	{
-		assert.equal(sha256(await readFile(addition.path))
-			, addition.currentSha256, addition.path);
+		const current = await readFile(addition.path, "utf8");
+		const original = beforeInstalledReleaseSource(addition.path, current, addition.currentSha256);
+		assert.equal(sha256(original), addition.currentSha256, addition.path);
+		const changed = current + "\n";
+		assert.equal(beforeInstalledReleaseSource(addition.path, changed, addition.currentSha256), changed);
 		assert.notEqual(spawnSync("git", ["cat-file", "-e"
 			, `${perlRecursiveConversionOutputPredecessor}:${addition.path}`]
 		, { stdio: "ignore" }).status, 0, addition.path);

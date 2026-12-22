@@ -703,6 +703,35 @@ to the supplied value. The private copy still holds 40, while the
 original now holds 41. The copy belongs to `first`: another operation
 may use a different rule even when its fields look identical.
 
+### Check a tree before saving it
+
+The Recursive package accepts trees whose branches can contain more
+branches. A branch can appear twice in the tree, but it cannot contain
+itself. A circular reference would leave the traversal with no end.
+
+```perl
+use strict;
+use warnings;
+use LeanBridge::Recursive;
+
+my $branch = LeanBridge::Recursive::Tree::Branch->new(children => []);
+push @{$branch->children}, $branch;
+eval { LeanBridge::Recursive::Checked::check_tree($branch) };
+print "Cycle detected\n" if $@ =~ /Cyclic/;
+
+pop @{$branch->children}; # Remove the link back to the same branch.
+my $saved = LeanBridge::Recursive::Checked::check_tree($branch);
+push @{$branch->children}, LeanBridge::Recursive::Tree::Branch->new(children => []);
+my $copy = LeanBridge::Recursive::Checked::call_tree($saved);
+print scalar(@{$copy->children}), "\n";
+print scalar(@{$branch->children}), "\n";
+```
+
+This prints `Cycle detected`, then `0` and `1`. The saved tree has no
+children. Only the original gained a child. A cycle or a conversion limit
+raises a Perl exception, even with `try_tree`. Neither means a Lean
+predicate rejected the data.
+
 ### Recursive values
 
 For the package in the [author example](../publish/cpan.md#export-recursive-values),

@@ -274,6 +274,8 @@ locate a rejected argument inside an array.
 The [nested envelope example](consume/perl.md#check-a-rule-inside-a-nested-record)
 traces a failed check through several records and shows what a checked
 copy preserves.
+The [Perl tree example](consume/perl.md#check-a-tree-before-saving-it)
+shows why a repeated branch is fine, but a circular reference isn't.
 
 ### Type conversions
 

@@ -72,6 +72,17 @@ const examples = {
 			assert.ok(pod.includes("Keep " + slot + " open while using the borrowed result."));
 		}
 	}
+	, recursive: {
+		title: "Check a tree before saving it", tests: 15
+		, ordinary: ["value", "left", "right"]
+		, reviewed: ["value0", "value0", "value1"]
+		, expected: () => ["Cycle detected\n0\n1"]
+		, check: (pod, [one, left, right]) => {
+			assert.ok(pod.includes("Checked::try_tree($" + one + ")"));
+			assert.ok(pod.includes("Checked::try_join_trees($" + left + ", $" + right + ")"));
+			assert.ok(!pod.includes("Checked::try_empty("));
+		}
+	}
 	, mutualcheckedrecords: {
 		title: "Check a rule inside a nested record", tests: 16
 		, ordinary: ["value", "values"], reviewed: ["value0", "value0"]
