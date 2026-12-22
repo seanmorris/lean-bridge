@@ -18,11 +18,9 @@ The goal is to answer a practical question before you write any code: which valu
 
 We’re checking the [conversion tables](reference/types.md) against calls to installed packages and running the examples in each [language guide](consume.md) as written.
 
-### Builds in Docker or Nix for every language
+### Faster builds in Docker or Nix
 
-Lean Bridge's own releases build in Nix. For your own library, npm packages of primitive and owned values and packages for every native language (C, C++, Python, Perl, Ruby, native PHP, .NET, Java, Kotlin, Rust, and WIT/WASI) build in Docker or Nix. So do sets that combine native packages with npm, and npm packages with IO or host imports. PHP-Wasm and npm packages with threaded tasks still build only with the tools installed on your machine, and only when you ask for that with `LEAN_BRIDGE_BUILD_BACKEND=host`. They're next.
-
-When that work is done, `lean-bridge publish` will accept only packages built twice in Docker or Nix and compared, and each package will record how it was built. Builds with your installed tools will stay available for local work.
+Every package now builds in Docker or native Nix by default. `lean-bridge publish` builds a package twice from clean checkouts, compares every file, and refuses packages built with locally installed tools. The first build in Docker or Nix still compiles part of the toolchain: about 18 minutes for an npm package with tasks, on two cores. We’re testing prebuilt toolchains, so that a first build downloads them instead. The demo gallery's packages were built with locally installed tools and will be rebuilt in Docker or Nix.
 
 ### Performance and cleanup
 
