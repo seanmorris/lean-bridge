@@ -133,6 +133,15 @@ incomplete. You can also omit `--collected` to replay the repository's
 historical reports. The index distinguishes these two sources. Neither
 mode establishes that the packages came from two independent builds.
 
+The local review found a difference between testing an installed package
+and reproducing it. Java and Kotlin ran the `borrow` and `transfer` examples
+from both authoring routes. In each of the four JARs, the export settings
+in `META-INF/lean-bridge/licenses/source-notices.json` name `php-native`.
+The source hashes in their receipts match the PHP
+projects. Keep those results as tests of the original JARs. For a release,
+build both examples again with the Maven settings, compare the source
+hashes with the Maven projects, and rerun both clients on the new JARs.
+
 ## Reproduce the checks
 
 From the repository root, use Node 22, npm, a configured component build backend, and the prepared JavaScript runtime containing `main.mjs` and `main.wasm`. Choose a new output directory. The build creates four ordinary packages from export settings and four from reviewed interfaces.
