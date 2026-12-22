@@ -13,6 +13,7 @@ import {prepareNativeHostFixture} from "./native-host-import-check.mjs";
 import {addStaticWorkerJobs} from "./static-worker-project.mjs";
 import {checkHostErrorInterface} from "./check-host-error-interface.mjs";
 import {inspectCHost} from "./c-host-editor.mjs";
+import {inspectCppHost} from "./cpp-host-editor.mjs";
 
 const cpp=process.env.LEAN_BRIDGE_CPP_HOST_TEST==="1",target=cpp?"cpp":"c",label=cpp?"C++":"C";
 const workers=process.env.LEAN_BRIDGE_C_HOST_WORKERS==="1";
@@ -112,11 +113,12 @@ test(label+(replay?" retained host archives replay without Lean":" offline CLI p
 			const bytes=await readFile(join(dest,path)); assert.equal(bytes.length,expected.bytes); assert.equal(sha256(bytes),expected.sha256);
 		}
 		if(!workers) checkHostErrorInterface(JSON.parse(ir));
-		if(!cpp && route !== "peer" && env.LEAN_BRIDGE_C_HOST_DOCS_OUTPUT)
-			await inspectCHost({
+		const docsOutput = cpp ? env.LEAN_BRIDGE_CPP_HOST_DOCS_OUTPUT : env.LEAN_BRIDGE_C_HOST_DOCS_OUTPUT;
+		if(route !== "peer" && docsOutput)
+			await (cpp ? inspectCppHost : inspectCHost)({
 				sdk: dest, scenario: workers ? "workers" : "sync", route
 				, receipt: result.receiptSha256, client: root, env
-				, output: env.LEAN_BRIDGE_C_HOST_DOCS_OUTPUT
+				, output: docsOutput
 			});
 		manifests[route]=manifest; prefixes[route]=dest;
 		reports.push({route,receipt: result.receiptSha256

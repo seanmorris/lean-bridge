@@ -136,6 +136,15 @@ throws `api::checked::Failure` with the same `issue` on failure.
 Look above `width` in `intervals.hpp` for the theorems about building an
 interval and the separate theorem about calculating its width.
 
+To inspect a C++ package offline, open the installed `.hpp` file and
+look up the function name. The comments list the selected theorems.
+The package's `binding-ir.json` records their statements and assumptions.
+The `lean-bridge inspect` command currently reads npm packages.
+
+Use a saved input for copied data. A [borrowed value](#borrowed-results)
+still needs its owner, and checking a callback's fallback can't predict
+what your code will return. The adapter checks each reply when it arrives.
+
 ## Use fixed-width integers
 
 These examples use Lean’s `UInt32`. You pass ordinary `uint32_t` values.
@@ -252,7 +261,11 @@ assert(same.get() == meter.get() && workshop.read(same) == 41);
 
 An independently built package using the same host contract can use that
 same `shared_ptr`. A returned object preserves its control block as well as
-its address. A member exception that Lean lets escape is rethrown as the
+its address. Here, `meter` and `same` both point to the meter you created.
+You can still use that meter after `workshop.close()`, but you can't call
+`workshop.read()` again.
+
+A member exception that Lean lets escape is rethrown as the
 original C++ exception. If Lean maps it to `EIO String`, catch
 `lean_bridge::sync_v1::DeclaredError<std::string>` instead. A returned
 `Except` remains a value.
@@ -266,6 +279,7 @@ auto answer = read_plus(2);  // 42; reads the captured meter now
 read_plus.close();           // destruction also releases the callable
 ```
 
+Unlike the meter itself, `read_plus` needs the binding to run Lean code.
 Call it on the original process’s main thread. It does not keep its binding
 open. After the binding closes, invoking a saved callable throws
 `lean_bridge::sync_v1::Closed`. If the last owner is destroyed from
@@ -312,9 +326,21 @@ See the [complete C++ client and installed results](../evidence/cpp-host-record-
 
 When the package exports a task on its binding, pass your `shared_ptr` as
 usual. Await the result in a coroutine, or call `.get()` on the main thread.
-In the [two-package example](../../tests/fixtures/static-host-workers/consumer.cpp),
-`auto same = co_await workshop.echo(meter);` returns the same meter and control
-block. A retained callback takes and returns ordinary C++ values. It runs on
+The [two-package example](../../tests/fixtures/static-host-workers/consumer.cpp)
+binds two application classes, `Meter` and `Dial`. The task returns the
+original meter, even if you release your own pointer before waiting:
+
+```cpp
+lean_bridge::workshop::Binding<Meter, Dial> workshop;
+auto meter = std::make_shared<Meter>(12);
+std::weak_ptr<Meter> original = meter;
+auto pending = workshop.echo(meter);
+meter.reset();
+auto same = pending.get();
+assert(same == original.lock() && same->read() == 12);
+```
+
+A retained callback takes and returns ordinary C++ values. It runs on
 the binding thread and may call a peer binding. If Lean propagates a callback's
 `std::exception`, the future rethrows the original exception, not a copy of its
 message. A nonstandard thrown object retires the runtime.

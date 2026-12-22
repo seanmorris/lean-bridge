@@ -171,6 +171,13 @@ and [pass a lambda to a task](consume/cpp.md#pass-a-callback-to-a-lean-task).
 The generated header tells you how many times the task may call your
 lambda when the author sets a limit.
 
+The [C++ meter example](consume/cpp.md#pass-application-objects-to-lean)
+shows which objects you can keep when a binding closes. A
+[record](consume/cpp.md#keep-c-objects-in-a-lean-record) keeps its
+meters alive. A function that calls back into Lean needs an open binding.
+You can also [pass a meter to a task](consume/cpp.md#await-work-on-an-application-object)
+and release your own pointer before the task finishes.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

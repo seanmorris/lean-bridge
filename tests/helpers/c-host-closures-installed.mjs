@@ -11,6 +11,7 @@ import {prepareNativeHostFixture} from "./native-host-import-check.mjs";
 import {runNativeTool as run} from "./native-effect-consumers.mjs";
 import {installOfflineAuthor} from "./offline-author-cli.mjs";
 import {inspectCHost} from "./c-host-editor.mjs";
+import {inspectCppHost} from "./cpp-host-editor.mjs";
 
 const cpp=process.env.LEAN_BRIDGE_CPP_HOST_CLOSURE_TEST==="1",target=cpp?"cpp":"c";
 test("offline "+target+" packages return typed Lean functions and revoke one binding without touching another",{timeout: 1800000},async t=>{
@@ -61,11 +62,12 @@ test("offline "+target+" packages return typed Lean functions and revoke one bin
 		const dest=join(root,"unpacked"),client=join(root,"client"),installed=join(client,"install");
 		await mkdir(dest);await mkdir(client);await run("tar",["-xzf",join(out,pkg.artifacts[0].path),"--strip-components=1","-C",dest],root,env);
 		await rm(out,{recursive: true});await rename(dest,installed);
-		if(!cpp && env.LEAN_BRIDGE_C_HOST_DOCS_OUTPUT)
-			await inspectCHost({
+		const docsOutput = cpp ? env.LEAN_BRIDGE_CPP_HOST_DOCS_OUTPUT : env.LEAN_BRIDGE_C_HOST_DOCS_OUTPUT;
+		if(docsOutput)
+			await (cpp ? inspectCppHost : inspectCHost)({
 				sdk: installed, route, scenario: "closures"
 				, receipt: result.receiptSha256, client, env
-				, output: env.LEAN_BRIDGE_C_HOST_DOCS_OUTPUT
+				, output: docsOutput
 			});
 		const pc={...env,PKG_CONFIG_PATH: "",PKG_CONFIG_LIBDIR: join(installed,"lib/pkgconfig")};
 		const binary = join(await prepareSdkBin(join(client, "deployment"), installed), "consumer");

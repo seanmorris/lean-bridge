@@ -7,6 +7,7 @@ import {dotnetHostRecords} from "../../src/backends/dotnet/host-records.mjs";
 import {jvmHostRecords} from "../../src/backends/jvm/host-records.mjs";
 import {cHostCodecs} from "../../src/backends/c/host-codecs.mjs";
 import {cHostRecords} from "../../src/backends/c/host-records.mjs";
+import {cppHostFacade} from "../../src/backends/cpp/host-facade.mjs";
 import {cppHostRecords} from "../../src/backends/cpp/host-records.mjs";
 import {cppHostCodecs} from "../../src/backends/cpp/host-codecs.mjs";
 import {rustHostFacade} from "../../src/backends/rust/host-facade.mjs";
@@ -33,6 +34,32 @@ test("Rust binding names do not capture positional slots or collide after escapi
 	assert.ok(generated.includes("let (v0,v1,v2,v3,v4,v5,)=(v1,v0,box__2,box_,self_,scratch,);"));
 	assert.ok(rustHostFacade(pkg).includes("combine(&self,v0:u32,v1:u32"));
 	assert.throws(() => emit(parameters.slice(1)), /signature differs/u);
+});
+
+test("C++ host docs match the checked declaration without capturing adapter names", () => {
+	const id = "a".repeat(64), result = {kind: "primitive", name: "uint32"};
+	const parameters = ["v1", "v0", "a0", "check", "class", "hold", "std"].map(name => ({name, type: result}));
+	const entry = {name: "combine", declaration: "Meter.combine", effect: "IO", parameters, result};
+	const pkg = {
+		ir: {types: [box]}, model: {kinds: [{...box, key: id}], members: []}
+		, entries: [entry], facade: {prefix: "private_", header: ""}
+		, ownerPrefix: "test_", abi: {}, identity: id, name: "test"
+	};
+	const declaration = {
+		name: entry.name
+		, source: {declaration: entry.declaration, extensions: {}}
+		, documentation: {summary: "Combine readings. */"}
+	};
+	const emit = params => {
+		const declarations = [{...declaration, parameters: params}];
+		return cppHostFacade({...pkg, api: {assurance: [], declarations}});
+	};
+	const rendered = emit(parameters);
+	assert.ok(rendered.includes("Combine readings. * /"));
+	assert.ok(rendered.includes("combine(const uint32_t& v1,const uint32_t& v0,const uint32_t& a0_"));
+	for(const key of ["a0", "check", "class", "hold", "std"])
+		assert.ok(rendered.includes("@param " + key + "_ "), key);
+	assert.throws(() => emit(parameters.toReversed()), /signature differs/u);
 });
 
 const selection = {hostModule: "LeanBridge.Host.Python", exportModules: ["Workshop"], nativeEffectPolicy: "native-host-io-v1"};

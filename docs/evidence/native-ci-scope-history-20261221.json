@@ -845,52 +845,67 @@
       "previousSha256": "b7ea1873af7c8dd19aa60ca7477e50bf75490c616e2bb5bca7f6055150c3e777"
     },
     {
-      "currentSha256": "af020f395bc6a97ad4b068e71fb20fac5083d945cc08d031fb8ac13e0fafd64c",
+      "currentSha256": "a09d850e932238ad3878c8a5ec4255bb10a6cca2dcf75bdba9b1de713895e3bb",
       "edits": [
         {
-          "current": "## Check an interval before using it\n\nThe [Intervals example](../../integrations/guarantees/intervals/Intervals.lean)\nexpects two natural numbers in order. If you need the width immediately,\ncall `api::width({3, 10})`. If you want to check an entry on a form and\ncalculate later, use `try_new`. You get either a private copy of the inputs\nor an issue you can show the user.\n\n```cpp\n#include <intervals.hpp>\n#include <iostream>\n\nnamespace api = lean_bridge::intervals;\nusing Width = api::checked::width_input;\n\nint main() {\n    api::Interval range{3, 10};\n    auto result = Width::try_new(range);\n    if (auto* issue = std::get_if<api::checked::Issue>(&result)) {\n        if (issue->code == \"interval.reversed\")\n            std::cerr << \"The upper endpoint is below the lower endpoint.\\n\";\n        return 1;\n    }\n    auto saved = std::get<Width>(std::move(result));\n    range.hi = 20;\n    std::cout << \"Saved width: \" << saved.call() << '\\n';\n    std::cout << \"Current width: \" << api::width(range) << '\\n';\n}\n```\n\nThe program prints `Saved width: 7` and `Current width: 17`. Move a checked\ninput to give it to another part of your program. You can’t copy it.\nCalling `call()` on the old object after a move throws `std::logic_error`.\nThe new owner releases the copy automatically, even when an exception\nleaves the function. The operation still runs its normal input checks.\n\nTry `{10, 3}`. The constructor rejects the pair before calculating a width.\nThe issue identifies argument zero, code `interval.reversed`, and field\n`hi`. For `api::checked::widths_input`, a path of `[1, 2, \"hi\"]` means the\nupper endpoint in the second row, third column. Use `std::get_if<size_t>`\nfor an index and `std::get_if<std::string>` for a field.\n\nOnly `Kind::rejected` means a Lean predicate failed. A negative natural\nnumber fails conversion first. If you prefer exceptions, `Width::make(range)`\nthrows `api::checked::Failure` with the same `issue` on failure.\nLook above `width` in `intervals.hpp` for the theorems about building an\ninterval and the separate theorem about calculating its width.\n\n## Use fixed-width integers\n\nThese examples use Lean’s `UInt32`. You pass ordinary `uint32_t` values.\nNeither package needs Boost.Multiprecision or GMP.\n\n### Reserve seats\n\nA group of ten wants a ride in an eight-seat van. The\n[Capacity package](../../integrations/guarantees/consumers/Capacity.lean)\ntakes the smaller of the group size and the available seats.\n\n```cpp\n#include <capacity.hpp>\n#include <iostream>\n\nnamespace api = lean_bridge::capacity;\n\nint main() {\n    auto seats = api::reserve(10, api::empty_van());\n    std::cout << \"Seats reserved: \" << seats << '\\n';\n}\n```\n\nThis prints `Seats reserved: 8`. In `capacity.hpp`, the comment above\n`reserve` names `Capacity.fits`, which proves the result never exceeds\nthe available seats. Both inputs can be any `UInt32`, so there’s no\nseparate input check.\n\n### Check a table of groups\n\nThe [Parties package](../../integrations/guarantees/consumers/Parties.lean)\nrequires at least one person per group. The leader takes one seat. How\nmany guests does each group bring?\n\n```cpp\n#include <parties.hpp>\n#include <iostream>\n\nnamespace api = lean_bridge::parties;\n\nint main() {\n    std::vector<std::vector<uint32_t>> bookings{{4, 1}, {3, 8}};\n    auto saved = api::checked::rows_input::make(bookings);\n    auto guests = saved.call();\n    std::cout << \"Guests in the last group: \" << guests[1][1] << '\\n';\n}\n```\n\nThe last group brings seven guests. Change `8` to `0` and `make` throws\n`api::checked::Failure`. Its issue has the code `validation.rejected` and\npath `[1, 1]`. Use `try_new` instead to handle it without an exception.\nIf the table is too large, the issue has kind `budget` and no rejection\ncode. Split the table into smaller batches before trying again.\n\n",
+          "current": "## Check an interval before using it\n\nThe [Intervals example](../../integrations/guarantees/intervals/Intervals.lean)\nexpects two natural numbers in order. If you need the width immediately,\ncall `api::width({3, 10})`. If you want to check an entry on a form and\ncalculate later, use `try_new`. You get either a private copy of the inputs\nor an issue you can show the user.\n\n```cpp\n#include <intervals.hpp>\n#include <iostream>\n\nnamespace api = lean_bridge::intervals;\nusing Width = api::checked::width_input;\n\nint main() {\n    api::Interval range{3, 10};\n    auto result = Width::try_new(range);\n    if (auto* issue = std::get_if<api::checked::Issue>(&result)) {\n        if (issue->code == \"interval.reversed\")\n            std::cerr << \"The upper endpoint is below the lower endpoint.\\n\";\n        return 1;\n    }\n    auto saved = std::get<Width>(std::move(result));\n    range.hi = 20;\n    std::cout << \"Saved width: \" << saved.call() << '\\n';\n    std::cout << \"Current width: \" << api::width(range) << '\\n';\n}\n```\n\nThe program prints `Saved width: 7` and `Current width: 17`. Move a checked\ninput to give it to another part of your program. You can’t copy it.\nCalling `call()` on the old object after a move throws `std::logic_error`.\nThe new owner releases the copy automatically, even when an exception\nleaves the function. The operation still runs its normal input checks.\n\nTry `{10, 3}`. The constructor rejects the pair before calculating a width.\nThe issue identifies argument zero, code `interval.reversed`, and field\n`hi`. For `api::checked::widths_input`, a path of `[1, 2, \"hi\"]` means the\nupper endpoint in the second row, third column. Use `std::get_if<size_t>`\nfor an index and `std::get_if<std::string>` for a field.\n\nOnly `Kind::rejected` means a Lean predicate failed. A negative natural\nnumber fails conversion first. If you prefer exceptions, `Width::make(range)`\nthrows `api::checked::Failure` with the same `issue` on failure.\nLook above `width` in `intervals.hpp` for the theorems about building an\ninterval and the separate theorem about calculating its width.\n\nTo inspect a C++ package offline, open the installed `.hpp` file and\nlook up the function name. The comments list the selected theorems.\nThe package's `binding-ir.json` records their statements and assumptions.\nThe `lean-bridge inspect` command currently reads npm packages.\n\nUse a saved input for copied data. A [borrowed value](#borrowed-results)\nstill needs its owner, and checking a callback's fallback can't predict\nwhat your code will return. The adapter checks each reply when it arrives.\n\n## Use fixed-width integers\n\nThese examples use Lean’s `UInt32`. You pass ordinary `uint32_t` values.\nNeither package needs Boost.Multiprecision or GMP.\n\n### Reserve seats\n\nA group of ten wants a ride in an eight-seat van. The\n[Capacity package](../../integrations/guarantees/consumers/Capacity.lean)\ntakes the smaller of the group size and the available seats.\n\n```cpp\n#include <capacity.hpp>\n#include <iostream>\n\nnamespace api = lean_bridge::capacity;\n\nint main() {\n    auto seats = api::reserve(10, api::empty_van());\n    std::cout << \"Seats reserved: \" << seats << '\\n';\n}\n```\n\nThis prints `Seats reserved: 8`. In `capacity.hpp`, the comment above\n`reserve` names `Capacity.fits`, which proves the result never exceeds\nthe available seats. Both inputs can be any `UInt32`, so there’s no\nseparate input check.\n\n### Check a table of groups\n\nThe [Parties package](../../integrations/guarantees/consumers/Parties.lean)\nrequires at least one person per group. The leader takes one seat. How\nmany guests does each group bring?\n\n```cpp\n#include <parties.hpp>\n#include <iostream>\n\nnamespace api = lean_bridge::parties;\n\nint main() {\n    std::vector<std::vector<uint32_t>> bookings{{4, 1}, {3, 8}};\n    auto saved = api::checked::rows_input::make(bookings);\n    auto guests = saved.call();\n    std::cout << \"Guests in the last group: \" << guests[1][1] << '\\n';\n}\n```\n\nThe last group brings seven guests. Change `8` to `0` and `make` throws\n`api::checked::Failure`. Its issue has the code `validation.rejected` and\npath `[1, 1]`. Use `try_new` instead to handle it without an exception.\nIf the table is too large, the issue has kind `budget` and no rejection\ncode. Split the table into smaller batches before trying again.\n\n",
           "previous": "",
           "start": 3463
         },
         {
           "current": "The parameter `limit` in `sequence(limit)` is the first number to leave\nout. With a limit of 10, the range would produce 0 through 9. Here the\nloop stops at 2, so it never asks Lean for 3.\n\n",
           "previous": "",
-          "start": 8628
+          "start": 9125
+        },
+        {
+          "current": "its address. Here, `meter` and `same` both point to the meter you created.\nYou can still use that meter after `workshop.close()`, but you can't call\n`workshop.read()` again.\n\nA member exception that Lean lets escape is rethrown as the\n",
+          "previous": "its address. A member exception that Lean lets escape is rethrown as the\n",
+          "start": 10663
+        },
+        {
+          "current": "Unlike the meter itself, `read_plus` needs the binding to run Lean code.\n",
+          "previous": "",
+          "start": 11345
+        },
+        {
+          "current": "The [two-package example](../../tests/fixtures/static-host-workers/consumer.cpp)\nbinds two application classes, `Meter` and `Dial`. The task returns the\noriginal meter, even if you release your own pointer before waiting:\n\n```cpp\nlean_bridge::workshop::Binding<Meter, Dial> workshop;\nauto meter = std::make_shared<Meter>(12);\nstd::weak_ptr<Meter> original = meter;\nauto pending = workshop.echo(meter);\nmeter.reset();\nauto same = pending.get();\nassert(same == original.lock() && same->read() == 12);\n```\n\nA retained callback takes and returns ordinary C++ values. It runs on\n",
+          "previous": "In the [two-package example](../../tests/fixtures/static-host-workers/consumer.cpp),\n`auto same = co_await workshop.echo(meter);` returns the same meter and control\nblock. A retained callback takes and returns ordinary C++ values. It runs on\n",
+          "start": 13791
         },
         {
           "current": "The signature `series(fail, paused, label)` explains the two switches.\nWith both off, the first item holds the label and the second holds 73.\nThe loop counts both items, even though the label comes back in the\n`Err` branch. Set `fail` to `true` to see the difference: the second\npull throws `StepError` instead of delivering an item. Leave `paused`\noff unless another part of your program calls `release()`.\n\n",
           "previous": "",
-          "start": 14669
+          "start": 15733
         },
         {
           "current": "The first call turns `\"hello\"` into `\"hello!\"`. Lean sends that string\nback through the same lambda, so `.get()` returns `\"hello!!\"`. Check the\nparameter description in the header before reusing this pattern. A\ncallback marked for a single call can't run twice.\n\n",
           "previous": "",
-          "start": 19005
+          "start": 20069
         },
         {
           "current": "### Find out why a callback failed\n\nThe [positive number example](../../tests/fixtures/onboarding/callback-subtypes/CallbackSubtypes.lean)\nasks your C++ function for a number greater than zero. Both the reply\nand the fallback must meet that rule. The fallback lets Lean finish\ncleanup after an error. You never receive it as a successful reply.\n\n```cpp\n#include <callbacksubtypes.hpp>\n#include <iostream>\n\nnamespace api = lean_bridge::callbacksubtypes;\n\nint main() {\n    auto handler = api::with_recovery(\n        [](const api::Nat&) { return api::Nat(0); }, api::Nat(1));\n    if (auto issue = api::checked::check_call_host(handler)) {\n        std::cout << issue->code << '\\n';\n        return 1;\n    }\n    try {\n        std::cout << api::call_host(handler) << '\\n';\n    } catch (const api::Error& error) {\n        if (!error.issue) throw;\n        std::cout << error.issue->code << '\\n';\n    }\n}\n```\n\nThe check accepts the fallback of one without calling your function.\nThe call prints `validation.callback.result` because the function\nreturns zero. Change its reply to `api::Nat(2)` and the call prints\n`2`. Change the fallback to zero and the check reports\n`validation.callback.recovery` before the call.\n\nFor a function returned by Lean, `validation.closure.argument` tells\nyou which input failed. Both the argument number and list positions\nstart at zero. For example, pass `{std::nullopt, api::Nat(0)}` to\nthe function returned by `api::make_container_closure(1)`. Argument\nzero has the path `[1, \"value\"]`: the second entry contains zero.\nEach path step holds either a `size_t` index or a `std::string` field.\n\nA closed function or a value that C++ can't convert raises `api::Error`\nwithout a validation issue. If your callback throws, you get your\noriginal exception back.\n\n",
           "previous": "",
-          "start": 36702
+          "start": 37766
         },
         {
           "current": "The [recursive example package](../../integrations/guarantees/consumers/cpp-graph.mjs)\nincludes a chain called `Spine`. A link (`SpineNext`) points to the rest\nof the chain. The last link (`SpineLeaf`) holds a number. This example\npasses a two-link chain to Lean and reads the number from the returned copy:\n",
           "previous": "For the recursive acceptance package:\n",
-          "start": 42832
+          "start": 43896
         },
         {
           "current": "copies, including exact Boost integers. In `recursive.hpp`, the comment\nabove `spine` names the Lean input and explains who owns the result.\nPass `api::SpineNext{}` without a next link and the call throws\n`api::Error`. Nested options preserve `None` versus `Some(None)`.\n",
           "previous": "copies, including exact Boost integers. Required empty boxes reject; nested\noptions preserve `None` versus `Some(None)`.\n",
-          "start": 43578
+          "start": 44642
         },
         {
           "current": "Use `checked::check_retain_ticket(input)` to check the ticket without\ngiving it up. Pass the ticket by reference, without `std::move`. The check\nreturns a status and does not run the operation or any callback. The\noperation checks again when you call it.\n\nTry inserting these lines before `auto output`:\n\n```cpp\n    assert(api::checked::check_retain_ticket(input) == OWNED_AGGREGATES_OK);\n    assert(api::serial(input) == 41);\n```\n\n",
           "previous": "",
-          "start": 48882
+          "start": 49946
         },
         {
           "current": "Checking the borrowed ticket doesn't extend its lifetime. After the\nowner closes, the check reports `OWNED_AGGREGATES_CLOSED`. The independent\ncopy in `kept` still prints `42`.\n\nReplace `owner.close();` with these lines to see the change:\n\n```cpp\n    assert(api::checked::check_retain_ticket(borrowed) == OWNED_AGGREGATES_OK);\n    owner.close();\n    assert(api::checked::check_retain_ticket(borrowed) == OWNED_AGGREGATES_CLOSED);\n```\n\n",
           "previous": "",
-          "start": 50771
+          "start": 51835
         }
       ],
       "path": "docs/consume/cpp.md",
@@ -1278,7 +1293,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "7e73795017845f1e0a9cde175350d6205dbf51e4de6f68fb4658f7e2fba41d06",
+      "currentSha256": "a284ddd8b451ad5b96d12eacc78ba71d804dcc1f4ec8cb2590e2df3c305ba1ca",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -2431,7 +2446,7 @@
           "start": 257058
         },
         {
-          "current": "          \"sha256\": \"af020f395bc6a97ad4b068e71fb20fac5083d945cc08d031fb8ac13e0fafd64c\"\n",
+          "current": "          \"sha256\": \"a09d850e932238ad3878c8a5ec4255bb10a6cca2dcf75bdba9b1de713895e3bb\"\n",
           "previous": "          \"sha256\": \"cb9805291411cb5c2321f63286d3f05655de75d45dad95042e94f51d6dab7402\"\n",
           "start": 257207
         },
@@ -12002,6 +12017,149 @@
       "previousSha256": "5d6606ec06aeed5971cde7d68aebfae0e71cff91c22d2c4eaa6bb3923d3336ea"
     },
     {
+      "currentSha256": "50e4646ad8fbe4fd1f113767908455a9bfa183837da73bac8fcef5a7f3b53d54",
+      "edits": [
+        {
+          "current": "import {cComment,hostSlots} from \"../c/editor.mjs\";\nimport {editorOverview} from \"../../binding-ir/editor-docs.mjs\";\nimport {hostExportSummary} from \"../../analyze/host-export-model.mjs\";\n\nconst hostHelp = (api, p, reserved) => {\n\tconst bySource = new Map(api.declarations.map(d => [d.source.declaration, d]));\n\treturn entry => {\n\t\tconst d = bySource.get(entry.declaration);\n\t\tif(!d || d.name !== entry.name || d.receiver || d.parameters.length !== entry.parameters.length\n\t\t\t|| d.parameters.some((a, i) => a.name !== entry.parameters[i].name))\n\t\t\tthrow new TypeError(\"C++ host signature differs from the public declaration: \" + entry.declaration);\n\t\tconst locals = [\n\t\t\t...reserved\n\t\t\t, \"hold\"\n\t\t\t, \"d\"\n\t\t\t, \"d_end\"\n\t\t\t, \"rc\"\n\t\t\t, \"err\"\n\t\t\t, \"err_end\"\n\t\t\t, \"value\"\n\t\t\t, \"value_end\"\n\t\t\t, \"h\", \"diag_end\", \"fn\", \"input\", \"raw\", \"record\", \"getpid\"\n\t\t\t, \"starting\"\n\t\t\t, \"loop\"\n\t\t\t, \"port\"\n\t\t\t, \"trapped\"\n\t\t\t, \"s\"\n\t\t\t, \"clear_d\"\n\t\t\t, \"early\"\n\t\t\t, \"early_end\"\n\t\t\t, \"interest\"\n\t\t\t, \"take\"\n\t\t\t, \"cancel\"\n\t\t\t, \"cfd\"\n\t\t\t, \"pump\"\n\t\t\t, ...d.parameters.flatMap((_, i) => [\"a\"+i, \"a\"+i+\"_end\", \"a\"+i+\"_words\", \"cell\"+i, \"end_a\"+i])\n\t\t];\n\t\tconst slots = hostSlots(p.slice(0, -1), d.parameters, locals);\n\t\tconst lines = editorOverview(api, d, slots);\n\t\tif(d.documentation.summary === hostExportSummary(entry)) lines.shift();\n\t\tlines.push(\"Lean: \" + entry.declaration + \".\", \"Call on the main thread.\");\n\t\tfor(const [i, param] of entry.parameters.entries())\n\t\t{\n\t\t\tconst note = param.type.kind === \"io-callback\" ? \"Runs on this thread. Await the task to receive a callback exception.\"\n\t\t\t\t: [\"named\", \"host-record\"].includes(param.type.kind) ? \"You keep your reference. Lean can share the same object.\"\n\t\t\t\t\t: \"Read during the call.\";\n\t\t\tlines.push(\"@param \" + slots[i] + \" \" + note);\n\t\t}\n\t\tlet argument;\n\t\tif(entry.result.kind === \"io-closure\")\n\t\t{\n\t\t\tconst type = api.types.find(t => t.id === d.result.type.id);\n\t\t\tif(type?.callable?.parameters.length !== 1) throw new TypeError(\"Missing C++ host closure: \" + d.name);\n\t\t\t[argument] = hostSlots(p.slice(0, -1), type.callable.parameters, [...locals, \"input_words\", \"input_end\"]);\n\t\t\tlines.push(\"@return A move-only function. Keep the binding open until the last call.\");\n\t\t}\n\t\telse if(entry.delivery === \"async-iterator\") lines.push(\"@return A stream. Await one next() at a time. Closing the binding cancels pending work.\");\n\t\telse if(entry.delivery === \"task\") lines.push(\"@return A future. Use get() or co_await. Closing the binding cancels pending work.\");\n\t\telse if(entry.result.kind === \"named\") lines.push(\"@return A shared pointer you can keep after the binding closes.\");\n\t\telse if(entry.result.kind === \"host-record\") lines.push(\"@return A record that owns its shared pointers and copies of its data.\");\n\t\telse if(entry.result.constructor === \"result\") lines.push(\"@return A result. Check the variant for the error branch.\");\n\t\tif(entry.effect === \"EIO\" && !entry.delivery) lines.push(\"@throws DeclaredError if Lean reports a typed error.\");\n\t\treturn { slots, argument, comment: cComment(lines) + \"\\n\" };\n\t};\n};\n\n",
+          "previous": "",
+          "start": 449
+        },
+        {
+          "current": "\tconst records=cppHostRecords(entries,p,valueRef,reserved,o.api);\n\tconst help=hostHelp(o.api,p,reserved);\n",
+          "previous": "\tconst records=cppHostRecords(entries,p,valueRef,reserved);\n",
+          "start": 7619
+        },
+        {
+          "current": "\t\tconst name=cIdentifier(e.name),tip=help(e);\n\t\tif(e.result.kind===\"io-closure\")return cppHostReturnedFunction({e,p,name,id,ref,tip,async: !!o.workerEntries?.length});\n",
+          "previous": "\t\tconst name=cIdentifier(e.name);\n\t\tif(e.result.kind===\"io-closure\")return cppHostReturnedFunction({e,p,name,id,ref,async: !!o.workerEntries?.length});\n",
+          "start": 7824
+        },
+        {
+          "current": "\t\treturn tip.comment+(unit?\"void\":value.type)+\" \"+id(name)+\"(\"+args.map((a,j)=>\"const \"+a.type+\"& \"+tip.slots[j]).join(\",\")+\") const {\\n\"\n",
+          "previous": "\t\treturn (unit?\"void\":value.type)+\" \"+id(name)+\"(\"+args.map((a,j)=>\"const \"+a.type+\"& v\"+j).join(\",\")+\") const {\\n\"\n",
+          "start": 8248
+        },
+        {
+          "current": "\t\t\t+args.map((a,j)=>a.input(tip.slots[j],\"a\"+j)).join(\"\\n\")+\"\\n\"\n",
+          "previous": "\t\t\t+args.map((a,j)=>a.input(\"v\"+j,\"a\"+j)).join(\"\\n\")+\"\\n\"\n",
+          "start": 8520
+        },
+        {
+          "current": "\tconst workers=o.workerEntries?.length?cppHostWorkers({entries: o.workerEntries,ir,p,ref,id,help}):[];\n",
+          "previous": "\tconst workers=o.workerEntries?.length?cppHostWorkers({entries: o.workerEntries,ir,p,ref,id}):[];\n",
+          "start": 9331
+        },
+        {
+          "current": "\t\t, cComment([\"Bind your C++ classes to Lean on the main thread. Move this binding instead of copying it.\"\n\t\t\t, \"Calling a method after close() or after moving the binding throws Closed.\"])\n",
+          "previous": "",
+          "start": 10522
+        }
+      ],
+      "path": "src/backends/cpp/host-facade.mjs",
+      "previousSha256": "2272b836756f9714bbf522dcecc5e7d3c022025736061365737286b008b40873"
+    },
+    {
+      "currentSha256": "484538bb069a30ddd6b0b49c7f6adce7351c07e92224810142740e5c6c15109c",
+      "edits": [
+        {
+          "current": "import {cComment, hostSlots} from \"../c/editor.mjs\";\nimport {editorText} from \"../../binding-ir/editor-docs.mjs\";\n",
+          "previous": "",
+          "start": 152
+        },
+        {
+          "current": " * @param api - Public declarations and reviewed field descriptions.\n",
+          "previous": "",
+          "start": 711
+        },
+        {
+          "current": "export const cppHostRecords = (entries, p, ref, occupied, api) => {\n",
+          "previous": "export const cppHostRecords = (entries, p, ref, occupied) => {\n",
+          "start": 784
+        },
+        {
+          "current": "\t\tconst record = api?.types.find(r => r.id === \"lean:\" + t.declaration);\n\t\tif(api && (record?.fields?.length !== fs.length || record.fields.some((f, i) => cIdentifier(f.name) !== fs[i].label)))\n\t\t\tthrow new TypeError(\"C++ host record fields differ from \" + t.declaration);\n\t\tconst slots = hostSlots(p.slice(0, -1), record?.fields ?? t.fields, [\"std\", \"boost\", ...fs.map((_, i) => field(i))]);\n\t\tconst getter = (i, codec) => {\n\t\t\tconst doc = record?.fields[i].documentation;\n\t\t\treturn cComment([...[doc?.summary, doc?.details].filter(Boolean).map(editorText)\n\t\t\t\t, codec.k ? \"Returns a shared pointer to the original object.\" : \"Returns an independent copy.\"]);\n\t\t};\n",
+          "previous": "",
+          "start": 1869
+        },
+        {
+          "current": "\t\t\t+ \" public:\\n/** Object fields must be non-null. The record remains usable after the binding closes. */\\n\"\n\t\t\t+ \"explicit \" + name + \"(\" + fs.map(({codec: c}, i) => c.type + \" \" + slots[i]).join(\", \") + \") : \"\n\t\t\t+ fs.map((_, i) => field(i) + \"(std::move(\" + slots[i] + \"))\").join(\",\") + \" {\"\n",
+          "previous": "\t\t\t+ \" public: explicit \" + name + \"(\" + fs.map(({codec: c}, i) => c.type + \" x\" + i).join(\",\") + \") : \"\n\t\t\t+ fs.map((_, i) => field(i) + \"(std::move(x\" + i + \"))\").join(\",\") + \" {\"\n",
+          "start": 2673
+        },
+        {
+          "current": "\t\t\t+ fs.map(({codec: c, member}, i) => \"\\n\" + getter(i, c) + \"\\n\" + c.type + \" \" + member + \"() const { return \" + field(i) + \"; }\").join(\"\") + \" };\");\n",
+          "previous": "\t\t\t+ fs.map(({codec: c, member}, i) => c.type + \" \" + member + \"() const { return \" + field(i) + \"; }\").join(\" \") + \" };\");\n",
+          "start": 3114
+        }
+      ],
+      "path": "src/backends/cpp/host-records.mjs",
+      "previousSha256": "0cf74fd50ea49232fd82fc357cfdd733fb7030dfd356bbc2185278965ec427c5"
+    },
+    {
+      "currentSha256": "344296084a6f52c37e3680dd27da07146c2d54de5bd2c157fc02a946c14e04d0",
+      "edits": [
+        {
+          "current": "\tconst {e,p,name,id,ref,async,tip}=o, cls=\"Returned_\"+name,T=p+name+\"_closure\";\n",
+          "previous": "\tconst {e,p,name,id,ref,async}=o, cls=\"Returned_\"+name,T=p+name+\"_closure\";\n",
+          "start": 458
+        },
+        {
+          "current": "        /** Call on the main thread. A closed function or binding throws Closed. */\n        ${type} operator()(const ${a.type}& ${tip.argument}) const {\n",
+          "previous": "        ${type} operator()(const ${a.type}& arg) const {\n",
+          "start": 2245
+        },
+        {
+          "current": "            ${a.input(tip.argument,\"input\")}\n",
+          "previous": "            ${a.input(\"arg\",\"input\")}\n",
+          "start": 2651
+        },
+        {
+          "current": "    ${tip.comment}${cls} ${id(name)}(${inputs.map((k,i)=>\"const \"+k.type+\"& \"+tip.slots[i]).join(\",\")}) const {\n",
+          "previous": "    ${cls} ${id(name)}(${inputs.map((k,i)=>\"const \"+k.type+\"& v\"+i).join(\",\")}) const {\n",
+          "start": 3465
+        },
+        {
+          "current": "        ${inputs.map((k,i)=>k.input(tip.slots[i],\"a\"+i)).join(\"\\n        \")}\n",
+          "previous": "        ${inputs.map((k,i)=>k.input(\"v\"+i,\"a\"+i)).join(\"\\n        \")}\n",
+          "start": 3612
+        }
+      ],
+      "path": "src/backends/cpp/host-returned-function.mjs",
+      "previousSha256": "0406d75b4d0af953417e770ceeb71a871ba119fa724bb39d2f929dc6603ee11e"
+    },
+    {
+      "currentSha256": "f4529b9d3554ada5ddb2f18aea1d6ea475af9e2813a5752f1c87c2bbd8c761f3",
+      "edits": [
+        {
+          "current": "\t\tconst name=cIdentifier(e.name),tip=o.help(e),c=p+name,decl=JSON.stringify(e.declaration);\n",
+          "previous": "\t\tconst name=cIdentifier(e.name),c=p+name,decl=JSON.stringify(e.declaration);\n",
+          "start": 717
+        },
+        {
+          "current": "\t\tfor(const [i,{type: t}] of e.parameters.entries())\n{\n\t\t\tconst a=\"a\"+i,s=tip.slots[i];args.push(a);\n\t\t\tif(t.kind!==\"io-callback\")\n{\n",
+          "previous": "\t\tfor(const [i,{type:t}] of e.parameters.entries()){\n\t\t\tconst a=\"a\"+i,s=\"v\"+i;args.push(a);\n\t\t\tif(t.kind!==\"io-callback\"){\n",
+          "start": 1114
+        },
+        {
+          "current": "}\n",
+          "previous": "\t\t\t}\n",
+          "start": 1349
+        },
+        {
+          "current": "}\n",
+          "previous": "\t\t}\n",
+          "start": 2550
+        },
+        {
+          "current": "\t\treturn `${tip.comment}${out} ${id(name)}(${params.join(\",\")}) const {\n",
+          "previous": "\t\treturn `${out} ${id(name)}(${params.join(\",\")}) const {\n",
+          "start": 2919
+        }
+      ],
+      "path": "src/backends/cpp/host-worker-api.mjs",
+      "previousSha256": "421d13c0a1b50e1432faf0f25b100eb56513f1905e910f24cdffd757174dc591"
+    },
+    {
       "currentSha256": "37859c37a6c8537bd5aafa10b4cd1ec56e4ec308d0fb79323f779d0ff4428245",
       "edits": [
         {
@@ -14456,11 +14614,11 @@
       "previousSha256": "717e1042cafcb41a23e3b2347d178d1abf499817637ef0d0ce78794f0f2f6299"
     },
     {
-      "currentSha256": "aeccd6349406dd9e3562cfbc87e51436407ecaf4635ad493b660368e65bfe9a0",
+      "currentSha256": "0c2765a00ec9482cb53d87e46cd1add9477cec8e056397249e26e4ccef92f5fd",
       "edits": [
         {
-          "current": "\tconst facadeFor=(identity,prefix)=>rust?{header: \"\",source: \"\",symbols: [prefix+\"_call\",prefix+\"_clear\"]}:cHostFacade({ir,...target===\"c\"?{api: checked.api}:{},entries: direct,model,name: cpp?\"lb_cpp_detail_\"+identity:o.name,identity,prefix,cpp,wit,...publicWorkers?{domainId,workerWire: kernel.wire,workerEntries: checked.entries.filter(e=>e.delivery)}:{}});\n",
-          "previous": "\tconst facadeFor=(identity,prefix)=>rust?{header: \"\",source: \"\",symbols: [prefix+\"_call\",prefix+\"_clear\"]}:cHostFacade({ir,entries: direct,model,name: cpp?\"lb_cpp_detail_\"+identity:o.name,identity,prefix,cpp,wit,...publicWorkers?{domainId,workerWire: kernel.wire,workerEntries: checked.entries.filter(e=>e.delivery)}:{}});\n",
+          "current": "\tconst facadeFor=(identity,prefix)=>rust?{header: \"\",source: \"\",symbols: [prefix+\"_call\",prefix+\"_clear\"]}:cHostFacade({ir,...target===\"c\"?{api: checked.api}:{},entries: direct,model,name: cpp?\"lb_cpp_detail_\"+identity:o.name,identity,prefix,cpp,wit,...publicWorkers?{domainId,workerWire: kernel.wire,workerEntries: checked.entries.filter(e=>e.delivery)}:{}});\n\tconst wrapper=(identity,facade)=>cppHostFacade({ir,api: checked.api,entries: direct,model,name: o.name,identity,facade,ownerPrefix,abi,...publicWorkers?{workerEntries: checked.entries.filter(e=>e.delivery)}:{}});\n",
+          "previous": "\tconst facadeFor=(identity,prefix)=>rust?{header: \"\",source: \"\",symbols: [prefix+\"_call\",prefix+\"_clear\"]}:cHostFacade({ir,entries: direct,model,name: cpp?\"lb_cpp_detail_\"+identity:o.name,identity,prefix,cpp,wit,...publicWorkers?{domainId,workerWire: kernel.wire,workerEntries: checked.entries.filter(e=>e.delivery)}:{}});\n\tconst wrapper=(identity,facade)=>cppHostFacade({ir,entries: direct,model,name: o.name,identity,facade,ownerPrefix,abi,...publicWorkers?{workerEntries: checked.entries.filter(e=>e.delivery)}:{}});\n",
           "start": 8872
         }
       ],
@@ -15905,51 +16063,51 @@
       "previousSha256": "1923976464c1a67bd887427b52d48eb38f28397b8b8a3ee47a1316f3271ce2c8"
     },
     {
-      "currentSha256": "fba79429444e49042da1685fc476e61ab1f3ff5d318f4df5412a048a0a001708",
+      "currentSha256": "f6a6ab2b72acea9ebe663056e45ea748ab8e1e484144841d927101331bb0aaf2",
       "edits": [
         {
-          "current": "import {inspectCHost} from \"./c-host-editor.mjs\";\n",
+          "current": "import {inspectCHost} from \"./c-host-editor.mjs\";\nimport {inspectCppHost} from \"./cpp-host-editor.mjs\";\n",
           "previous": "",
           "start": 767
         },
         {
-          "current": "\t\tif(!cpp && env.LEAN_BRIDGE_C_HOST_DOCS_OUTPUT)\n\t\t\tawait inspectCHost({\n\t\t\t\tsdk: installed, route, scenario: \"closures\"\n\t\t\t\t, receipt: result.receiptSha256, client, env\n\t\t\t\t, output: env.LEAN_BRIDGE_C_HOST_DOCS_OUTPUT\n\t\t\t});\n",
+          "current": "\t\tconst docsOutput = cpp ? env.LEAN_BRIDGE_CPP_HOST_DOCS_OUTPUT : env.LEAN_BRIDGE_C_HOST_DOCS_OUTPUT;\n\t\tif(docsOutput)\n\t\t\tawait (cpp ? inspectCppHost : inspectCHost)({\n\t\t\t\tsdk: installed, route, scenario: \"closures\"\n\t\t\t\t, receipt: result.receiptSha256, client, env\n\t\t\t\t, output: docsOutput\n\t\t\t});\n",
           "previous": "",
-          "start": 4553
+          "start": 4607
         }
       ],
       "path": "tests/helpers/c-host-closures-installed.mjs",
       "previousSha256": "5f35eaed3663830f8ea65426ed579650dc28024b28e9415583cfc42d7f1cf26b"
     },
     {
-      "currentSha256": "5205c2474cf902b0c024969722fe9015bf25b0dcb946bb336e8d295b6f3942aa",
+      "currentSha256": "4003efa681db6fc466cf5c83515edfcaeb5d6124dc46e27d5c5fc7c5b02e90f1",
       "edits": [
         {
-          "current": "import {inspectCHost} from \"./c-host-editor.mjs\";\n",
+          "current": "import {inspectCHost} from \"./c-host-editor.mjs\";\nimport {inspectCppHost} from \"./cpp-host-editor.mjs\";\n",
           "previous": "",
           "start": 936
         },
         {
-          "current": "\t\tif(!cpp && route !== \"peer\" && env.LEAN_BRIDGE_C_HOST_DOCS_OUTPUT)\n\t\t\tawait inspectCHost({\n\t\t\t\tsdk: dest, scenario: workers ? \"workers\" : \"sync\", route\n\t\t\t\t, receipt: result.receiptSha256, client: root, env\n\t\t\t\t, output: env.LEAN_BRIDGE_C_HOST_DOCS_OUTPUT\n\t\t\t});\n",
+          "current": "\t\tconst docsOutput = cpp ? env.LEAN_BRIDGE_CPP_HOST_DOCS_OUTPUT : env.LEAN_BRIDGE_C_HOST_DOCS_OUTPUT;\n\t\tif(route !== \"peer\" && docsOutput)\n\t\t\tawait (cpp ? inspectCppHost : inspectCHost)({\n\t\t\t\tsdk: dest, scenario: workers ? \"workers\" : \"sync\", route\n\t\t\t\t, receipt: result.receiptSha256, client: root, env\n\t\t\t\t, output: docsOutput\n\t\t\t});\n",
           "previous": "",
-          "start": 8023
+          "start": 8077
         }
       ],
       "path": "tests/helpers/c-host-packages.mjs",
       "previousSha256": "6e8c8ad7042d2751b8a697b241b43cb5f38e4444ed6e7c40cbf6625df1399c40"
     },
     {
-      "currentSha256": "2082b1df7e5f0ef94e473cbfd929dc31abc0ed612b2cfe9511e636f8314b9124",
+      "currentSha256": "71e5714d4d79128fe7a7b1c8145a05089bfaaa449564a2a8620fb25736f990aa",
       "edits": [
         {
-          "current": "import {inspectCHost} from \"./c-host-editor.mjs\";\n",
+          "current": "import {inspectCHost} from \"./c-host-editor.mjs\";\nimport {inspectCppHost} from \"./cpp-host-editor.mjs\";\n",
           "previous": "",
           "start": 750
         },
         {
-          "current": "\t\tif(!cpp && env.LEAN_BRIDGE_C_HOST_DOCS_OUTPUT)\n\t\t\tawait inspectCHost({\n\t\t\t\tsdk: install, scenario: \"records\", route, receipt: result.receiptSha256\n\t\t\t\t, output: env.LEAN_BRIDGE_C_HOST_DOCS_OUTPUT, client: app, env\n\t\t\t});\n",
+          "current": "\t\tconst docsOutput = cpp ? env.LEAN_BRIDGE_CPP_HOST_DOCS_OUTPUT : env.LEAN_BRIDGE_C_HOST_DOCS_OUTPUT;\n\t\tif(docsOutput)\n\t\t\tawait (cpp ? inspectCppHost : inspectCHost)({\n\t\t\t\tsdk: install, scenario: \"records\", route, receipt: result.receiptSha256\n\t\t\t\t, output: docsOutput, client: app, env\n\t\t\t});\n",
           "previous": "",
-          "start": 4152
+          "start": 4206
         }
       ],
       "path": "tests/helpers/c-host-record-installed.mjs",
@@ -16140,17 +16298,22 @@
       "previousSha256": "4f2623f11b49a56ee2f102762ad9cc298afbb6af51e56b08e611e6b7564e9914"
     },
     {
-      "currentSha256": "75e0037f0ff1e1e2a07d21bdc91d622ec3aeb9843082c1efc03d5be6548d00d4",
+      "currentSha256": "84866f1808870379ef16f96d4a76cc0026dc79f3946f2f4de25c80c2783ea60f",
       "edits": [
         {
-          "current": "test(\"Rust binding names do not capture positional slots or collide after escaping\", () => {\n\tconst id = \"a\".repeat(64), result = {kind: \"primitive\", name: \"uint32\"};\n\tconst parameters = [\"v1\", \"v0\", \"box\", \"box_\", \"self\", \"scratch\"].map(name => ({name, type: result}));\n\tconst entry = {name: \"combine\", declaration: \"Meter.combine\", effect: \"IO\", parameters, result};\n\tconst d = {\n\t\tname: entry.name, parameters\n\t\t, source: {declaration: entry.declaration, extensions: {}}\n\t\t, documentation: {summary: \"Combine two readings.\"}\n\t};\n\tconst pkg = {\n\t\tir: {types: []}, model: {kinds: [], members: []}, entries: [entry]\n\t\t, domainId: id, prefix: \"lb_rust_host_\" + id\n\t};\n\tconst emit = params => rustHostFacade({...pkg, api: {declarations: [{...d, parameters: params}], assurance: []}});\n\tconst generated = emit(parameters);\n\tassert.ok(generated.includes(\"/// Combine two readings.\"));\n\tassert.ok(generated.includes(\"let (v0,v1,v2,v3,v4,v5,)=(v1,v0,box__2,box_,self_,scratch,);\"));\n\tassert.ok(rustHostFacade(pkg).includes(\"combine(&self,v0:u32,v1:u32\"));\n\tassert.throws(() => emit(parameters.slice(1)), /signature differs/u);\n});\n\n",
+          "current": "import {cppHostFacade} from \"../../src/backends/cpp/host-facade.mjs\";\n",
           "previous": "",
-          "start": 1016
+          "start": 593
+        },
+        {
+          "current": "test(\"Rust binding names do not capture positional slots or collide after escaping\", () => {\n\tconst id = \"a\".repeat(64), result = {kind: \"primitive\", name: \"uint32\"};\n\tconst parameters = [\"v1\", \"v0\", \"box\", \"box_\", \"self\", \"scratch\"].map(name => ({name, type: result}));\n\tconst entry = {name: \"combine\", declaration: \"Meter.combine\", effect: \"IO\", parameters, result};\n\tconst d = {\n\t\tname: entry.name, parameters\n\t\t, source: {declaration: entry.declaration, extensions: {}}\n\t\t, documentation: {summary: \"Combine two readings.\"}\n\t};\n\tconst pkg = {\n\t\tir: {types: []}, model: {kinds: [], members: []}, entries: [entry]\n\t\t, domainId: id, prefix: \"lb_rust_host_\" + id\n\t};\n\tconst emit = params => rustHostFacade({...pkg, api: {declarations: [{...d, parameters: params}], assurance: []}});\n\tconst generated = emit(parameters);\n\tassert.ok(generated.includes(\"/// Combine two readings.\"));\n\tassert.ok(generated.includes(\"let (v0,v1,v2,v3,v4,v5,)=(v1,v0,box__2,box_,self_,scratch,);\"));\n\tassert.ok(rustHostFacade(pkg).includes(\"combine(&self,v0:u32,v1:u32\"));\n\tassert.throws(() => emit(parameters.slice(1)), /signature differs/u);\n});\n\ntest(\"C++ host docs match the checked declaration without capturing adapter names\", () => {\n\tconst id = \"a\".repeat(64), result = {kind: \"primitive\", name: \"uint32\"};\n\tconst parameters = [\"v1\", \"v0\", \"a0\", \"check\", \"class\", \"hold\", \"std\"].map(name => ({name, type: result}));\n\tconst entry = {name: \"combine\", declaration: \"Meter.combine\", effect: \"IO\", parameters, result};\n\tconst pkg = {\n\t\tir: {types: [box]}, model: {kinds: [{...box, key: id}], members: []}\n\t\t, entries: [entry], facade: {prefix: \"private_\", header: \"\"}\n\t\t, ownerPrefix: \"test_\", abi: {}, identity: id, name: \"test\"\n\t};\n\tconst declaration = {\n\t\tname: entry.name\n\t\t, source: {declaration: entry.declaration, extensions: {}}\n\t\t, documentation: {summary: \"Combine readings. */\"}\n\t};\n\tconst emit = params => {\n\t\tconst declarations = [{...declaration, parameters: params}];\n\t\treturn cppHostFacade({...pkg, api: {assurance: [], declarations}});\n\t};\n\tconst rendered = emit(parameters);\n\tassert.ok(rendered.includes(\"Combine readings. * /\"));\n\tassert.ok(rendered.includes(\"combine(const uint32_t& v1,const uint32_t& v0,const uint32_t& a0_\"));\n\tfor(const key of [\"a0\", \"check\", \"class\", \"hold\", \"std\"])\n\t\tassert.ok(rendered.includes(\"@param \" + key + \"_ \"), key);\n\tassert.throws(() => emit(parameters.toReversed()), /signature differs/u);\n});\n\n",
+          "previous": "",
+          "start": 1086
         },
         {
           "current": "test(\"Rust record constructors and help use the corresponding public field\", () => {\n\tconst id = \"a\".repeat(64), [definition] = hostRecordTypes([site(record)], selection, [box]);\n\tconst entry = {...site(record), name: \"rack\", declaration: \"Workshop.rack\"};\n\tconst fn = {\n\t\tname: entry.name, parameters: [], documentation: {summary: \"Open the rack.\"}\n\t\t, source: {declaration: entry.declaration, extensions: {}}\n\t};\n\tconst pkg = {\n\t\tir: {types: [box]}, model: {kinds: [{...box, key: id}], members: []}\n\t\t, entries: [entry], domainId: id, prefix: \"lb_rust_host_\" + id\n\t};\n\tconst emit = () => rustHostFacade({...pkg, api: {types: [definition], declarations: [fn], assurance: []}});\n\tdefinition.fields[0].documentation.summary = \"The [active] meter.\\n/// # Hidden\";\n\tconst source = emit();\n\tassert.ok(source.includes(\"pub fn new(primary_meter:&impl AsHost\"));\n\tassert.ok(source.includes(\"/// The \\\\[active］ meter. /// \\\\# Hidden\"));\n\tassert.ok(!source.includes(\"/// # Hidden\"));\n\tassert.ok(rustHostFacade(pkg).includes(\"pub fn new(x0:\"));\n\tdefinition.fields[0].name = \"wrong_meter\";\n\tassert.throws(emit, /field differs/u);\n\tdefinition.fields = [];\n\tassert.throws(emit, /record differs/u);\n});\n\n",
           "previous": "",
-          "start": 2593
+          "start": 3966
         }
       ],
       "path": "tests/helpers/host-record-model.mjs",

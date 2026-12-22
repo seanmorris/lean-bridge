@@ -13,15 +13,17 @@ export const cppHostWorkers=o=>{
 	const diag=p+"diagnostic d{}; hd::Finally clear_d([&]{ "+p+"diagnostic_clear(&d); });";
 	const label=t=>cIdentifier(t.kind==="named"?ir.types.find(k=>k.id===t.id).name:t.name);
 	return entries.map(e=>{
-		const name=cIdentifier(e.name),c=p+name,decl=JSON.stringify(e.declaration);
+		const name=cIdentifier(e.name),tip=o.help(e),c=p+name,decl=JSON.stringify(e.declaration);
 		const stream=e.delivery==="async-iterator",v=ref(e.result,name+"_value"),unit=v.n==="unit" && !stream;
 		const type=unit?"void":v.type,late=e.stepError?ref(e.stepError,name+"_step_failure"):null;
 		const err=e.effect==="EIO"?ref(e.error,name+"_failure"):null,args=[],params=[],lines=[];let callbacks=0;
-		for(const [i,{type:t}] of e.parameters.entries()){
-			const a="a"+i,s="v"+i;args.push(a);
-			if(t.kind!=="io-callback"){
+		for(const [i,{type: t}] of e.parameters.entries())
+{
+			const a="a"+i,s=tip.slots[i];args.push(a);
+			if(t.kind!=="io-callback")
+{
 				const x=ref(t,name+"_arg");params.push("const "+x.type+"& "+s);lines.push(x.input(s,a));continue;
-			}
+}
 			callbacks++;const x=ref(t.argument,name+"_in"),r=ref(t.reply,name+"_out");
 			const from=x.n==="unit"?"":x.type,to=r.n==="unit"?"void":r.type,fn="av::RetainedCallback<"+to+"("+from+")>";
 			const cb=p+"callback_"+label(t.argument)+"_to_"+label(t.reply);
@@ -37,12 +39,12 @@ check(${cb}_new([](void *ctx,${x.arg} arg,${r.raw} *reply,${p}diagnostic *failur
         return ${p}OK; }
     catch(...){} *cell.trapped=true;return ${p}UNAVAILABLE;
 },cell${i}.get(),F${i}::dispose,&${a}));cell${i}.release();`);
-		}
+}
 		const first=callbacks?null:err,fail=late??(callbacks?err:null);
 		const slot=(x,k)=>x?x.raw+" "+k+"{}; "+guard(x,k):"";
 		const typed=(x,status,cls,k)=>x?"if(s=="+p+status+")throw av::"+cls+"<"+x.type+">{"+decl+","+x.read(k)+"};":"";
 		const out=stream?"av::Stream<"+type+">":"av::Future<"+type+">",item=stream?"std::optional<"+type+">":unit?"std::monostate":type;
-		return `${out} ${id(name)}(${params.join(",")}) const {
+		return `${tip.comment}${out} ${id(name)}(${params.join(",")}) const {
     auto binding=require();hd::Frame starting(binding->frame);auto& loop=av::detail::Loop::main();loop.enter();
     using Port=ha::Port<${c}_handle,${c}_close>;auto port=std::make_shared<Port>();
     ${callbacks?"auto trapped=std::make_shared<bool>(false);":""}

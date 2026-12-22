@@ -471,6 +471,30 @@ and waits for the notification worker to release its last reference.
 The last command matches the [recorded results](cpp-retained-evidence.json)
 to the package receipts and checks the limits in the headers.
 
+## Check C++ application objects
+
+With C++20 and the offline CLI dependencies available, run these
+checks one at a time from the repository root.
+
+```sh
+out="$PWD/build/cpp-host-checks"
+helpers=tests/helpers
+LEAN_BRIDGE_CPP_HOST_DOCS_OUTPUT="$out/sync" LEAN_BRIDGE_CPP_HOST_TEST=1 \
+  node --test "$helpers/c-host-packages.mjs"
+LEAN_BRIDGE_CPP_HOST_DOCS_OUTPUT="$out/workers" LEAN_BRIDGE_CPP_HOST_TEST=1 \
+  LEAN_BRIDGE_C_HOST_WORKERS=1 node --test "$helpers/c-host-packages.mjs"
+LEAN_BRIDGE_CPP_HOST_DOCS_OUTPUT="$out/records" LEAN_BRIDGE_CPP_HOST_RECORD_OUTPUT="$out/record-execution" \
+  node --test --test-name-pattern='installed C\+\+' "$helpers/c-host-record-installed.mjs"
+LEAN_BRIDGE_CPP_HOST_DOCS_OUTPUT="$out/closures" LEAN_BRIDGE_CPP_HOST_CLOSURE_TEST=1 \
+  node --test "$helpers/c-host-closures-installed.mjs"
+```
+
+Compare the [recorded results](cpp-host-evidence.json) with the JSON
+reports under `$out`. Each client compiles a [guide example](../../../docs/consume/cpp.md#pass-application-objects-to-lean)
+against the installed header. The examples use a shared meter, call
+a function returned by Lean, read a record after closing the binding,
+and wait for a task after releasing the original pointer.
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

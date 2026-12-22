@@ -6,6 +6,72 @@ import {cppHostCodecs} from "./host-codecs.mjs";
 import {cppHostRecords} from "./host-records.mjs";
 import {cppHostWorkers} from "./host-worker-api.mjs";
 
+import {cComment,hostSlots} from "../c/editor.mjs";
+import {editorOverview} from "../../binding-ir/editor-docs.mjs";
+import {hostExportSummary} from "../../analyze/host-export-model.mjs";
+
+const hostHelp = (api, p, reserved) => {
+	const bySource = new Map(api.declarations.map(d => [d.source.declaration, d]));
+	return entry => {
+		const d = bySource.get(entry.declaration);
+		if(!d || d.name !== entry.name || d.receiver || d.parameters.length !== entry.parameters.length
+			|| d.parameters.some((a, i) => a.name !== entry.parameters[i].name))
+			throw new TypeError("C++ host signature differs from the public declaration: " + entry.declaration);
+		const locals = [
+			...reserved
+			, "hold"
+			, "d"
+			, "d_end"
+			, "rc"
+			, "err"
+			, "err_end"
+			, "value"
+			, "value_end"
+			, "h", "diag_end", "fn", "input", "raw", "record", "getpid"
+			, "starting"
+			, "loop"
+			, "port"
+			, "trapped"
+			, "s"
+			, "clear_d"
+			, "early"
+			, "early_end"
+			, "interest"
+			, "take"
+			, "cancel"
+			, "cfd"
+			, "pump"
+			, ...d.parameters.flatMap((_, i) => ["a"+i, "a"+i+"_end", "a"+i+"_words", "cell"+i, "end_a"+i])
+		];
+		const slots = hostSlots(p.slice(0, -1), d.parameters, locals);
+		const lines = editorOverview(api, d, slots);
+		if(d.documentation.summary === hostExportSummary(entry)) lines.shift();
+		lines.push("Lean: " + entry.declaration + ".", "Call on the main thread.");
+		for(const [i, param] of entry.parameters.entries())
+		{
+			const note = param.type.kind === "io-callback" ? "Runs on this thread. Await the task to receive a callback exception."
+				: ["named", "host-record"].includes(param.type.kind) ? "You keep your reference. Lean can share the same object."
+					: "Read during the call.";
+			lines.push("@param " + slots[i] + " " + note);
+		}
+		let argument;
+		if(entry.result.kind === "io-closure")
+		{
+			const type = api.types.find(t => t.id === d.result.type.id);
+			if(type?.callable?.parameters.length !== 1) throw new TypeError("Missing C++ host closure: " + d.name);
+			[argument] = hostSlots(p.slice(0, -1), type.callable.parameters, [...locals, "input_words", "input_end"]);
+			lines.push("@return A move-only function. Keep the binding open until the last call.");
+		}
+		else if(entry.delivery === "async-iterator") lines.push("@return A stream. Await one next() at a time. Closing the binding cancels pending work.");
+		else if(entry.delivery === "task") lines.push("@return A future. Use get() or co_await. Closing the binding cancels pending work.");
+		else if(entry.result.kind === "named") lines.push("@return A shared pointer you can keep after the binding closes.");
+		else if(entry.result.kind === "host-record") lines.push("@return A record that owns its shared pointers and copies of its data.");
+		else if(entry.result.constructor === "result") lines.push("@return A result. Check the variant for the error branch.");
+		if(entry.effect === "EIO" && !entry.delivery) lines.push("@throws DeclaredError if Lean reports a typed error.");
+		return { slots, argument, comment: cComment(lines) + "\n" };
+	};
+};
+
 const id=s=>cKeywords.has(s)?s+"_":s;
 const bigSupport=[
 	"using Big=boost::multiprecision::cpp_int;"
@@ -68,16 +134,17 @@ export const cppHostFacade=o=>{
 		...names,...classes,"Binding","State","Big"
 		, "hd","sv","av","ha","std","boost",...returned
 	]);
-	const records=cppHostRecords(entries,p,valueRef,reserved);
+	const records=cppHostRecords(entries,p,valueRef,reserved,o.api);
+	const help=hostHelp(o.api,p,reserved);
 	const ref=(t,n)=>records.types.get(t.declaration)??valueRef(t,n);
 	const exports=entries.map(e=>{
-		const name=cIdentifier(e.name);
-		if(e.result.kind==="io-closure")return cppHostReturnedFunction({e,p,name,id,ref,async: !!o.workerEntries?.length});
+		const name=cIdentifier(e.name),tip=help(e);
+		if(e.result.kind==="io-closure")return cppHostReturnedFunction({e,p,name,id,ref,tip,async: !!o.workerEntries?.length});
 		const args=e.parameters.map(t=>ref(t.type,name+"_arg")),value=ref(e.result,name+"_value"),error=e.effect==="EIO"?ref(e.error,name+"_failure"):null;
 		const unit=value.n==="unit",guard=(v,n)=>v.clear(n)?"hd::Finally "+n+"_end([&]{ "+v.clear(n)+" });":"";
-		return (unit?"void":value.type)+" "+id(name)+"("+args.map((a,j)=>"const "+a.type+"& v"+j).join(",")+") const {\n"
+		return tip.comment+(unit?"void":value.type)+" "+id(name)+"("+args.map((a,j)=>"const "+a.type+"& "+tip.slots[j]).join(",")+") const {\n"
 			+"auto hold=require(); hd::Frame frame(hold->frame); "+p+"diagnostic d{}; hd::Finally d_end([&]{ "+p+"diagnostic_clear(&d); });\n"
-			+args.map((a,j)=>a.input("v"+j,"a"+j)).join("\n")+"\n"
+			+args.map((a,j)=>a.input(tip.slots[j],"a"+j)).join("\n")+"\n"
 			+value.raw+" value{}; "+guard(value,"value")+"\n"+(error?error.raw+" err{}; "+guard(error,"err")+"\n":"")
 			+"auto rc="+p+name+"("+["hold->binding",...args.map((_,j)=>"a"+j),"&value",...error?["&err"]:[],"&d"].join(",")+");\n"
 			+"if(rc=="+p+"HOST_ERROR) frame.rethrow(d.host_code);\n"
@@ -86,7 +153,7 @@ export const cppHostFacade=o=>{
 			+"check(rc); "+(unit?"return;":"return "+value.read("value")+";")+"\n}";
 	});
 	const stdlib=Object.entries(abi).map(([k,v])=>"!defined("+k+") || "+(k==="__GLIBCXX__"?k+" < "+v:k+" != "+v)).join(" || ");
-	const workers=o.workerEntries?.length?cppHostWorkers({entries: o.workerEntries,ir,p,ref,id}):[];
+	const workers=o.workerEntries?.length?cppHostWorkers({entries: o.workerEntries,ir,p,ref,id,help}):[];
 	const async=workers.length>0;
 	const guard="LB_CPP_BINDING_"+identity.toUpperCase(), ns=id(cIdentifier(o.name));
 	return [
@@ -106,6 +173,8 @@ export const cppHostFacade=o=>{
 		, "int "+owner+"unbind_type(const char*,const std::type_info*) noexcept;","}"
 		, "namespace lean_bridge::"+ns+" { namespace sv=::lean_bridge::sync_v1; namespace hd=sv::host_detail;"
 		, ...async?["namespace av=::lean_bridge::async_v2; namespace ha=::lean_bridge::host_async_v1;"]:[]
+		, cComment(["Bind your C++ classes to Lean on the main thread. Move this binding instead of copying it."
+			, "Calling a method after close() or after moving the binding throws Closed."])
 		, "template<"+classes.map(T=>"class "+T).join(",")+"> class Binding {"
 		, "struct State"+(async?" final":"")+" : hd::Pending"+(async?", av::detail::Deferred":"")+" { "+p+"binding binding{}; hd::Frame *frame=nullptr; size_t claimed=0; bool open=false; "+(async?"bool closing=false; ha::Group jobs; av::detail::Loop& loop=av::detail::Loop::main(); void deliver() noexcept override { dispose(this); }":"")+"};"
 		, "std::shared_ptr<State> state;"

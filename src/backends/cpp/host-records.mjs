@@ -1,5 +1,7 @@
 /** @file Project checked host records as C++ values owning their original shared objects. */
 import {cIdentifier, cKeywords} from "../c/generate.mjs";
+import {cComment, hostSlots} from "../c/editor.mjs";
+import {editorText} from "../../binding-ir/editor-docs.mjs";
 
 /**
  * Each public record owns its shared_ptrs and copied scalar values. Only the
@@ -10,8 +12,9 @@ import {cIdentifier, cKeywords} from "../c/generate.mjs";
  * @param p - Private C API prefix.
  * @param ref - C++ scalar and host-class codecs.
  * @param occupied - Names already reserved by the binding.
+ * @param api - Public declarations and reviewed field descriptions.
  */
-export const cppHostRecords = (entries, p, ref, occupied) => {
+export const cppHostRecords = (entries, p, ref, occupied, api) => {
 	const types = new Map(), declarations = [], conversions = [];
 	const reserve = name => {
 		if(occupied.has(name) || cKeywords.has(name)) throw new TypeError("Colliding C++ host record name: " + name);
@@ -30,12 +33,22 @@ export const cppHostRecords = (entries, p, ref, occupied) => {
 			return {member, label, codec: ref(f.type, name + "_field_" + i)};
 		});
 		const field = i => "lb_field_" + i;
+		const record = api?.types.find(r => r.id === "lean:" + t.declaration);
+		if(api && (record?.fields?.length !== fs.length || record.fields.some((f, i) => cIdentifier(f.name) !== fs[i].label)))
+			throw new TypeError("C++ host record fields differ from " + t.declaration);
+		const slots = hostSlots(p.slice(0, -1), record?.fields ?? t.fields, ["std", "boost", ...fs.map((_, i) => field(i))]);
+		const getter = (i, codec) => {
+			const doc = record?.fields[i].documentation;
+			return cComment([...[doc?.summary, doc?.details].filter(Boolean).map(editorText)
+				, codec.k ? "Returns a shared pointer to the original object." : "Returns an independent copy."]);
+		};
 		declarations.push("class " + name + " { friend class Binding; "
 			+ fs.map(({codec: c}, i) => c.type + " " + field(i) + ";").join(" ")
-			+ " public: explicit " + name + "(" + fs.map(({codec: c}, i) => c.type + " x" + i).join(",") + ") : "
-			+ fs.map((_, i) => field(i) + "(std::move(x" + i + "))").join(",") + " {"
+			+ " public:\n/** Object fields must be non-null. The record remains usable after the binding closes. */\n"
+			+ "explicit " + name + "(" + fs.map(({codec: c}, i) => c.type + " " + slots[i]).join(", ") + ") : "
+			+ fs.map((_, i) => field(i) + "(std::move(" + slots[i] + "))").join(",") + " {"
 			+ fs.flatMap(({codec: c}, i) => c.k ? ['if(!' + field(i) + ') throw std::invalid_argument("null C++ record member");'] : []).join(" ") + "} "
-			+ fs.map(({codec: c, member}, i) => c.type + " " + member + "() const { return " + field(i) + "; }").join(" ") + " };");
+			+ fs.map(({codec: c, member}, i) => "\n" + getter(i, c) + "\n" + c.type + " " + member + "() const { return " + field(i) + "; }").join("") + " };");
 		conversions.push("static " + raw + " " + encode + "(const " + name + "& v) { "
 			+ fs.map(({codec: c}, i) => c.input("v." + field(i), "a" + i)).join(" ")
 			+ raw + " out{}; check(" + raw + "_make(" + fs.map((_, i) => "a" + i).join(",") + ",&out)); return out; }"
