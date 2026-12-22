@@ -1,7 +1,7 @@
 /** @file Negative controls for the installed rejection inventory. */
 import assert from "node:assert/strict";
 import test from "node:test";
-import { collectChecks, rejectionInventory } from "./rejection-inventory.mjs";
+import { collectChecks, rejectionInventory, runtimeInventory } from "./rejection-inventory.mjs";
 
 const file = "Program.cs";
 const controls = [
@@ -49,4 +49,22 @@ test("an unavailable compiler and an unrelated import never hide missing checks"
 	assert.match(results.issues[2], /width.name/u);
 	assert.match(results.issues[3], /ticket.owner/u);
 	assert.equal(results.results[1].observed.length, 2);
+});
+
+test("runtime checks distinguish removed constraints, wrong identities, names, and failed recovery", () => {
+	const expected = {
+		parameter: "interval"
+		, endpoint: ["interval.reversed", [1, 0, "hi"]]
+		, owner: "expired"
+		, recovery: 7
+	};
+	assert.deepEqual(runtimeInventory(expected, Object.entries(expected)).issues, []);
+	const bad = runtimeInventory(expected, [
+		["parameter", "arg0"]
+		, ["endpoint", "accepted"]
+		, ["owner", "foreign"]
+		, ["owner", "expired"]
+	]);
+	assert.equal(bad.issues.length, 5);
+	assert.match(bad.issues.join("\n"), /Missing runtime control: recovery/u);
 });

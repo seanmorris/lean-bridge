@@ -250,6 +250,9 @@ read a rejection when another argument sets the limit.
 Compare [transferring a ticket](consume/ruby.md#check-before-transferring-a-ticket)
 with [borrowing one](consume/ruby.md#can-i-transfer-a-borrowed-ticket).
 Both gems let you check the inputs while you still own the ticket.
+The [Ruby audit](../integrations/guarantees/consumers/README.md#audit-ruby-signatures-and-errors)
+compares the signatures with the installed methods and tests which
+copies still work after a transfer.
 The [Ruby callback example](consume/ruby.md#find-out-why-a-callback-failed)
 shows how to tell whether Lean rejected a recovery value, a callback's
 reply, or an argument passed to a function that Lean returned.

@@ -1,4 +1,5 @@
 /** @file Audit every rejected call, including unexpected compiler failures. */
+import { isDeepStrictEqual } from "node:util";
 import { sha256 } from "../../../src/capsule/node.mjs";
 
 /**
@@ -28,6 +29,27 @@ export function rejectionInventory(target)
 	}
 	for(const c of remaining) issues.push("Missing " + c.code + " at " + file + ":" + c.line + " (" + c.position + ")");
 	if(!controls.length) issues.push("No rejection controls");
+	return { issues, observed };
+}
+
+/**
+ * Evaluate dynamic calls separately from compiler diagnostics. Each position
+ * must have exactly one result, including the successful recovery call.
+ *
+ * @param expected - Expected values, exception codes, or paths by public position.
+ * @param observed - Pairs emitted by an installed client, before conversion to a map.
+ */
+export function runtimeInventory(expected, observed)
+{
+	const issues = [], missing = new Set(Object.keys(expected));
+	if(!missing.size) issues.push("No runtime controls");
+	for(const [position, value] of observed)
+	{
+		if(!missing.delete(position)) issues.push("Duplicate or unknown control: " + position);
+		else if(!isDeepStrictEqual(expected[position], value))
+			issues.push(position + ": expected " + JSON.stringify(expected[position]) + ", got " + JSON.stringify(value));
+	}
+	for(const position of missing) issues.push("Missing runtime control: " + position);
 	return { issues, observed };
 }
 

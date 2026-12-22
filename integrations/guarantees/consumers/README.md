@@ -883,6 +883,24 @@ The [ticket client](tickets.rb) tries to transfer an alias twice, use a
 borrow after its owner closes, and return an invalid callback result.
 Compare the [four installed gems](ruby-owned-evidence.json).
 
+## Audit Ruby signatures and errors
+
+Run the [Ruby audit](ruby-rejections.mjs) on the same gem archives:
+
+```sh
+node integrations/guarantees/consumers/ruby-rejections.mjs build/ruby-copies build/ruby-tickets build/ruby-tickets
+```
+
+The runner validates the RBS files and compares public parameter names
+with the methods on the installed gem. The [client](rejections.rb)
+records each call separately. For example, a rejected transfer leaves
+the original ticket usable. A successful transfer invalidates its
+aliases but leaves a separately retained copy usable.
+
+The [results](ruby-rejections-evidence.json) identify ownership errors
+by the public `LeanBridgeError` constant and the status. Ruby can give
+the class a different name because the constant is an alias.
+
 ## Check Ruby callbacks and returned functions
 
 With the Ruby setup above, run both package routes:
