@@ -227,6 +227,26 @@ and rejects three incorrect pointer types in each package. Compare the
 header names, check counts, and archive hashes with the
 [recorded results](c-owned-evidence.json).
 
+## Check C callbacks and returned functions
+
+Use the C11 tools from the interval example and choose a new directory:
+
+```sh
+node integrations/guarantees/consumers/build.mjs build/c-calls c --handoff-only callbacksubtypes
+node integrations/guarantees/consumers/c-callbacks.mjs build/c-calls
+```
+
+The [C program](callbacks.c) checks that a rejected fallback prevents a
+call, a bad reply runs the callback once, and a nested rejection doesn't
+overwrite the outer result. It passes zero to a function that expects
+positive numbers, checks the path `[1,"value"]`, and retries with three.
+It also tries expired and invalid handles.
+
+Both SDKs must compile the [guide example](../../../docs/consume/c.md#find-out-why-a-callback-failed)
+and reject two calls with the wrong pointer types. The
+[recorded results](c-callbacks-evidence.json) include the public parameter
+names, archive hashes, and expected compilation failures.
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

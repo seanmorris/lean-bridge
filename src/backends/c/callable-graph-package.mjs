@@ -8,6 +8,8 @@ import { componentRecursiveLimits } from "../../abi/component-recursive.mjs";
 import { compileCallableGraphPackageModel } from "./callable-graph-model.mjs";
 import { generateCopiedGraphPackage } from "./graph-package.mjs";
 import { generateCopiedGmpGraphConversions } from "./gmp-graph-conversions.mjs";
+import { publicComment, publicSlots } from "./editor.mjs";
+import { callableChecks } from "./checked-callable.mjs";
 import { cIdentifier } from "./generate.mjs";
 
 /**
@@ -38,6 +40,9 @@ export const generateCallableCGraphPackage = ir => {
 	const files = { ...generateCopiedGraphPackage(model.payloads.ir, ["c"]).files };
 	const declarations = [], aliases = [], helpers = [], definitions = [];
 	aliases.push(...model.cAliases);
+	const checks = callableChecks(ir, model);
+	if(checks.enabled) declarations.push(checks.declaration);
+	if(checks.locations) helpers.push(checks.location);
 	const constants = ir.errors.map((error, index) => `#define ${m}_ERROR_${cIdentifier(error.name).toUpperCase()} ((${p}_error_code)${index + 100})`);
 	const support = `
 #include <sys/types.h>
@@ -47,7 +52,7 @@ typedef struct {
   uint32_t native_status;
   ${p}_status status;
   ${p}_error error;
-  char message[1024];
+  char message[1024];${checks.recovery ? "\n  uint32_t last_callback;" : ""}
 } lb_gc_state;
 static _Thread_local char lb_gc_message[1024];
 static inline lb_gc_state lb_gc_begin(void) {
@@ -123,8 +128,8 @@ static inline ${p}_status lb_gc_finish(lb_gc_state *state, ${p}_error *error) {
 		aliases.push(`typedef ${n} ${n.replace(`${p}_gmp_`, `${p}_`)};`
 			, `typedef ${n}_fn ${n.replace(`${p}_gmp_`, `${p}_`)}_fn;`
 			, ...callback.direction === "host" ? [] : [`typedef ${owned} ${owned.replace(`${p}_gmp_`, `${p}_`)};`]);
-		helpers.push(...callback.direction === "host" ? [] : [`struct ${owned} { uint64_t token; pid_t process; };`]
-			, `typedef struct { const ${n} *callback; lb_gc_state *state; } lb_gc_callback${k};`);
+		helpers.push(...callback.direction === "host" || checks.current ? [] : [`struct ${owned} { uint64_t token; pid_t process; };`]
+			, `typedef struct { const ${n} *callback; lb_gc_state *state;${checks.recovery ? " uint32_t argument;" : ""} } lb_gc_callback${k};`);
 		if(result.aggregate) helpers.push(`typedef struct { ${result.host.name} value; lb_gg_allocation *views; } lb_gc_reply${k};`
 			, `static void lb_gc_release${k}(void *raw) {`
 			, `  lb_gc_reply${k} *owner = raw; ${clear(result, "owner->value")}`
@@ -132,6 +137,7 @@ static inline ${p}_status lb_gc_finish(lb_gc_state *state, ${p}_error *error) {
 		const lines = [`static inline uint32_t lb_gc_invoke${k}(${["void *context", ...params.map((node, index) => `const ${node.name} *a${index}`), `${result.name} *out`].join(", ")}) {`
 			, `  lb_gc_callback${k} *self = context; lb_gc_state *state = self->state;`
 			, "  if (state->native_status) return state->native_status;"
+			, ...checks.recovery && callback.direction === "host" ? ["  state->last_callback = self->argument;"] : []
 			, `  ${p}_error error = {0}; ${p}_status status;`
 			, `  ${result.host.name} returned; ${initialize(result, "returned")}`
 			, `  ${result.name} native = {0};`
@@ -157,14 +163,47 @@ static inline ${p}_status lb_gc_finish(lb_gc_state *state, ${p}_error *error) {
 			, "  lb_gc_ready(state); return state->native_status;", "}");
 		helpers.push(...lines);
 	}
-	const expose = (name, params, args, body, result = `${p}_status`) => {
+	const forwards = new Map();
+	if(checks.current) for(const fn of model.functions)
+	{
+		fn.parameters.forEach((node, i) => {
+			if(node.kind === "callback") aliases.push(`typedef ${node.gmpName} ${fn.name}_argument${i}_t;`);
+		});
+		if(fn.result.kind !== "callback") continue;
+		const name = fn.name + "_result";
+		aliases.push(`typedef ${fn.result.gmpOwnedName} ${name}_t;`);
+		for(const suffix of ["_call", "_dispose", "_call_checked"])
+		{
+			const key = fn.result.gmpOwnedName + suffix;
+			if(!forwards.has(key)) forwards.set(key, []);
+			forwards.get(key).push({ name: name + suffix, type: fn.result.gmpOwnedName, alias: name + "_t" });
+		}
+	}
+	const expose = (name, params, args, body, result = `${p}_status`, names = []) => {
 		const signature = `${result} ${name}(${params.join(", ")})`;
 		declarations.push(signature + ";"); definitions.push(signature + " {", ...body, "}");
-		aliases.push(`static inline ${result} ${name.replace(`${p}_gmp_`, `${p}_`)}(${params.join(", ")}) { ${result === "void" ? "" : "return "}${name}(${args.join(", ")}); }`);
+		const publicParams = params.map((param, index) => names[index] ? param.slice(0, -args[index].length) + names[index] : param);
+		const publicArgs = args.map((arg, index) => names[index] ?? arg);
+		aliases.push(`static inline ${result} ${name.replace(`${p}_gmp_`, `${p}_`)}(${publicParams.join(", ")}) { ${result === "void" ? "" : "return "}${name}(${publicArgs.join(", ")}); }`);
+		for(const entry of forwards.get(name) ?? [])
+		{
+			const signature = publicParams.join(", ").replace(entry.type, entry.alias);
+			aliases.push(`static inline ${result} ${entry.name}(${signature}) { ${result === "void" ? "" : "return "}${name}(${publicArgs.join(", ")}); }`);
+		}
 	};
-	const wrap = (name, params, result, native, closure = null) => {
+	const wrap = (name, params, result, native, closure = null, declaration = null) => {
+		const slots = declaration && publicSlots(declaration, p);
+		const names = slots ?? [];
+		const recovery = checks.recovery && params.some(node => node.direction === "host");
+		const locations = checks.locations && closure !== null;
+		const detailed = recovery || locations;
+		const validation = params.flatMap((node, i) => node.direction === "host" && recovery ? [
+			`    status = ${node.name}_validate_recovery(&recovery${i});`
+			, `    if (status == 10 && issue) *issue = (${checks.issue}){.argument = ${i}, .code = "validation.callback.recovery", .path = "[\\"recovery\\"]"};`
+			, "    if (status) { lb_gc_fail(&state, status); goto done; }"
+		] : []);
 		const isCallback = result.kind === "callback", inputParams = params.map((node, index) => input(node, `a${index}`));
-		const pointer = isCallback ? "&returned->token" : address(result, "returned");
+		const pointer = isCallback ? checks.current ? "&returned" : "&returned->token" : address(result, "returned");
 		const publicParams = [...closure ? [`const ${ownedName(closure)} *self`] : []
 			, ...inputParams, ...unit(result) ? [] : [output(result, "out")]
 			, `${p}_error *error`];
@@ -172,10 +211,14 @@ static inline ${p}_status lb_gc_finish(lb_gc_state *state, ${p}_error *error) {
 			, ...params.map((_, index) => `a${index}`)
 			, ...unit(result) ? [] : ["out"], "error"];
 		const lines = ["  lb_gc_state state = lb_gc_begin(); uint32_t status;"
-			, ...closure ? [`  if (!lb_gg_pointer(self, sizeof(*self), _Alignof(${ownedName(closure)})) || self->process != getpid()) { lb_gc_fail(&state, 1); return lb_gc_finish(&state, error); }`, "  const uint64_t token = self->token;"] : []
+			, ...detailed ? [`  if (issue) *issue = (${checks.issue}){0};`] : []
+			, ...closure && checks.current ? [
+				"  if (!self || !lean_bridge_native_process_valid()) { lb_gc_fail(&state, 1); return lb_gc_finish(&state, error); }"
+				, "  const uint64_t token = (uintptr_t)self;"
+			] : closure ? [`  if (!lb_gg_pointer(self, sizeof(*self), _Alignof(${ownedName(closure)})) || self->process != getpid()) { lb_gc_fail(&state, 1); return lb_gc_finish(&state, error); }`, "  const uint64_t token = self->token;"] : []
 			, ...unit(result) ? [] : [`  if (!lb_gg_pointer(out, sizeof(*out), _Alignof(${isCallback ? `${ownedName(result)} *` : nodeOf(result).host.name}))${isCallback ? " || *out" : ""}) { lb_gc_fail(&state, 1); return lb_gc_finish(&state, error); }`]
 			, "  lb_gg_arena views = { .budget = &state.budget };"
-			, ...isCallback ? [`  ${ownedName(result)} *returned = NULL;`]
+			, ...isCallback && checks.current ? ["  uint64_t returned = 0;"] : isCallback ? [`  ${ownedName(result)} *returned = NULL;`]
 				: [`  ${nodeOf(result).host.name} returned; ${initialize(result, "returned")}`
 					, "  lb_gg_arena owned = { .budget = &state.budget, .root = &returned, .root_size = sizeof(returned) };"
 					, `  ${result.name} returned_native = {0};`]];
@@ -183,7 +226,7 @@ static inline ${p}_status lb_gc_finish(lb_gc_state *state, ${p}_error *error) {
 			if(node.kind === "callback")
 			{
 				const recovery = copy(node.result);
-				lines.push(`  lb_gc_callback${node.index} callback${index} = {a${index}, &state};`
+				lines.push(`  lb_gc_callback${node.index} callback${index} = {a${index}, &state${checks.recovery ? ", " + index : ""}};`
 					, ...node.direction === "host" ? [`  ${recovery.name} recovery${index} = {0};`
 						, `  ${node.name} view${index} = {lb_gc_invoke${node.index}, &callback${index}, &recovery${index}};`] : [`  ${node.name} view${index} = {lb_gc_invoke${node.index}, &callback${index}};`]);
 			}
@@ -205,23 +248,62 @@ static inline ${p}_status lb_gc_finish(lb_gc_state *state, ${p}_error *error) {
 				lines.push(`  if (lb_gc_fail(&state, ${walker(recovery)}_to(a${index}->recovery, &recovery${index}, &views))) goto done;`);
 			}
 		});
-		if(isCallback) lines.push("  if (lb_gc_fail(&state, lb_gg_charge(&state.budget.storage_bytes, 1, sizeof(*returned)))) goto done;"
+		if(recovery) lines.push("  if (validate_only) {", ...validation, "    goto done;", "  }");
+		if(isCallback && !checks.current) lines.push("  if (lb_gc_fail(&state, lb_gg_charge(&state.budget.storage_bytes, 1, sizeof(*returned)))) goto done;"
 			, "  returned = LB_GMP_GRAPH_MALLOC(sizeof(*returned)); if (!returned) { lb_gc_fail(&state, 3); goto done; }"
 			, `  *returned = (${ownedName(result)}){ .process = getpid() };`);
 		lines.push(`  status = ${native}(${[...closure ? ["token"] : [], ...params.map((_, index) => `&view${index}`), isCallback ? pointer : "&returned_native"].join(", ")});`
+			, ...locations ? [`  if (issue && status == 1 && !lb_gc_location(issue, ${params.length})) status = 2;`] : []
+			, ...recovery ? [
+				`  if (issue && !state.native_status && status == 10) *issue = (${checks.issue}){.argument = state.last_callback, .code = "validation.callback.result", .path = "[\\"result\\"]"};`
+				, "  if (issue && !state.native_status && status == 1) {"
+				, ...validation, "    status = 1;", "  }"
+			] : []
 			, "  if (lb_gc_fail(&state, status)) goto done;");
 		if(!isCallback) lines.push(`  lb_gc_fail(&state, ${walker(result)}_from(&returned_native, ${pointer}, 0, 1, &owned));`);
 		lines.push("done:", "  lb_gg_release(views.head, NULL);");
 		if(!isCallback && result.aggregate) lines.push(`  ${result.name}_clear(&returned_native);`);
 		lines.push("  if (!state.native_status) lb_gc_ready(&state);");
-		if(isCallback) lines.push(`  if (state.native_status && returned) { if (returned->token) ${result.dispose}(returned->token); LB_GMP_GRAPH_FREE(returned); }`
+		if(recovery) lines.push("  if (validate_only) {"
+			, ...isCallback ? [] : ["    lb_gg_release(owned.head, &returned);"]
+			, "    return lb_gc_finish(&state, error);", "  }");
+		if(isCallback && checks.current) lines.push(`  if (state.native_status && returned) ${result.dispose}(returned);`
+			, `  else if (!state.native_status) *out = (${ownedName(result)} *)(uintptr_t)returned;`);
+		else if(isCallback) lines.push(`  if (state.native_status && returned) { if (returned->token) ${result.dispose}(returned->token); LB_GMP_GRAPH_FREE(returned); }`
 			, "  else if (!state.native_status) *out = returned;");
 		else lines.push("  if (state.native_status) lb_gg_release(owned.head, &returned);"
 			, ...unit(result) ? [] : nodeOf(result).host.integer ? ["  else { mpz_swap(out, returned); lb_gg_release(owned.head, &returned); }"]
 				: result.aggregate ? [`  else { ${nodeOf(result).host.name}_clear(out); returned._bridge_owner = owned.head; returned._bridge_release = owned.head ? lb_gg_release : NULL; *out = returned; }`]
 					: ["  else *out = returned;"]);
 		lines.push("  return lb_gc_finish(&state, error);");
-		expose(name, publicParams, args, lines);
+		if(slots) aliases.push(publicComment(ir, declaration, names, [
+			...recovery ? ["Supply a fallback in recovery. Lean checks it before the callback runs."] : []
+			, ...isCallback ? ["Start with a null output. Dispose of the returned function after its last call."] : []
+			, "Read the result only when the call succeeds."
+		]));
+		if(!detailed) return expose(name, publicParams, args, lines, undefined, names);
+		const dispatch = "lb_run_" + name;
+		const signature = [...publicParams, checks.issue + " *issue", ...recovery ? ["int validate_only"] : []];
+		definitions.push(`static ${p}_status ${dispatch}(${signature.join(", ")}) {`, ...lines, "}");
+		const forward = (inputs, issue, only = false) => [
+			`  return ${dispatch}(${[...inputs, issue, ...recovery ? [only ? "1" : "0"] : []].join(", ")});`
+		];
+		expose(name, publicParams, args, forward(args, "NULL"), undefined, names);
+		aliases.push("/** Call once. On rejection, inspect issue->code, argument, and path before retrying. */");
+		expose(name + "_checked", [...publicParams.slice(0, -1), checks.issue + " *issue", p + "_error *error"]
+			, [...args.slice(0, -1), "issue", "error"]
+			, forward(args, "issue"), undefined, names);
+		if(recovery)
+		{
+			const inputs = args.slice(0, params.length);
+			const dummy = isCallback ? ownedName(result) + " *" : nodeOf(result).host.name + " ";
+			aliases.push("/** Check arguments and recovery values without calling your code or running the operation. */");
+			expose(name + "_check", [...inputParams, checks.issue + " *issue", p + "_error *error"]
+				, [...inputs, "issue", "error"], [
+					...unit(result) ? [] : [`  ${dummy}out = {0};`]
+					, ...forward([...inputs, ...unit(result) ? [] : [isCallback ? "&out" : address(result, "out")], "error"], "issue", true)
+				], undefined, names);
+		}
 	};
 	expose(`${p}_gmp_initialize`, [`${p}_error *error`], ["error"], [`  return ${p}_graph_finish(${p}_graph_initialize(), error);`]);
 	for(const callback of [...model.callbacks.values()].filter(item => item.direction !== "host"))
@@ -230,10 +312,10 @@ static inline ${p}_status lb_gc_finish(lb_gc_state *state, ${p}_error *error) {
 		wrap(`${owned}_call`, callback.parameters.map(copy), copy(callback.result), callback.call, callback);
 		expose(`${owned}_dispose`, [`${owned} **self`], ["self"], ["  if (!self || !*self) return;"
 			, `  ${owned} *value = *self; *self = NULL;`
-			, `  if (value->process == getpid() && value->token) ${callback.dispose}(value->token);`
-			, "  LB_GMP_GRAPH_FREE(value);"], "void");
+			, ...checks.current ? [`  if (lean_bridge_native_process_valid()) ${callback.dispose}((uintptr_t)value);`] : [`  if (value->process == getpid() && value->token) ${callback.dispose}(value->token);`
+				, "  LB_GMP_GRAPH_FREE(value);"]], "void");
 	}
-	for(const fn of model.functions) wrap(`${p}_gmp_${fn.field}`, fn.parameters, fn.result, fn.native);
+	for(const fn of model.functions) wrap(`${p}_gmp_${fn.field}`, fn.parameters, fn.result, fn.native, null, fn.declaration);
 	files[`gmp/include/detail/${p}-gmp-api.h`] = ["#pragma once"
 		, `#include "${p}-status.h"`, `#include "${p}-gmp-graph-values.h"`
 		, ...constants, "#ifdef __cplusplus", 'extern "C" {', "#endif"

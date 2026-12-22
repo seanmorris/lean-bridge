@@ -607,7 +607,7 @@
       "previousSha256": "c72267a73464c93496cca0d3b56054e7b5b031cd17d8b1d683e33b7a0702b49b"
     },
     {
-      "currentSha256": "4f766df6c7fa24ccf779b77c8772bfe92b24a1754c70606700e35197ca7e595a",
+      "currentSha256": "15035d081d5eb2e727ef2a6ba74361d78f9aa59589283f2eaeac312f4934bdf2",
       "edits": [
         {
           "current": "\t\t\"src/backends/javascript/editor-docs.mjs\",\n\t\t\"src/backends/javascript/parameter-names.mjs\",\n\t\t\"src/backends/php/php-wasm-copied-loader.mjs\",\n\t\t\"src/binding-ir/editor-docs.mjs\",\n\t\t\"src/binding-ir/public-parameters.mjs\"\n",
@@ -645,91 +645,91 @@
           "start": 62912
         },
         {
-          "current": "\t\t{ \"path\": \"src/backends/c/editor.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/c/checked-gmp.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "current": "\t\t{ \"path\": \"src/backends/c/editor.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/c/checked-callable.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/c/checked-gmp.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
           "previous": "",
           "start": 65495
         },
         {
           "current": "\t\t{\n\t\t\t\"path\": \"src/backends/javascript/checked-inputs.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n\t\t},\n",
           "previous": "",
-          "start": 73001
+          "start": 73100
         },
         {
           "current": "\t\t},\n\t\t{\n\t\t\t\"path\": \"src/cli/inspect.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n",
           "previous": "",
-          "start": 80498
+          "start": 80597
         }
       ],
       "path": "config/checked-javascript.json",
       "previousSha256": "43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f"
     },
     {
-      "currentSha256": "e0ac0aa208f2b70bceb6abe0318cb9ae171f7904e6e43f655dac97de89e912e5",
+      "currentSha256": "ac314f1071aa363aa275b712191bb92156c4ce4e7fabdac9a41e2310b7cc33ae",
       "edits": [
         {
-          "current": "    \"src/backends/c/checked-gmp.mjs\",\n",
+          "current": "    \"src/backends/c/checked-callable.mjs\",\n    \"src/backends/c/checked-gmp.mjs\",\n",
           "previous": "",
           "start": 8626
         },
         {
           "current": "    \"src/backends/c/editor.mjs\",\n",
           "previous": "",
-          "start": 8710
+          "start": 8753
         },
         {
           "current": "    \"src/backends/javascript/checked-inputs.mjs\",\n",
           "previous": "",
-          "start": 14993
+          "start": 15036
         },
         {
           "current": "    \"src/backends/javascript/editor-docs.mjs\",\n",
           "previous": "",
-          "start": 15189
+          "start": 15232
         },
         {
           "current": "    \"src/backends/javascript/parameter-names.mjs\",\n",
           "previous": "",
-          "start": 16169
+          "start": 16212
         },
         {
           "current": "    \"src/backends/jvm/callable-checked.mjs\",\n",
           "previous": "",
-          "start": 16471
+          "start": 16514
         },
         {
           "current": "    \"src/backends/jvm/checked.mjs\",\n",
           "previous": "",
-          "start": 16797
+          "start": 16840
         },
         {
           "current": "    \"src/backends/jvm/editor.mjs\",\n",
           "previous": "",
-          "start": 17617
+          "start": 17660
         },
         {
           "current": "    \"src/backends/php/checked-inputs.mjs\",\n",
           "previous": "",
-          "start": 24210
+          "start": 24253
         },
         {
           "current": "    \"src/backends/rust/checked.mjs\",\n",
           "previous": "",
-          "start": 33330
+          "start": 33373
         },
         {
           "current": "    \"src/binding-ir/editor-docs.mjs\",\n    \"src/binding-ir/public-parameters.mjs\",\n",
           "previous": "",
-          "start": 41195
+          "start": 41238
         },
         {
           "current": "    \"src/cli/inspect.mjs\",\n",
           "previous": "",
-          "start": 47225
+          "start": 47268
         },
         {
           "current": "    \"src/release/maven-sources.mjs\",\n",
           "previous": "",
-          "start": 49173
+          "start": 49216
         }
       ],
       "path": "config/cli-package.v1.json",
@@ -748,7 +748,7 @@
       "previousSha256": "338cc860267c6defdb954b3fc229cb0887db2aae6387d4f69f71d23e25f6a8aa"
     },
     {
-      "currentSha256": "056257814ebdc3c9497f2d038bf845584b3c7b3371fe616f9539882c5f726998",
+      "currentSha256": "eeefaaa3074aa0bfc1b19ae717a1e75d3e0c64d58cbdbd5091f56b4ce27c1d54",
       "edits": [
         {
           "current": "## Check an interval before calculating its width\n\nAn interval has two endpoints. The example package checks that the lower\nendpoint is no greater than the upper one. Both endpoints are Lean natural\nnumbers, so this C package uses GMP integers.\n\nIf you just need the width, call `intervals_width`. It checks the endpoints\nand does the calculation in one call. Use `intervals_width_try_new` when\nyou want to check an entry now and calculate with it later. For example,\na form could highlight a reversed pair before someone submits a table.\n\nWith the [intervals example package](../../integrations/guarantees/consumers/README.md#check-intervals-in-c)\ninstalled, save this as `example.c`:\n\n```c\n#include <intervals.h>\n#include <stdio.h>\n\nint main(void) {\n    intervals_interval range;\n    intervals_interval_init(&range);\n    mpz_set_ui(range.lo, 3);\n    mpz_set_ui(range.hi, 10);\n\n    intervals_width_input input = {0};\n    intervals_issue issue;\n    intervals_error error;\n    intervals_status status = intervals_width_try_new(&range, &input, &issue, &error);\n    intervals_interval_clear(&range);\n    if (status != INTERVALS_STATUS_OK) {\n        if (issue.code[0]) printf(\"%s at %s\\n\", issue.code, issue.path);\n        else fprintf(stderr, \"Could not check the interval (status %d)\\n\", (int)status);\n        return 1;\n    }\n\n    mpz_t width;\n    mpz_init(width);\n    status = intervals_width_call(input, width, &error);\n    if (status == INTERVALS_STATUS_OK) gmp_printf(\"Width: %Zd\\n\", width);\n    mpz_clear(width);\n    intervals_status released = intervals_width_drop(&input);\n    return status != INTERVALS_STATUS_OK || released != INTERVALS_STATUS_OK;\n}\n```\n\nSet `SDK` to the extracted directory containing `include` and `lib`.\nBuild the program beside the supplied libraries:\n\n```sh\nexport PKG_CONFIG_PATH=\"$SDK/lib/pkgconfig\"\nmkdir -p \"$SDK/bin\"\ncc -std=c11 -Wall -Wextra -Werror example.c $(pkg-config --cflags --libs intervals) -o \"$SDK/bin/example\"\n\"$SDK/bin/example\"\n```\n\nThis prints `Width: 7`. Swap the two endpoint values and run it again.\nYou’ll see `interval.reversed at [\"hi\"]`. A negative endpoint fails during\nconversion to a natural number, before Lean checks the order. In that\ncase the issue code is empty. Use the status to distinguish a failed\ncall from a rejected value.\n\nFor a table, `intervals_widths_try_new` can return a path such as\n`[1,2,\"hi\"]`: the upper endpoint in the second row, third column.\n`issue.argument` counts from zero. The code, JSON path, and JSON parameters\nare bounded strings in your own `intervals_issue`. You can read them after\nthe next call.\n\nThe handle owns a snapshot, so clearing `range` before the calculation\nis safe. Use the same package on the main thread and release each\nsuccessful input once. Copying the handle gives you another name for\nthe same input. Dropping either copy invalidates both. One library can\nhold up to 4,096 live checked inputs. A handle lookup checks the ticket,\nbut you must still supply valid C pointers and initialize your GMP values.\n\nLook up `intervals_width` in `intervals.h` to see which theorems cover\nconstruction and which cover the calculation. These extra input handles\napply to refined copied arguments in the C/GMP interface. They don’t\nwrap callbacks, live resources, or result-only checks.\n\n",
@@ -769,6 +769,11 @@
           "current": "The check leaves the owner with you. It doesn't call the operation, run\nyour callbacks, or extend the lifetime of a borrowed value. Skip it if\nyou're ready to hand over the record: the operation checks the inputs again.\n\n",
           "previous": "",
           "start": 39824
+        },
+        {
+          "current": "### Find out why a callback failed\n\nSuppose a Lean function asks your C callback for a positive number. You\ngive it a fallback in `host.recovery` in case the callback fails. Both the\nfallback and the reply must be positive.\n\nIn the [callback example](../../integrations/guarantees/consumers/callbacks.c),\n`host` is a `callbacksubtypes_call_host_argument0_t`, and `out` is an\ninitialized GMP integer. Check the fallback without running the callback:\n\n```c\ncallbacksubtypes_issue issue = {0};\ncallbacksubtypes_error error = {0};\ncallbacksubtypes_status status = callbacksubtypes_call_host_check(&host, &issue, &error);\nif (status == CALLBACKSUBTYPES_STATUS_OK) {\n    status = callbacksubtypes_call_host_checked(&host, out, &issue, &error);\n}\n```\n\nOnly read `out` on success. If the call fails, check `issue.code`:\n\n| Code | What to correct |\n| --- | --- |\n| `validation.callback.recovery` | The fallback. Your callback hasn't run. |\n| `validation.callback.result` | The reply. Your callback ran, so account for any side effects before retrying. |\n| `validation.closure.argument` | An argument to a function Lean returned to you. |\n| Empty | Check the status and `error` for a failure outside these rules. |\n\n`issue.argument` counts from zero. The JSON path `[1,\"value\"]` means\nthe second element's optional value. Fix it and call the same function\nagain. You own the diagnostic; another call only replaces it if you pass\nthe same `issue` again.\n\nUse these helpers where the installed header declares them. The original\nfunctions still work if you only need a status and an error message.\n\n",
+          "previous": "",
+          "start": 59751
         }
       ],
       "path": "docs/consume/c.md",
@@ -1156,7 +1161,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "b5191eaf06b57a968f9d922f8e481a392c116b48fbd43694db127c18f544afb1",
+      "currentSha256": "688809e122c95b3dcabfde6b3c584ece3c8b3342a6bf771368f38cc4a48883cd",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -1244,12 +1249,12 @@
           "start": 49941
         },
         {
-          "current": "          \"sha256\": \"4f766df6c7fa24ccf779b77c8772bfe92b24a1754c70606700e35197ca7e595a\"\n",
+          "current": "          \"sha256\": \"15035d081d5eb2e727ef2a6ba74361d78f9aa59589283f2eaeac312f4934bdf2\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 55736
         },
         {
-          "current": "          \"sha256\": \"e0ac0aa208f2b70bceb6abe0318cb9ae171f7904e6e43f655dac97de89e912e5\"\n",
+          "current": "          \"sha256\": \"ac314f1071aa363aa275b712191bb92156c4ce4e7fabdac9a41e2310b7cc33ae\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 55892
         },
@@ -1259,7 +1264,7 @@
           "start": 56786
         },
         {
-          "current": "          \"sha256\": \"d94834525631e7b8a22da94c36b9f8950a050c8723b407993e3a989f38c54330\"\n",
+          "current": "          \"sha256\": \"0127433cdbea25ac0de766cac41554b4860c083b763771b2a4d755c600c8d177\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 56928
         },
@@ -1359,12 +1364,12 @@
           "start": 78134
         },
         {
-          "current": "          \"sha256\": \"4f766df6c7fa24ccf779b77c8772bfe92b24a1754c70606700e35197ca7e595a\"\n",
+          "current": "          \"sha256\": \"15035d081d5eb2e727ef2a6ba74361d78f9aa59589283f2eaeac312f4934bdf2\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 78294
         },
         {
-          "current": "          \"sha256\": \"e0ac0aa208f2b70bceb6abe0318cb9ae171f7904e6e43f655dac97de89e912e5\"\n",
+          "current": "          \"sha256\": \"ac314f1071aa363aa275b712191bb92156c4ce4e7fabdac9a41e2310b7cc33ae\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 78450
         },
@@ -1374,7 +1379,7 @@
           "start": 79344
         },
         {
-          "current": "          \"sha256\": \"d94834525631e7b8a22da94c36b9f8950a050c8723b407993e3a989f38c54330\"\n",
+          "current": "          \"sha256\": \"0127433cdbea25ac0de766cac41554b4860c083b763771b2a4d755c600c8d177\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 79486
         },
@@ -1474,12 +1479,12 @@
           "start": 95329
         },
         {
-          "current": "          \"sha256\": \"4f766df6c7fa24ccf779b77c8772bfe92b24a1754c70606700e35197ca7e595a\"\n",
+          "current": "          \"sha256\": \"15035d081d5eb2e727ef2a6ba74361d78f9aa59589283f2eaeac312f4934bdf2\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 95489
         },
         {
-          "current": "          \"sha256\": \"e0ac0aa208f2b70bceb6abe0318cb9ae171f7904e6e43f655dac97de89e912e5\"\n",
+          "current": "          \"sha256\": \"ac314f1071aa363aa275b712191bb92156c4ce4e7fabdac9a41e2310b7cc33ae\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 95645
         },
@@ -1489,7 +1494,7 @@
           "start": 96547
         },
         {
-          "current": "          \"sha256\": \"d94834525631e7b8a22da94c36b9f8950a050c8723b407993e3a989f38c54330\"\n",
+          "current": "          \"sha256\": \"0127433cdbea25ac0de766cac41554b4860c083b763771b2a4d755c600c8d177\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 96689
         },
@@ -1589,12 +1594,12 @@
           "start": 111630
         },
         {
-          "current": "          \"sha256\": \"4f766df6c7fa24ccf779b77c8772bfe92b24a1754c70606700e35197ca7e595a\"\n",
+          "current": "          \"sha256\": \"15035d081d5eb2e727ef2a6ba74361d78f9aa59589283f2eaeac312f4934bdf2\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 111790
         },
         {
-          "current": "          \"sha256\": \"e0ac0aa208f2b70bceb6abe0318cb9ae171f7904e6e43f655dac97de89e912e5\"\n",
+          "current": "          \"sha256\": \"ac314f1071aa363aa275b712191bb92156c4ce4e7fabdac9a41e2310b7cc33ae\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 111946
         },
@@ -1604,7 +1609,7 @@
           "start": 112840
         },
         {
-          "current": "          \"sha256\": \"d94834525631e7b8a22da94c36b9f8950a050c8723b407993e3a989f38c54330\"\n",
+          "current": "          \"sha256\": \"0127433cdbea25ac0de766cac41554b4860c083b763771b2a4d755c600c8d177\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 112982
         },
@@ -1744,7 +1749,7 @@
           "start": 135680
         },
         {
-          "current": "          \"sha256\": \"e0ac0aa208f2b70bceb6abe0318cb9ae171f7904e6e43f655dac97de89e912e5\"\n",
+          "current": "          \"sha256\": \"ac314f1071aa363aa275b712191bb92156c4ce4e7fabdac9a41e2310b7cc33ae\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 135836
         },
@@ -2174,7 +2179,7 @@
           "start": 256911
         },
         {
-          "current": "          \"sha256\": \"056257814ebdc3c9497f2d038bf845584b3c7b3371fe616f9539882c5f726998\"\n",
+          "current": "          \"sha256\": \"eeefaaa3074aa0bfc1b19ae717a1e75d3e0c64d58cbdbd5091f56b4ce27c1d54\"\n",
           "previous": "          \"sha256\": \"b7ea1873af7c8dd19aa60ca7477e50bf75490c616e2bb5bca7f6055150c3e777\"\n",
           "start": 257058
         },
@@ -2754,12 +2759,12 @@
           "start": 432662
         },
         {
-          "current": "          \"sha256\": \"4f766df6c7fa24ccf779b77c8772bfe92b24a1754c70606700e35197ca7e595a\"\n",
+          "current": "          \"sha256\": \"15035d081d5eb2e727ef2a6ba74361d78f9aa59589283f2eaeac312f4934bdf2\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 432822
         },
         {
-          "current": "          \"sha256\": \"e0ac0aa208f2b70bceb6abe0318cb9ae171f7904e6e43f655dac97de89e912e5\"\n",
+          "current": "          \"sha256\": \"ac314f1071aa363aa275b712191bb92156c4ce4e7fabdac9a41e2310b7cc33ae\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 432978
         },
@@ -2769,7 +2774,7 @@
           "start": 433486
         },
         {
-          "current": "          \"sha256\": \"d94834525631e7b8a22da94c36b9f8950a050c8723b407993e3a989f38c54330\"\n",
+          "current": "          \"sha256\": \"0127433cdbea25ac0de766cac41554b4860c083b763771b2a4d755c600c8d177\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 433628
         },
@@ -4724,12 +4729,12 @@
           "start": 1012152
         },
         {
-          "current": "          \"sha256\": \"4f766df6c7fa24ccf779b77c8772bfe92b24a1754c70606700e35197ca7e595a\"\n",
+          "current": "          \"sha256\": \"15035d081d5eb2e727ef2a6ba74361d78f9aa59589283f2eaeac312f4934bdf2\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1012312
         },
         {
-          "current": "          \"sha256\": \"e0ac0aa208f2b70bceb6abe0318cb9ae171f7904e6e43f655dac97de89e912e5\"\n",
+          "current": "          \"sha256\": \"ac314f1071aa363aa275b712191bb92156c4ce4e7fabdac9a41e2310b7cc33ae\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1012468
         },
@@ -4739,7 +4744,7 @@
           "start": 1013373
         },
         {
-          "current": "          \"sha256\": \"d94834525631e7b8a22da94c36b9f8950a050c8723b407993e3a989f38c54330\"\n",
+          "current": "          \"sha256\": \"0127433cdbea25ac0de766cac41554b4860c083b763771b2a4d755c600c8d177\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1013515
         },
@@ -5174,12 +5179,12 @@
           "start": 1137784
         },
         {
-          "current": "          \"sha256\": \"4f766df6c7fa24ccf779b77c8772bfe92b24a1754c70606700e35197ca7e595a\"\n",
+          "current": "          \"sha256\": \"15035d081d5eb2e727ef2a6ba74361d78f9aa59589283f2eaeac312f4934bdf2\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1137944
         },
         {
-          "current": "          \"sha256\": \"e0ac0aa208f2b70bceb6abe0318cb9ae171f7904e6e43f655dac97de89e912e5\"\n",
+          "current": "          \"sha256\": \"ac314f1071aa363aa275b712191bb92156c4ce4e7fabdac9a41e2310b7cc33ae\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1138100
         },
@@ -5199,7 +5204,7 @@
           "start": 1139281
         },
         {
-          "current": "          \"sha256\": \"d94834525631e7b8a22da94c36b9f8950a050c8723b407993e3a989f38c54330\"\n",
+          "current": "          \"sha256\": \"0127433cdbea25ac0de766cac41554b4860c083b763771b2a4d755c600c8d177\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1139594
         },
@@ -5329,12 +5334,12 @@
           "start": 1167344
         },
         {
-          "current": "          \"sha256\": \"4f766df6c7fa24ccf779b77c8772bfe92b24a1754c70606700e35197ca7e595a\"\n",
+          "current": "          \"sha256\": \"15035d081d5eb2e727ef2a6ba74361d78f9aa59589283f2eaeac312f4934bdf2\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1167504
         },
         {
-          "current": "          \"sha256\": \"e0ac0aa208f2b70bceb6abe0318cb9ae171f7904e6e43f655dac97de89e912e5\"\n",
+          "current": "          \"sha256\": \"ac314f1071aa363aa275b712191bb92156c4ce4e7fabdac9a41e2310b7cc33ae\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1167660
         },
@@ -5344,7 +5349,7 @@
           "start": 1168850
         },
         {
-          "current": "          \"sha256\": \"d94834525631e7b8a22da94c36b9f8950a050c8723b407993e3a989f38c54330\"\n",
+          "current": "          \"sha256\": \"0127433cdbea25ac0de766cac41554b4860c083b763771b2a4d755c600c8d177\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1168992
         },
@@ -5359,12 +5364,12 @@
           "start": 1177458
         },
         {
-          "current": "          \"sha256\": \"4f766df6c7fa24ccf779b77c8772bfe92b24a1754c70606700e35197ca7e595a\"\n",
+          "current": "          \"sha256\": \"15035d081d5eb2e727ef2a6ba74361d78f9aa59589283f2eaeac312f4934bdf2\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1177618
         },
         {
-          "current": "          \"sha256\": \"e0ac0aa208f2b70bceb6abe0318cb9ae171f7904e6e43f655dac97de89e912e5\"\n",
+          "current": "          \"sha256\": \"ac314f1071aa363aa275b712191bb92156c4ce4e7fabdac9a41e2310b7cc33ae\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1177774
         },
@@ -5374,9 +5379,19 @@
           "start": 1179110
         },
         {
-          "current": "          \"sha256\": \"d94834525631e7b8a22da94c36b9f8950a050c8723b407993e3a989f38c54330\"\n",
+          "current": "          \"sha256\": \"0127433cdbea25ac0de766cac41554b4860c083b763771b2a4d755c600c8d177\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1179252
+        },
+        {
+          "current": "          \"sha256\": \"cf23d72eef40fae77a58b9a0a95266b81108f5423febe27521926e6c9dcb9b11\"\n",
+          "previous": "          \"sha256\": \"b12365f66fd1e161776e3d73a309629e624284094a9c8effe3ed6479abe0aa3a\"\n",
+          "start": 1179741
+        },
+        {
+          "current": "          \"sha256\": \"f94b4690d7550b9f182f40888d391149ae3cc808961ace98fe17cc5e204a7840\"\n",
+          "previous": "          \"sha256\": \"38a0f72169fa511b647ee3f4824208647e64b3599faed2b3e30164c96ce64712\"\n",
+          "start": 1179912
         },
         {
           "current": "          \"sha256\": \"2f279e569dfa2de9cd06f9ad5535873c50a47f5fb38e82d88a92acb31bb1e116\"\n",
@@ -5409,6 +5424,11 @@
           "start": 1181931
         },
         {
+          "current": "          \"sha256\": \"10b2bdc199391b8650fb21f8f9231b9e7ca77d56bf134e867c4d2575a469867d\"\n",
+          "previous": "          \"sha256\": \"7cbf7d8832b0b41ea7d7b08b23d6d919aa1889286b801a4bdad93c862d527ce5\"\n",
+          "start": 1182442
+        },
+        {
           "current": "          \"sha256\": \"dab345f97257e9f03cabdbce51af7a6883903d62fd0f058a47428c57c8beecab\"\n",
           "previous": "          \"sha256\": \"3ce7d5489005fbd9ed568ff01bdee4818bfac667992d860d1965166aa0579eea\"\n",
           "start": 1182940
@@ -5424,12 +5444,12 @@
           "start": 1189219
         },
         {
-          "current": "          \"sha256\": \"4f766df6c7fa24ccf779b77c8772bfe92b24a1754c70606700e35197ca7e595a\"\n",
+          "current": "          \"sha256\": \"15035d081d5eb2e727ef2a6ba74361d78f9aa59589283f2eaeac312f4934bdf2\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1189379
         },
         {
-          "current": "          \"sha256\": \"e0ac0aa208f2b70bceb6abe0318cb9ae171f7904e6e43f655dac97de89e912e5\"\n",
+          "current": "          \"sha256\": \"ac314f1071aa363aa275b712191bb92156c4ce4e7fabdac9a41e2310b7cc33ae\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1189535
         },
@@ -5444,7 +5464,7 @@
           "start": 1193203
         },
         {
-          "current": "          \"sha256\": \"d94834525631e7b8a22da94c36b9f8950a050c8723b407993e3a989f38c54330\"\n",
+          "current": "          \"sha256\": \"0127433cdbea25ac0de766cac41554b4860c083b763771b2a4d755c600c8d177\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1193345
         },
@@ -5462,6 +5482,16 @@
           "current": "          \"sha256\": \"6f6e9d7839dbac9bbbd9dce98083f1cc9bcd6123c33e2051cd419f7be704a3be\"\n",
           "previous": "          \"sha256\": \"32044430087ef0cbd157ac4dbdfd73c7d7e3b5ad69fda08e403ee55bc34c6383\"\n",
           "start": 1194476
+        },
+        {
+          "current": "          \"sha256\": \"cf23d72eef40fae77a58b9a0a95266b81108f5423febe27521926e6c9dcb9b11\"\n",
+          "previous": "          \"sha256\": \"b12365f66fd1e161776e3d73a309629e624284094a9c8effe3ed6479abe0aa3a\"\n",
+          "start": 1194645
+        },
+        {
+          "current": "          \"sha256\": \"f94b4690d7550b9f182f40888d391149ae3cc808961ace98fe17cc5e204a7840\"\n",
+          "previous": "          \"sha256\": \"38a0f72169fa511b647ee3f4824208647e64b3599faed2b3e30164c96ce64712\"\n",
+          "start": 1194816
         },
         {
           "current": "          \"sha256\": \"2f279e569dfa2de9cd06f9ad5535873c50a47f5fb38e82d88a92acb31bb1e116\"\n",
@@ -5554,6 +5584,11 @@
           "start": 1205121
         },
         {
+          "current": "          \"sha256\": \"10b2bdc199391b8650fb21f8f9231b9e7ca77d56bf134e867c4d2575a469867d\"\n",
+          "previous": "          \"sha256\": \"7cbf7d8832b0b41ea7d7b08b23d6d919aa1889286b801a4bdad93c862d527ce5\"\n",
+          "start": 1205793
+        },
+        {
           "current": "          \"sha256\": \"dab345f97257e9f03cabdbce51af7a6883903d62fd0f058a47428c57c8beecab\"\n",
           "previous": "          \"sha256\": \"3ce7d5489005fbd9ed568ff01bdee4818bfac667992d860d1965166aa0579eea\"\n",
           "start": 1206466
@@ -5569,12 +5604,12 @@
           "start": 1221780
         },
         {
-          "current": "          \"sha256\": \"4f766df6c7fa24ccf779b77c8772bfe92b24a1754c70606700e35197ca7e595a\"\n",
+          "current": "          \"sha256\": \"15035d081d5eb2e727ef2a6ba74361d78f9aa59589283f2eaeac312f4934bdf2\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1221940
         },
         {
-          "current": "          \"sha256\": \"e0ac0aa208f2b70bceb6abe0318cb9ae171f7904e6e43f655dac97de89e912e5\"\n",
+          "current": "          \"sha256\": \"ac314f1071aa363aa275b712191bb92156c4ce4e7fabdac9a41e2310b7cc33ae\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1222096
         },
@@ -5589,7 +5624,7 @@
           "start": 1225747
         },
         {
-          "current": "          \"sha256\": \"d94834525631e7b8a22da94c36b9f8950a050c8723b407993e3a989f38c54330\"\n",
+          "current": "          \"sha256\": \"0127433cdbea25ac0de766cac41554b4860c083b763771b2a4d755c600c8d177\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1225889
         },
@@ -5607,6 +5642,16 @@
           "current": "          \"sha256\": \"6f6e9d7839dbac9bbbd9dce98083f1cc9bcd6123c33e2051cd419f7be704a3be\"\n",
           "previous": "          \"sha256\": \"32044430087ef0cbd157ac4dbdfd73c7d7e3b5ad69fda08e403ee55bc34c6383\"\n",
           "start": 1227020
+        },
+        {
+          "current": "          \"sha256\": \"cf23d72eef40fae77a58b9a0a95266b81108f5423febe27521926e6c9dcb9b11\"\n",
+          "previous": "          \"sha256\": \"b12365f66fd1e161776e3d73a309629e624284094a9c8effe3ed6479abe0aa3a\"\n",
+          "start": 1227189
+        },
+        {
+          "current": "          \"sha256\": \"f94b4690d7550b9f182f40888d391149ae3cc808961ace98fe17cc5e204a7840\"\n",
+          "previous": "          \"sha256\": \"38a0f72169fa511b647ee3f4824208647e64b3599faed2b3e30164c96ce64712\"\n",
+          "start": 1227360
         },
         {
           "current": "          \"sha256\": \"2f279e569dfa2de9cd06f9ad5535873c50a47f5fb38e82d88a92acb31bb1e116\"\n",
@@ -5719,6 +5764,11 @@
           "start": 1236631
         },
         {
+          "current": "          \"sha256\": \"10b2bdc199391b8650fb21f8f9231b9e7ca77d56bf134e867c4d2575a469867d\"\n",
+          "previous": "          \"sha256\": \"7cbf7d8832b0b41ea7d7b08b23d6d919aa1889286b801a4bdad93c862d527ce5\"\n",
+          "start": 1237146
+        },
+        {
           "current": "          \"sha256\": \"dab345f97257e9f03cabdbce51af7a6883903d62fd0f058a47428c57c8beecab\"\n",
           "previous": "          \"sha256\": \"3ce7d5489005fbd9ed568ff01bdee4818bfac667992d860d1965166aa0579eea\"\n",
           "start": 1237821
@@ -5749,12 +5799,12 @@
           "start": 1252059
         },
         {
-          "current": "          \"sha256\": \"4f766df6c7fa24ccf779b77c8772bfe92b24a1754c70606700e35197ca7e595a\"\n",
+          "current": "          \"sha256\": \"15035d081d5eb2e727ef2a6ba74361d78f9aa59589283f2eaeac312f4934bdf2\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1252219
         },
         {
-          "current": "          \"sha256\": \"e0ac0aa208f2b70bceb6abe0318cb9ae171f7904e6e43f655dac97de89e912e5\"\n",
+          "current": "          \"sha256\": \"ac314f1071aa363aa275b712191bb92156c4ce4e7fabdac9a41e2310b7cc33ae\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1252375
         },
@@ -5769,7 +5819,7 @@
           "start": 1256029
         },
         {
-          "current": "          \"sha256\": \"d94834525631e7b8a22da94c36b9f8950a050c8723b407993e3a989f38c54330\"\n",
+          "current": "          \"sha256\": \"0127433cdbea25ac0de766cac41554b4860c083b763771b2a4d755c600c8d177\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1256171
         },
@@ -5787,6 +5837,16 @@
           "current": "          \"sha256\": \"6f6e9d7839dbac9bbbd9dce98083f1cc9bcd6123c33e2051cd419f7be704a3be\"\n",
           "previous": "          \"sha256\": \"32044430087ef0cbd157ac4dbdfd73c7d7e3b5ad69fda08e403ee55bc34c6383\"\n",
           "start": 1257302
+        },
+        {
+          "current": "          \"sha256\": \"cf23d72eef40fae77a58b9a0a95266b81108f5423febe27521926e6c9dcb9b11\"\n",
+          "previous": "          \"sha256\": \"b12365f66fd1e161776e3d73a309629e624284094a9c8effe3ed6479abe0aa3a\"\n",
+          "start": 1257471
+        },
+        {
+          "current": "          \"sha256\": \"f94b4690d7550b9f182f40888d391149ae3cc808961ace98fe17cc5e204a7840\"\n",
+          "previous": "          \"sha256\": \"38a0f72169fa511b647ee3f4824208647e64b3599faed2b3e30164c96ce64712\"\n",
+          "start": 1257642
         },
         {
           "current": "          \"sha256\": \"2f279e569dfa2de9cd06f9ad5535873c50a47f5fb38e82d88a92acb31bb1e116\"\n",
@@ -5879,6 +5939,11 @@
           "start": 1269290
         },
         {
+          "current": "          \"sha256\": \"10b2bdc199391b8650fb21f8f9231b9e7ca77d56bf134e867c4d2575a469867d\"\n",
+          "previous": "          \"sha256\": \"7cbf7d8832b0b41ea7d7b08b23d6d919aa1889286b801a4bdad93c862d527ce5\"\n",
+          "start": 1270123
+        },
+        {
           "current": "          \"sha256\": \"dab345f97257e9f03cabdbce51af7a6883903d62fd0f058a47428c57c8beecab\"\n",
           "previous": "          \"sha256\": \"3ce7d5489005fbd9ed568ff01bdee4818bfac667992d860d1965166aa0579eea\"\n",
           "start": 1270621
@@ -5899,12 +5964,12 @@
           "start": 1285045
         },
         {
-          "current": "          \"sha256\": \"4f766df6c7fa24ccf779b77c8772bfe92b24a1754c70606700e35197ca7e595a\"\n",
+          "current": "          \"sha256\": \"15035d081d5eb2e727ef2a6ba74361d78f9aa59589283f2eaeac312f4934bdf2\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1285370
         },
         {
-          "current": "          \"sha256\": \"e0ac0aa208f2b70bceb6abe0318cb9ae171f7904e6e43f655dac97de89e912e5\"\n",
+          "current": "          \"sha256\": \"ac314f1071aa363aa275b712191bb92156c4ce4e7fabdac9a41e2310b7cc33ae\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1285526
         },
@@ -5924,7 +5989,7 @@
           "start": 1288992
         },
         {
-          "current": "          \"sha256\": \"d94834525631e7b8a22da94c36b9f8950a050c8723b407993e3a989f38c54330\"\n",
+          "current": "          \"sha256\": \"0127433cdbea25ac0de766cac41554b4860c083b763771b2a4d755c600c8d177\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1289134
         },
@@ -5942,6 +6007,16 @@
           "current": "          \"sha256\": \"6f6e9d7839dbac9bbbd9dce98083f1cc9bcd6123c33e2051cd419f7be704a3be\"\n",
           "previous": "          \"sha256\": \"32044430087ef0cbd157ac4dbdfd73c7d7e3b5ad69fda08e403ee55bc34c6383\"\n",
           "start": 1290423
+        },
+        {
+          "current": "          \"sha256\": \"cf23d72eef40fae77a58b9a0a95266b81108f5423febe27521926e6c9dcb9b11\"\n",
+          "previous": "          \"sha256\": \"b12365f66fd1e161776e3d73a309629e624284094a9c8effe3ed6479abe0aa3a\"\n",
+          "start": 1290592
+        },
+        {
+          "current": "          \"sha256\": \"f94b4690d7550b9f182f40888d391149ae3cc808961ace98fe17cc5e204a7840\"\n",
+          "previous": "          \"sha256\": \"38a0f72169fa511b647ee3f4824208647e64b3599faed2b3e30164c96ce64712\"\n",
+          "start": 1290763
         },
         {
           "current": "          \"sha256\": \"2f279e569dfa2de9cd06f9ad5535873c50a47f5fb38e82d88a92acb31bb1e116\"\n",
@@ -6034,6 +6109,11 @@
           "start": 1304228
         },
         {
+          "current": "          \"sha256\": \"10b2bdc199391b8650fb21f8f9231b9e7ca77d56bf134e867c4d2575a469867d\"\n",
+          "previous": "          \"sha256\": \"7cbf7d8832b0b41ea7d7b08b23d6d919aa1889286b801a4bdad93c862d527ce5\"\n",
+          "start": 1305061
+        },
+        {
           "current": "          \"sha256\": \"dab345f97257e9f03cabdbce51af7a6883903d62fd0f058a47428c57c8beecab\"\n",
           "previous": "          \"sha256\": \"3ce7d5489005fbd9ed568ff01bdee4818bfac667992d860d1965166aa0579eea\"\n",
           "start": 1305721
@@ -6049,12 +6129,12 @@
           "start": 1324846
         },
         {
-          "current": "          \"sha256\": \"4f766df6c7fa24ccf779b77c8772bfe92b24a1754c70606700e35197ca7e595a\"\n",
+          "current": "          \"sha256\": \"15035d081d5eb2e727ef2a6ba74361d78f9aa59589283f2eaeac312f4934bdf2\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1325171
         },
         {
-          "current": "          \"sha256\": \"e0ac0aa208f2b70bceb6abe0318cb9ae171f7904e6e43f655dac97de89e912e5\"\n",
+          "current": "          \"sha256\": \"ac314f1071aa363aa275b712191bb92156c4ce4e7fabdac9a41e2310b7cc33ae\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1325327
         },
@@ -6084,9 +6164,19 @@
           "start": 1330544
         },
         {
-          "current": "          \"sha256\": \"d94834525631e7b8a22da94c36b9f8950a050c8723b407993e3a989f38c54330\"\n",
+          "current": "          \"sha256\": \"0127433cdbea25ac0de766cac41554b4860c083b763771b2a4d755c600c8d177\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1330686
+        },
+        {
+          "current": "          \"sha256\": \"cf23d72eef40fae77a58b9a0a95266b81108f5423febe27521926e6c9dcb9b11\"\n",
+          "previous": "          \"sha256\": \"b12365f66fd1e161776e3d73a309629e624284094a9c8effe3ed6479abe0aa3a\"\n",
+          "start": 1331175
+        },
+        {
+          "current": "          \"sha256\": \"f94b4690d7550b9f182f40888d391149ae3cc808961ace98fe17cc5e204a7840\"\n",
+          "previous": "          \"sha256\": \"38a0f72169fa511b647ee3f4824208647e64b3599faed2b3e30164c96ce64712\"\n",
+          "start": 1331346
         },
         {
           "current": "          \"sha256\": \"2f279e569dfa2de9cd06f9ad5535873c50a47f5fb38e82d88a92acb31bb1e116\"\n",
@@ -6119,6 +6209,11 @@
           "start": 1335074
         },
         {
+          "current": "          \"sha256\": \"10b2bdc199391b8650fb21f8f9231b9e7ca77d56bf134e867c4d2575a469867d\"\n",
+          "previous": "          \"sha256\": \"7cbf7d8832b0b41ea7d7b08b23d6d919aa1889286b801a4bdad93c862d527ce5\"\n",
+          "start": 1335901
+        },
+        {
           "current": "          \"sha256\": \"dab345f97257e9f03cabdbce51af7a6883903d62fd0f058a47428c57c8beecab\"\n",
           "previous": "          \"sha256\": \"3ce7d5489005fbd9ed568ff01bdee4818bfac667992d860d1965166aa0579eea\"\n",
           "start": 1336567
@@ -6144,12 +6239,12 @@
           "start": 1351581
         },
         {
-          "current": "          \"sha256\": \"4f766df6c7fa24ccf779b77c8772bfe92b24a1754c70606700e35197ca7e595a\"\n",
+          "current": "          \"sha256\": \"15035d081d5eb2e727ef2a6ba74361d78f9aa59589283f2eaeac312f4934bdf2\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1351741
         },
         {
-          "current": "          \"sha256\": \"e0ac0aa208f2b70bceb6abe0318cb9ae171f7904e6e43f655dac97de89e912e5\"\n",
+          "current": "          \"sha256\": \"ac314f1071aa363aa275b712191bb92156c4ce4e7fabdac9a41e2310b7cc33ae\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1351897
         },
@@ -6174,7 +6269,7 @@
           "start": 1356096
         },
         {
-          "current": "          \"sha256\": \"d94834525631e7b8a22da94c36b9f8950a050c8723b407993e3a989f38c54330\"\n",
+          "current": "          \"sha256\": \"0127433cdbea25ac0de766cac41554b4860c083b763771b2a4d755c600c8d177\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1356238
         },
@@ -6254,12 +6349,12 @@
           "start": 1373959
         },
         {
-          "current": "          \"sha256\": \"4f766df6c7fa24ccf779b77c8772bfe92b24a1754c70606700e35197ca7e595a\"\n",
+          "current": "          \"sha256\": \"15035d081d5eb2e727ef2a6ba74361d78f9aa59589283f2eaeac312f4934bdf2\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1374119
         },
         {
-          "current": "          \"sha256\": \"e0ac0aa208f2b70bceb6abe0318cb9ae171f7904e6e43f655dac97de89e912e5\"\n",
+          "current": "          \"sha256\": \"ac314f1071aa363aa275b712191bb92156c4ce4e7fabdac9a41e2310b7cc33ae\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1374275
         },
@@ -6284,7 +6379,7 @@
           "start": 1378633
         },
         {
-          "current": "          \"sha256\": \"d94834525631e7b8a22da94c36b9f8950a050c8723b407993e3a989f38c54330\"\n",
+          "current": "          \"sha256\": \"0127433cdbea25ac0de766cac41554b4860c083b763771b2a4d755c600c8d177\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1378775
         },
@@ -6344,12 +6439,12 @@
           "start": 1393626
         },
         {
-          "current": "          \"sha256\": \"4f766df6c7fa24ccf779b77c8772bfe92b24a1754c70606700e35197ca7e595a\"\n",
+          "current": "          \"sha256\": \"15035d081d5eb2e727ef2a6ba74361d78f9aa59589283f2eaeac312f4934bdf2\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1393786
         },
         {
-          "current": "          \"sha256\": \"e0ac0aa208f2b70bceb6abe0318cb9ae171f7904e6e43f655dac97de89e912e5\"\n",
+          "current": "          \"sha256\": \"ac314f1071aa363aa275b712191bb92156c4ce4e7fabdac9a41e2310b7cc33ae\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1393942
         },
@@ -6374,7 +6469,7 @@
           "start": 1398325
         },
         {
-          "current": "          \"sha256\": \"d94834525631e7b8a22da94c36b9f8950a050c8723b407993e3a989f38c54330\"\n",
+          "current": "          \"sha256\": \"0127433cdbea25ac0de766cac41554b4860c083b763771b2a4d755c600c8d177\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1398467
         },
@@ -6434,12 +6529,12 @@
           "start": 1417014
         },
         {
-          "current": "          \"sha256\": \"4f766df6c7fa24ccf779b77c8772bfe92b24a1754c70606700e35197ca7e595a\"\n",
+          "current": "          \"sha256\": \"15035d081d5eb2e727ef2a6ba74361d78f9aa59589283f2eaeac312f4934bdf2\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1417174
         },
         {
-          "current": "          \"sha256\": \"e0ac0aa208f2b70bceb6abe0318cb9ae171f7904e6e43f655dac97de89e912e5\"\n",
+          "current": "          \"sha256\": \"ac314f1071aa363aa275b712191bb92156c4ce4e7fabdac9a41e2310b7cc33ae\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1417330
         },
@@ -6459,7 +6554,7 @@
           "start": 1418815
         },
         {
-          "current": "          \"sha256\": \"d94834525631e7b8a22da94c36b9f8950a050c8723b407993e3a989f38c54330\"\n",
+          "current": "          \"sha256\": \"0127433cdbea25ac0de766cac41554b4860c083b763771b2a4d755c600c8d177\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1418957
         },
@@ -6489,7 +6584,7 @@
           "start": 1429159
         },
         {
-          "current": "          \"sha256\": \"d94834525631e7b8a22da94c36b9f8950a050c8723b407993e3a989f38c54330\"\n",
+          "current": "          \"sha256\": \"0127433cdbea25ac0de766cac41554b4860c083b763771b2a4d755c600c8d177\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1429450
         },
@@ -9034,12 +9129,12 @@
           "start": 75698548
         },
         {
-          "current": "          \"sha256\": \"e0ac0aa208f2b70bceb6abe0318cb9ae171f7904e6e43f655dac97de89e912e5\"\n",
+          "current": "          \"sha256\": \"ac314f1071aa363aa275b712191bb92156c4ce4e7fabdac9a41e2310b7cc33ae\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 75698704
         },
         {
-          "current": "          \"sha256\": \"d94834525631e7b8a22da94c36b9f8950a050c8723b407993e3a989f38c54330\"\n",
+          "current": "          \"sha256\": \"0127433cdbea25ac0de766cac41554b4860c083b763771b2a4d755c600c8d177\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75698846
         },
@@ -9049,12 +9144,12 @@
           "start": 75703383
         },
         {
-          "current": "          \"sha256\": \"e0ac0aa208f2b70bceb6abe0318cb9ae171f7904e6e43f655dac97de89e912e5\"\n",
+          "current": "          \"sha256\": \"ac314f1071aa363aa275b712191bb92156c4ce4e7fabdac9a41e2310b7cc33ae\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 75703539
         },
         {
-          "current": "          \"sha256\": \"d94834525631e7b8a22da94c36b9f8950a050c8723b407993e3a989f38c54330\"\n",
+          "current": "          \"sha256\": \"0127433cdbea25ac0de766cac41554b4860c083b763771b2a4d755c600c8d177\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75703681
         },
@@ -9064,7 +9159,7 @@
           "start": 75708368
         },
         {
-          "current": "          \"sha256\": \"d94834525631e7b8a22da94c36b9f8950a050c8723b407993e3a989f38c54330\"\n",
+          "current": "          \"sha256\": \"0127433cdbea25ac0de766cac41554b4860c083b763771b2a4d755c600c8d177\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75708510
         },
@@ -9079,7 +9174,7 @@
           "start": 75715242
         },
         {
-          "current": "          \"sha256\": \"d94834525631e7b8a22da94c36b9f8950a050c8723b407993e3a989f38c54330\"\n",
+          "current": "          \"sha256\": \"0127433cdbea25ac0de766cac41554b4860c083b763771b2a4d755c600c8d177\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75715384
         },
@@ -9094,7 +9189,7 @@
           "start": 75722127
         },
         {
-          "current": "          \"sha256\": \"d94834525631e7b8a22da94c36b9f8950a050c8723b407993e3a989f38c54330\"\n",
+          "current": "          \"sha256\": \"0127433cdbea25ac0de766cac41554b4860c083b763771b2a4d755c600c8d177\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75722269
         },
@@ -9109,7 +9204,7 @@
           "start": 75729053
         },
         {
-          "current": "          \"sha256\": \"d94834525631e7b8a22da94c36b9f8950a050c8723b407993e3a989f38c54330\"\n",
+          "current": "          \"sha256\": \"0127433cdbea25ac0de766cac41554b4860c083b763771b2a4d755c600c8d177\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75729195
         },
@@ -9264,72 +9359,72 @@
       "previousSha256": "f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9"
     },
     {
-      "currentSha256": "d94834525631e7b8a22da94c36b9f8950a050c8723b407993e3a989f38c54330",
+      "currentSha256": "0127433cdbea25ac0de766cac41554b4860c083b763771b2a4d755c600c8d177",
       "edits": [
         {
-          "current": "    \"src/backends/c/checked-gmp.mjs\",\n",
+          "current": "    \"src/backends/c/checked-callable.mjs\",\n    \"src/backends/c/checked-gmp.mjs\",\n",
           "previous": "",
           "start": 8505
         },
         {
           "current": "    \"src/backends/c/editor.mjs\",\n",
           "previous": "",
-          "start": 8589
+          "start": 8632
         },
         {
           "current": "    \"src/backends/javascript/checked-inputs.mjs\",\n",
           "previous": "",
-          "start": 14872
+          "start": 14915
         },
         {
           "current": "    \"src/backends/javascript/editor-docs.mjs\",\n",
           "previous": "",
-          "start": 15068
+          "start": 15111
         },
         {
           "current": "    \"src/backends/javascript/parameter-names.mjs\",\n",
           "previous": "",
-          "start": 16048
+          "start": 16091
         },
         {
           "current": "    \"src/backends/jvm/callable-checked.mjs\",\n",
           "previous": "",
-          "start": 16350
+          "start": 16393
         },
         {
           "current": "    \"src/backends/jvm/checked.mjs\",\n",
           "previous": "",
-          "start": 16676
+          "start": 16719
         },
         {
           "current": "    \"src/backends/jvm/editor.mjs\",\n",
           "previous": "",
-          "start": 17496
+          "start": 17539
         },
         {
           "current": "    \"src/backends/php/checked-inputs.mjs\",\n",
           "previous": "",
-          "start": 24089
+          "start": 24132
         },
         {
           "current": "    \"src/backends/rust/checked.mjs\",\n",
           "previous": "",
-          "start": 33209
+          "start": 33252
         },
         {
           "current": "    \"src/binding-ir/editor-docs.mjs\",\n    \"src/binding-ir/public-parameters.mjs\",\n",
           "previous": "",
-          "start": 41074
+          "start": 41117
         },
         {
           "current": "    \"src/cli/inspect.mjs\",\n",
           "previous": "",
-          "start": 47104
+          "start": 47147
         },
         {
           "current": "    \"src/release/maven-sources.mjs\",\n",
           "previous": "",
-          "start": 49052
+          "start": 49095
         }
       ],
       "path": "package.json",
@@ -9753,6 +9848,125 @@
       ],
       "path": "src/analyze/semantic-model.mjs",
       "previousSha256": "32044430087ef0cbd157ac4dbdfd73c7d7e3b5ad69fda08e403ee55bc34c6383"
+    },
+    {
+      "currentSha256": "cf23d72eef40fae77a58b9a0a95266b81108f5423febe27521926e6c9dcb9b11",
+      "edits": [
+        {
+          "current": "import { callableChecks } from \"./checked-callable.mjs\";\n",
+          "previous": "",
+          "start": 802
+        },
+        {
+          "current": "\t\tconst checks = callableChecks(ir, { descriptor, functions, callbacks, prefix: p });\n\t\tif(checks.enabled) reservedNames.push(checks.issue);\n\t\tif(checks.current) for(const fn of functions)\n\t\t{\n\t\t\tif(fn.parameters.some(node => node.direction === \"host\"))\n\t\t\t\tfor(const suffix of [\"_check\", \"_checked\"])\n\t\t\t\t\treservedNames.push(fn.name + suffix, p + \"_gmp_\" + fn.field + suffix);\n\t\t\tfor(const [i, node] of fn.parameters.entries())\n\t\t\t\tif(node.kind === \"callback\") reservedNames.push(fn.name + \"_argument\" + i + \"_t\");\n\t\t\tconst result = fn.result;\n\t\t\tif(result.kind !== \"callback\") continue;\n\t\t\tconst name = fn.name + \"_result\";\n\t\t\treservedNames.push(name + \"_t\", name + \"_call\", name + \"_dispose\");\n\t\t\tif(checks.locations) reservedNames.push(name + \"_call_checked\");\n\t\t\troots.push({ name, bindingId: result.id\n\t\t\t\t, parameters: result.parameters.map(ref => payloads.copy(ref).id)\n\t\t\t\t, result: payloads.copy(result.result).id });\n\t\t}\n",
+          "previous": "",
+          "start": 5124
+        },
+        {
+          "current": "\t\t\tif(checks.locations && callback.direction !== \"host\")\n\t\t\t\treservedNames.push(callback.publicOwnedName + \"_call_checked\", callback.gmpOwnedName + \"_call_checked\");\n",
+          "previous": "",
+          "start": 6372
+        }
+      ],
+      "path": "src/backends/c/callable-graph-model.mjs",
+      "previousSha256": "b12365f66fd1e161776e3d73a309629e624284094a9c8effe3ed6479abe0aa3a"
+    },
+    {
+      "currentSha256": "f94b4690d7550b9f182f40888d391149ae3cc808961ace98fe17cc5e204a7840",
+      "edits": [
+        {
+          "current": "import { publicComment, publicSlots } from \"./editor.mjs\";\nimport { callableChecks } from \"./checked-callable.mjs\";\n",
+          "previous": "",
+          "start": 481
+        },
+        {
+          "current": "\tconst checks = callableChecks(ir, model);\n\tif(checks.enabled) declarations.push(checks.declaration);\n\tif(checks.locations) helpers.push(checks.location);\n",
+          "previous": "",
+          "start": 2466
+        },
+        {
+          "current": "  char message[1024];${checks.recovery ? \"\\n  uint32_t last_callback;\" : \"\"}\n",
+          "previous": "  char message[1024];\n",
+          "start": 2940
+        },
+        {
+          "current": "\t\thelpers.push(...callback.direction === \"host\" || checks.current ? [] : [`struct ${owned} { uint64_t token; pid_t process; };`]\n\t\t\t, `typedef struct { const ${n} *callback; lb_gc_state *state;${checks.recovery ? \" uint32_t argument;\" : \"\"} } lb_gc_callback${k};`);\n",
+          "previous": "\t\thelpers.push(...callback.direction === \"host\" ? [] : [`struct ${owned} { uint64_t token; pid_t process; };`]\n\t\t\t, `typedef struct { const ${n} *callback; lb_gc_state *state; } lb_gc_callback${k};`);\n",
+          "start": 7657
+        },
+        {
+          "current": "\t\t\t, ...checks.recovery && callback.direction === \"host\" ? [\"  state->last_callback = self->argument;\"] : []\n",
+          "previous": "",
+          "start": 8573
+        },
+        {
+          "current": "\tconst forwards = new Map();\n\tif(checks.current) for(const fn of model.functions)\n\t{\n\t\tfn.parameters.forEach((node, i) => {\n\t\t\tif(node.kind === \"callback\") aliases.push(`typedef ${node.gmpName} ${fn.name}_argument${i}_t;`);\n\t\t});\n\t\tif(fn.result.kind !== \"callback\") continue;\n\t\tconst name = fn.name + \"_result\";\n\t\taliases.push(`typedef ${fn.result.gmpOwnedName} ${name}_t;`);\n\t\tfor(const suffix of [\"_call\", \"_dispose\", \"_call_checked\"])\n\t\t{\n\t\t\tconst key = fn.result.gmpOwnedName + suffix;\n\t\t\tif(!forwards.has(key)) forwards.set(key, []);\n\t\t\tforwards.get(key).push({ name: name + suffix, type: fn.result.gmpOwnedName, alias: name + \"_t\" });\n\t\t}\n\t}\n\tconst expose = (name, params, args, body, result = `${p}_status`, names = []) => {\n",
+          "previous": "\tconst expose = (name, params, args, body, result = `${p}_status`) => {\n",
+          "start": 10867
+        },
+        {
+          "current": "\t\tconst publicParams = params.map((param, index) => names[index] ? param.slice(0, -args[index].length) + names[index] : param);\n\t\tconst publicArgs = args.map((arg, index) => names[index] ?? arg);\n\t\taliases.push(`static inline ${result} ${name.replace(`${p}_gmp_`, `${p}_`)}(${publicParams.join(\", \")}) { ${result === \"void\" ? \"\" : \"return \"}${name}(${publicArgs.join(\", \")}); }`);\n\t\tfor(const entry of forwards.get(name) ?? [])\n\t\t{\n\t\t\tconst signature = publicParams.join(\", \").replace(entry.type, entry.alias);\n\t\t\taliases.push(`static inline ${result} ${entry.name}(${signature}) { ${result === \"void\" ? \"\" : \"return \"}${name}(${publicArgs.join(\", \")}); }`);\n\t\t}\n",
+          "previous": "\t\taliases.push(`static inline ${result} ${name.replace(`${p}_gmp_`, `${p}_`)}(${params.join(\", \")}) { ${result === \"void\" ? \"\" : \"return \"}${name}(${args.join(\", \")}); }`);\n",
+          "start": 11750
+        },
+        {
+          "current": "\tconst wrap = (name, params, result, native, closure = null, declaration = null) => {\n\t\tconst slots = declaration && publicSlots(declaration, p);\n\t\tconst names = slots ?? [];\n\t\tconst recovery = checks.recovery && params.some(node => node.direction === \"host\");\n\t\tconst locations = checks.locations && closure !== null;\n\t\tconst detailed = recovery || locations;\n\t\tconst validation = params.flatMap((node, i) => node.direction === \"host\" && recovery ? [\n\t\t\t`    status = ${node.name}_validate_recovery(&recovery${i});`\n\t\t\t, `    if (status == 10 && issue) *issue = (${checks.issue}){.argument = ${i}, .code = \"validation.callback.recovery\", .path = \"[\\\\\"recovery\\\\\"]\"};`\n\t\t\t, \"    if (status) { lb_gc_fail(&state, status); goto done; }\"\n\t\t] : []);\n",
+          "previous": "\tconst wrap = (name, params, result, native, closure = null) => {\n",
+          "start": 12417
+        },
+        {
+          "current": "\t\tconst pointer = isCallback ? checks.current ? \"&returned\" : \"&returned->token\" : address(result, \"returned\");\n",
+          "previous": "\t\tconst pointer = isCallback ? \"&returned->token\" : address(result, \"returned\");\n",
+          "start": 13281
+        },
+        {
+          "current": "\t\t\t, ...detailed ? [`  if (issue) *issue = (${checks.issue}){0};`] : []\n\t\t\t, ...closure && checks.current ? [\"  const uint64_t token = (uintptr_t)self;\"] : closure ? [`  if (!lb_gg_pointer(self, sizeof(*self), _Alignof(${ownedName(closure)})) || self->process != getpid()) { lb_gc_fail(&state, 1); return lb_gc_finish(&state, error); }`, \"  const uint64_t token = self->token;\"] : []\n",
+          "previous": "\t\t\t, ...closure ? [`  if (!lb_gg_pointer(self, sizeof(*self), _Alignof(${ownedName(closure)})) || self->process != getpid()) { lb_gc_fail(&state, 1); return lb_gc_finish(&state, error); }`, \"  const uint64_t token = self->token;\"] : []\n",
+          "start": 13777
+        },
+        {
+          "current": "\t\t\t, ...isCallback && checks.current ? [\"  uint64_t returned = 0;\"] : isCallback ? [`  ${ownedName(result)} *returned = NULL;`]\n",
+          "previous": "\t\t\t, ...isCallback ? [`  ${ownedName(result)} *returned = NULL;`]\n",
+          "start": 14465
+        },
+        {
+          "current": "\t\t\t\tlines.push(`  lb_gc_callback${node.index} callback${index} = {a${index}, &state${checks.recovery ? \", \" + index : \"\"}};`\n",
+          "previous": "\t\t\t\tlines.push(`  lb_gc_callback${node.index} callback${index} = {a${index}, &state};`\n",
+          "start": 14951
+        },
+        {
+          "current": "\t\tif(recovery) lines.push(\"  if (validate_only) {\", ...validation, \"    goto done;\", \"  }\");\n\t\tif(isCallback && !checks.current) lines.push(\"  if (lb_gc_fail(&state, lb_gg_charge(&state.budget.storage_bytes, 1, sizeof(*returned)))) goto done;\"\n",
+          "previous": "\t\tif(isCallback) lines.push(\"  if (lb_gc_fail(&state, lb_gg_charge(&state.budget.storage_bytes, 1, sizeof(*returned)))) goto done;\"\n",
+          "start": 16509
+        },
+        {
+          "current": "\t\t\t, ...locations ? [`  if (issue && status == 1 && !lb_gc_location(issue, ${params.length})) status = 2;`] : []\n\t\t\t, ...recovery ? [\n\t\t\t\t`  if (issue && !state.native_status && status == 10) *issue = (${checks.issue}){.argument = state.last_callback, .code = \"validation.callback.result\", .path = \"[\\\\\"result\\\\\"]\"};`\n\t\t\t\t, \"  if (issue && !state.native_status && status == 1) {\"\n\t\t\t\t, ...validation, \"    status = 1;\", \"  }\"\n\t\t\t] : []\n",
+          "previous": "",
+          "start": 17107
+        },
+        {
+          "current": "\t\tif(recovery) lines.push(\"  if (validate_only) {\"\n\t\t\t, ...isCallback ? [] : [\"    lb_gg_release(owned.head, &returned);\"]\n\t\t\t, \"    return lb_gc_finish(&state, error);\", \"  }\");\n\t\tif(isCallback && checks.current) lines.push(`  if (state.native_status && returned) ${result.dispose}(returned);`\n\t\t\t, `  else if (!state.native_status) *out = (${ownedName(result)} *)(uintptr_t)returned;`);\n\t\telse if(isCallback) lines.push(`  if (state.native_status && returned) { if (returned->token) ${result.dispose}(returned->token); LB_GMP_GRAPH_FREE(returned); }`\n",
+          "previous": "\t\tif(isCallback) lines.push(`  if (state.native_status && returned) { if (returned->token) ${result.dispose}(returned->token); LB_GMP_GRAPH_FREE(returned); }`\n",
+          "start": 17942
+        },
+        {
+          "current": "\t\tif(slots) aliases.push(publicComment(ir, declaration, names, [\n\t\t\t...recovery ? [\"Supply a fallback in recovery. Lean checks it before the callback runs.\"] : []\n\t\t\t, ...isCallback ? [\"Start with a null output. Dispose of the returned function after its last call.\"] : []\n\t\t\t, \"Read the result only when the call succeeds.\"\n\t\t]));\n\t\tif(!detailed) return expose(name, publicParams, args, lines, undefined, names);\n\t\tconst dispatch = \"lb_run_\" + name;\n\t\tconst signature = [...publicParams, checks.issue + \" *issue\", ...recovery ? [\"int validate_only\"] : []];\n\t\tdefinitions.push(`static ${p}_status ${dispatch}(${signature.join(\", \")}) {`, ...lines, \"}\");\n\t\tconst forward = (inputs, issue, only = false) => [\n\t\t\t`  return ${dispatch}(${[...inputs, issue, ...recovery ? [only ? \"1\" : \"0\"] : []].join(\", \")});`\n\t\t];\n\t\texpose(name, publicParams, args, forward(args, \"NULL\"), undefined, names);\n\t\taliases.push(\"/** Call once. On rejection, inspect issue->code, argument, and path before retrying. */\");\n\t\texpose(name + \"_checked\", [...publicParams.slice(0, -1), checks.issue + \" *issue\", p + \"_error *error\"]\n\t\t\t, [...args.slice(0, -1), \"issue\", \"error\"]\n\t\t\t, forward(args, \"issue\"), undefined, names);\n\t\tif(recovery)\n\t\t{\n\t\t\tconst inputs = args.slice(0, params.length);\n\t\t\tconst dummy = isCallback ? ownedName(result) + \" *\" : nodeOf(result).host.name + \" \";\n\t\t\taliases.push(\"/** Check arguments and recovery values without calling your code or running the operation. */\");\n\t\t\texpose(name + \"_check\", [...inputParams, checks.issue + \" *issue\", p + \"_error *error\"]\n\t\t\t\t, [...inputs, \"issue\", \"error\"], [\n\t\t\t\t\t...unit(result) ? [] : [`  ${dummy}out = {0};`]\n\t\t\t\t\t, ...forward([...inputs, ...unit(result) ? [] : [isCallback ? \"&out\" : address(result, \"out\")], \"error\"], \"issue\", true)\n\t\t\t\t], undefined, names);\n\t\t}\n",
+          "previous": "\t\texpose(name, publicParams, args, lines);\n",
+          "start": 19063
+        },
+        {
+          "current": "\t\t\t, ...checks.current ? [`  ${callback.dispose}((uintptr_t)value);`] : [`  if (value->process == getpid() && value->token) ${callback.dispose}(value->token);`\n\t\t\t\t, \"  LB_GMP_GRAPH_FREE(value);\"]], \"void\");\n",
+          "previous": "\t\t\t, `  if (value->process == getpid() && value->token) ${callback.dispose}(value->token);`\n\t\t\t, \"  LB_GMP_GRAPH_FREE(value);\"], \"void\");\n",
+          "start": 21387
+        },
+        {
+          "current": "\tfor(const fn of model.functions) wrap(`${p}_gmp_${fn.field}`, fn.parameters, fn.result, fn.native, null, fn.declaration);\n",
+          "previous": "\tfor(const fn of model.functions) wrap(`${p}_gmp_${fn.field}`, fn.parameters, fn.result, fn.native);\n",
+          "start": 21598
+        }
+      ],
+      "path": "src/backends/c/callable-graph-package.mjs",
+      "previousSha256": "38a0f72169fa511b647ee3f4824208647e64b3599faed2b3e30164c96ce64712"
     },
     {
       "currentSha256": "2914f8a14156ead278c3de1d0fde988f7fdbff89fce7e82fb06ab62027ca5adb",
@@ -13348,6 +13562,18 @@
       ],
       "path": "tests/c-gmp-contract.test.mjs",
       "previousSha256": "935d940b9162797a37afa66e586a946ecfc3a85194095d96e93e286769fdfbe6"
+    },
+    {
+      "currentSha256": "10b2bdc199391b8650fb21f8f9231b9e7ca77d56bf134e867c4d2575a469867d",
+      "edits": [
+        {
+          "current": "test(\"C/GMP callback diagnostics are opt-in and check handles before use\", () => {\n\tconst { ir } = structuredCallableDirectionalSubtypeIr();\n\tconst legacy = generateCallableCGraphPackage(ir);\n\tconst api = \"gmp/include/structured.h\", source = \"gmp/src/structured_gmp.c\";\n\tassert.doesNotMatch(legacy.files[api], /structured_issue/u);\n\tfor(const d of ir.declarations)\n\t\td.source.extensions[\"lean-lang.org/parameter-names\"] = d.parameters.map((_, i) => \"value\" + i);\n\tconst generated = generateCallableCGraphPackage(ir);\n\tassert.match(generated.files[api], /_check\\(.*\\*value0, .*structured_issue \\*issue/u);\n\tassert.match(generated.files[api], /_result_call_checked\\(/u);\n\tassert.match(generated.files[source], /_validate_recovery\\(/u);\n\tassert.match(generated.files[source], /_callable_graph_error_location\\(/u);\n\tassert.match(generated.files[source], /token = \\(uintptr_t\\)self/u);\n\tassert.doesNotMatch(generated.files[source], /self->token|self->process/u);\n});\n\n",
+          "previous": "",
+          "start": 6310
+        }
+      ],
+      "path": "tests/c-recursive-callable-package.test.mjs",
+      "previousSha256": "7cbf7d8832b0b41ea7d7b08b23d6d919aa1889286b801a4bdad93c862d527ce5"
     },
     {
       "currentSha256": "7b07add51b8903999b1233bc1965c49f3cb987e785e23b4d041369c745c13d17",

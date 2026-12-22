@@ -12,6 +12,7 @@ import { compileCopiedGraphPackageModel, copiedGraphCAliases } from "./graph-pac
 import { generateCopiedGmpGraphValues } from "./gmp-graph-values.mjs";
 import { cIdentifier, cKeywords } from "./generate.mjs";
 import { rejectPrimitiveSurface } from "./primitive-surface.mjs";
+import { callableChecks } from "./checked-callable.mjs";
 
 /**
  * Admit only implemented consumer targets and bind every public export.
@@ -86,12 +87,32 @@ export const compileCallableGraphPackageModel = (ir, targets) => {
 			, parameters: fn.parameters.map(node => node.kind === "callback" ? unitId : node.id)
 			, result: fn.result.kind === "callback" ? unitId : fn.result.id }));
 		const reservedNames = [];
+		const checks = callableChecks(ir, { descriptor, functions, callbacks, prefix: p });
+		if(checks.enabled) reservedNames.push(checks.issue);
+		if(checks.current) for(const fn of functions)
+		{
+			if(fn.parameters.some(node => node.direction === "host"))
+				for(const suffix of ["_check", "_checked"])
+					reservedNames.push(fn.name + suffix, p + "_gmp_" + fn.field + suffix);
+			for(const [i, node] of fn.parameters.entries())
+				if(node.kind === "callback") reservedNames.push(fn.name + "_argument" + i + "_t");
+			const result = fn.result;
+			if(result.kind !== "callback") continue;
+			const name = fn.name + "_result";
+			reservedNames.push(name + "_t", name + "_call", name + "_dispose");
+			if(checks.locations) reservedNames.push(name + "_call_checked");
+			roots.push({ name, bindingId: result.id
+				, parameters: result.parameters.map(ref => payloads.copy(ref).id)
+				, result: payloads.copy(result.result).id });
+		}
 		for(const callback of callbacks.values())
 		{
 			roots.push({ name: callback.publicName, bindingId: callback.id
 				, parameters: callback.parameters.map(ref => payloads.copy(ref).id)
 				, result: payloads.copy(callback.result).id });
 			reservedNames.push(`${callback.publicName}_fn`, `${callback.gmpName}_fn`);
+			if(checks.locations && callback.direction !== "host")
+				reservedNames.push(callback.publicOwnedName + "_call_checked", callback.gmpOwnedName + "_call_checked");
 			for(const name of [callback.publicOwnedName, callback.gmpOwnedName])
 				reservedNames.push(name, `${name}_call`, `${name}_dispose`);
 		}

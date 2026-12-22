@@ -1101,6 +1101,42 @@ API, and tasks have [their own section](#wait-for-a-task-or-pull-a-stream).
 
 The [hosted Fin matrix](../evidence/fin-native-hosted-20261010/receipt.json) also verifies ordinary-source and independently reviewed products, arrays of products, and plain record/variant fields on this host. It retains the original installed-package reports and does not extend the earlier reports' dispatch measurements.
 
+### Find out why a callback failed
+
+Suppose a Lean function asks your C callback for a positive number. You
+give it a fallback in `host.recovery` in case the callback fails. Both the
+fallback and the reply must be positive.
+
+In the [callback example](../../integrations/guarantees/consumers/callbacks.c),
+`host` is a `callbacksubtypes_call_host_argument0_t`, and `out` is an
+initialized GMP integer. Check the fallback without running the callback:
+
+```c
+callbacksubtypes_issue issue = {0};
+callbacksubtypes_error error = {0};
+callbacksubtypes_status status = callbacksubtypes_call_host_check(&host, &issue, &error);
+if (status == CALLBACKSUBTYPES_STATUS_OK) {
+    status = callbacksubtypes_call_host_checked(&host, out, &issue, &error);
+}
+```
+
+Only read `out` on success. If the call fails, check `issue.code`:
+
+| Code | What to correct |
+| --- | --- |
+| `validation.callback.recovery` | The fallback. Your callback hasn't run. |
+| `validation.callback.result` | The reply. Your callback ran, so account for any side effects before retrying. |
+| `validation.closure.argument` | An argument to a function Lean returned to you. |
+| Empty | Check the status and `error` for a failure outside these rules. |
+
+`issue.argument` counts from zero. The JSON path `[1,"value"]` means
+the second element's optional value. Fix it and call the same function
+again. You own the diagnostic; another call only replaces it if you pass
+the same `issue` again.
+
+Use these helpers where the installed header declares them. The original
+functions still work if you only need a status and an error message.
+
 ### Checked values
 
 A Lean `Subtype` parameter or result over a primitive base, such as `{ value : String // value.length > 0 }`, uses the base's usual type. The package runs the author's checked constructor from the export contract before the exported function; a rejected value fails the call with the same invalid-argument error as a `Fin` bound, with the message naming the parameter and constructor (`arg0 was rejected by Library.checkedWord`), and caller data stays unchanged. The exported function receives the constructed value, which a normalizing constructor may change. The package README names each constructor. These earlier checks cover top-level parameters and results; see the [installed checks](../evidence/native-subtype-20261007.md).

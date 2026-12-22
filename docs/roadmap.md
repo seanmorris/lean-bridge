@@ -121,6 +121,10 @@ The [C ownership example](consume/c.md#transferred-inputs) shows how to
 check a record before giving it to Lean. The header tells you whether
 the function takes ownership or borrows the value.
 
+The [C callback example](consume/c.md#find-out-why-a-callback-failed) shows
+how to tell a bad fallback from a bad reply and locate a rejected value
+inside a list.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.
