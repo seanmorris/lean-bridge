@@ -1,6 +1,6 @@
 /** @file C11 argument names and plain-text editor help shared by public headers. */
 import { cIdentifier, cKeywords } from "./generate.mjs";
-import { editorOverview } from "../../binding-ir/editor-docs.mjs";
+import { constraints, editorOverview, editorText } from "../../binding-ir/editor-docs.mjs";
 import { parameterNamesKey, publicParameterNames } from "../../binding-ir/public-parameters.mjs";
 
 /**
@@ -36,7 +36,13 @@ export const fixedWidthHelp = (ir, declaration, prefix) => {
 	if(!slots && declaration.parameters.length) return null;
 	const names = declaration.receiver ? slots?.slice(1) ?? [] : slots ?? [];
 	const visible = declaration.receiver ? ["self", ...names] : names;
-	return { names, comment: publicComment(ir, declaration, visible) };
+	const rules = declaration.source.extensions["lean-lang.org/refinements"];
+	const checks = rules?.parameters.flatMap((rule, i) => constraints(rule, visible, names[i])) ?? [];
+	const guidance = checks.length ? [
+		...checks.map(line => editorText(line) + ".")
+		, "Read the result only when the status is OK. Otherwise, check the error before the next call."
+	] : undefined;
+	return { names, comment: publicComment(ir, declaration, visible, guidance) };
 };
 
 /**

@@ -116,6 +116,10 @@ The [C seat reservation example](consume/c.md#reserve-seats-with-fixed-width-int
 shows where to find the Lean theorem in an installed header and how to
 call the function with ordinary C integers.
 
+The [C group booking example](consume/c.md#check-group-sizes-before-booking)
+shows how to check a group size now, use it later, and locate an empty
+group in a table.
+
 The [C interval example](consume/c.md#check-an-interval-before-calculating-its-width)
 shows how to check the endpoints, keep a copy for later, and release it.
 The header lists the theorems about building an interval separately from

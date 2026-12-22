@@ -195,6 +195,20 @@ library again after a null output. The header must name the capacity
 theorem, use the argument names from the selected authoring route, and
 reject the wrong output type. Neither package should ship GMP.
 
+## Check fixed-width C inputs before a call
+
+```sh
+clients=integrations/guarantees/consumers
+node "$clients/build.mjs" "$work/parties" c parties
+node "$clients/c-parties.mjs" "$work/parties"
+```
+
+Both packages use [Parties.check](Parties.lean) for single groups and tables.
+The [client](parties.c) checks the rejection path, changes the original
+table, calls the function twice, and tries forged, expired, forked, and
+wrong-operation handles. Compare the [recorded results](c-parties-evidence.json)
+with the archive, header, and example hashes from your run.
+
 ## Check intervals in C
 
 Use a C11 compiler, pkg-config, and the native build tools on Linux x86-64.

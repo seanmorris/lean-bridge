@@ -155,6 +155,47 @@ exceeds the seats available. It doesn't prove that the count you supplied
 matches the van. Pass the address of a writable result and check the status
 before reading it. A null result pointer returns `CAPACITY_STATUS_INVALID_ARGUMENT`.
 
+## Check group sizes before booking
+
+Each group needs at least one person. In the
+[Parties example](../../integrations/guarantees/consumers/Parties.lean),
+Lean expresses that rule as a `Subtype` of `UInt32`. C still passes a
+`uint32_t`, so the compiler can’t tell whether the group is empty.
+
+Call `parties_guests` directly to check and count in one step. To check
+the group now and count later, start with a zeroed input:
+
+```c
+#include <parties.h>
+#include <stdio.h>
+
+int main(void) {
+    parties_guests_input group = {0};
+    parties_issue issue = {0};
+    parties_error error = {0};
+    if (parties_guests_try_new(4, &group, &issue, &error) != PARTIES_STATUS_OK) {
+        if (issue.code[0]) fprintf(stderr, "%s at %s\n", issue.code, issue.path);
+        return 1;
+    }
+    uint32_t guests;
+    parties_status counted = parties_guests_call(group, &guests, &error);
+    parties_status dropped = parties_guests_drop(&group);
+    if (counted != PARTIES_STATUS_OK || dropped != PARTIES_STATUS_OK) return 1;
+    printf("Guests besides the leader: %u\n", (unsigned)guests);
+    return 0;
+}
+```
+
+Four people means one leader and three guests. Try zero instead:
+`Parties.check` rejects it, and the example prints `validation.rejected at []`.
+An empty path means the argument itself failed. For a table of groups,
+`parties_rows_try_new` reports `[1,2]` for an empty group in the second
+row, third column. Indices start at zero.
+
+The input owns a copy. Changing the original table won’t affect later
+calls. Create, use, and drop it on the main thread. Dropping it once
+invalidates every copy of the handle. This package uses no GMP integers.
+
 ## Check an interval before calculating its width
 
 An interval has two endpoints. The example package checks that the lower
@@ -231,7 +272,7 @@ but you must still supply valid C pointers and initialize your GMP values.
 
 Look up `intervals_width` in `intervals.h` to see which theorems cover
 construction and which cover the calculation. These extra input handles
-apply to refined copied arguments in the C/GMP interface. They don’t
+apply to refined copied arguments with or without GMP. They don’t
 wrap callbacks, live resources, or result-only checks.
 
 ## Call synchronous IO

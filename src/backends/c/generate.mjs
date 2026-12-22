@@ -664,7 +664,7 @@ const uniqueBy = (items, key) => {
 	});
 };
 
-const emitPublicHeader = (ir, describe) => {
+const emitPublicHeader = (ir, describe, checked) => {
 	const p = prefix(ir);
 	const macro = upper(p);
 	const hash = hashBindingIr(ir);
@@ -831,6 +831,11 @@ const emitPublicHeader = (ir, describe) => {
 			lines.push(`${p}_status ${name}(${publicParameters(ir, variant, help?.names).join(", ")});`);
 			defaultWrappers.push(...cDefaultWrappers(ir, variant, help?.names));
 		}
+	}
+	if(checked)
+	{
+		lines.push("", checked.header);
+		exports.push(...checked.exports);
 	}
 	if(defaultWrappers.length) lines.push("", `#ifndef ${macro}_DISABLE_DEFAULT_ARGUMENTS`
 		, ...defaultWrappers, `#endif /* ${macro}_DISABLE_DEFAULT_ARGUMENTS */`);
@@ -1207,9 +1212,10 @@ export const compileCProjectionModel = ir => {
  *
  * @param model - Closed C projection model produced from Binding IR.
  * @param describe - Optional public header projection for installed C packages.
+ * @param checked - Optional checked input declarations and exported symbols.
  */
-export const renderCProjectionModel = (model, describe = undefined) => {
-	const publicHeader = emitPublicHeader(model.ir, describe);
+export const renderCProjectionModel = (model, describe = undefined, checked = undefined) => {
+	const publicHeader = emitPublicHeader(model.ir, describe, checked);
 	return Object.freeze({
 		exports: Object.freeze([...publicHeader.exports])
 		, files: Object.freeze({
@@ -1255,10 +1261,11 @@ export const assembleCPackageLayout = (model, rendered) => {
  *
  * @param ir - Binding IR document that defines the source types and operations.
  * @param describe - Optional editor help for a consumer-facing header.
+ * @param checked - Optional installed checked input interface.
  */
-export const generateCBindingPackage = (ir, describe = undefined) => {
+export const generateCBindingPackage = (ir, describe = undefined, checked = undefined) => {
 	const model = compileCProjectionModel(ir);
-	const files = assembleCPackageLayout(model, renderCProjectionModel(model, describe));
+	const files = assembleCPackageLayout(model, renderCProjectionModel(model, describe, checked));
 	auditCPackage(ir, files);
 	return files;
 };

@@ -1,0 +1,38 @@
+[
+  {
+    "route": "ordinary",
+    "group": "group_size",
+    "table": "bookings",
+    "receiptSha256": "96c77c18f2739e074e8edc7c6586d4d3d22fd0f635392b4b0f76b49275780072",
+    "archives": [
+      {
+        "bytes": 51332255,
+        "path": "archives/parties-1.0.0-c.tar.gz",
+        "sha256": "57ce65c40a1268e6c9453bf31937e09ba5905fe9b86f2716a44f3857ef63049b"
+      }
+    ],
+    "bindingIrSha256": "d899f32b55a307b16c717fc045e557d471eb0a2de72f66ab8be3d5a1eb7ee491",
+    "headerSha256": "6955e0a295c2d8dc17e6f939ef01cd0952bc84ed69a729082bf0d15dbc24c0cc",
+    "clientSha256": "e0b60b7e909460a2d6d5ab5192305bb7ab62f9d52ea58243a460558d9d958dc4",
+    "guideExampleSha256": "51acb6a98e2bf6dde4b44dbae864639f905dd923248cdb0b24254bf1aca24eb4",
+    "output": "Guests besides the leader: 3"
+  },
+  {
+    "route": "reviewed",
+    "group": "head_count",
+    "table": "groups",
+    "receiptSha256": "a0c40e5bd7c65ebda4b62ba6d5b1b47cc6809b532a4aedb14fc5ab8452561cef",
+    "archives": [
+      {
+        "bytes": 51332929,
+        "path": "archives/parties-1.0.0-c.tar.gz",
+        "sha256": "5a078482306190d2a593a4ec582758d6758d6bd877fd9ecc800f04f2dfe1822a"
+      }
+    ],
+    "bindingIrSha256": "2f93ed9b2a44efa4997248fda994c9a371f7d138e17319e062d4e55783f69c37",
+    "headerSha256": "bbf1d7cb6305b029cdec5041e8f2856cb149700be87bbb3825bb9844b85acaa6",
+    "clientSha256": "e0b60b7e909460a2d6d5ab5192305bb7ab62f9d52ea58243a460558d9d958dc4",
+    "guideExampleSha256": "51acb6a98e2bf6dde4b44dbae864639f905dd923248cdb0b24254bf1aca24eb4",
+    "output": "Guests besides the leader: 3"
+  }
+]
