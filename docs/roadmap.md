@@ -181,6 +181,8 @@ and release your own pointer before the task finishes.
 The [C# interval example](consume/dotnet.md#check-an-interval-before-using-it)
 shows how to find a reversed pair of endpoints in a table. You can fix the
 table without changing a calculation you saved earlier.
+The [seat reservation examples](consume/dotnet.md#reserve-seats) show when
+an ordinary C# integer is enough and when Lean checks an extra rule.
 
 ### Type conversions
 

@@ -96,6 +96,56 @@ Hover over `Api.Width` in a C# editor that reads XML documentation.
 The theorems about constructing an interval are separate from the theorem
 about its width. The package includes the XML next to the assembly.
 
+### Reserve seats
+
+The [Capacity example](../../integrations/guarantees/consumers/Capacity.lean)
+uses Lean's `UInt32`. In C# both arguments are ordinary `uint` values.
+Use the local `capacity` package at version `[1.0.0]`.
+
+```csharp
+using System;
+using LeanBridge.Capacity;
+
+uint seats = Api.Reserve(10, Api.EmptyVan());
+Console.WriteLine($"Seats reserved: {seats}");
+```
+
+Ten people want a ride in an eight-seat van, so this prints
+`Seats reserved: 8`. The documentation for `Reserve` points to
+`Capacity.fits`, which proves the reservation can't exceed the
+available seats. Any two `uint` values are valid inputs. There's
+no separate input check.
+
+### Check a table of groups
+
+The [Parties example](../../integrations/guarantees/consumers/Parties.lean)
+also uses `uint`, but each group must include a leader. Use the local
+`parties` package at version `[1.0.0]`. How many guests does each leader bring?
+
+```csharp
+using System;
+using LeanBridge.Parties.Checked;
+
+uint[][] sizes = [[4, 1], [3, 8]];
+if (RowsInput.TryCreate(sizes, out var groups, out var problem))
+{
+    uint[][] guests = groups.Call();
+    Console.WriteLine($"Guests in the last group: {guests[1][1]}");
+}
+else if (problem.Path is [int row, int column])
+{
+    Console.WriteLine($"Check row {row + 1}, column {column + 1}.");
+}
+else
+{
+    Console.WriteLine(problem.Kind);
+}
+```
+
+The last group has seven guests and one leader. Replace `8` with `0`
+and the check reports `Check row 2, column 2.` We add one to each index
+because the person reading the table counts from one.
+
 ### Call synchronous IO
 
 A NuGet release marked `native-dotnet-io-v1` exposes ordinary C# methods.

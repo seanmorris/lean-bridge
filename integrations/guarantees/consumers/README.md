@@ -515,6 +515,22 @@ checks nested error paths, copy limits, and recovery. It also tries to
 bypass the constructor. The [results](dotnet-intervals-evidence.json)
 record the argument names, archive hashes, and output for both authoring routes.
 
+## Check fixed-width integers in C#
+
+With the same prerequisites as the interval client, run:
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/dotnet-fixed
+node "$clients/build.mjs" "$out" nuget capacity parties
+node "$clients/dotnet-fixed.mjs" "$out"
+```
+
+The [client](dotnet-fixed.mjs) runs both [seat examples](../../../docs/consume/dotnet.md#reserve-seats)
+and checks the argument names in the installed XML. A negative seat count
+fails to compile. Zero fits in a `uint`, but Lean rejects it as a group size.
+The [results](dotnet-fixed-evidence.json) cover both authoring routes.
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the
