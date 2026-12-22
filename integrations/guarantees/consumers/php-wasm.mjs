@@ -21,13 +21,14 @@ const examples = {
 assert.ok(Object.hasOwn(examples, name));
 const [module, probe] = examples[name];
 const file = module === "LeanOwnedAggregates" ? "ownership" : name;
-const original = await readFile(new URL("./php-" + file + ".php", import.meta.url), "utf8");
+const audit = process.argv[5] === "--audit";
+const original = await readFile(new URL(audit ? "rejections.php" : "./php-" + file + ".php", import.meta.url), "utf8");
 const source = mode => {
 	const code = original.replace(/declare\(strict_types=[01]\);/u, "declare(strict_types=" + (mode === "strict" ? 1 : 0) + ");")
 		.replace(/^require .+vendor\/autoload\.php';$/mu, "$argv = ['example','" + route + "','" + name + "'];\n"
 			+ "if (PHP_INT_SIZE !== 4) throw new RuntimeException('Expected 32-bit PHP');");
 	assert.ok(code.includes("$argv = ") && !code.includes("vendor/autoload.php"));
-	if(name === "intervals") return code + `
+	if(!audit && name === "intervals") return code + `
 $low = N::of('2147483647');
 $high = N::of('6442450943');
 $wide = WidthInput::create(new Interval($low, $high));

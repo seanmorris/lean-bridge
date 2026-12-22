@@ -43,6 +43,7 @@ try
 	assert.deepEqual(api, execFileSync("unzip", ["-p", zip, "src/Api.php"]));
 	const source = ownership ? "ownership" : route ? example : "names";
 	const client = await readFile(new URL("./php-" + source + ".php", import.meta.url), "utf8");
+	const audit = process.argv[5] === "--audit" ? await readFile(new URL("rejections.php", import.meta.url), "utf8") : null;
 	assert.match(client, /^<\?php\ndeclare\(strict_types=0\);/u);
 	const calls = [];
 	for(const strict of [0, 1])
@@ -53,6 +54,15 @@ try
 			"-d", "ffi.enable=true", "client.php", ...route ? [route, example] : []
 		], { cwd, encoding: "utf8" });
 		const call = { strict, clientSha256: sha256(code), ...JSON.parse(result) };
+		if(audit)
+		{
+			const probe = audit.replace("strict_types=0", "strict_types=" + strict);
+			await writeFile(join(cwd, "reject.php"), probe);
+			const checks = execFileSync(process.env.LEAN_BRIDGE_PHP ?? "php", [
+				"-d", "ffi.enable=true", "reject.php", route, example
+			], { cwd, encoding: "utf8" });
+			call.audit = { probeSha256: sha256(probe), ...JSON.parse(checks) };
+		}
 		if(example === "callbacksubtypes")
 		{
 			const original = await readFile(new URL("../../../tests/fixtures/callback-subtype-consumers/php-native.php", import.meta.url), "utf8");

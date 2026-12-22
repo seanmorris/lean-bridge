@@ -57,6 +57,11 @@ In [React](javascript-typescript.md#load-from-an-effect), cleanup released ticke
 
 The [native PHP example](php.md#read-a-function-signature-in-your-editor) shows how to find the Lean rule behind a named argument. Both weak and strict callers rejected the wrong PHP type and a negative input where Lean requires a natural number.
 
+The [PHP audit](../integrations/guarantees/consumers/README.md#audit-rejected-php-calls)
+compares native PHP and PHP-Wasm on eight packages. It checks that
+changing the loading mode or installing through Composer doesn't change
+which inputs the package rejects.
+
 You can also [check an interval before calculating its width](php.md#check-an-interval-before-calculating-its-width). The native FFI and PHP-Wasm examples identify the exact field in a nested list and accept the next valid input. The 32-bit example uses `BigInteger` to calculate a width of 4,294,967,296.
 
 The [PHP callback example](php.md#check-a-callback-before-passing-it-to-lean) shows when a callback runs in native PHP and PHP-Wasm. You can check the fallback without calling your function. If the function later returns an invalid value, PHP tells you the reply failed.

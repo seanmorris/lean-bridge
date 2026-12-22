@@ -206,6 +206,37 @@ The [callback results](php-wasm-callbacksubtypes-evidence.json) also show
 which argument Lean rejected inside a list passed to a returned function.
 The client corrects the input, calls the same function again, and closes it.
 
+## Audit rejected PHP calls
+
+Use the releases built above. Each command takes the ordinary and reviewed
+versions of each example in that order. The braces below use Bash expansion.
+
+```bash
+clients=integrations/guarantees/consumers
+for profile in php-native php-wasm; do
+  out=build/php-inputs
+  if [[ $profile == php-wasm ]]; then out=build/php-wasm-example; fi
+  node "$clients/php-rejections.mjs" "$profile" \
+    "$out"/{ordinary,reviewed}/intervals/release \
+    "$out"/{ordinary,reviewed}/borrow/release \
+    "$out"/{ordinary,reviewed}/transfer/release \
+    "$out"/{ordinary,reviewed}/callbacksubtypes/release
+done
+```
+
+The [client](rejections.php) distinguishes three kinds of mistakes. PHP
+rejects an unknown argument name or the wrong type. Lean rejects an interval
+whose upper bound is too small. The package rejects a ticket after its
+owner releases it. The client then checks that a valid call still works,
+that a retained ticket still refers to the right value, and that a bad
+callback fallback never invokes the callback.
+
+The [audit](php-rejections.mjs) compares weak and strict callers and reruns
+the original examples against their recorded results. The [native results](php-native-rejections-evidence.json)
+list both callers. The [PHP-Wasm results](php-wasm-rejections-evidence.json)
+record the shared observations only after Node and Chromium agree across
+the loading modes and installations described above.
+
 ## Check fixed-width integers in C
 
 ```sh
