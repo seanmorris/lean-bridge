@@ -24,7 +24,7 @@ import { ownedCInputTransfers } from "./owned-transfers.mjs";
  * @param backend - Internal transport implementation over the same native layout.
  */
 export const generateOwnedCPackage = (options, backend = null) => {
-	const generated = generateOwnedNativeValueAdapters({ ...options, cInputChecks: !backend });
+	const generated = generateOwnedNativeValueAdapters({ ...options, cInputChecks: !backend || backend.inputChecks === true });
 	const hasTransfers = generated.layout.functions.some(item => item.transfers?.length);
 	const hasExportAnchors = generated.layout.functions.some(item => item.anchor !== undefined);
 	const hasCallbackAnchors = generated.layout.callbacks.some(item => item.anchor !== undefined);

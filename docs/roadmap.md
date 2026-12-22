@@ -298,6 +298,10 @@ argument. The [group example](../integrations/guarantees/consumers/README.md#che
 checks what happens when two functions apply different rules to
 the same number.
 
+The [ticket examples](consume/wit-wasi.md#check-a-ticket-before-handing-it-over)
+show how to check ownership before a call. You can borrow a ticket
+or hand it over. Only the second operation consumes its owner.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

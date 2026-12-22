@@ -31,6 +31,7 @@ export const generateOwnedWitPackage = (options, componentBytes, settings = {}) 
 	const valueCopies = callbackAnchors || ownedCProjectionRequiresValueCopies(values);
 	const generated = generateOwnedCPackage({ ...options, ...valueCopies ? { valueCopies: true } : {} }, {
 		publicPrefix: ownedWitPublicPrefix
+		, inputChecks: true
 		, transferredInputs: options.transferredInputs === true
 		, anchoredResults: options.anchoredResults === true
 		, receiverExports: options.receiverExports === true
@@ -43,7 +44,7 @@ export const generateOwnedWitPackage = (options, componentBytes, settings = {}) 
 				, callbackResultAnchors: options.callbackResultAnchors
 			});
 			if(generated.layout.header !== model.layout.header) throw new TypeError("Owned WIT and native value layouts must match");
-			return renderOwnedWitSession(model, componentBytes);
+			return renderOwnedWitSession(model, componentBytes, generated.inputChecks);
 		}
 	});
 	return { ...generated, model };

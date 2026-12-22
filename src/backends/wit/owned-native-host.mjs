@@ -13,9 +13,10 @@ import { renderOwnedWitNativeResources } from "./owned-native-resources.mjs";
  *
  * @param model - Owned WIT projection of the same IR as owned-values-codec.h.
  * @param options - Internal embedding options.
+ * @param options.inputChecks - The embedded native functions take a validation flag.
  * @param options.inlineNative - The embedding already emitted native adapters.
  */
-export const renderOwnedWitNativeHost = (model, { inlineNative = false } = {}) => {
+export const renderOwnedWitNativeHost = (model, { inlineNative = false, inputChecks = false } = {}) => {
 	const table = new Map(model.layout.nodes.map(node => [node.id, node]));
 	const bodies = model.functions.map((fn, index) => {
 		const native = fn.resource ? model.layout.callbacks.find(item => item.id === fn.resource.id)
@@ -42,7 +43,7 @@ ${native.parameters.map((id, i) => `  if (!ow_decode_${table.get(id).index}_${na
     (void)ow_native_status(host, input.scope.memory.failure ? (int)input.scope.memory.failure : LB_OWNED_INVALID);
     failure = wasmtime_error_new("Invalid owned WIT input, expired resource or conversion limit"); goto done;
   }`).join("\n")}
-  status = ${native.symbol}(host->native, ${[...native.parameters.map((_, i) => `&arg${i}`), ...native.transfers?.length ? ["host->input_transfers"] : [], ...native.anchor !== undefined ? ["host->input_anchor"] : [], "&value", "&owner"].join(", ")});
+  status = ${native.symbol}(host->native, ${[...native.parameters.map((_, i) => `&arg${i}`), ...native.transfers?.length ? ["host->input_transfers"] : [], ...native.anchor !== undefined ? ["host->input_anchor"] : [], "&value", "&owner", ...inputChecks ? ["0"] : []].join(", ")});
   if (status) {
     (void)ow_native_status(host, status);
     if (status == OV_RESULT) lean_bridge_native_runtime_retire();

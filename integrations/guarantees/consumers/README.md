@@ -1152,6 +1152,30 @@ on the same saved group of four should return five each time.
 Compare the [bounds results](wit-bounds-evidence.json) and
 [group results](wit-parties-evidence.json).
 
+## Check ticket ownership in WIT
+
+The [runner](wit-owned.mjs) compiles the [ticket client](tickets.c)
+against the generated Wasmtime header in a relocated installation.
+Run it once for each ownership rule:
+
+```sh
+clients=integrations/guarantees/consumers
+for example in transfer borrow; do
+  out="build/wit-$example"
+  node "$clients/build.mjs" "$out" wit-wasi "$example"
+  node "$clients/wit-owned.mjs" "$out" "$example"
+done
+```
+
+The package named `ticket-borrow` uses a longer name because WIT
+reserves the word `borrow`. Both examples check the public parameter
+names, reject incorrect owner arguments at compile time, and run the
+[guide example](../../../docs/consume/wit-wasi.md#check-a-ticket-before-handing-it-over).
+The client checks expired views, repeated identities in a record,
+failed transfers, and recovery after a callback fails. See the
+[transfer results](wit-transfer-evidence.json) and
+[borrow results](wit-borrow-evidence.json).
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

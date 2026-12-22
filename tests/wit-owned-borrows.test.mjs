@@ -31,6 +31,19 @@ test("WIT borrow CI requires every enabled runtime and installed report", async 
 		assert.throws(() => assertOwnedWitBorrowCi(workflow.replace(removed, ""), manifest));
 });
 
+test("public WIT names follow the borrowed and moved inputs without moving their ownership slots", () => {
+	const ir = ownedRustBorrowReviewedIr();
+	const d = ir.declarations.find(item => item.name === "mixedTicket");
+	d.source.extensions["lean-lang.org/parameter-names"] = ["keptTicket", "movedTicket"];
+	const model = compileOwnedWitGraphModel(ir, {}, { transferredInputs: true, anchoredResults: true });
+	const api = model.wit.split("interface api {")[1];
+	assert.ok(api.includes("mixed-ticket: func(kept-ticket: borrow<identity-ticket>, moved-ticket: own<identity-ticket>)"));
+	assert.ok(api.includes("Keep the owner of kept-ticket alive while using the result."));
+	assert.ok(api.includes("Once Lean receives moved-ticket, its owner is consumed"));
+	assert.equal(model.manifest.graph.resultAnchors.find(item => item.bindingId === d.id).parameter, 0);
+	assert.deepEqual(model.manifest.graph.inputTransfers.find(item => item.bindingId === d.id).parameters, [1]);
+});
+
 test("WIT borrowed results require explicit original-owner capability", () => {
 	const ir = ownedRustBorrowReviewedIr();
 	assert.throws(() => compileOwnedWitGraphModel(ir, {}, { transferredInputs: true }), /explicit output leases/u);

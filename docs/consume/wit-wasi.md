@@ -595,6 +595,39 @@ This API does not expose raw Wasmtime handles or custom caller-owned stores.
 The supplied component requires its native host, not a standalone WASI runtime.
 This resource profile has no retained or asynchronous host callbacks; see [give a task a host callback](#give-a-task-a-host-callback).
 
+### Check a ticket before handing it over
+
+The [ticket examples](../../integrations/guarantees/consumers/README.md#check-ticket-ownership-in-wit)
+give the same function two different ownership rules. In the `transfer`
+package, `retain-ticket` takes `own<identity-ticket>`. In `ticket-borrow`,
+it takes `borrow<identity-ticket>`. Check which package you installed
+before deciding whether to pass the owner or its address.
+
+Suppose you have a ticket and its owner from `new_ticket` above. The
+Wasmtime header for `transfer` lets you check the pair before you move it:
+
+```c
+owned_aggregates_wasmtime_ticket_t moved = NULL;
+owned_aggregates_wasmtime_result *moved_owner = NULL;
+int status = owned_aggregates_wasmtime_retain_ticket_check(
+    session, ticket, ticket_owner);
+if (!status) {
+    status = owned_aggregates_wasmtime_retain_ticket(
+        session, ticket, &ticket_owner, &moved, &moved_owner);
+}
+```
+
+The check reads `ticket_owner`. It doesn't run the operation or invoke
+a callback. The operation checks again because an owner can expire
+between calls. If the owner belongs to another ticket, the call fails
+and leaves both tickets alone. Once Lean receives the ticket, the
+adapter clears `ticket_owner`, even if a callback later fails. Release
+each remaining non-null owner when you're finished.
+
+With `ticket-borrow`, pass `ticket_owner` to both functions. The
+returned view depends on that owner. A successful check doesn't
+extend its lifetime.
+
 ### Borrowed results
 
 An export can return a value whose lifetime follows one input owner. Its generated

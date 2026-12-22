@@ -21,8 +21,8 @@ const text = file => readFile(file, "utf8");
  */
 export async function exerciseSdk(release, name, libraries, exercise, language = "c")
 {
-	assert.ok(["c", "cpp"].includes(language));
-	const cpp = language === "cpp", compiler = cpp ? "c++" : "cc";
+	assert.ok(["c", "cpp", "wit-wasi"].includes(language));
+	const cpp = language === "cpp", wit = language === "wit-wasi", compiler = cpp ? "c++" : "cc";
 	const { receipt, result } = await readVerifiedPackageSetReceipt({
 		receiptPath: join(release, "package-set-receipt.json")
 	});
@@ -46,7 +46,7 @@ export async function exerciseSdk(release, name, libraries, exercise, language =
 		await rename(join(workspace, paths[0]), sdk);
 		const manifest = JSON.parse(await text(join(sdk, "lean-bridge-package.json")));
 		await verifyNativeFiles(sdk, manifest.files);
-		assert.equal(manifest.pkgConfig, name);
+		assert.equal(manifest.pkgConfig, wit ? name + "-wit" : name);
 		assert.equal(manifest.bindingIrSha256, receipt.profiles[0].bindingIrSha256);
 		const delivery = ["native-" + language + "-io-v1", "native-" + language + "-task-v1"].includes(pkg.profile);
 		const gmp = delivery ? !cpp && manifest.exactIntegers : manifest.ownedValues || libraries.some(lib => lib.endsWith("_gmp.so"));
@@ -59,11 +59,13 @@ export async function exerciseSdk(release, name, libraries, exercise, language =
 		const options = [cpp ? "-std=c++20" : "-std=c11", "-Wall", "-Wextra", "-Werror"];
 		const bin = await prepareSdkBin(join(workspace, "deployment"), sdk);
 		const build = async (program, source, status = 0, defines = []) => {
-			const file = program + "." + language, exe = join(bin, program);
+			const file = program + "." + (wit ? "c" : language), exe = join(bin, program);
 			await writeFile(join(workspace, file), source);
 			run(compiler, [...options, ...defines, file, ...flags, "-pthread", ...delivery ? ["-ldl"] : [], "-o", exe]);
 			await assertSdkLibraries(run("ldd", [exe]).stdout, sdk, [
-				...libraries, ...components.map(path => path.slice(4))
+				...libraries
+				, ...wit ? ["libwasmtime.so"] : []
+				, ...components.map(path => path.slice(4))
 				, ...gmp ? ["libgmp.so.10"] : []
 				, "liblean_bridge_native.so", "libleanshared.so"
 			]);
@@ -72,7 +74,7 @@ export async function exerciseSdk(release, name, libraries, exercise, language =
 			return app.stdout.trim();
 		};
 		const reject = async (source, expected = /incompatible type|incompatible pointer type/) => {
-			const file = "wrong." + language;
+			const file = "wrong." + (wit ? "c" : language);
 			await writeFile(join(workspace, file), source);
 			const probe = run(compiler, [...options, "-fsyntax-only", file, ...flags], 1);
 			assert.ok(probe.stderr.includes(file));

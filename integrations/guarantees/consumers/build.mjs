@@ -427,7 +427,7 @@ for(const route of ["ordinary", "reviewed"])
 		if(native && !pythonMeters.includes(name))
 		{
 			config ??= await read(join(projectRoot, configPath));
-			const prefix = target === "maven" ? "org.leanbridge:" : target === "php-native" ? "example/" : target === "pypi" && effects.includes(name) ? "lean-" : "";
+			const prefix = target === "wit-wasi" && name === "borrow" ? "ticket-" : target === "maven" ? "org.leanbridge:" : target === "php-native" ? "example/" : target === "pypi" && effects.includes(name) ? "lean-" : "";
 			config.targets = { [target]: target === "cpan"
 				? { module: "LeanBridge::" + name[0].toUpperCase() + name.slice(1), version: "1.000" }
 				: { name: prefix + name, version: "1.0.0" } };

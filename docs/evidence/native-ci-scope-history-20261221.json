@@ -1416,7 +1416,7 @@
       "previousSha256": "b4f6805a14b6127bea1ebb6373d955f97cfface3fd6a1567380dc081d2b7bf79"
     },
     {
-      "currentSha256": "937be20cd68ae5fb7457e87c60cfc20db43795398cdcbd8cbf1a17fa2c3d4013",
+      "currentSha256": "6fbe3d5f4382cc1ffd66a671a4d06b345af05008651b3b68b75890d5b630ea82",
       "edits": [
         {
           "current": "",
@@ -1429,9 +1429,14 @@
           "start": 4465
         },
         {
+          "current": "### Check a ticket before handing it over\n\nThe [ticket examples](../../integrations/guarantees/consumers/README.md#check-ticket-ownership-in-wit)\ngive the same function two different ownership rules. In the `transfer`\npackage, `retain-ticket` takes `own<identity-ticket>`. In `ticket-borrow`,\nit takes `borrow<identity-ticket>`. Check which package you installed\nbefore deciding whether to pass the owner or its address.\n\nSuppose you have a ticket and its owner from `new_ticket` above. The\nWasmtime header for `transfer` lets you check the pair before you move it:\n\n```c\nowned_aggregates_wasmtime_ticket_t moved = NULL;\nowned_aggregates_wasmtime_result *moved_owner = NULL;\nint status = owned_aggregates_wasmtime_retain_ticket_check(\n    session, ticket, ticket_owner);\nif (!status) {\n    status = owned_aggregates_wasmtime_retain_ticket(\n        session, ticket, &ticket_owner, &moved, &moved_owner);\n}\n```\n\nThe check reads `ticket_owner`. It doesn't run the operation or invoke\na callback. The operation checks again because an owner can expire\nbetween calls. If the owner belongs to another ticket, the call fails\nand leaves both tickets alone. Once Lean receives the ticket, the\nadapter clears `ticket_owner`, even if a callback later fails. Release\neach remaining non-null owner when you're finished.\n\nWith `ticket-borrow`, pass `ticket_owner` to both functions. The\nreturned view depends on that owner. A successful check doesn't\nextend its lifetime.\n\n",
+          "previous": "",
+          "start": 40473
+        },
+        {
           "current": "### Value-indexed checked records\n\nClosed `Bool`, `String`, and `Nat` indices are compile-time metadata; they do\nnot become WIT fields. Pass only the generated record's payload fields. `Nat`\npayloads use exact little-endian `list<u32>` limbs, including values wider than\n64 bits. Full components apply the selected Lean constructor at each input\nsite, preserve rejected caller values, and recover on the next valid call.\nResults and standalone result-only components expose the same payload records\nwithout proof fields or checked-input metadata.\n\nThe [hosted installed acceptance](../evidence/checked-record-value-index-wit-promotion-20261020.md)\ncovers ordinary and independently reviewed packages, full and result-only\nAPIs, offline installation, source-free caller replay, and physical relocation\nthrough Wasmtime 42.0.1 at the glibc 2.38 package floor.\n\n### Subtypes in copied records\n\nUse the generated WIT record fields and active variant case to pass a `Subtype`\ninside a copied record, variant, alias, or nested container. A checked field\ntakes its primitive's WIT value: the `unit` enum for `Unit`, `bool`, `u8` to\n`u64` and `s8` to `s64` for fixed-width integers, exact little-endian `list<u32>`\nlimbs for `Nat` including values wider than 64 bits, a sign-and-limbs record for\n`Int`, `f32` and `f64`, `string`, `list<u8>` for `ByteArray`, `char`, and `u64`\nor `s64` for `USize` and `ISize` because the tested packages run on a 64-bit\nnative host. Do not supply proof fields. Each input site retains the author's\nselected checked Lean constructor, including different normalizing choices for\nthe same record. Only the active case runs its constructors. Rejection preserves\nyour inputs; a later valid call can use the same package. Copied results project\nexisting Lean values without an input constructor selection.\n\nThe [original nominal checks](../evidence/nominal-subtype-wit-promotion-20261013.md)\ncover Nat fields, aliases, mixed Fin guards and constructor-free results. The\n[expanded installed checks](../evidence/nominal-primitive-subtype-wit-20261015/index.json)\ncover all nineteen primitive bases: `Unit`, `Bool`, unsigned and signed\nfixed-width integers, `Nat`, `Int`, `Float32`, `Float`, `String`, `ByteArray`,\n`Char`, `USize`, and `ISize`.\n\nOrdinary-source and independently reviewed packages,\nincluding standalone result-only APIs, reproduce complete archives from two\nauthor roots, install offline after deleting those roots, and execute one\ncompiled public C caller before and after relocating the installation. Caller\ncompilation inputs are removed before execution. Generated package sources\nremain installed.\n\nCalls cross the actual Component Model adapter, which requires\nthe packaged native Lean host with 64-bit machine words. The full API checks\nper-site constructor selection and normalization, fixed-width wrapping, signed\nzero, refused non-finite floats, Unicode scalars, embedded NUL text, binary\nbytes, active branches, mixed `Fin` guards, host-level shape and encoding\nrefusals, exact rejection paths, caller snapshots and recovery. The runs use\nWasmtime 42.0.1 and wasm-tools 1.245.1 on Linux x64/glibc 2.36 with an explicit\n2.36 package floor; the retained archive records a 2 GiB memory floor and a\nlocal load-admission ceiling of 8.\n\nThe [required WIT workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nominal-primitive-subtype-wit.yml)\nruns those four selections on the pinned Wasmtime 42.0.1 C API. The local\narchive does not establish its hosted glibc 2.38 result. Retained or asynchronous refined callbacks, owned callback positions, recursive graphs, dependent Subtypes, generic Subtypes beyond the closed `GenericNat` alias,\nplus constructor/source entry counts, remain separate work.\n\nThe [hosted generic-Subtype matrix](../evidence/generic-subtype-promotion-20261023.md) installs the closed `GenericNat` alias of `GenericCarrier Nat` on ordinary-source and reviewed-IR packages across the sixteen non-PHP-Wasm consumer profiles. Its selected `Positive` field crosses as a proof-erased value beside a retained `Nat` marker, and the two named specializations keep their distinct `plusOne` and `plusTwo` constructors. Rejection preserves the caller record, a later valid call recovers, and copied results carry no constructor. PHP-Wasm, open generic host types, arbitrary type arguments or predicates, generic `Fin` fields, callback and owned positions, recursive generic graphs, dispatch cost and memory remain outside this evidence.\n\n",
           "previous": "",
-          "start": 54038
+          "start": 55497
         }
       ],
       "path": "docs/consume/wit-wasi.md",
@@ -1639,7 +1644,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "2cafeb3cde8c0c41894587d8f07f66f2bc604c7a5b9d381a18c93c8f17445325",
+      "currentSha256": "236a819caa78002641f3776538987d4d41b1caec04fe29d943adb2b5a8765eeb",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -2587,7 +2592,7 @@
           "start": 168689
         },
         {
-          "current": "          \"sha256\": \"937be20cd68ae5fb7457e87c60cfc20db43795398cdcbd8cbf1a17fa2c3d4013\"\n",
+          "current": "          \"sha256\": \"6fbe3d5f4382cc1ffd66a671a4d06b345af05008651b3b68b75890d5b630ea82\"\n",
           "previous": "          \"sha256\": \"01184b3e64329202a15f249d48af61d611fcea4a5be4562c4f8b1f410ab414af\"\n",
           "start": 168843
         },
@@ -8957,7 +8962,7 @@
           "start": 1417330
         },
         {
-          "current": "          \"sha256\": \"937be20cd68ae5fb7457e87c60cfc20db43795398cdcbd8cbf1a17fa2c3d4013\"\n",
+          "current": "          \"sha256\": \"6fbe3d5f4382cc1ffd66a671a4d06b345af05008651b3b68b75890d5b630ea82\"\n",
           "previous": "          \"sha256\": \"01184b3e64329202a15f249d48af61d611fcea4a5be4562c4f8b1f410ab414af\"\n",
           "start": 1417659
         },
@@ -13190,42 +13195,42 @@
       "previousSha256": "7094b832173c6583556af10b86d94313b6be690424a9bc87c102e14928d6931c"
     },
     {
-      "currentSha256": "6a3e0098a1ca67da5306e9f16310f4495a4cb746aa21d4b0c95fbdf95f2782a1",
+      "currentSha256": "ab627a90ea0d42b5dde7b0ef746592d293cc2e1bb217fcd4d9689f499f760053",
       "edits": [
         {
-          "current": "\tconst generated = generateOwnedNativeValueAdapters({ ...options, cInputChecks: !backend });\n",
+          "current": "\tconst generated = generateOwnedNativeValueAdapters({ ...options, cInputChecks: !backend || backend.inputChecks === true });\n",
           "previous": "\tconst generated = generateOwnedNativeValueAdapters(options);\n",
           "start": 1438
         },
         {
           "current": "\t\t, inputChecks: generated.inputChecks\n",
           "previous": "",
-          "start": 3229
+          "start": 3261
         },
         {
           "current": "\t\tconst check = values.checks?.has(item.cName);\n\t\tconst mode = check ? \"validate_only\" : \"0\";\n\t\tconst dispatch = \"oc_run_\" + item.cName;\n\t\tconst signature = check\n\t\t\t? \"static \" + values.signature({ ...item, cName: dispatch }).slice(0, -1) + \", int validate_only)\"\n\t\t\t: values.signature(item);\n\t\tsource.push(signature + \" {\"\n",
           "previous": "\t\tsource.push(values.signature(item) + \" {\"\n",
-          "start": 12801
+          "start": 12833
         },
         {
           "current": "\t\t\t, `  if (!status) status = ${symbol}(${context}, ${[...params.map((_, i) => `&raw${i}`), ...transfers.length ? [\"&transfer\"] : [], ...item.anchor !== undefined ? [\"&anchor\"] : [], \"&returned\", \"&result_owner->native\", ...generated.inputChecks && !local ? [mode] : []].join(\", \")});`\n",
           "previous": "\t\t\t, `  if (!status) status = ${symbol}(${context}, ${[...params.map((_, i) => `&raw${i}`), ...transfers.length ? [\"&transfer\"] : [], ...item.anchor !== undefined ? [\"&anchor\"] : [], \"&returned\", \"&result_owner->native\"].join(\", \")});`\n",
-          "start": 15414
+          "start": 15446
         },
         {
           "current": "\t\t\t, check ? \"  if (!status && !validate_only) {\" : \"  if (!status) {\"\n",
           "previous": "\t\t\t, \"  if (!status) {\"\n",
-          "start": 15863
+          "start": 15895
         },
         {
           "current": "\t\t\t, `  status = oc_result_finish(result_owner, &output, status, ${check ? \"validate_only ? NULL : owner\" : \"owner\"});`\n\t\t\t, check ? \"  if (!status && !validate_only) *out = converted;\" : \"  if (!status) *out = converted;\"\n\t\t\t, `  return (${p}_status)status;`, \"}\");\n\t\tif(check)\n\t\t{\n\t\t\tconst args = only => params.flatMap((_, i) => [\n\t\t\t\t\"a\" + i\n\t\t\t\t, ...transfers.includes(i) ? [(only ? \"&\" : \"\") + \"a\" + i + \"_owner\"] : []\n\t\t\t\t, ...item.anchor === i ? [\"a\" + i + \"_owner\"] : []\n\t\t\t]).join(\", \");\n\t\t\tsource.push(values.signature(item) + \" {\"\n\t\t\t\t, `  return ${dispatch}(session, ${args(false)}, out, owner, 0);`, \"}\"\n\t\t\t\t, values.signature(item, [], true) + \" {\"\n\t\t\t\t, `  ${result.cName} out = {0}; ${p}_result *owner = NULL;`\n\t\t\t\t, `  return ${dispatch}(session, ${args(true)}, &out, &owner, 1);`, \"}\");\n\t\t}\n",
           "previous": "\t\t\t, \"  status = oc_result_finish(result_owner, &output, status, owner);\"\n\t\t\t, \"  if (!status) *out = converted;\", `  return (${p}_status)status;`, \"}\");\n",
-          "start": 16390
+          "start": 16422
         },
         {
           "current": "\t\t\t, \"internal/owned-leases.h\": hasAnchors || (hasTransfers && generated.inputChecks)\n\t\t\t\t? ownedAggregateTransferRuntime({ anchoredResults: hasAnchors, inputChecks: generated.inputChecks })\n\t\t\t\t: hasTransfers ? ownedAggregateTransferLeaseSource : ownedAggregateLeaseSource\n",
           "previous": "\t\t\t, \"internal/owned-leases.h\": hasAnchors ? ownedAggregateTransferRuntime({ anchoredResults: true }) : hasTransfers ? ownedAggregateTransferLeaseSource : ownedAggregateLeaseSource\n",
-          "start": 17418
+          "start": 17450
         }
       ],
       "path": "src/backends/c/owned-package.mjs",
@@ -18173,6 +18178,111 @@
       "previousSha256": "29084649b5843a4378f51dcc401c4cf78e749fd2fc7273165f4c7c79f9db0718"
     },
     {
+      "currentSha256": "0464621708d11a835bdebf81674f6448ffdc60b2cd5fbdbe786b3aa4177e1452",
+      "edits": [
+        {
+          "current": "import { witHelp, witSlots } from \"./editor.mjs\";\n",
+          "previous": "",
+          "start": 582
+        },
+        {
+          "current": "\t\tconst original = ir.declarations.find(d => d.id === declaration.id);\n\t\tconst slots = witSlots(original, reserved);\n\t\tconst entry = fn(declaration, declaration.name, slots\n\t\t\t? parameters.map((site, i) => ({ ...site, name: slots[i] }))\n\t\t\t: parameters, declaration.result);\n\t\tif(slots)\n\t\t{\n\t\t\tentry.help = witHelp(ir, { ...entry, declaration: original });\n\t\t\tfor(const i of transfers.find(f => f.id === declaration.id)?.transfers ?? [])\n\t\t\t\tentry.help += \"  /// Once Lean receives \" + slots[i] + \", its owner is consumed even if the call later fails.\\n\";\n\t\t\tconst anchor = anchors.find(f => f.id === declaration.id)?.anchor;\n\t\t\tif(anchor !== undefined) entry.help += \"  /// Keep the owner of \" + slots[anchor] + \" alive while using the result.\\n\";\n\t\t}\n\t\treturn entry;\n",
+          "previous": "\t\treturn fn(declaration, declaration.name, parameters, declaration.result);\n",
+          "start": 4846
+        },
+        {
+          "current": "\tconst signatures = functions.map(fn => `${fn.help ?? \"\"}  ${identifier(fn.witName)}: func(${fn.parameters.map(parameter => `${identifier(parameter.witName)}: ${parameter.copy.wit}`).join(\", \")}) -> ${fn.resultCopy.wit};`).join(\"\\n\");\n",
+          "previous": "\tconst signatures = functions.map(fn => `  ${identifier(fn.witName)}: func(${fn.parameters.map(parameter => `${identifier(parameter.witName)}: ${parameter.copy.wit}`).join(\", \")}) -> ${fn.resultCopy.wit};`).join(\"\\n\");\n",
+          "start": 6146
+        }
+      ],
+      "path": "src/backends/wit/owned-graph-model.mjs",
+      "previousSha256": "4ee7237206fa48af6ffb59c737250d96d8071e291b9dd526eb72afefd43ef729"
+    },
+    {
+      "currentSha256": "965773620900affa07a6d8c5841946365e6877356ce83ea9c9793efcb663de59",
+      "edits": [
+        {
+          "current": "\t\t, ...[...values.checks ?? []].map(name => name + \"_check\")\n",
+          "previous": "",
+          "start": 2121
+        }
+      ],
+      "path": "src/backends/wit/owned-host-evidence.mjs",
+      "previousSha256": "f97a7557400f108e45a69b8451d27f2cfce46e34e695e145c89c6d8dc57d6b08"
+    },
+    {
+      "currentSha256": "2dd58862f2fb8ec6778d3a5267c64f627e007446dbdb06815e4b299bbd1349de",
+      "edits": [
+        {
+          "current": " * @param options.inputChecks - The embedded native functions take a validation flag.\n",
+          "previous": "",
+          "start": 622
+        },
+        {
+          "current": "export const renderOwnedWitNativeHost = (model, { inlineNative = false, inputChecks = false } = {}) => {\n",
+          "previous": "export const renderOwnedWitNativeHost = (model, { inlineNative = false } = {}) => {\n",
+          "start": 792
+        },
+        {
+          "current": "  status = ${native.symbol}(host->native, ${[...native.parameters.map((_, i) => `&arg${i}`), ...native.transfers?.length ? [\"host->input_transfers\"] : [], ...native.anchor !== undefined ? [\"host->input_anchor\"] : [], \"&value\", \"&owner\", ...inputChecks ? [\"0\"] : []].join(\", \")});\n",
+          "previous": "  status = ${native.symbol}(host->native, ${[...native.parameters.map((_, i) => `&arg${i}`), ...native.transfers?.length ? [\"host->input_transfers\"] : [], ...native.anchor !== undefined ? [\"host->input_anchor\"] : [], \"&value\", \"&owner\"].join(\", \")});\n",
+          "start": 2855
+        }
+      ],
+      "path": "src/backends/wit/owned-native-host.mjs",
+      "previousSha256": "d0acefa958555953ad90543d78a5205bda6f7faea133c8de3e18bc312a8af35f"
+    },
+    {
+      "currentSha256": "711a329a4820d4e21dd0c35c719e2afee45cd1d9825ea73809fffaabb56c07fe",
+      "edits": [
+        {
+          "current": "\t\t, inputChecks: true\n",
+          "previous": "",
+          "start": 1912
+        },
+        {
+          "current": "\t\t\treturn renderOwnedWitSession(model, componentBytes, generated.inputChecks);\n",
+          "previous": "\t\t\treturn renderOwnedWitSession(model, componentBytes);\n",
+          "start": 2616
+        }
+      ],
+      "path": "src/backends/wit/owned-package.mjs",
+      "previousSha256": "ce00dd38412729e7e71d35755403fe3992639a7c5e9063a06569dc6cffe827db"
+    },
+    {
+      "currentSha256": "d2dabde11165b9dc6538c5c96007841db3384862fd53fece7b6ecbd09d28cc9e",
+      "edits": [
+        {
+          "current": " * @param inputChecks - Check native values before creating a disposable call store.\n",
+          "previous": "",
+          "start": 701
+        },
+        {
+          "current": "export const renderOwnedWitSession = (model, componentBytes, inputChecks = false) => {\n",
+          "previous": "export const renderOwnedWitSession = (model, componentBytes) => {\n",
+          "start": 790
+        },
+        {
+          "current": "${renderOwnedWitNativeHost(model, { inlineNative: true, inputChecks })}\n",
+          "previous": "${renderOwnedWitNativeHost(model, { inlineNative: true })}\n",
+          "start": 1401
+        },
+        {
+          "current": "\t// Preflight must not lower an own<T> into a component call: doing so would\n\t// move the caller's resource. Use the same native validation as the import.\n\tconst check = inputChecks ? `\n  if (validate_only) return ${native.symbol}(session->native, ${[\n\t\t...parameters.map((_, i) => \"a\" + i)\n\t\t, ...native.transfers?.length ? [\"transfer\"] : []\n\t\t, ...native.anchor !== undefined ? [\"anchor\"] : []\n\t\t, \"out\", \"owner\", \"1\"\n  ].join(\", \")});` : \"\";\n",
+          "previous": "",
+          "start": 9309
+        },
+        {
+          "current": "    ${parameters.map((node, i) => `const ${node.cName} *a${i}, `).join(\"\")}${native.transfers?.length ? \"ov_input_transfers *transfer, \" : \"\"}${native.anchor !== undefined ? \"const ov_input_anchor *anchor, \" : \"\"}${result.cName} *out, ov_result_owner *owner${inputChecks ? \", int validate_only\" : \"\"}) {${check}\n",
+          "previous": "    ${parameters.map((node, i) => `const ${node.cName} *a${i}, `).join(\"\")}${native.transfers?.length ? \"ov_input_transfers *transfer, \" : \"\"}${native.anchor !== undefined ? \"const ov_input_anchor *anchor, \" : \"\"}${result.cName} *out, ov_result_owner *owner) {\n",
+          "start": 9825
+        }
+      ],
+      "path": "src/backends/wit/owned-session.mjs",
+      "previousSha256": "6a5a2316c6b09da8e6f942c62e60f1ef71366eff84ad0692fc23b1c055c1968f"
+    },
+    {
       "currentSha256": "0c2765a00ec9482cb53d87e46cd1add9477cec8e056397249e26e4ccef92f5fd",
       "edits": [
         {
@@ -21422,6 +21532,18 @@
       ],
       "path": "tests/type-corpus.test.mjs",
       "previousSha256": "e2d61c6468db22f4287297b093e6eecc746494cdd131ca50cfad8be27605b0af"
+    },
+    {
+      "currentSha256": "f81ab14bd6cb456966815c60a26a0893cb41fdacb097b653dc1d340965440501",
+      "edits": [
+        {
+          "current": "test(\"public WIT names follow the borrowed and moved inputs without moving their ownership slots\", () => {\n\tconst ir = ownedRustBorrowReviewedIr();\n\tconst d = ir.declarations.find(item => item.name === \"mixedTicket\");\n\td.source.extensions[\"lean-lang.org/parameter-names\"] = [\"keptTicket\", \"movedTicket\"];\n\tconst model = compileOwnedWitGraphModel(ir, {}, { transferredInputs: true, anchoredResults: true });\n\tconst api = model.wit.split(\"interface api {\")[1];\n\tassert.ok(api.includes(\"mixed-ticket: func(kept-ticket: borrow<identity-ticket>, moved-ticket: own<identity-ticket>)\"));\n\tassert.ok(api.includes(\"Keep the owner of kept-ticket alive while using the result.\"));\n\tassert.ok(api.includes(\"Once Lean receives moved-ticket, its owner is consumed\"));\n\tassert.equal(model.manifest.graph.resultAnchors.find(item => item.bindingId === d.id).parameter, 0);\n\tassert.deepEqual(model.manifest.graph.inputTransfers.find(item => item.bindingId === d.id).parameters, [1]);\n});\n\n",
+          "previous": "",
+          "start": 2031
+        }
+      ],
+      "path": "tests/wit-owned-borrows.test.mjs",
+      "previousSha256": "bd0484d9744e1cd1f5272029013d60ab837228e321da481292cfd8cc241ce24b"
     },
     {
       "currentSha256": "0068f9550b20bea65d2dac258348bdcecf90a8cbdaa2f1514c8a862f3146046d",
