@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * Record the reversible edits #2511 (locked Docker or Nix builds for ordinary projects) makes to
- * history-pinned files, so readers of earlier receipts can restore the exact source they name.
+ * Record the reversible edits that #2511 (locked Docker or Nix builds for ordinary projects) and
+ * the #2521 PHP-Wasm CI audit repair stacked on it make to history-pinned files, so readers of
+ * earlier receipts can restore the exact source they name.
  * Run on the committed branch tip with a clean tree. The ledger holds one transition per
  * modified path from the branch base to the tip, newest first. A path whose newest recorded
  * source differs from the base also gets the unrecorded base edit, so every chain stays

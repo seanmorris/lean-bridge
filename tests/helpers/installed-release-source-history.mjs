@@ -40,7 +40,7 @@ const transitions = () => {
 	// #2511 builds ordinary releases only in Docker or native Nix. Rewind exactly its edits, and
 	// the base edits it found unrecorded, newest first, so older receipts restore their sources.
 	const isolationBytes = readFileSync(new URL("../../" + buildIsolationHistoryPath, import.meta.url));
-	assert.equal(sha256(isolationBytes), "8a77b7cc22d745bf25b9180b88085d159b2fc50842510f6f4f56f49dad76a1ba");
+	assert.equal(sha256(isolationBytes), "2b06c4ccab9844d0f6a0ee58a87338babe6fcc8c704f9b6073ba96fb7a8aff9f");
 	const isolation = JSON.parse(isolationBytes);
 	assert.equal(isolation.schemaVersion, 1);
 	for(const update of [...isolation.updates].reverse())

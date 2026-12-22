@@ -1,6 +1,6 @@
 {
   "baseline": "28cb74030df393d07bd3684759538bc86ee5ce13",
-  "release": "71febd7c1b86b9b03b38b8f241b5dfca1443415f",
+  "release": "fe11ac0e2e9a082f53d07776afa18efba7551b2e",
   "schemaVersion": 1,
   "updates": [
     {
@@ -1726,6 +1726,95 @@
       ],
       "path": "tests/helpers/php-wasm-recursive-callable-packages.mjs",
       "previousSha256": "5a268604f6b4f1967283ffeb6d7cda10dec0e463d9fa2551085a3a300c665529"
+    },
+    {
+      "currentSha256": "a4add98b01c3885bd47ac6f32de966ce751cdf69f556890de36ff8c31fd122e5",
+      "edits": [
+        {
+          "current": "\tassertPhpWasmCandidateReplay\n\t, assertPhpWasmRefinementCiWorkflow\n\t, phpWasmCandidateReplays\n",
+          "previous": "\tassertPhpWasmRefinementCiWorkflow\n",
+          "start": 231
+        },
+        {
+          "current": "const replaceLast = (source, expression, replacement) => {\n\tconst match = [...source.matchAll(expression)].at(-1);\n\tassert.ok(match);\n\treturn source.slice(0, match.index) + replacement\n\t\t+ source.slice(match.index + match[0].length);\n};\n\n",
+          "previous": "",
+          "start": 430
+        },
+        {
+          "current": "\tconst discovered = (await readdir(\".github/workflows\"))\n",
+          "previous": "\tconst actual = (await readdir(\".github/workflows\"))\n",
+          "start": 839
+        },
+        {
+          "current": "\t\t.map(path => `.github/workflows/${path}`);\n\t// Candidate replays are closed too, and each runs only for its exact tags.\n\tconst replays = discovered\n\t\t.filter(path => path.startsWith(\".github/workflows/candidate-\"));\n\tassert.deepEqual(replays.toSorted(), [...phpWasmCandidateReplays].toSorted());\n\tfor(const path of replays)\n\t\tassertPhpWasmCandidateReplay(await readFile(path, \"utf8\"));\n\tconst actual = discovered.filter(path => !replays.includes(path)).toSorted();\n",
+          "previous": "\t\t.map(path => `.github/workflows/${path}`).toSorted();\n",
+          "start": 1036
+        },
+        {
+          "current": "\t\t\t, replaceLast(source, /^ {10}fetch-depth: .*$/gmu, \"          fetch-depth: 1\")\n",
+          "previous": "\t\t\t, source.replace(\"          fetch-depth: 0\\n\", \"          fetch-depth: 1\\n\")\n",
+          "start": 3385
+        },
+        {
+          "current": "\t\t\t, source.replace(/^( {8}if: (?:\\$\\{\\{ )?)always\\(\\)/mu, \"$1success()\")\n",
+          "previous": "\t\t\t, source.replace(\"        if: always()\\n\", \"        if: success()\\n\")\n",
+          "start": 4168
+        },
+        {
+          "current": "\t\tif(lane.focus !== null)\n\t\t{\n\t\t\t// Every recorded caller input and focus edit is exact.\n\t\t\tmutations.push(source.replace(lane.focus.call, \"\"));\n\t\t\tmutations.push(source.replace(\"        default: false\\n\"\n\t\t\t\t, \"        default: true\\n\"));\n\t\t\tfor(const [focused] of lane.focus.edits)\n\t\t\t\tmutations.push(source.replace(focused, () => focused.replace(\"${{ \"\n\t\t\t\t\t, \"${{ github.event_name == 'schedule' || \")));\n\t\t}\n\t\tif(/^ {8}continue-on-error: true$/mu.test(source))\n\t\t{\n\t\t\t// A focused stage must stay gated, and its failure must stay fatal.\n\t\t\tmutations.push(source.replace(/^ {8}if: inputs\\.[a-z_]+\\n/mu, \"\"));\n\t\t\tmutations.push(source.replace(/( && steps\\.[a-z_]+\\.outcome )!= 'success'/u\n\t\t\t\t, \"$1== 'failure'\"));\n\t\t\tmutations.push(source.replace(/^( {8}if: always\\(\\) && inputs\\.[a-z_]+ && steps\\.[a-z_]+\\.outcome != 'success'\\n {8}run: exit )1$/mu\n\t\t\t\t, \"$10\"));\n\t\t}\n",
+          "previous": "",
+          "start": 5783
+        },
+        {
+          "current": "\tfor(const path of phpWasmCandidateReplays)\n\t{\n\t\tconst source = await readFile(path, \"utf8\");\n\t\tconst mutations = [\n\t\t\tsource.replace(\"on: create\\n\", \"on: [create, push]\\n\")\n\t\t\t, source.replace(\"on: create\\n\"\n\t\t\t\t, \"on:\\n  create:\\n  schedule:\\n    - cron: \\\"17 21 * * 1\\\"\\n\")\n\t\t\t, source.replace(\"  contents: read\\n\", \"  contents: write\\n\")\n\t\t\t, source.replace(\"      github.event.ref_type == 'tag' && (\\n\"\n\t\t\t\t, \"      github.event.ref_type != 'branch' && (\\n\")\n\t\t\t, source.replace(\", github.sha)\", \", 'main')\")\n\t\t\t, source.replace(\"github.sha))\\n\"\n\t\t\t\t, \"github.sha) ||\\n      github.event_name == 'push')\\n\")\n\t\t\t, source.replace(\"    steps:\\n\"\n\t\t\t\t, \"    continue-on-error: true\\n    steps:\\n\")\n\t\t\t, source.replace(\"          persist-credentials: false\\n\"\n\t\t\t\t, \"          persist-credentials: true\\n\")\n\t\t];\n\t\tfor(const [index, changed] of mutations.entries())\n\t\t{\n\t\t\tassert.notEqual(changed, source, `${path} mutation ${index}`);\n\t\t\tassert.throws(() => assertPhpWasmCandidateReplay(changed)\n\t\t\t\t, undefined, `${path} mutation ${index}`);\n\t\t\tcontrols++;\n\t\t}\n\t}\n\tassert.equal(controls, 498);\n",
+          "previous": "\tassert.equal(controls, 478);\n",
+          "start": 6926
+        }
+      ],
+      "path": "tests/helpers/php-wasm-refinement-ci-matrix-tests.mjs",
+      "previousSha256": "6f5d9ffd42123c367e5037864f7a829f7057f8debf2616ddfcf97f6ada60f59c"
+    },
+    {
+      "currentSha256": "3c17404e62e194d76e119247cce554be4d3c80d1ae6bdc1bab9327cf448c8ac3",
+      "edits": [
+        {
+          "current": "const lines = (...items) => items.join(\"\\n\") + \"\\n\";\n\n/*\n * Focused completion workflows call two acceptance lanes to run a narrower\n * package set. Each lane records its exact caller inputs and the exact edits\n * that select the focused path. Undoing an edit gives what its expression\n * evaluates to when a schedule or dispatch leaves every input unset.\n */\nconst dependentSignatureFocus = Object.freeze({\n\tcall: lines(\"  workflow_call:\"\n\t\t, \"    inputs:\"\n\t\t, \"      shallow_checkout:\"\n\t\t, \"        description: Use an exact depth-one checkout for focused package execution\"\n\t\t, \"        required: false\"\n\t\t, \"        default: false\"\n\t\t, \"        type: boolean\")\n\t, edits: Object.freeze([\n\t\t[\"          fetch-depth: ${{ inputs.shallow_checkout && 1 || 0 }}\\n\"\n\t\t\t, \"          fetch-depth: 0\\n\"]\n\t])\n});\nconst unfocused = \"!inputs.optional_parameters && !inputs.direct_proof_erasure\"\n\t+ \" && !inputs.host_null\";\nconst nominalSubtypeFocus = Object.freeze({\n\tcall: lines(\"  workflow_call:\"\n\t\t, \"    inputs:\"\n\t\t, \"      optional_parameters:\"\n\t\t, \"        description: Run the complete optional-parameter package matrix.\"\n\t\t, \"        required: false\"\n\t\t, \"        type: boolean\"\n\t\t, \"        default: false\"\n\t\t, \"      direct_proof_erasure:\"\n\t\t, \"        description: Run direct proof-erasure package acceptance.\"\n\t\t, \"        required: false\"\n\t\t, \"        type: boolean\"\n\t\t, \"        default: false\"\n\t\t, \"      host_null:\"\n\t\t, \"        description: Run complete explicit HostNull package acceptance.\"\n\t\t, \"        required: false\"\n\t\t, \"        type: boolean\"\n\t\t, \"        default: false\")\n\t, edits: Object.freeze([\n\t\t[\"        if: ${{ \" + unfocused + \" }}\\n        uses: actions/checkout@v6\\n\"\n\t\t\t, \"        uses: actions/checkout@v6\\n\"]\n\t\t, [\"        id: acceptance\\n        if: ${{ \" + unfocused + \" }}\\n\"\n\t\t\t, \"        id: acceptance\\n\"]\n\t\t, [\"        if: ${{ always() && \" + unfocused + \" }}\\n\"\n\t\t\t, \"        if: always()\\n\"]\n\t\t, [\"        if: ${{ always() && \" + unfocused\n\t\t\t+ \" && steps.acceptance.outcome != 'success' }}\\n\"\n\t\t, \"        if: always() && steps.acceptance.outcome != 'success'\\n\"]\n\t])\n});\n",
+          "previous": "",
+          "start": 554
+        },
+        {
+          "current": "\t\t, focus: options.focus ?? null\n",
+          "previous": "",
+          "start": 3004
+        },
+        {
+          "current": "\t\t, \"dependent checked records\", [1461, 1481], 180\n\t\t, { focus: dependentSignatureFocus })\n",
+          "previous": "\t\t, \"dependent checked records\", [1461, 1481], 180)\n",
+          "start": 6190
+        },
+        {
+          "current": "\t\t// The job bound covers the longest focused stage after the runtime build.\n\t\t, \"nominal Subtypes\", [1457], 360, {\n\t\t\tfocus: nominalSubtypeFocus\n\t\t\t, acceptanceCommand: \"bash scripts/run-nominal-subtype-php-wasm-ci.sh\"\n",
+          "previous": "\t\t, \"nominal Subtypes\", [1457], 180, {\n\t\t\tacceptanceCommand: \"bash scripts/run-nominal-subtype-php-wasm-ci.sh\"\n",
+          "start": 6615
+        },
+        {
+          "current": " * Project a callable lane onto the path its schedule and dispatch run: undo\n * each recorded focus edit, then drop the steps that only a selected input\n * runs. Each focused stage that tolerates a failure must enforce it itself.\n",
+          "previous": " * Check one dedicated workflow without executing its expensive producer.\n",
+          "start": 14009
+        },
+        {
+          "current": "const recurringSource = (lane, source) => {\n\tif(lane.focus === null) return source;\n\tassert.equal(lane.kind, \"acceptance\");\n\tconst inputs = [...lane.focus.call.matchAll(/^ {6}([a-z_]+):$/gmu)]\n\t\t.map(match => match[1]);\n\tassert.ok(inputs.length > 0);\n\t// Focused runs hold the same token, so no checkout may persist it.\n\tconst checkouts = count(source, /^ {8}uses: actions\\/checkout@v6$/gmu);\n\tassert.equal(count(source, /^ {10}persist-credentials: /gmu), checkouts);\n\tassert.equal(count(source, /^ {10}persist-credentials: false$/gmu), checkouts);\n\tlet projected = source;\n\tfor(const [focused, recurring] of [[lane.focus.call, \"\"], ...lane.focus.edits])\n\t{\n\t\tassert.equal(projected.split(focused).length, 2, focused);\n\t\tprojected = projected.replace(focused, () => recurring);\n\t}\n\tconst input = `inputs\\\\.(?:${inputs.join(\"|\")})`;\n\tconst selected = new RegExp(`^ {8}if: (?:\\\\$\\\\{\\\\{ )?(?:always\\\\(\\\\) && )?`\n\t\t+ `${input}(?: \\\\|\\\\| ${input})*`\n\t\t+ \"(?: && steps\\\\.[a-z_]+\\\\.outcome != 'success')?(?: \\\\}\\\\})?$\", \"u\");\n\tconst [head, ...steps] = projected.split(/^(?= {6}- )/mu);\n\tconst kept = [], tolerated = [], enforced = [];\n\tfor(const step of steps)\n\t{\n\t\tconst condition = /^ {8}if: .*$/mu.exec(step);\n\t\tif(condition === null || !selected.test(condition[0]))\n\t\t{\n\t\t\tkept.push(step);\n\t\t\tcontinue;\n\t\t}\n\t\tconst enforcement = /^ {6}- name: [^\\n]+\\n {8}if: always\\(\\) && inputs\\.([a-z_]+) && steps\\.\\1\\.outcome != 'success'\\n {8}run: exit 1\\n$/u\n\t\t\t.exec(step);\n\t\tif(condition[0].includes(\" && steps.\"))\n\t\t{\n\t\t\tassert.ok(enforcement, step);\n\t\t\tenforced.push(enforcement[1]);\n\t\t}\n\t\tif(/^ {8}continue-on-error:/mu.test(step))\n\t\t{\n\t\t\tconst stage = /^ {6}- name: [^\\n]+\\n {8}id: ([a-z_]+)\\n {8}if: inputs\\.\\1\\n {8}continue-on-error: true\\n/u\n\t\t\t\t.exec(step);\n\t\t\tassert.ok(stage, step);\n\t\t\tassert.equal(count(step, /^ {8}continue-on-error:/gmu), 1);\n\t\t\ttolerated.push(stage[1]);\n\t\t}\n\t}\n\tassert.deepEqual(enforced.toSorted(), tolerated.toSorted());\n\treturn head + kept.join(\"\");\n};\n\n/**\n * Check one dedicated workflow without executing its expensive producer.\n *\n * @param lane - Closed matrix entry.\n * @param workflowSource - Complete workflow source.\n */\nexport const assertPhpWasmRefinementCiWorkflow = (lane, workflowSource) => {\n\tassert.equal(typeof workflowSource, \"string\");\n\t// A callable lane's recurring path must pass the policy every lane keeps.\n\tconst source = recurringSource(lane, workflowSource);\n",
+          "previous": "export const assertPhpWasmRefinementCiWorkflow = (lane, source) => {\n\tassert.equal(typeof source, \"string\");\n",
+          "start": 14329
+        },
+        {
+          "current": "\n/**\n * Candidate replays share the PHP-Wasm name but are not recurring lanes. Each\n * runs only when a candidate tag naming the tested commit is created.\n */\nexport const phpWasmCandidateReplays = Object.freeze([\n\t\".github/workflows/candidate-php-wasm-corpus.yml\"\n]);\n\n/**\n * Check that a candidate replay runs only for its exact candidate tags.\n *\n * @param source - Complete workflow source.\n */\nexport const assertPhpWasmCandidateReplay = source => {\n\tassert.equal(typeof source, \"string\");\n\tconst pieces = source.split(\"\\njobs:\\n\");\n\tassert.equal(pieces.length, 2);\n\t// Tag creation is the only trigger, and the token can only read.\n\tassert.match(pieces[0]\n\t\t, /^name: [^\\n]+\\non: create\\n\\npermissions:\\n {2}contents: read\\n$/u);\n\tassert.doesNotMatch(source, /^\\s+continue-on-error:/mu);\n\tconst jobs = count(pieces[1], /^ {2}[a-z][a-z0-9-]*:$/gmu);\n\tassert.ok(jobs > 0);\n\t// Every job requires a tag whose name ends with the commit under test.\n\tconst tag = \" {6}github\\\\.event\\\\.ref == format\\\\('ci\\\\/[a-z0-9-]+\\\\/\\\\{0\\\\}', github\\\\.sha\\\\)\";\n\tconst guard = new RegExp(\"^ {4}if: >-\\\\n {6}github\\\\.event\\\\.ref_type == 'tag' && \\\\(\\\\n\"\n\t\t+ `(?:${tag} \\\\|\\\\|\\\\n)*${tag}\\\\)\\\\n(?= {4}[a-z])`, \"gmu\");\n\tassert.equal(count(pieces[1], guard), jobs);\n\tconst checkouts = count(source, /^ {8}uses: actions\\/checkout@v6$/gmu);\n\tassert.equal(count(source, /^ {10}persist-credentials: /gmu), checkouts);\n\tassert.equal(count(source, /^ {10}persist-credentials: false$/gmu), checkouts);\n};\n",
+          "previous": "",
+          "start": 21203
+        }
+      ],
+      "path": "tests/helpers/php-wasm-refinement-ci-matrix.mjs",
+      "previousSha256": "37489925f2a02ff7c1bb95f0aea9c6951d95b254f862196a01a75fcbf3f7ed0a"
     },
     {
       "currentSha256": "3cfd52367d597d94b17680810fa0172438c3bbcddfc2a5ee89d0c24e154070af",
