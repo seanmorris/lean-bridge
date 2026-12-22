@@ -709,6 +709,41 @@ use whole-value owners. Retained host callbacks and asynchronous delivery are no
 part of this ownership profile; [worker callbacks](#pass-a-callback-to-a-lean-worker) and
 [task packages](#wait-for-a-task-or-read-a-stream) provide them.
 
+### Check a ticket before handing it off
+
+The Transfer example gives Lean ownership of a ticket when you call
+`retain_ticket`. Once that happens, every Perl variable pointing to the
+original ticket sees it as closed. What if you want to check the ticket
+without giving it up?
+
+```perl
+use strict;
+use warnings;
+use Math::BigInt;
+use LeanBridge::Transfer;
+
+my $ticket = LeanBridge::Transfer::new_ticket(Math::BigInt->new(42), "receipt");
+my $alias = $ticket;
+LeanBridge::Transfer::InputChecks::retain_ticket($ticket);
+print LeanBridge::Transfer::serial($alias), "\n";
+
+my $moved = LeanBridge::Transfer::retain_ticket($ticket);
+print "closed\n" if $alias->closed;
+print LeanBridge::Transfer::serial($moved), "\n";
+$moved->close;
+```
+
+The first `42` shows that the check left the original ticket open.
+The operation then closes the original and gives you a new handle to
+ticket `42`. If you need an independent handle, call `$ticket->retain`
+before handing it off. Assigning the ticket to another variable just
+creates an alias.
+
+An `InputChecks` call takes the same arguments as the operation, returns
+nothing on success, and throws on failure. It doesn’t run callbacks or
+keep resources alive. The operation checks the arguments again. If a
+callback throws after Lean takes ownership, the original stays closed.
+
 ### Consuming inputs
 
 An author can mark an argument as consuming. Its generated POD names that

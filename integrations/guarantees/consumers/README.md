@@ -976,6 +976,23 @@ The CPAN example appends [a second constructor](PartiesGuide.lean) to
 people. The other adds a guide. A saved input works only with the
 operation that checked it. Compare the [installed results](perl-parties-evidence.json).
 
+## Check ticket transfers in Perl
+
+Using the same Perl setup, build the ordinary and reviewed packages:
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/perl-transfer
+node "$clients/build.mjs" "$out" cpan transfer
+node "$clients/cpan.mjs" "$out" both transfer
+```
+
+The [caller](transfer.pl) checks that forged and duplicated owners fail
+without consuming a ticket. Then a callback throws after a successful
+handoff. The original ticket stays closed, a retained ticket still works,
+and the number of live identities returns to its starting value. The
+[installed results](perl-transfer-evidence.json) cover both authoring routes.
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

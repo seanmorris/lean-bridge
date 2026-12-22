@@ -178,8 +178,8 @@ ${invoker}(...)
 `);
 	}
 	for(const node of model.types.filter(n => n.hostInput)) declarations.push(perlInputRecord(node,nodes));
-	const render = (name, fn) => {
-		if(model.wholeOwners) return ownedPerlAnchoredCall(name, fn, model);
+	const render = (name, fn, check = false) => {
+		if(model.wholeOwners) return ownedPerlAnchoredCall(name, fn, model, check);
 		const inputs = fn.parameters.map(id => nodes.get(id)), result = nodes.get(fn.result);
 		const moving = fn.transfers ?? [];
 		const snapshots = moving.map((index, group) => {
@@ -188,7 +188,7 @@ ${invoker}(...)
 			return `${node.cName} moved${index} = {0};\n    lpo_status(aTHX_ ${copy.cName}(lpo_state.session, ${node.leaf ? "" : "&"}input${index}, &moved${index}, &moves->groups[${group}].result));`;
 		}).join("\n    ");
 		const arguments_ = inputs.flatMap((node, index) => moving.includes(index)
-			? [`${node.leaf ? "" : "&"}moved${index}`, `&moves->groups[${moving.indexOf(index)}].result`]
+			? [`${node.leaf ? "" : "&"}moved${index}`, `${check ? "" : "&"}moves->groups[${moving.indexOf(index)}].result`]
 			: [`${model.c.hostArgument?.(fn, index) || !node.leaf ? "&" : ""}input${index}`]);
 		return `void
 ${name}(...)
@@ -203,17 +203,23 @@ ${name}(...)
     ${moving.length ? `lpo_input_scope *moves = lpo_begin_inputs(aTHX_ scope, ${moving.length});\n    ` : ""}${inputs.map((node, index) => (moving.length ? `moves->selected = ${moving.includes(index) ? moving.indexOf(index) : "SIZE_MAX"};\n    ` : "") + perlInputArgument(model,fn,node,index)).join("\n    ")}
     lpo_context(aTHX);
     if (lpo_state.closed) croak("Lean ownership session is closed");
-    ${result.cName} returned = {0};
-    ${moving.length ? `moves->selected = SIZE_MAX;\n    ${snapshots}\n    lpo_arm_inputs(aTHX_ moves);\n    ` : ""}uint32_t status = ${fn.cName}(lpo_state.session, ${arguments_.concat(["&returned", "&owner->result"]).join(", ")});
+    ${check ? "(void)owner;" : `${result.cName} returned = {0};`}
+    ${moving.length ? `moves->selected = SIZE_MAX;\n    ${snapshots}\n    lpo_arm_inputs(aTHX_ moves);\n    ` : ""}uint32_t status = ${fn.cName}${check ? "_check" : ""}(lpo_state.session, ${arguments_.concat(check ? [] : ["&returned", "&owner->result"]).join(", ")});
 ${moving.length ? "    lpo_finish_inputs(aTHX_ moves);\n" : ""}\
-    lpo_finish_frame(aTHX_ frame, status);
+    lpo_finish_frame(aTHX_ frame, status);${check ? "\n    LEAVE;\n    XSRETURN_EMPTY;" : `
     SV *out = lpo_write${result.index}(aTHX_ scope, owner, &returned, 0, 1);
     lpo_publish(aTHX_ owner);
     LEAVE;
-    SPAGAIN; SP = PL_stack_base + ax - 1; EXTEND(SP, 1); XPUSHs(out);
+    SPAGAIN; SP = PL_stack_base + ax - 1; EXTEND(SP, 1); XPUSHs(out);`}
 `;
 	};
 	for(const fn of model.functions) xs.push(render(fn.publicName, fn));
+	if(model.c.checks?.size)
+	{
+		xs.push(`MODULE = ${moduleName} PACKAGE = ${moduleName}::InputChecks\n`);
+		for(const fn of model.functions)
+			if(model.c.checks.has(fn.cName)) xs.push(render(fn.publicName, fn, true));
+	}
 	for(const node of model.types.filter(node => node.identity))
 	{
 		xs.push(`MODULE = ${moduleName} PACKAGE = ${node.publicType}

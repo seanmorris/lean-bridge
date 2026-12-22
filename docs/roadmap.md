@@ -263,6 +263,9 @@ identify the argument that sets a limit.
 In the [group booking example](consume/perl.md#save-a-group-size-before-adding-a-guide),
 run the same calculation twice to see why the checked copy keeps the
 original number of visitors.
+The [Perl ticket example](consume/perl.md#check-a-ticket-before-handing-it-off)
+shows when a transfer closes the original ticket and how to check the
+inputs without giving up ownership.
 
 ### Type conversions
 

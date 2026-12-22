@@ -13,6 +13,14 @@ const interpreters = JSON.parse(process.env.LEAN_BRIDGE_PERLS);
 assert.equal(interpreters.length, checkedRecordPerlConfigurations.length);
 const rows = [];
 const name = process.argv[4] ?? "intervals";
+const checkOwnership = (pod, slot, expected) => {
+	const calls = [...pod.matchAll(/^ +LeanBridge::\w+::(\w+)\((.*)\)$/gmu)];
+	const checks = [...pod.matchAll(/^ +LeanBridge::\w+::InputChecks::(\w+)\((.*)\)$/gmu)];
+	assert.equal(checks.length, expected);
+	assert.deepEqual(checks.map(m => m.slice(1)), calls.filter(m => m[2]).map(m => m.slice(1)));
+	assert.ok(pod.includes("InputChecks::retain_ticket($" + slot + ")"));
+	assert.ok(pod.includes("extend a borrow"));
+};
 const examples = {
 	intervals: {
 		title: "Check an interval before using it", tests: 21
@@ -44,6 +52,15 @@ const examples = {
 			assert.ok(pod.includes("guests($" + count + ")"));
 			assert.ok(pod.includes("rows($" + bookings + ")"));
 			assert.ok(pod.includes(guests + " must be accepted by Parties.withGuide"));
+		}
+	}
+	, transfer: {
+		title: "Check a ticket before handing it off", tests: 17
+		, ordinary: ["ticket"], reviewed: ["arg0"]
+		, expected: () => ["42\nclosed\n42"]
+		, check: (pod, [slot]) => {
+			checkOwnership(pod, slot, 25);
+			assert.ok(pod.includes("takes ownership of " + slot));
 		}
 	}
 };

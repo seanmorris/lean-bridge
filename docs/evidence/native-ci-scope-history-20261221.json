@@ -1103,12 +1103,17 @@
       "previousSha256": "321a6c9bef620219652953e5d3008cf3577720a2c8eb0154ee9aea4c9e23ba81"
     },
     {
-      "currentSha256": "f867df2595b5fa3e01a3c227bc7f93c9c578ed6e001fe566405d518e5d750b29",
+      "currentSha256": "97fd5856ac41024118eae5f2ad32795a949eb57edbc957bd94beec998ff9b7e9",
       "edits": [
+        {
+          "current": "### Check a ticket before handing it off\n\nThe Transfer example gives Lean ownership of a ticket when you call\n`retain_ticket`. Once that happens, every Perl variable pointing to the\noriginal ticket sees it as closed. What if you want to check the ticket\nwithout giving it up?\n\n```perl\nuse strict;\nuse warnings;\nuse Math::BigInt;\nuse LeanBridge::Transfer;\n\nmy $ticket = LeanBridge::Transfer::new_ticket(Math::BigInt->new(42), \"receipt\");\nmy $alias = $ticket;\nLeanBridge::Transfer::InputChecks::retain_ticket($ticket);\nprint LeanBridge::Transfer::serial($alias), \"\\n\";\n\nmy $moved = LeanBridge::Transfer::retain_ticket($ticket);\nprint \"closed\\n\" if $alias->closed;\nprint LeanBridge::Transfer::serial($moved), \"\\n\";\n$moved->close;\n```\n\nThe first `42` shows that the check left the original ticket open.\nThe operation then closes the original and gives you a new handle to\nticket `42`. If you need an independent handle, call `$ticket->retain`\nbefore handing it off. Assigning the ticket to another variable just\ncreates an alias.\n\nAn `InputChecks` call takes the same arguments as the operation, returns\nnothing on success, and throws on failure. It doesn’t run callbacks or\nkeep resources alive. The operation checks the arguments again. If a\ncallback throws after Lean takes ownership, the original stays closed.\n\n",
+          "previous": "",
+          "start": 34821
+        },
         {
           "current": "### Save a group size before adding a guide\n\nSome Lean constructors change a value when they accept it. The Parties\nexample adds one seat for a guide. Save a booking for three visitors,\nthen ask for the total twice:\n\n```perl\nuse strict;\nuse warnings;\nuse LeanBridge::Parties;\n\nmy $saved = LeanBridge::Parties::Checked::check_total(3);\nprint LeanBridge::Parties::Checked::call_total($saved), \"\\n\";\nprint LeanBridge::Parties::Checked::call_total($saved), \"\\n\";\n```\n\nBoth lines print `4`. The saved copy contains the three visitors you\nentered. Each call starts with those three visitors, so the second call\ndoesn’t add another guide to the first result.\n\nThe `rows` function uses a different rule. Each group already includes\nits leader, so the function subtracts one to count the guests. An empty\ngroup has no leader:\n\n```perl\nuse LeanBridge::Parties;\n\nmy ($saved, $error) = LeanBridge::Parties::Checked::try_rows([[2], [4, 0]]);\nprint $error->code, \": \", join(\".\", @{$error->path}), \"\\n\" if $error;\n```\n\nThe last zero fails the check. The path is `bookings.1.1` in the ordinary\npackage and `groups.1.1` in the reviewed one. Both report\n`validation.rejected` because the constructor doesn’t supply a more\nspecific reason.\n\n### Check a seat index\n\nThe Bounds example uses `Fin seats` for a seat index. The first seat\nhas index zero. An index of four is too large for a row of four seats,\nbut it works in a row of five:\n\n```perl\nuse strict;\nuse warnings;\nuse Math::BigInt;\nuse LeanBridge::Bounds;\n\nmy $index = Math::BigInt->new(4);\nmy ($inputs, $error) = LeanBridge::Bounds::Checked::try_seat(\n    Math::BigInt->new(4), $index\n);\nprint $error->code, \"\\n\" if $error;\nmy $saved = LeanBridge::Bounds::Checked::check_seat(\n    Math::BigInt->new(5), $index\n);\nprint LeanBridge::Bounds::Checked::call_seat($saved), \"\\n\";\n```\n\nThe first line prints `validation.fin`. The last prints `5`, the number\non the seat. To find the argument that sets the limit, read\n`$error->parameters->{boundParameter}`. It's `seats` in the ordinary\npackage and `seatCount` in the reviewed one.\n\nFor a fixed limit such as `Fin 7`, `try_day` reports the exclusive limit\nas `$error->parameters->{bound}` instead. It’s a decimal string, so even\na limit larger than a machine integer keeps every digit.\n\n### Check an interval before using it\n\nAn interval has two endpoints. Lean accepts it if the first endpoint is\nless than or equal to the second. With the example `LeanBridge::Intervals`\ndistribution installed, try measuring a row of intervals:\n\n```perl\nuse strict;\nuse warnings;\nuse Math::BigInt;\nuse LeanBridge::Intervals;\n\nmy $item = LeanBridge::Intervals::Interval->new(\n    lo => Math::BigInt->new(3), hi => Math::BigInt->new(10)\n);\nmy $rows = [[$item]];\nmy ($inputs, $error) = LeanBridge::Intervals::Checked::try_widths($rows);\ndie $error->code if $error;\n\n$item->hi->badd(10);\nprint LeanBridge::Intervals::Checked::call_widths($inputs)->[0][0], \"\\n\"; # 7\nprint LeanBridge::Intervals::widths($rows)->[0][0], \"\\n\";               # 17\n```\n\n`try_widths` checks the endpoints and saves a private copy. It doesn’t\nmeasure anything. The later edit changes what the ordinary call sees,\nbut `call_widths` still uses the original endpoints. You can reuse\n`$inputs` with `call_widths`, but you can’t pass it to `call_width`.\n\nReverse the endpoints and put the interval in the second row:\n\n```perl\nuse LeanBridge::Intervals;\nuse Math::BigInt;\n\nmy $bad = LeanBridge::Intervals::Interval->new(\n    lo => Math::BigInt->new(10), hi => Math::BigInt->new(3)\n);\nmy ($inputs, $error) = LeanBridge::Intervals::Checked::try_widths([[], [$bad]]);\nprint $error->code, \": \", join(\".\", @{$error->path}), \"\\n\" if $error;\n```\n\nThe output is `interval.reversed: rows.1.0.hi`. Array indices start at\nzero, so the last endpoint of the first interval in the second row needs\nattention. The library author chose the code and field. Your application\nchooses what to tell the user.\n\nUse `check_widths` to throw the same error instead. Passing the wrong Perl\nrepresentation, such as a string instead of a `Math::BigInt`, throws an\nexception even with `try_widths`.\n\nRun `perldoc LeanBridge::Intervals` to read the installed signatures and\ntheorems. Three theorems describe which inputs `Intervals.make` accepts\nand what it preserves. `Intervals.distance` describes the calculation\nthat runs afterward.\n\n",
           "previous": "",
-          "start": 46787
+          "start": 48099
         }
       ],
       "path": "docs/consume/perl.md",
@@ -1589,7 +1594,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "6f28a14d448efb2f158b7061e3e8459f0b4bc829652f16eb9420d37397cdb132",
+      "currentSha256": "87a875366c1e342819178d6b54e7aa93c5d23143443df7969c03f7f9fed974f7",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -2937,7 +2942,7 @@
           "start": 259960
         },
         {
-          "current": "          \"sha256\": \"f867df2595b5fa3e01a3c227bc7f93c9c578ed6e001fe566405d518e5d750b29\"\n",
+          "current": "          \"sha256\": \"97fd5856ac41024118eae5f2ad32795a949eb57edbc957bd94beec998ff9b7e9\"\n",
           "previous": "          \"sha256\": \"ed95897630c2faf3a10e28930d0fedd449c9fed19848026a5e95ad72376d6ed9\"\n",
           "start": 266932
         },
@@ -15043,6 +15048,139 @@
       ],
       "path": "src/backends/perl/generate.mjs",
       "previousSha256": "c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954"
+    },
+    {
+      "currentSha256": "48ade9c718d0c71d50723151466d22f5e41ad4e5d62620267766e39917b28420",
+      "edits": [
+        {
+          "current": " * @param check - Validate without transferring an owner or invoking the operation.\n",
+          "previous": "",
+          "start": 7345
+        },
+        {
+          "current": "export const ownedPerlAnchoredCall = (name, fn, model, check = false) => {\n",
+          "previous": "export const ownedPerlAnchoredCall = (name, fn, model) => {\n",
+          "start": 7433
+        },
+        {
+          "current": "\t\t, ...moving.includes(index) ? [`${check ? \"\" : \"&\"}input_owner${index}->result`] : []\n",
+          "previous": "\t\t, ...moving.includes(index) ? [`&input_owner${index}->result`] : []\n",
+          "start": 7965
+        },
+        {
+          "current": "    ${check ? \"(void)owner;\" : `${result.cName} returned = {0};`}\n    uint32_t status = ${fn.cName}${check ? \"_check\" : \"\"}(lpo_state.session, ${args.concat(check ? [] : [\"&returned\", \"&owner->result\"]).join(\", \")});\n",
+          "previous": "    ${result.cName} returned = {0};\n    uint32_t status = ${fn.cName}(lpo_state.session, ${args.concat([\"&returned\", \"&owner->result\"]).join(\", \")});\n",
+          "start": 9291
+        },
+        {
+          "current": "    lpo_finish_frame(aTHX_ frame, status);${check ? \"\\n    LEAVE;\\n    XSRETURN_EMPTY;\" : `\n",
+          "previous": "    lpo_finish_frame(aTHX_ frame, status);\n",
+          "start": 9573
+        },
+        {
+          "current": "    SPAGAIN; SP = PL_stack_base + ax - 1; EXTEND(SP, 1); XPUSHs(out);`}\n",
+          "previous": "    SPAGAIN; SP = PL_stack_base + ax - 1; EXTEND(SP, 1); XPUSHs(out);\n",
+          "start": 10026
+        }
+      ],
+      "path": "src/backends/perl/owned-borrows.mjs",
+      "previousSha256": "17101f90c195be7b328b2936cfb6e2dd62304ea50fdb908e9026c4246f16da74"
+    },
+    {
+      "currentSha256": "dd5a74fb2fdc2eb8d7de51f89f717741c539d924c5ed752e562b66d848194b90",
+      "edits": [
+        {
+          "current": "import { editorOverview } from \"../../binding-ir/editor-docs.mjs\";\n",
+          "previous": "",
+          "start": 337
+        },
+        {
+          "current": "\tconst hasChecks = Boolean(generated.c.checks?.size);\n\tconst help = fn => {\n\t\tif(!fn.slots) return \"\";\n\t\tconst d = model.bindingIr.declarations.find(item => item.id === fn.id);\n\t\tconst args = fn.slots.map(slot => \"$\" + slot).join(\", \");\n\t\tconst lines = [`    ${moduleName}::${fn.publicName}(${args})`];\n\t\tif(generated.c.checks.has(fn.cName))\n\t\t\tlines.push(`    ${moduleName}::InputChecks::${fn.publicName}(${args})`);\n\t\tfor(const line of editorOverview(model.bindingIr, d, fn.slots))\n\t\t\tif(line) lines.push(\"\", line.replace(/^=/u, \"E<61>\"));\n\t\tif(fn.anchor !== undefined) lines.push(\"\", \"Keep \" + fn.slots[fn.anchor] + \" open while using the borrowed result.\");\n\t\tfor(const index of fn.transfers ?? [])\n\t\t\tlines.push(\"\", \"The operation takes ownership of \" + fn.slots[index] + \" when Lean receives it.\");\n\t\treturn \"\\n\" + lines.join(\"\\n\") + \"\\n\";\n\t};\n",
+          "previous": "",
+          "start": 3134
+        },
+        {
+          "current": "__END__${hasChecks ? \"\\n\\n=encoding utf8\\n\" : \"\"}\n",
+          "previous": "__END__\n",
+          "start": 5723
+        },
+        {
+          "current": "${hasChecks ? \"InputChecks accepts the same arguments as the operation. It returns nothing on success and throws on failure. It does not run the operation, invoke callbacks, move resources, or extend a borrow. The operation checks again when you call it.\\n\\n\" : \"\"}${generated.functions.map(fn => `=head2 ${fn.publicName}\\n\\nCalls C<${declarations.get(fn.id)}> in the compiled Lean component.\\n${help(fn)}${fn.transfers?.length ? `\\nConsumes resource leases in ${fn.transfers.map(index => `C<${parameters.get(fn.id)[index]}>`).join(\", \")} at the Lean call boundary.\\n` : \"\"}`).join(\"\\n\")}\n",
+          "previous": "${generated.functions.map(fn => `=head2 ${fn.publicName}\\n\\nCalls C<${declarations.get(fn.id)}> in the compiled Lean component.\\n${fn.transfers?.length ? `\\nConsumes resource leases in ${fn.transfers.map(index => `C<${parameters.get(fn.id)[index]}>`).join(\", \")} at the Lean call boundary.\\n` : \"\"}`).join(\"\\n\")}\n",
+          "start": 5895
+        }
+      ],
+      "path": "src/backends/perl/owned-package.mjs",
+      "previousSha256": "b96f96e9308bbccce276e38d66912b47473df430e1255c84469a2d7bd7cbc424"
+    },
+    {
+      "currentSha256": "1decf0a93a7165728d59a1d66784bf346c99f025b97b2b9919c4d0fc44b3a822",
+      "edits": [
+        {
+          "current": "import { parameterNamesKey, publicParameterNames } from \"../../binding-ir/public-parameters.mjs\";\n",
+          "previous": "",
+          "start": 395
+        },
+        {
+          "current": "\tconst options = {\n\t\thostCallbacks, transferredInputs, anchoredResults\n\t\t, receiverExports, callbackResultAnchors\n\t\t, inputChecks: ir.declarations.some(d => d.source.extensions[parameterNamesKey]) };\n",
+          "previous": "\tconst options = { hostCallbacks, transferredInputs, anchoredResults, receiverExports, callbackResultAnchors };\n",
+          "start": 3304
+        },
+        {
+          "current": "\t\tconst declaration = ir.declarations.find(d => d.id === fn.id);\n\t\tconst slots = publicParameterNames(declaration, raw => {\n\t\t\tconst name = raw.replace(/[^a-zA-Z0-9_]/gu, \"_\");\n\t\t\treturn /^[A-Za-z]/u.test(name) ? name : \"arg_\" + name;\n\t\t});\n\t\treturn { ...fn, publicName, ...slots ? { slots } : {} };\n",
+          "previous": "\t\treturn { ...fn, publicName };\n",
+          "start": 4314
+        },
+        {
+          "current": "\tif(c.checks?.size) occupied.add(\"InputChecks\");\n",
+          "previous": "",
+          "start": 4745
+        },
+        {
+          "current": "\t\tconst slots = functions.find(fn => fn.id === call.id).slots;\n\t\tmethodNames.add(publicName); alternate.push({ ...call, publicName, ...slots ? { slots } : {} });\n",
+          "previous": "\t\tmethodNames.add(publicName); alternate.push({ ...call, publicName });\n",
+          "start": 7625
+        }
+      ],
+      "path": "src/backends/perl/owned-values.mjs",
+      "previousSha256": "275cbc5d1b3a60720b3e6ff1fb843dd8c8042af841f495082b447664a274c193"
+    },
+    {
+      "currentSha256": "fa4515d110ab5954f7a6c9876786dc066d092716e27adf62facf7497d91f6e8d",
+      "edits": [
+        {
+          "current": "\tconst render = (name, fn, check = false) => {\n\t\tif(model.wholeOwners) return ownedPerlAnchoredCall(name, fn, model, check);\n",
+          "previous": "\tconst render = (name, fn) => {\n\t\tif(model.wholeOwners) return ownedPerlAnchoredCall(name, fn, model);\n",
+          "start": 8536
+        },
+        {
+          "current": "\t\t\t? [`${node.leaf ? \"\" : \"&\"}moved${index}`, `${check ? \"\" : \"&\"}moves->groups[${moving.indexOf(index)}].result`]\n",
+          "previous": "\t\t\t? [`${node.leaf ? \"\" : \"&\"}moved${index}`, `&moves->groups[${moving.indexOf(index)}].result`]\n",
+          "start": 9328
+        },
+        {
+          "current": "    ${check ? \"(void)owner;\" : `${result.cName} returned = {0};`}\n    ${moving.length ? `moves->selected = SIZE_MAX;\\n    ${snapshots}\\n    lpo_arm_inputs(aTHX_ moves);\\n    ` : \"\"}uint32_t status = ${fn.cName}${check ? \"_check\" : \"\"}(lpo_state.session, ${arguments_.concat(check ? [] : [\"&returned\", \"&owner->result\"]).join(\", \")});\n",
+          "previous": "    ${result.cName} returned = {0};\n    ${moving.length ? `moves->selected = SIZE_MAX;\\n    ${snapshots}\\n    lpo_arm_inputs(aTHX_ moves);\\n    ` : \"\"}uint32_t status = ${fn.cName}(lpo_state.session, ${arguments_.concat([\"&returned\", \"&owner->result\"]).join(\", \")});\n",
+          "start": 10344
+        },
+        {
+          "current": "    lpo_finish_frame(aTHX_ frame, status);${check ? \"\\n    LEAVE;\\n    XSRETURN_EMPTY;\" : `\n",
+          "previous": "    lpo_finish_frame(aTHX_ frame, status);\n",
+          "start": 10743
+        },
+        {
+          "current": "    SPAGAIN; SP = PL_stack_base + ax - 1; EXTEND(SP, 1); XPUSHs(out);`}\n",
+          "previous": "    SPAGAIN; SP = PL_stack_base + ax - 1; EXTEND(SP, 1); XPUSHs(out);\n",
+          "start": 10953
+        },
+        {
+          "current": "\tif(model.c.checks?.size)\n\t{\n\t\txs.push(`MODULE = ${moduleName} PACKAGE = ${moduleName}::InputChecks\\n`);\n\t\tfor(const fn of model.functions)\n\t\t\tif(model.c.checks.has(fn.cName)) xs.push(render(fn.publicName, fn, true));\n\t}\n",
+          "previous": "",
+          "start": 11102
+        }
+      ],
+      "path": "src/backends/perl/owned-xs.mjs",
+      "previousSha256": "8783933676c32a12bfa552f6b2cc4d532f758d70661f1ebe0f083a67353c8739"
     },
     {
       "currentSha256": "58f468f087705b289c37b6021bb110fcc78aaf34f87faf8977b35f31c7efd840",
