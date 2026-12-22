@@ -207,10 +207,13 @@ and records the bridge revision, candidate ID, and report digest in
 `install.json`. Use `--prepared` only when you have archives and receipts without
 the build evidence. Neither option establishes who made the files.
 
-The [gate checks](check-npm-gates.mjs) first verify each candidate. They
-then change the expected revision, a source file, the authorization, and
-an archive one at a time. Each change must fail. These checks use private
-copies of the interval and borrowing examples, which use different receipts.
+The [gate checks](check-npm-gates.mjs) compare each candidate’s receipt
+with the Lean project files and both builds with the local engine identity.
+They change the expected revision, a source file, the authorization, and
+an archive one at a time. They also check what happens if the build report
+names another engine or the project changes after compilation. Rewriting
+the dry-run records must not make the old package pass. These checks use
+private copies of the interval and borrowing examples.
 
 After the [TypeScript checks](#check-typescript-and-editor-help) and
 [browser checks](#run-the-npm-packages-in-a-browser), compare the five
