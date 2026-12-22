@@ -65,6 +65,115 @@ Python conversion and native input/output copying each have a 16 MiB budget. Arr
 
 Calls can run on separate threads. Do not mutate inputs during conversion. The loader rejects free-threaded interpreters and calls after `fork`; start a fresh interpreter in the child process. Subinterpreters and non-CPython implementations have not been accepted. See the [installed-wheel evidence](../evidence/native-python-20260915.md) for tested versions and cases.
 
+### Check an interval before using it
+
+The Intervals wheel defines a frozen Python record with two endpoints.
+You can write `Interval(10, 3)`, but Lean won't calculate its width.
+The first endpoint must be less than or equal to the second.
+
+For a single calculation, call `width(Interval(3, 10))`. If you need
+to check a list now and use it later, save a checked copy. Install the
+Intervals wheel from the [examples](../../integrations/guarantees/consumers/README.md)
+and run this as `measure.py`:
+
+```python
+from lean_intervals import Interval, checked, widths
+
+rows = [[Interval(3, 10)]]
+saved = checked.WidthsInput.create(rows=rows)
+rows[0][0] = Interval(3, 20)
+
+print("Saved width:", saved.call()[0][0])
+print("Current width:", widths(rows=rows)[0][0])
+```
+
+The saved width is 7. The current width is 17. The check saves the inputs,
+not the answer. Each call measures the saved intervals again.
+
+Use `try_create` if you want to show someone which entry needs fixing:
+
+```python
+from lean_intervals import Interval, checked
+
+result = checked.WidthsInput.try_create([[Interval(10, 3)]])
+if isinstance(result, checked.Issue):
+    print(result.code, result.path)
+else:
+    print(result.call())
+```
+
+This prints `interval.reversed (0, 0, 'hi')`. The first two zeros mean
+the first row and its first interval. The last part names the upper endpoint.
+`create` raises `checked.ValidationError` with the same information in
+`.issue`. A conversion error, such as passing `True` for an endpoint,
+or exceeding the copy budget has its own `kind` and no Lean rejection code.
+
+### Read the interval theorems offline
+
+Hover over `width` in an editor that reads Python stubs, or call
+`help(width)`. In the ordinary wheel the argument is named `value`.
+In the reviewed wheel the author chose `interval`. Use the keyword shown
+in your installed signature, or pass the interval by position.
+
+To see the full statements without importing the package, save this as
+`claims.py`. Run `python claims.py path/to/intervals.whl` with the
+verified wheel you installed:
+
+```python
+import json
+import sys
+from zipfile import ZipFile
+
+with ZipFile(sys.argv[1]) as wheel:
+    api = json.loads(wheel.read("lean_intervals/lean_bridge/component/binding-ir.json"))
+
+width = next(fn for fn in api["declarations"] if fn["name"] == "width")
+for claim in width["source"]["extensions"]["lean-lang.org/checked-claims"]:
+    print(claim["theorem"], claim["notation"])
+    print("Axioms:", claim["axioms"])
+```
+
+The first three theorems describe the constructor. An interval it returns
+is ordered, it accepts exactly the ordered pairs, and it keeps both
+endpoints. The fourth, `Intervals.distance`, says that adding the width to
+the lower endpoint gives the upper endpoint. This reads the statements
+recorded during the build. It doesn't run Lean again.
+
+### Reserve seats
+
+Use the Capacity wheel to reserve seats in an eight-seat van. The driver
+only has eight seats to offer, even if ten people ask for a ride:
+
+```python
+from lean_capacity import empty_van, reserve
+
+print(reserve(10, empty_van()))
+```
+
+The result is 8. The theorem `Capacity.fits` says the reservation never
+exceeds the available seats. The arguments are Lean `UInt32` values:
+pass integers from 0 through 4,294,967,295. Python considers `bool` a
+subclass of `int`, but the adapter rejects `True` and `False`.
+
+### Check a table of groups
+
+The Parties wheel counts the guests who accompany each group leader.
+Zero fits in a `UInt32`, but a group needs at least one person.
+
+```python
+from lean_parties import checked
+
+groups = [[2], [3, 8]]
+result = checked.RowsInput.try_create(groups)
+if isinstance(result, checked.Issue):
+    print("Check the group at", result.path)
+else:
+    print(result.call())
+```
+
+This prints `((1,), (2, 7))`. Change 8 to 0 and you'll see
+`Check the group at (1, 1)`. Both positions start at zero.
+
 ### Bind a Python object that Lean calls
 
 Some components call methods on your own objects. The meter example ships a

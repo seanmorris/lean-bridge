@@ -11,8 +11,9 @@ import { pythonValue, pythonClosurePublic, pythonArgumentType, pythonNativeCall,
 import { pythonCompoundNames, pythonCompoundPublic } from "./compounds.mjs";
 import { pythonFinReadme, pythonFinSummary } from "./refinements.mjs";
 import { renderPythonDefault } from "./default-value.mjs";
+import { pythonChecks, pythonEditorDocs } from "./checked.mjs";
 
-const names = model => ["LeanBridgeError", ...model.surface.callbacks.size ? ["LeanClosure"] : [], ...pythonCompoundNames(model), ...model.surface.copies.filter(copy => copy.record || copy.variant).flatMap(copy => [copy.publicName, ...copy.variant ? copy.cases.map(branch => branch.publicName) : []]), ...model.surface.aliases.map(alias => alias.definition.name), ...model.surface.functions.map(fn => fn.field)];
+const names = model => ["LeanBridgeError", ...model.checks ? ["checked"] : [], ...model.surface.callbacks.size ? ["LeanClosure"] : [], ...pythonCompoundNames(model), ...model.surface.copies.filter(copy => copy.record || copy.variant).flatMap(copy => [copy.publicName, ...copy.variant ? copy.cases.map(branch => branch.publicName) : []]), ...model.surface.aliases.map(alias => alias.definition.name), ...model.surface.functions.map(fn => fn.field)];
 const publicType = (model, ref, input = false) => {
 	const value = pythonValue(model, ref), alias = ref.kind === "named" && model.surface.aliases.find(item => item.definition.id === ref.id);
 	if(!alias) return value[input ? "inputType" : "publicType"];
@@ -32,7 +33,16 @@ const finDocstring = (fn, types) => {
 };
 const publicParameter = (model, fn, parameter, index) => {
 	const declaration = fn.declaration.parameters[index];
-	return `${parameter.name}: ${publicType(model, declaration.type, true)}${declaration.optional ? ` = ${renderPythonDefault(declaration.default)}` : ""}`;
+	const input = pythonValue(model, declaration.type);
+	let type = publicType(model, declaration.type, true);
+	// list is invariant: list[list[T]] does not match list[list[T] | tuple[T, ...]].
+	// Expand the row once at the call site, never recursively inside shared aliases.
+	if(fn.keywords && input.element?.element && !input.inputTypeAlias && !input.element.inputTypeAlias)
+	{
+		const cell = input.element.element.inputType;
+		type = `list[list[${cell}]] | list[tuple[${cell}, ...]] | ${type}`;
+	}
+	return `${parameter.name}: ${type}${declaration.optional ? ` = ${renderPythonDefault(declaration.default)}` : ""}`;
 };
 const publicSource = (model, stub = false) => `from __future__ import annotations
 from dataclasses import dataclass as _dataclass
@@ -62,8 +72,9 @@ class ${copy.publicName}:
 ${copy.fields.length ? copy.fields.map((field, index) => `    ${field.publicName}: ${publicType(model, copy.record.fields[index].type, true)}`).join("\n") : "    pass"}
 ` : ""}`).join("\n")}${publicAliases(model)}
 ${model.surface.functions.map((fn, index) => `def ${fn.field}(${fn.parameters.map((parameter, i) => publicParameter(model, fn, parameter, i)).join(", ")}) -> ${publicType(model, fn.declaration.result.type)}:
-${finDocstring(fn, model.ir.types)}    ${stub ? "..." : `return _native._call${index}(${fn.parameters.map(parameter => parameter.name).join(", ")})`}
+${pythonEditorDocs(model, fn) || finDocstring(fn, model.ir.types)}    ${stub ? "..." : `return _native._call${index}(${fn.parameters.map(parameter => parameter.name).join(", ")})`}
 `).join("\n")}
+${model.checks?.source(stub) ?? ""}\
 ${stub ? "" : "from . import _native\n"}`;
 
 const nativeSource = (model, evidence) => `import ctypes as _c
@@ -91,13 +102,20 @@ ${model.surface.functions.map((fn, index) => pythonNativeCall(model, { ...fn.dec
  * @param evidence - Optional verified native library inventory.
  */
 export const renderCopiedPythonPackage = (model, evidence = null) => {
+	const checks = pythonChecks(model, publicParameter, publicType);
+	if(checks)
+	{
+		if(names(model).includes("checked")) throw new TypeError("Python export collides with the checked namespace");
+		model = { ...model, checks };
+	}
 	const { packageDir } = model, publicModule = `${packageDir}/__init__.py`, typeStub = `${packageDir}/__init__.pyi`;
 	const files = { [publicModule]: publicSource(model)
 		, [typeStub]: publicSource(model, true)
-		, [`${packageDir}/_native.py`]: nativeSource(model, evidence)
+		, [`${packageDir}/_native.py`]: nativeSource(model, evidence) + (checks?.native ?? "")
 		, [`${packageDir}/py.typed`]: ""
 		, "README.md": `# ${packageDir}\n\nInstall the prepared platform wheel and import ${packageDir}. Native Lean libraries and runtime loading are included. No Lean compiler or extension build is needed by consumers. Python 3.11+, Linux x86-64 with glibc matching the wheel tag.\n\nUnit is None in every position. Fixed-width integers are range checked; Nat and Int use exact Python integers. Boolean and numeric coercions are rejected. Float32 rounds a Python float to binary32, preserving NaN classification, infinities and signed zero. String is strict Unicode str, including NUL; ByteArray is bytes. Arrays accept tuples or lists and return tuples. Records are frozen dataclasses; nested copied values remain independent.\n\nTypes must be pure, acyclic and at most 32 levels deep. Python conversions and native input/output copies each have a 16 MiB budget. Python array conversions count at least eight bytes per element, and strings account for encoding/decoding. These limits do not bound the Lean algorithm's working memory. Native outputs are cleared in finally even if conversion raises. Calls can run on separate threads with independent scratch; do not mutate an input during its conversion. Compatible packages share a synchronized loader and native runtime. Free-threading and post-fork calls are rejected; subinterpreters and other Python implementations have not been accepted.\n\n${model.surface.functions.map(fn => `- ${packageDir}.${fn.field}: ${fn.declaration.id}`).join("\n")}\n` };
 	const finFunctions = model.surface.functions.filter(fn => finBounds(fn, model.ir.types));
+	if(checks) files["README.md"] += "\nUse checked input classes to validate and save a copy before calling Lean. try_create returns a snapshot or a checked.Issue. create raises checked.ValidationError instead. Call the snapshot's call() method to run the operation. It checks the saved arguments again. A successful check does not guarantee the result fits the copy budget.\n";
 	if(finFunctions.length) files["README.md"] += `${pythonFinReadme(finFunctions.map(fn => fn.declaration), model.ir.types)}\n${finFunctions.map(fn => `- ${packageDir}.${fn.field}: ${finBounds(fn, model.ir.types)}`).join("\n")}\n`;
 	if(model.requiresTypeAliases) files["README.md"] += "\nDeep runtime annotations use standard TypeAliasType boundaries to bound repeated expansion. Each alias exposes its precise target through __value__; shallow hints retain their existing forms. Stubs retain exact tuple-or-list input types and tuple results. On Python 3.11, pip installs typing_extensions (>=4.6,<5) automatically; Python 3.12+ uses typing from the standard library.\n";
 	files["README.md"] += `\n${model.hostNull ? "At nullable payload sites, only the compiler-authenticated HostNull wrapper uses Python None; Unit remains None only at Unit-typed sites. " : ""}Option[T] is ${model.taggedOptions ? "None_()" : "None"} or Some(value). ${model.taggedOptions ? "Some(None) is a present HostNull.null, while None_() is Option.none. HostNull(Option T) uses None for HostNull.null and None_() for its Option.none payload. " : "Some(None) preserves a present Unit or absent inner Option; "}nested options retain every layer. Result[T, E] is Ok(value) or Err(value), including when both payload types match. These generated wrappers are frozen dataclasses${model.taggedOptions ? "; payload branches have a value field and None_ has none" : " with a value field"}. Domain errors return Err, not exceptions. Binary products use exact two-element tuples and retain their nesting. Copies can contain these types, arrays and records; resources and callbacks cannot be hidden in them.\n\nSynchronous primitive host callbacks accept typed Python callables. Returned Lean closures are callable LeanClosure values: use a with block or close(), and invoke them on their creating thread. close() is idempotent and defers disposal during active reentry. Garbage collection is a fallback. Callback exceptions return as the original Python exception after native cleanup; later invocations in that call are suppressed. Callback values use the same checked copied-value conversions and share the call's copy budgets. Host callbacks are borrowed only for the exporting call. Async or retained host callbacks, callable containers, resources and other effects are not enabled by this adapter.\n`;

@@ -607,7 +607,7 @@
       "previousSha256": "c72267a73464c93496cca0d3b56054e7b5b031cd17d8b1d683e33b7a0702b49b"
     },
     {
-      "currentSha256": "9e8185e76fc5c50a9c35f8e5f469b64cfc92114110933c0ae60fdc616a0b4f42",
+      "currentSha256": "eecbba6d3ed44c4a0da2ef4837a41b137417b93dd02c7ce032077edf0940e797",
       "edits": [
         {
           "current": "\t\t\"src/backends/javascript/editor-docs.mjs\",\n\t\t\"src/backends/javascript/parameter-names.mjs\",\n\t\t\"src/backends/php/php-wasm-copied-loader.mjs\",\n\t\t\"src/binding-ir/editor-docs.mjs\",\n\t\t\"src/binding-ir/public-parameters.mjs\"\n",
@@ -630,56 +630,61 @@
           "start": 52875
         },
         {
+          "current": "\t\t{ \"path\": \"src/backends/python/checked.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "previous": "",
+          "start": 53756
+        },
+        {
           "current": "\t\t{ \"path\": \"src/backends/jvm/callable-checked.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
           "previous": "",
-          "start": 60563
+          "start": 60658
         },
         {
           "current": "\t\t{ \"path\": \"src/backends/jvm/checked.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
           "previous": "",
-          "start": 61182
+          "start": 61277
         },
         {
           "current": "\t\t{ \"path\": \"src/backends/jvm/editor.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
           "previous": "",
-          "start": 62912
+          "start": 63007
         },
         {
           "current": "\t\t{ \"path\": \"src/backends/dotnet/callable-checked.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
           "previous": "",
-          "start": 63292
+          "start": 63387
         },
         {
           "current": "\t\t{ \"path\": \"src/backends/dotnet/checked.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
           "previous": "",
-          "start": 63929
+          "start": 64024
         },
         {
           "current": "\t\t{ \"path\": \"src/backends/c/editor.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/c/checked-callable.mjs\", \"classification\": \"strict-migration-backlog\" },\n\t\t{ \"path\": \"src/backends/c/checked-gmp.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
           "previous": "",
-          "start": 65694
+          "start": 65789
         },
         {
           "current": "\t\t{ \"path\": \"src/backends/cpp/checked.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
           "previous": "",
-          "start": 66932
+          "start": 67027
         },
         {
           "current": "\t\t{\n\t\t\t\"path\": \"src/backends/javascript/checked-inputs.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n\t\t},\n",
           "previous": "",
-          "start": 73391
+          "start": 73486
         },
         {
           "current": "\t\t},\n\t\t{\n\t\t\t\"path\": \"src/cli/inspect.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n",
           "previous": "",
-          "start": 80888
+          "start": 80983
         }
       ],
       "path": "config/checked-javascript.json",
       "previousSha256": "43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f"
     },
     {
-      "currentSha256": "090306080a65cd59ef48a7049056e10631bbd767d314055eb3428c99096c6b6f",
+      "currentSha256": "372dd515b3e4303c13fa025c35226276ca7c55de5d0071c9b251e4a8d14e411a",
       "edits": [
         {
           "current": "    \"src/backends/c/checked-callable.mjs\",\n    \"src/backends/c/checked-gmp.mjs\",\n",
@@ -742,24 +747,29 @@
           "start": 24376
         },
         {
+          "current": "    \"src/backends/python/checked.mjs\",\n",
+          "previous": "",
+          "start": 29440
+        },
+        {
           "current": "    \"src/backends/rust/checked.mjs\",\n",
           "previous": "",
-          "start": 33496
+          "start": 33535
         },
         {
           "current": "    \"src/binding-ir/editor-docs.mjs\",\n    \"src/binding-ir/public-parameters.mjs\",\n",
           "previous": "",
-          "start": 41361
+          "start": 41400
         },
         {
           "current": "    \"src/cli/inspect.mjs\",\n",
           "previous": "",
-          "start": 47391
+          "start": 47430
         },
         {
           "current": "    \"src/release/maven-sources.mjs\",\n",
           "previous": "",
-          "start": 49339
+          "start": 49378
         }
       ],
       "path": "config/cli-package.v1.json",
@@ -1073,12 +1083,17 @@
       "previousSha256": "321a6c9bef620219652953e5d3008cf3577720a2c8eb0154ee9aea4c9e23ba81"
     },
     {
-      "currentSha256": "7eabb84022df44ef73cddd815138ef61d52ef1a677a030f83acd3991099fb851",
+      "currentSha256": "dbfaf868ec5a9ba1577a7f1704efa747f06e82bfbe2336016b03602c1efc8b7c",
       "edits": [
+        {
+          "current": "### Check an interval before using it\n\nThe Intervals wheel defines a frozen Python record with two endpoints.\nYou can write `Interval(10, 3)`, but Lean won't calculate its width.\nThe first endpoint must be less than or equal to the second.\n\nFor a single calculation, call `width(Interval(3, 10))`. If you need\nto check a list now and use it later, save a checked copy. Install the\nIntervals wheel from the [examples](../../integrations/guarantees/consumers/README.md)\nand run this as `measure.py`:\n\n```python\nfrom lean_intervals import Interval, checked, widths\n\nrows = [[Interval(3, 10)]]\nsaved = checked.WidthsInput.create(rows=rows)\nrows[0][0] = Interval(3, 20)\n\nprint(\"Saved width:\", saved.call()[0][0])\nprint(\"Current width:\", widths(rows=rows)[0][0])\n```\n\nThe saved width is 7. The current width is 17. The check saves the inputs,\nnot the answer. Each call measures the saved intervals again.\n\nUse `try_create` if you want to show someone which entry needs fixing:\n\n```python\nfrom lean_intervals import Interval, checked\n\nresult = checked.WidthsInput.try_create([[Interval(10, 3)]])\nif isinstance(result, checked.Issue):\n    print(result.code, result.path)\nelse:\n    print(result.call())\n```\n\nThis prints `interval.reversed (0, 0, 'hi')`. The first two zeros mean\nthe first row and its first interval. The last part names the upper endpoint.\n`create` raises `checked.ValidationError` with the same information in\n`.issue`. A conversion error, such as passing `True` for an endpoint,\nor exceeding the copy budget has its own `kind` and no Lean rejection code.\n\n### Read the interval theorems offline\n\nHover over `width` in an editor that reads Python stubs, or call\n`help(width)`. In the ordinary wheel the argument is named `value`.\nIn the reviewed wheel the author chose `interval`. Use the keyword shown\nin your installed signature, or pass the interval by position.\n\nTo see the full statements without importing the package, save this as\n`claims.py`. Run `python claims.py path/to/intervals.whl` with the\nverified wheel you installed:\n\n```python\nimport json\nimport sys\nfrom zipfile import ZipFile\n\nwith ZipFile(sys.argv[1]) as wheel:\n    api = json.loads(wheel.read(\"lean_intervals/lean_bridge/component/binding-ir.json\"))\n\nwidth = next(fn for fn in api[\"declarations\"] if fn[\"name\"] == \"width\")\nfor claim in width[\"source\"][\"extensions\"][\"lean-lang.org/checked-claims\"]:\n    print(claim[\"theorem\"], claim[\"notation\"])\n    print(\"Axioms:\", claim[\"axioms\"])\n```\n\nThe first three theorems describe the constructor. An interval it returns\nis ordered, it accepts exactly the ordered pairs, and it keeps both\nendpoints. The fourth, `Intervals.distance`, says that adding the width to\nthe lower endpoint gives the upper endpoint. This reads the statements\nrecorded during the build. It doesn't run Lean again.\n\n### Reserve seats\n\nUse the Capacity wheel to reserve seats in an eight-seat van. The driver\nonly has eight seats to offer, even if ten people ask for a ride:\n\n```python\nfrom lean_capacity import empty_van, reserve\n\nprint(reserve(10, empty_van()))\n```\n\nThe result is 8. The theorem `Capacity.fits` says the reservation never\nexceeds the available seats. The arguments are Lean `UInt32` values:\npass integers from 0 through 4,294,967,295. Python considers `bool` a\nsubclass of `int`, but the adapter rejects `True` and `False`.\n\n### Check a table of groups\n\nThe Parties wheel counts the guests who accompany each group leader.\nZero fits in a `UInt32`, but a group needs at least one person.\n\n```python\nfrom lean_parties import checked\n\ngroups = [[2], [3, 8]]\nresult = checked.RowsInput.try_create(groups)\nif isinstance(result, checked.Issue):\n    print(\"Check the group at\", result.path)\nelse:\n    print(result.call())\n```\n\nThis prints `((1,), (2, 7))`. Change 8 to 0 and you'll see\n`Check the group at (1, 1)`. Both positions start at zero.\n\n",
+          "previous": "",
+          "start": 4501
+        },
         {
           "current": "### Diagnose wheel compatibility\n",
           "previous": "#### Diagnose wheel compatibility\n",
-          "start": 96210
+          "start": 100065
         }
       ],
       "path": "docs/consume/python.md",
@@ -1375,7 +1390,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "e21021c3f08e5953f6c189927493afc991e26b4ee35b529b4ff56d3928bbc003",
+      "currentSha256": "5c7667b29dfbeb6a981af98d5e9b5875606b53bc7499de5e767df08cfa918d74",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -1428,9 +1443,24 @@
           "start": 32625
         },
         {
+          "current": "          \"sha256\": \"75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836\"\n",
+          "previous": "          \"sha256\": \"95aacf943625d29f07c6367db78a5c1c7a0baa4b36105a7848af8d062aa0fac3\"\n",
+          "start": 33140
+        },
+        {
+          "current": "          \"sha256\": \"774dd91089811d1aeac8fce1c3e1c9484279586229197a0380232156c38f0a48\"\n",
+          "previous": "          \"sha256\": \"85d0a6910859d6aaadbe33b21a5fadef45d9bf0cb89263e013b1d27af42fa6ac\"\n",
+          "start": 33295
+        },
+        {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
           "previous": "          \"sha256\": \"0f0b8a95044a925d25dca0090488e222de15dc5d2375fec0461f87bfaa04fd22\"\n",
           "start": 35847
+        },
+        {
+          "current": "          \"sha256\": \"75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836\"\n",
+          "previous": "          \"sha256\": \"95aacf943625d29f07c6367db78a5c1c7a0baa4b36105a7848af8d062aa0fac3\"\n",
+          "start": 37053
         },
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -1443,6 +1473,11 @@
           "start": 39901
         },
         {
+          "current": "          \"sha256\": \"75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836\"\n",
+          "previous": "          \"sha256\": \"95aacf943625d29f07c6367db78a5c1c7a0baa4b36105a7848af8d062aa0fac3\"\n",
+          "start": 41111
+        },
+        {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
           "previous": "          \"sha256\": \"0f0b8a95044a925d25dca0090488e222de15dc5d2375fec0461f87bfaa04fd22\"\n",
           "start": 43112
@@ -1451,6 +1486,11 @@
           "current": "          \"sha256\": \"c0ae34042d9dcb0dd56395e9137eba45d5a08480284a8607f4bf86b27d0db818\"\n",
           "previous": "          \"sha256\": \"8e38f892da1964fa98a2d4874a568be357e3d13d6eb5db7d7733fbfafc176b39\"\n",
           "start": 44076
+        },
+        {
+          "current": "          \"sha256\": \"75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836\"\n",
+          "previous": "          \"sha256\": \"95aacf943625d29f07c6367db78a5c1c7a0baa4b36105a7848af8d062aa0fac3\"\n",
+          "start": 45262
         },
         {
           "current": "          \"sha256\": \"5202a798bcf57c52f189fa47a18dd9424638029e14de27eae4c7b694db5654ab\"\n",
@@ -1473,22 +1513,22 @@
           "start": 49941
         },
         {
-          "current": "          \"sha256\": \"9e8185e76fc5c50a9c35f8e5f469b64cfc92114110933c0ae60fdc616a0b4f42\"\n",
+          "current": "          \"sha256\": \"eecbba6d3ed44c4a0da2ef4837a41b137417b93dd02c7ce032077edf0940e797\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 55736
         },
         {
-          "current": "          \"sha256\": \"090306080a65cd59ef48a7049056e10631bbd767d314055eb3428c99096c6b6f\"\n",
+          "current": "          \"sha256\": \"372dd515b3e4303c13fa025c35226276ca7c55de5d0071c9b251e4a8d14e411a\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 55892
         },
         {
-          "current": "          \"sha256\": \"fb78272cab5391ad4a3860a3141bbc90a106fe51d26348f394e583c2eb351f6c\"\n",
+          "current": "          \"sha256\": \"5913838c5c4c261d14fb668085403f91118b9e19570044429ed1868055d5a442\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 56786
         },
         {
-          "current": "          \"sha256\": \"9694c02456e335cdf63d127a209715c2b0ef80551b1edc8b1ef76ddda6f959ee\"\n",
+          "current": "          \"sha256\": \"d0bc3d62680d478205f16ddcf74910348f64cd5481bc01e0d99e11a13f2008ac\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 56928
         },
@@ -1603,22 +1643,22 @@
           "start": 78134
         },
         {
-          "current": "          \"sha256\": \"9e8185e76fc5c50a9c35f8e5f469b64cfc92114110933c0ae60fdc616a0b4f42\"\n",
+          "current": "          \"sha256\": \"eecbba6d3ed44c4a0da2ef4837a41b137417b93dd02c7ce032077edf0940e797\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 78294
         },
         {
-          "current": "          \"sha256\": \"090306080a65cd59ef48a7049056e10631bbd767d314055eb3428c99096c6b6f\"\n",
+          "current": "          \"sha256\": \"372dd515b3e4303c13fa025c35226276ca7c55de5d0071c9b251e4a8d14e411a\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 78450
         },
         {
-          "current": "          \"sha256\": \"fb78272cab5391ad4a3860a3141bbc90a106fe51d26348f394e583c2eb351f6c\"\n",
+          "current": "          \"sha256\": \"5913838c5c4c261d14fb668085403f91118b9e19570044429ed1868055d5a442\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 79344
         },
         {
-          "current": "          \"sha256\": \"9694c02456e335cdf63d127a209715c2b0ef80551b1edc8b1ef76ddda6f959ee\"\n",
+          "current": "          \"sha256\": \"d0bc3d62680d478205f16ddcf74910348f64cd5481bc01e0d99e11a13f2008ac\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 79486
         },
@@ -1733,22 +1773,22 @@
           "start": 95329
         },
         {
-          "current": "          \"sha256\": \"9e8185e76fc5c50a9c35f8e5f469b64cfc92114110933c0ae60fdc616a0b4f42\"\n",
+          "current": "          \"sha256\": \"eecbba6d3ed44c4a0da2ef4837a41b137417b93dd02c7ce032077edf0940e797\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 95489
         },
         {
-          "current": "          \"sha256\": \"090306080a65cd59ef48a7049056e10631bbd767d314055eb3428c99096c6b6f\"\n",
+          "current": "          \"sha256\": \"372dd515b3e4303c13fa025c35226276ca7c55de5d0071c9b251e4a8d14e411a\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 95645
         },
         {
-          "current": "          \"sha256\": \"fb78272cab5391ad4a3860a3141bbc90a106fe51d26348f394e583c2eb351f6c\"\n",
+          "current": "          \"sha256\": \"5913838c5c4c261d14fb668085403f91118b9e19570044429ed1868055d5a442\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 96547
         },
         {
-          "current": "          \"sha256\": \"9694c02456e335cdf63d127a209715c2b0ef80551b1edc8b1ef76ddda6f959ee\"\n",
+          "current": "          \"sha256\": \"d0bc3d62680d478205f16ddcf74910348f64cd5481bc01e0d99e11a13f2008ac\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 96689
         },
@@ -1863,22 +1903,22 @@
           "start": 111630
         },
         {
-          "current": "          \"sha256\": \"9e8185e76fc5c50a9c35f8e5f469b64cfc92114110933c0ae60fdc616a0b4f42\"\n",
+          "current": "          \"sha256\": \"eecbba6d3ed44c4a0da2ef4837a41b137417b93dd02c7ce032077edf0940e797\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 111790
         },
         {
-          "current": "          \"sha256\": \"090306080a65cd59ef48a7049056e10631bbd767d314055eb3428c99096c6b6f\"\n",
+          "current": "          \"sha256\": \"372dd515b3e4303c13fa025c35226276ca7c55de5d0071c9b251e4a8d14e411a\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 111946
         },
         {
-          "current": "          \"sha256\": \"fb78272cab5391ad4a3860a3141bbc90a106fe51d26348f394e583c2eb351f6c\"\n",
+          "current": "          \"sha256\": \"5913838c5c4c261d14fb668085403f91118b9e19570044429ed1868055d5a442\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 112840
         },
         {
-          "current": "          \"sha256\": \"9694c02456e335cdf63d127a209715c2b0ef80551b1edc8b1ef76ddda6f959ee\"\n",
+          "current": "          \"sha256\": \"d0bc3d62680d478205f16ddcf74910348f64cd5481bc01e0d99e11a13f2008ac\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 112982
         },
@@ -2053,7 +2093,7 @@
           "start": 135680
         },
         {
-          "current": "          \"sha256\": \"090306080a65cd59ef48a7049056e10631bbd767d314055eb3428c99096c6b6f\"\n",
+          "current": "          \"sha256\": \"372dd515b3e4303c13fa025c35226276ca7c55de5d0071c9b251e4a8d14e411a\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 135836
         },
@@ -2463,7 +2503,7 @@
           "start": 231090
         },
         {
-          "current": "          \"sha256\": \"7eabb84022df44ef73cddd815138ef61d52ef1a677a030f83acd3991099fb851\"\n",
+          "current": "          \"sha256\": \"dbfaf868ec5a9ba1577a7f1704efa747f06e82bfbe2336016b03602c1efc8b7c\"\n",
           "previous": "          \"sha256\": \"4c767f974613b27914d592351015450c2b961beac5776ff48fd53b2d6842f782\"\n",
           "start": 231242
         },
@@ -2476,6 +2516,16 @@
           "current": "          \"sha256\": \"427e5ded92db5b66f24e76d95ae67b61b370bfb0a7b402c2ae53a91bb7181a2c\"\n",
           "previous": "          \"sha256\": \"698290c02a98726511fd27dc0d2b679d8cf0e1664b5bc4c62f3fbd5fe5762751\"\n",
           "start": 232381
+        },
+        {
+          "current": "          \"sha256\": \"b451e8400f04704529881b9e7670c447afc2ae39c68c2710d0b42f0e84a92cc3\"\n",
+          "previous": "          \"sha256\": \"7e2a051f45f0517c216c66c8181ab23e0016492ea137883d72f947dc92ea2834\"\n",
+          "start": 232719
+        },
+        {
+          "current": "          \"sha256\": \"75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836\"\n",
+          "previous": "          \"sha256\": \"95aacf943625d29f07c6367db78a5c1c7a0baa4b36105a7848af8d062aa0fac3\"\n",
+          "start": 232886
         },
         {
           "current": "          \"sha256\": \"deff30e782a1e92bd6196eba6c72c1fbe7e60404c56c7cc43048e5ed1b41a0d2\"\n",
@@ -2753,7 +2803,7 @@
           "start": 305205
         },
         {
-          "current": "          \"sha256\": \"fb78272cab5391ad4a3860a3141bbc90a106fe51d26348f394e583c2eb351f6c\"\n",
+          "current": "          \"sha256\": \"5913838c5c4c261d14fb668085403f91118b9e19570044429ed1868055d5a442\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 308551
         },
@@ -2976,6 +3026,16 @@
           "current": "          \"sha256\": \"c0ae34042d9dcb0dd56395e9137eba45d5a08480284a8607f4bf86b27d0db818\"\n",
           "previous": "          \"sha256\": \"8e38f892da1964fa98a2d4874a568be357e3d13d6eb5db7d7733fbfafc176b39\"\n",
           "start": 358589
+        },
+        {
+          "current": "          \"sha256\": \"b451e8400f04704529881b9e7670c447afc2ae39c68c2710d0b42f0e84a92cc3\"\n",
+          "previous": "          \"sha256\": \"7e2a051f45f0517c216c66c8181ab23e0016492ea137883d72f947dc92ea2834\"\n",
+          "start": 359752
+        },
+        {
+          "current": "          \"sha256\": \"75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836\"\n",
+          "previous": "          \"sha256\": \"95aacf943625d29f07c6367db78a5c1c7a0baa4b36105a7848af8d062aa0fac3\"\n",
+          "start": 359919
         },
         {
           "current": "          \"sha256\": \"deff30e782a1e92bd6196eba6c72c1fbe7e60404c56c7cc43048e5ed1b41a0d2\"\n",
@@ -3273,22 +3333,22 @@
           "start": 432662
         },
         {
-          "current": "          \"sha256\": \"9e8185e76fc5c50a9c35f8e5f469b64cfc92114110933c0ae60fdc616a0b4f42\"\n",
+          "current": "          \"sha256\": \"eecbba6d3ed44c4a0da2ef4837a41b137417b93dd02c7ce032077edf0940e797\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 432822
         },
         {
-          "current": "          \"sha256\": \"090306080a65cd59ef48a7049056e10631bbd767d314055eb3428c99096c6b6f\"\n",
+          "current": "          \"sha256\": \"372dd515b3e4303c13fa025c35226276ca7c55de5d0071c9b251e4a8d14e411a\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 432978
         },
         {
-          "current": "          \"sha256\": \"fb78272cab5391ad4a3860a3141bbc90a106fe51d26348f394e583c2eb351f6c\"\n",
+          "current": "          \"sha256\": \"5913838c5c4c261d14fb668085403f91118b9e19570044429ed1868055d5a442\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 433486
         },
         {
-          "current": "          \"sha256\": \"9694c02456e335cdf63d127a209715c2b0ef80551b1edc8b1ef76ddda6f959ee\"\n",
+          "current": "          \"sha256\": \"d0bc3d62680d478205f16ddcf74910348f64cd5481bc01e0d99e11a13f2008ac\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 433628
         },
@@ -3376,6 +3436,16 @@
           "current": "          \"sha256\": \"c0ae34042d9dcb0dd56395e9137eba45d5a08480284a8607f4bf86b27d0db818\"\n",
           "previous": "          \"sha256\": \"8e38f892da1964fa98a2d4874a568be357e3d13d6eb5db7d7733fbfafc176b39\"\n",
           "start": 447930
+        },
+        {
+          "current": "          \"sha256\": \"b451e8400f04704529881b9e7670c447afc2ae39c68c2710d0b42f0e84a92cc3\"\n",
+          "previous": "          \"sha256\": \"7e2a051f45f0517c216c66c8181ab23e0016492ea137883d72f947dc92ea2834\"\n",
+          "start": 448434
+        },
+        {
+          "current": "          \"sha256\": \"75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836\"\n",
+          "previous": "          \"sha256\": \"95aacf943625d29f07c6367db78a5c1c7a0baa4b36105a7848af8d062aa0fac3\"\n",
+          "start": 448601
         },
         {
           "current": "          \"sha256\": \"deff30e782a1e92bd6196eba6c72c1fbe7e60404c56c7cc43048e5ed1b41a0d2\"\n",
@@ -4043,6 +4113,16 @@
           "start": 562168
         },
         {
+          "current": "          \"sha256\": \"b451e8400f04704529881b9e7670c447afc2ae39c68c2710d0b42f0e84a92cc3\"\n",
+          "previous": "          \"sha256\": \"7e2a051f45f0517c216c66c8181ab23e0016492ea137883d72f947dc92ea2834\"\n",
+          "start": 563331
+        },
+        {
+          "current": "          \"sha256\": \"75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836\"\n",
+          "previous": "          \"sha256\": \"95aacf943625d29f07c6367db78a5c1c7a0baa4b36105a7848af8d062aa0fac3\"\n",
+          "start": 563498
+        },
+        {
           "current": "          \"sha256\": \"deff30e782a1e92bd6196eba6c72c1fbe7e60404c56c7cc43048e5ed1b41a0d2\"\n",
           "previous": "          \"sha256\": \"684edc3b6ddc3ec05fe9dab1f3a13bad01371fa29a7e0fbe8ff635a44d88cf7b\"\n",
           "start": 563828
@@ -4551,6 +4631,16 @@
           "current": "          \"sha256\": \"c0ae34042d9dcb0dd56395e9137eba45d5a08480284a8607f4bf86b27d0db818\"\n",
           "previous": "          \"sha256\": \"8e38f892da1964fa98a2d4874a568be357e3d13d6eb5db7d7733fbfafc176b39\"\n",
           "start": 650946
+        },
+        {
+          "current": "          \"sha256\": \"b451e8400f04704529881b9e7670c447afc2ae39c68c2710d0b42f0e84a92cc3\"\n",
+          "previous": "          \"sha256\": \"7e2a051f45f0517c216c66c8181ab23e0016492ea137883d72f947dc92ea2834\"\n",
+          "start": 652109
+        },
+        {
+          "current": "          \"sha256\": \"75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836\"\n",
+          "previous": "          \"sha256\": \"95aacf943625d29f07c6367db78a5c1c7a0baa4b36105a7848af8d062aa0fac3\"\n",
+          "start": 652276
         },
         {
           "current": "          \"sha256\": \"deff30e782a1e92bd6196eba6c72c1fbe7e60404c56c7cc43048e5ed1b41a0d2\"\n",
@@ -5133,6 +5223,16 @@
           "start": 791319
         },
         {
+          "current": "          \"sha256\": \"b451e8400f04704529881b9e7670c447afc2ae39c68c2710d0b42f0e84a92cc3\"\n",
+          "previous": "          \"sha256\": \"7e2a051f45f0517c216c66c8181ab23e0016492ea137883d72f947dc92ea2834\"\n",
+          "start": 793778
+        },
+        {
+          "current": "          \"sha256\": \"75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836\"\n",
+          "previous": "          \"sha256\": \"95aacf943625d29f07c6367db78a5c1c7a0baa4b36105a7848af8d062aa0fac3\"\n",
+          "start": 793945
+        },
+        {
           "current": "          \"sha256\": \"deff30e782a1e92bd6196eba6c72c1fbe7e60404c56c7cc43048e5ed1b41a0d2\"\n",
           "previous": "          \"sha256\": \"684edc3b6ddc3ec05fe9dab1f3a13bad01371fa29a7e0fbe8ff635a44d88cf7b\"\n",
           "start": 795098
@@ -5248,6 +5348,11 @@
           "start": 829224
         },
         {
+          "current": "          \"sha256\": \"b451e8400f04704529881b9e7670c447afc2ae39c68c2710d0b42f0e84a92cc3\"\n",
+          "previous": "          \"sha256\": \"7e2a051f45f0517c216c66c8181ab23e0016492ea137883d72f947dc92ea2834\"\n",
+          "start": 829562
+        },
+        {
           "current": "          \"sha256\": \"ceda664d223a0950d5a7f5886dec686da3972eafec010f18a163408085c62855\"\n",
           "previous": "          \"sha256\": \"3217f203aabb3c3efc3d1b92bafd35faeecdc2ebb5d74686e2fcb520f5c29164\"\n",
           "start": 830230
@@ -5316,6 +5421,11 @@
           "current": "          \"sha256\": \"f558bad4771b9ceac8fb5eddfce30c93e93f52c37ecbb40fc8b58ced0920573f\"\n",
           "previous": "          \"sha256\": \"1e16a76a8677eaca28f05e628cb802b2d285fdeb76f7fc0d82f2009a1b7b8302\"\n",
           "start": 847059
+        },
+        {
+          "current": "          \"sha256\": \"b451e8400f04704529881b9e7670c447afc2ae39c68c2710d0b42f0e84a92cc3\"\n",
+          "previous": "          \"sha256\": \"7e2a051f45f0517c216c66c8181ab23e0016492ea137883d72f947dc92ea2834\"\n",
+          "start": 847906
         },
         {
           "current": "          \"sha256\": \"ceda664d223a0950d5a7f5886dec686da3972eafec010f18a163408085c62855\"\n",
@@ -5456,6 +5566,16 @@
           "current": "          \"sha256\": \"c0ae34042d9dcb0dd56395e9137eba45d5a08480284a8607f4bf86b27d0db818\"\n",
           "previous": "          \"sha256\": \"8e38f892da1964fa98a2d4874a568be357e3d13d6eb5db7d7733fbfafc176b39\"\n",
           "start": 895835
+        },
+        {
+          "current": "          \"sha256\": \"b451e8400f04704529881b9e7670c447afc2ae39c68c2710d0b42f0e84a92cc3\"\n",
+          "previous": "          \"sha256\": \"7e2a051f45f0517c216c66c8181ab23e0016492ea137883d72f947dc92ea2834\"\n",
+          "start": 896001
+        },
+        {
+          "current": "          \"sha256\": \"75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836\"\n",
+          "previous": "          \"sha256\": \"95aacf943625d29f07c6367db78a5c1c7a0baa4b36105a7848af8d062aa0fac3\"\n",
+          "start": 896507
         },
         {
           "current": "          \"sha256\": \"deff30e782a1e92bd6196eba6c72c1fbe7e60404c56c7cc43048e5ed1b41a0d2\"\n",
@@ -5763,22 +5883,22 @@
           "start": 1012152
         },
         {
-          "current": "          \"sha256\": \"9e8185e76fc5c50a9c35f8e5f469b64cfc92114110933c0ae60fdc616a0b4f42\"\n",
+          "current": "          \"sha256\": \"eecbba6d3ed44c4a0da2ef4837a41b137417b93dd02c7ce032077edf0940e797\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1012312
         },
         {
-          "current": "          \"sha256\": \"090306080a65cd59ef48a7049056e10631bbd767d314055eb3428c99096c6b6f\"\n",
+          "current": "          \"sha256\": \"372dd515b3e4303c13fa025c35226276ca7c55de5d0071c9b251e4a8d14e411a\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1012468
         },
         {
-          "current": "          \"sha256\": \"fb78272cab5391ad4a3860a3141bbc90a106fe51d26348f394e583c2eb351f6c\"\n",
+          "current": "          \"sha256\": \"5913838c5c4c261d14fb668085403f91118b9e19570044429ed1868055d5a442\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 1013373
         },
         {
-          "current": "          \"sha256\": \"9694c02456e335cdf63d127a209715c2b0ef80551b1edc8b1ef76ddda6f959ee\"\n",
+          "current": "          \"sha256\": \"d0bc3d62680d478205f16ddcf74910348f64cd5481bc01e0d99e11a13f2008ac\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1013515
         },
@@ -5986,6 +6106,16 @@
           "current": "          \"sha256\": \"26863c91112720f7bee74b87860f88ea00b3ef47157b6d8fa88a8476f165ebc8\"\n",
           "previous": "          \"sha256\": \"55454378d81352fbe463e30a7f58ea58341c7120d8ad1c92289e77b380b5f63b\"\n",
           "start": 1034341
+        },
+        {
+          "current": "          \"sha256\": \"b451e8400f04704529881b9e7670c447afc2ae39c68c2710d0b42f0e84a92cc3\"\n",
+          "previous": "          \"sha256\": \"7e2a051f45f0517c216c66c8181ab23e0016492ea137883d72f947dc92ea2834\"\n",
+          "start": 1036525
+        },
+        {
+          "current": "          \"sha256\": \"75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836\"\n",
+          "previous": "          \"sha256\": \"95aacf943625d29f07c6367db78a5c1c7a0baa4b36105a7848af8d062aa0fac3\"\n",
+          "start": 1036692
         },
         {
           "current": "          \"sha256\": \"61a2d9493841106b00ff7decd921e629e600e9448181167fc25b35b1a27449cd\"\n",
@@ -6208,6 +6338,16 @@
           "start": 1094830
         },
         {
+          "current": "          \"sha256\": \"b451e8400f04704529881b9e7670c447afc2ae39c68c2710d0b42f0e84a92cc3\"\n",
+          "previous": "          \"sha256\": \"7e2a051f45f0517c216c66c8181ab23e0016492ea137883d72f947dc92ea2834\"\n",
+          "start": 1095156
+        },
+        {
+          "current": "          \"sha256\": \"75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836\"\n",
+          "previous": "          \"sha256\": \"95aacf943625d29f07c6367db78a5c1c7a0baa4b36105a7848af8d062aa0fac3\"\n",
+          "start": 1095323
+        },
+        {
           "current": "          \"sha256\": \"deff30e782a1e92bd6196eba6c72c1fbe7e60404c56c7cc43048e5ed1b41a0d2\"\n",
           "previous": "          \"sha256\": \"684edc3b6ddc3ec05fe9dab1f3a13bad01371fa29a7e0fbe8ff635a44d88cf7b\"\n",
           "start": 1095486
@@ -6338,12 +6478,12 @@
           "start": 1137784
         },
         {
-          "current": "          \"sha256\": \"9e8185e76fc5c50a9c35f8e5f469b64cfc92114110933c0ae60fdc616a0b4f42\"\n",
+          "current": "          \"sha256\": \"eecbba6d3ed44c4a0da2ef4837a41b137417b93dd02c7ce032077edf0940e797\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1137944
         },
         {
-          "current": "          \"sha256\": \"090306080a65cd59ef48a7049056e10631bbd767d314055eb3428c99096c6b6f\"\n",
+          "current": "          \"sha256\": \"372dd515b3e4303c13fa025c35226276ca7c55de5d0071c9b251e4a8d14e411a\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1138100
         },
@@ -6368,7 +6508,7 @@
           "start": 1139452
         },
         {
-          "current": "          \"sha256\": \"9694c02456e335cdf63d127a209715c2b0ef80551b1edc8b1ef76ddda6f959ee\"\n",
+          "current": "          \"sha256\": \"d0bc3d62680d478205f16ddcf74910348f64cd5481bc01e0d99e11a13f2008ac\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1139594
         },
@@ -6503,22 +6643,22 @@
           "start": 1167344
         },
         {
-          "current": "          \"sha256\": \"9e8185e76fc5c50a9c35f8e5f469b64cfc92114110933c0ae60fdc616a0b4f42\"\n",
+          "current": "          \"sha256\": \"eecbba6d3ed44c4a0da2ef4837a41b137417b93dd02c7ce032077edf0940e797\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1167504
         },
         {
-          "current": "          \"sha256\": \"090306080a65cd59ef48a7049056e10631bbd767d314055eb3428c99096c6b6f\"\n",
+          "current": "          \"sha256\": \"372dd515b3e4303c13fa025c35226276ca7c55de5d0071c9b251e4a8d14e411a\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1167660
         },
         {
-          "current": "          \"sha256\": \"fb78272cab5391ad4a3860a3141bbc90a106fe51d26348f394e583c2eb351f6c\"\n",
+          "current": "          \"sha256\": \"5913838c5c4c261d14fb668085403f91118b9e19570044429ed1868055d5a442\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 1168850
         },
         {
-          "current": "          \"sha256\": \"9694c02456e335cdf63d127a209715c2b0ef80551b1edc8b1ef76ddda6f959ee\"\n",
+          "current": "          \"sha256\": \"d0bc3d62680d478205f16ddcf74910348f64cd5481bc01e0d99e11a13f2008ac\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1168992
         },
@@ -6538,22 +6678,22 @@
           "start": 1177458
         },
         {
-          "current": "          \"sha256\": \"9e8185e76fc5c50a9c35f8e5f469b64cfc92114110933c0ae60fdc616a0b4f42\"\n",
+          "current": "          \"sha256\": \"eecbba6d3ed44c4a0da2ef4837a41b137417b93dd02c7ce032077edf0940e797\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1177618
         },
         {
-          "current": "          \"sha256\": \"090306080a65cd59ef48a7049056e10631bbd767d314055eb3428c99096c6b6f\"\n",
+          "current": "          \"sha256\": \"372dd515b3e4303c13fa025c35226276ca7c55de5d0071c9b251e4a8d14e411a\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1177774
         },
         {
-          "current": "          \"sha256\": \"fb78272cab5391ad4a3860a3141bbc90a106fe51d26348f394e583c2eb351f6c\"\n",
+          "current": "          \"sha256\": \"5913838c5c4c261d14fb668085403f91118b9e19570044429ed1868055d5a442\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 1179110
         },
         {
-          "current": "          \"sha256\": \"9694c02456e335cdf63d127a209715c2b0ef80551b1edc8b1ef76ddda6f959ee\"\n",
+          "current": "          \"sha256\": \"d0bc3d62680d478205f16ddcf74910348f64cd5481bc01e0d99e11a13f2008ac\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1179252
         },
@@ -6643,12 +6783,12 @@
           "start": 1189219
         },
         {
-          "current": "          \"sha256\": \"9e8185e76fc5c50a9c35f8e5f469b64cfc92114110933c0ae60fdc616a0b4f42\"\n",
+          "current": "          \"sha256\": \"eecbba6d3ed44c4a0da2ef4837a41b137417b93dd02c7ce032077edf0940e797\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1189379
         },
         {
-          "current": "          \"sha256\": \"090306080a65cd59ef48a7049056e10631bbd767d314055eb3428c99096c6b6f\"\n",
+          "current": "          \"sha256\": \"372dd515b3e4303c13fa025c35226276ca7c55de5d0071c9b251e4a8d14e411a\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1189535
         },
@@ -6658,12 +6798,12 @@
           "start": 1192432
         },
         {
-          "current": "          \"sha256\": \"fb78272cab5391ad4a3860a3141bbc90a106fe51d26348f394e583c2eb351f6c\"\n",
+          "current": "          \"sha256\": \"5913838c5c4c261d14fb668085403f91118b9e19570044429ed1868055d5a442\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 1193203
         },
         {
-          "current": "          \"sha256\": \"9694c02456e335cdf63d127a209715c2b0ef80551b1edc8b1ef76ddda6f959ee\"\n",
+          "current": "          \"sha256\": \"d0bc3d62680d478205f16ddcf74910348f64cd5481bc01e0d99e11a13f2008ac\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1193345
         },
@@ -6753,6 +6893,16 @@
           "start": 1198659
         },
         {
+          "current": "          \"sha256\": \"b451e8400f04704529881b9e7670c447afc2ae39c68c2710d0b42f0e84a92cc3\"\n",
+          "previous": "          \"sha256\": \"7e2a051f45f0517c216c66c8181ab23e0016492ea137883d72f947dc92ea2834\"\n",
+          "start": 1200374
+        },
+        {
+          "current": "          \"sha256\": \"75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836\"\n",
+          "previous": "          \"sha256\": \"95aacf943625d29f07c6367db78a5c1c7a0baa4b36105a7848af8d062aa0fac3\"\n",
+          "start": 1200541
+        },
+        {
           "current": "          \"sha256\": \"61a2d9493841106b00ff7decd921e629e600e9448181167fc25b35b1a27449cd\"\n",
           "previous": "          \"sha256\": \"a5ade1f4a0a053ae4e8887fcc5ef36e2e81a20131ed0a72e9475682a41d7f0c2\"\n",
           "start": 1200702
@@ -6833,12 +6983,12 @@
           "start": 1221780
         },
         {
-          "current": "          \"sha256\": \"9e8185e76fc5c50a9c35f8e5f469b64cfc92114110933c0ae60fdc616a0b4f42\"\n",
+          "current": "          \"sha256\": \"eecbba6d3ed44c4a0da2ef4837a41b137417b93dd02c7ce032077edf0940e797\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1221940
         },
         {
-          "current": "          \"sha256\": \"090306080a65cd59ef48a7049056e10631bbd767d314055eb3428c99096c6b6f\"\n",
+          "current": "          \"sha256\": \"372dd515b3e4303c13fa025c35226276ca7c55de5d0071c9b251e4a8d14e411a\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1222096
         },
@@ -6848,12 +6998,12 @@
           "start": 1224975
         },
         {
-          "current": "          \"sha256\": \"fb78272cab5391ad4a3860a3141bbc90a106fe51d26348f394e583c2eb351f6c\"\n",
+          "current": "          \"sha256\": \"5913838c5c4c261d14fb668085403f91118b9e19570044429ed1868055d5a442\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 1225747
         },
         {
-          "current": "          \"sha256\": \"9694c02456e335cdf63d127a209715c2b0ef80551b1edc8b1ef76ddda6f959ee\"\n",
+          "current": "          \"sha256\": \"d0bc3d62680d478205f16ddcf74910348f64cd5481bc01e0d99e11a13f2008ac\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1225889
         },
@@ -7058,12 +7208,12 @@
           "start": 1252059
         },
         {
-          "current": "          \"sha256\": \"9e8185e76fc5c50a9c35f8e5f469b64cfc92114110933c0ae60fdc616a0b4f42\"\n",
+          "current": "          \"sha256\": \"eecbba6d3ed44c4a0da2ef4837a41b137417b93dd02c7ce032077edf0940e797\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1252219
         },
         {
-          "current": "          \"sha256\": \"090306080a65cd59ef48a7049056e10631bbd767d314055eb3428c99096c6b6f\"\n",
+          "current": "          \"sha256\": \"372dd515b3e4303c13fa025c35226276ca7c55de5d0071c9b251e4a8d14e411a\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1252375
         },
@@ -7073,12 +7223,12 @@
           "start": 1255254
         },
         {
-          "current": "          \"sha256\": \"fb78272cab5391ad4a3860a3141bbc90a106fe51d26348f394e583c2eb351f6c\"\n",
+          "current": "          \"sha256\": \"5913838c5c4c261d14fb668085403f91118b9e19570044429ed1868055d5a442\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 1256029
         },
         {
-          "current": "          \"sha256\": \"9694c02456e335cdf63d127a209715c2b0ef80551b1edc8b1ef76ddda6f959ee\"\n",
+          "current": "          \"sha256\": \"d0bc3d62680d478205f16ddcf74910348f64cd5481bc01e0d99e11a13f2008ac\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1256171
         },
@@ -7253,12 +7403,12 @@
           "start": 1285045
         },
         {
-          "current": "          \"sha256\": \"9e8185e76fc5c50a9c35f8e5f469b64cfc92114110933c0ae60fdc616a0b4f42\"\n",
+          "current": "          \"sha256\": \"eecbba6d3ed44c4a0da2ef4837a41b137417b93dd02c7ce032077edf0940e797\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1285370
         },
         {
-          "current": "          \"sha256\": \"090306080a65cd59ef48a7049056e10631bbd767d314055eb3428c99096c6b6f\"\n",
+          "current": "          \"sha256\": \"372dd515b3e4303c13fa025c35226276ca7c55de5d0071c9b251e4a8d14e411a\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1285526
         },
@@ -7273,12 +7423,12 @@
           "start": 1288677
         },
         {
-          "current": "          \"sha256\": \"fb78272cab5391ad4a3860a3141bbc90a106fe51d26348f394e583c2eb351f6c\"\n",
+          "current": "          \"sha256\": \"5913838c5c4c261d14fb668085403f91118b9e19570044429ed1868055d5a442\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 1288992
         },
         {
-          "current": "          \"sha256\": \"9694c02456e335cdf63d127a209715c2b0ef80551b1edc8b1ef76ddda6f959ee\"\n",
+          "current": "          \"sha256\": \"d0bc3d62680d478205f16ddcf74910348f64cd5481bc01e0d99e11a13f2008ac\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1289134
         },
@@ -7448,12 +7598,12 @@
           "start": 1324846
         },
         {
-          "current": "          \"sha256\": \"9e8185e76fc5c50a9c35f8e5f469b64cfc92114110933c0ae60fdc616a0b4f42\"\n",
+          "current": "          \"sha256\": \"eecbba6d3ed44c4a0da2ef4837a41b137417b93dd02c7ce032077edf0940e797\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1325171
         },
         {
-          "current": "          \"sha256\": \"090306080a65cd59ef48a7049056e10631bbd767d314055eb3428c99096c6b6f\"\n",
+          "current": "          \"sha256\": \"372dd515b3e4303c13fa025c35226276ca7c55de5d0071c9b251e4a8d14e411a\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1325327
         },
@@ -7478,12 +7628,12 @@
           "start": 1329931
         },
         {
-          "current": "          \"sha256\": \"fb78272cab5391ad4a3860a3141bbc90a106fe51d26348f394e583c2eb351f6c\"\n",
+          "current": "          \"sha256\": \"5913838c5c4c261d14fb668085403f91118b9e19570044429ed1868055d5a442\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 1330544
         },
         {
-          "current": "          \"sha256\": \"9694c02456e335cdf63d127a209715c2b0ef80551b1edc8b1ef76ddda6f959ee\"\n",
+          "current": "          \"sha256\": \"d0bc3d62680d478205f16ddcf74910348f64cd5481bc01e0d99e11a13f2008ac\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1330686
         },
@@ -7618,12 +7768,12 @@
           "start": 1351581
         },
         {
-          "current": "          \"sha256\": \"9e8185e76fc5c50a9c35f8e5f469b64cfc92114110933c0ae60fdc616a0b4f42\"\n",
+          "current": "          \"sha256\": \"eecbba6d3ed44c4a0da2ef4837a41b137417b93dd02c7ce032077edf0940e797\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1351741
         },
         {
-          "current": "          \"sha256\": \"090306080a65cd59ef48a7049056e10631bbd767d314055eb3428c99096c6b6f\"\n",
+          "current": "          \"sha256\": \"372dd515b3e4303c13fa025c35226276ca7c55de5d0071c9b251e4a8d14e411a\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1351897
         },
@@ -7648,12 +7798,12 @@
           "start": 1355930
         },
         {
-          "current": "          \"sha256\": \"fb78272cab5391ad4a3860a3141bbc90a106fe51d26348f394e583c2eb351f6c\"\n",
+          "current": "          \"sha256\": \"5913838c5c4c261d14fb668085403f91118b9e19570044429ed1868055d5a442\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 1356096
         },
         {
-          "current": "          \"sha256\": \"9694c02456e335cdf63d127a209715c2b0ef80551b1edc8b1ef76ddda6f959ee\"\n",
+          "current": "          \"sha256\": \"d0bc3d62680d478205f16ddcf74910348f64cd5481bc01e0d99e11a13f2008ac\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1356238
         },
@@ -7743,12 +7893,12 @@
           "start": 1373959
         },
         {
-          "current": "          \"sha256\": \"9e8185e76fc5c50a9c35f8e5f469b64cfc92114110933c0ae60fdc616a0b4f42\"\n",
+          "current": "          \"sha256\": \"eecbba6d3ed44c4a0da2ef4837a41b137417b93dd02c7ce032077edf0940e797\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1374119
         },
         {
-          "current": "          \"sha256\": \"090306080a65cd59ef48a7049056e10631bbd767d314055eb3428c99096c6b6f\"\n",
+          "current": "          \"sha256\": \"372dd515b3e4303c13fa025c35226276ca7c55de5d0071c9b251e4a8d14e411a\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1374275
         },
@@ -7773,12 +7923,12 @@
           "start": 1378159
         },
         {
-          "current": "          \"sha256\": \"fb78272cab5391ad4a3860a3141bbc90a106fe51d26348f394e583c2eb351f6c\"\n",
+          "current": "          \"sha256\": \"5913838c5c4c261d14fb668085403f91118b9e19570044429ed1868055d5a442\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 1378633
         },
         {
-          "current": "          \"sha256\": \"9694c02456e335cdf63d127a209715c2b0ef80551b1edc8b1ef76ddda6f959ee\"\n",
+          "current": "          \"sha256\": \"d0bc3d62680d478205f16ddcf74910348f64cd5481bc01e0d99e11a13f2008ac\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1378775
         },
@@ -7848,12 +7998,12 @@
           "start": 1393626
         },
         {
-          "current": "          \"sha256\": \"9e8185e76fc5c50a9c35f8e5f469b64cfc92114110933c0ae60fdc616a0b4f42\"\n",
+          "current": "          \"sha256\": \"eecbba6d3ed44c4a0da2ef4837a41b137417b93dd02c7ce032077edf0940e797\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1393786
         },
         {
-          "current": "          \"sha256\": \"090306080a65cd59ef48a7049056e10631bbd767d314055eb3428c99096c6b6f\"\n",
+          "current": "          \"sha256\": \"372dd515b3e4303c13fa025c35226276ca7c55de5d0071c9b251e4a8d14e411a\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1393942
         },
@@ -7878,12 +8028,12 @@
           "start": 1397851
         },
         {
-          "current": "          \"sha256\": \"fb78272cab5391ad4a3860a3141bbc90a106fe51d26348f394e583c2eb351f6c\"\n",
+          "current": "          \"sha256\": \"5913838c5c4c261d14fb668085403f91118b9e19570044429ed1868055d5a442\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 1398325
         },
         {
-          "current": "          \"sha256\": \"9694c02456e335cdf63d127a209715c2b0ef80551b1edc8b1ef76ddda6f959ee\"\n",
+          "current": "          \"sha256\": \"d0bc3d62680d478205f16ddcf74910348f64cd5481bc01e0d99e11a13f2008ac\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1398467
         },
@@ -7943,12 +8093,12 @@
           "start": 1417014
         },
         {
-          "current": "          \"sha256\": \"9e8185e76fc5c50a9c35f8e5f469b64cfc92114110933c0ae60fdc616a0b4f42\"\n",
+          "current": "          \"sha256\": \"eecbba6d3ed44c4a0da2ef4837a41b137417b93dd02c7ce032077edf0940e797\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1417174
         },
         {
-          "current": "          \"sha256\": \"090306080a65cd59ef48a7049056e10631bbd767d314055eb3428c99096c6b6f\"\n",
+          "current": "          \"sha256\": \"372dd515b3e4303c13fa025c35226276ca7c55de5d0071c9b251e4a8d14e411a\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1417330
         },
@@ -7963,12 +8113,12 @@
           "start": 1418336
         },
         {
-          "current": "          \"sha256\": \"fb78272cab5391ad4a3860a3141bbc90a106fe51d26348f394e583c2eb351f6c\"\n",
+          "current": "          \"sha256\": \"5913838c5c4c261d14fb668085403f91118b9e19570044429ed1868055d5a442\"\n",
           "previous": "          \"sha256\": \"f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9\"\n",
           "start": 1418815
         },
         {
-          "current": "          \"sha256\": \"9694c02456e335cdf63d127a209715c2b0ef80551b1edc8b1ef76ddda6f959ee\"\n",
+          "current": "          \"sha256\": \"d0bc3d62680d478205f16ddcf74910348f64cd5481bc01e0d99e11a13f2008ac\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1418957
         },
@@ -8003,7 +8153,7 @@
           "start": 1429159
         },
         {
-          "current": "          \"sha256\": \"9694c02456e335cdf63d127a209715c2b0ef80551b1edc8b1ef76ddda6f959ee\"\n",
+          "current": "          \"sha256\": \"d0bc3d62680d478205f16ddcf74910348f64cd5481bc01e0d99e11a13f2008ac\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1429450
         },
@@ -10613,12 +10763,12 @@
           "start": 75698548
         },
         {
-          "current": "          \"sha256\": \"090306080a65cd59ef48a7049056e10631bbd767d314055eb3428c99096c6b6f\"\n",
+          "current": "          \"sha256\": \"372dd515b3e4303c13fa025c35226276ca7c55de5d0071c9b251e4a8d14e411a\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 75698704
         },
         {
-          "current": "          \"sha256\": \"9694c02456e335cdf63d127a209715c2b0ef80551b1edc8b1ef76ddda6f959ee\"\n",
+          "current": "          \"sha256\": \"d0bc3d62680d478205f16ddcf74910348f64cd5481bc01e0d99e11a13f2008ac\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75698846
         },
@@ -10628,12 +10778,12 @@
           "start": 75703383
         },
         {
-          "current": "          \"sha256\": \"090306080a65cd59ef48a7049056e10631bbd767d314055eb3428c99096c6b6f\"\n",
+          "current": "          \"sha256\": \"372dd515b3e4303c13fa025c35226276ca7c55de5d0071c9b251e4a8d14e411a\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 75703539
         },
         {
-          "current": "          \"sha256\": \"9694c02456e335cdf63d127a209715c2b0ef80551b1edc8b1ef76ddda6f959ee\"\n",
+          "current": "          \"sha256\": \"d0bc3d62680d478205f16ddcf74910348f64cd5481bc01e0d99e11a13f2008ac\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75703681
         },
@@ -10643,7 +10793,7 @@
           "start": 75708368
         },
         {
-          "current": "          \"sha256\": \"9694c02456e335cdf63d127a209715c2b0ef80551b1edc8b1ef76ddda6f959ee\"\n",
+          "current": "          \"sha256\": \"d0bc3d62680d478205f16ddcf74910348f64cd5481bc01e0d99e11a13f2008ac\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75708510
         },
@@ -10658,7 +10808,7 @@
           "start": 75715242
         },
         {
-          "current": "          \"sha256\": \"9694c02456e335cdf63d127a209715c2b0ef80551b1edc8b1ef76ddda6f959ee\"\n",
+          "current": "          \"sha256\": \"d0bc3d62680d478205f16ddcf74910348f64cd5481bc01e0d99e11a13f2008ac\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75715384
         },
@@ -10673,7 +10823,7 @@
           "start": 75722127
         },
         {
-          "current": "          \"sha256\": \"9694c02456e335cdf63d127a209715c2b0ef80551b1edc8b1ef76ddda6f959ee\"\n",
+          "current": "          \"sha256\": \"d0bc3d62680d478205f16ddcf74910348f64cd5481bc01e0d99e11a13f2008ac\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75722269
         },
@@ -10688,7 +10838,7 @@
           "start": 75729053
         },
         {
-          "current": "          \"sha256\": \"9694c02456e335cdf63d127a209715c2b0ef80551b1edc8b1ef76ddda6f959ee\"\n",
+          "current": "          \"sha256\": \"d0bc3d62680d478205f16ddcf74910348f64cd5481bc01e0d99e11a13f2008ac\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75729195
         },
@@ -10835,7 +10985,7 @@
       "previousSha256": "ff0655e1e99be30a830338b25d2d980338e7e81c0f7ccbfe1d9a65e6efedfa71"
     },
     {
-      "currentSha256": "fb78272cab5391ad4a3860a3141bbc90a106fe51d26348f394e583c2eb351f6c",
+      "currentSha256": "5913838c5c4c261d14fb668085403f91118b9e19570044429ed1868055d5a442",
       "edits": [
         {
           "current": "    \"src/backends/c/checked-callable.mjs\",\n    \"src/backends/c/checked-gmp.mjs\",\n",
@@ -10883,26 +11033,31 @@
           "start": 14572
         },
         {
+          "current": "    \"src/backends/python/checked.mjs\",\n",
+          "previous": "",
+          "start": 17639
+        },
+        {
           "current": "    \"src/backends/rust/checked.mjs\",\n",
           "previous": "",
-          "start": 21346
+          "start": 21385
         },
         {
           "current": "    \"src/binding-ir/editor-docs.mjs\",\n    \"src/binding-ir/public-parameters.mjs\",\n",
           "previous": "",
-          "start": 24854
+          "start": 24893
         },
         {
           "current": "    \"src/release/maven-sources.mjs\",\n",
           "previous": "",
-          "start": 28830
+          "start": 28869
         }
       ],
       "path": "nix/perl-engine-source-boundary.json",
       "previousSha256": "f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9"
     },
     {
-      "currentSha256": "9694c02456e335cdf63d127a209715c2b0ef80551b1edc8b1ef76ddda6f959ee",
+      "currentSha256": "d0bc3d62680d478205f16ddcf74910348f64cd5481bc01e0d99e11a13f2008ac",
       "edits": [
         {
           "current": "    \"src/backends/c/checked-callable.mjs\",\n    \"src/backends/c/checked-gmp.mjs\",\n",
@@ -10965,24 +11120,29 @@
           "start": 24255
         },
         {
+          "current": "    \"src/backends/python/checked.mjs\",\n",
+          "previous": "",
+          "start": 29319
+        },
+        {
           "current": "    \"src/backends/rust/checked.mjs\",\n",
           "previous": "",
-          "start": 33375
+          "start": 33414
         },
         {
           "current": "    \"src/binding-ir/editor-docs.mjs\",\n    \"src/binding-ir/public-parameters.mjs\",\n",
           "previous": "",
-          "start": 41240
+          "start": 41279
         },
         {
           "current": "    \"src/cli/inspect.mjs\",\n",
           "previous": "",
-          "start": 47270
+          "start": 47309
         },
         {
           "current": "    \"src/release/maven-sources.mjs\",\n",
           "previous": "",
-          "start": 49218
+          "start": 49257
         }
       ],
       "path": "package.json",
@@ -14911,6 +15071,70 @@
       "previousSha256": "01a1734d2d1ee3df73729b33da9a780804c53aaab134e3d200cc65e44e2c2599"
     },
     {
+      "currentSha256": "b451e8400f04704529881b9e7670c447afc2ae39c68c2710d0b42f0e84a92cc3",
+      "edits": [
+        {
+          "current": "import { pythonKeywords } from \"./checked.mjs\";\n",
+          "previous": "",
+          "start": 166
+        },
+        {
+          "current": "\t\tconst keywords = pythonKeywords(fn.declaration, reserved);\n\t\tif(keywords)\n\t\t{\n\t\t\tfn.keywords = keywords;\n\t\t\tfn.parameters = fn.parameters.map((p, i) => ({ ...p, name: keywords[i] }));\n\t\t}\n",
+          "previous": "",
+          "start": 7751
+        }
+      ],
+      "path": "src/backends/python/copied-model.mjs",
+      "previousSha256": "7e2a051f45f0517c216c66c8181ab23e0016492ea137883d72f947dc92ea2834"
+    },
+    {
+      "currentSha256": "75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836",
+      "edits": [
+        {
+          "current": "import { pythonChecks, pythonEditorDocs } from \"./checked.mjs\";\n",
+          "previous": "",
+          "start": 740
+        },
+        {
+          "current": "const names = model => [\"LeanBridgeError\", ...model.checks ? [\"checked\"] : [], ...model.surface.callbacks.size ? [\"LeanClosure\"] : [], ...pythonCompoundNames(model), ...model.surface.copies.filter(copy => copy.record || copy.variant).flatMap(copy => [copy.publicName, ...copy.variant ? copy.cases.map(branch => branch.publicName) : []]), ...model.surface.aliases.map(alias => alias.definition.name), ...model.surface.functions.map(fn => fn.field)];\n",
+          "previous": "const names = model => [\"LeanBridgeError\", ...model.surface.callbacks.size ? [\"LeanClosure\"] : [], ...pythonCompoundNames(model), ...model.surface.copies.filter(copy => copy.record || copy.variant).flatMap(copy => [copy.publicName, ...copy.variant ? copy.cases.map(branch => branch.publicName) : []]), ...model.surface.aliases.map(alias => alias.definition.name), ...model.surface.functions.map(fn => fn.field)];\n",
+          "start": 805
+        },
+        {
+          "current": "\tconst input = pythonValue(model, declaration.type);\n\tlet type = publicType(model, declaration.type, true);\n\t// list is invariant: list[list[T]] does not match list[list[T] | tuple[T, ...]].\n\t// Expand the row once at the call site, never recursively inside shared aliases.\n\tif(fn.keywords && input.element?.element && !input.inputTypeAlias && !input.element.inputTypeAlias)\n\t{\n\t\tconst cell = input.element.element.inputType;\n\t\ttype = `list[list[${cell}]] | list[tuple[${cell}, ...]] | ${type}`;\n\t}\n\treturn `${parameter.name}: ${type}${declaration.optional ? ` = ${renderPythonDefault(declaration.default)}` : \"\"}`;\n",
+          "previous": "\treturn `${parameter.name}: ${publicType(model, declaration.type, true)}${declaration.optional ? ` = ${renderPythonDefault(declaration.default)}` : \"\"}`;\n",
+          "start": 2632
+        },
+        {
+          "current": "${pythonEditorDocs(model, fn) || finDocstring(fn, model.ir.types)}    ${stub ? \"...\" : `return _native._call${index}(${fn.parameters.map(parameter => parameter.name).join(\", \")})`}\n",
+          "previous": "${finDocstring(fn, model.ir.types)}    ${stub ? \"...\" : `return _native._call${index}(${fn.parameters.map(parameter => parameter.name).join(\", \")})`}\n",
+          "start": 5212
+        },
+        {
+          "current": "${model.checks?.source(stub) ?? \"\"}\\\n",
+          "previous": "",
+          "start": 5408
+        },
+        {
+          "current": "\tconst checks = pythonChecks(model, publicParameter, publicType);\n\tif(checks)\n\t{\n\t\tif(names(model).includes(\"checked\")) throw new TypeError(\"Python export collides with the checked namespace\");\n\t\tmodel = { ...model, checks };\n\t}\n",
+          "previous": "",
+          "start": 7114
+        },
+        {
+          "current": "\t\t, [`${packageDir}/_native.py`]: nativeSource(model, evidence) + (checks?.native ?? \"\")\n",
+          "previous": "\t\t, [`${packageDir}/_native.py`]: nativeSource(model, evidence)\n",
+          "start": 7554
+        },
+        {
+          "current": "\tif(checks) files[\"README.md\"] += \"\\nUse checked input classes to validate and save a copy before calling Lean. try_create returns a snapshot or a checked.Issue. create raises checked.ValidationError instead. Call the snapshot's call() method to run the operation. It checks the saved arguments again. A successful check does not guarantee the result fits the copy budget.\\n\";\n",
+          "previous": "",
+          "start": 9271
+        }
+      ],
+      "path": "src/backends/python/copied-values.mjs",
+      "previousSha256": "95aacf943625d29f07c6367db78a5c1c7a0baa4b36105a7848af8d062aa0fac3"
+    },
+    {
       "currentSha256": "47543410edbfaeb4f928ecf9941f7d01411faddbf1260ac6d6abbd5eaf2a5b6f",
       "edits": [
         {
@@ -18334,6 +18558,23 @@
       ],
       "path": "tests/php-wasm-recursive-callable-contract.test.mjs",
       "previousSha256": "a9c84f45d9963d65f071a635c52db28aecca63932e241171db2790f7228b22a4"
+    },
+    {
+      "currentSha256": "774dd91089811d1aeac8fce1c3e1c9484279586229197a0380232156c38f0a48",
+      "edits": [
+        {
+          "current": "test(\"Python checked copies keep the native context private and escape public names in both files\", async () => {\n\tconst ir = JSON.parse(await readFile(\"integrations/guarantees/consumers/intervals.binding-ir.json\", \"utf8\"));\n\tconst render = () => renderCopiedPythonPackage(compileCopiedPythonModel(ir));\n\tassert.doesNotMatch(render()[\"lean_intervals/__init__.pyi\"], /class checked:/u);\n\tconst [first, second] = ir.declarations;\n\tfirst.source.extensions[\"lean-lang.org/parameter-names\"] = [\"class\"];\n\tsecond.source.extensions[\"lean-lang.org/parameter-names\"] = [\"inputRows\"];\n\tfirst.documentation.summary = 'Any \"width\" [link](javascript:unsafe) <em>λ</em> /home/author/file';\n\tconst files = render();\n\tfor(const path of [\"lean_intervals/__init__.py\", \"lean_intervals/__init__.pyi\"])\n\t{\n\t\tconst api = files[path];\n\t\tassert.match(api, /def width\\(class_: Interval\\) -> int:/u);\n\t\tassert.match(api, /def try_create\\(class_: Interval\\)/u);\n\t\tassert.match(api, /def widths\\(input_rows: list\\[list\\[Interval\\]\\]/u);\n\t\tassert.match(api, /class_ must be accepted by Intervals.make/u);\n\t\tassert.doesNotMatch(api, /lb_checked_|javascript:unsafe|<em>|\\/home\\/author|\\bAny\\b/u);\n\t}\n\tconst native = files[\"lean_intervals/_native.py\"];\n\tassert.match(native, /_validate0\\(None, _c.byref\\(input0\\), None, _c.byref\\(error\\), 1, _c.byref\\(detail\\)\\)/u);\n\tassert.match(native, /_fn0\\(_c.byref\\(input0\\), _c.byref\\(output\\), _c.byref\\(error\\)\\)/u);\n});\n\n",
+          "previous": "",
+          "start": 3197
+        },
+        {
+          "current": "\t\t\tconst [value, offset, name] = reviewed ? [\"arg0\", \"arg1\", \"arg2\"] : [\"value\", \"offset\", \"name\"];\n\t\t\tfor(const [method, limit] of [[\"mirror\", \"10\"], [\"succ_huge\", huge]])\n\t\t\t{\n\t\t\t\tconst signature = `def ${method}(${value}: int) -> int:`;\n\t\t\t\tassert.ok(docs.includes(signature));\n\t\t\t\tconst note = docs.split(signature)[1].split(\"\\n\")[1];\n\t\t\t\tassert.ok(note.includes(value + \" is below \" + limit));\n\t\t\t\tassert.ok(note.includes(\"The result is below \" + limit));\n\t\t\t}\n\t\t\tconst label = `def label(${reviewed ? \"arg0\" : \"base\"}: int, ${offset}: int, ${name}: str) -> str:`;\n\t\t\tassert.ok(docs.includes(label));\n\t\t\tassert.ok(docs.split(label)[1].split(\"\\n\")[1].includes(offset + \" is below 4\"));\n\t\t\tassert.ok(docs.includes(\"class MirrorInput:\"));\n\t\t\tassert.ok(!docs.includes(\"class WrapInput:\"));\n",
+          "previous": "\t\t\tassert.match(docs, /def mirror\\(arg0: int\\) -> int:\\n {4}\"\"\"Checked Lean Fin bounds: arg0 < 10; result < 10\\.\"\"\"/);\n\t\t\tassert.match(docs, new RegExp(`def succ_huge\\\\(arg0: int\\\\) -> int:\\\\n {4}\"\"\"Checked Lean Fin bounds: arg0 < ${huge}; result < ${huge}\\\\.\"\"\"`));\n\t\t\tassert.match(docs, /def label\\(arg0: int, arg1: int, arg2: str\\) -> str:\\n {4}\"\"\"Checked Lean Fin bounds: arg1 < 4\\.\"\"\"/);\n",
+          "start": 13689
+        }
+      ],
+      "path": "tests/python-fin.test.mjs",
+      "previousSha256": "85d0a6910859d6aaadbe33b21a5fadef45d9bf0cb89263e013b1d27af42fa6ac"
     },
     {
       "currentSha256": "5971102065a4d3ff8d078c04224c7a3eb0830c3ee67e5e5042b5f9a8839b0950",

@@ -638,6 +638,28 @@ arguments, calls after disposal, and cancellation while another callback
 is active. Compare the [recorded results](dotnet-host-evidence.json)
 with each run.
 
+## Check intervals and seat reservations in Python
+
+Use CPython 3.11 or newer on Linux x86-64 with glibc 2.38 or newer.
+Set `LEAN_BRIDGE_PYTHON` to the absolute path of a Python interpreter
+with venv and pip. Set `LEAN_BRIDGE_MYPY_PYTHON` to the interpreter
+where you installed mypy 2.3.1. Use a new directory for the builds:
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/python-consumers
+node "$clients/build.mjs" "$out" pypi intervals capacity parties
+node "$clients/python-intervals.mjs" "$out"
+node "$clients/python-fixed.mjs" "$out"
+```
+
+The [installer](pypi.mjs) checks each receipt, installs the wheel offline
+in its own virtual environment, and runs strict mypy on the installed
+stub and the [guide examples](../../../docs/consume/python.md#check-an-interval-before-using-it).
+The [interval results](python-intervals-evidence.json) show how a saved copy
+behaves after an edit. The [seat results](python-fixed-evidence.json)
+cover integer limits and the rule that a group must include a leader.
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

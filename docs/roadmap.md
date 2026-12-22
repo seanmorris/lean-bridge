@@ -206,6 +206,10 @@ what happens to your objects when you close a binding. You can also
 [read the interval proof statements offline](consume/dotnet.md#read-the-proof-statements-offline)
 from the NuGet archive.
 
+The [Python interval example](consume/python.md#check-an-interval-before-using-it)
+shows how to find a reversed interval in a list of rows. It also shows how to
+save a checked copy so an edit to the original list won't change the answer.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

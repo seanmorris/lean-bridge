@@ -1,0 +1,86 @@
+[
+  {
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "d11b9bae3257544e5a35661c9574703c61603a5d392296fc55138887572c5933",
+    "archives": [
+      {
+        "bytes": 51338588,
+        "path": "archives/capacity-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "sha256": "f9e67559a9fec235f18fce6472722771aeedd1f6b706911bcafa114b4bfa1dbf"
+      }
+    ],
+    "bindingIrSha256": "cc1a6d09b4841ad12942f0fc526a0ed8fc109116b279b9fb62f5624ebc47b756",
+    "sourceSha256": "6f7954c49b22d2c0b23bfa0a6cf0c5e1cb4b68edc81210296eca0ec686bc88f5",
+    "stubSha256": "0a867f187b2d376fd66d9e1239af6fb418ff055ed97cf37fa945508ede6fa88e",
+    "route": "ordinary",
+    "name": "capacity",
+    "param": "group_size",
+    "guideSha256": "1154f2ea73c3c4f93503ef7cf4f03e9d193c18a1e3cd4cb322ca070096f86fc4",
+    "clientSha256": "e30f40454949e40a9fa16982ec5a49e71641ef0a7e55449f86045859b5d9cc31",
+    "output": "8"
+  },
+  {
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "ff21249e397dcdf711b7c63b3e550abe16144268e7f1b81ba3b9015fc13092ec",
+    "archives": [
+      {
+        "bytes": 51351154,
+        "path": "archives/parties-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "sha256": "d3e1e118b4011f5e122e45d792781e2c5ba2a68c5ab5af9672bf5186d11c3df6"
+      }
+    ],
+    "bindingIrSha256": "16678fff874407751ea099bbbd59c80e1c0877a043093c19c2a80054c89037b8",
+    "sourceSha256": "a2b45c3f4846958c243b8d240df498575b52c2102f83a9bab5fa0c7ec84f3cda",
+    "stubSha256": "be9edeb434bacd1732250a52864a43e7b92c17b35fc4506088f1127872ee7452",
+    "route": "ordinary",
+    "name": "parties",
+    "param": "group_size",
+    "guideSha256": "66066a6d1035e84c6b6b4e47bb9c6b1affc68f4c5f2cb0061e477feaf8468a19",
+    "clientSha256": "456dace3cc2ee3704c7198e56268912a84cf0dcb6cdeca33f0e979a3826f1b6e",
+    "output": "((1,), (2, 7))"
+  },
+  {
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "767625cdfdbe644707d6c8dbbc8174165455365a8f466067ea053059e3edab2d",
+    "archives": [
+      {
+        "bytes": 51340985,
+        "path": "archives/capacity-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "sha256": "e8f371c9755acaec78981fdca99ce0d4bf8355ffcf5b152b4093200289e548bb"
+      }
+    ],
+    "bindingIrSha256": "c7ca74b7a2b740e4fb11e06989fe9815b607a652c84254d6bd61d51ad07b5566",
+    "sourceSha256": "7551aedddb1d8384b524da1a3f0c12623be635072b786310aaf40d5b87c60329",
+    "stubSha256": "eb319fc462f04c4a57b207729f5f208252a54419f141fc3b7a54e4284d0a387e",
+    "route": "reviewed",
+    "name": "capacity",
+    "param": "requested_seats",
+    "guideSha256": "1154f2ea73c3c4f93503ef7cf4f03e9d193c18a1e3cd4cb322ca070096f86fc4",
+    "clientSha256": "a170afb0f7b027606873919ea81e334b0138ba8f001ce64d4c74fb531d92b129",
+    "output": "8"
+  },
+  {
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "962e880fc8b6f7949f1c71baf64070739584a946f7e57f5ebe9a401551f3ebf4",
+    "archives": [
+      {
+        "bytes": 51353460,
+        "path": "archives/parties-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "sha256": "3d3e0d428966ec3cf8ade8dbc074e43c4bbd27fd43a412ad75c53431ab592a49"
+      }
+    ],
+    "bindingIrSha256": "44b104ad55cb6632ebcaf956f3534715a95001a78c4109c23328e76eb9916138",
+    "sourceSha256": "112e14bf641df99eca360c4a9d52564654d284d2ea42a52db44b98f6987b5863",
+    "stubSha256": "f1f7bc325b65149dc5e6bef993e93340a6c3bbf51415803aa78ee646e4a616a2",
+    "route": "reviewed",
+    "name": "parties",
+    "param": "head_count",
+    "guideSha256": "66066a6d1035e84c6b6b4e47bb9c6b1affc68f4c5f2cb0061e477feaf8468a19",
+    "clientSha256": "ce2bc6cdaf0259b453a8a4abceb3d4c2667108923668811366bff9db480c2cf4",
+    "output": "((1,), (2, 7))"
+  }
+]

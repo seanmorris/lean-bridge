@@ -1,0 +1,60 @@
+[
+  {
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "e3a81cbce65fc08afed870c6bb8d97cfa85c5fb1e824c210ec0d37eb66a0b19c",
+    "archives": [
+      {
+        "bytes": 51361716,
+        "path": "archives/intervals-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "sha256": "7a9605311307ed35eafa991ece789c891531d46a4f10f38f1756b32382c8b104"
+      }
+    ],
+    "bindingIrSha256": "f31f083ddecb4fe67a9d9fa986a2762dccd4ab5e4e1728ae771bff6a74479b78",
+    "sourceSha256": "0bcee3a4ba2bda9d2527079182a412874e3763e0ae96590bb129dca21915f2fe",
+    "stubSha256": "535d9d3b891216616a990ed737b118276248c9c176451c04dc0cb1a2bb4a4923",
+    "route": "ordinary",
+    "name": "value",
+    "guideSha256": [
+      "338887d48a30bbc0d06b41dd8e055ffd6a78ad418247cca847a65ebc920b8d9a",
+      "b24743c7715dfc3a1eab69b35684bb68cc61348a09fe9ee8811b5817695cf512"
+    ],
+    "clientSha256": "3892096c3ac205f32ba0c36b6ea9537e8de4628e17ab788941785cd935c5cf84",
+    "forgedSha256": "48eff14cd66a97b48704c90f26335691345ff9ce6360c8f358358e12fa9a17a5",
+    "output": [
+      "Saved width: 7\nCurrent width: 17",
+      "interval.reversed (0, 0, 'hi')"
+    ],
+    "inspectionSha256": "d6a77cf7bfc74b6f12d065686edf8f445b265c3fcd98991ec479d37ae4950ccc",
+    "statementsSha256": "8f392d30def8092bea8a82f8cfd601df1e70beb15b17ea95e46a6f385b67f7a0"
+  },
+  {
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "60d73b6c497a2474a95804415a16fbf3defc9c2ab94a16c4d983b20adc17eae1",
+    "archives": [
+      {
+        "bytes": 51364994,
+        "path": "archives/intervals-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "sha256": "e52b4a48c4462a1047f58986a9688cced8a1ccc80a9f8d6038bb61dd45df2425"
+      }
+    ],
+    "bindingIrSha256": "f58d61d033db715b65d3ce302bf9c343bfb7d1989b4425c0d33c8a1aa46302dd",
+    "sourceSha256": "fa83af53a69665c2a0ee0c6964b48b60a5472f2b78b55f0aefcdd8aebc1f4c99",
+    "stubSha256": "54809ee9702b2966fa3d8829772fdc3a3b68c2b35907294bf81bbc2eb48814ac",
+    "route": "reviewed",
+    "name": "interval",
+    "guideSha256": [
+      "338887d48a30bbc0d06b41dd8e055ffd6a78ad418247cca847a65ebc920b8d9a",
+      "b24743c7715dfc3a1eab69b35684bb68cc61348a09fe9ee8811b5817695cf512"
+    ],
+    "clientSha256": "65c5d3bea32486d9b91919cc6b99030eac5182206468c1e425ea55734a202e3c",
+    "forgedSha256": "48eff14cd66a97b48704c90f26335691345ff9ce6360c8f358358e12fa9a17a5",
+    "output": [
+      "Saved width: 7\nCurrent width: 17",
+      "interval.reversed (0, 0, 'hi')"
+    ],
+    "inspectionSha256": "d6a77cf7bfc74b6f12d065686edf8f445b265c3fcd98991ec479d37ae4950ccc",
+    "statementsSha256": "8f392d30def8092bea8a82f8cfd601df1e70beb15b17ea95e46a6f385b67f7a0"
+  }
+]
