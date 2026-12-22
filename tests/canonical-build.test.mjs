@@ -520,6 +520,8 @@ test("every npm effects profile, npm or PHP-Wasm, returns its release through th
     assert.equal(result.profile, manifest.replace(/-release\.json$/u, ""));
     assert.equal(result.builder.mode, "isolated");
     assert.deepEqual(result.builder.routes, ["npm-effects"], "the record names the engine route the build took");
+    assert.match(request.lakeSnapshotSha256, /^[a-f0-9]{64}$/u);
+    assert.equal(result.lakeSnapshotSha256, request.lakeSnapshotSha256, "the builder record names the Lake snapshot the request pinned");
     assert.ok(await access(join(output, manifest), constants.F_OK).then(() => true));
   }
 });

@@ -1370,7 +1370,8 @@ const runLockedEngine = async ({ root, engine, output, environment, runner, sign
 		signal?.throwIfAborted();
 		onProgress?.({ phase: "compile", state: "completed", message: "Locked engine build finished" });
 		await rename(engineResult, output);
-		return selection.backend === "docker" ? "docker-nix" : "native-nix";
+		// The builder record names the Lake snapshot the request pinned, dependencies included.
+		return Object.freeze({ backend: selection.backend === "docker" ? "docker-nix" : "native-nix", lakeSnapshotSha256: lakeSnapshot.sha256 });
 	}
 	finally
 	{ await rm(work, { recursive: true, force: true }); }
@@ -1399,7 +1400,7 @@ const buildNativeProjectInEngine = async ({ root, engine, outputRoot, environmen
 		projectRoot: root
 		, outputRoot: outputRoot ?? join(root, targets.length === 1 && targets[0] === "cpan" ? "build/lean-bridge-perl" : "build/lean-bridge-native")
 	});
-	const backend = await runLockedEngine({
+	const { backend, lakeSnapshotSha256 } = await runLockedEngine({
 		root
 		, engine
 		, output
@@ -1413,7 +1414,7 @@ const buildNativeProjectInEngine = async ({ root, engine, outputRoot, environmen
 		, message: "Building native packages in the locked engine"
 	});
 	const manifest = JSON.parse(await readFile(join(output, "native-release.json"), "utf8"));
-	return Object.freeze({ schemaVersion: 1, project: root, output, targets, ...manifest, backend });
+	return Object.freeze({ schemaVersion: 1, project: root, output, targets, ...manifest, backend, lakeSnapshotSha256 });
 };
 
 // Release manifests the npm effects build writes, one per profile.
@@ -1470,7 +1471,7 @@ const buildNpmEffectsInEngine = async ({ root, engine, outputRoot, environment, 
 		mainModuleSha256: await fileSha256(join(runtimeRoot, "main.mjs"))
 		, mainWasmSha256: await fileSha256(join(runtimeRoot, "main.wasm"))
 	};
-	const backend = await runLockedEngine({
+	const { backend, lakeSnapshotSha256 } = await runLockedEngine({
 		root
 		, engine
 		, output
@@ -1493,7 +1494,7 @@ const buildNpmEffectsInEngine = async ({ root, engine, outputRoot, environment, 
 	if(present.length !== 1) fail("invalid-engine-output", "The npm effects engine must write exactly one release manifest");
 	const manifest = JSON.parse(await readFile(join(output, present[0]), "utf8"));
 	// The runtime is an input the engine did not build; the gate records it for both builds.
-	return Object.freeze({ ...manifest, output, targets: [target], backend, sharedRuntime: Object.freeze(runtime) });
+	return Object.freeze({ ...manifest, output, targets: [target], backend, lakeSnapshotSha256, sharedRuntime: Object.freeze(runtime) });
 };
 
 /**
@@ -1524,7 +1525,7 @@ const buildPhpWasmInEngine = async ({ root, engine, outputRoot, environment, run
 		});
 	});
 	const output = await assertOutputIsAbsent({ projectRoot: root, outputRoot: outputRoot ?? join(root, "build/lean-bridge-php-wasm") });
-	const backend = await runLockedEngine({
+	const { backend, lakeSnapshotSha256 } = await runLockedEngine({
 		root
 		, engine
 		, output
@@ -1546,7 +1547,7 @@ const buildPhpWasmInEngine = async ({ root, engine, outputRoot, environment, run
 	});
 	const manifest = JSON.parse(await readFile(join(output, "php-wasm-release.json"), "utf8"));
 	// The compiler inputs are an input the engine did not build; the gate records them.
-	return Object.freeze({ ...manifest, output, targets: ["php-wasm"], backend, phpWasmInputs: Object.freeze({ identity: inputs.identity }) });
+	return Object.freeze({ ...manifest, output, targets: ["php-wasm"], backend, lakeSnapshotSha256, phpWasmInputs: Object.freeze({ identity: inputs.identity }) });
 };
 
 /**
