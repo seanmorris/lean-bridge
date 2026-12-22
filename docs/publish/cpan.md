@@ -39,9 +39,11 @@ Build on x86-64 Linux with glibc 2.38 or newer:
 lean-bridge build --project /path/to/project --target cpan --output /path/to/new-release
 ```
 
-`LEAN_BRIDGE_LEAN_PREFIX` can select the installed Lean 4.32.2 toolchain. Set `LEAN_BRIDGE_PERLS` to a JSON array of absolute interpreter paths to include several prebuilt ABIs. The build compiles the Lean component once and reuses it for every XS variant. With no override it uses `perl` from `PATH`.
+By default the build runs in Docker or native Nix, which supply Lean 4.32.2, the C compiler, and Perl; see [select the build backend](../lean/setup.md#select-the-build-backend). These builds ship the XS as source, as CPAN distributions usually do. Installing a distribution compiles its XS with a C compiler and the headers for the installing Perl, so `LEAN_BRIDGE_PERL_INSTALL_MODE=prebuilt-only` fails for them.
 
-The CLI command above uses the tools on your machine. To use the pinned Nix toolchain instead, run the following command from the root of a Lean Bridge checkout. Point `--project` at your own Lean project:
+To build with this machine's tools instead, set `LEAN_BRIDGE_BUILD_BACKEND=host`. A host build is for local work and cannot be published. `LEAN_BRIDGE_LEAN_PREFIX` can select the installed Lean 4.32.2 toolchain. Set `LEAN_BRIDGE_PERLS` to a JSON array of absolute interpreter paths to include several prebuilt ABIs. The build compiles the Lean component once and reuses it for every XS variant. With no override it uses `perl` from `PATH`.
+
+Contributors working in a Lean Bridge checkout can run the same locked engine directly from the checkout's root:
 
 ```sh
 nix run .#perl-build-engine -- --project /path/to/project --output /path/to/new-release
