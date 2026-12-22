@@ -210,6 +210,10 @@ The [Python interval example](consume/python.md#check-an-interval-before-using-i
 shows how to find a reversed interval in a list of rows. It also shows how to
 save a checked copy so an edit to the original list won't change the answer.
 
+The [Python ticket examples](consume/python.md#check-before-transferring-a-ticket)
+show how to check a transfer without giving up the ticket. Compare a borrowed
+view with a copy that stays usable after the original owner closes.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

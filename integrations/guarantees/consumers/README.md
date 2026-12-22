@@ -660,6 +660,27 @@ The [interval results](python-intervals-evidence.json) show how a saved copy
 behaves after an edit. The [seat results](python-fixed-evidence.json)
 cover integer limits and the rule that a group must include a leader.
 
+## Check Python ticket ownership
+
+Use the interpreters from the Python interval example. On Python 3.11,
+set `LEAN_BRIDGE_PYTHON_TYPING_WHEELS` to the directory containing
+`4.16.0/typing_extensions-4.16.0-py3-none-any.whl` for offline installation.
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/python-tickets
+node "$clients/build.mjs" "$out" pypi borrow transfer
+node "$clients/python-owned.mjs" "$out"
+```
+
+The two wheels use the same import name, so the runner installs each in
+its own environment. It type-checks and runs the [ticket examples](../../../docs/consume/python.md#check-before-transferring-a-ticket)
+and checks that mypy rejects an integer in place of a ticket.
+The [runtime checks](tickets.py) confirm that inspecting a transfer
+neither consumes the ticket nor invokes a callback. Once the real call
+takes ownership, a callback failure leaves the ticket closed and returns
+the original exception to the caller. See the [results for both build routes](python-owned-evidence.json).
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

@@ -37,6 +37,40 @@ test("Python borrowed results require whole owners without changing unanchored A
 	}
 });
 
+test("Python ticket checks share public keywords and validate before handing off ownership", () => {
+	const ir = ownedRustBorrowReviewedIr();
+	const options = { transferredInputs: true, anchoredResults: true };
+	const key = "lean-lang.org/parameter-names";
+	for(const d of ir.declarations)
+		d.source.extensions[key] = d.parameters.map((_, i) => i ? "other" + i : "primaryOwner");
+	const { valuesSource, stub, source } = generateOwnedPythonConversions(ir, options);
+	for(const code of [valuesSource, stub])
+	{
+		const [calls, checks] = code.split("class input_checks:");
+		for(const operation of ["retain_ticket", "transfer_ticket"])
+		{
+			const signature = "def " + operation + "(primary_owner: Value[Ticket]) -> ";
+			assert.ok(calls.includes(signature + "Value[Ticket]:"));
+			assert.ok(checks.includes(signature + "None:"));
+		}
+		assert.ok(calls.includes("Keep primary_owner open"));
+		assert.ok(calls.includes("Transfer primary_owner when Lean takes ownership"));
+	}
+	for(const selector of ["arg0", "primary_owner"])
+		assert.ok(source.includes('(_V.retain_ticket, "' + selector + '"): _retain'));
+	const check = valuesSource.split("class input_checks:")[1].split("def transfer_ticket(")[1].split("@staticmethod")[0];
+	const index = check.match(/_native\._call(\d+)\(primary_owner, _check_only=True\)/u)[1];
+	const native = source.split("def _call" + index + "(")[1].split("\ndef ")[0];
+	const [before, after] = native.split("moves.arm()");
+	assert.ok(before.includes("if _check_only:\n            frame.finish(_fn" + index + "_check("));
+	assert.match(before, /owner0\.slot\.value\)\)\n +return\n/u);
+	assert.ok(after.includes("moves.slot(0)"));
+
+	// A keyword must not silently redirect an existing positional copy selector.
+	ir.declarations.find(d => d.parameters.length >= 2).source.extensions[key][0] = "arg1";
+	assert.throws(() => generateOwnedPythonConversions(ir, options), /positional copy selector/u);
+});
+
 test("Python borrowed-result stubs retain owner, container and callable types", {
 	skip: process.env.LEAN_BRIDGE_OWNED_PYTHON_BORROW_TEST !== "1", timeout: 300000
 }, async t => {

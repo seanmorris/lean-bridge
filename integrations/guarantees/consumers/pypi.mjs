@@ -14,8 +14,9 @@ import { installPythonWheel } from "../../../tests/helpers/python-wheel-install.
  * @param release - Original verified local package directory.
  * @param name - Expected distribution.
  * @param exercise - Checks against only the installed module.
+ * @param moduleName - Python import name, if different from the distribution.
  */
-export async function exerciseWheel(release, name, exercise)
+export async function exerciseWheel(release, name, exercise, moduleName = "lean_" + name)
 {
 	const { receipt, result } = await readVerifiedPackageSetReceipt({
 		receiptPath: join(release, "package-set-receipt.json")
@@ -46,7 +47,7 @@ export async function exerciseWheel(release, name, exercise)
 			"-m", "mypy", "--strict", "--python-executable", command
 			, "--no-incremental", ...files
 		], status);
-		const module = join(root, "venv/lib/python" + python.split(".").slice(0, 2).join("."), "site-packages", "lean_" + name);
+		const module = join(root, "venv/lib/python" + python.split(".").slice(0, 2).join("."), "site-packages", moduleName);
 		const stub = await readFile(join(module, "__init__.pyi"), "utf8");
 		const source = await readFile(join(module, "__init__.py"), "utf8");
 		const test = async (code, typed = true) => {
@@ -59,7 +60,10 @@ export async function exerciseWheel(release, name, exercise)
 			const errors = check(["negative.py"], 1);
 			for(const reason of reasons) assert.match(errors, reason);
 		};
-		check([join(module, "__init__.pyi")]);
+		// Passing a path inside site-packages makes mypy treat unrelated
+		// dependencies such as typing_extensions as local source modules.
+		await writeFile(join(root, "published.pyi"), stub);
+		check(["published.pyi"]);
 		return {
 			python, mypy, receiptSha256: result.receiptSha256, archives: pkg.artifacts
 			, bindingIrSha256: receipt.profiles[0].bindingIrSha256

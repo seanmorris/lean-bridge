@@ -916,6 +916,26 @@ the same returned owner. Copied fields remain Python values. Call `retain()`
 before the transfer when another part of your application needs independent
 ownership.
 
+#### Check before transferring a ticket
+
+These two examples use different wheels that both import as
+`lean_owned_aggregates`. Install them in separate environments. Look up
+`retain_ticket` in each package with `help()`: one takes ownership, and the
+other returns a borrowed view.
+
+With the Transfer wheel, insert these lines just before
+`with retain_ticket(original)` in the example below:
+
+```python
+from lean_owned_aggregates import input_checks
+
+input_checks.retain_ticket(original)
+print(serial(original))  # 42
+```
+
+The check returns `None` on success. It doesn't move the ticket. If another
+call closes the ticket, you can't transfer it even though this check passed.
+
 For the transfer acceptance wheel, save this as `owned-transfers.py`:
 
 ```python file=python/owned-transfers.py
@@ -979,6 +999,20 @@ assert borrowed_empty.is_closed
 Run `./.venv/bin/python owned-borrows.py`. This fixture declares `retain_ticket`'s
 result as borrowed from its argument. The method `Value.retain()` instead creates
 independent ownership.
+
+Why keep a separate ticket? Try this inside the first `with` block, just
+after `independent = view.retain()`:
+
+```python
+    try:
+        api.input_checks.transfer_ticket(view)
+    except api.LeanBridgeError:
+        print("A borrowed ticket cannot be transferred.")
+    api.input_checks.transfer_ticket(independent)
+```
+
+The check rejects the borrowed view. The second check succeeds because
+`independent` owns its ticket. Neither check keeps the original ticket alive.
 
 `copy.copy(value)` shares its original owner and immutable storage. `close()`
 releases that wrapper. Resource wrappers extracted by `get()` can also share an

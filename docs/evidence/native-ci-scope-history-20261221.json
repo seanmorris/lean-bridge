@@ -1083,7 +1083,7 @@
       "previousSha256": "321a6c9bef620219652953e5d3008cf3577720a2c8eb0154ee9aea4c9e23ba81"
     },
     {
-      "currentSha256": "dbfaf868ec5a9ba1577a7f1704efa747f06e82bfbe2336016b03602c1efc8b7c",
+      "currentSha256": "5357ff9a9925ca78adb2b8a3586c28e0d356bbecc288897aa91d7c001c2013da",
       "edits": [
         {
           "current": "### Check an interval before using it\n\nThe Intervals wheel defines a frozen Python record with two endpoints.\nYou can write `Interval(10, 3)`, but Lean won't calculate its width.\nThe first endpoint must be less than or equal to the second.\n\nFor a single calculation, call `width(Interval(3, 10))`. If you need\nto check a list now and use it later, save a checked copy. Install the\nIntervals wheel from the [examples](../../integrations/guarantees/consumers/README.md)\nand run this as `measure.py`:\n\n```python\nfrom lean_intervals import Interval, checked, widths\n\nrows = [[Interval(3, 10)]]\nsaved = checked.WidthsInput.create(rows=rows)\nrows[0][0] = Interval(3, 20)\n\nprint(\"Saved width:\", saved.call()[0][0])\nprint(\"Current width:\", widths(rows=rows)[0][0])\n```\n\nThe saved width is 7. The current width is 17. The check saves the inputs,\nnot the answer. Each call measures the saved intervals again.\n\nUse `try_create` if you want to show someone which entry needs fixing:\n\n```python\nfrom lean_intervals import Interval, checked\n\nresult = checked.WidthsInput.try_create([[Interval(10, 3)]])\nif isinstance(result, checked.Issue):\n    print(result.code, result.path)\nelse:\n    print(result.call())\n```\n\nThis prints `interval.reversed (0, 0, 'hi')`. The first two zeros mean\nthe first row and its first interval. The last part names the upper endpoint.\n`create` raises `checked.ValidationError` with the same information in\n`.issue`. A conversion error, such as passing `True` for an endpoint,\nor exceeding the copy budget has its own `kind` and no Lean rejection code.\n\n### Read the interval theorems offline\n\nHover over `width` in an editor that reads Python stubs, or call\n`help(width)`. In the ordinary wheel the argument is named `value`.\nIn the reviewed wheel the author chose `interval`. Use the keyword shown\nin your installed signature, or pass the interval by position.\n\nTo see the full statements without importing the package, save this as\n`claims.py`. Run `python claims.py path/to/intervals.whl` with the\nverified wheel you installed:\n\n```python\nimport json\nimport sys\nfrom zipfile import ZipFile\n\nwith ZipFile(sys.argv[1]) as wheel:\n    api = json.loads(wheel.read(\"lean_intervals/lean_bridge/component/binding-ir.json\"))\n\nwidth = next(fn for fn in api[\"declarations\"] if fn[\"name\"] == \"width\")\nfor claim in width[\"source\"][\"extensions\"][\"lean-lang.org/checked-claims\"]:\n    print(claim[\"theorem\"], claim[\"notation\"])\n    print(\"Axioms:\", claim[\"axioms\"])\n```\n\nThe first three theorems describe the constructor. An interval it returns\nis ordered, it accepts exactly the ordered pairs, and it keeps both\nendpoints. The fourth, `Intervals.distance`, says that adding the width to\nthe lower endpoint gives the upper endpoint. This reads the statements\nrecorded during the build. It doesn't run Lean again.\n\n### Reserve seats\n\nUse the Capacity wheel to reserve seats in an eight-seat van. The driver\nonly has eight seats to offer, even if ten people ask for a ride:\n\n```python\nfrom lean_capacity import empty_van, reserve\n\nprint(reserve(10, empty_van()))\n```\n\nThe result is 8. The theorem `Capacity.fits` says the reservation never\nexceeds the available seats. The arguments are Lean `UInt32` values:\npass integers from 0 through 4,294,967,295. Python considers `bool` a\nsubclass of `int`, but the adapter rejects `True` and `False`.\n\n### Check a table of groups\n\nThe Parties wheel counts the guests who accompany each group leader.\nZero fits in a `UInt32`, but a group needs at least one person.\n\n```python\nfrom lean_parties import checked\n\ngroups = [[2], [3, 8]]\nresult = checked.RowsInput.try_create(groups)\nif isinstance(result, checked.Issue):\n    print(\"Check the group at\", result.path)\nelse:\n    print(result.call())\n```\n\nThis prints `((1,), (2, 7))`. Change 8 to 0 and you'll see\n`Check the group at (1, 1)`. Both positions start at zero.\n\n",
@@ -1091,9 +1091,19 @@
           "start": 4501
         },
         {
+          "current": "#### Check before transferring a ticket\n\nThese two examples use different wheels that both import as\n`lean_owned_aggregates`. Install them in separate environments. Look up\n`retain_ticket` in each package with `help()`: one takes ownership, and the\nother returns a borrowed view.\n\nWith the Transfer wheel, insert these lines just before\n`with retain_ticket(original)` in the example below:\n\n```python\nfrom lean_owned_aggregates import input_checks\n\ninput_checks.retain_ticket(original)\nprint(serial(original))  # 42\n```\n\nThe check returns `None` on success. It doesn't move the ticket. If another\ncall closes the ticket, you can't transfer it even though this check passed.\n\n",
+          "previous": "",
+          "start": 42932
+        },
+        {
+          "current": "Why keep a separate ticket? Try this inside the first `with` block, just\nafter `independent = view.retain()`:\n\n```python\n    try:\n        api.input_checks.transfer_ticket(view)\n    except api.LeanBridgeError:\n        print(\"A borrowed ticket cannot be transferred.\")\n    api.input_checks.transfer_ticket(independent)\n```\n\nThe check rejects the borrowed view. The second check succeeds because\n`independent` owns its ticket. Neither check keeps the original ticket alive.\n\n",
+          "previous": "",
+          "start": 45981
+        },
+        {
           "current": "### Diagnose wheel compatibility\n",
           "previous": "#### Diagnose wheel compatibility\n",
-          "start": 100065
+          "start": 101212
         }
       ],
       "path": "docs/consume/python.md",
@@ -1390,7 +1400,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "5c7667b29dfbeb6a981af98d5e9b5875606b53bc7499de5e767df08cfa918d74",
+      "currentSha256": "e08edc38489bb450cdb34374978da296f8ebe695f9254d02c1df3477c47187b1",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -2503,7 +2513,7 @@
           "start": 231090
         },
         {
-          "current": "          \"sha256\": \"dbfaf868ec5a9ba1577a7f1704efa747f06e82bfbe2336016b03602c1efc8b7c\"\n",
+          "current": "          \"sha256\": \"5357ff9a9925ca78adb2b8a3586c28e0d356bbecc288897aa91d7c001c2013da\"\n",
           "previous": "          \"sha256\": \"4c767f974613b27914d592351015450c2b961beac5776ff48fd53b2d6842f782\"\n",
           "start": 231242
         },
@@ -15135,6 +15145,114 @@
       "previousSha256": "95aacf943625d29f07c6367db78a5c1c7a0baa4b36105a7848af8d062aa0fac3"
     },
     {
+      "currentSha256": "6f3029524b1274e77b19a90fb65c02c3f9edafa876a3e9a7596e116e2c954122",
+      "edits": [
+        {
+          "current": "\tconst checkArgs = [\"state.require()\"\n\t\t, ...parameters.flatMap((node, i) => [\n\t\t\thost[i] || !node.leaf ? `_c.byref(input${i})` : `input${i}`\n\t\t\t, ...moving.includes(i) ? [`owner${i}.slot.value`] : []\n\t\t\t, ...anchored === i ? [`owner${i}.owner(state)`] : []\n\t\t])\n\t];\n",
+          "previous": "",
+          "start": 6522
+        },
+        {
+          "current": "\treturn [`def ${name}(${[...parameters.map((_, i) => `arg${i}`), ...helper ? [\"*, _whole=False\"] : model.inputCheck ? [\"*, _check_only=False\"] : []].join(\", \")}):`\n",
+          "previous": "\treturn [`def ${name}(${[...parameters.map((_, i) => `arg${i}`), ...helper ? [\"*, _whole=False\"] : []].join(\", \")}):`\n",
+          "start": 7081
+        },
+        {
+          "current": "\t\t, ...model.inputCheck ? [\"        if _check_only:\"\n\t\t\t, `            frame.finish(${native}_check(${checkArgs.join(\", \")}))`\n\t\t\t, \"            return\"] : []\n",
+          "previous": "",
+          "start": 8195
+        },
+        {
+          "current": "\t\t\t: [...new Set([`arg${i}`, fn.keywords?.[i]])].filter(Boolean)\n\t\t\t\t.map(label => `    (_V.${fn.publicName}, \"${label}\"): ${copy(nodes.get(id))},`)))\n",
+          "previous": "\t\t\t: [`    (_V.${fn.publicName}, \"arg${i}\"): ${copy(nodes.get(id))},`]))\n",
+          "start": 10816
+        }
+      ],
+      "path": "src/backends/python/owned-borrows.mjs",
+      "previousSha256": "c37614b4cfb0e3128cea883635e36725ad6d2674bdd2ed9392ba288f9c106472"
+    },
+    {
+      "currentSha256": "ab627d54dbe4414250ab4b8d33fd58bd8f9428db2e0ab9724a6e9283ad7d3c9b",
+      "edits": [
+        {
+          "current": "\t\tconst inputCheck = group === \"call\" && values.functions[index].inputCheck;\n\t\tconst checkArgs = [\"state.require()\"\n\t\t\t, ...parameters.flatMap((node, i) => moving.includes(i)\n\t\t\t\t? [node.leaf ? `moved${i}` : `_c.byref(moved${i})`, `moves.owners[${moving.indexOf(i)}].value`]\n\t\t\t\t: [!host[i] && node.leaf ? `input${i}` : `_c.byref(input${i})`])];\n\t\tmodels.push({ ...fn, group, name, native, parameters, result, recordInputs, ...inputCheck ? { inputCheck } : {} });\n",
+          "previous": "\t\tmodels.push({ ...fn, group, name, native, parameters, result, recordInputs });\n",
+          "start": 21000
+        },
+        {
+          "current": "\t\tif(inputCheck)\n\t\t{\n\t\t\tconst check = native + \"_check\";\n\t\t\tbindings.push(`    global ${check}`\n\t\t\t\t, `    ${check} = runtime.library[${JSON.stringify((alternate?.cName ?? fn.cName) + \"_check\")}]`\n\t\t\t\t, `    slots = ${native}.argtypes[:-2]`);\n\t\t\tfor(const i of moving)\n\t\t\t{\n\t\t\t\tconst slot = 2 + i + moving.filter(p => p < i).length + (fn.anchor < i ? 1 : 0);\n\t\t\t\tbindings.push(`    slots[${slot}] = _c.c_void_p`);\n\t\t\t}\n\t\t\tbindings.push(`    ${check}.argtypes = slots`, `    ${check}.restype = _c.c_uint32`);\n\t\t}\n",
+          "previous": "",
+          "start": 22053
+        },
+        {
+          "current": "\t\telse calls.push(`def ${name}(${parameters.map((_, i) => `arg${i}`).join(\", \")}${inputCheck ? \", *, _check_only=False\" : \"\"}):`, \"    if _runtime is None: raise RuntimeError('Build the native adapter before calling this API')\"\n",
+          "previous": "\t\telse calls.push(`def ${name}(${parameters.map((_, i) => `arg${i}`).join(\", \")}):`, \"    if _runtime is None: raise RuntimeError('Build the native adapter before calling this API')\"\n",
+          "start": 22646
+        },
+        {
+          "current": "\t\t\t, ...inputCheck ? [\"        if _check_only:\"\n\t\t\t\t, `            frame.finish(${native}_check(${checkArgs.join(\", \")}))`\n\t\t\t\t, \"            return\"] : []\n",
+          "previous": "",
+          "start": 24221
+        }
+      ],
+      "path": "src/backends/python/owned-conversions.mjs",
+      "previousSha256": "7194a7c846af33250669468fa1a6dfd9c2d836f9633f4ba95d362f58feede318"
+    },
+    {
+      "currentSha256": "fb751337fcdf3f3b7dfe5470e2ddd977e38eea61bc38af517538e7e730ca9689",
+      "edits": [
+        {
+          "current": "\t\tconst args = fn.keywords?.slice(1) ?? fn.parameters.slice(1).map((_, i) => `arg${i + 1}`);\n",
+          "previous": "\t\tconst args = fn.parameters.slice(1).map((_, i) => `arg${i + 1}`);\n",
+          "start": 620
+        }
+      ],
+      "path": "src/backends/python/owned-receivers.mjs",
+      "previousSha256": "7483404c8dfe344fc4db978a54f1df810faaa2f7f1316be90b4a4a3158f45a92"
+    },
+    {
+      "currentSha256": "b36c87bd40403614fef8ff989a3a78acd6a4d96b04327c73c3842d3199666ec0",
+      "edits": [
+        {
+          "current": "import { editorOverview } from \"../../binding-ir/editor-docs.mjs\";\nimport { pythonKeywords } from \"./checked.mjs\";\n",
+          "previous": "",
+          "start": 401
+        },
+        {
+          "current": "\tconst byId = new Map(ir.declarations.map(d => [d.id, d]));\n\tconst keywords = new Set([...reserved, \"self\"]);\n\tfor(const fn of functions)\n\t{\n\t\tconst names = pythonKeywords(byId.get(fn.id), keywords);\n\t\tif(!names) continue;\n\t\tif(wholeOwners && names.some((name, i) => /^arg\\d+$/u.test(name)\n\t\t\t&& Number(name.slice(3)) < names.length && name !== \"arg\" + i))\n\t\t\tthrow new TypeError(\"Python keyword conflicts with a positional copy selector: \" + fn.publicName);\n\t\tfn.keywords = names;\n\t\tfn.inputCheck = names.length > 0;\n\t}\n\tconst checks = functions.some(fn => fn.inputCheck);\n\tif(checks) claim(\"input_checks\");\n",
+          "previous": "",
+          "start": 3404
+        },
+        {
+          "current": "\t\t, ...checks ? [\"input_checks\"] : []\n",
+          "previous": "",
+          "start": 6565
+        },
+        {
+          "current": "\t\tconst arguments_ = fn.keywords?.slice(1) ?? fn.parameters.slice(1).map((_, i) => `arg${i + 1}`);\n",
+          "previous": "\t\tconst arguments_ = fn.parameters.slice(1).map((_, i) => `arg${i + 1}`);\n",
+          "start": 8310
+        },
+        {
+          "current": "\t\tconst argumentsOf = fn => fn.keywords ?? fn.parameters.map((_, i) => `arg${i}`);\n\t\tconst signature = fn => argumentsOf(fn).map((name, i) => `${name}: ${parameterType(fn, i)}`).join(\", \");\n\t\tconst docs = fn => {\n\t\t\tconst d = byId.get(fn.id), args = argumentsOf(fn);\n\t\t\tconst notes = editorOverview(ir, d, args);\n\t\t\tif(!d.documentation.summary && !d.documentation.details) notes.unshift(\"Call \" + fn.publicName + \".\");\n\t\t\tif(fn.anchor !== undefined) notes.push(\"Keep \" + args[fn.anchor] + \" open while using the borrowed result. Retain it for an independent owner.\");\n\t\t\tif(fn.transfers?.length) notes.push(\"Transfer \" + fn.transfers.map(i => args[i]).join(\", \")\n\t\t\t\t+ \" when Lean takes ownership. Validation errors leave the inputs usable. After the transfer, shared aliases close even if the call fails.\");\n\t\t\tif(wholeOwners && table.get(fn.result).representation !== \"copied\")\n\t\t\t\tnotes.push(\"Use the result in a with block or call close() when finished.\");\n\t\t\tif(fn.parameters.some((_, i) => c.hostArgument?.(fn, i)))\n\t\t\t\tnotes.push(\"Callback arguments are borrowed for the call. Retain them before storing them.\");\n\t\t\treturn \"    \" + JSON.stringify(notes.join(\"\\n\"));\n\t\t};\n",
+          "previous": "",
+          "start": 17831
+        },
+        {
+          "current": "\t\t\t, `def ${fn.publicName}(${signature(fn)}) -> ${resultType(fn)}:`\n\t\t\t, ...fn.keywords ? [docs(fn)]\n\t\t\t\t: fn.transfers?.length ? [`    \"\"\"Consume resource leases in ${fn.transfers.map(i => `arg${i}`).join(\", \")} at the Lean call boundary.\n",
+          "previous": "\t\t\t, `def ${fn.publicName}(${fn.parameters.map((_, i) => `arg${i}: ${parameterType(fn, i)}`).join(\", \")}) -> ${resultType(fn)}:`\n\t\t\t, ...fn.transfers?.length ? [`    \"\"\"Consume resource leases in ${fn.transfers.map(i => `arg${i}`).join(\", \")} at the Lean call boundary.\n",
+          "start": 19071
+        },
+        {
+          "current": "\t\t\t, stub ? \"    ...\" : forward(`_native._call${index}(${argumentsOf(fn).join(\", \")})`, argumentsOf(fn), 4));\n\t\tif(checks)\n\t\t{\n\t\t\tlines.push(\"\", \"class input_checks:\", '    \"\"\"Check current arguments without calling Lean, moving owners, or extending borrows.\"\"\"');\n\t\t\tfor(const [index, fn] of functions.entries()) if(fn.inputCheck)\n\t\t\t\tlines.push(\"\", \"    @staticmethod\", `    def ${fn.publicName}(${signature(fn)}) -> None:`\n\t\t\t\t\t, `        \"\"\"Check the inputs to ${fn.publicName} now. The actual call checks them again.\"\"\"`\n\t\t\t\t\t, stub ? \"        ...\" : forward(`_native._call${index}(${argumentsOf(fn).join(\", \")}, _check_only=True)`, argumentsOf(fn), 8));\n\t\t}\n",
+          "previous": "\t\t\t, stub ? \"    ...\" : forward(`_native._call${index}(${fn.parameters.map((_, i) => `arg${i}`).join(\", \")})`, fn.parameters.map((_, i) => `arg${i}`), 4));\n",
+          "start": 19558
+        }
+      ],
+      "path": "src/backends/python/owned-values.mjs",
+      "previousSha256": "855ef2c96455fd982383a039e9c12d38f1e58ff57be04b6813466f9b3b856469"
+    },
+    {
       "currentSha256": "47543410edbfaeb4f928ecf9941f7d01411faddbf1260ac6d6abbd5eaf2a5b6f",
       "edits": [
         {
@@ -18436,6 +18554,18 @@
       ],
       "path": "tests/owned-php-borrows.test.mjs",
       "previousSha256": "780e5f9dbe19880dfc031668eb2c10fb3f88e9a10d8bdf7946b7fa9ec3bc16db"
+    },
+    {
+      "currentSha256": "cf089371ca59623f93aacad2ffdb3137a1db7052a9e644ea5bebd9a69b17530e",
+      "edits": [
+        {
+          "current": "test(\"Python ticket checks share public keywords and validate before handing off ownership\", () => {\n\tconst ir = ownedRustBorrowReviewedIr();\n\tconst options = { transferredInputs: true, anchoredResults: true };\n\tconst key = \"lean-lang.org/parameter-names\";\n\tfor(const d of ir.declarations)\n\t\td.source.extensions[key] = d.parameters.map((_, i) => i ? \"other\" + i : \"primaryOwner\");\n\tconst { valuesSource, stub, source } = generateOwnedPythonConversions(ir, options);\n\tfor(const code of [valuesSource, stub])\n\t{\n\t\tconst [calls, checks] = code.split(\"class input_checks:\");\n\t\tfor(const operation of [\"retain_ticket\", \"transfer_ticket\"])\n\t\t{\n\t\t\tconst signature = \"def \" + operation + \"(primary_owner: Value[Ticket]) -> \";\n\t\t\tassert.ok(calls.includes(signature + \"Value[Ticket]:\"));\n\t\t\tassert.ok(checks.includes(signature + \"None:\"));\n\t\t}\n\t\tassert.ok(calls.includes(\"Keep primary_owner open\"));\n\t\tassert.ok(calls.includes(\"Transfer primary_owner when Lean takes ownership\"));\n\t}\n\tfor(const selector of [\"arg0\", \"primary_owner\"])\n\t\tassert.ok(source.includes('(_V.retain_ticket, \"' + selector + '\"): _retain'));\n\tconst check = valuesSource.split(\"class input_checks:\")[1].split(\"def transfer_ticket(\")[1].split(\"@staticmethod\")[0];\n\tconst index = check.match(/_native\\._call(\\d+)\\(primary_owner, _check_only=True\\)/u)[1];\n\tconst native = source.split(\"def _call\" + index + \"(\")[1].split(\"\\ndef \")[0];\n\tconst [before, after] = native.split(\"moves.arm()\");\n\tassert.ok(before.includes(\"if _check_only:\\n            frame.finish(_fn\" + index + \"_check(\"));\n\tassert.match(before, /owner0\\.slot\\.value\\)\\)\\n +return\\n/u);\n\tassert.ok(after.includes(\"moves.slot(0)\"));\n\n\t// A keyword must not silently redirect an existing positional copy selector.\n\tir.declarations.find(d => d.parameters.length >= 2).source.extensions[key][0] = \"arg1\";\n\tassert.throws(() => generateOwnedPythonConversions(ir, options), /positional copy selector/u);\n});\n\n",
+          "previous": "",
+          "start": 2386
+        }
+      ],
+      "path": "tests/owned-python-borrows.test.mjs",
+      "previousSha256": "882861b7cb24691e27a64ce13517af861a2db531255df4a7568ec748893c17cb"
     },
     {
       "currentSha256": "860f52a12e6aff8d0a23035a9341f52b8ced51696a992d63236c3b601d1dd771",
