@@ -1,5 +1,6 @@
 /** @file The scoped Java/Kotlin API for application-supplied classes. */
 import { readFileSync } from "node:fs";
+import { jvmDocs, jvmHostSignature } from "./editor.mjs";
 import { copiedJvmAssets } from "./copied-assets.mjs";
 import { jvmHostCarrier } from "./host-native-members.mjs";
 import { jvmHostWorkerApi } from "./host-worker-api.mjs";
@@ -145,7 +146,11 @@ ${accessor}}\n`);
 		const name = jvmIOIdentifier(e.name), d = JSON.stringify(e.declaration);
 		if(!ident.test(name) || names.has(name)) fail("duplicate or reserved export " + name); names.add(name);
 		const unit = e.result.kind === "primitive" && e.result.name === "unit";
-		const args = e.parameters.map((p, i) => type(p.type) + " a" + i), input = [], snapshots = [];
+		const types = e.parameters.map(p => type(p.type)), input = [], snapshots = [];
+		const declaration = api.declarations.find(item => item.source.declaration === e.declaration);
+		const signature = output => o.editor
+			? jvmHostSignature({ api, declaration, types, name, output, entry: "_bound" + index, throws: true, identifier: jvmIOIdentifier })
+			: "        public " + output + " " + name + "(" + types.map((t, i) => t + " a" + i).join(",") + ") throws Exception";
 		for(const [i,p] of e.parameters.entries())
 		{
 			const rec=record(p.type);
@@ -167,7 +172,8 @@ ${accessor}}\n`);
 		if(o.workerWire)
 		{
 			const esc=s=>"\u0060"+s+"\u0060", params=e.parameters.map(p=>esc(p.name)+": "+ktType(p.type));
-			ktSync.push(`    fun ${esc(name)}(${params.join(",")}): ${factory?ns+".Api."+fn+g:unit?"kotlin.Unit":ktType(e.result)} = binding.${esc(name)}(${e.parameters.map(p=>esc(p.name)).join(",")})`);
+			const doc = o.editor ? jvmDocs(api, declaration, e.parameters.map(p => p.name), true) : "";
+			ktSync.push(`${doc}    fun ${esc(name)}(${params.join(",")}): ${factory?ns+".Api."+fn+g:unit?"kotlin.Unit":ktType(e.result)} = ${o.editor ? "this." : ""}binding.${esc(name)}(${e.parameters.map(p=>esc(p.name)).join(",")})`);
 		}
 		if(factory)
 		{
@@ -196,7 +202,7 @@ ${accessor}}\n`);
             catch (Exception error) { throw HostFunctions.unchecked(error); }
         }
     }`);
-			methods.push(`        public ${fn}${g} ${name}(${args.join(",")}) throws Exception {
+			methods.push(`${signature(fn + g)} {
             ${setup}var fn=new ${fn}<>(functions,${values});
             try {
                 Object[] answer=functions.invoke(${index},new Object[]{${[...input,"fn.lease.cell"].join(",")}});
@@ -208,7 +214,7 @@ ${accessor}}\n`);
         }`);
 			continue;
 		}
-		methods.push(`        public ${unit ? "void" : type(e.result)} ${name}(${args.join(",")}) throws Exception {
+		methods.push(`${signature(unit ? "void" : type(e.result))} {
             ${setup}Object[] answer=${hasFunctions?"functions.invokeOn(this,":o.workerWire?"scope.invoke(":"NativePort.invoke(port,"}${index},new Object[]{${input.join(",")}});
             long status=tag(answer);
             if(status==2) throw new LeanIOException(${d},(String)HostWire.decode("string",String.class,answer[1]));
@@ -217,7 +223,7 @@ ${accessor}}\n`);
             ${unit ? 'HostWire.decode("unit",void.class,answer[1]);' : "return " + get(e.result, "answer[1]") + ";"}
         }`);
 	}
-	const workers = o.workerWire && jvmHostWorkerApi({ api, ir, ns, wire: o.workerWire, evidence, names, errorClass });
+	const workers = o.workerWire && jvmHostWorkerApi({ api, ir, ns, wire: o.workerWire, evidence, names, errorClass, editor: o.editor });
 	if(hasFunctions) java("HostFunctions",readFileSync(new URL("./host-functions.java",import.meta.url),"utf8"));
 	java("Unit", "public enum Unit { INSTANCE }\n");
 	java("Result", "public sealed interface Result<V,E> { record Ok<V,E>(V value) implements Result<V,E> {} record Err<V,E>(E error) implements Result<V,E> {} }\n");

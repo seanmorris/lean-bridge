@@ -290,6 +290,36 @@ Alarm in both orders. The [stream results](jvm-streams-evidence.json)
 include cancellation while the next item is still pending. Run the build
 and capture in a fresh directory each time.
 
+## Pass an application object to Lean
+
+Use the [offline task dependencies](#check-java-futures-and-kotlin-coroutines).
+Leave `org.leanbridge` out of the seed, too. This builds Workshop and a
+second package with its own binding to the same meter class.
+
+```sh
+clients=integrations/guarantees/consumers
+out=$(mktemp -d)
+export LEAN_BRIDGE_JVM_IO_M2_SEED="$LEAN_BRIDGE_JVM_TASK_M2_SEED"
+LEAN_BRIDGE_JVM_WORKER_HANDOFFS="$out" LEAN_BRIDGE_JVM_WORKER_OBJECT_OUTPUT="$out/reports" \
+  node --test tests/helpers/jvm-worker-packages.mjs
+for route in ordinary reviewed; do
+  for language in java kotlin; do
+    node "$clients/jvm.mjs" "$out"/jvm-worker-releases-*/"$route" "$route" "$language" workshop
+  done
+done
+```
+
+The [Java client](Workshop.java) checks parameter names in the class file.
+The [Kotlin client](Workshop.kt) makes named calls on the worker binding.
+Both set the level to 34, check that the callback returned the original
+meter, and read the meter again after closing the binding. Compare the
+[installed results](jvm-workshop-evidence.json) to the two worker reports
+using the package receipt digest.
+
+To exercise the Java binding without workers, run
+`node --test tests/helpers/jvm-host-packages.mjs` with the same seed.
+That test also compiles Kotlin clients that call the Java methods by position.
+
 ## Run the npm packages in a browser
 
 With the repository’s Playwright browsers and system dependencies installed, run:

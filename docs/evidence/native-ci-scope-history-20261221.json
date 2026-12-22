@@ -723,7 +723,7 @@
       "previousSha256": "338cc860267c6defdb954b3fc229cb0887db2aae6387d4f69f71d23e25f6a8aa"
     },
     {
-      "currentSha256": "b5980f282fa8177dca1dea271a7363d85618c500a8860e9744b3b8dcc5721476",
+      "currentSha256": "5536f6dc98123cbf5786eba10a587694e6284699cf603d7d54c6b64566abee25",
       "edits": [
         {
           "current": "### Check an interval before calculating its width\n\nThe [Intervals example](../../integrations/guarantees/consumers/README.md#check-intervals-in-java-and-kotlin)\nuses a different package from Maple. An `Interval` holds two endpoints. Creating\nthe record doesn’t check their order. Call `Api.width(range)` to check and\ncalculate in one step, or use a factory to check now and calculate later:\n\n```java\nimport java.math.BigInteger;\nimport org.leanbridge.intervals.Api;\nimport org.leanbridge.intervals.Interval;\n\nclass Measure {\n    public static void main(String[] args) {\n        var range = new Interval(BigInteger.valueOf(3), BigInteger.TEN);\n        try {\n            var checked = Api.WidthInput.create(range);\n            System.out.println(checked.run()); // 7\n        } catch (Api.ValidationException error) {\n            System.out.println(error.code() + \" \" + error.path());\n        }\n    }\n}\n```\n\nSwap the endpoints and the factory reports `interval.reversed [hi]`. The\nexception extends `IllegalArgumentException`. Its `argument()` is zero for\nthe first argument. For a table, `Api.WidthsInput.create(rows)` can report\n`[1, 2, hi]`: the upper endpoint in the second row, third column. The factory\nkeeps a private copy, so edits to the table don’t change the checked inputs.\n\nTo see the Lean documentation in your editor, attach the matching\n`intervals-1.0.0-sources.jar`. With a local Maven installation, add\n`\"-Dsources=/absolute/path/to/intervals-1.0.0-sources.jar\"` to the\n`install-file` command. The [Maven guide](../publish/maven.md#attach-editor-sources)\nshows where to find the file. The Javadoc separates the theorems about\nbuilding an interval from the one about measuring its width.\n\n",
@@ -731,26 +731,36 @@
           "start": 2974
         },
         {
+          "current": "With the [source JAR](../publish/maven.md#attach-editor-sources) attached,\nlook up `update(box, value)`. The first argument is your meter. The second\nis a Java `long`, but Lean expects a `UInt32`, so the value must be between\n0 and 4,294,967,295, inclusive. The [Workshop client](../../integrations/guarantees/consumers/Workshop.java)\nchecks the installed parameter names and reads the meter after closing the binding.\n\n",
+          "previous": "",
+          "start": 5279
+        },
+        {
+          "current": "Binding checks the member signatures before returning. If a method throws and Lean\n",
+          "previous": "Binding checks the member signatures before returning. Lean `UInt32` uses\nJava `long` in the range 0–4,294,967,295. If a method throws and Lean\n",
+          "start": 5984
+        },
+        {
           "current": "With the [matching source JAR](../publish/maven.md#attach-editor-sources)\nattached, look up `Api.immediate`. The signature names the argument `n`.\nIts Javadoc explains why a negative `BigInteger` fails: the function\nexpects a Lean natural number. The [installed client](../../integrations/guarantees/consumers/Timers.java)\nchecks that failure and tries again with zero.\n\n",
           "previous": "",
-          "start": 14447
+          "start": 14806
         },
         {
           "current": "#### Which value did Lean reject?\n\nIn the callback example, Lean expects a positive number. The fallback is a\nnumber Lean can use to finish cleanup if the callback returns an invalid\nreply. Your application still gets an exception.\n\n```java\nvar input = Api.CallHostInput.create(\n    new WithRecovery<>(value -> BigInteger.ZERO, BigInteger.ONE));\ninput.run(); // Lean rejects the zero returned by the callback.\n```\n\nWith a fallback of zero, `create()` throws `Api.ValidationException` before\nthe callback runs. With a fallback of one, the example reaches `run()`.\nThe callback runs once, and `Api.CallbackResultException` reports the bad\nreply. Both exceptions implement `Api.ValidationIssue`:\n\n| Code | What to correct |\n| --- | --- |\n| `validation.callback.recovery` | The fallback supplied with the callback |\n| `validation.callback.result` | The callback’s return value |\n| `validation.closure.argument` | An argument passed to a function returned by Lean |\n\nRead `argument()` and `path()` to find the value. For example, argument\nzero and path `[1, \"value\"]` point to the value inside the second option\nin the first argument. Correct it and call the same function again.\nThe [Java client](../../integrations/guarantees/consumers/Callbacks.java)\nuses try-with-resources to close the function after the retry.\n\n",
           "previous": "",
-          "start": 39456
+          "start": 39815
         },
         {
           "current": "If a result borrows from an argument, the package returns a `Value<T>`.\nCall `get()` to read it. The Javadoc names the argument that keeps the\nresult alive.\n\nUse `share()` when two parts of your program need the same owner. Closing\none handle leaves the other usable. A borrowed result expires when you\nclose the last shared handle or transfer the owner, even if the result is\nan empty array or an absent option. Use `retain()` to keep an independent\nhandle that survives either event.\n\nIn the [ticket examples](../../integrations/guarantees/consumers/README.md#check-ticket-ownership),\nthe two packages give `retainTicket` different contracts. One borrows the\nticket. The other consumes it. Read the method’s Javadoc before deciding\nwhether you can use the original again.\n",
           "previous": "Packages with parameter-anchored results return `Value<T>` for resource-bearing\nvalues. `get()` checks the owner before exposing its contents. A borrowed result\nexpires when its original owner closes or transfers, including empty arrays and\nabsent options. `share()` keeps another guard on that same owner; `retain()`\ncreates an independent owner.\n",
-          "start": 45297
+          "start": 45656
         }
       ],
       "path": "docs/consume/java.md",
       "previousSha256": "fb658935aa53c928aced9e8ae46479cf40f57157dd14dd9f689151fc21beebff"
     },
     {
-      "currentSha256": "1a65261fa0e9826c00c99833608929d926aa69e259136d8b9309ec29c8a68998",
+      "currentSha256": "2fc03dbf73b064f9865df877049b89fc696d621524c62982f6eb4d241f8470aa",
       "edits": [
         {
           "current": "### Check an interval before calculating its width\n\nInstall the [Intervals example](../../integrations/guarantees/consumers/README.md#check-intervals-in-java-and-kotlin).\nUse the Kotlin `Api` for named arguments. Both languages catch the same\nexception, so import `ValidationException` from the Java API.\n\n```kotlin\nimport java.math.BigInteger\nimport org.leanbridge.intervals.Api.ValidationException\nimport org.leanbridge.intervals.kotlin.Api\nimport org.leanbridge.intervals.kotlin.Interval\n\nfun main() {\n    val range = Interval(lo = BigInteger.valueOf(3), hi = BigInteger.TEN)\n    try {\n        val checked = Api.WidthInput.create(value = range)\n        println(checked.run()) // 7\n    } catch (error: ValidationException) {\n        println(\"${error.code()} ${error.path()}\")\n    }\n}\n```\n\nUse `Api.width(value = range)` to check and calculate in one call. Both\nforms report `interval.reversed [hi]` if you swap the endpoints. Kotlin\nrejects `null` at compile time. Lean checks the endpoint order at runtime.\n\nThe ordinary package calls the argument `value`. The reviewed example names\nit `interval`, so use `Api.width(interval = range)` there. Attach the matching\n[Maven sources](../publish/maven.md#attach-editor-sources) to see the KDoc\nfor the version you installed.\n\n",
@@ -758,19 +768,34 @@
           "start": 2002
         },
         {
+          "current": "In the synchronous Workshop package, `bindHosts` returns a Java object.\nKotlin calls its methods by position, even when the editor shows the\nargument names. The worker package adds a Kotlin wrapper. It supports\nnamed arguments, suspending functions, and cold flows:\n",
+          "previous": "If the package exports workers with application objects, its Kotlin\nbinding exposes suspending functions and cold flows. In a suspending\nfunction, the Workshop worker package can be used like this:\n",
+          "start": 4833
+        },
+        {
+          "current": "        check(api.echo(box = meter) === meter)\n        check(api.boxes(box = meter, fail = false).first() === meter)\n",
+          "previous": "        check(api.echo(meter) === meter)\n        check(api.boxes(meter, false).first() === meter)\n",
+          "start": 5256
+        },
+        {
+          "current": "The [Workshop client](../../integrations/guarantees/consumers/Workshop.kt)\nalso passes a callback by name: `api.relay(box = meter, visit = { it })`.\nThe task keeps the callback until it finishes or is canceled.\n\n",
+          "previous": "",
+          "start": 5386
+        },
+        {
           "current": "For a named call, write `Api.immediate(n = BigInteger.valueOf(41))`.\nThe [matching source JAR](../publish/maven.md#attach-editor-sources)\nexplains why `n` must be nonnegative. The [installed client](../../integrations/guarantees/consumers/Timers.kt)\ntries a negative value, then calls the same function with zero.\n\n",
           "previous": "",
-          "start": 10443
+          "start": 10742
         },
         {
           "current": "#### Which value did Lean reject?\n\nThe callback example expects a positive number. This fallback passes,\nbut the callback itself returns zero:\n\n```kotlin\nval input = Api.CallHostInput.create(\n    callback = WithRecovery(FnNatToNatHost { ZERO }, ONE))\ninput.run() // Lean rejects the reply, not the fallback.\n```\n\nHere `ZERO` and `ONE` are `java.math.BigInteger` constants. The factory\nchecks the fallback without running the callback. A bad fallback stops\nthe call at `create()`. A bad reply stops it at `run()`.\n\nThe [Kotlin client](../../integrations/guarantees/consumers/Callbacks.kt)\nimports `ValidationIssue` from the package’s Java `Api`. Its\n[rejection codes](java.md#which-value-did-lean-reject) identify which\nvalue failed. The client also uses `use` to keep a returned function open\nwhile it corrects a rejected argument and tries again.\n\n",
           "previous": "",
-          "start": 32492
+          "start": 32791
         },
         {
           "current": "If a result borrows from an argument, the package returns a `Value<T>`.\nIts KDoc names the argument that keeps it alive. Read the result with\n`get()` inside the owner’s `use` block.\n\nUse `share()` for another handle to the same owner. The borrowed result\nstays usable until the last shared handle closes or you transfer the\nowner. To keep using the result after that, call `retain()` first and\nclose the independent handle in its own `use` block.\n\nThe [ticket examples](../../integrations/guarantees/consumers/README.md#check-ticket-ownership)\nshow how two packages can give `retainTicket` different contracts. One\nborrows the ticket. The other consumes it. The KDoc explains which\nhandles you can still use after the call.\n",
           "previous": "Packages with parameter-anchored results return `Value<T>` for resource-bearing\nvalues. `get()` checks the owner; `share()` adds a guard on the same owner;\n`retain()` creates an independent owner. Closing the last shared guard or\ntransferring that owner expires its borrowed descendants, including empty values.\n",
-          "start": 36477
+          "start": 36776
         }
       ],
       "path": "docs/consume/kotlin.md",
@@ -1007,7 +1032,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "31cef36b95516764ec256e324874bf101cac1b27fc568eea8de63bcd57811953",
+      "currentSha256": "47ab5c06e307f6c03298ddac4570b8cd65a8e9441a2d94457bbf8272de92640d",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -1080,12 +1105,12 @@
           "start": 44076
         },
         {
-          "current": "          \"sha256\": \"b5980f282fa8177dca1dea271a7363d85618c500a8860e9744b3b8dcc5721476\"\n",
+          "current": "          \"sha256\": \"5536f6dc98123cbf5786eba10a587694e6284699cf603d7d54c6b64566abee25\"\n",
           "previous": "          \"sha256\": \"fb658935aa53c928aced9e8ae46479cf40f57157dd14dd9f689151fc21beebff\"\n",
           "start": 47623
         },
         {
-          "current": "          \"sha256\": \"1a65261fa0e9826c00c99833608929d926aa69e259136d8b9309ec29c8a68998\"\n",
+          "current": "          \"sha256\": \"2fc03dbf73b064f9865df877049b89fc696d621524c62982f6eb4d241f8470aa\"\n",
           "previous": "          \"sha256\": \"321a6c9bef620219652953e5d3008cf3577720a2c8eb0154ee9aea4c9e23ba81\"\n",
           "start": 47775
         },
@@ -1565,7 +1590,7 @@
           "start": 145305
         },
         {
-          "current": "          \"sha256\": \"1a65261fa0e9826c00c99833608929d926aa69e259136d8b9309ec29c8a68998\"\n",
+          "current": "          \"sha256\": \"2fc03dbf73b064f9865df877049b89fc696d621524c62982f6eb4d241f8470aa\"\n",
           "previous": "          \"sha256\": \"321a6c9bef620219652953e5d3008cf3577720a2c8eb0154ee9aea4c9e23ba81\"\n",
           "start": 145457
         },
@@ -1610,7 +1635,7 @@
           "start": 148718
         },
         {
-          "current": "          \"sha256\": \"339404fa264340875f9695e6fa5184377f704164de4bf486a88d488620ae8afa\"\n",
+          "current": "          \"sha256\": \"8843a44960339b86c5f419e66171319a2b997ef261d9ce88a21a268baba28e7f\"\n",
           "previous": "          \"sha256\": \"f628584c60ce8546810d3dad0d32943c68b5720746241f64797f86669e0b7aec\"\n",
           "start": 163826
         },
@@ -1775,12 +1800,12 @@
           "start": 209337
         },
         {
-          "current": "          \"sha256\": \"b5980f282fa8177dca1dea271a7363d85618c500a8860e9744b3b8dcc5721476\"\n",
+          "current": "          \"sha256\": \"5536f6dc98123cbf5786eba10a587694e6284699cf603d7d54c6b64566abee25\"\n",
           "previous": "          \"sha256\": \"fb658935aa53c928aced9e8ae46479cf40f57157dd14dd9f689151fc21beebff\"\n",
           "start": 209487
         },
         {
-          "current": "          \"sha256\": \"1a65261fa0e9826c00c99833608929d926aa69e259136d8b9309ec29c8a68998\"\n",
+          "current": "          \"sha256\": \"2fc03dbf73b064f9865df877049b89fc696d621524c62982f6eb4d241f8470aa\"\n",
           "previous": "          \"sha256\": \"321a6c9bef620219652953e5d3008cf3577720a2c8eb0154ee9aea4c9e23ba81\"\n",
           "start": 209639
         },
@@ -1820,7 +1845,7 @@
           "start": 212908
         },
         {
-          "current": "          \"sha256\": \"339404fa264340875f9695e6fa5184377f704164de4bf486a88d488620ae8afa\"\n",
+          "current": "          \"sha256\": \"8843a44960339b86c5f419e66171319a2b997ef261d9ce88a21a268baba28e7f\"\n",
           "previous": "          \"sha256\": \"f628584c60ce8546810d3dad0d32943c68b5720746241f64797f86669e0b7aec\"\n",
           "start": 219220
         },
@@ -2140,7 +2165,7 @@
           "start": 329479
         },
         {
-          "current": "          \"sha256\": \"339404fa264340875f9695e6fa5184377f704164de4bf486a88d488620ae8afa\"\n",
+          "current": "          \"sha256\": \"8843a44960339b86c5f419e66171319a2b997ef261d9ce88a21a268baba28e7f\"\n",
           "previous": "          \"sha256\": \"f628584c60ce8546810d3dad0d32943c68b5720746241f64797f86669e0b7aec\"\n",
           "start": 334788
         },
@@ -2435,7 +2460,7 @@
           "start": 425210
         },
         {
-          "current": "          \"sha256\": \"339404fa264340875f9695e6fa5184377f704164de4bf486a88d488620ae8afa\"\n",
+          "current": "          \"sha256\": \"8843a44960339b86c5f419e66171319a2b997ef261d9ce88a21a268baba28e7f\"\n",
           "previous": "          \"sha256\": \"f628584c60ce8546810d3dad0d32943c68b5720746241f64797f86669e0b7aec\"\n",
           "start": 429312
         },
@@ -2960,7 +2985,7 @@
           "start": 537695
         },
         {
-          "current": "          \"sha256\": \"339404fa264340875f9695e6fa5184377f704164de4bf486a88d488620ae8afa\"\n",
+          "current": "          \"sha256\": \"8843a44960339b86c5f419e66171319a2b997ef261d9ce88a21a268baba28e7f\"\n",
           "previous": "          \"sha256\": \"f628584c60ce8546810d3dad0d32943c68b5720746241f64797f86669e0b7aec\"\n",
           "start": 541084
         },
@@ -3350,7 +3375,7 @@
           "start": 626880
         },
         {
-          "current": "          \"sha256\": \"339404fa264340875f9695e6fa5184377f704164de4bf486a88d488620ae8afa\"\n",
+          "current": "          \"sha256\": \"8843a44960339b86c5f419e66171319a2b997ef261d9ce88a21a268baba28e7f\"\n",
           "previous": "          \"sha256\": \"f628584c60ce8546810d3dad0d32943c68b5720746241f64797f86669e0b7aec\"\n",
           "start": 630325
         },
@@ -3820,7 +3845,7 @@
           "start": 734583
         },
         {
-          "current": "          \"sha256\": \"339404fa264340875f9695e6fa5184377f704164de4bf486a88d488620ae8afa\"\n",
+          "current": "          \"sha256\": \"8843a44960339b86c5f419e66171319a2b997ef261d9ce88a21a268baba28e7f\"\n",
           "previous": "          \"sha256\": \"f628584c60ce8546810d3dad0d32943c68b5720746241f64797f86669e0b7aec\"\n",
           "start": 735608
         },
@@ -4200,7 +4225,7 @@
           "start": 933322
         },
         {
-          "current": "          \"sha256\": \"339404fa264340875f9695e6fa5184377f704164de4bf486a88d488620ae8afa\"\n",
+          "current": "          \"sha256\": \"8843a44960339b86c5f419e66171319a2b997ef261d9ce88a21a268baba28e7f\"\n",
           "previous": "          \"sha256\": \"f628584c60ce8546810d3dad0d32943c68b5720746241f64797f86669e0b7aec\"\n",
           "start": 934328
         },
@@ -5490,12 +5515,12 @@
           "start": 1325327
         },
         {
-          "current": "          \"sha256\": \"b5980f282fa8177dca1dea271a7363d85618c500a8860e9744b3b8dcc5721476\"\n",
+          "current": "          \"sha256\": \"5536f6dc98123cbf5786eba10a587694e6284699cf603d7d54c6b64566abee25\"\n",
           "previous": "          \"sha256\": \"fb658935aa53c928aced9e8ae46479cf40f57157dd14dd9f689151fc21beebff\"\n",
           "start": 1325652
         },
         {
-          "current": "          \"sha256\": \"1a65261fa0e9826c00c99833608929d926aa69e259136d8b9309ec29c8a68998\"\n",
+          "current": "          \"sha256\": \"2fc03dbf73b064f9865df877049b89fc696d621524c62982f6eb4d241f8470aa\"\n",
           "previous": "          \"sha256\": \"321a6c9bef620219652953e5d3008cf3577720a2c8eb0154ee9aea4c9e23ba81\"\n",
           "start": 1325804
         },
@@ -5685,12 +5710,12 @@
           "start": 1374275
         },
         {
-          "current": "          \"sha256\": \"b5980f282fa8177dca1dea271a7363d85618c500a8860e9744b3b8dcc5721476\"\n",
+          "current": "          \"sha256\": \"5536f6dc98123cbf5786eba10a587694e6284699cf603d7d54c6b64566abee25\"\n",
           "previous": "          \"sha256\": \"fb658935aa53c928aced9e8ae46479cf40f57157dd14dd9f689151fc21beebff\"\n",
           "start": 1374752
         },
         {
-          "current": "          \"sha256\": \"1a65261fa0e9826c00c99833608929d926aa69e259136d8b9309ec29c8a68998\"\n",
+          "current": "          \"sha256\": \"2fc03dbf73b064f9865df877049b89fc696d621524c62982f6eb4d241f8470aa\"\n",
           "previous": "          \"sha256\": \"321a6c9bef620219652953e5d3008cf3577720a2c8eb0154ee9aea4c9e23ba81\"\n",
           "start": 1374904
         },
@@ -5770,12 +5795,12 @@
           "start": 1393942
         },
         {
-          "current": "          \"sha256\": \"b5980f282fa8177dca1dea271a7363d85618c500a8860e9744b3b8dcc5721476\"\n",
+          "current": "          \"sha256\": \"5536f6dc98123cbf5786eba10a587694e6284699cf603d7d54c6b64566abee25\"\n",
           "previous": "          \"sha256\": \"fb658935aa53c928aced9e8ae46479cf40f57157dd14dd9f689151fc21beebff\"\n",
           "start": 1394419
         },
         {
-          "current": "          \"sha256\": \"1a65261fa0e9826c00c99833608929d926aa69e259136d8b9309ec29c8a68998\"\n",
+          "current": "          \"sha256\": \"2fc03dbf73b064f9865df877049b89fc696d621524c62982f6eb4d241f8470aa\"\n",
           "previous": "          \"sha256\": \"321a6c9bef620219652953e5d3008cf3577720a2c8eb0154ee9aea4c9e23ba81\"\n",
           "start": 1394571
         },
@@ -9929,6 +9954,75 @@
       "previousSha256": "f838ca814a6795d632ba973bc4849158777663ee6ca07f634fb99c3880c616dc"
     },
     {
+      "currentSha256": "ef99f4facb42591d422a14f2d3af03fdc680d74f3e760a489e8eeb14eeeec5ca",
+      "edits": [
+        {
+          "current": "import { jvmDocs, jvmHostSignature } from \"./editor.mjs\";\n",
+          "previous": "",
+          "start": 114
+        },
+        {
+          "current": "\t\tconst types = e.parameters.map(p => type(p.type)), input = [], snapshots = [];\n\t\tconst declaration = api.declarations.find(item => item.source.declaration === e.declaration);\n\t\tconst signature = output => o.editor\n\t\t\t? jvmHostSignature({ api, declaration, types, name, output, entry: \"_bound\" + index, throws: true, identifier: jvmIOIdentifier })\n\t\t\t: \"        public \" + output + \" \" + name + \"(\" + types.map((t, i) => t + \" a\" + i).join(\",\") + \") throws Exception\";\n",
+          "previous": "\t\tconst args = e.parameters.map((p, i) => type(p.type) + \" a\" + i), input = [], snapshots = [];\n",
+          "start": 9985
+        },
+        {
+          "current": "\t\t\tconst doc = o.editor ? jvmDocs(api, declaration, e.parameters.map(p => p.name), true) : \"\";\n\t\t\tktSync.push(`${doc}    fun ${esc(name)}(${params.join(\",\")}): ${factory?ns+\".Api.\"+fn+g:unit?\"kotlin.Unit\":ktType(e.result)} = ${o.editor ? \"this.\" : \"\"}binding.${esc(name)}(${e.parameters.map(p=>esc(p.name)).join(\",\")})`);\n",
+          "previous": "\t\t\tktSync.push(`    fun ${esc(name)}(${params.join(\",\")}): ${factory?ns+\".Api.\"+fn+g:unit?\"kotlin.Unit\":ktType(e.result)} = binding.${esc(name)}(${e.parameters.map(p=>esc(p.name)).join(\",\")})`);\n",
+          "start": 11268
+        },
+        {
+          "current": "\t\t\tmethods.push(`${signature(fn + g)} {\n",
+          "previous": "\t\t\tmethods.push(`        public ${fn}${g} ${name}(${args.join(\",\")}) throws Exception {\n",
+          "start": 13340
+        },
+        {
+          "current": "\t\tmethods.push(`${signature(unit ? \"void\" : type(e.result))} {\n",
+          "previous": "\t\tmethods.push(`        public ${unit ? \"void\" : type(e.result)} ${name}(${args.join(\",\")}) throws Exception {\n",
+          "start": 13936
+        },
+        {
+          "current": "\tconst workers = o.workerWire && jvmHostWorkerApi({ api, ir, ns, wire: o.workerWire, evidence, names, errorClass, editor: o.editor });\n",
+          "previous": "\tconst workers = o.workerWire && jvmHostWorkerApi({ api, ir, ns, wire: o.workerWire, evidence, names, errorClass });\n",
+          "start": 14565
+        }
+      ],
+      "path": "src/backends/jvm/host-api.mjs",
+      "previousSha256": "de4040982193ba717605a1ef665136ea77e0af4202b4a8ee65ea4361c1b7b830"
+    },
+    {
+      "currentSha256": "3eef7b59bae64dbc5ca5fdc530a4646fc05622dfbad7c87ce61aa39a7bad57f4",
+      "edits": [
+        {
+          "current": "import { jvmDocs, jvmHostSignature } from \"./editor.mjs\";\n",
+          "previous": "",
+          "start": 110
+        },
+        {
+          "current": "\t\tconst types=m.args.map((t,j)=>slots.get(j)?.java??type(t));\n",
+          "previous": "\t\tconst args=m.args.map((t,j)=>(slots.get(j)?.java??type(t))+\" a\"+j).join(\", \");\n",
+          "start": 6272
+        },
+        {
+          "current": "\t\tconst call=(scoped?(o.editor?\"this.binding\":\"binding\"):ns+\".Api\")+\".\"+esc(name)+\"(\"+params.map(esc).join(\",\")+\")\";\n",
+          "previous": "\t\tconst call=(scoped?\"binding\":ns+\".Api\")+\".\"+esc(name)+\"(\"+params.map(esc).join(\",\")+\")\";\n",
+          "start": 6621
+        },
+        {
+          "current": "\t\tconst output = `java.util.concurrent.${stream?\"Flow.Publisher\":\"CompletableFuture\"}<${value}>`;\n\t\tconst signature = o.editor\n\t\t\t? jvmHostSignature({ api, declaration: d, types, name, output, entry: \"_worker\" + i, isStatic: !scoped, identifier: jvmIOIdentifier })\n\t\t\t: `        public ${scoped?\"\":\"static \"}${output} ${name}(${types.map((t,j)=>t+\" a\"+j).join(\", \")})`;\n\t\t(scoped?bound:direct).push(`${signature} {\n",
+          "previous": "\t\t(scoped?bound:direct).push(`        public ${scoped?\"\":\"static \"}java.util.concurrent.${stream?\"Flow.Publisher\":\"CompletableFuture\"}<${value}> ${name}(${args}) {\n",
+          "start": 8005
+        },
+        {
+          "current": "\t\tconst doc = o.editor ? jvmDocs(api, d, params, true) : \"\";\n\t\t(scoped?ktBound:ktDirect).push(`${doc}    ${scoped?\"\":\"@JvmStatic \"}${stream?\"\":\"suspend \"}fun ${esc(name)}(${ktArgs}): ${stream?\"kotlinx.coroutines.flow.Flow<\"+kt+\">\":kt}${kbody}`);\n",
+          "previous": "\t\t(scoped?ktBound:ktDirect).push(`    ${scoped?\"\":\"@JvmStatic \"}${stream?\"\":\"suspend \"}fun ${esc(name)}(${ktArgs}): ${stream?\"kotlinx.coroutines.flow.Flow<\"+kt+\">\":kt}${kbody}`);\n",
+          "start": 8604
+        }
+      ],
+      "path": "src/backends/jvm/host-worker-api.mjs",
+      "previousSha256": "ae4b87493f3b4aa1f01f3ad3803e3e9fb0feee0c96ee6d7f1f72f0c7e80dbf15"
+    },
+    {
       "currentSha256": "383a5a566725b8457f1a0fec76c4566d9d4518df9fd2472581abaf93e0d7715e",
       "edits": [
         {
@@ -11552,7 +11646,7 @@
       "previousSha256": "e16c6a143c0bf07b87ba5dad5af721f310b6eca4802440779e545a9ca9437585"
     },
     {
-      "currentSha256": "bd846579de6429167b4e8d40498ad2bd875dd544085946e297b23151b726d5b4",
+      "currentSha256": "2044a5c86c6c22f78c877b17f8edd3cefb1662dff0806771f66655b71dc22fd0",
       "edits": [
         {
           "current": "import { attachMavenSources } from \"./maven-sources.mjs\";\n",
@@ -11560,19 +11654,19 @@
           "start": 791
         },
         {
-          "current": "\tconst { namespace, files: sources } = host ? generateJvmHostApi({ api, ...host, evidence: auth }) : await generateJvmIO({ api, wire: o.wire, ...o.jvmEntry, evidence: auth, editor: true });\n",
+          "current": "\tconst { namespace, files: sources } = host ? generateJvmHostApi({ api, ...host, evidence: auth, editor: true }) : await generateJvmIO({ api, wire: o.wire, ...o.jvmEntry, evidence: auth, editor: true });\n",
           "previous": "\tconst { namespace, files: sources } = host ? generateJvmHostApi({ api, ...host, evidence: auth }) : await generateJvmIO({ api, wire: o.wire, ...o.jvmEntry, evidence: auth });\n",
           "start": 2439
         },
         {
           "current": "\t\tawait mkdir(join(workRoot, \"packages/maven\"), { recursive: true });\n\t\tconst repo = join(workRoot, \"packages/maven/repository\", ...group.split(\".\"), artifact, version);\n\t\tconst sourceHash = await attachMavenSources(join(workRoot, \"packages/maven\"), repo, artifact + \"-\" + version, sources);\n\t\tawait save(meta + \"sources.jar.sha256\", sourceHash);\n",
           "previous": "",
-          "start": 4712
+          "start": 4726
         },
         {
           "current": "\t\tconst artifacts = [];\n",
           "previous": "\t\tconst repo = join(workRoot, \"packages/maven/repository\", ...group.split(\".\"), artifact, version), artifacts = [];\n",
-          "start": 7525
+          "start": 7539
         }
       ],
       "path": "src/release/jvm-io-package.mjs",
@@ -12694,12 +12788,17 @@
       "previousSha256": "7896c3a2bc894a039d57e2891fba626d284dc9b95bc730615318f3f6367e7353"
     },
     {
-      "currentSha256": "339404fa264340875f9695e6fa5184377f704164de4bf486a88d488620ae8afa",
+      "currentSha256": "8843a44960339b86c5f419e66171319a2b997ef261d9ce88a21a268baba28e7f",
       "edits": [
         {
-          "current": "test(\"checked JVM factories require a native validator and retain safe public names in both languages\", async () => {\n\tconst ir = JSON.parse(await readFile(\"integrations/guarantees/consumers/intervals.binding-ir.json\", \"utf8\"));\n\tconst java = \"src/main/java/org/leanbridge/intervals/Api.java\";\n\tconst kotlin = \"src/main/kotlin/org/leanbridge/intervals/kotlin/Api.kt\";\n\tassert.doesNotMatch(generateCopiedJvmKotlinPackage(ir)[java], /class WidthInput/u);\n\tfor(const fn of ir.declarations)\n\t\tfn.source.extensions[\"lean-lang.org/parameter-names\"] = fn.parameters.map(site => site.name);\n\tir.declarations[0].documentation.summary = \"Measure it. /* nested */ @hidden\";\n\tconst files = generateCopiedJvmKotlinPackage(ir);\n\tfor(const api of [java, kotlin])\n\t{\n\t\tassert.match(files[api], /class WidthInput/u);\n\t\tassert.match(files[api], /interval must be accepted by Intervals\\.make/u);\n\t\tassert.doesNotMatch(files[api], /\\/\\* nested|@hidden/u);\n\t}\n\tassert.match(files[java], /width\\(Interval interval\\)/u);\n\tassert.match(files[kotlin], /fun create\\(interval:/u);\n\tconst plain = collectionReviewedIr();\n\tfor(const fn of plain.declarations)\n\t\tfn.source.extensions[\"lean-lang.org/parameter-names\"] = fn.parameters.map(() => \"class\");\n\tconst api = generateCopiedJvmKotlinPackage(plain);\n\tassert.match(api[\"src/main/java/org/leanbridge/collections/Api.java\"], /class_/u);\n\tassert.ok(Object.values(api).every(source => !source.includes(\"lb_checked_\")));\n});\n\n",
+          "current": "import { jvmHostSignature } from \"../src/backends/jvm/editor.mjs\";\nimport { jvmIOIdentifier } from \"../src/backends/jvm/sync-io.mjs\";\n",
           "previous": "",
-          "start": 1158
+          "start": 577
+        },
+        {
+          "current": "test(\"checked JVM factories require a native validator and retain safe public names in both languages\", async () => {\n\tconst ir = JSON.parse(await readFile(\"integrations/guarantees/consumers/intervals.binding-ir.json\", \"utf8\"));\n\tconst java = \"src/main/java/org/leanbridge/intervals/Api.java\";\n\tconst kotlin = \"src/main/kotlin/org/leanbridge/intervals/kotlin/Api.kt\";\n\tassert.doesNotMatch(generateCopiedJvmKotlinPackage(ir)[java], /class WidthInput/u);\n\tfor(const fn of ir.declarations)\n\t\tfn.source.extensions[\"lean-lang.org/parameter-names\"] = fn.parameters.map(site => site.name);\n\tir.declarations[0].documentation.summary = \"Measure it. /* nested */ @hidden\";\n\tconst files = generateCopiedJvmKotlinPackage(ir);\n\tfor(const api of [java, kotlin])\n\t{\n\t\tassert.match(files[api], /class WidthInput/u);\n\t\tassert.match(files[api], /interval must be accepted by Intervals\\.make/u);\n\t\tassert.doesNotMatch(files[api], /\\/\\* nested|@hidden/u);\n\t}\n\tassert.match(files[java], /width\\(Interval interval\\)/u);\n\tassert.match(files[kotlin], /fun create\\(interval:/u);\n\tconst plain = collectionReviewedIr();\n\tfor(const fn of plain.declarations)\n\t\tfn.source.extensions[\"lean-lang.org/parameter-names\"] = fn.parameters.map(() => \"class\");\n\tconst api = generateCopiedJvmKotlinPackage(plain);\n\tassert.match(api[\"src/main/java/org/leanbridge/collections/Api.java\"], /class_/u);\n\tassert.ok(Object.values(api).every(source => !source.includes(\"lb_checked_\")));\n});\n\ntest(\"JVM host signatures explain ownership and keep private frame variables out of public calls\", () => {\n\tconst api = { types: [{ id: \"host:meter.Box\", kind: \"resource\" }], assurance: [] };\n\tconst declaration = {\n\t\tsource: { extensions: { \"lean-bridge.dev/host-members\": [] } }\n\t\t, documentation: { summary: \"Set the level.\" }\n\t\t, parameters: [{ name: \"box\", type: { kind: \"named\", id: \"host:meter.Box\" } }\n\t\t\t, { name: \"class\", type: { kind: \"primitive\", name: \"uint32\" } }]\n\t\t, result: { type: { kind: \"primitive\", name: \"unit\" } }\n\t};\n\tconst render = () => jvmHostSignature({\n\t\tapi, declaration, types: [\"T0\", \"long\"], name: \"update\"\n\t\t, output: \"void\", entry: \"_bound0\", throws: true\n\t\t, identifier: jvmIOIdentifier\n\t});\n\tassert.match(render(), /box is your application’s object/u);\n\tassert.match(render(), /class_ must be between 0 and 4,294,967,295/u);\n\tassert.match(render(), /public void update\\(T0 box, long class_\\) throws Exception \\{ _bound0\\(box, class_\\);/u);\n\tdeclaration.parameters[0].name = \"class_\";\n\tassert.match(render(), /update\\(T0 class_, long class__2\\)/u);\n});\n\n",
+          "previous": "",
+          "start": 1292
         }
       ],
       "path": "tests/jvm-kotlin-contract.test.mjs",

@@ -38,7 +38,7 @@ export const writeJvmIORelease = async o => {
 	const auth = { library, libraries, runtimeIdentity, componentId: component.id, componentReceiptSha256: componentIdentity, ...ledger ? { ledgerId: ledger.id } : {} };
 	if(host)
 	{ auth.hostDomainId = host.domain.id; auth.veneerSha256 = host.veneer.sha256; }
-	const { namespace, files: sources } = host ? generateJvmHostApi({ api, ...host, evidence: auth }) : await generateJvmIO({ api, wire: o.wire, ...o.jvmEntry, evidence: auth, editor: true });
+	const { namespace, files: sources } = host ? generateJvmHostApi({ api, ...host, evidence: auth, editor: true }) : await generateJvmIO({ api, wire: o.wire, ...o.jvmEntry, evidence: auth, editor: true });
 	if(host && tasks) Object.assign(sources, await jvmHostTaskRuntime({ ns: namespace, wire: o.wire, options: o.jvmEntry }));
 	const stage = await mkdtemp(join(workRoot, ".jvm-io-")), root = join(stage, "jar"), compiler = join(stage, "compiler");
 	const write = async (dir, path, bytes) => { await mkdir(dirname(join(dir, path)), { recursive: true }); await writeFile(join(dir, path), bytes, { flag: "wx" }); };

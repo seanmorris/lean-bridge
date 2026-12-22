@@ -17,6 +17,7 @@ const name = process.argv[5] ?? "intervals";
 const examples = {
 	intervals: ["Intervals", "width", "value", "interval"]
 	, timers: ["Timers", "immediate", "n", "n"]
+	, workshop: ["Workshop", "update", "box", "box"]
 	, callbacksubtypes: ["Callbacks", "callHost", "callback", "handler"]
 	, borrow: ["Borrow", "transferTicket", "value", "owner0"]
 	, transfer: ["Transfer", "retainTicket", "ticket", "arg0"]
@@ -25,6 +26,8 @@ assert.ok(Object.hasOwn(examples, name));
 const [client, operation, ordinary, reviewed] = examples[name];
 const intervals = name === "intervals";
 const timers = name === "timers";
+const workshop = name === "workshop";
+const taskPackage = timers || workshop;
 const callbacks = name === "callbacksubtypes";
 const receiptPath = join(root, "package-set-receipt.json");
 const { receipt } = await readVerifiedPackageSetReceipt({ receiptPath });
@@ -54,10 +57,10 @@ const run = (command, args, failure, cwd = directory) => {
 };
 try
 {
-	if(timers)
+	if(taskPackage)
 	{
 		await cp(process.env.LEAN_BRIDGE_JVM_TASK_M2_SEED, path("repo"), { recursive: true });
-		await assert.rejects(readdir(path("repo/com/acme")), { code: "ENOENT" });
+		await assert.rejects(readdir(path("repo/" + group.replaceAll(".", "/"))), { code: "ENOENT" });
 		assert.equal(await digest(path("repo/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.jar")),
 			"9860906a1937490bf5f3b06d2f0e10ef451e65b95b269f22daf68a3d1f5065c5");
 	}
@@ -81,8 +84,8 @@ try
 	for(const file of pkg.artifacts) assert.equal(await digest(installed + file.path.slice(-4)), file.sha256);
 	assert.equal(await digest(installed + "-sources.jar"), sourcesSha256);
 	const metadata = "META-INF/lean-bridge/";
-	const input = metadata + (timers ? "generated/src" : "jvm/src");
-	const binding = metadata + (timers ? "" : "component/") + "binding-ir.json";
+	const input = metadata + (taskPackage ? "generated/src" : "jvm/src");
+	const binding = metadata + (taskPackage ? "" : "component/") + "binding-ir.json";
 	run("jar", ["xf", installed + ".jar", input, binding]);
 	await mkdir(path("sources"));
 	run("jar", ["--extract", "--file", installed + "-sources.jar"], null, path("sources"));
@@ -93,11 +96,11 @@ try
 	for(const file of originals)
 		assert.equal(await digest(path(embedded + file)), await digest(path("sources/" + file.replace(/^(?:java|kotlin)\//u, ""))));
 	const parameter = route === "reviewed" ? reviewed : ordinary;
-	const names = "org/leanbridge/" + (intervals || callbacks || timers ? name : "owned_aggregates") + "/";
+	const names = "org/leanbridge/" + (intervals || callbacks || taskPackage ? name : "owned_aggregates") + "/";
 	const api = "sources/" + names + (kotlin ? "kotlin/Api.kt" : "Api.java");
 	const docs = await text(api);
 	const hint = intervals ? "Calling width — Intervals.distance"
-		: timers ? "Timers.immediate" : callbacks ? "CallbackSubtypes.callHost" : "Once Lean receives " + parameter;
+		: workshop ? "Workshop.update" : timers ? "Timers.immediate" : callbacks ? "CallbackSubtypes.callHost" : "Once Lean receives " + parameter;
 	assert.ok(docs.includes(hint));
 	if(intervals)
 	{
@@ -111,7 +114,14 @@ try
 	}
 	const ir = JSON.parse(await text(binding));
 	const fn = ir.declarations.find(item => item.name === operation);
-	if(timers)
+	if(workshop)
+	{
+		assert.deepEqual(fn.parameters.map(p => p.name), ["box", "value"]);
+		assert.ok(docs.includes("Closing the binding does not close it."));
+		assert.ok(docs.includes("value must be between 0 and 4,294,967,295, inclusive."));
+		assert.ok(docs.includes("The task keeps visit until it finishes or is canceled."));
+	}
+	else if(timers)
 	{
 		assert.equal(fn.parameters[0].name, parameter);
 		assert.ok(docs.includes("n must be a nonnegative integer."));
@@ -121,7 +131,8 @@ try
 	if(!kotlin)
 	{
 		run("javadoc", ["-quiet", "-Xdoclint:all,-missing", "-d", "docs", "-classpath", classpath, api]);
-		assert.ok((await text("docs/" + names + "Api.html")).includes(intervals ? "Intervals.distance" : hint));
+		const page = workshop ? "Api.Bound.html" : "Api.html";
+		assert.ok((await text("docs/" + names + page)).includes(intervals ? "Intervals.distance" : hint));
 	}
 	const extension = kotlin ? "kt" : "java", file = client + "." + extension;
 	const program = await readFile(new URL("./" + file, import.meta.url), "utf8");
@@ -150,7 +161,7 @@ try
 	const output = run("java", ["-ea", "--enable-native-access=ALL-UNNAMED"
 		, "-classpath", "classes" + delimiter + classpath
 		, kotlin ? client + "Kt" : client, parameter]);
-	assert.equal(output, intervals ? "interval.reversed [hi]\n".repeat(2)
+	assert.equal(output, workshop ? "level=34 same=true" : intervals ? "interval.reversed [hi]\n".repeat(2)
 		+ "interval.reversed [1, 2, hi]\n".repeat(2) + "width=7 snapshot=7"
 		: timers ? "task=42 stream=2 recovered=1"
 			: callbacks ? "fallback=0 replies=1 path=[1, value] recovered=1 closed=true"

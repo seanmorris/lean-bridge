@@ -106,6 +106,12 @@ public final class Meter {
 }
 ```
 
+With the [source JAR](../publish/maven.md#attach-editor-sources) attached,
+look up `update(box, value)`. The first argument is your meter. The second
+is a Java `long`, but Lean expects a `UInt32`, so the value must be between
+0 and 4,294,967,295, inclusive. The [Workshop client](../../integrations/guarantees/consumers/Workshop.java)
+checks the installed parameter names and reads the meter after closing the binding.
+
 In an application method that can throw `Exception`:
 
 ```java
@@ -116,8 +122,7 @@ try (var api = org.leanbridge.workshop.Api.bindHosts(Meter.class)) {
 }
 ```
 
-Binding checks the member signatures before returning. Lean `UInt32` uses
-Java `long` in the range 0–4,294,967,295. If a method throws and Lean
+Binding checks the member signatures before returning. If a method throws and Lean
 propagates the original error, Java receives the same exception object.
 Three exceptions to recovery are `VirtualMachineError`, `LinkageError`, and
 `ThreadDeath`. The throwing call preserves the original throwable and

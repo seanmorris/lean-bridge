@@ -10,6 +10,8 @@ import { compileCopiedKotlinModel, renderCopiedKotlinPackage, generateCopiedJvmK
 import { compileCopiedJvmModel } from "../src/backends/jvm/copied-model.mjs";
 import { generateCopiedJvmPackage } from "../src/backends/jvm/copied-values.mjs";
 import { jvmValue } from "../src/backends/jvm/callables.mjs";
+import { jvmHostSignature } from "../src/backends/jvm/editor.mjs";
+import { jvmIOIdentifier } from "../src/backends/jvm/sync-io.mjs";
 import { validateKotlinCompilation } from "../src/build/compile-jvm-sources.mjs";
 import { collectionReviewedIr } from "./helpers/collection-fixture.mjs";
 import { compoundReviewedIr } from "./helpers/compound-fixture.mjs";
@@ -42,6 +44,27 @@ test("checked JVM factories require a native validator and retain safe public na
 	const api = generateCopiedJvmKotlinPackage(plain);
 	assert.match(api["src/main/java/org/leanbridge/collections/Api.java"], /class_/u);
 	assert.ok(Object.values(api).every(source => !source.includes("lb_checked_")));
+});
+
+test("JVM host signatures explain ownership and keep private frame variables out of public calls", () => {
+	const api = { types: [{ id: "host:meter.Box", kind: "resource" }], assurance: [] };
+	const declaration = {
+		source: { extensions: { "lean-bridge.dev/host-members": [] } }
+		, documentation: { summary: "Set the level." }
+		, parameters: [{ name: "box", type: { kind: "named", id: "host:meter.Box" } }
+			, { name: "class", type: { kind: "primitive", name: "uint32" } }]
+		, result: { type: { kind: "primitive", name: "unit" } }
+	};
+	const render = () => jvmHostSignature({
+		api, declaration, types: ["T0", "long"], name: "update"
+		, output: "void", entry: "_bound0", throws: true
+		, identifier: jvmIOIdentifier
+	});
+	assert.match(render(), /box is your application’s object/u);
+	assert.match(render(), /class_ must be between 0 and 4,294,967,295/u);
+	assert.match(render(), /public void update\(T0 box, long class_\) throws Exception \{ _bound0\(box, class_\);/u);
+	declaration.parameters[0].name = "class_";
+	assert.match(render(), /update\(T0 class_, long class__2\)/u);
 });
 
 test("Maven packaging rejects missing or altered Kotlin compiler metadata", () => {

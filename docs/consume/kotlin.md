@@ -114,9 +114,10 @@ Api.bindHosts(Meter::class).use { api ->
 Closing the function releases its capture. Closing its binding revokes every
 function it returned, without closing your meter.
 
-If the package exports workers with application objects, its Kotlin
-binding exposes suspending functions and cold flows. In a suspending
-function, the Workshop worker package can be used like this:
+In the synchronous Workshop package, `bindHosts` returns a Java object.
+Kotlin calls its methods by position, even when the editor shows the
+argument names. The worker package adds a Kotlin wrapper. It supports
+named arguments, suspending functions, and cold flows:
 
 ```kotlin
 import kotlinx.coroutines.flow.first
@@ -124,11 +125,15 @@ import kotlinx.coroutines.flow.first
 suspend fun exampleWorker() {
     Api.bindHosts(Meter::class).use { api ->
         val meter = api.make(21)
-        check(api.echo(meter) === meter)
-        check(api.boxes(meter, false).first() === meter)
+        check(api.echo(box = meter) === meter)
+        check(api.boxes(box = meter, fail = false).first() === meter)
     }
 }
 ```
+
+The [Workshop client](../../integrations/guarantees/consumers/Workshop.kt)
+also passes a callback by name: `api.relay(box = meter, visit = { it })`.
+The task keeps the callback until it finishes or is canceled.
 
 Canceling the coroutine cancels its task; `first()` stops the cursor after
 one item. Leaving `use` closes the binding, including work that is still

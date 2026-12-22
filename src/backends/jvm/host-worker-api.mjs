@@ -1,4 +1,5 @@
 /** @file Typed Java futures, Kotlin suspend functions and demand-driven streams with host-class carriers. */
+import { jvmDocs, jvmHostSignature } from "./editor.mjs";
 import { canonicalJson } from "../../capsule/node.mjs";
 import { jvmWorkerKinds } from "./host-members.mjs";
 import { jvmIOIdentifier, jvmWorkerScalarInput, jvmWorkerScalarOutput, jvmWorkerScalarType } from "./sync-io.mjs";
@@ -88,11 +89,11 @@ export const jvmHostWorkerApi = o => {
 			else if(m.terminal) terminal=error(id,m.terminal,"lean-bridge.dev/step-error-payload-site","StepError",step);
 		}
 		else if(ext["lean-bridge.dev/task-failure"]==="IO.Error") terminal=`if (status==4) throw new TaskIOException(${decl},f.text());`;
-		const args=m.args.map((t,j)=>(slots.get(j)?.java??type(t))+" a"+j).join(", ");
+		const types=m.args.map((t,j)=>slots.get(j)?.java??type(t));
 		const params=d.parameters.map(p=>p.name);
 		if(params.some(s=>!/^[a-z][a-z0-9_]*$/u.test(s)) || new Set(params).size!==params.length) fail("parameter names");
 		const esc=s=>"\u0060"+s+"\u0060", ktArgs=params.map((s,j)=>esc(s)+": "+(slots.get(j)?.k??type(m.args[j],true))).join(", ");
-		const call=(scoped?"binding":ns+".Api")+"."+esc(name)+"("+params.map(esc).join(",")+")";
+		const call=(scoped?(o.editor?"this.binding":"binding"):ns+".Api")+"."+esc(name)+"("+params.map(esc).join(",")+")";
 		const value=type(m.result,false,true), unit=m.result==="unit", kt=unit?"kotlin.Unit":type(m.result,true);
 		const bytes=stream?m.args.flatMap((t,j)=>t==="bytes"?[j]:[]):[];
 		const freeze=bytes.length?"int remaining=16*1024*1024; "+bytes.map(j=>`if(a${j}.length>remaining) throw new IllegalArgumentException("Lean conversion limit exceeded"); remaining-=a${j}.length;`).join(" ")+" "+bytes.map(j=>`var copy${j}=a${j}.clone();`).join(" "):"";
@@ -101,11 +102,16 @@ export const jvmHostWorkerApi = o => {
 		const port=slots.size?`new CallbackPort<${value}>(${i},${m.args.length},${m.tagBytes},f->{ ${init} },(f,status,state)->{ if(status==14) throw state.original(f.scalar()); ${start} ${take} },new CallbackPort.Slot[]{${m.args.map((_,j)=>slots.get(j)?.bind??"null").join(",")}})`
 			:`new TaskPort<${value}>(${i},${m.args.length},${m.tagBytes}, f->{ ${init} },(f,status)->{ ${start} Wire.success(status); },(f,status)->{ ${take} })`;
 		const expr=stream?(scoped?"scope":"Delivery")+".stream(()->"+port+")":"Delivery.task("+port+(scoped?".bound(scope)":"")+")";
-		(scoped?bound:direct).push(`        public ${scoped?"":"static "}java.util.concurrent.${stream?"Flow.Publisher":"CompletableFuture"}<${value}> ${name}(${args}) {
+		const output = `java.util.concurrent.${stream?"Flow.Publisher":"CompletableFuture"}<${value}>`;
+		const signature = o.editor
+			? jvmHostSignature({ api, declaration: d, types, name, output, entry: "_worker" + i, isStatic: !scoped, identifier: jvmIOIdentifier })
+			: `        public ${scoped?"":"static "}${output} ${name}(${types.map((t,j)=>t+" a"+j).join(", ")})`;
+		(scoped?bound:direct).push(`${signature} {
             ${freeze} return ${expr};
         }`);
 		const kbody=stream?" = "+call+".asLeanFlow()"+(unit?".map { kotlin.Unit }":""):unit?" { "+call+".await() }":" = "+call+".await()";
-		(scoped?ktBound:ktDirect).push(`    ${scoped?"":"@JvmStatic "}${stream?"":"suspend "}fun ${esc(name)}(${ktArgs}): ${stream?"kotlinx.coroutines.flow.Flow<"+kt+">":kt}${kbody}`);
+		const doc = o.editor ? jvmDocs(api, d, params, true) : "";
+		(scoped?ktBound:ktDirect).push(`${doc}    ${scoped?"":"@JvmStatic "}${stream?"":"suspend "}fun ${esc(name)}(${ktArgs}): ${stream?"kotlinx.coroutines.flow.Flow<"+kt+">":kt}${kbody}`);
 	}
 	return {direct,bound,ktDirect,ktBound};
 };

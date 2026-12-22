@@ -2,6 +2,35 @@
 import { constraints, editorOverview, editorText } from "../../binding-ir/editor-docs.mjs";
 import { parameterNamesKey, publicParameterNames } from "../../binding-ir/public-parameters.mjs";
 
+/**
+ * Isolate public names from private transport locals and lambda parameters.
+ *
+ * @param options - Checked host declaration, JVM signature, and private entry name.
+ */
+export function jvmHostSignature(options)
+{
+	const { api, declaration, types, name, output, entry, isStatic, throws, identifier } = options;
+	if(!declaration || declaration.parameters.length !== types.length)
+		throw new TypeError("JVM host method does not match the public declaration: " + name);
+	// Host parameters already describe the live slots. Use the same collision
+	// rules as copied values without altering the compiler's source metadata.
+	const params = publicParameterNames({
+		...declaration, source: { extensions: {
+			[parameterNamesKey]: declaration.parameters.map(p => p.name)
+		} }
+	}, identifier);
+	if(params.some(p => !/^[a-zA-Z][A-Za-z0-9_]*$/u.test(p)))
+		throw new TypeError("Invalid JVM host parameter name: " + name);
+	const prefix = (isStatic ? "static " : "") + output + " ";
+	const suffix = throws ? " throws Exception" : "";
+	const args = types.map((t, j) => t + " " + params[j]).join(", ");
+	const signature = jvmDocs(api, declaration, params) + "        public " + prefix + name + "(" + args + ")" + suffix;
+	if(!params.length) return signature;
+	const call = (output === "void" ? "" : "return ") + entry + "(" + params.join(", ") + ");";
+	const slots = types.map((t, j) => t + " a" + j).join(", ");
+	return signature + " { " + call + " }\n        private " + prefix + entry + "(" + slots + ")" + suffix;
+}
+
 // Both languages compile the same public signature. Don't let a binder shadow a
 // package root, the runtime dispatcher, or a name used in a default expression.
 const reserved = new Set(("abstract as assert boolean break byte case catch char class const continue default do double else enum extends false final finally float for fun goto if implements import in instanceof int interface is long native new null object package private protected public record return sealed short static strictfp super switch synchronized this throw throws transient true try typealias typeof val var void volatile when while yield permits Runtime java kotlin org _GraphCalls _GraphTypes _CallableGraphRuntime _CallableGraphNative _KotlinCallableGraphApiCalls _OwnedLoader").split(" "));
@@ -48,13 +77,27 @@ export function jvmDocs(ir, declaration, names, kotlin = false, existing = "", o
 		, "If validation fails before the transfer, you can still use the originals."
 		, "Call retain() first to keep an independent handle.");
 	const rules = extra["lean-lang.org/refinements"];
+	const hostType = site => extra["lean-bridge.dev/host-members"] && site.type.kind === "named"
+		? ir.types.find(type => type.id === site.type.id) : undefined;
 	for(const [index, site] of declaration.parameters.entries())
 	{
 		const name = names[index + Number(Boolean(declaration.receiver))];
 		if(site.type.kind === "primitive" && site.type.name === "nat") lines.push(name + " must be a nonnegative integer.");
+		if(extra["lean-bridge.dev/host-members"] && site.type.kind === "primitive" && site.type.name === "uint32")
+			lines.push(name + " must be between 0 and 4,294,967,295, inclusive.");
+		const input = hostType(site);
+		if(input?.id.startsWith("host:") && input.kind === "resource")
+			lines.push(name + " is your application’s object. Closing the binding does not close it.");
+		if(input?.kind === "callback" && declaration.resultMode === "promise")
+			lines.push("The task keeps " + name + " until it finishes or is canceled.");
 		for(const fact of constraints(rules?.parameters?.[index], names, name))
 			lines.push(editorText(fact) + ".");
 	}
+	const result = hostType(declaration.result);
+	if(result?.kind === "callback" && result.source.extensions["lean-bridge.dev/closure-owner"] === "jvm-host-binding")
+		lines.push("Close the returned function when you finish using it. Closing the binding also disables the function.");
+	if(result?.kind === "record" && declaration.result.ownership === "lease")
+		lines.push("Close the returned record to release its references. The application objects stay open.");
 	for(const fact of constraints(rules?.result, names, "The result")) lines.push(editorText(fact) + ".");
 	if(!lines.length) return existing;
 	// KDoc supports nested comments. A stray opener can swallow the declaration.

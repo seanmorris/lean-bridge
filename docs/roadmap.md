@@ -79,6 +79,11 @@ The Timers examples show how the same task appears as a
 [Kotlin suspend function](consume/kotlin.md#await-tasks-and-consume-streams).
 Both use the same JAR, and the editor shows the argument names and constraints.
 
+In Workshop, [Java](consume/java.md#bind-an-application-owned-class) and
+[Kotlin](consume/kotlin.md#bind-an-application-owned-class) pass a meter
+to Lean. The editor explains which values fit the meter’s range and why
+closing the binding leaves the meter usable.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.
