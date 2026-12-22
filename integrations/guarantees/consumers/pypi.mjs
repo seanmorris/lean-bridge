@@ -1,13 +1,39 @@
 /** @file Check the installed Python surface in a new offline environment per wheel. */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { sha256 } from "../../../src/capsule/node.mjs";
 import { readVerifiedPackageSetReceipt } from "../../../src/release/package-set-receipt.mjs";
 import { installPythonWheel } from "../../../tests/helpers/python-wheel-install.mjs";
 import { runCopied } from "../../../tests/helpers/copied-fixture-install.mjs";
+
+/**
+ * Compare installed help with the stubs, including functions wrapped by a binding.
+ *
+ * @param name - Module name without its lean_ prefix.
+ */
+export const signatureProbe = name => `import ast, inspect, json
+from pathlib import Path
+import lean_${name} as api
+
+tree = ast.parse(Path(api.__file__).with_suffix(".pyi").read_text())
+docs = {}
+for item in tree.body:
+    if not isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)):
+        continue
+    func = getattr(api, item.name)
+    assert inspect.iscoroutinefunction(inspect.unwrap(func)) == isinstance(item, ast.AsyncFunctionDef)
+    params = inspect.signature(func).parameters
+    assert list(params) == [arg.arg for arg in item.args.args + item.args.kwonlyargs]
+    assert all(params[arg.arg].kind == inspect.Parameter.KEYWORD_ONLY for arg in item.args.kwonlyargs)
+    doc = ast.get_docstring(item, clean=False)
+    assert doc and doc == func.__doc__, item.name
+    assert item.name == "bind_hosts" or "Lean: " in doc
+    docs[item.name] = doc
+print(json.dumps(docs))
+`;
 
 // pip must find the pinned runtime automatically from the component's metadata.
 const installWithRuntime = async (root, release, python, pkg, runtime) => {
@@ -93,13 +119,17 @@ export async function exerciseWheel(release, name, exercise, moduleName = "lean_
 		};
 		// Passing a path inside site-packages makes mypy treat unrelated
 		// dependencies such as typing_extensions as local source modules.
-		await writeFile(join(root, "published.pyi"), stub);
-		check(["published.pyi"]);
+		const hostTypes = stub.includes("from .host_types import ") ? await readFile(join(module, "host_types.py"), "utf8") : null;
+		await mkdir(join(root, "published"));
+		await writeFile(join(root, "published/__init__.pyi"), stub);
+		if(hostTypes) await writeFile(join(root, "published/host_types.py"), hostTypes);
+		check(["published"]);
 		return {
 			python, mypy, receiptSha256: result.receiptSha256
 			, archives: runtime ? [...pkg.artifacts, ...runtime.artifacts] : pkg.artifacts
 			, bindingIrSha256: receipt.profiles[0].bindingIrSha256
 			, sourceSha256: sha256(source), stubSha256: sha256(stub)
+			, ...hostTypes ? { hostTypesSha256: sha256(hostTypes) } : {}
 			, ...await exercise({ test, reject, source, stub })
 		};
 	}

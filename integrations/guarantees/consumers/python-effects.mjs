@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { sha256 } from "../../../src/capsule/node.mjs";
-import { exerciseWheel } from "./pypi.mjs";
+import { exerciseWheel, signatureProbe } from "./pypi.mjs";
 
 const guide = await readFile("docs/consume/python.md", "utf8");
 const cases = {
@@ -41,24 +41,6 @@ const cases = {
 	}
 };
 
-const inspect = name => `import ast, inspect, json
-from pathlib import Path
-import lean_${name} as api
-
-tree = ast.parse(Path(api.__file__).with_suffix(".pyi").read_text())
-docs = {}
-for item in tree.body:
-    if not isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)):
-        continue
-    func = getattr(api, item.name)
-    assert inspect.iscoroutinefunction(func) == isinstance(item, ast.AsyncFunctionDef)
-    assert list(inspect.signature(func).parameters) == [arg.arg for arg in item.args.args]
-    doc = ast.get_docstring(item, clean=False)
-    assert doc and "Lean: " in doc and doc == func.__doc__, item.name
-    docs[item.name] = doc
-print(json.dumps(docs))
-`;
-
 const reports = [];
 for(const route of process.argv[3] ? [process.argv[3]] : ["ordinary", "reviewed"])
 {
@@ -68,7 +50,7 @@ for(const route of process.argv[3] ? [process.argv[3]] : ["ordinary", "reviewed"
 		assert.ok(Object.hasOwn(cases, name));
 		const spec = cases[name], release = resolve(process.argv[2], route, name, "release");
 		reports.push(await exerciseWheel(release, "lean-" + name, async ({ test, reject }) => {
-			const docs = JSON.parse(await test(inspect(name), false));
+			const docs = JSON.parse(await test(signatureProbe(name), false));
 			for(const [operation, phrases] of Object.entries(spec.help))
 				for(const phrase of phrases) assert.ok(docs[operation].includes(phrase), phrase);
 			const help = docs[spec.operation];

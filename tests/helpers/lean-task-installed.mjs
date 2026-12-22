@@ -26,6 +26,36 @@ import { assertJsonSchema } from "./json-schema.mjs";
 const exec = promisify(execFile), fixture = resolve("tests/fixtures/python-lean-tasks");
 const enabled = process.env.LEAN_BRIDGE_HOST_OBJECT_TEST === "1";
 
+test("Python protocols describe the method the application supplies, not an inferred proof", () => {
+	const entry = {
+		declaration: "Workshop.readLevel", name: "read_level", effect: "IO"
+		, parameters: [{ name: "box", type: { kind: "named", id: hostImports.types[0].id } }]
+		, result: { kind: "primitive", name: "uint32" }
+	};
+	const config = {
+		module: "Workshop", ir: hostImports, entries: [entry]
+		, runtimeIdentity: "0".repeat(64), componentIdentity: "1".repeat(64)
+	};
+	const plain = generatePythonHostExtension(config);
+	const declaration = {
+		source: { declaration: entry.declaration, extensions: { "lean-bridge.dev/host-members": [] } }
+		, documentation: { summary: "Read the meter." }
+	};
+	const documented = generatePythonHostExtension({
+		...config, callbackContract: { declarations: [declaration], assurance: [], types: [] }
+	});
+	assert.equal(documented.source, plain.source);
+	assert.equal(documented.entryLean, plain.entryLean);
+	assert.ok(documented.types.includes(JSON.stringify(hostImports.types[0].documentation.summary)));
+	assert.ok(documented.types.includes(JSON.stringify(hostImports.declarations[0].documentation.summary)));
+	for(const code of [documented.python, documented.stub])
+	{
+		assert.ok(code.includes("Read the meter."));
+		assert.ok(code.includes("bind_hosts(...) block"));
+		assert.ok(!code.includes("Lean theorems"));
+	}
+});
+
 test("Python task help preserves reviewed text without changing Lean or the native entry", () => {
 	const nat = { kind: "primitive", name: "nat" };
 	const entry = {

@@ -1,6 +1,8 @@
 # Use a Lean package from Python
 
-Install the publisher's platform wheel and import its generated Python module. The wheel includes the API, native adapter, compiled Lean component, and runtime. Consumers need neither Lean nor a C compiler.
+Install the publisher's platform wheel and import its generated Python module.
+Some packages include the runtime. Others declare a matching runtime wheel
+that pip installs for you. You don't need Lean or a C compiler.
 
 ## Use a prepared release
 
@@ -64,6 +66,22 @@ and list and tuple fields retain Python's normal comparison rules.
 Python conversion and native input/output copying each have a 16 MiB budget. Array and List conversion count at least eight bytes per element, and text counts encoding/decoding storage. These budgets do not bound all Python object overhead or the Lean algorithm's working memory. Inputs raise `TypeError`, `ValueError`, or an encoding error when invalid. Native failures raise the package's `LeanBridgeError`. Native results and temporary buffers are released even if Python result conversion fails.
 
 Calls can run on separate threads. Do not mutate inputs during conversion. The loader rejects free-threaded interpreters and calls after `fork`; start a fresh interpreter in the child process. Subinterpreters and non-CPython implementations have not been accepted. See the [installed-wheel evidence](../evidence/native-python-20260915.md) for tested versions and cases.
+
+### Choose when to check an input
+
+An ordinary call checks its arguments as it runs. If you need to report a
+problem before you run the operation, look for these names in the installed
+package:
+
+| Input | What you can check now | What still happens during the call |
+| --- | --- | --- |
+| [Copied data](#check-an-interval-before-using-it) | `checked` saves a validated copy for later use. | Each `call()` runs the operation on that copy. |
+| [Ticket](#check-before-transferring-a-ticket) | `input_checks` checks the current owner without moving it. | The call checks again because the ticket may have closed. |
+| [Synchronous callback](#find-out-why-a-callback-failed) | `checked` checks the fallback without calling your function. | Lean checks the reply when your function returns. |
+
+The stub lists the checks available for that package. A [task callback](#pass-a-callback-to-a-lean-task)
+or a [method on your class](#bind-a-python-object-that-lean-calls) can read
+changing state. These packages don't offer a saved check of a future reply.
 
 ### Check an interval before using it
 
@@ -201,6 +219,11 @@ with lean_meter.bind_hosts(Box=Meter):
 inherit from a generated base class. The call into Lean returns the value
 from your Python method. pip installs the matching runtime automatically.
 
+Look at `lean_meter.Box.read` in your editor to see what your class must
+provide. The package expects a method that returns an unsigned 32-bit
+integer. A type checker can catch a method that returns a string. The
+binding checks the integer range when Lean reads the value.
+
 The package declares whether a host-object kind is `weak-canonical` or
 `strong-canonical`. A weak import releases its reference when Lean no
 longer needs the object. A strong import keeps the exact Python instance
@@ -241,7 +264,7 @@ Use the component wheel that exports `Rack`. With the `Meter` class above:
 first, second = Meter(), Meter()
 with lean_meter.bind_hosts(Box=Meter):
     with lean_meter.Rack(primary=first, offset=5, backup=second) as rack:
-        result = lean_meter.reorder(rack)
+        result = lean_meter.reorder(rack=rack)
     with result:
         assert result.primary is second
         assert result.backup is first
@@ -265,7 +288,7 @@ A component can return a function instead of an object. In the
 ```python
 first, second = Meter(), Meter()
 with lean_meter.bind_hosts(Box=Meter):
-    with lean_meter.remember(first) as recall:
+    with lean_meter.remember(captured=first) as recall:
         assert recall(second) is first
     assert recall.closed
 ```
@@ -285,11 +308,17 @@ your asyncio loop. In the [worker example](../../tests/fixtures/python-host-task
 class above, use the component wheel that exports `relay`:
 
 ```python
-async def exchange():
+import asyncio
+
+async def exchange() -> None:
     first, second = Meter(), Meter()
     async with lean_meter.bind_hosts(Box=Meter):
-        answer = await lean_meter.relay(first, lambda box: second if box is first else box)
+        answer = await lean_meter.relay(
+            box=first, f=lambda box: second if box is first else box
+        )
         assert answer is second
+
+asyncio.run(exchange())
 ```
 
 Use `async with` when a task or iterator can outlive the call that created it.

@@ -50,7 +50,8 @@ const supported = [...examples];
 if(["cargo", "c", "cpp"].includes(target) && !handoff) supported.push("dials");
 if(target === "c" && !handoff) supported.push("pulse", "capacity", "parties");
 const pythonEffects = ["timers", "counting", "retained"];
-if(target === "pypi") supported.push("capacity", "parties", "recursive", "mutualcheckedrecords", ...pythonEffects);
+const pythonMeters = ["rack", "closures", "meters"];
+if(target === "pypi") supported.push("capacity", "parties", "recursive", "mutualcheckedrecords", ...pythonEffects, ...pythonMeters);
 if(["c", "cpp", "nuget"].includes(target)) supported.push("recursive");
 if(target === "cpp") supported.push("borrow", "transfer", "callbacksubtypes", "pulse");
 if(target === "nuget") supported.push("workshop", "workers", "gauge", "dials", "pulse", "borrow", "transfer", "callbacksubtypes", "mutualcheckedrecords");
@@ -64,7 +65,44 @@ for(const route of ["ordinary", "reviewed"])
 		const projectRoot = join(base, "project"), outputRoot = join(base, "release");
 		const configPath = "lean-bridge.exports.json";
 		let config, review;
-		if(pythonEffects.includes(name))
+		if(pythonMeters.includes(name))
+		{
+			await cp("tests/fixtures/python-host-meter", projectRoot, { recursive: true });
+			config = await read(join(projectRoot, configPath));
+			const [folder, module, operation, summary] = {
+				rack: ["record", "Workshop", "reorder", "Swap the two meters and add the first reading to the offset."]
+				, closures: ["closures", "Closures", "remember", "Return a function that reads both meters and returns the first one."]
+				, meters: ["tasks", "Workers", "relay", "Send the meter to your callback and return its reply."]
+			}[name];
+			const file = module + ".lean";
+			await copyFile(join("tests/fixtures/python-host-" + folder, file), join(projectRoot, file));
+			if(name === "rack")
+				config.exports = ["Workshop.shared", "Workshop.reorder", "Workshop.selectPrimary", "Workshop.weigh"];
+			else
+			{
+				const lake = await readFile(join(projectRoot, "lakefile.toml"), "utf8");
+				await saveLakeFile(projectRoot, "lakefile.toml", lake + '\n[[lean_lib]]\nname = "' + module + '"\n');
+				config.modules.push(module);
+				if(name === "closures") config.exports.push("Closures.remember", "Closures.reader");
+				else
+				{
+					config.taskIOErrors = ["Workers.relay", "Workers.project", "Workers.choose", "Workers.fallback"];
+					config.taskExports = [...config.taskIOErrors, "Workers.outcome", "Workers.reject"];
+					config.asyncIterators = [
+						{ open: "Workers.openCursor", next: "Workers.pull", close: "Workers.close" }
+						, { open: "Workers.openErrorCursor", next: "Workers.pullIO", close: "Workers.closeIO" }
+					];
+					config.exports.push(...config.taskExports, ...config.asyncIterators.map(p => p.open));
+				}
+			}
+			if(reviewed)
+			{
+				delete config.exports;
+				review = await read(join(root, "ordinary", name, "release/binding-ir.json"));
+				review.declarations.find(d => d.name === operation).documentation.summary = summary;
+			}
+		}
+		else if(pythonEffects.includes(name))
 		{
 			await mkdir(projectRoot, { recursive: true });
 			await copyFile("LICENSE", join(projectRoot, "LICENSE"));
@@ -272,7 +310,7 @@ for(const route of ["ordinary", "reviewed"])
 			config.targets = { npm: { name: "@owned/" + name, version: "1.0.1" } };
 			if(reviewed) review = contract();
 		}
-		if(native)
+		if(native && !pythonMeters.includes(name))
 		{
 			config ??= await read(join(projectRoot, configPath));
 			const prefix = target === "maven" ? "org.leanbridge:" : target === "php-native" ? "example/" : pythonEffects.includes(name) ? "lean-" : "";

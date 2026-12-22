@@ -5,7 +5,7 @@
  */
 import { readFileSync } from "node:fs";
 import { hashBindingIr } from "../../binding-ir/canonical.mjs";
-import { editorOverview } from "../../binding-ir/editor-docs.mjs";
+import { editorOverview, editorText } from "../../binding-ir/editor-docs.mjs";
 import { hostExportSummary } from "../../analyze/host-export-model.mjs";
 import { sha256 } from "../../capsule/node.mjs";
 import { taskResourceTypes } from "../c/task-resources.mjs";
@@ -18,7 +18,7 @@ import {pythonHostRecords} from "./host-records.mjs";
 
 // Describe the same call in help(), the editor, and the installed stub.
 // Low-level probes without a compiler-checked public API keep their old text.
-const entryDoc = (api, entry, scoped) => {
+const entryDoc = (api, entry, scoped, hosts) => {
 	const d = api?.declarations.find(item => item.source.declaration === entry.declaration);
 	if(!d?.source.extensions?.["lean-bridge.dev/host-members"]) return "";
 	const lines = editorOverview(api, d, entry.parameters.map(p => p.name));
@@ -31,7 +31,7 @@ const entryDoc = (api, entry, scoped) => {
 		lines.push("Await this call or schedule it with asyncio.create_task to start the Lean task.");
 	else if(entry.result.kind === "io-closure")
 		lines.push("Call the returned function inside its host binding. Use a with block or call close() when finished.");
-	else if(!lines.length) lines.push("Call " + entry.declaration + " synchronously.");
+	else if(!lines.length && !hosts) lines.push("Call " + entry.declaration + " synchronously.");
 	const callbacks = [], once = [];
 	for(const [i, p] of entry.parameters.entries())
 	{
@@ -47,7 +47,12 @@ const entryDoc = (api, entry, scoped) => {
 		lines.push("Callbacks run on your event loop until the task finishes or is canceled.");
 	}
 	if(once.length) lines.push("At most one invocation per registration: " + once.join(", ") + ".");
-	if(scoped) lines.push("Keep the host binding open for the entire call.");
+	if(scoped && entry.delivery) lines.push("Use async with bind_hosts(...) and keep it open until the operation finishes.");
+	else if(hosts && entry.result.kind !== "io-closure") lines.push("Call this synchronous function inside the bind_hosts(...) block.");
+	if(entry.parameters.some(p => p.type.kind === "host-record"))
+		lines.push("You can reuse the input record after this call. Keep it open during the call.");
+	if(entry.result.kind === "host-record")
+		lines.push("Use a with block or call close() on the returned record to release its references. Your objects stay usable.");
 	if(entry.effect === "EIO") lines.push("A typed Lean error raises LeanEIOError. Read its payload for the reason.");
 	if(entry.taskIO) lines.push("An IO error from the task raises LeanTaskError.");
 	if(entry.stepError) lines.push("A typed error during a pull raises LeanStreamError.");
@@ -361,7 +366,7 @@ export const generatePythonHostExtension = options => {
 	}
 	const codecs = new Map(), slots = new Map(), onceSlots = new Set();
 	const contract = options.callbackContract;
-	const docs = entries.map(entry => entryDoc(contract, entry, scoped));
+	const docs = entries.map(entry => entryDoc(contract, entry, scoped, ir));
 	for(const e of entries) for(const [index,p] of e.parameters.entries()) if(p.type.kind === "io-callback")
 	{
 		if(e.delivery !== "task" || ![p.type.argument, p.type.reply].every(t => t?.kind === "primitive" && Object.hasOwn(scalars, t.name) || scoped && t?.kind==="named" && imported.some(r=>r.id===t.id)))
@@ -496,6 +501,11 @@ PyMODINIT_FUNC PyInit__native(void) { ${leased ? `PyObject *m = PyModule_Create(
     ) { Py_DECREF(m); return NULL; } return m;` : "return PyModule_Create(&lb_module);"} }
 `;
 	const hostNames = provider.resources.join(", ");
+	const bindingDoc = !ir || !docs.some(Boolean) ? "" : JSON.stringify(scoped
+		? "Use async with to bind your Python classes. Exiting cancels pending calls and closes open streams."
+		: closures ? "Use with to bind your Python classes. Returned functions expire when the block ends."
+			: "Bind this component's declared Python classes for the duration of the block.");
+	const stubBody = doc => doc ? "\n    " + doc + "\n    ..." : " ...";
 	const payloadUnion = types => [...new Set(types.filter(Boolean).map(render))].sort().join(" | ") || "object";
 	const startPayload = payloadUnion(entries.filter(e => e.effect === "EIO").map(e => e.error));
 	const stepPayload = payloadUnion(entries.filter(e => e.protocol).map(e => e.stepError));
@@ -523,15 +533,22 @@ class ${r.name}(_Protocol):
 		, ...(cursors ? [asset("sync-iterator.pyi").replace("payload: object","payload: "+stepPayload)] : [])
 		, ...(streamIO ? ["class LeanStreamIOError(RuntimeError):\n    declaration: str\n    def __init__(self, declaration: str, message: str) -> None: ...\n"] : [])
 		, ...(errorTypes ? [resultTypes, `class LeanEIOError(Exception):\n    declaration: str\n    payload: ${startPayload}\n    def __init__(self, declaration: str, payload: ${startPayload}) -> None: ...\n`] : [])
-		, ...(ir ? [`from .host_types import ${provider.resources.map(n => `${n} as ${n}`).join(", ")}`, `def bind_hosts(*, ${provider.resources.map(n => `${n}: type[${n}]`).join(", ")}) -> ${scoped ? "_LBHostBinding" : "_ContextManager[None]"}: ...`] : [])
+		, ...(ir ? [`from .host_types import ${provider.resources.map(n => `${n} as ${n}`).join(", ")}`, `def bind_hosts(*, ${provider.resources.map(n => `${n}: type[${n}]`).join(", ")}) -> ${scoped ? "_LBHostBinding" : "_ContextManager[None]"}:${stubBody(bindingDoc)}`] : [])
 		, ...records.stubs
-		, ...entries.map((e, i) => `${e.delivery === "task" ? "async " : ""}def ${e.name}(${e.parameters.map(p => `${p.name}: ${render(p.type)}`).join(", ")}) -> ${e.delivery === "iterator" ? `_LBIterator[${render(e.result)}]` : e.delivery === "async-iterator" ? `_LBStream[${render(e.result)}]` : render(e.result)}:${docs[i] ? "\n    " + docs[i] + "\n   " : ""} ...`)
+		, ...entries.map((e, i) => `${e.delivery === "task" ? "async " : ""}def ${e.name}(${e.parameters.map(p => `${p.name}: ${render(p.type)}`).join(", ")}) -> ${e.delivery === "iterator" ? `_LBIterator[${render(e.result)}]` : e.delivery === "async-iterator" ? `_LBStream[${render(e.result)}]` : render(e.result)}:${stubBody(docs[i])}`)
 		, ""
 	].join("\n");
 	const types = ["from __future__ import annotations", "from typing import Protocol as _Protocol", ""];
+	const protocolHelp = item => {
+		if(!bindingDoc) return "";
+		const lines = [item.documentation?.summary, item.documentation?.details].filter(Boolean).map(editorText);
+		return lines.length ? JSON.stringify(lines.join("\n")) : "";
+	};
 	for(const r of imported)
 	{
 		types.push(`class ${r.name}(_Protocol):`);
+		const description = protocolHelp(r);
+		if(description) types.push("    " + description);
 		// A setter requires its getter to have been defined, irrespective of IR order.
 		const members = ir.declarations.filter(d => d.owner === r.id).sort((a, b) => Number(a.kind === "property" && a.parameters.length > 0) - Number(b.kind === "property" && b.parameters.length > 0));
 		for(const d of members)
@@ -545,7 +562,9 @@ class ${r.name}(_Protocol):
 			if(d.kind === "property") types.push(d.parameters.length ? `    @${name}.setter` : "    @property");
 			if(isStatic) types.push("    @staticmethod");
 			const params = [...isStatic ? [] : ["self"], ...d.parameters.map(p => `${p.name}: ${render(p.type)}`)];
-			types.push(`    def ${constructor ? "__init__" : name}(${params.join(", ")}) -> ${constructor ? "None" : render(d.result.type)}: ...`);
+			const help = protocolHelp(d);
+			const body = help ? "\n        " + help + "\n        ..." : " ...";
+			types.push(`    def ${constructor ? "__init__" : name}(${params.join(", ")}) -> ${constructor ? "None" : render(d.result.type)}:${body}`);
 		}
 		types.push("");
 	}
@@ -592,7 +611,7 @@ def _lb_closure_owner():
         raise RuntimeError("Lean closure requires its active host binding context")
     return scope
 
-def bind_hosts(*, ${hostNames}):
+def bind_hosts(*, ${hostNames}):${bindingDoc ? "\n    " + bindingDoc : ""}
     return _LBClosureScope((${hostNames},))
 `}
 
@@ -639,6 +658,6 @@ class LeanClosure(_FnGeneric[_FnA, _FnR]):
 		hostLean: provider.lean, entryLean, entryDeclarations, source, stub
 		, types: types.join("\n")
 		, bindingIrSha256: ir ? hashBindingIr(ir) : null
-		, python: `${scoped?"from . import _native\n"+asset("worker-binding.py")+"\ndef bind_hosts(*, "+hostNames+"):\n    return _LBHostBinding(("+hostNames+",))\n":provider.binder}\n${ir ? `from .host_types import ${hostNames}` : ""}${leased ? "\nfrom ._native import " + leaseNames.join(", ") : ""}\n\n${syncIO ? syncIOClass : ""}${support}\n${tasks ? asset("task-await.py") : ""}${scoped ? "\n_LBWait._binding = staticmethod(_lb_binding)\n" : ""}\n${streams ? asset("stream-await.py") : cursors ? asset("sync-iterator.py") : ""}${streamIO ? "\nclass LeanStreamIOError(RuntimeError):\n    def __init__(self, declaration, message):\n        self.declaration = declaration\n        super().__init__(message)\n" : ""}\n${outcomes ? ioPython + "\n" : ""}${callbacks ? budgetClass + asset("task-callback.py") + "\n" : ""}${functions.map((f,i) => (scoped ? ({task: "@_lb_bound_task\n", "async-iterator": "@_lb_bound_stream\n"}[entries[i].delivery] ?? "@_lb_bound_call\n") : "")+f.python).join("\n")}`
+		, python: `${scoped?"from . import _native\n"+asset("worker-binding.py")+"\ndef bind_hosts(*, "+hostNames+"):"+(bindingDoc ? "\n    " + bindingDoc : "")+"\n    return _LBHostBinding(("+hostNames+",))\n":provider.binder}\n${ir ? `from .host_types import ${hostNames}` : ""}${leased ? "\nfrom ._native import " + leaseNames.join(", ") : ""}\n\n${syncIO ? syncIOClass : ""}${support}\n${tasks ? asset("task-await.py") : ""}${scoped ? "\n_LBWait._binding = staticmethod(_lb_binding)\n" : ""}\n${streams ? asset("stream-await.py") : cursors ? asset("sync-iterator.py") : ""}${streamIO ? "\nclass LeanStreamIOError(RuntimeError):\n    def __init__(self, declaration, message):\n        self.declaration = declaration\n        super().__init__(message)\n" : ""}\n${outcomes ? ioPython + "\n" : ""}${callbacks ? budgetClass + asset("task-callback.py") + "\n" : ""}${functions.map((f,i) => (scoped ? ({task: "@_lb_bound_task\n", "async-iterator": "@_lb_bound_stream\n"}[entries[i].delivery] ?? "@_lb_bound_call\n") : "")+f.python).join("\n")}`
 	};
 };

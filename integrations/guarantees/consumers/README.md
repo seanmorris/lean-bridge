@@ -744,6 +744,27 @@ packages. The clients distinguish opening a cursor from pulling an item,
 cancel a pending read, check when the cursor closes, and confirm that a
 callback exception reaches the caller as the same Python object.
 
+## Check Python application objects
+
+Use the same CPython and mypy setup as the task examples. The three examples
+export different versions of the meter API under the same distribution name.
+Install them in separate environments, as the runner does:
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/python-objects
+node "$clients/build.mjs" "$out" pypi rack closures meters
+node "$clients/python-objects.mjs" "$out"
+```
+
+The [guide](../../../docs/consume/python.md#bind-a-python-object-that-lean-calls)
+starts with a meter whose `read()` method returns an integer. The runner checks
+that mypy rejects a method returning text and that the installed package
+rejects out-of-range readings. It then uses the same class in a record, a
+returned Lean function, and an asynchronous callback. The
+[results](python-objects-evidence.json) include the help for `Box.read`,
+binding lifetimes, and the outcome of each installed client.
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

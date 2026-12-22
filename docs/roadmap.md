@@ -227,6 +227,10 @@ where [callbacks run](consume/python.md#pass-a-callback-to-a-lean-task), and
 how to close a [stream](consume/python.md#read-a-lean-stream) or
 [iterator](consume/python.md#pull-from-a-synchronous-lean-iterator) if you stop early.
 
+The [Python meter example](consume/python.md#bind-a-python-object-that-lean-calls)
+shows which methods your class needs, how long a returned Lean function
+can call them, and what happens to pending work when you leave the binding.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

@@ -1083,67 +1083,102 @@
       "previousSha256": "321a6c9bef620219652953e5d3008cf3577720a2c8eb0154ee9aea4c9e23ba81"
     },
     {
-      "currentSha256": "20a8799dfb129054bebc6ba7bb15ac82027dba86c3d5c1241563c29e7e6ad1ad",
+      "currentSha256": "19a054e9aa31c319313b81fb26d513ac983a0b678b0fdf043bcea12200999c1f",
       "edits": [
         {
-          "current": "### Check an interval before using it\n\nThe Intervals wheel defines a frozen Python record with two endpoints.\nYou can write `Interval(10, 3)`, but Lean won't calculate its width.\nThe first endpoint must be less than or equal to the second.\n\nFor a single calculation, call `width(Interval(3, 10))`. If you need\nto check a list now and use it later, save a checked copy. Install the\nIntervals wheel from the [examples](../../integrations/guarantees/consumers/README.md)\nand run this as `measure.py`:\n\n```python\nfrom lean_intervals import Interval, checked, widths\n\nrows = [[Interval(3, 10)]]\nsaved = checked.WidthsInput.create(rows=rows)\nrows[0][0] = Interval(3, 20)\n\nprint(\"Saved width:\", saved.call()[0][0])\nprint(\"Current width:\", widths(rows=rows)[0][0])\n```\n\nThe saved width is 7. The current width is 17. The check saves the inputs,\nnot the answer. Each call measures the saved intervals again.\n\nUse `try_create` if you want to show someone which entry needs fixing:\n\n```python\nfrom lean_intervals import Interval, checked\n\nresult = checked.WidthsInput.try_create([[Interval(10, 3)]])\nif isinstance(result, checked.Issue):\n    print(result.code, result.path)\nelse:\n    print(result.call())\n```\n\nThis prints `interval.reversed (0, 0, 'hi')`. The first two zeros mean\nthe first row and its first interval. The last part names the upper endpoint.\n`create` raises `checked.ValidationError` with the same information in\n`.issue`. A conversion error, such as passing `True` for an endpoint,\nor exceeding the copy budget has its own `kind` and no Lean rejection code.\n\n### Read the interval theorems offline\n\nHover over `width` in an editor that reads Python stubs, or call\n`help(width)`. In the ordinary wheel the argument is named `value`.\nIn the reviewed wheel the author chose `interval`. Use the keyword shown\nin your installed signature, or pass the interval by position.\n\nTo see the full statements without importing the package, save this as\n`claims.py`. Run `python claims.py path/to/intervals.whl` with the\nverified wheel you installed:\n\n```python\nimport json\nimport sys\nfrom zipfile import ZipFile\n\nwith ZipFile(sys.argv[1]) as wheel:\n    api = json.loads(wheel.read(\"lean_intervals/lean_bridge/component/binding-ir.json\"))\n\nwidth = next(fn for fn in api[\"declarations\"] if fn[\"name\"] == \"width\")\nfor claim in width[\"source\"][\"extensions\"][\"lean-lang.org/checked-claims\"]:\n    print(claim[\"theorem\"], claim[\"notation\"])\n    print(\"Axioms:\", claim[\"axioms\"])\n```\n\nThe first three theorems describe the constructor. An interval it returns\nis ordered, it accepts exactly the ordered pairs, and it keeps both\nendpoints. The fourth, `Intervals.distance`, says that adding the width to\nthe lower endpoint gives the upper endpoint. This reads the statements\nrecorded during the build. It doesn't run Lean again.\n\n### Reserve seats\n\nUse the Capacity wheel to reserve seats in an eight-seat van. The driver\nonly has eight seats to offer, even if ten people ask for a ride:\n\n```python\nfrom lean_capacity import empty_van, reserve\n\nprint(reserve(10, empty_van()))\n```\n\nThe result is 8. The theorem `Capacity.fits` says the reservation never\nexceeds the available seats. The arguments are Lean `UInt32` values:\npass integers from 0 through 4,294,967,295. Python considers `bool` a\nsubclass of `int`, but the adapter rejects `True` and `False`.\n\n### Check a table of groups\n\nThe Parties wheel counts the guests who accompany each group leader.\nZero fits in a `UInt32`, but a group needs at least one person.\n\n```python\nfrom lean_parties import checked\n\ngroups = [[2], [3, 8]]\nresult = checked.RowsInput.try_create(groups)\nif isinstance(result, checked.Issue):\n    print(\"Check the group at\", result.path)\nelse:\n    print(result.call())\n```\n\nThis prints `((1,), (2, 7))`. Change 8 to 0 and you'll see\n`Check the group at (1, 1)`. Both positions start at zero.\n\n",
+          "current": "Install the publisher's platform wheel and import its generated Python module.\nSome packages include the runtime. Others declare a matching runtime wheel\nthat pip installs for you. You don't need Lean or a C compiler.\n",
+          "previous": "Install the publisher's platform wheel and import its generated Python module. The wheel includes the API, native adapter, compiled Lean component, and runtime. Consumers need neither Lean nor a C compiler.\n",
+          "start": 34
+        },
+        {
+          "current": "### Choose when to check an input\n\nAn ordinary call checks its arguments as it runs. If you need to report a\nproblem before you run the operation, look for these names in the installed\npackage:\n\n| Input | What you can check now | What still happens during the call |\n| --- | --- | --- |\n| [Copied data](#check-an-interval-before-using-it) | `checked` saves a validated copy for later use. | Each `call()` runs the operation on that copy. |\n| [Ticket](#check-before-transferring-a-ticket) | `input_checks` checks the current owner without moving it. | The call checks again because the ticket may have closed. |\n| [Synchronous callback](#find-out-why-a-callback-failed) | `checked` checks the fallback without calling your function. | Lean checks the reply when your function returns. |\n\nThe stub lists the checks available for that package. A [task callback](#pass-a-callback-to-a-lean-task)\nor a [method on your class](#bind-a-python-object-that-lean-calls) can read\nchanging state. These packages don't offer a saved check of a future reply.\n\n### Check an interval before using it\n\nThe Intervals wheel defines a frozen Python record with two endpoints.\nYou can write `Interval(10, 3)`, but Lean won't calculate its width.\nThe first endpoint must be less than or equal to the second.\n\nFor a single calculation, call `width(Interval(3, 10))`. If you need\nto check a list now and use it later, save a checked copy. Install the\nIntervals wheel from the [examples](../../integrations/guarantees/consumers/README.md)\nand run this as `measure.py`:\n\n```python\nfrom lean_intervals import Interval, checked, widths\n\nrows = [[Interval(3, 10)]]\nsaved = checked.WidthsInput.create(rows=rows)\nrows[0][0] = Interval(3, 20)\n\nprint(\"Saved width:\", saved.call()[0][0])\nprint(\"Current width:\", widths(rows=rows)[0][0])\n```\n\nThe saved width is 7. The current width is 17. The check saves the inputs,\nnot the answer. Each call measures the saved intervals again.\n\nUse `try_create` if you want to show someone which entry needs fixing:\n\n```python\nfrom lean_intervals import Interval, checked\n\nresult = checked.WidthsInput.try_create([[Interval(10, 3)]])\nif isinstance(result, checked.Issue):\n    print(result.code, result.path)\nelse:\n    print(result.call())\n```\n\nThis prints `interval.reversed (0, 0, 'hi')`. The first two zeros mean\nthe first row and its first interval. The last part names the upper endpoint.\n`create` raises `checked.ValidationError` with the same information in\n`.issue`. A conversion error, such as passing `True` for an endpoint,\nor exceeding the copy budget has its own `kind` and no Lean rejection code.\n\n### Read the interval theorems offline\n\nHover over `width` in an editor that reads Python stubs, or call\n`help(width)`. In the ordinary wheel the argument is named `value`.\nIn the reviewed wheel the author chose `interval`. Use the keyword shown\nin your installed signature, or pass the interval by position.\n\nTo see the full statements without importing the package, save this as\n`claims.py`. Run `python claims.py path/to/intervals.whl` with the\nverified wheel you installed:\n\n```python\nimport json\nimport sys\nfrom zipfile import ZipFile\n\nwith ZipFile(sys.argv[1]) as wheel:\n    api = json.loads(wheel.read(\"lean_intervals/lean_bridge/component/binding-ir.json\"))\n\nwidth = next(fn for fn in api[\"declarations\"] if fn[\"name\"] == \"width\")\nfor claim in width[\"source\"][\"extensions\"][\"lean-lang.org/checked-claims\"]:\n    print(claim[\"theorem\"], claim[\"notation\"])\n    print(\"Axioms:\", claim[\"axioms\"])\n```\n\nThe first three theorems describe the constructor. An interval it returns\nis ordered, it accepts exactly the ordered pairs, and it keeps both\nendpoints. The fourth, `Intervals.distance`, says that adding the width to\nthe lower endpoint gives the upper endpoint. This reads the statements\nrecorded during the build. It doesn't run Lean again.\n\n### Reserve seats\n\nUse the Capacity wheel to reserve seats in an eight-seat van. The driver\nonly has eight seats to offer, even if ten people ask for a ride:\n\n```python\nfrom lean_capacity import empty_van, reserve\n\nprint(reserve(10, empty_van()))\n```\n\nThe result is 8. The theorem `Capacity.fits` says the reservation never\nexceeds the available seats. The arguments are Lean `UInt32` values:\npass integers from 0 through 4,294,967,295. Python considers `bool` a\nsubclass of `int`, but the adapter rejects `True` and `False`.\n\n### Check a table of groups\n\nThe Parties wheel counts the guests who accompany each group leader.\nZero fits in a `UInt32`, but a group needs at least one person.\n\n```python\nfrom lean_parties import checked\n\ngroups = [[2], [3, 8]]\nresult = checked.RowsInput.try_create(groups)\nif isinstance(result, checked.Issue):\n    print(\"Check the group at\", result.path)\nelse:\n    print(result.call())\n```\n\nThis prints `((1,), (2, 7))`. Change 8 to 0 and you'll see\n`Check the group at (1, 1)`. Both positions start at zero.\n\n",
           "previous": "",
-          "start": 4501
+          "start": 4512
+        },
+        {
+          "current": "Look at `lean_meter.Box.read` in your editor to see what your class must\nprovide. The package expects a method that returns an unsigned 32-bit\ninteger. A type checker can catch a method that returns a string. The\nbinding checks the integer range when Lean reads the value.\n\n",
+          "previous": "",
+          "start": 10257
+        },
+        {
+          "current": "        result = lean_meter.reorder(rack=rack)\n",
+          "previous": "        result = lean_meter.reorder(rack)\n",
+          "start": 12769
+        },
+        {
+          "current": "    with lean_meter.remember(captured=first) as recall:\n",
+          "previous": "    with lean_meter.remember(first) as recall:\n",
+          "start": 13867
+        },
+        {
+          "current": "import asyncio\n\nasync def exchange() -> None:\n",
+          "previous": "async def exchange():\n",
+          "start": 14816
+        },
+        {
+          "current": "        answer = await lean_meter.relay(\n            box=first, f=lambda box: second if box is first else box\n        )\n",
+          "previous": "        answer = await lean_meter.relay(first, lambda box: second if box is first else box)\n",
+          "start": 14948
+        },
+        {
+          "current": "\nasyncio.run(exchange())\n",
+          "previous": "",
+          "start": 15100
         },
         {
           "current": "with numbers(at_error=99) as values:\n",
           "previous": "with numbers(99) as values:\n",
-          "start": 15266
+          "start": 16687
         },
         {
           "current": "This prints `0` and `1`. The `numbers` example always counts from zero to\ntwo. Its companion, `checked`, uses `at_error` to demonstrate failures:\n`checked(0)` raises `LeanEIOError` when the cursor opens, while `checked(1)`\nyields zero and then raises `LeanStreamError` on the next pull.\n\n",
           "previous": "",
-          "start": 15395
+          "start": 16816
         },
         {
           "current": "async def main() -> None:\n    print(await lean_timers.later(n=14))  # 42\n",
           "previous": "async def main():\n    print(await lean_timers.later(14))  # 42\n",
-          "start": 16611
+          "start": 18032
         },
         {
           "current": "Hover over `later` in a Python editor or run `help(lean_timers.later)`.\nThe installed help names the Lean function (`Timers.later`) and explains\nwhen it starts. The type stub shows that `n` and the result are integers.\n\n",
           "previous": "",
-          "start": 16710
+          "start": 18131
         },
         {
           "current": "async def main() -> None:\n    result = await lean_retained.repeat_call(s=\"start\", f=lambda s: s + \"!\")\n",
           "previous": "async def main():\n    result = await lean_retained.repeat_call(\"start\", lambda s: s + \"!\")\n",
-          "start": 17776
+          "start": 19197
         },
         {
           "current": "async def main() -> None:\n    async with lean_timers.units(n=10) as ticks:\n",
           "previous": "async def main():\n    async with lean_timers.units(10) as ticks:\n",
-          "start": 19425
+          "start": 20846
         },
         {
           "current": "### Find a cycle in a tree\n\nIn the Recursive wheel, a branch can hold a list of children. What happens\nif you add the branch to its own list?\n\n```python\nfrom lean_recursive import Tree, TreeBranch, checked\n\nchildren: list[Tree] = []\nroot = TreeBranch(children)\nsaved = checked.TreeInput.create(root)\nchildren.append(root)\n\nresult = checked.TreeInput.try_create(root)\nif isinstance(result, checked.Issue):\n    print(result.kind, result.path)\n\noriginal = saved.call()\nif isinstance(original, TreeBranch):\n    print(len(original.children))\n```\n\nThe first line prints `conversion ('children', 0)`. Following the first\nchild leads straight back to the parent. Python can't copy that cycle into\na finite Lean tree. The second line prints `0`: the saved input contains\nthe empty branch you checked before changing the list.\n\n### Check a rule inside a nested record\n\nThe MutualCheckedRecords wheel has a record called `Envelope`. A link can\nlead to another envelope. Every envelope has a `mode` of type `Fin 3`,\nso the only valid modes are 0, 1, and 2.\n\n```python\nfrom lean_mutualcheckedrecords import Envelope, Some, StepMore, checked\n\ninner = Envelope(value=40, mode=3, next=None)\nouter = Envelope(value=10, mode=1, next=Some(StepMore(inner)))\nresult = checked.FirstInput.try_create(outer)\nif isinstance(result, checked.Issue):\n    print(result.code, result.path, result.bound)\n\nvalid = Envelope(value=40, mode=2, next=None)\nprint(checked.FirstInput.create(valid).call())\nprint(checked.SecondInput.create(valid).call())\n```\n\nLean rejects the inner mode. The issue has code `validation.fin`, path\n`(\"next\", \"value\", \"more\", \"packet\", \"mode\")`, and upper bound `\"3\"`.\nFollow `next` through the value inside `Some`, then open the packet in\nthe `more` case to find the field.\n\nThe final lines print `41` and `42`. The constructor for `first` adds one\nto values below 100. The constructor for `second` adds two to values below\n90. A saved input belongs to one operation, even when two operations take\nthe same Python record. Each call starts from the original data.\n\n",
           "previous": "",
-          "start": 32218
+          "start": 33639
         },
         {
           "current": "### Find out why a callback failed\n\nIn the CallbackSubtypes wheel, Lean calls your Python function with `1`\nand expects a positive integer back. A fallback lets Lean finish unwinding\nthe call if your function fails. You still get the error, not the fallback.\n\n```python\nfrom lean_callbacksubtypes import checked, with_recovery\n\n\ndef add_one(value: int) -> int:\n    return value + 1\n\n\nrequest = checked.CallHostInput.try_create(with_recovery(add_one, 0))\nif isinstance(request, checked.Issue):\n    print(request.code, request.path)\n\nready = checked.CallHostInput.create(with_recovery(add_one, 1))\nprint(ready.call())\n```\n\nThe first check reports `validation.callback.recovery` at `(\"recovery\",)`.\nZero isn't positive. Neither check calls `add_one`. The last line calls it\nonce and prints `2`. If it returns zero instead, `call()` raises\n`checked.ValidationError` with code `validation.callback.result` at\n`(\"result\",)`. A Python exception passes through unchanged.\n\nA function returned by Lean can also reject an argument. Use a `with`\nblock to release the function when you're done:\n\n```python\nfrom lean_callbacksubtypes import checked, make_closure\n\nwith make_closure(seed=9) as positive:\n    try:\n        positive(0)\n    except checked.ValidationError as error:\n        print(error.issue.code, error.issue.argument)\n    print(positive(3))\n```\n\nThe first call reports `validation.closure.argument` at argument `0`.\nArgument numbers and list indices start at zero. The same function still\nworks after rejection: the next call prints `3`.\n\n",
           "previous": "",
-          "start": 36230
+          "start": 37651
         },
         {
           "current": "#### Check before transferring a ticket\n\nThese two examples use different wheels that both import as\n`lean_owned_aggregates`. Install them in separate environments. Look up\n`retain_ticket` in each package with `help()`: one takes ownership, and the\nother returns a borrowed view.\n\nWith the Transfer wheel, insert these lines just before\n`with retain_ticket(original)` in the example below:\n\n```python\nfrom lean_owned_aggregates import input_checks\n\ninput_checks.retain_ticket(original)\nprint(serial(original))  # 42\n```\n\nThe check returns `None` on success. It doesn't move the ticket. If another\ncall closes the ticket, you can't transfer it even though this check passed.\n\n",
           "previous": "",
-          "start": 47076
+          "start": 48497
         },
         {
           "current": "Why keep a separate ticket? Try this inside the first `with` block, just\nafter `independent = view.retain()`:\n\n```python\n    try:\n        api.input_checks.transfer_ticket(view)\n    except api.LeanBridgeError:\n        print(\"A borrowed ticket cannot be transferred.\")\n    api.input_checks.transfer_ticket(independent)\n```\n\nThe check rejects the borrowed view. The second check succeeds because\n`independent` owns its ticket. Neither check keeps the original ticket alive.\n\n",
           "previous": "",
-          "start": 50125
+          "start": 51546
         },
         {
           "current": "### Diagnose wheel compatibility\n",
           "previous": "#### Diagnose wheel compatibility\n",
-          "start": 105356
+          "start": 106777
         }
       ],
       "path": "docs/consume/python.md",
@@ -1440,7 +1475,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "db5a8c3d830a5fabec42a458a0b5c650916ac9ec6e615b5931b10a1521b8230b",
+      "currentSha256": "38e044b091c60b2eff0777a7ab1ae3d9529d6bf47a4f7d530df6f7fc54317c83",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -2598,7 +2633,7 @@
           "start": 231090
         },
         {
-          "current": "          \"sha256\": \"20a8799dfb129054bebc6ba7bb15ac82027dba86c3d5c1241563c29e7e6ad1ad\"\n",
+          "current": "          \"sha256\": \"19a054e9aa31c319313b81fb26d513ac983a0b678b0fdf043bcea12200999c1f\"\n",
           "previous": "          \"sha256\": \"4c767f974613b27914d592351015450c2b961beac5776ff48fd53b2d6842f782\"\n",
           "start": 231242
         },
@@ -15572,32 +15607,67 @@
       "previousSha256": "95aacf943625d29f07c6367db78a5c1c7a0baa4b36105a7848af8d062aa0fac3"
     },
     {
-      "currentSha256": "a8456496e28da5c56e3fc3e65c22c1a5d0cc3812344fd23ad383d8375ab2c228",
+      "currentSha256": "42853f9cdfea376d307a66d74dba2c75d19326006728094bdc7311dd800cfa96",
       "edits": [
         {
-          "current": "import { editorOverview } from \"../../binding-ir/editor-docs.mjs\";\nimport { hostExportSummary } from \"../../analyze/host-export-model.mjs\";\n",
+          "current": "import { editorOverview, editorText } from \"../../binding-ir/editor-docs.mjs\";\nimport { hostExportSummary } from \"../../analyze/host-export-model.mjs\";\n",
           "previous": "",
           "start": 203
         },
         {
-          "current": "// Describe the same call in help(), the editor, and the installed stub.\n// Low-level probes without a compiler-checked public API keep their old text.\nconst entryDoc = (api, entry, scoped) => {\n\tconst d = api?.declarations.find(item => item.source.declaration === entry.declaration);\n\tif(!d?.source.extensions?.[\"lean-bridge.dev/host-members\"]) return \"\";\n\tconst lines = editorOverview(api, d, entry.parameters.map(p => p.name));\n\tif(d.documentation.summary === hostExportSummary(entry)) lines.shift();\n\tif(entry.delivery === \"iterator\")\n\t\tlines.push(\"The first next() opens the iterator. Use a with block to close it if you stop early.\");\n\telse if(entry.delivery === \"async-iterator\")\n\t\tlines.push(\"The first async pull opens the stream. Use async with to close it if you stop early.\");\n\telse if(entry.delivery === \"task\")\n\t\tlines.push(\"Await this call or schedule it with asyncio.create_task to start the Lean task.\");\n\telse if(entry.result.kind === \"io-closure\")\n\t\tlines.push(\"Call the returned function inside its host binding. Use a with block or call close() when finished.\");\n\telse if(!lines.length) lines.push(\"Call \" + entry.declaration + \" synchronously.\");\n\tconst callbacks = [], once = [];\n\tfor(const [i, p] of entry.parameters.entries())\n\t{\n\t\tif(p.type.kind !== \"io-callback\") continue;\n\t\tconst type = api.types.find(t => t.id === d.parameters[i].type.id);\n\t\tcallbacks.push(p.name);\n\t\tif(type?.callable?.invocation === \"once\") once.push(p.name);\n\t}\n\tif(callbacks.length)\n\t{\n\t\tlines.push(callbacks.length === 1 ? \"Pass a synchronous function for \" + callbacks[0] + \".\"\n\t\t\t: \"Pass synchronous functions for \" + callbacks.join(\", \") + \".\");\n\t\tlines.push(\"Callbacks run on your event loop until the task finishes or is canceled.\");\n\t}\n\tif(once.length) lines.push(\"At most one invocation per registration: \" + once.join(\", \") + \".\");\n\tif(scoped) lines.push(\"Keep the host binding open for the entire call.\");\n\tif(entry.effect === \"EIO\") lines.push(\"A typed Lean error raises LeanEIOError. Read its payload for the reason.\");\n\tif(entry.taskIO) lines.push(\"An IO error from the task raises LeanTaskError.\");\n\tif(entry.stepError) lines.push(\"A typed error during a pull raises LeanStreamError.\");\n\tif(entry.stepIO) lines.push(\"An IO error during a pull raises LeanStreamIOError.\");\n\tlines.push(\"Lean: \" + entry.declaration + \".\");\n\treturn JSON.stringify(lines.join(\"\\n\"));\n};\n\n",
+          "current": "// Describe the same call in help(), the editor, and the installed stub.\n// Low-level probes without a compiler-checked public API keep their old text.\nconst entryDoc = (api, entry, scoped, hosts) => {\n\tconst d = api?.declarations.find(item => item.source.declaration === entry.declaration);\n\tif(!d?.source.extensions?.[\"lean-bridge.dev/host-members\"]) return \"\";\n\tconst lines = editorOverview(api, d, entry.parameters.map(p => p.name));\n\tif(d.documentation.summary === hostExportSummary(entry)) lines.shift();\n\tif(entry.delivery === \"iterator\")\n\t\tlines.push(\"The first next() opens the iterator. Use a with block to close it if you stop early.\");\n\telse if(entry.delivery === \"async-iterator\")\n\t\tlines.push(\"The first async pull opens the stream. Use async with to close it if you stop early.\");\n\telse if(entry.delivery === \"task\")\n\t\tlines.push(\"Await this call or schedule it with asyncio.create_task to start the Lean task.\");\n\telse if(entry.result.kind === \"io-closure\")\n\t\tlines.push(\"Call the returned function inside its host binding. Use a with block or call close() when finished.\");\n\telse if(!lines.length && !hosts) lines.push(\"Call \" + entry.declaration + \" synchronously.\");\n\tconst callbacks = [], once = [];\n\tfor(const [i, p] of entry.parameters.entries())\n\t{\n\t\tif(p.type.kind !== \"io-callback\") continue;\n\t\tconst type = api.types.find(t => t.id === d.parameters[i].type.id);\n\t\tcallbacks.push(p.name);\n\t\tif(type?.callable?.invocation === \"once\") once.push(p.name);\n\t}\n\tif(callbacks.length)\n\t{\n\t\tlines.push(callbacks.length === 1 ? \"Pass a synchronous function for \" + callbacks[0] + \".\"\n\t\t\t: \"Pass synchronous functions for \" + callbacks.join(\", \") + \".\");\n\t\tlines.push(\"Callbacks run on your event loop until the task finishes or is canceled.\");\n\t}\n\tif(once.length) lines.push(\"At most one invocation per registration: \" + once.join(\", \") + \".\");\n\tif(scoped && entry.delivery) lines.push(\"Use async with bind_hosts(...) and keep it open until the operation finishes.\");\n\telse if(hosts && entry.result.kind !== \"io-closure\") lines.push(\"Call this synchronous function inside the bind_hosts(...) block.\");\n\tif(entry.parameters.some(p => p.type.kind === \"host-record\"))\n\t\tlines.push(\"You can reuse the input record after this call. Keep it open during the call.\");\n\tif(entry.result.kind === \"host-record\")\n\t\tlines.push(\"Use a with block or call close() on the returned record to release its references. Your objects stay usable.\");\n\tif(entry.effect === \"EIO\") lines.push(\"A typed Lean error raises LeanEIOError. Read its payload for the reason.\");\n\tif(entry.taskIO) lines.push(\"An IO error from the task raises LeanTaskError.\");\n\tif(entry.stepError) lines.push(\"A typed error during a pull raises LeanStreamError.\");\n\tif(entry.stepIO) lines.push(\"An IO error during a pull raises LeanStreamIOError.\");\n\tlines.push(\"Lean: \" + entry.declaration + \".\");\n\treturn JSON.stringify(lines.join(\"\\n\"));\n};\n\n",
           "previous": "",
-          "start": 937
+          "start": 949
         },
         {
-          "current": "\tconst docs = entries.map(entry => entryDoc(contract, entry, scoped));\n",
+          "current": "\tconst docs = entries.map(entry => entryDoc(contract, entry, scoped, ir));\n",
           "previous": "",
-          "start": 23418
+          "start": 23954
         },
         {
           "current": "\tfor(const [i, doc] of docs.entries())\n\t\tif(doc) functions[i].python = functions[i].python.replace(\"\\n\", () => \"\\n    \" + doc + \"\\n\");\n",
           "previous": "",
-          "start": 25809
+          "start": 26349
         },
         {
-          "current": "\t\t, ...entries.map((e, i) => `${e.delivery === \"task\" ? \"async \" : \"\"}def ${e.name}(${e.parameters.map(p => `${p.name}: ${render(p.type)}`).join(\", \")}) -> ${e.delivery === \"iterator\" ? `_LBIterator[${render(e.result)}]` : e.delivery === \"async-iterator\" ? `_LBStream[${render(e.result)}]` : render(e.result)}:${docs[i] ? \"\\n    \" + docs[i] + \"\\n   \" : \"\"} ...`)\n",
+          "current": "\tconst bindingDoc = !ir || !docs.some(Boolean) ? \"\" : JSON.stringify(scoped\n\t\t? \"Use async with to bind your Python classes. Exiting cancels pending calls and closes open streams.\"\n\t\t: closures ? \"Use with to bind your Python classes. Returned functions expire when the block ends.\"\n\t\t\t: \"Bind this component's declared Python classes for the duration of the block.\");\n\tconst stubBody = doc => doc ? \"\\n    \" + doc + \"\\n    ...\" : \" ...\";\n",
+          "previous": "",
+          "start": 34393
+        },
+        {
+          "current": "\t\t, ...(ir ? [`from .host_types import ${provider.resources.map(n => `${n} as ${n}`).join(\", \")}`, `def bind_hosts(*, ${provider.resources.map(n => `${n}: type[${n}]`).join(\", \")}) -> ${scoped ? \"_LBHostBinding\" : \"_ContextManager[None]\"}:${stubBody(bindingDoc)}`] : [])\n",
+          "previous": "\t\t, ...(ir ? [`from .host_types import ${provider.resources.map(n => `${n} as ${n}`).join(\", \")}`, `def bind_hosts(*, ${provider.resources.map(n => `${n}: type[${n}]`).join(\", \")}) -> ${scoped ? \"_LBHostBinding\" : \"_ContextManager[None]\"}: ...`] : [])\n",
+          "start": 37793
+        },
+        {
+          "current": "\t\t, ...entries.map((e, i) => `${e.delivery === \"task\" ? \"async \" : \"\"}def ${e.name}(${e.parameters.map(p => `${p.name}: ${render(p.type)}`).join(\", \")}) -> ${e.delivery === \"iterator\" ? `_LBIterator[${render(e.result)}]` : e.delivery === \"async-iterator\" ? `_LBStream[${render(e.result)}]` : render(e.result)}:${stubBody(docs[i])}`)\n",
           "previous": "\t\t, ...entries.map(e => `${e.delivery === \"task\" ? \"async \" : \"\"}def ${e.name}(${e.parameters.map(p => `${p.name}: ${render(p.type)}`).join(\", \")}) -> ${e.delivery === \"iterator\" ? `_LBIterator[${render(e.result)}]` : e.delivery === \"async-iterator\" ? `_LBStream[${render(e.result)}]` : render(e.result)}: ...`)\n",
-          "start": 37087
+          "start": 38085
+        },
+        {
+          "current": "\tconst protocolHelp = item => {\n\t\tif(!bindingDoc) return \"\";\n\t\tconst lines = [item.documentation?.summary, item.documentation?.details].filter(Boolean).map(editorText);\n\t\treturn lines.length ? JSON.stringify(lines.join(\"\\n\")) : \"\";\n\t};\n",
+          "previous": "",
+          "start": 38543
+        },
+        {
+          "current": "\t\tconst description = protocolHelp(r);\n\t\tif(description) types.push(\"    \" + description);\n",
+          "previous": "",
+          "start": 38853
+        },
+        {
+          "current": "\t\t\tconst help = protocolHelp(d);\n\t\t\tconst body = help ? \"\\n        \" + help + \"\\n        ...\" : \" ...\";\n\t\t\ttypes.push(`    def ${constructor ? \"__init__\" : name}(${params.join(\", \")}) -> ${constructor ? \"None\" : render(d.result.type)}:${body}`);\n",
+          "previous": "\t\t\ttypes.push(`    def ${constructor ? \"__init__\" : name}(${params.join(\", \")}) -> ${constructor ? \"None\" : render(d.result.type)}: ...`);\n",
+          "start": 40111
+        },
+        {
+          "current": "def bind_hosts(*, ${hostNames}):${bindingDoc ? \"\\n    \" + bindingDoc : \"\"}\n",
+          "previous": "def bind_hosts(*, ${hostNames}):\n",
+          "start": 41892
+        },
+        {
+          "current": "\t\t, python: `${scoped?\"from . import _native\\n\"+asset(\"worker-binding.py\")+\"\\ndef bind_hosts(*, \"+hostNames+\"):\"+(bindingDoc ? \"\\n    \" + bindingDoc : \"\")+\"\\n    return _LBHostBinding((\"+hostNames+\",))\\n\":provider.binder}\\n${ir ? `from .host_types import ${hostNames}` : \"\"}${leased ? \"\\nfrom ._native import \" + leaseNames.join(\", \") : \"\"}\\n\\n${syncIO ? syncIOClass : \"\"}${support}\\n${tasks ? asset(\"task-await.py\") : \"\"}${scoped ? \"\\n_LBWait._binding = staticmethod(_lb_binding)\\n\" : \"\"}\\n${streams ? asset(\"stream-await.py\") : cursors ? asset(\"sync-iterator.py\") : \"\"}${streamIO ? \"\\nclass LeanStreamIOError(RuntimeError):\\n    def __init__(self, declaration, message):\\n        self.declaration = declaration\\n        super().__init__(message)\\n\" : \"\"}\\n${outcomes ? ioPython + \"\\n\" : \"\"}${callbacks ? budgetClass + asset(\"task-callback.py\") + \"\\n\" : \"\"}${functions.map((f,i) => (scoped ? ({task: \"@_lb_bound_task\\n\", \"async-iterator\": \"@_lb_bound_stream\\n\"}[entries[i].delivery] ?? \"@_lb_bound_call\\n\") : \"\")+f.python).join(\"\\n\")}`\n",
+          "previous": "\t\t, python: `${scoped?\"from . import _native\\n\"+asset(\"worker-binding.py\")+\"\\ndef bind_hosts(*, \"+hostNames+\"):\\n    return _LBHostBinding((\"+hostNames+\",))\\n\":provider.binder}\\n${ir ? `from .host_types import ${hostNames}` : \"\"}${leased ? \"\\nfrom ._native import \" + leaseNames.join(\", \") : \"\"}\\n\\n${syncIO ? syncIOClass : \"\"}${support}\\n${tasks ? asset(\"task-await.py\") : \"\"}${scoped ? \"\\n_LBWait._binding = staticmethod(_lb_binding)\\n\" : \"\"}\\n${streams ? asset(\"stream-await.py\") : cursors ? asset(\"sync-iterator.py\") : \"\"}${streamIO ? \"\\nclass LeanStreamIOError(RuntimeError):\\n    def __init__(self, declaration, message):\\n        self.declaration = declaration\\n        super().__init__(message)\\n\" : \"\"}\\n${outcomes ? ioPython + \"\\n\" : \"\"}${callbacks ? budgetClass + asset(\"task-callback.py\") + \"\\n\" : \"\"}${functions.map((f,i) => (scoped ? ({task: \"@_lb_bound_task\\n\", \"async-iterator\": \"@_lb_bound_stream\\n\"}[entries[i].delivery] ?? \"@_lb_bound_call\\n\") : \"\")+f.python).join(\"\\n\")}`\n",
+          "start": 43521
         }
       ],
       "path": "src/backends/python/host-exports.mjs",
@@ -18087,10 +18157,10 @@
       "previousSha256": "5831a4e7d7cba1f9b5de348529537d9cc6af855c6293630fa065a22eea87e431"
     },
     {
-      "currentSha256": "0d82a94694c0f6cb4efdb62452cb746f13e892b9edc3a369867101385789de48",
+      "currentSha256": "8249e3313ced70e8f0802dced9e71a07662242a3b3c6a079cbdb7a42824a8a07",
       "edits": [
         {
-          "current": "\ntest(\"Python task help preserves reviewed text without changing Lean or the native entry\", () => {\n\tconst nat = { kind: \"primitive\", name: \"nat\" };\n\tconst entry = {\n\t\tdeclaration: \"Probe.later\", name: \"later\"\n\t\t, parameters: [{ name: \"n\", type: nat }]\n\t\t, effect: \"BaseIO\", delivery: \"task\", result: nat\n\t};\n\tconst config = { module: \"Probe\", runtimeIdentity: \"0\".repeat(64), componentIdentity: \"1\".repeat(64), entries: [entry] };\n\tconst plain = generatePythonHostExtension(config);\n\tconst summary = 'Return the \"total\" in $1 units.';\n\tconst declaration = {\n\t\tsource: { declaration: entry.declaration, extensions: { \"lean-bridge.dev/host-members\": [] } }\n\t\t, documentation: { summary, details: \"This call finishes later.\" }\n\t};\n\tconst documented = generatePythonHostExtension({\n\t\t...config, callbackContract: { declarations: [declaration], assurance: [], types: [] }\n\t});\n\tassert.equal(documented.source, plain.source);\n\tassert.equal(documented.entryLean, plain.entryLean);\n\tassert.ok(!plain.stub.includes(\"asyncio.create_task\"));\n\tconst doc = JSON.stringify([summary, declaration.documentation.details\n\t\t, \"Await this call or schedule it with asyncio.create_task to start the Lean task.\"\n\t\t, \"Lean: Probe.later.\"].join(\"\\n\"));\n\tfor(const code of [documented.python, documented.stub])\n\t\tassert.ok(code.includes(\"    \" + doc + \"\\n\"));\n});\n\n",
+          "current": "\ntest(\"Python protocols describe the method the application supplies, not an inferred proof\", () => {\n\tconst entry = {\n\t\tdeclaration: \"Workshop.readLevel\", name: \"read_level\", effect: \"IO\"\n\t\t, parameters: [{ name: \"box\", type: { kind: \"named\", id: hostImports.types[0].id } }]\n\t\t, result: { kind: \"primitive\", name: \"uint32\" }\n\t};\n\tconst config = {\n\t\tmodule: \"Workshop\", ir: hostImports, entries: [entry]\n\t\t, runtimeIdentity: \"0\".repeat(64), componentIdentity: \"1\".repeat(64)\n\t};\n\tconst plain = generatePythonHostExtension(config);\n\tconst declaration = {\n\t\tsource: { declaration: entry.declaration, extensions: { \"lean-bridge.dev/host-members\": [] } }\n\t\t, documentation: { summary: \"Read the meter.\" }\n\t};\n\tconst documented = generatePythonHostExtension({\n\t\t...config, callbackContract: { declarations: [declaration], assurance: [], types: [] }\n\t});\n\tassert.equal(documented.source, plain.source);\n\tassert.equal(documented.entryLean, plain.entryLean);\n\tassert.ok(documented.types.includes(JSON.stringify(hostImports.types[0].documentation.summary)));\n\tassert.ok(documented.types.includes(JSON.stringify(hostImports.declarations[0].documentation.summary)));\n\tfor(const code of [documented.python, documented.stub])\n\t{\n\t\tassert.ok(code.includes(\"Read the meter.\"));\n\t\tassert.ok(code.includes(\"bind_hosts(...) block\"));\n\t\tassert.ok(!code.includes(\"Lean theorems\"));\n\t}\n});\n\ntest(\"Python task help preserves reviewed text without changing Lean or the native entry\", () => {\n\tconst nat = { kind: \"primitive\", name: \"nat\" };\n\tconst entry = {\n\t\tdeclaration: \"Probe.later\", name: \"later\"\n\t\t, parameters: [{ name: \"n\", type: nat }]\n\t\t, effect: \"BaseIO\", delivery: \"task\", result: nat\n\t};\n\tconst config = { module: \"Probe\", runtimeIdentity: \"0\".repeat(64), componentIdentity: \"1\".repeat(64), entries: [entry] };\n\tconst plain = generatePythonHostExtension(config);\n\tconst summary = 'Return the \"total\" in $1 units.';\n\tconst declaration = {\n\t\tsource: { declaration: entry.declaration, extensions: { \"lean-bridge.dev/host-members\": [] } }\n\t\t, documentation: { summary, details: \"This call finishes later.\" }\n\t};\n\tconst documented = generatePythonHostExtension({\n\t\t...config, callbackContract: { declarations: [declaration], assurance: [], types: [] }\n\t});\n\tassert.equal(documented.source, plain.source);\n\tassert.equal(documented.entryLean, plain.entryLean);\n\tassert.ok(!plain.stub.includes(\"asyncio.create_task\"));\n\tconst doc = JSON.stringify([summary, declaration.documentation.details\n\t\t, \"Await this call or schedule it with asyncio.create_task to start the Lean task.\"\n\t\t, \"Lean: Probe.later.\"].join(\"\\n\"));\n\tfor(const code of [documented.python, documented.stub])\n\t\tassert.ok(code.includes(\"    \" + doc + \"\\n\"));\n});\n\n",
           "previous": "",
           "start": 1512
         }
