@@ -8,7 +8,7 @@ import { canonicalJson } from "../../../src/capsule/node.mjs";
 
 const git = (cwd, ...args) => execFileSync("git", args, {
 	cwd, encoding: "utf8"
-	, env: {
+	, env: cwd === "." ? process.env : {
 		PATH: process.env.PATH, GIT_CONFIG_NOSYSTEM: "1"
 		, GIT_CONFIG_GLOBAL: "/dev/null"
 		, GIT_AUTHOR_NAME: "Lean Bridge", GIT_COMMITTER_NAME: "Lean Bridge"
