@@ -9,8 +9,15 @@ structure Interval where
 def make (lo hi : Nat) : Option Interval :=
   if h : lo ≤ hi then some ⟨lo, hi, h⟩ else none
 
+/-- If make returns none, tell the caller which endpoint to check. -/
+def make.rejection : String × String := ("interval.reversed", "hi")
+
 /-- Return the distance between the endpoints. Equal endpoints give zero. -/
 def width (value : Interval) : Nat := value.hi - value.lo
+
+/-- Measure each interval, keeping the rows in their original order. -/
+def widths (rows : Array (Array Interval)) : Array (Array Nat) :=
+  rows.map fun row => row.map width
 
 -- Each definition is a question about a function. Each theorem answers
 -- that question for the particular function we plan to ship.

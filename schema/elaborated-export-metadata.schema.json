@@ -141,6 +141,18 @@
           "uniqueItems": true,
           "items": { "type": "string", "minLength": 1 }
         },
+        "rejections": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["constructor", "code", "field"],
+            "properties": {
+              "constructor": {"type": "string", "minLength": 1},
+              "code": {"type": "string", "maxLength": 80, "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"},
+              "field": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]*$"}
+            }
+          }
+        },
         "claims": {
           "type": "array", "minItems": 1, "maxItems": 32,
           "items": {

@@ -443,6 +443,20 @@ test("Lean-produced checked records retain refined fields without weakening inpu
 			, predicate: { kind: "checked-record", constructor: "Sample.mkPacket" }
 		};
 		assert.equal(validateElaboratedMetadata(report, request), true);
+		const item = report.modules[0].declarations[0];
+		const label = { constructor: "Sample.mkPacket", code: "packet.invalid", field: "payload" };
+		item.rejections = [label];
+		assert.equal(validateElaboratedMetadata(report, request), true);
+		for(const invalid of [
+			[], [label, label], [{ ...label, field: "proof" }]
+			, [{ ...label, constructor: "Sample.notSelected" }]
+			, [{ ...label, code: "validation.fin" }], [{ ...label, field: "__proto__" }]
+			, [{ ...label, parameters: { raw: "secret" } }]
+		]) {
+			item.rejections = invalid;
+			assert.throws(() => validateElaboratedMetadata(report, request)
+				, { code: "invalid-elaborated-metadata" });
+		}
 	}
 	{
 		const { request, report } = sample();

@@ -95,6 +95,34 @@ In the separate `checkedrecords` example, `width({ lo: 3n, hi: 10n })` returns `
 
 [See how dependent types enforce the rule](concepts/dependent-types.md).
 
+### Find the rejected field
+
+The [intervals example](../integrations/guarantees/intervals/Intervals.lean) names the field that failed its check. After installing the example’s npm archives, try this in a JavaScript module:
+
+```js
+import { width, widths } from "intervals";
+
+const valid = { lo: 3n, hi: 10n };
+const reversed = { lo: 10n, hi: 3n };
+
+try {
+  widths([[], [valid, valid, reversed]]);
+} catch (error) {
+  if (error.kind !== "validation" || error.code !== "interval.reversed") {
+    throw error;
+  }
+  console.log(error.argument, error.path); // 0, [1, 2, "hi"]
+}
+
+console.log(width(valid)); // 7n
+```
+
+Count from zero. The error points into the first argument, then the second row, the third interval, and its upper endpoint. Calling `width(reversed)` directly gives the shorter path `["hi"]`. The application chooses how to explain the problem to the user.
+
+The package doesn’t include either endpoint in the error. Its `parameters` object is empty here. A fixed `Fin` limit can appear as a decimal string in `parameters.bound`.
+
+New npm builds report `validation.rejected` when a checked record’s constructor returns `none` without a [specific label](lean/existing-package.md#name-a-rejected-input). Older packages may have only an error message. Don’t interpret the number 5 in that message as a failed input check. Missing fields, copy limits, and runtime failures need separate handling.
+
 ### Synchronous Lean IO
 
 Install the component normally. Its declared dependency loads the shared

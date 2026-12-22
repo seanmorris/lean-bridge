@@ -68,6 +68,37 @@ const depthCheck = depth => {
  */
 export const compileComponentRecursiveCodec = descriptor => {
 	const { graph, resolve } = compileComponentCopiedGraph(descriptor);
+	// Check a rejection against the encoded argument, without reading host
+	// properties twice. In particular, do not accept erased proof fields, absent
+	// variant arms, or array positions beyond the end of this particular input.
+	const acceptsPath = (data, slot, path) => {
+		if(path.length > componentRecursiveLimits.valueDepth) return false;
+		let type = graph.root;
+		for(const part of path)
+		{
+			type = resolve(type);
+			if(type.kind === "primitive") return false;
+			const kind = kindOf(type), flags = data.getUint32(slot + 4, true);
+			const branch = kind === "variant" ? flags >>> 2 : flags & 1;
+			const children = layout(type, kind, branch);
+			const count = data.getUint32(slot + 12, true);
+			if(children.count !== null && count !== children.count) return false;
+			let index = part;
+			if(sequence(kind))
+			{
+				if(!Number.isSafeInteger(index) || index < 0 || index >= count) return false;
+			}
+			else
+			{
+				index = 0;
+				while(index < count && children.key(index) !== part) ++index;
+				if(index === count) return false;
+			}
+			type = children.type(index);
+			slot = data.getUint32(slot + 8, true) + index * scalarSlotBytes;
+		}
+		return true;
+	};
 	const write = (module, slot, input, allocate, budget = createComponentRecursiveBudget()) => {
 		assertComponentRecursiveBudget(budget);
 		budget.reserve(1); budget.charge(scalarSlotBytes);
@@ -194,7 +225,8 @@ export const compileComponentRecursiveCodec = descriptor => {
 		return result.value;
 	};
 	return Object.freeze({
-		graph, write, read: (module, slot, budget) => read(module, slot, budget)
+		graph, write, acceptsPath
+		, read: (module, slot, budget) => read(module, slot, budget)
 		, readOwned: (module, slot, budget, claim) => {
 			if(typeof claim !== "function") throw new TypeError("Recursive output needs its native allocation receipt");
 			return read(module, slot, budget, claim);

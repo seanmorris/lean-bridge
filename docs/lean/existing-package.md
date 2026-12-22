@@ -405,6 +405,22 @@ reproduce across two builds and install offline after author/build deletion.
 These runs do not establish browser or reviewed inheritance, other native hosts,
 or configured generic function specializations over inherited records.
 
+### Name a rejected input
+
+The [interval example](../../integrations/guarantees/intervals/Intervals.lean) rejects an interval when its upper endpoint is smaller than its lower endpoint. A form can highlight the upper endpoint if it knows which field to mark.
+
+Add a definition named after the checked constructor, followed by `.rejection`:
+
+```lean
+def make.rejection : String × String := ("interval.reversed", "hi")
+```
+
+The first string is a stable code for the application. The second names a public input to `make`. Use two string literals. You can’t name an erased proof such as `ordered`. Reserve codes beginning with `validation.` for Lean Bridge.
+
+This label applies to **every** `none` from that constructor. If several checks can fail, choose a code that describes them all or leave out the definition. New npm builds report `validation.rejected` for an unlabeled checked record. The label is the author’s explanation, not a theorem about why the check failed.
+
+[Handle a rejected interval in JavaScript](../javascript-typescript.md#find-the-rejected-field).
+
 ### Connect a theorem to an export
 
 Start with the [interval bug](../concepts/dependent-types.md#the-constructor-keeps-both-endpoints). Checking the endpoints and measuring the width are two different jobs. A theorem about one does not establish that the other works.

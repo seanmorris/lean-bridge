@@ -4,9 +4,31 @@
     "Intervals"
   ],
   "exports": [
-    "Intervals.width"
+    "Intervals.width",
+    "Intervals.widths"
   ],
   "contracts": {
+    "Intervals.widths": {
+      "parameters": [{
+        "ownership": "copy",
+        "lifetime": null,
+        "refinement": {
+          "kind": "array",
+          "arguments": [{
+            "kind": "array",
+            "arguments": [{
+              "kind": "checked-record",
+              "name": "Intervals.Interval",
+              "constructor": "Intervals.make",
+              "fields": [
+                { "name": "lo", "refinement": null },
+                { "name": "hi", "refinement": null }
+              ]
+            }]
+          }]
+        }
+      }]
+    },
     "Intervals.width": {
       "parameters": [
         {

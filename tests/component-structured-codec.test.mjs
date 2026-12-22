@@ -21,7 +21,6 @@ import { generateJavaScriptPackage } from "../src/backends/javascript/generate.m
 import { sha256 } from "../src/capsule/node.mjs";
 import { readFile } from "node:fs/promises";
 import { readTypeSurface, typeSurfaceCells } from "../src/adoption/type-surface.mjs";
-import { assertRecursiveSourceHistory } from "./helpers/recursive-source-history.mjs";
 
 const primitive = name => ({ kind: "primitive", name });
 const apply = (constructor, ...args) => ({ kind: "apply", constructor, arguments: args });
@@ -855,6 +854,62 @@ test("recursive checked failures expose only bounded authenticated diagnostics",
 	}
 });
 
+const rejectionCall = (f, text, argument = 1) => {
+	const interval = {
+		id: "lean:Intervals.Interval", kind: "record", erased: ["ordered"]
+		, fields: ["lo", "hi"].map(name => ({ name, type: u32 }))
+	};
+	const rows = apply("array", apply("array", { kind: "named", id: interval.id }));
+	const operation = frame => diagnosticFailure(f, frame, text, () => {
+		f.view().setUint32(frame + 16, 0xfffffffe, true);
+		f.view().setUint32(frame + 20, argument, true);
+	});
+	const call = compileComponentCopiedCall(f.module, operation
+		, { parameters: [u32, rows], result: strings }, f.poison, 8, [interval]);
+	return () => call([42, [[], [{ lo: 5000001, hi: 3 }]]]);
+};
+
+test("validation preserves public positions and never attaches input values to errors", () => {
+	const f = arenaFixture();
+	for(const [location, code, path] of [
+		["[1][0].hi", "interval.reversed", [1, 0, "hi"]]
+		, ["[1][0]", "validation.rejected", [1, 0]]
+	]) {
+		const text = JSON.stringify(["widths.rows", location, "Intervals.make", code, {}]);
+		assert.throws(rejectionCall(f, text), error => {
+			assert.deepEqual({ ...error }, {
+				kind: "validation", status: 5, argument: 1, code, path, parameters: {}
+			});
+			assert.ok(Object.isFrozen(error.path) && Object.isFrozen(error.parameters));
+			assert.equal(error.message, `widths.rows${location} was rejected by Intervals.make`);
+			return true;
+		});
+	}
+	const fin = JSON.stringify(["widths.rows", "[1][0].hi", null, "validation.fin", { bound: "3" }]);
+	assert.throws(rejectionCall(f, fin), error => error.parameters.bound === "3");
+	const noDetails = arenaCall(f, frame => { f.view().setUint32(frame + 8, 5, true); return 5; });
+	assert.throws(() => noDetails([]), error => !error.kind && !error.code && !error.path);
+	assert.deepEqual(arenaCall(f, frame => { f.output(frame); return 0; })([]), ["A", ""]);
+	assert.equal(f.state().poisoned, false);
+});
+
+test("malformed validation details cannot expose private fields or impersonate another failure", () => {
+	const label = (path, code = "interval.reversed", parameters = {}) =>
+		JSON.stringify(["widths.rows", path, "Intervals.make", code, parameters]);
+	for(const [text, position] of [
+		["not JSON"], ["[]"], [label("[1][0].ordered")], [label("[1][0].__proto__")]
+		, [label("[1][0].hi", "validation.ownership")]
+		, [label("[1][0].hi", "bad code")]
+		, [label("[1][0].hi", "interval.reversed", { actual: 5000001 })]
+		, [label("[1][0].hi"), 2], [label("[0][0].hi")], [label("[01][0]")]
+		, [label("[1][0].hi.")], [label("[1][0].hi[0]")]
+	]) {
+		const f = arenaFixture();
+		assert.throws(rejectionCall(f, text, position), /Invalid component copied failure diagnostic/u);
+		assert.deepEqual(f.state(), { clears: 0, frees: 0, poisoned: true });
+	}
+});
+
 test("recursive traps, invalid status and frame corruption retire the heap without freeing it", () => {
 	for(const action of [
 		() => { throw new WebAssembly.RuntimeError("injected trap"); }
@@ -942,6 +997,7 @@ test("public recursive loader shares heap retirement and recovers from symbol al
 });
 
 test("recursive npm evidence binds installed archives to both source paths and every browser context", async () => {
+	const { assertRecursiveSourceHistory } = await import("./helpers/recursive-source-history.mjs");
 	const record = JSON.parse(await readFile("docs/evidence/npm-recursive-callable-repair-20260922.json"));
 	assert.equal(record.baseline.path, "docs/evidence/npm-recursive-20260922.json");
 	assert.equal(record.baseline.sha256, "edbf2bcd8e330cf42cbbf1d9e9a1c9eb9ad0ab7c89fe5afa2329bffdde397212");

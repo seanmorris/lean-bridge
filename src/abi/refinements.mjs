@@ -5,6 +5,29 @@
  */
 
 /**
+ * Only static public labels may travel with a failed checked constructor.
+ *
+ * @param reasons - Literal constructor labels extracted from Lean.
+ */
+export const assertRejectionLabels = reasons => {
+	const seen = new Set();
+	if(!Array.isArray(reasons) || !reasons.length) throw new TypeError("Missing rejection labels");
+	for(const item of reasons)
+	{
+		if(!item || Object.keys(item).sort().join(",") !== "code,constructor,field"
+			|| !Object.hasOwn(item, "constructor") || typeof item.constructor !== "string"
+			|| !/^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)*$/u.test(item.constructor)
+			|| seen.has(item.constructor) || typeof item.code !== "string" || item.code.length > 80
+			|| !/^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/u.test(item.code)
+			|| item.code.startsWith("validation.") || typeof item.field !== "string"
+			|| !/^[A-Za-z][A-Za-z0-9_]{0,127}$/u.test(item.field)
+			|| ["prototype", "constructor"].includes(item.field))
+			throw new TypeError("Invalid checked constructor rejection label");
+		seen.add(item.constructor);
+	}
+};
+
+/**
  * Match per-use predicate trees to erased transport types. Nominal choices need the
  * enclosing document's definitions; shared nominal extensions remain Fin-only.
  *

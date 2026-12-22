@@ -37,6 +37,22 @@ const finBoundLimbs = bound => {
 };
 
 /**
+ * Finish the v1 wire tuple [root, location, constructor, code, parameters].
+ * Only compiler literals enter the suffix; an array index is the only dynamic data.
+ *
+ * @param tree - Rejected leaf.
+ * @param labels - Optional static labels from Lean.
+ */
+export const rejectionSuffix = (tree, labels) => {
+	const fin = tree.kind === "fin";
+	const reason = !fin && labels?.find(item => item.constructor === tree.constructor);
+	const code = fin ? "validation.fin" : reason?.code ?? "validation.rejected";
+	const parameters = fin ? { bound: tree.bound } : {};
+	return (reason ? `.${reason.field}` : "") + '",'
+		+ JSON.stringify([fin ? null : tree.constructor, code, parameters]).slice(1);
+};
+
+/**
  * Render bounded first-error diagnostics for selected recursive inputs.
  *
  * @param options - Authenticated recursive ABI and compiler selections.
@@ -76,9 +92,10 @@ export const componentRecursiveDiagnostics = ({
 	if(!normalized.sites.some(item => item.refinements.parameters
 		.some(tree => contains(tree, "checked-record")))) return null;
 	const appendText = (value, indent = "  ") =>
-		`${indent}if (!crd_text(${JSON.stringify(value)}, sizeof(${JSON.stringify(value)}) - 1)) return 5;`;
-	const reject = value => {
-		const literal = JSON.stringify(value);
+		`${indent}if (!crd_text(${JSON.stringify(value)}, sizeof(${JSON.stringify(value)}) - 1)) return crd_overflow();`;
+	const reject = (tree, symbol) => {
+		const labels = exports.find(item => item.symbol === symbol)?.rejections;
+		const literal = JSON.stringify(rejectionSuffix(tree, labels));
 		return `crd_reject(${literal}, sizeof(${literal}) - 1)`;
 	};
 	const scoped = (segments, call, indent = "  ") => {
@@ -87,7 +104,7 @@ export const componentRecursiveDiagnostics = ({
 			`${indent}uint32_t ${mark} = crd_length;`
 			, ...segments.map(segment => typeof segment === "string"
 				? appendText(segment, indent)
-				: `${indent}if (!crd_index(${segment.index})) return 5;`)
+				: `${indent}if (!crd_index(${segment.index})) return crd_overflow();`)
 			, `${indent}uint32_t ${status} = ${call};`
 			, `${indent}if (${status}) return ${status};`
 			, `${indent}crd_restore(${mark});`
@@ -136,7 +153,7 @@ export const componentRecursiveDiagnostics = ({
 					, `static const uint32_t ${constant}[${limbs.length}] = {${limbs.map(
 						limb => `0x${limb.toString(16)}u`).join(", ")}};`);
 				lines.push(`  if (!crd_fin_below(slot, ${limbs.length ? constant : "NULL"}, ${limbs.length}))`
-					, `    return ${reject(` must be bigint below ${tree.bound}`)};`);
+					, `    return ${reject(tree, symbol)};`);
 			}
 		}
 		else if(tree.kind === "subtype")
@@ -147,7 +164,7 @@ export const componentRecursiveDiagnostics = ({
 				const validator = `${symbol}_graph_refinement_${parameter}_${leaf}`;
 				validators.add(`extern uint8_t ${validator}(lean_object *);`);
 				lines.push(`  if (!${validator}(${walker(type)}_decode(slot)))`
-					, `    return ${reject(` was rejected by ${tree.constructor}`)};`);
+					, `    return ${reject(tree, symbol)};`);
 			}
 		}
 		else if(tree.kind === "checked-record")
@@ -167,7 +184,7 @@ export const componentRecursiveDiagnostics = ({
 				const validator = `${symbol}_graph_refinement_${parameter}_${leaf}`;
 				validators.add(`extern uint8_t ${validator}(lean_object *);`);
 				lines.push(`  if (!${validator}(${walker(type)}_decode(slot)))`
-					, `    return ${reject(` was rejected by ${tree.constructor}`)};`);
+					, `    return ${reject(tree, symbol)};`);
 			}
 		}
 		else if(tree.kind === "record")
@@ -246,7 +263,7 @@ export const componentRecursiveDiagnostics = ({
 					? parameter : `arg${index}`;
 				return tree && contains(tree, "checked-record") && contains(tree, mode) ? {
 					index
-					, root: `${item.bindingId.slice(item.bindingId.lastIndexOf(".") + 1)}.${parameterName}`
+					, root: `${item.bindingId.split(/[.:]/u).at(-1)}.${parameterName}`
 					, name: helper(mode, tree, signature.parameters[index], item.symbol, index)
 				} : null;
 			}).filter(Boolean);
@@ -257,8 +274,8 @@ export const componentRecursiveDiagnostics = ({
 	const support = `
 enum { CRD_MESSAGE_LIMIT = 16384, CRD_KIND = UINT32_MAX };
 static char crd_message[CRD_MESSAGE_LIMIT + 1];
-static uint32_t crd_length;
-static inline void crd_reset(void) { crd_length = 0; crd_message[0] = 0; }
+static uint32_t crd_length, crd_argument, crd_kind;
+static inline void crd_reset(void) { crd_kind = CRD_KIND - 1u; crd_length = 0; crd_message[0] = 0; }
 static inline void crd_restore(uint32_t mark) { crd_length = mark; crd_message[mark] = 0; }
 static inline int crd_text(const char *text, uint32_t length) {
   if (length > CRD_MESSAGE_LIMIT - crd_length) return 0;
@@ -275,7 +292,8 @@ static inline int crd_index(uint32_t value) {
 }
 static inline uint32_t crd_overflow(void) {
   static const char overflow[] = "Refinement diagnostic exceeds 16 KiB";
-  crd_reset(); (void)crd_text(overflow, sizeof(overflow) - 1); return 5;
+  crd_reset(); crd_kind = CRD_KIND; crd_argument = 0;
+  (void)crd_text(overflow, sizeof(overflow) - 1); return 5;
 }
 static inline uint32_t crd_reject(const char *suffix, uint32_t length) {
   if (!crd_text(suffix, length)) return crd_overflow();
@@ -290,7 +308,7 @@ static inline int crd_fin_below(bridge_scalar_slot const *slot, const uint32_t *
   return 0;
 }
 static inline uint32_t crd_frame_failure(bridge_scalar_frame *frame) {
-  frame->result.kind = CRD_KIND; frame->result.flags = 0;
+  frame->result.kind = crd_kind; frame->result.flags = crd_argument;
   frame->result.bits = ((uint64_t)crd_length << 32) | (uint32_t)(uintptr_t)crd_message;
   frame->status = 5; return 5;
 }

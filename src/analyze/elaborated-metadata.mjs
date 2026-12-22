@@ -10,6 +10,7 @@ import { validateNativeType, validateOwnedNativeType } from "./native-types.mjs"
 import { validateCopiedMetadataGraph } from "./copied-metadata-graph.mjs";
 import { exportContractFor, exportContractProblem, validateExportConfiguration } from "./export-configuration.mjs";
 import { defaultValueTypeProblem } from "../binding-ir/default-value.mjs";
+import { assertRejectionLabels } from "../abi/refinements.mjs";
 
 const fail = message => { throw Object.assign(new Error(message), { code: "invalid-elaborated-metadata" }); };
 const checkedRecordDefinition = (value, references) => {
@@ -37,6 +38,31 @@ const closed = (value, keys) => {
 const text = value => typeof value === "string" && value.length > 0;
 const same = (left, right) => canonicalJson(left) === canonicalJson(right);
 const ordered = values => Array.isArray(values) && values.every(text) && same(values, [...new Set(values)].sort());
+const validateRejections = declaration => {
+	if(!declaration.selected || declaration.projection?.status !== "supported")
+		fail("Only selected constructors can label a rejection");
+	try
+	{ assertRejectionLabels(declaration.rejections); }
+	catch
+	{ fail("Invalid checked constructor rejection label"); }
+	const unmatched = new Map(declaration.rejections.map(item => [item.constructor, item.field]));
+	const visit = (value, references = new Map()) => {
+		if(!value || typeof value !== "object") return;
+		if(["graph", "owned-graph"].includes(value.kind))
+			references = new Map(value.types.map(type => [type.name, type]));
+		if(value.kind === "refinement" && value.predicate?.kind === "checked-record")
+		{
+			const name = value.predicate.constructor;
+			const record = checkedRecordDefinition(value.base, references);
+			if(unmatched.has(name) && record?.fields?.some(field => field.name === unmatched.get(name)))
+				unmatched.delete(name);
+		}
+		for(const child of Object.values(value)) visit(child, references);
+	};
+	visit(declaration.projection);
+	if(unmatched.size) fail("Rejection label requires a public checked record field");
+};
+
 /**
  * Check the correspondence with the original request before a claim can
  * reach any package. Only a fresh Lean run establishes the propositions.
@@ -175,8 +201,9 @@ export const validateElaboratedMetadata = (report, request) => {
 		for(const declaration of module.declarations)
 		{
 			const selection = selections.get(declaration.identity);
-			closed(declaration, ["identity", "kind", "visibility", "selected", "source", "documentation", "typeExpression", "parameters", "resultExpression", "effects", "theoremReferences", "projection", ...(exportContractFor(request.contracts, declaration.identity)?.claims ? ["claims"] : []), ...(selection ? ["specialization"] : [])]);
+			closed(declaration, ["identity", "kind", "visibility", "selected", "source", "documentation", "typeExpression", "parameters", "resultExpression", "effects", "theoremReferences", "projection", ...(declaration.rejections === undefined ? [] : ["rejections"]), ...(exportContractFor(request.contracts, declaration.identity)?.claims ? ["claims"] : []), ...(selection ? ["specialization"] : [])]);
 			if(declaration.claims !== undefined) claimEvidence(declaration, request);
+			if(declaration.rejections !== undefined) validateRejections(declaration);
 			if(selection)
 			{
 				const specialization = declaration.specialization;

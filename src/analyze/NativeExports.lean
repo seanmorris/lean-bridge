@@ -1948,6 +1948,35 @@ partial def claimNotation (e : Expr) : MetaM String := do
     return s!"({lhs} {symbol} {rhs})"
   return (← ppExpr e).pretty
 
+private partial def checkedConstructors (value : Json) : List String :=
+  match value with
+  | .obj fields =>
+    if (value.getObjValAs? String "kind").toOption == some "checked-record" then
+      (value.getObjValAs? String "constructor").toOption.toList
+    else fields.toList.flatMap fun (_, child) => checkedConstructors child
+  | .arr children => children.toList.flatMap checkedConstructors
+  | _ => []
+
+/-- A constructor may label its sole rejection with two string literals. Never
+evaluate user code, read values, or expose the record's erased proof fields. -/
+def attachRejections (item : Json) : MetaM Json := do
+  unless (item.getObjValAs? Bool "selected").toOption == some true do return item
+  let projection ← ofExcept <| item.getObjVal? "projection"
+  let mut reasons := #[]
+  for constructor in (checkedConstructors projection).eraseDups do
+    let name := constructor.toName ++ `rejection
+    let some info := (← getEnv).find? name | continue
+    let some value := info.value? | throwError "{name} must be a literal pair"
+    unless value.isAppOfArity ``Prod.mk 4 do throwError "{name} must be a literal pair"
+    let .lit (.strVal code) := value.getAppArgs[2]! | throwError "{name} needs a literal code"
+    let .lit (.strVal field) := value.getAppArgs[3]! | throwError "{name} needs a literal field"
+    let ctor ← getConstInfo constructor.toName
+    forallTelescopeReducing ctor.type fun args _ => do
+      unless ← args.anyM (fun arg => do return (← arg.fvarId!.getDecl).userName.toString == field) do
+        throwError "{name} must name a public constructor input"
+    reasons := reasons.push <| obj [("constructor", str constructor), ("code", str code), ("field", str field)]
+  return if reasons.isEmpty then item else item.setObjVal! "rejections" (toJson reasons)
+
 def attachClaims (request : Request) (context : MetadataContext) (item : Json) : MetaM Json := do
   let identity ← ofExcept <| item.getObjValAs? String "identity"
   let some selection := request.contracts.bind (fun contracts =>
@@ -2096,6 +2125,7 @@ def extractMetadata (request : Request) (parentAliases : Option (IO.Ref ParentAl
           diagnostics := diagnostics.push <| diagnostic "extractor-failure" "missing-source-position"
             s!"Lean supplied no source range for {selection.declaration}" source.name (some selection.name)
     if request.contracts.isSome then
+      items ← items.mapM attachRejections
       items ← items.mapM (attachClaims request context)
     let imports := env.header.moduleData[moduleIndex.toNat]!.imports.map (·.module.toString)
       |>.toList |>.mergeSort (· < ·) |>.eraseDups |>.toArray

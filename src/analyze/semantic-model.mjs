@@ -334,6 +334,7 @@ const lowerSemanticModel = ({ metadata, request, component, elaborationSha256, i
 				, extensions: { "lean-lang.org/theorem-references": item.theoremReferences
 					, ...parameterNameExtension(item, contract)
 					, ...(item.claims ? { "lean-lang.org/checked-claims": claimEvidence(item, request) } : {})
+					, ...(item.rejections ? { "lean-lang.org/rejections": item.rejections } : {})
 					, "lean-lang.org/source-position": item.source
 					, ...(projection.erasedProofs ? { "lean-lang.org/erased-proofs": {
 						parameters: structuredClone(projection.erasedProofs) } } : {})

@@ -9,7 +9,7 @@ import { componentScalarTypes } from "../abi/component-scalars.mjs";
 import { compileComponentCopiedGraph, componentRecursiveLimits } from "../abi/component-recursive.mjs";
 import { componentRecursiveHelper, componentRecursiveTypes } from "./component-recursive-lean.mjs";
 import { hasComponentNominalRefinements } from "./component-refinement-mirrors.mjs";
-import { componentRecursiveDiagnostics } from "./component-recursive-diagnostics.mjs";
+import { componentRecursiveDiagnostics, rejectionSuffix } from "./component-recursive-diagnostics.mjs";
 import { componentDependentFinGuard } from "./component-dependent-fin.mjs";
 
 /**
@@ -225,7 +225,8 @@ export const generateComponentRecursiveAdapters = (abi, { exportFrames = true, e
 	if(diagnostics) lines.push(...diagnostics.helpers, "");
 	for(const item of exportFrames ? abi.exports : [])
 	{
-		const refinements = exports.find(value => value.bindingId === item.bindingId)?.refinements?.parameters ?? [];
+		const source = exports.find(value => value.bindingId === item.bindingId);
+		const refinements = source?.refinements?.parameters ?? [];
 		if(nominal) item.parameters.forEach((_, index) => lines.push(`extern uint8_t ${item.symbol}_fin_guard_${index}(lean_object *);`));
 		const cleanup = item.parameters.map((_, index) => `lean_dec(a${index});`).join(" ");
 		for(const [index, refinement] of refinements.entries()) if(refinement && refinement.kind !== "fin-parameter" && (nominalRefinements.length || refinement.kind !== "fin"))
@@ -235,10 +236,11 @@ export const generateComponentRecursiveAdapters = (abi, { exportFrames = true, e
 			const check = diagnosticPasses.find(pass => pass.mode === mode)
 				?.checked.find(candidate => candidate.index === index);
 			if(!check) return null;
-			const root = JSON.stringify(check.root);
+			const root = JSON.stringify(`[${JSON.stringify(check.root)},"`);
 			return [
 				`    ${cleanup} bridge_recursive_frame_clear(frame);`
 				, "    crd_reset();"
+				, `    crd_argument = ${index};`
 				, `    if (!crd_text(${root}, sizeof(${root}) - 1)) {`
 				, "      crd_overflow(); return crd_frame_failure(frame);"
 				, "    }"
@@ -280,7 +282,18 @@ export const generateComponentRecursiveAdapters = (abi, { exportFrames = true, e
 		});
 		for(const [index, refinement] of refinements.entries()) if(refinement && refinement.kind !== "fin-parameter" && (nominalRefinements.length || refinement.kind !== "fin"))
 		{
-			const details = diagnostic("constructor", index);
+			let details = diagnostic("constructor", index);
+			if(!details && ["checked-record", "subtype"].includes(refinement.kind))
+			{
+				const label = JSON.stringify('["","' + rejectionSuffix(refinement, source.rejections));
+				details = [
+					`    static const char rejection[] = ${label};`
+					, `    ${cleanup} bridge_recursive_frame_clear(frame);`
+					, `    frame->result.kind = UINT32_MAX - 1u; frame->result.flags = ${index};`
+					, "    frame->result.bits = ((uint64_t)(sizeof(rejection) - 1) << 32) | (uint32_t)(uintptr_t)rejection;"
+					, "    frame->status = 5; return 5;"
+				];
+			}
 			lines.push(`  lean_inc(a${index});`, details
 				? [`  if (!${item.symbol}_refinement_${index}(a${index})) {`
 					, ...details, "  }"].join("\n")
