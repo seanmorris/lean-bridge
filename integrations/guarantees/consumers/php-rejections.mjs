@@ -4,6 +4,7 @@ import { spawnSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { collectChecks, runtimeInventory } from "./rejection-inventory.mjs";
+import { phpControls } from "./php-controls.mjs";
 
 const profile = process.argv[2];
 assert.ok(["php-native", "php-wasm"].includes(profile));
@@ -12,40 +13,6 @@ const runner = fileURLToPath(new URL(wasm ? "php-wasm.mjs" : "php-names.mjs", im
 const roots = process.argv.slice(3);
 const packages = ["intervals", "borrow", "transfer", "callbacksubtypes"];
 assert.equal(roots.length, packages.length * 2, "Pass ordinary and reviewed releases for each example");
-
-const expected = (name, reviewed) => {
-	const base = { otherRoute: ["Error", 0], argument: ["TypeError", 0] };
-	if(name === "intervals")
-	{
-		const rejection = ["LeanIntervals\\LeanBridgeError", 1, "interval.reversed", ["hi"]];
-		return { ...base, parameter: reviewed ? "interval" : "value"
-			, "width.reversed": rejection
-			, "width.checked": rejection
-			, "width.recovery": "7" };
-	}
-	if(name === "callbacksubtypes")
-	{
-		const rejection = ["LeanCallbacksubtypes\\LeanBridgeError", 1];
-		return {
-			...base, parameter: reviewed ? "handler" : "callback"
-			, "call_host.fallback": [...rejection, "validation.callback.recovery", ["recovery"]]
-			, "call_host.before": 0
-			, "call_host.result": [...rejection, "validation.callback.result", ["result"]]
-			, "call_host.after": 1
-			, "call_host.recovery": "1"
-		};
-	}
-	const error = "LeanOwnedAggregates\\LeanBridgeError";
-	const borrow = name === "borrow";
-	return {
-		...base
-		, parameter: borrow ? reviewed ? "owner0" : "value" : reviewed ? "arg0" : "ticket"
-		, ...borrow ? { "transfer_ticket.borrow": [error, 1] } : {}
-		, "ticket.identity": true
-		, "ticket.expired": [error, 4]
-		, "ticket.retained": "42"
-	};
-};
 
 const run = (root, route, name, audit) => {
 	const args = [runner, root, route, name, ...audit ? ["--audit"] : []];
@@ -63,7 +30,7 @@ const inventory = await collectChecks(roots.map((root, index) => {
 		const prior = JSON.parse(await readFile(url, "utf8")).find(row => row.route === route);
 		assert.ok(prior);
 		const report = run(root, route, name, true);
-		const issues = [], observed = [], controls = expected(name, route === "reviewed");
+		const issues = [], observed = [], controls = phpControls(name, route === "reviewed");
 		const check = (label, rows) => {
 			const result = runtimeInventory(controls, rows);
 			issues.push(...result.issues.map(message => label + ": " + message));

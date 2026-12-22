@@ -9,6 +9,29 @@ Start with [intervals.mjs](intervals.mjs): the user edits the form, but the calc
 | [Transfer](transfer.mjs) | A rejected input leaves the ticket usable. A successful transfer consumes it once. |
 | [Callback](callbacksubtypes.mjs) | Checking a callback does not run it. A bad reply fails at call time, and the next valid call succeeds. |
 
+## Check the recorded results offline
+
+To compare the saved results across all 17 profiles, run these tests
+from the repository root:
+
+```sh
+node --test --test-concurrency=1 \
+  integrations/guarantees/consumers/rejection-inventory.test.mjs \
+  integrations/guarantees/consumers/installed-rejections.test.mjs
+```
+
+The [cross-profile check](installed-rejections.test.mjs) pairs the ordinary
+and reviewed examples and checks their recorded calls against the installed
+clients. It uses receipt hashes where available. The original WIT interval
+client recorded archive and consumer hashes instead. The tests also change
+copies of results in memory to make sure missing checks, renamed arguments,
+and incorrect ticket identities are caught.
+
+This checks the records, not a new build. To reproduce a result, use its
+language section below. The examples differ by language. For instance,
+the C++ compiler can reject an attempt to copy a token, while PHP checks
+arguments when the program runs.
+
 ## Reproduce the checks
 
 From the repository root, use Node 22, npm, a configured component build backend, and the prepared JavaScript runtime containing `main.mjs` and `main.wasm`. Choose a new output directory. The build creates four ordinary packages from export settings and four from reviewed interfaces.
