@@ -159,6 +159,8 @@ export const compileCopiedGraphPackageModel = (ir, targets, { refinementDiagnost
 export const generateCopiedGraphPackage = (ir, targets, { refinementDiagnostics = false } = {}) => {
 	const model = compileCopiedGraphPackageModel(ir, targets, { refinementDiagnostics })
 		, { layout, prefix: p } = model;
+	const declarationsById = new Map(ir.declarations.map(d => [d.id, d]));
+	const current = ir.declarations.some(d => d.source.extensions[parameterNamesKey]);
 	const files = { [`include/detail/${p}-status.h`]: statusHeader(p, refinementDiagnostics) };
 	if(targets.includes("c"))
 	{
@@ -169,8 +171,6 @@ export const generateCopiedGraphPackage = (ir, targets, { refinementDiagnostics 
 		declarations.push(`${p}_status ${p}_gmp_initialize(${p}_error *error);`);
 		definitions.push(`${p}_status ${p}_gmp_initialize(${p}_error *error) { return ${p}_graph_finish(${p}_graph_initialize(), error); }`);
 		aliases.push(`static inline ${p}_status ${p}_initialize(${p}_error *error) { return ${p}_gmp_initialize(error); }`);
-		const declarationsById = new Map(ir.declarations.map(d => [d.id, d]));
-		const current = ir.declarations.some(d => d.source.extensions[parameterNamesKey]);
 		for(const root of layout.roots)
 		{
 			const params = root.parameters.map(id => nodes.get(id)), result = nodes.get(root.result), unit = result.ref.name === "unit";
@@ -220,9 +220,18 @@ export const generateCopiedGraphPackage = (ir, targets, { refinementDiagnostics 
 		for(const root of layout.roots)
 		{
 			const params = root.parameters.map(id => nodes.get(id)), result = nodes.get(root.result), unit = layout.nodes.find(node => node.id === root.result).ref.name === "unit", field = root.name.slice(p.length + 1);
-			wrappers.push(`inline ${unit ? "void" : result.name} ${field}(${params.map((node, i) => `const ${node.name}& a${i}`).join(", ")}) {`
+			const declaration = declarationsById.get(root.bindingId);
+			const slots = publicSlots(declaration, p, false, ["std", "detail", "boost", "result", "failure", "status", "specific", "intptr_t", "uintptr_t"]);
+			const names = slots ?? params.map((_, i) => "a" + i);
+			const type = node => current ? node.spelling : node.name;
+			if(slots || (current && !params.length)) wrappers.push(publicComment(ir, declaration, names, [
+				...names.map(name => "@param " + name + " Read during the call.")
+				, ...unit ? [] : ["@return An independent copy of the result."]
+				, "@throws Error for an invalid value, an exceeded limit, or a native failure."
+			]));
+			wrappers.push(`inline ${unit ? "void" : type(result)} ${field}(${params.map((node, i) => `const ${type(node)}& ${names[i]}`).join(", ")}) {`
 				, "  try {"
-				, `    auto result = detail::graph_call_${field}(detail::${root.name}_graph${params.map((_, i) => `, a${i}`).join("")});`
+				, `    auto result = detail::graph_call_${field}(detail::${root.name}_graph${names.map(name => ", " + name).join("")});`
 				, `    if (!detail::${p}_graph_ready()) detail::graph_fail(5, "Lean runtime retired during output conversion");`
 				, unit ? "    (void)result;" : "    return result;"
 				, "  } catch (const detail::GraphConversionError& failure) {"

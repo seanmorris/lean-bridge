@@ -746,7 +746,10 @@ containers, and `Box<T>` where a recursive field needs indirection. Copying a bo
 duplicates its contents. Variant constructors remain named types; inspect their
 `value` member with `std::get`, `std::holds_alternative`, or `std::visit`.
 
-For the recursive acceptance package:
+The [recursive example package](../../integrations/guarantees/consumers/cpp-graph.mjs)
+includes a chain called `Spine`. A link (`SpineNext`) points to the rest
+of the chain. The last link (`SpineLeaf`) holds a number. This example
+passes a two-link chain to Lean and reads the number from the returned copy:
 
 ```cpp
 #include <recursive.hpp>
@@ -762,8 +765,10 @@ int main() {
 ```
 
 The package loads its shared Lean runtime automatically. Results own independent
-copies, including exact Boost integers. Required empty boxes reject; nested
-options preserve `None` versus `Some(None)`.
+copies, including exact Boost integers. In `recursive.hpp`, the comment
+above `spine` names the Lean input and explains who owns the result.
+Pass `api::SpineNext{}` without a next link and the call throws
+`api::Error`. Nested options preserve `None` versus `Some(None)`.
 
 Calls share limits of 128 levels, 262,144 visited nodes, and 16 MiB native copied
 storage across inputs and result. C++ conversion storage has a separate 16 MiB

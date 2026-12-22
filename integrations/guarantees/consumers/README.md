@@ -411,6 +411,30 @@ separate from its caller, and retries after a thrown exception.
 It also checks moved, closed, and wrong-thread functions.
 Compare the [recorded results](cpp-callbacks-evidence.json).
 
+## Check recursive C++ values
+
+```sh
+clients=integrations/guarantees/consumers
+node "$clients/build.mjs" "$work/cpp-graph" cpp recursive
+node "$clients/cpp-graph.mjs" "$work/cpp-graph"
+```
+
+Both routes compile the [chain example](../../../docs/consume/cpp.md#recursive-copied-values)
+and an [independent C++ client](../../../tests/fixtures/structured-types/recursive-installed.cpp).
+The client exercises deep copies, invalid inputs, and repeated calls.
+Compare the header and client hashes with the [recorded results](cpp-graph-evidence.json).
+
+To check C and C++ callbacks that share the same runtime, run:
+
+```sh
+LEAN_BRIDGE_CPP_RECURSIVE_CALLABLE_TEST=1 node --test tests/cpp-recursive-callable-package.test.mjs
+```
+
+The [combined results](cpp-recursive-callbacks-evidence.json) cover
+both authoring routes. The test removes the author project, relocates
+the installation, and runs the clients again without the archives.
+The allocation failure counts are faults injected to check cleanup.
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

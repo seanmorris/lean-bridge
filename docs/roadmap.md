@@ -162,6 +162,9 @@ The [C++ callback example](consume/cpp.md#find-out-why-a-callback-failed)
 shows how to tell a bad fallback from a bad reply and locate an invalid
 argument in a list passed to a function that Lean returned.
 
+The [C++ chain example](consume/cpp.md#recursive-copied-values)
+shows how to read a nested result and what happens if a link is missing.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

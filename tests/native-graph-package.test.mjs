@@ -70,6 +70,25 @@ test("recursive C names and cleanup instructions change only the public header",
 	assert.doesNotMatch(empty, /Inputs are borrowed/u);
 });
 
+test("C++ recursive functions document checked source slots without changing the ABI", () => {
+	const ir = nativeRecursiveReviewedIr();
+	const generate = () => generateCopiedGraphPackage(ir, ["cpp"]).files;
+	const legacy = generate(), path = "include/recursive.hpp";
+	assert.match(legacy[path], /tree\(const Tree& a0\)/u);
+	for(const d of ir.declarations)
+		if(d.parameters.length) d.source.extensions["lean-lang.org/parameter-names"] = d.parameters.map(p => p.name);
+	const join = ir.declarations.find(d => d.name === "joinTrees");
+	join.source.extensions["lean-lang.org/parameter-names"] = ["result", "detail"];
+	const current = generate();
+	assert.deepEqual(Object.keys(current).filter(key => current[key] !== legacy[key]), [path]);
+	assert.match(current[path], /tree\(const Tree& value0\)/u);
+	assert.match(current[path], /join_trees\(const Tree& result_, const Tree& detail_\)/u);
+	assert.match(current[path], /@param result_ Read during the call\./u);
+	const empty = current[path].split(" empty(")[0].split("/**").at(-1);
+	assert.match(empty, /@return An independent copy/u);
+	assert.doesNotMatch(empty, /@param/u);
+});
+
 test("public graph headers compile and C++ maps bridge failures without losing retirement", { timeout: 120_000 }, async t => {
 	const directory = await mkdtemp(join(tmpdir(), "lean-bridge-graph-headers-"));
 	t.after(() => rm(directory, { recursive: true, force: true }));
