@@ -36,8 +36,8 @@ yourself:
 LEAN_BRIDGE_BUILD_BACKEND=host node --test tests/owned-subtype-perl-packaging.test.mjs
 ```
 
-Without it, the build runs in Docker or Nix. PHP-Wasm, which has no isolated
-build yet, stops with `isolated-build-unavailable`.
+Without it, the build runs in Docker or Nix. PHP-Wasm with tasks or host
+imports, which has no isolated build yet, stops with `isolated-build-unavailable`.
 
 CI declares the host on each step that compiles with host tools, never for a
 whole workflow. Those steps also set `LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND=1`,

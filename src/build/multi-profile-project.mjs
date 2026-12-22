@@ -127,6 +127,8 @@ export const assertProfileApiAgreement = ({ intent, configurationSha256, wasmPla
  * @param options.buildWasm - Canonical single-profile build entry point.
  * @param options.buildNative - Native member build: the locked native engine for an isolated
  * request, or the host build by default.
+ * @param options.buildPhpWasm - PHP-Wasm member build: the locked PHP-Wasm engine for an isolated
+ * request, or the host build by default.
  * @param options.nativeTargets - Native packages sharing the native compilation.
  * @param options.wasmTargets - Independently compiled npm and/or PHP-Wasm profiles.
  */
@@ -134,6 +136,7 @@ export const buildMultiProfileProject = async ({
 	projectRoot, engineRoot, outputRoot
 	, environment, runner, cache, signal, onProgress, lakeSnapshot, buildWasm
 	, buildNative = buildNativeProject
+	, buildPhpWasm = buildPhpWasmProject
 	, nativeTargets = ["cpan"]
 	, wasmTargets = ["npm"]
 }) => {
@@ -167,7 +170,7 @@ export const buildMultiProfileProject = async ({
 		if(npmSelected) await buildWasm({ ...shared, engineRoot, runner, cache, targets: ["npm"], outputRoot: wasmRoot });
 		signal?.throwIfAborted();
 		const built = nativeTargets.length ? await buildNative({ ...shared, targets: nativeTargets, outputRoot: nativeRoot }) : null;
-		const php = phpSelected ? await buildPhpWasmProject({ ...shared, engineRoot, outputRoot: phpRoot }) : null;
+		const php = phpSelected ? await buildPhpWasm({ ...shared, engineRoot, outputRoot: phpRoot }) : null;
 		signal?.throwIfAborted();
 		const componentRoot = join(nativeRoot, "native/component"), bundleRoot = join(wasmRoot, "bundle");
 		const models = [];

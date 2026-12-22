@@ -245,6 +245,19 @@ test("a package set is reproduced twice in Docker or Nix and handed off as exact
   assert.deepEqual(effectsReport.builds.map(item => item.sharedRuntime), [runtime, runtime]);
   assert.deepEqual(JSON.parse(await readFile(effects.authorization, "utf8")).builds.map(item => item.sharedRuntime), [runtime, runtime]);
   assert.deepEqual(report.builds.map(item => item.sharedRuntime), [null, null], "a set without effects records no runtime");
+  assert.deepEqual(report.builds.map(item => item.phpWasmInputs), [null, null], "a set without PHP-Wasm records no compiler inputs");
+  // PHP-Wasm packages record the compiler input identity both builds used, and must agree.
+  const phpInputs = identity => async options => ({ ...await build(isolated)(options), phpWasmInputs: { identity } });
+  const phpOutput = join(handoff.root, "..", `gate-php-${process.pid}`);
+  t.after(() => rm(phpOutput, { recursive: true, force: true }));
+  const php = JSON.parse(await readFile((await run({ build: phpInputs("d".repeat(64)) }, phpOutput)).report, "utf8"));
+  assert.deepEqual(php.builds.map(item => item.phpWasmInputs.identity), ["d".repeat(64), "d".repeat(64)]);
+  let phpBuilds = 0;
+  const phpDriftOutput = join(handoff.root, "..", `gate-php-drift-${process.pid}`);
+  t.after(() => rm(phpDriftOutput, { recursive: true, force: true }));
+  await assert.rejects(run({ build: async options => phpInputs((phpBuilds += 1) === 1 ? "d".repeat(64) : "e".repeat(64))(options) }, phpDriftOutput),
+    error => error.code === "php-wasm-inputs-drift");
+  await assert.rejects(readFile(join(phpDriftOutput, "release-authorization.json")), error => error.code === "ENOENT");
   let pinned = 0;
   const runtimeDriftOutput = join(handoff.root, "..", `gate-runtime-drift-${process.pid}`);
   t.after(() => rm(runtimeDriftOutput, { recursive: true, force: true }));

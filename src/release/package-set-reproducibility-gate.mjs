@@ -132,8 +132,10 @@ export const runPackageSetReproducibilityGate = async ({
 				, transport: item.result.builder.run?.transport ?? null
 				, outputs: item.result.builder.identity?.definition?.outputs ?? null
 			}
-			// npm packages with effects embed the CLI's prepared runtime, pinned by hash.
+			// Prepared inputs the engines did not build, pinned in each request: the shared
+			// JavaScript runtime of npm packages with effects, and the PHP-Wasm compiler inputs.
 			, sharedRuntime: item.result.sharedRuntime ?? null
+			, phpWasmInputs: item.result.phpWasmInputs ?? null
 			, receiptSha256: item.receipt.receiptSha256 ?? null
 			, artifacts: item.inventory.size
 			, durationMs: item.durationMs
@@ -142,6 +144,11 @@ export const runPackageSetReproducibilityGate = async ({
 		if(canonicalJson(leftRuntime) !== canonicalJson(rightRuntime))
 			fail("shared-runtime-drift", "The two clean builds embedded different shared JavaScript runtimes", {
 				hint: "Run the dry run again with one installed Lean Bridge CLI and no LEAN_BRIDGE_RUNTIME_ROOT change between builds."
+			});
+		const [leftInputs, rightInputs] = report.builds.map(item => item.phpWasmInputs);
+		if(canonicalJson(leftInputs) !== canonicalJson(rightInputs))
+			fail("php-wasm-inputs-drift", "The two clean builds used different PHP-Wasm compiler inputs", {
+				hint: "Run the dry run again with one installed Lean Bridge CLI and no LEAN_BRIDGE_PHP_INPUTS change between builds."
 			});
 		report.artifacts = records(left.inventory);
 		report.differences = compareReleaseInventories(left.inventory, right.inventory).differences;

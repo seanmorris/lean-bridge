@@ -51,6 +51,7 @@ import { processBuildRunner } from "./process-runner.mjs";
 import { buildNativeProject, preflightNativeProject } from "./native-project.mjs";
 import { buildMultiProfileProject } from "./multi-profile-project.mjs";
 import { buildPhpWasmProject } from "./php-wasm-project.mjs";
+import { readVerifiedPhpWasmCompilerInputs } from "../release/php-wasm-compiler-inputs.mjs";
 import { buildOwnedJavaScriptProject, usesOwnedJavaScript } from "./javascript-wasm-owned-project.mjs";
 import { readExportConfiguration } from "../analyze/export-configuration.mjs";
 import { buildJavaScriptIOProject } from "./javascript-wasm-io-project.mjs";
@@ -78,7 +79,9 @@ export const buildRouteCapabilities = Object.freeze({
 	// Synchronous IO and host imports build in the npm effects engine; threaded tasks have no
 	// locked build yet and stop when an isolated build is asked for.
 	, "npm-effects": Object.freeze({ label: "An npm package with IO, tasks, or host imports", isolated: true, host: true })
-	, "php-wasm": Object.freeze({ label: "A PHP-Wasm package", isolated: false, host: true })
+	// Ordinary and owned PHP-Wasm build in the PHP-Wasm engine; tasks and host imports have no
+	// locked build yet and stop when an isolated build is asked for.
+	, "php-wasm": Object.freeze({ label: "A PHP-Wasm package", isolated: true, host: true })
 	, native: Object.freeze({ label: "A native package", isolated: false, host: true })
 	, "native-engine": Object.freeze({ label: "A package for a native language", isolated: true, host: true })
 	// A combined set builds each member in its own route, so it is isolated when every member
@@ -111,6 +114,7 @@ const routeOutputs = Object.freeze({
 	"primitive-npm": "component-build-engine"
 	, "owned-npm": "component-build-engine"
 	, "npm-effects": "npm-effects-build-engine"
+	, "php-wasm": "php-wasm-build-engine"
 	, "universal-fixture": "universal-release-bundle"
 });
 const lockedOutputsFor = (routes, targets) => [...new Set(routes.flatMap(route =>
@@ -350,6 +354,7 @@ const engineOutputs = Object.freeze({
 	, "native-build-engine-wit": "lean-bridge-native-engine-wit"
 	, "native-build-engine-full": "lean-bridge-native-engine-full"
 	, "npm-effects-build-engine": "lean-bridge-npm-effects-engine"
+	, "php-wasm-build-engine": "lean-bridge-php-wasm-engine"
 });
 
 const componentEngineInstallable = async (engineRoot, output = "component-build-engine") => {
@@ -1471,6 +1476,59 @@ const buildNpmEffectsInEngine = async ({ root, engine, outputRoot, environment, 
 };
 
 /**
+ * Build an ordinary or owned PHP-Wasm package in the locked PHP-Wasm engine. The compiler inputs
+ * (the prebuilt runtime and configured PHP headers) are the ones the installed CLI ships, or
+ * LEAN_BRIDGE_PHP_INPUTS; they go in beside the request, pinned by identity.
+ *
+ * @param root0 - Build request.
+ * @param root0.root - Source project root.
+ * @param root0.engine - Engine root holding the flake.
+ * @param root0.outputRoot - Absent output directory, or null for the default.
+ * @param root0.environment - Environment carrying the backend selection.
+ * @param root0.runner - Process runner for the engine.
+ * @param root0.signal - Abort signal.
+ * @param root0.onProgress - Progress observer.
+ */
+const buildPhpWasmInEngine = async ({ root, engine, outputRoot, environment, runner, signal, onProgress }) => {
+	const raw = ["LEAN_BRIDGE_PHP_SOURCE", "LEAN_BRIDGE_PHP_COPIED_RUNTIME", "LEAN_BRIDGE_PHP_LEAN_RUNTIME"].filter(name => environment[name] !== undefined);
+	if(raw.length)
+		fail("isolated-build-unavailable", `An isolated PHP-Wasm build uses prepared compiler inputs, not ${raw.join(", ")}`, {
+			hint: "Unset them, or set LEAN_BRIDGE_PHP_INPUTS to prepared PHP-Wasm compiler inputs."
+		});
+	const inputsRoot = environment.LEAN_BRIDGE_PHP_INPUTS ?? join(engine, "runtime/php-wasm");
+	const inputs = await readVerifiedPhpWasmCompilerInputs(inputsRoot, { signal }).catch(error => {
+		signal?.throwIfAborted();
+		fail("php-wasm-toolchain-unavailable", `The PHP-Wasm compiler inputs are unavailable: ${error.message}`, {
+			hint: "Use a Lean Bridge CLI that includes PHP-Wasm compiler inputs, or set LEAN_BRIDGE_PHP_INPUTS to them."
+		});
+	});
+	const output = await assertOutputIsAbsent({ projectRoot: root, outputRoot: outputRoot ?? join(root, "build/lean-bridge-php-wasm") });
+	const backend = await runLockedEngine({
+		root
+		, engine
+		, output
+		, environment
+		, runner
+		, signal
+		, onProgress
+		, kind: "lean-bridge-php-wasm-build-request"
+		, fields: { phpWasmInputs: { identity: inputs.identity } }
+		, engineOutput: "php-wasm-build-engine"
+		, message: "Building the PHP-Wasm package in the locked engine"
+		, stage: async directory => {
+			for(const [path, bytes] of inputs.files)
+			{
+				await mkdir(dirname(join(directory, "php-wasm-inputs", path)), { recursive: true });
+				await writeFile(join(directory, "php-wasm-inputs", path), bytes, { flag: "wx" });
+			}
+		}
+	});
+	const manifest = JSON.parse(await readFile(join(output, "php-wasm-release.json"), "utf8"));
+	// The compiler inputs are an input the engine did not build; the gate records them.
+	return Object.freeze({ ...manifest, output, targets: ["php-wasm"], backend, phpWasmInputs: Object.freeze({ identity: inputs.identity }) });
+};
+
+/**
  * Builds canonical project from validated inputs with deterministic output suitable for the isolated component build pipeline.
  *
  * @param root0 - Named inputs and dependency overrides used to build canonical project.
@@ -1574,6 +1632,13 @@ export const buildCanonicalProject = async ({
 		if(normalized.length === 1 && phpWasm)
 		{
 			const record=await readExportConfiguration(root,{signal});
+			const effects = record.configuration.taskExports?.length || record.configuration.asyncIterators?.length || record.configuration.hostImports;
+			if(policy.mode === "isolated" && effects)
+				fail("isolated-build-unavailable", "PHP-Wasm packages with tasks, async iterators, or host imports cannot be built in Docker or Nix yet", {
+					hint: "Set LEAN_BRIDGE_BUILD_BACKEND=host to build them with the local author SDK."
+				});
+			if(policy.mode === "isolated")
+				return finish(buildPhpWasmInEngine({ root, engine, outputRoot, environment, runner, signal, onProgress }));
 			if(record.configuration.taskExports?.length || record.configuration.asyncIterators?.length)
 				return finish(buildJavaScriptIOProject({projectRoot: root,engineRoot: engine,outputRoot,environment,runner,cache,signal,onProgress,lakeSnapshot,record,threaded: true,phpWasm: true,policy}));
 			if(record.configuration.hostImports)
@@ -1601,7 +1666,10 @@ export const buildCanonicalProject = async ({
 			, nativeTargets: normalized.filter(target => !["npm", "php-wasm"].includes(target))
 			, wasmTargets: normalized.filter(target => ["npm", "php-wasm"].includes(target))
 			, buildWasm: options => buildCanonicalProject({ ...options, recordIdentity: false })
-			, ...(policy.mode === "isolated" ? { buildNative: isolatedNative } : {}) }));
+			, ...(policy.mode === "isolated" ? {
+				buildNative: isolatedNative
+				, buildPhpWasm: options => buildPhpWasmInEngine({ root, engine, outputRoot: options.outputRoot, environment, runner, signal, onProgress })
+			} : {}) }));
 	}
 	if(ownedNpm)
 	{

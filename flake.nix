@@ -66,6 +66,7 @@
       packages = forAllSystems (pkgs:
         let
           wasmToolchain = import ./nix/wasm-toolchain.nix { inherit pkgs; };
+          phpWasmToolchain = import ./nix/php-wasm-toolchain.nix { inherit pkgs; };
           wasmtimeCapiArchive = pkgs.fetchurl {
             url = "https://github.com/bytecodealliance/wasmtime/releases/download/v42.0.1/wasmtime-v42.0.1-x86_64-linux-c-api.tar.xz";
             hash = "sha256-IJekc1GRikRrJsfmX0hyePY7yUdZG3GJfbVHzZDAUII=";
@@ -170,6 +171,7 @@
           coreSourceBoundary = builtins.fromJSON (builtins.readFile ./nix/core-source-boundary.json);
           componentEngineSourceBoundary = builtins.fromJSON (builtins.readFile ./nix/component-engine-source-boundary.json);
           npmEffectsEngineSourceBoundary = builtins.fromJSON (builtins.readFile ./nix/npm-effects-engine-source-boundary.json);
+          phpWasmEngineSourceBoundary = builtins.fromJSON (builtins.readFile ./nix/php-wasm-engine-source-boundary.json);
           perlEngineSourceBoundary = builtins.fromJSON (builtins.readFile ./nix/perl-engine-source-boundary.json);
           # The native engine: one locked definition that native Nix runs directly and the
           # Docker builder runs through its entrypoint. `profile` names the targets its tools
@@ -637,6 +639,55 @@
                 LEAN_BRIDGE_JS_TARGET_RUNTIME='${component-runtime}' \
                 LEAN_BRIDGE_EMCC='${wasmToolchain.emsdk}/upstream/emscripten/emcc' \
                 '${pkgs.nodejs_22}/bin/node' '${engineSource}/scripts/run-npm-effects-engine.mjs' "$@"
+            '';
+            meta.platforms = [ "x86_64-linux" ];
+          };
+
+          # Ordinary and owned PHP-Wasm packages build here, from an empty environment with the
+          # pinned Lean and the Emscripten 3.1.68 SDK PHP-Wasm is built with. The compiler inputs
+          # (the prebuilt runtime and configured PHP headers the CLI ships) arrive beside the
+          # request, pinned by identity. Each run gets a private copy of the Emscripten cache.
+          php-wasm-build-engine = let
+            engineInputs = [
+              pkgs.nodejs_22 pkgs.python3 pkgs.bash pkgs.coreutils pkgs.gnutar pkgs.gzip
+              pkgs.gnused pkgs.gnugrep pkgs.findutils
+            ];
+            engineSource = builtins.path {
+              name = "lean-bridge-php-wasm-engine-source";
+              path = self;
+              filter = path: type:
+                let relative = relativeSourcePath path;
+                in if type == "directory" then relative == "" || pkgs.lib.any
+                  (file: pkgs.lib.hasPrefix "${relative}/" file) phpWasmEngineSourceBoundary.includedFiles
+                else builtins.elem relative phpWasmEngineSourceBoundary.includedFiles;
+            };
+            emsdk = phpWasmToolchain.emsdk;
+            emscripten = phpWasmToolchain.upstream;
+          in pkgs.writeShellApplication {
+            name = "lean-bridge-php-wasm-engine";
+            runtimeInputs = engineInputs;
+            text = ''
+              work_home=''${TMPDIR:-/tmp}
+              # Emscripten 3.1.68 runs unmodified (see nix/php-wasm-toolchain.nix), so it needs the
+              # standard glibc loader. The Docker builder has it; a native Nix host must too.
+              if [ ! -e /lib64/ld-linux-x86-64.so.2 ]; then
+                echo "error: the PHP-Wasm engine runs Emscripten 3.1.68's release binaries unmodified and needs /lib64/ld-linux-x86-64.so.2; build with LEAN_BRIDGE_BUILD_BACKEND=docker" >&2
+                exit 2
+              fi
+              engine_cache=$(mktemp -d "$work_home/lean-bridge-php-em-cache.XXXXXX")
+              trap 'rm -rf "$engine_cache"' EXIT
+              cp -a '${emscripten}/emscripten/cache/.' "$engine_cache/"
+              chmod -R u+w "$engine_cache"
+              env -i \
+                PATH='${emscripten}/emscripten:${emscripten}/bin:${phpWasmToolchain.node}/bin:${pkgs.lib.makeBinPath engineInputs}' \
+                HOME="$work_home" TMPDIR="$work_home" LANG=C.UTF-8 LC_ALL=C.UTF-8 TZ=UTC \
+                EMSDK='${emsdk}' EM_CONFIG='${emsdk}/.emscripten' \
+                EMSCRIPTEN_ROOT='${emscripten}/emscripten' EMSDK_NODE='${phpWasmToolchain.node}/bin/node' \
+                EM_CACHE="$engine_cache" \
+                LEAN_BRIDGE_LEAN='${wasmToolchain.leanHost}/bin/lean' \
+                LEAN_BRIDGE_LEAN_PREFIX='${wasmToolchain.leanHost}' \
+                LEAN_BRIDGE_PHP_EMSDK='${emsdk}' \
+                '${pkgs.nodejs_22}/bin/node' '${engineSource}/scripts/run-php-wasm-engine.mjs' "$@"
             '';
             meta.platforms = [ "x86_64-linux" ];
           };

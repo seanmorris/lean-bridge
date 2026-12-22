@@ -7,7 +7,9 @@
 import assert from "node:assert/strict";
 import { constants } from "node:fs";
 import { access, cp, mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFile } from "node:fs/promises";
+import { execFile } from "node:child_process";
 import { tmpdir } from "node:os";
+import { promisify } from "node:util";
 import { dirname, join, relative, resolve } from "node:path";
 import test from "node:test";
 import "./helpers/process-failure-diagnostics-tests.mjs";
@@ -25,6 +27,8 @@ import {
 	selectsNpmEffects,
 } from "../src/build/canonical-build.mjs";
 import { executeComponentEngineRequest } from "../src/build/component-engine.mjs";
+import { phpWasmToolchain } from "../src/build/php-wasm-copied-component.mjs";
+import { phpWasmCopiedCompilerFiles, phpWasmCopiedPins } from "../src/build/php-wasm-copied-artifacts.mjs";
 import { cpanXsPerls } from "../src/build/cpan-projection.mjs";
 import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
 import { rehearseRelease } from "../src/release/release-rehearsal.mjs";
@@ -144,7 +148,10 @@ test("the build policy decides every route before anything runs and never falls 
   // A combined set is isolated when every member is, and stops at a member that is not.
   for(const requested of [undefined, "auto", "docker", "nix"]) expect(["native-engine", "owned-npm", "combined"], requested, "isolated");
   expect(["native-engine", "owned-npm", "combined"], "host", "host");
-  expect(["native-engine", "php-wasm", "combined"], "auto", "isolated-build-unavailable");
+  expect(["native-engine", "php-wasm", "combined"], "auto", "isolated");
+  // PHP-Wasm with primitive npm builds only isolated: primitive npm has no host build.
+  expect(["php-wasm", "primitive-npm", "combined"], "nix", "isolated");
+  expect(["php-wasm", "primitive-npm", "combined"], "host", "host-build-unsupported");
   // Only owned npm also has a host build.
   expect(["owned-npm"], "host", "host");
   expect(["primitive-npm"], "host", "host-build-unsupported");
@@ -152,12 +159,12 @@ test("the build policy decides every route before anything runs and never falls 
   // npm effects build in their engine or, when asked, with the local author SDK.
   for(const requested of [undefined, "auto", "docker", "nix"]) expect(["npm-effects"], requested, "isolated");
   expect(["npm-effects"], "host", "host");
+  // Ordinary and owned PHP-Wasm build in their engine or, when asked, on the host.
+  for(const requested of [undefined, "auto", "docker", "nix"]) expect(["php-wasm"], requested, "isolated");
+  expect(["php-wasm"], "host", "host");
   // Routes without a locked build yet: auto and explicit isolated requests are refused, not run on the host.
-  for(const route of ["php-wasm", "native"])
-  {
-    for(const requested of [undefined, "auto", "docker", "nix"]) expect([route], requested, "isolated-build-unavailable");
-    expect([route], "host", "host");
-  }
+  for(const requested of [undefined, "auto", "docker", "nix"]) expect(["native"], requested, "isolated-build-unavailable");
+  expect(["native"], "host", "host");
   // A combined set builds in one mode, so every member must support it.
   expect(["native", "php-wasm", "owned-npm"], "host", "host");
   expect(["native", "owned-npm"], "auto", "isolated-build-unavailable");
@@ -221,6 +228,95 @@ test("npm dry runs of packages with effects are recognized from the export confi
   assert.equal(await selectsNpmEffects({ projectRoot: root }), false, "an unreadable configuration is left for the build to report");
 });
 
+test("the PHP-Wasm engine boundary holds its entry script's imports and keeps its compiler inputs closed", async () => {
+  const { includedFiles } = JSON.parse(await readFile("nix/php-wasm-engine-source-boundary.json", "utf8"));
+  const cli = new Set(JSON.parse(await readFile("config/cli-package.v1.json", "utf8")).files);
+  const included = new Set(includedFiles);
+  assert.deepEqual(includedFiles, [...included].sort(), "sorted and unique");
+  assert.deepEqual(includedFiles.filter(path => !cli.has(path)), [], "an installed CLI ships every file the engine reads");
+  const queue = ["scripts/run-php-wasm-engine.mjs"], seen = new Set();
+  while(queue.length)
+  {
+    const path = queue.pop();
+    if(seen.has(path)) continue;
+    seen.add(path);
+    assert.ok(included.has(path), `${path} is reached but not in the boundary`);
+    if(!path.endsWith(".mjs")) continue;
+    for(const match of (await readFile(path, "utf8")).matchAll(/(?:from|import\()\s*["'](\.{1,2}\/[^"']+\.m?js)["']/g))
+    {
+      const target = relative(process.cwd(), resolve(dirname(path), match[1]));
+      if(await access(target, constants.F_OK).then(() => true, () => false)) queue.push(target);
+    }
+  }
+  // The flake gives the engine its SDK and Lean; the compiler inputs come only from the request.
+  const flake = await readFile("flake.nix", "utf8");
+  const engine = flake.slice(flake.indexOf("php-wasm-build-engine = let"), flake.indexOf("run-php-wasm-engine.mjs"));
+  assert.match(engine, /LEAN_BRIDGE_PHP_EMSDK='\$\{emsdk\}'/);
+  assert.match(engine, /emsdk = phpWasmToolchain\.emsdk;/);
+  assert.doesNotMatch(engine, /LEAN_BRIDGE_PHP_(INPUTS|SOURCE|COPIED_RUNTIME|LEAN_RUNTIME)/);
+  const toolchain = await readFile("nix/php-wasm-toolchain.nix", "utf8");
+  for(const pin of [phpWasmCopiedPins.emscriptenVersion, phpWasmCopiedPins.emscriptenCommit, phpWasmCopiedPins.emsdkCommit])
+    assert.ok(toolchain.includes(pin), pin);
+  // Outer settings never reach the script: it refuses them before reading anything.
+  const run = promisify(execFile);
+  const refused = async (environment, pattern) => assert.rejects(run(process.execPath, ["scripts/run-php-wasm-engine.mjs", "--request", "/absent/request.json", "--component", "/absent", "--output", "/absent/out"], { env: { PATH: process.env.PATH, ...environment } }), error => pattern.test(error.stderr));
+  await refused({}, /needs LEAN_BRIDGE_PHP_EMSDK from the flake/);
+  await refused({ LEAN_BRIDGE_PHP_EMSDK: "/sdk", LEAN_BRIDGE_LEAN_PREFIX: "/lean", LEAN_BRIDGE_PHP_INPUTS: "/inputs" }, /only from the request, not LEAN_BRIDGE_PHP_INPUTS/);
+  await refused({ LEAN_BRIDGE_PHP_EMSDK: "/sdk", LEAN_BRIDGE_LEAN_PREFIX: "/lean" }, /ENOENT|no such file/);
+});
+
+test("the PHP-Wasm SDK check accepts a release archive that names its emsdk commit, and nothing else", async t => {
+  const root = await mkdtemp(join(tmpdir(), "lean-bridge-php-emsdk-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  for(const path of phpWasmCopiedCompilerFiles)
+  {
+    await mkdir(dirname(join(root, path)), { recursive: true });
+    await writeFile(join(root, path), `${path}\n`);
+  }
+  const calls = [];
+  const runner = { capture: async request => {
+    calls.push(request.command);
+    if(request.command === "git") return { code: 0, stdout: `${phpWasmCopiedPins.emsdkCommit}\n`, stderr: "" };
+    return { code: 0, stdout: `emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) ${phpWasmCopiedPins.emscriptenVersion} (${phpWasmCopiedPins.emscriptenCommit})\n`, stderr: "" };
+  } };
+  // An emsdk checkout answers through Git.
+  assert.equal((await phpWasmToolchain(root, runner)).compiler.emsdkCommit, phpWasmCopiedPins.emsdkCommit);
+  assert.deepEqual(calls.map(command => command.split("/").at(-1)), ["git", "emcc"]);
+  // The engine's SDK records the release it was unpacked from instead, and Git is not asked.
+  const identity = { schemaVersion: 1, kind: "emsdk-release-archive", version: phpWasmCopiedPins.emscriptenVersion, emsdkCommit: phpWasmCopiedPins.emsdkCommit };
+  await writeFile(join(root, "lean-bridge-toolchain.json"), JSON.stringify(identity));
+  calls.length = 0;
+  assert.equal((await phpWasmToolchain(root, runner)).compiler.emsdkCommit, phpWasmCopiedPins.emsdkCommit);
+  assert.deepEqual(calls.map(command => command.split("/").at(-1)), ["emcc"]);
+  // The npm toolchain's identity, another version, or another commit is refused.
+  for(const declared of [{ ...identity, kind: "emscripten-release-archive" }, { ...identity, version: "6.0.6" }, { ...identity, emsdkCommit: "0".repeat(40) }])
+  {
+    await writeFile(join(root, "lean-bridge-toolchain.json"), JSON.stringify(declared));
+    await assert.rejects(phpWasmToolchain(root, runner), /pinned Emscripten 3\.1\.68/);
+  }
+});
+
+test("PHP-Wasm with tasks stops before anything runs when an isolated build is asked for", async t => {
+  const scratch = await mkdtemp(join(tmpdir(), "lean-bridge-php-effects-"));
+  t.after(() => rm(scratch, { recursive: true, force: true }));
+  const project = join(scratch, "project");
+  // The generated-task fixture, aimed at PHP-Wasm as tests/helpers/php-wasm-task-cli.mjs does.
+  await cp("tests/fixtures/javascript-wasm-generated-tasks", project, { recursive: true });
+  const configuration = JSON.parse(await readFile(join(project, "lean-bridge.exports.json"), "utf8"));
+  configuration.targets = { "php-wasm": { npm: { name: "@example/depot-php", version: "1.0.0" }, composer: { name: "example/lean-depot", version: "1.0.0" } } };
+  await writeFile(join(project, "lean-bridge.exports.json"), JSON.stringify(configuration));
+  const calls = [];
+  const runner = { capture: async request => { calls.push(request.command); throw unavailable(request.command); } };
+  for(const requested of [undefined, "nix", "docker"])
+  {
+    const environment = requested === undefined ? {} : { LEAN_BRIDGE_BUILD_BACKEND: requested };
+    await assert.rejects(buildCanonicalProject({ projectRoot: project, outputRoot: join(scratch, "out"), runner, environment, targets: ["php-wasm"] }),
+      error => error.code === "isolated-build-unavailable" && /LEAN_BRIDGE_BUILD_BACKEND=host/.test(error.hint), requested ?? "auto");
+  }
+  assert.deepEqual(calls, []);
+  await assert.rejects(access(join(scratch, "out"), constants.F_OK), error => error.code === "ENOENT");
+});
+
 test("a test run that requires a declared backend refuses a build that declares none", () => {
   const strict = { LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1" };
   assert.throws(() => resolveBuildPolicy({ environment: strict, routes: ["native-engine"] }),
@@ -253,17 +349,19 @@ test("refused build requests run nothing and write nothing", async () => {
 {
     const project = join(scratch, "project");
     await mkdir(project);
+    // An isolated PHP-Wasm build takes prepared compiler inputs only, and checks them before
+    // anything runs.
     const cases = [
       [["c", "cobol"], "auto", "invalid-package-targets"]
       , [["cobol"], "nix", "invalid-package-targets"]
-      , [["php-wasm"], "nix", "isolated-build-unavailable"]
-      , [["c", "php-wasm"], "auto", "isolated-build-unavailable"]
+      , [["php-wasm"], "nix", "isolated-build-unavailable", { LEAN_BRIDGE_PHP_SOURCE: join(scratch, "php-src") }]
+      , [["php-wasm"], "docker", "php-wasm-toolchain-unavailable", { LEAN_BRIDGE_PHP_INPUTS: join(scratch, "absent-inputs") }]
       , [["c"], "podman", "invalid-build-backend"]
     ];
-    for(const [targets, requested, code] of cases)
+    for(const [targets, requested, code, extra = {}] of cases)
     {
       const output = join(scratch, `result-${targets.join("-")}-${requested}`);
-      const environment = requested === undefined ? {} : { LEAN_BRIDGE_BUILD_BACKEND: requested };
+      const environment = { ...(requested === undefined ? {} : { LEAN_BRIDGE_BUILD_BACKEND: requested }), ...extra };
       await assert.rejects(buildCanonicalProject({ projectRoot: project, outputRoot: output, runner, environment, targets }),
         error => error.code === code, `${targets.join(",")} with ${requested ?? "no setting"}`);
       await assert.rejects(access(output, constants.F_OK), error => error.code === "ENOENT");
@@ -687,7 +785,7 @@ test("the reviewed Debian builder contains Nix, not a second compiler policy", a
   assert.match(entrypoint, /#universal-release-bundle/);
   assert.match(entrypoint, /#release-rehearsal/);
   // Component mode runs one of a closed set of engine outputs; anything else stops.
-  assert.match(entrypoint, /case "\$engine_output" in\n\s+component-build-engine\|native-build-engine\|native-build-engine-managed\|native-build-engine-jvm\|native-build-engine-rust\|native-build-engine-wit\|native-build-engine-full\|npm-effects-build-engine\) ;;\n\s+\*\)\n\s+echo "error: unknown engine output/);
+  assert.match(entrypoint, /case "\$engine_output" in\n\s+component-build-engine\|native-build-engine\|native-build-engine-managed\|native-build-engine-jvm\|native-build-engine-rust\|native-build-engine-wit\|native-build-engine-full\|npm-effects-build-engine\|php-wasm-build-engine\) ;;\n\s+\*\)\n\s+echo "error: unknown engine output/);
   assert.match(entrypoint, /"\$engine_flake#\$engine_output"/);
   assert.match(entrypoint, /\/workspace\/component/);
   assert.match(entrypoint, /\/workspace\/request/);
