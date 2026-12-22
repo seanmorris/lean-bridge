@@ -13,6 +13,11 @@ const publicCallables = model => {
 	for(const fn of model.functions)
 	{
 		const entry = { declaration: fn.declaration.id, helper: `${p}_wasmtime_value_${fn.field}`, callbacks: [] };
+		if(model.checks.recovery && fn.parameters.some(node => node.direction === "host"))
+		{
+			entry.check = entry.helper + "_check";
+			entry.checked = entry.helper + "_checked";
+		}
 		for(const [index, callback] of fn.parameters.entries())
 		{
 			if(callback.kind !== "callback") continue;
@@ -35,10 +40,22 @@ static inline wasmtime_error_t *${base}_create(${p}_wasmtime *session, ${base}_f
 		{
 			const callback = fn.result, name = `${p}_wasmtime_${fn.field}_call`;
 			const parameters = callback.parameters.map((node, index) => `const ${node.name} *arg${index}`);
-			entry.invoke = name; names.push(name);
-			headers.push(`static inline wasmtime_error_t *${name}(${p}_wasmtime *session, ${p}_wasmtime_function self, ${parameters.concat(`${callback.result.name} *out`).join(", ")}) {
-  return ${p}_wasmtime_function_${signature(callback)}_call(session, self, ${callback.parameters.map((_, index) => `arg${index}`).concat("out").join(", ")});
+			entry.invoke = name;
+			if(model.checks.locations && callback.direction === "closure") entry.invokeChecked = name + "_checked";
+			for(const suffix of entry.invokeChecked ? ["", "_checked"] : [""])
+			{
+				names.push(name + suffix);
+				const args = callback.parameters.map((_, index) => `arg${index}`).concat("out");
+				const params = parameters.concat(`${callback.result.name} *out`);
+				if(suffix)
+				{
+					args.push("issue");
+					params.push(model.checks.issue + " *issue");
+				}
+				headers.push(`static inline wasmtime_error_t *${name}${suffix}(${p}_wasmtime *session, ${p}_wasmtime_function self, ${params.join(", ")}) {
+  return ${p}_wasmtime_function_${signature(callback)}_call${suffix}(session, self, ${args.join(", ")});
 }`);
+			}
 		}
 		values.push(entry);
 	}
@@ -59,6 +76,15 @@ export const compileCallableWitGraphPackageModel = (ir, settings) => {
 	const roots = model.functions.map(fn => ({ name: fn.name
 		, bindingId: fn.declaration.id
 		, parameters: fn.parameters.map(payload), result: payload(fn.result) }));
+	// Give the payloads of a function token names based on its public export.
+	// Consumers should not need to copy a signature hash from the header.
+	if(model.checks.current)
+		for(const fn of model.functions)
+			for(const [site, node] of [...fn.parameters.map((n, i) => ["argument" + i, n]), ["result", fn.result]])
+				if(node.kind === "callback") roots.push({ name: fn.name + "_" + site
+					, bindingId: node.id
+					, parameters: node.parameters.map(payload)
+					, result: payload(node.result) });
 	const reservedNames = model.nodes.filter(node => node.aggregate).map(node => `${node.name}_wasmtime_copy`);
 	for(const callback of model.callbacks.values())
 	{
@@ -128,7 +154,9 @@ Arguments borrow immutable values for the call. Initialize each result with {0}.
 
 Register a typed callback with the export's ${p}_wasmtime_*_callbackN_create helper, where N is its zero-based parameter position. The matching names appear in binding-manifest.json. Registration returns an opaque ${p}_wasmtime_function token. Pass that token to an export expecting the same signature. The callback borrows its arguments. Use the copied type's _wasmtime_copy helper to create an independent reply. The adapter consumes an owned reply on success and on failure. An unowned reply must remain valid until the adapter finishes copying it after the callback returns. Never return pointers to a callback's local stack objects.
 
-${recovery}Callback data transfers only when registration succeeds. Its optional release function runs once after active calls finish. Finalizers must not reenter the session. Lean borrows a registered host callback only during the exporting call. If Lean retains that borrow, later invocation fails even while its session token remains open.
+${recovery}${model.checks.enabled ? `Where listed in the manifest, _check tests the registered recovery value without running your callback. Use _checked to run the operation and receive a caller-owned ${model.checks.issue}. A nonempty code identifies a rejected fallback, callback reply, or closure argument. The argument index starts at zero and excludes the closure token. Always check the returned Wasmtime error, even when the code is empty.
+
+` : ""}Callback data transfers only when registration succeeds. Its optional release function runs once after active calls finish. Finalizers must not reenter the session. Lean borrows a registered host callback only during the exporting call. If Lean retains that borrow, later invocation fails even while its session token remains open.
 
 Returned Lean functions use owned tokens. Invoke them with the returning export's ${p}_wasmtime_*_call helper from binding-manifest.json. Close a token with ${p}_wasmtime_function_close(session, &token). Successful close zeroes that variable. Closing zero is harmless. Closing a token invalidates its aliases immediately and defers cleanup of active uses. Wrong-session, wrong-signature and stale tokens fail before Wasmtime execution.
 

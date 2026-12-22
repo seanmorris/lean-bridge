@@ -1176,6 +1176,26 @@ failed transfers, and recovery after a callback fails. See the
 [transfer results](wit-transfer-evidence.json) and
 [borrow results](wit-borrow-evidence.json).
 
+## Check callbacks in WIT
+
+Use the same tools as for [Intervals](#check-an-interval-in-wit).
+From the repository root, run:
+
+```sh
+clients=integrations/guarantees/consumers
+node "$clients/build.mjs" build/wit-callbacks wit-wasi callbacksubtypes
+node "$clients/wit-callbacks.mjs" build/wit-callbacks
+```
+
+The [runner](wit-callbacks.mjs) compiles the
+[guide snippet](../../../docs/consume/wit-wasi.md#tell-a-bad-fallback-from-a-bad-reply)
+and the [checked calls](wit-callbacks.c) alongside the ordinary client.
+It compares parameter names in the WIT file and the compiled component.
+The client counts callback invocations, checks nested rejection paths,
+and fills all 1,024 token slots before trying one more registration.
+It runs twice after relocation, without the build directory or C source.
+See the [installed results](wit-callbacksubtypes-evidence.json).
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

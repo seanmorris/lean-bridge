@@ -9,31 +9,31 @@ import { parameterNamesKey } from "../../binding-ir/public-parameters.mjs";
  *
  * @param ir - Authenticated binding IR.
  * @param model - C projection of the callable graph.
+ * @param issue - Public type for copied diagnostic fields in this adapter.
  */
-export const callableChecks = (ir, model) => {
+export const callableChecks = (ir, model, issue = model.prefix + "_issue") => {
 	const current = ir.declarations.some(d => d.source.extensions[parameterNamesKey]);
 	const recovery = current && [...model.callbacks.values()].some(cb => cb.direction === "host");
 	const locations = current && Boolean(componentStructuredClosureRefusals(
 		nativeCallableGraphCarrierAbi(model.descriptor, ir), { finDirections: true }));
 	const p = model.prefix;
-	const issue = p + "_issue";
 	const enabled = recovery || locations;
 	return { current, recovery, locations, enabled, issue
 		, declaration: `/* The caller owns this diagnostic. An empty code means no predicate rejection.
  * argument counts from zero. path is a JSON array relative to that argument. */
 typedef struct { uint32_t argument; char code[48]; char path[4096]; } ${issue};`
-		, location: locations ? locationReader(p) : "" };
+		, location: locations ? locationReader(p, issue) : "" };
 };
 
 // This path comes from the native location accessor, never an error message.
 // A path too long for the caller's buffer is a bridge failure, not a partial path.
-const locationReader = p => `
-static int lb_gc_location(${p}_issue *issue, size_t arity) {
+const locationReader = (p, type) => `
+static int lb_gc_location(${type} *issue, size_t arity) {
   uint32_t argument = 0;
   const char *path = ${p}_callable_graph_error_location(&argument);
   if (!path) return 1;
   if (argument >= arity) return 0;
-  ${p}_issue detail = {.argument = argument, .code = "validation.closure.argument"};
+  ${type} detail = {.argument = argument, .code = "validation.closure.argument"};
   char *at = detail.path, *end = at + sizeof(detail.path);
   *at++ = '[';
   while (*path) {

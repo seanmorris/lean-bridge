@@ -302,6 +302,11 @@ The [ticket examples](consume/wit-wasi.md#check-a-ticket-before-handing-it-over)
 show how to check ownership before a call. You can borrow a ticket
 or hand it over. Only the second operation consumes its owner.
 
+The [WIT callback example](consume/wit-wasi.md#tell-a-bad-fallback-from-a-bad-reply)
+shows how to test a fallback without running your application code.
+When a call fails, you can tell whether Lean rejected the fallback,
+the callback's reply, or an argument to a returned function.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

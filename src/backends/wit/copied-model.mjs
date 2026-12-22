@@ -132,7 +132,8 @@ export const compileCopiedWitModel = (ir, settings = {}, { callables = false, ca
 	{
 		fn.witName = admit(labelOf(fn), fn.declaration);
 		const parameters = new Set();
-		const slots = publicSites?.get(fn.declaration.id)?.parameters ?? witSlots(fn.declaration, reserved);
+		const site = publicSites?.get(fn.declaration.id);
+		const slots = site?.parameters ?? witSlots(site?.original ?? fn.declaration, reserved);
 		for(const [index, parameter] of fn.parameters.entries())
 		{
 			const label = slots?.[index] ?? parameter.name;
@@ -209,7 +210,11 @@ export const compileCopiedWitModel = (ir, settings = {}, { callables = false, ca
 	const entries = checked ? [...functions, ...handles.flatMap(c => [c.factory, c.call])] : functions;
 	const signature = fn => `  ${fn.witName}: func(${fn.parameters.map(parameter => `${parameter.witName}: ${parameter.copy.wit}`).join(", ")}) -> ${fn.resultCopy.wit};`;
 	const signatures = entries.map(signature).join("\n");
-	const documented = entries.map(fn => (fn.help ? "  /// " + fn.help + "\n" : witHelp(ir, fn)) + signature(fn)).join("\n");
+	const documented = entries.map(fn => {
+		const original = publicSites?.get(fn.declaration?.id)?.original;
+		const help = fn.help ? "  /// " + fn.help + "\n" : witHelp(ir, original ? { ...fn, declaration: original } : fn);
+		return help + signature(fn);
+	}).join("\n");
 	const resourceWit = handles.length ? handles.map(resource => `  resource ${resource.witName};`).join("\n") + "\n" : "";
 	const exportedTypes = [...componentTypes, ...handles];
 	const wit = `package ${packageName};\n\ninterface native {\n${componentTypes.map(copy => `  ${witType(copy)}`).join("\n")}\n${resourceWit}${signatures}\n}\n\ninterface api {\n${exportedTypes.length ? `  use native.{${exportedTypes.map(copy => copy.witName).join(", ")}};\n` : ""}${documented}\n}\n\nworld ${name} {\n  import native;\n  export api;\n}\n`;

@@ -1416,7 +1416,7 @@
       "previousSha256": "b4f6805a14b6127bea1ebb6373d955f97cfface3fd6a1567380dc081d2b7bf79"
     },
     {
-      "currentSha256": "6fbe3d5f4382cc1ffd66a671a4d06b345af05008651b3b68b75890d5b630ea82",
+      "currentSha256": "d7cec098a2c7c2512da8b899aaafd23f85f5ac3859ab45d489b033dccf38b404",
       "edits": [
         {
           "current": "",
@@ -1437,6 +1437,11 @@
           "current": "### Value-indexed checked records\n\nClosed `Bool`, `String`, and `Nat` indices are compile-time metadata; they do\nnot become WIT fields. Pass only the generated record's payload fields. `Nat`\npayloads use exact little-endian `list<u32>` limbs, including values wider than\n64 bits. Full components apply the selected Lean constructor at each input\nsite, preserve rejected caller values, and recover on the next valid call.\nResults and standalone result-only components expose the same payload records\nwithout proof fields or checked-input metadata.\n\nThe [hosted installed acceptance](../evidence/checked-record-value-index-wit-promotion-20261020.md)\ncovers ordinary and independently reviewed packages, full and result-only\nAPIs, offline installation, source-free caller replay, and physical relocation\nthrough Wasmtime 42.0.1 at the glibc 2.38 package floor.\n\n### Subtypes in copied records\n\nUse the generated WIT record fields and active variant case to pass a `Subtype`\ninside a copied record, variant, alias, or nested container. A checked field\ntakes its primitive's WIT value: the `unit` enum for `Unit`, `bool`, `u8` to\n`u64` and `s8` to `s64` for fixed-width integers, exact little-endian `list<u32>`\nlimbs for `Nat` including values wider than 64 bits, a sign-and-limbs record for\n`Int`, `f32` and `f64`, `string`, `list<u8>` for `ByteArray`, `char`, and `u64`\nor `s64` for `USize` and `ISize` because the tested packages run on a 64-bit\nnative host. Do not supply proof fields. Each input site retains the author's\nselected checked Lean constructor, including different normalizing choices for\nthe same record. Only the active case runs its constructors. Rejection preserves\nyour inputs; a later valid call can use the same package. Copied results project\nexisting Lean values without an input constructor selection.\n\nThe [original nominal checks](../evidence/nominal-subtype-wit-promotion-20261013.md)\ncover Nat fields, aliases, mixed Fin guards and constructor-free results. The\n[expanded installed checks](../evidence/nominal-primitive-subtype-wit-20261015/index.json)\ncover all nineteen primitive bases: `Unit`, `Bool`, unsigned and signed\nfixed-width integers, `Nat`, `Int`, `Float32`, `Float`, `String`, `ByteArray`,\n`Char`, `USize`, and `ISize`.\n\nOrdinary-source and independently reviewed packages,\nincluding standalone result-only APIs, reproduce complete archives from two\nauthor roots, install offline after deleting those roots, and execute one\ncompiled public C caller before and after relocating the installation. Caller\ncompilation inputs are removed before execution. Generated package sources\nremain installed.\n\nCalls cross the actual Component Model adapter, which requires\nthe packaged native Lean host with 64-bit machine words. The full API checks\nper-site constructor selection and normalization, fixed-width wrapping, signed\nzero, refused non-finite floats, Unicode scalars, embedded NUL text, binary\nbytes, active branches, mixed `Fin` guards, host-level shape and encoding\nrefusals, exact rejection paths, caller snapshots and recovery. The runs use\nWasmtime 42.0.1 and wasm-tools 1.245.1 on Linux x64/glibc 2.36 with an explicit\n2.36 package floor; the retained archive records a 2 GiB memory floor and a\nlocal load-admission ceiling of 8.\n\nThe [required WIT workflow](https://github.com/seanmorris/lean-bridge/actions/workflows/nominal-primitive-subtype-wit.yml)\nruns those four selections on the pinned Wasmtime 42.0.1 C API. The local\narchive does not establish its hosted glibc 2.38 result. Retained or asynchronous refined callbacks, owned callback positions, recursive graphs, dependent Subtypes, generic Subtypes beyond the closed `GenericNat` alias,\nplus constructor/source entry counts, remain separate work.\n\nThe [hosted generic-Subtype matrix](../evidence/generic-subtype-promotion-20261023.md) installs the closed `GenericNat` alias of `GenericCarrier Nat` on ordinary-source and reviewed-IR packages across the sixteen non-PHP-Wasm consumer profiles. Its selected `Positive` field crosses as a proof-erased value beside a retained `Nat` marker, and the two named specializations keep their distinct `plusOne` and `plusTwo` constructors. Rejection preserves the caller record, a later valid call recovers, and copied results carry no constructor. PHP-Wasm, open generic host types, arbitrary type arguments or predicates, generic `Fin` fields, callback and owned positions, recursive generic graphs, dispatch cost and memory remain outside this evidence.\n\n",
           "previous": "",
           "start": 55497
+        },
+        {
+          "current": "### Tell a bad fallback from a bad reply\n\nIn the [callback example](../../integrations/guarantees/consumers/README.md#check-callbacks-in-wit),\nLean asks your application for a positive number. When you register\nthe callback, you also supply a positive number to use if the callback\nfails. This fallback lets Lean finish the failed call. The application\nstill receives an error, not the fallback as a successful result.\n\nLook under `cHost.values` in `binding-manifest.json`. For `call-host`,\n`check` names the helper that tests the fallback without running your\ncallback. The `checked` helper tests the fallback and runs the call.\nYou don't need to call both. Given an open `session` and a registered\n`host` token, here's how to handle a failure:\n\n```c\ncallbacksubtypes_wasmtime_issue issue = {0};\ncallbacksubtypes_scalar_nat_t out = {0};\nwasmtime_error_t *error = callbacksubtypes_wasmtime_value_call_host_checked(\n    session, host, &out, &issue);\nif (error) {\n    if (*issue.code)\n        fprintf(stderr, \"%s at %s\\n\", issue.code, issue.path);\n    report(error);  /* Prints and deletes the Wasmtime error, as above. */\n} else {\n    /* Use the positive number in out before clearing it. */\n    callbacksubtypes_scalar_nat_t_clear(&out);\n}\n```\n\n| Code | What happened |\n| --- | --- |\n| `validation.callback.recovery` | Lean rejected the fallback. Your callback didn't run. |\n| `validation.callback.result` | Your callback ran, but Lean rejected its reply. |\n| `validation.closure.argument` | You passed an invalid argument to a function returned by Lean. |\n\nFor a returned function, `issue.argument` counts from zero, excluding\nthe function token. The path `[1,\"value\"]` points to the value inside\nthe second optional item. An empty code on failure means the error\nisn't a predicate rejection. For example, a callback can return its own\nerror, or a token can belong to another session.\n\nKeep tokens on the thread and in the session that created them. A failed\nnested call in that session can also fail the outer call. Check the inner\nissue where you made the nested call. The session can be used again\nafter both calls return. Close tokens with\n`callbacksubtypes_wasmtime_function_close`. Lean may borrow a host\ncallback for a synchronous call, not keep it for later.\n\n",
+          "previous": "",
+          "start": 80029
         }
       ],
       "path": "docs/consume/wit-wasi.md",
@@ -1644,7 +1649,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "236a819caa78002641f3776538987d4d41b1caec04fe29d943adb2b5a8765eeb",
+      "currentSha256": "ca67294d09c2946b3125ad1a72cc19a2650b760a9eaa01f31131e069e9bf7105",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -2592,7 +2597,7 @@
           "start": 168689
         },
         {
-          "current": "          \"sha256\": \"6fbe3d5f4382cc1ffd66a671a4d06b345af05008651b3b68b75890d5b630ea82\"\n",
+          "current": "          \"sha256\": \"d7cec098a2c7c2512da8b899aaafd23f85f5ac3859ab45d489b033dccf38b404\"\n",
           "previous": "          \"sha256\": \"01184b3e64329202a15f249d48af61d611fcea4a5be4562c4f8b1f410ab414af\"\n",
           "start": 168843
         },
@@ -2617,7 +2622,7 @@
           "start": 171160
         },
         {
-          "current": "          \"sha256\": \"c417bc41166d41618bc43069c401ec4504cc9233a5586c21650a38534ab5702c\"\n",
+          "current": "          \"sha256\": \"d95c9d0551553271e5f7bfe7482bf5f10e5271c9b531cd8f373512b2083e802b\"\n",
           "previous": "          \"sha256\": \"29084649b5843a4378f51dcc401c4cf78e749fd2fc7273165f4c7c79f9db0718\"\n",
           "start": 171323
         },
@@ -3082,7 +3087,7 @@
           "start": 278166
         },
         {
-          "current": "          \"sha256\": \"c417bc41166d41618bc43069c401ec4504cc9233a5586c21650a38534ab5702c\"\n",
+          "current": "          \"sha256\": \"d95c9d0551553271e5f7bfe7482bf5f10e5271c9b531cd8f373512b2083e802b\"\n",
           "previous": "          \"sha256\": \"29084649b5843a4378f51dcc401c4cf78e749fd2fc7273165f4c7c79f9db0718\"\n",
           "start": 278329
         },
@@ -3557,7 +3562,7 @@
           "start": 384463
         },
         {
-          "current": "          \"sha256\": \"c417bc41166d41618bc43069c401ec4504cc9233a5586c21650a38534ab5702c\"\n",
+          "current": "          \"sha256\": \"d95c9d0551553271e5f7bfe7482bf5f10e5271c9b531cd8f373512b2083e802b\"\n",
           "previous": "          \"sha256\": \"29084649b5843a4378f51dcc401c4cf78e749fd2fc7273165f4c7c79f9db0718\"\n",
           "start": 384626
         },
@@ -4062,7 +4067,7 @@
           "start": 476009
         },
         {
-          "current": "          \"sha256\": \"c417bc41166d41618bc43069c401ec4504cc9233a5586c21650a38534ab5702c\"\n",
+          "current": "          \"sha256\": \"d95c9d0551553271e5f7bfe7482bf5f10e5271c9b531cd8f373512b2083e802b\"\n",
           "previous": "          \"sha256\": \"29084649b5843a4378f51dcc401c4cf78e749fd2fc7273165f4c7c79f9db0718\"\n",
           "start": 476172
         },
@@ -5442,7 +5447,7 @@
           "start": 698363
         },
         {
-          "current": "          \"sha256\": \"c417bc41166d41618bc43069c401ec4504cc9233a5586c21650a38534ab5702c\"\n",
+          "current": "          \"sha256\": \"d95c9d0551553271e5f7bfe7482bf5f10e5271c9b531cd8f373512b2083e802b\"\n",
           "previous": "          \"sha256\": \"29084649b5843a4378f51dcc401c4cf78e749fd2fc7273165f4c7c79f9db0718\"\n",
           "start": 698526
         },
@@ -5857,7 +5862,7 @@
           "start": 830230
         },
         {
-          "current": "          \"sha256\": \"c417bc41166d41618bc43069c401ec4504cc9233a5586c21650a38534ab5702c\"\n",
+          "current": "          \"sha256\": \"d95c9d0551553271e5f7bfe7482bf5f10e5271c9b531cd8f373512b2083e802b\"\n",
           "previous": "          \"sha256\": \"29084649b5843a4378f51dcc401c4cf78e749fd2fc7273165f4c7c79f9db0718\"\n",
           "start": 830729
         },
@@ -5942,7 +5947,7 @@
           "start": 848574
         },
         {
-          "current": "          \"sha256\": \"c417bc41166d41618bc43069c401ec4504cc9233a5586c21650a38534ab5702c\"\n",
+          "current": "          \"sha256\": \"d95c9d0551553271e5f7bfe7482bf5f10e5271c9b531cd8f373512b2083e802b\"\n",
           "previous": "          \"sha256\": \"29084649b5843a4378f51dcc401c4cf78e749fd2fc7273165f4c7c79f9db0718\"\n",
           "start": 849073
         },
@@ -6137,7 +6142,7 @@
           "start": 902880
         },
         {
-          "current": "          \"sha256\": \"c417bc41166d41618bc43069c401ec4504cc9233a5586c21650a38534ab5702c\"\n",
+          "current": "          \"sha256\": \"d95c9d0551553271e5f7bfe7482bf5f10e5271c9b531cd8f373512b2083e802b\"\n",
           "previous": "          \"sha256\": \"29084649b5843a4378f51dcc401c4cf78e749fd2fc7273165f4c7c79f9db0718\"\n",
           "start": 903043
         },
@@ -6157,7 +6162,7 @@
           "start": 912905
         },
         {
-          "current": "          \"sha256\": \"c417bc41166d41618bc43069c401ec4504cc9233a5586c21650a38534ab5702c\"\n",
+          "current": "          \"sha256\": \"d95c9d0551553271e5f7bfe7482bf5f10e5271c9b531cd8f373512b2083e802b\"\n",
           "previous": "          \"sha256\": \"29084649b5843a4378f51dcc401c4cf78e749fd2fc7273165f4c7c79f9db0718\"\n",
           "start": 913068
         },
@@ -6757,7 +6762,7 @@
           "start": 1042074
         },
         {
-          "current": "          \"sha256\": \"c417bc41166d41618bc43069c401ec4504cc9233a5586c21650a38534ab5702c\"\n",
+          "current": "          \"sha256\": \"d95c9d0551553271e5f7bfe7482bf5f10e5271c9b531cd8f373512b2083e802b\"\n",
           "previous": "          \"sha256\": \"29084649b5843a4378f51dcc401c4cf78e749fd2fc7273165f4c7c79f9db0718\"\n",
           "start": 1042237
         },
@@ -7302,7 +7307,7 @@
           "start": 1168992
         },
         {
-          "current": "          \"sha256\": \"c417bc41166d41618bc43069c401ec4504cc9233a5586c21650a38534ab5702c\"\n",
+          "current": "          \"sha256\": \"d95c9d0551553271e5f7bfe7482bf5f10e5271c9b531cd8f373512b2083e802b\"\n",
           "previous": "          \"sha256\": \"29084649b5843a4378f51dcc401c4cf78e749fd2fc7273165f4c7c79f9db0718\"\n",
           "start": 1170142
         },
@@ -8962,7 +8967,7 @@
           "start": 1417330
         },
         {
-          "current": "          \"sha256\": \"6fbe3d5f4382cc1ffd66a671a4d06b345af05008651b3b68b75890d5b630ea82\"\n",
+          "current": "          \"sha256\": \"d7cec098a2c7c2512da8b899aaafd23f85f5ac3859ab45d489b033dccf38b404\"\n",
           "previous": "          \"sha256\": \"01184b3e64329202a15f249d48af61d611fcea4a5be4562c4f8b1f410ab414af\"\n",
           "start": 1417659
         },
@@ -8987,7 +8992,32 @@
           "start": 1419270
         },
         {
-          "current": "          \"sha256\": \"c417bc41166d41618bc43069c401ec4504cc9233a5586c21650a38534ab5702c\"\n",
+          "current": "          \"sha256\": \"8a7522d228d33ede3fe9165ae1fa655f6f7340f6f11cf7cfc5eebcfb32392df5\"\n",
+          "previous": "          \"sha256\": \"b1b224ac7438dd06ba56edddf9321920b2fec3149b7bf509fb81547c85b4541a\"\n",
+          "start": 1419600
+        },
+        {
+          "current": "          \"sha256\": \"955c418dac9590a725b0c5eccbe518f1b29b93ef7b39c98f903f63f7f4904b73\"\n",
+          "previous": "          \"sha256\": \"1048707183f89e7ecdbccda97d3ea2e5ada5eeff00cfaaf6aeacc9d2c74789c1\"\n",
+          "start": 1419771
+        },
+        {
+          "current": "          \"sha256\": \"50863089f8df12570b00b4dc96e67385075af71fde539f14e910e903aaf13b6e\"\n",
+          "previous": "          \"sha256\": \"3e011d92f5f0cf00925fb66726e7bd4f0a30e84bdd7e51545191def90f8a4563\"\n",
+          "start": 1419944
+        },
+        {
+          "current": "          \"sha256\": \"a386f4b52ed908abae419d17737ec0f4d6146f91f588c7ca5ba296442a326092\"\n",
+          "previous": "          \"sha256\": \"7c78c6f34b790104a3f53a63b90acc2ef4a305a7aef47a68696c6120de074f1d\"\n",
+          "start": 1420117
+        },
+        {
+          "current": "          \"sha256\": \"a14c3d531eb94016a3cd0da6afd6fa0184bd9e238f8598db6a09ae589ad9fa16\"\n",
+          "previous": "          \"sha256\": \"fa4a92a7cde90b1a0ca56528039b76d5d092039aead631fdd29735e6e0d6e820\"\n",
+          "start": 1420288
+        },
+        {
+          "current": "          \"sha256\": \"d95c9d0551553271e5f7bfe7482bf5f10e5271c9b531cd8f373512b2083e802b\"\n",
           "previous": "          \"sha256\": \"29084649b5843a4378f51dcc401c4cf78e749fd2fc7273165f4c7c79f9db0718\"\n",
           "start": 1420797
         },
@@ -11582,6 +11612,21 @@
           "start": 53287684
         },
         {
+          "current": "          \"sha256\": \"8a7522d228d33ede3fe9165ae1fa655f6f7340f6f11cf7cfc5eebcfb32392df5\"\n",
+          "previous": "          \"sha256\": \"b1b224ac7438dd06ba56edddf9321920b2fec3149b7bf509fb81547c85b4541a\"\n",
+          "start": 53287854
+        },
+        {
+          "current": "          \"sha256\": \"a386f4b52ed908abae419d17737ec0f4d6146f91f588c7ca5ba296442a326092\"\n",
+          "previous": "          \"sha256\": \"7c78c6f34b790104a3f53a63b90acc2ef4a305a7aef47a68696c6120de074f1d\"\n",
+          "start": 53288027
+        },
+        {
+          "current": "          \"sha256\": \"a14c3d531eb94016a3cd0da6afd6fa0184bd9e238f8598db6a09ae589ad9fa16\"\n",
+          "previous": "          \"sha256\": \"fa4a92a7cde90b1a0ca56528039b76d5d092039aead631fdd29735e6e0d6e820\"\n",
+          "start": 53288198
+        },
+        {
           "current": "          \"sha256\": \"16e11045ffe6db0d7de7d6c89d9f5c7ddac2c97b59bd1eef947f00b408de442d\"\n",
           "previous": "          \"sha256\": \"bc8b7f9413fa038b4d91d00b0970d4211ee1187592b0c61b7a5213df03a8251f\"\n",
           "start": 53288541
@@ -11655,6 +11700,11 @@
           "current": "          \"sha256\": \"c815813dbaad651253496178786de9df0cc10fd06f57429bc3359f7c6d81e4bb\"\n",
           "previous": "          \"sha256\": \"7a58a5dc0af68fc8d2a941ace278cad8c6b5608ab3f26a72bc694a7038da8efa\"\n",
           "start": 74244105
+        },
+        {
+          "current": "          \"sha256\": \"50863089f8df12570b00b4dc96e67385075af71fde539f14e910e903aaf13b6e\"\n",
+          "previous": "          \"sha256\": \"3e011d92f5f0cf00925fb66726e7bd4f0a30e84bdd7e51545191def90f8a4563\"\n",
+          "start": 74244278
         },
         {
           "current": "          \"sha256\": \"7b07add51b8903999b1233bc1965c49f3cb987e785e23b4d041369c745c13d17\"\n",
@@ -18059,6 +18109,171 @@
       "previousSha256": "717e1042cafcb41a23e3b2347d178d1abf499817637ef0d0ce78794f0f2f6299"
     },
     {
+      "currentSha256": "8a7522d228d33ede3fe9165ae1fa655f6f7340f6f11cf7cfc5eebcfb32392df5",
+      "edits": [
+        {
+          "current": "\tconst refusing = new Set(componentStructuredClosureRefusals(abi, { finDirections: Boolean(model.checks?.current) })?.sites.map(item => item.bindingId));\n",
+          "previous": "\tconst refusing = new Set(componentStructuredClosureRefusals(abi)?.sites.map(item => item.bindingId));\n",
+          "start": 1498
+        },
+        {
+          "current": "\t\t\t? `{${model.checks?.locations ? `\n      if (status == 1 && session->frame->issue) {\n        if (!lb_gc_location(session->frame->issue, ${callback.parameters.length})) status = 2;\n      }` : \"\"}\n      const char *refusal = status == 1 ? ${model.prefix}_callable_graph_error() : NULL;\n",
+          "previous": "\t\t\t? `{ const char *refusal = status == 1 ? ${model.prefix}_callable_graph_error() : NULL;\n",
+          "start": 1990
+        },
+        {
+          "current": "\tconst tracks = node => !fn.callback && model.checks?.recovery && node.direction === \"host\";\n\tconst hosts = fn.parameters.flatMap((node, i) => tracks(node) ? [{ node, i }] : []);\n\t// A caller may pass one token in several slots. A distinct trampoline for\n\t// each slot identifies the actual callback without changing the token.\n\tconst trampolines = hosts.map(({ node, i }) => {\n\t\tconst args = node.parameters.map((n, j) => `const ${n.name} *arg${j}`);\n\t\treturn `static uint32_t lb_reply_${index}_${i}(void *data, ${args.concat(node.result.name + \" *out\").join(\", \")}) {\n  lb_entry *entry = lb_graph_callback_entry(data, ${tag(model, node)});\n  if (!entry) return 1;\n  entry->session->frame->last_callback = ${i};\n  return lb_graph_callback_${tag(model, node)}(data, ${args.map((_, j) => \"arg\" + j).concat(\"out\").join(\", \")});\n}\n`;\n\t}).join(\"\");\n",
+          "previous": "",
+          "start": 5960
+        },
+        {
+          "current": "${trampolines}static wasmtime_error_t *lb_call_${index}(void *data, wasmtime_context_t *context,\n",
+          "previous": "static wasmtime_error_t *lb_call_${index}(void *data, wasmtime_context_t *context,\n",
+          "start": 7075
+        },
+        {
+          "current": "${fn.callback ? \"\" : `${node.direction === \"host\" ? `  if (!entry${i}->recovery) { failure = wasmtime_error_new(\"Missing callback Subtype recovery\"); goto done; }\\n` : \"\"}  arg${i} = (${node.name}){.call = ${tracks(node) ? `lb_reply_${index}_${i}` : `lb_graph_callback_${tag(model, node)}`}, .context = entry${i}${node.direction === \"host\" ? `, .recovery = entry${i}->recovery` : \"\"}};`}`\n",
+          "previous": "${fn.callback ? \"\" : `${node.direction === \"host\" ? `  if (!entry${i}->recovery) { failure = wasmtime_error_new(\"Missing callback Subtype recovery\"); goto done; }\\n` : \"\"}  arg${i} = (${node.name}){.call = lb_graph_callback_${tag(model, node)}, .context = entry${i}${node.direction === \"host\" ? `, .recovery = entry${i}->recovery` : \"\"}};`}`\n",
+          "start": 8322
+        },
+        {
+          "current": "  uint32_t native_status = ${call};${hosts.length ? `\n  if (native_status == 10 && !session->poisoned && session->frame->issue)\n    *session->frame->issue = (${model.checks.issue}){.argument = session->frame->last_callback,\n      .code = \"validation.callback.result\", .path = \"[\\\\\"result\\\\\"]\"};` : \"\"}\n",
+          "previous": "  uint32_t native_status = ${call};\n",
+          "start": 8911
+        },
+        {
+          "current": "${prelude}${model.checks?.location ?? \"\"}\n",
+          "previous": "${prelude}\n",
+          "start": 11828
+        }
+      ],
+      "path": "src/backends/wit/callable-graph-host.mjs",
+      "previousSha256": "b1b224ac7438dd06ba56edddf9321920b2fec3149b7bf509fb81547c85b4541a"
+    },
+    {
+      "currentSha256": "955c418dac9590a725b0c5eccbe518f1b29b93ef7b39c98f903f63f7f4904b73",
+      "edits": [
+        {
+          "current": "import { callableChecks } from \"../c/checked-callable.mjs\";\n",
+          "previous": "",
+          "start": 521
+        },
+        {
+          "current": "\tconst publicSites = new Map(ir.declarations.map(d => [d.id, { original: d }]));\n\tconst wire = compileCopiedWitModel(wireIr, settings, { callables: true, callableResourceNames, publicSites });\n\tconst checks = callableChecks(ir, native, native.prefix + \"_wasmtime_issue\");\n",
+          "previous": "\tconst wire = compileCopiedWitModel(wireIr, settings, { callables: true, callableResourceNames });\n",
+          "start": 2598
+        },
+        {
+          "current": "\treturn {\n\t\t...graph\n\t\t, ir\n\t\t, native\n\t\t, callbacks\n\t\t, functions\n\t\t, wireIr\n\t\t, wire\n\t\t, manifest\n\t\t, checks\n\t\t, prefix: native.prefix\n\t\t, layoutSha256: native.layoutSha256\n\t\t, wit: wire.wit\n\t\t, wat: wire.wat\n\t};\n",
+          "previous": "\treturn { ...graph, ir, native, callbacks, functions, wireIr, wire, manifest\n\t\t, prefix: native.prefix, layoutSha256: native.layoutSha256\n\t\t, wit: wire.wit, wat: wire.wat };\n",
+          "start": 4997
+        }
+      ],
+      "path": "src/backends/wit/callable-graph-model.mjs",
+      "previousSha256": "1048707183f89e7ecdbccda97d3ea2e5ada5eeff00cfaaf6aeacc9d2c74789c1"
+    },
+    {
+      "currentSha256": "50863089f8df12570b00b4dc96e67385075af71fde539f14e910e903aaf13b6e",
+      "edits": [
+        {
+          "current": "\t\tif(model.checks.recovery && fn.parameters.some(node => node.direction === \"host\"))\n\t\t{\n\t\t\tentry.check = entry.helper + \"_check\";\n\t\t\tentry.checked = entry.helper + \"_checked\";\n\t\t}\n",
+          "previous": "",
+          "start": 638
+        },
+        {
+          "current": "\t\t\tentry.invoke = name;\n\t\t\tif(model.checks.locations && callback.direction === \"closure\") entry.invokeChecked = name + \"_checked\";\n\t\t\tfor(const suffix of entry.invokeChecked ? [\"\", \"_checked\"] : [\"\"])\n\t\t\t{\n\t\t\t\tnames.push(name + suffix);\n\t\t\t\tconst args = callback.parameters.map((_, index) => `arg${index}`).concat(\"out\");\n\t\t\t\tconst params = parameters.concat(`${callback.result.name} *out`);\n\t\t\t\tif(suffix)\n\t\t\t\t{\n\t\t\t\t\targs.push(\"issue\");\n\t\t\t\t\tparams.push(model.checks.issue + \" *issue\");\n\t\t\t\t}\n\t\t\t\theaders.push(`static inline wasmtime_error_t *${name}${suffix}(${p}_wasmtime *session, ${p}_wasmtime_function self, ${params.join(\", \")}) {\n  return ${p}_wasmtime_function_${signature(callback)}_call${suffix}(session, self, ${args.join(\", \")});\n",
+          "previous": "\t\t\tentry.invoke = name; names.push(name);\n\t\t\theaders.push(`static inline wasmtime_error_t *${name}(${p}_wasmtime *session, ${p}_wasmtime_function self, ${parameters.concat(`${callback.result.name} *out`).join(\", \")}) {\n  return ${p}_wasmtime_function_${signature(callback)}_call(session, self, ${callback.parameters.map((_, index) => `arg${index}`).concat(\"out\").join(\", \")});\n",
+          "start": 2007
+        },
+        {
+          "current": "\t\t\t}\n",
+          "previous": "",
+          "start": 2755
+        },
+        {
+          "current": "\t// Give the payloads of a function token names based on its public export.\n\t// Consumers should not need to copy a signature hash from the header.\n\tif(model.checks.current)\n\t\tfor(const fn of model.functions)\n\t\t\tfor(const [site, node] of [...fn.parameters.map((n, i) => [\"argument\" + i, n]), [\"result\", fn.result]])\n\t\t\t\tif(node.kind === \"callback\") roots.push({ name: fn.name + \"_\" + site\n\t\t\t\t\t, bindingId: node.id\n\t\t\t\t\t, parameters: node.parameters.map(payload)\n\t\t\t\t\t, result: payload(node.result) });\n",
+          "previous": "",
+          "start": 3537
+        },
+        {
+          "current": "${recovery}${model.checks.enabled ? `Where listed in the manifest, _check tests the registered recovery value without running your callback. Use _checked to run the operation and receive a caller-owned ${model.checks.issue}. A nonempty code identifies a rejected fallback, callback reply, or closure argument. The argument index starts at zero and excludes the closure token. Always check the returned Wasmtime error, even when the code is empty.\n\n` : \"\"}Callback data transfers only when registration succeeds. Its optional release function runs once after active calls finish. Finalizers must not reenter the session. Lean borrows a registered host callback only during the exporting call. If Lean retains that borrow, later invocation fails even while its session token remains open.\n",
+          "previous": "${recovery}Callback data transfers only when registration succeeds. Its optional release function runs once after active calls finish. Finalizers must not reenter the session. Lean borrows a registered host callback only during the exporting call. If Lean retains that borrow, later invocation fails even while its session token remains open.\n",
+          "start": 9019
+        }
+      ],
+      "path": "src/backends/wit/callable-graph-package.mjs",
+      "previousSha256": "3e011d92f5f0cf00925fb66726e7bd4f0a30e84bdd7e51545191def90f8a4563"
+    },
+    {
+      "currentSha256": "a386f4b52ed908abae419d17737ec0f4d6146f91f588c7ca5ba296442a326092",
+      "edits": [
+        {
+          "current": "\tif(model.checks?.enabled)\n\t{\n\t\t// A nested call can reject an input of its own. Only write the diagnostic\n\t\t// to the caller that supplied the current frame, never to a session slot.\n\t\tprelude = replace(prelude, \"lb_entry *pending; } lb_frame;\",\n\t\t\t`lb_entry *pending; ${model.checks.issue} *issue; uint32_t last_callback; } lb_frame;`);\n\t\tconst params = `${p}_wasmtime *session, const char *name,\n    const ${p}_wasmtime_value *args, size_t count, ${p}_wasmtime_value *out`;\n\t\tapi = replace(api, `wasmtime_error_t *${p}_wasmtime_invoke(${params}) {`,\n\t\t\t`static wasmtime_error_t *lb_graph_invoke(${params}, ${model.checks.issue} *issue) {`);\n\t\tapi = replace(api, \".thread_previous = lb_active_frame, .session = session\",\n\t\t\t\".thread_previous = lb_active_frame, .session = session, .issue = issue\");\n\t\tapi += `\nwasmtime_error_t *${p}_wasmtime_invoke(${params}) {\n  return lb_graph_invoke(session, name, args, count, out, NULL);\n}\n`;\n\t}\n",
+          "previous": "",
+          "start": 7235
+        }
+      ],
+      "path": "src/backends/wit/callable-graph-session.mjs",
+      "previousSha256": "7c78c6f34b790104a3f53a63b90acc2ef4a305a7aef47a68696c6120de074f1d"
+    },
+    {
+      "currentSha256": "a14c3d531eb94016a3cd0da6afd6fa0184bd9e238f8598db6a09ae589ad9fa16",
+      "edits": [
+        {
+          "current": "import { publicSlots } from \"../c/editor.mjs\";\n",
+          "previous": "",
+          "start": 257
+        },
+        {
+          "current": "const hasHost = (model, fn) => model.checks?.recovery && !fn.callback && fn.parameters.some(node => node.direction === \"host\");\nconst detailed = (model, fn) => hasHost(model, fn) || (fn.callback?.direction === \"closure\" && model.checks?.locations);\nconst variants = (model, fn) => !detailed(model, fn) ? [\"\"] : hasHost(model, fn) ? [\"\", \"_check\", \"_checked\"] : [\"\", \"_checked\"];\nconst callSignature = (model, fn, suffix = \"\", header = false) => {\n\tconst slots = header && fn.declaration && publicSlots(fn.declaration, model.prefix, true);\n\tconst params = parameters(model, fn.parameters).map((arg, i) => slots ? arg.replace(/arg\\d+$/u, slots[i]) : arg);\n\tconst signature = [model.prefix + \"_wasmtime *session\", ...params];\n\tif(suffix !== \"_check\") signature.push(output(model, fn.result));\n\tif(suffix) signature.push(model.checks.issue + \" *issue\");\n\treturn `wasmtime_error_t *${helperName(model, fn)}${suffix}(${signature.join(\", \")})`;\n};\n",
+          "previous": "const callSignature = (model, fn) => `wasmtime_error_t *${helperName(model, fn)}(${[`${model.prefix}_wasmtime *session`, ...parameters(model, fn.parameters), output(model, fn.result)].join(\", \")})`;\n",
+          "start": 1177
+        },
+        {
+          "current": "\tfor(const fn of witGraphCallableFunctions(model))\n\t\tfor(const suffix of variants(model, fn)) claim(helperName(model, fn) + suffix);\n",
+          "previous": "\tfor(const fn of witGraphCallableFunctions(model)) claim(helperName(model, fn));\n",
+          "start": 2619
+        },
+        {
+          "current": "${model.checks?.enabled ? model.checks.declaration + `\n/* _check tests the fallback without calling your callback. _checked runs\n * the call. Inspect the returned error even if issue->code is empty. */\n` : \"\"}${witGraphCallableFunctions(model).flatMap(fn => variants(model, fn).map(suffix => callSignature(model, fn, suffix, true) + \";\")).join(\"\\n\")}\n",
+          "previous": "${witGraphCallableFunctions(model).map(fn => callSignature(model, fn) + \";\").join(\"\\n\")}\n",
+          "start": 3562
+        },
+        {
+          "current": "const checkedRecovery = (model, fn) => fn.parameters.map((node, i) => {\n\tif(node.kind !== \"callback\") return \"\";\n\tconst tag = model.wire.resources.indexOf(node.resource) + 1;\n\treturn `  lb_entry *entry${i} = lb_entry_find(session, arg${i});\n  if (!entry${i} || entry${i}->tag != ${tag}${node.direction === \"host\" ? ` || !entry${i}->recovery` : \"\"}) {\n    failure = wasmtime_error_new(\"Expired, foreign or incompatible WIT callback\"); goto done;\n  }${node.direction === \"host\" ? `\n  uint32_t status${i} = ${node.name}_validate_recovery(entry${i}->recovery);\n  if (status${i}) {\n    if (status${i} == 10) *issue = (${model.checks.issue}){.argument = ${i},\n        .code = \"validation.callback.recovery\", .path = \"[\\\\\"recovery\\\\\"]\"};\n    failure = wasmtime_error_new(\"WIT callback recovery check failed\"); goto done;\n  }` : \"\"}`;\n}).filter(Boolean).join(\"\\n\");\n\nconst calls = model => witGraphCallableFunctions(model).map((fn, index) => {\n",
+          "previous": "const calls = model => witGraphCallableFunctions(model).map(fn => {\n",
+          "start": 5590
+        },
+        {
+          "current": "\tconst checked = detailed(model, fn);\n\tconst signature = checked ? `static wasmtime_error_t *lb_typed_call_${index}(${[\n\t\tmodel.prefix + \"_wasmtime *session\", ...parameters(model, fn.parameters)\n\t\t, output(model, result), model.checks.issue + \" *issue\"\n\t].join(\", \")})` : callSignature(model, fn);\n\tconst wrappers = checked ? variants(model, fn).map(suffix => {\n\t\tconst args = fn.parameters.map((_, i) => \"arg\" + i);\n\t\targs.push(suffix === \"_check\" ? \"NULL\" : \"out\", suffix ? \"issue\" : \"NULL\");\n\t\treturn `\n${callSignature(model, fn, suffix)} {${suffix ? `\n  if (!lb_buffer(issue, 1, sizeof(*issue), _Alignof(${model.checks.issue}))) return wasmtime_error_new(\"Missing WIT diagnostic\");\n  *issue = (${model.checks.issue}){0};` : \"\"}${suffix === \"_checked\" ? `\n  if (!out) return wasmtime_error_new(\"Missing WIT output\");` : \"\"}\n  return lb_typed_call_${index}(session, ${args.join(\", \")});\n}`;\n\t}).join(\"\") : \"\";\n",
+          "previous": "",
+          "start": 6595
+        },
+        {
+          "current": "${signature} {\n",
+          "previous": "${callSignature(model, fn)} {\n",
+          "start": 7517
+        },
+        {
+          "current": "  if (${hasHost(model, fn) ? `(!issue || out) && (${fresh(model, result)})` : fresh(model, result)}) return wasmtime_error_new(\"Typed WIT result requires a fresh initialized slot\");\n",
+          "previous": "  if (${fresh(model, result)}) return wasmtime_error_new(\"Typed WIT result requires a fresh initialized slot\");\n",
+          "start": 7651
+        },
+        {
+          "current": "${hasHost(model, fn) ? `  if (issue) {\n${checkedRecovery(model, fn)}\n    if (!out) goto done;\n  }\n` : \"\"}  failure = ${checked ? \"lb_graph_invoke\" : model.prefix + \"_wasmtime_invoke\"}(session, \"${fn.wire.witName}\", args, ${fn.parameters.length}, &value${checked ? \", issue\" : \"\"});\n",
+          "previous": "  failure = ${model.prefix}_wasmtime_invoke(session, \"${fn.wire.witName}\", args, ${fn.parameters.length}, &value);\n",
+          "start": 8361
+        },
+        {
+          "current": "}${wrappers}`;\n",
+          "previous": "}`;\n",
+          "start": 9377
+        }
+      ],
+      "path": "src/backends/wit/callable-graph-typed.mjs",
+      "previousSha256": "fa4a92a7cde90b1a0ca56528039b76d5d092039aead631fdd29735e6e0d6e820"
+    },
+    {
       "currentSha256": "5d5367c70ef62647f760153387fda803fe3c7a0017dd18fb3f0fd25851ff4c83",
       "edits": [
         {
@@ -18136,7 +18351,7 @@
       "previousSha256": "30b55829007016b4783845b6eaeddbfa089ad1dcfe99145a7408e7723df8ae33"
     },
     {
-      "currentSha256": "c417bc41166d41618bc43069c401ec4504cc9233a5586c21650a38534ab5702c",
+      "currentSha256": "d95c9d0551553271e5f7bfe7482bf5f10e5271c9b531cd8f373512b2083e802b",
       "edits": [
         {
           "current": "import { witHelp, witSlots } from \"./editor.mjs\";\nimport { inputResources } from \"./checked.mjs\";\n",
@@ -18144,34 +18359,34 @@
           "start": 352
         },
         {
-          "current": "\t\tconst slots = publicSites?.get(fn.declaration.id)?.parameters ?? witSlots(fn.declaration, reserved);\n",
+          "current": "\t\tconst site = publicSites?.get(fn.declaration.id);\n\t\tconst slots = site?.parameters ?? witSlots(site?.original ?? fn.declaration, reserved);\n",
           "previous": "",
           "start": 8430
         },
         {
           "current": "\t\t\tconst label = slots?.[index] ?? parameter.name;\n",
           "previous": "\t\t\tconst label = publicSites?.get(fn.declaration.id)?.parameters[index] ?? parameter.name;\n",
-          "start": 8596
+          "start": 8635
         },
         {
-          "current": "\tconst checked = !resources.length && !publicSites ? inputResources(ir, surface, nextIndex, names) : null;\n\tconst componentTypes = checked ? [...types, checked.issue] : types;\n\tconst handles = checked?.checks ?? resources;\n\tconst entries = checked ? [...functions, ...handles.flatMap(c => [c.factory, c.call])] : functions;\n\tconst signature = fn => `  ${fn.witName}: func(${fn.parameters.map(parameter => `${parameter.witName}: ${parameter.copy.wit}`).join(\", \")}) -> ${fn.resultCopy.wit};`;\n\tconst signatures = entries.map(signature).join(\"\\n\");\n\tconst documented = entries.map(fn => (fn.help ? \"  /// \" + fn.help + \"\\n\" : witHelp(ir, fn)) + signature(fn)).join(\"\\n\");\n\tconst resourceWit = handles.length ? handles.map(resource => `  resource ${resource.witName};`).join(\"\\n\") + \"\\n\" : \"\";\n\tconst exportedTypes = [...componentTypes, ...handles];\n\tconst wit = `package ${packageName};\\n\\ninterface native {\\n${componentTypes.map(copy => `  ${witType(copy)}`).join(\"\\n\")}\\n${resourceWit}${signatures}\\n}\\n\\ninterface api {\\n${exportedTypes.length ? `  use native.{${exportedTypes.map(copy => copy.witName).join(\", \")}};\\n` : \"\"}${documented}\\n}\\n\\nworld ${name} {\\n  import native;\\n  export api;\\n}\\n`;\n\tconst resourceWat = handles.length ? handles.map(resource => `    (export \"${resource.witName}\" (type $resource${resource.index} (sub resource)))\\n    (type $borrow${resource.index} (borrow $resource${resource.index}))\\n    (type $own${resource.index} (own $resource${resource.index}))`).join(\"\\n\") + \"\\n\" : \"\";\n\tconst typeBody = `    (type $limbs (list u32))\\n${componentTypes.map(copy => {\n",
+          "current": "\tconst checked = !resources.length && !publicSites ? inputResources(ir, surface, nextIndex, names) : null;\n\tconst componentTypes = checked ? [...types, checked.issue] : types;\n\tconst handles = checked?.checks ?? resources;\n\tconst entries = checked ? [...functions, ...handles.flatMap(c => [c.factory, c.call])] : functions;\n\tconst signature = fn => `  ${fn.witName}: func(${fn.parameters.map(parameter => `${parameter.witName}: ${parameter.copy.wit}`).join(\", \")}) -> ${fn.resultCopy.wit};`;\n\tconst signatures = entries.map(signature).join(\"\\n\");\n\tconst documented = entries.map(fn => {\n\t\tconst original = publicSites?.get(fn.declaration?.id)?.original;\n\t\tconst help = fn.help ? \"  /// \" + fn.help + \"\\n\" : witHelp(ir, original ? { ...fn, declaration: original } : fn);\n\t\treturn help + signature(fn);\n\t}).join(\"\\n\");\n\tconst resourceWit = handles.length ? handles.map(resource => `  resource ${resource.witName};`).join(\"\\n\") + \"\\n\" : \"\";\n\tconst exportedTypes = [...componentTypes, ...handles];\n\tconst wit = `package ${packageName};\\n\\ninterface native {\\n${componentTypes.map(copy => `  ${witType(copy)}`).join(\"\\n\")}\\n${resourceWit}${signatures}\\n}\\n\\ninterface api {\\n${exportedTypes.length ? `  use native.{${exportedTypes.map(copy => copy.witName).join(\", \")}};\\n` : \"\"}${documented}\\n}\\n\\nworld ${name} {\\n  import native;\\n  export api;\\n}\\n`;\n\tconst resourceWat = handles.length ? handles.map(resource => `    (export \"${resource.witName}\" (type $resource${resource.index} (sub resource)))\\n    (type $borrow${resource.index} (borrow $resource${resource.index}))\\n    (type $own${resource.index} (own $resource${resource.index}))`).join(\"\\n\") + \"\\n\" : \"\";\n\tconst typeBody = `    (type $limbs (list u32))\\n${componentTypes.map(copy => {\n",
           "previous": "\tconst signatures = functions.map(fn => `  ${fn.witName}: func(${fn.parameters.map(parameter => `${parameter.witName}: ${parameter.copy.wit}`).join(\", \")}) -> ${fn.resultCopy.wit};`).join(\"\\n\");\n\tconst resourceWit = resources.length ? resources.map(resource => `  resource ${resource.witName};`).join(\"\\n\") + \"\\n\" : \"\";\n\tconst exportedTypes = [...types, ...resources];\n\tconst wit = `package ${packageName};\\n\\ninterface native {\\n${types.map(copy => `  ${witType(copy)}`).join(\"\\n\")}\\n${resourceWit}${signatures}\\n}\\n\\ninterface api {\\n${exportedTypes.length ? `  use native.{${exportedTypes.map(copy => copy.witName).join(\", \")}};\\n` : \"\"}${signatures}\\n}\\n\\nworld ${name} {\\n  import native;\\n  export api;\\n}\\n`;\n\tconst resourceWat = resources.length ? resources.map(resource => `    (export \"${resource.witName}\" (type $resource${resource.index} (sub resource)))\\n    (type $borrow${resource.index} (borrow $resource${resource.index}))\\n    (type $own${resource.index} (own $resource${resource.index}))`).join(\"\\n\") + \"\\n\" : \"\";\n\tconst typeBody = `    (type $limbs (list u32))\\n${types.map(copy => {\n",
-          "start": 13452
+          "start": 13491
         },
         {
           "current": "\t}).join(\"\\n\")}\\n${resourceWat}${entries.map(fn => `    (export \"${fn.witName}\" (func ${fn.parameters.map(parameter => `(param \"${parameter.witName}\" ${parameter.copy.wat})`).join(\" \")} (result ${fn.resultCopy.wat})))`).join(\"\\n\")}`;\n",
           "previous": "\t}).join(\"\\n\")}\\n${resourceWat}${functions.map(fn => `    (export \"${fn.witName}\" (func ${fn.parameters.map(parameter => `(param \"${parameter.witName}\" ${parameter.copy.wat})`).join(\" \")} (result ${fn.resultCopy.wat})))`).join(\"\\n\")}`;\n",
-          "start": 15361
+          "start": 15547
         },
         {
           "current": "\tconst wat = renderCopiedWitComponent({ surface, functions: entries, types: componentTypes, resources: handles, typeBody, importName, exportName, preserveTypes: exportTypes || !!aliasModel || variants.length > 0 });\n",
           "previous": "\tconst wat = renderCopiedWitComponent({ surface, functions, types, resources, typeBody, importName, exportName, preserveTypes: exportTypes || !!aliasModel || variants.length > 0 });\n",
-          "start": 15670
+          "start": 15856
         },
         {
           "current": "\treturn { ir, surface, functions, resources, checked, name, version, exportName, importName, wit, wat, manifest };\n",
           "previous": "\treturn { ir, surface, functions, resources, name, version, exportName, importName, wit, wat, manifest };\n",
-          "start": 18308
+          "start": 18494
         }
       ],
       "path": "src/backends/wit/copied-model.mjs",

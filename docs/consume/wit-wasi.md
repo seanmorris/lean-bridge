@@ -1338,6 +1338,54 @@ The program prints `echo` after releasing the input, callback, and session. Its 
 
 Malformed nested replies and copy-limit errors leave the output unchanged. The session can accept a valid call afterward. The adapter owns both a callback's result and its error, including when the callback sets both before failing.
 
+### Tell a bad fallback from a bad reply
+
+In the [callback example](../../integrations/guarantees/consumers/README.md#check-callbacks-in-wit),
+Lean asks your application for a positive number. When you register
+the callback, you also supply a positive number to use if the callback
+fails. This fallback lets Lean finish the failed call. The application
+still receives an error, not the fallback as a successful result.
+
+Look under `cHost.values` in `binding-manifest.json`. For `call-host`,
+`check` names the helper that tests the fallback without running your
+callback. The `checked` helper tests the fallback and runs the call.
+You don't need to call both. Given an open `session` and a registered
+`host` token, here's how to handle a failure:
+
+```c
+callbacksubtypes_wasmtime_issue issue = {0};
+callbacksubtypes_scalar_nat_t out = {0};
+wasmtime_error_t *error = callbacksubtypes_wasmtime_value_call_host_checked(
+    session, host, &out, &issue);
+if (error) {
+    if (*issue.code)
+        fprintf(stderr, "%s at %s\n", issue.code, issue.path);
+    report(error);  /* Prints and deletes the Wasmtime error, as above. */
+} else {
+    /* Use the positive number in out before clearing it. */
+    callbacksubtypes_scalar_nat_t_clear(&out);
+}
+```
+
+| Code | What happened |
+| --- | --- |
+| `validation.callback.recovery` | Lean rejected the fallback. Your callback didn't run. |
+| `validation.callback.result` | Your callback ran, but Lean rejected its reply. |
+| `validation.closure.argument` | You passed an invalid argument to a function returned by Lean. |
+
+For a returned function, `issue.argument` counts from zero, excluding
+the function token. The path `[1,"value"]` points to the value inside
+the second optional item. An empty code on failure means the error
+isn't a predicate rejection. For example, a callback can return its own
+error, or a token can belong to another session.
+
+Keep tokens on the thread and in the session that created them. A failed
+nested call in that session can also fail the outer call. Check the inner
+issue where you made the nested call. The session can be used again
+after both calls return. Close tokens with
+`callbacksubtypes_wasmtime_function_close`. Lean may borrow a host
+callback for a synchronous call, not keep it for later.
+
 ### Recursive callback values
 
 Prepared recursive packages expose typed callbacks and returned functions in
