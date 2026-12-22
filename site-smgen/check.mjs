@@ -82,6 +82,14 @@ try
 		await metadata();
 		assert.equal(await page.locator('.demo-card').count(), featuredDemos.length);
 		assert.equal(await page.locator('section.home-steps .value-steps > li').count(), 3);
+		const shot = page.locator('.editor-shot');
+		assert.equal(await shot.getAttribute('target'), '_blank');
+		await shot.scrollIntoViewIfNeeded();
+		const dimensions = await shot.locator('img').evaluate(async image => {
+			await image.decode();
+			return [image.naturalWidth, image.naturalHeight, image.currentSrc === image.parentElement.href];
+		});
+		assert.deepEqual(dimensions, [1080, 904, true]);
 		const example = page.locator('.interval-example');
 		assert.equal(await example.locator('a').evaluate(link => link.href), url('/docs/concepts/dependent-types/'));
 		assert.match(await example.innerText(), /ordered : lo ≤ hi/);

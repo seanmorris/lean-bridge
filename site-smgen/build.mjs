@@ -306,6 +306,7 @@ try
 	await cp(join(project, 'navigation.mjs'), join(assets, 'navigation.mjs'));
 	await cp(join(project, 'gallery-filter.mjs'), join(assets, 'gallery-filter.mjs'));
 	await cp(join(project, 'links.mjs'), join(assets, 'links.mjs'));
+	await cp(join(project, 'dijkstra-tooltip.png'), join(assets, 'dijkstra-tooltip.png'));
 	await copyPlayground();
 	// The home hero's bridge: its script, the model, and the two pictures shown where WebGL is missing.
 	await cp(join(project, 'hero.mjs'), join(assets, 'hero.mjs'));

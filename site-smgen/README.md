@@ -97,6 +97,12 @@ and build revisions cannot be packaged for deployment.
   run `node site-smgen/thumbnails.mjs` against a fresh preview build, review
   `thumbnails/`, and rebuild. Name slugs to recapture only those demos. A demo
   without a thumbnail fails the build.
+- The homepage screenshot `dijkstra-tooltip.png` shows Monaco 0.52.2
+  reading the installed `@lean-gallery/dijkstra` declarations. To refresh
+  it, use the arrays from `demos/lean-dijkstra/example.mjs` as named
+  constants and trigger TypeScript signature help on the third argument
+  of `prepare(offsets, targets, weights)`. Capture at 540 × 452 CSS pixels
+  and 2× resolution. The site serves the screenshot without loading Monaco.
 - The home hero shows the bridge model `hero/lean-bridge.glb` beside the
   text where the page is at least 1040 px wide. A theme-matched picture
   appears first. Moving the pointer over the hero loads `hero-model.mjs`
