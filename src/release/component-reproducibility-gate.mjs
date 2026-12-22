@@ -203,6 +203,17 @@ const initialReport = createdAt => ({
 	, failure: null
 });
 
+// Publication accepts only packages built in Docker or Nix. The build decides its mode before it
+// compiles anything; a recorded identity, when the build writes one, must agree. A host build, or
+// one that reports no mode, stops before anything is compared or authorized.
+const assertPublishableBuild = (result, name) => {
+	const builder = result?.builder;
+	if(builder?.mode !== "isolated" || (builder.identity && builder.identity.mode !== "isolated"))
+		fail("host-build-not-publishable", `Clean build ${name} was not built in Docker or Nix, so it cannot be published`, {
+			hint: "Unset LEAN_BRIDGE_BUILD_BACKEND, or set it to auto, docker, or nix, and run the dry run again. Host builds stay available for local work."
+		});
+};
+
 /**
  * Runs component reproducibility gate and returns a structured result suitable for the deterministic release and independent-verification pipeline.
  *
@@ -285,6 +296,7 @@ export const runComponentReproducibilityGate = async ({
 				, signal
 				, ...(prepared.lakeSnapshot ? { lakeSnapshot: prepared.lakeSnapshot } : {})
 			});
+			assertPublishableBuild(result, name);
 			const owned = result.profile === javascriptWasmOwnedProfile;
 			let packages, receipt, inventory;
 			if(owned)

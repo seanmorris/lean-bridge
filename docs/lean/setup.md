@@ -68,7 +68,7 @@ A native build downloads only the toolchains its targets use. C, C++, Python, an
 
 Native Nix builds run on x86-64 Linux. On other machines, use Docker. CPAN packages built in Docker or Nix ship their XS as source, as CPAN distributions usually do: the Lean core is still built in Nix, installing the package compiles the XS with a C compiler and the headers for the installing Perl, and `LEAN_BRIDGE_PERL_INSTALL_MODE=prebuilt-only` fails for them. Host builds still compile prebuilt XS for each Perl in `LEAN_BRIDGE_PERLS`. Compiler-backed `analyze` runs in Docker or native Nix and needs no shared Wasm runtime; it does not accept `host`.
 
-A host build is for local use. The build writes `builder-identity.json` beside its package-set receipt, recording that it was built on the host and with which tools, and `lean-bridge verify` reports that record.
+A host build is for local use. The build writes `builder-identity.json` beside its package-set receipt, recording that it was built on the host and with which tools, and `lean-bridge verify` reports that record. `lean-bridge publish --dry-run` refuses a host build with `host-build-not-publishable` before it compares or authorizes anything, even when two host builds would match.
 
 For Docker, start the daemon and select it:
 

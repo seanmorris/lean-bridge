@@ -44,8 +44,10 @@ const fakeBuild = async ({ outputRoot }) => {
 	return {
 		backend: "test"
 		, engineIdentitySha256: hash("3")
+		, builder: { mode: "isolated", routes: ["primitive-npm"], identity: null, run: { transport: "nix" } }
 	};
 };
+const hostBuild = async options => ({ ...await fakeBuild(options), builder: { mode: "host", routes: ["owned-npm"], identity: null, run: { transport: "host" } } });
 
 const fakePackage = difference => {
 	let call = 0;
@@ -116,6 +118,36 @@ test("a plain component dry run emits an installable byte-identical release", as
 {
     await rm(item.root, { recursive: true, force: true });
 }
+});
+
+test("a host build is never published, even when two host builds would match", async () => {
+  for(const build of [hostBuild, async options => { const result = await fakeBuild(options); delete result.builder; return result; }])
+  {
+    const item = await fixture();
+    let packaged = 0;
+    try
+{
+      await assert.rejects(
+        runComponentReproducibilityGate({
+          projectRoot: item.project
+          , engineRoot: item.root
+          , outputRoot: item.output
+          , environment: { LEAN_BRIDGE_RUNTIME_ROOT: item.runtime }
+          , build
+          , packageComponent: async options => { packaged += 1; return fakePackage(false)(options); }
+          , verifyReceipt
+          , sourcePreparer
+          , now: () => 0
+          , targets: ["npm"]
+        }),
+        error => error instanceof ReproducibilityGateError && error.code === "host-build-not-publishable" && /LEAN_BRIDGE_BUILD_BACKEND/.test(error.hint),
+      );
+      assert.equal(packaged, 0, "nothing is packaged, compared, or authorized");
+} finally
+{
+      await rm(item.root, { recursive: true, force: true });
+}
+  }
 });
 
 test("a package byte difference blocks component publication with retained evidence", async () => {

@@ -633,6 +633,7 @@ export const createCliHandlers = ({
 				, "isolated-build-unavailable"
 				, "nix-system-unsupported"
 				, "host-tool-unavailable"
+				, "host-build-not-publishable"
 				, "reproducibility-cache-directory-unsupported"
 				, "cache-directory-unsupported"
 				, "unknown-package-target", "package-target-ineligible"
