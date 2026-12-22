@@ -6882,6 +6882,18 @@
       "previousSha256": "0681026c3240fb726b1998fe5e1dd0716460ee243e66ff8d96a941e3193e2985"
     },
     {
+      "currentSha256": "753c408fb0296fb68a7ee8aff9efd82af2f4704c3dffe6f4754319e1b370bf02",
+      "edits": [
+        {
+          "current": "\t\t, ...(selection?.ownedAggregates ? { ownedAggregates: selection.ownedAggregates } : {})\n\t\t, ...(selection?.contracts ? { contracts: selection.contracts } : {}) }\n",
+          "previous": "\t\t, ...(selection?.ownedAggregates ? { ownedAggregates: selection.ownedAggregates } : {}) }\n",
+          "start": 5937
+        }
+      ],
+      "path": "src/build/javascript-wasm-owned-engine.mjs",
+      "previousSha256": "5b8c78f64bc61c8e7751848c3f47b32b3476097c557e95ee4ecac8562646767a"
+    },
+    {
       "currentSha256": "95e0d041f35baf5a732e8e74d695a9cbafce19bf505191046e0bcbcdee1d992e",
       "edits": [
         {
@@ -7961,6 +7973,43 @@
       ],
       "path": "tests/owned-javascript-borrow-packaging.test.mjs",
       "previousSha256": "332d4df94da38c7144a2420f2a5b0a3e4235a0af4144b9bb78199b69a1065c08"
+    },
+    {
+      "currentSha256": "eef4cec64b3f6771d029270591ecb011c60c6d43f486febc30b1bfde5c769ba2",
+      "edits": [
+        {
+          "current": "import { cp, mkdtemp, readFile, rm, symlink } from \"node:fs/promises\";\nimport { tmpdir } from \"node:os\";\n",
+          "previous": "import { cp, readFile, rm, symlink } from \"node:fs/promises\";\n",
+          "start": 211
+        },
+        {
+          "current": "import { ownedRustBorrowReviewedIr, ownedRustBorrowSource } from \"./helpers/owned-rust-borrow-fixture.mjs\";\n",
+          "previous": "",
+          "start": 1200
+        },
+        {
+          "current": "const reviewedContracts = async t => {\n\tconst directory = await mkdtemp(join(tmpdir(), \"owned-contracts-\")), root = join(directory, \"source\");\n\tt.after(() => rm(directory, { recursive: true, force: true }));\n\tawait cp(\"tests/fixtures/onboarding/owned-aggregates\", root, { recursive: true });\n\tconst original = await readFile(join(root, \"Owned.lean\"), \"utf8\");\n\tawait saveLakeFile(root, \"Owned.lean\", original + ownedRustBorrowSource);\n\tawait saveLakeFile(root, \"lean-bridge.exports.json\", canonicalJson({ schemaVersion: 1, modules: [\"Owned\"] }));\n\tawait saveLakeFile(root, \"reviewed.binding-ir.json\", canonicalJson(ownedRustBorrowReviewedIr()));\n\treturn { root, directory };\n};\n\nfor(const route of [\"ordinary\", \"reviewed\", \"reviewed contracts\"]) test(`owned JavaScript ${route} engine compiles captured source and rejects unrelated output`, {\n",
+          "previous": "for(const reviewed of [false, true]) test(`owned JavaScript ${reviewed ? \"reviewed\" : \"ordinary\"} engine compiles captured source and rejects unrelated output`, {\n",
+          "start": 3663
+        },
+        {
+          "current": "\tconst reviewed = route !== \"ordinary\", contracts = route === \"reviewed contracts\";\n\tconst { root, directory } = contracts ? await reviewedContracts(t) : await ownedAnalysisFixture(t, reviewed);\n",
+          "previous": "\tconst { root, directory } = await ownedAnalysisFixture(t, reviewed);\n",
+          "start": 4603
+        },
+        {
+          "current": "\tassert.equal(checked.model.exports.length, contracts ? 26 : 51);\n\tif(contracts)\n\t{\n\t\tconst policy = checked.receipt.sourceIdentity.request.contracts;\n\t\tassert.equal(policy[\"Owned.moveArray\"].parameters[0].ownership, \"transfer\");\n\t\tassert.deepEqual(policy[\"Owned.echoArray\"].result, {\n\t\t\townership: \"borrow\", lifetime: { scope: \"parameter\", anchor: \"arg0\" }\n\t\t});\n\t}\n",
+          "previous": "\tassert.equal(checked.model.exports.length, 51);\n",
+          "start": 5898
+        },
+        {
+          "current": "\tt.diagnostic(JSON.stringify({ reviewed, exports: checked.model.exports.length\n",
+          "previous": "\tt.diagnostic(JSON.stringify({ reviewed, exports: 51\n",
+          "start": 8826
+        }
+      ],
+      "path": "tests/owned-javascript-engine.test.mjs",
+      "previousSha256": "77d6ae0ceb98e115eeca890960a346298d4f7e565480c5d1fe7d15ed814adb45"
     },
     {
       "currentSha256": "1174c350dcb41ff08d578656fd9a2439f255ca026aace5614482bbf9ba949ed4",

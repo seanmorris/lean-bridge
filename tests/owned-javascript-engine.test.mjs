@@ -5,7 +5,8 @@
  * @file
  */
 import assert from "node:assert/strict";
-import { cp, readFile, rm, symlink } from "node:fs/promises";
+import { cp, mkdtemp, readFile, rm, symlink } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import test from "node:test";
 import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
@@ -17,6 +18,7 @@ import { prepareLakeEntryIntent, writeLakeEntryInputs } from "../src/build/lake-
 import { processBuildRunner } from "../src/build/process-runner.mjs";
 import { buildOwnedJavaScriptNpmPackages } from "../src/release/owned-javascript-npm-package.mjs";
 import { ownedAnalysisFixture } from "./helpers/owned-analysis.mjs";
+import { ownedRustBorrowReviewedIr, ownedRustBorrowSource } from "./helpers/owned-rust-borrow-fixture.mjs";
 import { lakeInputState, saveLakeFile } from "./helpers/lake-workspace.mjs";
 import { generatedLakeWorkspaceFixture } from "./helpers/lake-generator.mjs";
 
@@ -56,10 +58,22 @@ test("owned Wasm export validation permits only the optional linker relocation h
 	await assert.rejects(validateOwnedJavaScriptWasmBinary(binary(required, "unrelated_initializer"), control));
 });
 
-for(const reviewed of [false, true]) test(`owned JavaScript ${reviewed ? "reviewed" : "ordinary"} engine compiles captured source and rejects unrelated output`, {
+const reviewedContracts = async t => {
+	const directory = await mkdtemp(join(tmpdir(), "owned-contracts-")), root = join(directory, "source");
+	t.after(() => rm(directory, { recursive: true, force: true }));
+	await cp("tests/fixtures/onboarding/owned-aggregates", root, { recursive: true });
+	const original = await readFile(join(root, "Owned.lean"), "utf8");
+	await saveLakeFile(root, "Owned.lean", original + ownedRustBorrowSource);
+	await saveLakeFile(root, "lean-bridge.exports.json", canonicalJson({ schemaVersion: 1, modules: ["Owned"] }));
+	await saveLakeFile(root, "reviewed.binding-ir.json", canonicalJson(ownedRustBorrowReviewedIr()));
+	return { root, directory };
+};
+
+for(const route of ["ordinary", "reviewed", "reviewed contracts"]) test(`owned JavaScript ${route} engine compiles captured source and rejects unrelated output`, {
 	skip: process.env.LEAN_BRIDGE_OWNED_JS_WASM_BUILD_TEST !== "1", timeout: 600000
 }, async t => {
-	const { root, directory } = await ownedAnalysisFixture(t, reviewed);
+	const reviewed = route !== "ordinary", contracts = route === "reviewed contracts";
+	const { root, directory } = contracts ? await reviewedContracts(t) : await ownedAnalysisFixture(t, reviewed);
 	const intent = await prepareLakeEntryIntent({ projectRoot: root, purpose: "owned-javascript", ownedGraphs: true });
 	const inputRoot = join(directory, "input"), requestPath = join(directory, "request.json"), outputRoot = join(directory, "output");
 	await writeLakeEntryInputs({ intent, outputRoot: inputRoot });
@@ -73,7 +87,15 @@ for(const reviewed of [false, true]) test(`owned JavaScript ${reviewed ? "review
 		, runner: { capture: invocation => processBuildRunner.capture(invocation).catch(error => { t.diagnostic(JSON.stringify(error.details)); throw error; }) } });
 	const options = { outputRoot, request, intent, inputRoot, engineRoot: resolve("."), backend: "direct-test" };
 	const checked = await readVerifiedOwnedJavaScriptEngineOutput(options);
-	assert.equal(checked.model.exports.length, 51);
+	assert.equal(checked.model.exports.length, contracts ? 26 : 51);
+	if(contracts)
+	{
+		const policy = checked.receipt.sourceIdentity.request.contracts;
+		assert.equal(policy["Owned.moveArray"].parameters[0].ownership, "transfer");
+		assert.deepEqual(policy["Owned.echoArray"].result, {
+			ownership: "borrow", lifetime: { scope: "parameter", anchor: "arg0" }
+		});
+	}
 	assert.equal(checked.identity, built.report.componentReceiptSha256);
 	assert.deepEqual(await lakeInputState(root), sourceBefore); assert.deepEqual(await lakeInputState(inputRoot), inputsBefore);
 	await assert.rejects(readVerifiedOwnedJavaScriptEngineOutput({ ...options, backend: "native-nix" }));
@@ -99,7 +121,7 @@ for(const reviewed of [false, true]) test(`owned JavaScript ${reviewed ? "review
 	await assert.rejects(readVerifiedOwnedJavaScriptEngineOutput({ ...options, request: otherRequest, intent: otherIntent, inputRoot: otherInputs }), /captured source/);
 	await saveLakeFile(outputRoot, "engine-execution-report.json", report);
 	assert.equal((await readVerifiedOwnedJavaScriptEngineOutput(options)).identity, checked.identity);
-	t.diagnostic(JSON.stringify({ reviewed, exports: 51
+	t.diagnostic(JSON.stringify({ reviewed, exports: checked.model.exports.length
 		, sourceUnchanged: true, inputUnchanged: true
 		, sourceOnlyRequest: true, checkedOutput: true
 		, rejectedMutations: 6, nixIsolation: false }));
