@@ -19503,6 +19503,33 @@
       "previousSha256": "9bef9242c1ed91b5e48acfb51b796d50bf4fd1490c6656f8a192ee41faa03566"
     },
     {
+      "currentSha256": "cd64dc07d0412143c1e373ed3f4741c9158806d356f6867dd1a486bbfb2bf888",
+      "edits": [
+        {
+          "current": "",
+          "previous": "import { beforeRubyDispatchIntegrationSource } from \"./ruby-dispatch-integration-source-history.mjs\";\n",
+          "start": 589
+        },
+        {
+          "current": "",
+          "previous": "\tconst path = \"docs/type-surface.v1.json\", text = beforeRubyDispatchIntegrationSource(path, await readFile(path, \"utf8\"));\n\tconst current = JSON.parse(text), previous = JSON.parse(beforePerlRelocatedConsumerSource(path, text));\n",
+          "start": 2658
+        },
+        {
+          "current": "\t// Start at this milestone's exact digest, including any newer release layers.\n\tconst path = \"docs/type-surface.v1.json\", surface = updates.get(path);\n\tconst text = beforeFinRefinementSource(path, await readFile(path, \"utf8\"), surface.currentSha256);\n\tconst current = JSON.parse(text), previous = JSON.parse(reversePerlRelocatedConsumerUpdate(text, surface));\n",
+          "previous": "",
+          "start": 2815
+        },
+        {
+          "current": "\t\t\tconst restored = beforeFinRefinementSource(file.path, await readFile(file.path, \"utf8\"), update.currentSha256);\n\t\t\tassert.equal(sha256(restored), update.currentSha256);\n",
+          "previous": "\t\t\tassert.equal(sha256(beforeRubyDispatchIntegrationSource(file.path, await readFile(file.path, \"utf8\"))), update.currentSha256);\n",
+          "start": 3369
+        }
+      ],
+      "path": "tests/helpers/perl-relocated-consumer-source-history-tests.mjs",
+      "previousSha256": "f221788608918331ef0d4c838da3eeaee50524433c4a30c983d99cca9b398cfc"
+    },
+    {
       "currentSha256": "a078b2ffb75ead462d378da8a445f72807b59fde53278335d6a23f50b2e349c1",
       "edits": [
         {

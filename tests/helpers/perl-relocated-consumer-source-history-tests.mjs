@@ -12,7 +12,6 @@ import { join, resolve } from "node:path";
 import test from "node:test";
 import { sha256 } from "../../src/capsule/node.mjs";
 import { beforeFinRefinementSource } from "./fin-refinement-source-history.mjs";
-import { beforeRubyDispatchIntegrationSource } from "./ruby-dispatch-integration-source-history.mjs";
 import { beforePerlRelocatedConsumerSource, perlRelocatedConsumerChangedPaths, perlRelocatedConsumerHistoryPath, perlRelocatedConsumerPredecessor, reversePerlRelocatedConsumerUpdate } from "./perl-relocated-consumer-source-history.mjs";
 
 test("Perl installed relocation history authenticates exact predecessors and refuses unknown edits", async () => {
@@ -40,17 +39,20 @@ test("Perl installed relocation history authenticates exact predecessors and ref
 });
 
 test("Perl relocation integration refreshes exactly 17 source pins without promoting any support cell", async () => {
-	const path = "docs/type-surface.v1.json", text = beforeRubyDispatchIntegrationSource(path, await readFile(path, "utf8"));
-	const current = JSON.parse(text), previous = JSON.parse(beforePerlRelocatedConsumerSource(path, text));
 	const record = JSON.parse(await readFile(perlRelocatedConsumerHistoryPath));
 	const updates = new Map(record.updates.map(update => [update.path, update]));
+	// Start at this milestone's exact digest, including any newer release layers.
+	const path = "docs/type-surface.v1.json", surface = updates.get(path);
+	const text = beforeFinRefinementSource(path, await readFile(path, "utf8"), surface.currentSha256);
+	const current = JSON.parse(text), previous = JSON.parse(reversePerlRelocatedConsumerUpdate(text, surface));
 	let pins = 0;
 	for(const evidence of previous.evidence) for(const file of evidence.files)
 	{
 		const update = updates.get(file.path);
 		if(update && file.sha256 === update.previousSha256)
 		{
-			assert.equal(sha256(beforeRubyDispatchIntegrationSource(file.path, await readFile(file.path, "utf8"))), update.currentSha256);
+			const restored = beforeFinRefinementSource(file.path, await readFile(file.path, "utf8"), update.currentSha256);
+			assert.equal(sha256(restored), update.currentSha256);
 			file.sha256 = update.currentSha256; pins++;
 		}
 	}
