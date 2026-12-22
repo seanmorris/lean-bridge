@@ -551,6 +551,23 @@ thread boundary. It counts callbacks before and after handoff and checks
 that the original exception reaches the caller. The [results](dotnet-owned-evidence.json)
 identify the archives and XML documentation for both authoring routes.
 
+## Check callbacks and returned functions in C#
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/dotnet-callbacks
+node "$clients/build.mjs" "$out" nuget callbacksubtypes
+node "$clients/dotnet-callbacks.mjs" "$out"
+```
+
+The [runner](dotnet-callbacks.mjs) compiles both snippets from the
+[callback guide](../../../docs/consume/dotnet.md#find-out-why-a-callback-failed)
+and checks the installed XML. The [client](CallbackChecks.cs) calls Lean
+again inside a callback and checks which argument failed in each call.
+It also tests thrown exceptions, closed functions, thread ownership,
+and recovery. The [results](dotnet-callbacks-evidence.json) record both
+installations.
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

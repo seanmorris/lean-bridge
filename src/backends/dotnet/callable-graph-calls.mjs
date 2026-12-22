@@ -3,6 +3,8 @@
  *
  * @file
  */
+import { callableChecks } from "../c/checked-callable.mjs";
+import { callableFactories, callbackDocs, closureLocation, diagnose, probe } from "./callable-checked.mjs";
 import { state, publicClosure } from "./callable-graph-runtime.mjs";
 import { dotnetGraphAssets } from "./copied-graph-assets.mjs";
 
@@ -14,15 +16,22 @@ import { dotnetGraphAssets } from "./copied-graph-assets.mjs";
  */
 export const generateCallableDotnetGraphSources = (model, evidence) => {
 	const callbacks = [...model.callbacks.values()];
+	const checks = callableChecks(model.ir, model);
+	const location = model.prefix + "_callable_graph_error_location";
+	const recovery = cb => model.prefix + "_callback_" + cb.key + "_validate_recovery";
 	const ready = model.prefix + "_graph_ready", retire = model.prefix + "_graph_retire";
 	const symbols = [...model.functions.map(fn => fn.native)
 		, ...callbacks.filter(cb => cb.direction !== "host").flatMap(cb => [cb.call, cb.dispose])
-		, ready, retire];
+		, ready, retire
+		, ...checks.recovery ? callbacks.filter(cb => cb.direction === "host").map(recovery) : []
+		, ...checks.locations ? [location] : []];
 	const symbol = name => `symbols[${symbols.indexOf(name)}]`;
+	const validator = cb => symbol(recovery(cb));
 	const raw = value => value.callback ? `GraphCallback${value.callback.index}` : value.node.raw;
 	const publicType = value => value.callback ? value.callback.inputType : value.node.publicType;
 	const unit = value => !value.callback && value.node.ref.kind === "primitive" && value.node.ref.name === "unit";
 	const resultType = value => value.callback ? `_V.LeanClosure<${value.callback.publicType}>` : unit(value) ? "void" : value.node.publicType;
+	const factories = checks.enabled ? callableFactories(model, publicType, resultType, validator) : null;
 	const render = (name, parameters, result, native, lease = null) => {
 		const args = parameters.map((p, index) => `${publicType(p)} arg${index}`);
 		const output = result.callback ? "ulong" : result.node.raw;
@@ -34,13 +43,13 @@ export const generateCallableDotnetGraphSources = (model, evidence) => {
 		using (var check = new GraphScope(true))
 		{
 ${parameters.map((p,index)=>p.callback ? p.callback.direction === "host"
-	? `            CallbackFrame.Validate(arg${index}.Function);\n            GraphRuntime.Write${p.callback.result.index}(arg${index}.Recovery, check);`
+	? `${checks.recovery ? `            global::System.ArgumentNullException.ThrowIfNull(arg${index});\n` : ""}            CallbackFrame.Validate(arg${index}.Function);\n            GraphRuntime.Write${p.callback.result.index}(arg${index}.Recovery, check);`
 	: `            CallbackFrame.Validate(arg${index});`
 	: `            GraphRuntime.Write${p.node.index}(arg${index}, check);`).join('\n')}
         }
         using var scope = new GraphScope();
         using var frame = new CallbackFrame(scope);
-${parameters.map((p,index)=>`        var input${index} = ${p.callback?`Borrow${p.callback.index}(arg${index}, frame)`:`GraphRuntime.Write${p.node.index}(arg${index}, scope)`};`).join('\n')}
+${parameters.map((p,index)=>`        var input${index} = ${p.callback?`Borrow${p.callback.index}(arg${index}, frame${checks.recovery && p.callback.direction === "host" ? ", " + index : ""})`:`GraphRuntime.Write${p.node.index}(arg${index}, scope)`};`).join('\n')}
         var symbols = GraphNative.Resolve();
         var lifecycle = new GraphLifecycle(null, (delegate* unmanaged[Cdecl]<int>)${symbol(ready)}, (delegate* unmanaged[Cdecl]<void>)${symbol(retire)});
         var output = default(${output});
@@ -49,7 +58,7 @@ ${parameters.map((p,index)=>`        var input${index} = ${p.callback?`Borrow${p
         try
         {
             var status = ((${signature})${symbol(native)})(${[...lease?['active.Token']:[],...parameters.map((_,i)=>'&input'+i),'&output'].join(', ')});
-            frame.Finish(status);
+${lease && checks.locations ? `            if (status == 1) Refused(${symbol(location)}, ${parameters.length});\n` : checks.recovery ? diagnose(parameters, validator) : ""}            frame.Finish(status);
             lifecycle.After();
             ${result.callback?'created.Adopt(ref output); return published;':`var copied = GraphRuntime.Read${result.node.index}(&output, scope);
             GraphRuntime.Checkpoint(); lifecycle.After();
@@ -74,7 +83,7 @@ ${parameters.map((p,index)=>`        var input${index} = ${p.callback?`Borrow${p
 internal unsafe struct GraphCallback${cb.index} { internal nint Call; internal nint Context;${host ? ` internal ${cb.result.raw}* Recovery;` : ""} }
 [global::System.Runtime.InteropServices.UnmanagedFunctionPointer(global::System.Runtime.InteropServices.CallingConvention.Cdecl)]
 internal unsafe delegate uint GraphDelegate${cb.index}(${arguments_.join(', ')});`);
-		methods.push(`    private static GraphCallback${cb.index} Borrow${cb.index}(${cb.inputType} value, CallbackFrame frame)
+		methods.push(`    private static GraphCallback${cb.index} Borrow${cb.index}(${cb.inputType} value, CallbackFrame frame${host && checks.recovery ? ", int argument" : ""})
 	{
 		${host ? "var callback = value.Function;" : "var callback = value;"}
 		CallbackFrame.Validate(callback);
@@ -83,7 +92,7 @@ internal unsafe delegate uint GraphDelegate${cb.index}(${arguments_.join(', ')})
             if (frame.Failure is not null) return 6;
             try
             {
-                frame.Before();
+                frame.Before();${host && checks.recovery ? "\n                frame.Argument = argument;" : ""}
                 var symbols = GraphNative.Resolve();
                 var lifecycle = new GraphLifecycle(null, (delegate* unmanaged[Cdecl]<int>)${symbol(ready)}, (delegate* unmanaged[Cdecl]<void>)${symbol(retire)});
                 lifecycle.After();
@@ -103,17 +112,24 @@ internal unsafe delegate uint GraphDelegate${cb.index}(${arguments_.join(', ')})
 		if(!host) methods.push(render("Invoke" + cb.index, cb.parameters.map(node => ({ node })), { node: cb.result }, cb.call, cb));
 	}
 	methods.push(...model.functions.map(fn => render("Call" + fn.index, fn.parameters, fn.result, fn.native)));
+	if(checks.recovery) methods.push(probe);
+	if(checks.locations) methods.push(closureLocation);
+	if(factories) methods.push(...factories.methods);
 	const api = `using _V = global::${model.namespace};
 namespace ${model.namespace};
 ${publicClosure(callbacks.some(callback => callback.direction === "host"))}
 public static class Api
 {
-${model.functions.map(fn=>`    public static ${resultType(fn.result)} ${fn.publicName}(${fn.parameters.map((p,i)=>`${publicType(p)} @${fn.parameterNames[i]}`).join(', ')}) => Interop.GraphCalls.Call${fn.index}(${fn.parameterNames.map(name=>'@'+name).join(', ')});`).join('\n')}
+${model.functions.map(fn=>`${checks.current ? callbackDocs(model, fn) : ""}    public static ${resultType(fn.result)} ${fn.publicName}(${fn.parameters.map((p,i)=>`${publicType(p)} @${fn.parameterNames[i]}`).join(', ')}) => Interop.GraphCalls.Call${fn.index}(${fn.parameterNames.map(name=>'@'+name).join(', ')});`).join('\n')}
 }
 `;
 	const loading = dotnetGraphAssets(model, evidence, symbols);
 	return { ...model, files: {
-		"Values.cs": model.valuesSource, "Runtime.cs": model.source, "Api.cs": api
-		, "Calls.cs": `using _V = global::${model.namespace};\nusing ${model.namespace};\nnamespace ${model.namespace}.Interop;\n${loading}\n${state}\n${declarations.join('\n')}\ninternal static unsafe class GraphCalls\n{\n${methods.join('\n')}\n}\n`
+		"Values.cs": !checks.enabled ? model.valuesSource : model.valuesSource.replace(
+			"public int Status { get; }",
+			"public int Status { get; }\n    /// <summary>Why Lean rejected a callback reply, or null for other failures.</summary>\n    public Checked.Issue? Issue { get; internal init; }")
+		, "Runtime.cs": model.source, "Api.cs": api
+		, ...factories ? { "Checked.cs": factories.source } : {}
+		, "Calls.cs": `using _V = global::${model.namespace};\nusing ${model.namespace};\nnamespace ${model.namespace}.Interop;\n${loading}\n${state(checks.recovery)}\n${declarations.join('\n')}\ninternal static unsafe class GraphCalls\n{\n${methods.join('\n')}\n}\n`
 	} };
 };

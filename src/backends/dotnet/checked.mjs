@@ -60,7 +60,13 @@ export function dotnetEditorDocs(model, fn)
 	return lines.map(line => "    /// " + line + "\n").join("");
 }
 
-const diagnostics = `
+/**
+ * Shared managed issue and argument exception types. Preserve the original
+ * message on graph errors; existing callers use it to identify bad inputs.
+ *
+ * @param graph - Generate for the callable graph.
+ */
+export const diagnostics = (graph = false) => `
 /// <summary>Distinguish a Lean rejection from a conversion error or the per-call copy limit.</summary>
 public enum IssueKind { Rejected, Conversion, Budget }
 
@@ -78,7 +84,7 @@ public sealed record Issue(IssueKind Kind, int Argument, string? Code = null,
 public sealed class ValidationException : global::System.ArgumentException
 {
     public Issue Issue { get; }
-    internal ValidationException(Issue issue) : base($"Argument {issue.Argument}: {issue.Code ?? issue.Kind.ToString()}") => Issue = issue;
+    internal ValidationException(Issue issue) : base(${graph ? '"Invalid native copied input"' : '$"Argument {issue.Argument}: {issue.Code ?? issue.Kind.ToString()}"'}) => Issue = issue;
 }
 `;
 
@@ -146,23 +152,33 @@ const decoder = `
     }
 `;
 
-const factory = (fn, index, types, result, invoke) => {
+/**
+ * A checked input holds a managed delegate, never the pointers from validation.
+ *
+ * @param fn - Public function and parameter names.
+ * @param index - Internal method number.
+ * @param types - Public input types.
+ * @param result - Public result type.
+ * @param invoke - Managed delegate signature.
+ * @param runtime - Class implementing the snapshot.
+ */
+export const factory = (fn, index, types, result, invoke, runtime = "Runtime") => {
 	const name = fn.publicName + "Input";
 	const signature = types.map((type, i) => type + " @" + fn.parameters[i].name).join(", ");
 	const args = fn.parameters.map(p => "@" + p.name).join(", ");
 	return `
-/// <summary>A checked copy of the arguments to Api.${fn.publicName}. Later edits to the originals do not change it.</summary>
+/// <summary>${runtime === "Runtime" ? `A checked copy of the arguments to Api.${fn.publicName}. Later edits to the originals do not change it.` : `Inputs for Api.${fn.publicName}. Data is copied. Callbacks stay live and run only on Call.`}</summary>
 public sealed class ${name}
 {
     private readonly ${invoke} invoke;
     private ${name}(${invoke} invoke) => this.invoke = invoke;
 
     /// <summary>Check the inputs without calling the operation. A failure supplies a reason instead of an input.</summary>
-    public static bool TryCreate(${signature},
+    public static bool TryCreate(${signature}${signature ? "," : ""}
         [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out ${name}? __input,
         [global::System.Diagnostics.CodeAnalysis.NotNullWhen(false)] out Issue? __issue)
     {
-        var __call = Interop.Runtime.Prepare${index}(${args}, out __issue);
+        var __call = Interop.${runtime}.Prepare${index}(${args}${args ? ", " : ""}out __issue);
         if (__call == null)
         {
             __input = null;
@@ -176,7 +192,7 @@ public sealed class ${name}
     /// <summary>Check and copy the arguments or throw ValidationException.</summary>
     public static ${name} Create(${signature})
     {
-        if (TryCreate(${args}, out var __input, out var __issue)) return __input;
+        if (TryCreate(${args}${args ? ", " : ""}out var __input, out var __issue)) return __input;
         throw new ValidationException(__issue);
     }
 
@@ -247,7 +263,7 @@ ${inputs.map((v, i) => `        var saved${i} = From${v.index}(input${i});`).joi
 		if(names.has(copy.publicName) || copy.cases?.some(c => names.has(c.publicName)))
 			throw new TypeError("C# type collides with a generated checked input name: " + copy.publicName);
 	return {
-		source: `namespace ${model.namespace}.Checked;\n${diagnostics}${factories.join("")}`
+		source: `namespace ${model.namespace}.Checked;\n${diagnostics()}${factories.join("")}`
 		, imports: "\n" + imports.join("\n")
 		, methods: decoder + methods.join("\n")
 	};

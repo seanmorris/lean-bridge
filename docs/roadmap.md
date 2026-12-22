@@ -188,6 +188,10 @@ The C# guide shows how to [check a transfer](consume/dotnet.md#consuming-inputs)
 before giving up a ticket. A [borrowed ticket](consume/dotnet.md#results-borrowed-from-an-input)
 expires with its owner. An independent copy stays usable.
 
+The [C# callback example](consume/dotnet.md#find-out-why-a-callback-failed)
+shows how to tell whether Lean rejected a fallback before a callback ran
+or a reply after it ran.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

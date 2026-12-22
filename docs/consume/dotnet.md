@@ -1009,6 +1009,69 @@ The 16 MiB per-call copy budget and 32-level acyclic type bound still apply.
 projection below. Resource-containing aggregates use the [ownership profile](#resource-containing-values). Host
 callbacks borrow the call and must finish synchronously.
 
+### Find out why a callback failed
+
+The [CallbackSubtypes example](../../tests/fixtures/onboarding/callback-subtypes/CallbackSubtypes.lean)
+asks a C# function for a positive number. Lean also needs a valid fallback
+so it can finish unwinding a failed call. The caller gets the error, not the
+fallback.
+
+Use the local `callbacksubtypes` package at version `[1.0.0]` with nullable
+reference types enabled. In this example, the fallback is valid, but the
+callback returns zero.
+
+```csharp
+using System;
+using System.Numerics;
+using LeanBridge.Callbacksubtypes;
+using LeanBridge.Callbacksubtypes.Checked;
+
+var handler = new WithRecovery<Func<BigInteger, BigInteger>, BigInteger>(
+    number => number - 1, Recovery: 1);
+if (!CallHostInput.TryCreate(handler, out var input, out var problem))
+{
+    Console.WriteLine(problem.Code ?? problem.Kind.ToString());
+    return;
+}
+
+try
+{
+    Console.WriteLine(input.Call());
+}
+catch (LeanBridgeException error) when (error.Issue is not null)
+{
+    Console.WriteLine(error.Issue.Code);
+}
+```
+
+Lean passes `1` to the callback. Subtracting one gives zero, so this prints
+`validation.callback.result`. Change the subtraction to addition and the
+call returns `2`. Now set `Recovery: 0`. You'll see
+`validation.callback.recovery` before the callback runs.
+
+`TryCreate` saves a copy of the data, including the fallback. It keeps the
+delegate itself, so a variable the callback reads can change between calls.
+If the callback throws, you get the original C# exception.
+
+The same package can return a Lean function. Use `using` to release it:
+
+```csharp
+using var positive = Api.MakeClosure(1);
+try
+{
+    positive.Invoke(0);
+}
+catch (ValidationException error)
+{
+    Console.WriteLine(error.Issue.Code); // validation.closure.argument
+}
+Console.WriteLine(positive.Invoke(3)); // 3
+```
+
+Run the function on the thread that created it. A rejected argument
+doesn't close the function. Calling it after disposal throws
+`ObjectDisposedException`.
+
 ### Recursive callback values
 
 Save this example as `Program.cs` in a project that references the prepared
