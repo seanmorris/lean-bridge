@@ -260,6 +260,9 @@ shows how to find a rejected endpoint in a nested array and reuse checked
 inputs after editing the original data.
 The [seat index example](consume/perl.md#check-a-seat-index) shows how to
 identify the argument that sets a limit.
+In the [group booking example](consume/perl.md#save-a-group-size-before-adding-a-guide),
+run the same calculation twice to see why the checked copy keeps the
+original number of visitors.
 
 ### Type conversions
 

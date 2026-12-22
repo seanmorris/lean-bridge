@@ -252,7 +252,9 @@ for(const route of ["ordinary", "reviewed"])
 		{
 			const module = name[0].toUpperCase() + name.slice(1);
 			const source = module + ".lean";
-			await saveLakeFile(projectRoot, source, await readFile(new URL(source, import.meta.url), "utf8"));
+			const extra = name === "parties" && target === "cpan"
+				? "\n" + await readFile(new URL("PartiesGuide.lean", import.meta.url), "utf8") : "";
+			await saveLakeFile(projectRoot, source, await readFile(new URL(source, import.meta.url), "utf8") + extra);
 			await saveLakeFile(projectRoot, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
 			await saveLakeFile(projectRoot, "lakefile.toml", `name = "${name}"\nversion = "1.0.0"\n[[lean_lib]]\nname = "${module}"\n`);
 			config = { schemaVersion: 1, modules: [module] };
@@ -279,7 +281,8 @@ for(const route of ["ordinary", "reviewed"])
 			else if(name === "bounds") config.exports = ["Bounds.seat", "Bounds.day", "Bounds.ticket"];
 			else if(name === "parties" && reviewed)
 			{
-				for(const d of review.declarations) d.parameters[0].name = d.name === "guests" ? "headCount" : "groups";
+				const labels = { guests: "headCount", rows: "groups", total: "visitors" };
+				for(const d of review.declarations) d.parameters[0].name = labels[d.name];
 			}
 			else if(name === "parties")
 			{
@@ -291,6 +294,11 @@ for(const route of ["ordinary", "reviewed"])
 					"Parties.guests": input(group)
 					, "Parties.rows": input(array(array(group)))
 				};
+				if(target === "cpan")
+				{
+					config.exports.push("Parties.total");
+					config.contracts["Parties.total"] = input({ constructor: "Parties.withGuide" });
+				}
 			}
 			else if(reviewed)
 			{

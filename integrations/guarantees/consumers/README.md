@@ -959,6 +959,23 @@ argument names in the error and verifies that editing the row size after
 validation doesn’t change the saved copy. Compare the
 [installed results](perl-bounds-evidence.json).
 
+## Check group bookings in Perl
+
+With the same four interpreters, build the Parties package and run the
+[caller](parties.pl) and both examples from the Perl guide:
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/perl-parties
+node "$clients/build.mjs" "$out" cpan parties
+node "$clients/cpan.mjs" "$out" both parties
+```
+
+The CPAN example appends [a second constructor](PartiesGuide.lean) to
+[Parties.lean](Parties.lean). One constructor preserves the number of
+people. The other adds a guide. A saved input works only with the
+operation that checked it. Compare the [installed results](perl-parties-evidence.json).
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

@@ -920,6 +920,42 @@ A Lean `Subtype` parameter or result over a primitive base, such as `{ value : S
 
 Ordinary-source packages have [installed checks](../evidence/perl-refinements-20261009.md) for `String`, `Nat`, `Int`, `ByteArray`, and `UInt32` on Perl 5.36.3 and 5.38.2, threaded and unthreaded. These checks include rejection, normalization, recovery, and a full rerun after moving the installed package. Reviewed packages have the separate twelve-export acceptance described above.
 
+### Save a group size before adding a guide
+
+Some Lean constructors change a value when they accept it. The Parties
+example adds one seat for a guide. Save a booking for three visitors,
+then ask for the total twice:
+
+```perl
+use strict;
+use warnings;
+use LeanBridge::Parties;
+
+my $saved = LeanBridge::Parties::Checked::check_total(3);
+print LeanBridge::Parties::Checked::call_total($saved), "\n";
+print LeanBridge::Parties::Checked::call_total($saved), "\n";
+```
+
+Both lines print `4`. The saved copy contains the three visitors you
+entered. Each call starts with those three visitors, so the second call
+doesn’t add another guide to the first result.
+
+The `rows` function uses a different rule. Each group already includes
+its leader, so the function subtracts one to count the guests. An empty
+group has no leader:
+
+```perl
+use LeanBridge::Parties;
+
+my ($saved, $error) = LeanBridge::Parties::Checked::try_rows([[2], [4, 0]]);
+print $error->code, ": ", join(".", @{$error->path}), "\n" if $error;
+```
+
+The last zero fails the check. The path is `bookings.1.1` in the ordinary
+package and `groups.1.1` in the reviewed one. Both report
+`validation.rejected` because the constructor doesn’t supply a more
+specific reason.
+
 ### Check a seat index
 
 The Bounds example uses `Fin seats` for a seat index. The first seat

@@ -13,14 +13,46 @@ const interpreters = JSON.parse(process.env.LEAN_BRIDGE_PERLS);
 assert.equal(interpreters.length, checkedRecordPerlConfigurations.length);
 const rows = [];
 const name = process.argv[4] ?? "intervals";
-assert.ok(["intervals", "bounds"].includes(name));
-const bounds = name === "bounds";
-const moduleName = bounds ? "Bounds" : "Intervals";
-const title = bounds ? "Check a seat index" : "Check an interval before using it";
+const examples = {
+	intervals: {
+		title: "Check an interval before using it", tests: 21
+		, ordinary: ["value"], reviewed: ["interval"]
+		, expected: () => ["7\n17", "interval.reversed: rows.1.0.hi"]
+		, check: (pod, [slot]) => {
+			assert.ok(pod.includes("width($" + slot + ")"));
+			assert.ok(pod.includes("Building " + slot + " with Intervals.make"));
+			for(const theorem of ["ordered", "accepts", "keeps", "distance"]) assert.ok(pod.includes("Intervals." + theorem));
+		}
+	}
+	, bounds: {
+		title: "Check a seat index", tests: 33
+		, ordinary: ["seats", "index", "weekday", "seats", "offset"]
+		, reviewed: ["seatCount", "seatIndex", "dayIndex", "rowSize", "position"]
+		, expected: () => ["validation.fin\n5"]
+		, check: (pod, [seats, index, day]) => {
+			assert.ok(pod.includes("seat($" + seats + ", $" + index + ")"));
+			assert.ok(pod.includes(index + " is below " + seats));
+			assert.ok(pod.includes(day + " is below 7"));
+		}
+	}
+	, parties: {
+		title: "Save a group size before adding a guide", tests: 25
+		, ordinary: ["groupSize", "bookings", "guests"]
+		, reviewed: ["headCount", "groups", "visitors"]
+		, expected: slots => ["4\n4", "validation.rejected: " + slots[1] + ".1.1"]
+		, check: (pod, [count, bookings, guests]) => {
+			assert.ok(pod.includes("guests($" + count + ")"));
+			assert.ok(pod.includes("rows($" + bookings + ")"));
+			assert.ok(pod.includes(guests + " must be accepted by Parties.withGuide"));
+		}
+	}
+};
+assert.ok(Object.hasOwn(examples, name));
+const spec = examples[name];
+const moduleName = name[0].toUpperCase() + name.slice(1);
 const guide = (await readFile("docs/consume/perl.md", "utf8"))
-	.split("### " + title + "\n")[1].split("\n### ")[0]
+	.split("### " + spec.title + "\n")[1].split("\n### ")[0]
 	.split("\x60\x60\x60perl\n").slice(1).map(block => block.split("\x60\x60\x60")[0]);
-assert.equal(guide.length, bounds ? 1 : 2);
 for(const route of process.argv[3] && process.argv[3] !== "both" ? [process.argv[3]] : ["ordinary", "reviewed"])
 {
 	assert.ok(["ordinary", "reviewed"].includes(route));
@@ -32,10 +64,7 @@ for(const route of process.argv[3] && process.argv[3] !== "both" ? [process.argv
 		return pkg.artifacts[0];
 	});
 	const caller = await readFile(new URL(name + ".pl", import.meta.url), "utf8");
-	const slots = bounds ? route === "reviewed"
-		? ["seatCount", "seatIndex", "dayIndex", "rowSize", "position"]
-		: ["seats", "index", "weekday", "seats", "offset"]
-		: [route === "reviewed" ? "interval" : "value"];
+	const slots = spec[route];
 	for(const [index, perl] of interpreters.entries())
 	{
 		const root = await mkdtemp(join(tmpdir(), "cpan-consumer-"));
@@ -62,29 +91,18 @@ for(const route of process.argv[3] && process.argv[3] !== "both" ? [process.argv
 			const pm = await run(["-MLeanBridge::" + moduleName, "-e", `print $INC{"LeanBridge/${moduleName}.pm"}`]);
 			assert.ok(pm.startsWith(moved + "/"));
 			const pod = await run(["-CO", "-MPod::Simple::Text", "-e", "Pod::Simple::Text->new->parse_file(shift)", pm]);
-			if(bounds)
-			{
-				assert.ok(pod.includes("seat($" + slots[0] + ", $" + slots[1] + ")"));
-				assert.ok(pod.includes(slots[1] + " is below " + slots[0]));
-				assert.ok(pod.includes(slots[2] + " is below 7"));
-			}
-			else
-			{
-				assert.ok(pod.includes("width($" + slots[0] + ")"));
-				assert.ok(pod.includes("Building " + slots[0] + " with Intervals.make"));
-				for(const theorem of ["ordered", "accepts", "keeps", "distance"]) assert.ok(pod.includes("Intervals." + theorem));
-			}
+			spec.check(pod, slots);
 			const tap = await run(["-e", caller, ...slots]);
 			assert.doesNotMatch(tap, /^not ok/mu);
-			assert.match(tap, bounds ? /1\.\.33$/u : /1\.\.21$/u);
+			assert.equal(tap.split("\n").at(-1), "1.." + spec.tests);
 			const output = [];
 			for(const example of guide) output.push(await run(["-e", example]));
-			assert.deepEqual(output, bounds ? ["validation.fin\n5"] : ["7\n17", "interval.reversed: rows.1.0.hi"]);
+			assert.deepEqual(output, spec.expected(slots));
 			rows.push({
 				route
 				, archives
 				, ...probe
-				, ...(bounds ? { slots } : { slot: slots[0] })
+				, ...(name === "intervals" ? { slot: slots[0] } : { slots })
 				, podSha256: sha256(pod)
 				, callerSha256: sha256(caller)
 				, tapSha256: sha256(tap)
