@@ -119,10 +119,14 @@ test("the review index requires all families, shared profiles, and handoff contr
 	const profile = report.dedicated.pop();
 	await assert.rejects(saveInventory(out, report, true));
 	report.dedicated.push(profile);
+	report.checked.sourceProjectsMatched = 95;
+	await assert.rejects(saveInventory(out, report, true), /Incomplete source checks/u);
+	report.checked.sourceProjectsMatched = 96;
 	await saveInventory(out, report, true);
 	const index = JSON.parse(await readFile(join(out, "index.json")));
 	assert.equal(index.files.length, 20);
 	assert.equal(index.archiveOnly.length, 12);
 	assert.equal(index.independentBuildsVerified, false);
+	assert.equal(index.sourceProjectsMatched, 96);
 	assert.equal(index.scope, "historical-replay");
 });

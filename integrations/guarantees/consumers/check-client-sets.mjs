@@ -1,6 +1,7 @@
 /** @file Compare installed client reports with verified package-set archives. */
 import assert from "node:assert/strict";
 import { join } from "node:path";
+import { inspectLeanProject } from "../../../src/analyze/lean-project.mjs";
 import { verifyComponentPackageReceipt } from "../../../src/release/component-package-receipt.mjs";
 import {
 	packageSetReceiptName, readVerifiedPackageSetReceipt
@@ -77,6 +78,36 @@ export async function checkClientSets(inventory, locate)
 		}
 	}
 	return { matches, issues, handoffs: seen.size };
+}
+
+/**
+ * Compare the supplied Lean inputs with each matched receipt. Preserve
+ * the archive matches so an input mismatch cannot hide a damaged archive.
+ *
+ * @param checked - Archive matches and issues from checkClientSets.
+ * @param locate - Look up a project by target/route/example.
+ */
+export async function checkProjectSources(checked, locate)
+{
+	const projects = new Map(), matched = new Set();
+	for(const { label, target, sourceTree } of checked.matches)
+	{
+		const [, route, name] = label.split("/");
+		const key = [target, route, name].join("/");
+		try
+		{
+			const root = locate(key);
+			assert.ok(root, "Missing Lean project for " + key);
+			if(!projects.has(root)) projects.set(root, inspectLeanProject(root));
+			const { sourceTreeSha256, configurationRecord } = await projects.get(root);
+			assert.equal(sourceTreeSha256, sourceTree, "Different packaged source for " + key);
+			assert.ok(Object.hasOwn(configurationRecord.configuration.targets ?? {}, target), "Missing export target for " + key);
+			matched.add(key);
+		}
+		catch(error)
+		{ checked.issues.push({ label, message: error.message }); }
+	}
+	return matched.size;
 }
 
 /**

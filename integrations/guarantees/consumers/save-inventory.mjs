@@ -49,6 +49,8 @@ export async function saveInventory(out, report, historical)
 		files.set("family-" + family, { family, observations });
 	}
 	assert.equal(used.size, checks.size);
+	if(report.checked.sourceProjectsMatched !== undefined)
+		assert.equal(report.checked.sourceProjectsMatched, used.size, "Incomplete source checks");
 	const dedicated = Object.values(families).filter(group => group.length > 1).flat();
 	assert.deepEqual(report.dedicated.map(item => item.profile).sort(), dedicated.sort());
 	for(const { profile, checks: labels } of report.dedicated)
@@ -61,6 +63,7 @@ export async function saveInventory(out, report, historical)
 	const index = {
 		kind: "installed-client-review", schemaVersion: 1, scope
 		, independentBuildsVerified: false, archiveOnly: report.archiveOnly
+		, sourceProjectsMatched: report.checked.sourceProjectsMatched ?? null
 		, observations: details.size, packageSets: used.size, files: []
 	};
 	for(const [id, data] of files)

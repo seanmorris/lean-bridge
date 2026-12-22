@@ -3,19 +3,21 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { checkClientSets, reconcileCollections, targets } from "./check-client-sets.mjs";
+import { checkClientSets, checkProjectSources, reconcileCollections, targets } from "./check-client-sets.mjs";
 import { inventoryInstalled } from "./installed-inventory.mjs";
 
 const { values } = parseArgs({ options: {
 	reports: { type: "string" }
 	, collected: { type: "string" }
 	, handoffs: { type: "string" }
+	, projects: { type: "string" }
 	, controls: { type: "boolean" }
 	, output: { type: "string" }
 } });
 if(values.reports && values.collected) throw new Error("Choose either --reports or --collected");
 if(values.output && !values.controls) throw new Error("--output requires --controls");
 if(values.controls && !values.handoffs) throw new Error("--controls requires --handoffs");
+if(values.projects !== undefined && !values.handoffs) throw new Error("--projects requires --handoffs");
 const historical = values.reports === undefined && values.collected === undefined;
 const root = values.reports ?? values.collected ?? fileURLToPath(new URL(".", import.meta.url));
 const cache = new Map();
@@ -47,6 +49,12 @@ if(values.handoffs)
 			JSON.parse(readFileSync(resolve(root, target, "checks.json"), "utf8")));
 	issues = result.issues;
 	checked = { handoffs: result.handoffs, matches: result.matches };
+	if(values.projects !== undefined)
+	{
+		const projects = JSON.parse(readFileSync(values.projects, "utf8"));
+		const base = dirname(resolve(values.projects));
+		checked.sourceProjectsMatched = await checkProjectSources(result, key => projects[key] && resolve(base, projects[key]));
+	}
 	if(values.controls)
 	{
 		const { checkHandoffControls } = await import("./handoff-controls.mjs");

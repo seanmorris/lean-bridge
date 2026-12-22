@@ -2,9 +2,11 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
+import { inspectLeanProject } from "../../../src/analyze/lean-project.mjs";
 import { verifyPackageSetReceipt } from "../../../src/release/package-set-receipt.mjs";
 import { createPackageSetHandoff } from "../../../tests/helpers/package-set.mjs";
-import { checkClientSets } from "./check-client-sets.mjs";
+import { checkClientSets, checkProjectSources } from "./check-client-sets.mjs";
 import { checkHandoffControls } from "./handoff-controls.mjs";
 import { families, inventoryInstalled, inventoryNpm } from "./installed-inventory.mjs";
 
@@ -178,6 +180,30 @@ test("archive controls cover shared clients once and leave the original set inta
 		, changedArchives: receipt.packages.flatMap(pkg => pkg.artifacts.map(a => a.path))
 	}]);
 	assert.deepEqual(await verifyPackageSetReceipt({ receiptPath }), original);
+});
+
+test("compare shared sources once per package and report each affected client", async () => {
+	const project = fileURLToPath(new URL("../intervals/", import.meta.url));
+	const { sourceTreeSha256 } = await inspectLeanProject(project);
+	const row = (profile, name, sourceTree = sourceTreeSha256) => ({
+		label: profile + "/ordinary/" + name, target: "maven", sourceTree
+	});
+	const matches = ["java", "kotlin"].flatMap(profile => [
+		row(profile, "intervals")
+		, row(profile, "borrow", "0".repeat(64))
+		, row(profile, "transfer")
+	]);
+	matches.push(...["node-javascript", "node-typescript"].map(profile => ({ ...row(profile, "intervals"), target: "npm" })));
+	const checked = { matches, issues: [] };
+	const count = await checkProjectSources(checked, id => id === "maven/ordinary/transfer" ? undefined : project);
+	assert.equal(count, 1);
+	assert.equal(checked.matches.length, 8);
+	const headings = checked.issues.map(({ label, message }) => ({ label, message: message.split("\n")[0] }));
+	assert.deepEqual(headings, ["java", "kotlin"].flatMap(profile => [
+		{ label: profile + "/ordinary/intervals", message: "Missing export target for maven/ordinary/intervals" }
+		, { label: profile + "/ordinary/borrow", message: "Different packaged source for maven/ordinary/borrow" }
+		, { label: profile + "/ordinary/transfer", message: "Missing Lean project for maven/ordinary/transfer" }
+	]));
 });
 
 test("missing handoffs remain visible alongside unrelated client failures", async () => {

@@ -72,6 +72,23 @@ When you supply `--reports`, the Perl and WIT clients must include both
 `receiptSha256` and `bindingIrSha256`. A match does not show that all
 packages came from one revision or that a second build reproduced them.
 
+If you have the Lean projects, compare them with the receipts, too:
+
+```sh
+node integrations/guarantees/consumers/inventory.mjs --handoffs handoffs.json --projects projects.json
+```
+
+Use the same keys in both maps. In `projects.json`, point each key at the
+Lean project directory, relative to the map. For example, the value for
+`maven/reviewed/borrow` could be `maven/reviewed/borrow/project`. Use the
+inputs from the build, including export settings, license files, and the
+reviewed interface, if any. The command reads the files without compiling
+them and checks that the project names the requested export target.
+It reports a missing or changed project for every affected client
+and still checks the archives. A full run matches 96 projects. The review
+index records the count in `sourceProjectsMatched`, or `null` if you
+omitted `--projects`.
+
 To check that the inventory catches damaged or outdated inputs, run:
 
 ```sh
