@@ -44,7 +44,7 @@ const rejection = {
 };
 
 const npmClient = (read, profile, route, name) => {
-	const node = read("node");
+	const node = read("node", profile);
 	const matches = row => row.route === route && row.coordinate === coordinates[name];
 	const row = select(node.evidence, matches);
 	for(const hash of [node.runtimeSha256, row.componentSha256, row.checkedSha256, row.bindingIrSha256, row.receiptSha256])
@@ -73,6 +73,7 @@ const npmClient = (read, profile, route, name) => {
 			const run = select(browser.runs, entry => entry.engine === engine);
 			assert.equal(run.clients.length, 8);
 			const client = select(run.clients, matches);
+			if(row.gate || client.gate) same(client.gate, row.gate, engine + ": different release candidate from Node");
 			assert.equal(client.componentSha256, row.componentSha256, engine + ": different component from Node");
 			assert.equal(String(client.rejection), rejection[name], engine + ": incorrect rejection");
 		}
@@ -209,8 +210,29 @@ const installed = (read, family, profile, route, name) => {
  */
 export function inventoryInstalled(read)
 {
+	return collectInstalled(read, families);
+}
+
+/**
+ * Check all five npm profiles before the other ten families have reported.
+ *
+ * @param read - Load one named npm client report.
+ */
+export function inventoryNpm(read)
+{
+	return collectInstalled(read, { npm: families.npm });
+}
+
+/**
+ * Collect evidence for the requested reporting scope.
+ *
+ * @param read - Read a named client report.
+ * @param groups - Families and their required profiles.
+ */
+function collectInstalled(read, groups)
+{
 	const reports = [], dedicated = [], issues = [], archiveOnly = [];
-	for(const [family, profiles] of Object.entries(families))
+	for(const [family, profiles] of Object.entries(groups))
 	{
 		const rows = [];
 		for(const profile of profiles)

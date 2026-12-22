@@ -29,9 +29,9 @@ const installOne = async (route, name, symbol) => {
 	const outputRoot = join(base, "handoff"), cwd = join(base, "install");
 	const owned = name === "borrow" || name === "transfer";
 	const coordinate = owned ? "@owned/" + name : name;
+	const gate = gated ? await verifyNpmGate({ root: source, revision, route, name }) : null;
 	if(prepared)
 	{
-		if(gated) await verifyNpmGate({ root: source, revision, route, name });
 		const dir = join(source, route, name, "release/packages/npm");
 		const { receipt } = await readVerifiedPackageSetReceipt({ receiptPath: join(dir, packageSetReceiptName) });
 		await mkdir(outputRoot, { recursive: true });
@@ -47,7 +47,12 @@ const installOne = async (route, name, symbol) => {
 				paths.push(artifact.path);
 			}
 		}
-		for(const file of paths) await copyFile(join(dir, file), join(outputRoot, file));
+		for(const file of paths)
+		{
+			const copy = join(outputRoot, file);
+			await copyFile(join(dir, file), copy);
+			if(gate) assert.equal(await digest(copy), gate.artifacts.get("packages/npm/" + file), file + " differs from the gate");
+		}
 	}
 	else
 	{
@@ -88,6 +93,7 @@ const installOne = async (route, name, symbol) => {
 		assert.ok(types.endsWith(".d.ts") && module.endsWith(".mjs"));
 	}
 	evidence.push({ route, coordinate, version: pkg.version
+		, ...gate ? { gate: gate.identity } : {}
 		, componentSha256: await digest(componentArchive)
 		, receiptSha256: await digest(receiptPath)
 		, checkedSha256: await digest(join(installed, "checked.d.ts")) });

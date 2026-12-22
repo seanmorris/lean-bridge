@@ -102,7 +102,9 @@ You still need the two independent build reports to show reproducibility.
 
 Run this from a clean bridge checkout with Git, the prepared shared
 runtime, and an explicit `nix` or `docker` backend. Choose two new output
-directories. This can take much longer than checking saved archives.
+directories. Keep the system temporary directory outside the checkout:
+the ownership compiler won't stage inputs under the engine or project.
+This can take much longer than checking saved archives.
 
 ```sh
 export LEAN_BRIDGE_RUNTIME_ROOT="$PWD/build/gallery/runtime"
@@ -111,6 +113,7 @@ clients=integrations/guarantees/consumers
 gates=build/npm-release-checks
 out=build/npm-verified-clients
 node "$clients/build.mjs" "$gates" npm --reproduce
+node "$clients/check-npm-gates.mjs" "$gates"
 node "$clients/install.mjs" "$out" --from-gates "$gates"
 node "$clients/node.mjs" "$out"
 node "$clients/check-offline.mjs" "$out"
@@ -127,8 +130,29 @@ package.
 
 Use `--from-gates` on the same bridge revision. It checks the release
 manifest, both builds, and the saved inputs before installing the exact
-archives. Use `--prepared` only when you have archives and receipts without
+archives. The installer checks each copy against the authorized file list
+and records the bridge revision, candidate ID, and report digest in
+`install.json`. Use `--prepared` only when you have archives and receipts without
 the build evidence. Neither option establishes who made the files.
+
+The [gate checks](check-npm-gates.mjs) first verify each candidate. They
+then change the expected revision, a source file, the authorization, and
+an archive one at a time. Each change must fail. These checks use private
+copies of the interval and borrowing examples, which use different receipts.
+
+After the [TypeScript checks](#check-typescript-and-editor-help) and
+[browser checks](#run-the-npm-packages-in-a-browser), compare the five
+client reports with the eight candidates:
+
+```sh
+node "$clients/inventory-npm.mjs" "$out" "$gates"
+```
+
+The command checks 40 combinations: four examples, two ways to pick the
+exports, and five clients. It reports missing results and disagreements
+together and exits unsuccessfully if any check fails. It only covers npm.
+Use the [full inventory](#inventory-the-installed-examples) for all 17
+profiles.
 
 ## Measure checks and cleanup
 

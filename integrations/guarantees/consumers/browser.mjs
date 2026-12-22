@@ -111,6 +111,7 @@ async function exercise(page, item)
 	assert.ok([...wasm].some(path => path.startsWith(coordinate + "/")));
 	assert.ok([...wasm].some(path => path.startsWith("@lean-bridge/runtime/")));
 	return { route, coordinate, componentSha256: item.componentSha256
+		, ...item.gate ? { gate: item.gate } : {}
 		, ...profile === "javascript" ? { rejection } : rejection
 		, ...worker ? { workerSha256: worker.sourceSha256, workerModules: workerWasm.size } : {} };
 }

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { checkClientSets } from "./check-client-sets.mjs";
-import { families, inventoryInstalled } from "./installed-inventory.mjs";
+import { families, inventoryInstalled, inventoryNpm } from "./installed-inventory.mjs";
 
 const read = name => JSON.parse(readFileSync(new URL(name + "-evidence.json", import.meta.url)));
 const inventory = (edits = {}) => {
@@ -40,6 +40,29 @@ test("all eleven families account for seventeen profiles and both routes", () =>
 	// relabel them as fully bound just because their archive names match.
 	assert.equal(archiveOnly.length, 12);
 	assert.ok(archiveOnly.every(label => /^(?:perl|wit-wasi)\//u.test(label)));
+});
+
+test("the npm inventory distinguishes stale browser and TypeScript reports from working JavaScript", () => {
+	const reports = new Map();
+	const collect = (name, profile) => {
+		const key = name === "node" ? profile === "node-typescript" ? "ts" : "js" : name;
+		if(!reports.has(key)) reports.set(key, read(name));
+		return reports.get(key);
+	};
+	const good = inventoryNpm(collect);
+	assert.deepEqual(good.issues, []);
+	assert.equal(good.reports[0].rows.length, 40);
+	assert.equal(good.dedicated.length, 5);
+	const stale = reports.get("ts").evidence[0];
+	delete stale.typescriptSha256;
+	const browser = reports.get("browser").runs[0].clients[0];
+	browser.gate = { candidateId: "b".repeat(64) };
+	const result = inventoryNpm(collect);
+	assert.deepEqual(result.issues.map(item => item.label), [
+		"node-typescript/" + stale.route + "/" + stale.coordinate.split("/").at(-1)
+		, "browser-javascript/" + browser.route + "/" + browser.coordinate.split("/").at(-1)
+	]);
+	assert.equal(result.reports[0].rows.length, 38);
 });
 
 test("report unrelated failures together and keep the unaffected checks", () => {
