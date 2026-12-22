@@ -79,6 +79,49 @@
           coreSourceBoundary = builtins.fromJSON (builtins.readFile ./nix/core-source-boundary.json);
           componentEngineSourceBoundary = builtins.fromJSON (builtins.readFile ./nix/component-engine-source-boundary.json);
           perlEngineSourceBoundary = builtins.fromJSON (builtins.readFile ./nix/perl-engine-source-boundary.json);
+          # The native engine: one locked definition that native Nix runs directly and the
+          # Docker builder runs through its entrypoint. `profile` names the targets its tools
+          # cover; scripts/run-perl-engine.mjs accepts only those. Each extra variable is a
+          # NAME='value' word added to the engine's environment.
+          mkNativeEngine = { name, profile, extraInputs ? [ ], extraVariables ? [ ] }:
+            let
+              engineInputs = [
+                pkgs.nodejs_22 pkgs.stdenv.cc pkgs.binutils pkgs.perl pkgs.python3
+                pkgs.gnumake pkgs.gnutar pkgs.gzip pkgs.xz pkgs.m4
+                pkgs.gnused pkgs.gnugrep pkgs.gawk pkgs.diffutils pkgs.findutils
+                pkgs.coreutils pkgs.glibc.bin pkgs.git
+                # The C package builds GMP from its pinned source with `sh configure`.
+                pkgs.bash
+              ] ++ extraInputs;
+              engineSource = builtins.path {
+                name = "lean-bridge-native-engine-source";
+                path = self;
+                filter = path: type:
+                  let relative = relativeSourcePath path;
+                  in if type == "directory" then relative == "" || pkgs.lib.any
+                    (file: pkgs.lib.hasPrefix "${relative}/" file) perlEngineSourceBoundary.includedFiles
+                  else builtins.elem relative perlEngineSourceBoundary.includedFiles;
+              };
+            in pkgs.writeShellApplication {
+              inherit name;
+              runtimeInputs = engineInputs;
+              text = ''
+                work_home=''${TMPDIR:-/tmp}
+                exec env -i \
+                  PATH='${pkgs.lib.makeBinPath engineInputs}' \
+                  HOME="$work_home" TMPDIR="$work_home" LANG=C.UTF-8 LC_ALL=C.UTF-8 TZ=UTC \
+                  NIX_STORE=/nix/store NIX_DONT_SET_RPATH_x86_64_unknown_linux_gnu=1 \
+                  LEAN_BRIDGE_LEAN_PREFIX='${wasmToolchain.leanHost}' \
+                  CC=cc CXX=c++ \
+                  LEAN_BRIDGE_PYTHON='${pkgs.python3}/bin/python3' \
+                  LEAN_BRIDGE_PERL_XS=source-only \
+                  LEAN_BRIDGE_NATIVE_ENGINE_PROFILE=${profile} \
+                  ${pkgs.lib.concatStringsSep " " extraVariables} \
+                  C_INCLUDE_PATH='${pkgs.lib.getDev pkgs.libxcrypt}/include' \
+                  '${pkgs.nodejs_22}/bin/node' '${engineSource}/scripts/run-perl-engine.mjs' "$@"
+              '';
+              meta.platforms = [ "x86_64-linux" ];
+            };
           sourceRoot = toString self;
           relativeSourcePath = path:
             let absolute = toString path;
@@ -364,41 +407,23 @@
           # CC and CXX are bare names that resolve on that PATH: GMP writes its compiler into
           # gmp.h, and a store path there would ship in the C package.
           # C, C++, Python, and CPAN packages build here; other native targets follow.
-          native-build-engine = let
-            engineInputs = [
-              pkgs.nodejs_22 pkgs.stdenv.cc pkgs.binutils pkgs.perl pkgs.python3
-              pkgs.gnumake pkgs.gnutar pkgs.gzip pkgs.xz pkgs.m4
-              pkgs.gnused pkgs.gnugrep pkgs.gawk pkgs.diffutils pkgs.findutils
-              pkgs.coreutils pkgs.glibc.bin pkgs.git
-              # The C package builds GMP from its pinned source with `sh configure`.
-              pkgs.bash
-            ];
-            engineSource = builtins.path {
-              name = "lean-bridge-native-engine-source";
-              path = self;
-              filter = path: type:
-                let relative = relativeSourcePath path;
-                in if type == "directory" then relative == "" || pkgs.lib.any
-                  (file: pkgs.lib.hasPrefix "${relative}/" file) perlEngineSourceBoundary.includedFiles
-                else builtins.elem relative perlEngineSourceBoundary.includedFiles;
-            };
-          in pkgs.writeShellApplication {
+          native-build-engine = mkNativeEngine {
             name = "lean-bridge-native-engine";
-            runtimeInputs = engineInputs;
-            text = ''
-              work_home=''${TMPDIR:-/tmp}
-              exec env -i \
-                PATH='${pkgs.lib.makeBinPath engineInputs}' \
-                HOME="$work_home" TMPDIR="$work_home" LANG=C.UTF-8 LC_ALL=C.UTF-8 TZ=UTC \
-                NIX_STORE=/nix/store NIX_DONT_SET_RPATH_x86_64_unknown_linux_gnu=1 \
-                LEAN_BRIDGE_LEAN_PREFIX='${wasmToolchain.leanHost}' \
-                CC=cc CXX=c++ \
-                LEAN_BRIDGE_PYTHON='${pkgs.python3}/bin/python3' \
-                LEAN_BRIDGE_PERL_XS=source-only \
-                C_INCLUDE_PATH='${pkgs.lib.getDev pkgs.libxcrypt}/include' \
-                '${pkgs.nodejs_22}/bin/node' '${engineSource}/scripts/run-perl-engine.mjs' "$@"
-            '';
-            meta.platforms = [ "x86_64-linux" ];
+            profile = "base";
+          };
+
+          # The same engine with the Ruby, PHP and .NET toolchains, for Ruby, native PHP and
+          # .NET packages. It is a separate output so that C, C++, Python and CPAN builds do
+          # not download these toolchains.
+          native-build-engine-full = mkNativeEngine {
+            name = "lean-bridge-native-engine-full";
+            profile = "full";
+            extraInputs = [ pkgs.ruby_3_3 pkgs.php82 pkgs.dotnet-sdk_8 ];
+            extraVariables = [
+              "LEAN_BRIDGE_RUBY='${pkgs.ruby_3_3}/bin/ruby'"
+              "LEAN_BRIDGE_PHP='${pkgs.php82}/bin/php'"
+              "LEAN_BRIDGE_DOTNET='${pkgs.dotnet-sdk_8}/bin/dotnet'"
+            ];
           };
 
           component-build-engine = pkgs.writeShellApplication {

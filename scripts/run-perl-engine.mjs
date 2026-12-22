@@ -16,8 +16,15 @@ import { buildNativeProject } from "../src/build/native-project.mjs";
 import { inspectLeanProject } from "../src/analyze/lean-project.mjs";
 import { prepareLakeDependencySnapshot } from "../src/build/lake-dependency-snapshot.mjs";
 
-// Targets whose tools this environment supplies. The rest build on the host until #2515.
-const engineTargets = new Set(["cpan", "pypi", "c", "cpp"]);
+// Targets whose tools each engine profile supplies. The flake names the profile; the original
+// Perl engine names none and gets the base tools. The rest build on the host until #2515.
+const profiles = {
+	base: ["cpan", "pypi", "c", "cpp"]
+	, full: ["cpan", "pypi", "c", "cpp", "rubygems", "php-native", "nuget"]
+};
+const profile = process.env.LEAN_BRIDGE_NATIVE_ENGINE_PROFILE ?? "base";
+if(!Object.hasOwn(profiles, profile)) throw new Error(`Unknown native engine profile ${profile}`);
+const engineTargets = new Set(profiles[profile]);
 const requestKind = "lean-bridge-native-build-request";
 const legacy = new Set(["--project", "--output", "--targets"]);
 const closed = new Set(["--request", "--component", "--output", "--engine", "--backend"]);

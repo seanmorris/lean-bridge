@@ -76,15 +76,28 @@ export const buildRouteCapabilities = Object.freeze({
 	, "npm-effects": Object.freeze({ label: "An npm package with IO, tasks, or host imports", isolated: false, host: true })
 	, "php-wasm": Object.freeze({ label: "A PHP-Wasm package", isolated: false, host: true })
 	, native: Object.freeze({ label: "A native package", isolated: false, host: true })
-	, "native-engine": Object.freeze({ label: "A C, C++, Python, or CPAN package", isolated: true, host: true })
+	, "native-engine": Object.freeze({ label: "A C, C++, Python, CPAN, Ruby, native PHP, or .NET package", isolated: true, host: true })
 	// The combined route builds its native members on the host even when asked for an
 	// isolated build, so combined sets stay host-only until #2516 gives them the engine.
 	, combined: Object.freeze({ label: "A combined package set", isolated: false, host: true })
 });
-// Native targets the locked native engine builds. CPAN packages from the engine ship their XS
-// as source (LEAN_BRIDGE_PERL_XS=source-only). C and C++ need only the engine's own compiler.
-// The rest stay host-only until #2515 gives the engine their tools.
-const nativeEngineTargets = ["pypi", "cpan", "c", "cpp"];
+// Native targets each locked native engine output builds. CPAN packages from the engine ship
+// their XS as source (LEAN_BRIDGE_PERL_XS=source-only). The full output adds the Ruby, PHP and
+// .NET toolchains; the rest stay host-only until #2515 gives the engine their tools.
+const nativeEngineProfiles = Object.freeze({
+	"native-build-engine": Object.freeze(["pypi", "cpan", "c", "cpp"])
+	, "native-build-engine-full": Object.freeze(["pypi", "cpan", "c", "cpp", "rubygems", "php-native", "nuget"])
+});
+const nativeEngineTargets = nativeEngineProfiles["native-build-engine-full"];
+// The smallest engine output whose tools cover every requested native target.
+const nativeEngineOutputFor = targets => Object.keys(nativeEngineProfiles)
+	.find(output => targets.every(target => nativeEngineProfiles[output].includes(target === "perl" ? "cpan" : target)));
+// The flake outputs a build ran, recorded in its identity. Routes without an engine output
+// record none.
+const lockedOutputsFor = (routes, targets) => [...new Set(routes.flatMap(route =>
+	route === "native-engine" ? [nativeEngineOutputFor(targets.filter(target => nativeBuildTargets.includes(target)))]
+		: ["primitive-npm", "owned-npm"].includes(route) ? ["component-build-engine"]
+			: route === "universal-fixture" ? ["universal-release-bundle"] : []))].sort();
 
 /**
  * Decide, before anything is compiled, whether a request builds in an isolated
@@ -164,9 +177,10 @@ const configuredHostTools = [
 	, ["wasm-tools", "LEAN_BRIDGE_WASM_TOOLS", "wit-wasi"]
 ];
 
-const describeLockedDefinition = async engine => Object.freeze({
+const describeLockedDefinition = async (engine, { routes, targets }) => Object.freeze({
 	engineIdentitySha256: (await identifyBuildEngine(engine)).identitySha256
 	, flakeLockSha256: await fileSha256(join(engine, "flake.lock"))
+	, outputs: lockedOutputsFor(routes, targets)
 });
 
 // The executable's hash identifies a tool; the version line describes it. Emscripten's
@@ -289,7 +303,9 @@ const recordBuilder = async ({ result, policy, routes, prepared, lakeSnapshot, e
 		, targets: receiptDocument.packages.map(pkg => pkg.target)
 		, source: receiptDocument.source
 		, lakeSnapshot: snapshotSha256 === null ? null : { sha256: snapshotSha256 }
-		, definition: policy.mode === "isolated" ? await describeLockedDefinition(prepared.engine) : null
+		, definition: policy.mode === "isolated"
+			? await describeLockedDefinition(prepared.engine, { routes, targets: receiptDocument.packages.map(pkg => pkg.target) })
+			: null
 		, toolchain: prepared.toolchain
 		, signal
 	});
@@ -301,6 +317,7 @@ const installedEngineRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..
 const engineOutputs = Object.freeze({
 	"component-build-engine": "lean-bridge-component-engine"
 	, "native-build-engine": "lean-bridge-native-engine"
+	, "native-build-engine-full": "lean-bridge-native-engine-full"
 });
 
 const componentEngineInstallable = async (engineRoot, output = "component-build-engine") => {
@@ -1261,7 +1278,7 @@ export const inspectUniversalFixture = async (root, signal = undefined) => {
  */
 const buildNativeProjectInEngine = async ({ root, engine, outputRoot, environment, runner, targets, signal, onProgress }) => {
 	if(targets.some(target => !nativeEngineTargets.includes(target)))
-		fail("isolated-build-unavailable", "The native engine builds only C, C++, Python, and CPAN packages so far");
+		fail("isolated-build-unavailable", "The native engine builds only C, C++, Python, CPAN, Ruby, native PHP, and .NET packages so far");
 	const output = await assertOutputIsAbsent({
 		projectRoot: root
 		, outputRoot: outputRoot ?? join(root, targets.length === 1 && targets[0] === "cpan" ? "build/lean-bridge-perl" : "build/lean-bridge-native")
@@ -1297,7 +1314,7 @@ const buildNativeProjectInEngine = async ({ root, engine, outputRoot, environmen
 			, selection
 			, runner: selectedRunner
 			, environment
-			, engineOutput: "native-build-engine"
+			, engineOutput: nativeEngineOutputFor(targets)
 		};
 		if(selection.backend === "docker") await runDockerComponentEngine({ ...engineRun, cache: { policy: "use", directory: null } });
 		else await runNativeComponentEngine(engineRun);

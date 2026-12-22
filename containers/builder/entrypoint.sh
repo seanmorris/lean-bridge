@@ -23,7 +23,7 @@ run_component() {
   # The engine runs one of a closed set of flake outputs, never one the caller names freely.
   engine_output=${LEAN_BRIDGE_ENGINE_OUTPUT:-component-build-engine}
   case "$engine_output" in
-    component-build-engine|native-build-engine) ;;
+    component-build-engine|native-build-engine|native-build-engine-full) ;;
     *)
       echo "error: unknown engine output: $engine_output" >&2
       exit 2

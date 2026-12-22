@@ -325,7 +325,7 @@ const handoffRoutes = targets => [
 	, ...(targets.includes("php-wasm") ? ["php-wasm"] : [])
 	, ...(targets.includes("npm") ? ["owned-npm"] : [])
 ];
-const isolatedDefinition = { engineIdentitySha256: "b".repeat(64), flakeLockSha256: "c".repeat(64) };
+const isolatedDefinition = { engineIdentitySha256: "b".repeat(64), flakeLockSha256: "c".repeat(64), outputs: ["component-build-engine", "native-build-engine"] };
 const hostTools = [{ tool: "lean", version: "Lean (version 4.32.2, commit f3b06c7)", sha256: "d".repeat(64) }, { tool: "cc", version: "gcc (Debian 14.2.0) 14.2.0", sha256: "e".repeat(64) }];
 
 test("builder identities bind a claimed mode to the receipt's exact bytes and never establish trust", async t => {
@@ -344,6 +344,7 @@ test("builder identities bind a claimed mode to the receipt's exact bytes and ne
 	const written = await writeBuilderIdentity({ root: handoff.root, ...isolatedOptions });
 	assert.equal(validateBuilderIdentity(written), true);
 	assert.equal(written.packageSetReceipt.sha256, sha256(receiptBytes));
+	assert.deepEqual(written.definition.outputs, ["component-build-engine", "native-build-engine"], "the flake outputs the build ran are recorded");
 	const isolated = await readBuilderIdentityClaim({ identityPath, receiptBytes, receipt: handoff.receipt });
 	assert.deepEqual([isolated.status, isolated.claim, isolated.trusted], ["valid", "isolated", false]);
 	await assert.rejects(writeBuilderIdentity({ root: handoff.root, mode: "isolated", routes: handoffRoutes(targets), targets, source: handoff.receipt.source, definition: isolatedDefinition })
@@ -399,6 +400,9 @@ test("missing, malformed, stripped, forged and conflicting builder identities cl
 		, ["unsorted targets", d => { d.targets.reverse(); }, /sorted and unique/u]
 		, ["an extra field", d => { d.trusted = true; }, /fields must be closed/u]
 		, ["a local path in place of a hash", d => { d.toolchain[0].sha256 = "/usr/bin/cc"; }, /Invalid builder tool identity/u]
+		, ["isolated outputs out of order", d => { d.mode = "isolated"; d.toolchain = null; d.definition = { ...isolatedDefinition, outputs: ["native-build-engine", "component-build-engine"] }; }, /flake output names/u]
+		, ["an isolated output that is not a flake output name", d => { d.mode = "isolated"; d.toolchain = null; d.definition = { ...isolatedDefinition, outputs: ["/nix/store/x-engine"] }; }, /flake output names/u]
+		, ["an isolated definition without outputs", d => { d.mode = "isolated"; d.toolchain = null; d.definition = { engineIdentitySha256: "b".repeat(64), flakeLockSha256: "c".repeat(64) }; }, /builder definition fields must be closed/u]
 		, ["an unknown version", d => { d.schemaVersion = 2; }, /Unsupported builder identity/u]
 	];
 	for(const [label, edit, pattern] of malformed)

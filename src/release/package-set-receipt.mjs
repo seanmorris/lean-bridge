@@ -279,6 +279,7 @@ const identityRouteTargets = Object.freeze({
 	, "npm-effects": ["npm"]
 });
 const toolName = /^[a-z][a-z0-9+-]{0,31}$(?![\s\S])/;
+const flakeOutputName = /^[a-z][a-z0-9-]{0,63}$(?![\s\S])/;
 const toolVersion = value => typeof value === "string" && value.length > 0 && value.length <= 256 && !/[\n\r]/.test(value);
 const sortedUnique = values => json(values) === json([...new Set(values)].sort());
 const invalidIdentity = message => fail("invalid-builder-identity", message);
@@ -319,8 +320,12 @@ export const validateBuilderIdentity = identity => {
 	if(identity.mode === "isolated")
 	{
 		if(identity.toolchain !== null) invalidIdentity("An isolated build names its locked definition, not host tools");
-		closedIdentity(identity.definition, ["engineIdentitySha256", "flakeLockSha256"], "builder definition");
+		closedIdentity(identity.definition, ["engineIdentitySha256", "flakeLockSha256", "outputs"], "builder definition");
 		if(!hash(identity.definition.engineIdentitySha256) || !hash(identity.definition.flakeLockSha256)) invalidIdentity("Invalid builder definition identity");
+		// The flake outputs the build ran: none for a route without an engine output.
+		const { outputs } = identity.definition;
+		if(!Array.isArray(outputs) || outputs.length > 8 || !sortedUnique(outputs) || outputs.some(output => typeof output !== "string" || !flakeOutputName.test(output)))
+			invalidIdentity("Builder definition outputs must be sorted, unique flake output names");
 		return true;
 	}
 	if(identity.definition !== null) invalidIdentity("A host build has no locked definition");
@@ -353,7 +358,7 @@ export const writeBuilderIdentity = async options => {
 		, targets: [...new Set(targets.map(target => target === "perl" ? "cpan" : target))].sort()
 		, source: { treeSha256: source?.treeSha256 }
 		, lakeSnapshot: lakeSnapshot === null ? null : { sha256: lakeSnapshot.sha256 }
-		, definition: definition === null ? null : { engineIdentitySha256: definition.engineIdentitySha256, flakeLockSha256: definition.flakeLockSha256 }
+		, definition: definition === null ? null : { engineIdentitySha256: definition.engineIdentitySha256, flakeLockSha256: definition.flakeLockSha256, outputs: [...definition.outputs ?? []] }
 		, toolchain: toolchain === null ? null : toolchain.map(({ tool, version, sha256 }) => ({ tool, version, sha256 })).sort((a, b) => compare(a.tool, b.tool))
 		, packageSetReceipt: { sha256: digest(receiptBytes) }
 	};
