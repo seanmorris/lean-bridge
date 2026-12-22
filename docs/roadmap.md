@@ -112,6 +112,11 @@ You can read that distinction in the help for each getter.
 For [recursive Rust values](consume/rust.md#recursive-values), the help
 shows the argument names and explains which inputs you can reuse.
 
+The [C interval example](consume/c.md#check-an-interval-before-calculating-its-width)
+shows how to check the endpoints, keep a copy for later, and release it.
+The header lists the theorems about building an interval separately from
+the theorem about its width.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

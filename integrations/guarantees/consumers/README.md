@@ -181,6 +181,31 @@ The [callback results](php-wasm-callbacksubtypes-evidence.json) also show
 which argument Lean rejected inside a list passed to a returned function.
 The client corrects the input, calls the same function again, and closes it.
 
+## Check intervals in C
+
+Use a C11 compiler, pkg-config, and the native build tools on Linux x86-64.
+Run these commands in the repository root. Choose an unused directory
+for the two releases.
+
+```sh
+node integrations/guarantees/consumers/build.mjs build/c-inputs c --handoff-only intervals
+node integrations/guarantees/consumers/c.mjs build/c-inputs
+```
+
+The first command keeps the archives and their receipts. The second
+verifies each receipt, moves the extracted SDK, and checks the installed
+header against the package’s own Lean metadata. It builds the
+[guide program](../../../docs/consume/c.md#check-an-interval-before-calculating-its-width)
+twice, once with the endpoints reversed. It checks that the executable
+loads the supplied libraries, including GMP, from the relocated SDK.
+
+The [C client](intervals.c) edits and frees the original values, checks
+that the saved inputs still work, and tries stale and altered handles.
+It also checks that a rejected table identifies the correct row, column,
+and field. Three additional callers must fail to compile because a table
+handle isn’t a single interval. Compare the output with the
+[recorded results](c-intervals-evidence.json).
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

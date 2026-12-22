@@ -31,7 +31,7 @@ const transitions = () => {
 	// Rewind only the exact CI, site, guide, and inventory edits. Keep the
 	// earlier receipts and their source hashes intact for historical readers.
 	const ciBytes = readFileSync(new URL("../../" + nativeCiHistoryPath, import.meta.url));
-	assert.equal(sha256(ciBytes), "ff971f64e988c61b34bc5791aedab3721dad4a9fca71d37d10cc7adcdf02b650");
+	assert.equal(sha256(ciBytes), "af8110392f9731deb913a4f24a939d163f46ff855fe17ed105af67e33996a229");
 	const ci = JSON.parse(ciBytes);
 	assert.equal(ci.schemaVersion, 1);
 	for(const update of ci.updates)

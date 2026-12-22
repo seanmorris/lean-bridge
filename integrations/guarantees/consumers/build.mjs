@@ -1,4 +1,4 @@
-/** @file Build fresh npm, PHP, Cargo, or Maven components from both author routes. Run from the repository root. */
+/** @file Build fresh npm, PHP, Cargo, C, or Maven components from both author routes. Run from the repository root. */
 import { copyFile, cp, mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -26,8 +26,9 @@ const nativePins = {
 };
 const root = resolve(process.argv[2]);
 const target = process.argv[3] ?? "npm";
-if(!["npm", "php-native", "php-wasm", "cargo", "maven"].includes(target)) throw new TypeError("Expected npm, php-native, php-wasm, cargo, or maven");
-const native = target === "cargo" || target === "php-native" || target === "maven";
+const native = ["cargo", "c", "php-native", "maven"].includes(target);
+if(!native && target !== "npm" && target !== "php-wasm")
+	throw new TypeError("Expected npm, php-native, php-wasm, cargo, c, or maven");
 await mkdir(root);
 const owned = {
 	borrow: [ownedRustBorrowSource, ownedRustBorrowConfiguration, ownedRustBorrowReviewedIr]
@@ -37,8 +38,8 @@ const read = async path => JSON.parse(await readFile(path, "utf8"));
 const examples = ["intervals", "callbacksubtypes", ...Object.keys(owned)];
 const handoff = process.argv[4] === "--handoff-only";
 const selected = handoff ? process.argv.slice(5) : process.argv.length > 4 ? process.argv.slice(4) : examples;
-if(handoff && (target !== "cargo" || !selected.length))
-	throw new TypeError("Use --handoff-only with cargo and explicit examples");
+if(handoff && (!["cargo", "c"].includes(target) || !selected.length))
+	throw new TypeError("Use --handoff-only with cargo or c and explicit examples");
 const supported = target === "cargo" && !handoff ? [...examples, "dials"] : examples;
 if(selected.some(name => !supported.includes(name))) throw new TypeError("Unknown example");
 let callbackIr;
@@ -109,7 +110,7 @@ for(const route of ["ordinary", "reviewed"])
 		if(native)
 		{
 			config ??= await read(join(projectRoot, configPath));
-			const prefix = target === "maven" ? "org.leanbridge:" : target === "cargo" ? "" : "example/";
+			const prefix = target === "maven" ? "org.leanbridge:" : target === "php-native" ? "example/" : "";
 			config.targets = { [target]: { name: prefix + name, version: "1.0.0" } };
 		}
 		if(target === "php-wasm")
@@ -126,7 +127,7 @@ for(const route of ["ordinary", "reviewed"])
 		if(!handoff) await buildCanonicalProject({ projectRoot, outputRoot, targets: [target] });
 		else
 		{
-			const stage = await mkdtemp(join(tmpdir(), "lean-cargo-producer-"));
+			const stage = await mkdtemp(join(tmpdir(), "lean-" + target + "-producer-"));
 			try
 			{
 				const source = join(stage, "release");

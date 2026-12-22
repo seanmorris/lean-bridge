@@ -607,7 +607,7 @@
       "previousSha256": "c72267a73464c93496cca0d3b56054e7b5b031cd17d8b1d683e33b7a0702b49b"
     },
     {
-      "currentSha256": "44327a44001939a44134c78ca54eaefebd47b94f80f7bbeddc5cfc683e3524e3",
+      "currentSha256": "6b3e66b516287c20c43fdc9ef88c26f0e57eff8ee3ac2cdddf0181f59af40654",
       "edits": [
         {
           "current": "\t\t\"src/backends/javascript/editor-docs.mjs\",\n\t\t\"src/backends/javascript/parameter-names.mjs\",\n\t\t\"src/backends/php/php-wasm-copied-loader.mjs\",\n\t\t\"src/binding-ir/editor-docs.mjs\",\n\t\t\"src/binding-ir/public-parameters.mjs\"\n",
@@ -645,76 +645,86 @@
           "start": 62912
         },
         {
+          "current": "\t\t{ \"path\": \"src/backends/c/checked-gmp.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "previous": "",
+          "start": 65495
+        },
+        {
           "current": "\t\t{\n\t\t\t\"path\": \"src/backends/javascript/checked-inputs.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n\t\t},\n",
           "previous": "",
-          "start": 72818
+          "start": 72912
         },
         {
           "current": "\t\t},\n\t\t{\n\t\t\t\"path\": \"src/cli/inspect.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n",
           "previous": "",
-          "start": 80315
+          "start": 80409
         }
       ],
       "path": "config/checked-javascript.json",
       "previousSha256": "43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f"
     },
     {
-      "currentSha256": "b10e319c24b1336bb4e10d8615c5c3be5fae6d7dbda06b78896daa064a36f32f",
+      "currentSha256": "4a88250b67452886957faf90ad5ea86da4bec0f2c68e25edcade528fea2edd64",
       "edits": [
+        {
+          "current": "    \"src/backends/c/checked-gmp.mjs\",\n",
+          "previous": "",
+          "start": 8626
+        },
         {
           "current": "    \"src/backends/javascript/checked-inputs.mjs\",\n",
           "previous": "",
-          "start": 14922
+          "start": 14960
         },
         {
           "current": "    \"src/backends/javascript/editor-docs.mjs\",\n",
           "previous": "",
-          "start": 15118
+          "start": 15156
         },
         {
           "current": "    \"src/backends/javascript/parameter-names.mjs\",\n",
           "previous": "",
-          "start": 16098
+          "start": 16136
         },
         {
           "current": "    \"src/backends/jvm/callable-checked.mjs\",\n",
           "previous": "",
-          "start": 16400
+          "start": 16438
         },
         {
           "current": "    \"src/backends/jvm/checked.mjs\",\n",
           "previous": "",
-          "start": 16726
+          "start": 16764
         },
         {
           "current": "    \"src/backends/jvm/editor.mjs\",\n",
           "previous": "",
-          "start": 17546
+          "start": 17584
         },
         {
           "current": "    \"src/backends/php/checked-inputs.mjs\",\n",
           "previous": "",
-          "start": 24139
+          "start": 24177
         },
         {
           "current": "    \"src/backends/rust/checked.mjs\",\n",
           "previous": "",
-          "start": 33259
+          "start": 33297
         },
         {
           "current": "    \"src/binding-ir/editor-docs.mjs\",\n    \"src/binding-ir/public-parameters.mjs\",\n",
           "previous": "",
-          "start": 41124
+          "start": 41162
         },
         {
           "current": "    \"src/cli/inspect.mjs\",\n",
           "previous": "",
-          "start": 47154
+          "start": 47192
         },
         {
           "current": "    \"src/release/maven-sources.mjs\",\n",
           "previous": "",
-          "start": 49102
+          "start": 49140
         }
       ],
       "path": "config/cli-package.v1.json",
@@ -731,6 +741,18 @@
       ],
       "path": "docs/architecture/elaborated-export-metadata.md",
       "previousSha256": "338cc860267c6defdb954b3fc229cb0887db2aae6387d4f69f71d23e25f6a8aa"
+    },
+    {
+      "currentSha256": "95a025e71fd660731139d505bd779e928fcee0c829329e383d03a877be997058",
+      "edits": [
+        {
+          "current": "## Check an interval before calculating its width\n\nAn interval has two endpoints. The example package checks that the lower\nendpoint is no greater than the upper one. Both endpoints are Lean natural\nnumbers, so this C package uses GMP integers.\n\nIf you just need the width, call `intervals_width`. It checks the endpoints\nand does the calculation in one call. Use `intervals_width_try_new` when\nyou want to check an entry now and calculate with it later. For example,\na form could highlight a reversed pair before someone submits a table.\n\nWith the [intervals example package](../../integrations/guarantees/consumers/README.md#check-intervals-in-c)\ninstalled, save this as `example.c`:\n\n```c\n#include <intervals.h>\n#include <stdio.h>\n\nint main(void) {\n    intervals_interval range;\n    intervals_interval_init(&range);\n    mpz_set_ui(range.lo, 3);\n    mpz_set_ui(range.hi, 10);\n\n    intervals_width_input input = {0};\n    intervals_issue issue;\n    intervals_error error;\n    intervals_status status = intervals_width_try_new(&range, &input, &issue, &error);\n    intervals_interval_clear(&range);\n    if (status != INTERVALS_STATUS_OK) {\n        if (issue.code[0]) printf(\"%s at %s\\n\", issue.code, issue.path);\n        else fprintf(stderr, \"Could not check the interval (status %d)\\n\", (int)status);\n        return 1;\n    }\n\n    mpz_t width;\n    mpz_init(width);\n    status = intervals_width_call(input, width, &error);\n    if (status == INTERVALS_STATUS_OK) gmp_printf(\"Width: %Zd\\n\", width);\n    mpz_clear(width);\n    intervals_status released = intervals_width_drop(&input);\n    return status != INTERVALS_STATUS_OK || released != INTERVALS_STATUS_OK;\n}\n```\n\nSet `SDK` to the extracted directory containing `include` and `lib`.\nBuild the program beside the supplied libraries:\n\n```sh\nexport PKG_CONFIG_PATH=\"$SDK/lib/pkgconfig\"\nmkdir -p \"$SDK/bin\"\ncc -std=c11 -Wall -Wextra -Werror example.c $(pkg-config --cflags --libs intervals) -o \"$SDK/bin/example\"\n\"$SDK/bin/example\"\n```\n\nThis prints `Width: 7`. Swap the two endpoint values and run it again.\nYou’ll see `interval.reversed at [\"hi\"]`. A negative endpoint fails during\nconversion to a natural number, before Lean checks the order. In that\ncase the issue code is empty. Use the status to distinguish a failed\ncall from a rejected value.\n\nFor a table, `intervals_widths_try_new` can return a path such as\n`[1,2,\"hi\"]`: the upper endpoint in the second row, third column.\n`issue.argument` counts from zero. The code, JSON path, and JSON parameters\nare bounded strings in your own `intervals_issue`. You can read them after\nthe next call.\n\nThe handle owns a snapshot, so clearing `range` before the calculation\nis safe. Use the same package on the main thread and release each\nsuccessful input once. Copying the handle gives you another name for\nthe same input. Dropping either copy invalidates both. One library can\nhold up to 4,096 live checked inputs. A handle lookup checks the ticket,\nbut you must still supply valid C pointers and initialize your GMP values.\n\nLook up `intervals_width` in `intervals.h` to see which theorems cover\nconstruction and which cover the calculation. These extra input handles\napply to refined copied arguments in the C/GMP interface. They don’t\nwrap callbacks, live resources, or result-only checks.\n\n",
+          "previous": "",
+          "start": 4830
+        }
+      ],
+      "path": "docs/consume/c.md",
+      "previousSha256": "b7ea1873af7c8dd19aa60ca7477e50bf75490c616e2bb5bca7f6055150c3e777"
     },
     {
       "currentSha256": "5536f6dc98123cbf5786eba10a587694e6284699cf603d7d54c6b64566abee25",
@@ -1114,7 +1136,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "ad45d24bf054aa2778c813d53555d5b5aa9e710098caac9b801199aa102c0bf3",
+      "currentSha256": "08d6bc2c46e346c320cf4c0fc069a23bc1108999f775dc700918b5c1b2a54848",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -1202,12 +1224,12 @@
           "start": 49941
         },
         {
-          "current": "          \"sha256\": \"44327a44001939a44134c78ca54eaefebd47b94f80f7bbeddc5cfc683e3524e3\"\n",
+          "current": "          \"sha256\": \"6b3e66b516287c20c43fdc9ef88c26f0e57eff8ee3ac2cdddf0181f59af40654\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 55736
         },
         {
-          "current": "          \"sha256\": \"b10e319c24b1336bb4e10d8615c5c3be5fae6d7dbda06b78896daa064a36f32f\"\n",
+          "current": "          \"sha256\": \"4a88250b67452886957faf90ad5ea86da4bec0f2c68e25edcade528fea2edd64\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 55892
         },
@@ -1217,7 +1239,7 @@
           "start": 56786
         },
         {
-          "current": "          \"sha256\": \"c83a6b3525ef6293b87585b439c867d3411b16d452965628010e27f913517598\"\n",
+          "current": "          \"sha256\": \"985a830207d5a70d28436cd557b6ac25093c5ace49f03e75c5736785bf3127ec\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 56928
         },
@@ -1317,12 +1339,12 @@
           "start": 78134
         },
         {
-          "current": "          \"sha256\": \"44327a44001939a44134c78ca54eaefebd47b94f80f7bbeddc5cfc683e3524e3\"\n",
+          "current": "          \"sha256\": \"6b3e66b516287c20c43fdc9ef88c26f0e57eff8ee3ac2cdddf0181f59af40654\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 78294
         },
         {
-          "current": "          \"sha256\": \"b10e319c24b1336bb4e10d8615c5c3be5fae6d7dbda06b78896daa064a36f32f\"\n",
+          "current": "          \"sha256\": \"4a88250b67452886957faf90ad5ea86da4bec0f2c68e25edcade528fea2edd64\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 78450
         },
@@ -1332,7 +1354,7 @@
           "start": 79344
         },
         {
-          "current": "          \"sha256\": \"c83a6b3525ef6293b87585b439c867d3411b16d452965628010e27f913517598\"\n",
+          "current": "          \"sha256\": \"985a830207d5a70d28436cd557b6ac25093c5ace49f03e75c5736785bf3127ec\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 79486
         },
@@ -1432,12 +1454,12 @@
           "start": 95329
         },
         {
-          "current": "          \"sha256\": \"44327a44001939a44134c78ca54eaefebd47b94f80f7bbeddc5cfc683e3524e3\"\n",
+          "current": "          \"sha256\": \"6b3e66b516287c20c43fdc9ef88c26f0e57eff8ee3ac2cdddf0181f59af40654\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 95489
         },
         {
-          "current": "          \"sha256\": \"b10e319c24b1336bb4e10d8615c5c3be5fae6d7dbda06b78896daa064a36f32f\"\n",
+          "current": "          \"sha256\": \"4a88250b67452886957faf90ad5ea86da4bec0f2c68e25edcade528fea2edd64\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 95645
         },
@@ -1447,7 +1469,7 @@
           "start": 96547
         },
         {
-          "current": "          \"sha256\": \"c83a6b3525ef6293b87585b439c867d3411b16d452965628010e27f913517598\"\n",
+          "current": "          \"sha256\": \"985a830207d5a70d28436cd557b6ac25093c5ace49f03e75c5736785bf3127ec\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 96689
         },
@@ -1547,12 +1569,12 @@
           "start": 111630
         },
         {
-          "current": "          \"sha256\": \"44327a44001939a44134c78ca54eaefebd47b94f80f7bbeddc5cfc683e3524e3\"\n",
+          "current": "          \"sha256\": \"6b3e66b516287c20c43fdc9ef88c26f0e57eff8ee3ac2cdddf0181f59af40654\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 111790
         },
         {
-          "current": "          \"sha256\": \"b10e319c24b1336bb4e10d8615c5c3be5fae6d7dbda06b78896daa064a36f32f\"\n",
+          "current": "          \"sha256\": \"4a88250b67452886957faf90ad5ea86da4bec0f2c68e25edcade528fea2edd64\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 111946
         },
@@ -1562,7 +1584,7 @@
           "start": 112840
         },
         {
-          "current": "          \"sha256\": \"c83a6b3525ef6293b87585b439c867d3411b16d452965628010e27f913517598\"\n",
+          "current": "          \"sha256\": \"985a830207d5a70d28436cd557b6ac25093c5ace49f03e75c5736785bf3127ec\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 112982
         },
@@ -1702,7 +1724,7 @@
           "start": 135680
         },
         {
-          "current": "          \"sha256\": \"b10e319c24b1336bb4e10d8615c5c3be5fae6d7dbda06b78896daa064a36f32f\"\n",
+          "current": "          \"sha256\": \"4a88250b67452886957faf90ad5ea86da4bec0f2c68e25edcade528fea2edd64\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 135836
         },
@@ -2132,6 +2154,11 @@
           "start": 256911
         },
         {
+          "current": "          \"sha256\": \"95a025e71fd660731139d505bd779e928fcee0c829329e383d03a877be997058\"\n",
+          "previous": "          \"sha256\": \"b7ea1873af7c8dd19aa60ca7477e50bf75490c616e2bb5bca7f6055150c3e777\"\n",
+          "start": 257058
+        },
+        {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
           "previous": "          \"sha256\": \"0f0b8a95044a925d25dca0090488e222de15dc5d2375fec0461f87bfaa04fd22\"\n",
           "start": 258173
@@ -2140,6 +2167,11 @@
           "current": "          \"sha256\": \"427e5ded92db5b66f24e76d95ae67b61b370bfb0a7b402c2ae53a91bb7181a2c\"\n",
           "previous": "          \"sha256\": \"698290c02a98726511fd27dc0d2b679d8cf0e1664b5bc4c62f3fbd5fe5762751\"\n",
           "start": 258492
+        },
+        {
+          "current": "          \"sha256\": \"a50f3c2dd9d3f81049dab7b4eb59eb3821c05e8e23c9c5fe22a057c5929f0b89\"\n",
+          "previous": "          \"sha256\": \"8e3d25676449aef88d3ca88b597716fe2a6267a9d060ed65d293ff7819018d98\"\n",
+          "start": 258812
         },
         {
           "current": "          \"sha256\": \"c0ae34042d9dcb0dd56395e9137eba45d5a08480284a8607f4bf86b27d0db818\"\n",
@@ -2472,6 +2504,11 @@
           "start": 367386
         },
         {
+          "current": "          \"sha256\": \"a50f3c2dd9d3f81049dab7b4eb59eb3821c05e8e23c9c5fe22a057c5929f0b89\"\n",
+          "previous": "          \"sha256\": \"8e3d25676449aef88d3ca88b597716fe2a6267a9d060ed65d293ff7819018d98\"\n",
+          "start": 367706
+        },
+        {
           "current": "          \"sha256\": \"c0ae34042d9dcb0dd56395e9137eba45d5a08480284a8607f4bf86b27d0db818\"\n",
           "previous": "          \"sha256\": \"8e38f892da1964fa98a2d4874a568be357e3d13d6eb5db7d7733fbfafc176b39\"\n",
           "start": 368186
@@ -2697,12 +2734,12 @@
           "start": 432662
         },
         {
-          "current": "          \"sha256\": \"44327a44001939a44134c78ca54eaefebd47b94f80f7bbeddc5cfc683e3524e3\"\n",
+          "current": "          \"sha256\": \"6b3e66b516287c20c43fdc9ef88c26f0e57eff8ee3ac2cdddf0181f59af40654\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 432822
         },
         {
-          "current": "          \"sha256\": \"b10e319c24b1336bb4e10d8615c5c3be5fae6d7dbda06b78896daa064a36f32f\"\n",
+          "current": "          \"sha256\": \"4a88250b67452886957faf90ad5ea86da4bec0f2c68e25edcade528fea2edd64\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 432978
         },
@@ -2712,7 +2749,7 @@
           "start": 433486
         },
         {
-          "current": "          \"sha256\": \"c83a6b3525ef6293b87585b439c867d3411b16d452965628010e27f913517598\"\n",
+          "current": "          \"sha256\": \"985a830207d5a70d28436cd557b6ac25093c5ace49f03e75c5736785bf3127ec\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 433628
         },
@@ -2795,6 +2832,11 @@
           "current": "          \"sha256\": \"427e5ded92db5b66f24e76d95ae67b61b370bfb0a7b402c2ae53a91bb7181a2c\"\n",
           "previous": "          \"sha256\": \"698290c02a98726511fd27dc0d2b679d8cf0e1664b5bc4c62f3fbd5fe5762751\"\n",
           "start": 453924
+        },
+        {
+          "current": "          \"sha256\": \"a50f3c2dd9d3f81049dab7b4eb59eb3821c05e8e23c9c5fe22a057c5929f0b89\"\n",
+          "previous": "          \"sha256\": \"8e3d25676449aef88d3ca88b597716fe2a6267a9d060ed65d293ff7819018d98\"\n",
+          "start": 454244
         },
         {
           "current": "          \"sha256\": \"c0ae34042d9dcb0dd56395e9137eba45d5a08480284a8607f4bf86b27d0db818\"\n",
@@ -3342,6 +3384,11 @@
           "start": 569389
         },
         {
+          "current": "          \"sha256\": \"a50f3c2dd9d3f81049dab7b4eb59eb3821c05e8e23c9c5fe22a057c5929f0b89\"\n",
+          "previous": "          \"sha256\": \"8e3d25676449aef88d3ca88b597716fe2a6267a9d060ed65d293ff7819018d98\"\n",
+          "start": 569709
+        },
+        {
           "current": "          \"sha256\": \"c0ae34042d9dcb0dd56395e9137eba45d5a08480284a8607f4bf86b27d0db818\"\n",
           "previous": "          \"sha256\": \"8e38f892da1964fa98a2d4874a568be357e3d13d6eb5db7d7733fbfafc176b39\"\n",
           "start": 570037
@@ -3747,6 +3794,11 @@
           "start": 658018
         },
         {
+          "current": "          \"sha256\": \"a50f3c2dd9d3f81049dab7b4eb59eb3821c05e8e23c9c5fe22a057c5929f0b89\"\n",
+          "previous": "          \"sha256\": \"8e3d25676449aef88d3ca88b597716fe2a6267a9d060ed65d293ff7819018d98\"\n",
+          "start": 658338
+        },
+        {
           "current": "          \"sha256\": \"c0ae34042d9dcb0dd56395e9137eba45d5a08480284a8607f4bf86b27d0db818\"\n",
           "previous": "          \"sha256\": \"8e38f892da1964fa98a2d4874a568be357e3d13d6eb5db7d7733fbfafc176b39\"\n",
           "start": 658666
@@ -4120,6 +4172,16 @@
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "previous": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
           "start": 748631
+        },
+        {
+          "current": "          \"sha256\": \"a50f3c2dd9d3f81049dab7b4eb59eb3821c05e8e23c9c5fe22a057c5929f0b89\"\n",
+          "previous": "          \"sha256\": \"8e3d25676449aef88d3ca88b597716fe2a6267a9d060ed65d293ff7819018d98\"\n",
+          "start": 754957
+        },
+        {
+          "current": "          \"sha256\": \"32cc7e161ed13df8a5115fe20e303a6eacb3aef2e605c07e1032528eb8833da6\"\n",
+          "previous": "          \"sha256\": \"935d940b9162797a37afa66e586a946ecfc3a85194095d96e93e286769fdfbe6\"\n",
+          "start": 756083
         },
         {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
@@ -4642,12 +4704,12 @@
           "start": 1012152
         },
         {
-          "current": "          \"sha256\": \"44327a44001939a44134c78ca54eaefebd47b94f80f7bbeddc5cfc683e3524e3\"\n",
+          "current": "          \"sha256\": \"6b3e66b516287c20c43fdc9ef88c26f0e57eff8ee3ac2cdddf0181f59af40654\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1012312
         },
         {
-          "current": "          \"sha256\": \"b10e319c24b1336bb4e10d8615c5c3be5fae6d7dbda06b78896daa064a36f32f\"\n",
+          "current": "          \"sha256\": \"4a88250b67452886957faf90ad5ea86da4bec0f2c68e25edcade528fea2edd64\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1012468
         },
@@ -4657,7 +4719,7 @@
           "start": 1013373
         },
         {
-          "current": "          \"sha256\": \"c83a6b3525ef6293b87585b439c867d3411b16d452965628010e27f913517598\"\n",
+          "current": "          \"sha256\": \"985a830207d5a70d28436cd557b6ac25093c5ace49f03e75c5736785bf3127ec\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1013515
         },
@@ -4690,6 +4752,11 @@
           "current": "          \"sha256\": \"6f6e9d7839dbac9bbbd9dce98083f1cc9bcd6123c33e2051cd419f7be704a3be\"\n",
           "previous": "          \"sha256\": \"32044430087ef0cbd157ac4dbdfd73c7d7e3b5ad69fda08e403ee55bc34c6383\"\n",
           "start": 1018608
+        },
+        {
+          "current": "          \"sha256\": \"a50f3c2dd9d3f81049dab7b4eb59eb3821c05e8e23c9c5fe22a057c5929f0b89\"\n",
+          "previous": "          \"sha256\": \"8e3d25676449aef88d3ca88b597716fe2a6267a9d060ed65d293ff7819018d98\"\n",
+          "start": 1019431
         },
         {
           "current": "          \"sha256\": \"c0ae34042d9dcb0dd56395e9137eba45d5a08480284a8607f4bf86b27d0db818\"\n",
@@ -4907,6 +4974,11 @@
           "start": 1073697
         },
         {
+          "current": "          \"sha256\": \"a50f3c2dd9d3f81049dab7b4eb59eb3821c05e8e23c9c5fe22a057c5929f0b89\"\n",
+          "previous": "          \"sha256\": \"8e3d25676449aef88d3ca88b597716fe2a6267a9d060ed65d293ff7819018d98\"\n",
+          "start": 1073860
+        },
+        {
           "current": "          \"sha256\": \"dab345f97257e9f03cabdbce51af7a6883903d62fd0f058a47428c57c8beecab\"\n",
           "previous": "          \"sha256\": \"3ce7d5489005fbd9ed568ff01bdee4818bfac667992d860d1965166aa0579eea\"\n",
           "start": 1075670
@@ -5082,12 +5154,12 @@
           "start": 1137784
         },
         {
-          "current": "          \"sha256\": \"44327a44001939a44134c78ca54eaefebd47b94f80f7bbeddc5cfc683e3524e3\"\n",
+          "current": "          \"sha256\": \"6b3e66b516287c20c43fdc9ef88c26f0e57eff8ee3ac2cdddf0181f59af40654\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1137944
         },
         {
-          "current": "          \"sha256\": \"b10e319c24b1336bb4e10d8615c5c3be5fae6d7dbda06b78896daa064a36f32f\"\n",
+          "current": "          \"sha256\": \"4a88250b67452886957faf90ad5ea86da4bec0f2c68e25edcade528fea2edd64\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1138100
         },
@@ -5107,7 +5179,7 @@
           "start": 1139281
         },
         {
-          "current": "          \"sha256\": \"c83a6b3525ef6293b87585b439c867d3411b16d452965628010e27f913517598\"\n",
+          "current": "          \"sha256\": \"985a830207d5a70d28436cd557b6ac25093c5ace49f03e75c5736785bf3127ec\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1139594
         },
@@ -5237,12 +5309,12 @@
           "start": 1167344
         },
         {
-          "current": "          \"sha256\": \"44327a44001939a44134c78ca54eaefebd47b94f80f7bbeddc5cfc683e3524e3\"\n",
+          "current": "          \"sha256\": \"6b3e66b516287c20c43fdc9ef88c26f0e57eff8ee3ac2cdddf0181f59af40654\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1167504
         },
         {
-          "current": "          \"sha256\": \"b10e319c24b1336bb4e10d8615c5c3be5fae6d7dbda06b78896daa064a36f32f\"\n",
+          "current": "          \"sha256\": \"4a88250b67452886957faf90ad5ea86da4bec0f2c68e25edcade528fea2edd64\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1167660
         },
@@ -5252,7 +5324,7 @@
           "start": 1168850
         },
         {
-          "current": "          \"sha256\": \"c83a6b3525ef6293b87585b439c867d3411b16d452965628010e27f913517598\"\n",
+          "current": "          \"sha256\": \"985a830207d5a70d28436cd557b6ac25093c5ace49f03e75c5736785bf3127ec\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1168992
         },
@@ -5267,12 +5339,12 @@
           "start": 1177458
         },
         {
-          "current": "          \"sha256\": \"44327a44001939a44134c78ca54eaefebd47b94f80f7bbeddc5cfc683e3524e3\"\n",
+          "current": "          \"sha256\": \"6b3e66b516287c20c43fdc9ef88c26f0e57eff8ee3ac2cdddf0181f59af40654\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1177618
         },
         {
-          "current": "          \"sha256\": \"b10e319c24b1336bb4e10d8615c5c3be5fae6d7dbda06b78896daa064a36f32f\"\n",
+          "current": "          \"sha256\": \"4a88250b67452886957faf90ad5ea86da4bec0f2c68e25edcade528fea2edd64\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1177774
         },
@@ -5282,7 +5354,7 @@
           "start": 1179110
         },
         {
-          "current": "          \"sha256\": \"c83a6b3525ef6293b87585b439c867d3411b16d452965628010e27f913517598\"\n",
+          "current": "          \"sha256\": \"985a830207d5a70d28436cd557b6ac25093c5ace49f03e75c5736785bf3127ec\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1179252
         },
@@ -5332,12 +5404,12 @@
           "start": 1189219
         },
         {
-          "current": "          \"sha256\": \"44327a44001939a44134c78ca54eaefebd47b94f80f7bbeddc5cfc683e3524e3\"\n",
+          "current": "          \"sha256\": \"6b3e66b516287c20c43fdc9ef88c26f0e57eff8ee3ac2cdddf0181f59af40654\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1189379
         },
         {
-          "current": "          \"sha256\": \"b10e319c24b1336bb4e10d8615c5c3be5fae6d7dbda06b78896daa064a36f32f\"\n",
+          "current": "          \"sha256\": \"4a88250b67452886957faf90ad5ea86da4bec0f2c68e25edcade528fea2edd64\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1189535
         },
@@ -5352,7 +5424,7 @@
           "start": 1193203
         },
         {
-          "current": "          \"sha256\": \"c83a6b3525ef6293b87585b439c867d3411b16d452965628010e27f913517598\"\n",
+          "current": "          \"sha256\": \"985a830207d5a70d28436cd557b6ac25093c5ace49f03e75c5736785bf3127ec\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1193345
         },
@@ -5477,12 +5549,12 @@
           "start": 1221780
         },
         {
-          "current": "          \"sha256\": \"44327a44001939a44134c78ca54eaefebd47b94f80f7bbeddc5cfc683e3524e3\"\n",
+          "current": "          \"sha256\": \"6b3e66b516287c20c43fdc9ef88c26f0e57eff8ee3ac2cdddf0181f59af40654\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1221940
         },
         {
-          "current": "          \"sha256\": \"b10e319c24b1336bb4e10d8615c5c3be5fae6d7dbda06b78896daa064a36f32f\"\n",
+          "current": "          \"sha256\": \"4a88250b67452886957faf90ad5ea86da4bec0f2c68e25edcade528fea2edd64\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1222096
         },
@@ -5497,7 +5569,7 @@
           "start": 1225747
         },
         {
-          "current": "          \"sha256\": \"c83a6b3525ef6293b87585b439c867d3411b16d452965628010e27f913517598\"\n",
+          "current": "          \"sha256\": \"985a830207d5a70d28436cd557b6ac25093c5ace49f03e75c5736785bf3127ec\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1225889
         },
@@ -5657,12 +5729,12 @@
           "start": 1252059
         },
         {
-          "current": "          \"sha256\": \"44327a44001939a44134c78ca54eaefebd47b94f80f7bbeddc5cfc683e3524e3\"\n",
+          "current": "          \"sha256\": \"6b3e66b516287c20c43fdc9ef88c26f0e57eff8ee3ac2cdddf0181f59af40654\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1252219
         },
         {
-          "current": "          \"sha256\": \"b10e319c24b1336bb4e10d8615c5c3be5fae6d7dbda06b78896daa064a36f32f\"\n",
+          "current": "          \"sha256\": \"4a88250b67452886957faf90ad5ea86da4bec0f2c68e25edcade528fea2edd64\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1252375
         },
@@ -5677,7 +5749,7 @@
           "start": 1256029
         },
         {
-          "current": "          \"sha256\": \"c83a6b3525ef6293b87585b439c867d3411b16d452965628010e27f913517598\"\n",
+          "current": "          \"sha256\": \"985a830207d5a70d28436cd557b6ac25093c5ace49f03e75c5736785bf3127ec\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1256171
         },
@@ -5807,12 +5879,12 @@
           "start": 1285045
         },
         {
-          "current": "          \"sha256\": \"44327a44001939a44134c78ca54eaefebd47b94f80f7bbeddc5cfc683e3524e3\"\n",
+          "current": "          \"sha256\": \"6b3e66b516287c20c43fdc9ef88c26f0e57eff8ee3ac2cdddf0181f59af40654\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1285370
         },
         {
-          "current": "          \"sha256\": \"b10e319c24b1336bb4e10d8615c5c3be5fae6d7dbda06b78896daa064a36f32f\"\n",
+          "current": "          \"sha256\": \"4a88250b67452886957faf90ad5ea86da4bec0f2c68e25edcade528fea2edd64\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1285526
         },
@@ -5832,7 +5904,7 @@
           "start": 1288992
         },
         {
-          "current": "          \"sha256\": \"c83a6b3525ef6293b87585b439c867d3411b16d452965628010e27f913517598\"\n",
+          "current": "          \"sha256\": \"985a830207d5a70d28436cd557b6ac25093c5ace49f03e75c5736785bf3127ec\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1289134
         },
@@ -5957,12 +6029,12 @@
           "start": 1324846
         },
         {
-          "current": "          \"sha256\": \"44327a44001939a44134c78ca54eaefebd47b94f80f7bbeddc5cfc683e3524e3\"\n",
+          "current": "          \"sha256\": \"6b3e66b516287c20c43fdc9ef88c26f0e57eff8ee3ac2cdddf0181f59af40654\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1325171
         },
         {
-          "current": "          \"sha256\": \"b10e319c24b1336bb4e10d8615c5c3be5fae6d7dbda06b78896daa064a36f32f\"\n",
+          "current": "          \"sha256\": \"4a88250b67452886957faf90ad5ea86da4bec0f2c68e25edcade528fea2edd64\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1325327
         },
@@ -5992,7 +6064,7 @@
           "start": 1330544
         },
         {
-          "current": "          \"sha256\": \"c83a6b3525ef6293b87585b439c867d3411b16d452965628010e27f913517598\"\n",
+          "current": "          \"sha256\": \"985a830207d5a70d28436cd557b6ac25093c5ace49f03e75c5736785bf3127ec\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1330686
         },
@@ -6052,12 +6124,12 @@
           "start": 1351581
         },
         {
-          "current": "          \"sha256\": \"44327a44001939a44134c78ca54eaefebd47b94f80f7bbeddc5cfc683e3524e3\"\n",
+          "current": "          \"sha256\": \"6b3e66b516287c20c43fdc9ef88c26f0e57eff8ee3ac2cdddf0181f59af40654\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1351741
         },
         {
-          "current": "          \"sha256\": \"b10e319c24b1336bb4e10d8615c5c3be5fae6d7dbda06b78896daa064a36f32f\"\n",
+          "current": "          \"sha256\": \"4a88250b67452886957faf90ad5ea86da4bec0f2c68e25edcade528fea2edd64\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1351897
         },
@@ -6082,7 +6154,7 @@
           "start": 1356096
         },
         {
-          "current": "          \"sha256\": \"c83a6b3525ef6293b87585b439c867d3411b16d452965628010e27f913517598\"\n",
+          "current": "          \"sha256\": \"985a830207d5a70d28436cd557b6ac25093c5ace49f03e75c5736785bf3127ec\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1356238
         },
@@ -6162,12 +6234,12 @@
           "start": 1373959
         },
         {
-          "current": "          \"sha256\": \"44327a44001939a44134c78ca54eaefebd47b94f80f7bbeddc5cfc683e3524e3\"\n",
+          "current": "          \"sha256\": \"6b3e66b516287c20c43fdc9ef88c26f0e57eff8ee3ac2cdddf0181f59af40654\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1374119
         },
         {
-          "current": "          \"sha256\": \"b10e319c24b1336bb4e10d8615c5c3be5fae6d7dbda06b78896daa064a36f32f\"\n",
+          "current": "          \"sha256\": \"4a88250b67452886957faf90ad5ea86da4bec0f2c68e25edcade528fea2edd64\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1374275
         },
@@ -6192,7 +6264,7 @@
           "start": 1378633
         },
         {
-          "current": "          \"sha256\": \"c83a6b3525ef6293b87585b439c867d3411b16d452965628010e27f913517598\"\n",
+          "current": "          \"sha256\": \"985a830207d5a70d28436cd557b6ac25093c5ace49f03e75c5736785bf3127ec\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1378775
         },
@@ -6252,12 +6324,12 @@
           "start": 1393626
         },
         {
-          "current": "          \"sha256\": \"44327a44001939a44134c78ca54eaefebd47b94f80f7bbeddc5cfc683e3524e3\"\n",
+          "current": "          \"sha256\": \"6b3e66b516287c20c43fdc9ef88c26f0e57eff8ee3ac2cdddf0181f59af40654\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1393786
         },
         {
-          "current": "          \"sha256\": \"b10e319c24b1336bb4e10d8615c5c3be5fae6d7dbda06b78896daa064a36f32f\"\n",
+          "current": "          \"sha256\": \"4a88250b67452886957faf90ad5ea86da4bec0f2c68e25edcade528fea2edd64\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1393942
         },
@@ -6282,7 +6354,7 @@
           "start": 1398325
         },
         {
-          "current": "          \"sha256\": \"c83a6b3525ef6293b87585b439c867d3411b16d452965628010e27f913517598\"\n",
+          "current": "          \"sha256\": \"985a830207d5a70d28436cd557b6ac25093c5ace49f03e75c5736785bf3127ec\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1398467
         },
@@ -6342,12 +6414,12 @@
           "start": 1417014
         },
         {
-          "current": "          \"sha256\": \"44327a44001939a44134c78ca54eaefebd47b94f80f7bbeddc5cfc683e3524e3\"\n",
+          "current": "          \"sha256\": \"6b3e66b516287c20c43fdc9ef88c26f0e57eff8ee3ac2cdddf0181f59af40654\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1417174
         },
         {
-          "current": "          \"sha256\": \"b10e319c24b1336bb4e10d8615c5c3be5fae6d7dbda06b78896daa064a36f32f\"\n",
+          "current": "          \"sha256\": \"4a88250b67452886957faf90ad5ea86da4bec0f2c68e25edcade528fea2edd64\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1417330
         },
@@ -6367,7 +6439,7 @@
           "start": 1418815
         },
         {
-          "current": "          \"sha256\": \"c83a6b3525ef6293b87585b439c867d3411b16d452965628010e27f913517598\"\n",
+          "current": "          \"sha256\": \"985a830207d5a70d28436cd557b6ac25093c5ace49f03e75c5736785bf3127ec\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1418957
         },
@@ -6397,7 +6469,7 @@
           "start": 1429159
         },
         {
-          "current": "          \"sha256\": \"c83a6b3525ef6293b87585b439c867d3411b16d452965628010e27f913517598\"\n",
+          "current": "          \"sha256\": \"985a830207d5a70d28436cd557b6ac25093c5ace49f03e75c5736785bf3127ec\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1429450
         },
@@ -8942,12 +9014,12 @@
           "start": 75698548
         },
         {
-          "current": "          \"sha256\": \"b10e319c24b1336bb4e10d8615c5c3be5fae6d7dbda06b78896daa064a36f32f\"\n",
+          "current": "          \"sha256\": \"4a88250b67452886957faf90ad5ea86da4bec0f2c68e25edcade528fea2edd64\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 75698704
         },
         {
-          "current": "          \"sha256\": \"c83a6b3525ef6293b87585b439c867d3411b16d452965628010e27f913517598\"\n",
+          "current": "          \"sha256\": \"985a830207d5a70d28436cd557b6ac25093c5ace49f03e75c5736785bf3127ec\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75698846
         },
@@ -8957,12 +9029,12 @@
           "start": 75703383
         },
         {
-          "current": "          \"sha256\": \"b10e319c24b1336bb4e10d8615c5c3be5fae6d7dbda06b78896daa064a36f32f\"\n",
+          "current": "          \"sha256\": \"4a88250b67452886957faf90ad5ea86da4bec0f2c68e25edcade528fea2edd64\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 75703539
         },
         {
-          "current": "          \"sha256\": \"c83a6b3525ef6293b87585b439c867d3411b16d452965628010e27f913517598\"\n",
+          "current": "          \"sha256\": \"985a830207d5a70d28436cd557b6ac25093c5ace49f03e75c5736785bf3127ec\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75703681
         },
@@ -8972,7 +9044,7 @@
           "start": 75708368
         },
         {
-          "current": "          \"sha256\": \"c83a6b3525ef6293b87585b439c867d3411b16d452965628010e27f913517598\"\n",
+          "current": "          \"sha256\": \"985a830207d5a70d28436cd557b6ac25093c5ace49f03e75c5736785bf3127ec\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75708510
         },
@@ -8987,7 +9059,7 @@
           "start": 75715242
         },
         {
-          "current": "          \"sha256\": \"c83a6b3525ef6293b87585b439c867d3411b16d452965628010e27f913517598\"\n",
+          "current": "          \"sha256\": \"985a830207d5a70d28436cd557b6ac25093c5ace49f03e75c5736785bf3127ec\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75715384
         },
@@ -9002,7 +9074,7 @@
           "start": 75722127
         },
         {
-          "current": "          \"sha256\": \"c83a6b3525ef6293b87585b439c867d3411b16d452965628010e27f913517598\"\n",
+          "current": "          \"sha256\": \"985a830207d5a70d28436cd557b6ac25093c5ace49f03e75c5736785bf3127ec\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75722269
         },
@@ -9017,7 +9089,7 @@
           "start": 75729053
         },
         {
-          "current": "          \"sha256\": \"c83a6b3525ef6293b87585b439c867d3411b16d452965628010e27f913517598\"\n",
+          "current": "          \"sha256\": \"985a830207d5a70d28436cd557b6ac25093c5ace49f03e75c5736785bf3127ec\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75729195
         },
@@ -9172,62 +9244,67 @@
       "previousSha256": "f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9"
     },
     {
-      "currentSha256": "c83a6b3525ef6293b87585b439c867d3411b16d452965628010e27f913517598",
+      "currentSha256": "985a830207d5a70d28436cd557b6ac25093c5ace49f03e75c5736785bf3127ec",
       "edits": [
+        {
+          "current": "    \"src/backends/c/checked-gmp.mjs\",\n",
+          "previous": "",
+          "start": 8505
+        },
         {
           "current": "    \"src/backends/javascript/checked-inputs.mjs\",\n",
           "previous": "",
-          "start": 14801
+          "start": 14839
         },
         {
           "current": "    \"src/backends/javascript/editor-docs.mjs\",\n",
           "previous": "",
-          "start": 14997
+          "start": 15035
         },
         {
           "current": "    \"src/backends/javascript/parameter-names.mjs\",\n",
           "previous": "",
-          "start": 15977
+          "start": 16015
         },
         {
           "current": "    \"src/backends/jvm/callable-checked.mjs\",\n",
           "previous": "",
-          "start": 16279
+          "start": 16317
         },
         {
           "current": "    \"src/backends/jvm/checked.mjs\",\n",
           "previous": "",
-          "start": 16605
+          "start": 16643
         },
         {
           "current": "    \"src/backends/jvm/editor.mjs\",\n",
           "previous": "",
-          "start": 17425
+          "start": 17463
         },
         {
           "current": "    \"src/backends/php/checked-inputs.mjs\",\n",
           "previous": "",
-          "start": 24018
+          "start": 24056
         },
         {
           "current": "    \"src/backends/rust/checked.mjs\",\n",
           "previous": "",
-          "start": 33138
+          "start": 33176
         },
         {
           "current": "    \"src/binding-ir/editor-docs.mjs\",\n    \"src/binding-ir/public-parameters.mjs\",\n",
           "previous": "",
-          "start": 41003
+          "start": 41041
         },
         {
           "current": "    \"src/cli/inspect.mjs\",\n",
           "previous": "",
-          "start": 47033
+          "start": 47071
         },
         {
           "current": "    \"src/release/maven-sources.mjs\",\n",
           "previous": "",
-          "start": 48981
+          "start": 49019
         }
       ],
       "path": "package.json",
@@ -9663,6 +9740,63 @@
       ],
       "path": "src/backends/c/fin-diagnostic.mjs",
       "previousSha256": "228b87f266e10736b3a10e0470a5a63e954117bb95ef16dcb82ea776467c0686"
+    },
+    {
+      "currentSha256": "a50f3c2dd9d3f81049dab7b4eb59eb3821c05e8e23c9c5fe22a057c5929f0b89",
+      "edits": [
+        {
+          "current": "import { cIdentifier, cKeywords, cVariantTag } from \"./generate.mjs\";\nimport { editorOverview } from \"../../binding-ir/editor-docs.mjs\";\nimport { parameterNamesKey, publicParameterNames } from \"../../binding-ir/public-parameters.mjs\";\n",
+          "previous": "import { cIdentifier, cVariantTag } from \"./generate.mjs\";\n",
+          "start": 91
+        },
+        {
+          "current": "import { checkedGmp } from \"./checked-gmp.mjs\";\n\n// Keep parameter names out of the private adapter. A public name must not\n// hide the next parameter's typedef or the function this wrapper calls.\nconst publicSlots = (declaration, prefix) => publicParameterNames(declaration, raw => {\n\tconst id = cIdentifier(raw) || \"value\";\n\tif(/^\\d/u.test(id)) return \"p_\" + id;\n\tif(cKeywords.has(id) || /^(?:out|error|issue|self|errno|stdin|stdout|stderr|size_t|u?int\\d+_t)$/u.test(id)\n\t\t|| id.startsWith(prefix + \"_\") || /^(?:mp[zqfn]|gmp)_/u.test(id)) return id + \"_\";\n\treturn id;\n});\n\nconst publicComment = (ir, declaration, names) => {\n\tconst lines = editorOverview(ir, declaration, names);\n\tif(!lines.length) lines.push(\"Lean export: \" + declaration.source.declaration + \".\");\n\tlines.push(\"\", \"Read the result only when the status is OK. Otherwise, check the error before the next call.\");\n\t// Avoid nested comments and C11 trigraphs, including a spliced newline.\n\tconst escape = text => text.replaceAll(\"/*\", \"/ *\").replaceAll(\"*/\", \"* /\").replace(/\\?(?=\\?)/gu, \"? \");\n\treturn \"/**\\n\" + lines.map(line => line ? \" * \" + escape(line) : \" *\").join(\"\\n\") + \"\\n */\";\n};\n",
+          "previous": "",
+          "start": 594
+        },
+        {
+          "current": "\tconst entries = new Map(surface.functions.map(fn => [g + \"_\" + fn.field, fn.declaration]));\n\tconst hasNames = ir.declarations.some(d => d.source.extensions[parameterNamesKey]);\n",
+          "previous": "",
+          "start": 7042
+        },
+        {
+          "current": "\t\tconst slots = publicSlots(declaration, p);\n",
+          "previous": "",
+          "start": 7804
+        },
+        {
+          "current": "\t\t\t\t\tparameterCopies[index], slots?.[index] ?? `_lb_arg${index}`));\n",
+          "previous": "\t\t\t\t\tparameterCopies[index], `_lb_arg${index}`));\n",
+          "start": 8840
+        },
+        {
+          "current": "\t\t\t\t.map((parameter, index) => slots?.[index] ?? `_lb_arg${index}`);\n",
+          "previous": "\t\t\t\t.map((parameter, index) => `_lb_arg${index}`);\n",
+          "start": 9068
+        },
+        {
+          "current": "\tfor(const fn of functions)\n\t{\n\t\tconst declaration = entries.get(fn.name);\n\t\tconst slots = declaration && publicSlots(declaration, p);\n\t\tif(slots || (declaration && !declaration.parameters.length && hasNames))\n\t\t\taliases.push(publicComment(ir, declaration, slots ?? []));\n\t\tconst parameters = fn.parameters.map((param, i) => {\n\t\t\tconst publicType = param.replaceAll(g + \"_\", p + \"_\");\n\t\t\treturn slots?.[i] ? publicType.slice(0, -fn.args[i].length) + slots[i] : publicType;\n\t\t});\n\t\tconst args = fn.args.map((name, i) => slots?.[i] ?? name);\n\t\taliases.push(`static inline ${fn.result.replace(`${g}_`, `${p}_`)} ${fn.name.replace(`${g}_`, `${p}_`)}(${parameters.join(\", \")}) { ${fn.result === \"void\" ? \"\" : \"return \"}${fn.name}(${args.join(\", \")}); }`);\n\t}\n",
+          "previous": "\tfor(const fn of functions) aliases.push(`static inline ${fn.result.replace(`${g}_`, `${p}_`)} ${fn.name.replace(`${g}_`, `${p}_`)}(${fn.parameters.join(\", \").replaceAll(`${g}_`, `${p}_`)}) { ${fn.result === \"void\" ? \"\" : \"return \"}${fn.name}(${fn.args.join(\", \")}); }`);\n",
+          "start": 20143
+        },
+        {
+          "current": "\tconst checked = checkedGmp(ir, surface, publicSlots);\n\tif(checked)\n\t{\n\t\taliases.push(checked.aliases);\n\t\timplementations.push(checked.source);\n\t}\n",
+          "previous": "",
+          "start": 20959
+        },
+        {
+          "current": "${checked ? checked.prototypes + \"\\n\" : \"\"}#ifdef __cplusplus\n",
+          "previous": "#ifdef __cplusplus\n",
+          "start": 21729
+        },
+        {
+          "current": "\t\t\t, [`src/${g}.c`]: `${checked ? \"#ifndef _GNU_SOURCE\\n#define _GNU_SOURCE\\n#endif\\n\" : \"\"}#include \"${p}.h\"\n",
+          "previous": "\t\t\t, [`src/${g}.c`]: `#include \"${p}.h\"\n",
+          "start": 21985
+        }
+      ],
+      "path": "src/backends/c/gmp-projection.mjs",
+      "previousSha256": "8e3d25676449aef88d3ca88b597716fe2a6267a9d060ed65d293ff7819018d98"
     },
     {
       "currentSha256": "2f279e569dfa2de9cd06f9ad5535873c50a47f5fb38e82d88a92acb31bb1e116",
@@ -13009,6 +13143,33 @@
       ],
       "path": "src/release/rust-task-package.mjs",
       "previousSha256": "7c92de866e3e303e1741a7f28599775a610aec0e02e2a1a45558303eb077ae6d"
+    },
+    {
+      "currentSha256": "32cc7e161ed13df8a5115fe20e303a6eacb3aef2e605c07e1032528eb8833da6",
+      "edits": [
+        {
+          "current": "import { nativeFinReviewedIr } from \"./helpers/reviewed-fin-fixture.mjs\";\n",
+          "previous": "",
+          "start": 573
+        },
+        {
+          "current": "test(\"C/GMP tickets are specific to refined inputs and preserve old packages\", async t => {\n\tconst ir = nativeFinReviewedIr();\n\tassert.doesNotMatch(generateGmpProjection(ir).files[\"include/native_fin.h\"], /_try_new/);\n\tfor(const d of ir.declarations)\n\t\td.source.extensions[\"lean-lang.org/parameter-names\"] = d.parameters.map(p => p.name);\n\tconst generated = generateGmpProjection(ir), header = generated.files[\"include/native_fin.h\"];\n\tassert.equal(header.match(/_try_new\\(/gu).length, 12); // Six public functions and their forwarding calls.\n\tassert.match(header, /native_fin_label_try_new\\(mpz_srcptr value0, mpz_srcptr value1, native_fin_string const\\* value2/);\n\tassert.doesNotMatch(header, /native_fin_wrap_input|native_fin_wrap_try_new/);\n\tconst root = await mkdtemp(join(tmpdir(), \"c-gmp-checked-\"));\n\tt.after(() => rm(root, { recursive: true, force: true }));\n\tfor(const [path, text] of Object.entries(generateCBindingPackage(ir))) await saveLakeFile(root, \"raw/\" + path, text);\n\tfor(const [path, text] of Object.entries(generated.files)) await saveLakeFile(root, \"public/\" + path, text);\n\ttry\n\t{\n\t\tawait access(\"/usr/include/x86_64-linux-gnu/gmp.h\");\n\t\tawait access(\"/usr/bin/cc\");\n\t}\n\tcatch\n\t{\n\t\tt.diagnostic(\"Installed suites compile the packaged GMP header instead.\");\n\t\treturn;\n\t}\n\tawait runCopied(\"/usr/bin/cc\", [\n\t\t\"-std=c11\", \"-Wall\", \"-Wextra\", \"-Werror\", \"-fsyntax-only\"\n\t\t, \"-Iraw/include\", \"-Ipublic/include\", \"public/src/native_fin_gmp.c\"\n\t], root, { PATH: \"/usr/bin:/bin\" });\n});\n\n",
+          "previous": "",
+          "start": 1379
+        },
+        {
+          "current": "\tconst named = structuredClone(ir);\n\tconst setNames = (name, ...args) => {\n\t\tconst fn = named.declarations.find(d => d.name === name);\n\t\tfn.source.extensions[\"lean-lang.org/parameter-names\"] = args;\n\t\treturn fn;\n\t};\n\tsetNames(\"callNat\", \"size_t\", \"int\").documentation.summary = \"Read π. /* not a directive */ ???/ <tag>\";\n\tsetNames(\"twiceNat\", \"out\", \"error\");\n\tsetNames(\"callBool\", \"someName\", \"some_name\");\n\tsetNames(\"twiceBool\", \"callables_nat\", \"mpz_ptr\");\n\tconst projected = generateGmpProjection(named).files;\n\tconst header = projected[\"include/callables.h\"];\n\tfor(const args of [\"size_t_, int_\", \"out_, error_\", \"some_name, some_name_2\", \"callables_nat_, mpz_ptr_\"])\n\t\tassert.ok(header.includes(\"(\" + args + \", out, error)\"), args);\n\tassert.ok(header.includes(\"Read π. / * not a directive * / ? ? ?/ ＜tag＞\"));\n\tassert.equal(projected[\"src/callables_gmp.c\"], generated.files[\"src/callables_gmp.c\"]);\n\tassert.equal(projected[\"include/detail/callables_gmp.h\"], generated.files[\"include/detail/callables_gmp.h\"]);\n",
+          "previous": "",
+          "start": 3616
+        },
+        {
+          "current": "\tawait saveLakeFile(root, \"public/include/callables.h\", header);\n\tconst check = name => runCopied(\"/usr/bin/cc\", [\n\t\t\"-std=c11\", \"-Wall\", \"-Wextra\", \"-Werror\"\n\t\t, \"-I\", join(root, \"public/include\"), \"-fsyntax-only\", name\n\t], root, { PATH: \"/usr/bin:/bin\" });\n\tawait check(\"public.c\");\n\tawait saveLakeFile(root, \"wrong.c\", '#include \"callables.h\"\\nvoid wrong(int *n) { callables_call_nat(n, 0, 0, 0); }\\n');\n\tawait assert.rejects(check(\"wrong.c\"), error => {\n\t\tassert.match(error.details.stderr, /wrong\\.c/);\n\t\tassert.match(error.details.stderr, /incompatible-pointer-types/);\n\t\treturn true;\n\t});\n",
+          "previous": "",
+          "start": 5693
+        }
+      ],
+      "path": "tests/c-gmp-contract.test.mjs",
+      "previousSha256": "935d940b9162797a37afa66e586a946ecfc3a85194095d96e93e286769fdfbe6"
     },
     {
       "currentSha256": "7b07add51b8903999b1233bc1965c49f3cb987e785e23b4d041369c745c13d17",

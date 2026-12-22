@@ -125,6 +125,85 @@ Expected output:
 Box: 42; payload: 42; callback: 44; closure: 42
 ```
 
+## Check an interval before calculating its width
+
+An interval has two endpoints. The example package checks that the lower
+endpoint is no greater than the upper one. Both endpoints are Lean natural
+numbers, so this C package uses GMP integers.
+
+If you just need the width, call `intervals_width`. It checks the endpoints
+and does the calculation in one call. Use `intervals_width_try_new` when
+you want to check an entry now and calculate with it later. For example,
+a form could highlight a reversed pair before someone submits a table.
+
+With the [intervals example package](../../integrations/guarantees/consumers/README.md#check-intervals-in-c)
+installed, save this as `example.c`:
+
+```c
+#include <intervals.h>
+#include <stdio.h>
+
+int main(void) {
+    intervals_interval range;
+    intervals_interval_init(&range);
+    mpz_set_ui(range.lo, 3);
+    mpz_set_ui(range.hi, 10);
+
+    intervals_width_input input = {0};
+    intervals_issue issue;
+    intervals_error error;
+    intervals_status status = intervals_width_try_new(&range, &input, &issue, &error);
+    intervals_interval_clear(&range);
+    if (status != INTERVALS_STATUS_OK) {
+        if (issue.code[0]) printf("%s at %s\n", issue.code, issue.path);
+        else fprintf(stderr, "Could not check the interval (status %d)\n", (int)status);
+        return 1;
+    }
+
+    mpz_t width;
+    mpz_init(width);
+    status = intervals_width_call(input, width, &error);
+    if (status == INTERVALS_STATUS_OK) gmp_printf("Width: %Zd\n", width);
+    mpz_clear(width);
+    intervals_status released = intervals_width_drop(&input);
+    return status != INTERVALS_STATUS_OK || released != INTERVALS_STATUS_OK;
+}
+```
+
+Set `SDK` to the extracted directory containing `include` and `lib`.
+Build the program beside the supplied libraries:
+
+```sh
+export PKG_CONFIG_PATH="$SDK/lib/pkgconfig"
+mkdir -p "$SDK/bin"
+cc -std=c11 -Wall -Wextra -Werror example.c $(pkg-config --cflags --libs intervals) -o "$SDK/bin/example"
+"$SDK/bin/example"
+```
+
+This prints `Width: 7`. Swap the two endpoint values and run it again.
+You’ll see `interval.reversed at ["hi"]`. A negative endpoint fails during
+conversion to a natural number, before Lean checks the order. In that
+case the issue code is empty. Use the status to distinguish a failed
+call from a rejected value.
+
+For a table, `intervals_widths_try_new` can return a path such as
+`[1,2,"hi"]`: the upper endpoint in the second row, third column.
+`issue.argument` counts from zero. The code, JSON path, and JSON parameters
+are bounded strings in your own `intervals_issue`. You can read them after
+the next call.
+
+The handle owns a snapshot, so clearing `range` before the calculation
+is safe. Use the same package on the main thread and release each
+successful input once. Copying the handle gives you another name for
+the same input. Dropping either copy invalidates both. One library can
+hold up to 4,096 live checked inputs. A handle lookup checks the ticket,
+but you must still supply valid C pointers and initialize your GMP values.
+
+Look up `intervals_width` in `intervals.h` to see which theorems cover
+construction and which cover the calculation. These extra input handles
+apply to refined copied arguments in the C/GMP interface. They don’t
+wrap callbacks, live resources, or result-only checks.
+
 ## Call synchronous IO
 
 With a `native-c-io-v1` package, call the generated `_call` function on the
