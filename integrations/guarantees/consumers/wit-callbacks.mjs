@@ -28,7 +28,7 @@ for(const route of ["ordinary", "reviewed"])
 	{
 		const handoff = join(root, "handoff"), consumer = join(root, "client");
 		await copyPackageSetHandoff(resolve(process.argv[2], route, example, "release"), handoff);
-		const { receipt } = await readVerifiedPackageSetReceipt({ receiptPath: join(handoff, "package-set-receipt.json") });
+		const { receipt, result } = await readVerifiedPackageSetReceipt({ receiptPath: join(handoff, "package-set-receipt.json") });
 		const packages = receipt.packages.filter(p => p.target === profile);
 		assert.equal(packages.length, 1);
 		const slot = route === "reviewed" ? "handler" : "callback";
@@ -62,6 +62,8 @@ for(const route of ["ordinary", "reviewed"])
 		const header = await readFile(join(sdk, "include/callbacksubtypes_wasmtime.h"), "utf8");
 		assert.ok(header.includes("_check tests the fallback without calling your callback"));
 		const manifest = JSON.parse(await readFile(join(sdk, "binding-manifest.json"), "utf8"));
+		const { bindingIrSha256 } = receipt.profiles.find(p => p.id === packages[0].profile);
+		assert.equal(manifest.bindingIrSha256, bindingIrSha256);
 		const values = manifest.cHost.values;
 		const call = values.find(v => v.helper.endsWith("_value_call_host"));
 		assert.equal(call.check, call.helper + "_check");
@@ -81,6 +83,7 @@ for(const route of ["ordinary", "reviewed"])
 			route
 			, slot
 			, archive: packages[0].artifacts[0]
+			, receiptSha256: result.receiptSha256, bindingIrSha256
 			, componentSha256
 			, witSha256: sha256(wit)
 			, headerSha256: sha256(header)

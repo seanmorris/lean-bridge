@@ -1,0 +1,74 @@
+/** @file Reconcile installed client behavior independently of snapshot promotion. */
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { checkClientSets } from "./check-client-sets.mjs";
+import { families, inventoryInstalled } from "./installed-inventory.mjs";
+
+const read = name => JSON.parse(readFileSync(new URL(name + "-evidence.json", import.meta.url)));
+const inventory = (edits = {}) => {
+	const records = new Map();
+	return inventoryInstalled(name => {
+		if(!records.has(name))
+		{
+			const data = read(name);
+			edits[name]?.(data);
+			records.set(name, data);
+		}
+		return records.get(name);
+	});
+};
+
+test("all eleven families account for seventeen profiles and both routes", () => {
+	const { reports, dedicated, issues, archiveOnly } = inventory();
+	assert.deepEqual(issues, []);
+	assert.equal(reports.length, 11);
+	const rows = reports.flatMap(report => report.rows);
+	const surface = readFileSync(new URL("../../../docs/type-surface.v1.json", import.meta.url));
+	const profiles = JSON.parse(surface).profiles.map(p => p.id);
+	assert.deepEqual(Object.values(families).flat().sort(), profiles.sort());
+	const labels = profiles.flatMap(profile => ["ordinary", "reviewed"].flatMap(route =>
+		["intervals", "borrow", "transfer", "callbacksubtypes"].map(example => [profile, route, example].join("/"))));
+	assert.deepEqual(rows.map(r => [r.profile, r.route, r.name].join("/")).sort(), labels.sort());
+	assert.deepEqual(dedicated.map(item => item.profile).sort(), [
+		"browser-javascript", "browser-react", "browser-worker"
+		, "java", "kotlin", "node-javascript", "node-typescript"
+		, "php-native", "php-wasm"
+	]);
+	for(const item of dedicated) assert.equal(item.checks.length, 8);
+	// Only older primary client records lack receipt identities. Never
+	// relabel them as fully bound just because their archive names match.
+	assert.equal(archiveOnly.length, 12);
+	assert.ok(archiveOnly.every(label => /^(?:perl|wit-wasi)\//u.test(label)));
+});
+
+test("report unrelated failures together and keep the unaffected checks", () => {
+	const { issues, reports } = inventory({
+		"c-intervals": rows => rows.shift()
+		, "jvm-callbacks": rows => {
+			rows.find(row => row.language === "kotlin" && row.route === "reviewed").receiptSha256 = "a".repeat(64);
+		}
+		, "php-wasm-transfer": rows => rows[0].calls.pop()
+		, "ruby-owned": rows => { rows[0].output = "wrong ticket: 142"; }
+		, "perl-borrow": rows => rows.pop()
+		, "wit-callbacksubtypes": rows => { rows[1].checks = 62; }
+		, "rust-borrow": rows => rows.push(rows[0])
+		, worker: report => { report.runs[2].clients[0].componentSha256 = "0".repeat(64); }
+	});
+	assert.deepEqual(issues.map(i => i.label).sort(), [
+		"browser-worker/ordinary/intervals", "c/ordinary/intervals"
+		, "kotlin/reviewed/callbacksubtypes", "perl/reviewed/borrow"
+		, "php-wasm/ordinary/transfer", "ruby/ordinary/borrow"
+		, "rust/ordinary/borrow", "wit-wasi/reviewed/callbacksubtypes"
+	]);
+	assert.equal(reports.flatMap(report => report.rows).length, 128);
+});
+
+test("missing handoffs remain visible alongside unrelated client failures", async () => {
+	const data = inventory({ "rust-borrow": rows => rows.pop() });
+	const checked = await checkClientSets(data, () => undefined);
+	assert.deepEqual(checked.matches, []);
+	assert.equal(new Set(checked.issues.map(issue => issue.label)).size, 136);
+	assert.equal(checked.issues.filter(issue => issue.message === "Missing package handoff").length, 135);
+	assert.match(checked.issues.find(issue => issue.label === "rust/reviewed/borrow").message, /got 0/u);
+});

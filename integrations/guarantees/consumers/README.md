@@ -16,6 +16,7 @@ from the repository root:
 
 ```sh
 node --test --test-concurrency=1 \
+  integrations/guarantees/consumers/installed-inventory.test.mjs \
   integrations/guarantees/consumers/rejection-inventory.test.mjs \
   integrations/guarantees/consumers/installed-rejections.test.mjs
 ```
@@ -31,6 +32,34 @@ This checks the records, not a new build. To reproduce a result, use its
 language section below. The examples differ by language. For instance,
 the C++ compiler can reject an attempt to copy a token, while PHP checks
 arguments when the program runs.
+
+### Inventory the installed examples
+
+Run `node integrations/guarantees/consumers/inventory.mjs` to see the results
+for intervals, callback checks, borrowing, and transfers. Each example has
+an ordinary and a reviewed package. The eleven generator families cover 17
+profiles. The report lists the five npm profiles, both PHP transports, and
+both JVM languages separately so that a missing result stays visible.
+
+By default, the command reads the saved client reports next to the script.
+Use `--reports directory` to read fresh reports with the same filenames.
+To check the actual files offline, add `--handoffs handoffs.json`. Map
+each `target/route/example` to the directory containing its package-set
+receipt, sidecar, and archives. Paths are relative to the map file:
+
+```json
+{
+  "npm/ordinary/intervals": "npm/ordinary/intervals/handoff",
+  "maven/reviewed/borrow": "maven/reviewed/borrow/release"
+}
+```
+
+This excerpt covers two of the 96 handoffs. The command reports every
+missing handoff or disagreement in `issues` and exits unsuccessfully if
+there are any. Without the map, `checked` is null. Older Perl and WIT
+results under `archiveOnly` identify the archives but omit the original
+receipt digest. A match does not show that all packages came from one
+revision or that a second build reproduced them.
 
 ## Reproduce the checks
 

@@ -189,6 +189,8 @@ for(const route of process.argv[3] && process.argv[3] !== "both" ? [process.argv
 	assert.ok(["ordinary", "reviewed"].includes(route));
 	const release = resolve(process.argv[2], route, name, "release");
 	const { receipt, result } = await readVerifiedPackageSetReceipt({ receiptPath: join(release, "package-set-receipt.json") });
+	const component = receipt.packages.find(p => p.ecosystem === "cpan" && p.role === "component");
+	const { bindingIrSha256 } = receipt.profiles.find(p => p.id === component.profile);
 	const archives = ["runtime", "component"].map(role => {
 		const pkg = receipt.packages.find(p => p.role === role && p.ecosystem === "cpan");
 		assert.equal(pkg.artifacts.length, 1);
@@ -250,7 +252,8 @@ for(const route of process.argv[3] && process.argv[3] !== "both" ? [process.argv
 				, ...(name === "intervals" ? { slot: slots[0] } : { slots })
 				, podSha256: sha256(pod)
 				, callerSha256: sha256(caller)
-				, ...audit ? { audit: { tap, receiptSha256: result.receiptSha256 } } : {}
+				, ...audit ? { audit: { tap, receiptSha256: result.receiptSha256 } }
+					: { receiptSha256: result.receiptSha256, bindingIrSha256 }
 				, ...spec.result ? { result: tap } : { tapSha256: sha256(tap) }
 				, guideSha256: guide.map(code => sha256(code))
 				, output });

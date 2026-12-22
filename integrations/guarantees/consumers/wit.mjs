@@ -79,7 +79,7 @@ for(const route of ["ordinary", "reviewed"])
 	{
 		const handoff = join(root, "handoff"), consumer = join(root, "client");
 		await copyPackageSetHandoff(resolve(process.argv[2], route, example, "release"), handoff);
-		const { receipt } = await readVerifiedPackageSetReceipt({ receiptPath: join(handoff, "package-set-receipt.json") });
+		const { receipt, result } = await readVerifiedPackageSetReceipt({ receiptPath: join(handoff, "package-set-receipt.json") });
 		const packages = receipt.packages.filter(p => p.target === profile);
 		assert.equal(packages.length, 1);
 		const { slot, signatures, hints } = contracts(route === "reviewed");
@@ -124,9 +124,13 @@ for(const route of ["ordinary", "reviewed"])
 			]);
 		}
 		const componentSha256 = sha256(await readFile(binary));
+		const manifest = JSON.parse(await readFile(join(sdk, "binding-manifest.json"), "utf8"));
+		const { bindingIrSha256 } = receipt.profiles.find(p => p.id === packages[0].profile);
+		assert.equal(manifest.bindingIrSha256, bindingIrSha256);
 		const deployment = await moveCopiedClient(folder, join(consumer, "relocated"), name, success + ":" + expectedChecks + "\n");
 		rows.push({
 			route, slot, archive: packages[0].artifacts[0], componentSha256
+			, receiptSha256: result.receiptSha256, bindingIrSha256
 			, witSha256: sha256(wit), consumerSha256: installed.consumerSha256
 			, checks: installed.checks, deployment
 		});
