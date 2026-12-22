@@ -1042,6 +1042,21 @@ separates two constructors for the same record, and mutates the original
 and returned data to test the saved copy. Compare the
 [installed results](perl-mutualcheckedrecords-evidence.json).
 
+## Check recursive trees in Perl
+
+Use the same four Perl interpreters:
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/perl-trees
+node "$clients/build.mjs" "$out" cpan recursive
+node "$clients/cpan.mjs" "$out" both recursive
+```
+
+The [caller](recursive.pl) tests repeated branches, input and output
+isolation, cycles, depth and node limits, and recovery after fixing the
+tree. Compare the [installed results](perl-recursive-evidence.json).
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the
