@@ -84,7 +84,8 @@ const handedOff = async (receiptPath, signal) => {
 	{
 		const { receipt, result } = await readVerifiedPackageSetReceipt({ receiptPath, signal });
 		if(result.receiptSha256 !== receiptSha256) reject("Receipt changed while reading");
-		packages = receipt.packages.filter(p => p.ecosystem === "npm");
+		// PHP-Wasm also ships npm archives, but under a separate target.
+		packages = receipt.packages.filter(p => p.target === "npm");
 	}
 	else
 	{
@@ -111,12 +112,24 @@ const handedOff = async (receiptPath, signal) => {
 		if(pkg.name !== info.name || pkg.version !== info.version) reject("Package identity differs from the receipt");
 		archives[pkg.role] = { files, digest: entry.sha256 };
 	}
-	if(!set)
+	let bindingIrSha256 = raw.bindingIrSha256;
+	if(set)
+	{
+		const component = packages.find(pkg => pkg.role === "component");
+		const profile = raw.profiles.find(item => item.id === component.profile);
+		const runtime = archives.runtime.files;
+		const identity = runtime.get("runtime-identity.json");
+		if(!identity || sha256(identity) !== profile.runtimeIdentity
+			|| json(runtime, "package.json").leanBridge?.runtimeIdentity !== profile.runtimeIdentity)
+			reject("Runtime identity differs from the package-set receipt");
+		bindingIrSha256 = profile.bindingIrSha256;
+	}
+	else
 	{
 		const result = await verifyComponentPackageReceipt({ receiptPath });
 		if(result.receiptSha256 !== receiptSha256) reject("Receipt changed while reading");
 	}
-	return { ...archives, receiptSha256, id: raw.component.id, bindingIrSha256: set ? null : raw.bindingIrSha256 };
+	return { ...archives, receiptSha256, id: raw.component.id, bindingIrSha256 };
 };
 
 const compare = (files, expected) => {

@@ -78,6 +78,18 @@ and checks the CLI output with and without the package receipt. The printed
 digest in the guide comes from the ordinary benchmark package. The replay
 uses each installation’s own receipt.
 
+To check all eight installations without running their code:
+
+```sh
+node "$clients/check-offline.mjs" "$out"
+```
+
+The [offline check](check-offline.mjs) compares an installed function with
+the same function read from its archives. A missing receipt, a change to
+either installed package, or a stale binding or runtime identity must fail.
+It changes only temporary copies and recalculates the receipt checksum for
+the stale profiles so a checksum failure can’t mask a missing profile check.
+
 ## Audit rejected npm calls
 
 Run the Node and TypeScript examples above, followed by all three

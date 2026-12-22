@@ -25,6 +25,7 @@ import { createSignedHandoff, sha256 } from "./helpers/release-receipt-fixture.m
 import { validateComponentPackageReceipt } from "../src/release/component-package-receipt.mjs";
 import { assertJsonSchema } from "./helpers/json-schema.mjs";
 import { createPackageSetHandoff } from "./helpers/package-set.mjs";
+import { writeNpmPackageSet } from "../src/release/package-set-assembly.mjs";
 
 const execute = promisify(execFile);
 const entrypoint = resolve("scripts/lean-bridge.mjs");
@@ -260,7 +261,9 @@ const inspectionFixture = async t => {
 	const fn = ir.declarations.find(item => item.name === "roundTrip");
 	fn.source.extensions["lean-lang.org/theorem-references"] = ["Alpha.mentioned"];
 	const files = generateJavaScriptPackage(ir);
-	const runtime = { name: "@lean-bridge/runtime", version: "1.0.0" };
+	const identity = canonicalJson({ schemaVersion: 1, files: [] });
+	const runtimeIdentity = sha256(identity);
+	const runtime = { name: "@lean-bridge/runtime", version: "1.0.0", leanBridge: { runtimeIdentity } };
 	const info = { ...ir.component, dependencies: { [runtime.name]: runtime.version } };
 	const directory = join(local.directory, "consumer", "node_modules");
 	const write = async (key, name, entries) => {
@@ -277,15 +280,43 @@ const inspectionFixture = async t => {
 		local.receipt[key].sha256 = sha256(archive);
 		await writeFile(join(local.directory, local.receipt[key].archive), archive);
 	};
-	await write("runtime", runtime.name, { "package.json": canonicalJson(runtime) });
+	await write("runtime", runtime.name, { "package.json": canonicalJson(runtime), "runtime-identity.json": identity });
 	await write("package", info.name, { ...files
 		, "index.mjs": "throw new Error('do not run this package');"
 		, "metadata/binding-ir.json": canonicalJson(ir)
 		, "package.json": canonicalJson(info) });
 	local.receipt.bindingIrSha256 = JSON.parse(files["binding-manifest.json"]).bindingIrSha256;
 	await writeFile(local.receiptPath, canonicalJson(local.receipt));
-	return { ...local, installed: join(directory, info.name), ir };
+	return { ...local, installed: join(directory, info.name), ir, runtimeIdentity };
 };
+
+test("inspection checks the compiled profile even when archives and receipt sidecar match", async t => {
+	for(const field of ["matching", "bindingIrSha256", "runtimeIdentity"])
+	{
+		await t.test(field, async child => {
+			const { directory, receipt, runtimeIdentity, installed } = await inspectionFixture(child);
+			if(field === "bindingIrSha256") receipt.bindingIrSha256 = sha256("different bindings");
+			await writeNpmPackageSet({
+				root: directory, report: receipt
+				, runtimeIdentity: field === "runtimeIdentity" ? sha256("another runtime") : runtimeIdentity
+			});
+			const receiptPath = join(directory, "package-set-receipt.json");
+			const inspection = { packagePath: installed, receiptPath, symbol: "roundTrip" };
+			const response = await inspectHandler({ inspection });
+			if(field === "matching")
+			{
+				assert.equal(response.status, "ok");
+				assert.equal(response.result.integrity.bindingIrSha256, receipt.bindingIrSha256);
+				assert.equal(response.result.integrity.authenticated, false);
+				return;
+			}
+			assert.equal(response.status, "failed");
+			assert.equal(response.result, null);
+			assert.match(response.diagnostics[0].message, field === "bindingIrSha256"
+				? /Binding metadata differs/u : /Runtime identity differs/u);
+		});
+	}
+});
 
 test("inspect works offline after relocation and rejects missing or inconsistent evidence", async t => {
 	const fixture = await inspectionFixture(t);
