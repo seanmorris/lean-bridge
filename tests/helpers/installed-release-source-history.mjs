@@ -11,6 +11,7 @@ import { sha256 } from "./source-history-digest.mjs";
 export const installedReleaseHistoryPath = "docs/evidence/installed-release-source-history-20261215.json";
 export const replayHistoryPath = "docs/evidence/installed-release-replay-history-20261215.json";
 export const nativeCiHistoryPath = "docs/evidence/native-ci-scope-history-20261221.json";
+export const buildIsolationHistoryPath = "docs/evidence/build-isolation-source-history-20261222.json";
 let index;
 const transitions = () => {
 	if(index) return index;
@@ -35,6 +36,14 @@ const transitions = () => {
 	const ci = JSON.parse(ciBytes);
 	assert.equal(ci.schemaVersion, 1);
 	for(const update of ci.updates)
+		grouped.set(update.path, [update, ...grouped.get(update.path) ?? []]);
+	// #2511 builds ordinary releases only in Docker or native Nix. Rewind exactly its edits, and
+	// the base edits it found unrecorded, newest first, so older receipts restore their sources.
+	const isolationBytes = readFileSync(new URL("../../" + buildIsolationHistoryPath, import.meta.url));
+	assert.equal(sha256(isolationBytes), "07a3fc883f643067f2f2cc8426f7f1241e1b44e63970b0914bc12a93585d473d");
+	const isolation = JSON.parse(isolationBytes);
+	assert.equal(isolation.schemaVersion, 1);
+	for(const update of [...isolation.updates].reverse())
 		grouped.set(update.path, [update, ...grouped.get(update.path) ?? []]);
 	for(const [path, chain] of grouped)
 		for(let i = 1; i < chain.length; ++i)
