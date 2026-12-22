@@ -23,11 +23,15 @@ export const compileNativeCallableGraphPayloads = (ir, descriptor, options = {})
 	const abi = componentStructuredCopiedView(original);
 	const copied = type => ({ type, ownership: "copy", lifetime: null });
 	const template = ir.declarations[0];
+	// These are private codec roots, not calls to the first export. In particular
+	// their arity and input positions are unrelated to its public arguments.
+	const source = { ...template.source, extensions: {} };
 	const document = { ...ir
 		, types: ir.types.filter(type => type.kind !== "callback")
 		, errors: []
 		, capabilities: []
 		, declarations: abi.exports.map((entry, index) => ({ ...template
+			, source
 			, id: entry.bindingId
 			, name: `copiedPayload${index}`
 			, overloadKey: entry.bindingId
