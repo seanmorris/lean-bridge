@@ -32,7 +32,7 @@ New npm builds use [Lean parameter names](lean/existing-package.md#name-the-argu
 
 The role policy pilot passed 18 checks with a freshly installed npm package.
 
-TypeScript now shows [parameter constraints and source locations](javascript-typescript.md#read-the-constraints-in-your-editor) in the editor. Next we’ll connect exported functions to specific theorem statements and their assumptions. Other language bindings, structured rejection details, and an offline command for inspecting a symbol’s evidence are planned.
+TypeScript now shows [parameter constraints and source locations](javascript-typescript.md#read-the-constraints-in-your-editor) in the editor. The [interval example](concepts/dependent-types.md#the-constructor-keeps-both-endpoints) shows why a proof about the input check differs from a proof about the calculation. Authors can [select theorems for each](lean/existing-package.md#connect-a-theorem-to-an-export). Next we’ll make those statements and their assumptions easier to inspect offline.
 
 ### Type conversions
 

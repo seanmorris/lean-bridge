@@ -165,6 +165,18 @@
         "type": "object", "minProperties": 1, "additionalProperties": false,
         "properties": {
           "receiver": {"enum": ["method", "property"]},
+          "claims": {
+            "type": "array", "minItems": 1, "maxItems": 32, "uniqueItems": true,
+            "items": {
+              "type": "object", "additionalProperties": false, "required": ["theorem", "specification"],
+              "properties": {
+                "theorem": {"$ref": "#/$defs/specializationName"},
+                "specification": {"$ref": "#/$defs/specializationName"},
+                "parameter": {"type": "integer", "minimum": 0, "maximum": 1023},
+                "evidenceSha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+              }
+            }
+          },
           "parameterNames": {
             "type": "array", "minItems": 1, "maxItems": 1024,
             "items": {"oneOf": [{"type": "null"}, {"type": "string", "maxLength": 128, "pattern": "^[A-Za-z_][A-Za-z0-9_]*(?![\\s\\S])"}]},

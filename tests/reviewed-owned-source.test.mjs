@@ -62,6 +62,40 @@ const fixture = () => {
 	return { document, review, compiled, sourceIdentity };
 };
 
+test("a reviewed API pins a selection, never an authored theorem statement", () => {
+	const document = annotated();
+	const fn = document.declarations.find(d => d.name === "echoRecord");
+	const claim = { theorem: "Owned.echoes", specification: "Owned.Keeps", evidenceSha256: "a".repeat(64) };
+	fn.source.extensions["lean-lang.org/claim-selection"] = [claim];
+	const selection = reviewedOwnedSourceSelection(capture(document));
+	assert.deepEqual(selection.contracts[fn.source.declaration].claims, [claim]);
+	delete claim.evidenceSha256;
+	assert.throws(() => reviewedOwnedSourceSelection(capture(document)), /require evidenceSha256/u);
+	fn.source.extensions["lean-lang.org/checked-claims"] = [{ statement: "True" }];
+	assert.throws(() => reviewedOwnedSourceSelection(capture(document)), { code: "reviewed-ir-build-unsupported" });
+});
+
+test("reviewed theorem selections reject missing or modified compiler evidence", () => {
+	const { document, compiled, sourceIdentity } = fixture();
+	const fn = document.declarations.find(d => d.name === "echoRecord");
+	const selected = { theorem: "Owned.echoes", specification: "Owned.Keeps" };
+	const claim = { ...selected, export: fn.source.declaration
+		, parameter: null, statement: "Synthetic reconciliation fixture" };
+	const evidenceSha256 = sha256(canonicalJson(claim));
+	fn.source.extensions["lean-lang.org/claim-selection"] = [{ ...selected, evidenceSha256 }];
+	const review = capture(document);
+	sourceIdentity.reviewedBindingIr = review;
+	Object.assign(sourceIdentity.request, reviewedOwnedSourceSelection(review));
+	const reconcile = () => reconcileReviewedOwnedSource(review, compiled, sourceIdentity);
+	const mismatch = { code: "reviewed-ir-source-mismatch" };
+	assert.throws(reconcile, mismatch);
+	const record = { ...claim, evidenceSha256 };
+	compiled.declarations.find(d => d.id === fn.id).source.extensions["lean-lang.org/checked-claims"] = [record];
+	assert.doesNotThrow(reconcile);
+	record.statement = "Different statement";
+	assert.throws(reconcile, mismatch);
+});
+
 test("reviewed closure fields select the real projection and preserve possible callback failure on record inputs", () => {
 	const document = leasedClosureFieldReviewedIr(), review = capture(document);
 	validateReviewedOwnedSource(review);

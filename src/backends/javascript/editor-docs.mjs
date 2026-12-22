@@ -99,7 +99,21 @@ export function editorComment(ir, fn, member = false)
 		if(item.theorems.length) lines.push(editorText("Theorems: " + item.theorems.join(", ")));
 		if(item.assumptions.length) lines.push(editorText("Assumptions: " + item.assumptions.join("; ")));
 	}
-	const related = extra["lean-lang.org/theorem-references"];
+	const selections = extra["lean-lang.org/checked-claims"];
+	const selected = new Set();
+	if(Array.isArray(selections) && selections.length)
+	{
+		lines.push("", "Lean theorems (see source metadata for statements, assumptions, and axioms):");
+		for(const claim of selections)
+		{
+			const scope = claim.parameter === null ? "Calling " + editorText(fn.name)
+				: "Building " + slots[claim.parameter] + " with " + editorText(claim.subject);
+			lines.push("- " + scope + " — " + editorText(claim.theorem));
+			selected.add(claim.theorem);
+		}
+	}
+	const references = extra["lean-lang.org/theorem-references"];
+	const related = Array.isArray(references) ? references.filter(name => !selected.has(name)) : [];
 	if(Array.isArray(related) && related.length)
 		lines.push("", "Related theorems (references only): " + editorText(related.join(", ")));
 

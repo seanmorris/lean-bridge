@@ -216,6 +216,47 @@ const inspect = async (context, runner = processBuildRunner, signal) => {
 	{ await workspace.dispose(); }
 };
 
+test("Lean binds selected claims to the exact application and keeps hypotheses", { skip: !enabled }, async t => {
+	const context = await lakeWorkspaceFixture(t);
+	const source = `namespace Shop
+def keep {α : Type} (x : α) := x
+def other (x : Nat) := x
+def PreservesZero (f : Nat → Nat) : Prop := ∀ n, n = 0 → f n = 0
+theorem keeps : PreservesZero (@keep Nat) := by intro n h; exact h
+theorem unrelated : PreservesZero other := by intro n h; exact h
+theorem mentions (n : Nat) : keep n = keep n := rfl
+theorem unfinished : PreservesZero (@keep Nat) := by sorry
+end Shop
+`;
+	await saveLakeFile(context.root, "Shop.lean", source);
+	const select = async (theorem, pin = {}) => {
+		const claim = { theorem: "Shop." + theorem
+			, specification: "Shop.PreservesZero", ...pin };
+		const config = { schemaVersion: 1, modules: ["Shop"]
+			, exports: ["Shop.keepNat"]
+			, specializations: [{ name: "Shop.keepNat", declaration: "Shop.keep", types: ["Nat"] }]
+			, contracts: { "Shop.keepNat": { claims: [claim] } } };
+		await saveLakeFile(context.root, "lean-bridge.exports.json", canonicalJson(config));
+		return inspect(context);
+	};
+	const report = await select("keeps");
+	await assertJsonSchema("elaborated-export-metadata", report.elaboration.metadata);
+	const symbol = report.bindingIr.document.declarations[0];
+	const [claim] = symbol.source.extensions["lean-lang.org/checked-claims"];
+	assert.equal(claim.subject, "Shop.keep");
+	assert.equal(claim.export, "Shop.keepNat");
+	assert.deepEqual(claim.specialization.types, ["Nat"]);
+	assert.match(claim.statement, /→/u);
+	assert.equal(claim.parameter, null);
+	assert.deepEqual(claim.axioms, []);
+	assert.match(claim.evidenceSha256, /^[a-f0-9]{64}$/u);
+	for(const [name, reason] of [["unrelated", "expected"], ["mentions", "expected"], ["unfinished", "sorryAx"]])
+		await t.test(name, () => assert.rejects(() => select(name),
+			error => error.code === "lean-metadata-extractor-failed" && JSON.stringify(error.details).includes(reason)));
+	await saveLakeFile(context.root, "Shop.lean", source.replace("n = 0 → f n = 0", "n = 1 → f n = 1"));
+	await assert.rejects(() => select("keeps", { evidenceSha256: claim.evidenceSha256 }), /evidence has changed/u);
+});
+
 test("Lean accepts checked recursion but rejects partial and foreign callees", { skip: !enabled }, async t => {
 	const context = await lakeWorkspaceFixture(t);
 	await saveLakeFile(context.root, "Shop.lean", `namespace Shop

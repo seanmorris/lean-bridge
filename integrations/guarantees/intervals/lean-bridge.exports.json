@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "modules": [
+    "Intervals"
+  ],
+  "exports": [
+    "Intervals.width"
+  ],
+  "contracts": {
+    "Intervals.width": {
+      "parameters": [
+        {
+          "ownership": "copy",
+          "lifetime": null,
+          "refinement": {
+            "constructor": "Intervals.make"
+          }
+        }
+      ],
+      "claims": [
+        {
+          "theorem": "Intervals.ordered",
+          "specification": "Intervals.Ordered",
+          "parameter": 0
+        },
+        {
+          "theorem": "Intervals.accepts",
+          "specification": "Intervals.AcceptsExactly",
+          "parameter": 0
+        },
+        {
+          "theorem": "Intervals.keeps",
+          "specification": "Intervals.KeepsEndpoints",
+          "parameter": 0
+        },
+        {
+          "theorem": "Intervals.distance",
+          "specification": "Intervals.MeasuresDistance"
+        }
+      ]
+    }
+  },
+  "targets": {
+    "npm": {
+      "name": "intervals",
+      "version": "1.0.0"
+    }
+  }
+}

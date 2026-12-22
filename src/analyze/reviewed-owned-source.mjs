@@ -19,7 +19,7 @@ import { compilerExportSelection, validateExportConfiguration } from "./export-c
 import { callbackSemanticSignature } from "./callback-signature.mjs";
 import { checkedRefinementSelection } from "./checked-refinement-selection.mjs";
 import { createMetadataRequest } from "./elaborated-metadata.mjs";
-import { assertReviewedSourceConfiguration, validateReviewedSourceIdentity, reviewedContractDifference, readReviewedSource } from "./reviewed-source.mjs";
+import { assertReviewedSourceConfiguration, claimSelectionKey, reviewedClaimContracts, validateReviewedSourceIdentity, reviewedContractDifference, readReviewedSource } from "./reviewed-source.mjs";
 
 const same = (left, right) => canonicalJson(left) === canonicalJson(right);
 const hash = document => sha256(canonicalizeJsonValue(document));
@@ -95,7 +95,7 @@ const checkReview = document => {
 		// owned; every other definition and every declaration-level key stays closed.
 		const record = !declaration && !callbackName && item.kind === "record";
 		let allowed = [];
-		if(declaration) allowed = [refinementKey, erasedProofsKey];
+		if(declaration) allowed = [refinementKey, erasedProofsKey, claimSelectionKey];
 		else if(callbackName) allowed = [refinementKey];
 		else if(record) allowed = [erasedProofsKey];
 		reject(Object.keys(item.source.extensions).some(key => !allowed.includes(key))
@@ -373,12 +373,13 @@ export const reviewedOwnedSourceSelection = review => {
 		})
 		.filter(([, contract]) => Object.keys(contract).length)
 		.sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0));
+	const selectedContracts = reviewedClaimContracts(document, contracts);
 	return { exports: document.declarations.map(item => item.source.declaration).sort()
 		, resources: document.types.filter(type => type.kind === "resource").map(item => item.source.declaration).sort()
 		, arities: document.declarations.filter(item => item.result.type.kind === "named" && callbacks.has(item.result.type.id))
 			.map(item => [item.source.declaration, item.parameters.length + Number(item.receiver !== null)]).sort(([a], [b]) => a.localeCompare(b))
 		, ownedAggregates: structuredClone(document.aggregatePolicy)
-		, ...(Object.keys(contracts).length ? { contracts } : {}) };
+		, ...(selectedContracts ? { contracts: selectedContracts } : {}) };
 };
 
 /**

@@ -405,6 +405,46 @@ reproduce across two builds and install offline after author/build deletion.
 These runs do not establish browser or reviewed inheritance, other native hosts,
 or configured generic function specializations over inherited records.
 
+### Connect a theorem to an export
+
+Start with the [interval bug](../concepts/dependent-types.md#the-constructor-keeps-both-endpoints). Checking the endpoints and measuring the width are two different jobs. A theorem about one does not establish that the other works.
+
+In the [worked example](../../integrations/guarantees/intervals/Intervals.lean), the author first defines what a correct measurement means. If the lower endpoint is 3 and the upper endpoint is 10, adding the width to 3 should give 10. Lean writes “for every interval” as `∀ i`.
+
+```lean
+def MeasuresDistance (measure : Interval → Nat) : Prop :=
+  ∀ i, i.lo + measure i = i.hi
+
+theorem distance : MeasuresDistance width := by
+  intro i
+  exact Nat.add_sub_of_le i.ordered
+```
+
+`MeasuresDistance` is a **specification**: a statement about a function. Read `Interval → Nat` as “takes an interval and returns a natural number.” The `Prop` at the end means the definition states something we can prove.
+
+The theorem `distance` says that `width` meets this specification. Here’s how to read its proof:
+
+1. `intro i` picks an arbitrary interval. We don’t get to choose convenient endpoints.
+2. `i.ordered` gives us the fact that the lower endpoint is at most the upper one.
+3. `Nat.add_sub_of_le` uses that fact to show that adding the difference back to the lower endpoint gives the upper one. For our example, that’s `3 + (10 - 3) = 10`. The word `exact` tells Lean that this is precisely what we needed to show.
+
+Add `claims` to the export’s contract. Here are two selections from the [complete configuration](../../integrations/guarantees/intervals/lean-bridge.exports.json):
+
+```json
+{
+  "claims": [
+    { "theorem": "Intervals.distance", "specification": "Intervals.MeasuresDistance" },
+    { "theorem": "Intervals.keeps", "specification": "Intervals.KeepsEndpoints", "parameter": 0 }
+  ]
+}
+```
+
+The first selection names the operation. The second uses `parameter: 0` to select the checked constructor for the first argument, `Intervals.make`. That proof says the constructor preserves the supplied endpoints. It says nothing about subtraction.
+
+Use a public Lean definition that takes the function as its argument and returns a proposition. State the theorem as that definition applied to the selected function. Put any assumptions inside the proposition. For a specialization, apply the specification to that exact specialization. The extractor rejects a theorem about another implementation, a mere mention of the function, and a proof that uses `sorry`.
+
+For a reviewed API, put selections in the declaration’s `lean-lang.org/claim-selection` source extension. Copy each `evidenceSha256` from the corresponding `lean-lang.org/checked-claims` record in the compiler-generated Binding IR. The reviewer pins the evidence, not a handwritten explanation. A changed statement or source requires a new review.
+
 ### Name the arguments in an npm package
 
 The npm generator uses Lean’s runtime binders for function signatures in JavaScript and TypeScript. A reviewed API supplies its own names. To change the public spelling for an ordinary export without renaming a Lean binder, add `parameterNames` to that export’s contract. For example, `def query (p : Prepared) (action : UInt32)` can appear as `query(policy, action)`:
@@ -455,7 +495,7 @@ For the `Library.echo` definition above, this configuration requires a copied `U
 }
 ```
 
-Each contract needs at least one of `parameterNames`, `parameters`, `result`, `effects`, or `receiver`. Omitted decisions keep the adapter's existing rules. If supplied, `parameters` covers every runtime argument in order, including a selected receiver, after specialization and configured closure arity. The file accepts at most 128 contracts. When `exports` is present, every contract key must appear there; otherwise it must name an export discovered by Lean.
+Each contract needs at least one of `claims`, `parameterNames`, `parameters`, `result`, `effects`, or `receiver`. Omitted decisions keep the adapter's existing rules. If supplied, `parameters` covers every runtime argument in order, including a selected receiver, after specialization and configured closure arity. The file accepts at most 128 contracts. When `exports` is present, every contract key must appear there; otherwise it must name an export discovered by Lean.
 
 | Value at the boundary | Supported ownership and lifetime |
 | --- | --- |

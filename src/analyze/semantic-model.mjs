@@ -6,7 +6,7 @@
 import { canonicalJson, sha256 } from "../capsule/node.mjs";
 import { validateBindingIr, validateOwnedAggregateBindingIr } from "../binding-ir/contract.mjs";
 import { hashBindingIr, canonicalizeJsonValue } from "../binding-ir/canonical.mjs";
-import { validateElaboratedMetadata } from "./elaborated-metadata.mjs";
+import { claimEvidence, validateElaboratedMetadata } from "./elaborated-metadata.mjs";
 import { exportContractFor, exportContractOwnership, exportContractEffects } from "./export-configuration.mjs";
 import { callbackSemanticSignature } from "./callback-signature.mjs";
 import { parameterNameExtension } from "../binding-ir/public-parameters.mjs";
@@ -333,6 +333,7 @@ const lowerSemanticModel = ({ metadata, request, component, elaborationSha256, i
 				, declaration: item.specialization?.declaration ?? item.identity
 				, extensions: { "lean-lang.org/theorem-references": item.theoremReferences
 					, ...parameterNameExtension(item, contract)
+					, ...(item.claims ? { "lean-lang.org/checked-claims": claimEvidence(item, request) } : {})
 					, "lean-lang.org/source-position": item.source
 					, ...(projection.erasedProofs ? { "lean-lang.org/erased-proofs": {
 						parameters: structuredClone(projection.erasedProofs) } } : {})

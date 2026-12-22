@@ -37,6 +37,47 @@ const closed = (value, keys) => {
 const text = value => typeof value === "string" && value.length > 0;
 const same = (left, right) => canonicalJson(left) === canonicalJson(right);
 const ordered = values => Array.isArray(values) && values.every(text) && same(values, [...new Set(values)].sort());
+/**
+ * Check the correspondence with the original request before a claim can
+ * reach any package. Only a fresh Lean run establishes the propositions.
+ *
+ * @param item - Compiler declaration, before host renaming.
+ * @param request - Authorized module and claim selections.
+ */
+export function claimEvidence(item, request)
+{
+	const selections = exportContractFor(request.contracts, item.identity)?.claims;
+	if(!selections) return [];
+	if(!item.selected || item.projection.status !== "supported" || !Array.isArray(item.claims)
+		|| item.claims.length !== selections.length) fail("Missing or unselected theorem evidence");
+	return selections.map((selection, index) => {
+		const claim = item.claims[index];
+		closed(claim, ["subject", "specification", "theorem", "statement", "axioms", "subjectSource", "specificationSource", "theoremSource"]);
+		const parameter = selection.parameter ?? null;
+		const subject = parameter === null ? item.specialization?.declaration ?? item.identity
+			: item.projection.parameters[parameter]?.type?.predicate?.constructor;
+		if(typeof subject !== "string" || claim.subject !== subject || claim.theorem !== selection.theorem
+			|| claim.specification !== selection.specification || !text(claim.statement)
+			|| !ordered(claim.axioms) || claim.axioms.some(name => !["propext", "Quot.sound", "Classical.choice"].includes(name)))
+			fail("Theorem evidence differs from its authorized subject or assumptions");
+		for(const origin of [claim.theoremSource, claim.subjectSource, claim.specificationSource])
+		{
+			closed(origin, ["path", "line", "sha256"]);
+			if(!Number.isSafeInteger(origin.line) || origin.line < 1
+				|| !request.metadata.modules.some(m => m.sourcePath === origin.path && m.sourceSha256 === origin.sha256))
+				fail("Theorem evidence refers to an uncaptured source");
+		}
+		const evidence = { schemaVersion: 1, export: item.identity, parameter
+			, specialization: item.specialization ?? null
+			, toolchain: request.metadata.toolchain
+			, ...claim };
+		const evidenceSha256 = sha256(canonicalJson(evidence));
+		if(selection.evidenceSha256 && selection.evidenceSha256 !== evidenceSha256)
+			fail("Selected theorem evidence has changed: " + selection.theorem);
+		return { ...evidence, evidenceSha256 };
+	});
+}
+
 const reasons = ["implicit-parameter", "instance-parameter", "dependent-type", "unsupported-effect", "unsupported-parameter-type", "unsupported-result-type", "unsupported-native-type", "unsupported-proof-obligation", "visibility", "specialization-required", "invalid-specialization", "type-declaration", "proof-only", "admitted-implementation", "unreviewed-implementation", "arity-limit", "export-contract-mismatch"];
 
 /**
@@ -132,7 +173,8 @@ export const validateElaboratedMetadata = (report, request) => {
 		for(const declaration of module.declarations)
 		{
 			const selection = selections.get(declaration.identity);
-			closed(declaration, ["identity", "kind", "visibility", "selected", "source", "documentation", "typeExpression", "parameters", "resultExpression", "effects", "theoremReferences", "projection", ...(selection ? ["specialization"] : [])]);
+			closed(declaration, ["identity", "kind", "visibility", "selected", "source", "documentation", "typeExpression", "parameters", "resultExpression", "effects", "theoremReferences", "projection", ...(exportContractFor(request.contracts, declaration.identity)?.claims ? ["claims"] : []), ...(selection ? ["specialization"] : [])]);
+			if(declaration.claims !== undefined) claimEvidence(declaration, request);
 			if(selection)
 			{
 				const specialization = declaration.specialization;
