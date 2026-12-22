@@ -1,6 +1,6 @@
 {
   "baseline": "28cb74030df393d07bd3684759538bc86ee5ce13",
-  "release": "595610414c70f7f7d3f320d14b30a07598981c14",
+  "release": "af266ec794af86738adea2b8cca9a41ad49dbea0",
   "schemaVersion": 1,
   "updates": [
     {
@@ -374,6 +374,18 @@
       "previousSha256": "087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5"
     },
     {
+      "currentSha256": "68c783e39a4795dd470dca00027b1c01d7b75bb67c00bfa4c08b186a53211e04",
+      "edits": [
+        {
+          "current": "## Prebuilt engine images\n\n[`nix/engine-images.nix`](../nix/engine-images.nix) defines one layered image per engine output the entrypoint accepts, as the flake outputs `<engine>-image`. An image holds the engine's runtime closure, busybox for the entrypoint's shell, and the entrypoint, with `LEAN_BRIDGE_ENGINE_PROGRAM` naming the engine program, so it builds without Nix and without network access. Nix writes it with fixed timestamps, so every build streams the same bytes.\n\nThe [engine images workflow](../.github/workflows/engine-images.yml) runs only when a maintainer starts it. For each engine it rebuilds every derivation the runner built and requires identical bytes, streams the image twice, compresses its layers once with the flake's pinned skopeo, and records the resulting registry digest. With `publish` set, it pushes to `ghcr.io/<owner>/lean-bridge-engine` with `--preserve-digests` and reads the manifest back by that digest. A new package starts private, so make it public once in its package settings.\n\nThe CLI does not use these images yet. Until it pins them by digest, a Docker build without host Nix still builds its engine inside a disposable container.\n\n",
+          "previous": "",
+          "start": 3810
+        }
+      ],
+      "path": "containers/README.md",
+      "previousSha256": "3b8dd9c775b236f0dbe37763b8e1d14545cd6273d969873ab325ca8979332e36"
+    },
+    {
       "currentSha256": "f9dcf107f59886655dcd78484de055ee0697d9e01015358a1eb2731172a8c5c7",
       "edits": [
         {
@@ -672,7 +684,7 @@
       "previousSha256": "fda19ac0a6f3f1998ee4010fb4bf1dca114375392194a166b86aeae9cb1cb9cc"
     },
     {
-      "currentSha256": "fe3ce19f7d33aa3d0af3c23ae933f50c3cb08c11867c78ce95f4c5e8c75e8001",
+      "currentSha256": "029f17b4ad859f4a01f0326dfb5ccc8fbad85ad7f532a472a1a5ce01fe31afff",
       "edits": [
         {
           "current": "          phpWasmToolchain = import ./nix/php-wasm-toolchain.nix { inherit pkgs; };\n",
@@ -710,13 +722,40 @@
           "start": 27577
         },
         {
-          "current": "          # npm packages with synchronous IO or host imports build here, from an empty environment\n          # with the component engine's pinned Lean, Emscripten and Lean runtime. The shared runtime\n          # the package embeds arrives beside the request, pinned by hash. Emscripten writes to its\n          # cache, so each run gets a private copy. Threaded packages use the flake's task-sdk.\n          npm-effects-build-engine = let\n            engineInputs = [\n              pkgs.nodejs_22 pkgs.python3 pkgs.bash pkgs.coreutils pkgs.gnutar pkgs.gzip\n              pkgs.gnused pkgs.gnugrep pkgs.findutils pkgs.git\n            ];\n            engineSource = builtins.path {\n              name = \"lean-bridge-npm-effects-engine-source\";\n              path = self;\n              filter = path: type:\n                let relative = relativeSourcePath path;\n                in if type == \"directory\" then relative == \"\" || pkgs.lib.any\n                  (file: pkgs.lib.hasPrefix \"${relative}/\" file) npmEffectsEngineSourceBoundary.includedFiles\n                else builtins.elem relative npmEffectsEngineSourceBoundary.includedFiles;\n            };\n            emscripten = wasmToolchain.emscriptenUpstream;\n          in pkgs.writeShellApplication {\n            name = \"lean-bridge-npm-effects-engine\";\n            runtimeInputs = engineInputs;\n            text = ''\n              work_home=''${TMPDIR:-/tmp}\n              engine_cache=$(mktemp -d \"$work_home/lean-bridge-em-cache.XXXXXX\")\n              trap 'rm -rf \"$engine_cache\"' EXIT\n              cp -a '${emscripten}/emscripten/cache/.' \"$engine_cache/\"\n              chmod -R u+w \"$engine_cache\"\n              env -i \\\n                PATH='${emscripten}/emscripten:${emscripten}/bin:${wasmToolchain.node}/bin:${pkgs.lib.makeBinPath engineInputs}' \\\n                HOME=\"$work_home\" TMPDIR=\"$work_home\" LANG=C.UTF-8 LC_ALL=C.UTF-8 TZ=UTC \\\n                EMSDK='${wasmToolchain.emsdk}' EM_CONFIG='${wasmToolchain.emsdk}/.emscripten' \\\n                EMSCRIPTEN_ROOT='${emscripten}/emscripten' EMSDK_NODE='${wasmToolchain.node}/bin/node' \\\n                EM_CACHE=\"$engine_cache\" \\\n                LEAN_WASM_HOST_LEAN_PREFIX='${wasmToolchain.leanHost}' \\\n                LEAN_WASM_LEAN_SOURCE='${wasmToolchain.leanSource}' \\\n                LEAN_WASM_LIBUV_SOURCE='${wasmToolchain.libuvSource}' \\\n                LEAN_WASM_EMSDK='${wasmToolchain.emsdk}' \\\n                LEAN_BRIDGE_LEAN='${wasmToolchain.leanHost}/bin/lean' \\\n                LEAN_BRIDGE_LEAN_PREFIX='${wasmToolchain.leanHost}' \\\n                LEAN_BRIDGE_JS_EMSDK='${wasmToolchain.emsdk}' \\\n                LEAN_BRIDGE_JS_TARGET_RUNTIME='${component-runtime}' \\\n                LEAN_BRIDGE_JS_TASK_INPUTS='${task-sdk}' \\\n                LEAN_BRIDGE_EMCC='${wasmToolchain.emsdk}/upstream/emscripten/emcc' \\\n                '${pkgs.nodejs_22}/bin/node' '${engineSource}/scripts/run-npm-effects-engine.mjs' \"$@\"\n            '';\n            meta.platforms = [ \"x86_64-linux\" ];\n          };\n\n          # Ordinary and owned PHP-Wasm packages build here, from an empty environment with the\n          # pinned Lean and the Emscripten 3.1.68 SDK PHP-Wasm is built with. The compiler inputs\n          # (the prebuilt runtime and configured PHP headers the CLI ships) arrive beside the\n          # request, pinned by identity. Each run gets a private copy of the Emscripten cache.\n          php-wasm-build-engine = let\n            engineInputs = [\n              pkgs.nodejs_22 pkgs.python3 pkgs.bash pkgs.coreutils pkgs.gnutar pkgs.gzip\n              pkgs.gnused pkgs.gnugrep pkgs.findutils\n            ];\n            engineSource = builtins.path {\n              name = \"lean-bridge-php-wasm-engine-source\";\n              path = self;\n              filter = path: type:\n                let relative = relativeSourcePath path;\n                in if type == \"directory\" then relative == \"\" || pkgs.lib.any\n                  (file: pkgs.lib.hasPrefix \"${relative}/\" file) phpWasmEngineSourceBoundary.includedFiles\n                else builtins.elem relative phpWasmEngineSourceBoundary.includedFiles;\n            };\n            emsdk = phpWasmToolchain.emsdk;\n            emscripten = phpWasmToolchain.upstream;\n          in pkgs.writeShellApplication {\n            name = \"lean-bridge-php-wasm-engine\";\n            runtimeInputs = engineInputs;\n            text = ''\n              work_home=''${TMPDIR:-/tmp}\n              # Emscripten 3.1.68 runs unmodified (see nix/php-wasm-toolchain.nix), so it needs the\n              # standard glibc loader. The Docker builder has it; a native Nix host must too.\n              if [ ! -e /lib64/ld-linux-x86-64.so.2 ]; then\n                echo \"error: the PHP-Wasm engine runs Emscripten 3.1.68's release binaries unmodified and needs /lib64/ld-linux-x86-64.so.2; build with LEAN_BRIDGE_BUILD_BACKEND=docker\" >&2\n                exit 2\n              fi\n              engine_cache=$(mktemp -d \"$work_home/lean-bridge-php-em-cache.XXXXXX\")\n              trap 'rm -rf \"$engine_cache\"' EXIT\n              cp -a '${emscripten}/emscripten/cache/.' \"$engine_cache/\"\n              chmod -R u+w \"$engine_cache\"\n              env -i \\\n                PATH='${emscripten}/emscripten:${emscripten}/bin:${phpWasmToolchain.node}/bin:${pkgs.lib.makeBinPath engineInputs}' \\\n                HOME=\"$work_home\" TMPDIR=\"$work_home\" LANG=C.UTF-8 LC_ALL=C.UTF-8 TZ=UTC \\\n                EMSDK='${emsdk}' EM_CONFIG='${emsdk}/.emscripten' \\\n                EMSCRIPTEN_ROOT='${emscripten}/emscripten' EMSDK_NODE='${phpWasmToolchain.node}/bin/node' \\\n                EM_CACHE=\"$engine_cache\" \\\n                LEAN_BRIDGE_LEAN='${wasmToolchain.leanHost}/bin/lean' \\\n                LEAN_BRIDGE_LEAN_PREFIX='${wasmToolchain.leanHost}' \\\n                LEAN_BRIDGE_PHP_EMSDK='${emsdk}' \\\n                '${pkgs.nodejs_22}/bin/node' '${engineSource}/scripts/run-php-wasm-engine.mjs' \"$@\"\n            '';\n            meta.platforms = [ \"x86_64-linux\" ];\n          };\n\n",
+          "current": "              # No Lean or libuv source: only the derivations that prebuild the runtime\n              # read them, and passing them here would ship 617 MiB nothing reads.\n",
+          "previous": "              export LEAN_WASM_LEAN_SOURCE='${wasmToolchain.leanSource}'\n              export LEAN_WASM_LIBUV_SOURCE='${wasmToolchain.libuvSource}'\n",
+          "start": 30218
+        },
+        {
+          "current": "          # npm packages with synchronous IO or host imports build here, from an empty environment\n          # with the component engine's pinned Lean, Emscripten and Lean runtime. The shared runtime\n          # the package embeds arrives beside the request, pinned by hash. Emscripten writes to its\n          # cache, so each run gets a private copy. Threaded packages use the flake's task-sdk.\n          npm-effects-build-engine = let\n            engineInputs = [\n              pkgs.nodejs_22 pkgs.python3 pkgs.bash pkgs.coreutils pkgs.gnutar pkgs.gzip\n              pkgs.gnused pkgs.gnugrep pkgs.findutils pkgs.git\n            ];\n            engineSource = builtins.path {\n              name = \"lean-bridge-npm-effects-engine-source\";\n              path = self;\n              filter = path: type:\n                let relative = relativeSourcePath path;\n                in if type == \"directory\" then relative == \"\" || pkgs.lib.any\n                  (file: pkgs.lib.hasPrefix \"${relative}/\" file) npmEffectsEngineSourceBoundary.includedFiles\n                else builtins.elem relative npmEffectsEngineSourceBoundary.includedFiles;\n            };\n            emscripten = wasmToolchain.emscriptenUpstream;\n          in pkgs.writeShellApplication {\n            name = \"lean-bridge-npm-effects-engine\";\n            runtimeInputs = engineInputs;\n            text = ''\n              work_home=''${TMPDIR:-/tmp}\n              engine_cache=$(mktemp -d \"$work_home/lean-bridge-em-cache.XXXXXX\")\n              trap 'rm -rf \"$engine_cache\"' EXIT\n              cp -a '${emscripten}/emscripten/cache/.' \"$engine_cache/\"\n              chmod -R u+w \"$engine_cache\"\n              env -i \\\n                PATH='${emscripten}/emscripten:${emscripten}/bin:${wasmToolchain.node}/bin:${pkgs.lib.makeBinPath engineInputs}' \\\n                HOME=\"$work_home\" TMPDIR=\"$work_home\" LANG=C.UTF-8 LC_ALL=C.UTF-8 TZ=UTC \\\n                EMSDK='${wasmToolchain.emsdk}' EM_CONFIG='${wasmToolchain.emsdk}/.emscripten' \\\n                EMSCRIPTEN_ROOT='${emscripten}/emscripten' EMSDK_NODE='${wasmToolchain.node}/bin/node' \\\n                EM_CACHE=\"$engine_cache\" \\\n                LEAN_WASM_HOST_LEAN_PREFIX='${wasmToolchain.leanHost}' \\\n                LEAN_WASM_EMSDK='${wasmToolchain.emsdk}' \\\n                LEAN_BRIDGE_LEAN='${wasmToolchain.leanHost}/bin/lean' \\\n                LEAN_BRIDGE_LEAN_PREFIX='${wasmToolchain.leanHost}' \\\n                LEAN_BRIDGE_JS_EMSDK='${wasmToolchain.emsdk}' \\\n                LEAN_BRIDGE_JS_TARGET_RUNTIME='${component-runtime}' \\\n                LEAN_BRIDGE_JS_TASK_INPUTS='${task-sdk}' \\\n                LEAN_BRIDGE_EMCC='${wasmToolchain.emsdk}/upstream/emscripten/emcc' \\\n                '${pkgs.nodejs_22}/bin/node' '${engineSource}/scripts/run-npm-effects-engine.mjs' \"$@\"\n            '';\n            meta.platforms = [ \"x86_64-linux\" ];\n          };\n\n          # Ordinary and owned PHP-Wasm packages build here, from an empty environment with the\n          # pinned Lean and the Emscripten 3.1.68 SDK PHP-Wasm is built with. The compiler inputs\n          # (the prebuilt runtime and configured PHP headers the CLI ships) arrive beside the\n          # request, pinned by identity. Each run gets a private copy of the Emscripten cache.\n          php-wasm-build-engine = let\n            engineInputs = [\n              pkgs.nodejs_22 pkgs.python3 pkgs.bash pkgs.coreutils pkgs.gnutar pkgs.gzip\n              pkgs.gnused pkgs.gnugrep pkgs.findutils\n            ];\n            engineSource = builtins.path {\n              name = \"lean-bridge-php-wasm-engine-source\";\n              path = self;\n              filter = path: type:\n                let relative = relativeSourcePath path;\n                in if type == \"directory\" then relative == \"\" || pkgs.lib.any\n                  (file: pkgs.lib.hasPrefix \"${relative}/\" file) phpWasmEngineSourceBoundary.includedFiles\n                else builtins.elem relative phpWasmEngineSourceBoundary.includedFiles;\n            };\n            emsdk = phpWasmToolchain.emsdk;\n            emscripten = phpWasmToolchain.upstream;\n          in pkgs.writeShellApplication {\n            name = \"lean-bridge-php-wasm-engine\";\n            runtimeInputs = engineInputs;\n            text = ''\n              work_home=''${TMPDIR:-/tmp}\n              # Emscripten 3.1.68 runs unmodified (see nix/php-wasm-toolchain.nix), so it needs the\n              # standard glibc loader. The Docker builder has it; a native Nix host must too.\n              if [ ! -e /lib64/ld-linux-x86-64.so.2 ]; then\n                echo \"error: the PHP-Wasm engine runs Emscripten 3.1.68's release binaries unmodified and needs /lib64/ld-linux-x86-64.so.2; build with LEAN_BRIDGE_BUILD_BACKEND=docker\" >&2\n                exit 2\n              fi\n              engine_cache=$(mktemp -d \"$work_home/lean-bridge-php-em-cache.XXXXXX\")\n              trap 'rm -rf \"$engine_cache\"' EXIT\n              cp -a '${emscripten}/emscripten/cache/.' \"$engine_cache/\"\n              chmod -R u+w \"$engine_cache\"\n              env -i \\\n                PATH='${emscripten}/emscripten:${emscripten}/bin:${phpWasmToolchain.node}/bin:${pkgs.lib.makeBinPath engineInputs}' \\\n                HOME=\"$work_home\" TMPDIR=\"$work_home\" LANG=C.UTF-8 LC_ALL=C.UTF-8 TZ=UTC \\\n                EMSDK='${emsdk}' EM_CONFIG='${emsdk}/.emscripten' \\\n                EMSCRIPTEN_ROOT='${emscripten}/emscripten' EMSDK_NODE='${phpWasmToolchain.node}/bin/node' \\\n                EM_CACHE=\"$engine_cache\" \\\n                LEAN_BRIDGE_LEAN='${wasmToolchain.leanHost}/bin/lean' \\\n                LEAN_BRIDGE_LEAN_PREFIX='${wasmToolchain.leanHost}' \\\n                LEAN_BRIDGE_PHP_EMSDK='${emsdk}' \\\n                '${pkgs.nodejs_22}/bin/node' '${engineSource}/scripts/run-php-wasm-engine.mjs' \"$@\"\n            '';\n            meta.platforms = [ \"x86_64-linux\" ];\n          };\n\n",
           "previous": "",
-          "start": 31012
+          "start": 31035
+        },
+        {
+          "current": "        # One layered image per engine the builder entrypoint accepts; see nix/engine-images.nix and\n        # the engine-images workflow, which publishes them only when a maintainer asks.\n        engineImages = nixpkgs.lib.optionalAttrs (pkgs.system == \"x86_64-linux\")\n          (import ./nix/engine-images.nix {\n            inherit pkgs;\n            entrypoint = ./containers/builder/entrypoint.sh;\n            source = \"https://github.com/seanmorris/lean-bridge\";\n            engines = nixpkgs.lib.getAttrs [\n              \"component-build-engine\" \"native-build-engine\" \"native-build-engine-managed\"\n              \"native-build-engine-jvm\" \"native-build-engine-rust\" \"native-build-engine-wit\"\n              \"native-build-engine-full\" \"npm-effects-build-engine\" \"php-wasm-build-engine\"\n            ] x86WasmPackages;\n          });\n",
+          "previous": "",
+          "start": 45069
+        },
+        {
+          "current": "        portablePackages // x86WasmPackages // engineImages);\n",
+          "previous": "        portablePackages // x86WasmPackages);\n",
+          "start": 45913
         }
       ],
       "path": "flake.nix",
       "previousSha256": "474248695a2c62b1ef91576ef94ddb908e4749aa531f185789ccf23ecad7ce87"
+    },
+    {
+      "currentSha256": "df256e06252b123f6dc1baf09c0ca6e537c00b02c67c7c734e62bd5f7574f002",
+      "edits": [
+        {
+          "current": "[`engine-images.nix`](engine-images.nix) defines one layered OCI image per engine output the builder entrypoint accepts, exposed as the flake outputs `<engine>-image`. Each holds the engine's runtime closure, busybox, and the entrypoint, and nothing from a distribution.\n\n",
+          "previous": "",
+          "start": 572
+        }
+      ],
+      "path": "nix/README.md",
+      "previousSha256": "de5e8494391c91cbdbffd56d5ceddf63a4c5433fd5011b3c063d217507a0ad75"
     },
     {
       "currentSha256": "4e641a15f39edecfc00647a203e034d026c333a452e7efe63318ee70bf4e2341",
@@ -822,7 +861,7 @@
       "previousSha256": "e57495e301197a62dfdf89a7027b42809b94cb1eab586ba91315d1f91c69a3e8"
     },
     {
-      "currentSha256": "a333fce37e1445b8a51ab7431a6a718304e7e0f2a0c6fc33c4ebc6fa4303b548",
+      "currentSha256": "e76c1caa8f94d3dd24486e51f69c469a61845cbc185783fc69fb11e2205ac8f7",
       "edits": [
         {
           "current": "    \"tests/ci-build-backend.test.mjs\": {\n      \"basis\": \"unobserved-under-sampling-interval\",\n      \"measured\": false,\n      \"minutes\": 0.25\n    },\n",
@@ -830,14 +869,24 @@
           "start": 27459
         },
         {
-          "current": "    \"floorRows\": 1094,\n",
+          "current": "    \"tests/engine-images.test.mjs\": {\n      \"basis\": \"unobserved-under-sampling-interval\",\n      \"measured\": false,\n      \"minutes\": 0.25\n    },\n",
+          "previous": "",
+          "start": 51519
+        },
+        {
+          "current": "    \"floorRows\": 1095,\n",
           "previous": "    \"floorRows\": 1093,\n",
-          "start": 305008
+          "start": 305153
         },
         {
           "current": "        \"tests/ci-build-backend.test.mjs\",\n",
           "previous": "",
-          "start": 307564
+          "start": 307709
+        },
+        {
+          "current": "        \"tests/engine-images.test.mjs\",\n",
+          "previous": "",
+          "start": 307914
         }
       ],
       "path": "scripts/core-contract-costs.json",
@@ -922,10 +971,10 @@
       "previousSha256": "c7752278e07322db670b6c8f50e2a3bcbebd6672254b1fa531afdf3f542f2f44"
     },
     {
-      "currentSha256": "aff17f9c000a2f91727ec5861cf71622d655934de58d0f92058c7b48279d47fe",
+      "currentSha256": "f04bebd2ae65489e0df67751524ee84e4a8215a70bde07bc062fee956365cb3e",
       "edits": [
         {
-          "current": "\t\t, \"ci-build-backend\"\n",
+          "current": "\t\t, \"ci-build-backend\"\n\t\t, \"engine-images\"\n",
           "previous": "",
           "start": 13761
         }
