@@ -935,9 +935,10 @@ Install a [prepared CLI](../lean/setup.md#install-a-prepared-cli) whose inventor
 
 Callable exports require compiler inputs containing the callback registry. The builder rejects older inputs with a rebuild diagnostic; the ordinary copied-only profile can still use them. Contributors can rebuild the bundle using the [PHP-Wasm toolchain instructions](../contributing/author-toolchain.md#php-wasm). Distribute the matching runtime archive with the new component.
 
-Authors still need Lean 4.32.2 and the bundle's pinned Emscripten 3.1.68 installation:
+By default the build runs in Docker or native Nix, which supply Lean 4.32.2 and the bundle's pinned Emscripten 3.1.68 and use these compiler inputs. A host build, which is for local work and cannot be published, needs both installed on this machine:
 
 ```sh
+export LEAN_BRIDGE_BUILD_BACKEND=host
 export LEAN_BRIDGE_LEAN_PREFIX=/absolute/path/to/lean-4.32.2
 export LEAN_BRIDGE_PHP_EMSDK=/absolute/path/to/emsdk-3.1.68
 ```
