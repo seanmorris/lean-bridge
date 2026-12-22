@@ -63,11 +63,11 @@ export async function exerciseNuget(release, name, exercise)
 		run(["restore", "--configfile", join(workspace, "NuGet.Config"), "--disable-parallel"]);
 		const sdk = join(packages, name, pkg.version);
 		assert.equal(sha256(await readFile(join(sdk, basename(archive.path)))), archive.sha256);
-		const build = async (program, failure) => {
+		const build = async (program, failure, args = []) => {
 			await writeFile(join(client, "Program.cs"), program);
 			const log = run(["build", "-c", "Release", "--no-restore", "--disable-build-servers"], failure ? 1 : 0);
 			if(failure) return assert.match(log, failure);
-			return run(["bin/Release/net8.0/Consumer.dll"]);
+			return run(["bin/Release/net8.0/Consumer.dll", ...args]);
 		};
 		return await exercise({ sdk, pkg, receipt, result, build });
 	}

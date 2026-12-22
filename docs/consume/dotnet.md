@@ -96,6 +96,66 @@ Hover over `Api.Width` in a C# editor that reads XML documentation.
 The theorems about constructing an interval are separate from the theorem
 about its width. The package includes the XML next to the assembly.
 
+### Read the proof statements offline
+
+You can look up the statements behind `Api.Width` without running the
+package. In a .NET 8 console project, save this as `Program.cs`:
+
+```csharp
+using System;
+using System.IO.Compression;
+using System.Linq;
+using System.Text.Json;
+
+using var package = ZipFile.OpenRead(args[0]);
+var entry = package.GetEntry("lean-bridge/component/binding-ir.json")
+    ?? throw new InvalidOperationException("No component interface in this package.");
+using var stream = entry.Open();
+using var api = JsonDocument.Parse(stream);
+var width = api.RootElement.GetProperty("declarations").EnumerateArray()
+    .Single(d => d.GetProperty("name").GetString() == "width");
+var metadata = width.GetProperty("source").GetProperty("extensions");
+foreach (var claim in metadata.GetProperty("lean-lang.org/checked-claims").EnumerateArray())
+{
+    Console.WriteLine(claim.GetProperty("theorem").GetString());
+    Console.WriteLine(claim.GetProperty("notation").GetString());
+    var axioms = JsonSerializer.Serialize(claim.GetProperty("axioms"));
+    Console.WriteLine($"Axioms: {axioms}");
+}
+```
+
+Run it with the authenticated Intervals archive:
+
+```sh
+dotnet run -- "$LEAN_BRIDGE_NUGET/intervals.1.0.0.nupkg"
+```
+
+Read `Intervals.ordered` from left to right. The arrow means that **if**
+the constructor returns an interval, **then** its endpoints are ordered.
+`Intervals.accepts` describes when construction succeeds, `Intervals.keeps`
+checks that the endpoints are preserved, and `Intervals.distance` describes
+the calculation. Two entries list `propext`, Lean's axiom that logically
+equivalent propositions are equal. This reads the package's evidence.
+It doesn't rerun Lean.
+
+This example reads the interface for a copied component. Packages that
+call your C# classes put their interface at `lean-bridge/binding-ir.json`
+and can ship without any selected theorems.
+
+### Choose a C# input check
+
+| What you're passing | What the check does | What still waits for the call |
+|---|---|---|
+| A copied value with a generated `Checked` factory | Checks the arguments and saves a copy | Runs the operation and checks the result fits the copy limits |
+| A borrowed or transferred object | `InputChecks` checks the live owner without moving it | Checks ownership again and performs any transfer |
+| A callback with a fallback | Checks the fallback without calling your delegate | Invokes the delegate and checks its reply |
+| An application object or a stream | Use the binding or cursor directly | The object must stay usable and the binding must stay open |
+
+The ordinary methods remain available. Look for a factory on the specific
+operation. Checking an argument for one function doesn't qualify it for
+another. The [examples and installation results](../../integrations/guarantees/consumers/README.md)
+cover both authoring routes on .NET 8 for Linux x86-64.
+
 ### Reserve seats
 
 The [Capacity example](../../integrations/guarantees/consumers/Capacity.lean)
@@ -222,13 +282,16 @@ public sealed class Meter
 
 Open the generated binding on the process main thread. These are synchronous
 calls; no event loop, handle registration, or additional runtime install is
-needed.
+needed. To try these examples, save the class above in `Meter.cs`. Start
+`Program.cs` with `using System;` and paste in one example at a time. Use
+the matching Workshop, Gauge, or Workers package. The three examples share
+a namespace and are meant for separate projects.
 
 ```csharp
 using var workshop = LeanBridge.Workshop.Api.BindHosts<Meter>();
-var meter = workshop.Make(7);      // Lean calls new Meter(7).
-workshop.Update(meter, 42);        // Lean sets the C# property.
-Console.WriteLine(meter.Level);   // 42
+var meter = workshop.Make(value: 7);
+workshop.Update(box: meter, value: 42);
+Console.WriteLine(meter.Level); // 42
 ```
 
 When Lean propagates a C# member exception unchanged, the caller receives
@@ -247,9 +310,27 @@ Use `using` on each returned record. Disposing the record releases its
 references without disposing the meters. A live record can still be read
 after the binding closes.
 
+Try changing a meter and a sample in the Gauge package:
+
+```csharp
+using var gauge = LeanBridge.Workshop.Api.BindHosts<Meter>();
+var meter = new Meter(7);
+using var pair = gauge.CreatePair(meter);
+using var flipped = gauge.Flip(pair);
+meter.Level = 42;
+flipped.Sample[0] = 99;
+Console.WriteLine(flipped.Lead.Level); // 42
+Console.WriteLine(flipped.Sample[0]);  // 7
+```
+
+`Flip` reads the meter and saves its level in the sample. You still share
+the meter, so changing its level is visible through `Lead`. Reading
+`Sample` gives you a new array each time. Editing one copy leaves the
+saved reading alone.
+
 If a package exports a function that returns another Lean function, keep the
 creating binding open while you use the result. For example, `Remember`
-captures one C# object and returns it when invoked with another:
+in Workshop captures one C# object and returns it when invoked with another:
 
 ```csharp
 using var workshop = LeanBridge.Workshop.Api.BindHosts<Meter>();

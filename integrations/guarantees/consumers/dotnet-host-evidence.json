@@ -1,0 +1,142 @@
+[
+  {
+    "route": "ordinary",
+    "name": "gauge",
+    "receiptSha256": "0737f6be3c242eeef02c67dd768e582dfacd5a9548ae52c4c4a26756faf86d34",
+    "archives": [
+      {
+        "bytes": 51381880,
+        "path": "archives/gauge.1.0.0.nupkg",
+        "sha256": "42c33f9ec7b6ca95565da36a5bd2c8bb6224dbb94af85ce3e48b3f6bff975691"
+      }
+    ],
+    "bindingIrSha256": "a89d87acea1b5760360edf50fcfb25c59c6b4771d0caabf3f0783ed081c4c618",
+    "xmlSha256": "8a0f390c2474badced219efffaf48df60dab5fff77d50e7a364f78e23655fae3",
+    "clientSha256": "d74d35a92f51349638eb4d35afedd459cdd64dd4c8a427a32bd65a5af6c7c49c",
+    "output": "CLR pair: original meters, isolated byte arrays, exact BigInteger, two-record prevalidation, partial native output, captured fields and last release",
+    "programs": [
+      {
+        "sha256": "c2e9d6e4bd4f4a0fe2b3423a057434a1d4eca2aa735470567fa485a57758f787",
+        "output": "42\n7"
+      }
+    ]
+  },
+  {
+    "route": "ordinary",
+    "name": "workers",
+    "receiptSha256": "55b8ad4f25858fc32feeca9a3c68dd717db89fe73f9951306401c57d6c42b1c2",
+    "archives": [
+      {
+        "bytes": 51427147,
+        "path": "archives/workers.1.0.0.nupkg",
+        "sha256": "e9456f2e3bd29d6d8efcaf9cfe3f492537d3c2cc3af431d0c85f320a6f5ce8d4"
+      }
+    ],
+    "bindingIrSha256": "5ad479267dfa151350280c89e17dbd8f6acab79de7d4bea7cd8973c6f36843a0",
+    "xmlSha256": "24e6d88f5a867fdae7664082e6ba0a7045bad1f95c4db381979b3e6327c73556",
+    "clientSha256": "adcfb509ec1cc9adc71ec02a41cfaa96d5da8757fb05217494b5dbbf823e3d65",
+    "output": "CLR returned functions in callbacks: original exception, cancellation, sibling completed once",
+    "programs": [
+      {
+        "sha256": "d584c52a020548e21805e0f064917c8a3ab8d8353b300586fdeb9bb1781e3c7b",
+        "output": "True\n8"
+      }
+    ]
+  },
+  {
+    "route": "ordinary",
+    "name": "workshop",
+    "receiptSha256": "09b4d2fd44488f798c648e8a528a3db756e6d49211db9bdc0e94471f5fe4240f",
+    "archives": [
+      {
+        "bytes": 51378093,
+        "path": "archives/workshop.1.0.0.nupkg",
+        "sha256": "57de7bbdce7de0efc997d1ef94a869ae625b5b4c4aa314a436fd549f854aa03c"
+      }
+    ],
+    "bindingIrSha256": "b09a00dc10f364497b4b929c7f5c43c50b890f37bd41e86d35d3439e0a3444ca",
+    "xmlSha256": "b486d8c9a61abcc613dfbced5a0520823089f7b8ece0347ba7f2bb53520d561a",
+    "clientSha256": "a667bb468993d5c4b4107ea893f5671cf0e63e6b1c66cbe12facb35eb57a363a",
+    "output": "CLR functions: original object and exception, reentry, stale lease and owner-thread cleanup",
+    "programs": [
+      {
+        "sha256": "8ef1d5b078a7ab804aed26f5dbb39c33cff3658354498d3f77c3f0ba4b846c4b",
+        "output": "42"
+      },
+      {
+        "sha256": "77cc5e71c2e9f55c413867fd4a78bf75f975928d0d42e598e032594e19a8cbb5",
+        "output": "True"
+      }
+    ]
+  },
+  {
+    "route": "reviewed",
+    "name": "gauge",
+    "receiptSha256": "f2e3888639577bdb6fe2bbcb353fa4d659db53a55c5ead426963160364b4bab8",
+    "archives": [
+      {
+        "bytes": 51381924,
+        "path": "archives/gauge.1.0.0.nupkg",
+        "sha256": "deee6d853cf0eb07f256f37365b82d0b97117e6a3ed4ad0eae6025afadae0475"
+      }
+    ],
+    "bindingIrSha256": "a89d87acea1b5760360edf50fcfb25c59c6b4771d0caabf3f0783ed081c4c618",
+    "xmlSha256": "8a0f390c2474badced219efffaf48df60dab5fff77d50e7a364f78e23655fae3",
+    "clientSha256": "d74d35a92f51349638eb4d35afedd459cdd64dd4c8a427a32bd65a5af6c7c49c",
+    "output": "CLR pair: original meters, isolated byte arrays, exact BigInteger, two-record prevalidation, partial native output, captured fields and last release",
+    "programs": [
+      {
+        "sha256": "c2e9d6e4bd4f4a0fe2b3423a057434a1d4eca2aa735470567fa485a57758f787",
+        "output": "42\n7"
+      }
+    ]
+  },
+  {
+    "route": "reviewed",
+    "name": "workers",
+    "receiptSha256": "1c3116639d8c4fda43d114f2d3de82336593edcc74c5d38115946bcf984d460d",
+    "archives": [
+      {
+        "bytes": 51427332,
+        "path": "archives/workers.1.0.0.nupkg",
+        "sha256": "9ae9b0dce736e5c51cac3f683d9a9a2a71b31791fbda7e21b4ea969edd20d4b0"
+      }
+    ],
+    "bindingIrSha256": "bce2f18db1aaa2b1947be6dc11ebcf4419c39e9c532c341ac350d7f08f96a800",
+    "xmlSha256": "740df66c7467b81783a74e508ad9705d12790f504d819f4c253a5dce43a201fc",
+    "clientSha256": "adcfb509ec1cc9adc71ec02a41cfaa96d5da8757fb05217494b5dbbf823e3d65",
+    "output": "CLR returned functions in callbacks: original exception, cancellation, sibling completed once",
+    "programs": [
+      {
+        "sha256": "d584c52a020548e21805e0f064917c8a3ab8d8353b300586fdeb9bb1781e3c7b",
+        "output": "True\n8"
+      }
+    ]
+  },
+  {
+    "route": "reviewed",
+    "name": "workshop",
+    "receiptSha256": "4115561eba05fc3cd0ffceecf2d86efaf5c6241a925e1a030e001876e60e7a47",
+    "archives": [
+      {
+        "bytes": 51378210,
+        "path": "archives/workshop.1.0.0.nupkg",
+        "sha256": "c1c15da0689b892d2595eb766d34355ea2378f51f155d999e197ef6ba2878a4d"
+      }
+    ],
+    "bindingIrSha256": "752e5ad0f13c0f5d6e752699c0f4da2c2231d044787edc662d926977788f077b",
+    "xmlSha256": "1559565e985affa6a6f46f59c3aa1c3cb8ebf4a9757fbcf95acb3da6698155fd",
+    "clientSha256": "a667bb468993d5c4b4107ea893f5671cf0e63e6b1c66cbe12facb35eb57a363a",
+    "output": "CLR functions: original object and exception, reentry, stale lease and owner-thread cleanup",
+    "programs": [
+      {
+        "sha256": "8ef1d5b078a7ab804aed26f5dbb39c33cff3658354498d3f77c3f0ba4b846c4b",
+        "output": "42"
+      },
+      {
+        "sha256": "77cc5e71c2e9f55c413867fd4a78bf75f975928d0d42e598e032594e19a8cbb5",
+        "output": "True"
+      }
+    ]
+  }
+]

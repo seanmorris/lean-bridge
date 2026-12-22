@@ -32,16 +32,19 @@ export const dotnetHostRecords = (api, g, constraints, leaf) => {
 		const checked = f => f.ref.kind === "named" || ["string", "bytes"].includes(f.ref.name)
 			? f.parameter + " ?? throw new global::System.ArgumentNullException(nameof(" + f.parameter + "))" : f.parameter;
 		const copied = fields.map(f => f.ref.name === "bytes" ? "(byte[])(" + checked(f) + ").Clone()" : f.parameter);
-		classes.push(`public sealed class ${pub} : global::System.IDisposable ${constraints} {
+		classes.push(`/// <summary>A record that keeps references to your C# objects until you dispose it.</summary>
+public sealed class ${pub} : global::System.IDisposable ${constraints} {
     internal sealed class Fields(${params}) {
 ${fields.map(f => "        internal readonly " + f.type + " " + f.property + "=" + checked(f) + ";").join("\n")}
     }
     private Fields? held;
     private ${name}(Fields fields) { this.held=fields; }
+    /// <summary>Keep the original objects and copy any byte arrays.</summary>
     public ${name}(${params}) : this(new Fields(${copied.join(",")})) {}
     internal static ${pub} FromNativeFields(${params}) => new(new Fields(${fields.map(f => f.parameter).join(",")}));
     internal Fields Snapshot() => global::System.Threading.Volatile.Read(ref held) ?? throw new global::System.ObjectDisposedException(nameof(${name}${g}));
-${fields.map(f => "    public " + f.type + " " + f.property + " => " + (f.ref.name === "bytes" ? "(byte[])Snapshot()." + f.property + ".Clone()" : "Snapshot()." + f.property) + ";").join("\n")}
+${fields.map(f => "    /// <summary>" + (f.ref.kind === "named" ? "The original C# object." : f.ref.name === "bytes" ? "A fresh copy. Editing it does not change the record." : "A copied value.") + "</summary>\n    public " + f.type + " " + f.property + " => " + (f.ref.name === "bytes" ? "(byte[])Snapshot()." + f.property + ".Clone()" : "Snapshot()." + f.property) + ";").join("\n")}
+    /// <summary>Release the record references without disposing the objects.</summary>
     public void Dispose() => global::System.Threading.Interlocked.Exchange(ref held,null);
 }`);
 		const reads = fields.map((f, i) => {

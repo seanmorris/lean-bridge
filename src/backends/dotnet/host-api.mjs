@@ -1,4 +1,6 @@
 /** @file Generate scoped, typed C# bindings for application-owned host classes. */
+import { editorOverview, editorText } from "../../binding-ir/editor-docs.mjs";
+import { hostExportSummary } from "../../analyze/host-export-model.mjs";
 import { readFile } from "node:fs/promises";
 import { copiedResultType } from "./copied-conversions.mjs";
 import { dotnetComponentAssembly } from "./copied-model.mjs";
@@ -21,6 +23,38 @@ export const dotnetHostSignatures = host => {
 		if(m.mode === "get" || m.mode === "set") return (m.mode === "get" ? name(m.out) : params) + " " + owner + "." + m.name + " { " + m.mode + "; }";
 		return (m.mode === "static" ? "static " : "") + name(m.out) + " " + owner + "." + m.name + "(" + params + ")";
 	});
+};
+
+/**
+ * Explain what is copied and what still belongs to the caller. The generated
+ * type alone does not say how long a returned function may be used.
+ *
+ * @param api - Reconciled exports with the author's documentation.
+ * @param entry - Native operation and its parameter carriers.
+ * @param names - Managed parameter names.
+ */
+const hostDocs = (api, entry, names) => {
+	const d = api.declarations.find(value => value.source.declaration === entry.declaration);
+	const notes = d?.documentation && api.assurance ? editorOverview(api, d, names).filter(Boolean) : [];
+	const original = d?.documentation?.summary ? notes.shift() : null;
+	const lean = editorText(entry.declaration);
+	const summary = original && d.documentation.summary !== hostExportSummary(entry)
+		? original : "Call " + lean + " on the process main thread.";
+	const lines = ["<summary>" + summary + "</summary>"];
+	for(const [i, p] of entry.parameters.entries())
+	{
+		const text = p.type.kind === "named" ? "Your C# object. Lean uses the same instance."
+			: p.type.kind === "host-record" ? "A live record. Keep it open until the call returns."
+				: p.type.name === "nat" ? "Use zero or a positive integer." : "Copied into Lean for this call.";
+		lines.push('<param name="' + names[i] + '">' + text + "</param>");
+	}
+	if(entry.result.kind === "io-closure") lines.push("<returns>A function tied to this binding. Dispose it before closing the binding.</returns>");
+	else if(entry.result.kind === "host-record") lines.push("<returns>A record to dispose when finished. Its C# objects belong to you.</returns>");
+	else if(entry.result.kind === "named") lines.push("<returns>A reference to a C# object, not a copy.</returns>");
+	if(summary === original) notes.push("Call " + lean + " on the process main thread.");
+	if(entry.effect === "EIO") notes.push("If Lean reports a declared error, catch DeclaredError and inspect its Payload.");
+	if(notes.length) lines.push("<remarks>" + notes.map(s => "<para>" + s + "</para>").join("") + "</remarks>");
+	return lines.map(s => "    /// " + s + "\n").join("");
 };
 
 /**
@@ -76,19 +110,22 @@ export const generateDotnetHostApi = async o => {
 			const cls="Returned"+method,a=type(e.result.argument),r=type(e.result.reply);
 			if(methods.has(cls) || e.effect!=="IO")throw new TypeError("Invalid CLR returned-function factory: "+method);
 			methods.add(cls);
-			pub.push(`    public sealed class ${cls} : System.IDisposable {
+			pub.push(`    /// <summary>A Lean function that uses the C# classes you bound.</summary>
+    public sealed class ${cls} : System.IDisposable {
         internal readonly HostFunctionLease Lease;
         internal ${cls}(HostFunctionOwner owner) { Lease=new(owner,${2*entries.length+i}); }
+        /// <summary>Call on the process main thread while the function and its binding are open.</summary>
         public ${r==="Unit"?"void":r} Invoke(${a} arg) => Lease.Invoke((b,id)=>global::${assembly}.Wire.Call${entries.length+i}${g}(b,id,arg));
+        /// <summary>Release the captured values. This does not dispose your C# objects.</summary>
         public void Dispose() => Lease.Dispose();
     }
-    public ${cls} ${method}(${parameters.join(",")}) {
+${hostDocs(api, e, names)}    public ${cls} ${method}(${parameters.join(",")}) {
         var Result_=new ${cls}(this.owner);
         Result_.Lease.Attach(this.owner.Invoke(Host_=>${invoke}));
         return Result_;
     }`);
 		}
-		else if(!apply)pub.push(`    public ${ret} ${method}(${parameters.join(",")}) => ${hasFunctions?`this.owner.Invoke(Host_=>${invoke})`:o.workerWire?`this.scope.Invoke(() => ${invoke})`:invoke};`);
+		else if(!apply)pub.push(`${hostDocs(api, e, names)}    public ${ret} ${method}(${parameters.join(",")}) => ${hasFunctions?`this.owner.Invoke(Host_=>${invoke})`:o.workerWire?`this.scope.Invoke(() => ${invoke})`:invoke};`);
 		const local = e.parameters.map((p, j) => type(p.type) + " v" + j);
 		const setup=[],flat=[];
 		for(const [j,p] of e.parameters.entries())
@@ -132,15 +169,21 @@ public sealed class LeanIOException(string declaration,string message):System.IO
 public sealed class WrongContextException():System.InvalidOperationException("Lean IO requires the original process main thread") {}
 public sealed class RuntimeUnavailableException():System.InvalidOperationException("The Lean runtime is unavailable") {}
 ${records.classes?records.classes+"\n":""}public static class Api {
-    public static Bound${g} BindHosts${g}() ${constraints} => new(HostContract.Bind(${gens.map(n => "typeof(" + n + ")").join(",")}));${hasFunctions?"\n    public static void DrainHostCloses() => HostFunctionReleases.Drain();":""}${worker?"\n"+worker.staticPub.join("\n"):""}
+    /// <summary>Connect Lean to your C# classes on the process main thread.</summary>
+${gens.map((t, i) => '    /// <typeparam name="' + t + '">Your implementation of ' + editorText(ir.types[i].name) + '. See the package README for required members.</typeparam>').join("\n")}
+    /// <returns>A binding to keep open while you use these classes from Lean.</returns>
+    public static Bound${g} BindHosts${g}() ${constraints} => new(HostContract.Bind(${gens.map(n => "typeof(" + n + ")").join(",")}));${hasFunctions?"\n    /// <summary>Release abandoned functions on the process main thread.</summary>\n    public static void DrainHostCloses() => HostFunctionReleases.Drain();":""}${worker?"\n"+worker.staticPub.join("\n"):""}
 }
+/// <summary>Dispose this binding when finished. Your C# objects remain yours to use.</summary>
 public sealed class Bound${g} : System.IDisposable ${constraints} {
     ${hasFunctions?`private readonly HostFunctionOwner owner;${worker?"\n    private readonly HostTaskScope scope=new();":""}
     private HostMembers Binding => owner.Binding;
     internal Bound(HostMembers value) { owner=new(value${worker?",scope.CheckDisposal,scope.Dispose":""}); }
+    /// <summary>Close this binding and invalidate its returned functions without disposing your C# objects.</summary>
     public void Dispose() => owner.Dispose();`:`private HostMembers? binder;${worker?"\n    private readonly HostTaskScope scope=new();":""}
     private HostMembers Binding => binder ?? throw new System.ObjectDisposedException("CLR host binding");
     internal Bound(HostMembers value) { global::${assembly}.Wire.Control(value,-2); binder=value; }
+    /// <summary>Close this binding without disposing your C# objects.</summary>
     public void Dispose() { ${finish} }`}
 ${[...pub,...worker?.boundPub??[]].join("\n")}
 }

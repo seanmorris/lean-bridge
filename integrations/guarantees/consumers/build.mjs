@@ -6,6 +6,7 @@ import { buildCanonicalProject } from "../../../src/build/canonical-build.mjs";
 import { canonicalJson } from "../../../src/capsule/node.mjs";
 import { saveLakeFile } from "../../../tests/helpers/lake-workspace.mjs";
 import { retainPackageSetEvidence } from "../../../tests/helpers/package-set.mjs";
+import { prepareNativeHostFixture } from "../../../tests/helpers/native-host-import-check.mjs";
 import { nativeRecursiveReviewedIr } from "../../../tests/helpers/native-recursive-reviewed.mjs";
 import {
 	mutualCheckedRecordFixtureRoot, mutualCheckedRecordConfiguration, mutualCheckedRecordReview
@@ -50,7 +51,7 @@ if(["cargo", "c", "cpp"].includes(target) && !handoff) supported.push("dials");
 if(target === "c" && !handoff) supported.push("pulse", "capacity", "parties");
 if(["c", "cpp", "nuget"].includes(target)) supported.push("recursive");
 if(target === "cpp") supported.push("borrow", "transfer", "callbacksubtypes", "pulse");
-if(target === "nuget") supported.push("dials", "pulse", "borrow", "transfer", "callbacksubtypes", "mutualcheckedrecords");
+if(target === "nuget") supported.push("workshop", "workers", "gauge", "dials", "pulse", "borrow", "transfer", "callbacksubtypes", "mutualcheckedrecords");
 if(selected.some(name => !supported.includes(name))) throw new TypeError("Choose from: " + supported.join(", "));
 let callbackIr;
 for(const route of ["ordinary", "reviewed"])
@@ -61,7 +62,44 @@ for(const route of ["ordinary", "reviewed"])
 		const projectRoot = join(base, "project"), outputRoot = join(base, "release");
 		const configPath = "lean-bridge.exports.json";
 		let config, review;
-		if(name === "mutualcheckedrecords")
+		if(["workshop", "workers", "gauge"].includes(name))
+		{
+			await prepareNativeHostFixture(projectRoot, "dotnet");
+			await copyFile("LICENSE", join(projectRoot, "LICENSE"));
+			config = await read(join(projectRoot, configPath));
+			if(name === "gauge")
+			{
+				await copyFile("tests/fixtures/dotnet-host-record/Workshop.lean", join(projectRoot, "Workshop.lean"));
+				config.exports = ["Gauge.createPair", "Gauge.flip", "Gauge.sumRead", "Gauge.choose", "Gauge.duplicateSample"];
+			}
+			else
+			{
+				const source = await readFile("tests/fixtures/c-host-closures/Closures.lean", "utf8");
+				await saveLakeFile(projectRoot, "Closures.lean", source.replaceAll("LeanBridge.Host.C", "LeanBridge.Host.Dotnet"));
+				config.modules.push("Closures");
+				config.exports.push("Closures.remember", "Closures.reader", "Closures.identityReader");
+				if(name === "workers")
+				{
+					await copyFile("tests/fixtures/dotnet-host-workers/Workers.lean", join(projectRoot, "Workers.lean"));
+					config.modules.push("Workers");
+					config.taskExports = ["Closures.echoBox", "Workers.relay"];
+					config.taskIOErrors = ["Workers.relay"];
+					config.exports.push(...config.taskExports);
+				}
+				const lake = await readFile(join(projectRoot, "lakefile.toml"), "utf8");
+				const libs = config.modules.slice(1).map(module => '\n[[lean_lib]]\nname = "' + module + '"\n');
+				await saveLakeFile(projectRoot, "lakefile.toml", lake + libs.join(""));
+			}
+			if(reviewed)
+			{
+				delete config.exports;
+				review = await read(join(root, "ordinary", name, "release/binding-ir.json"));
+				if(name !== "gauge")
+					review.declarations.find(d => d.name === "remember").documentation.summary
+						= "Remember this object. Invoke the returned function to get the same object back.";
+			}
+		}
+		else if(name === "mutualcheckedrecords")
 		{
 			await cp(mutualCheckedRecordFixtureRoot, projectRoot, { recursive: true });
 			config = mutualCheckedRecordConfiguration(route);

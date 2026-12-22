@@ -514,6 +514,9 @@ with nullable warnings treated as errors. The [client](Intervals.cs)
 checks nested error paths, copy limits, and recovery. It also tries to
 bypass the constructor. The [results](dotnet-intervals-evidence.json)
 record the argument names, archive hashes, and output for both authoring routes.
+The [offline reader](../../../docs/consume/dotnet.md#read-the-proof-statements-offline)
+prints the four theorem statements and their axioms without loading the
+library. The runner compares that output with the claims in each package.
 
 ## Check fixed-width integers in C#
 
@@ -614,6 +617,26 @@ with the declaration in its package. [Dials](DialsChecks.cs) counts opens,
 pulls, and closes. [Pulse](PulseChecks.cs) checks repeat awaits, cancellation,
 and the difference between an error value and a failed pull. The
 [results](dotnet-delivery-evidence.json) include the output of both examples.
+
+## Pass C# objects to Lean
+
+Use .NET 8 on Linux x86-64. Start with an empty output directory:
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/dotnet-host
+node "$clients/build.mjs" "$out" nuget workshop gauge workers
+node "$clients/dotnet-host.mjs" "$out"
+```
+
+The [runner](dotnet-host.mjs) installs each package in a separate project.
+All three use the same namespace, `LeanBridge.Workshop`. The
+[class examples](../../../docs/consume/dotnet.md#let-lean-call-your-c-class)
+show which changes Lean sees through a shared reference and which bytes
+it copies. Gauge prints `42` and then `7`. The clients also check null
+arguments, calls after disposal, and cancellation while another callback
+is active. Compare the [recorded results](dotnet-host-evidence.json)
+with each run.
 
 ## Check intervals in Rust
 

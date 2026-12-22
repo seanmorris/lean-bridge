@@ -201,6 +201,11 @@ Compare a [C# cursor](consume/dotnet.md#pull-items-synchronously) with an
 [asynchronous stream](consume/dotnet.md#await-tasks-and-pull-streams).
 The tooltips explain when each opens and how to stop reading early.
 
+The [C# class examples](consume/dotnet.md#let-lean-call-your-c-class) show
+what happens to your objects when you close a binding. You can also
+[read the interval proof statements offline](consume/dotnet.md#read-the-proof-statements-offline)
+from the NuGet archive.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.
