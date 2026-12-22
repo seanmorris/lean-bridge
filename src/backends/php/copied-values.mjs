@@ -88,7 +88,12 @@ const copiedDefaultLines = (model, fn) => fn.parameters.flatMap(
 	}
 );
 
-const checkedInputs = model => {
+/**
+ * Render factories for copied calls with a validation-only entry point.
+ *
+ * @param model - Copied PHP projection with public names.
+ */
+export const checkedInputs = model => {
 	const parent = "\\" + model.namespace + "\\";
 	const names = new Set(["Bytes", ...model.branches, ...model.surface.copies.map(copy => copy.publicName)]);
 	const qualify = type => type.replace(/[\\\w]+/gu, part => names.has(part) ? parent + part : part);
@@ -109,10 +114,15 @@ const checkedInputs = model => {
 	return classes.length ? "\nnamespace " + model.namespace + "\\Checked;\n\n" + classes.join("\n\n") + "\n" : "";
 };
 
-const issueReader = String.raw`
+/**
+ * Validate structured failures before exposing their paths to application code.
+ *
+ * @param ffi - Read a native pointer instead of a PHP string.
+ */
+export const issueReader = (ffi = true) => String.raw`
     private static function issue(int $status, mixed $pointer, int $arity, array $labels): ?array {
-        if ($pointer === null || (!is_string($pointer) && \FFI::isNull($pointer))) return null;
-        $json = is_string($pointer) ? $pointer : \FFI::string($pointer);
+        ${ffi ? String.raw`if ($pointer === null || (!is_string($pointer) && \FFI::isNull($pointer))) return null;
+        $json = is_string($pointer) ? $pointer : \FFI::string($pointer);` : "$json = $pointer;"}
         $invalid = new \UnexpectedValueException('Invalid native input diagnostic');
         if ($status !== 1 || strlen($json) > 65536) throw $invalid;
         $data = json_decode($json, false, 8, JSON_THROW_ON_ERROR);
@@ -139,14 +149,22 @@ const issueReader = String.raw`
     }`;
 
 const hasChecks = model => model.surface.functions.some(fn => phpCheckedSymbol(model, fn));
-const nativeMethods = (model, fn, index) => {
-	const checked = phpCheckedSymbol(model, fn);
+/**
+ * Restrict the diagnostic reader to codes and fields selected by the author.
+ *
+ * @param fn - Function descriptor containing the rejection labels.
+ */
+export const issueLabels = fn => {
 	const labels = fn.declaration.source.extensions["lean-lang.org/rejections"] ?? [];
 	const reasons = labels.map(row => "[" + phpString(row.code) + ", " + phpString(row.field) + "]");
+	return "[" + reasons.join(", ") + "]";
+};
+const nativeMethods = (model, fn, index) => {
+	const checked = phpCheckedSymbol(model, fn);
 	const call = { name: "call" + index, symbol: fn.name
 		, parameters: fn.declaration.parameters
 		, result: fn.declaration.result, checked
-		, labels: "[" + reasons.join(", ") + "]" };
+		, labels: issueLabels(fn) };
 	const method = phpNativeCall(model, call);
 	return !checked ? method : method + "\n" + phpNativeCall(model, { ...call, name: "probe" + index, probe: true });
 };
@@ -241,7 +259,7 @@ CDEFS;
     }
 ${copiedPhpConversions(model)}
 
-${phpCallableRuntime(model)}${hasChecks(model) ? issueReader : ""}
+${phpCallableRuntime(model)}${hasChecks(model) ? issueReader() : ""}
 ${model.surface.functions.map((fn, index) => nativeMethods(model, fn, index)).join("\n\n")}
 }
 `;

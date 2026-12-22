@@ -137,6 +137,40 @@ function. It then calls the same returned function with an integer.
 The [results](php-extension-evidence.json) identify the extension, runtime,
 and callers. These tests use the Alpha extension, not the FFI packages above.
 
+## Check PHP-Wasm in Node and Chromium
+
+Use the PHP-Wasm build environment with the configured PHP headers, shared
+runtime, and Emscripten 3.1.68. Set `LEAN_BRIDGE_PHP_WASM_HOST` to the installed
+`php-wasm` 0.1.0 directory. The consumer needs Node 22, Composer, PHP CLI,
+and Chromium. It doesn’t compile Lean.
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/php-wasm-example
+node "$clients/build.mjs" "$out" php-wasm intervals borrow transfer
+for route in ordinary reviewed; do
+  for example in intervals borrow transfer; do
+    node "$clients/php-wasm.mjs" "$out/$route/$example/release" "$route" "$example"
+  done
+done
+```
+
+The [runner](php-wasm.mjs) installs local npm and Composer archives offline.
+It moves the application before executing it, so the program cannot rely on
+paths from the build. Node and Chromium each run the embedded PHP files and
+the Composer installation. Each combination runs twice, with both startup
+and lazy loading and with weak and strict callers.
+
+The [interval client](php-intervals.php) changes a row by reference after
+validation. The saved input must still give the original widths. The 32-bit
+caller also calculates a width of 4,294,967,296 using `BigInteger`.
+The [interval results](php-wasm-intervals-evidence.json) identify the package,
+caller, and nested rejection path for each author route. This example uses
+copied values. Don’t assume recursive graphs or packages that also export
+callbacks include the same checked factories.
+The [ownership client](php-ownership.php) checks which ticket is still usable
+after a failed transfer, a successful transfer, and cleanup.
+
 ## Run the npm packages in a browser
 
 With the repository’s Playwright browsers and system dependencies installed, run:

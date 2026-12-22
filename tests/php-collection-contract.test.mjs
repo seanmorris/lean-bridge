@@ -92,6 +92,12 @@ test("PHP and C select the same checked inputs for bounds stored on nominal fiel
 	const calls = generateCopiedNativeCalls(model, surface);
 	const symbols = text => [...text.matchAll(/\b(lb_checked_[a-f0-9]{24})\(/gu)].map(m => m[1]);
 	const ffi = symbols(files["src/Internal/Native.php"]);
+	const zend = generateCopiedPhpZendAdapter(model.bindingIr);
+	const extension = Object.keys(zend).find(path => path.startsWith("extension/"));
+	assert.deepEqual(new Set(symbols(zend[extension])), new Set(symbols(calls)));
+	assert.match(zend["src/Api.php"], /final class Tile_sumInput/u);
+	assert.doesNotMatch(zend["src/Api.php"], /Make_shapeInput/u);
+	assert.doesNotMatch(zend["src/Internal/Native.php"], /FFI/u);
 	assert.equal(new Set(ffi).size, 12);
 	assert.deepEqual(new Set(ffi), new Set(symbols(calls)));
 	assert.match(files["src/Api.php"], /final class Tile_sumInput/u);
@@ -108,6 +114,7 @@ test("checked calls expose only constrained inputs and reject malformed diagnost
 		t.after(() => rm(root, { recursive: true, force: true }));
 		const ir = JSON.parse(await readFile("integrations/guarantees/consumers/intervals.binding-ir.json", "utf8"));
 		assert.doesNotMatch(generateCopiedPhpPackage(ir)["src/Api.php"], /WidthInput/u);
+		assert.doesNotMatch(generateCopiedPhpZendAdapter(ir)["src/Api.php"], /WidthInput/u);
 		for(const fn of ir.declarations)
 			fn.source.extensions["lean-lang.org/parameter-names"] = fn.parameters.map(p => p.name);
 		const files = generateCopiedPhpPackage(ir);
@@ -122,7 +129,8 @@ test("checked calls expose only constrained inputs and reject malformed diagnost
 require 'src/Api.php';
 $method = new ReflectionMethod(LeanIntervals\Internal\Native::class, 'issue');
 $read = fn($data, $status = 1) => $method->invoke(null, $status, $data, 2, [['interval.reversed', 'hi']]);
-if ($read(null) !== null) throw new RuntimeException('Missing diagnostic');
+// Only the FFI entry can have a null pointer instead of a diagnostic string.
+if ($argv[1] === 'ffi' && $read(null) !== null) throw new RuntimeException('Missing diagnostic');
 foreach ([
     '[0,"validation.rejected",[],{}]', '[0,"interval.reversed",[0,1,"hi"],{}]',
     '[0,"validation.fin",[],{"bound":"18446744073709551616"}]',
@@ -144,7 +152,15 @@ try { $read('[0,"validation.rejected",[],{}]', 2); }
 catch (UnexpectedValueException $e) { exit(0); }
 throw new RuntimeException('Unexpected status accepted');
 `);
-		await runCopied(php, ["-n", "issue.php"], root);
+		await runCopied(php, ["-n", "issue.php", "ffi"], root);
+		const wasm = join(root, "wasm");
+		const zend = generateCopiedPhpZendAdapter(ir);
+		assert.match(zend["src/Api.php"], /function width\(mixed \$interval\)/u);
+		assert.match(zend["src/Api.php"], /final class WidthsInput/u);
+		assert.doesNotMatch(generateCopiedPhpZendAdapter(ordinary)["src/Api.php"], /function tryCreate/u);
+		for(const file of ["src/Api.php", "src/Internal/Native.php"])
+			await saveLakeFile(wasm, file, zend[file]);
+		await runCopied(php, ["-n", "../issue.php", "zend"], wasm);
 	}
 );
 

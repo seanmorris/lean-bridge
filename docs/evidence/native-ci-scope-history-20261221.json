@@ -828,22 +828,22 @@
       "previousSha256": "532ed2b1d2bae8f4c4d01b1ed97eb9349feac6078bf87289c50ba0f44bbba33c"
     },
     {
-      "currentSha256": "8014f5a284e408e13575fb42d8054356d6508f7b149ac3e164bac17710784e5a",
+      "currentSha256": "5d3f2eab309bebb63afc3ed1d6aab5f93692051a13202070b300782bf8c207e6",
       "edits": [
         {
-          "current": "### Read a function signature in your editor\n\nIn the native `lean-bridge/onboarding-small` example, hover over `add` or open\n`vendor/lean-bridge/onboarding-small/src/Api.php`. The PHPDoc shows the\nauthor’s description, the Lean source location, and the rule for each input:\nboth numbers must be nonnegative. PHP calls the arguments `$left` and `$right`,\nso you can pass them by name in either order.\n\n```php\n<?php\nrequire __DIR__ . '/vendor/autoload.php';\n\nuse Brick\\Math\\BigInteger;\nuse function LeanOnboardingSmall\\add;\n\necho add(right: BigInteger::of(22), left: BigInteger::of(20)); // 42\n```\n\n`BigInteger` stores integers larger than PHP’s built-in `int`. Passing\n`20` instead of `BigInteger::of(20)` raises a `TypeError` that names `$left`.\nA negative `BigInteger` has the right PHP type but falls outside Lean’s `Nat`,\nso the call raises a `ValueError`. Both checks apply even when strict typing is off.\n\nWhen upgrading, check the installed signature before using named arguments.\nOlder packages may call these parameters `$arg0` and `$arg1`. Positional calls\nwork with both spellings. A `mixed` parameter can still require a specific\ntype: for example, `is_empty` checks for a string so that PHP won’t convert `0` to `\"0\"`.\n\n### Check an interval before calculating its width\n\nIn the native PHP example, an `Interval` holds two numbers. Creating it checks\nthat each endpoint is a natural number. It doesn’t check their order. For\nexample, `10` and `3` are both natural numbers, but an interval starting at\n`10` can’t end at `3`.\n\nThe ordinary `width($interval)` call checks the order and throws a\n`LeanBridgeError` if the interval is reversed. If you want to show a form error\nbefore calculating the width, use the same package’s `Checked` namespace:\n\n```php\n<?php\nrequire __DIR__ . '/vendor/autoload.php';\n\nuse Brick\\Math\\BigInteger;\nuse LeanIntervals\\{Interval, LeanBridgeError};\nuse LeanIntervals\\Checked\\WidthInput;\n\n$interval = new Interval(BigInteger::of(10), BigInteger::of(3));\n$input = WidthInput::tryCreate($interval);\n\nif ($input instanceof LeanBridgeError) {\n    echo $input->issue['code']; // interval.reversed\n    return;\n}\n\necho $input->run(); // Change the endpoints to 3 and 10 to get 7.\n```\n\n`tryCreate` returns the rejection only when Lean rejects the input. Passing a\nstring instead of an `Interval` still throws a `TypeError`. Use `create` if you\nwant a rejected interval to throw, too.\n\nFor a single reversed interval, `$input->issue['path']` is `['hi']`. For\n`WidthsInput::tryCreate($rows)`, a path of `[1, 2, 'hi']` points to the upper\nendpoint of the third interval in the second row. Both indexes start at zero.\nYour application supplies the wording shown to the user.\n\nOn success, `run()` uses the saved inputs even if you change the original rows.\nIt checks them again when calling Lean. The [installed examples](../integrations/guarantees/consumers/README.md#check-intervals-with-native-php)\ncover the ordinary and reviewed native FFI packages. Check your package for\nthe `Checked` namespace before using it with another transport.\n\n### Check a callback before passing it to Lean\n\nSuppose a PHP function has to return a positive integer. You can check a\nfallback value right away. You can’t check the function’s reply until the\nfunction runs. The native FFI example separates those two decisions:\n\n```php\n<?php\nrequire __DIR__ . '/vendor/autoload.php';\n\nuse Brick\\Math\\BigInteger;\nuse LeanCallbacksubtypes\\LeanBridgeError;\nuse LeanCallbacksubtypes\\Checked\\CallHostInput;\nuse function LeanCallbacksubtypes\\with_recovery;\n\n$reply = fn(BigInteger $value) => BigInteger::zero();\n$input = CallHostInput::tryCreate(with_recovery($reply, BigInteger::one()));\nif ($input instanceof LeanBridgeError) {\n    echo $input->issue['code']; // A zero fallback gives validation.callback.recovery.\n    return;\n}\n\ntry {\n    $input->run(); // This is the first time PHP calls $reply.\n} catch (LeanBridgeError $error) {\n    if ($error->issue === null) throw $error;\n    echo $error->issue['code']; // validation.callback.result\n}\n```\n\nLean uses the fallback to finish the failed call. PHP reports the rejection\ninstead of returning the fallback as a successful result. If your function\nthrows, you get the original exception. Change the reply to `$value->plus(1)`\nto make this example return `2`.\n\nFor a function returned by Lean, `validation.closure.argument` identifies\nan input that failed its Lean check. For example, `argument: 0` and\n`path: [1, 'value']` point to the `Some` value at index 1 of\nthe first argument. [Run the installed PHP examples](../integrations/guarantees/consumers/README.md#check-callbacks-with-native-php).\n\n",
+          "current": "### Read a function signature in your editor\n\nIn the native `lean-bridge/onboarding-small` example, hover over `add` or open\n`vendor/lean-bridge/onboarding-small/src/Api.php`. The PHPDoc shows the\nauthor’s description, the Lean source location, and the rule for each input:\nboth numbers must be nonnegative. PHP calls the arguments `$left` and `$right`,\nso you can pass them by name in either order.\n\n```php\n<?php\nrequire __DIR__ . '/vendor/autoload.php';\n\nuse Brick\\Math\\BigInteger;\nuse function LeanOnboardingSmall\\add;\n\necho add(right: BigInteger::of(22), left: BigInteger::of(20)); // 42\n```\n\n`BigInteger` stores integers larger than PHP’s built-in `int`. Passing\n`20` instead of `BigInteger::of(20)` raises a `TypeError` that names `$left`.\nA negative `BigInteger` has the right PHP type but falls outside Lean’s `Nat`,\nso the call raises a `ValueError`. Both checks apply even when strict typing is off.\n\nWhen upgrading, check the installed signature before using named arguments.\nOlder packages may call these parameters `$arg0` and `$arg1`. Positional calls\nwork with both spellings. A `mixed` parameter can still require a specific\ntype: for example, `is_empty` checks for a string so that PHP won’t convert `0` to `\"0\"`.\n\n### Check an interval before calculating its width\n\nIn this example, an `Interval` holds two numbers. Creating it checks\nthat each endpoint is a natural number. It doesn’t check their order. For\nexample, `10` and `3` are both natural numbers, but an interval starting at\n`10` can’t end at `3`.\n\nThe ordinary `width($interval)` call checks the order and throws a\n`LeanBridgeError` if the interval is reversed. If you want to show a form error\nbefore calculating the width, use the same package’s `Checked` namespace:\n\n```php\n<?php\nrequire __DIR__ . '/vendor/autoload.php';\n\nuse Brick\\Math\\BigInteger;\nuse LeanIntervals\\{Interval, LeanBridgeError};\nuse LeanIntervals\\Checked\\WidthInput;\n\n$interval = new Interval(BigInteger::of(10), BigInteger::of(3));\n$input = WidthInput::tryCreate($interval);\n\nif ($input instanceof LeanBridgeError) {\n    echo $input->issue['code']; // interval.reversed\n    return;\n}\n\necho $input->run(); // Change the endpoints to 3 and 10 to get 7.\n```\n\n`tryCreate` returns the rejection only when Lean rejects the input. Passing a\nstring instead of an `Interval` still throws a `TypeError`. Use `create` if you\nwant a rejected interval to throw, too.\n\nFor a single reversed interval, `$input->issue['path']` is `['hi']`. For\n`WidthsInput::tryCreate($rows)`, a path of `[1, 2, 'hi']` points to the upper\nendpoint of the third interval in the second row. Both indexes start at zero.\nYour application supplies the wording shown to the user.\n\nOn success, `run()` uses the saved inputs even if you change the original rows.\nIt checks them again when calling Lean.\n\nThe [native PHP client](../integrations/guarantees/consumers/README.md#check-intervals-with-native-php)\nuses Composer. With [PHP-Wasm](#ordinary-php-wasm-packages), load the descriptor\nfirst. If it already loaded the embedded PHP files, omit the `require` line.\nBoth versions use `BigInteger` for Lean’s natural numbers. On 32-bit PHP,\nuse `BigInteger::of('4294967296')` for a large endpoint. The quotes keep PHP\nfrom treating the number as a floating-point value.\n\n### Check a callback before passing it to Lean\n\nSuppose a PHP function has to return a positive integer. You can check a\nfallback value right away. You can’t check the function’s reply until the\nfunction runs. The native FFI example separates those two decisions:\n\n```php\n<?php\nrequire __DIR__ . '/vendor/autoload.php';\n\nuse Brick\\Math\\BigInteger;\nuse LeanCallbacksubtypes\\LeanBridgeError;\nuse LeanCallbacksubtypes\\Checked\\CallHostInput;\nuse function LeanCallbacksubtypes\\with_recovery;\n\n$reply = fn(BigInteger $value) => BigInteger::zero();\n$input = CallHostInput::tryCreate(with_recovery($reply, BigInteger::one()));\nif ($input instanceof LeanBridgeError) {\n    echo $input->issue['code']; // A zero fallback gives validation.callback.recovery.\n    return;\n}\n\ntry {\n    $input->run(); // This is the first time PHP calls $reply.\n} catch (LeanBridgeError $error) {\n    if ($error->issue === null) throw $error;\n    echo $error->issue['code']; // validation.callback.result\n}\n```\n\nLean uses the fallback to finish the failed call. PHP reports the rejection\ninstead of returning the fallback as a successful result. If your function\nthrows, you get the original exception. Change the reply to `$value->plus(1)`\nto make this example return `2`.\n\nFor a function returned by Lean, `validation.closure.argument` identifies\nan input that failed its Lean check. For example, `argument: 0` and\n`path: [1, 'value']` point to the `Some` value at index 1 of\nthe first argument. [Run the installed PHP examples](../integrations/guarantees/consumers/README.md#check-callbacks-with-native-php).\n\n",
           "previous": "",
           "start": 5501
         },
         {
           "current": "Look at the PHPDoc before you pass a ticket to a function. In the\n[borrowing example](../integrations/guarantees/consumers/README.md#check-native-php-ownership),\n`retain_ticket` returns a view of `$ticket`. Closing the ticket closes that\nview too. To keep a separate handle, call `$ticket->retain()` before passing\nthe original to `transfer_ticket`. Assigning `$alias = $ticket` gives the same\nobject a second name, so both names stop working after the transfer.\n\n",
           "previous": "",
-          "start": 50863
+          "start": 51074
         },
         {
           "current": "Pass an integer to `makeAdder(base: 2)`. The string `\"2\"` raises `TypeError` even if your file doesn’t enable strict typing. The same rule applies when you call the returned function. If `$adder(value: \"40\")` fails, you can still call `$adder(value: 40)` and get `42`.\n\nWhy does the generated PHP source say `mixed` when your editor shows `int`? In a file without strict typing, PHP can turn a numeric string into an integer before a function sees it. The wrapper keeps the original value until it can check the type and range. PHPDoc and the editor stub describe the required input.\n\nCallback exceptions cross back to the PHP caller. Catch errors at your application boundary and keep cleanup in `finally`.\n",
           "previous": "Generated validators reject incorrect PHP types and out-of-range values. Callback exceptions cross back to the PHP caller. Catch errors at your application boundary and keep cleanup in `finally`.\n",
-          "start": 115274
+          "start": 115485
         }
       ],
       "path": "docs/php.md",
@@ -901,7 +901,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "9eaca69332bc93fcf6fd8fff9111170fa434b603b0b710e7dead7e1f4e178332",
+      "currentSha256": "84ea34a68e17e7a462679e7bfa13d9e317bffaa095f6066f787db1a39a7d27cb",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -974,7 +974,7 @@
           "start": 44076
         },
         {
-          "current": "          \"sha256\": \"8014f5a284e408e13575fb42d8054356d6508f7b149ac3e164bac17710784e5a\"\n",
+          "current": "          \"sha256\": \"5d3f2eab309bebb63afc3ed1d6aab5f93692051a13202070b300782bf8c207e6\"\n",
           "previous": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
           "start": 49941
         },
@@ -1319,7 +1319,7 @@
           "start": 181658
         },
         {
-          "current": "          \"sha256\": \"8014f5a284e408e13575fb42d8054356d6508f7b149ac3e164bac17710784e5a\"\n",
+          "current": "          \"sha256\": \"5d3f2eab309bebb63afc3ed1d6aab5f93692051a13202070b300782bf8c207e6\"\n",
           "previous": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
           "start": 182153
         },
@@ -1354,9 +1354,14 @@
           "start": 183788
         },
         {
-          "current": "          \"sha256\": \"9ac76e1d2f995d94b50fde3dd955a4f4117e7f7d15ed69a340b00d234c5aabd6\"\n",
+          "current": "          \"sha256\": \"75c2d3a461cdd62697696572a285bfb24bab5f6a2ad100a28d3c80aec585b93b\"\n",
           "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
           "start": 183952
+        },
+        {
+          "current": "          \"sha256\": \"26863c91112720f7bee74b87860f88ea00b3ef47157b6d8fa88a8476f165ebc8\"\n",
+          "previous": "          \"sha256\": \"55454378d81352fbe463e30a7f58ea58341c7120d8ad1c92289e77b380b5f63b\"\n",
+          "start": 184629
         },
         {
           "current": "          \"sha256\": \"7fa68028c2947d2af85c4778f2dbeab92db5c95e53dc086238bc49a76c0bbf13\"\n",
@@ -1379,7 +1384,7 @@
           "start": 196553
         },
         {
-          "current": "          \"sha256\": \"8014f5a284e408e13575fb42d8054356d6508f7b149ac3e164bac17710784e5a\"\n",
+          "current": "          \"sha256\": \"5d3f2eab309bebb63afc3ed1d6aab5f93692051a13202070b300782bf8c207e6\"\n",
           "previous": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
           "start": 197052
         },
@@ -1419,9 +1424,14 @@
           "start": 199012
         },
         {
-          "current": "          \"sha256\": \"9ac76e1d2f995d94b50fde3dd955a4f4117e7f7d15ed69a340b00d234c5aabd6\"\n",
+          "current": "          \"sha256\": \"75c2d3a461cdd62697696572a285bfb24bab5f6a2ad100a28d3c80aec585b93b\"\n",
           "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
           "start": 199341
+        },
+        {
+          "current": "          \"sha256\": \"26863c91112720f7bee74b87860f88ea00b3ef47157b6d8fa88a8476f165ebc8\"\n",
+          "previous": "          \"sha256\": \"55454378d81352fbe463e30a7f58ea58341c7120d8ad1c92289e77b380b5f63b\"\n",
+          "start": 199669
         },
         {
           "current": "          \"sha256\": \"1818242f1aed9143edb7c223d1e99becc2a70a99aec6c4ca6dfe9c6516b8c8b3\"\n",
@@ -1429,7 +1439,7 @@
           "start": 204723
         },
         {
-          "current": "          \"sha256\": \"7b6fd1c04c2689c5913f2c425451bcdbe03383e7df0737805d911fc3d18c0bb4\"\n",
+          "current": "          \"sha256\": \"293a2fe012233211bca479365b8b43a08fced09d9ee2265a7884bb88f2b66df7\"\n",
           "previous": "          \"sha256\": \"57f0d4b3c0b80d4c0001af06e3310f8c2f6700e8750b5fbb76fb3a817b553e62\"\n",
           "start": 205531
         },
@@ -1604,9 +1614,14 @@
           "start": 287684
         },
         {
-          "current": "          \"sha256\": \"9ac76e1d2f995d94b50fde3dd955a4f4117e7f7d15ed69a340b00d234c5aabd6\"\n",
+          "current": "          \"sha256\": \"75c2d3a461cdd62697696572a285bfb24bab5f6a2ad100a28d3c80aec585b93b\"\n",
           "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
           "start": 287848
+        },
+        {
+          "current": "          \"sha256\": \"26863c91112720f7bee74b87860f88ea00b3ef47157b6d8fa88a8476f165ebc8\"\n",
+          "previous": "          \"sha256\": \"55454378d81352fbe463e30a7f58ea58341c7120d8ad1c92289e77b380b5f63b\"\n",
+          "start": 288691
         },
         {
           "current": "          \"sha256\": \"7fa68028c2947d2af85c4778f2dbeab92db5c95e53dc086238bc49a76c0bbf13\"\n",
@@ -1659,7 +1674,7 @@
           "start": 300471
         },
         {
-          "current": "          \"sha256\": \"9ac76e1d2f995d94b50fde3dd955a4f4117e7f7d15ed69a340b00d234c5aabd6\"\n",
+          "current": "          \"sha256\": \"75c2d3a461cdd62697696572a285bfb24bab5f6a2ad100a28d3c80aec585b93b\"\n",
           "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
           "start": 300635
         },
@@ -1864,9 +1879,14 @@
           "start": 392231
         },
         {
-          "current": "          \"sha256\": \"9ac76e1d2f995d94b50fde3dd955a4f4117e7f7d15ed69a340b00d234c5aabd6\"\n",
+          "current": "          \"sha256\": \"75c2d3a461cdd62697696572a285bfb24bab5f6a2ad100a28d3c80aec585b93b\"\n",
           "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
           "start": 392395
+        },
+        {
+          "current": "          \"sha256\": \"26863c91112720f7bee74b87860f88ea00b3ef47157b6d8fa88a8476f165ebc8\"\n",
+          "previous": "          \"sha256\": \"55454378d81352fbe463e30a7f58ea58341c7120d8ad1c92289e77b380b5f63b\"\n",
+          "start": 392901
         },
         {
           "current": "          \"sha256\": \"7fa68028c2947d2af85c4778f2dbeab92db5c95e53dc086238bc49a76c0bbf13\"\n",
@@ -1914,7 +1934,7 @@
           "start": 403041
         },
         {
-          "current": "          \"sha256\": \"9ac76e1d2f995d94b50fde3dd955a4f4117e7f7d15ed69a340b00d234c5aabd6\"\n",
+          "current": "          \"sha256\": \"75c2d3a461cdd62697696572a285bfb24bab5f6a2ad100a28d3c80aec585b93b\"\n",
           "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
           "start": 403205
         },
@@ -2229,9 +2249,14 @@
           "start": 485147
         },
         {
-          "current": "          \"sha256\": \"9ac76e1d2f995d94b50fde3dd955a4f4117e7f7d15ed69a340b00d234c5aabd6\"\n",
+          "current": "          \"sha256\": \"75c2d3a461cdd62697696572a285bfb24bab5f6a2ad100a28d3c80aec585b93b\"\n",
           "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
           "start": 485311
+        },
+        {
+          "current": "          \"sha256\": \"26863c91112720f7bee74b87860f88ea00b3ef47157b6d8fa88a8476f165ebc8\"\n",
+          "previous": "          \"sha256\": \"55454378d81352fbe463e30a7f58ea58341c7120d8ad1c92289e77b380b5f63b\"\n",
+          "start": 485817
         },
         {
           "current": "          \"sha256\": \"7fa68028c2947d2af85c4778f2dbeab92db5c95e53dc086238bc49a76c0bbf13\"\n",
@@ -2289,9 +2314,14 @@
           "start": 496705
         },
         {
-          "current": "          \"sha256\": \"9ac76e1d2f995d94b50fde3dd955a4f4117e7f7d15ed69a340b00d234c5aabd6\"\n",
+          "current": "          \"sha256\": \"75c2d3a461cdd62697696572a285bfb24bab5f6a2ad100a28d3c80aec585b93b\"\n",
           "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
           "start": 497034
+        },
+        {
+          "current": "          \"sha256\": \"26863c91112720f7bee74b87860f88ea00b3ef47157b6d8fa88a8476f165ebc8\"\n",
+          "previous": "          \"sha256\": \"55454378d81352fbe463e30a7f58ea58341c7120d8ad1c92289e77b380b5f63b\"\n",
+          "start": 497196
         },
         {
           "current": "          \"sha256\": \"4b7f257d91be968e4c1d66974b776e1950355158f259aaffd60c5f2fa41fa7b4\"\n",
@@ -2349,9 +2379,14 @@
           "start": 506394
         },
         {
-          "current": "          \"sha256\": \"9ac76e1d2f995d94b50fde3dd955a4f4117e7f7d15ed69a340b00d234c5aabd6\"\n",
+          "current": "          \"sha256\": \"75c2d3a461cdd62697696572a285bfb24bab5f6a2ad100a28d3c80aec585b93b\"\n",
           "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
           "start": 506723
+        },
+        {
+          "current": "          \"sha256\": \"26863c91112720f7bee74b87860f88ea00b3ef47157b6d8fa88a8476f165ebc8\"\n",
+          "previous": "          \"sha256\": \"55454378d81352fbe463e30a7f58ea58341c7120d8ad1c92289e77b380b5f63b\"\n",
+          "start": 506885
         },
         {
           "current": "          \"sha256\": \"4b7f257d91be968e4c1d66974b776e1950355158f259aaffd60c5f2fa41fa7b4\"\n",
@@ -2634,9 +2669,14 @@
           "start": 585296
         },
         {
-          "current": "          \"sha256\": \"9ac76e1d2f995d94b50fde3dd955a4f4117e7f7d15ed69a340b00d234c5aabd6\"\n",
+          "current": "          \"sha256\": \"75c2d3a461cdd62697696572a285bfb24bab5f6a2ad100a28d3c80aec585b93b\"\n",
           "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
           "start": 585460
+        },
+        {
+          "current": "          \"sha256\": \"26863c91112720f7bee74b87860f88ea00b3ef47157b6d8fa88a8476f165ebc8\"\n",
+          "previous": "          \"sha256\": \"55454378d81352fbe463e30a7f58ea58341c7120d8ad1c92289e77b380b5f63b\"\n",
+          "start": 585966
         },
         {
           "current": "          \"sha256\": \"7fa68028c2947d2af85c4778f2dbeab92db5c95e53dc086238bc49a76c0bbf13\"\n",
@@ -2694,9 +2734,14 @@
           "start": 595883
         },
         {
-          "current": "          \"sha256\": \"9ac76e1d2f995d94b50fde3dd955a4f4117e7f7d15ed69a340b00d234c5aabd6\"\n",
+          "current": "          \"sha256\": \"75c2d3a461cdd62697696572a285bfb24bab5f6a2ad100a28d3c80aec585b93b\"\n",
           "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
           "start": 596212
+        },
+        {
+          "current": "          \"sha256\": \"26863c91112720f7bee74b87860f88ea00b3ef47157b6d8fa88a8476f165ebc8\"\n",
+          "previous": "          \"sha256\": \"55454378d81352fbe463e30a7f58ea58341c7120d8ad1c92289e77b380b5f63b\"\n",
+          "start": 596374
         },
         {
           "current": "          \"sha256\": \"1818242f1aed9143edb7c223d1e99becc2a70a99aec6c4ca6dfe9c6516b8c8b3\"\n",
@@ -3139,12 +3184,17 @@
           "start": 700487
         },
         {
+          "current": "          \"sha256\": \"26863c91112720f7bee74b87860f88ea00b3ef47157b6d8fa88a8476f165ebc8\"\n",
+          "previous": "          \"sha256\": \"55454378d81352fbe463e30a7f58ea58341c7120d8ad1c92289e77b380b5f63b\"\n",
+          "start": 704673
+        },
+        {
           "current": "          \"sha256\": \"f558bad4771b9ceac8fb5eddfce30c93e93f52c37ecbb40fc8b58ced0920573f\"\n",
           "previous": "          \"sha256\": \"1e16a76a8677eaca28f05e628cb802b2d285fdeb76f7fc0d82f2009a1b7b8302\"\n",
           "start": 704836
         },
         {
-          "current": "          \"sha256\": \"9ac76e1d2f995d94b50fde3dd955a4f4117e7f7d15ed69a340b00d234c5aabd6\"\n",
+          "current": "          \"sha256\": \"75c2d3a461cdd62697696572a285bfb24bab5f6a2ad100a28d3c80aec585b93b\"\n",
           "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
           "start": 705000
         },
@@ -3174,7 +3224,7 @@
           "start": 718740
         },
         {
-          "current": "          \"sha256\": \"9ac76e1d2f995d94b50fde3dd955a4f4117e7f7d15ed69a340b00d234c5aabd6\"\n",
+          "current": "          \"sha256\": \"75c2d3a461cdd62697696572a285bfb24bab5f6a2ad100a28d3c80aec585b93b\"\n",
           "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
           "start": 718904
         },
@@ -3187,6 +3237,11 @@
           "current": "          \"sha256\": \"4b7f257d91be968e4c1d66974b776e1950355158f259aaffd60c5f2fa41fa7b4\"\n",
           "previous": "          \"sha256\": \"5ba2c2f86c81db1435cfc0c7b78844312f3d0b4164056809f58899ac0ff7f797\"\n",
           "start": 719561
+        },
+        {
+          "current": "          \"sha256\": \"26863c91112720f7bee74b87860f88ea00b3ef47157b6d8fa88a8476f165ebc8\"\n",
+          "previous": "          \"sha256\": \"55454378d81352fbe463e30a7f58ea58341c7120d8ad1c92289e77b380b5f63b\"\n",
+          "start": 719723
         },
         {
           "current": "          \"sha256\": \"1818242f1aed9143edb7c223d1e99becc2a70a99aec6c4ca6dfe9c6516b8c8b3\"\n",
@@ -3319,6 +3374,11 @@
           "start": 828888
         },
         {
+          "current": "          \"sha256\": \"26863c91112720f7bee74b87860f88ea00b3ef47157b6d8fa88a8476f165ebc8\"\n",
+          "previous": "          \"sha256\": \"55454378d81352fbe463e30a7f58ea58341c7120d8ad1c92289e77b380b5f63b\"\n",
+          "start": 829224
+        },
+        {
           "current": "          \"sha256\": \"8a812d1d6bb822f5ff86b6c4cb778c42f2336ee376047ec9ac366aab29c1abff\"\n",
           "previous": "          \"sha256\": \"46ac8db882f1590131f03984c20eb713553203c1a7f37a9a6451321fa5704263\"\n",
           "start": 831047
@@ -3409,7 +3469,7 @@
           "start": 868165
         },
         {
-          "current": "          \"sha256\": \"9ac76e1d2f995d94b50fde3dd955a4f4117e7f7d15ed69a340b00d234c5aabd6\"\n",
+          "current": "          \"sha256\": \"75c2d3a461cdd62697696572a285bfb24bab5f6a2ad100a28d3c80aec585b93b\"\n",
           "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
           "start": 868494
         },
@@ -3417,6 +3477,11 @@
           "current": "          \"sha256\": \"18ee0bf0130f4ab36a62567bc02c586681bf61ecd4d6605671cdd18d11cfd3da\"\n",
           "previous": "          \"sha256\": \"5ff630ea98ef3899b0ad151d7096811a4a24e74534a3f84b4a787eabad58178d\"\n",
           "start": 868663
+        },
+        {
+          "current": "          \"sha256\": \"26863c91112720f7bee74b87860f88ea00b3ef47157b6d8fa88a8476f165ebc8\"\n",
+          "previous": "          \"sha256\": \"55454378d81352fbe463e30a7f58ea58341c7120d8ad1c92289e77b380b5f63b\"\n",
+          "start": 868825
         },
         {
           "current": "          \"sha256\": \"6f6e9d7839dbac9bbbd9dce98083f1cc9bcd6123c33e2051cd419f7be704a3be\"\n",
@@ -3444,7 +3509,7 @@
           "start": 879138
         },
         {
-          "current": "          \"sha256\": \"9ac76e1d2f995d94b50fde3dd955a4f4117e7f7d15ed69a340b00d234c5aabd6\"\n",
+          "current": "          \"sha256\": \"75c2d3a461cdd62697696572a285bfb24bab5f6a2ad100a28d3c80aec585b93b\"\n",
           "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
           "start": 879302
         },
@@ -3744,9 +3809,14 @@
           "start": 1033169
         },
         {
-          "current": "          \"sha256\": \"9ac76e1d2f995d94b50fde3dd955a4f4117e7f7d15ed69a340b00d234c5aabd6\"\n",
+          "current": "          \"sha256\": \"75c2d3a461cdd62697696572a285bfb24bab5f6a2ad100a28d3c80aec585b93b\"\n",
           "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
           "start": 1033498
+        },
+        {
+          "current": "          \"sha256\": \"26863c91112720f7bee74b87860f88ea00b3ef47157b6d8fa88a8476f165ebc8\"\n",
+          "previous": "          \"sha256\": \"55454378d81352fbe463e30a7f58ea58341c7120d8ad1c92289e77b380b5f63b\"\n",
+          "start": 1034341
         },
         {
           "current": "          \"sha256\": \"8a812d1d6bb822f5ff86b6c4cb778c42f2336ee376047ec9ac366aab29c1abff\"\n",
@@ -4059,7 +4129,7 @@
           "start": 1150852
         },
         {
-          "current": "          \"sha256\": \"9ac76e1d2f995d94b50fde3dd955a4f4117e7f7d15ed69a340b00d234c5aabd6\"\n",
+          "current": "          \"sha256\": \"75c2d3a461cdd62697696572a285bfb24bab5f6a2ad100a28d3c80aec585b93b\"\n",
           "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
           "start": 1151016
         },
@@ -4077,6 +4147,11 @@
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "previous": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
           "start": 1157379
+        },
+        {
+          "current": "          \"sha256\": \"26863c91112720f7bee74b87860f88ea00b3ef47157b6d8fa88a8476f165ebc8\"\n",
+          "previous": "          \"sha256\": \"55454378d81352fbe463e30a7f58ea58341c7120d8ad1c92289e77b380b5f63b\"\n",
+          "start": 1159081
         },
         {
           "current": "          \"sha256\": \"dab345f97257e9f03cabdbce51af7a6883903d62fd0f058a47428c57c8beecab\"\n",
@@ -4534,7 +4609,7 @@
           "start": 1329631
         },
         {
-          "current": "          \"sha256\": \"8014f5a284e408e13575fb42d8054356d6508f7b149ac3e164bac17710784e5a\"\n",
+          "current": "          \"sha256\": \"5d3f2eab309bebb63afc3ed1d6aab5f93692051a13202070b300782bf8c207e6\"\n",
           "previous": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
           "start": 1329931
         },
@@ -4609,7 +4684,7 @@
           "start": 1355479
         },
         {
-          "current": "          \"sha256\": \"8014f5a284e408e13575fb42d8054356d6508f7b149ac3e164bac17710784e5a\"\n",
+          "current": "          \"sha256\": \"5d3f2eab309bebb63afc3ed1d6aab5f93692051a13202070b300782bf8c207e6\"\n",
           "previous": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
           "start": 1355779
         },
@@ -4674,7 +4749,7 @@
           "start": 1379946
         },
         {
-          "current": "          \"sha256\": \"9ac76e1d2f995d94b50fde3dd955a4f4117e7f7d15ed69a340b00d234c5aabd6\"\n",
+          "current": "          \"sha256\": \"75c2d3a461cdd62697696572a285bfb24bab5f6a2ad100a28d3c80aec585b93b\"\n",
           "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
           "start": 1380110
         },
@@ -4722,6 +4797,11 @@
           "current": "          \"sha256\": \"dcaecdb7db7fcc545f7d59473974ee94e378f331efb9e471f8ff31a7ef9ae677\"\n",
           "previous": "          \"sha256\": \"c6d838d56124cd33531ad92687e1013817cdd424547838c97dd726bc0ed2cc54\"\n",
           "start": 1400005
+        },
+        {
+          "current": "          \"sha256\": \"26863c91112720f7bee74b87860f88ea00b3ef47157b6d8fa88a8476f165ebc8\"\n",
+          "previous": "          \"sha256\": \"55454378d81352fbe463e30a7f58ea58341c7120d8ad1c92289e77b380b5f63b\"\n",
+          "start": 1400511
         },
         {
           "current": "          \"sha256\": \"dab345f97257e9f03cabdbce51af7a6883903d62fd0f058a47428c57c8beecab\"\n",
@@ -4774,7 +4854,7 @@
           "start": 1428642
         },
         {
-          "current": "          \"sha256\": \"8014f5a284e408e13575fb42d8054356d6508f7b149ac3e164bac17710784e5a\"\n",
+          "current": "          \"sha256\": \"5d3f2eab309bebb63afc3ed1d6aab5f93692051a13202070b300782bf8c207e6\"\n",
           "previous": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
           "start": 1429159
         },
@@ -5244,7 +5324,7 @@
           "start": 1511790
         },
         {
-          "current": "          \"sha256\": \"9ac76e1d2f995d94b50fde3dd955a4f4117e7f7d15ed69a340b00d234c5aabd6\"\n",
+          "current": "          \"sha256\": \"75c2d3a461cdd62697696572a285bfb24bab5f6a2ad100a28d3c80aec585b93b\"\n",
           "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
           "start": 1512471
         },
@@ -8744,7 +8824,7 @@
       "previousSha256": "60351667632751e3b478e19e173d40251dfbf7dd77a26f1a453f6e283fff99a0"
     },
     {
-      "currentSha256": "9ac76e1d2f995d94b50fde3dd955a4f4117e7f7d15ed69a340b00d234c5aabd6",
+      "currentSha256": "75c2d3a461cdd62697696572a285bfb24bab5f6a2ad100a28d3c80aec585b93b",
       "edits": [
         {
           "current": "import { parameterNamesKey } from \"../../binding-ir/public-parameters.mjs\";\nimport { phpOverview } from \"./copied-names.mjs\";\nimport { checkedClass, inputName, withIssue } from \"./checked-inputs.mjs\";\n",
@@ -8762,58 +8842,140 @@
           "start": 3347
         },
         {
-          "current": "const checkedInputs = model => {\n\tconst parent = \"\\\\\" + model.namespace + \"\\\\\";\n\tconst names = new Set([\"Bytes\", ...model.branches, ...model.surface.copies.map(copy => copy.publicName)]);\n\tconst qualify = type => type.replace(/[\\\\\\w]+/gu, part => names.has(part) ? parent + part : part);\n\tconst classes = model.surface.functions.flatMap((fn, index) => {\n\t\tif(!phpCheckedSymbol(model, fn)) return [];\n\t\tconst defaults = copiedDefaultLines(model, fn).map(line => \"    \" + line.replaceAll(\"new Some(\", \"new \" + parent + \"Some(\"));\n\t\tconst args = fn.parameters.map(p => \"$\" + p.name).join(\", \");\n\t\tconst params = fn.parameters.map((p, i) => copiedParameterCode(model, fn, p, i)).join(\", \");\n\t\tconst docs = fn.parameters.map((p, i) => {\n\t\t\tconst type = phpValue(model, fn.declaration.parameters[i].type).docType;\n\t\t\treturn \"     * @param \" + qualify(type) + \" $\" + p.name;\n\t\t}).join(\"\\n\");\n\t\tconst result = phpValue(model, fn.declaration.result.type);\n\t\treturn [checkedClass({ fn, parent, params, args, docs, defaults\n\t\t\t, probe: `${parent}Internal\\\\Native::probe${index}(${args})`\n\t\t\t, result: { docType: qualify(result.docType), publicType: qualify(result.publicType) } })];\n\t});\n\treturn classes.length ? \"\\nnamespace \" + model.namespace + \"\\\\Checked;\\n\\n\" + classes.join(\"\\n\\n\") + \"\\n\" : \"\";\n};\n\nconst issueReader = String.raw`\n    private static function issue(int $status, mixed $pointer, int $arity, array $labels): ?array {\n        if ($pointer === null || (!is_string($pointer) && \\FFI::isNull($pointer))) return null;\n        $json = is_string($pointer) ? $pointer : \\FFI::string($pointer);\n        $invalid = new \\UnexpectedValueException('Invalid native input diagnostic');\n        if ($status !== 1 || strlen($json) > 65536) throw $invalid;\n        $data = json_decode($json, false, 8, JSON_THROW_ON_ERROR);\n        if (!is_array($data) || count($data) !== 4) throw $invalid;\n        [$argument, $code, $path, $params] = $data;\n        if (!is_int($argument) || $argument < 0 || $argument >= $arity || !is_string($code)\n            || !is_array($path) || count($path) > 128 || !$params instanceof \\stdClass) throw $invalid;\n        foreach ($path as $part) {\n            if (is_int($part) && $part >= 0 && $part < 16777216) continue;\n            if (!is_string($part) || !preg_match('/^[a-zA-Z_]\\w*$/D', $part)) throw $invalid;\n        }\n        $parameters = get_object_vars($params);\n        if ($code === 'validation.fin') {\n            $fixed = array_keys($parameters) === ['bound'] && is_string($params->bound)\n                && preg_match('/^(0|[1-9][0-9]*)$/D', $params->bound);\n            $dependent = array_keys($parameters) === ['boundArgument'] && is_int($params->boundArgument)\n                && $params->boundArgument >= 0 && $params->boundArgument < $argument;\n            if (!$fixed && !$dependent) throw $invalid;\n        } elseif ($parameters || ($code !== 'validation.rejected' && !in_array([$code, end($path)], $labels, true))) {\n            throw $invalid;\n        }\n        return ['status' => $status, 'kind' => 'validation', 'code' => $code,\n            'argument' => $argument, 'path' => $path, 'parameters' => $parameters];\n    }`;\n\nconst hasChecks = model => model.surface.functions.some(fn => phpCheckedSymbol(model, fn));\nconst nativeMethods = (model, fn, index) => {\n\tconst checked = phpCheckedSymbol(model, fn);\n\tconst labels = fn.declaration.source.extensions[\"lean-lang.org/rejections\"] ?? [];\n\tconst reasons = labels.map(row => \"[\" + phpString(row.code) + \", \" + phpString(row.field) + \"]\");\n\tconst call = { name: \"call\" + index, symbol: fn.name\n\t\t, parameters: fn.declaration.parameters\n\t\t, result: fn.declaration.result, checked\n\t\t, labels: \"[\" + reasons.join(\", \") + \"]\" };\n\tconst method = phpNativeCall(model, call);\n\treturn !checked ? method : method + \"\\n\" + phpNativeCall(model, { ...call, name: \"probe\" + index, probe: true });\n};\n\n",
+          "current": "/**\n * Render factories for copied calls with a validation-only entry point.\n *\n * @param model - Copied PHP projection with public names.\n */\nexport const checkedInputs = model => {\n\tconst parent = \"\\\\\" + model.namespace + \"\\\\\";\n\tconst names = new Set([\"Bytes\", ...model.branches, ...model.surface.copies.map(copy => copy.publicName)]);\n\tconst qualify = type => type.replace(/[\\\\\\w]+/gu, part => names.has(part) ? parent + part : part);\n\tconst classes = model.surface.functions.flatMap((fn, index) => {\n\t\tif(!phpCheckedSymbol(model, fn)) return [];\n\t\tconst defaults = copiedDefaultLines(model, fn).map(line => \"    \" + line.replaceAll(\"new Some(\", \"new \" + parent + \"Some(\"));\n\t\tconst args = fn.parameters.map(p => \"$\" + p.name).join(\", \");\n\t\tconst params = fn.parameters.map((p, i) => copiedParameterCode(model, fn, p, i)).join(\", \");\n\t\tconst docs = fn.parameters.map((p, i) => {\n\t\t\tconst type = phpValue(model, fn.declaration.parameters[i].type).docType;\n\t\t\treturn \"     * @param \" + qualify(type) + \" $\" + p.name;\n\t\t}).join(\"\\n\");\n\t\tconst result = phpValue(model, fn.declaration.result.type);\n\t\treturn [checkedClass({ fn, parent, params, args, docs, defaults\n\t\t\t, probe: `${parent}Internal\\\\Native::probe${index}(${args})`\n\t\t\t, result: { docType: qualify(result.docType), publicType: qualify(result.publicType) } })];\n\t});\n\treturn classes.length ? \"\\nnamespace \" + model.namespace + \"\\\\Checked;\\n\\n\" + classes.join(\"\\n\\n\") + \"\\n\" : \"\";\n};\n\n/**\n * Validate structured failures before exposing their paths to application code.\n *\n * @param ffi - Read a native pointer instead of a PHP string.\n */\nexport const issueReader = (ffi = true) => String.raw`\n    private static function issue(int $status, mixed $pointer, int $arity, array $labels): ?array {\n        ${ffi ? String.raw`if ($pointer === null || (!is_string($pointer) && \\FFI::isNull($pointer))) return null;\n        $json = is_string($pointer) ? $pointer : \\FFI::string($pointer);` : \"$json = $pointer;\"}\n        $invalid = new \\UnexpectedValueException('Invalid native input diagnostic');\n        if ($status !== 1 || strlen($json) > 65536) throw $invalid;\n        $data = json_decode($json, false, 8, JSON_THROW_ON_ERROR);\n        if (!is_array($data) || count($data) !== 4) throw $invalid;\n        [$argument, $code, $path, $params] = $data;\n        if (!is_int($argument) || $argument < 0 || $argument >= $arity || !is_string($code)\n            || !is_array($path) || count($path) > 128 || !$params instanceof \\stdClass) throw $invalid;\n        foreach ($path as $part) {\n            if (is_int($part) && $part >= 0 && $part < 16777216) continue;\n            if (!is_string($part) || !preg_match('/^[a-zA-Z_]\\w*$/D', $part)) throw $invalid;\n        }\n        $parameters = get_object_vars($params);\n        if ($code === 'validation.fin') {\n            $fixed = array_keys($parameters) === ['bound'] && is_string($params->bound)\n                && preg_match('/^(0|[1-9][0-9]*)$/D', $params->bound);\n            $dependent = array_keys($parameters) === ['boundArgument'] && is_int($params->boundArgument)\n                && $params->boundArgument >= 0 && $params->boundArgument < $argument;\n            if (!$fixed && !$dependent) throw $invalid;\n        } elseif ($parameters || ($code !== 'validation.rejected' && !in_array([$code, end($path)], $labels, true))) {\n            throw $invalid;\n        }\n        return ['status' => $status, 'kind' => 'validation', 'code' => $code,\n            'argument' => $argument, 'path' => $path, 'parameters' => $parameters];\n    }`;\n\nconst hasChecks = model => model.surface.functions.some(fn => phpCheckedSymbol(model, fn));\n/**\n * Restrict the diagnostic reader to codes and fields selected by the author.\n *\n * @param fn - Function descriptor containing the rejection labels.\n */\nexport const issueLabels = fn => {\n\tconst labels = fn.declaration.source.extensions[\"lean-lang.org/rejections\"] ?? [];\n\tconst reasons = labels.map(row => \"[\" + phpString(row.code) + \", \" + phpString(row.field) + \"]\");\n\treturn \"[\" + reasons.join(\", \") + \"]\";\n};\nconst nativeMethods = (model, fn, index) => {\n\tconst checked = phpCheckedSymbol(model, fn);\n\tconst call = { name: \"call\" + index, symbol: fn.name\n\t\t, parameters: fn.declaration.parameters\n\t\t, result: fn.declaration.result, checked\n\t\t, labels: issueLabels(fn) };\n\tconst method = phpNativeCall(model, call);\n\treturn !checked ? method : method + \"\\n\" + phpNativeCall(model, { ...call, name: \"probe\" + index, probe: true });\n};\n\n",
           "previous": "",
           "start": 4013
         },
         {
           "current": " * @param diagnostics - Add details from the native validation companion.\n",
           "previous": "",
-          "start": 8024
+          "start": 8615
         },
         {
           "current": "export const copiedPhpPublicSource = (model, diagnostics = false) => `<?php\n",
           "previous": "export const copiedPhpPublicSource = model => `<?php\n",
-          "start": 8102
+          "start": 8693
         },
         {
           "current": "${phpAliasCatalogDocs(model)}${diagnostics ? withIssue(copiedPhpValues) : copiedPhpValues}\n",
           "previous": "${phpAliasCatalogDocs(model)}${copiedPhpValues}\n",
-          "start": 8234
+          "start": 8825
         },
         {
           "current": "\tconst overview = phpOverview(model.ir, fn.declaration, fn.parameters.map(p => p.name));\n",
           "previous": "",
-          "start": 10090
+          "start": 10681
         },
         {
           "current": "${overview || finDoc(fn, model.ir.types)}${fn.parameters.map((parameter, i) => ` * @param ${phpValue(model, fn.declaration.parameters[i].type).docType} $${parameter.name}${model.surface.aliases.length ? `\\n * @lean-bridge-param ${phpAliasContract(model, fn.declaration.parameters[i].type)} $${parameter.name}` : \"\"}`).join(\"\\n\")}\n",
           "previous": "${finDoc(fn, model.ir.types)}${fn.parameters.map((parameter, i) => ` * @param ${phpValue(model, fn.declaration.parameters[i].type).docType} $${parameter.name}${model.surface.aliases.length ? `\\n * @lean-bridge-param ${phpAliasContract(model, fn.declaration.parameters[i].type)} $${parameter.name}` : \"\"}`).join(\"\\n\")}\n",
-          "start": 10192
+          "start": 10783
         },
         {
-          "current": "${phpCallableRuntime(model)}${hasChecks(model) ? issueReader : \"\"}\n${model.surface.functions.map((fn, index) => nativeMethods(model, fn, index)).join(\"\\n\\n\")}\n",
+          "current": "${phpCallableRuntime(model)}${hasChecks(model) ? issueReader() : \"\"}\n${model.surface.functions.map((fn, index) => nativeMethods(model, fn, index)).join(\"\\n\\n\")}\n",
           "previous": "${phpCallableRuntime(model)}\n${model.surface.functions.map((fn, index) => phpNativeCall(model, { name: `call${index}`, symbol: fn.name, parameters: fn.declaration.parameters, result: fn.declaration.result })).join(\"\\n\\n\")}\n",
-          "start": 12335
+          "start": 12926
         },
         {
           "current": "\tconst files = { \"src/Api.php\": copiedPhpPublicSource(model, hasChecks(model)) + checkedInputs(model)\n",
           "previous": "\tconst files = { \"src/Api.php\": copiedPhpPublicSource(model)\n",
-          "start": 12779
+          "start": 13372
         },
         {
           "current": "\tconst inputs = model.surface.functions.filter(fn => phpCheckedSymbol(model, fn));\n\tif(inputs.length)\n\t{\n\t\tfiles[\"README.md\"] += \"\\n## Check inputs before running a function\\n\\nPass the same arguments to tryCreate as to the ordinary function. If Lean rejects an input, the returned LeanBridgeError has an issue with a code, a zero-based argument number, and a path of field names and indexes. Other errors still throw. Call run() on a successful result. To throw on rejection instead, use create().\\n\\n\";\n\t\tfor(const fn of inputs)\n\t\t\tfiles[\"README.md\"] += `- ${model.namespace}\\\\Checked\\\\${inputName(fn)}::tryCreate for ${fn.publicName}\\n`;\n\t}\n",
           "previous": "",
-          "start": 18644
+          "start": 19237
         },
         {
           "current": "\tfiles[\"binding-manifest.json\"] = canonicalJson({ schemaVersion: 1, generator: { id: \"lean-wasm/php-copied\", version: 1 }, component: model.ir.component.id, bindingIrSha256: hashBindingIr(model.ir), namespace: model.namespace, publicFiles: [\"src/Api.php\"], ...(model.surface.aliases.length ? { aliases: phpCopiedAliases(model) } : {}), exports: [\"Bytes\", \"LeanBridgeError\", ...model.branches, ...model.surface.callbacks.size ? [\"LeanClosure\"] : [], ...model.surface.copies.filter(copy => copy.record).map(copy => copy.publicName), ...model.surface.copies.filter(copy => copy.variant).flatMap(copy => [copy.publicName, ...copy.cases.map(branch => branch.publicName)]), ...model.surface.functions.map(fn => fn.publicName), ...inputs.map(fn => \"Checked\\\\\" + inputName(fn))].map(name => `${model.namespace}\\\\${name}`), files: [...Object.keys(files), \"binding-manifest.json\"], filesSha256: Object.fromEntries(Object.entries(files).map(([path, source]) => [path, sha256(source)])) });\n",
           "previous": "\tfiles[\"binding-manifest.json\"] = canonicalJson({ schemaVersion: 1, generator: { id: \"lean-wasm/php-copied\", version: 1 }, component: model.ir.component.id, bindingIrSha256: hashBindingIr(model.ir), namespace: model.namespace, publicFiles: [\"src/Api.php\"], ...(model.surface.aliases.length ? { aliases: phpCopiedAliases(model) } : {}), exports: [\"Bytes\", \"LeanBridgeError\", ...model.branches, ...model.surface.callbacks.size ? [\"LeanClosure\"] : [], ...model.surface.copies.filter(copy => copy.record).map(copy => copy.publicName), ...model.surface.copies.filter(copy => copy.variant).flatMap(copy => [copy.publicName, ...copy.cases.map(branch => branch.publicName)]), ...model.surface.functions.map(fn => fn.publicName)].map(name => `${model.namespace}\\\\${name}`), files: [...Object.keys(files), \"binding-manifest.json\"], filesSha256: Object.fromEntries(Object.entries(files).map(([path, source]) => [path, sha256(source)])) });\n",
-          "start": 22497
+          "start": 23090
         }
       ],
       "path": "src/backends/php/copied-values.mjs",
       "previousSha256": "98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20"
+    },
+    {
+      "currentSha256": "26863c91112720f7bee74b87860f88ea00b3ef47157b6d8fa88a8476f165ebc8",
+      "edits": [
+        {
+          "current": "import { checkedInputs, copiedPhpPublicSource, issueLabels, issueReader } from \"./copied-values.mjs\";\n",
+          "previous": "import { copiedPhpPublicSource } from \"./copied-values.mjs\";\n",
+          "start": 405
+        },
+        {
+          "current": "import { copiedPhpChecks, phpCheckedSymbol } from \"./copied-conversions.mjs\";\n",
+          "previous": "import { copiedPhpChecks } from \"./copied-conversions.mjs\";\n",
+          "start": 566
+        },
+        {
+          "current": "const zendPhpMethod = (model, transport, library, fn, index, checked) => {\n\tconst render = probe => {\n\t\tconst entry = (probe ? \"probe\" : \"call\") + index;\n\t\tconst output = probe ? \"[\" + fn.parameters.map((_, i) => \"$arg\" + i).join(\", \") + \"]\"\n\t\t\t: `self::from${model.surface.copy(fn.declaration.result.type).index}($output)`;\n\t\tconst failure = checked ? `        if (is_array($output) && isset($output['issue'])) {\n            $issue = self::issue(1, $output['issue'], ${fn.parameters.length}, ${issueLabels(fn)});\n            throw new \\\\${model.namespace}\\\\LeanBridgeError($output['message'], 1, null, $issue);\n        }\n` : \"\";\n\t\tconst inputs = fn.declaration.parameters.map((site, i) => {\n\t\t\tconst c = model.surface.copy(site.type);\n\t\t\t// Keep the checked copy. A caller can change an array element by\n\t\t\t// reference between create() and run().\n\t\t\tconst keep = probe ? `$arg${i} = ` : \"\";\n\t\t\treturn `        $input${i} = self::to${c.index}(${keep}Checks::check${c.index}($arg${i}, $budget));`;\n\t\t}).join(\"\\n\");\n\t\treturn `    public static function ${entry}(${fn.parameters.map((_, i) => `mixed $arg${i}`).join(\", \")}): mixed {\n        $budget = new Budget();\n${inputs}\n        if (!function_exists('${transport}\\\\\\\\${entry}')) {\n            ${library ? `try { \\\\LeanBridge\\\\CopiedPhpWasmV1\\\\Loader::load('${library}', '${transport}\\\\\\\\${entry}'); }\n            catch (\\\\Throwable $error) { throw new \\\\${model.namespace}\\\\LeanBridgeError($error->getMessage(), 0, $error); }` : `throw new \\\\${model.namespace}\\\\LeanBridgeError('The generated Zend transport is not loaded');`}\n        }\n        try { $output = \\\\${transport}\\\\${entry}(${fn.parameters.map((_, i) => `$input${i}`).join(\", \")}); }\n        catch (\\\\Exception $error) { throw new \\\\${model.namespace}\\\\LeanBridgeError($error->getMessage(), $error->getCode(), $error); }\n${checked ? failure : \"\"}        return ${output};\n    }`;\n\t};\n\treturn checked ? render(false) + \"\\n\" + render(true) : render(false);\n};\n\nconst nativePhp = (model, transport, library, checks) => `<?php\n",
+          "previous": "const nativePhp = (model, transport, library) => `<?php\n",
+          "start": 3546
+        },
+        {
+          "current": "${checks.some(Boolean) ? issueReader(false) : \"\"}${model.surface.callbacks.size ? phpZendCallableMethods(model, transport, Boolean(library)) : \"\"}\n${model.surface.functions.map((fn, index) => model.surface.callbacks.size ? phpZendCall(model, transport, library, { name: `call${index}`, entry: `call${index}`, parameters: fn.declaration.parameters, result: fn.declaration.result }) : zendPhpMethod(model, transport, library, fn, index, checks[index])).join(\"\\n\")}\n",
+          "previous": "${model.surface.callbacks.size ? phpZendCallableMethods(model, transport, Boolean(library)) : \"\"}\n${model.surface.functions.map((fn, index) => model.surface.callbacks.size ? phpZendCall(model, transport, library, { name: `call${index}`, entry: `call${index}`, parameters: fn.declaration.parameters, result: fn.declaration.result }) : `    public static function call${index}(${fn.parameters.map((_, i) => `mixed $arg${i}`).join(\", \")}): mixed {\n        $budget = new Budget();\n${fn.declaration.parameters.map((site, i) => { const c = model.surface.copy(site.type); return `        $input${i} = self::to${c.index}(Checks::check${c.index}($arg${i}, $budget));`; }).join(\"\\n\")}\n        if (!function_exists('${transport}\\\\\\\\call${index}')) {\n            ${library ? `try { \\\\LeanBridge\\\\CopiedPhpWasmV1\\\\Loader::load('${library}', '${transport}\\\\\\\\call${index}'); }\n            catch (\\\\Throwable $error) { throw new \\\\${model.namespace}\\\\LeanBridgeError($error->getMessage(), 0, $error); }` : `throw new \\\\${model.namespace}\\\\LeanBridgeError('The generated Zend transport is not loaded');`}\n        }\n        try { $output = \\\\${transport}\\\\call${index}(${fn.parameters.map((_, i) => `$input${i}`).join(\", \")}); }\n        catch (\\\\Exception $error) { throw new \\\\${model.namespace}\\\\LeanBridgeError($error->getMessage(), $error->getCode(), $error); }\n        return self::from${model.surface.copy(fn.declaration.result.type).index}($output);\n    }`).join(\"\\n\")}\n",
+          "start": 6211
+        },
+        {
+          "current": "const zendCalls = (model, checks) => model.surface.functions.map((fn, index) => {\n",
+          "previous": "const zendCalls = model => model.surface.functions.map((fn, index) => {\n",
+          "start": 6682
+        },
+        {
+          "current": "\tconst checked = checks[index];\n\tconst inputs = args.map((type, i) => `${type.aggregate ? \"&\" : \"\"}ctx->input${i}`);\n\tif(!unit) inputs.push(\"&ctx->output\");\n\tinputs.push(\"&ctx->error\");\n\tconst call = checked\n\t\t? `${checked}(NULL, ${inputs.join(\", \")}, ctx->probe, &ctx->issue)`\n\t\t: `${fn.name}(${inputs.join(\", \")})`;\n\tconst declaration = checked ? `extern ${model.surface.prefix}_status ${checked}(${fn.signature}, int, const char **);\\n` : \"\";\n\treturn `${declaration}typedef struct {\n",
+          "previous": "\treturn `typedef struct {\n",
+          "start": 6945
+        },
+        {
+          "current": "  int status;${checked ? \"\\n  int probe;\\n  const char *issue;\" : \"\"}\n",
+          "previous": "  int status;\n",
+          "start": 7599
+        },
+        {
+          "current": "  ctx->status = ${call};\n  if (ctx->status${checked ? \" || ctx->probe\" : \"\"}) return;\n",
+          "previous": "  ctx->status = ${fn.name}(${args.map((type, i) => `${type.aggregate ? \"&\" : \"\"}ctx->input${i}`).concat(unit ? [] : [\"&ctx->output\"]).concat(\"&ctx->error\").join(\", \")});\n  if (ctx->status) return;\n",
+          "start": 8109
+        },
+        {
+          "current": "${checked ? `static void lb_dispatch${index}(INTERNAL_FUNCTION_PARAMETERS, int probe)` : `static ZEND_FUNCTION(lb_call${index})`} {\n",
+          "previous": "static ZEND_FUNCTION(lb_call${index}) {\n",
+          "start": 8439
+        },
+        {
+          "current": "  ZVAL_NULL(return_value);${checked ? \"\\n  ctx->probe = probe;\" : \"\"}\n",
+          "previous": "  ZVAL_NULL(return_value);\n",
+          "start": 9206
+        },
+        {
+          "current": "  ${checked ? `/* Copied Zend results only contain scalars and positional lists.\n     A keyed array carries a rejection, never a successful return value. */\n  if (status == 1 && ctx->issue && !ctx->scope.error) {\n    zend_try {\n      array_init(return_value);\n      add_assoc_string(return_value, \"message\", native_message);\n      add_assoc_string(return_value, \"issue\", ctx->issue);\n    } zend_catch { lb_cleanup${index}(ctx); zend_bailout(); } zend_end_try();\n    lb_cleanup${index}(ctx);\n    return;\n  }\n  ` : \"\"}lb_cleanup${index}(ctx);\n",
+          "previous": "  lb_cleanup${index}(ctx);\n",
+          "start": 10100
+        },
+        {
+          "current": "}${checked ? `\nstatic ZEND_FUNCTION(lb_call${index}) { lb_dispatch${index}(INTERNAL_FUNCTION_PARAM_PASSTHRU, 0); }\nstatic ZEND_FUNCTION(lb_probe${index}) { lb_dispatch${index}(INTERNAL_FUNCTION_PARAM_PASSTHRU, 1); }` : \"\"}`;\n",
+          "previous": "}`;\n",
+          "start": 10914
+        },
+        {
+          "current": "\tconst checks = model.surface.functions.map(fn => integerBits === 32 && !model.surface.callbacks.size && phpCheckedSymbol(model, fn));\n\tconst factories = checks.some(Boolean) ? checkedInputs(model) : \"\";\n\tconst files = { \"src/Api.php\": copiedPhpPublicSource(model, Boolean(factories)) + factories\n\t\t, \"src/Internal/Native.php\": nativePhp(model, transport, integerBits === 32 ? `php8.4-${stem}.so` : null, checks)\n",
+          "previous": "\tconst files = { \"src/Api.php\": copiedPhpPublicSource(model)\n\t\t, \"src/Internal/Native.php\": nativePhp(model, transport, integerBits === 32 ? `php8.4-${stem}.so` : null)\n",
+          "start": 11856
+        },
+        {
+          "current": "${model.surface.callbacks.size ? zendCallableOwners(model) + zendCallableTrampolines(model) + zendCallableCalls(model) : zendCalls(model, checks)}\n",
+          "previous": "${model.surface.callbacks.size ? zendCallableOwners(model) + zendCallableTrampolines(model) + zendCallableCalls(model) : zendCalls(model)}\n",
+          "start": 13063
+        },
+        {
+          "current": "${model.surface.functions.map((_, index) => `  ZEND_NS_NAMED_FE(${JSON.stringify(transport)}, call${index}, zif_lb_call${index}, lb_args${model.surface.callbacks.size ? \"_call\" : \"\"}${index})${checks[index] ? `\n  ZEND_NS_NAMED_FE(${JSON.stringify(transport)}, probe${index}, zif_lb_probe${index}, lb_args${index})` : \"\"}`).join(\"\\n\")}\n",
+          "previous": "${model.surface.functions.map((_, index) => `  ZEND_NS_NAMED_FE(${JSON.stringify(transport)}, call${index}, zif_lb_call${index}, lb_args${model.surface.callbacks.size ? \"_call\" : \"\"}${index})`).join(\"\\n\")}\n",
+          "start": 13475
+        }
+      ],
+      "path": "src/backends/php/copied-zend.mjs",
+      "previousSha256": "55454378d81352fbe463e30a7f58ea58341c7120d8ad1c92289e77b380b5f63b"
     },
     {
       "currentSha256": "4b7f257d91be968e4c1d66974b776e1950355158f259aaffd60c5f2fa41fa7b4",
@@ -10907,7 +11069,7 @@
       "previousSha256": "a06b0fa01d32dcbf543d86f6e31198956cc7a320bb54d57e5b5aba89db9427c7"
     },
     {
-      "currentSha256": "7b6fd1c04c2689c5913f2c425451bcdbe03383e7df0737805d911fc3d18c0bb4",
+      "currentSha256": "293a2fe012233211bca479365b8b43a08fced09d9ee2265a7884bb88f2b66df7",
       "edits": [
         {
           "current": "import { mkdtemp, readFile, rm } from \"node:fs/promises\";\n",
@@ -10925,14 +11087,14 @@
           "start": 898
         },
         {
-          "current": "test(\"PHP and C select the same checked inputs for bounds stored on nominal fields\", () => {\n\tconst model = structuredClone(finRecordCompilerModel());\n\tfor(const fn of model.bindingIr.declarations)\n\t\tfn.source.extensions[\"lean-lang.org/parameter-names\"] = fn.parameters.map(p => p.name);\n\tconst files = generateCopiedPhpPackage(model.bindingIr);\n\tconst surface = compilePrimitiveCSurface(model.bindingIr, {\n\t\twordBits: model.pointerBits, callables: true, structuredCallables: true\n\t\t, compounds: true, lists: true, variants: true\n\t});\n\tconst calls = generateCopiedNativeCalls(model, surface);\n\tconst symbols = text => [...text.matchAll(/\\b(lb_checked_[a-f0-9]{24})\\(/gu)].map(m => m[1]);\n\tconst ffi = symbols(files[\"src/Internal/Native.php\"]);\n\tassert.equal(new Set(ffi).size, 12);\n\tassert.deepEqual(new Set(ffi), new Set(symbols(calls)));\n\tassert.match(files[\"src/Api.php\"], /final class Tile_sumInput/u);\n\tassert.doesNotMatch(files[\"src/Api.php\"], /Make_shapeInput/u);\n\tassert.ok(calls.includes(JSON.stringify('[0,\"validation.fin\",[\"digit\"],{\"bound\":\"5\"}]')));\n\tassert.ok(calls.includes(JSON.stringify('[0,\"validation.fin\",[\"never\",\"value\"],{\"bound\":\"0\"}]')));\n});\n\n",
+          "current": "test(\"PHP and C select the same checked inputs for bounds stored on nominal fields\", () => {\n\tconst model = structuredClone(finRecordCompilerModel());\n\tfor(const fn of model.bindingIr.declarations)\n\t\tfn.source.extensions[\"lean-lang.org/parameter-names\"] = fn.parameters.map(p => p.name);\n\tconst files = generateCopiedPhpPackage(model.bindingIr);\n\tconst surface = compilePrimitiveCSurface(model.bindingIr, {\n\t\twordBits: model.pointerBits, callables: true, structuredCallables: true\n\t\t, compounds: true, lists: true, variants: true\n\t});\n\tconst calls = generateCopiedNativeCalls(model, surface);\n\tconst symbols = text => [...text.matchAll(/\\b(lb_checked_[a-f0-9]{24})\\(/gu)].map(m => m[1]);\n\tconst ffi = symbols(files[\"src/Internal/Native.php\"]);\n\tconst zend = generateCopiedPhpZendAdapter(model.bindingIr);\n\tconst extension = Object.keys(zend).find(path => path.startsWith(\"extension/\"));\n\tassert.deepEqual(new Set(symbols(zend[extension])), new Set(symbols(calls)));\n\tassert.match(zend[\"src/Api.php\"], /final class Tile_sumInput/u);\n\tassert.doesNotMatch(zend[\"src/Api.php\"], /Make_shapeInput/u);\n\tassert.doesNotMatch(zend[\"src/Internal/Native.php\"], /FFI/u);\n\tassert.equal(new Set(ffi).size, 12);\n\tassert.deepEqual(new Set(ffi), new Set(symbols(calls)));\n\tassert.match(files[\"src/Api.php\"], /final class Tile_sumInput/u);\n\tassert.doesNotMatch(files[\"src/Api.php\"], /Make_shapeInput/u);\n\tassert.ok(calls.includes(JSON.stringify('[0,\"validation.fin\",[\"digit\"],{\"bound\":\"5\"}]')));\n\tassert.ok(calls.includes(JSON.stringify('[0,\"validation.fin\",[\"never\",\"value\"],{\"bound\":\"0\"}]')));\n});\n\n",
           "previous": "",
           "start": 4029
         },
         {
-          "current": "\ntest(\"checked calls expose only constrained inputs and reject malformed diagnostics\",\n\t{ skip: !existsSync(php) }, async t => {\n\t\tconst root = await mkdtemp(join(tmpdir(), \"lean-php-checked-\"));\n\t\tt.after(() => rm(root, { recursive: true, force: true }));\n\t\tconst ir = JSON.parse(await readFile(\"integrations/guarantees/consumers/intervals.binding-ir.json\", \"utf8\"));\n\t\tassert.doesNotMatch(generateCopiedPhpPackage(ir)[\"src/Api.php\"], /WidthInput/u);\n\t\tfor(const fn of ir.declarations)\n\t\t\tfn.source.extensions[\"lean-lang.org/parameter-names\"] = fn.parameters.map(p => p.name);\n\t\tconst files = generateCopiedPhpPackage(ir);\n\t\tassert.deepEqual(JSON.parse(files[\"binding-manifest.json\"]).exports.slice(-2),\n\t\t\t[\"LeanIntervals\\\\Checked\\\\WidthInput\", \"LeanIntervals\\\\Checked\\\\WidthsInput\"]);\n\t\tfor(const [file, bytes] of Object.entries(files)) await saveLakeFile(root, file, bytes);\n\t\tconst ordinary = collectionReviewedIr();\n\t\tfor(const fn of ordinary.declarations)\n\t\t\tfn.source.extensions[\"lean-lang.org/parameter-names\"] = fn.parameters.map(p => p.name);\n\t\tassert.doesNotMatch(generateCopiedPhpPackage(ordinary)[\"src/Api.php\"], /function tryCreate/u);\n\t\tawait saveLakeFile(root, \"issue.php\", String.raw`<?php\nrequire 'src/Api.php';\n$method = new ReflectionMethod(LeanIntervals\\Internal\\Native::class, 'issue');\n$read = fn($data, $status = 1) => $method->invoke(null, $status, $data, 2, [['interval.reversed', 'hi']]);\nif ($read(null) !== null) throw new RuntimeException('Missing diagnostic');\nforeach ([\n    '[0,\"validation.rejected\",[],{}]', '[0,\"interval.reversed\",[0,1,\"hi\"],{}]',\n    '[0,\"validation.fin\",[],{\"bound\":\"18446744073709551616\"}]',\n    '[1,\"validation.fin\",[],{\"boundArgument\":0}]'\n] as $wire) {\n    $issue = $read($wire);\n    if ($issue['kind'] !== 'validation' || $issue['status'] !== 1) throw new RuntimeException($wire);\n}\nforeach ([\n    '[0,\"interval.reversed\",[\"lo\"],{}]', '[0,\"other.error\",[\"hi\"],{}]',\n    '[0,\"validation.rejected\",[-1],{}]', '[2,\"validation.rejected\",[],{}]',\n    '[0,\"validation.rejected\",[],{\"private\":\"data\"}]', '[1,\"validation.fin\",[],{\"boundArgument\":1}]',\n    '[1,\"validation.fin\",[],{\"bound\":3}]', '[0,\"validation.rejected\",{},{}]', '[]', '{'\n] as $wire) {\n    try { $read($wire); } catch (UnexpectedValueException|JsonException $e) { continue; }\n    throw new RuntimeException(\"Malformed issue accepted: $wire\");\n}\ntry { $read('[0,\"validation.rejected\",[],{}]', 2); }\ncatch (UnexpectedValueException $e) { exit(0); }\nthrow new RuntimeException('Unexpected status accepted');\n`);\n\t\tawait runCopied(php, [\"-n\", \"issue.php\"], root);\n\t}\n);\n\ntest(\"Shop and Telemetry callers check PHP names and integer widths before loading Lean\",\n\t{ skip: !existsSync(php) }, async t => {\n\t\tconst root = await mkdtemp(join(tmpdir(), \"lean-php-reflection-\"));\n\t\tt.after(() => rm(root, { recursive: true, force: true }));\n\t\tfor(const library of corpusLibraries)\n\t\t{\n\t\t\tconst lean = await readFile(\"tests/fixtures/type-corpus/\"\n\t\t\t\t+ library.module.replaceAll(\".\", \"/\") + \".lean\", \"utf8\");\n\t\t\tfor(const route of [\"ordinary-source\", \"reviewed-ir\"])\n\t\t\t{\n\t\t\t\tconst ir = corpusReviewedIr(library);\n\t\t\t\tfor(const fn of ir.declarations)\n\t\t\t\t{\n\t\t\t\t\t// The two fixtures use simple grouped binders. Compare to the\n\t\t\t\t\t// independent table in the PHP caller, not to generated PHP.\n\t\t\t\t\tconst line = lean.split(\"\\n\").find(s => s.startsWith(\"def \" + fn.name + \" \"));\n\t\t\t\t\tconst names = [...line.matchAll(/\\(([a-zA-Z ]+) :/gu)].flatMap(m => m[1].split(\" \"));\n\t\t\t\t\tassert.equal(names.length, fn.parameters.length, fn.name);\n\t\t\t\t\tfn.source.extensions[\"lean-lang.org/parameter-names\"] = route === \"reviewed-ir\"\n\t\t\t\t\t\t? fn.parameters.map(p => p.name) : names;\n\t\t\t\t}\n\t\t\t\tfor(const [target, generate] of generators)\n\t\t\t\t{\n\t\t\t\t\tconst wasm = target === \"zend32\";\n\t\t\t\t\tconst profile = wasm ? \"php-wasm\" : \"php-native\";\n\t\t\t\t\tconst request = corpusPhpRequest(library, profile);\n\t\t\t\t\tconst source = corpusPhpSource(\"strict\", profile, route, \"named\");\n\t\t\t\t\tawait saveLakeFile(root, \"request.json\", JSON.stringify(request));\n\t\t\t\t\t// Reflect the actual declarations; omit the transport and model\n\t\t\t\t\t// the target width only in the independent expected types.\n\t\t\t\t\tconst api = generate(ir)[\"src/Api.php\"].replace(\"require_once __DIR__ . '/Internal/Native.php';\", \"\");\n\t\t\t\t\tconst reflection = source.split(\"$root = rtrim(__DIR__\")[0]\n\t\t\t\t\t\t.replaceAll(\"PHP_INT_SIZE\", wasm ? \"4\" : \"8\");\n\t\t\t\t\tawait saveLakeFile(root, \"Api.php\", api);\n\t\t\t\t\tawait saveLakeFile(root, \"client.php\", reflection\n\t\t\t\t\t\t+ \"require 'Api.php'; declarations(json_decode(file_get_contents('request.json'), true)); echo 'ok';\");\n\t\t\t\t\tconst result = await runCopied(php, [\"-n\", \"client.php\"], root);\n\t\t\t\t\tassert.equal(result.stdout, \"ok\");\n\t\t\t\t\tassert.equal(result.stderr, \"\");\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n);\n\n",
+          "current": "\ntest(\"checked calls expose only constrained inputs and reject malformed diagnostics\",\n\t{ skip: !existsSync(php) }, async t => {\n\t\tconst root = await mkdtemp(join(tmpdir(), \"lean-php-checked-\"));\n\t\tt.after(() => rm(root, { recursive: true, force: true }));\n\t\tconst ir = JSON.parse(await readFile(\"integrations/guarantees/consumers/intervals.binding-ir.json\", \"utf8\"));\n\t\tassert.doesNotMatch(generateCopiedPhpPackage(ir)[\"src/Api.php\"], /WidthInput/u);\n\t\tassert.doesNotMatch(generateCopiedPhpZendAdapter(ir)[\"src/Api.php\"], /WidthInput/u);\n\t\tfor(const fn of ir.declarations)\n\t\t\tfn.source.extensions[\"lean-lang.org/parameter-names\"] = fn.parameters.map(p => p.name);\n\t\tconst files = generateCopiedPhpPackage(ir);\n\t\tassert.deepEqual(JSON.parse(files[\"binding-manifest.json\"]).exports.slice(-2),\n\t\t\t[\"LeanIntervals\\\\Checked\\\\WidthInput\", \"LeanIntervals\\\\Checked\\\\WidthsInput\"]);\n\t\tfor(const [file, bytes] of Object.entries(files)) await saveLakeFile(root, file, bytes);\n\t\tconst ordinary = collectionReviewedIr();\n\t\tfor(const fn of ordinary.declarations)\n\t\t\tfn.source.extensions[\"lean-lang.org/parameter-names\"] = fn.parameters.map(p => p.name);\n\t\tassert.doesNotMatch(generateCopiedPhpPackage(ordinary)[\"src/Api.php\"], /function tryCreate/u);\n\t\tawait saveLakeFile(root, \"issue.php\", String.raw`<?php\nrequire 'src/Api.php';\n$method = new ReflectionMethod(LeanIntervals\\Internal\\Native::class, 'issue');\n$read = fn($data, $status = 1) => $method->invoke(null, $status, $data, 2, [['interval.reversed', 'hi']]);\n// Only the FFI entry can have a null pointer instead of a diagnostic string.\nif ($argv[1] === 'ffi' && $read(null) !== null) throw new RuntimeException('Missing diagnostic');\nforeach ([\n    '[0,\"validation.rejected\",[],{}]', '[0,\"interval.reversed\",[0,1,\"hi\"],{}]',\n    '[0,\"validation.fin\",[],{\"bound\":\"18446744073709551616\"}]',\n    '[1,\"validation.fin\",[],{\"boundArgument\":0}]'\n] as $wire) {\n    $issue = $read($wire);\n    if ($issue['kind'] !== 'validation' || $issue['status'] !== 1) throw new RuntimeException($wire);\n}\nforeach ([\n    '[0,\"interval.reversed\",[\"lo\"],{}]', '[0,\"other.error\",[\"hi\"],{}]',\n    '[0,\"validation.rejected\",[-1],{}]', '[2,\"validation.rejected\",[],{}]',\n    '[0,\"validation.rejected\",[],{\"private\":\"data\"}]', '[1,\"validation.fin\",[],{\"boundArgument\":1}]',\n    '[1,\"validation.fin\",[],{\"bound\":3}]', '[0,\"validation.rejected\",{},{}]', '[]', '{'\n] as $wire) {\n    try { $read($wire); } catch (UnexpectedValueException|JsonException $e) { continue; }\n    throw new RuntimeException(\"Malformed issue accepted: $wire\");\n}\ntry { $read('[0,\"validation.rejected\",[],{}]', 2); }\ncatch (UnexpectedValueException $e) { exit(0); }\nthrow new RuntimeException('Unexpected status accepted');\n`);\n\t\tawait runCopied(php, [\"-n\", \"issue.php\", \"ffi\"], root);\n\t\tconst wasm = join(root, \"wasm\");\n\t\tconst zend = generateCopiedPhpZendAdapter(ir);\n\t\tassert.match(zend[\"src/Api.php\"], /function width\\(mixed \\$interval\\)/u);\n\t\tassert.match(zend[\"src/Api.php\"], /final class WidthsInput/u);\n\t\tassert.doesNotMatch(generateCopiedPhpZendAdapter(ordinary)[\"src/Api.php\"], /function tryCreate/u);\n\t\tfor(const file of [\"src/Api.php\", \"src/Internal/Native.php\"])\n\t\t\tawait saveLakeFile(wasm, file, zend[file]);\n\t\tawait runCopied(php, [\"-n\", \"../issue.php\", \"zend\"], wasm);\n\t}\n);\n\ntest(\"Shop and Telemetry callers check PHP names and integer widths before loading Lean\",\n\t{ skip: !existsSync(php) }, async t => {\n\t\tconst root = await mkdtemp(join(tmpdir(), \"lean-php-reflection-\"));\n\t\tt.after(() => rm(root, { recursive: true, force: true }));\n\t\tfor(const library of corpusLibraries)\n\t\t{\n\t\t\tconst lean = await readFile(\"tests/fixtures/type-corpus/\"\n\t\t\t\t+ library.module.replaceAll(\".\", \"/\") + \".lean\", \"utf8\");\n\t\t\tfor(const route of [\"ordinary-source\", \"reviewed-ir\"])\n\t\t\t{\n\t\t\t\tconst ir = corpusReviewedIr(library);\n\t\t\t\tfor(const fn of ir.declarations)\n\t\t\t\t{\n\t\t\t\t\t// The two fixtures use simple grouped binders. Compare to the\n\t\t\t\t\t// independent table in the PHP caller, not to generated PHP.\n\t\t\t\t\tconst line = lean.split(\"\\n\").find(s => s.startsWith(\"def \" + fn.name + \" \"));\n\t\t\t\t\tconst names = [...line.matchAll(/\\(([a-zA-Z ]+) :/gu)].flatMap(m => m[1].split(\" \"));\n\t\t\t\t\tassert.equal(names.length, fn.parameters.length, fn.name);\n\t\t\t\t\tfn.source.extensions[\"lean-lang.org/parameter-names\"] = route === \"reviewed-ir\"\n\t\t\t\t\t\t? fn.parameters.map(p => p.name) : names;\n\t\t\t\t}\n\t\t\t\tfor(const [target, generate] of generators)\n\t\t\t\t{\n\t\t\t\t\tconst wasm = target === \"zend32\";\n\t\t\t\t\tconst profile = wasm ? \"php-wasm\" : \"php-native\";\n\t\t\t\t\tconst request = corpusPhpRequest(library, profile);\n\t\t\t\t\tconst source = corpusPhpSource(\"strict\", profile, route, \"named\");\n\t\t\t\t\tawait saveLakeFile(root, \"request.json\", JSON.stringify(request));\n\t\t\t\t\t// Reflect the actual declarations; omit the transport and model\n\t\t\t\t\t// the target width only in the independent expected types.\n\t\t\t\t\tconst api = generate(ir)[\"src/Api.php\"].replace(\"require_once __DIR__ . '/Internal/Native.php';\", \"\");\n\t\t\t\t\tconst reflection = source.split(\"$root = rtrim(__DIR__\")[0]\n\t\t\t\t\t\t.replaceAll(\"PHP_INT_SIZE\", wasm ? \"4\" : \"8\");\n\t\t\t\t\tawait saveLakeFile(root, \"Api.php\", api);\n\t\t\t\t\tawait saveLakeFile(root, \"client.php\", reflection\n\t\t\t\t\t\t+ \"require 'Api.php'; declarations(json_decode(file_get_contents('request.json'), true)); echo 'ok';\");\n\t\t\t\t\tconst result = await runCopied(php, [\"-n\", \"client.php\"], root);\n\t\t\t\t\tassert.equal(result.stdout, \"ok\");\n\t\t\t\t\tassert.equal(result.stderr, \"\");\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n);\n\n",
           "previous": "",
-          "start": 5256
+          "start": 5670
         }
       ],
       "path": "tests/php-collection-contract.test.mjs",

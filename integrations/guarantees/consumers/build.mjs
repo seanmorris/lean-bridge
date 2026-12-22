@@ -1,4 +1,4 @@
-/** @file Build fresh npm or native PHP components from both author routes. Run from the repository root. */
+/** @file Build fresh npm, native PHP, or PHP-Wasm components from both author routes. Run from the repository root. */
 import { copyFile, cp, mkdir, readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { buildCanonicalProject } from "../../../src/build/canonical-build.mjs";
@@ -15,7 +15,7 @@ import {
 } from "../../../tests/helpers/owned-rust-transfer-fixture.mjs";
 
 // Source paths are part of the claim. Native packages capture Intervals.lean,
-// whereas npm captures root/Intervals.lean. Never derive pins from the build under test.
+// whereas npm and PHP-Wasm capture root/Intervals.lean. Never derive pins from the build under test.
 const nativePins = {
 	"Intervals.ordered": "583c307f1cf0fabccecac041d070beebfac72238188dd2712a590978ba99066c"
 	, "Intervals.accepts": "edc41ef1252492997e625d41d785dec232001a80436a2c857b777b56d9ecbbec"
@@ -24,16 +24,19 @@ const nativePins = {
 };
 const root = resolve(process.argv[2]);
 const target = process.argv[3] ?? "npm";
-if(!["npm", "php-native"].includes(target)) throw new TypeError("Expected npm or php-native");
+if(!["npm", "php-native", "php-wasm"].includes(target)) throw new TypeError("Expected npm, php-native, or php-wasm");
 await mkdir(root);
 const owned = {
 	borrow: [ownedRustBorrowSource, ownedRustBorrowConfiguration, ownedRustBorrowReviewedIr]
 	, transfer: [ownedRustTransferSource, ownedRustTransferConfiguration, ownedRustTransferReviewedIr]
 };
 const read = async path => JSON.parse(await readFile(path, "utf8"));
+const examples = ["intervals", "callbacksubtypes", ...Object.keys(owned)];
+const selected = process.argv.length > 4 ? process.argv.slice(4) : examples;
+if(selected.some(name => !examples.includes(name))) throw new TypeError("Unknown example");
 for(const route of ["ordinary", "reviewed"])
 {
-	for(const name of ["intervals", "callbacksubtypes", ...Object.keys(owned)])
+	for(const name of selected)
 	{
 		const reviewed = route === "reviewed", base = join(root, route, name);
 		const projectRoot = join(base, "project"), outputRoot = join(base, "release");
@@ -47,7 +50,7 @@ for(const route of ["ordinary", "reviewed"])
 				const { schemaVersion, modules, targets } = await read(join(projectRoot, configPath));
 				config = { schemaVersion, modules, targets };
 				const file = new URL("intervals.binding-ir.json", import.meta.url);
-				if(target === "npm") await copyFile(file, join(projectRoot, "api.binding-ir.json"));
+				if(target !== "php-native") await copyFile(file, join(projectRoot, "api.binding-ir.json"));
 				else
 				{
 					review = await read(file);
@@ -60,10 +63,14 @@ for(const route of ["ordinary", "reviewed"])
 		{
 			await cp(callbackSubtypeFixture, projectRoot, { recursive: true });
 			config = callbackSubtypeConfiguration(route);
-			if(reviewed) review = callbackSubtypeReviewedIr(await read(
-				join(root, "ordinary", name, "release", target === "npm" ? "bundle/binding/binding-ir.json" : "native/component/binding-ir.json")
-			));
-			if(reviewed && target === "php-native")
+			if(reviewed)
+			{
+				const source = join(root, "ordinary", name, "release");
+				review = callbackSubtypeReviewedIr(target === "php-wasm"
+					? (await read(join(source, "php-wasm/component/model.json"))).bindingIr
+					: await read(join(source, target === "npm" ? "bundle/binding/binding-ir.json" : "native/component/binding-ir.json")));
+			}
+			if(reviewed && target !== "npm")
 				for(const declaration of review.declarations)
 					declaration.parameters[0].name = declaration.name.startsWith("callHost") ? "handler" : "seed";
 		}
@@ -81,6 +88,14 @@ for(const route of ["ordinary", "reviewed"])
 		{
 			config ??= await read(join(projectRoot, configPath));
 			config.targets = { [target]: { name: "example/" + name, version: "1.0.0" } };
+		}
+		if(target === "php-wasm")
+		{
+			config ??= await read(join(projectRoot, configPath));
+			config.targets = { [target]: {
+				npm: { name: "@example/" + name, version: "1.0.0" }
+				, composer: { name: "example/" + name, version: "1.0.0" }
+			} };
 		}
 		if(config) await saveLakeFile(projectRoot, configPath, JSON.stringify(config));
 		if(review) await saveLakeFile(projectRoot, owned[name] ? "reviewed.binding-ir.json" : "api.binding-ir.json", canonicalJson(review));

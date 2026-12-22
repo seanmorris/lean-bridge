@@ -1,0 +1,154 @@
+[
+  {
+    "name": "intervals",
+    "route": "ordinary",
+    "receiptSha256": "ab8fc314d52b2e0ec6cf2e9b48097532cc82b049b1846bdbab3944c77c7486b6",
+    "archives": [
+      {
+        "bytes": 77998,
+        "path": "packages/php-wasm/archives/example-intervals-1.0.0-php-wasm.zip",
+        "sha256": "67d9b5bbbc717e4ff79712b1225448ce189c7b13d573423d6ffc466ceb7c217e"
+      },
+      {
+        "bytes": 123141,
+        "path": "packages/php-wasm/archives/example-intervals-1.0.0.tgz",
+        "sha256": "08d38713ec874c897b37705bdb29588af80f266f467efbfff0dee2bc990ad022"
+      },
+      {
+        "bytes": 1661058,
+        "path": "packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.c93cdbe80111c6037b8bec315879bc3563a3bff22dd6eeb249763d46e95ff420.tgz",
+        "sha256": "a66d944cb2e2070eae0903db4fea7f50202d2b465e009407113b76f876b46761"
+      }
+    ],
+    "bindingIrSha256": "9fb1fd06a9d6cdffe588730aa17719e5aa8e6f615f49b983ec6b5dd8fbd9e1b0",
+    "apiSha256": "0d603e49cd6e7f7250a1e6c0bfd91dfa361ac193c57ee5e9c36bf83ea981da79",
+    "host": "96cf2f53b47f2890d6b1046bec811d74500fee6a74611a2c4d8a9114e7664250",
+    "chromium": "156.0.8078.149",
+    "browserSha256": "0546d4595bc204943a98b259cde55f663bbb79e0c5337df93eceff62f7c167e0",
+    "sources": {
+      "weak": "dc95f27909220f5b1ab139421fec9e9322f99c2fc488a5a956540f6c084b7ba3",
+      "strict": "6dcde2bf882d75a92f6dd7ef33139554c2c9a9704add85230387bfeb9572beb2"
+    },
+    "composerEntrySha256": "8b6c4debca839f168aa1ebdd9b72d2fe54e0ebddbabb4e2fd81f7eb9ef1be459",
+    "driverSha256": "e881e52e87a80cb844c6482670b36c98269d6fb79920f39b56b0ce8e2d1d7d78",
+    "calls": [
+      "node/embedded/startup/weak",
+      "node/embedded/startup/strict",
+      "node/embedded/lazy/weak",
+      "node/embedded/lazy/strict",
+      "node/composer/startup/weak",
+      "node/composer/startup/strict",
+      "node/composer/lazy/weak",
+      "node/composer/lazy/strict",
+      "chromium/bundled/startup/weak",
+      "chromium/bundled/startup/strict",
+      "chromium/bundled/lazy/weak",
+      "chromium/bundled/lazy/strict",
+      "chromium/composer/startup/weak",
+      "chromium/composer/startup/strict",
+      "chromium/composer/lazy/weak",
+      "chromium/composer/lazy/strict"
+    ],
+    "observation": {
+      "php": "8.4.1",
+      "parameter": "value",
+      "issue": {
+        "status": 1,
+        "kind": "validation",
+        "code": "interval.reversed",
+        "argument": 0,
+        "path": [
+          1,
+          2,
+          "hi"
+        ],
+        "parameters": []
+      },
+      "width": "7",
+      "rows": [
+        [],
+        [
+          "0",
+          "0",
+          "7"
+        ]
+      ]
+    }
+  },
+  {
+    "name": "intervals",
+    "route": "reviewed",
+    "receiptSha256": "91bae51518c333f26ff698eac5ff20e251b54f558316641317d77c4a502209dc",
+    "archives": [
+      {
+        "bytes": 79057,
+        "path": "packages/php-wasm/archives/example-intervals-1.0.0-php-wasm.zip",
+        "sha256": "f4f48d5ee92e68403ffbe0b75a8a328c15e125296e702f405a542a5643d100f7"
+      },
+      {
+        "bytes": 124017,
+        "path": "packages/php-wasm/archives/example-intervals-1.0.0.tgz",
+        "sha256": "c209b37e658fcd8c7b5d0cd72c2a496f9665111f26a94bba415652ec447e0647"
+      },
+      {
+        "bytes": 1661058,
+        "path": "packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.c93cdbe80111c6037b8bec315879bc3563a3bff22dd6eeb249763d46e95ff420.tgz",
+        "sha256": "a66d944cb2e2070eae0903db4fea7f50202d2b465e009407113b76f876b46761"
+      }
+    ],
+    "bindingIrSha256": "d1a839c8310486a8c748da6a554cf04fdca640eef5a3125704e29ef788afe21a",
+    "apiSha256": "0a3472d4316b0551c56a980630fb03cb857f10676fa3fd3f6ca8e0ead0613c47",
+    "host": "96cf2f53b47f2890d6b1046bec811d74500fee6a74611a2c4d8a9114e7664250",
+    "chromium": "156.0.8078.149",
+    "browserSha256": "0546d4595bc204943a98b259cde55f663bbb79e0c5337df93eceff62f7c167e0",
+    "sources": {
+      "weak": "3fdb28bf0aa00d6b85cb3753b9c186311eac0f46992cc9f68b49105cba98f430",
+      "strict": "e8637772f9d8e6d258b3a081e2e438e9da02096b98349c966daa828ae81dd556"
+    },
+    "composerEntrySha256": "8b6c4debca839f168aa1ebdd9b72d2fe54e0ebddbabb4e2fd81f7eb9ef1be459",
+    "driverSha256": "e881e52e87a80cb844c6482670b36c98269d6fb79920f39b56b0ce8e2d1d7d78",
+    "calls": [
+      "node/embedded/startup/weak",
+      "node/embedded/startup/strict",
+      "node/embedded/lazy/weak",
+      "node/embedded/lazy/strict",
+      "node/composer/startup/weak",
+      "node/composer/startup/strict",
+      "node/composer/lazy/weak",
+      "node/composer/lazy/strict",
+      "chromium/bundled/startup/weak",
+      "chromium/bundled/startup/strict",
+      "chromium/bundled/lazy/weak",
+      "chromium/bundled/lazy/strict",
+      "chromium/composer/startup/weak",
+      "chromium/composer/startup/strict",
+      "chromium/composer/lazy/weak",
+      "chromium/composer/lazy/strict"
+    ],
+    "observation": {
+      "php": "8.4.1",
+      "parameter": "interval",
+      "issue": {
+        "status": 1,
+        "kind": "validation",
+        "code": "interval.reversed",
+        "argument": 0,
+        "path": [
+          1,
+          2,
+          "hi"
+        ],
+        "parameters": []
+      },
+      "width": "7",
+      "rows": [
+        [],
+        [
+          "0",
+          "0",
+          "7"
+        ]
+      ]
+    }
+  }
+]

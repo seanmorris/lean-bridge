@@ -92,7 +92,7 @@ type: for example, `is_empty` checks for a string so that PHP won’t convert `0
 
 ### Check an interval before calculating its width
 
-In the native PHP example, an `Interval` holds two numbers. Creating it checks
+In this example, an `Interval` holds two numbers. Creating it checks
 that each endpoint is a natural number. It doesn’t check their order. For
 example, `10` and `3` are both natural numbers, but an interval starting at
 `10` can’t end at `3`.
@@ -130,9 +130,14 @@ endpoint of the third interval in the second row. Both indexes start at zero.
 Your application supplies the wording shown to the user.
 
 On success, `run()` uses the saved inputs even if you change the original rows.
-It checks them again when calling Lean. The [installed examples](../integrations/guarantees/consumers/README.md#check-intervals-with-native-php)
-cover the ordinary and reviewed native FFI packages. Check your package for
-the `Checked` namespace before using it with another transport.
+It checks them again when calling Lean.
+
+The [native PHP client](../integrations/guarantees/consumers/README.md#check-intervals-with-native-php)
+uses Composer. With [PHP-Wasm](#ordinary-php-wasm-packages), load the descriptor
+first. If it already loaded the embedded PHP files, omit the `require` line.
+Both versions use `BigInteger` for Lean’s natural numbers. On 32-bit PHP,
+use `BigInteger::of('4294967296')` for a large endpoint. The quotes keep PHP
+from treating the number as a floating-point value.
 
 ### Check a callback before passing it to Lean
 

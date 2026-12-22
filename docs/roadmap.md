@@ -50,11 +50,11 @@ In [React](javascript-typescript.md#load-from-an-effect), cleanup released ticke
 
 The [native PHP example](php.md#read-a-function-signature-in-your-editor) shows how to find the Lean rule behind a named argument. Both weak and strict callers rejected the wrong PHP type and a negative input where Lean requires a natural number.
 
-You can also [check an interval before calculating its width](php.md#check-an-interval-before-calculating-its-width). Both native FFI packages identified the exact field in a nested list and accepted the next valid input.
+You can also [check an interval before calculating its width](php.md#check-an-interval-before-calculating-its-width). The native FFI and PHP-Wasm examples identify the exact field in a nested list and accept the next valid input. The 32-bit example uses `BigInteger` to calculate a width of 4,294,967,296.
 
 The [PHP callback example](php.md#check-a-callback-before-passing-it-to-lean) distinguishes a bad fallback from a bad reply. Checking the fallback doesn’t call your function.
 
-For [PHP resource handles](php.md#consuming-inputs), editor hints identify the argument that keeps a borrowed result alive. The native examples show when an alias stops working and how to keep a ticket with `retain()`.
+For [PHP resource handles](php.md#consuming-inputs), editor hints identify the argument that keeps a borrowed result alive. The native and PHP-Wasm examples show when an alias stops working and how to keep a ticket with `retain()`.
 
 The [native Alpha extension](php.md#native-php-ownership-and-errors) rejects numeric strings even when a caller disables strict typing. Tests cover constructors, callback inputs, and returned functions. PHP-Wasm has a separate set of checks.
 
