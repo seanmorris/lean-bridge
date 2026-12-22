@@ -4,6 +4,9 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { buildCanonicalProject } from "../../../src/build/canonical-build.mjs";
 import { canonicalJson } from "../../../src/capsule/node.mjs";
+import { runComponentReproducibilityGate } from "../../../src/release/component-reproducibility-gate.mjs";
+import { bridgeRevision, withFixtureSource } from "./fixture-source.mjs";
+import { verifyNpmGate } from "./npm-gate.mjs";
 import { saveLakeFile } from "../../../tests/helpers/lake-workspace.mjs";
 import { retainPackageSetEvidence } from "../../../tests/helpers/package-set.mjs";
 import { prepareNativeHostFixture } from "../../../tests/helpers/native-host-import-check.mjs";
@@ -39,7 +42,6 @@ const target = process.argv[3] ?? "npm";
 const native = ["cargo", "c", "cpp", "php-native", "maven", "nuget", "pypi", "rubygems", "cpan", "wit-wasi"].includes(target);
 if(!native && target !== "npm" && target !== "php-wasm")
 	throw new TypeError("Expected npm, php-native, php-wasm, cargo, c, cpp, maven, nuget, pypi, rubygems, cpan, or wit-wasi");
-await mkdir(root);
 const owned = {
 	borrow: [ownedRustBorrowSource, ownedRustBorrowConfiguration, ownedRustBorrowReviewedIr]
 	, transfer: [ownedRustTransferSource, ownedRustTransferConfiguration, ownedRustTransferReviewedIr]
@@ -47,7 +49,11 @@ const owned = {
 const read = async path => JSON.parse(await readFile(path, "utf8"));
 const examples = ["cpp", "nuget"].includes(target) ? ["intervals", "capacity", "parties"] : ["intervals", "callbacksubtypes", ...Object.keys(owned)];
 const handoff = process.argv[4] === "--handoff-only";
-const selected = handoff ? process.argv.slice(5) : process.argv.length > 4 ? process.argv.slice(4) : examples;
+const reproduce = process.argv[4] === "--reproduce";
+if(reproduce && (target !== "npm" || !["docker", "nix"].includes(process.env.LEAN_BRIDGE_BUILD_BACKEND)))
+	throw new TypeError("Use --reproduce with npm and an explicit docker or nix build backend");
+const names = process.argv.slice(handoff || reproduce ? 5 : 4);
+const selected = names.length || handoff ? names : examples;
 if(handoff && (!["cargo", "c"].includes(target) || !selected.length))
 	throw new TypeError("Use --handoff-only with cargo or c and explicit examples");
 const supported = [...examples];
@@ -67,13 +73,16 @@ if(["c", "cpp", "nuget"].includes(target)) supported.push("recursive");
 if(target === "cpp") supported.push("borrow", "transfer", "callbacksubtypes", "pulse");
 if(target === "nuget") supported.push("workshop", "workers", "gauge", "dials", "pulse", "borrow", "transfer", "callbacksubtypes", "mutualcheckedrecords");
 if(selected.some(name => !supported.includes(name))) throw new TypeError("Choose from: " + supported.join(", "));
+const revision = reproduce ? bridgeRevision() : null;
+await mkdir(root);
+const failures = [];
 let callbackIr;
 for(const route of ["ordinary", "reviewed"])
 {
-	for(const name of selected)
-	{
+	const buildExample = async name => {
 		const reviewed = route === "reviewed", base = join(root, route, name);
-		const projectRoot = join(base, "project"), outputRoot = join(base, "release");
+		const projectRoot = reproduce ? join(root, "inputs", route, name) : join(base, "project");
+		const outputRoot = join(base, "release");
 		const configPath = "lean-bridge.exports.json";
 		let config, review;
 		if(target === "cpan" && name === "workshop")
@@ -440,10 +449,22 @@ for(const route of ["ordinary", "reviewed"])
 				, composer: { name: "example/" + name, version: "1.0.0" }
 			} };
 		}
+		if(reproduce && name !== "callbacksubtypes")
+		{
+			config ??= await read(join(projectRoot, configPath));
+			config.package = { ...config.package, license: "MIT" };
+			await copyFile("LICENSE", join(projectRoot, "LICENSE"));
+		}
 		if(config) await saveLakeFile(projectRoot, configPath, JSON.stringify(config));
 		if(review) await saveLakeFile(projectRoot, owned[name] ? "reviewed.binding-ir.json" : "api.binding-ir.json", canonicalJson(review));
 		console.log("Building", route, name);
-		if(!handoff) await buildCanonicalProject({ projectRoot, outputRoot, targets: [target] });
+		if(reproduce)
+		{
+			await withFixtureSource({ projectRoot, revision, route, name, target }, source =>
+				runComponentReproducibilityGate({ projectRoot: source, outputRoot: base, targets: [target] }));
+			await verifyNpmGate({ root, revision, route, name });
+		}
+		else if(!handoff) await buildCanonicalProject({ projectRoot, outputRoot, targets: [target] });
 		else
 		{
 			const stage = await mkdtemp(join(tmpdir(), "lean-" + target + "-producer-"));
@@ -460,5 +481,22 @@ for(const route of ["ordinary", "reviewed"])
 				await rm(stage, { recursive: true, force: true });
 			}
 		}
+	};
+	for(const name of selected)
+	{
+		if(!reproduce) await buildExample(name);
+		else
+		{
+			try
+			{
+				await buildExample(name);
+			}
+			catch(error)
+			{
+				console.error(route, name, error);
+				failures.push(route + "/" + name);
+			}
+		}
 	}
 }
+if(failures.length) throw new Error("Release checks failed: " + failures.join(", "));

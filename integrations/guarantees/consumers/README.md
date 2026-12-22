@@ -98,6 +98,38 @@ them, and reports all failed installations together. It writes `install.json`
 only when all eight pass. These checks establish what was installed.
 You still need the two independent build reports to show reproducibility.
 
+### Check two clean builds before installing
+
+Run this from a clean bridge checkout with Git, the prepared shared
+runtime, and an explicit `nix` or `docker` backend. Choose two new output
+directories. This can take much longer than checking saved archives.
+
+```sh
+export LEAN_BRIDGE_RUNTIME_ROOT="$PWD/build/gallery/runtime"
+export LEAN_BRIDGE_BUILD_BACKEND=nix
+clients=integrations/guarantees/consumers
+gates=build/npm-release-checks
+out=build/npm-verified-clients
+node "$clients/build.mjs" "$gates" npm --reproduce
+node "$clients/install.mjs" "$out" --from-gates "$gates"
+node "$clients/node.mjs" "$out"
+node "$clients/check-offline.mjs" "$out"
+node "$clients/check-walkthrough.mjs" "$out"
+```
+
+Each example’s generated source stays in `$gates/inputs/`. The temporary
+Git commit identifies its files, the bridge commit, the target, the
+authoring route, and the example. The release gate builds from two
+separate checkouts of that commit. It compares the outputs and records
+the result under each example’s `evidence/reproducibility.json`. The
+release candidates include the source license. No registry receives a
+package.
+
+Use `--from-gates` on the same bridge revision. It checks the release
+manifest, both builds, and the saved inputs before installing the exact
+archives. Use `--prepared` only when you have archives and receipts without
+the build evidence. Neither option establishes who made the files.
+
 ## Measure checks and cleanup
 
 The [installed-package benchmark](benchmark/README.md) compares an ordinary

@@ -9,9 +9,13 @@ import { buildComponentNpmPackages } from "../../../src/release/component-npm-pa
 import { verifyComponentPackageReceipt } from "../../../src/release/component-package-receipt.mjs";
 import { buildOwnedJavaScriptNpmPackages } from "../../../src/release/owned-javascript-npm-package.mjs";
 import { packageSetReceiptName, readVerifiedPackageSetReceipt } from "../../../src/release/package-set-receipt.mjs";
+import { bridgeRevision } from "./fixture-source.mjs";
+import { verifyNpmGate } from "./npm-gate.mjs";
 
 const digest = async path => sha256(await readFile(path));
-const prepared = process.argv[3] === "--prepared";
+const gated = process.argv[3] === "--from-gates";
+const revision = gated ? bridgeRevision() : null;
+const prepared = gated || process.argv[3] === "--prepared";
 const root = resolve(process.argv[2]);
 const source = resolve(process.argv[prepared ? 4 : 3]);
 const symbols = { intervals: "width", callbacksubtypes: "callHost", borrow: "retainTicket", transfer: "retainTicket" };
@@ -27,6 +31,7 @@ const installOne = async (route, name, symbol) => {
 	const coordinate = owned ? "@owned/" + name : name;
 	if(prepared)
 	{
+		if(gated) await verifyNpmGate({ root: source, revision, route, name });
 		const dir = join(source, route, name, "release/packages/npm");
 		const { receipt } = await readVerifiedPackageSetReceipt({ receiptPath: join(dir, packageSetReceiptName) });
 		await mkdir(outputRoot, { recursive: true });

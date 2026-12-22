@@ -357,6 +357,8 @@ the callback's reply, or an argument to a returned function.
 
 The [installed example inventory](../integrations/guarantees/consumers/README.md#inventory-the-installed-examples) covers four examples on both authoring routes across 17 profiles. We compared the saved results with 96 sets of archives. These packages came from several stages of development. The release review still needs independent builds from the same revision.
 
+For npm, you can [compare two clean builds](../integrations/guarantees/consumers/README.md#check-two-clean-builds-before-installing) and install the archives they produced. That lets you test the same files you reviewed without rebuilding them during installation.
+
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.
 
 Each [language guide](consume.md) now links its conversion table to an interval example. You can [compare a direct call with a separate input check](concepts/auditable-claims.md#try-both-calls) and [look up the argument names](lean/existing-package.md#migrate-named-arguments) before changing packages.
