@@ -47,6 +47,13 @@ node "$clients/node.mjs" "$out"
 
 The installer verifies the receipts, installs offline with lifecycle scripts disabled, moves each client, and compares installed files with the handoff. The last command checks all eight clients and writes `node-javascript.json` only if they all pass.
 
+## Measure checks and cleanup
+
+The [installed-package benchmark](benchmark/README.md) compares an ordinary
+call, a separate input check followed by a call, and reuse of a saved
+interval. It measures setup, successful calls, and rejections separately.
+The ticket and callback examples also check for duplicate calls and leaks.
+
 ## Check TypeScript and editor help
 
 Use the installation directory printed by `demos/package-bundle.mjs --specialize` as “Bundling in …”. Its `node_modules` directory must contain the gallery packages that match the checked-in demos.

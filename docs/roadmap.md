@@ -46,6 +46,12 @@ In Node.js, we [installed four examples](../integrations/guarantees/consumers/RE
 
 All eight installations passed strict TypeScript checks with NodeNext and Bundler. We also checked hover text and parameter names for 70 functions across 21 gallery packages.
 
+The [installed-package benchmark](../integrations/guarantees/consumers/benchmark/README.md)
+compares an ordinary call with checking an input before the call. In
+the interval example, the bridge requested five temporary buffers for
+an ordinary call, ten for a separate check and call, and five when
+reusing a checked copy. Each path calculated the width once.
+
 The [npm audit](../integrations/guarantees/consumers/README.md#audit-rejected-npm-calls)
 shows where each check runs. TypeScript flags a `number` where the
 interval needs a `bigint`. The package checks the order of the endpoints
