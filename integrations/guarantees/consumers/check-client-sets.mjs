@@ -50,10 +50,11 @@ export async function checkClientSets(inventory, locate)
 				const component = packages.find(p => p.role === "component");
 				assert.ok(component, "No component for " + target);
 				const compiled = receipt.profiles.find(p => p.id === component.profile);
+				if(profile === "php-native") assert.deepEqual(identity.compiled, compiled, "Native PHP profile differs from the receipt");
 				if(identity.receiptKind !== "archives-only")
 				{
 					assert.equal(identity.receipt, legacy ? componentReceipt : result.receiptSha256);
-					assert.equal(identity.binding, compiled.bindingIrSha256);
+					assert.equal(identity.binding, compiled.bindingIrSha256, "Stale binding identity");
 				}
 				if(family === "npm")
 				{
@@ -61,7 +62,7 @@ export async function checkClientSets(inventory, locate)
 					assert.deepEqual(component.artifacts.map(a => a.sha256), [identity.component]);
 					assert.deepEqual(runtime.artifacts.map(a => a.sha256), [identity.runtime]);
 				}
-				else assert.deepEqual(sorted(packages.flatMap(p => p.artifacts)), sorted(identity.archives));
+				else assert.deepEqual(sorted(packages.flatMap(p => p.artifacts)), sorted(identity.archives), "Stale archive identity");
 				matches.push({
 					label, target, receiptSha256: result.receiptSha256
 					, bindingIrSha256: compiled.bindingIrSha256

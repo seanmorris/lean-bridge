@@ -2,7 +2,10 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { verifyPackageSetReceipt } from "../../../src/release/package-set-receipt.mjs";
+import { createPackageSetHandoff } from "../../../tests/helpers/package-set.mjs";
 import { checkClientSets } from "./check-client-sets.mjs";
+import { checkHandoffControls } from "./handoff-controls.mjs";
 import { families, inventoryInstalled, inventoryNpm } from "./installed-inventory.mjs";
 
 const read = name => JSON.parse(readFileSync(new URL(name + "-evidence.json", import.meta.url)));
@@ -16,8 +19,24 @@ const inventory = (edits = {}) => {
 			records.set(name, data);
 		}
 		return records.get(name);
-	});
+	}, { historical: true });
 };
+
+test("fresh reports require receipt identities and historical replay rejects partial ones", () => {
+	const fresh = inventoryInstalled(read);
+	assert.equal(fresh.issues.length, 12);
+	assert.deepEqual(fresh.issues.map(item => item.label), fresh.archiveOnly);
+	for(const issue of fresh.issues) assert.match(issue.message, /Fresh clients/u);
+	const partial = inventory({
+		"wit-intervals": rows => { rows[0].bindingIrSha256 = "a".repeat(64); }
+		, "perl-transfer": rows => { for(const row of rows) row.receiptSha256 = ""; }
+	});
+	assert.deepEqual(partial.issues.map(item => item.label), [
+		"perl/ordinary/transfer"
+		, "perl/reviewed/transfer"
+		, "wit-wasi/ordinary/intervals"
+	]);
+});
 
 test("all eleven families account for seventeen profiles and both routes", () => {
 	const { reports, dedicated, issues, archiveOnly } = inventory();
@@ -85,6 +104,38 @@ test("report unrelated failures together and keep the unaffected checks", () => 
 		, "rust/ordinary/borrow", "wit-wasi/reviewed/callbacksubtypes"
 	]);
 	assert.equal(reports.flatMap(report => report.rows).length, 128);
+});
+
+test("archive controls cover shared clients once and leave the original set intact", async t => {
+	const { root, receipt, receiptPath } = await createPackageSetHandoff(t);
+	const original = await verifyPackageSetReceipt({ receiptPath });
+	const compiled = receipt.profiles.find(p => p.id === "native-library-v1");
+	const row = (profile, target) => ({
+		profile, route: "ordinary", name: "intervals"
+		, identity: {
+			receiptKind: "set"
+			, binding: compiled.bindingIrSha256
+			, receipt: original.receiptSha256
+			, archives: receipt.packages.filter(p => p.target === target).flatMap(p => p.artifacts)
+		}
+	});
+	const php = row("php-native", "php-native");
+	php.identity.compiled = { ...compiled, runtimeIdentity: "0".repeat(64) };
+	const data = { issues: []
+	, reports: [
+		{ family: "php", rows: [php] }
+		, { family: "jvm", rows: [row("java", "maven"), row("kotlin", "maven")] }
+	] };
+	const result = await checkClientSets(data, () => root);
+	assert.equal(result.matches.length, 2);
+	const controls = await checkHandoffControls(data, result, () => root);
+	assert.equal(result.issues.length, 1);
+	assert.match(result.issues[0].message, /Native PHP profile/u);
+	assert.deepEqual(controls, [{
+		id: "maven/ordinary/intervals", stale: "binding", missingReceipt: true
+		, changedArchives: receipt.packages.flatMap(pkg => pkg.artifacts.map(a => a.path))
+	}]);
+	assert.deepEqual(await verifyPackageSetReceipt({ receiptPath }), original);
 });
 
 test("missing handoffs remain visible alongside unrelated client failures", async () => {

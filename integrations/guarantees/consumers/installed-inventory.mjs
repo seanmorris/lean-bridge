@@ -193,13 +193,22 @@ const installed = (read, family, profile, route, name) => {
 		assert.ok(Number.isSafeInteger(artifact.bytes) && artifact.bytes > 0);
 		digest(artifact.sha256);
 	}
-	// Historical Perl and two WIT clients only recorded the archive identities.
-	if(!first.receiptSha256 && (family === "perl" || family === "wit" && ["intervals", "callbacksubtypes"].includes(name)))
+	// These historical reports omitted both fields. A partially recorded or
+	// corrupt identity is never an archive-only observation.
+	if(!Object.hasOwn(first, "receiptSha256") && !Object.hasOwn(first, "bindingIrSha256")
+		&& (family === "perl" || family === "wit" && ["intervals", "callbacksubtypes"].includes(name)))
 		return { archives, receiptKind: "archives-only" };
-	const binding = profile === "php-native" ? first.profiles[0].bindingIrSha256 : first.bindingIrSha256;
+	const native = profile === "php-native";
+	if(native)
+	{
+		assert.equal(first.profiles.length, 1);
+		digest(first.profiles[0].runtimeIdentity);
+	}
+	const binding = native ? first.profiles[0].bindingIrSha256 : first.bindingIrSha256;
 	digest(first.receiptSha256);
 	digest(binding);
-	return { archives, binding, receiptKind: "set", receipt: first.receiptSha256 };
+	return { archives, binding, receiptKind: "set", receipt: first.receiptSha256
+		, ...native && { compiled: first.profiles[0] } };
 };
 
 /**
@@ -207,10 +216,11 @@ const installed = (read, family, profile, route, name) => {
  * This is a behavior inventory, not a claim that two builds reproduced.
  *
  * @param read - Load one named client's JSON report.
+ * @param options - Allow archive-only identities only for the bundled historical reports.
  */
-export function inventoryInstalled(read)
+export function inventoryInstalled(read, options = {})
 {
-	return collectInstalled(read, families);
+	return collectInstalled(read, families, options.historical === true);
 }
 
 /**
@@ -228,8 +238,9 @@ export function inventoryNpm(read)
  *
  * @param read - Read a named client report.
  * @param groups - Families and their required profiles.
+ * @param historical - Replay the original archive-only Perl and WIT reports.
  */
-function collectInstalled(read, groups)
+function collectInstalled(read, groups, historical = false)
 {
 	const reports = [], dedicated = [], issues = [], archiveOnly = [];
 	for(const [family, profiles] of Object.entries(groups))
@@ -246,7 +257,11 @@ function collectInstalled(read, groups)
 					try
 					{
 						const identity = installed(read, family, profile, route, name);
-						if(identity.receiptKind === "archives-only") archiveOnly.push(label);
+						if(identity.receiptKind === "archives-only")
+						{
+							archiveOnly.push(label);
+							assert.ok(historical, "Fresh clients must record receiptSha256 and bindingIrSha256");
+						}
 						if(profile === "kotlin")
 						{
 							const java = rows.find(row => row.profile === "java" && row.route === route && row.name === name);

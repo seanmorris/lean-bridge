@@ -58,8 +58,23 @@ This excerpt covers two of the 96 handoffs. The command reports every
 missing handoff or disagreement in `issues` and exits unsuccessfully if
 there are any. Without the map, `checked` is null. Older Perl and WIT
 results under `archiveOnly` identify the archives but omit the original
-receipt digest. A match does not show that all packages came from one
-revision or that a second build reproduced them.
+receipt digest. Only the built-in historical replay accepts those results.
+When you supply `--reports`, the Perl and WIT clients must include both
+`receiptSha256` and `bindingIrSha256`. A match does not show that all
+packages came from one revision or that a second build reproduced them.
+
+To check that the inventory catches damaged or outdated inputs, run:
+
+```sh
+node integrations/guarantees/consumers/inventory.mjs --handoffs handoffs.json --controls
+```
+
+For each matched package set, the command verifies a private copy, removes
+its receipt, tests a stale binding identity, and changes one byte in each
+archive in turn. For the older reports without binding identities, it tests
+a stale archive hash instead. The originals stay untouched. Allow room for
+one package set in the system temporary directory. Look under
+`checked.controls` for the completed checks and `issues` for failures.
 
 ## Reproduce the checks
 
