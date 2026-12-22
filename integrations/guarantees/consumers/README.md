@@ -1009,6 +1009,23 @@ same ticket, and an empty array whose owner closes between the check and
 the call. It also verifies that an independent handle survives the original
 owner’s transfer. Compare the [installed results](perl-borrow-evidence.json).
 
+## Check callback replies and returned functions in Perl
+
+Use the same four Perl interpreters:
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/perl-callbacks
+node "$clients/build.mjs" "$out" cpan callbacksubtypes
+node "$clients/cpan.mjs" "$out" both callbacksubtypes
+```
+
+The [caller](callbacksubtypes.pl) distinguishes a rejected recovery value
+from a bad reply, reenters Lean, and checks that an exception reaches the
+caller unchanged. It locates a bad argument in a nested array and checks
+that the function still accepts a valid argument afterward. Compare the
+[installed results](perl-callbacksubtypes-evidence.json).
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

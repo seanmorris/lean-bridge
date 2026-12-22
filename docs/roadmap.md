@@ -268,6 +268,9 @@ shows when a transfer closes the original ticket and how to check the
 inputs without giving up ownership.
 Compare [borrowing a ticket](consume/perl.md#can-i-transfer-a-borrowed-ticket)
 with keeping an independent handle.
+The [Perl callback example](consume/perl.md#find-out-why-a-callback-failed)
+shows how to distinguish a bad recovery value from a rejected reply and
+locate a rejected argument inside an array.
 
 ### Type conversions
 

@@ -1103,22 +1103,27 @@
       "previousSha256": "321a6c9bef620219652953e5d3008cf3577720a2c8eb0154ee9aea4c9e23ba81"
     },
     {
-      "currentSha256": "5134305a45a6bb16dfc343f93ac44058c54162e10e6955d6d611ad5c57436677",
+      "currentSha256": "8863babbe54218ae06561b3e02ad5437a1ed063224e9767f6a764f3b453f9a13",
       "edits": [
+        {
+          "current": "### Find out why a callback failed\n\nIn the Callbacksubtypes example, Lean passes the number 1 to a Perl\nfunction and expects a positive integer back. What happens if Perl\nreturns zero or throws an exception?\n\nSupply a positive recovery value so Lean can finish the call safely.\nThe caller still gets the error. The recovery value never replaces the\nanswer. Use `InputChecks` to check it without running your function.\n\n```perl\nuse strict;\nuse warnings;\nuse Math::BigInt;\nuse LeanBridge::Callbacksubtypes;\n\nmy $increment = sub { $_[0]->copy->binc };\nmy $callback = LeanBridge::Callbacksubtypes::Runtime::Callback->new(\n    code => $increment, recovery => Math::BigInt->new(0)\n);\neval { LeanBridge::Callbacksubtypes::InputChecks::call_host($callback) };\nif (my $error = $@) {\n    die $error unless ref($error) eq 'LeanBridge::Callbacksubtypes::Checked::Error';\n    print $error->code, \"\\n\";\n}\n\nmy $ready = LeanBridge::Callbacksubtypes::Runtime::Callback->new(\n    code => $increment, recovery => Math::BigInt->new(1)\n);\nprint LeanBridge::Callbacksubtypes::Checked::call_host($ready)->bstr, \"\\n\";\n```\n\nThis prints `validation.callback.recovery` and then `2`. The checked call\ntests the recovery value again because the Perl object can change. If the\nfunction itself returns zero, the code is `validation.callback.result`.\nIf it throws an exception, you get the original exception back.\n\nWhen Lean returns a function, `call_checked` can tell you which argument\nit rejected. Here, each array entry is either absent (`undef`) or a\npositive integer wrapped in `Some`.\n\n```perl\nuse strict;\nuse warnings;\nuse Math::BigInt;\nuse LeanBridge::Callbacksubtypes;\n\nmy $f = LeanBridge::Callbacksubtypes::make_container_closure(Math::BigInt->new(0));\nmy $zero = LeanBridge::Callbacksubtypes::Some->new(Math::BigInt->new(0));\neval { $f->call_checked([undef, $zero]) };\nmy $error = $@;\n$f->close;\ndie $error unless ref($error) eq 'LeanBridge::Callbacksubtypes::Checked::Error';\nprint $error->code, \": \", join(\".\", $error->argument, @{$error->path}), \"\\n\";\n```\n\nThe result is `validation.closure.argument: 0.1.value`. Counting from\nzero, that means the first argument, the second array entry, and the\nvalue inside `Some`. Wrong Perl types and closed functions raise separate\nerrors. Use the ordinary `call` method if you don't need a location.\n\n",
+          "previous": "",
+          "start": 27555
+        },
         {
           "current": "### Check a ticket before handing it off\n\nThe Transfer example gives Lean ownership of a ticket when you call\n`retain_ticket`. Once that happens, every Perl variable pointing to the\noriginal ticket sees it as closed. What if you want to check the ticket\nwithout giving it up?\n\n```perl\nuse strict;\nuse warnings;\nuse Math::BigInt;\nuse LeanBridge::Transfer;\n\nmy $ticket = LeanBridge::Transfer::new_ticket(Math::BigInt->new(42), \"receipt\");\nmy $alias = $ticket;\nLeanBridge::Transfer::InputChecks::retain_ticket($ticket);\nprint LeanBridge::Transfer::serial($alias), \"\\n\";\n\nmy $moved = LeanBridge::Transfer::retain_ticket($ticket);\nprint \"closed\\n\" if $alias->closed;\nprint LeanBridge::Transfer::serial($moved), \"\\n\";\n$moved->close;\n```\n\nThe first `42` shows that the check left the original ticket open.\nThe operation then closes the original and gives you a new handle to\nticket `42`. If you need an independent handle, call `$ticket->retain`\nbefore handing it off. Assigning the ticket to another variable just\ncreates an alias.\n\nAn `InputChecks` call takes the same arguments as the operation, returns\nnothing on success, and throws on failure. It doesn’t run callbacks or\nkeep resources alive. The operation checks the arguments again. If a\ncallback throws after Lean takes ownership, the original stays closed.\n\n",
           "previous": "",
-          "start": 34821
+          "start": 37145
         },
         {
           "current": "### Can I transfer a borrowed ticket?\n\nNo. In the Borrow package, `retain_ticket` gives you a view of the\noriginal ticket. To keep a ticket after the owner closes, call\n`$view->retain` while the view is still valid.\n\n```perl\nuse strict;\nuse warnings;\nuse Math::BigInt;\nuse LeanBridge::Borrow;\n\nmy $owner = LeanBridge::Borrow::new_ticket(Math::BigInt->new(42), \"receipt\");\nmy $view = LeanBridge::Borrow::retain_ticket($owner);\nmy $ok = eval { LeanBridge::Borrow::InputChecks::transfer_ticket($view); 1 };\nprint \"Cannot transfer a view.\\n\" unless $ok;\n\nmy $kept = $view->retain;\n$owner->close;\nprint \"View expired.\\n\" if $view->closed;\nprint LeanBridge::Borrow::serial($kept->get), \"\\n\";\n$view->close;\n$kept->close;\n```\n\nThe failed check leaves the original ticket open. Closing the owner\nexpires the view, but the independent handle still gives you ticket `42`.\nCompare this with [the Transfer package](#check-a-ticket-before-handing-it-off).\nBoth export a function called `retain_ticket`. The installed help tells\nyou whether that function borrows or takes ownership of the ticket.\n\n",
           "previous": "",
-          "start": 38010
+          "start": 40334
         },
         {
           "current": "### Save a group size before adding a guide\n\nSome Lean constructors change a value when they accept it. The Parties\nexample adds one seat for a guide. Save a booking for three visitors,\nthen ask for the total twice:\n\n```perl\nuse strict;\nuse warnings;\nuse LeanBridge::Parties;\n\nmy $saved = LeanBridge::Parties::Checked::check_total(3);\nprint LeanBridge::Parties::Checked::call_total($saved), \"\\n\";\nprint LeanBridge::Parties::Checked::call_total($saved), \"\\n\";\n```\n\nBoth lines print `4`. The saved copy contains the three visitors you\nentered. Each call starts with those three visitors, so the second call\ndoesn’t add another guide to the first result.\n\nThe `rows` function uses a different rule. Each group already includes\nits leader, so the function subtracts one to count the guests. An empty\ngroup has no leader:\n\n```perl\nuse LeanBridge::Parties;\n\nmy ($saved, $error) = LeanBridge::Parties::Checked::try_rows([[2], [4, 0]]);\nprint $error->code, \": \", join(\".\", @{$error->path}), \"\\n\" if $error;\n```\n\nThe last zero fails the check. The path is `bookings.1.1` in the ordinary\npackage and `groups.1.1` in the reviewed one. Both report\n`validation.rejected` because the constructor doesn’t supply a more\nspecific reason.\n\n### Check a seat index\n\nThe Bounds example uses `Fin seats` for a seat index. The first seat\nhas index zero. An index of four is too large for a row of four seats,\nbut it works in a row of five:\n\n```perl\nuse strict;\nuse warnings;\nuse Math::BigInt;\nuse LeanBridge::Bounds;\n\nmy $index = Math::BigInt->new(4);\nmy ($inputs, $error) = LeanBridge::Bounds::Checked::try_seat(\n    Math::BigInt->new(4), $index\n);\nprint $error->code, \"\\n\" if $error;\nmy $saved = LeanBridge::Bounds::Checked::check_seat(\n    Math::BigInt->new(5), $index\n);\nprint LeanBridge::Bounds::Checked::call_seat($saved), \"\\n\";\n```\n\nThe first line prints `validation.fin`. The last prints `5`, the number\non the seat. To find the argument that sets the limit, read\n`$error->parameters->{boundParameter}`. It's `seats` in the ordinary\npackage and `seatCount` in the reviewed one.\n\nFor a fixed limit such as `Fin 7`, `try_day` reports the exclusive limit\nas `$error->parameters->{bound}` instead. It’s a decimal string, so even\na limit larger than a machine integer keeps every digit.\n\n### Check an interval before using it\n\nAn interval has two endpoints. Lean accepts it if the first endpoint is\nless than or equal to the second. With the example `LeanBridge::Intervals`\ndistribution installed, try measuring a row of intervals:\n\n```perl\nuse strict;\nuse warnings;\nuse Math::BigInt;\nuse LeanBridge::Intervals;\n\nmy $item = LeanBridge::Intervals::Interval->new(\n    lo => Math::BigInt->new(3), hi => Math::BigInt->new(10)\n);\nmy $rows = [[$item]];\nmy ($inputs, $error) = LeanBridge::Intervals::Checked::try_widths($rows);\ndie $error->code if $error;\n\n$item->hi->badd(10);\nprint LeanBridge::Intervals::Checked::call_widths($inputs)->[0][0], \"\\n\"; # 7\nprint LeanBridge::Intervals::widths($rows)->[0][0], \"\\n\";               # 17\n```\n\n`try_widths` checks the endpoints and saves a private copy. It doesn’t\nmeasure anything. The later edit changes what the ordinary call sees,\nbut `call_widths` still uses the original endpoints. You can reuse\n`$inputs` with `call_widths`, but you can’t pass it to `call_width`.\n\nReverse the endpoints and put the interval in the second row:\n\n```perl\nuse LeanBridge::Intervals;\nuse Math::BigInt;\n\nmy $bad = LeanBridge::Intervals::Interval->new(\n    lo => Math::BigInt->new(10), hi => Math::BigInt->new(3)\n);\nmy ($inputs, $error) = LeanBridge::Intervals::Checked::try_widths([[], [$bad]]);\nprint $error->code, \": \", join(\".\", @{$error->path}), \"\\n\" if $error;\n```\n\nThe output is `interval.reversed: rows.1.0.hi`. Array indices start at\nzero, so the last endpoint of the first interval in the second row needs\nattention. The library author chose the code and field. Your application\nchooses what to tell the user.\n\nUse `check_widths` to throw the same error instead. Passing the wrong Perl\nrepresentation, such as a string instead of a `Math::BigInt`, throws an\nexception even with `try_widths`.\n\nRun `perldoc LeanBridge::Intervals` to read the installed signatures and\ntheorems. Three theorems describe which inputs `Intervals.make` accepts\nand what it preserves. `Intervals.distance` describes the calculation\nthat runs afterward.\n\n",
           "previous": "",
-          "start": 49182
+          "start": 51506
         }
       ],
       "path": "docs/consume/perl.md",
@@ -1599,7 +1604,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "3a07b629d25ce4f8e1f75ebf7a669afce49644c6b85dcea4ebf3789ee20456ab",
+      "currentSha256": "af9ea3478099322f3d816437f3edbe70d26495bf2a30eeffefa5455a46392b02",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -2947,7 +2952,7 @@
           "start": 259960
         },
         {
-          "current": "          \"sha256\": \"5134305a45a6bb16dfc343f93ac44058c54162e10e6955d6d611ad5c57436677\"\n",
+          "current": "          \"sha256\": \"8863babbe54218ae06561b3e02ad5437a1ed063224e9767f6a764f3b453f9a13\"\n",
           "previous": "          \"sha256\": \"ed95897630c2faf3a10e28930d0fedd449c9fed19848026a5e95ad72376d6ed9\"\n",
           "start": 266932
         },
@@ -8057,6 +8062,26 @@
           "start": 1294606
         },
         {
+          "current": "          \"sha256\": \"0418f1bfb32815cf0bfdbc41400a7193eaed15802295eb75c88c269d15bb069c\"\n",
+          "previous": "          \"sha256\": \"aa4c8c249700e75ce572169d1cd1673350802b571f5ecb4dcd17314723ee192b\"\n",
+          "start": 1295421
+        },
+        {
+          "current": "          \"sha256\": \"855fce9857bb610dfd687730b840850352406f8d57a4540c7658e6954daf44a9\"\n",
+          "previous": "          \"sha256\": \"e876d9ab89efaa5c453457f83c9519f40b6cf0b13ecb23d82301561e802a267f\"\n",
+          "start": 1295595
+        },
+        {
+          "current": "          \"sha256\": \"669ef017f8ee277d010694d51b8a4a9bdf32271fe12e48e250d13b464f8a4baf\"\n",
+          "previous": "          \"sha256\": \"05fc0e3decaf5ce8145e723d211ac984493ef3105c5adb80fe0b227cad8d0140\"\n",
+          "start": 1295769
+        },
+        {
+          "current": "          \"sha256\": \"494e1e38306533e365e9c890d27a593a25ed93a33008280ddaf58fea61f3e7f8\"\n",
+          "previous": "          \"sha256\": \"6e5000d885e18f43f27d429bec879416154e302947ce50d1a624f0ca3a8d8fc7\"\n",
+          "start": 1295938
+        },
+        {
           "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
           "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
           "start": 1297122
@@ -8165,6 +8190,11 @@
           "current": "          \"sha256\": \"16e11045ffe6db0d7de7d6c89d9f5c7ddac2c97b59bd1eef947f00b408de442d\"\n",
           "previous": "          \"sha256\": \"bc8b7f9413fa038b4d91d00b0970d4211ee1187592b0c61b7a5213df03a8251f\"\n",
           "start": 1319229
+        },
+        {
+          "current": "          \"sha256\": \"8358128992ef70d85d357aad0c65679c28a1337793d13e55a32c561c868fd6a3\"\n",
+          "previous": "          \"sha256\": \"0bd28ddff12df265f5036d6a5618f3db18f4a5b525794d98cb3649dcee76476d\"\n",
+          "start": 1320410
         },
         {
           "current": "          \"sha256\": \"f9a1562ad632699255d19130d098131d1b7ebd12cd600ed15713c947eb5f3aa6\"\n",
@@ -8332,6 +8362,11 @@
           "start": 1347627
         },
         {
+          "current": "          \"sha256\": \"8358128992ef70d85d357aad0c65679c28a1337793d13e55a32c561c868fd6a3\"\n",
+          "previous": "          \"sha256\": \"0bd28ddff12df265f5036d6a5618f3db18f4a5b525794d98cb3649dcee76476d\"\n",
+          "start": 1347972
+        },
+        {
           "current": "          \"sha256\": \"f9a1562ad632699255d19130d098131d1b7ebd12cd600ed15713c947eb5f3aa6\"\n",
           "previous": "          \"sha256\": \"f8d3b87c761d32570b915a9d3f7b8ec1295758e474ae79e32ddaf546b48365ad\"\n",
           "start": 1348326
@@ -8467,6 +8502,11 @@
           "start": 1369332
         },
         {
+          "current": "          \"sha256\": \"8358128992ef70d85d357aad0c65679c28a1337793d13e55a32c561c868fd6a3\"\n",
+          "previous": "          \"sha256\": \"0bd28ddff12df265f5036d6a5618f3db18f4a5b525794d98cb3649dcee76476d\"\n",
+          "start": 1370707
+        },
+        {
           "current": "          \"sha256\": \"f9a1562ad632699255d19130d098131d1b7ebd12cd600ed15713c947eb5f3aa6\"\n",
           "previous": "          \"sha256\": \"f8d3b87c761d32570b915a9d3f7b8ec1295758e474ae79e32ddaf546b48365ad\"\n",
           "start": 1370884
@@ -8575,6 +8615,11 @@
           "current": "          \"sha256\": \"5909b0f318a99868c1997af89bf9de9fc8e76929a9b1ca3ba016ba405dad1a5f\"\n",
           "previous": "          \"sha256\": \"48326b31b12f4f265adf0cd52a71b8506f6b9bc868999ef3969406d4e1d11df4\"\n",
           "start": 1388377
+        },
+        {
+          "current": "          \"sha256\": \"8358128992ef70d85d357aad0c65679c28a1337793d13e55a32c561c868fd6a3\"\n",
+          "previous": "          \"sha256\": \"0bd28ddff12df265f5036d6a5618f3db18f4a5b525794d98cb3649dcee76476d\"\n",
+          "start": 1388730
         },
         {
           "current": "          \"sha256\": \"f9a1562ad632699255d19130d098131d1b7ebd12cd600ed15713c947eb5f3aa6\"\n",
@@ -8735,6 +8780,11 @@
           "current": "          \"sha256\": \"5909b0f318a99868c1997af89bf9de9fc8e76929a9b1ca3ba016ba405dad1a5f\"\n",
           "previous": "          \"sha256\": \"48326b31b12f4f265adf0cd52a71b8506f6b9bc868999ef3969406d4e1d11df4\"\n",
           "start": 1424891
+        },
+        {
+          "current": "          \"sha256\": \"8358128992ef70d85d357aad0c65679c28a1337793d13e55a32c561c868fd6a3\"\n",
+          "previous": "          \"sha256\": \"0bd28ddff12df265f5036d6a5618f3db18f4a5b525794d98cb3649dcee76476d\"\n",
+          "start": 1425068
         },
         {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
@@ -14963,6 +15013,139 @@
       "previousSha256": "f982c0649dd9ba7cd95e4481a10258d5f1ef710bafb403e192f90fd95d0001af"
     },
     {
+      "currentSha256": "0418f1bfb32815cf0bfdbc41400a7193eaed15802295eb75c88c269d15bb069c",
+      "edits": [
+        {
+          "current": "import { componentStructuredCallbackDirection, componentStructuredClosureRefuses } from \"../../abi/component-structured-callables.mjs\";\nimport { parameterNamesKey } from \"../../binding-ir/public-parameters.mjs\";\n",
+          "previous": "import { componentStructuredCallbackDirection } from \"../../abi/component-structured-callables.mjs\";\n",
+          "start": 144
+        },
+        {
+          "current": "\t\t\t, refuses: componentStructuredClosureRefuses(descriptor, signature, true)\n",
+          "previous": "",
+          "start": 1727
+        },
+        {
+          "current": "\tconst checked = ir.declarations.some(d => d.source.extensions[parameterNamesKey])\n\t\t&& [...callbacks.values()].some(cb => cb.direction === \"host\" || cb.refuses);\n",
+          "previous": "",
+          "start": 2140
+        },
+        {
+          "current": "\t\t, ...checked ? [`${moduleName}::Checked`, `${moduleName}::InputChecks`] : []\n",
+          "previous": "",
+          "start": 2359
+        },
+        {
+          "current": "\t\t, callableGraph: true, checked\n",
+          "previous": "\t\t, callableGraph: true\n",
+          "start": 3625
+        }
+      ],
+      "path": "src/backends/perl/callable-graph-model.mjs",
+      "previousSha256": "aa4c8c249700e75ce572169d1cd1673350802b571f5ecb4dcd17314723ee192b"
+    },
+    {
+      "currentSha256": "855fce9857bb610dfd687730b840850352406f8d57a4540c7658e6954daf44a9",
+      "edits": [
+        {
+          "current": "import { editorOverview } from \"../../binding-ir/editor-docs.mjs\";\nimport { publicParameterNames } from \"../../binding-ir/public-parameters.mjs\";\n",
+          "previous": "",
+          "start": 218
+        },
+        {
+          "current": "\t\t, nativeRecovery: generated.checked\n",
+          "previous": "",
+          "start": 1217
+        },
+        {
+          "current": "\tconst declarations = native.header.replace(/^(uint32_t|void) ([a-zA-Z_][a-zA-Z0-9_]*\\()/gm, '__attribute__((visibility(\"hidden\"))) $1 $2');\n\tconst header = generated.checked\n\t\t? declarations.replace(/^const char \\*/gmu, '__attribute__((visibility(\"hidden\"))) $&') : declarations;\n\tconst help = fn => {\n\t\tconst slots = publicParameterNames(fn.declaration, name => name.replace(/[^A-Za-z_0-9]/gu, \"_\").replace(/^[0-9]/u, \"arg_$&\"));\n\t\tconst title = `=head2 ${fn.publicName}\\n\\nCalls C<${fn.declaration.source.declaration}> in the compiled Lean component.\\n`;\n\t\tif(!slots && !generated.checked) return title;\n\t\tconst names = slots ?? fn.parameters.map((_, index) => \"arg\" + index);\n\t\tconst signature = fn.publicName + \"(\" + names.map(name => \"$\" + name).join(\", \") + \")\";\n\t\tconst lines = [title, `    ${moduleName}::${signature}`];\n\t\tconst hosts = names.filter((_, i) => fn.parameters[i].callback?.direction === \"host\");\n\t\tif(generated.checked && hosts.length)\n\t\t\tlines.push(`    ${moduleName}::InputChecks::${signature}`, `    ${moduleName}::Checked::${signature}`\n\t\t\t\t, \"\", \"Use a Runtime::Callback with a recovery value for \" + hosts.join(\", \") + \".\");\n\t\tconst closure = fn.result.callback;\n\t\tif(closure)\n\t\t{\n\t\t\tconst method = generated.checked && closure.refuses ? \"call_checked\" : \"call\";\n\t\t\tconst args = closure.parameters.map((_, i) => \"$arg\" + i).join(\", \");\n\t\t\tlines.push(\"\", `    $closure->${method}(${args})`, \"\", \"Call the returned function on this thread. Close it when finished.\");\n\t\t}\n\t\tfor(const line of editorOverview(ir, fn.declaration, names))\n\t\t\tif(line) lines.push(\"\", line.replace(/^=/u, \"E<61>\"));\n\t\treturn lines.join(\"\\n\") + \"\\n\";\n\t};\n",
+          "previous": "\tconst header = native.header.replace(/^(uint32_t|void) ([a-zA-Z_][a-zA-Z0-9_]*\\()/gm, '__attribute__((visibility(\"hidden\"))) $1 $2');\n",
+          "start": 1493
+        },
+        {
+          "current": "${generated.functions.map(help).join(\"\\n\")}${generated.checked ? `\n=head1 CHECKED CALLS\n\nFor host callbacks, InputChecks checks the recovery value without calling\nyour code. Checked checks it again before the call and reports a rejected\nreply. On returned closures with checked inputs, use call_checked.\nC<${moduleName}::Checked::Error> provides code, argument (zero-based), and\npath (an array reference within that argument). Conversion and lifetime\nerrors remain exceptions. Your callback's own exceptions pass through unchanged.\n` : \"\"}\n",
+          "previous": "${generated.functions.map(fn => `=head2 ${fn.publicName}\\n\\nCalls C<${fn.declaration.source.declaration}> in the compiled Lean component.\\n`).join(\"\\n\")}\n",
+          "start": 3985
+        }
+      ],
+      "path": "src/backends/perl/callable-graph-package.mjs",
+      "previousSha256": "e876d9ab89efaa5c453457f83c9519f40b6cf0b13ecb23d82301561e802a267f"
+    },
+    {
+      "currentSha256": "669ef017f8ee277d010694d51b8a4a9bdf32271fe12e48e250d13b464f8a4baf",
+      "edits": [
+        {
+          "current": "/**\n * Decode a bounded native location, never the text of an exception.\n *\n * @param moduleName - CPAN module that owns the error class.\n */\nexport const perlCallableRejection = moduleName => `\nstatic void lpc_reject(pTHX_ lpc_frame *frame, uint32_t argument, const char *code, const char *path) {\n  lpg_scope *scope = frame->scope;\n  HV *issue = lpg_hash(aTHX_ scope);\n  AV *parts = lpg_array(aTHX_ scope, 0);\n  SV *index = lpg_sv(aTHX_ scope); sv_setuv(index, argument);\n  lpg_store(aTHX_ scope, issue, \"argument\", index);\n  lpg_store(aTHX_ scope, issue, \"code\", lpg_text(aTHX_ scope, code, strlen(code), 0));\n  size_t depth = 0;\n  while (*path) {\n    char kind = *path++;\n    SV *part;\n    if (kind == '?') part = lpg_text(aTHX_ scope, \"value\", 5, 0);\n    else {\n      if (kind != '.' && kind != '[') lpg_invalid(aTHX_ scope, \"rejection path\");\n      const char *start = path;\n      while (isWORDCHAR_A(*path)) ++path;\n      if (start == path) lpg_invalid(aTHX_ scope, \"empty rejection field\");\n      if (kind == '[' || isDIGIT_A(*start)) {\n        UV number = 0;\n        while (start < path) {\n          if (!isDIGIT_A(*start)) lpg_invalid(aTHX_ scope, \"rejection index\");\n          number = number * 10 + (*start++ - '0');\n          if (number > INT32_MAX) lpg_invalid(aTHX_ scope, \"rejection index\");\n        }\n        if (kind == '[' && *path++ != ']') lpg_invalid(aTHX_ scope, \"rejection index\");\n        part = lpg_sv(aTHX_ scope); sv_setuv(part, number);\n      } else part = lpg_text(aTHX_ scope, start, path - start, 0);\n    }\n    lpg_append(aTHX_ parts, depth++, part);\n  }\n  lpg_store(aTHX_ scope, issue, \"path\", lpg_reference(aTHX_ scope, (SV *)parts, NULL));\n  croak_sv(lpg_reference(aTHX_ scope, (SV *)issue, \"${moduleName}::Checked::Error\"));\n}\n`;\n\n/**\n * Preserve callback exceptions and guard the active closure.\n *\n * @param checked - Track the callback responsible for a rejected reply.\n */\nexport const perlCallableGraphRuntime = checked => `\n",
+          "previous": "export const perlCallableGraphRuntime = `\n",
+          "start": 109
+        },
+        {
+          "current": "  SV *replacement;${checked ? \"\\n  const void *last_callback;\" : \"\"}\n",
+          "previous": "  SV *replacement;\n",
+          "start": 2125
+        },
+        {
+          "current": "  if (frame->error) return 6;${checked ? \"\\n  frame->last_callback = callback;\" : \"\"}\n",
+          "previous": "  if (frame->error) return 6;\n",
+          "start": 3395
+        }
+      ],
+      "path": "src/backends/perl/callable-graph-runtime.mjs",
+      "previousSha256": "05fc0e3decaf5ce8145e723d211ac984493ef3105c5adb80fe0b227cad8d0140"
+    },
+    {
+      "currentSha256": "494e1e38306533e365e9c890d27a593a25ed93a33008280ddaf58fea61f3e7f8",
+      "edits": [
+        {
+          "current": "import { perlCallableGraphRuntime, perlCallableRejection } from \"./callable-graph-runtime.mjs\";\n",
+          "previous": "import { perlCallableGraphRuntime } from \"./callable-graph-runtime.mjs\";\n",
+          "start": 183
+        },
+        {
+          "current": "\t\t, perlCallableGraphRuntime(model.checked)];\n\tif(model.checked) declarations.push(perlCallableRejection(moduleName));\n",
+          "previous": "\t\t, perlCallableGraphRuntime];\n",
+          "start": 1412
+        },
+        {
+          "current": "\tconst render = (name, parameters, result, native, lease = null, mode = \"ordinary\") => {\n",
+          "previous": "\tconst render = (name, parameters, result, native, lease = null) => {\n",
+          "start": 3808
+        },
+        {
+          "current": "\t\tconst checks = [], diagnostics = [];\n\t\tif(mode !== \"ordinary\") parameters.forEach(({ callback: host }, index) => {\n\t\t\tif(host?.direction !== \"host\") return;\n\t\t\tchecks.push(`\n    uint32_t check${index} = ${model.layout.prefix}_callback_${host.key}_validate_recovery(recovery${index});\n    if (check${index} == NG_CALLBACK_RESULT)\n      lpc_reject(aTHX_ frame, ${index}, \"validation.callback.recovery\", \".recovery\");\n    lpc_finish(aTHX_ frame, check${index});`);\n\t\t\tdiagnostics.push(`\n    if (!frame->error && status == NG_CALLBACK_RESULT && frame->last_callback == input${index}.context)\n      lpc_reject(aTHX_ frame, ${index}, \"validation.callback.result\", \".result\");`);\n\t\t});\n\t\tif(mode === \"checked\" && lease?.refuses) diagnostics.push(`\n    if (!frame->error && status == NG_INVALID) {\n      uint32_t index = 0;\n      const char *path = ${model.layout.prefix}_callable_graph_error_location(&index);\n      if (path) {\n        if (index >= ${parameters.length}) lpg_invalid(aTHX_ scope, \"closure argument\");\n        lpc_reject(aTHX_ frame, index, \"validation.closure.argument\", path);\n      }\n    }`);\n",
+          "previous": "",
+          "start": 4021
+        },
+        {
+          "current": "\t\tconst start = `void\n",
+          "previous": "\t\treturn `void\n",
+          "start": 6257
+        },
+        {
+          "current": "    lpg_read${parameter.node.index}(aTHX_ scope, argument${index + offset}, input${index}, 0, 1);`).join(\"\\n    \")}${checks.length ? \"\\n    lbp_check_interpreter(aTHX);\" + checks.join(\"\") : \"\"}`;\n\t\tif(mode === \"preflight\") return start + `\n    LEAVE;\n    XSRETURN_EMPTY;\n`;\n\t\treturn start + `\n",
+          "previous": "    lpg_read${parameter.node.index}(aTHX_ scope, argument${index + offset}, input${index}, 0, 1);`).join(\"\\n    \")}\n",
+          "start": 6932
+        },
+        {
+          "current": "    ${diagnostics.length ? diagnostics.join(\"\") + \"\\n    \" : \"\"}lpc_finish(aTHX_ frame, status);\n",
+          "previous": "    lpc_finish(aTHX_ frame, status);\n",
+          "start": 7797
+        },
+        {
+          "current": "\tif(model.checked) for(const fn of model.functions)\n\t\tif(fn.parameters.some(p => p.callback?.direction === \"host\"))\n\t\t\txs.push(`MODULE = ${moduleName} PACKAGE = ${moduleName}::InputChecks`\n\t\t\t\t, render(fn.publicName, fn.parameters, fn.result, fn.native, null, \"preflight\")\n\t\t\t\t, `MODULE = ${moduleName} PACKAGE = ${moduleName}::Checked`\n\t\t\t\t, render(fn.publicName, fn.parameters, fn.result, fn.native, null, \"checked\"));\n\tfor(const callback of callbacks.filter(item => item.direction !== \"host\"))\n\t{\n\t\tconst parameters = callback.parameters.map(node => ({ node }));\n\t\txs.push(`MODULE = ${moduleName} PACKAGE = ${callback.publicType}`\n\t\t\t, render(\"call\", parameters, { node: callback.result }, callback.call, callback));\n\t\tif(model.checked && callback.refuses)\n\t\t\txs.push(render(\"call_checked\", parameters, { node: callback.result }, callback.call, callback, \"checked\"));\n\t}\n",
+          "previous": "\tfor(const callback of callbacks.filter(item => item.direction !== \"host\")) xs.push(`MODULE = ${moduleName} PACKAGE = ${callback.publicType}`\n\t\t, render(\"call\", callback.parameters.map(node => ({ node })), { node: callback.result }, callback.call, callback));\n",
+          "start": 8439
+        },
+        {
+          "current": "\tconst valuesSource = `${model.valuesSource}${model.checked ? `\npackage ${moduleName}::Checked::Error;\nsub code { $_[0]->{code} }\nsub path { $_[0]->{path} }\nsub argument { $_[0]->{argument} }\n` : \"\"}\n",
+          "previous": "\tconst valuesSource = `${model.valuesSource}\n",
+          "start": 9647
+        }
+      ],
+      "path": "src/backends/perl/callable-graph-xs.mjs",
+      "previousSha256": "6e5000d885e18f43f27d429bec879416154e302947ce50d1a624f0ca3a8d8fc7"
+    },
+    {
       "currentSha256": "22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9",
       "edits": [
         {
@@ -20385,6 +20568,18 @@
       ],
       "path": "tests/owned-wasm-calls.test.mjs",
       "previousSha256": "a06b0fa01d32dcbf543d86f6e31198956cc7a320bb54d57e5b5aba89db9427c7"
+    },
+    {
+      "currentSha256": "8358128992ef70d85d357aad0c65679c28a1337793d13e55a32c561c868fd6a3",
+      "edits": [
+        {
+          "current": "\tassert.doesNotMatch(files[\"Component.xs\"], /call_checked|::InputChecks/u);\n\tconst named = structuredClone(ir);\n\tconst call = named.declarations.find(d => d.name === \"callArray\");\n\tcall.source.extensions[\"lean-lang.org/parameter-names\"] = [\"values\", \"handler\"];\n\tconst checked = generateCallablePerlGraphPackage({ ...model, bindingIr: named }, receipt);\n\tconst source = checked[\"Component.xs\"];\n\tconst pod = checked[\"lib/LeanBridge/Recursive.pm\"];\n\tassert.ok(pod.includes(\"InputChecks::call_array($values, $handler)\"));\n\tassert.ok(pod.includes(\"Checked::call_array($values, $handler)\"));\n\tassert.match(source, /call_checked\\(\\.\\.\\.\\)/u);\n\tassert.match(source, /lpc_reject\\(aTHX_ frame, 1, \"validation\\.callback\\.result\"/u);\n\tassert.match(source, /frame->last_callback == input1\\.context/u);\n\tassert.match(source, /validation\\.closure\\.argument/u);\n\tassert.match(checked[\"structured-graph.h\"], /visibility\\(\"hidden\"\\).*const char \\*structured_callable_graph_error_location/u);\n\tconst preflight = source.split(\"PACKAGE = LeanBridge::Recursive::InputChecks\\n\")[1].split(\"MODULE =\")[0];\n\tassert.match(preflight, /_validate_recovery\\(recovery1\\)/u);\n\tassert.doesNotMatch(preflight, /_graph\\(|lpc_invoke\\(/u);\n",
+          "previous": "",
+          "start": 7596
+        }
+      ],
+      "path": "tests/perl-recursive-callable-contract.test.mjs",
+      "previousSha256": "0bd28ddff12df265f5036d6a5618f3db18f4a5b525794d98cb3649dcee76476d"
     },
     {
       "currentSha256": "293a2fe012233211bca479365b8b43a08fced09d9ee2265a7884bb88f2b66df7",

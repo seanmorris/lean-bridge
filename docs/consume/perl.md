@@ -547,6 +547,67 @@ results asynchronously: see [resource-containing values](#resource-containing-va
 [installed callback checks](../evidence/perl-structured-callables-20260925.md)
 cover both source paths, all four pinned Perl ABIs and the exact example above.
 
+### Find out why a callback failed
+
+In the Callbacksubtypes example, Lean passes the number 1 to a Perl
+function and expects a positive integer back. What happens if Perl
+returns zero or throws an exception?
+
+Supply a positive recovery value so Lean can finish the call safely.
+The caller still gets the error. The recovery value never replaces the
+answer. Use `InputChecks` to check it without running your function.
+
+```perl
+use strict;
+use warnings;
+use Math::BigInt;
+use LeanBridge::Callbacksubtypes;
+
+my $increment = sub { $_[0]->copy->binc };
+my $callback = LeanBridge::Callbacksubtypes::Runtime::Callback->new(
+    code => $increment, recovery => Math::BigInt->new(0)
+);
+eval { LeanBridge::Callbacksubtypes::InputChecks::call_host($callback) };
+if (my $error = $@) {
+    die $error unless ref($error) eq 'LeanBridge::Callbacksubtypes::Checked::Error';
+    print $error->code, "\n";
+}
+
+my $ready = LeanBridge::Callbacksubtypes::Runtime::Callback->new(
+    code => $increment, recovery => Math::BigInt->new(1)
+);
+print LeanBridge::Callbacksubtypes::Checked::call_host($ready)->bstr, "\n";
+```
+
+This prints `validation.callback.recovery` and then `2`. The checked call
+tests the recovery value again because the Perl object can change. If the
+function itself returns zero, the code is `validation.callback.result`.
+If it throws an exception, you get the original exception back.
+
+When Lean returns a function, `call_checked` can tell you which argument
+it rejected. Here, each array entry is either absent (`undef`) or a
+positive integer wrapped in `Some`.
+
+```perl
+use strict;
+use warnings;
+use Math::BigInt;
+use LeanBridge::Callbacksubtypes;
+
+my $f = LeanBridge::Callbacksubtypes::make_container_closure(Math::BigInt->new(0));
+my $zero = LeanBridge::Callbacksubtypes::Some->new(Math::BigInt->new(0));
+eval { $f->call_checked([undef, $zero]) };
+my $error = $@;
+$f->close;
+die $error unless ref($error) eq 'LeanBridge::Callbacksubtypes::Checked::Error';
+print $error->code, ": ", join(".", $error->argument, @{$error->path}), "\n";
+```
+
+The result is `validation.closure.argument: 0.1.value`. Counting from
+zero, that means the first argument, the second array entry, and the
+value inside `Some`. Wrong Perl types and closed functions raise separate
+errors. Use the ordinary `call` method if you don't need a location.
+
 ### Recursive callback values
 
 Finite recursive values work in synchronous callbacks and returned Lean

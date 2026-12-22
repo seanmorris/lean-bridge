@@ -4,7 +4,8 @@
  * @file
  */
 import { canonicalJson, sha256 } from "../../capsule/node.mjs";
-import { componentStructuredCallbackDirection } from "../../abi/component-structured-callables.mjs";
+import { componentStructuredCallbackDirection, componentStructuredClosureRefuses } from "../../abi/component-structured-callables.mjs";
+import { parameterNamesKey } from "../../binding-ir/public-parameters.mjs";
 import { createNativeCallableGraphDescriptor } from "../../build/native-callable-graph.mjs";
 import { compileNativeCallableGraphPayloads } from "../c/native-callable-graph-payloads.mjs";
 import { generateCopiedPerlGraphConversions } from "./copied-graph-conversions.mjs";
@@ -28,13 +29,17 @@ export const compileCallablePerlGraphPackageModel = (ir, moduleName) => {
 	const callbacks = new Map(descriptor.callbacks.map((signature, index) => {
 		const callback = { ...signature, index
 			, direction: componentStructuredCallbackDirection(descriptor, signature, true)
+			, refuses: componentStructuredClosureRefuses(descriptor, signature, true)
 			, parameters: signature.parameters.map(copy), result: copy(signature.result)
 			, publicType: `${moduleName}::Closure${signature.key}`
 			, call: `${values.layout.prefix}_callback_${signature.key}_lease_call`
 			, dispose: `${values.layout.prefix}_callback_${signature.key}_lease_dispose` };
 		return [signature.id, callback];
 	}));
+	const checked = ir.declarations.some(d => d.source.extensions[parameterNamesKey])
+		&& [...callbacks.values()].some(cb => cb.direction === "host" || cb.refuses);
 	const occupied = new Set([`${moduleName}::LeanClosure`
+		, ...checked ? [`${moduleName}::Checked`, `${moduleName}::InputChecks`] : []
 		, ...[...callbacks.values()].some(cb => cb.direction === "host") ? [`${moduleName}::Runtime::Callback`] : []
 		, ...[...callbacks.values()].map(cb => cb.publicType)]);
 	for(const type of payloads.ir.types)
@@ -55,6 +60,6 @@ export const compileCallablePerlGraphPackageModel = (ir, moduleName) => {
 				, native: descriptor.exports.find(entry => entry.bindingId === declaration.id).symbol + "_graph" };
 		});
 	return { ...values, ir, descriptor, payloads, callbacks, functions
-		, callableGraph: true
+		, callableGraph: true, checked
 		, layoutSha256: sha256(canonicalJson({ layout: values.layout, descriptor })) };
 };

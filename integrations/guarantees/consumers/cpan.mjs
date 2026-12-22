@@ -72,6 +72,20 @@ const examples = {
 			assert.ok(pod.includes("Keep " + slot + " open while using the borrowed result."));
 		}
 	}
+	, callbacksubtypes: {
+		title: "Find out why a callback failed", tests: 25
+		, ordinary: ["callback", "_seed"], reviewed: ["handler", "seed"]
+		, expected: () => ["validation.callback.recovery\n2", "validation.closure.argument: 0.1.value"]
+		, check: (pod, [handler, seed]) => {
+			for(const ns of ["", "InputChecks::", "Checked::"])
+				for(const fn of ["call_host", "call_host_container", "call_host_mixed"])
+					assert.ok(pod.includes("Callbacksubtypes::" + ns + fn + "($" + handler + ")"));
+			assert.ok(pod.includes("Lean: CallbackSubtypes.callHost (CallbackSubtypes.lean:"));
+			assert.ok(pod.includes("make_closure($" + seed + ")"));
+			assert.ok(pod.includes("$closure->call_checked($arg0, $arg1)"));
+			assert.ok(pod.includes("Close it when finished."));
+		}
+	}
 };
 assert.ok(Object.hasOwn(examples, name));
 const spec = examples[name];

@@ -4,7 +4,7 @@
  * @file
  */
 import { compileCallablePerlGraphPackageModel } from "./callable-graph-model.mjs";
-import { perlCallableGraphRuntime } from "./callable-graph-runtime.mjs";
+import { perlCallableGraphRuntime, perlCallableRejection } from "./callable-graph-runtime.mjs";
 
 const callbackClass = name => `package ${name};
 sub new {
@@ -30,7 +30,8 @@ export const generateCallablePerlGraphXs = (ir, moduleName) => {
 	const hostClass = `${moduleName}::Runtime::Callback`;
 	const declarations = [`#include "${model.layout.prefix}-graph.h"`, model.source
 		, "static void lpg_retire(void);", "static int lpg_ready(void);"
-		, perlCallableGraphRuntime];
+		, perlCallableGraphRuntime(model.checked)];
+	if(model.checked) declarations.push(perlCallableRejection(moduleName));
 	const xs = [`MODULE = ${moduleName} PACKAGE = ${moduleName}`, "PROTOTYPES: DISABLE", ""];
 	for(const callback of callbacks)
 	{
@@ -68,9 +69,30 @@ _callback_${callback.key}(...)
 `);
 	}
 	for(const node of model.types.filter(node => node.aggregate)) declarations.push(`static void lpc_clear${node.index}(void *value) { ${node.name}_clear(value); }`);
-	const render = (name, parameters, result, native, lease = null) => {
+	const render = (name, parameters, result, native, lease = null, mode = "ordinary") => {
 		const offset = lease ? 1 : 0, count = parameters.length + offset;
 		const callback = result.callback, node = result.node;
+		const checks = [], diagnostics = [];
+		if(mode !== "ordinary") parameters.forEach(({ callback: host }, index) => {
+			if(host?.direction !== "host") return;
+			checks.push(`
+    uint32_t check${index} = ${model.layout.prefix}_callback_${host.key}_validate_recovery(recovery${index});
+    if (check${index} == NG_CALLBACK_RESULT)
+      lpc_reject(aTHX_ frame, ${index}, "validation.callback.recovery", ".recovery");
+    lpc_finish(aTHX_ frame, check${index});`);
+			diagnostics.push(`
+    if (!frame->error && status == NG_CALLBACK_RESULT && frame->last_callback == input${index}.context)
+      lpc_reject(aTHX_ frame, ${index}, "validation.callback.result", ".result");`);
+		});
+		if(mode === "checked" && lease?.refuses) diagnostics.push(`
+    if (!frame->error && status == NG_INVALID) {
+      uint32_t index = 0;
+      const char *path = ${model.layout.prefix}_callable_graph_error_location(&index);
+      if (path) {
+        if (index >= ${parameters.length}) lpg_invalid(aTHX_ scope, "closure argument");
+        lpc_reject(aTHX_ frame, index, "validation.closure.argument", path);
+      }
+    }`);
 		const callbackInput = (parameter, index) => {
 			if(parameter.callback.direction !== "host")
 				return `${model.layout.prefix}_callback_${parameter.callback.key} input${index} = {lpc_callback_${parameter.callback.index}, lpc_callback_new(aTHX_ frame, argument${index + offset}, ${parameter.callback.index}, "${moduleName}::_callback_${parameter.callback.key}")};`;
@@ -81,7 +103,7 @@ _callback_${callback.key}(...)
     lpg_read${callbackResult.index}(aTHX_ scope, callback${index}_slots[1], recovery${index}, 0, 1);
     ${model.layout.prefix}_callback_${parameter.callback.key} input${index} = {lpc_callback_${parameter.callback.index}, lpc_callback_new(aTHX_ frame, callback${index}_slots[0], ${parameter.callback.index}, "${moduleName}::_callback_${parameter.callback.key}"), recovery${index}};`;
 		};
-		return `void
+		const start = `void
 ${name}(...)
   PPCODE:
     if (items != ${count}) croak("${name} expects ${count} arguments");
@@ -94,13 +116,18 @@ ${name}(...)
     ${parameters.map((parameter, index) => parameter.callback
 		? callbackInput(parameter, index)
 		: `${parameter.node.name} *input${index} = lpg_allocate(aTHX_ scope, 1, sizeof(*input${index}));
-    lpg_read${parameter.node.index}(aTHX_ scope, argument${index + offset}, input${index}, 0, 1);`).join("\n    ")}
+    lpg_read${parameter.node.index}(aTHX_ scope, argument${index + offset}, input${index}, 0, 1);`).join("\n    ")}${checks.length ? "\n    lbp_check_interpreter(aTHX);" + checks.join("") : ""}`;
+		if(mode === "preflight") return start + `
+    LEAVE;
+    XSRETURN_EMPTY;
+`;
+		return start + `
     ${callback ? `lpc_lease *created;
     SV *out = lpc_lease_new(aTHX_ scope, ${callback.index}, ${callback.dispose}, "${callback.publicType}", &created);` : `${node.name} *output = lpg_allocate(aTHX_ scope, 1, sizeof(*output));
     ${node.aggregate ? `scope->output = output; scope->clear = lpc_clear${node.index};` : ""}`}
     lbp_check_interpreter(aTHX);
     uint32_t status = ${native}(${[...lease ? ["self->token"] : [], ...parameters.map((parameter, index) => `${parameter.callback ? "&" : ""}input${index}`), callback ? "&created->token" : "output"].join(", ")});
-    lpc_finish(aTHX_ frame, status);
+    ${diagnostics.length ? diagnostics.join("") + "\n    " : ""}lpc_finish(aTHX_ frame, status);
     if (!lpg_ready()) croak("Shared Lean runtime is unavailable");
     ${callback ? "" : `SV *out = lpg_write${node.index}(aTHX_ scope, output, 0, 1);`}
     lbp_check_interpreter(aTHX);
@@ -112,8 +139,20 @@ ${name}(...)
 `;
 	};
 	for(const fn of model.functions) xs.push(render(fn.publicName, fn.parameters, fn.result, fn.native));
-	for(const callback of callbacks.filter(item => item.direction !== "host")) xs.push(`MODULE = ${moduleName} PACKAGE = ${callback.publicType}`
-		, render("call", callback.parameters.map(node => ({ node })), { node: callback.result }, callback.call, callback));
+	if(model.checked) for(const fn of model.functions)
+		if(fn.parameters.some(p => p.callback?.direction === "host"))
+			xs.push(`MODULE = ${moduleName} PACKAGE = ${moduleName}::InputChecks`
+				, render(fn.publicName, fn.parameters, fn.result, fn.native, null, "preflight")
+				, `MODULE = ${moduleName} PACKAGE = ${moduleName}::Checked`
+				, render(fn.publicName, fn.parameters, fn.result, fn.native, null, "checked"));
+	for(const callback of callbacks.filter(item => item.direction !== "host"))
+	{
+		const parameters = callback.parameters.map(node => ({ node }));
+		xs.push(`MODULE = ${moduleName} PACKAGE = ${callback.publicType}`
+			, render("call", parameters, { node: callback.result }, callback.call, callback));
+		if(model.checked && callback.refuses)
+			xs.push(render("call_checked", parameters, { node: callback.result }, callback.call, callback, "checked"));
+	}
 	xs.push(`MODULE = ${moduleName} PACKAGE = ${moduleName}::LeanClosure
 
 void
@@ -130,7 +169,12 @@ closed(value)
   PPCODE:
     XPUSHs(boolSV(lpc_get_lease(aTHX_ value)->closed));
 `);
-	const valuesSource = `${model.valuesSource}
+	const valuesSource = `${model.valuesSource}${model.checked ? `
+package ${moduleName}::Checked::Error;
+sub code { $_[0]->{code} }
+sub path { $_[0]->{path} }
+sub argument { $_[0]->{argument} }
+` : ""}
 ${callbacks.some(callback => callback.direction === "host") ? callbackClass(hostClass) : ""}
 package ${moduleName}::LeanClosure;
 sub new { CORE::die "Use a generated Lean closure factory\\n" }
