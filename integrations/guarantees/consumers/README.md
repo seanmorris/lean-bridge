@@ -786,6 +786,21 @@ The [interval client](intervals.rb) changes an input and a previous result,
 then calls the saved operation again. It also checks rejection, recovery,
 and the copy budget. Compare the [six results](ruby-copies-evidence.json).
 
+To compare a fixed limit with a limit supplied by the caller, use the same
+Ruby setup and a new output directory:
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/ruby-bounds
+node "$clients/build.mjs" "$out" rubygems bounds
+node "$clients/ruby-bounds.mjs" "$out"
+```
+
+The [Bounds example](Bounds.lean) numbers seats and days. The runner checks
+the [guide example](../../../docs/consume/ruby.md#check-a-seat-index),
+the argument names and limits in both signatures, and the errors for invalid
+indices. Compare the [two installed gems](ruby-bounds-evidence.json).
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

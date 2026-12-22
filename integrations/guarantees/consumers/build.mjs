@@ -49,7 +49,7 @@ if(handoff && (!["cargo", "c"].includes(target) || !selected.length))
 const supported = [...examples];
 if(["cargo", "c", "cpp"].includes(target) && !handoff) supported.push("dials");
 if(target === "c" && !handoff) supported.push("pulse", "capacity", "parties");
-if(target === "rubygems") supported.push("capacity", "parties");
+if(target === "rubygems") supported.push("capacity", "parties", "bounds");
 const pythonEffects = ["timers", "counting", "retained"];
 const pythonMeters = ["rack", "closures", "meters"];
 if(target === "pypi") supported.push("capacity", "parties", "recursive", "mutualcheckedrecords", ...pythonEffects, ...pythonMeters);
@@ -191,9 +191,9 @@ for(const route of ["ordinary", "reviewed"])
 			if(reviewed) review = ir;
 			else config.exports = ir.declarations.map(d => d.source.declaration);
 		}
-		else if(name === "capacity" || name === "parties")
+		else if(["capacity", "parties", "bounds"].includes(name))
 		{
-			const module = name === "capacity" ? "Capacity" : "Parties";
+			const module = name[0].toUpperCase() + name.slice(1);
 			const source = module + ".lean";
 			await saveLakeFile(projectRoot, source, await readFile(new URL(source, import.meta.url), "utf8"));
 			await saveLakeFile(projectRoot, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
@@ -210,7 +210,17 @@ for(const route of ["ordinary", "reviewed"])
 					d.source.extensions = rules ? { [key]: rules } : {};
 				}
 			}
-			if(name === "parties" && reviewed)
+			if(name === "bounds" && reviewed)
+			{
+				const names = {
+					seat: ["seatCount", "seatIndex"], day: ["dayIndex"]
+					, ticket: ["firstSeat", "rowSize", "position"]
+				};
+				for(const d of review.declarations)
+					d.parameters.forEach((p, i) => { p.name = names[d.name][i]; });
+			}
+			else if(name === "bounds") config.exports = ["Bounds.seat", "Bounds.day", "Bounds.ticket"];
+			else if(name === "parties" && reviewed)
 			{
 				for(const d of review.declarations) d.parameters[0].name = d.name === "guests" ? "headCount" : "groups";
 			}

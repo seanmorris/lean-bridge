@@ -120,6 +120,35 @@ The path `[1, 1]` points to the second group in the second row. After the
 correction, the guest counts are `[[1], [3, 0]]`. This constructor reports
 `validation.rejected` because it doesn't supply a more specific reason.
 
+### Check a seat index
+
+In a row of four seats, the index starts at zero, but the printed numbers
+start at one. The Bounds gem takes the number of seats first and the index
+second. Both arguments are Ruby integers. Lean's `Fin seats` means the
+index must be at least zero and less than the number of seats in this call.
+
+```ruby
+require "lean_bridge/bounds"
+
+api = LeanBridge::Bounds
+puts api.seat(4, 3)
+result = api::Checked::SeatInput.try_create(4, 4)
+if result.is_a?(api::Checked::Issue)
+  p [result.code, result.argument, result.bound_argument]
+end
+puts api::Checked::SeatInput.create(5, 4).call
+```
+
+The first call prints `4`. The next index is out of range, so you get
+`["validation.fin", 1, 0]`. The two numbers are argument positions, counted
+from zero: the second argument failed the limit set by the first. The same
+index works with five seats, so the last call prints `5`.
+
+For a fixed limit, `api.day(0)` returns `1` for Monday. An index of seven
+would fall outside the week. In that case, `api::Checked::DayInput.try_create(7)`
+reports the limit as the string `"7"` in `bound` and sets `bound_argument` to `nil`.
+Calling either operation directly with an out-of-range index raises `RangeError`.
+
 ### Supply a Ruby object to Lean
 
 When a gem imports a Ruby class, pass the class to its `bind_hosts` block.

@@ -235,6 +235,8 @@ The [Ruby interval example](consume/ruby.md#check-an-interval-before-using-it)
 shows how to save a checked copy and locate a rejected field. Compare the
 [RBS signatures](consume/ruby.md#read-a-ruby-signature) in the ordinary and
 reviewed gems: parameter names can change without changing call order.
+The [seat index example](consume/ruby.md#check-a-seat-index) shows how to
+read a rejection when another argument sets the limit.
 
 ### Type conversions
 
