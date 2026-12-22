@@ -11,6 +11,8 @@ Start with one decision your application makes. Which item gets the last penny o
 | Your current discount algorithm | [A reference calculation](../../demos/lean-discount/differential/README.md) | In tests only |
 | Your scheduling solver | [A matching certificate checker](../../demos/lean-matching/README.md) | Before accepting a proposed assignment |
 
+If your team has the [offline trial](../../integrations/adoption/README.md), run `node verify.mjs` in the trial folder, then `npm install --offline --ignore-scripts --no-audit --no-fund`. The folder includes both npm packages and their shared runtime. You can try all three approaches without installing Lean.
+
 ### Replace one calculation
 
 Try the [checkout](../../demos/lean-discount/). The [installed example](../../demos/lean-discount/example.mjs) splits a $10 coupon between three $10 items. The split is $3.34, $3.33, and $3.33. Returning the first item credits $6.66. Retrying with the updated count credits nothing.

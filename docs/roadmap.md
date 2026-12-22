@@ -355,6 +355,8 @@ the callback's reply, or an argument to a returned function.
 
 ### Type conversions
 
+The [offline trial](../integrations/adoption/README.md) puts three examples in one Node.js project. Use the discount package for checkout, compare it with your own calculation in tests, or check an airport assignment from a separate solver.
+
 The [installed example inventory](../integrations/guarantees/consumers/README.md#inventory-the-installed-examples) covers four examples on both authoring routes across 17 profiles. We compared the saved results with 96 sets of archives. These packages came from several stages of development. The release review still needs independent builds from the same revision.
 
 For npm, you can [compare two clean builds](../integrations/guarantees/consumers/README.md#check-two-clean-builds-before-installing) and install the archives they produced. That lets you test the same files you reviewed without rebuilding them during installation.

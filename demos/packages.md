@@ -31,6 +31,24 @@ The gallery build prints one private scratch directory per npm handoff under `bu
 
 When the shared runtime changes, rebuild all demos together, review the changed hashes, and update the two shared filenames in the publication allowlist and inventory, plus the generated-loader entry in ESLint. Pages checks proofs, input and artifact digests, differential workloads, and browser behavior without reinstalling the author SDK for each module.
 
+## Prepare an offline trial
+
+To let another developer try the discount calculation, the differential
+test, and the matching checker, use the two npm handoffs from the gallery
+build. Point `discount` and `matching` at the respective directories that
+contain `package-set-receipt.json` and the two archives.
+
+```sh
+node integrations/adoption/pack.mjs build/pilot "$discount" "$matching"
+```
+
+The output directory must be new. The command verifies both receipts
+against the recorded demos and includes just one copy of the shared
+runtime. Give the developer the entire folder, including the
+[trial instructions](../integrations/adoption/README.md). They can check
+the files, install offline, and try all three examples with Node.js 22
+and npm. Nothing goes to a registry.
+
 ## Calling a package
 
 Each demo's `example.mjs` imports the installed package by name. The browser uses the same exports. For the typed-array demos, `runtime.mjs` validates inputs, snapshots them before the first await, and converts the returned values into the objects the UI needs. A prepared graph, matcher, or trace is a lease: call `dispose()` in a `finally` block. Results remain readable after disposal. Each call to a prepared solver executes Lean again.
