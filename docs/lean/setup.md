@@ -51,7 +51,7 @@ The prepared CLI uses bundled inputs automatically. Leave `LEAN_BRIDGE_RUNTIME_R
 
 `LEAN_BRIDGE_BUILD_BACKEND` chooses where a build runs. Leave it unset, or set it to `auto`, to build in Docker when its daemon is running and in native Nix otherwise. Set it to `docker` or `nix` to require one of them; the build stops if that one is unavailable. Set it to `host` to build with the Lean and compilers installed on this machine. A build never switches to the host on its own.
 
-Not every package builds in Docker or Nix yet. When yours does not, the build stops before compiling anything and names `LEAN_BRIDGE_BUILD_BACKEND=host` as the remedy:
+Every package builds in Docker or native Nix. The table shows the engine each kind of package uses, and what `host` uses instead:
 
 | Packages | `auto`, `docker`, or `nix` | `host` |
 | --- | --- | --- |

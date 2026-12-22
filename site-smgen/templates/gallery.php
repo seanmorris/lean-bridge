@@ -75,8 +75,8 @@ width({ lo: 10n, hi: 3n })
 <section class="home-evidence home-trust" aria-labelledby="trust-title">
 <div>
 <h2 id="trust-title">Releases are reproducible, <span class="nowrap">byte-for-byte</span></h2>
-<p>Nix pins the sources, compilers, and build flags. Lean Bridge builds its own releases twice from clean sources and compares the archives byte-for-byte before anything is published. For your own library, <a href="<?= $url('/docs/lean/setup/') ?>">the build tools depend on the target</a>. For every language, the build writes a receipt that lists each archive with its hash.</p>
-<p class="concept-links"><a href="<?= $url('/docs/lean/setup/') ?>#select-the-build-backend">Select the Nix build engine →</a><a href="<?= $url('/docs/publish/local-handoff/') ?>#reproduce-the-package">Reproduce a package →</a><a href="<?= $url('/docs/consume/receive-package/') ?>#verify-a-local-package-set">Verify a receipt →</a></p>
+<p>By default every build runs a pinned Nix toolchain, in Docker or natively, which fixes the sources, compilers, and build flags. Before <code>lean-bridge publish</code> uploads a package, it builds the package twice from clean checkouts and compares every file byte-for-byte. It refuses packages built with locally installed tools. Lean Bridge’s own releases are checked the same way, and every build writes a receipt that lists each archive with its hash.</p>
+<p class="concept-links"><a href="<?= $url('/docs/lean/setup/') ?>#select-the-build-backend">Choose Docker or Nix →</a><a href="<?= $url('/docs/publish/local-handoff/') ?>#reproduce-the-package">Reproduce a package →</a><a href="<?= $url('/docs/consume/receive-package/') ?>#verify-a-local-package-set">Verify a receipt →</a></p>
 </div>
 <figure><figcaption>Terminal</figcaption><pre><code>lean-bridge verify \
   --receipt \

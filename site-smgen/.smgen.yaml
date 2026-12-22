@@ -16,7 +16,7 @@ LLMS:
 
     Lean checks every proof when it compiles the library, and a theorem holds for every input of the property it names, where a test covers only the inputs someone chose. A change that breaks a proof stops the build before any package is made. A record type can also require a proof, for example that an interval's endpoints are in order; the package checks such inputs when the caller supplies them.
 
-    Lean Bridge's own releases are built with Nix, which pins the sources, compilers, and build flags. Each release is built twice from clean sources, and the archives are compared byte-for-byte before anything is published. For an author's own library, the build tools depend on the target; the setup guide lists them. Every build writes a receipt that lists each archive with its hash, so recipients can verify the files they received.
+    By default every build runs a pinned Nix toolchain, in Docker or natively, which fixes the sources, compilers, and build flags. Before `lean-bridge publish` uploads a package, it builds the package twice from clean checkouts and compares every file byte-for-byte, and it refuses packages built with locally installed tools. Lean Bridge's own releases are checked the same way. Every build writes a receipt that lists each archive with its hash, so recipients can verify the files they received.
 
     Authors can publish their own libraries. Lean Bridge itself is awaiting production release approval.
 

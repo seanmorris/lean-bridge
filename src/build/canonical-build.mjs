@@ -86,8 +86,8 @@ export const buildRouteCapabilities = Object.freeze({
 	, native: Object.freeze({ label: "A native package", isolated: false, host: true })
 	, "native-engine": Object.freeze({ label: "A package for a native language", isolated: true, host: true })
 	// A combined set builds each member in its own route, so it is isolated when every member
-	// is: native packages in the native engine and npm in the component engine. A set with
-	// PHP-Wasm still stops at the PHP-Wasm route.
+	// is: native packages in the native engine, PHP-Wasm in the PHP-Wasm engine, and npm in the
+	// component or npm effects engine.
 	, combined: Object.freeze({ label: "A combined package set", isolated: true, host: true })
 });
 // Native targets each locked native engine output builds, smallest first. The base output has
