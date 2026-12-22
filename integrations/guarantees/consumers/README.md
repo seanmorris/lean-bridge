@@ -28,6 +28,8 @@ client recorded archive and consumer hashes instead. The tests also change
 copies of results in memory to make sure missing checks, renamed arguments,
 and incorrect ticket identities are caught.
 
+The Consumer Matrix documentation job runs these tests along with the
+collector and source checks, even if the documentation check fails.
 This checks the records, not a new build. To reproduce a result, use its
 language section below. The examples differ by language. For instance,
 the C++ compiler can reject an attempt to copy a token, while PHP checks

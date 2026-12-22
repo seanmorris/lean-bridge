@@ -27,6 +27,9 @@ test("the demo gallery uses the bounded current-documentation checkout", async (
 	for(const section of ["adoption", "guarantees", "l4yaml"])
 		assert.ok(sparse(consumers).includes("    /integrations/" + section + "/\n"), "Missing documentation inputs for " + section);
 	assert.match(sparse(consumers), /^ {4}\/site-smgen\/README\.md$/mu);
+	const documentation = consumers.split("\n  documentation:\n")[1].split(/\n {2}\S/u)[0];
+	assert.ok(documentation.includes("if: ${{ !cancelled() }}\n"
+		+ "        run: node --test --test-concurrency=1 integrations/guarantees/consumers/*.test.mjs"));
 	assert.equal(sparse(demos), sparse(consumers)
 		.replace("/site-smgen/README.md", "/site-smgen/")
 		.replace("    /demos/\n", "    /demos/\n    /integrations/vite/\n"));

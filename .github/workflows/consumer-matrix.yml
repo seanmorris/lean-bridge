@@ -335,6 +335,9 @@ jobs:
       - name: Check documentation and the versioned support contract
         if: ${{ !cancelled() }}
         run: npm run test:docs
+      - name: Check installed example reports and offline controls
+        if: ${{ !cancelled() }}
+        run: node --test --test-concurrency=1 integrations/guarantees/consumers/*.test.mjs
 
   owned-javascript-wasm:
     name: Owned JavaScript and production Wasm runtime
