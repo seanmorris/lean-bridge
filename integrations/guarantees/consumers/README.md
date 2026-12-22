@@ -206,6 +206,27 @@ and field. Three additional callers must fail to compile because a table
 handle isn’t a single interval. Compare the output with the
 [recorded results](c-intervals-evidence.json).
 
+## Check C ownership before a call
+
+Use the same C11 tools as above. Choose another unused directory:
+
+```sh
+node integrations/guarantees/consumers/build.mjs build/c-owners c --handoff-only transfer borrow
+node integrations/guarantees/consumers/c-owned.mjs build/c-owners
+```
+
+The [ticket client](tickets.c) runs against four relocated SDKs. In one
+example, a call takes the ticket from its owner. In the other, the call
+borrows it. Each example has an ordinary package and a reviewed package.
+The client checks the same ticket 100 times before using it, tries the
+wrong owner, and verifies what happens when a callback fails. A check
+must never run the callback. A real call runs it once.
+
+The runner compiles the [guide examples](../../../docs/consume/c.md#transferred-inputs)
+and rejects three incorrect pointer types in each package. Compare the
+header names, check counts, and archive hashes with the
+[recorded results](c-owned-evidence.json).
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

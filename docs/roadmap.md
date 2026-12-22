@@ -117,6 +117,10 @@ shows how to check the endpoints, keep a copy for later, and release it.
 The header lists the theorems about building an interval separately from
 the theorem about its width.
 
+The [C ownership example](consume/c.md#transferred-inputs) shows how to
+check a record before giving it to Lean. The header tells you whether
+the function takes ownership or borrows the value.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

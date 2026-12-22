@@ -6,6 +6,7 @@
  */
 import { generateOwnedAggregateCarriers, generateOwnedBindingCarriers } from "../../build/owned-aggregate-carriers.mjs";
 import { ownedCallbackFailureSymbol } from "../../build/owned-callback-carriers.mjs";
+import { parameterNamesKey } from "../../binding-ir/public-parameters.mjs";
 import { compileOwnedNativeValueLayout } from "./owned-value-layout.mjs";
 import { ownedNativeValueRuntime } from "./owned-value-runtime.mjs";
 import { ownedNativeInputTransferRuntime } from "./owned-value-transfers.mjs";
@@ -28,6 +29,8 @@ const renderOwnedNativeValueAdapters = (options, carriers) => {
 	const layout = compileOwnedNativeValueLayout(carriers.model.bindingIr, { wordBits, transferredInputs, anchoredResults, receiverExports, callbackResultAnchors });
 	const hasTransfers = layout.functions.some(item => item.transfers?.length);
 	const hasAnchors = [...layout.functions, ...layout.callbacks].some(item => item.anchor !== undefined);
+	const inputChecks = wordBits === 64 && options.cInputChecks === true
+		&& carriers.model.bindingIr.declarations.some(d => d.source.extensions[parameterNamesKey]);
 	const table = new Map(layout.nodes.map(node => [node.id, node]));
 	const callbackFailure = options.hostCallbacks
 		? ownedCallbackFailureSymbol(carriers.model) : null;
@@ -252,7 +255,7 @@ static inline void ov_callback_fail(ov_callback_frame *frame, int status) {
 			: refinementValidators[`${declaration.id}\0parameter\0${index
 				- Number(declaration.receiver === 0)}`];
 		const symbol = callback ? `${carriers.symbols.types[declaration.id]}_apply` : carriers.symbols.exports[declaration.id];
-		lines.push(`static inline int ${declaration.symbol}(lb_owned_context *context, ${[...parameters, ...transfers.length ? ["ov_input_transfers *transfer"] : [], ...declaration.anchor !== undefined ? ["const ov_input_anchor *anchor"] : [], `${result.cName} *out`, "ov_result_owner *owner"].join(", ")}) {`
+		lines.push(`static inline int ${declaration.symbol}(lb_owned_context *context, ${[...parameters, ...transfers.length ? ["ov_input_transfers *transfer"] : [], ...declaration.anchor !== undefined ? ["const ov_input_anchor *anchor"] : [], `${result.cName} *out`, "ov_result_owner *owner", ...inputChecks ? ["int validate_only"] : []].join(", ")}) {`
 			, `  if (!ov_pointer(out, sizeof(*out), _Alignof(${result.cName})) || !ov_pointer(owner, sizeof(*owner), _Alignof(ov_result_owner))) return LB_OWNED_INVALID;`
 			, "  ov_transaction transaction = {0};"
 			, `  int status = ov_begin(&transaction, context, owner, ${JSON.stringify(layout.model.component.id)});`
@@ -298,10 +301,12 @@ static inline void ov_callback_fail(ov_callback_frame *frame, int status) {
 			] : []
 			, ...transfers.length ? [
 				"  transaction.input_transfer = 0; transaction.input_owner = NULL;"
-				, "  status = lb_owned_scope_transfer_many(&transaction.scope, batches, batch_count);"
+				, `  status = lb_owned_scope_transfer_many(&transaction.scope, batches, batch_count${inputChecks ? ", validate_only" : ""});`
 				, "  if (status) { lean_dec(arguments); return ov_abort(&transaction, status); }"
+				, ...inputChecks ? ["  if (validate_only) { lean_dec(arguments); return ov_abort(&transaction, 0); }"] : []
 				, "  transfer->consumed = 1; transfer->consume(transfer->context);"
 			] : []
+			, ...inputChecks && !transfers.length ? ["  if (validate_only) { lean_dec(arguments); return ov_abort(&transaction, 0); }"] : []
 			, ...declaration.parameters.map((_, i) => `  lean_object *v${i} = lean_array_get_core(arguments, ${i}); lean_inc(v${i});`)
 			, "  lean_dec(arguments);"
 			, ...options.hostCallbacks ? [
@@ -325,7 +330,7 @@ static inline void ov_callback_fail(ov_callback_frame *frame, int status) {
 			, "  status = ov_commit(&transaction, owner);"
 			, "  if (!status) *out = converted;", "  return status;", "}");
 	}
-	return { carriers, layout, typesHeader: layout.header, source: lines.join("\n") + "\n" };
+	return { carriers, layout, ...inputChecks ? { inputChecks } : {}, typesHeader: layout.header, source: lines.join("\n") + "\n" };
 };
 
 /**

@@ -25,6 +25,23 @@ test("C borrowed results require the original anchor owner and an explicit backe
 	assert.match(values.header, /owned_aggregates_result_validate/u);
 });
 
+test("C mixed calls distinguish a borrow from a transfer without hiding owner slots", () => {
+	const ir = ownedBorrowReviewedIr({ mixed: true });
+	const mixed = ir.declarations.find(d => d.name === "mixedTicket");
+	mixed.source.extensions["lean-lang.org/parameter-names"] = ["owner", "owner_input_owner"];
+	const { header, checks } = generateOwnedCValues(ir, {
+		transferredInputs: true
+		, anchoredResults: true
+		, hostCallbacks: true
+		, inputChecks: true
+	});
+	assert.deepEqual([...checks], ["owned_aggregates_mixed_ticket"]);
+	assert.match(header, /The result borrows from owner_input\./u);
+	assert.match(header, /Once Lean receives owner_input_owner_input,/u);
+	assert.match(header, /mixed_ticket_check\(.*\*owner_input_owner, .*\*owner_input_owner_input_owner\);/u);
+	assert.match(header, /mixed_ticket\(.*\*owner_input_owner, .*\*\*owner_input_owner_input_owner,/u);
+});
+
 for(const mode of ["ordinary", "reviewed"]) test(`${mode} C borrowed results expire with their exact owner across calls and reentry`, {
 	skip: process.env.LEAN_BRIDGE_OWNED_BORROW_TEST !== "1", timeout: 600000
 }, async t => {

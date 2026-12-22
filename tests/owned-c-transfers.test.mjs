@@ -47,6 +47,22 @@ test("transferred public C parameters require an explicit capability and owner s
 	}
 });
 
+test("C checks take owner values while real transfers take owner slots", () => {
+	const ir = ownedTransferReviewedIr();
+	const options = { hostCallbacks: true, transferredInputs: true };
+	const checked = { ...options, inputChecks: true };
+	const legacy = generateOwnedCValues(ir, options);
+	assert.equal(generateOwnedCValues(ir, checked).header, legacy.header);
+	const bundle = ir.declarations.find(d => d.name === "bundle");
+	bundle.source.extensions["lean-lang.org/parameter-names"] = ["first", "session", "first_owner", "items", "payload"];
+	assert.equal(generateOwnedCValues(ir, options).header, legacy.header);
+	const { header, checks } = generateOwnedCValues(ir, checked);
+	assert.deepEqual([...checks], ["owned_aggregates_bundle"]);
+	assert.match(header, /bundle_check\(.*\*first_owner, .*session_input, .*\*first_owner_input_owner,/u);
+	assert.match(header, /bundle\(.*\*\*first_owner, .*session_input, .*\*\*first_owner_input_owner,/u);
+	assert.match(header, /Check these inputs without moving an owner/u);
+});
+
 test("ordinary and reviewed transfer choices select identical authenticated contracts", async () => {
 	const ir = ownedTransferReviewedIr(), configuration = await ownedTransferConfiguration();
 	assert.deepEqual(validateReviewedOwnedSource(review(ir)), ir);
@@ -130,7 +146,8 @@ size_t owned_test_identities(void) {
 		await saveLakeFile(compiled.directory, ledger ? "owned-leases.h" : "public-api.c", ledger ? original : implementation(original));
 	}
 	const variant = generated.values.functions.find(item => item.name === "echoVariant");
-	const originalCall = `  if (!status) status = ${variant.symbol}(&active->native, &raw0, &transfer, &returned, &result_owner->native);`;
+	const mode = generated.values.checks?.has(variant.cName) ? ", validate_only" : "";
+	const originalCall = `  if (!status) status = ${variant.symbol}(&active->native, &raw0, &transfer, &returned, &result_owner->native${mode});`;
 	assert.ok(generated.source.includes(originalCall));
 	await saveLakeFile(compiled.directory, "public-api.c", implementation(generated.source.replace(originalCall
 		, originalCall + "\n  if (!status) returned.tag = UINT32_MAX;")));

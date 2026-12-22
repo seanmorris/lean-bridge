@@ -789,12 +789,23 @@ signature places a `<prefix>_result **` owner slot immediately after each
 transferred value. The package manifest records those parameters under
 `ownedValues.inputTransfers`.
 
-For an `echoRecord` export with this contract, pass the owner beside the value:
+If the header declares an `_check` function, you can ask whether the call
+would accept the inputs before handing them over. For example, suppose
+`echoRecord` takes ownership of a record. Pass `input_owner` to the check
+and `&input_owner` to the operation:
 
 ```c
-owned_aggregates_status status = owned_aggregates_echo_record(
-    session, &input, &input_owner, &output, &output_owner);
+owned_aggregates_status status = owned_aggregates_echo_record_check(
+    session, &input, input_owner);
+if (status == OWNED_AGGREGATES_OK) {
+    status = owned_aggregates_echo_record(
+        session, &input, &input_owner, &output, &output_owner);
+}
 ```
+
+The check leaves the owner with you. It doesn't call the operation, run
+your callbacks, or extend the lifetime of a borrowed value. Skip it if
+you're ready to hand over the record: the operation checks the inputs again.
 
 Supply an owner from the same session that owns every resource in that argument.
 Each transferred argument needs a distinct owner. Passing a child consumes its

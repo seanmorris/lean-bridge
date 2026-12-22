@@ -3,32 +3,13 @@
  *
  * @file
  */
-import { cIdentifier, cKeywords, cVariantTag } from "./generate.mjs";
-import { editorOverview } from "../../binding-ir/editor-docs.mjs";
-import { parameterNamesKey, publicParameterNames } from "../../binding-ir/public-parameters.mjs";
+import { cIdentifier, cVariantTag } from "./generate.mjs";
+import { parameterNamesKey } from "../../binding-ir/public-parameters.mjs";
+import { publicSlots, publicComment } from "./editor.mjs";
 import { compilePrimitiveCSurface, rejectPrimitiveSurface } from "./primitive-surface.mjs";
 import { gmpAddress, gmpInput, gmpInteger, gmpName, gmpOutput, renderGmpValues } from "./gmp-values.mjs";
 import { generateCallableBorrowViews } from "./native-callables.mjs";
 import { checkedGmp } from "./checked-gmp.mjs";
-
-// Keep parameter names out of the private adapter. A public name must not
-// hide the next parameter's typedef or the function this wrapper calls.
-const publicSlots = (declaration, prefix) => publicParameterNames(declaration, raw => {
-	const id = cIdentifier(raw) || "value";
-	if(/^\d/u.test(id)) return "p_" + id;
-	if(cKeywords.has(id) || /^(?:out|error|issue|self|errno|stdin|stdout|stderr|size_t|u?int\d+_t)$/u.test(id)
-		|| id.startsWith(prefix + "_") || /^(?:mp[zqfn]|gmp)_/u.test(id)) return id + "_";
-	return id;
-});
-
-const publicComment = (ir, declaration, names) => {
-	const lines = editorOverview(ir, declaration, names);
-	if(!lines.length) lines.push("Lean export: " + declaration.source.declaration + ".");
-	lines.push("", "Read the result only when the status is OK. Otherwise, check the error before the next call.");
-	// Avoid nested comments and C11 trigraphs, including a spliced newline.
-	const escape = text => text.replaceAll("/*", "/ *").replaceAll("*/", "* /").replace(/\?(?=\?)/gu, "? ");
-	return "/**\n" + lines.map(line => line ? " * " + escape(line) : " *").join("\n") + "\n */";
-};
 
 const gmpIntegerLiteral = (value, name) => {
 	const number = BigInt(value), match = /^(u?)int(8|16|32|64)$/u.exec(name);

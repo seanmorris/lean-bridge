@@ -143,7 +143,8 @@ test("public C owned values execute separately compiled semantic consumers with 
 		await assert.rejects(() => changed(), /public C check failed/u);
 	}
 	const variant = generated.values.functions.find(item => item.name === "echoVariant");
-	const originalCall = `  if (!status) status = ${variant.symbol}(&active->native, &raw0, &returned, &result_owner->native);`;
+	const mode = generated.values.checks?.has(variant.cName) ? ", validate_only" : "";
+	const originalCall = `  if (!status) status = ${variant.symbol}(&active->native, &raw0, &returned, &result_owner->native${mode});`;
 	assert.ok(generated.source.includes(originalCall));
 	await saveLakeFile(compiled.directory, "public-api.c", implementation(generated.source.replace(originalCall, originalCall + "\n  if (!status) returned.tag = UINT32_MAX;")));
 	const corrupted = await compiled.compile("public-malformed-result", source, false, ["public-api.c", "-lgmp"]);

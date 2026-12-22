@@ -19,8 +19,9 @@ import { ownedAggregateLeaseRuntime } from "./owned-aggregate-leases.mjs";
  *
  * @param options - Internal runtime capabilities.
  * @param options.anchoredResults - Expire borrowed descendants on owner transfer.
+ * @param options.inputChecks - Allow C preflight to stop after checking the entire batch.
  */
-export const ownedAggregateTransferRuntime = ({ anchoredResults = false } = {}) => ownedAggregateLeaseRuntime({ anchoredResults }) + `
+export const ownedAggregateTransferRuntime = ({ anchoredResults = false, inputChecks = false } = {}) => ownedAggregateLeaseRuntime({ anchoredResults }) + `
 /* Conversion may inspect an input only through the owner supplied for that
    argument. Do not pin it again: the registered batch retains it until the
    atomic move, after which the call scope retains the very same entries.
@@ -43,7 +44,7 @@ static inline int lb_owned_scope_transfer_borrow(lb_owned_scope *scope,
 }
 
 static inline int lb_owned_scope_transfer_many(lb_owned_scope *scope,
-    lb_owned_batch *const *batches, size_t count) {
+    lb_owned_batch *const *batches, size_t count${inputChecks ? ", int validate_only" : ""}) {
   int status = lb_owned_scope_ready(scope);
   if (status) return status;
   if (count > LB_OWNED_RETAINED_LIMIT) return LB_OWNED_LIMIT;
@@ -68,7 +69,7 @@ ${anchoredResults ? `    size_t count = 0;
     }
 `}\
   }
-  /* No fallible operation occurs after this point. The same-thread call scope
+${inputChecks ? "  if (validate_only) return LB_OWNED_OK;\n" : ""}  /* No fallible operation occurs after this point. The same-thread call scope
      prevents mutation between validation and moving the original entries. */
   for (size_t i = 0; i < count; ++i) {
     lb_owned_batch *batch = batches[i];
