@@ -117,8 +117,11 @@ jobs:
           "$IMAGE_PATH" | gzip -1 > "$RUNNER_TEMP/image.tar.gz"
           second=$(gunzip -c "$RUNNER_TEMP/image.tar.gz" | sha256sum | cut -c1-64)
           test "$first" = "$second"
+          # skopeo needs a trust policy: accept only the two local sources this job copies from.
+          printf '%s\n' '{"default":[{"type":"reject"}],"transports":{"docker-archive":{"":[{"type":"insecureAcceptAnything"}]},"dir":{"":[{"type":"insecureAcceptAnything"}]}}}' \
+            > "$RUNNER_TEMP/policy.json"
           # Compress the layers once, with the pinned skopeo, so the pushed manifest is this one.
-          "$SKOPEO" copy --format v2s2 --dest-compress --dest-compress-format gzip \
+          "$SKOPEO" copy --policy "$RUNNER_TEMP/policy.json" --format v2s2 --dest-compress --dest-compress-format gzip \
             "docker-archive:$RUNNER_TEMP/image.tar.gz" "dir:$RUNNER_TEMP/image"
           rm "$RUNNER_TEMP/image.tar.gz"
           digest="sha256:$(sha256sum "$RUNNER_TEMP/image/manifest.json" | cut -c1-64)"
@@ -152,7 +155,7 @@ jobs:
           set -euo pipefail
           repository="ghcr.io/$(printf '%s' "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')/lean-bridge-engine"
           # --preserve-digests refuses to recompress, so the registry stores exactly the verified manifest.
-          "$SKOPEO" copy --authfile "$RUNNER_TEMP/auth.json" --preserve-digests --digestfile "$RUNNER_TEMP/pushed.digest" \
+          "$SKOPEO" copy --policy "$RUNNER_TEMP/policy.json" --authfile "$RUNNER_TEMP/auth.json" --preserve-digests --digestfile "$RUNNER_TEMP/pushed.digest" \
             "dir:$RUNNER_TEMP/image" "docker://$repository:$TAG"
           test "$(cat "$RUNNER_TEMP/pushed.digest")" = "$DIGEST"
           test "sha256:$("$SKOPEO" inspect --authfile "$RUNNER_TEMP/auth.json" --raw "docker://$repository@$DIGEST" | sha256sum | cut -c1-64)" = "$DIGEST"
