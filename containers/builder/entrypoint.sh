@@ -20,6 +20,15 @@ run_component() {
   component_root=${LEAN_BRIDGE_COMPONENT:-/workspace/component}
   request_path=${LEAN_BRIDGE_REQUEST:-/workspace/request/engine-execution-request.json}
   output_root=${LEAN_BRIDGE_OUTPUT:-/workspace/output/execution}
+  # The engine runs one of a closed set of flake outputs, never one the caller names freely.
+  engine_output=${LEAN_BRIDGE_ENGINE_OUTPUT:-component-build-engine}
+  case "$engine_output" in
+    component-build-engine|native-build-engine) ;;
+    *)
+      echo "error: unknown engine output: $engine_output" >&2
+      exit 2
+      ;;
+  esac
 
   if [ ! -f "$engine_root/flake.nix" ] || [ ! -f "$engine_root/flake.lock" ]; then
     echo "error: installed engine flake is missing from $engine_root" >&2
@@ -59,7 +68,7 @@ run_component() {
     fi
     nix --extra-experimental-features "nix-command flakes" run \
       --no-write-lock-file \
-      "$engine_flake#component-build-engine" \
+      "$engine_flake#$engine_output" \
       -- \
       --request "$request_path" \
       --component "$component_root" \

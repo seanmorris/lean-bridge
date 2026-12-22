@@ -622,9 +622,9 @@ export const readBuilderManifest = async projectRoot => {
 			fail("builder-base-drift", `Pinned builder base is absent from Dockerfile: ${base.reference}`);
 		}
 	}
-	if(JSON.stringify(manifest.flakeOutputs) !== JSON.stringify(["universal-release-bundle", "release-rehearsal", "component-build-engine"]))
+	if(JSON.stringify(manifest.flakeOutputs) !== JSON.stringify(["universal-release-bundle", "release-rehearsal", ...Object.keys(engineOutputs)]))
 	{
-		fail("builder-output-drift", "The builder must expose the canonical bundle, release rehearsal, and component engine flake outputs");
+		fail("builder-output-drift", "The builder must expose the canonical bundle, release rehearsal, component engine, and native engine flake outputs");
 	}
 	return Object.freeze({ directory, manifest: Object.freeze(manifest) });
 };
@@ -753,7 +753,7 @@ export const runNativeComponentEngine = async ({
 	});
 };
 
-const prepareDockerNixClosureCache = async ({ engineRoot, selection, runner, environment, cache }) => {
+const prepareDockerNixClosureCache = async ({ engineRoot, selection, runner, environment, cache, engineOutput = "component-build-engine" }) => {
 	if(cache.policy === "off" || selection.available.nix.available !== true) return null;
 	const nixCommand = environment.LEAN_BRIDGE_NIX ?? "nix";
 	const userCache = environment.XDG_CACHE_HOME ?? join(homedir(), ".cache");
@@ -764,7 +764,8 @@ const prepareDockerNixClosureCache = async ({ engineRoot, selection, runner, env
 		"--extra-experimental-features", "nix-command flakes"
 		, ...(cache.policy === "refresh" ? ["--refresh"] : [])
 	];
-	const installable = await componentEngineInstallable(engineRoot);
+	const installable = await componentEngineInstallable(engineRoot, engineOutput);
+	const program = engineOutputs[engineOutput];
 	const realized = await runner.capture({
 		command: nixCommand
 		, args: [...common, "build", "--no-link", "--print-out-paths", "--no-write-lock-file", installable]
@@ -772,7 +773,7 @@ const prepareDockerNixClosureCache = async ({ engineRoot, selection, runner, env
 		, timeoutMs: 60 * 60 * 1000
 	});
 	const storePath = realized.stdout.trim().split(/\s+/).at(-1);
-	if(!/^\/nix\/store\/[0-9a-z]{32}-lean-bridge-component-engine$/.test(storePath))
+	if(!new RegExp(`^/nix/store/[0-9a-z]{32}-${program}$`).test(storePath))
 	{
 		fail("component-engine-store-path-invalid", "Native Nix returned an invalid component engine store path", { details: { storePath } });
 	}
@@ -783,15 +784,15 @@ const prepareDockerNixClosureCache = async ({ engineRoot, selection, runner, env
 		, timeoutMs: 60 * 60 * 1000
 	});
 	const physicalStore = join(root, "nix", "store");
-	const program = `${storePath}/bin/lean-bridge-component-engine`;
+	const programPath = `${storePath}/bin/${program}`;
 	try
 	{
-		await stat(join(root, program.replace(/^\/+/, "")));
+		await stat(join(root, programPath.replace(/^\/+/, "")));
 	} catch(error)
 	{
-		fail("component-engine-cache-incomplete", "Docker Nix closure cache does not contain the component engine program", { details: { root, program, cause: error.message } });
+		fail("component-engine-cache-incomplete", "Docker Nix closure cache does not contain the engine program", { details: { root, program: programPath, cause: error.message } });
 	}
-	return Object.freeze({ physicalStore, program, storePath });
+	return Object.freeze({ physicalStore, program: programPath, storePath });
 };
 
 /**
@@ -806,6 +807,7 @@ const prepareDockerNixClosureCache = async ({ engineRoot, selection, runner, env
  * @param root0.runner - Process runner used for isolated external commands.
  * @param root0.environment - Environment variables used to resolve tools and policy.
  * @param root0.cache - Cache settings propagated to the isolated build while preserving the requested cache policy.
+ * @param root0.engineOutput - Flake output to run, from the closed set of engine outputs.
  */
 export const runDockerComponentEngine = async ({
 	engineRoot
@@ -816,7 +818,9 @@ export const runDockerComponentEngine = async ({
 	, runner
 	, environment
 	, cache
+	, engineOutput = "component-build-engine"
 }) => {
+	if(!Object.hasOwn(engineOutputs, engineOutput)) fail("invalid-engine-output", `Unknown engine output ${engineOutput}`);
 	if(cache.directory !== null)
 	{
 		fail("cache-directory-unsupported", "An explicit cache directory requires the native Nix backend", {
@@ -843,7 +847,7 @@ export const runDockerComponentEngine = async ({
 			, cachePolicy: cache.policy
 		})).image;
 	}
-	const closureCache = await prepareDockerNixClosureCache({ engineRoot, selection, runner, environment, cache });
+	const closureCache = await prepareDockerNixClosureCache({ engineRoot, selection, runner, environment, cache, engineOutput });
 	const paths = [engineRoot, inputRoot, dirname(requestPath), dirname(outputRoot), ...(closureCache === null ? [] : [closureCache.physicalStore])];
 	if(paths.some(path => path.includes(","))) fail("unsupported-docker-mount-path", "Docker build paths cannot contain commas");
 	await mkdir(dirname(outputRoot), { recursive: true });
@@ -863,6 +867,8 @@ export const runDockerComponentEngine = async ({
 			, "--env", `LEAN_BRIDGE_REQUEST=/workspace/request/${basename(requestPath)}`
 			, "--env", `LEAN_BRIDGE_OUTPUT=/workspace/output/${basename(outputRoot)}`
 			, ...(closureCache === null ? [] : ["--env", `LEAN_BRIDGE_ENGINE_PROGRAM=${closureCache.program}`])
+			// Only a non-default engine is named, so component engine runs keep their exact arguments.
+			, ...(engineOutput === "component-build-engine" ? [] : ["--env", `LEAN_BRIDGE_ENGINE_OUTPUT=${engineOutput}`])
 			, "--env"
 			, `LEAN_BRIDGE_OUTPUT_UID=${typeof process.getuid === "function" ? process.getuid() : 0}`
 			, "--env"
@@ -1238,8 +1244,8 @@ export const inspectUniversalFixture = async (root, signal = undefined) => {
  * Build Python and CPAN packages in the locked native engine. The configuration, the source tree
  * and the Lake snapshot (the project with the dependency sources its lock pins) are pinned by hash
  * in a closed request, and the engine refuses a source that hashes differently.
- * Native Nix runs it today; Docker needs the builder image to accept the native engine first,
- * so a Docker selection stops here instead of falling back to the host.
+ * Docker runs it through the builder image's closed set of engine outputs; native Nix runs it
+ * directly.
  *
  * @param root0 - Build request.
  * @param root0.root - Source project root.
@@ -1265,10 +1271,6 @@ const buildNativeProjectInEngine = async ({ root, engine, outputRoot, environmen
 	onProgress?.({ phase: "backend", state: "started", message: "Preparing the isolated build environment" });
 	const selection = await detectBuildBackend({ environment, runner: selectedRunner });
 	onProgress?.({ phase: "backend", state: "completed", message: "Isolated build environment ready" });
-	if(selection.backend === "docker")
-		fail("isolated-build-unavailable", "Docker cannot run the native engine yet", {
-			hint: "Set LEAN_BRIDGE_BUILD_BACKEND=nix to build these packages with native Nix."
-		});
 	await mkdir(dirname(output), { recursive: true });
 	const work = await mkdtemp(join(dirname(output), ".lean-bridge-native-engine-"));
 	try
@@ -1285,7 +1287,7 @@ const buildNativeProjectInEngine = async ({ root, engine, outputRoot, environmen
 		}), { flag: "wx" });
 		const engineOutput = join(work, "output");
 		onProgress?.({ phase: "compile", state: "started", message: "Building native packages in the locked engine" });
-		await runNativeComponentEngine({
+		const engineRun = {
 			engineRoot: engine
 			, inputRoot: root
 			, requestPath
@@ -1294,12 +1296,14 @@ const buildNativeProjectInEngine = async ({ root, engine, outputRoot, environmen
 			, runner: selectedRunner
 			, environment
 			, engineOutput: "native-build-engine"
-		});
+		};
+		if(selection.backend === "docker") await runDockerComponentEngine({ ...engineRun, cache: { policy: "use", directory: null } });
+		else await runNativeComponentEngine(engineRun);
 		signal?.throwIfAborted();
 		onProgress?.({ phase: "compile", state: "completed", message: "Native packages built" });
 		await rename(engineOutput, output);
 		const manifest = JSON.parse(await readFile(join(output, "native-release.json"), "utf8"));
-		return Object.freeze({ schemaVersion: 1, project: root, output, targets, ...manifest, backend: "native-nix" });
+		return Object.freeze({ schemaVersion: 1, project: root, output, targets, ...manifest, backend: selection.backend === "docker" ? "docker-nix" : "native-nix" });
 	}
 	finally
 	{ await rm(work, { recursive: true, force: true }); }

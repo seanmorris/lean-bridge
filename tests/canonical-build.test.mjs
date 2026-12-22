@@ -270,6 +270,8 @@ test("Python and CPAN packages build in the locked native engine with a pinned r
     const calls = [];
     const runner = available => ({ capture: async request => {
       calls.push(request);
+      if(request.command === "docker" && request.args[0] === "run")
+        throw Object.assign(new Error("engine stopped by the test"), { code: "test-stop" });
       if(request.args.includes("run"))
       {
         const requestPath = request.args[request.args.indexOf("--request") + 1];
@@ -293,10 +295,23 @@ test("Python and CPAN packages build in the locked native engine with a pinned r
     await assert.rejects(access(output, constants.F_OK), error => error.code === "ENOENT");
     assert.deepEqual((await readdir(scratch)).sort(), ["project"], "the engine's work directory is removed");
 
+    // Docker runs the same engine through the builder image, naming the output from the closed set.
     calls.length = 0;
-    await assert.rejects(buildCanonicalProject({ projectRoot: project, outputRoot: output, runner: runner(["docker", "nix"]), environment: {}, targets: ["pypi"] }),
-      error => error.code === "isolated-build-unavailable" && /LEAN_BRIDGE_BUILD_BACKEND=nix/.test(error.hint));
-    assert.equal(calls.some(call => call.args.includes("run")), false, "Docker does not run the native engine yet, and nothing falls back");
+    const image = `lean-bridge-builder@sha256:${"a".repeat(64)}`;
+    const dockerOnly = {
+      projectRoot: project
+      , outputRoot: output
+      , runner: runner(["docker"])
+      , environment: { LEAN_BRIDGE_BUILDER_IMAGE: image }
+      , targets: ["pypi"]
+    };
+    await assert.rejects(buildCanonicalProject(dockerOnly));
+    const docker = calls.find(call => call.command === "docker" && call.args[0] === "run");
+    assert.ok(docker, "the engine ran through Docker");
+    assert.ok(docker.args.includes("LEAN_BRIDGE_ENGINE_OUTPUT=native-build-engine"));
+    assert.deepEqual(docker.args.slice(-2), [image, "component"]);
+    assert.ok(docker.args.some(argument => argument.endsWith(",target=/workspace/component,readonly")), "the source is mounted read-only");
+    assert.equal(calls.some(call => call.args.includes("--project")), false, "nothing ran outside the engine");
     await assert.rejects(buildCanonicalProject({ projectRoot: project, outputRoot: output, runner: runner(["nix"]), environment: {}, targets: ["pypi", "c"] }),
       error => error.code === "isolated-build-unavailable" && error.details.routes[0] === "native", "C still builds only on the host");
 } finally
@@ -507,7 +522,9 @@ test("the reviewed Debian builder contains Nix, not a second compiler policy", a
   assert.doesNotMatch(dockerfile, /Lean 4|Emscripten|libuv|npm|PyPI|Cargo/);
   assert.match(entrypoint, /#universal-release-bundle/);
   assert.match(entrypoint, /#release-rehearsal/);
-  assert.match(entrypoint, /#component-build-engine/);
+  // Component mode runs one of a closed set of engine outputs; anything else stops.
+  assert.match(entrypoint, /case "\$engine_output" in\n\s+component-build-engine\|native-build-engine\) ;;\n\s+\*\)\n\s+echo "error: unknown engine output/);
+  assert.match(entrypoint, /"\$engine_flake#\$engine_output"/);
   assert.match(entrypoint, /\/workspace\/component/);
   assert.match(entrypoint, /\/workspace\/request/);
   assert.match(entrypoint, /git config --global --add safe\.directory "\$1"/);
