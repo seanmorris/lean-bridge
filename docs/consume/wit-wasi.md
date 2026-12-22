@@ -145,6 +145,25 @@ Copying the C handle doesn't make another owner. Dropping it invalidates
 every copy. Closing the session releases any remaining inputs. A session
 can hold up to 4,096 saved inputs across all operations.
 
+### Find the limit on a number
+
+Look for the rule above the function in `wit/bounds.wit`. A weekday
+has a fixed limit. A seat index depends on how many seats the row has.
+Both return `validation.fin` when the index is too large.
+
+| Call | Why Lean rejects it | `argument` | `parameters-json` |
+| --- | --- | --- | --- |
+| `try-day(7)` | Monday is 0 and Sunday is 6. | 0 | `{"bound":"7"}` |
+| `try-seat(3, 3)` | Three seats have indices 0, 1, and 2. | 1 | `{"boundArgument":0}` |
+| `try-ticket(100, 3, 3)` | The row starts at 100, so the last seat is 102. | 2 | `{"boundArgument":1}` |
+
+The table uses decimal numbers for readability. The
+[C client](../../integrations/guarantees/consumers/bounds-wit.c) passes
+each natural number as a list of 32-bit words, least significant first.
+In the last example, `boundArgument` points to the second input, the
+row size. It doesn't repeat the supplied value. Changing the last
+argument to 2 gives seat 102.
+
 ### Run an async application with guest-owned objects
 
 If your receipt lists `native-wit-object-task-v1`, extract the whole archive. Build your object provider against the `owner` world in `wit/deps/objects.wit` and your application against the `application` world in `wit/`. Its `run: async func() -> s64` can await Lean futures, read streams, and call synchronous operations on the same objects.

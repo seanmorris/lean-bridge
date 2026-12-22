@@ -54,6 +54,7 @@ const supported = [...examples];
 if(["cargo", "c", "cpp"].includes(target) && !handoff) supported.push("dials");
 if(target === "c" && !handoff) supported.push("pulse", "capacity", "parties");
 if(target === "rubygems") supported.push("capacity", "parties", "bounds", "recursive", "mutualcheckedrecords", "structured");
+if(target === "wit-wasi") supported.push("bounds", "parties");
 if(target === "cpan") supported.push("capacity", "parties", "bounds", "recursive", "mutualcheckedrecords");
 const effects = ["timers", "counting", "retained"];
 if(["rubygems", "cpan"].includes(target)) supported.push(...effects);
@@ -277,7 +278,7 @@ for(const route of ["ordinary", "reviewed"])
 		{
 			const module = name[0].toUpperCase() + name.slice(1);
 			const source = module + ".lean";
-			const extra = name === "parties" && target === "cpan"
+			const extra = name === "parties" && ["cpan", "wit-wasi"].includes(target)
 				? "\n" + await readFile(new URL("PartiesGuide.lean", import.meta.url), "utf8") : "";
 			await saveLakeFile(projectRoot, source, await readFile(new URL(source, import.meta.url), "utf8") + extra);
 			await saveLakeFile(projectRoot, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
@@ -319,7 +320,7 @@ for(const route of ["ordinary", "reviewed"])
 					"Parties.guests": input(group)
 					, "Parties.rows": input(array(array(group)))
 				};
-				if(target === "cpan")
+				if(["cpan", "wit-wasi"].includes(target))
 				{
 					config.exports.push("Parties.total");
 					config.contracts["Parties.total"] = input({ constructor: "Parties.withGuide" });

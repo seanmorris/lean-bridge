@@ -1129,6 +1129,29 @@ Compare the [results](wit-intervals-evidence.json). These local checks
 used `LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR=2.36`. The release default
 remains 2.38.
 
+## Check bounds and group sizes in WIT
+
+Use the same tools as the interval example. Give each build a new
+directory. The runner checks both the original and reviewed names in
+the installed WIT and the compiled component.
+
+```sh
+clients=integrations/guarantees/consumers
+for example in bounds parties; do
+  out="build/wit-$example"
+  node "$clients/build.mjs" "$out" wit-wasi "$example"
+  node "$clients/wit.mjs" "$out" "$example"
+done
+```
+
+The [bounds client](bounds-wit.c) checks a fixed limit, an empty row,
+and a row with 2^2048 seats. The [group client](parties-wit.c) checks
+two different rules on the same input type. One reserves a seat for
+the leader. The other adds a guide. Calling the second function twice
+on the same saved group of four should return five each time.
+Compare the [bounds results](wit-bounds-evidence.json) and
+[group results](wit-parties-evidence.json).
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

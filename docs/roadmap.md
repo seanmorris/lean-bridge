@@ -292,6 +292,12 @@ checks the relationship between them. You can now
 and measure it more than once. A rejected input identifies the field
 to correct, even inside a list of lists.
 
+The [seat example](consume/wit-wasi.md#find-the-limit-on-a-number)
+shows how to tell whether a limit is fixed or comes from another
+argument. The [group example](../integrations/guarantees/consumers/README.md#check-bounds-and-group-sizes-in-wit)
+checks what happens when two functions apply different rules to
+the same number.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.
