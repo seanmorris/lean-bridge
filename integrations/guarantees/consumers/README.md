@@ -1351,6 +1351,27 @@ function. The [recorded results](rust-callbacksubtypes-evidence.json) include
 the guide example and the expected compiler errors. Both installations also
 run the [original 17 checks](../../../tests/fixtures/callback-subtype-consumers/rust.rs).
 
+## Audit Rust rejection sites
+
+Use the four crate builds above with Rust 1.90.0. The two ticket crates
+share a build directory, so pass that directory twice:
+
+```sh
+node integrations/guarantees/consumers/rust.mjs --audit \
+  build/rust-inputs build/rust-tickets build/rust-tickets build/rust-callbacks
+```
+
+The [audit](rust.mjs) runs each working client before compiling the invalid
+calls. For example, reversing the endpoints compiles, but Lean rejects the
+interval at runtime. Editing an endpoint while a checked input still
+borrows the interval fails at compile time with `E0506`.
+
+Compare the output with the [recorded diagnostics](rust-rejections-evidence.json).
+Both builds exercise 13 invalid calls each. Rust can report two reasons
+for rejecting one call: a ticket may contain both a raw pointer and a
+reference-counted handle that cannot move to another thread. The audit
+checks each reason separately, even when both point to the same line.
+
 ## Check Rust tasks and iterators
 
 Use a new output directory and set `CARGO_HOME` to the absolute path of

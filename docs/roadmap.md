@@ -87,6 +87,9 @@ closing the binding leaves the meter usable.
 The [Rust interval example](consume/rust.md#check-an-interval-before-calculating-its-width)
 shows how to find a reversed pair of endpoints in a table. Rust keeps
 the original values from changing while you use the checked input.
+The [Rust audit](../integrations/guarantees/consumers/README.md#audit-rust-rejection-sites)
+shows which mistakes the compiler catches and which ones Lean checks
+when the program runs.
 
 The [ticket example](consume/rust.md#check-a-transfer-before-committing-to-it)
 shows when Rust can check a transfer without giving up a ticket. A

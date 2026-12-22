@@ -35,6 +35,17 @@ test("rejections must match their own source position and reason", () => {
 	assert.equal(inventory({ controls: [], diagnostics: [] }).issues.length, 1);
 });
 
+test("a second error on the same call must identify a distinct constraint", () => {
+	const reasons = ["pointer", "lease"];
+	const sites = reasons.map(reason => ({ ...controls[0], position: "send." + reason, reason }));
+	const errors = reasons.map(reason => ({ ...diagnostics[0], reason }));
+	const check = rows => inventory({ controls: sites, diagnostics: rows }).issues;
+	assert.deepEqual(check(errors.toReversed()), []);
+	assert.equal(check([errors[0], errors[0]]).length, 2);
+	assert.equal(check([errors[0], diagnostics[0]]).length, 2);
+	assert.equal(check([errors[0]]).length, 1);
+});
+
 test("an unavailable compiler and an unrelated import never hide missing checks", async () => {
 	const results = await collectChecks([
 		["missing tool", async () => {

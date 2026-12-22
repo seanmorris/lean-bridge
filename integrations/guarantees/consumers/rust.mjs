@@ -6,16 +6,18 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { sha256 } from "../../../src/capsule/node.mjs";
 import { readVerifiedPackageSetReceipt } from "../../../src/release/package-set-receipt.mjs";
+import { collectChecks, rejectionInventory } from "./rejection-inventory.mjs";
 
-const name = process.argv[3] ?? "intervals";
-assert.ok(["intervals", "borrow", "transfer", "callbacksubtypes"].includes(name));
-const root = resolve(process.argv[2]);
+const audit = process.argv[2] === "--audit";
+const examples = ["intervals", "borrow", "transfer", "callbacksubtypes"];
+// Rust reports each non-Send field separately, at the same thread::spawn call.
+const threadConstraints = {
+	borrow: { storage: "Rc<borrow::OwnedValueStorage<Resource<OwnedIdentity>>>" }
+	, transfer: { pointer: "*mut c_void", lease: "Rc<transfer::owned_runtime::Lease>" }
+	, callbacksubtypes: { pointer: "*const ()", marker: "Rc<()>" }
+};
 const guide = await readFile(new URL("../../../docs/consume/rust.md", import.meta.url), "utf8");
-const callbacks = name === "callbacksubtypes";
-const heading = callbacks ? "#### Find a rejected callback value" : "### Check an interval before calculating its width";
-const example = guide.split(heading)[1]
-	.split("```rust\n")[1].split("```")[0];
-const checkOwnership = async ({ run, text, api, route, path, parameter }) => {
+const checkOwnership = async ({ reject, text, api, route, name, parameter }) => {
 	const borrow = name === "borrow";
 	const operation = borrow ? "transfer_ticket" : "retain_ticket";
 	const type = borrow ? "Value<Ticket>" : "Ticket";
@@ -32,21 +34,20 @@ const checkOwnership = async ({ run, text, api, route, path, parameter }) => {
 		assert.ok(view.includes("The result borrows from " + owner));
 	}
 	const negative = [
-		["let y = x; drop(x);", "E0382"]
-		, ["let _ = " + name + "::" + operation + "(&x);", "E0308"]
-		, ["std::thread::spawn(move || drop(x));", "E0277"]
+		["let y = x; drop(x);", "E0382", "useAfterMove"]
+		, ["let _ = " + name + "::" + operation + "(&x);", "E0308", "immutableTicket"]
+		, ["std::thread::spawn(move || drop(x));", "E0277", "sendTicket"]
 	];
-	for(const [probe, reason] of negative)
+	for(const [probe, reason, position] of negative)
 	{
-		const source = "fn main() { let x = " + name + "::new_ticket(&42u32.into(), \"test\").unwrap(); "
-			+ probe + " }\n";
-		await writeFile(path("src/main.rs"), source);
-		run("cargo", ["check", "--offline", "--locked"], reason);
+		const source = "fn main() {\nlet x = " + name + "::new_ticket(&42u32.into(), \"test\").unwrap();\n"
+			+ probe + "\n}\n";
+		await reject(source, reason, operation + "." + position, 3);
 	}
 	return negative;
 };
 
-const checkCallbacks = async ({ run, text, api, path, parameter }) => {
+const checkCallbacks = async ({ run, text, api, path, parameter, reject, example }) => {
 	assert.ok(api.includes("pub fn call_host(" + parameter + ": WithRecovery<"));
 	assert.ok(api.includes("pub fn validate_call_host(" + parameter + ": &WithRecovery<"));
 	const docs = await text("target/doc/callbacksubtypes/fn.call_host.html");
@@ -63,21 +64,20 @@ const checkCallbacks = async ({ run, text, api, path, parameter }) => {
 	await writeFile(path("src/main.rs"), "extern crate callbacksubtypes as callback_subtypes;\n" + original);
 	assert.equal(run("cargo", ["run", "--locked", "--offline"]), "callback-subtype-language-ok:17");
 	const negative = [
-		["std::thread::spawn(move || drop(f));", "E0277"]
-		, ["let _ = f.call_checked(1u32);", "E0308"]
-		, ["let other = f; drop(f);", "E0382"]
+		["std::thread::spawn(move || drop(f));", "E0277", "sendClosure"]
+		, ["let _ = f.call_checked(1u32);", "E0308", "wrongArgument"]
+		, ["let other = f; drop(f);", "E0382", "useAfterMove"]
 	];
-	for(const [probe, reason] of negative)
+	for(const [probe, reason, position] of negative)
 	{
-		const source = "fn main() { let f = callbacksubtypes::make_closure(&0u32.into()).unwrap(); "
-			+ probe + " }\n";
-		await writeFile(path("src/main.rs"), source);
-		run("cargo", ["check", "--locked", "--offline"], reason);
+		const source = "fn main() {\nlet f = callbacksubtypes::make_closure(&0u32.into()).unwrap();\n"
+			+ probe + "\n}\n";
+		await reject(source, reason, "closure." + position, 3);
 	}
 	return negative;
 };
 
-const checkIntervals = async ({ run, text, api, path, parameter }) => {
+const checkIntervals = async ({ run, text, api, path, parameter, reject, example }) => {
 	assert.ok(!api.includes("arg0[*]"));
 	assert.ok(api.includes("pub fn width(" + parameter + ": &Interval)"));
 	assert.ok(api.includes("pub fn try_new(" + parameter + ": &'a Interval)"));
@@ -94,25 +94,25 @@ const checkIntervals = async ({ run, text, api, path, parameter }) => {
 	await writeFile(path("src/main.rs"), swapped);
 	assert.equal(run("cargo", ["run", "--locked", "--offline"]), 'interval.reversed: [Field("hi")]');
 	const negative = [
-		["let _ = WidthInput(&x);", "E0423"]
-		, ["let _ = WidthInput::try_new(&7u32);", "E0308"]
-		, ["let v = WidthInput::try_new(&x).unwrap(); x.hi = 0u32.into(); let _ = v.call();", "E0506"]
-		, ["let v = WidthInput::try_new(&x).unwrap(); drop(x); let _ = v.call();", "E0505"]
+		["let _ = WidthInput(&x);", "E0423", "privateConstructor"]
+		, ["let _ = WidthInput::try_new(&7u32);", "E0308", "wrongArgument"]
+		, ["let v = WidthInput::try_new(&x).unwrap(); x.hi = 0u32.into(); let _ = v.call();", "E0506", "mutateBorrow"]
+		, ["let v = WidthInput::try_new(&x).unwrap(); drop(x); let _ = v.call();", "E0505", "moveBorrow"]
 	];
-	for(const [probe, reason] of negative)
+	for(const [probe, reason, position] of negative)
 	{
 		const source = "use intervals::{Interval, checked::WidthInput};\nfn main() {\n"
 			+ "let mut x = Interval { lo: 3u32.into(), hi: 10u32.into() };\n" + probe + "\n}\n";
-		await writeFile(path("src/main.rs"), source);
-		run("cargo", ["check", "--offline", "--locked"], reason);
+		await reject(source, reason, "width." + position, 4);
 	}
 	return negative;
 };
 
-const routes = process.argv[4] ? [process.argv[4]] : ["ordinary", "reviewed"];
-const reports = [];
-for(const route of routes)
-{
+const exercise = async (root, name, route) => {
+	assert.ok(examples.includes(name));
+	const callbacks = name === "callbacksubtypes";
+	const heading = callbacks ? "#### Find a rejected callback value" : "### Check an interval before calculating its width";
+	const example = guide.split(heading)[1].split("```rust\n")[1].split("```")[0];
 	assert.ok(["ordinary", "reviewed"].includes(route));
 	const release = join(root, route, name, "release");
 	const receiptPath = join(release, "package-set-receipt.json");
@@ -126,7 +126,7 @@ for(const route of routes)
 	const cwd = await mkdtemp(join(tmpdir(), "rust-client-"));
 	const path = file => join(cwd, file);
 	const text = file => readFile(path(file), "utf8");
-	const run = (command, args, failure) => {
+	const invoke = (command, args) => {
 		const task = spawnSync(command, args, {
 			cwd, encoding: "utf8", timeout: 120_000
 			, env: {
@@ -139,9 +139,43 @@ for(const route of routes)
 		});
 		if(task.error) throw task.error;
 		assert.equal(task.signal, null, command + " terminated: " + task.signal);
-		assert.equal(task.status, failure ? 101 : 0, task.stderr);
-		if(failure) assert.match(task.stderr, new RegExp("error\\[" + failure + "\\]"));
+		return task;
+	};
+	const run = (command, args) => {
+		const task = invoke(command, args);
+		assert.equal(task.status, 0, task.stderr);
 		return task.stdout.trim();
+	};
+	const issues = [], observed = [];
+	const reject = async (source, code, position, line) => {
+		const file = "src/main.rs";
+		await writeFile(path(file), source);
+		const task = invoke("cargo", ["check", "--offline", "--locked", "--message-format=json"]);
+		const diagnostics = [];
+		for(const row of task.stdout.trim().split("\n").filter(Boolean))
+		{
+			const event = JSON.parse(row);
+			if(event.reason !== "compiler-message" || event.message.level !== "error") continue;
+			const span = event.message.spans.find(s => s.is_primary);
+			diagnostics.push({
+				file: span?.file_name
+				, line: span?.line_start
+				, column: span?.column_start
+				, code: event.message.code?.code
+				, ...code === "E0277" ? {
+					reason: event.message.message.replace(/OwnedIdentity[0-9a-f]{20}>/u, "OwnedIdentity>")
+				} : {}
+			});
+		}
+		const control = { position, line, code, source: source.split("\n")[line - 1] };
+		const controls = code !== "E0277" ? [control] : Object.entries(threadConstraints[name]).map(([field, type]) => ({
+			...control
+			, position: position + "." + field
+			, reason: "`" + type + "` cannot be sent between threads safely"
+		}));
+		const result = rejectionInventory({ file, controls, diagnostics, status: task.status, expectedStatus: 101 });
+		issues.push(...result.issues);
+		observed.push(...result.observed);
 	};
 	try
 	{
@@ -176,8 +210,8 @@ ${name} = { path = "./${base}" }
 			, callbacksubtypes: "fallback=0 replies=2 path=[1, value] recovered=1 closed=true"
 		}[name]);
 		const inspect = intervals ? checkIntervals : name === "callbacksubtypes" ? checkCallbacks : checkOwnership;
-		const negative = await inspect({ run, text, api, route, path, parameter });
-		reports.push({
+		const negative = await inspect({ run, text, api, route, path, parameter, name, reject, example });
+		const report = {
 			route, parameter, receiptSha256: result.receiptSha256
 			, archives: pkg.artifacts
 			, bindingIrSha256: receipt.profiles[0].bindingIrSha256
@@ -186,11 +220,27 @@ ${name} = { path = "./${base}" }
 			, ...intervals || callbacks ? { guideExampleSha256: sha256(example) } : {}
 			, rustc: run("rustc", ["--version"])
 			, rejected: negative.map(row => row[1]), output
-		});
+		};
+		if(audit)
+		{
+			const prior = JSON.parse(await readFile(new URL("rust-" + name + "-evidence.json", import.meta.url), "utf8"));
+			assert.deepEqual(report, prior.find(row => row.route === route));
+		}
+		return { issues, observed, report };
 	}
 	finally
 	{
 		await rm(cwd, { recursive: true, force: true });
 	}
+};
+
+const routes = !audit && process.argv[4] ? [process.argv[4]] : ["ordinary", "reviewed"];
+const targets = (audit ? examples : [process.argv[3] ?? "intervals"]).flatMap((name, index) =>
+	routes.map(route => ["rust/" + route + "/" + name, () => exercise(resolve(process.argv[audit ? 3 + index : 2]), name, route)]));
+const inventory = await collectChecks(targets);
+if(inventory.issues.length)
+{
+	console.error(inventory.issues.join("\n"));
+	process.exitCode = 1;
 }
-console.log(JSON.stringify(reports, null, 2));
+else console.log(JSON.stringify(audit ? inventory.results : inventory.results.map(row => row.report), null, 2));

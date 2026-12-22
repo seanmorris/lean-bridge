@@ -17,9 +17,10 @@ export function rejectionInventory(target)
 	const observed = [];
 	for(const d of diagnostics)
 	{
-		const expected = controls.find(c => c.line === d.line && d.file === file);
+		const expected = controls.find(c => c.line === d.line && d.file === file
+			&& c.code === d.code && c.reason === d.reason);
 		const validColumn = Number.isSafeInteger(d.column) && d.column >= 1 && d.column <= expected?.source.length;
-		if(!expected || !remaining.has(expected) || expected.code !== d.code || !validColumn)
+		if(!expected || !remaining.has(expected) || !validColumn)
 		{
 			issues.push("Unexpected diagnostic: " + JSON.stringify(d));
 			continue;
