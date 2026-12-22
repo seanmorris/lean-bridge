@@ -209,9 +209,8 @@ test("refused build requests run nothing and write nothing", async () => {
     const project = join(scratch, "project");
     await mkdir(project);
     const cases = [
-      [["cargo"], "auto", "isolated-build-unavailable"]
-      , [["pypi", "cargo"], undefined, "isolated-build-unavailable"]
-      , [["maven"], "docker", "isolated-build-unavailable"]
+      [["c", "cobol"], "auto", "invalid-package-targets"]
+      , [["cobol"], "nix", "invalid-package-targets"]
       , [["php-wasm"], "nix", "isolated-build-unavailable"]
       , [["c", "php-wasm"], "auto", "isolated-build-unavailable"]
       , [["c"], "podman", "invalid-build-backend"]
@@ -317,13 +316,19 @@ test("Python and CPAN packages build in the locked native engine with a pinned r
     assert.deepEqual(docker.args.slice(-2), [image, "component"]);
     assert.ok(docker.args.some(argument => argument.endsWith(",target=/workspace/component,readonly")), "the source is mounted read-only");
     assert.equal(calls.some(call => call.args.includes("--project")), false, "nothing ran outside the engine");
-    // C and C++ need only the engine's own compiler, so they take the same engine. Ruby, PHP and
-    // .NET need the full engine's toolchains, and a set with any of them takes the full engine.
+    // Each request takes the smallest output whose toolchains cover it: the base engine for C,
+    // C++, Python and CPAN, the base plus one family, or the full engine for a set that spans
+    // families.
     const outputsByTargets = [
       [["c", "cpp"], "native-build-engine"]
-      , [["pypi", "rubygems"], "native-build-engine-full"]
-      , [["php-native"], "native-build-engine-full"]
-      , [["nuget", "cpan"], "native-build-engine-full"]
+      , [["pypi", "rubygems"], "native-build-engine-managed"]
+      , [["php-native"], "native-build-engine-managed"]
+      , [["nuget", "cpan"], "native-build-engine-managed"]
+      , [["maven"], "native-build-engine-jvm"]
+      , [["c", "cargo"], "native-build-engine-rust"]
+      , [["wit-wasi", "pypi"], "native-build-engine-wit"]
+      , [["rubygems", "cargo"], "native-build-engine-full"]
+      , [["maven", "wit-wasi", "cpan"], "native-build-engine-full"]
     ];
     for(const [targets, engineOutput] of outputsByTargets)
     {
@@ -334,11 +339,13 @@ test("Python and CPAN packages build in the locked native engine with a pinned r
     }
     calls.length = 0;
     await assert.rejects(buildCanonicalProject({ projectRoot: project, outputRoot: output, runner: runner(["nix"]), environment: {}, targets: ["rubygems"] }));
+    const familyRun = calls.find(call => call.args.includes("run"));
+    assert.match(familyRun.args[familyRun.args.indexOf("run") + 2], /#native-build-engine-managed$/u, "native Nix runs the family output by name");
+    assert.deepEqual(familyRun.request.targets, ["rubygems"]);
+    calls.length = 0;
+    await assert.rejects(buildCanonicalProject({ projectRoot: project, outputRoot: output, runner: runner(["nix"]), environment: {}, targets: ["pypi", "cargo", "maven"] }));
     const fullRun = calls.find(call => call.args.includes("run"));
-    assert.match(fullRun.args[fullRun.args.indexOf("run") + 2], /#native-build-engine-full$/u, "native Nix runs the full output by name");
-    assert.deepEqual(fullRun.request.targets, ["rubygems"]);
-    await assert.rejects(buildCanonicalProject({ projectRoot: project, outputRoot: output, runner: runner(["nix"]), environment: {}, targets: ["pypi", "cargo"] }),
-      error => error.code === "isolated-build-unavailable" && error.details.routes[0] === "native", "Rust still builds only on the host");
+    assert.match(fullRun.args[fullRun.args.indexOf("run") + 2], /#native-build-engine-full$/u, "a set spanning families runs the full output");
 } finally
 {
     await rm(scratch, { recursive: true, force: true });
@@ -548,7 +555,7 @@ test("the reviewed Debian builder contains Nix, not a second compiler policy", a
   assert.match(entrypoint, /#universal-release-bundle/);
   assert.match(entrypoint, /#release-rehearsal/);
   // Component mode runs one of a closed set of engine outputs; anything else stops.
-  assert.match(entrypoint, /case "\$engine_output" in\n\s+component-build-engine\|native-build-engine\|native-build-engine-full\) ;;\n\s+\*\)\n\s+echo "error: unknown engine output/);
+  assert.match(entrypoint, /case "\$engine_output" in\n\s+component-build-engine\|native-build-engine\|native-build-engine-managed\|native-build-engine-jvm\|native-build-engine-rust\|native-build-engine-wit\|native-build-engine-full\) ;;\n\s+\*\)\n\s+echo "error: unknown engine output/);
   assert.match(entrypoint, /"\$engine_flake#\$engine_output"/);
   assert.match(entrypoint, /\/workspace\/component/);
   assert.match(entrypoint, /\/workspace\/request/);

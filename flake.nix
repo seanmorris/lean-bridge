@@ -76,14 +76,106 @@
             mkdir -p "$out"
             tar -xJf '${wasmtimeCapiArchive}' --strip-components=1 -C "$out"
           '';
+          # Toolchains newer than the locked nixpkgs provides, pinned to the release archives and
+          # SHA-256 sums CI uses (scripts/bootstrap-rust-ci.sh, download-pinned-release-asset.sh
+          # and bootstrap-toolchains.sh). Generated crates need Rust 1.90, ordinary Maven packages
+          # need Kotlin 2.2.0, and CI checks WIT packages with wasm-tools 1.245.1. Only the full
+          # native engine outputs that need them use them. Each keeps its upstream license files.
+          rustToolchain = pkgs.stdenv.mkDerivation {
+            pname = "rust-toolchain";
+            version = "1.90.0";
+            src = pkgs.fetchurl {
+              url = "https://static.rust-lang.org/dist/rust-1.90.0-x86_64-unknown-linux-gnu.tar.xz";
+              hash = "sha256-v/iXTy0+5sDmrJJrUz9lu902l9LCuSW9rl9Fue7RCmc=";
+            };
+            nativeBuildInputs = [ pkgs.autoPatchelfHook ];
+            buildInputs = [ pkgs.stdenv.cc.cc.lib pkgs.zlib ];
+            dontUnpack = true;
+            dontConfigure = true;
+            dontBuild = true;
+            # Stripping the prebuilt compiler and its LLVM libraries makes rustc crash.
+            dontStrip = true;
+            installPhase = ''
+              archive=rust-1.90.0-x86_64-unknown-linux-gnu
+              tar -xJf "$src" "$archive/install.sh" "$archive/components" "$archive/rust-installer-version" \
+                "$archive/rustc" "$archive/cargo" "$archive/rust-std-x86_64-unknown-linux-gnu"
+              bash "$archive/install.sh" --prefix="$out" --disable-ldconfig \
+                --components=rustc,cargo,rust-std-x86_64-unknown-linux-gnu
+              rm -rf "$archive"
+            '';
+            doInstallCheck = true;
+            installCheckPhase = ''
+              version=$("$out/bin/rustc" --version)
+              echo "$version"
+              test "$version" = 'rustc 1.90.0 (1159e78c4 2025-09-14)'
+              "$out/bin/cargo" --version
+            '';
+            meta.platforms = [ "x86_64-linux" ];
+          };
+          # Generated crates depend on the crates in src/backends/rust/dependencies.lock. Nix fetches
+          # them by their checksums, and Cargo reads them offline through this configuration, so
+          # a locked build never downloads from crates.io.
+          rustVendoredCrates = pkgs.rustPlatform.importCargoLock {
+            lockFile = ./src/backends/rust/dependencies.lock;
+          };
+          cargoOfflineConfig = pkgs.writeText "lean-bridge-cargo-config.toml" ''
+            [source.crates-io]
+            replace-with = "vendored-sources"
+
+            [source.vendored-sources]
+            directory = "${rustVendoredCrates}"
+
+            [net]
+            offline = true
+          '';
+          kotlinCompiler = pkgs.stdenvNoCC.mkDerivation {
+            pname = "kotlin-compiler";
+            version = "2.2.0";
+            src = pkgs.fetchurl {
+              url = "https://github.com/JetBrains/kotlin/releases/download/v2.2.0/kotlin-compiler-2.2.0.zip";
+              hash = "sha256-GttvGlhFugqlpZ5BLkTI5AUja5V94aloNhnx3KOxaTI=";
+            };
+            nativeBuildInputs = [ pkgs.unzip ];
+            dontUnpack = true;
+            dontConfigure = true;
+            dontBuild = true;
+            installPhase = ''
+              mkdir -p "$out"
+              unzip -q "$src" -d "$out"
+            '';
+          };
+          wasmTools = pkgs.stdenv.mkDerivation {
+            pname = "wasm-tools";
+            version = "1.245.1";
+            src = pkgs.fetchurl {
+              url = "https://github.com/bytecodealliance/wasm-tools/releases/download/v1.245.1/wasm-tools-1.245.1-x86_64-linux.tar.gz";
+              hash = "sha256-sXHiD9EH5j6J72yTa1WBWXZmoIavZ314GN6St83VqG0=";
+            };
+            nativeBuildInputs = [ pkgs.autoPatchelfHook ];
+            buildInputs = [ pkgs.stdenv.cc.cc.lib ];
+            dontConfigure = true;
+            dontBuild = true;
+            dontStrip = true;
+            installPhase = ''
+              mkdir -p "$out/bin" "$out/share/licenses/wasm-tools"
+              install -m 0755 wasm-tools "$out/bin/wasm-tools"
+              cp LICENSE* "$out/share/licenses/wasm-tools/"
+            '';
+            doInstallCheck = true;
+            installCheckPhase = ''
+              "$out/bin/wasm-tools" --version | grep -q '^wasm-tools 1.245.1 '
+            '';
+            meta.platforms = [ "x86_64-linux" ];
+          };
           coreSourceBoundary = builtins.fromJSON (builtins.readFile ./nix/core-source-boundary.json);
           componentEngineSourceBoundary = builtins.fromJSON (builtins.readFile ./nix/component-engine-source-boundary.json);
           perlEngineSourceBoundary = builtins.fromJSON (builtins.readFile ./nix/perl-engine-source-boundary.json);
           # The native engine: one locked definition that native Nix runs directly and the
           # Docker builder runs through its entrypoint. `profile` names the targets its tools
           # cover; scripts/run-perl-engine.mjs accepts only those. Each extra variable is a
-          # NAME='value' word added to the engine's environment.
-          mkNativeEngine = { name, profile, extraInputs ? [ ], extraVariables ? [ ] }:
+          # NAME='value' word added to the engine's environment; `setup` runs first, in the
+          # engine's scratch home.
+          mkNativeEngine = { name, profile, extraInputs ? [ ], extraVariables ? [ ], setup ? "" }:
             let
               engineInputs = [
                 pkgs.nodejs_22 pkgs.stdenv.cc pkgs.binutils pkgs.perl pkgs.python3
@@ -107,6 +199,7 @@
               runtimeInputs = engineInputs;
               text = ''
                 work_home=''${TMPDIR:-/tmp}
+                ${setup}
                 exec env -i \
                   PATH='${pkgs.lib.makeBinPath engineInputs}' \
                   HOME="$work_home" TMPDIR="$work_home" LANG=C.UTF-8 LC_ALL=C.UTF-8 TZ=UTC \
@@ -122,6 +215,57 @@
               '';
               meta.platforms = [ "x86_64-linux" ];
             };
+          # Toolchain families the native engine outputs add to the base engine. Each names its
+          # Nix inputs, the NAME='value' variables that point Lean Bridge at them, and any setup
+          # the engine runs in its scratch home first.
+          nativeEngineFamilies = {
+            managed = {
+              inputs = [ pkgs.ruby_3_3 pkgs.php82 pkgs.dotnet-sdk_8 ];
+              variables = [
+                "LEAN_BRIDGE_RUBY='${pkgs.ruby_3_3}/bin/ruby'"
+                "LEAN_BRIDGE_PHP='${pkgs.php82}/bin/php'"
+                "LEAN_BRIDGE_DOTNET='${pkgs.dotnet-sdk_8}/bin/dotnet'"
+              ];
+              setup = "";
+            };
+            jvm = {
+              inputs = [ pkgs.jdk22_headless kotlinCompiler ];
+              variables = [
+                "LEAN_BRIDGE_JAVAC='${pkgs.jdk22_headless}/bin/javac'"
+                "LEAN_BRIDGE_JAVA='${pkgs.jdk22_headless}/bin/java'"
+                "LEAN_BRIDGE_KOTLINC='${kotlinCompiler}/kotlinc/bin/kotlinc'"
+                "LEAN_BRIDGE_KOTLIN_HOME='${kotlinCompiler}/kotlinc'"
+              ];
+              setup = "";
+            };
+            rust = {
+              inputs = [ rustToolchain ];
+              variables = [
+                "LEAN_BRIDGE_RUSTC='${rustToolchain}/bin/rustc'"
+                "LEAN_BRIDGE_CARGO='${rustToolchain}/bin/cargo'"
+                "CARGO_HOME=\"$work_home/cargo-home\""
+              ];
+              setup = ''
+                mkdir -p "$work_home/cargo-home"
+                cp '${cargoOfflineConfig}' "$work_home/cargo-home/config.toml"
+              '';
+            };
+            wit = {
+              inputs = [ wasmTools ];
+              variables = [
+                "LEAN_BRIDGE_WASM_TOOLS='${wasmTools}/bin/wasm-tools'"
+                "LEAN_BRIDGE_WASMTIME_C_API='${wasmtimeCapi}'"
+              ];
+              setup = "";
+            };
+          };
+          mkFamilyEngine = profile: families: mkNativeEngine {
+            name = "lean-bridge-native-engine-${profile}";
+            inherit profile;
+            extraInputs = pkgs.lib.concatMap (family: family.inputs) families;
+            extraVariables = pkgs.lib.concatMap (family: family.variables) families;
+            setup = pkgs.lib.concatMapStrings (family: family.setup) families;
+          };
           sourceRoot = toString self;
           relativeSourcePath = path:
             let absolute = toString path;
@@ -412,19 +556,13 @@
             profile = "base";
           };
 
-          # The same engine with the Ruby, PHP and .NET toolchains, for Ruby, native PHP and
-          # .NET packages. It is a separate output so that C, C++, Python and CPAN builds do
-          # not download these toolchains.
-          native-build-engine-full = mkNativeEngine {
-            name = "lean-bridge-native-engine-full";
-            profile = "full";
-            extraInputs = [ pkgs.ruby_3_3 pkgs.php82 pkgs.dotnet-sdk_8 ];
-            extraVariables = [
-              "LEAN_BRIDGE_RUBY='${pkgs.ruby_3_3}/bin/ruby'"
-              "LEAN_BRIDGE_PHP='${pkgs.php82}/bin/php'"
-              "LEAN_BRIDGE_DOTNET='${pkgs.dotnet-sdk_8}/bin/dotnet'"
-            ];
-          };
+          # The base engine plus one toolchain family, so an author downloads only the tools for
+          # the targets they build. A set that spans families uses -full, which has them all.
+          native-build-engine-managed = mkFamilyEngine "managed" [ nativeEngineFamilies.managed ];
+          native-build-engine-jvm = mkFamilyEngine "jvm" [ nativeEngineFamilies.jvm ];
+          native-build-engine-rust = mkFamilyEngine "rust" [ nativeEngineFamilies.rust ];
+          native-build-engine-wit = mkFamilyEngine "wit" [ nativeEngineFamilies.wit ];
+          native-build-engine-full = mkFamilyEngine "full" (builtins.attrValues nativeEngineFamilies);
 
           component-build-engine = pkgs.writeShellApplication {
             name = "lean-bridge-component-engine";

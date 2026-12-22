@@ -4,7 +4,7 @@
   "platform": "linux/amd64",
   "sourceDateEpoch": 1786261809,
   "image": {
-    "localTag": "lean-bridge-builder:4c63d0414b7715de",
+    "localTag": "lean-bridge-builder:dae8f650ec21e8cb",
     "configSha256": "f1fafe58e820cc3eb6af3c09a7f86b3280bfb0ec11b8a90c81092a31f17d5257",
     "publishedReference": null,
     "publicationStatus": "local-reproducible"
@@ -32,14 +32,14 @@
     },
     {
       "path": "entrypoint.sh",
-      "sha256": "2a61e71254f033c671e8d0912ad85df502d7895f075228eada5f62540c12ea05"
+      "sha256": "7ed129e3bf164d90ed776301c6dd8bf242ff7ba6b717a82363fa1bcdea7b6510"
     },
     {
       "path": "nix.conf",
       "sha256": "b17d03bcbb0824a40e19a3802d105e4931d0c0f51d226767c2ff4708ec741406"
     }
   ],
-  "definitionSha256": "4c63d0414b7715de260d32612e457de891f5f429c6a8e27c4aa51b394da467ad",
+  "definitionSha256": "dae8f650ec21e8cbda9e750f2cb9c7efc79eeaa00a4d33d4a2841e45571a1dba",
   "execution": {
     "user": "root",
     "uid": 0,
@@ -56,6 +56,10 @@
     "release-rehearsal",
     "component-build-engine",
     "native-build-engine",
+    "native-build-engine-managed",
+    "native-build-engine-jvm",
+    "native-build-engine-rust",
+    "native-build-engine-wit",
     "native-build-engine-full"
   ]
 }

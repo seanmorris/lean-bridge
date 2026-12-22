@@ -58,11 +58,11 @@ Not every package builds in Docker or Nix yet. When yours does not, the build st
 | npm, primitive values | Docker or native Nix | Not available |
 | npm, owned values | Docker or native Nix | Local author SDK |
 | npm with IO, tasks, or host imports | Not yet | Local author SDK |
-| C, C++, Python, and CPAN | Docker or native Nix | Installed tools |
-| Ruby, native PHP, and .NET | Docker or native Nix, with a larger toolchain download | Installed tools |
-| Rust, Java, Kotlin, and WIT/WASI | Not yet | Installed tools |
+| C, C++, Python, CPAN, Ruby, native PHP, .NET, Java, Kotlin, Rust, and WIT/WASI | Docker or native Nix | Installed tools |
 | PHP-Wasm | Not yet | Installed tools |
-| Combined sets of these | Not yet | Installed tools, except for npm packages of primitive values |
+| Native packages combined with npm or PHP-Wasm | Not yet | Installed tools, except for npm packages of primitive values |
+
+A native build downloads only the toolchains its targets use. C, C++, Python, and CPAN packages need the base engine: Lean, a C compiler, Python, and Perl. Each other family adds its own toolchains to that base: Ruby 3.3, PHP 8.2, and the .NET 8 SDK for Ruby, native PHP, and .NET; JDK 22 and Kotlin 2.2.0 for Java and Kotlin; Rust 1.90.0 for Rust; and wasm-tools 1.245.1 with the Wasmtime 42.0.1 C API for WIT/WASI. A build whose targets span more than one family uses an engine with all of them. `builder-identity.json` names the engine a build used. Rust packages check against their pinned crates.io dependencies, which Nix fetches by checksum, so the build itself makes no network requests.
 
 Native Nix builds run on x86-64 Linux. On other machines, use Docker. CPAN packages built in Docker or Nix ship their XS as source, as CPAN distributions usually do: the Lean core is still built in Nix, installing the package compiles the XS with a C compiler and the headers for the installing Perl, and `LEAN_BRIDGE_PERL_INSTALL_MODE=prebuilt-only` fails for them. Host builds still compile prebuilt XS for each Perl in `LEAN_BRIDGE_PERLS`. Compiler-backed `analyze` runs in Docker or native Nix and needs no shared Wasm runtime; it does not accept `host`.
 

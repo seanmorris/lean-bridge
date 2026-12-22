@@ -76,22 +76,30 @@ export const buildRouteCapabilities = Object.freeze({
 	, "npm-effects": Object.freeze({ label: "An npm package with IO, tasks, or host imports", isolated: false, host: true })
 	, "php-wasm": Object.freeze({ label: "A PHP-Wasm package", isolated: false, host: true })
 	, native: Object.freeze({ label: "A native package", isolated: false, host: true })
-	, "native-engine": Object.freeze({ label: "A C, C++, Python, CPAN, Ruby, native PHP, or .NET package", isolated: true, host: true })
+	, "native-engine": Object.freeze({ label: "A package for a native language", isolated: true, host: true })
 	// The combined route builds its native members on the host even when asked for an
 	// isolated build, so combined sets stay host-only until #2516 gives them the engine.
 	, combined: Object.freeze({ label: "A combined package set", isolated: false, host: true })
 });
-// Native targets each locked native engine output builds. CPAN packages from the engine ship
-// their XS as source (LEAN_BRIDGE_PERL_XS=source-only). The full output adds the Ruby, PHP and
-// .NET toolchains; the rest stay host-only until #2515 gives the engine their tools.
+// Native targets each locked native engine output builds, smallest first. The base output has
+// C, C++, Python and CPAN (whose XS ships as source, LEAN_BRIDGE_PERL_XS=source-only). Each
+// family output adds one toolchain family, so an author downloads only the tools their targets
+// need; a set that spans families takes the full output.
+const baseEngineTargets = Object.freeze(["pypi", "cpan", "c", "cpp"]);
 const nativeEngineProfiles = Object.freeze({
-	"native-build-engine": Object.freeze(["pypi", "cpan", "c", "cpp"])
-	, "native-build-engine-full": Object.freeze(["pypi", "cpan", "c", "cpp", "rubygems", "php-native", "nuget"])
+	"native-build-engine": baseEngineTargets
+	, "native-build-engine-managed": Object.freeze([...baseEngineTargets, "rubygems", "php-native", "nuget"])
+	, "native-build-engine-jvm": Object.freeze([...baseEngineTargets, "maven"])
+	, "native-build-engine-rust": Object.freeze([...baseEngineTargets, "cargo"])
+	, "native-build-engine-wit": Object.freeze([...baseEngineTargets, "wit-wasi"])
+	, "native-build-engine-full": Object.freeze([...baseEngineTargets, "rubygems", "php-native", "nuget", "maven", "cargo", "wit-wasi"])
 });
 const nativeEngineTargets = nativeEngineProfiles["native-build-engine-full"];
-// The smallest engine output whose tools cover every requested native target.
+// The smallest engine output whose tools cover every requested native target. A target no
+// output covers has no engine, and the request stops.
 const nativeEngineOutputFor = targets => Object.keys(nativeEngineProfiles)
-	.find(output => targets.every(target => nativeEngineProfiles[output].includes(target === "perl" ? "cpan" : target)));
+	.find(output => targets.every(target => nativeEngineProfiles[output].includes(target === "perl" ? "cpan" : target)))
+	?? fail("isolated-build-unavailable", `No native engine builds ${targets.join(", ")}`);
 // The flake outputs a build ran, recorded in its identity. Routes without an engine output
 // record none.
 const lockedOutputsFor = (routes, targets) => [...new Set(routes.flatMap(route =>
@@ -317,6 +325,10 @@ const installedEngineRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..
 const engineOutputs = Object.freeze({
 	"component-build-engine": "lean-bridge-component-engine"
 	, "native-build-engine": "lean-bridge-native-engine"
+	, "native-build-engine-managed": "lean-bridge-native-engine-managed"
+	, "native-build-engine-jvm": "lean-bridge-native-engine-jvm"
+	, "native-build-engine-rust": "lean-bridge-native-engine-rust"
+	, "native-build-engine-wit": "lean-bridge-native-engine-wit"
 	, "native-build-engine-full": "lean-bridge-native-engine-full"
 });
 
@@ -1278,7 +1290,7 @@ export const inspectUniversalFixture = async (root, signal = undefined) => {
  */
 const buildNativeProjectInEngine = async ({ root, engine, outputRoot, environment, runner, targets, signal, onProgress }) => {
 	if(targets.some(target => !nativeEngineTargets.includes(target)))
-		fail("isolated-build-unavailable", "The native engine builds only C, C++, Python, CPAN, Ruby, native PHP, and .NET packages so far");
+		fail("isolated-build-unavailable", `The native engine does not build ${targets.filter(target => !nativeEngineTargets.includes(target)).join(", ")}`);
 	const output = await assertOutputIsAbsent({
 		projectRoot: root
 		, outputRoot: outputRoot ?? join(root, targets.length === 1 && targets[0] === "cpan" ? "build/lean-bridge-perl" : "build/lean-bridge-native")
@@ -1367,6 +1379,9 @@ export const buildCanonicalProject = async ({
 	if(new Set(targets).size !== targets.length) fail("invalid-package-targets", "Build targets must be unique");
 	const normalized = targets.map(target => target === "perl" ? "cpan" : target);
 	if(new Set(normalized).size !== normalized.length) fail("invalid-package-targets", "Build targets must be unique, including aliases");
+	// An unknown name stops here, before it can fall through to a route meant for other targets.
+	const unknownTargets = normalized.filter(target => !["npm", "php-wasm", ...nativeBuildTargets].includes(target));
+	if(unknownTargets.length) fail("invalid-package-targets", `Unknown build targets: ${unknownTargets.join(", ")}`);
 	const phpWasm = targets.includes("php-wasm");
 	if(phpWasm)
 	{

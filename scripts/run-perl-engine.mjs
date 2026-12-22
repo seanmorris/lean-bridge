@@ -18,9 +18,14 @@ import { prepareLakeDependencySnapshot } from "../src/build/lake-dependency-snap
 
 // Targets whose tools each engine profile supplies. The flake names the profile; the original
 // Perl engine names none and gets the base tools. The rest build on the host until #2515.
+const base = ["cpan", "pypi", "c", "cpp"];
 const profiles = {
-	base: ["cpan", "pypi", "c", "cpp"]
-	, full: ["cpan", "pypi", "c", "cpp", "rubygems", "php-native", "nuget"]
+	base
+	, managed: [...base, "rubygems", "php-native", "nuget"]
+	, jvm: [...base, "maven"]
+	, rust: [...base, "cargo"]
+	, wit: [...base, "wit-wasi"]
+	, full: [...base, "rubygems", "php-native", "nuget", "maven", "cargo", "wit-wasi"]
 };
 const profile = process.env.LEAN_BRIDGE_NATIVE_ENGINE_PROFILE ?? "base";
 if(!Object.hasOwn(profiles, profile)) throw new Error(`Unknown native engine profile ${profile}`);
