@@ -6,9 +6,9 @@
 
 import assert from "node:assert/strict";
 import { constants } from "node:fs";
-import { access, mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFile } from "node:fs/promises";
+import { access, cp, mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import test from "node:test";
 import "./helpers/process-failure-diagnostics-tests.mjs";
 import "./helpers/canonical-fixture-plan-tests.mjs";
@@ -148,8 +148,11 @@ test("the build policy decides every route before anything runs and never falls 
   expect(["owned-npm"], "host", "host");
   expect(["primitive-npm"], "host", "host-build-unsupported");
   expect(["universal-fixture"], "host", "host-build-unsupported");
+  // npm effects build in their engine or, when asked, with the local author SDK.
+  for(const requested of [undefined, "auto", "docker", "nix"]) expect(["npm-effects"], requested, "isolated");
+  expect(["npm-effects"], "host", "host");
   // Routes without a locked build yet: auto and explicit isolated requests are refused, not run on the host.
-  for(const route of ["npm-effects", "php-wasm", "native"])
+  for(const route of ["php-wasm", "native"])
   {
     for(const requested of [undefined, "auto", "docker", "nix"]) expect([route], requested, "isolated-build-unavailable");
     expect([route], "host", "host");
@@ -543,6 +546,67 @@ test("a plain project runs the same closed request through separate Docker mount
 }
 });
 
+test("npm packages with IO or host imports build in the npm effects engine, and threaded tasks stop", async () => {
+  const scratch = await mkdtemp(join(tmpdir(), "lean-bridge-npm-effects-engine-"));
+  try
+{
+    const project = join(scratch, "project");
+    await cp("tests/fixtures/javascript-host-meter", project, { recursive: true });
+    const calls = [];
+    const runner = { capture: async request => {
+      calls.push(request);
+      if(request.command === "docker" && request.args[0] === "run")
+        throw Object.assign(new Error("engine stopped by the test"), { code: "test-stop" });
+      if(request.command === "docker") return { code: 0, stdout: "24.0.9\n", stderr: "" };
+      throw unavailable(request.command);
+    } };
+    const image = `lean-bridge-builder@sha256:${"a".repeat(64)}`;
+    const output = join(scratch, "result");
+    await assert.rejects(buildCanonicalProject({ projectRoot: project, outputRoot: output, runner, environment: { LEAN_BRIDGE_BUILDER_IMAGE: image }, targets: ["npm"] }));
+    const docker = calls.find(call => call.command === "docker" && call.args[0] === "run");
+    assert.ok(docker, "the npm effects build ran through Docker");
+    assert.ok(docker.args.includes("LEAN_BRIDGE_ENGINE_OUTPUT=npm-effects-build-engine"));
+    assert.ok(docker.args.some(argument => argument.endsWith(",target=/workspace/component,readonly")), "the source is mounted read-only");
+    await assert.rejects(access(output, constants.F_OK), error => error.code === "ENOENT");
+
+    // A threaded project has no locked build yet: it stops before any probe, and never falls back.
+    calls.length = 0;
+    const threaded = join(scratch, "threaded");
+    await cp("tests/fixtures/javascript-wasm-retained-tasks", threaded, { recursive: true });
+    await assert.rejects(buildCanonicalProject({ projectRoot: threaded, outputRoot: join(scratch, "threaded-result"), runner, environment: {}, targets: ["npm"] }),
+      error => error.code === "isolated-build-unavailable" && /LEAN_BRIDGE_BUILD_BACKEND=host/.test(error.hint));
+    assert.deepEqual(calls, [], "nothing ran");
+} finally
+{
+    await rm(scratch, { recursive: true, force: true });
+}
+});
+
+test("the npm effects engine boundary holds its entry script's import closure inside the CLI package", async () => {
+  const { includedFiles } = JSON.parse(await readFile("nix/npm-effects-engine-source-boundary.json", "utf8"));
+  const cli = new Set(JSON.parse(await readFile("config/cli-package.v1.json", "utf8")).files);
+  const included = new Set(includedFiles);
+  assert.deepEqual(includedFiles, [...included].sort(), "sorted and unique");
+  assert.deepEqual(includedFiles.filter(path => !cli.has(path)), [], "an installed CLI ships every file the engine reads");
+  const queue = ["scripts/run-npm-effects-engine.mjs"], seen = new Set();
+  while(queue.length)
+{
+    const path = queue.pop();
+    if(seen.has(path)) continue;
+    seen.add(path);
+    assert.ok(included.has(path), `${path} is reached but not in the boundary`);
+    if(!path.endsWith(".mjs")) continue;
+    const source = await readFile(path, "utf8");
+    // Generated code also contains import text; only files that exist are dependencies.
+    for(const match of source.matchAll(/(?:from|import\()\s*["'](\.{1,2}\/[^"']+\.m?js)["']/g))
+    {
+      const target = relative(process.cwd(), resolve(dirname(path), match[1]));
+      if(await access(target, constants.F_OK).then(() => true, () => false)) queue.push(target);
+    }
+}
+  for(const notice of [...cli].filter(path => path.startsWith("notices/runtime/"))) assert.ok(included.has(notice), notice);
+});
+
 test("the reviewed Debian builder contains Nix, not a second compiler policy", async () => {
   const { manifest } = await readBuilderManifest(process.cwd());
   const dockerfile = await readFile("containers/builder/Dockerfile", "utf8");
@@ -556,7 +620,7 @@ test("the reviewed Debian builder contains Nix, not a second compiler policy", a
   assert.match(entrypoint, /#universal-release-bundle/);
   assert.match(entrypoint, /#release-rehearsal/);
   // Component mode runs one of a closed set of engine outputs; anything else stops.
-  assert.match(entrypoint, /case "\$engine_output" in\n\s+component-build-engine\|native-build-engine\|native-build-engine-managed\|native-build-engine-jvm\|native-build-engine-rust\|native-build-engine-wit\|native-build-engine-full\) ;;\n\s+\*\)\n\s+echo "error: unknown engine output/);
+  assert.match(entrypoint, /case "\$engine_output" in\n\s+component-build-engine\|native-build-engine\|native-build-engine-managed\|native-build-engine-jvm\|native-build-engine-rust\|native-build-engine-wit\|native-build-engine-full\|npm-effects-build-engine\) ;;\n\s+\*\)\n\s+echo "error: unknown engine output/);
   assert.match(entrypoint, /"\$engine_flake#\$engine_output"/);
   assert.match(entrypoint, /\/workspace\/component/);
   assert.match(entrypoint, /\/workspace\/request/);

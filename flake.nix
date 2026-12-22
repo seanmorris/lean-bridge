@@ -169,6 +169,7 @@
           };
           coreSourceBoundary = builtins.fromJSON (builtins.readFile ./nix/core-source-boundary.json);
           componentEngineSourceBoundary = builtins.fromJSON (builtins.readFile ./nix/component-engine-source-boundary.json);
+          npmEffectsEngineSourceBoundary = builtins.fromJSON (builtins.readFile ./nix/npm-effects-engine-source-boundary.json);
           perlEngineSourceBoundary = builtins.fromJSON (builtins.readFile ./nix/perl-engine-source-boundary.json);
           # The native engine: one locked definition that native Nix runs directly and the
           # Docker builder runs through its entrypoint. `profile` names the targets its tools
@@ -590,6 +591,54 @@
               export LEAN_BRIDGE_RUNTIME_ROOT='${component-runtime}'
               '${pkgs.nodejs_22}/bin/node' '${componentEngineSource}/scripts/run-component-engine.mjs' "$@"
             '';
+          };
+
+          # npm packages with synchronous IO or host imports build here, from an empty environment
+          # with the component engine's pinned Lean, Emscripten and runtime. Emscripten writes to
+          # its cache, so each run gets a private copy. Threaded tasks are not built here yet.
+          npm-effects-build-engine = let
+            engineInputs = [
+              pkgs.nodejs_22 pkgs.python3 pkgs.bash pkgs.coreutils pkgs.gnutar pkgs.gzip
+              pkgs.gnused pkgs.gnugrep pkgs.findutils pkgs.git
+            ];
+            engineSource = builtins.path {
+              name = "lean-bridge-npm-effects-engine-source";
+              path = self;
+              filter = path: type:
+                let relative = relativeSourcePath path;
+                in if type == "directory" then relative == "" || pkgs.lib.any
+                  (file: pkgs.lib.hasPrefix "${relative}/" file) npmEffectsEngineSourceBoundary.includedFiles
+                else builtins.elem relative npmEffectsEngineSourceBoundary.includedFiles;
+            };
+            emscripten = wasmToolchain.emscriptenUpstream;
+          in pkgs.writeShellApplication {
+            name = "lean-bridge-npm-effects-engine";
+            runtimeInputs = engineInputs;
+            text = ''
+              work_home=''${TMPDIR:-/tmp}
+              engine_cache=$(mktemp -d "$work_home/lean-bridge-em-cache.XXXXXX")
+              trap 'rm -rf "$engine_cache"' EXIT
+              cp -a '${emscripten}/emscripten/cache/.' "$engine_cache/"
+              chmod -R u+w "$engine_cache"
+              env -i \
+                PATH='${emscripten}/emscripten:${emscripten}/bin:${wasmToolchain.node}/bin:${pkgs.lib.makeBinPath engineInputs}' \
+                HOME="$work_home" TMPDIR="$work_home" LANG=C.UTF-8 LC_ALL=C.UTF-8 TZ=UTC \
+                EMSDK='${wasmToolchain.emsdk}' EM_CONFIG='${wasmToolchain.emsdk}/.emscripten' \
+                EMSCRIPTEN_ROOT='${emscripten}/emscripten' EMSDK_NODE='${wasmToolchain.node}/bin/node' \
+                EM_CACHE="$engine_cache" \
+                LEAN_WASM_HOST_LEAN_PREFIX='${wasmToolchain.leanHost}' \
+                LEAN_WASM_LEAN_SOURCE='${wasmToolchain.leanSource}' \
+                LEAN_WASM_LIBUV_SOURCE='${wasmToolchain.libuvSource}' \
+                LEAN_WASM_EMSDK='${wasmToolchain.emsdk}' \
+                LEAN_BRIDGE_LEAN='${wasmToolchain.leanHost}/bin/lean' \
+                LEAN_BRIDGE_LEAN_PREFIX='${wasmToolchain.leanHost}' \
+                LEAN_BRIDGE_JS_EMSDK='${wasmToolchain.emsdk}' \
+                LEAN_BRIDGE_JS_TARGET_RUNTIME='${component-runtime}' \
+                LEAN_BRIDGE_EMCC='${wasmToolchain.emsdk}/upstream/emscripten/emcc' \
+                LEAN_BRIDGE_RUNTIME_ROOT='${component-runtime}' \
+                '${pkgs.nodejs_22}/bin/node' '${engineSource}/scripts/run-npm-effects-engine.mjs' "$@"
+            '';
+            meta.platforms = [ "x86_64-linux" ];
           };
 
           native-core-artifacts = pkgs.stdenvNoCC.mkDerivation {

@@ -74,7 +74,7 @@
       }
     },
     "flakeOutputs": {
-      "const": ["universal-release-bundle", "release-rehearsal", "component-build-engine", "native-build-engine", "native-build-engine-managed", "native-build-engine-jvm", "native-build-engine-rust", "native-build-engine-wit", "native-build-engine-full"]
+      "const": ["universal-release-bundle", "release-rehearsal", "component-build-engine", "native-build-engine", "native-build-engine-managed", "native-build-engine-jvm", "native-build-engine-rust", "native-build-engine-wit", "native-build-engine-full", "npm-effects-build-engine"]
     }
   },
   "$defs": {

@@ -73,7 +73,9 @@ export const buildRouteCapabilities = Object.freeze({
 	"universal-fixture": Object.freeze({ label: "The reference release", isolated: true, host: false })
 	, "primitive-npm": Object.freeze({ label: "An npm package of primitive values", isolated: true, host: false })
 	, "owned-npm": Object.freeze({ label: "An owned npm package", isolated: true, host: true })
-	, "npm-effects": Object.freeze({ label: "An npm package with IO, tasks, or host imports", isolated: false, host: true })
+	// Synchronous IO and host imports build in the npm effects engine; threaded tasks have no
+	// locked build yet and stop when an isolated build is asked for.
+	, "npm-effects": Object.freeze({ label: "An npm package with IO, tasks, or host imports", isolated: true, host: true })
 	, "php-wasm": Object.freeze({ label: "A PHP-Wasm package", isolated: false, host: true })
 	, native: Object.freeze({ label: "A native package", isolated: false, host: true })
 	, "native-engine": Object.freeze({ label: "A package for a native language", isolated: true, host: true })
@@ -103,10 +105,15 @@ const nativeEngineOutputFor = targets => Object.keys(nativeEngineProfiles)
 	?? fail("isolated-build-unavailable", `No native engine builds ${targets.join(", ")}`);
 // The flake outputs a build ran, recorded in its identity. Routes without an engine output
 // record none.
+const routeOutputs = Object.freeze({
+	"primitive-npm": "component-build-engine"
+	, "owned-npm": "component-build-engine"
+	, "npm-effects": "npm-effects-build-engine"
+	, "universal-fixture": "universal-release-bundle"
+});
 const lockedOutputsFor = (routes, targets) => [...new Set(routes.flatMap(route =>
 	route === "native-engine" ? [nativeEngineOutputFor(targets.filter(target => nativeBuildTargets.includes(target)))]
-		: ["primitive-npm", "owned-npm"].includes(route) ? ["component-build-engine"]
-			: route === "universal-fixture" ? ["universal-release-bundle"] : []))].sort();
+		: Object.hasOwn(routeOutputs, route) ? [routeOutputs[route]] : []))].sort();
 
 /**
  * Decide, before anything is compiled, whether a request builds in an isolated
@@ -331,6 +338,7 @@ const engineOutputs = Object.freeze({
 	, "native-build-engine-rust": "lean-bridge-native-engine-rust"
 	, "native-build-engine-wit": "lean-bridge-native-engine-wit"
 	, "native-build-engine-full": "lean-bridge-native-engine-full"
+	, "npm-effects-build-engine": "lean-bridge-npm-effects-engine"
 });
 
 const componentEngineInstallable = async (engineRoot, output = "component-build-engine") => {
@@ -1273,11 +1281,71 @@ export const inspectUniversalFixture = async (root, signal = undefined) => {
 };
 
 /**
- * Build Python and CPAN packages in the locked native engine. The configuration, the source tree
- * and the Lake snapshot (the project with the dependency sources its lock pins) are pinned by hash
- * in a closed request, and the engine refuses a source that hashes differently.
- * Docker runs it through the builder image's closed set of engine outputs; native Nix runs it
- * directly.
+ * Run one closed request through a locked engine output and move its result into place. The
+ * request pins the configuration, the source tree and the Lake snapshot (the project with the
+ * dependency sources its lock pins) by hash, and the engine refuses a source that hashes
+ * differently. Docker runs the engine through the builder image's closed set of outputs; native
+ * Nix runs it directly. Nothing runs on the host.
+ *
+ * @param root0 - The request, its source, and where the engine writes.
+ * @param root0.root - Source project root, mounted read-only.
+ * @param root0.engine - Engine root holding the flake.
+ * @param root0.output - Absent output directory.
+ * @param root0.environment - Environment carrying the backend selection.
+ * @param root0.runner - Process runner for the engine.
+ * @param root0.signal - Abort signal.
+ * @param root0.onProgress - Progress observer.
+ * @param root0.kind - Request kind the engine accepts.
+ * @param root0.fields - Request fields beyond the source identity, such as targets.
+ * @param root0.engineOutput - Flake output to run, from the closed set.
+ * @param root0.message - Progress message while the engine builds.
+ */
+const runLockedEngine = async ({ root, engine, output, environment, runner, signal, onProgress, kind, fields = {}, engineOutput, message }) => {
+	const inventory = await inspectLeanProject(root, { signal });
+	const lakeSnapshot = await prepareLakeDependencySnapshot({ projectRoot: root, includeProject: true, allowMissingLock: true, signal });
+	const selectedRunner = signal === undefined ? runner : Object.freeze({ capture: request => runner.capture({ ...request, signal }) });
+	onProgress?.({ phase: "backend", state: "started", message: "Preparing the isolated build environment" });
+	const selection = await detectBuildBackend({ environment, runner: selectedRunner });
+	onProgress?.({ phase: "backend", state: "completed", message: "Isolated build environment ready" });
+	await mkdir(dirname(output), { recursive: true });
+	const work = await mkdtemp(join(dirname(output), ".lean-bridge-locked-engine-"));
+	try
+	{
+		const requestPath = join(work, "request", `${kind.replace(/^lean-bridge-/u, "")}.json`);
+		await mkdir(dirname(requestPath));
+		await writeFile(requestPath, canonicalJson({
+			schemaVersion: 1
+			, kind
+			, ...fields
+			, configurationSha256: inventory.configurationRecord.sha256
+			, sourceTreeSha256: inventory.sourceTreeSha256
+			, lakeSnapshotSha256: lakeSnapshot.sha256
+		}), { flag: "wx" });
+		const engineResult = join(work, "output");
+		onProgress?.({ phase: "compile", state: "started", message });
+		const engineRun = {
+			engineRoot: engine
+			, inputRoot: root
+			, requestPath
+			, outputRoot: engineResult
+			, selection
+			, runner: selectedRunner
+			, environment
+			, engineOutput
+		};
+		if(selection.backend === "docker") await runDockerComponentEngine({ ...engineRun, cache: { policy: "use", directory: null } });
+		else await runNativeComponentEngine(engineRun);
+		signal?.throwIfAborted();
+		onProgress?.({ phase: "compile", state: "completed", message: "Locked engine build finished" });
+		await rename(engineResult, output);
+		return selection.backend === "docker" ? "docker-nix" : "native-nix";
+	}
+	finally
+	{ await rm(work, { recursive: true, force: true }); }
+};
+
+/**
+ * Build native packages in the smallest native engine output that covers the targets.
  *
  * @param root0 - Build request.
  * @param root0.root - Source project root.
@@ -1296,49 +1364,59 @@ const buildNativeProjectInEngine = async ({ root, engine, outputRoot, environmen
 		projectRoot: root
 		, outputRoot: outputRoot ?? join(root, targets.length === 1 && targets[0] === "cpan" ? "build/lean-bridge-perl" : "build/lean-bridge-native")
 	});
-	const inventory = await inspectLeanProject(root, { signal });
-	// The source tree covers the Lake lock; the snapshot also covers the dependency sources it pins.
-	const lakeSnapshot = await prepareLakeDependencySnapshot({ projectRoot: root, includeProject: true, allowMissingLock: true, signal });
-	const selectedRunner = signal === undefined ? runner : Object.freeze({ capture: request => runner.capture({ ...request, signal }) });
-	onProgress?.({ phase: "backend", state: "started", message: "Preparing the isolated build environment" });
-	const selection = await detectBuildBackend({ environment, runner: selectedRunner });
-	onProgress?.({ phase: "backend", state: "completed", message: "Isolated build environment ready" });
-	await mkdir(dirname(output), { recursive: true });
-	const work = await mkdtemp(join(dirname(output), ".lean-bridge-native-engine-"));
-	try
-	{
-		const requestPath = join(work, "request", "native-build-request.json");
-		await mkdir(dirname(requestPath));
-		await writeFile(requestPath, canonicalJson({
-			schemaVersion: 1
-			, kind: "lean-bridge-native-build-request"
-			, targets
-			, configurationSha256: inventory.configurationRecord.sha256
-			, sourceTreeSha256: inventory.sourceTreeSha256
-			, lakeSnapshotSha256: lakeSnapshot.sha256
-		}), { flag: "wx" });
-		const engineOutput = join(work, "output");
-		onProgress?.({ phase: "compile", state: "started", message: "Building native packages in the locked engine" });
-		const engineRun = {
-			engineRoot: engine
-			, inputRoot: root
-			, requestPath
-			, outputRoot: engineOutput
-			, selection
-			, runner: selectedRunner
-			, environment
-			, engineOutput: nativeEngineOutputFor(targets)
-		};
-		if(selection.backend === "docker") await runDockerComponentEngine({ ...engineRun, cache: { policy: "use", directory: null } });
-		else await runNativeComponentEngine(engineRun);
-		signal?.throwIfAborted();
-		onProgress?.({ phase: "compile", state: "completed", message: "Native packages built" });
-		await rename(engineOutput, output);
-		const manifest = JSON.parse(await readFile(join(output, "native-release.json"), "utf8"));
-		return Object.freeze({ schemaVersion: 1, project: root, output, targets, ...manifest, backend: selection.backend === "docker" ? "docker-nix" : "native-nix" });
-	}
-	finally
-	{ await rm(work, { recursive: true, force: true }); }
+	const backend = await runLockedEngine({
+		root
+		, engine
+		, output
+		, environment
+		, runner
+		, signal
+		, onProgress
+		, kind: "lean-bridge-native-build-request"
+		, fields: { targets }
+		, engineOutput: nativeEngineOutputFor(targets)
+		, message: "Building native packages in the locked engine"
+	});
+	const manifest = JSON.parse(await readFile(join(output, "native-release.json"), "utf8"));
+	return Object.freeze({ schemaVersion: 1, project: root, output, targets, ...manifest, backend });
+};
+
+// Release manifests the npm effects build writes, one per profile.
+const npmEffectsManifests = ["javascript-wasm-io-release.json", "javascript-wasm-host-release.json"];
+
+/**
+ * Build an npm package with synchronous IO or host imports in the locked npm effects engine.
+ * Threaded tasks have no locked build yet and stop before anything runs.
+ *
+ * @param root0 - Build request.
+ * @param root0.root - Source project root.
+ * @param root0.engine - Engine root holding the flake.
+ * @param root0.outputRoot - Absent output directory, or null for the default.
+ * @param root0.environment - Environment carrying the backend selection.
+ * @param root0.runner - Process runner for the engine.
+ * @param root0.signal - Abort signal.
+ * @param root0.onProgress - Progress observer.
+ */
+const buildNpmEffectsInEngine = async ({ root, engine, outputRoot, environment, runner, signal, onProgress }) => {
+	const output = await assertOutputIsAbsent({ projectRoot: root, outputRoot: outputRoot ?? join(root, "build/lean-bridge-release") });
+	const backend = await runLockedEngine({
+		root
+		, engine
+		, output
+		, environment
+		, runner
+		, signal
+		, onProgress
+		, kind: "lean-bridge-npm-effects-build-request"
+		, engineOutput: "npm-effects-build-engine"
+		, message: "Building the npm package in the locked engine"
+	});
+	const present = [];
+	for(const name of npmEffectsManifests)
+		if(await stat(join(output, name)).catch(error => { if(error.code === "ENOENT") return null; throw error; })) present.push(name);
+	if(present.length !== 1) fail("invalid-engine-output", "The npm effects engine must write exactly one release manifest");
+	const manifest = JSON.parse(await readFile(join(output, present[0]), "utf8"));
+	return Object.freeze({ ...manifest, output, targets: ["npm"], backend });
 };
 
 /**
@@ -1408,8 +1486,14 @@ export const buildCanonicalProject = async ({
 		{
 			if(mixed || normalized.some(target => target !== "npm")) fail("invalid-package-targets", "Build JavaScript effects as a separate npm handoff");
 			const policy = resolveBuildPolicy({ environment, routes: ["npm-effects"], targets: normalized });
+			if(policy.mode === "isolated" && threaded)
+				fail("isolated-build-unavailable", "npm packages with threaded tasks cannot build in Docker or Nix yet", {
+					hint: "Set LEAN_BRIDGE_BUILD_BACKEND=host to build them with the local author SDK."
+				});
 			const prepared = await prepareBuilderRecord({ policy, targets: normalized, environment, runner, project: root, engine, signal });
-			const result = await buildJavaScriptIOProject({projectRoot: root, engineRoot: engine, outputRoot, environment, runner, cache, signal, onProgress, lakeSnapshot, record,threaded, policy});
+			const result = policy.mode === "isolated"
+				? await buildNpmEffectsInEngine({ root, engine, outputRoot, environment, runner, signal, onProgress })
+				: await buildJavaScriptIOProject({projectRoot: root, engineRoot: engine, outputRoot, environment, runner, cache, signal, onProgress, lakeSnapshot, record,threaded, policy});
 			return recordIdentity ? recordBuilder({ result, policy, routes: policy.routes, prepared, lakeSnapshot, environment, signal }) : result;
 		}
 	}
