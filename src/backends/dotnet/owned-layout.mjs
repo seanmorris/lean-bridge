@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { parameterNamesKey } from "../../binding-ir/public-parameters.mjs";
 import { generateOwnedCValues, ownedCProjectionRequiresValueCopies } from "../c/owned-values.mjs";
 
 const primitives = {
@@ -29,7 +30,8 @@ const align = (size, boundary) => Math.ceil(size / boundary) * boundary;
  */
 export const compileOwnedDotnetLayout = (ir, { transferredInputs = false, anchoredResults = false, receiverExports = false, callbackResultAnchors = false, hostCallbacks = true } = {}) => {
 	const options = { hostCallbacks, transferredInputs, anchoredResults
-		, receiverExports, callbackResultAnchors };
+		, receiverExports, callbackResultAnchors
+		, inputChecks: ir.declarations.some(d => d.source.extensions[parameterNamesKey]) };
 	let c = generateOwnedCValues(ir, options);
 	if(!c.copies && ownedCProjectionRequiresValueCopies(c))
 		c = generateOwnedCValues(ir, { ...options, valueCopies: true });

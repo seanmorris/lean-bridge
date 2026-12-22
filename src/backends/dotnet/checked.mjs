@@ -5,7 +5,12 @@ import { checkedCallSymbol } from "../c/fin-diagnostic.mjs";
 import { nativeFinRefinements } from "../native/fin-refinements.mjs";
 import { dotnetValue } from "./callables.mjs";
 
-const identifier = raw => {
+/**
+ * Escape a Lean binder before adding C#'s verbatim identifier prefix.
+ *
+ * @param raw - Source parameter name.
+ */
+export const dotnetParameter = raw => {
 	const name = raw.replace(/[^a-zA-Z0-9_]/gu, "_");
 	return /^(?:[0-9]|__|Interop$|Checked$|TryCreate$)/u.test(name) ? "arg_" + name : name;
 };
@@ -19,7 +24,7 @@ const xml = value => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").repl
  */
 export function namedDotnetCall(fn)
 {
-	const names = publicParameterNames(fn.declaration, identifier);
+	const names = publicParameterNames(fn.declaration, dotnetParameter);
 	if(!names) return fn;
 	return { ...fn, parameters: fn.parameters.map((p, i) => ({ ...p, name: names[i] })) };
 }
@@ -34,7 +39,7 @@ export function dotnetEditorDocs(model, fn)
 {
 	const d = fn.declaration;
 	const names = fn.parameters.map(p => p.name);
-	if(!publicParameterNames(d, identifier) && (names.length || !d.source.extensions["lean-lang.org/source-position"])) return null;
+	if(!publicParameterNames(d, dotnetParameter) && (names.length || !d.source.extensions["lean-lang.org/source-position"])) return null;
 	const rules = nativeFinRefinements(d, model.ir.types);
 	const overview = editorOverview(model.ir, d, names).filter(Boolean);
 	const summary = d.documentation.summary || d.documentation.details ? overview.shift() : "Call " + fn.publicName + ".";

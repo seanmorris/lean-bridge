@@ -197,18 +197,30 @@ export const ownedDotnetAnchoredCall = (context, fn) => {
 		: hostField(fn,index) ? `Input${node.index}(arg${index}, ${scope}${checking ? "" : ", frame"})`
 			: c.hostArgument?.(fn, index) ? `Host${node.index}(arg${index}, ${scope}${checking ? "" : ", frame"})`
 				: `OwnedConvert.Write${node.index}(${wraps(index) ? `${scope}.Whole(arg${index})` : `arg${index}`}, ${scope})`;
-	const nativeTypes = parameters.flatMap((node, index) => [
+	const nativeTypes = owner => parameters.flatMap((node, index) => [
 		hostField(fn,index) ? node.hostInput.raw+"*" : c.hostArgument?.(fn, index) ? `OwnedCallback${node.index}*` : node.raw + (node.leaf ? "" : "*")
-		, ...moving.includes(index) ? ["nint*"] : []
+		, ...moving.includes(index) ? [owner] : []
 		, ...fn.anchor === index ? ["nint"] : []
 	]);
-	const pointer = `delegate* unmanaged[Cdecl]<${["nint", ...nativeTypes, `${result.raw}*`, "nint*", "uint"].join(", ")}>`;
+	const pointer = `delegate* unmanaged[Cdecl]<${["nint", ...nativeTypes("nint*"), `${result.raw}*`, "nint*", "uint"].join(", ")}>`;
 	const nativeArguments = parameters.flatMap((node, index) => [
 		`${c.hostArgument?.(fn, index) || !node.leaf ? "&" : ""}input${index}`
 		, ...moving.includes(index) ? [`inputOwner${index}`] : []
 		, ...fn.anchor === index ? ["anchor"] : []
 	]);
 	const arguments_ = ["session", ...nativeArguments, "&output", "resultOwner"].join(", ");
+	const check = fn.checkIndex === undefined ? "" : `
+        if (validateOnly)
+        {
+            var validate = (delegate* unmanaged[Cdecl]<${["nint", ...nativeTypes("nint"), "uint"].join(", ")}>)symbols[${fn.checkIndex}];
+            frame.Finish(validate(state.Require(), ${parameters.flatMap((node, i) => [
+				`${c.hostArgument?.(fn, i) || !node.leaf ? "&" : ""}input${i}`
+				, ...moving.includes(i) ? [`moves.Slot(${moving.indexOf(i)})`] : []
+				, ...fn.anchor === i ? [`arg${i}.Guard.Require(state).Owner(state)`] : []
+            ]).join(", ")}));
+            Ready();
+            return default!;
+        }\n`;
 	const invoke = moving.length ? `            moves.Arm();
             uint status;
             try
@@ -220,7 +232,7 @@ ${moving.map((index, group) => `                fixed (nint* inputOwner${index} 
             finally { moves.Finish(); }
             frame.Finish(status);` : `            fixed (nint* resultOwner = &owner.Value)
                 frame.Finish(invoke(${arguments_}));`;
-	return `    internal ${returnType(fn)} ${fn.method}(${parameters.map((_, index) => `${parameterType(fn, index)} arg${index}`).join(", ")})
+	return `    internal ${returnType(fn)} ${fn.method}(${parameters.map((_, index) => `${parameterType(fn, index)} arg${index}`).join(", ")}${check ? ", bool validateOnly = false" : ""})
     {
         var state = Runtime.Current; state.Require(); Ready();
         using (var check = new OwnedValueScope(state, Factories, checkOnly: true))
@@ -232,7 +244,7 @@ ${parameters.map((node, index) => `            ${write(node, index, "check", tru
 ${parameters.map((node, index) => `        var input${index} = ${write(node, index, "inputs", false)};`).join("\n")}
 ${moving.length ? `        using var moves = new OwnedInputTransfers(state, ${moving.length}, inputs);
 ${moving.map((index, group) => `        moves.Add(arg${index}.Guard.Require(state), ${group});`).join("\n")}\n` : ""}\
-        using var owner = new OwnedResult(state);
+${check}        using var owner = new OwnedResult(state);
         using var outputs = new OwnedValueScope(state, Factories, lease: () => owner.Adopt(${fn.anchor === undefined ? "false" : "true"}, ${whole ? "true" : "false"}));
         var output = default(${result.raw});
         try

@@ -565,6 +565,18 @@ if (!original.IsClosed || Api.Serial(received) != 42 || Api.Serial(kept) != 42)
 Console.WriteLine("transferred");
 ```
 
+To find out whether you can hand over the ticket, insert this line
+immediately before `Api.RetainTicket(original)` in the example above:
+
+```csharp
+InputChecks.RetainTicket(original);
+```
+
+The check throws if you can't transfer the ticket. It doesn't move the
+ticket or run a callback. A successful check tells you the ticket is usable
+now. The actual call checks again, so closing the ticket between the two
+calls still prevents the transfer.
+
 Validation and snapshot preparation finish before the Lean call. At handoff,
 every alias sharing the input's resource lease becomes closed. Sibling resources
 from the same returned aggregate share that lease, so transferring one closes
@@ -604,6 +616,26 @@ if (!borrowed.IsClosed)
     throw new Exception("The borrowed result outlived its original owner.");
 Console.WriteLine(Api.Serial(kept.Get()));
 ```
+
+The same operation name can have a different ownership rule in a different
+package. In this one, `Api.RetainTicket` returns a borrowed view. Insert these
+lines before `original.Dispose()` to see why the independent copy matters:
+
+```csharp
+InputChecks.RetainTicket(borrowed);
+try
+{
+    InputChecks.TransferTicket(borrowed);
+}
+catch (LeanBridgeException error) when (error.Status == 1)
+{
+    Console.WriteLine("A borrowed ticket can't be transferred.");
+}
+InputChecks.TransferTicket(kept);
+```
+
+You can borrow the view again, but only an owner can transfer a ticket.
+The last check succeeds and leaves `kept` open.
 
 `Share()` adds a disposal guard for the same owner. Disposing its last guard
 expires borrowed results and their descendants. `Retain()` creates independent

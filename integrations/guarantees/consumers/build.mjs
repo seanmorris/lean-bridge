@@ -47,6 +47,7 @@ if(["cargo", "c", "cpp"].includes(target) && !handoff) supported.push("dials");
 if(target === "c" && !handoff) supported.push("pulse", "capacity", "parties");
 if(["c", "cpp"].includes(target)) supported.push("recursive");
 if(target === "cpp") supported.push("borrow", "transfer", "callbacksubtypes", "pulse");
+if(target === "nuget") supported.push("borrow", "transfer", "callbacksubtypes");
 if(selected.some(name => !supported.includes(name))) throw new TypeError("Choose from: " + supported.join(", "));
 let callbackIr;
 for(const route of ["ordinary", "reviewed"])

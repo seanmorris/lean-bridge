@@ -922,12 +922,22 @@
       "previousSha256": "cb9805291411cb5c2321f63286d3f05655de75d45dad95042e94f51d6dab7402"
     },
     {
-      "currentSha256": "550138f2944fae58918ac4804e83cea39ebd3ddaad7966189669a62f64f2076b",
+      "currentSha256": "acf1e92166318bf8bfd08fac699f7c1244e091b90532d106563277ea02c4ce60",
       "edits": [
         {
           "current": "### Check an interval before using it\n\nThe [Intervals example](../../integrations/guarantees/intervals/Intervals.lean)\ncalculates the distance between two endpoints. You can call `Api.Width`\ndirectly. If you're editing a table of intervals and want to flag mistakes\nbefore calculating any widths, use `WidthsInput.TryCreate` instead.\n\nUse the project above with the local `intervals` package at version\n`[1.0.0]` in place of `Acme.Aurora`. Enable nullable reference types with\n`<Nullable>enable</Nullable>` in the property group. Save this as `Program.cs`:\n\n```csharp\nusing System;\nusing LeanBridge.Intervals;\nusing LeanBridge.Intervals.Checked;\n\nInterval[][] rows = [[new Interval(3, 10)]];\nif (!WidthsInput.TryCreate(rows, out var saved, out var problem))\n{\n    Console.WriteLine(problem.Code ?? problem.Kind.ToString());\n    return;\n}\n\nrows[0][0] = new Interval(3, 20);\nConsole.WriteLine($\"Saved width: {saved.Call()[0][0]}\"); // 7\nConsole.WriteLine($\"Current width: {Api.Widths(rows)[0][0]}\"); // 17\n```\n\nTry reversing the original endpoints to `new Interval(10, 3)`. Lean rejects\nthe interval. The reason is `interval.reversed`, and `problem.Path` is\n`[0, 0, \"hi\"]`: the upper endpoint in the first cell of the first row.\nPositions start at zero. A negative endpoint can't represent a Lean natural\nnumber, so it produces a `Conversion` issue instead. A copy over the managed\nlimit produces a `Budget` issue.\n\n`TryCreate` checks the arguments without calculating widths. `Create`\nperforms the same check but throws `ValidationException` with an `Issue`\non failure. Both save a copy of the supplied data. `Call` runs the ordinary\noperation on that copy, including its input checks.\n\nHover over `Api.Width` in a C# editor that reads XML documentation.\nThe theorems about constructing an interval are separate from the theorem\nabout its width. The package includes the XML next to the assembly.\n\n### Reserve seats\n\nThe [Capacity example](../../integrations/guarantees/consumers/Capacity.lean)\nuses Lean's `UInt32`. In C# both arguments are ordinary `uint` values.\nUse the local `capacity` package at version `[1.0.0]`.\n\n```csharp\nusing System;\nusing LeanBridge.Capacity;\n\nuint seats = Api.Reserve(10, Api.EmptyVan());\nConsole.WriteLine($\"Seats reserved: {seats}\");\n```\n\nTen people want a ride in an eight-seat van, so this prints\n`Seats reserved: 8`. The documentation for `Reserve` points to\n`Capacity.fits`, which proves the reservation can't exceed the\navailable seats. Any two `uint` values are valid inputs. There's\nno separate input check.\n\n### Check a table of groups\n\nThe [Parties example](../../integrations/guarantees/consumers/Parties.lean)\nalso uses `uint`, but each group must include a leader. Use the local\n`parties` package at version `[1.0.0]`. How many guests does each leader bring?\n\n```csharp\nusing System;\nusing LeanBridge.Parties.Checked;\n\nuint[][] sizes = [[4, 1], [3, 8]];\nif (RowsInput.TryCreate(sizes, out var groups, out var problem))\n{\n    uint[][] guests = groups.Call();\n    Console.WriteLine($\"Guests in the last group: {guests[1][1]}\");\n}\nelse if (problem.Path is [int row, int column])\n{\n    Console.WriteLine($\"Check row {row + 1}, column {column + 1}.\");\n}\nelse\n{\n    Console.WriteLine(problem.Kind);\n}\n```\n\nThe last group has seven guests and one leader. Replace `8` with `0`\nand the check reports `Check row 2, column 2.` We add one to each index\nbecause the person reading the table counts from one.\n\n",
           "previous": "",
           "start": 2980
+        },
+        {
+          "current": "To find out whether you can hand over the ticket, insert this line\nimmediately before `Api.RetainTicket(original)` in the example above:\n\n```csharp\nInputChecks.RetainTicket(original);\n```\n\nThe check throws if you can't transfer the ticket. It doesn't move the\nticket or run a callback. A successful check tells you the ticket is usable\nnow. The actual call checks again, so closing the ticket between the two\ncalls still prevents the transfer.\n\n",
+          "previous": "",
+          "start": 25442
+        },
+        {
+          "current": "The same operation name can have a different ownership rule in a different\npackage. In this one, `Api.RetainTicket` returns a borrowed view. Insert these\nlines before `original.Dispose()` to see why the independent copy matters:\n\n```csharp\nInputChecks.RetainTicket(borrowed);\ntry\n{\n    InputChecks.TransferTicket(borrowed);\n}\ncatch (LeanBridgeException error) when (error.Status == 1)\n{\n    Console.WriteLine(\"A borrowed ticket can't be transferred.\");\n}\nInputChecks.TransferTicket(kept);\n```\n\nYou can borrow the view again, but only an owner can transfer a ticket.\nThe last check succeeds and leaves `kept` open.\n\n",
+          "previous": "",
+          "start": 27684
         }
       ],
       "path": "docs/consume/dotnet.md",
@@ -1315,7 +1325,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "1fb7eeaad6642d9b1a4345e4a983d364ac2b138805a6d7f20be76cb9b1354c50",
+      "currentSha256": "b3b25d02648db9f487b80fc013ef4f74b1c0b79de34d3e62c4ef9f9f2d49ceaf",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -1393,7 +1403,7 @@
           "start": 44076
         },
         {
-          "current": "          \"sha256\": \"550138f2944fae58918ac4804e83cea39ebd3ddaad7966189669a62f64f2076b\"\n",
+          "current": "          \"sha256\": \"acf1e92166318bf8bfd08fac699f7c1244e091b90532d106563277ea02c4ce60\"\n",
           "previous": "          \"sha256\": \"c6ee7aa283ed3d2fc16fe485bb88c7d0d8bdf65d3ac16cc439f6eb52bcd11e7a\"\n",
           "start": 47473
         },
@@ -2428,7 +2438,7 @@
           "start": 239520
         },
         {
-          "current": "          \"sha256\": \"550138f2944fae58918ac4804e83cea39ebd3ddaad7966189669a62f64f2076b\"\n",
+          "current": "          \"sha256\": \"acf1e92166318bf8bfd08fac699f7c1244e091b90532d106563277ea02c4ce60\"\n",
           "previous": "          \"sha256\": \"c6ee7aa283ed3d2fc16fe485bb88c7d0d8bdf65d3ac16cc439f6eb52bcd11e7a\"\n",
           "start": 239672
         },
@@ -7513,7 +7523,7 @@
           "start": 1351897
         },
         {
-          "current": "          \"sha256\": \"550138f2944fae58918ac4804e83cea39ebd3ddaad7966189669a62f64f2076b\"\n",
+          "current": "          \"sha256\": \"acf1e92166318bf8bfd08fac699f7c1244e091b90532d106563277ea02c4ce60\"\n",
           "previous": "          \"sha256\": \"c6ee7aa283ed3d2fc16fe485bb88c7d0d8bdf65d3ac16cc439f6eb52bcd11e7a\"\n",
           "start": 1352224
         },
@@ -7633,7 +7643,7 @@
           "start": 1374275
         },
         {
-          "current": "          \"sha256\": \"550138f2944fae58918ac4804e83cea39ebd3ddaad7966189669a62f64f2076b\"\n",
+          "current": "          \"sha256\": \"acf1e92166318bf8bfd08fac699f7c1244e091b90532d106563277ea02c4ce60\"\n",
           "previous": "          \"sha256\": \"c6ee7aa283ed3d2fc16fe485bb88c7d0d8bdf65d3ac16cc439f6eb52bcd11e7a\"\n",
           "start": 1374602
         },
@@ -7733,7 +7743,7 @@
           "start": 1393942
         },
         {
-          "current": "          \"sha256\": \"550138f2944fae58918ac4804e83cea39ebd3ddaad7966189669a62f64f2076b\"\n",
+          "current": "          \"sha256\": \"acf1e92166318bf8bfd08fac699f7c1244e091b90532d106563277ea02c4ce60\"\n",
           "previous": "          \"sha256\": \"c6ee7aa283ed3d2fc16fe485bb88c7d0d8bdf65d3ac16cc439f6eb52bcd11e7a\"\n",
           "start": 1394269
         },
@@ -12566,6 +12576,134 @@
       "previousSha256": "caf8ac53ec7bcae6a35ee8d4a6fff6adedb858fc9ce935ca69fcd708506e4cec"
     },
     {
+      "currentSha256": "1a4c62608924a3167b81a30a16caa6b8267d4726e6f60694c23b62e076da3a8f",
+      "edits": [
+        {
+          "current": "\tconst nativeTypes = owner => parameters.flatMap((node, index) => [\n",
+          "previous": "\tconst nativeTypes = parameters.flatMap((node, index) => [\n",
+          "start": 7789
+        },
+        {
+          "current": "\t\t, ...moving.includes(index) ? [owner] : []\n",
+          "previous": "\t\t, ...moving.includes(index) ? [\"nint*\"] : []\n",
+          "start": 8002
+        },
+        {
+          "current": "\tconst pointer = `delegate* unmanaged[Cdecl]<${[\"nint\", ...nativeTypes(\"nint*\"), `${result.raw}*`, \"nint*\", \"uint\"].join(\", \")}>`;\n",
+          "previous": "\tconst pointer = `delegate* unmanaged[Cdecl]<${[\"nint\", ...nativeTypes, `${result.raw}*`, \"nint*\", \"uint\"].join(\", \")}>`;\n",
+          "start": 8095
+        },
+        {
+          "current": "\tconst check = fn.checkIndex === undefined ? \"\" : `\n        if (validateOnly)\n        {\n            var validate = (delegate* unmanaged[Cdecl]<${[\"nint\", ...nativeTypes(\"nint\"), \"uint\"].join(\", \")}>)symbols[${fn.checkIndex}];\n            frame.Finish(validate(state.Require(), ${parameters.flatMap((node, i) => [\n\t\t\t\t`${c.hostArgument?.(fn, i) || !node.leaf ? \"&\" : \"\"}input${i}`\n\t\t\t\t, ...moving.includes(i) ? [`moves.Slot(${moving.indexOf(i)})`] : []\n\t\t\t\t, ...fn.anchor === i ? [`arg${i}.Guard.Require(state).Owner(state)`] : []\n            ]).join(\", \")}));\n            Ready();\n            return default!;\n        }\\n`;\n",
+          "previous": "",
+          "start": 8562
+        },
+        {
+          "current": "\treturn `    internal ${returnType(fn)} ${fn.method}(${parameters.map((_, index) => `${parameterType(fn, index)} arg${index}`).join(\", \")}${check ? \", bool validateOnly = false\" : \"\"})\n",
+          "previous": "\treturn `    internal ${returnType(fn)} ${fn.method}(${parameters.map((_, index) => `${parameterType(fn, index)} arg${index}`).join(\", \")})\n",
+          "start": 9727
+        },
+        {
+          "current": "${check}        using var owner = new OwnedResult(state);\n",
+          "previous": "        using var owner = new OwnedResult(state);\n",
+          "start": 10642
+        }
+      ],
+      "path": "src/backends/dotnet/owned-borrows.mjs",
+      "previousSha256": "4471874e14c7b27e00d918782ee5c455aab1a736bac28428d6c6817f00bae710"
+    },
+    {
+      "currentSha256": "fbf1d55ab4fdba2c7a63c02e119a3f37846c3bbda9781ddac234e4af533ea726",
+      "edits": [
+        {
+          "current": "import { editorOverview } from \"../../binding-ir/editor-docs.mjs\";\nimport { publicParameterNames } from \"../../binding-ir/public-parameters.mjs\";\nimport { dotnetParameter } from \"./checked.mjs\";\n",
+          "previous": "",
+          "start": 96
+        },
+        {
+          "current": "const publicCall = (ir, fn, result, parameterType, preflight) => {\n\tconst d = ir.declarations.find(item => item.id === fn.id);\n\tconst names = publicParameterNames(d, dotnetParameter);\n\tconst slots = names ?? fn.parameters.map((_, i) => \"arg\" + i);\n\tconst args = slots.map(name => names ? \"@\" + name : name);\n\tconst params = args.map((arg, i) => parameterType(fn, i) + \" \" + arg);\n\tconst call = `    public static ${preflight ? \"void\" : result} ${fn.publicName}(${params.join(\", \")}) => Interop.OwnedLoader.Bindings.${fn.method}(${args.join(\", \")}${preflight ? \", validateOnly: true\" : \"\"});`;\n\tif(!names && (slots.length || !d.source.extensions[\"lean-lang.org/source-position\"]))\n\t\treturn (fn.transfers?.length ? `    /// <summary>Consumes resource leases in ${fn.transfers.map(i => slots[i]).join(\", \")} at the Lean call boundary. Shared aliases close; independent retains survive. Pre-handoff errors preserve ownership.</summary>\\n` : \"\") + call;\n\tconst notes = preflight ? [\"The operation checks again. A successful check does not keep a borrowed value alive.\"]\n\t\t: editorOverview(ir, d, slots).filter(Boolean);\n\tconst summary = preflight ? `Check the arguments to Api.${fn.publicName} without moving resources or running the operation or a callback.`\n\t\t: d.documentation.summary || d.documentation.details ? notes.shift() : \"Call \" + fn.publicName + \".\";\n\tconst lines = [`<summary>${summary}</summary>`];\n\tfor(const [i, name] of slots.entries())\n\t{\n\t\tconst detail = fn.transfers?.includes(i) ? preflight ? \"Check that this input can be transferred. It stays open.\"\n\t\t\t: \"Transfers ownership when Lean receives the call. Aliases close. An independent retain stays open.\"\n\t\t\t: fn.anchor === i ? \"Keep this owner open while using the borrowed result.\"\n\t\t\t\t: \"Used during the call.\";\n\t\tlines.push(`<param name=\"${name}\">${detail}</param>`);\n\t}\n\tif(!preflight && fn.transfers?.length) notes.push(\"An error before the transfer leaves your input open.\");\n\tif(notes.length) lines.push(\"<remarks>\" + notes.map(line => \"<para>\" + line + \"</para>\").join(\"\") + \"</remarks>\");\n\treturn lines.map(line => \"    /// \" + line + \"\\n\").join(\"\") + call;\n};\n\n",
+          "previous": "",
+          "start": 833
+        },
+        {
+          "current": "\tconst checks = exportCalls.filter(fn => c.checks?.has(fn.cName));\n",
+          "previous": "",
+          "start": 3964
+        },
+        {
+          "current": "\tfor(const fn of checks)\n\t{\n\t\tfn.checkIndex = symbols.length;\n\t\tsymbols.push(fn.cName + \"_check\");\n\t}\n",
+          "previous": "",
+          "start": 5091
+        },
+        {
+          "current": "\t\tconst nativeTypes = owner => parameters.flatMap((node, index) => [hostField(fn,index) ? node.hostInput.raw+\"*\" : c.hostArgument?.(fn, index)\n",
+          "previous": "\t\tconst nativeTypes = parameters.flatMap((node, index) => [hostField(fn,index) ? node.hostInput.raw+\"*\" : c.hostArgument?.(fn, index)\n",
+          "start": 7061
+        },
+        {
+          "current": "\t\t\t, ...moving.includes(index) ? [owner] : []]);\n\t\tconst pointer = `delegate* unmanaged[Cdecl]<${[\"nint\", ...nativeTypes(\"nint*\"), `${result.raw}*`, \"nint*\", \"uint\"].join(\", \")}>`;\n",
+          "previous": "\t\t\t, ...moving.includes(index) ? [\"nint*\"] : []]);\n\t\tconst pointer = `delegate* unmanaged[Cdecl]<${[\"nint\", ...nativeTypes, `${result.raw}*`, \"nint*\", \"uint\"].join(\", \")}>`;\n",
+          "start": 7275
+        },
+        {
+          "current": "\t\t// Preflight can inspect temporary snapshots, never the caller's transfer slots.\n\t\tconst check = fn.checkIndex === undefined ? \"\" : `\n        if (validateOnly)\n        {\n            var validate = (delegate* unmanaged[Cdecl]<${[\"nint\", ...nativeTypes(\"nint\"), \"uint\"].join(\", \")}>)symbols[${fn.checkIndex}];\n            frame.Finish(validate(state.Require(), ${parameters.flatMap((node, i) => moving.includes(i)\n\t\t? [`${node.leaf ? \"\" : \"&\"}moved${i}`, `moves.Owners[${moving.indexOf(i)}].Value`]\n\t\t: [`${c.hostArgument?.(fn, i) || !node.leaf ? \"&\" : \"\"}input${i}`]).join(\", \")}));\n            Ready();\n            return default!;\n        }`;\n",
+          "previous": "",
+          "start": 8824
+        },
+        {
+          "current": "\t\treturn `    internal ${names.get(result.id)} ${fn.method}(${parameters.map((_, index) => `${parameterType(fn, index)} arg${index}`).join(\", \")}${check ? \", bool validateOnly = false\" : \"\"})\n",
+          "previous": "\t\treturn `    internal ${names.get(result.id)} ${fn.method}(${parameters.map((_, index) => `${parameterType(fn, index)} arg${index}`).join(\", \")})\n",
+          "start": 10063
+        },
+        {
+          "current": "${moving.length ? `        inputs.MoveGroup = -1;\\n${snapshots}\\n` : \"\"}${check ? check + \"\\n\" : \"\"}\\\n",
+          "previous": "${moving.length ? `        inputs.MoveGroup = -1;\\n${snapshots}\\n` : \"\"}\\\n",
+          "start": 10796
+        },
+        {
+          "current": "${exportCalls.map(fn => publicCall(ir, fn, nodes.get(fn.result).name === \"unit\" ? \"void\" : returnType(fn), parameterType, false)).join(\"\\n\")}${wholeOwners ? \"\\n\" + copies.join(\"\\n\") : \"\"}\n}${checks.length ? `\n/// <summary>Check the inputs without calling the operation. Invalid inputs throw.</summary>\npublic static class InputChecks\n{\n${checks.map(fn => publicCall(ir, fn, \"void\", parameterType, true)).join(\"\\n\")}\n}` : \"\"}\n",
+          "previous": "${exportCalls.map(fn => `${fn.transfers?.length ? `    /// <summary>Consumes resource leases in ${fn.transfers.map(i => `arg${i}`).join(\", \")} at the Lean call boundary. Shared aliases close; independent retains survive. Pre-handoff errors preserve ownership.</summary>\\n` : \"\"}    public static ${nodes.get(fn.result).name === \"unit\" ? \"void\" : returnType(fn)} ${fn.publicName}(${fn.parameters.map((_, i) => `${parameterType(fn, i)} arg${i}`).join(\", \")}) => Interop.OwnedLoader.Bindings.${fn.method}(${fn.parameters.map((_, i) => `arg${i}`).join(\", \")});`).join(\"\\n\")}${wholeOwners ? \"\\n\" + copies.join(\"\\n\") : \"\"}\n}\n",
+          "start": 15950
+        }
+      ],
+      "path": "src/backends/dotnet/owned-calls.mjs",
+      "previousSha256": "1503a20f89a5b17cf692d66452ee5604ee8244d8a79f77d979d17f01db2b8d81"
+    },
+    {
+      "currentSha256": "04110dddd7015919bf9eac11ef75044545a7421b0af5074809035893e1f63939",
+      "edits": [
+        {
+          "current": "import { parameterNamesKey } from \"../../binding-ir/public-parameters.mjs\";\n",
+          "previous": "",
+          "start": 82
+        },
+        {
+          "current": "\t\t, receiverExports, callbackResultAnchors\n\t\t, inputChecks: ir.declarations.some(d => d.source.extensions[parameterNamesKey]) };\n",
+          "previous": "\t\t, receiverExports, callbackResultAnchors };\n",
+          "start": 1674
+        }
+      ],
+      "path": "src/backends/dotnet/owned-layout.mjs",
+      "previousSha256": "d8e5ee6a7542f8bc25cb063422c2ac78f40e24632fd29c0d03465d779e2c35e4"
+    },
+    {
+      "currentSha256": "74d0de213351b325b34469de052910c88b68105777ec2dd01bc33a78e2d985fd",
+      "edits": [
+        {
+          "current": "\tif(c.checks?.size) occupied.add(\"InputChecks\");\n",
+          "previous": "",
+          "start": 2443
+        },
+        {
+          "current": "\tif(c.checks?.size) methods.add(\"InputChecks\");\n",
+          "previous": "",
+          "start": 7362
+        }
+      ],
+      "path": "src/backends/dotnet/owned-values.mjs",
+      "previousSha256": "5c28d6f8678b8f8939c0c101573ede29472a4a91a58316670d990a846ed4cb54"
+    },
+    {
       "currentSha256": "b1301e98f29cee621d86552350d864e13f48c85a180c5bd77aea336d8fc8bc76",
       "edits": [
         {
@@ -17331,6 +17469,18 @@
       ],
       "path": "tests/owned-c-values.test.mjs",
       "previousSha256": "a8e8e9b005eb6a9c82ee1745be915224738a2ee1c83b3b2993598e349ccae421"
+    },
+    {
+      "currentSha256": "7cee67f225a84aec3c761c9a06acf6340445ad8c9f193409a32eb4e8e83baed0",
+      "edits": [
+        {
+          "current": "test(\"C# preflight uses the native check before arming a transfer\", () => {\n\tconst ir = ownedRustTransferReviewedIr();\n\tconst options = { transferredInputs: true };\n\tconst original = generateOwnedDotnetCalls(ir, options);\n\tassert.doesNotMatch(original.files[\"Api.cs\"], /class InputChecks/u);\n\tconst retain = ir.declarations.find(d => d.source.declaration === \"Owned.retainTicket\");\n\tretain.source.extensions[\"lean-lang.org/parameter-names\"] = [\"ticket\"];\n\tconst generated = generateOwnedDotnetCalls(ir, options);\n\tassert.equal(generated.c.checks.size, 1);\n\tconst [name] = generated.c.checks;\n\tassert.ok(generated.symbols.includes(name + \"_check\"));\n\tconst api = generated.files[\"Api.cs\"];\n\tassert.match(api, /public static void RetainTicket\\(_V.Ticket @ticket\\)/u);\n\tassert.match(api, /Check that this input can be transferred/u);\n\tconst method = generated.files[\"Calls.cs\"].split(\"bool validateOnly = false)\")[1];\n\tassert.ok(method.indexOf(\"if (validateOnly)\") > 0);\n\tassert.ok(method.indexOf(\"moves.Arm()\") > method.indexOf(\"return default!;\"));\n\tassert.match(method, /frame\\.Finish\\(validate\\(state\\.Require\\(\\), moved0, moves\\.Owners\\[0\\]\\.Value\\)\\);/u);\n});\n\n",
+          "previous": "",
+          "start": 2101
+        }
+      ],
+      "path": "tests/owned-dotnet-transfers.test.mjs",
+      "previousSha256": "92b862c99035dc2c32644ce38cc3a694f2153486611418e4072d51068a82a994"
     },
     {
       "currentSha256": "40c003cab9539aa2e5e8db3f3896b23583c9be0b86a77be2178f8846739f2ee6",

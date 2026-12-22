@@ -31,6 +31,26 @@ test("C# consuming inputs require capability and preserve borrow-only APIs", () 
 		assert.deepEqual(generateOwnedDotnetCalls(fixture(), { transferredInputs: true }).files, generateOwnedDotnetCalls(fixture()).files);
 });
 
+test("C# preflight uses the native check before arming a transfer", () => {
+	const ir = ownedRustTransferReviewedIr();
+	const options = { transferredInputs: true };
+	const original = generateOwnedDotnetCalls(ir, options);
+	assert.doesNotMatch(original.files["Api.cs"], /class InputChecks/u);
+	const retain = ir.declarations.find(d => d.source.declaration === "Owned.retainTicket");
+	retain.source.extensions["lean-lang.org/parameter-names"] = ["ticket"];
+	const generated = generateOwnedDotnetCalls(ir, options);
+	assert.equal(generated.c.checks.size, 1);
+	const [name] = generated.c.checks;
+	assert.ok(generated.symbols.includes(name + "_check"));
+	const api = generated.files["Api.cs"];
+	assert.match(api, /public static void RetainTicket\(_V.Ticket @ticket\)/u);
+	assert.match(api, /Check that this input can be transferred/u);
+	const method = generated.files["Calls.cs"].split("bool validateOnly = false)")[1];
+	assert.ok(method.indexOf("if (validateOnly)") > 0);
+	assert.ok(method.indexOf("moves.Arm()") > method.indexOf("return default!;"));
+	assert.match(method, /frame\.Finish\(validate\(state\.Require\(\), moved0, moves\.Owners\[0\]\.Value\)\);/u);
+});
+
 test("C# snapshots checked aggregate transfers without enabling callbacks", () => {
 	const ir = ownedSubtypePackageReviewedIr(), before = structuredClone(ir);
 	const generated = generateOwnedDotnetCalls(ir, {

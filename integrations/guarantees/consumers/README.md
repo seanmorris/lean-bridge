@@ -531,6 +531,26 @@ and checks the argument names in the installed XML. A negative seat count
 fails to compile. Zero fits in a `uint`, but Lean rejects it as a group size.
 The [results](dotnet-fixed-evidence.json) cover both authoring routes.
 
+## Check borrowed and transferred tickets in C#
+
+Build the two ticket packages separately. They have the same namespace
+but different rules for `RetainTicket`.
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/dotnet-tickets
+node "$clients/build.mjs" "$out" nuget borrow transfer
+node "$clients/dotnet-owned.mjs" "$out"
+```
+
+The [runner](dotnet-owned.mjs) restores one archive per project, inserts
+the optional checks into the [guide examples](../../../docs/consume/dotnet.md#consuming-inputs),
+and compiles them with nullable warnings as errors. The [ticket client](Tickets.cs)
+tries to transfer the same resource twice, use an expired view, and cross a
+thread boundary. It counts callbacks before and after handoff and checks
+that the original exception reaches the caller. The [results](dotnet-owned-evidence.json)
+identify the archives and XML documentation for both authoring routes.
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

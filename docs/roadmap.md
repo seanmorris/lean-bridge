@@ -184,6 +184,10 @@ table without changing a calculation you saved earlier.
 The [seat reservation examples](consume/dotnet.md#reserve-seats) show when
 an ordinary C# integer is enough and when Lean checks an extra rule.
 
+The C# guide shows how to [check a transfer](consume/dotnet.md#consuming-inputs)
+before giving up a ticket. A [borrowed ticket](consume/dotnet.md#results-borrowed-from-an-input)
+expires with its owner. An independent copy stays usable.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.
