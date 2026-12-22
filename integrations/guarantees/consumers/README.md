@@ -1057,6 +1057,27 @@ The [caller](recursive.pl) tests repeated branches, input and output
 isolation, cycles, depth and node limits, and recovery after fixing the
 tree. Compare the [installed results](perl-recursive-evidence.json).
 
+## Call a Perl object from a Lean worker
+
+Use the same four Perl interpreters. For this example, point
+`LEAN_BRIDGE_PERL_TASK_DEPS` at the library directories for Future 0.54,
+IO::Async 0.805, and Struct::Dumb 0.14, separated by colons. The component
+needs them when it loads. They are not part of Lean Bridge's runtime.
+
+```sh
+export PERL5LIB="$LEAN_BRIDGE_PERL_TASK_DEPS"
+clients=integrations/guarantees/consumers
+out=build/perl-workshop
+node "$clients/build.mjs" "$out" cpan workshop
+node "$clients/cpan.mjs" "$out" both workshop
+```
+
+The [installed caller](../../../tests/fixtures/perl-host-workers/public.pl)
+checks object identity, callback errors, cancellation, and cleanup when
+the host binding closes. Both packages include the parameter names
+`box` and `visit`. The reviewed package also includes the author's
+description of `relay`. Compare the [installed results](perl-workshop-evidence.json).
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

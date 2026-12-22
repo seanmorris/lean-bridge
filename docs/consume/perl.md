@@ -245,6 +245,47 @@ Invalid task arguments throw at the call. A declared failure starting the task o
 
 The [installed task and cursor checks](../evidence/perl-tasks-20261123.json) cover both package routes on four Perl ABIs, including what happens when an interpreter thread is created while a native pull is pending.
 
+### Keep a worker inside its host binding
+
+The Workshop example lets Lean call methods on a Perl object. The
+`with_hosts` block tells Lean which Perl class implements `Box`. The
+`relay` function sends a box to your callback and returns a `Future`.
+Call `get` inside the block so the callback can finish before the binding
+closes.
+
+```perl
+use v5.36;
+use Scalar::Util qw(refaddr);
+use LeanBridge::Workshop;
+
+{
+    package App::Box;
+    sub new ($class, $value) { bless { value => $value }, $class }
+    sub read ($self) { $self->{value} }
+    sub level ($self, @values) {
+        $self->{value} = $values[0] if @values;
+        return $self->{value};
+    }
+    sub identity ($self) { $self }
+}
+
+my $box = App::Box->new(41);
+LeanBridge::Workshop::with_hosts({ Box => 'App::Box' }, sub {
+    my $result = LeanBridge::Workshop::relay($box, sub ($item) {
+        LeanBridge::Workshop::update($item, $item->read + 1);
+        return $item;
+    })->get;
+    say $box->read;
+    say "same object" if refaddr($result) == refaddr($box);
+});
+```
+
+This prints `42` and `same object`. The callback updated the original
+box. If the callback throws and Lean passes the failure back, `get`
+throws the same Perl exception. Leaving the block cancels unfinished
+work that depends on the binding. To keep your application responsive,
+you can also drive the event loop inside the block.
+
 ### Pass a callback to a Lean worker
 
 An installed [task that calls Perl](../publish/cpan.md#export-a-task-that-calls-perl) accepts a normal code reference. The Lean worker sends each request to the Perl event loop; it never enters the interpreter itself. Save this as `retained.pl`:

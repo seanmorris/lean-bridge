@@ -6,7 +6,10 @@
 import { readFile } from "node:fs/promises";
 import { canonicalJson, sha256 } from "../../capsule/node.mjs";
 import { hashBindingIr } from "../../binding-ir/canonical.mjs";
-import { reconcileHostExports } from "../../analyze/host-export-model.mjs";
+import { hostExportSummary, reconcileHostExports } from "../../analyze/host-export-model.mjs";
+import { editorOverview } from "../../binding-ir/editor-docs.mjs";
+import { parameterNamesKey } from "../../binding-ir/public-parameters.mjs";
+import { perlSlots } from "./copied-graph-values.mjs";
 import { generateSyncWire } from "../c/sync-wire.mjs";
 import { retainedOnceSlots } from "../native/task-callback.mjs";
 import { perlStringLiteral as q, projectPerlNames } from "./naming.mjs";
@@ -193,6 +196,32 @@ sub new { die "Expected one payload\\n" unless @_ == 2; bless {value => $_[1]}, 
 sub value { $_[0]->{value} }`).join("\n");
 };
 
+const methodPod = (name, api, m) => {
+	const d = api.declarations.find(entry => entry.source.declaration === m.declaration);
+	if(!d || d.parameters.length !== (m.args ?? m.parameters).length)
+		throw new TypeError("Perl signature differs from " + m.declaration);
+	// Host and effect declarations carry compiler names directly in the IR.
+	const slots = perlSlots(d) ?? perlSlots({ ...d, source: { extensions: {
+		[parameterNamesKey]: d.parameters.map(p => p.name)
+	} } });
+	const args = slots.map(slot => "$" + slot).join(", ");
+	const lines = [`=head2 ${m.name}`, "", `    ${name}::${m.name}(${args})`];
+	const summary = hostExportSummary({ ...m, protocol: d.source.extensions["lean-bridge.dev/pull-protocol"] });
+	for(const line of editorOverview(api, d, slots))
+		if(line && line !== summary) lines.push("", line.replace(/^=/u, "E<61>"));
+	lines.push("", `Calls C<${m.declaration}> (${m.effect}).`);
+	if(m.delivery === "task") lines.push("Returns a Future. Call C<get> for the result or C<cancel> to stop waiting.");
+	if(m.delivery === "async-iterator")
+		lines.push("Call C<next> on the cursor to get a Future. Read its result in list context: an empty list means the stream has ended.");
+	if(m.delivery === "iterator")
+		lines.push("Call C<next> in list context. One item can be undef. An empty list means the cursor has reached the end.");
+	if(m.delivery?.endsWith("iterator")) lines.push("Call C<close> if you stop early.");
+	if(m.once) lines.push("A second callback invocation raises C<CallbackAlreadyInvoked>.");
+	if(m.effect === "EIO") lines.push("Read the declared error with C<payload>.");
+	if(m.taskIO || m.stepIO) lines.push("The Future can report a Lean IO error.");
+	return lines.join("\n");
+};
+
 const loader = (name, version, runtimeVersion, runtime, lib, libHash, api, evidence, methods, assets, kinds, ledger, hosts="") => {
 	const relative = name.replaceAll("::","/"), stem = name.split("::").at(-1);
 	const sources = evidence.interfaces.map(i => {
@@ -244,7 +273,7 @@ ${name} - ${methods.some(m=>m.delivery==="iterator") ? "Compiled immediate Lean 
 
 =head1 CALLS${hosts?"\n\nRegister the declared host classes with C<with_hosts(\\%classes, sub { ... })>. Call the exported functions inside that block. The binding closes on return or exception.":""}
 
-${methods.map(m => `=head2 ${m.name}\n\nCalls C<${m.declaration}> (${m.effect}).${m.delivery==="task"?" Returns a Future.":m.delivery==="async-iterator"?" Returns a cursor; next yields a Future with one item or an empty list at end.":m.delivery==="iterator"?" Returns an immediate cursor. Call next in list context for one item (including undef), or an empty list at exhaustion. Call close when stopping early.":""}`).join("\n\n")}
+${methods.map(m => methodPod(name, api, m)).join("\n\n")}
 
 An EIO failure dies with the declaration-specific exception; use C<payload>
 to read the typed value. IO failures provide C<message>. A returned Except

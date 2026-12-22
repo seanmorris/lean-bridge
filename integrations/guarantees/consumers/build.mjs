@@ -7,6 +7,7 @@ import { canonicalJson } from "../../../src/capsule/node.mjs";
 import { saveLakeFile } from "../../../tests/helpers/lake-workspace.mjs";
 import { retainPackageSetEvidence } from "../../../tests/helpers/package-set.mjs";
 import { prepareNativeHostFixture } from "../../../tests/helpers/native-host-import-check.mjs";
+import { preparePerlWorkerProject } from "../../../tests/helpers/perl-worker-project.mjs";
 import { nativeRecursiveReviewedIr } from "../../../tests/helpers/native-recursive-reviewed.mjs";
 import {
 	mutualCheckedRecordFixtureRoot, mutualCheckedRecordConfiguration, mutualCheckedRecordReview
@@ -55,7 +56,8 @@ if(target === "c" && !handoff) supported.push("pulse", "capacity", "parties");
 if(target === "rubygems") supported.push("capacity", "parties", "bounds", "recursive", "mutualcheckedrecords", "structured");
 if(target === "cpan") supported.push("capacity", "parties", "bounds", "recursive", "mutualcheckedrecords");
 const effects = ["timers", "counting", "retained"];
-if(target === "rubygems") supported.push(...effects);
+if(["rubygems", "cpan"].includes(target)) supported.push(...effects);
+if(target === "cpan") supported.push("workshop");
 const pythonMeters = ["rack", "closures", "meters"];
 const rubyBoxes = ["workshop", "station", "workers"];
 if(target === "rubygems") supported.push(...rubyBoxes);
@@ -73,7 +75,19 @@ for(const route of ["ordinary", "reviewed"])
 		const projectRoot = join(base, "project"), outputRoot = join(base, "release");
 		const configPath = "lean-bridge.exports.json";
 		let config, review;
-		if(target === "rubygems" && rubyBoxes.includes(name))
+		if(target === "cpan" && name === "workshop")
+		{
+			config = await preparePerlWorkerProject(projectRoot);
+			await copyFile("LICENSE", join(projectRoot, "LICENSE"));
+			if(reviewed)
+			{
+				delete config.exports;
+				review = await read(join(root, "ordinary", name, "release/binding-ir.json"));
+				review.declarations.find(d => d.name === "relay").documentation.summary
+					= "Pass the box to the Perl callback and return the box it gives back.";
+			}
+		}
+		else if(target === "rubygems" && rubyBoxes.includes(name))
 		{
 			await cp("tests/fixtures/ruby-host-meter", projectRoot, { recursive: true, filter: p => !p.endsWith(".rb") });
 			await copyFile("LICENSE", join(projectRoot, "LICENSE"));
@@ -189,7 +203,7 @@ for(const route of ["ordinary", "reviewed"])
 				review = await read(join(root, "ordinary", name, "release/binding-ir.json"));
 				const [operation, help] = {
 					timers: ["later", "Triple the input after a short delay."]
-					, retained: ["repeat_call", "Apply the same " + (target === "rubygems" ? "Ruby" : "Python") + " function twice, passing its first reply into the second call."]
+					, retained: ["repeat_call", "Apply the same " + { rubygems: "Ruby", pypi: "Python", cpan: "Perl" }[target] + " function twice, passing its first reply into the second call."]
 					, counting: ["numbers", "Count from zero, stopping before three."]
 				}[name];
 				review.declarations.find(d => d.name === operation).documentation.summary = help;

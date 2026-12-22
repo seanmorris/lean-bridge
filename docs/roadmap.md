@@ -276,6 +276,9 @@ traces a failed check through several records and shows what a checked
 copy preserves.
 The [Perl tree example](consume/perl.md#check-a-tree-before-saving-it)
 shows why a repeated branch is fine, but a circular reference isn't.
+The [Perl worker example](consume/perl.md#keep-a-worker-inside-its-host-binding)
+shows how a callback updates a Perl object and when the host binding
+needs to stay open.
 
 ### Type conversions
 

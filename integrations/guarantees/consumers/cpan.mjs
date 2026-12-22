@@ -22,7 +22,25 @@ const checkOwnership = (pod, slot, expected) => {
 	assert.ok(pod.includes("extend a borrow"));
 };
 const examples = {
-	intervals: {
+	workshop: {
+		title: "Keep a worker inside its host binding", async: true
+		, ordinary: ["box", "visit"], reviewed: ["box", "visit"]
+		, client: "../../../tests/fixtures/perl-host-workers/public.pl"
+		, result: "Generated Perl Future and Cursor APIs preserved objects and failures, demand, reentry and scoped cancellation"
+		, expected: () => ["42\nsame object"]
+		, check: (pod, [box, visit], route) => {
+			assert.ok(pod.includes("Workshop::relay($" + box + ", $" + visit + ")"));
+			assert.ok(pod.includes("Workshop::update($box, $value)"));
+			assert.ok(pod.includes("Workshop::boxes($box, $fail)"));
+			assert.ok(pod.includes("Workshop::io_boxes($box)"));
+			const flat = pod.replace(/\s+/gu, " ");
+			assert.ok(flat.includes("Returns a Future. Call get"));
+			assert.ok(flat.includes("an empty list means the stream has ended."));
+			assert.ok(flat.includes("Read the declared error with payload."));
+			assert.equal(flat.includes("Pass the box to the Perl callback"), route === "reviewed");
+		}
+	}
+	, intervals: {
 		title: "Check an interval before using it", tests: 21
 		, ordinary: ["value"], reviewed: ["interval"]
 		, expected: () => ["7\n17", "interval.reversed: rows.1.0.hi"]
@@ -114,6 +132,8 @@ const examples = {
 };
 assert.ok(Object.hasOwn(examples, name));
 const spec = examples[name];
+const deps = spec.async ? process.env.LEAN_BRIDGE_PERL_TASK_DEPS : undefined;
+if(spec.async) assert.ok(deps, "Set LEAN_BRIDGE_PERL_TASK_DEPS for Future and IO::Async");
 const moduleName = name[0].toUpperCase() + name.slice(1);
 const guide = (await readFile("docs/consume/perl.md", "utf8"))
 	.split("### " + spec.title + "\n")[1].split("\n### ")[0]
@@ -128,7 +148,7 @@ for(const route of process.argv[3] && process.argv[3] !== "both" ? [process.argv
 		assert.equal(pkg.artifacts.length, 1);
 		return pkg.artifacts[0];
 	});
-	const caller = await readFile(new URL(name + ".pl", import.meta.url), "utf8");
+	const caller = await readFile(new URL(spec.client ?? name + ".pl", import.meta.url), "utf8");
 	const slots = spec[route];
 	for(const [index, perl] of interpreters.entries())
 	{
@@ -144,10 +164,14 @@ for(const route of process.argv[3] && process.argv[3] !== "both" ? [process.argv
 				, prefix
 				, perl
 				, mode: "prebuilt-only"
-				, environment: { HOME: root, PATH: "/usr/bin:/bin", TMPDIR: root, LEAN_NUM_THREADS: "1" }
+				, environment: {
+					HOME: root, PATH: "/usr/bin:/bin", TMPDIR: root
+					, LEAN_NUM_THREADS: "1"
+					, ...deps ? { PERL5LIB: deps } : {} }
 			});
 			await rename(prefix, moved);
-			const env = { ...copiedCleanEnvironment, PERL5LIB: join(moved, "lib/perl5"), LEAN_NUM_THREADS: "1" };
+			const env = { ...copiedCleanEnvironment, LEAN_NUM_THREADS: "1"
+				, PERL5LIB: [join(moved, "lib/perl5"), deps].filter(Boolean).join(":") };
 			const run = async args => {
 				const { stdout, stderr } = await runCopied(perl, args, root, env);
 				assert.equal(stderr, "");
@@ -156,10 +180,11 @@ for(const route of process.argv[3] && process.argv[3] !== "both" ? [process.argv
 			const pm = await run(["-MLeanBridge::" + moduleName, "-e", `print $INC{"LeanBridge/${moduleName}.pm"}`]);
 			assert.ok(pm.startsWith(moved + "/"));
 			const pod = await run(["-CO", "-MPod::Simple::Text", "-e", "Pod::Simple::Text->new->parse_file(shift)", pm]);
-			spec.check(pod, slots);
+			spec.check(pod, slots, route);
 			const tap = await run(["-e", caller, ...slots]);
 			assert.doesNotMatch(tap, /^not ok/mu);
-			assert.equal(tap.split("\n").at(-1), "1.." + spec.tests);
+			if(spec.result) assert.equal(tap, spec.result);
+			else assert.equal(tap.split("\n").at(-1), "1.." + spec.tests);
 			const output = [];
 			for(const example of guide) output.push(await run(["-e", example]));
 			assert.deepEqual(output, spec.expected(slots));
@@ -170,7 +195,7 @@ for(const route of process.argv[3] && process.argv[3] !== "both" ? [process.argv
 				, ...(name === "intervals" ? { slot: slots[0] } : { slots })
 				, podSha256: sha256(pod)
 				, callerSha256: sha256(caller)
-				, tapSha256: sha256(tap)
+				, ...spec.result ? { result: tap } : { tapSha256: sha256(tap) }
 				, guideSha256: guide.map(code => sha256(code))
 				, output });
 			console.error(route, configuration, "ok");
