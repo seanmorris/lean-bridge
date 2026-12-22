@@ -81,6 +81,9 @@ return static function (PageContext $context) use ($site, $escape, $url) {
 <script type="module" src="<?= $url($page['client']) ?>"></script>
 <?php elseif ($kind === 'gallery'): ?>
 <script type="module" src="<?= $url('assets/gallery-filter.mjs') ?>"></script>
+<?php elseif ($route === '/docs/concepts/adoption/'): ?>
+<link rel="stylesheet" href="<?= $url('assets/l4yaml/lab.css') ?>">
+<script type="module" src="<?= $url('assets/constraints/mount.mjs') ?>"></script>
 <?php elseif ($route === '/docs/verified-data/'): ?>
 <link rel="stylesheet" href="<?= $url('assets/constraints/playground.css') ?>">
 <script type="module" src="<?= $url('assets/constraints/mount.mjs') ?>"></script>

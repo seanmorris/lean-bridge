@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { parseFragment, serialize } from 'parse5';
 import { createHighlighter } from 'shiki';
 import { docPages } from '../site/registry.mjs';
+import { scenarios } from './l4yaml/scenarios.mjs';
 import { opensNewTab } from '../site/link-target.mjs';
 import { documentationImage, rewriteDocumentationLink, syntaxClasses, validateDocumentationAnchors } from '../scripts/generate-site-content.mjs';
 
@@ -192,6 +193,15 @@ export async function finishGuides(output, pages, revision, trackedFiles, origin
 			{
 				const form = await readFile(new URL('./constraints/form.html', import.meta.url), 'utf8');
 				rendered.body = rendered.body.replace('</p>', () => '</p>' + form);
+			}
+			if(guide.id === 'adoption')
+			{
+				const markup = await readFile(new URL('./l4yaml/lab.html', import.meta.url), 'utf8');
+				const lab = markup.replace('<!--example-->', () => escape(scenarios[0].variants[0][1]));
+				const start = rendered.body.indexOf('id="try-l4yaml"');
+				const end = rendered.body.indexOf('</p>', start);
+				assert(start >= 0 && end > start, 'Missing L4YAML introduction');
+				rendered.body = rendered.body.slice(0, end + 4) + lab + rendered.body.slice(end + 4);
 			}
 			const { headings, links, body, outline } = rendered;
 			const { sourceUrl, sourceSha256 } = pages[guide.route];

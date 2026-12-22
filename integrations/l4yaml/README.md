@@ -34,6 +34,52 @@ The [staging script](stage.mjs) copied 41 upstream modules (1,280,979 bytes) for
 
 Keep the [upstream notice and conditions](https://github.com/nasa-jpl/L4YAML/blob/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8/LICENSE) with source and binary distributions. The upstream file includes its own terms and an Apache 2.0 reference. This local pilot does not authorize publication.
 
+## Build the browser example
+
+The [adoption guide](../../docs/concepts/adoption.md#try-l4yaml) uses the
+same wrapper. Its buttons select ten inputs from
+[scenarios.mjs](../../site-smgen/l4yaml/scenarios.mjs). The page passes the selected string to the
+installed npm package. It never reads YAML from a URL, textarea, or upload.
+
+The unmodified import tree needs the Lean compiler at initialization.
+The shared Wasm runtime rejected `initialize_Lean`,
+`initialize_Lean_Elab_Declaration`, and `initialize_Lean_Data_Json`.
+The [web staging step](stage.mjs) therefore takes a different path from
+the Python build:
+
+- It expands the project's `lemma` shorthand to `theorem` and removes
+  `yaml_spec` annotations. This drops the three modules that register the
+  macro and documentation attributes. The proofs still have to compile.
+- It omits the JSON encoders and decoders for optional dump settings.
+  The wrapper always uses L4YAML's defaults.
+
+That leaves 38 upstream modules. No browser runtime imports were added.
+The reference run uses unmodified upstream sources, not this adapted tree.
+Agreement on these inputs is a compatibility check, not a proof of equivalence.
+
+After fetching the pinned revision above, use a new work directory and the
+[npm build prerequisites](../../docs/publish/npm.md):
+
+```sh
+mkdir "$work/web"
+node integrations/l4yaml/stage.mjs "$work/upstream" "$work/web/source" --web
+lean-bridge build --project "$work/web/source" --target npm --output "$work/web/release"
+node demos/package-bundle.mjs --l4yaml "$work/web"
+```
+
+The bundler installs the component and runtime archives offline. It checks
+the 12 Python observations and the ten [direct Lean observations](../../site-smgen/l4yaml/expected.json)
+before copying the browser files. The site uses the same runtime as the
+checked-input guide and distributes the original license with the parser.
+Rebuild the site with `npm run demos:site` and run `npm run site:check`.
+
+In the local run, all ten examples matched in Chromium, Firefox, and WebKit.
+The installed npm package also matched the 12 recorded Python results.
+The [bundle record](../../site-smgen/constraints/bundle/lean-yaml-pilot/runtime/package-info.json)
+includes the package receipt hash, generated TypeScript signature, source
+hashes, and hashes of both Wasm files. This run used the local test
+transport with Lean and Emscripten, not an isolated release build.
+
 ## Install and compare
 
 Follow the [native package prerequisites](../../docs/publish/pypi.md) and run:

@@ -5,6 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import { auditChecks } from '../site/audit-checks.mjs';
 import { openBrowser } from './browser.mjs';
+import { scenarios } from './l4yaml/scenarios.mjs';
 import { docPages, demos, demoGroups } from '../site/registry.mjs';
 import { featuredDemos } from '../site/demo-presentation.mjs';
 import { startPreview } from './serve.mjs';
@@ -124,6 +125,11 @@ try
 		await page.locator('.gallery-search input').fill('Dijkstra shortest path');
 		assert.equal(await page.locator('.demo-card:visible').count(), 1);
 		assert.equal(await page.locator('.demo-group:visible').count(), 1);
+		assert.equal(await page.locator('.gallery-example:visible').count(), 0);
+		await page.locator('.gallery-search input').fill('YAML');
+		assert.equal(await page.locator('.empty-gallery:visible').count(), 0);
+		assert.equal(await page.locator('.gallery-example:visible a').evaluate(a => a.href),
+			url('/docs/concepts/adoption/') + '#try-l4yaml');
 	});
 	const evidence = docPages.find(guide => guide.source === typeEvidencePath);
 	const targets = new Set();
@@ -220,6 +226,43 @@ try
 		await plain.close();
 	});
 	await check('Page errors', () => assert.deepEqual(errors.splice(0), []));
+	await check('L4YAML', async () => {
+		const lab = await browser.newPage({ viewport: { width: 320, height: 800 } });
+		try
+		{
+			const binaries = [];
+			lab.on('request', r => { if(r.url().endsWith('.wasm')) binaries.push(r.url()); });
+			await lab.goto(url('/docs/concepts/adoption/') + '#try-l4yaml');
+			const panel = lab.locator('.yaml-lab');
+			await panel.locator('.yaml-start').waitFor();
+			assert.deepEqual(binaries, []);
+			await panel.locator('.yaml-start').click();
+			const answers = JSON.parse(await readFile(new URL('./l4yaml/expected.json', import.meta.url)));
+			for(const { title, variants } of scenarios)
+			{
+				await panel.getByRole('button', { name: title, exact: true }).click();
+				for(const [label, input] of variants)
+				{
+					const [state, value] = answers.shift();
+					await panel.getByRole('button', { name: label, exact: true }).click();
+					await lab.locator('.yaml-lab[data-state="' + state + '"]').waitFor();
+					assert.equal(await panel.locator('pre').first().textContent(), input);
+					assert.equal(await panel.locator('pre').last().textContent(), value);
+					assert(await lab.evaluate(() => globalThis.document.documentElement.scrollWidth <= globalThis.innerWidth));
+				}
+			}
+			assert.equal(answers.length, 0);
+			assert.equal(new Set(binaries).size, 2);
+			await lab.route('**/lean-yaml-pilot.mjs', route => route.abort());
+			await lab.reload();
+			await panel.locator('.yaml-start').click();
+			await panel.getByText('Unavailable', { exact: true }).waitFor();
+			assert.equal(await panel.locator('pre').last().textContent(), '');
+		} finally
+		{
+			await lab.close();
+		}
+	});
 	await check('Checked inputs', async () => {
 		const lab = await browser.newPage({ viewport: { width: 390, height: 844 } });
 		try

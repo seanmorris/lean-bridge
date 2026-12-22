@@ -1,0 +1,76 @@
+.yaml-lab {
+    color: var(--ink);
+    background: var(--site-surface, #0c1727);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    margin: 20px 0;
+    padding: clamp(12px, 3vw, 22px);
+}
+.yaml-lab :is(.yaml-scenarios, .yaml-switches, .yaml-footer, .yaml-heading) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    align-items: baseline;
+}
+.yaml-scenarios { border-bottom: 1px solid var(--line); }
+.yaml-lab button {
+    color: var(--muted);
+    background: transparent;
+    font: inherit;
+    font-size: .95rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 6px 2px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+}
+.yaml-lab button:hover { color: var(--ink); }
+.yaml-intro { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.yaml-intro > div { flex: 1 1 240px; min-width: 0; }
+.yaml-lab .yaml-start {
+    background: var(--mint);
+    color: var(--site-surface, #0c1727);
+    border-radius: 5px;
+    padding: 9px 15px;
+}
+.yaml-lab .yaml-start:hover { background: var(--cyan); color: var(--site-surface, #0c1727); }
+.yaml-lab button[aria-pressed=true] { color: var(--cyan); border-color: currentColor; }
+.yaml-switches { margin: 16px 0; }
+.yaml-switches button {
+    border: 1px solid var(--site-button-line, #425777);
+    border-radius: 5px;
+    padding: 6px 10px;
+    color: var(--ink);
+    background: var(--site-field, #09111f);
+}
+.yaml-switches button:hover { border-color: var(--cyan); }
+.yaml-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+    gap: 12px;
+}
+.yaml-columns > div, .yaml-intro > div {
+    min-width: 0;
+    border-radius: 5px;
+    background: var(--site-sunken, #09111f);
+    border: 1px solid var(--line);
+}
+.yaml-heading { padding: 9px 14px; border-bottom: 1px solid var(--line); font-size: .94rem; font-weight: 600; }
+.yaml-heading span { color: var(--muted); margin-left: auto; }
+.yaml-lab[data-state="ok"] span[data-result] { color: var(--mint); }
+.yaml-lab[data-state="error"] span[data-result] { color: var(--coral); }
+.yaml-lab .yaml-columns pre, .yaml-lab .yaml-intro pre {
+    border: 0;
+    background: transparent;
+    padding: 14px;
+    color: inherit;
+    font: 1rem/1.6 ui-monospace, monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    min-height: 7rem;
+    margin: 0;
+}
+.yaml-lab .yaml-intro pre { min-height: auto; }
+.yaml-lab .yaml-note { margin: 14px 0; min-height: 3.3em; }
+.yaml-footer { font-size: .91rem; color: var(--muted); }
+.yaml-footer span { margin-right: auto; }

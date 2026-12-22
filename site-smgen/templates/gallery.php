@@ -166,6 +166,7 @@ theorem bounded (b c i : Nat) :
 <button type="button" aria-pressed="false" data-filter="<?= $escape($group) ?>"><?= $escape($group) ?> <span><?= count(array_filter($site['demos'], static fn($demo) => $demo['group'] === $group)) ?></span></button>
 <?php endforeach ?>
 </div></div>
+<p class="gallery-example" data-search="yaml parsing configuration file"><a class="text-link" href="<?= $url('/docs/concepts/adoption/') ?>#try-l4yaml">Try the L4YAML parser →</a> Compare YAML inputs and outputs in the adoption guide.</p>
 <p class="empty-gallery" role="status" hidden>No demos match. Try an algorithm name or a use case.</p>
 <div class="demo-groups" id="demo-grid">
 <?php foreach ($site['groups'] as $index => $group): ?>

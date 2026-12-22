@@ -79,6 +79,43 @@ async function copyPlayground()
 	await cp(join(bundle, info), join(dest, info));
 	for(const file of ['playground.css', 'playground.mjs', 'mount.mjs']) await cp(join(source, file), join(dest, file));
 }
+/** Publish the independent parser with its license and the existing guide runtime. */
+async function copyYamlLab()
+{
+	const source = join(project, 'l4yaml');
+	const bundle = join(project, 'constraints/bundle');
+	const target = 'lean-yaml-pilot/runtime';
+	const info = await readFile(join(bundle, target, 'package-info.json'));
+	const { digests, name } = JSON.parse(info);
+	if(name !== '@lean-gallery/yaml') throw Error('Unexpected L4YAML package');
+	const dest = join(assets, 'l4yaml');
+	await mkdir(dest);
+	const check = async (file, digest) => {
+		if(createHash('sha256').update(await readFile(file)).digest('hex') !== digest)
+			throw Error('L4YAML package is out of date: ' + file);
+	};
+	await check(join(root, 'lean-toolchain'), digests['lean-yaml-pilot/lean-toolchain']);
+	const wrapper = join(bundle, target, 'Pilot.lean');
+	await check(wrapper, digests['lean-yaml-pilot/Pilot.lean']);
+	await cp(wrapper, join(dest, 'Pilot.lean'));
+	const notice = join(bundle, target, 'LICENSE.txt');
+	await check(notice, '31927613c68fb756ca9751c763b3f307067e49115b6a92128b59f50021c5ae58');
+	await check(notice, digests['lean-yaml-pilot/LICENSE']);
+	await cp(notice, join(dest, 'LICENSE.txt'));
+	for(const file of ['lab.css', 'lab.mjs', 'scenarios.mjs'])
+		await cp(join(source, file), join(dest, file));
+	for(const ext of ['mjs', 'wasm'])
+	{
+		const file = target + '/lean-yaml-pilot.' + ext;
+		await check(join(bundle, file), digests[file]);
+		await cp(join(bundle, file), join(assets, 'constraints', file));
+		const shared = Object.keys(digests).filter(key => /^shared\/gallery-[\w-]+\.(wasm|mjs)$/.test(key) && key.endsWith('.' + ext));
+		if(shared.length !== 1) throw Error('Missing or ambiguous L4YAML runtime: ' + ext);
+		await check(join(assets, 'constraints', shared[0]), digests[shared[0]]);
+	}
+	await writeFile(join(assets, 'constraints', target, 'package-info.json'), info);
+}
+
 const output = join(scratch, 'rendered');
 const pages = {
 	'/': { kind: 'home', title: 'Package Lean 4 libraries for other languages'
@@ -308,6 +345,7 @@ try
 	await cp(join(project, 'links.mjs'), join(assets, 'links.mjs'));
 	await cp(join(project, 'dijkstra-tooltip.png'), join(assets, 'dijkstra-tooltip.png'));
 	await copyPlayground();
+	await copyYamlLab();
 	// The home hero's bridge: its script, the model, and the two pictures shown where WebGL is missing.
 	await cp(join(project, 'hero.mjs'), join(assets, 'hero.mjs'));
 	await cp(join(project, 'hero-model.mjs'), join(assets, 'hero-model.mjs'));

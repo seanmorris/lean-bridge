@@ -22,7 +22,8 @@ function addHttpDigest(code, id)
 }
 
 const closed = process.argv[2] === "--specialize";
-const guide = process.argv[2] === "--constraints";
+const yaml = process.argv[2] === "--l4yaml";
+const guide = yaml || process.argv[2] === "--constraints";
 const roots = process.argv.slice(closed || guide ? 3 : 2);
 const demos = JSON.parse(await readFile("demos/manifest.json")).demos;
 if(roots.length !== (closed ? demos.length : 1)) throw Error("Supply one npm handoff directory per selected demo");
@@ -35,11 +36,11 @@ for(const dir of roots)
 	const { receipt, result } = await readVerifiedPackageSetReceipt({ receiptPath: feed + "/package-set-receipt.json" });
 	const slug = receipt.component.name;
 	const target = "lean-" + slug;
-	if((guide ? slug !== "constraints" : !demos.some(d => d.slug === target)) || inputs.some(item => item.slug === slug))
+	if((guide ? slug !== (yaml ? "yaml-pilot" : "constraints") : !demos.some(d => d.slug === target)) || inputs.some(item => item.slug === slug))
 		throw Error("Unknown or repeated demo: " + target);
 	for(const pkg of receipt.packages)
 	{
-		if(!["@lean-gallery/" + slug, "@lean-bridge/runtime"].includes(pkg.name)
+		if(!["@lean-gallery/" + (yaml ? "yaml" : slug), "@lean-bridge/runtime"].includes(pkg.name)
 			|| pkg.artifacts.length !== 1) throw Error("Unexpected package: " + pkg.name);
 		const artifact = pkg.artifacts[0];
 		if(archives.has(pkg.name) && archives.get(pkg.name).sha256 !== artifact.sha256)
@@ -68,8 +69,16 @@ let shared;
 const files = new Set();
 for(const { input, slug, target, result } of inputs)
 {
-	const name = "@lean-gallery/" + slug;
-	await copyFile((guide ? "site-smgen/constraints" : "demos/" + target) + "/example.mjs", work + "/example.mjs");
+	const name = "@lean-gallery/" + (yaml ? "yaml" : slug);
+	const example = yaml ? "integrations/l4yaml" : guide ? "site-smgen/constraints" : "demos/" + target;
+	await copyFile(example + "/example.mjs", work + "/example.mjs");
+	if(yaml)
+	{
+		for(const file of ["cases.json", "installed.json"])
+			await copyFile(example + "/" + file, work + "/" + file);
+		for(const file of ["scenarios.mjs", "expected.json"])
+			await copyFile("site-smgen/l4yaml/" + file, work + "/" + file);
+	}
 	execFileSync(process.execPath, ["example.mjs"], { cwd: work, stdio: "inherit" });
 	const component = work + "/node_modules/" + name;
 	const out = target + "/runtime/";
@@ -108,8 +117,25 @@ for(const { input, slug, target, result } of inputs)
 	if(shared && current !== shared) throw Error("Inconsistent shared runtime for " + target);
 	shared = current;
 	const digests = {};
-	for(const file of await readdir(input + "/source"))
-		digests[target + "/" + file] = createHash("sha256").update(await readFile(input + "/source/" + file)).digest("hex");
+	const sources = await readdir(input + "/source", { recursive: yaml, withFileTypes: true });
+	for(const file of sources.filter(f => f.isFile()).map(f => resolve(f.parentPath, f.name)).sort())
+	{
+		digests[target + "/" + file.slice(input.length + "/source/".length)] = createHash("sha256").update(await readFile(file)).digest("hex");
+	}
+	if(yaml)
+	{
+		// Reuse the guide runtime only when both generated files match exactly.
+		for(const file of await readdir(dist + "/shared"))
+		{
+			const existing = await readFile("site-smgen/constraints/bundle/shared/" + file);
+			if(!existing.equals(await readFile(dist + "/shared/" + file))) throw Error("Different guide runtime: " + file);
+		}
+		await mkdir(staged + "/" + out, { recursive: true });
+		await copyFile(input + "/source/LICENSE", staged + "/" + out + "LICENSE.txt");
+		await copyFile(input + "/source/Pilot.lean", staged + "/" + out + "Pilot.lean");
+		files.add(out + "LICENSE.txt");
+		files.add(out + "Pilot.lean");
+	}
 	for(const file of [
 		out + target + ".mjs"
 		, out + target + ".wasm"

@@ -57,7 +57,27 @@ For checkout, include conversion to integer minor units, the call, and copying t
 
 Measure memory once with a single package and again with the set your app loads. The [shared runtime experiment](../evidence/library-scaling.md) measured 16.25 MiB of allocated Wasm linear memory for 50 small libraries sharing a runtime, compared with 812.5 MiB for isolated instances. Neither figure measures total process memory.
 
-When adapting an existing Lean project, compare the package with the original entry point on the same inputs. The [L4YAML pilot](../../integrations/l4yaml/README.md) tested a pinned parser on trusted fixtures. It compared errors as well as successful parses. It did not test the separate API for resource-limited parsing.
+## Try L4YAML
+
+What happens if you leave a bracket off a task list? Run the parser, then select **Missing bracket**. Choose **Inline** to fix the list, or **Indented** to write it without brackets.
+
+The browser runs [L4YAML’s parser](https://github.com/nasa-jpl/L4YAML/blob/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8/L4YAML/Parser/IndexedComposition.lean#L126) compiled to WebAssembly. On success, L4YAML writes the parsed value back out as YAML. Choose **Aliases** to see how one list can appear twice in the output.
+
+The [Lean wrapper](../../integrations/l4yaml/Pilot.lean) exposes one function. Here’s how the page calls it after loading the local npm package:
+
+```js
+import { normalize } from "@lean-gallery/yaml";
+
+const result = normalize("tasks: [lint, test]\n");
+if ("ok" in result) console.log(result.ok);
+else console.error(result.error);
+```
+
+**What does Lean prove here?** Choose **Comments**, then switch between **Outside quotes** and **Inside quotes**. In the first example, the value ends at `ship`. In the second, the value includes `# today`.
+
+The [scanner proof](https://github.com/nasa-jpl/L4YAML/blob/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8/L4YAML/Proofs/Scanner/IndexedScalar.lean#L2331) covers the first case. When the scanner starts at a valid unquoted value and returns nonempty text, that text cannot contain [a space immediately followed by `#`](https://github.com/nasa-jpl/L4YAML/blob/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8/L4YAML/Spec/CharPredicates.lean#L1343). Quoted values follow a different rule.
+
+The [L4YAML pilot](../../integrations/l4yaml/README.md) compares packages with the original Lean functions on the same inputs, including errors. The demo offers fixed examples because this parser lacks the resource limits of the upstream safe API.
 
 ## Define acceptance before replacing the call
 

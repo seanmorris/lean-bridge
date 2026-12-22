@@ -5,11 +5,13 @@ import { execFileSync } from "node:child_process";
 import { copyFileSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { readVerifiedPackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
+import { scenarios } from "../../site-smgen/l4yaml/scenarios.mjs";
 
 const [oracle, release] = process.argv.slice(2).map(p => resolve(p));
 const cases = JSON.parse(readFileSync(new URL("cases.json", import.meta.url)));
 const inputs = mkdtempSync(join(oracle, "cases-"));
-const paths = cases.map(([, , input], i) => {
+const examples = scenarios.flatMap(s => s.variants.map(([, input]) => input));
+const paths = [...cases.map(([, , input]) => input), ...examples].map((input, i) => {
 	const file = join(inputs, i + ".yaml");
 	writeFileSync(file, input);
 	return file;
@@ -18,6 +20,10 @@ const output = execFileSync("lake", ["env", "lean", "--run", "Oracle.lean", ...p
 	cwd: oracle, encoding: "utf8"
 });
 const rows = output.trim().split("\n").map(line => JSON.parse(line));
+const browser = rows.splice(cases.length);
+assert.equal(browser.length, examples.length);
+assert.deepEqual(browser.map(([indexed]) => indexed),
+	JSON.parse(readFileSync(new URL("../../site-smgen/l4yaml/expected.json", import.meta.url))));
 const expected = rows.map(([indexed]) => indexed);
 const safeDifferences = cases.flatMap(([name], i) =>
 	JSON.stringify(rows[i][0]) === JSON.stringify(rows[i][1]) ? [] : [name]);
