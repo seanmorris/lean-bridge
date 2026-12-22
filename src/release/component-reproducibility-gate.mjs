@@ -326,6 +326,8 @@ export const runComponentReproducibilityGate = async ({
 			name: item.name
 			, backend: item.result.backend
 			, engineIdentitySha256: item.result.engineIdentitySha256
+			// How the build ran: decided before it compiled, and bound into the authorization.
+			, builder: { mode: item.result.builder.mode, transport: item.result.builder.run?.transport ?? null }
 			, componentIdentitySha256: item.packages.report.componentIdentitySha256
 			, receiptSha256: item.receipt.receiptSha256
 			, artifacts: item.inventory.size

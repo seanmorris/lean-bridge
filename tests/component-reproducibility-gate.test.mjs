@@ -12,6 +12,7 @@ import test from "node:test";
 import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
 
 import { runComponentReproducibilityGate } from "../src/release/component-reproducibility-gate.mjs";
+import { assertIsolatedBuilds } from "../src/release/component-publication.mjs";
 import { ReproducibilityGateError } from "../src/release/reproducibility-gate.mjs";
 
 const hash = character => character.repeat(64);
@@ -110,6 +111,11 @@ test("a plain component dry run emits an installable byte-identical release", as
     const manifest = JSON.parse(await readFile(result.publishManifest, "utf8"));
     assert.equal(report.result, "passed");
     assert.equal(report.builds.length, 2);
+    assert.deepEqual(report.builds.map(build => build.builder), [{ mode: "isolated", transport: "nix" }, { mode: "isolated", transport: "nix" }]);
+    // Publication accepts these builds, and refuses a report from before builder modes were recorded.
+    assertIsolatedBuilds(report.builds);
+    assert.throws(() => assertIsolatedBuilds(report.builds.map(build => Object.fromEntries(Object.entries(build).filter(([key]) => key !== "builder")))), /Docker or Nix/);
+    assert.throws(() => assertIsolatedBuilds(report.builds.map(build => ({ ...build, builder: { mode: "host", transport: "host" } }))), /Docker or Nix/);
     assert.equal(report.differences.length, 0);
     assert.equal(manifest.kind, "lean-bridge-component-publish-plan");
     assert.equal(manifest.targets[0].coordinate, "plain@1.0.0");
