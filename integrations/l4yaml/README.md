@@ -58,16 +58,24 @@ The reference run uses unmodified upstream sources, not this adapted tree.
 Agreement on these inputs is a compatibility check, not a proof of equivalence.
 
 After fetching the pinned revision above, use a new work directory and the
-[npm build prerequisites](../../docs/publish/npm.md):
+[npm build prerequisites](../../docs/publish/npm.md). Set
+`LEAN_BRIDGE_RUNTIME_ROOT` to the directory containing the shared
+`main.mjs` and `main.wasm`. The packaging step uses the compiled bundle
+without rebuilding Lean.
 
 ```sh
 mkdir "$work/web"
 node integrations/l4yaml/stage.mjs "$work/upstream" "$work/web/source" --web
 lean-bridge build --project "$work/web/source" --target npm --output "$work/web/release"
+node scripts/build-component-npm-package.mjs \
+  --bundle "$work/web/release/bundle" --runtime "$LEAN_BRIDGE_RUNTIME_ROOT" \
+  --output "$work/web/release/packages/npm"
 node demos/package-bundle.mjs --l4yaml "$work/web"
 ```
 
-The bundler installs the component and runtime archives offline. It checks
+The browser example imports `normalize` from `@lean-bridge/l4yaml`.
+The bundler installs that package and its runtime from local archives, so
+you don’t need a registry account. It checks
 the 12 Python observations and the ten [direct Lean observations](../../site-smgen/l4yaml/expected.json)
 before copying the browser files. The site uses the same runtime as the
 checked-input guide and distributes the original license with the parser.

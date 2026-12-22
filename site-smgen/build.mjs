@@ -87,7 +87,7 @@ async function copyYamlLab()
 	const target = 'lean-yaml-pilot/runtime';
 	const info = await readFile(join(bundle, target, 'package-info.json'));
 	const { digests, name } = JSON.parse(info);
-	if(name !== '@lean-gallery/yaml') throw Error('Unexpected L4YAML package');
+	if(name !== '@lean-bridge/l4yaml') throw Error('Unexpected L4YAML package');
 	const dest = join(assets, 'l4yaml');
 	await mkdir(dest);
 	const check = async (file, digest) => {

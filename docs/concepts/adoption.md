@@ -66,7 +66,7 @@ The browser runs [L4YAML’s parser](https://github.com/nasa-jpl/L4YAML/blob/122
 The [Lean wrapper](../../integrations/l4yaml/Pilot.lean) exposes one function. Here’s how the page calls it after loading the local npm package:
 
 ```js
-import { normalize } from "@lean-gallery/yaml";
+import { normalize } from "@lean-bridge/l4yaml";
 
 const result = normalize("tasks: [lint, test]\n");
 if ("ok" in result) console.log(result.ok);

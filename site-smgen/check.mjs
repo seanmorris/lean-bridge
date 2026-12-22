@@ -267,6 +267,7 @@ try
 			const binaries = [];
 			lab.on('request', r => { if(r.url().endsWith('.wasm')) binaries.push(r.url()); });
 			await lab.goto(url('/docs/concepts/adoption/') + '#try-l4yaml');
+			assert.match(await lab.locator('article').innerText(), /from "@lean-bridge\/l4yaml"/);
 			const panel = lab.locator('.yaml-lab');
 			await panel.locator('.yaml-start').waitFor();
 			assert.deepEqual(binaries, []);

@@ -1,5 +1,5 @@
 {
-  "name": "@lean-gallery/yaml",
+  "name": "@lean-bridge/l4yaml",
   "digests": {
     "lean-yaml-pilot/L4YAML/Algebra/StringList.lean": "1e2167197aae1f0b01e5dc0c704144abc4c40e392f4944254f661e58e8707dd6",
     "lean-yaml-pilot/L4YAML/Indexed/CharStream.lean": "4761b21de4020a86d22d636998ee2715d9573eca14a18570c2f6e4848bb0c115",
@@ -42,13 +42,13 @@
     "lean-yaml-pilot/LICENSE": "31927613c68fb756ca9751c763b3f307067e49115b6a92128b59f50021c5ae58",
     "lean-yaml-pilot/Pilot.lean": "fa225e488d50a709faef7a8ab2afb04dba9ca9b16702d0eb6a3a9661b1e101b6",
     "lean-yaml-pilot/lakefile.toml": "2933f613fbbe93c65e9bd72014a1b62eb2c1c67f8d1fc55bb4836d89bfdd2699",
-    "lean-yaml-pilot/lean-bridge.exports.json": "57015010618d7c911ed3ff45aecdf466c28d45a3929f0e664800d17e07a6eaba",
+    "lean-yaml-pilot/lean-bridge.exports.json": "6b9a09a7f50a9a029efaa7e8b898a2099b535428976526f98b1a2d88974d246c",
     "lean-yaml-pilot/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-yaml-pilot/runtime/lean-yaml-pilot.mjs": "4c3a374d4cf9cceb3ae7e038d573137fbabd881533ad584a4de7c693aeddc8a4",
+    "lean-yaml-pilot/runtime/lean-yaml-pilot.mjs": "196f55a79c50cc36cd53de6504729f5653cc8ca2aedfe2ad04cd712f5bc75062",
     "lean-yaml-pilot/runtime/lean-yaml-pilot.wasm": "59d915c8825e92b0005974badf7eb30c500afd27265bd163915b3051d534745b",
     "shared/gallery-B-HxJaYv.wasm": "bfcaecde6dba0584f8abb11ca1b22888ccabe3c7131583e9a751d5aae433e345",
     "shared/gallery-B04ozLhe.mjs": "0d8e5d3f830c85d7ddccdf36f689924e18a0274e0780b52f4adaf8ee2e564c8d"
   },
-  "receipt": "a8723ceb96f887790c445d79ececc5c2ecf78f20ba96bd0a443fd8604282eb6b",
-  "types": "// Generated from Binding IR SHA-256 efa44267733eb204679a14a65c21c567035bfa4e17a0702862a5417eea720c64.\n/**\n * Call Pilot.normalize.\n *\n * Lean: Pilot.normalize (Pilot.lean:4). [Source metadata](./metadata/binding-ir.json)\n * @param input string.\n * @returns An ok value (string) or an error (string).\n * @throws If an argument fails a boundary check.\n */\nexport declare function normalize(input: string): Readonly<{ ok: string }> | Readonly<{ error: string }>;\n\ndeclare const bindings: Readonly<{\n  readonly normalize: typeof normalize;\n}>;\nexport default bindings;\n"
+  "receipt": "37d61efab74c637e74119ba17758f5032fbff5afc2931257a0dc6ef336a6bc43",
+  "types": "// Generated from Binding IR SHA-256 6d3d403e91b4fd67ef40e86aa1adf0de2d12f769bffafd0892e5779eb218bbe0.\n/**\n * Call Pilot.normalize.\n *\n * Lean: Pilot.normalize (Pilot.lean:4). [Source metadata](./metadata/binding-ir.json)\n * @param input string.\n * @returns An ok value (string) or an error (string).\n * @throws If an argument fails a boundary check.\n */\nexport declare function normalize(input: string): Readonly<{ ok: string }> | Readonly<{ error: string }>;\n\ndeclare const bindings: Readonly<{\n  readonly normalize: typeof normalize;\n}>;\nexport default bindings;\n"
 }

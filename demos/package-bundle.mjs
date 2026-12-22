@@ -36,18 +36,19 @@ for(const dir of roots)
 	const { receipt, result } = await readVerifiedPackageSetReceipt({ receiptPath: feed + "/package-set-receipt.json" });
 	const slug = receipt.component.name;
 	const target = "lean-" + slug;
+	const name = yaml ? "@lean-bridge/l4yaml" : "@lean-gallery/" + slug;
 	if((guide ? slug !== (yaml ? "yaml-pilot" : "constraints") : !demos.some(d => d.slug === target)) || inputs.some(item => item.slug === slug))
 		throw Error("Unknown or repeated demo: " + target);
 	for(const pkg of receipt.packages)
 	{
-		if(!["@lean-gallery/" + (yaml ? "yaml" : slug), "@lean-bridge/runtime"].includes(pkg.name)
+		if(![name, "@lean-bridge/runtime"].includes(pkg.name)
 			|| pkg.artifacts.length !== 1) throw Error("Unexpected package: " + pkg.name);
 		const artifact = pkg.artifacts[0];
 		if(archives.has(pkg.name) && archives.get(pkg.name).sha256 !== artifact.sha256)
 			throw Error("Different archives for " + pkg.name);
 		archives.set(pkg.name, { path: feed + "/" + artifact.path, sha256: artifact.sha256 });
 	}
-	inputs.push({ input, slug, target, result });
+	inputs.push({ input, slug, target, name, result });
 }
 await mkdir("build/gallery", { recursive: true });
 const work = closed ? await mkdtemp(resolve("build/gallery/bundle-")) : inputs[0].input;
@@ -62,14 +63,13 @@ const plugins = [];
 if(closed)
 {
 	const { planRuntime, runtimePlugin } = await import("../integrations/vite/index.mjs");
-	const plan = await planRuntime(inputs.map(({ slug }) => work + "/node_modules/@lean-gallery/" + slug));
+	const plan = await planRuntime(inputs.map(({ name }) => work + "/node_modules/" + name));
 	plugins.push(runtimePlugin(() => plan));
 }
 let shared;
 const files = new Set();
-for(const { input, slug, target, result } of inputs)
+for(const { input, name, target, result } of inputs)
 {
-	const name = "@lean-gallery/" + (yaml ? "yaml" : slug);
 	const example = yaml ? "integrations/l4yaml" : guide ? "site-smgen/constraints" : "demos/" + target;
 	await copyFile(example + "/example.mjs", work + "/example.mjs");
 	if(yaml)

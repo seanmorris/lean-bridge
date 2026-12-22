@@ -18,7 +18,7 @@ if(mode === "--web")
 {
 	const path = join(root, "lean-bridge.exports.json");
 	const config = JSON.parse(readFileSync(path, "utf8"));
-	config.targets = { npm: { name: "@lean-gallery/yaml", version: "0.1.0" } };
+	config.targets = { npm: { name: "@lean-bridge/l4yaml", version: "0.1.0" } };
 	writeFileSync(path, JSON.stringify(config));
 }
 writeFileSync(join(root, "LICENSE"), source("LICENSE"));

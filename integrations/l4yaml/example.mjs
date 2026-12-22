@@ -1,7 +1,7 @@
 /** @file Compare the installed JS package with the Python and direct Lean runs. */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { normalize } from "@lean-gallery/yaml";
+import { normalize } from "@lean-bridge/l4yaml";
 import { scenarios } from "./scenarios.mjs";
 
 const compare = (cases, results) => {
