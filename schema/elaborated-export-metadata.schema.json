@@ -151,6 +151,7 @@
               "specification": {"type": "string", "minLength": 1},
               "subject": {"type": "string", "minLength": 1},
               "statement": {"type": "string", "minLength": 1},
+              "notation": {"type": "string", "minLength": 1},
               "axioms": {"type": "array", "uniqueItems": true, "items": {"enum": ["Classical.choice", "Quot.sound", "propext"]}},
               "subjectSource": {"$ref": "#/$defs/claimSource"},
               "specificationSource": {"$ref": "#/$defs/claimSource"},

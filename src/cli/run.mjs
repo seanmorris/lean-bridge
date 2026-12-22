@@ -35,7 +35,11 @@ const humanResult = response => {
 	const lines = [
 		`Lean Bridge ${response.command}: ${response.status}`
 	];
-	if(response.command === "verify")
+	if(response.command === "inspect")
+	{
+		if(response.result) lines.push(...response.result.description);
+	}
+	else if(response.command === "verify")
 	{
 		if(response.result)
 		{

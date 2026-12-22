@@ -14,6 +14,10 @@ const i = mirror(8n, 2n);
 
 The [guide screenshots](../../docs/javascript-typescript.md#read-the-constraints-in-your-editor) use Monaco 0.52.2 and the installed declarations. The separate policy example covers generated record links and cleanup. After [installing the policy archives](../../demos/lean-policy/README.md), run `node integrations/guarantees/check-native-help.mjs /path/to/consumer` from the repository root. The script reads TypeScript’s quick info and signature help without an overlay.
 
+## Read an interval proof
+
+Build [intervals](intervals) as the Lake project using the same npm steps. Install the component and runtime archives. Run `lean-bridge inspect --package node_modules/intervals --symbol width` from your application directory. The [walkthrough](../../docs/concepts/auditable-claims.md#inspect-an-installed-function) explains the difference between checking the input and proving the calculation.
+
 ## Inspect a specific checkout guarantee
 
 This offline prototype adds hover text to three functions in the [discount package](../../demos/lean-discount/README.md). It leaves the installed files and runtime imports alone. No editor plugin, network access, or Lean installation is required to read the evidence.
@@ -27,6 +31,16 @@ node "$tools/hover.mjs" node_modules allocateDiscount
 ```
 
 The output includes Lean's full statement, axioms, links to the implementation and proof at a fixed revision, and the release receipt digest. The links open GitHub. The statements are local.
+
+To inspect the same reviewed map with the CLI, use its independently recorded digest from [hover.mjs](hover.mjs):
+
+```sh
+lean-bridge inspect --package node_modules/@lean-gallery/discount \
+  --symbol allocateDiscount --evidence "$tools/discount.json" \
+  --evidence-sha256 3261c84cf8464e436c283b6ce34b726e51aca863770167d320559cad1cdc9393
+```
+
+The CLI compares both installed packages with the map. It labels this as editor evidence because this release predates package-level theorem selections.
 
 To show the same record beside your normal TypeScript signature, generate a declaration snapshot:
 

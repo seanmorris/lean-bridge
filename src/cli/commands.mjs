@@ -183,6 +183,7 @@ export const createCliHandlers = ({
 	, createReceipt = writeReleaseReceipt
 } = {}) => Object.freeze({
 	verify: verificationHandler
+	, inspect: async (request, context) => (await import("./inspect.mjs")).inspectHandler(request, context)
 	, analyze: async (request, { signal, emitProgress } = {}) => {
 		emitProgress?.({ phase: "analyze", state: "started", message: "Inspecting Lean declarations and binding evidence" });
 		signal?.throwIfAborted();

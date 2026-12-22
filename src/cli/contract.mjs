@@ -14,7 +14,7 @@ import {
 	readAnalysisPolicy,
 } from "../analyze/policy.mjs";
 
-const commands = new Set(["analyze", "build", "publish", "verify"]);
+const commands = new Set(["analyze", "build", "publish", "verify", "inspect"]);
 const formats = new Set(["human", "json"]);
 const statuses = new Set(["ok", "blocked", "needs-input", "failed", "cancelled"]);
 const severities = new Set(["info", "warning", "error"]);
@@ -103,6 +103,7 @@ const authorCommands = new Set(["analyze", "build", "publish"]);
 const buildCommands = new Set(["build", "publish"]);
 const analyzeCommands = new Set(["analyze"]);
 const verifyCommands = new Set(["verify"]);
+const inspectCommands = new Set(["inspect"]);
 const optionDefinitions = Object.freeze({
 	"--project": Object.freeze({ name: "project", value: true, commands: authorCommands })
 	, "--config": Object.freeze({ name: "config", value: true, commands: authorCommands })
@@ -118,7 +119,11 @@ const optionDefinitions = Object.freeze({
 	, "--output": Object.freeze({ name: "output", value: true, commands: authorCommands })
 	, "--check": Object.freeze({ name: "check", value: false, commands: analyzeCommands })
 	, "--policy": Object.freeze({ name: "policy", value: true, commands: new Set(["analyze", "verify"]) })
-	, "--receipt": Object.freeze({ name: "receipt", value: true, commands: verifyCommands })
+	, "--receipt": Object.freeze({ name: "receipt", value: true, commands: new Set(["verify", "inspect"]) })
+	, "--package": Object.freeze({ name: "packagePath", value: true, commands: inspectCommands })
+	, "--symbol": Object.freeze({ name: "symbol", value: true, commands: inspectCommands })
+	, "--evidence": Object.freeze({ name: "evidence", value: true, commands: inspectCommands })
+	, "--evidence-sha256": Object.freeze({ name: "evidenceSha256", value: true, commands: inspectCommands })
 	, "--artifacts": Object.freeze({ name: "artifacts", value: true, commands: verifyCommands })
 	, "--archive": Object.freeze({ name: "archive", value: true, commands: verifyCommands })
 	, "--policy-sha256": Object.freeze({ name: "policySha256", value: true, commands: verifyCommands })
@@ -137,6 +142,14 @@ Commands:
   build                Build the canonical artifact set
   publish              Verify and publish configured package projections
   verify               Check a local package handoff or authenticate a signed archive
+  inspect              Read the rules and theorem statements for a package function offline
+
+Inspection:
+  --package <path>      Installed npm package directory or npm release directory
+  --symbol <name>       Exported function, for example width
+  --receipt <path>      Compare installed files with the original npm archives
+  --evidence <path>     Optional editor evidence map; requires --evidence-sha256
+  --evidence-sha256 <id> Independently recorded SHA-256 of that map
 
 Common options:
   --format human|json  Final result format, defaults to human
@@ -286,15 +299,16 @@ const sourceOf = (cliValue, environmentValue, configValue) =>
 			: configValue !== null && configValue !== undefined ? "config" : "default";
 
 /**
- * Resolve verification inputs without reading project configuration or build settings.
+ * Resolve consumer inputs without reading project configuration or build settings.
  *
- * @param parsed - Parsed flags for the verify command.
+ * @param command - Select a verification or inspection request.
+ * @param parsed - Parsed command flags.
  * @param cwd - Base directory for explicit filesystem paths.
  * @param environment - Only output format and progress settings apply.
  * @param stderrIsTTY - Whether automatic progress should be visible.
  */
-const verificationRequest = (parsed, cwd, environment, stderrIsTTY) => {
-	if(parsed.help) return Object.freeze({ kind: "help", command: "verify", format: "human" });
+const consumerRequest = (command, parsed, cwd, environment, stderrIsTTY) => {
+	if(parsed.help) return Object.freeze({ kind: "help", command, format: "human" });
 	const environmentFormat = environmentValue(environment, "LEAN_BRIDGE_FORMAT");
 	const format = parsed.format ?? environmentFormat ?? "human";
 	if(!formats.has(format)) fail("invalid-output-format", `unsupported output format ${format}`);
@@ -302,6 +316,42 @@ const verificationRequest = (parsed, cwd, environment, stderrIsTTY) => {
 	const requestedProgress = parsed.progress ?? environmentProgress ?? "auto";
 	if(!progressModes.has(requestedProgress)) fail("invalid-progress-mode", `unsupported progress mode ${requestedProgress}`);
 	const progress = requestedProgress === "auto" ? (format === "human" && stderrIsTTY ? "plain" : "none") : requestedProgress;
+	const inputs = command === "inspect" ? inspectionInputs(parsed, cwd) : verificationInputs(parsed, cwd);
+	return Object.freeze({
+		kind: "command", command, mode: "execute", project: null
+		, format, progress, interactive: false
+		, configuration: Object.freeze({
+			path: null
+			, sources: Object.freeze({
+				project: "default", targets: "default"
+				, cachePolicy: "default", cacheDirectory: "default"
+				, format: sourceOf(parsed.format, environmentFormat, null)
+				, progress: sourceOf(parsed.progress, environmentProgress, null)
+			})
+		})
+		, selection: Object.freeze({ allTargets: true, targets: Object.freeze([]) })
+		, cache: Object.freeze({ policy: "off", directory: null })
+		, ...inputs
+	});
+};
+
+const inspectionInputs = (parsed, cwd) => {
+	if(!parsed.packagePath || !parsed.symbol?.trim() || parsed.receipt === "")
+		fail("missing-inspection-option", "inspect requires --package <directory> and --symbol <name>");
+	if(parsed.evidence !== undefined || parsed.evidenceSha256 !== undefined)
+	{
+		if(!parsed.evidence || !/^[a-f0-9]{64}$/u.test(parsed.evidenceSha256 ?? ""))
+			fail("invalid-evidence-options", "Supply both --evidence and an independently recorded --evidence-sha256");
+	}
+	return { inspection: Object.freeze({
+		packagePath: resolve(cwd, parsed.packagePath), symbol: parsed.symbol
+		, receiptPath: parsed.receipt ? resolve(cwd, parsed.receipt) : null
+		, evidencePath: parsed.evidence ? resolve(cwd, parsed.evidence) : null
+		, evidenceSha256: parsed.evidenceSha256 ?? null
+	}) };
+};
+
+const verificationInputs = (parsed, cwd) => {
 	if(!parsed.receipt) fail("missing-verification-option", "verify requires --receipt");
 	const signedOptions = ["--archive", "--policy", "--policy-sha256", "--subject", "--coordinate"];
 	const signed = signedOptions.some(flag => parsed[optionDefinitions[flag].name] !== null);
@@ -326,22 +376,7 @@ const verificationRequest = (parsed, cwd, environment, stderrIsTTY) => {
 		, receiptPath: resolve(cwd, parsed.receipt)
 		, artifactRoot: parsed.artifacts === null ? null : resolve(cwd, parsed.artifacts)
 	};
-	return Object.freeze({
-		kind: "command", command: "verify", mode: "execute", project: null
-		, format, progress, interactive: false
-		, configuration: Object.freeze({
-			path: null
-			, sources: Object.freeze({
-				project: "default", targets: "default"
-				, cachePolicy: "default", cacheDirectory: "default"
-				, format: sourceOf(parsed.format, environmentFormat, null)
-				, progress: sourceOf(parsed.progress, environmentProgress, null)
-			})
-		})
-		, selection: Object.freeze({ allTargets: true, targets: Object.freeze([]) })
-		, cache: Object.freeze({ policy: "off", directory: null })
-		, verification: Object.freeze(verification)
-	});
+	return { verification: Object.freeze(verification) };
 };
 
 /**
@@ -417,7 +452,7 @@ export const parseCliArguments = (argv, {
 	if(seen.has("json") && seen.has("format")) fail("duplicate-option", "choose either --json or --format");
 	if(seen.has("noCache") && seen.has("cachePolicy")) fail("duplicate-option", "choose either --no-cache or --cache");
 	if(parsed.json) parsed.format = "json";
-	if(command === "verify") return verificationRequest(parsed, resolve(cwd), environment, stderrIsTTY);
+	if(command === "verify" || command === "inspect") return consumerRequest(command, parsed, resolve(cwd), environment, stderrIsTTY);
 
 	const configuredPathValue = parsed.config ?? environmentValue(environment, "LEAN_BRIDGE_CONFIG");
 	const implicitPath = join(resolve(cwd), "lean-bridge.cli.json");
@@ -583,7 +618,7 @@ export const validateCliResult = result => {
 	if(!statuses.has(result.status)) fail("invalid-cli-result", `unknown result status ${result.status}`);
 	const expectedExit = result.command === null ? cliExitCodes.usage : exitCodeForStatus(result.status);
 	if(result.exitCode !== expectedExit) fail("invalid-cli-result", `exit code ${result.exitCode} contradicts status ${result.status}`);
-	if(result.command === "verify")
+	if(result.command === "verify" || result.command === "inspect")
 	{
 		if(result.project !== null) fail("invalid-cli-result", "verification has no Lean project");
 	} else if(typeof result.project !== "string" || result.project === "") fail("invalid-cli-result", "result project must be a path");

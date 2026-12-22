@@ -23,6 +23,7 @@ const outcome = await runCli({
 	argv: process.argv.slice(2)
 	, handlers: {
 		verify: verificationHandler
+		, inspect: async (request, context) => (await import("../src/cli/inspect.mjs")).inspectHandler(request, context)
 		, ...Object.fromEntries(["analyze", "build", "publish"].map(command => [command
 			, async (request, context) => (await import("../src/cli/commands.mjs")).cliHandlers[command](request, context)]))
 	}

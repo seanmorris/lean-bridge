@@ -52,7 +52,9 @@ export function claimEvidence(item, request)
 		|| item.claims.length !== selections.length) fail("Missing or unselected theorem evidence");
 	return selections.map((selection, index) => {
 		const claim = item.claims[index];
-		closed(claim, ["subject", "specification", "theorem", "statement", "axioms", "subjectSource", "specificationSource", "theoremSource"]);
+		const notation = claim.notation !== undefined ? ["notation"] : [];
+		closed(claim, ["subject", "specification", "theorem", "statement", "axioms", "subjectSource", "specificationSource", "theoremSource", ...notation]);
+		if(claim.notation !== undefined && !text(claim.notation)) fail("Missing theorem notation");
 		const parameter = selection.parameter ?? null;
 		const subject = parameter === null ? item.specialization?.declaration ?? item.identity
 			: item.projection.parameters[parameter]?.type?.predicate?.constructor;

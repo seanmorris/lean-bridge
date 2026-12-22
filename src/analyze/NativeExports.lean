@@ -1923,6 +1923,31 @@ def claimSource (context : MetadataContext) (name : Name) : MetaM Json := do
   return obj [("path", str source.sourcePath), ("sha256", str source.sourceSha256),
     ("line", toJson ranges.range.pos.line)]
 
+-- A second rendering for readers. Only replace known, fully applied operators.
+-- Leave every other expression to Lean, and retain the original statement too.
+partial def claimNotation (e : Expr) : MetaM String := do
+  let e := e.consumeMData
+  if let .forallE name domain body bi := e then
+    let lhs ← claimNotation domain
+    if !body.hasLooseBVar 0 && (← isProp domain) then
+      return s!"({lhs} → {← claimNotation (body.instantiate1 (mkConst ``True))})"
+    let fresh := (← getLCtx).getUnusedName name.eraseMacroScopes
+    return ← withLocalDecl fresh bi domain fun x => do
+      return s!"∀ ({← ppExpr x} : {lhs}), {← claimNotation (body.instantiate1 x)}"
+  let args := e.getAppArgs
+  let op := match e.getAppFn.constName?, args.size with
+    | some ``Eq, 3 => some "="
+    | some ``Iff, 2 => some "↔"
+    | some ``And, 2 => some "∧"
+    | some ``LE.le, 4 => some "≤"
+    | some ``HAdd.hAdd, 6 => some "+"
+    | _, _ => none
+  if let some symbol := op then
+    let lhs ← claimNotation args[args.size - 2]!
+    let rhs ← claimNotation args[args.size - 1]!
+    return s!"({lhs} {symbol} {rhs})"
+  return (← ppExpr e).pretty
+
 def attachClaims (request : Request) (context : MetadataContext) (item : Json) : MetaM Json := do
   let identity ← ofExcept <| item.getObjValAs? String "identity"
   let some selection := request.contracts.bind (fun contracts =>
@@ -1965,6 +1990,7 @@ def attachClaims (request : Request) (context : MetadataContext) (item : Json) :
     results := results.push <| obj [
       ("theorem", str theoremName.toString), ("specification", str spec.toString),
       ("subject", str subjectName.toString), ("statement", str (← expression statement)),
+      ("notation", str (← claimNotation statement)),
       ("theoremSource", ← claimSource context theoremName), ("specificationSource", ← claimSource context spec),
       ("subjectSource", ← claimSource context subjectName), ("axioms", toJson axioms)]
   return item.setObjVal! "claims" (toJson results)

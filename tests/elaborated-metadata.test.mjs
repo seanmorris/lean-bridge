@@ -247,6 +247,8 @@ end Shop
 	assert.equal(claim.export, "Shop.keepNat");
 	assert.deepEqual(claim.specialization.types, ["Nat"]);
 	assert.match(claim.statement, /→/u);
+	assert.match(claim.notation, /\(n = 0\) →/u);
+	assert.doesNotMatch(claim.notation, /✝/u);
 	assert.equal(claim.parameter, null);
 	assert.deepEqual(claim.axioms, []);
 	assert.match(claim.evidenceSha256, /^[a-f0-9]{64}$/u);

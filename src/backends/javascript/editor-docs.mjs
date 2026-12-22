@@ -38,7 +38,7 @@ export const editorText = value => value
  * @param {string} path Position inside the value.
  * @returns {string[]} One condition per constrained position.
  */
-function constraints(rule, names, path = "value")
+export function constraints(rule, names, path = "value")
 {
 	if(!rule) return [];
 	const facts = [];

@@ -4,6 +4,23 @@ Start with the behavior being claimed, then trace it to the implementation that 
 
 ## Inspect an installed function
 
+Suppose you’re calling `width` from the [worked interval package](../../integrations/guarantees/README.md). What happens if the two endpoints are equal? From the application directory, run:
+
+```sh
+lean-bridge inspect --package node_modules/intervals --symbol width
+```
+
+The first lines show the TypeScript signature and the author’s description. Then look for two different subjects:
+
+- **Input constructor**: `Intervals.make` builds an interval. The theorem `Intervals.accepts` says it accepts the endpoints exactly when the lower one is at most the upper one. That includes equal endpoints. Another theorem, `Intervals.keeps`, says it keeps the numbers you supplied.
+- **Function**: `Intervals.width` measures that interval. Read `∀` as “for every.” For every interval `i`, adding the width to `i.lo` gives `i.hi`. For endpoints 3 and 3, that means `3 + width = 3`, so the width must be zero.
+
+The command reads files without running the package or Lean. A **related theorem** mentions the function but may prove something else. An **axiom** is a starting assumption used by a proof. Look for conditions in the statement too: `A → B` means that the proof gives you B only when A holds.
+
+To compare the installed files with the archives you received, [add the receipt](../reference/cli.md#inspect-an-npm-function). A matching receipt tells you the files agree. It doesn’t identify who sent them.
+
+## Read the checkout example
+
 The [TypeScript checkout prototype](../../integrations/guarantees/README.md) connects three installed functions to Lean statements. For example, hover over `allocateDiscount`. The theorem assumes the call returned `ok`. It proves that the discounts sum to the coupon and that the paid amounts plus the coupon equal the gross total. The checks for ordered IDs and valid quantities answer a different question: which orders does the library accept?
 
 The offline reader compares both installed packages with a recorded build before generating the hover text. To see the full statement, axioms, and receipt digest, run the reader with the function name. Regenerate the snapshot after changing dependencies. Matching files establish consistency with the recorded example. They do not authenticate the publisher.
