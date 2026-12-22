@@ -131,7 +131,10 @@ const lockedOutputsFor = (routes, targets) => [...new Set(routes.flatMap(route =
 export const resolveBuildPolicy = ({ environment = process.env, routes, targets = [] }) => {
 	// Test suites set LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND=1 so that a real build which never said
 	// where it should run fails here, instead of silently taking the default. Authors never set it.
-	if(environment.LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND === "1" && environment.LEAN_BRIDGE_BUILD_BACKEND === undefined)
+	// It is read from the build's environment and from this process, so a build whose environment
+	// was assembled from scratch is still checked.
+	const declarationRequired = [environment, process.env].some(source => source.LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND === "1");
+	if(declarationRequired && environment.LEAN_BRIDGE_BUILD_BACKEND === undefined)
 		fail("undeclared-build-backend", "This build does not declare LEAN_BRIDGE_BUILD_BACKEND, which this test run requires", {
 			hint: "Set LEAN_BRIDGE_BUILD_BACKEND to auto, docker, nix, or host in the test's build environment."
 		});

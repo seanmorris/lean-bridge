@@ -228,7 +228,21 @@ test("a test run that requires a declared backend refuses a build that declares 
   // Any explicit choice satisfies it, the default included; without the requirement nothing changes.
   for(const declared of ["auto", "docker", "nix", "host"])
     assert.equal(resolveBuildPolicy({ environment: { ...strict, LEAN_BRIDGE_BUILD_BACKEND: declared }, routes: ["native-engine"] }).mode, declared === "host" ? "host" : "isolated");
-  assert.equal(resolveBuildPolicy({ environment: {}, routes: ["native-engine"] }).mode, "isolated");
+  // The requirement also comes from the test process itself, for environments built from scratch.
+  const outer = process.env.LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND;
+  try
+  {
+    process.env.LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND = "1";
+    assert.throws(() => resolveBuildPolicy({ environment: { PATH: "/usr/bin" }, routes: ["native-engine"] }), error => error.code === "undeclared-build-backend");
+    assert.equal(resolveBuildPolicy({ environment: { LEAN_BRIDGE_BUILD_BACKEND: "host" }, routes: ["native-engine"] }).mode, "host");
+    delete process.env.LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND;
+    assert.equal(resolveBuildPolicy({ environment: {}, routes: ["native-engine"] }).mode, "isolated");
+  }
+  finally
+  {
+    if(outer === undefined) delete process.env.LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND;
+    else process.env.LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND = outer;
+  }
 });
 
 test("refused build requests run nothing and write nothing", async () => {
