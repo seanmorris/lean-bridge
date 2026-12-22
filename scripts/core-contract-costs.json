@@ -1743,6 +1743,11 @@
       "minutes": 0.25,
       "sampledInShard": 1
     },
+    "tests/engine-images.test.mjs": {
+      "basis": "unobserved-under-sampling-interval",
+      "measured": false,
+      "minutes": 0.25
+    },
     "tests/export-configuration.test.mjs": {
       "basis": "unobserved-under-sampling-interval",
       "job": 129026259348,
@@ -10246,7 +10251,7 @@
     "attempt": 1,
     "extractedAt": "2026-12-14T00:38:18Z",
     "extractedBy": "Codex (closed-profile repair; unobserved tests retain conservative default floor)",
-    "floorRows": 1094,
+    "floorRows": 1095,
     "headSha": "cbe7c6c5da156fb999660b65c883891b73438ef2",
     "jobs": {
       "1": 129651120931,
@@ -10292,6 +10297,7 @@
         "tests/component-nominal-subtype-history.test.mjs",
         "tests/component-nominal-subtype.test.mjs",
         "tests/dotnet-host-worker-wire.test.mjs",
+        "tests/engine-images.test.mjs",
         "tests/installed-cursor-pressure.test.mjs",
         "tests/installed-language-proof.test.mjs",
         "tests/installed-managed-signature-origin.test.mjs",

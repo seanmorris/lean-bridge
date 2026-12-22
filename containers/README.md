@@ -47,4 +47,12 @@ After building the image, `npm run test:builder-ownership` exercises its entrypo
 
 Before invoking Nix on a Git checkout, the entrypoint adds an exact source-path trust entry to the disposable container's Git configuration. Nix uses libgit2, so an environment-only `GIT_CONFIG_COUNT` override does not resolve this ownership mismatch. The cached component engine runs directly without Git or Nix; its read-only store mount can hide those executables from the image. The ownership check covers both paths and rejects missing or non-executable cached programs. Source mounts remain read-only; the entrypoint does not change host source ownership or trust settings.
 
+## Prebuilt engine images
+
+[`nix/engine-images.nix`](../nix/engine-images.nix) defines one layered image per engine output the entrypoint accepts, as the flake outputs `<engine>-image`. An image holds the engine's runtime closure, busybox for the entrypoint's shell, and the entrypoint, with `LEAN_BRIDGE_ENGINE_PROGRAM` naming the engine program, so it builds without Nix and without network access. Nix writes it with fixed timestamps, so every build streams the same bytes.
+
+The [engine images workflow](../.github/workflows/engine-images.yml) runs only when a maintainer starts it. For each engine it rebuilds every derivation the runner built and requires identical bytes, streams the image twice, compresses its layers once with the flake's pinned skopeo, and records the resulting registry digest. With `publish` set, it pushes to `ghcr.io/<owner>/lean-bridge-engine` with `--preserve-digests` and reads the manifest back by that digest. A new package starts private, so make it public once in its package settings.
+
+The CLI does not use these images yet. Until it pins them by digest, a Docker build without host Nix still builds its engine inside a disposable container.
+
 See the [Docker engine evidence](../docs/evidence/docker-component-engine.md), [native component engine evidence](../docs/evidence/native-component-engine.md), and [toolchain inventory](../docs/evidence/toolchain-inventory.md) for executed paths and pinned identities.

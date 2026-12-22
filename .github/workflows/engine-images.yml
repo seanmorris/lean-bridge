@@ -1,0 +1,168 @@
+name: Engine images
+
+# Builds each locked build engine as a layered OCI image from the flake, checks that the image and
+# every derivation this runner built rebuild bit for bit, and records the registry digest the image
+# has. It pushes to ghcr.io only when a maintainer starts it with publish set; the CLI pins images
+# by that digest, never by tag. A new ghcr.io package starts private: make it public once in its
+# package settings so the CLI can pull it anonymously.
+on:
+  workflow_dispatch:
+    inputs:
+      engines:
+        description: JSON list of engine outputs to build
+        required: true
+        type: string
+        default: '["component-build-engine", "native-build-engine", "native-build-engine-managed", "native-build-engine-jvm", "native-build-engine-rust", "native-build-engine-wit", "native-build-engine-full", "npm-effects-build-engine", "php-wasm-build-engine"]'
+      verify_rebuild:
+        description: Rebuild every derivation this runner built and require identical bytes
+        required: true
+        type: boolean
+        default: true
+      publish:
+        description: Push the verified images to ghcr.io
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: engine-images-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  image:
+    name: ${{ matrix.engine }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    # The token can write packages only so the publish steps can push; they run only when publish is set.
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        engine: ${{ fromJSON(inputs.engines) }}
+    env:
+      ENGINE: ${{ matrix.engine }}
+    steps:
+      - name: Free hosted runner disk for the engine closure
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h /
+      - name: Check out the exact revision
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Install the documented Nix CLI
+        uses: cachix/install-nix-action@v31
+        with:
+          install_url: https://releases.nixos.org/nix/nix-2.24.11/install
+      - name: Build the engine, its image stream, and the pinned skopeo
+        id: build
+        run: |
+          set -euo pipefail
+          # The closed set the builder entrypoint accepts.
+          case "$ENGINE" in
+            component-build-engine|native-build-engine|native-build-engine-managed|native-build-engine-jvm|native-build-engine-rust|native-build-engine-wit|native-build-engine-full|npm-effects-build-engine|php-wasm-build-engine) ;;
+            *) echo "::error::Unknown engine output: $ENGINE"; exit 1 ;;
+          esac
+          engine=$(nix build --no-link --print-out-paths ".#$ENGINE")
+          image=$(nix build --no-link --print-out-paths ".#$ENGINE-image")
+          skopeo=$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#skopeo)
+          # The engine's store path names its exact inputs, so it also names the image.
+          {
+            echo "engine=$engine"
+            echo "image=$image"
+            echo "skopeo=$skopeo/bin/skopeo"
+            echo "tag=$ENGINE-$(basename "$engine" | cut -c1-32)"
+          } >> "$GITHUB_OUTPUT"
+      - name: Rebuild every derivation this runner built and compare
+        if: inputs.verify_rebuild
+        env:
+          ENGINE_PATH: ${{ steps.build.outputs.engine }}
+          IMAGE_PATH: ${{ steps.build.outputs.image }}
+        run: |
+          set -euo pipefail
+          # Paths the binary cache supplied are signed by it; paths built here must rebuild
+          # identically. Fixed-output fetches are already checked against their pinned hashes.
+          nix path-info --recursive --json "$ENGINE_PATH" "$IMAGE_PATH" \
+            | jq -r 'to_entries[] | select(.value.ultimate == true) | .value.deriver // empty' \
+            | sort -u > "$RUNNER_TEMP/built-here.txt"
+          checked=0
+          while IFS= read -r drv; do
+            if nix derivation show "$drv" | jq -e 'to_entries[0].value.outputs.out.hash // empty' > /dev/null; then continue; fi
+            echo "Rebuilding $drv"
+            nix build --no-link --rebuild "$drv^*"
+            checked=$((checked + 1))
+          done < "$RUNNER_TEMP/built-here.txt"
+          test "$checked" -gt 0
+          echo "Rebuilt $checked derivations with identical outputs." >> "$GITHUB_STEP_SUMMARY"
+      - name: Stream the image twice and compute its registry digest
+        id: digest
+        env:
+          IMAGE_PATH: ${{ steps.build.outputs.image }}
+          SKOPEO: ${{ steps.build.outputs.skopeo }}
+          TAG: ${{ steps.build.outputs.tag }}
+          ENGINE_PATH: ${{ steps.build.outputs.engine }}
+        run: |
+          set -euo pipefail
+          first=$("$IMAGE_PATH" | sha256sum | cut -c1-64)
+          "$IMAGE_PATH" | gzip -1 > "$RUNNER_TEMP/image.tar.gz"
+          second=$(gunzip -c "$RUNNER_TEMP/image.tar.gz" | sha256sum | cut -c1-64)
+          test "$first" = "$second"
+          # Compress the layers once, with the pinned skopeo, so the pushed manifest is this one.
+          "$SKOPEO" copy --format v2s2 --dest-compress --dest-compress-format gzip \
+            "docker-archive:$RUNNER_TEMP/image.tar.gz" "dir:$RUNNER_TEMP/image"
+          rm "$RUNNER_TEMP/image.tar.gz"
+          digest="sha256:$(sha256sum "$RUNNER_TEMP/image/manifest.json" | cut -c1-64)"
+          compressed=$(jq '[.layers[].size] | add' "$RUNNER_TEMP/image/manifest.json")
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+          mkdir -p build/engine-images
+          jq -n --arg engine "$ENGINE" --arg enginePath "$ENGINE_PATH" --arg tag "$TAG" \
+            --arg digest "$digest" --arg stream "sha256:$first" --argjson compressedBytes "$compressed" \
+            '{schemaVersion: 1, engine: $engine, enginePath: $enginePath, tag: $tag, digest: $digest, streamSha256: $stream, compressedBytes: $compressedBytes, published: false}' \
+            > "build/engine-images/$ENGINE.json"
+          {
+            echo "| Engine | Tag | Digest | Compressed |"
+            echo "| --- | --- | --- | --- |"
+            echo "| \`$ENGINE\` | \`$TAG\` | \`$digest\` | $compressed bytes |"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Log in to ghcr.io
+        if: inputs.publish
+        env:
+          SKOPEO: ${{ steps.build.outputs.skopeo }}
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$REGISTRY_TOKEN" | "$SKOPEO" login --authfile "$RUNNER_TEMP/auth.json" --username "$GITHUB_ACTOR" --password-stdin ghcr.io
+      - name: Push the verified image and read it back by digest
+        if: inputs.publish
+        env:
+          SKOPEO: ${{ steps.build.outputs.skopeo }}
+          TAG: ${{ steps.build.outputs.tag }}
+          DIGEST: ${{ steps.digest.outputs.digest }}
+        run: |
+          set -euo pipefail
+          repository="ghcr.io/$(printf '%s' "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')/lean-bridge-engine"
+          # --preserve-digests refuses to recompress, so the registry stores exactly the verified manifest.
+          "$SKOPEO" copy --authfile "$RUNNER_TEMP/auth.json" --preserve-digests --digestfile "$RUNNER_TEMP/pushed.digest" \
+            "dir:$RUNNER_TEMP/image" "docker://$repository:$TAG"
+          test "$(cat "$RUNNER_TEMP/pushed.digest")" = "$DIGEST"
+          test "sha256:$("$SKOPEO" inspect --authfile "$RUNNER_TEMP/auth.json" --raw "docker://$repository@$DIGEST" | sha256sum | cut -c1-64)" = "$DIGEST"
+          jq --arg reference "$repository@$DIGEST" '.published = true | .reference = $reference' \
+            "build/engine-images/$ENGINE.json" > "$RUNNER_TEMP/record.json"
+          mv "$RUNNER_TEMP/record.json" "build/engine-images/$ENGINE.json"
+          echo "Published \`$repository@$DIGEST\`." >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the image record
+        if: always() && steps.digest.outcome == 'success'
+        uses: actions/upload-artifact@v7
+        with:
+          name: engine-image-${{ matrix.engine }}-${{ github.sha }}
+          path: build/engine-images/${{ matrix.engine }}.json
+          if-no-files-found: error
+          retention-days: 90

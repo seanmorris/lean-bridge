@@ -353,6 +353,7 @@ const profileManifest = Object.freeze({
 		, "managed-ci-isolation", "managed-ci-isolation-evidence"
 		, "native-ci-isolation"
 		, "ci-build-backend"
+		, "engine-images"
 		, "fin-container-entry-ci"
 		, "binding-semantic-parity"
 		, "callback-runtime"

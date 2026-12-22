@@ -6,6 +6,8 @@ This directory defines immutable compiler and runtime inputs plus the repository
 
 [`wasm-toolchain.nix`](wasm-toolchain.nix) pins the Lean source revision, Emscripten toolchain, Node runtime, libuv source, archives, and hashes needed by component builds. It applies the reviewed patches under [`../patches`](../patches/README.md) and exposes shared toolchain attributes to flake outputs.
 
+[`engine-images.nix`](engine-images.nix) defines one layered OCI image per engine output the builder entrypoint accepts, exposed as the flake outputs `<engine>-image`. Each holds the engine's runtime closure, busybox, and the entrypoint, and nothing from a distribution.
+
 [`core-source-boundary.json`](core-source-boundary.json) lists repository files admitted to core runtime and universal artifact derivations. [`component-engine-source-boundary.json`](component-engine-source-boundary.json) lists the additional build modules, scripts, schemas, and fixtures needed by the component engine.
 
 ## Source-boundary model

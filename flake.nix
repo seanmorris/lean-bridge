@@ -660,8 +660,8 @@
               chmod -R u+w "$engine_cache"
               export EM_CACHE="$engine_cache"
               export LEAN_WASM_HOST_LEAN_PREFIX='${wasmToolchain.leanHost}'
-              export LEAN_WASM_LEAN_SOURCE='${wasmToolchain.leanSource}'
-              export LEAN_WASM_LIBUV_SOURCE='${wasmToolchain.libuvSource}'
+              # No Lean or libuv source: only the derivations that prebuild the runtime
+              # read them, and passing them here would ship 617 MiB nothing reads.
               export LEAN_WASM_EMSDK='${wasmToolchain.emsdk}'
               export LEAN_BRIDGE_LEAN='${wasmToolchain.leanHost}/bin/lean'
               export LEAN_BRIDGE_LEAN_PREFIX='${wasmToolchain.leanHost}'
@@ -708,8 +708,6 @@
                 EMSCRIPTEN_ROOT='${emscripten}/emscripten' EMSDK_NODE='${wasmToolchain.node}/bin/node' \
                 EM_CACHE="$engine_cache" \
                 LEAN_WASM_HOST_LEAN_PREFIX='${wasmToolchain.leanHost}' \
-                LEAN_WASM_LEAN_SOURCE='${wasmToolchain.leanSource}' \
-                LEAN_WASM_LIBUV_SOURCE='${wasmToolchain.libuvSource}' \
                 LEAN_WASM_EMSDK='${wasmToolchain.emsdk}' \
                 LEAN_BRIDGE_LEAN='${wasmToolchain.leanHost}/bin/lean' \
                 LEAN_BRIDGE_LEAN_PREFIX='${wasmToolchain.leanHost}' \
@@ -1003,8 +1001,21 @@
             '';
           };
         };
+        # One layered image per engine the builder entrypoint accepts; see nix/engine-images.nix and
+        # the engine-images workflow, which publishes them only when a maintainer asks.
+        engineImages = nixpkgs.lib.optionalAttrs (pkgs.system == "x86_64-linux")
+          (import ./nix/engine-images.nix {
+            inherit pkgs;
+            entrypoint = ./containers/builder/entrypoint.sh;
+            source = "https://github.com/seanmorris/lean-bridge";
+            engines = nixpkgs.lib.getAttrs [
+              "component-build-engine" "native-build-engine" "native-build-engine-managed"
+              "native-build-engine-jvm" "native-build-engine-rust" "native-build-engine-wit"
+              "native-build-engine-full" "npm-effects-build-engine" "php-wasm-build-engine"
+            ] x86WasmPackages;
+          });
         in
-        portablePackages // x86WasmPackages);
+        portablePackages // x86WasmPackages // engineImages);
 
       apps = forAllSystems (pkgs:
         nixpkgs.lib.optionalAttrs (pkgs.system == "x86_64-linux") {
