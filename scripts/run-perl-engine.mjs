@@ -15,9 +15,17 @@ import { readFile } from "node:fs/promises";
 import { buildNativeProject } from "../src/build/native-project.mjs";
 import { inspectLeanProject } from "../src/analyze/lean-project.mjs";
 import { prepareLakeDependencySnapshot } from "../src/build/lake-dependency-snapshot.mjs";
+import { describeComponentEngineFailure, encodeComponentEngineFailure } from "../src/build/component-engine-failure.mjs";
+
+// Any failure, a Lean source error included, ends stderr with the one structured line the front
+// door decodes, as in the other engines, so the CLI reports its code, message and compiler reason.
+process.on("uncaughtException", error => {
+	process.stderr.write(describeComponentEngineFailure(error) + encodeComponentEngineFailure(error));
+	process.exitCode = 1;
+});
 
 // Targets whose tools each engine profile supplies. The flake names the profile; the original
-// Perl engine names none and gets the base tools. The rest build on the host until #2515.
+// Perl engine names none and gets the base tools.
 const base = ["cpan", "pypi", "c", "cpp"];
 const profiles = {
 	base

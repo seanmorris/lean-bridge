@@ -406,16 +406,17 @@ test("the PHP-Wasm SDK check accepts a release archive that names its emsdk comm
   }
 });
 
-test("the npm effects and PHP-Wasm engines report a refusal in the line the front door decodes", async () => {
+test("the native, npm effects, and PHP-Wasm engines report a refusal in the line the front door decodes", async () => {
   const run = promisify(execFile);
   const absent = ["--request", "/absent/request.json", "--component", "/absent", "--output", "/absent/out"];
   const refusals = [
-    ["scripts/run-npm-effects-engine.mjs", "The npm effects engine needs LEAN_BRIDGE_JS_TARGET_RUNTIME, the compiler's Lean runtime from the flake"]
-    , ["scripts/run-php-wasm-engine.mjs", "The PHP-Wasm engine needs LEAN_BRIDGE_PHP_EMSDK from the flake"]
+    ["scripts/run-perl-engine.mjs", "Unknown native engine profile unlisted", { LEAN_BRIDGE_NATIVE_ENGINE_PROFILE: "unlisted" }]
+    , ["scripts/run-npm-effects-engine.mjs", "The npm effects engine needs LEAN_BRIDGE_JS_TARGET_RUNTIME, the compiler's Lean runtime from the flake", {}]
+    , ["scripts/run-php-wasm-engine.mjs", "The PHP-Wasm engine needs LEAN_BRIDGE_PHP_EMSDK from the flake", {}]
   ];
-  for(const [script, message] of refusals)
+  for(const [script, message, environment] of refusals)
   {
-    const failure = await run(process.execPath, [script, ...absent], { env: { PATH: process.env.PATH } }).then(() => null, error => error);
+    const failure = await run(process.execPath, [script, ...absent], { env: { PATH: process.env.PATH, ...environment } }).then(() => null, error => error);
     assert.ok(failure, `${script} must refuse`);
     assert.equal(failure.code, 1);
     // The runner reports a non-zero engine as build-command-failed, which the CLI shows only as a

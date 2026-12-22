@@ -13,6 +13,7 @@ import { readNativeReviewedSource, reviewedOwnedSourceSelection } from "../analy
 import { assertExportConfigurationCapabilities, assertExportConfigurationSnapshot, readExportConfiguration, selectSourceModules, compilerExportSelection } from "../analyze/export-configuration.mjs";
 import { canonicalJson, sha256 } from "../capsule/node.mjs";
 import { processBuildRunner } from "./process-runner.mjs";
+import { CanonicalBuildError } from "./build-error.mjs";
 import { generateNativeLeanAdapters } from "./native-model.mjs";
 import { nativeArtifactPaths } from "./native-artifacts.mjs";
 import { captureLockedLakeProject } from "./lake-workspace.mjs";
@@ -192,7 +193,17 @@ export const buildElaboratedComponent = async ({ projectRoot
 				}
 			}
 			await save(sourcePath, sourceBytes); await mkdir(dirname(cPath), { recursive: true }); await mkdir(dirname(olean), { recursive: true });
-			await run(lean, ["-R", sourceRoot, "-o", olean, "-c", cPath, path], { cwd: sourceRoot, env, signal });
+			await run(lean, ["-R", sourceRoot, "-o", olean, "-c", cPath, path], { cwd: sourceRoot, env, signal }).catch(error => {
+				signal?.throwIfAborted();
+				// A source error is the author's to fix: name the module and keep the compiler's
+				// text, as the component compiler and the metadata extractor do. Timeouts and output
+				// limits keep their own codes.
+				if(error?.code !== "build-command-failed") throw error;
+				throw new CanonicalBuildError("lean-component-compile-failed", `Lean failed to compile ${name}`, {
+					hint: "Fix the Lean error, then build again. `lake build` in the project shows the full compiler output."
+					, details: { module: name, cause: error.message, compilerDetails: error.details ?? null }
+				});
+			});
 			const compiledInterface = await identifyLeanInterface(olean, signal);
 			compileOrder.push({ module: name, source: input
 				, interface: { ...await fileIdentity(olean), interfaceSha256: compiledInterface.interfaceSha256 }

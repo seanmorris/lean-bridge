@@ -11,7 +11,7 @@ import test from "node:test";
 import { CanonicalBuildError } from "../src/build/build-error.mjs";
 import { processBuildRunner } from "../src/build/process-runner.mjs";
 import { componentEngineFailureLimit, componentEngineFailurePrefix, decodeComponentEngineFailure
-	, describeComponentEngineFailure, encodeComponentEngineFailure } from "../src/build/component-engine-failure.mjs";
+	, describeComponentEngineFailure, encodeComponentEngineFailure, firstCompilerReason } from "../src/build/component-engine-failure.mjs";
 import { isUninhabitedCallbackResult } from "./helpers/callback-fin-packages.mjs";
 
 const rejection = () => Object.assign(new TypeError("Callback result has no finite recovery value"), { code: "uninhabited-callback-result" });
@@ -142,6 +142,19 @@ test("the real engine entry point reports its failure as a final structured stde
 	const usage = await processBuildRunner.capture({ command: process.execPath, args: ["scripts/run-component-engine.mjs", "--bogus", "1"], timeoutMs: 60000 })
 		.then(() => null, error => decodeComponentEngineFailure(error));
 	assert.match(usage.message, /unknown, duplicate, or incomplete argument --bogus/u);
+});
+
+test("the compiler reason is its first error, not an earlier warning", () => {
+	const warning = "Meter.lean:2:8: warning: unused variable `b`";
+	const error = "Meter.lean:4:38: error(lean.synthInstanceFailed): failed to synthesize instance of type class";
+	assert.equal(firstCompilerReason(`\n${warning}\n${error}\n  HAppend String Nat ?m.3\n`), error);
+	assert.equal(firstCompilerReason("native.c:3:1: error: expected ';'\n"), "native.c:3:1: error: expected ';'");
+	// Output with no marked error keeps its first line, as before.
+	assert.equal(firstCompilerReason("\nuncaught exception: bad request\nmore\n"), "uncaught exception: bad request");
+	assert.equal(firstCompilerReason(""), null);
+	assert.equal(firstCompilerReason(undefined), null);
+	const compile = new CanonicalBuildError("build-command-failed", "lean exited with status 1", { details: { stderr: "", stdout: `${warning}\n${error}\n` } });
+	assert.equal(decodeComponentEngineFailure(exited(encodeComponentEngineFailure(compile))).message, `lean exited with status 1: ${error}`);
 });
 
 test("known compiler failure shapes keep their reason, hints and records within the budget", () => {

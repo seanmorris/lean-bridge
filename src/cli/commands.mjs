@@ -13,6 +13,7 @@ import { analyzeCompilerProject } from "../analyze/compiler-analysis.mjs";
 import { AnalysisOutputError, writeAnalysisOutput } from "../analyze/output.mjs";
 import { evaluateAnalysisPolicy } from "../analyze/policy.mjs";
 import { buildCanonicalProject, CanonicalBuildError, selectsNpmEffects } from "../build/canonical-build.mjs";
+import { firstCompilerReason } from "../build/component-engine-failure.mjs";
 import {
 	ReproducibilityGateError,
 	runReproducibilityGate,
@@ -128,10 +129,20 @@ const internalBuildCodes = new Set([
 const dependencyDownloadFailure = error => /(?:cannot|could not|failed to|unable to) (?:download|fetch)|could not resolve host|connection (?:reset|timed out)|http server.*cannot resume/i
 	.test(JSON.stringify(error.details ?? {}));
 
+// A compiler failure built on this machine still carries the compiler's output; name its first
+// error, as an engine's decoded message already does.
+const compilerReason = error => {
+	const context = error.details?.compilerDetails;
+	const text = [context?.stderr, context?.stdout].filter(item => typeof item === "string" && item.trim()).join("\n");
+	const reason = firstCompilerReason(text);
+	return reason && !error.message.includes(reason) ? reason : null;
+};
+
 const publicBuildDiagnostic = error => {
 	if(!internalBuildCodes.has(error.code))
 	{
-		return diagnostic({ code: error.code, message: error.message, hint: error.hint });
+		const reason = compilerReason(error);
+		return diagnostic({ code: error.code, message: reason ? `${error.message}: ${reason}` : error.message, hint: error.hint });
 	}
 	if(error.code === "build-timeout")
 	{

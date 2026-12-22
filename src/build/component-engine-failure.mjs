@@ -208,6 +208,17 @@ const decode = stderr => {
 };
 
 /**
+ * The line that says why a compiler stopped: its first `file:line:column: error`, or its first
+ * line when none is marked. Lean reports warnings for earlier declarations before the error.
+ *
+ * @param text - Compiler output, or nothing.
+ */
+export const firstCompilerReason = text => {
+	const lines = typeof text === "string" ? text.split("\n").filter(item => item.trim()) : [];
+	return lines.find(item => /:\d+:\d+: error\b/u.test(item)) ?? lines[0] ?? null;
+};
+
+/**
  * Prefer the engine's diagnostic when its final stderr line is valid. Every other
  * process failure, including timeouts, cancellation and output limits, is unchanged.
  *
@@ -218,7 +229,7 @@ export const decodeComponentEngineFailure = error => {
 	const engine = decode(error.details?.stderr);
 	if(engine === null) return error;
 	// An inner command failure is only actionable with its compiler reason.
-	const reason = engine.details?.diagnostic?.split("\n").find(item => item.trim());
+	const reason = firstCompilerReason(engine.details?.diagnostic);
 	return new CanonicalBuildError(engine.code ?? "component-engine-failed", reason ? `${engine.message}: ${reason}` : engine.message, {
 		hint: engine.hint ?? error.hint ?? null
 		, details: { engine: { name: engine.name, code: engine.code, details: engine.details }
