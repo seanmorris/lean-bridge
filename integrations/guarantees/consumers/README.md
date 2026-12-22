@@ -247,6 +247,22 @@ and reject two calls with the wrong pointer types. The
 [recorded results](c-callbacks-evidence.json) include the public parameter
 names, archive hashes, and expected compilation failures.
 
+## Check recursive C values
+
+Use the C11 tools above and an unused directory:
+
+```sh
+node integrations/guarantees/consumers/build.mjs build/c-graph c --handoff-only recursive
+node integrations/guarantees/consumers/c-graph.mjs build/c-graph
+```
+
+The runner checks the public headers and compiles the
+[tree example](../../../docs/consume/c.md#recursive-copied-values).
+The [larger client](../../../tests/fixtures/structured-types/recursive-installed.c)
+checks copies, nested records, invalid constructors, cycles, and depth
+limits. Passing a spine to a function that expects a tree must fail to
+compile. Compare both routes with the [recorded results](c-graph-evidence.json).
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

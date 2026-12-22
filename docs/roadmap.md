@@ -125,6 +125,10 @@ The [C callback example](consume/c.md#find-out-why-a-callback-failed) shows
 how to tell a bad fallback from a bad reply and locate a rejected value
 inside a list.
 
+For [recursive C values](consume/c.md#recursive-copied-values), the
+header explains which inputs the function borrows and when to clear
+the tree it returns.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

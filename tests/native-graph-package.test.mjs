@@ -53,6 +53,23 @@ test("recursive public C/C++ packages preserve named values and ordinary error s
 	}
 });
 
+test("recursive C names and cleanup instructions change only the public header", () => {
+	const ir = nativeRecursiveReviewedIr();
+	const generate = () => generateCopiedGraphPackage(ir, ["c"]).files;
+	const legacy = generate(), path = "gmp/include/recursive.h";
+	assert.match(legacy[path], /recursive_tree\(recursive_gmp_tree_t const \* a0,/u);
+	for(const d of ir.declarations)
+		if(d.parameters.length) d.source.extensions["lean-lang.org/parameter-names"] = d.parameters.map(p => p.name);
+	const current = generate();
+	assert.deepEqual(Object.keys(current).filter(k => current[k] !== legacy[k]), [path]);
+	assert.match(current[path], /recursive_tree\(recursive_gmp_tree_t const \* value0,/u);
+	assert.match(current[path], /Initialize the output before calling\. Clear it after its last use\./u);
+	assert.equal(current[path].split("Inputs are borrowed until the call returns.").length - 1, 17);
+	const empty = current[path].split("static inline recursive_status recursive_empty(")[0].split("/**").at(-1);
+	assert.match(empty, /Clear it after its last use\./u);
+	assert.doesNotMatch(empty, /Inputs are borrowed/u);
+});
+
 test("public graph headers compile and C++ maps bridge failures without losing retirement", { timeout: 120_000 }, async t => {
 	const directory = await mkdtemp(join(tmpdir(), "lean-bridge-graph-headers-"));
 	t.after(() => rm(directory, { recursive: true, force: true }));

@@ -1,0 +1,36 @@
+[
+  {
+    "route": "ordinary",
+    "parameter": "value",
+    "receiptSha256": "d1468a3e702810b161b47db7166455fd954443f9341ac41b95206a7cd4f93f4e",
+    "archives": [
+      {
+        "bytes": 54433813,
+        "path": "archives/recursive-1.0.0-c.tar.gz",
+        "sha256": "380af6f6e7f9d16934673a3f43ab7bfde6191daa9c85a659c40115aef51598bd"
+      }
+    ],
+    "bindingIrSha256": "d9f15a42b96572c07637920988cf73ae892406b0469e72c642240a219abf695b",
+    "headerSha256": "71249b1b3814690deb826a2eb85ec2455f2da7d5f58bee0e1aa8ad2b6ab1ca1e",
+    "clientSha256": "9d2e624f27b41693806eec27420e76fc62e7f4f4925e65539d307eadd196e2f3",
+    "guideExampleSha256": "907ddf90a405febb2d1a220871851cf290cdfe826266b250f9d5870669c23221",
+    "output": "recursive-installed-ok:1425"
+  },
+  {
+    "route": "reviewed",
+    "parameter": "value0",
+    "receiptSha256": "4da90e6dfc423cb85afb057658faf3db9580e12c79220e1e6140ce13447711e7",
+    "archives": [
+      {
+        "bytes": 54441622,
+        "path": "archives/recursive-1.0.0-c.tar.gz",
+        "sha256": "80c681e0a02662f4b5683b8a578e1d0d75c8d1beae4a6a15e0dac8b89ce9b441"
+      }
+    ],
+    "bindingIrSha256": "4dcaa5ac015e8649dc5725a89194c12218dcd409f57c787a7e993dfb831266c6",
+    "headerSha256": "d97e6d7f50a8bf0ae28d37c5380d3cd87699a260c8dc518091a2c1f2c7ec4615",
+    "clientSha256": "9d2e624f27b41693806eec27420e76fc62e7f4f4925e65539d307eadd196e2f3",
+    "guideExampleSha256": "907ddf90a405febb2d1a220871851cf290cdfe826266b250f9d5870669c23221",
+    "output": "recursive-installed-ok:1425"
+  }
+]

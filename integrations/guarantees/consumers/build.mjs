@@ -6,6 +6,8 @@ import { buildCanonicalProject } from "../../../src/build/canonical-build.mjs";
 import { canonicalJson } from "../../../src/capsule/node.mjs";
 import { saveLakeFile } from "../../../tests/helpers/lake-workspace.mjs";
 import { retainPackageSetEvidence } from "../../../tests/helpers/package-set.mjs";
+import { nativeRecursiveReviewedIr } from "../../../tests/helpers/native-recursive-reviewed.mjs";
+import { nativeRecursiveSource } from "../../../tests/helpers/native-recursive-transport.mjs";
 import {
 	callbackSubtypeFixture, callbackSubtypeConfiguration, callbackSubtypeReviewedIr
 } from "../../../tests/helpers/callback-subtype-fixture.mjs";
@@ -40,7 +42,9 @@ const handoff = process.argv[4] === "--handoff-only";
 const selected = handoff ? process.argv.slice(5) : process.argv.length > 4 ? process.argv.slice(4) : examples;
 if(handoff && (!["cargo", "c"].includes(target) || !selected.length))
 	throw new TypeError("Use --handoff-only with cargo or c and explicit examples");
-const supported = target === "cargo" && !handoff ? [...examples, "dials"] : examples;
+const supported = [...examples];
+if(target === "cargo" && !handoff) supported.push("dials");
+if(target === "c") supported.push("recursive");
 if(selected.some(name => !supported.includes(name))) throw new TypeError("Unknown example");
 let callbackIr;
 for(const route of ["ordinary", "reviewed"])
@@ -51,7 +55,17 @@ for(const route of ["ordinary", "reviewed"])
 		const projectRoot = join(base, "project"), outputRoot = join(base, "release");
 		const configPath = "lean-bridge.exports.json";
 		let config, review;
-		if(name === "dials")
+		if(name === "recursive")
+		{
+			const ir = nativeRecursiveReviewedIr();
+			await saveLakeFile(projectRoot, "Recursive.lean", await nativeRecursiveSource());
+			await saveLakeFile(projectRoot, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
+			await saveLakeFile(projectRoot, "lakefile.toml", 'name = "recursive"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Recursive"\n');
+			config = { schemaVersion: 1, modules: ["Recursive"] };
+			if(reviewed) review = ir;
+			else config.exports = ir.declarations.map(d => d.source.declaration);
+		}
+		else if(name === "dials")
 		{
 			await mkdir(projectRoot, { recursive: true });
 			for(const file of ["Dials.lean", "lean-toolchain", "lakefile.toml", configPath])

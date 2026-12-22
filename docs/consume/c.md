@@ -614,7 +614,9 @@ A package containing recursive copied types exposes named structs and constructo
 tags. Recursive fields use typed pointers or spans. `Nat` and `Int` use GMP,
 which the prepared archive includes and links through CMake or pkg-config.
 
-For the recursive acceptance package, this copies an empty branch through Lean:
+In the `recursive` example, a tree is either a leaf or a branch with a
+list of children. This program creates a branch with no children, passes
+it to Lean, and frees both trees. The copy belongs to the caller.
 
 ```c
 #include <recursive.h>
@@ -623,14 +625,22 @@ int main(void) {
     recursive_tree_t input, output;
     recursive_tree_t_init(&input);
     recursive_tree_t_init(&output);
-    recursive_tree_t_select(&input, RECURSIVE_TREE_T_KIND_BRANCH);
     recursive_error error = {0};
-    recursive_status status = recursive_tree(&input, &output, &error);
+    recursive_status status = recursive_tree_t_select(&input, RECURSIVE_TREE_T_KIND_BRANCH);
+    if (status == RECURSIVE_STATUS_OK)
+        status = recursive_tree(&input, &output, &error);
+    int copied = status == RECURSIVE_STATUS_OK &&
+        output.kind == RECURSIVE_TREE_T_KIND_BRANCH &&
+        output.cases.branch.children.length == 0;
     recursive_tree_t_clear(&output);
     recursive_tree_t_clear(&input);
-    return status != RECURSIVE_STATUS_OK;
+    return !copied;
 }
 ```
+
+Look up `recursive_tree` in `recursive.h` to see its argument names and
+cleanup rules. Even a function with no inputs, such as `recursive_empty`,
+can return a tree you must clear.
 
 Graph variants start without an active constructor. Call `_select` before filling
 one; `_clear` restores that unselected state. Calls replace an initialized output

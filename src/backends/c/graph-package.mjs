@@ -10,6 +10,8 @@ import { compileCopiedCGraphLayout } from "./copied-graph-layout.mjs";
 import { generateCopiedCppGraphValues } from "../cpp/copied-graph-values.mjs";
 import { generateCopiedCppGraphConversions } from "../cpp/copied-graph-conversions.mjs";
 import { rejectPrimitiveSurface } from "./primitive-surface.mjs";
+import { publicComment, publicSlots } from "./editor.mjs";
+import { parameterNamesKey } from "../../binding-ir/public-parameters.mjs";
 
 const statusHeader = (p, refinementDiagnostics = false) => `#ifndef ${p.toUpperCase()}_COPIED_GRAPH_STATUS_H
 #define ${p.toUpperCase()}_COPIED_GRAPH_STATUS_H
@@ -167,12 +169,18 @@ export const generateCopiedGraphPackage = (ir, targets, { refinementDiagnostics 
 		declarations.push(`${p}_status ${p}_gmp_initialize(${p}_error *error);`);
 		definitions.push(`${p}_status ${p}_gmp_initialize(${p}_error *error) { return ${p}_graph_finish(${p}_graph_initialize(), error); }`);
 		aliases.push(`static inline ${p}_status ${p}_initialize(${p}_error *error) { return ${p}_gmp_initialize(error); }`);
+		const declarationsById = new Map(ir.declarations.map(d => [d.id, d]));
+		const current = ir.declarations.some(d => d.source.extensions[parameterNamesKey]);
 		for(const root of layout.roots)
 		{
 			const params = root.parameters.map(id => nodes.get(id)), result = nodes.get(root.result), unit = result.ref.name === "unit";
-			const signature = [...params.map((node, i) => `${node.integer ? "mpz_srcptr" : `${node.name}${node.aggregate ? " const *" : ""}`} a${i}`)
+			const declaration = declarationsById.get(root.bindingId);
+			const slots = publicSlots(declaration, p);
+			const argumentsFor = names => [...params.map((node, i) => `${node.integer ? "mpz_srcptr" : `${node.name}${node.aggregate ? " const *" : ""}`} ${names[i]}`)
 				, ...unit ? [] : [`${result.integer ? "mpz_ptr" : `${result.name} *`} out`]
 				, `${p}_error *error`].join(", ");
+			const privateNames = params.map((_, i) => "a" + i);
+			const signature = argumentsFor(privateNames);
 			const field = root.name.slice(p.length + 1), name = `${p}_gmp_${field}`;
 			declarations.push(`${p}_status ${name}(${signature});`);
 			definitions.push(`${p}_status ${name}(${signature}) {`
@@ -182,7 +190,13 @@ export const generateCopiedGraphPackage = (ir, targets, { refinementDiagnostics 
 					? [`  const char *specific = status == 1 ? ${p}_graph_error() : NULL;`
 						, `  return ${p}_graph_finish_with_message(status, error, specific);`]
 					: [`  return ${p}_graph_finish(status, error);`], "}");
-			aliases.push(`static inline ${p}_status ${root.name}(${signature}) { return ${name}(${[...params.map((_, i) => `a${i}`), ...unit ? [] : ["out"], "error"].join(", ")}); }`);
+			if(slots || (current && !params.length)) aliases.push(publicComment(ir, declaration, slots ?? [], [
+				...params.length ? ["Inputs are borrowed until the call returns."] : []
+				, ...unit ? [] : ["A failed call leaves the output unchanged."]
+				, ...result.aggregate ? ["Initialize the output before calling. Clear it after its last use."] : []
+			]));
+			const names = slots ?? privateNames;
+			aliases.push(`static inline ${p}_status ${root.name}(${argumentsFor(names)}) { return ${name}(${[...names, ...unit ? [] : ["out"], "error"].join(", ")}); }`);
 		}
 		files[`gmp/include/detail/${p}-status.h`] = files[`include/detail/${p}-status.h`];
 		files[`gmp/include/detail/${p}-gmp-graph-values.h`] = values.valuesHeader;
