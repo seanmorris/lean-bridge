@@ -60,7 +60,8 @@ Not every package builds in Docker or Nix yet. When yours does not, the build st
 | npm with IO, tasks, or host imports | Not yet | Local author SDK |
 | C, C++, Python, CPAN, Ruby, native PHP, .NET, Java, Kotlin, Rust, and WIT/WASI | Docker or native Nix | Installed tools |
 | PHP-Wasm | Not yet | Installed tools |
-| Native packages combined with npm or PHP-Wasm | Not yet | Installed tools, except for npm packages of primitive values |
+| Native packages combined with npm | Docker or native Nix, each member in its own engine | Installed tools, except for npm packages of primitive values |
+| Sets that include PHP-Wasm | Not yet | Installed tools |
 
 A native build downloads only the toolchains its targets use. C, C++, Python, and CPAN packages need the base engine: Lean, a C compiler, Python, and Perl. Each other family adds its own toolchains to that base: Ruby 3.3, PHP 8.2, and the .NET 8 SDK for Ruby, native PHP, and .NET; JDK 22 and Kotlin 2.2.0 for Java and Kotlin; Rust 1.90.0 for Rust; and wasm-tools 1.245.1 with the Wasmtime 42.0.1 C API for WIT/WASI. A build whose targets span more than one family uses an engine with all of them. `builder-identity.json` names the engine a build used. Rust packages check against their pinned crates.io dependencies, which Nix fetches by checksum, so the build itself makes no network requests.
 

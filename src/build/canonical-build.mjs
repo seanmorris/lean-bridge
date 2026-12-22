@@ -77,9 +77,10 @@ export const buildRouteCapabilities = Object.freeze({
 	, "php-wasm": Object.freeze({ label: "A PHP-Wasm package", isolated: false, host: true })
 	, native: Object.freeze({ label: "A native package", isolated: false, host: true })
 	, "native-engine": Object.freeze({ label: "A package for a native language", isolated: true, host: true })
-	// The combined route builds its native members on the host even when asked for an
-	// isolated build, so combined sets stay host-only until #2516 gives them the engine.
-	, combined: Object.freeze({ label: "A combined package set", isolated: false, host: true })
+	// A combined set builds each member in its own route, so it is isolated when every member
+	// is: native packages in the native engine and npm in the component engine. A set with
+	// PHP-Wasm still stops at the PHP-Wasm route.
+	, combined: Object.freeze({ label: "A combined package set", isolated: true, host: true })
 });
 // Native targets each locked native engine output builds, smallest first. The base output has
 // C, C++, Python and CPAN (whose XS ships as source, LEAN_BRIDGE_PERL_XS=source-only). Each
@@ -1446,11 +1447,24 @@ export const buildCanonicalProject = async ({
 			return finish(policy.mode === "isolated"
 				? buildNativeProjectInEngine({ root, engine, outputRoot, environment, runner, cache, targets: normalized, signal, onProgress })
 				: buildNativeProject({ projectRoot: root, outputRoot, environment, targets: normalized, signal, onProgress, lakeSnapshot }));
+		// An isolated combined set builds its native members in the locked native engine.
+		const isolatedNative = options => buildNativeProjectInEngine({
+			root
+			, engine
+			, outputRoot: options.outputRoot
+			, environment
+			, runner
+			, cache
+			, targets: options.targets
+			, signal
+			, onProgress
+		});
 		return finish(buildMultiProfileProject({ projectRoot: root, engineRoot: engine
 			, outputRoot, environment, runner, cache, signal, onProgress, lakeSnapshot
 			, nativeTargets: normalized.filter(target => !["npm", "php-wasm"].includes(target))
 			, wasmTargets: normalized.filter(target => ["npm", "php-wasm"].includes(target))
-			, buildWasm: options => buildCanonicalProject({ ...options, recordIdentity: false }) }));
+			, buildWasm: options => buildCanonicalProject({ ...options, recordIdentity: false })
+			, ...(policy.mode === "isolated" ? { buildNative: isolatedNative } : {}) }));
 	}
 	if(ownedNpm)
 	{

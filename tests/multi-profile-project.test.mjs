@@ -161,6 +161,33 @@ test("failed and cancelled combined builds leave no output or profile staging", 
 	});
 });
 
+test("an isolated combined build hands its native members to the supplied native builder", async t => {
+	const directory = await mkdtemp(join(tmpdir(), "lean-bridge-multi-native-builder-"));
+	t.after(() => rm(directory, { recursive: true, force: true }));
+	const root = join(directory, "project"), runtime = join(directory, "runtime");
+	await cp("tests/fixtures/documentation/lean-author", root, { recursive: true });
+	await saveLakeFile(runtime, "main.mjs", ""); await saveLakeFile(runtime, "main.wasm", "");
+	const before = await lakeInputState(root);
+	const nativeCalls = [];
+	// The host compiler is missing, so only the supplied builder can produce the native profile.
+	await assert.rejects(() => buildMultiProfileProject({
+		projectRoot: root, engineRoot
+		, outputRoot: join(directory, "release")
+		, nativeTargets: ["pypi", "cpan"]
+		, environment: { ...environment, LEAN_BRIDGE_RUNTIME_ROOT: runtime, LEAN_BRIDGE_LEAN_PREFIX: join(directory, "missing-compiler") }
+		, buildWasm: async options => { await saveLakeFile(options.outputRoot, "incomplete", "not a valid build"); }
+		, buildNative: async options => {
+			nativeCalls.push(options);
+			throw Object.assign(new Error("native engine stopped by the test"), { code: "test-stop" });
+		}
+	}), { code: "test-stop" });
+	assert.equal(nativeCalls.length, 1);
+	assert.deepEqual(nativeCalls[0].targets, ["pypi", "cpan"]);
+	assert.match(nativeCalls[0].outputRoot, /\.lean-bridge-multi-profile-[^/]+\/profiles\/native$/u);
+	assert.deepEqual((await readdir(directory)).sort(), ["project", "runtime"], "the staging is removed");
+	assert.deepEqual(await lakeInputState(root), before);
+});
+
 test("a late PHP-Wasm failure removes the completed npm profile and preserves sources", async t => {
 	const directory = await mkdtemp(join(tmpdir(), "lean-bridge-php-multi-failure-"));
 	t.after(() => rm(directory, { recursive: true, force: true }));

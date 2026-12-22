@@ -140,9 +140,10 @@ test("the build policy decides every route before anything runs and never falls 
   // Python and CPAN packages build in the locked native engine or, when asked, on the host.
   for(const requested of [undefined, "auto", "docker", "nix"]) expect(["native-engine"], requested, "isolated");
   expect(["native-engine"], "host", "host");
-  // Combined sets stay host-only until #2516, even when every member has an engine.
-  expect(["native-engine", "owned-npm", "combined"], "auto", "isolated-build-unavailable");
+  // A combined set is isolated when every member is, and stops at a member that is not.
+  for(const requested of [undefined, "auto", "docker", "nix"]) expect(["native-engine", "owned-npm", "combined"], requested, "isolated");
   expect(["native-engine", "owned-npm", "combined"], "host", "host");
+  expect(["native-engine", "php-wasm", "combined"], "auto", "isolated-build-unavailable");
   // Only owned npm also has a host build.
   expect(["owned-npm"], "host", "host");
   expect(["primitive-npm"], "host", "host-build-unsupported");

@@ -20,7 +20,7 @@ We’re checking the [conversion tables](reference/types.md) against calls to in
 
 ### Builds in Docker or Nix for every language
 
-Lean Bridge's own releases build in Nix. For your own library, npm packages of primitive and owned values and packages for every native language (C, C++, Python, Perl, Ruby, native PHP, .NET, Java, Kotlin, Rust, and WIT/WASI) build in Docker or Nix. PHP-Wasm, npm packages with effects, and sets that combine native packages with npm or PHP-Wasm still build only with the tools installed on your machine, and only when you ask for that with `LEAN_BRIDGE_BUILD_BACKEND=host`. They're next.
+Lean Bridge's own releases build in Nix. For your own library, npm packages of primitive and owned values and packages for every native language (C, C++, Python, Perl, Ruby, native PHP, .NET, Java, Kotlin, Rust, and WIT/WASI) build in Docker or Nix. So do sets that combine native packages with npm. PHP-Wasm and npm packages with effects still build only with the tools installed on your machine, and only when you ask for that with `LEAN_BRIDGE_BUILD_BACKEND=host`. They're next.
 
 When that work is done, `lean-bridge publish` will accept only packages built twice in Docker or Nix and compared, and each package will record how it was built. Builds with your installed tools will stay available for local work.
 
