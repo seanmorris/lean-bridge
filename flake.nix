@@ -459,6 +459,8 @@
               export LEAN_WASM_LIBUV_SOURCE='${wasmToolchain.libuvSource}'
               export LEAN_WASM_EMSDK='${wasmToolchain.emsdk}'
               export LEAN_WASM_RUNTIME_PROFILE=threaded-task
+              # As in CI: the core facet only; prepare-javascript-task-init.mjs builds the pinned Init.
+              export LEAN_WASM_RUNTIME_FACET=core
               export EM_CACHE="$TMPDIR/emscripten-cache"
               cp -a '${wasmToolchain.emscriptenUpstream}/emscripten/cache' "$EM_CACHE"
               chmod -R u+w "$EM_CACHE"

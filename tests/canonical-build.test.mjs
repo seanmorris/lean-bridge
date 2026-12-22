@@ -287,12 +287,21 @@ test("the threaded SDK derivation reads only boundary files, all shipped in the 
       queue.push(relative(process.cwd(), resolve(dirname(path), match[1])));
   }
   // Files the SDK build reads by path, and the reviewed Init manifest.
-  for(const path of ["config/lean-init-sources.v1.json", "poc/lean-link-spike/component_scalar.cpp", "src/backends/javascript/threaded-task-runtime.c", "src/backends/javascript/task-notification.h"])
+  const readByPath = [
+    "config/lean-init-sources.v1.json"
+    , "poc/lean-link-spike/component_scalar.cpp"
+    , "src/backends/javascript/threaded-task-runtime.c"
+    , "src/backends/javascript/task-notification.h"
+    , "src/backends/native/task-resource-ledger.c"
+    , "src/backends/native/task-resource-ledger.h"
+  ];
+  for(const path of readByPath)
     assert.ok(includedFiles.includes(path), path);
   const flake = await readFile("flake.nix", "utf8");
   const sdk = flake.slice(flake.indexOf("task-sdk = pkgs.stdenvNoCC.mkDerivation"), flake.indexOf("wasm-poc = pkgs.stdenvNoCC.mkDerivation"));
   assert.match(sdk, /src = taskSdkSource;/);
   assert.match(sdk, /LEAN_WASM_RUNTIME_PROFILE=threaded-task/);
+  assert.match(sdk, /LEAN_WASM_RUNTIME_FACET=core/, "the core facet, as CI builds it");
   assert.match(sdk, /LEAN_WASM_EMSDK='\$\{wasmToolchain\.emsdk\}'/, "the npm engine's own Emscripten");
 });
 
