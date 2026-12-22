@@ -1103,6 +1103,18 @@
       "previousSha256": "321a6c9bef620219652953e5d3008cf3577720a2c8eb0154ee9aea4c9e23ba81"
     },
     {
+      "currentSha256": "7fafbe03d68a0fa4b72ccb182870acb85e27714f270d357911f3d3b9ec35133d",
+      "edits": [
+        {
+          "current": "### Check an interval before using it\n\nAn interval has two endpoints. Lean accepts it if the first endpoint is\nless than or equal to the second. With the example `LeanBridge::Intervals`\ndistribution installed, try measuring a row of intervals:\n\n```perl\nuse strict;\nuse warnings;\nuse Math::BigInt;\nuse LeanBridge::Intervals;\n\nmy $item = LeanBridge::Intervals::Interval->new(\n    lo => Math::BigInt->new(3), hi => Math::BigInt->new(10)\n);\nmy $rows = [[$item]];\nmy ($inputs, $error) = LeanBridge::Intervals::Checked::try_widths($rows);\ndie $error->code if $error;\n\n$item->hi->badd(10);\nprint LeanBridge::Intervals::Checked::call_widths($inputs)->[0][0], \"\\n\"; # 7\nprint LeanBridge::Intervals::widths($rows)->[0][0], \"\\n\";               # 17\n```\n\n`try_widths` checks the endpoints and saves a private copy. It doesn’t\nmeasure anything. The later edit changes what the ordinary call sees,\nbut `call_widths` still uses the original endpoints. You can reuse\n`$inputs` with `call_widths`, but you can’t pass it to `call_width`.\n\nReverse the endpoints and put the interval in the second row:\n\n```perl\nuse LeanBridge::Intervals;\nuse Math::BigInt;\n\nmy $bad = LeanBridge::Intervals::Interval->new(\n    lo => Math::BigInt->new(10), hi => Math::BigInt->new(3)\n);\nmy ($inputs, $error) = LeanBridge::Intervals::Checked::try_widths([[], [$bad]]);\nprint $error->code, \": \", join(\".\", @{$error->path}), \"\\n\" if $error;\n```\n\nThe output is `interval.reversed: rows.1.0.hi`. Array indices start at\nzero, so the last endpoint of the first interval in the second row needs\nattention. The library author chose the code and field. Your application\nchooses what to tell the user.\n\nUse `check_widths` to throw the same error instead. Passing the wrong Perl\nrepresentation, such as a string instead of a `Math::BigInt`, throws an\nexception even with `try_widths`.\n\nRun `perldoc LeanBridge::Intervals` to read the installed signatures and\ntheorems. Three theorems describe which inputs `Intervals.make` accepts\nand what it preserves. `Intervals.distance` describes the calculation\nthat runs afterward.\n\n",
+          "previous": "",
+          "start": 46787
+        }
+      ],
+      "path": "docs/consume/perl.md",
+      "previousSha256": "ed95897630c2faf3a10e28930d0fedd449c9fed19848026a5e95ad72376d6ed9"
+    },
+    {
       "currentSha256": "19a054e9aa31c319313b81fb26d513ac983a0b678b0fdf043bcea12200999c1f",
       "edits": [
         {
@@ -1577,7 +1589,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "4b9e684e201c00cfd6fa358ed92ae7f2e3b40dc25ae197c004f31957f93dca15",
+      "currentSha256": "a54f76bd6b10714d55a4988817ee67a423824527efc2c303abc1abcdf7d17d55",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -1778,6 +1790,11 @@
           "current": "          \"sha256\": \"ecc5fb292d6a673139bc4410c791289aea670c02ea0da574fb1f563e0ebf3f9c\"\n",
           "previous": "          \"sha256\": \"f838ca814a6795d632ba973bc4849158777663ee6ca07f634fb99c3880c616dc\"\n",
           "start": 61194
+        },
+        {
+          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
+          "start": 62855
         },
         {
           "current": "          \"sha256\": \"81ca81a9dcd07d804dadaf69454d63a702cdecd000d3c72a6fd144b042ba761e\"\n",
@@ -2920,6 +2937,11 @@
           "start": 259960
         },
         {
+          "current": "          \"sha256\": \"7fafbe03d68a0fa4b72ccb182870acb85e27714f270d357911f3d3b9ec35133d\"\n",
+          "previous": "          \"sha256\": \"ed95897630c2faf3a10e28930d0fedd449c9fed19848026a5e95ad72376d6ed9\"\n",
+          "start": 266932
+        },
+        {
           "current": "          \"sha256\": \"7246dc4d5ac1882a891c4872fae30b3771c002e57f73257de7707aee77c3765c\"\n",
           "previous": "          \"sha256\": \"f1d0ff75a06e797a9fa1c872b8efd8f73a5de09d08fc45c61d2625592f69ec94\"\n",
           "start": 267428
@@ -2933,6 +2955,11 @@
           "current": "          \"sha256\": \"427e5ded92db5b66f24e76d95ae67b61b370bfb0a7b402c2ae53a91bb7181a2c\"\n",
           "previous": "          \"sha256\": \"698290c02a98726511fd27dc0d2b679d8cf0e1664b5bc4c62f3fbd5fe5762751\"\n",
           "start": 268067
+        },
+        {
+          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
+          "start": 268227
         },
         {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
@@ -3088,6 +3115,11 @@
           "current": "          \"sha256\": \"427e5ded92db5b66f24e76d95ae67b61b370bfb0a7b402c2ae53a91bb7181a2c\"\n",
           "previous": "          \"sha256\": \"698290c02a98726511fd27dc0d2b679d8cf0e1664b5bc4c62f3fbd5fe5762751\"\n",
           "start": 309190
+        },
+        {
+          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
+          "start": 309841
         },
         {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
@@ -3518,6 +3550,11 @@
           "current": "          \"sha256\": \"427e5ded92db5b66f24e76d95ae67b61b370bfb0a7b402c2ae53a91bb7181a2c\"\n",
           "previous": "          \"sha256\": \"698290c02a98726511fd27dc0d2b679d8cf0e1664b5bc4c62f3fbd5fe5762751\"\n",
           "start": 409103
+        },
+        {
+          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
+          "start": 409587
         },
         {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
@@ -4145,6 +4182,11 @@
           "start": 514673
         },
         {
+          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
+          "start": 515305
+        },
+        {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "previous": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
           "start": 524575
@@ -4465,6 +4507,11 @@
           "start": 570694
         },
         {
+          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
+          "start": 570854
+        },
+        {
           "current": "          \"sha256\": \"deff30e782a1e92bd6196eba6c72c1fbe7e60404c56c7cc43048e5ed1b41a0d2\"\n",
           "previous": "          \"sha256\": \"684edc3b6ddc3ec05fe9dab1f3a13bad01371fa29a7e0fbe8ff635a44d88cf7b\"\n",
           "start": 571017
@@ -4668,6 +4715,11 @@
           "current": "          \"sha256\": \"6f6e9d7839dbac9bbbd9dce98083f1cc9bcd6123c33e2051cd419f7be704a3be\"\n",
           "previous": "          \"sha256\": \"32044430087ef0cbd157ac4dbdfd73c7d7e3b5ad69fda08e403ee55bc34c6383\"\n",
           "start": 603882
+        },
+        {
+          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
+          "start": 604514
         },
         {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
@@ -4988,6 +5040,11 @@
           "current": "          \"sha256\": \"ca11d6ecff7c2a65a1e364b204793f9d71892b0372a80ad1177bb25d3d3ba7d1\"\n",
           "previous": "          \"sha256\": \"bfe37f410126f8b410243802d0d3225584e1a62ae36951d5d0ca03a5bf28d9ed\"\n",
           "start": 659323
+        },
+        {
+          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
+          "start": 659483
         },
         {
           "current": "          \"sha256\": \"deff30e782a1e92bd6196eba6c72c1fbe7e60404c56c7cc43048e5ed1b41a0d2\"\n",
@@ -5585,6 +5642,11 @@
           "start": 811208
         },
         {
+          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
+          "start": 812172
+        },
+        {
           "current": "          \"sha256\": \"dab345f97257e9f03cabdbce51af7a6883903d62fd0f058a47428c57c8beecab\"\n",
           "previous": "          \"sha256\": \"3ce7d5489005fbd9ed568ff01bdee4818bfac667992d860d1965166aa0579eea\"\n",
           "start": 813971
@@ -5628,6 +5690,11 @@
           "current": "          \"sha256\": \"488f6573ed016b914c7487fbfcbd07dcc723b505258521fb257c276ba252b2db\"\n",
           "previous": "          \"sha256\": \"2ed821c8494a8153451927a965f16c910d39a6ad032f921827fafa68215af0a0\"\n",
           "start": 828396
+        },
+        {
+          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
+          "start": 828556
         },
         {
           "current": "          \"sha256\": \"18ee0bf0130f4ab36a62567bc02c586681bf61ecd4d6605671cdd18d11cfd3da\"\n",
@@ -5708,6 +5775,11 @@
           "current": "          \"sha256\": \"488f6573ed016b914c7487fbfcbd07dcc723b505258521fb257c276ba252b2db\"\n",
           "previous": "          \"sha256\": \"2ed821c8494a8153451927a965f16c910d39a6ad032f921827fafa68215af0a0\"\n",
           "start": 846567
+        },
+        {
+          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
+          "start": 846727
         },
         {
           "current": "          \"sha256\": \"18ee0bf0130f4ab36a62567bc02c586681bf61ecd4d6605671cdd18d11cfd3da\"\n",
@@ -6140,6 +6212,11 @@
           "start": 978651
         },
         {
+          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
+          "start": 980097
+        },
+        {
           "current": "          \"sha256\": \"957b5175ff436913fad8a144b1345a9f50a5044ced63d0fabbf09094618922fa\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 990428
@@ -6368,6 +6445,11 @@
           "current": "          \"sha256\": \"ecc5fb292d6a673139bc4410c791289aea670c02ea0da574fb1f563e0ebf3f9c\"\n",
           "previous": "          \"sha256\": \"f838ca814a6795d632ba973bc4849158777663ee6ca07f634fb99c3880c616dc\"\n",
           "start": 1027977
+        },
+        {
+          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
+          "start": 1029664
         },
         {
           "current": "          \"sha256\": \"b8ebfb62bdbd8e04ae16bfb034dc07f0c5de5f63707d677e3d03524ce7072357\"\n",
@@ -6808,6 +6890,11 @@
           "current": "          \"sha256\": \"7246dc4d5ac1882a891c4872fae30b3771c002e57f73257de7707aee77c3765c\"\n",
           "previous": "          \"sha256\": \"f1d0ff75a06e797a9fa1c872b8efd8f73a5de09d08fc45c61d2625592f69ec94\"\n",
           "start": 1126949
+        },
+        {
+          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
+          "start": 1127595
         },
         {
           "current": "          \"sha256\": \"dab345f97257e9f03cabdbce51af7a6883903d62fd0f058a47428c57c8beecab\"\n",
@@ -7958,6 +8045,11 @@
           "current": "          \"sha256\": \"ecc5fb292d6a673139bc4410c791289aea670c02ea0da574fb1f563e0ebf3f9c\"\n",
           "previous": "          \"sha256\": \"f838ca814a6795d632ba973bc4849158777663ee6ca07f634fb99c3880c616dc\"\n",
           "start": 1294606
+        },
+        {
+          "current": "          \"sha256\": \"22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9\"\n",
+          "previous": "          \"sha256\": \"c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954\"\n",
+          "start": 1297122
         },
         {
           "current": "          \"sha256\": \"81ca81a9dcd07d804dadaf69454d63a702cdecd000d3c72a6fd144b042ba761e\"\n",
@@ -14859,6 +14951,98 @@
       ],
       "path": "src/backends/native/owned-value-runtime.mjs",
       "previousSha256": "f982c0649dd9ba7cd95e4481a10258d5f1ef710bafb403e192f90fd95d0001af"
+    },
+    {
+      "currentSha256": "22f93752006209ec303931e08a696605a53e5042208195b94a30830c83a674f9",
+      "edits": [
+        {
+          "current": "import { publicParameterNames } from \"../../binding-ir/public-parameters.mjs\";\nimport { editorOverview, constraints } from \"../../binding-ir/editor-docs.mjs\";\n",
+          "previous": "",
+          "start": 1193
+        },
+        {
+          "current": "\tif(refinement.kind === \"fin\")\n\t{\n\t\tif(!parameters.reject) return finLeaf(value, refinement.bound, name, path);\n\t\treturn `{ lean_object *bound = lean_cstr_to_nat(${q(refinement.bound)}); int below = lean_nat_lt(${value}, bound); lean_dec(bound);\n      if (!below) ${parameters.reject(name, path, refinement)} }`;\n\t}\n",
+          "previous": "\tif(refinement.kind === \"fin\") return finLeaf(value, refinement.bound, name, path);\n",
+          "start": 27936
+        },
+        {
+          "current": "\t\tif(parameters.reject) return `if (!lean_nat_lt(${value}, ${bound})) ${parameters.reject(name, path, refinement)}`;\n",
+          "previous": "",
+          "start": 28557
+        },
+        {
+          "current": "\t\tif(path.reject) return `${retain(type, current)} if (!${validator}(${current})) ${path.reject(name, currentPath, tree)}`;\n",
+          "previous": "",
+          "start": 34372
+        },
+        {
+          "current": "      ${structuralConstructorGuard(field.type, tree, local, symbol + `_${index}`, name, depth + 1, { ...path, format: path.format + `.${field.name}` })}`;\n",
+          "previous": "      ${structuralConstructorGuard(field.type, tree, local, symbol + `_${index}`, name, depth + 1, { format: path.format + `.${field.name}`, indices: path.indices })}`;\n",
+          "start": 35478
+        },
+        {
+          "current": "      ${structuralConstructorGuard(field.type, tree, local, symbol + suffix, name, depth + 1, { ...path, format: path.format + segment })}`;\n",
+          "previous": "      ${structuralConstructorGuard(field.type, tree, local, symbol + suffix, name, depth + 1, { format: path.format + segment, indices: path.indices })}`;\n",
+          "start": 36153
+        },
+        {
+          "current": "\tconst child = (index, expression, segment, indices = path.indices) => structuralConstructorGuard(type.arguments?.[index] ?? type.element, refinement.arguments[index], expression, `${symbol}_${index}`, name, depth + 1, { ...path, format: path.format + segment, indices });\n",
+          "previous": "\tconst child = (index, expression, segment, indices = path.indices) => structuralConstructorGuard(type.arguments?.[index] ?? type.element, refinement.arguments[index], expression, `${symbol}_${index}`, name, depth + 1, { format: path.format + segment, indices });\n",
+          "start": 36980
+        },
+        {
+          "current": "// The checked XS entry point reports the failed guard directly. Never parse\n// croak text: conversion, budget, and interpreter errors must stay exceptions.\nconst checkedRejection = (model, declaration, names) => (name, path, tree) => {\n\tconst labels = declaration.source.extensions[\"lean-lang.org/rejections\"] ?? [];\n\tconst label = labels.find(entry => entry.constructor === tree.constructor);\n\tconst fin = tree.kind === \"fin\" || tree.kind === \"fin-parameter\";\n\tconst code = fin ? \"validation.fin\" : label?.code ?? \"validation.rejected\";\n\tconst text = value => `newSVpv(${q(value)}, 0)`;\n\tconst parts = [text(name)];\n\tlet slot = 0;\n\tfor(const [, field, index] of path.format.matchAll(/\\.(\\w+)|(\\[%zu\\])|\\?/gu))\n\t\tparts.push(index ? `newSVuv(${path.indices[slot++]})` : field && /^\\d+$/u.test(field) ? `newSVuv(${field})` : text(field ?? \"some\"));\n\tif(label?.field) parts.push(text(label.field));\n\tconst parameter = tree.kind === \"fin\" ? [\"bound\", tree.bound] : tree.kind === \"fin-parameter\" ? [\"boundParameter\", names[tree.parameter]] : null;\n\treturn `{\n      HV *issue = newHV(), *params = newHV();\n      AV *path = newAV();\n      ${parts.map(part => `av_push(path, ${part});`).join(\" \")}\n      ${parameter ? `hv_stores(params, ${q(parameter[0])}, ${text(parameter[1])});` : \"\"}\n      hv_stores(issue, \"code\", ${text(code)});\n      hv_stores(issue, \"path\", newRV_noinc((SV *)path));\n      hv_stores(issue, \"parameters\", newRV_noinc((SV *)params));\n      SV *error = sv_bless(newRV_noinc((SV *)issue), gv_stashpv(\"${model.moduleName}::Checked::Error\", GV_ADD));\n      LBP_LEAVE();\n      ST(0) = sv_2mortal(error);\n      XSRETURN(1);\n    }`;\n};\nconst publicXsub = (name, symbol, parameters, result, refinements, names, finish, reject = null) => {\n",
+          "previous": "const publicXsub = (name, symbol, parameters, result, refinements, names, finish) => {\n",
+          "start": 38796
+        },
+        {
+          "current": "\t\tvalues: parameters.map((_, index) => `a${index}`), names, reject\n",
+          "previous": "\t\tvalues: parameters.map((_, index) => `a${index}`), names\n",
+          "start": 40706
+        },
+        {
+          "current": "\t\t\t\t, `a${index}`, `${symbol}_refinement_${index}`, names[index], 0, { format: \"\", indices: [], reject }))];\n",
+          "previous": "\t\t\t\t, `a${index}`, `${symbol}_refinement_${index}`, names[index]))];\n",
+          "start": 41255
+        },
+        {
+          "current": "\tif(reject) return `\nvoid\n${name}(...)\n  PPCODE:\n    if (items != ${parameters.length}) croak(\"${name} expects ${parameters.length} arguments\");\n    lbp_check_interpreter(aTHX);\n    lbp_component_ready(aTHX);\n    LBP_ENTER();\n    ${parameters.map((type, i) => `${nativeCType(type)} a${i} = ${read(type)}(aTHX_ scope, ST(${i}));`).join(\"\\n    \")}\n    ${guards.join(\"\\n    \")}\n    AV *snapshot = newAV();\n    SV *out = sv_2mortal(newRV_noinc((SV *)snapshot));\n    ${parameters.map((type, i) => `av_push(snapshot, SvREFCNT_inc(${write(type)}(aTHX_ scope, a${i})));`).join(\"\\n    \")}\n    lbp_component_ready(aTHX);\n    SvREFCNT_inc(out);\n    LBP_LEAVE();\n    ST(0) = sv_2mortal(out);\n    XSRETURN(1);\n`;\n",
+          "previous": "",
+          "start": 41602
+        },
+        {
+          "current": "const perlSlots = declaration => publicParameterNames(declaration, raw => {\n\tconst name = raw.replace(/[^a-zA-Z0-9_]/gu, \"_\");\n\treturn /^[A-Za-z]/u.test(name) ? name : \"arg_\" + name;\n});\nconst perlCheckedApi = (model, checked) => {\n\tconst ns = model.moduleName + \"::Checked\";\n\treturn [`package ${ns}::Error;`\n\t\t, \"sub code { $_[0]->{code} }\"\n\t\t, \"sub path { $_[0]->{path} }\"\n\t\t, \"sub parameters { $_[0]->{parameters} }\"\n\t\t, `package ${ns}::Inputs;`, \"sub CLONE_SKIP { 1 }\", `package ${ns};`\n\t\t, \"use Hash::Util::FieldHash qw(fieldhash);\"\n\t\t, ...checked.map(({ item: { publicName: fn } }) => `{\n  fieldhash my %inputs;\n  sub try_${fn} {\n    die \"try_${fn} expects list context\\\\n\" unless wantarray;\n    my $copy = _prepare_${fn}(@_);\n    return (undef, $copy) if ref($copy) eq '${ns}::Error';\n    my $token = bless \\\\do { my $slot }, '${ns}::Inputs';\n    $inputs{$token} = $copy;\n    return ($token, undef);\n  }\n  sub check_${fn} {\n    my ($token, $error) = try_${fn}(@_);\n    die $error if defined $error;\n    return $token;\n  }\n  sub call_${fn} {\n    die \"expected checked inputs for ${fn}\\\\n\"\n      unless @_ == 1 && ref($_[0]) eq '${ns}::Inputs' && exists $inputs{$_[0]};\n    return ${model.moduleName}::${fn}(@{$inputs{$_[0]}});\n  }\n}`)];\n};\n\n",
+          "previous": "",
+          "start": 46861
+        },
+        {
+          "current": "\tconst api = model.exports.map(item => {\n\t\t// Older low-level models have only positional XS slots. Don't invent\n\t\t// source names or attach a different export's documentation to them.\n\t\tconst declaration = model.bindingIr.declarations.find(d => d.id === `lean:${item.name}`);\n\t\tconst names = declaration ? perlSlots(declaration) : null;\n\t\tif(names && names.length !== item.parameters.length)\n\t\t\tthrow new TypeError(\"Mismatched Perl signature for \" + item.name);\n\t\tconst checked = names && item.refinements?.parameters.some(Boolean)\n\t\t\t&& item.parameters.every(p => ![\"resource\", \"callback\"].includes(p.type.kind));\n\t\treturn { item, declaration, names, checked };\n\t});\n\tconst checked = api.filter(operation => operation.checked);\n\tif(checked.length && model.types.some(t => t.name?.split(\".\").at(-1) === \"Checked\"))\n\t\tthrow new TypeError(\"Perl class name collision: \" + model.moduleName + \"::Checked\");\n",
+          "previous": "",
+          "start": 48613
+        },
+        {
+          "current": "\tif(checked.length) lines.push(`MODULE = ${model.moduleName}    PACKAGE = ${model.moduleName}::Checked`, \"\");\n\tfor(const { item, declaration, names } of checked)\n\t\tlines.push(publicXsub(\"_prepare_\" + item.publicName, item.symbol, item.parameters.map(p => p.type),\n\t\t\titem.result, item.refinements, names, finish, checkedRejection(model, declaration, names)));\n",
+          "previous": "",
+          "start": 54970
+        },
+        {
+          "current": "\tif(checked.length) pm.push(...perlCheckedApi(model, checked));\n",
+          "previous": "",
+          "start": 56076
+        },
+        {
+          "current": "\tif(api.some(op => op.names)) pm.splice(pm.indexOf(\"=head1 NAME\"), 0, \"\", \"=encoding utf8\", \"\");\n\tfor(const { item, declaration, names, checked: available } of api)\n",
+          "previous": "\tfor(const item of model.exports)\n",
+          "start": 57962
+        },
+        {
+          "current": "\t\tif(names)\n\t\t{\n\t\t\tconst args = names.map(n => \"$\" + n).join(\", \");\n\t\t\tconst fn = item.publicName;\n\t\t\tpm.push(`    ${model.moduleName}::${fn}(${args})`, \"\");\n\t\t\tfor(const line of editorOverview(model.bindingIr, declaration, names))\n\t\t\t\tif(line) pm.push(line.replace(/^=/u, \"E<61>\"), \"\");\n\t\t\tfor(const [i, slot] of names.entries())\n\t\t\t\tfor(const rule of constraints(item.refinements?.parameters[i], names, slot)) pm.push(rule + \".\", \"\");\n\t\t\tif(available) pm.push(`    my ($inputs, $error) = ${model.moduleName}::Checked::try_${fn}(${args});`\n\t\t\t\t, `    my $result = ${model.moduleName}::Checked::call_${fn}($inputs) unless $error;`, \"\"\n\t\t\t\t, `Use C<check_${fn}> instead of C<try_${fn}> to throw the error. The check copies the arguments without calling the operation. The call uses this private copy. A rejection has C<code>, C<path>, and C<parameters> methods. Invalid Perl representations still throw exceptions.`, \"\");\n\t\t}\n",
+          "previous": "",
+          "start": 58235
+        }
+      ],
+      "path": "src/backends/perl/generate.mjs",
+      "previousSha256": "c2c0f159b6b42f56bf20f8b563a9c44a56781205186e64377f401fe6cf268954"
     },
     {
       "currentSha256": "58f468f087705b289c37b6021bb110fcc78aaf34f87faf8977b35f31c7efd840",

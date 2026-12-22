@@ -920,6 +920,62 @@ A Lean `Subtype` parameter or result over a primitive base, such as `{ value : S
 
 Ordinary-source packages have [installed checks](../evidence/perl-refinements-20261009.md) for `String`, `Nat`, `Int`, `ByteArray`, and `UInt32` on Perl 5.36.3 and 5.38.2, threaded and unthreaded. These checks include rejection, normalization, recovery, and a full rerun after moving the installed package. Reviewed packages have the separate twelve-export acceptance described above.
 
+### Check an interval before using it
+
+An interval has two endpoints. Lean accepts it if the first endpoint is
+less than or equal to the second. With the example `LeanBridge::Intervals`
+distribution installed, try measuring a row of intervals:
+
+```perl
+use strict;
+use warnings;
+use Math::BigInt;
+use LeanBridge::Intervals;
+
+my $item = LeanBridge::Intervals::Interval->new(
+    lo => Math::BigInt->new(3), hi => Math::BigInt->new(10)
+);
+my $rows = [[$item]];
+my ($inputs, $error) = LeanBridge::Intervals::Checked::try_widths($rows);
+die $error->code if $error;
+
+$item->hi->badd(10);
+print LeanBridge::Intervals::Checked::call_widths($inputs)->[0][0], "\n"; # 7
+print LeanBridge::Intervals::widths($rows)->[0][0], "\n";               # 17
+```
+
+`try_widths` checks the endpoints and saves a private copy. It doesn’t
+measure anything. The later edit changes what the ordinary call sees,
+but `call_widths` still uses the original endpoints. You can reuse
+`$inputs` with `call_widths`, but you can’t pass it to `call_width`.
+
+Reverse the endpoints and put the interval in the second row:
+
+```perl
+use LeanBridge::Intervals;
+use Math::BigInt;
+
+my $bad = LeanBridge::Intervals::Interval->new(
+    lo => Math::BigInt->new(10), hi => Math::BigInt->new(3)
+);
+my ($inputs, $error) = LeanBridge::Intervals::Checked::try_widths([[], [$bad]]);
+print $error->code, ": ", join(".", @{$error->path}), "\n" if $error;
+```
+
+The output is `interval.reversed: rows.1.0.hi`. Array indices start at
+zero, so the last endpoint of the first interval in the second row needs
+attention. The library author chose the code and field. Your application
+chooses what to tell the user.
+
+Use `check_widths` to throw the same error instead. Passing the wrong Perl
+representation, such as a string instead of a `Math::BigInt`, throws an
+exception even with `try_widths`.
+
+Run `perldoc LeanBridge::Intervals` to read the installed signatures and
+theorems. Three theorems describe which inputs `Intervals.make` accepts
+and what it preserves. `Intervals.distance` describes the calculation
+that runs afterward.
+
 ### Checked records
 
 A Lean record can carry proofs relating its runtime fields. Pass only those

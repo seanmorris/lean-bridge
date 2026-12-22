@@ -255,6 +255,10 @@ show how Lean uses your own classes. You can also
 [read a theorem in an installed gem](consume/ruby.md#read-a-theorem-without-calling-lean)
 without loading the native extension.
 
+The [Perl interval example](consume/perl.md#check-an-interval-before-using-it)
+shows how to find a rejected endpoint in a nested array and reuse checked
+inputs after editing the original data.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

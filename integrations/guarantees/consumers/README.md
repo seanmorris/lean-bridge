@@ -918,6 +918,30 @@ The [worker client](workers.rb) checks that the callback runs on the original
 fiber, receives the same box, and cannot run after the binding ends. Compare
 the [installed results](ruby-hosts-evidence.json).
 
+## Check intervals in Perl
+
+Set `LEAN_BRIDGE_PERLS` to a JSON array of four absolute paths to Perl:
+5.36.3 threaded, 5.36.3 unthreaded, 5.38.2 threaded, and 5.38.2 unthreaded,
+in that order. Run from the repository root with a new output directory:
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/perl-intervals
+node "$clients/build.mjs" "$out" cpan intervals
+node "$clients/cpan.mjs" "$out"
+```
+
+The runner verifies both receipts, installs the runtime and component with
+`Makefile.PL` in prebuilt-only mode, and moves each installation before
+running the [caller](intervals.pl) and the [guide examples](../../../docs/consume/perl.md#check-an-interval-before-using-it).
+The installed help calls the first argument `value` in the ordinary package
+and `interval` in the reviewed package. Both report the same nested field
+when a row contains a reversed interval.
+
+Compare the [installed results](perl-intervals-evidence.json). These local
+Linux x86-64 builds used `LEAN_BRIDGE_PERL_TEST_GLIBC_FLOOR=2.36` to test on
+glibc 2.36. This test setting does not change the release default of 2.38.
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

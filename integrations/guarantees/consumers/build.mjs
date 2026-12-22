@@ -35,9 +35,9 @@ const nativePins = {
 };
 const root = resolve(process.argv[2]);
 const target = process.argv[3] ?? "npm";
-const native = ["cargo", "c", "cpp", "php-native", "maven", "nuget", "pypi", "rubygems"].includes(target);
+const native = ["cargo", "c", "cpp", "php-native", "maven", "nuget", "pypi", "rubygems", "cpan"].includes(target);
 if(!native && target !== "npm" && target !== "php-wasm")
-	throw new TypeError("Expected npm, php-native, php-wasm, cargo, c, cpp, maven, nuget, pypi, or rubygems");
+	throw new TypeError("Expected npm, php-native, php-wasm, cargo, c, cpp, maven, nuget, pypi, rubygems, or cpan");
 await mkdir(root);
 const owned = {
 	borrow: [ownedRustBorrowSource, ownedRustBorrowConfiguration, ownedRustBorrowReviewedIr]
@@ -53,6 +53,7 @@ const supported = [...examples];
 if(["cargo", "c", "cpp"].includes(target) && !handoff) supported.push("dials");
 if(target === "c" && !handoff) supported.push("pulse", "capacity", "parties");
 if(target === "rubygems") supported.push("capacity", "parties", "bounds", "recursive", "mutualcheckedrecords", "structured");
+if(target === "cpan") supported.push("capacity", "parties", "bounds");
 const effects = ["timers", "counting", "retained"];
 if(target === "rubygems") supported.push(...effects);
 const pythonMeters = ["rack", "closures", "meters"];
@@ -393,7 +394,9 @@ for(const route of ["ordinary", "reviewed"])
 		{
 			config ??= await read(join(projectRoot, configPath));
 			const prefix = target === "maven" ? "org.leanbridge:" : target === "php-native" ? "example/" : target === "pypi" && effects.includes(name) ? "lean-" : "";
-			config.targets = { [target]: { name: prefix + name, version: "1.0.0" } };
+			config.targets = { [target]: target === "cpan"
+				? { module: "LeanBridge::" + name[0].toUpperCase() + name.slice(1), version: "1.000" }
+				: { name: prefix + name, version: "1.0.0" } };
 		}
 		if(target === "php-wasm")
 		{

@@ -15,6 +15,8 @@ import { renderPerlDefault } from "./default-value.mjs";
 import { perlStringLiteral } from "./naming.mjs";
 import { nativeFinBoundPaths } from "../native/fin-refinements.mjs";
 import { constructorRefinementLeaves } from "../../build/component-refinements.mjs";
+import { publicParameterNames } from "../../binding-ir/public-parameters.mjs";
+import { editorOverview, constraints } from "../../binding-ir/editor-docs.mjs";
 
 const q = JSON.stringify;
 const read = type => `lb_read_${nativeTypeKey(type)}`;
@@ -427,13 +429,19 @@ const dependentFinLeaf = (value, bound, name, boundName, path) => {
 // element's path and the leaf's own bound.
 const finGuard = (type, refinement, value, name, depth = 0, path = { format: "", indices: [] }, parameters = { values: [], names: [] }) => {
 	if(type.kind === "alias") return finGuard(type.target, refinement, value, name, depth, path, parameters);
-	if(refinement.kind === "fin") return finLeaf(value, refinement.bound, name, path);
+	if(refinement.kind === "fin")
+	{
+		if(!parameters.reject) return finLeaf(value, refinement.bound, name, path);
+		return `{ lean_object *bound = lean_cstr_to_nat(${q(refinement.bound)}); int below = lean_nat_lt(${value}, bound); lean_dec(bound);
+      if (!below) ${parameters.reject(name, path, refinement)} }`;
+	}
 	if(refinement.kind === "fin-parameter")
 	{
 		const bound = parameters.values[refinement.parameter];
 		const boundName = parameters.names[refinement.parameter];
 		if(typeof bound !== "string" || typeof boundName !== "string")
 			throw new TypeError(`${name}: dependent Fin has no earlier Nat parameter`);
+		if(parameters.reject) return `if (!lean_nat_lt(${value}, ${bound})) ${parameters.reject(name, path, refinement)}`;
 		return dependentFinLeaf(value, bound, name, boundName, path);
 	}
 	if(refinement.kind === "array" || refinement.kind === "list")
@@ -501,6 +509,7 @@ const structuralConstructorGuard = (type, refinement, value, symbol, name, depth
 	if(!constructorRefinementLeaves(refinement, type).length) return "";
 	if(type.kind === "alias") return structuralConstructorGuard(type.target, refinement, value, symbol, name, depth, path);
 	const leaf = (tree, current, validator, currentPath = path) => {
+		if(path.reject) return `${retain(type, current)} if (!${validator}(${current})) ${path.reject(name, currentPath, tree)}`;
 		const suffix = ` was rejected by ${tree.constructor}`;
 		const message = currentPath.format ? [q(`%s${currentPath.format}${suffix}`), q(name), ...currentPath.indices.map(index => `(size_t)${index}`)].join(", ") : `"%s", ${q(name + suffix)}`;
 		return `${retain(type, current)} if (!${validator}(${current})) croak(${message});`;
@@ -514,7 +523,7 @@ const structuralConstructorGuard = (type, refinement, value, symbol, name, depth
 			const field = type.fields[index], local = `v${depth}_${index}`;
 			const call = `lb_t${nativeTypeKey(type)}_get${index}(${value})`;
 			return `lean_inc(${value}); ${nativeCType(field.type)} ${local} = ${nativeObjectType(field.type) ? keep(call) : call};
-      ${structuralConstructorGuard(field.type, tree, local, symbol + `_${index}`, name, depth + 1, { format: path.format + `.${field.name}`, indices: path.indices })}`;
+      ${structuralConstructorGuard(field.type, tree, local, symbol + `_${index}`, name, depth + 1, { ...path, format: path.format + `.${field.name}` })}`;
 		}).filter(Boolean);
 		return `{ ${[...nested, leaf(refinement, value, symbol)].join("\n      ")} }`;
 	}
@@ -524,7 +533,7 @@ const structuralConstructorGuard = (type, refinement, value, symbol, name, depth
 			if(!constructorRefinementLeaves(tree, field.type).length) return "";
 			const local = `v${depth}${suffix}`, call = `lb_t${nativeTypeKey(type)}_get${suffix.slice(1)}(${value})`;
 			return `lean_inc(${value}); ${nativeCType(field.type)} ${local} = ${nativeObjectType(field.type) ? keep(call) : call};
-      ${structuralConstructorGuard(field.type, tree, local, symbol + suffix, name, depth + 1, { format: path.format + segment, indices: path.indices })}`;
+      ${structuralConstructorGuard(field.type, tree, local, symbol + suffix, name, depth + 1, { ...path, format: path.format + segment })}`;
 		};
 		if(type.kind === "record") return `{ ${type.fields.map((field, index) => project(field, refinement.arguments[index], `_${index}`, `.${field.name}`)).filter(Boolean).join("\n      ")} }`;
 		const cases = type.cases.map((branch, index) => {
@@ -534,7 +543,7 @@ const structuralConstructorGuard = (type, refinement, value, symbol, name, depth
 		return `{ lean_inc(${value}); uint32_t t${depth} = lb_t${nativeTypeKey(type)}_tag(${value});
       ${cases.join(" else ")} }`;
 	}
-	const child = (index, expression, segment, indices = path.indices) => structuralConstructorGuard(type.arguments?.[index] ?? type.element, refinement.arguments[index], expression, `${symbol}_${index}`, name, depth + 1, { format: path.format + segment, indices });
+	const child = (index, expression, segment, indices = path.indices) => structuralConstructorGuard(type.arguments?.[index] ?? type.element, refinement.arguments[index], expression, `${symbol}_${index}`, name, depth + 1, { ...path, format: path.format + segment, indices });
 	if(["array", "list"].includes(type.kind))
 	{
 		const items = type.kind === "list" ? `items${depth}` : value, index = `k${depth}`, element = `e${depth}`;
@@ -554,17 +563,64 @@ const structuralConstructorGuard = (type, refinement, value, symbol, name, depth
 	if(type.kind === "result") return `{ lean_inc(${value}); if (lb_t${nativeTypeKey(type)}_has(${value})) { ${project(0)} } else { ${project(1)} } }`;
 	throw new TypeError(`${name}: unsupported structural constructor transport`);
 };
-const publicXsub = (name, symbol, parameters, result, refinements, names, finish) => {
+// The checked XS entry point reports the failed guard directly. Never parse
+// croak text: conversion, budget, and interpreter errors must stay exceptions.
+const checkedRejection = (model, declaration, names) => (name, path, tree) => {
+	const labels = declaration.source.extensions["lean-lang.org/rejections"] ?? [];
+	const label = labels.find(entry => entry.constructor === tree.constructor);
+	const fin = tree.kind === "fin" || tree.kind === "fin-parameter";
+	const code = fin ? "validation.fin" : label?.code ?? "validation.rejected";
+	const text = value => `newSVpv(${q(value)}, 0)`;
+	const parts = [text(name)];
+	let slot = 0;
+	for(const [, field, index] of path.format.matchAll(/\.(\w+)|(\[%zu\])|\?/gu))
+		parts.push(index ? `newSVuv(${path.indices[slot++]})` : field && /^\d+$/u.test(field) ? `newSVuv(${field})` : text(field ?? "some"));
+	if(label?.field) parts.push(text(label.field));
+	const parameter = tree.kind === "fin" ? ["bound", tree.bound] : tree.kind === "fin-parameter" ? ["boundParameter", names[tree.parameter]] : null;
+	return `{
+      HV *issue = newHV(), *params = newHV();
+      AV *path = newAV();
+      ${parts.map(part => `av_push(path, ${part});`).join(" ")}
+      ${parameter ? `hv_stores(params, ${q(parameter[0])}, ${text(parameter[1])});` : ""}
+      hv_stores(issue, "code", ${text(code)});
+      hv_stores(issue, "path", newRV_noinc((SV *)path));
+      hv_stores(issue, "parameters", newRV_noinc((SV *)params));
+      SV *error = sv_bless(newRV_noinc((SV *)issue), gv_stashpv("${model.moduleName}::Checked::Error", GV_ADD));
+      LBP_LEAVE();
+      ST(0) = sv_2mortal(error);
+      XSRETURN(1);
+    }`;
+};
+const publicXsub = (name, symbol, parameters, result, refinements, names, finish, reject = null) => {
 	const refined = (refinements?.parameters ?? []).map((refinement, index) => [refinement, index]).filter(([refinement]) => refinement);
 	const parameterContext = {
-		values: parameters.map((_, index) => `a${index}`), names
+		values: parameters.map((_, index) => `a${index}`), names, reject
 	};
 	const guards = [
 		...refined.map(([refinement, index]) => [finOnly(refinement), index]).filter(([refinement]) => refinement).map(([refinement, index]) => finGuard(parameters[index], refinement, `a${index}`, names[index], 0, { format: "", indices: [] }, parameterContext))
 		, ...refined.filter(([refinement, index]) => constructorRefinementLeaves(refinement, parameters[index]).length)
 			.map(([refinement, index]) => structuralConstructorGuard(parameters[index], refinement
-				, `a${index}`, `${symbol}_refinement_${index}`, names[index]))];
+				, `a${index}`, `${symbol}_refinement_${index}`, names[index], 0, { format: "", indices: [], reject }))];
 	const rejection = refined.some(([refinement, index]) => constructorRefinementLeaves(refinement, parameters[index]).length) ? "Lean rejected an argument outside its checked refinement" : "Lean rejected an argument outside its Fin bound";
+	if(reject) return `
+void
+${name}(...)
+  PPCODE:
+    if (items != ${parameters.length}) croak("${name} expects ${parameters.length} arguments");
+    lbp_check_interpreter(aTHX);
+    lbp_component_ready(aTHX);
+    LBP_ENTER();
+    ${parameters.map((type, i) => `${nativeCType(type)} a${i} = ${read(type)}(aTHX_ scope, ST(${i}));`).join("\n    ")}
+    ${guards.join("\n    ")}
+    AV *snapshot = newAV();
+    SV *out = sv_2mortal(newRV_noinc((SV *)snapshot));
+    ${parameters.map((type, i) => `av_push(snapshot, SvREFCNT_inc(${write(type)}(aTHX_ scope, a${i})));`).join("\n    ")}
+    lbp_component_ready(aTHX);
+    SvREFCNT_inc(out);
+    LBP_LEAVE();
+    ST(0) = sv_2mortal(out);
+    XSRETURN(1);
+`;
 	const invoke = `${symbol}(${parameters.map((_, i) => `a${i}`).join(", ") || "lean_box(0)"})`;
 	// A guarded adapter returns Option: none is a rejected refinement, some holds the boxed result.
 	const call = guards.length ? `lean_object *checked = ${invoke};
@@ -652,6 +708,41 @@ export const validatePerlModel = model => {
 	return branches;
 };
 
+const perlSlots = declaration => publicParameterNames(declaration, raw => {
+	const name = raw.replace(/[^a-zA-Z0-9_]/gu, "_");
+	return /^[A-Za-z]/u.test(name) ? name : "arg_" + name;
+});
+const perlCheckedApi = (model, checked) => {
+	const ns = model.moduleName + "::Checked";
+	return [`package ${ns}::Error;`
+		, "sub code { $_[0]->{code} }"
+		, "sub path { $_[0]->{path} }"
+		, "sub parameters { $_[0]->{parameters} }"
+		, `package ${ns}::Inputs;`, "sub CLONE_SKIP { 1 }", `package ${ns};`
+		, "use Hash::Util::FieldHash qw(fieldhash);"
+		, ...checked.map(({ item: { publicName: fn } }) => `{
+  fieldhash my %inputs;
+  sub try_${fn} {
+    die "try_${fn} expects list context\\n" unless wantarray;
+    my $copy = _prepare_${fn}(@_);
+    return (undef, $copy) if ref($copy) eq '${ns}::Error';
+    my $token = bless \\do { my $slot }, '${ns}::Inputs';
+    $inputs{$token} = $copy;
+    return ($token, undef);
+  }
+  sub check_${fn} {
+    my ($token, $error) = try_${fn}(@_);
+    die $error if defined $error;
+    return $token;
+  }
+  sub call_${fn} {
+    die "expected checked inputs for ${fn}\\n"
+      unless @_ == 1 && ref($_[0]) eq '${ns}::Inputs' && exists $inputs{$_[0]};
+    return ${model.moduleName}::${fn}(@{$inputs{$_[0]}});
+  }
+}`)];
+};
+
 /**
  * Generate public functions and private XS converters from canonical native metadata.
  *
@@ -661,6 +752,20 @@ export const validatePerlModel = model => {
 export const generatePerlBindingPackage = (model, receipt) => {
 	if(model.copiedGraph) return (model.copiedGraph.callbacks ? generateCallablePerlGraphPackage : generateCopiedPerlGraphPackage)(model, receipt);
 	const branches = validatePerlModel(model);
+	const api = model.exports.map(item => {
+		// Older low-level models have only positional XS slots. Don't invent
+		// source names or attach a different export's documentation to them.
+		const declaration = model.bindingIr.declarations.find(d => d.id === `lean:${item.name}`);
+		const names = declaration ? perlSlots(declaration) : null;
+		if(names && names.length !== item.parameters.length)
+			throw new TypeError("Mismatched Perl signature for " + item.name);
+		const checked = names && item.refinements?.parameters.some(Boolean)
+			&& item.parameters.every(p => !["resource", "callback"].includes(p.type.kind));
+		return { item, declaration, names, checked };
+	});
+	const checked = api.filter(operation => operation.checked);
+	if(checked.length && model.types.some(t => t.name?.split(".").at(-1) === "Checked"))
+		throw new TypeError("Perl class name collision: " + model.moduleName + "::Checked");
 	const aliases = perlCopiedAliases(model);
 	const recoveredCallbacks = model.types.some(type => callbackNeedsRecovery(model, type));
 	const hostTrampolines = model.types.filter(type => type.kind === "callback"
@@ -752,6 +857,10 @@ _callback_${type.key}(...)
 				, ["closure", ...type.parameters.map((_, index) => `arg${index}`)], finish));
 	}
 	lines.push(`BOOT:\n  lbp_check_interpreter(aTHX);\n  extern lean_object *${receipt.initializer}(uint8_t);\n  if (!lean_bridge_native_component_initialize(${q(`${model.component.id}:${receipt.nativeLibrary.sha256}`)}, (lean_bridge_native_initializer)${receipt.initializer})) croak("Lean component initialization failed");\n`);
+	if(checked.length) lines.push(`MODULE = ${model.moduleName}    PACKAGE = ${model.moduleName}::Checked`, "");
+	for(const { item, declaration, names } of checked)
+		lines.push(publicXsub("_prepare_" + item.publicName, item.symbol, item.parameters.map(p => p.type),
+			item.result, item.refinements, names, finish, checkedRejection(model, declaration, names)));
 	const pm = [`package ${model.moduleName};`
 		, "use strict;"
 		, "use warnings;"
@@ -767,6 +876,7 @@ _callback_${type.key}(...)
 		, "sub false () { !!0 }"
 		, "sub CLONE_SKIP { 1 }"
 		, ""];
+	if(checked.length) pm.push(...perlCheckedApi(model, checked));
 	if(recoveredCallbacks || resourceDescriptors) pm.push(...callbackClass(model));
 	for(const branch of branches)
 	{
@@ -802,9 +912,23 @@ _callback_${type.key}(...)
 	}
 	pm.push(...perlVariantClasses(model));
 	pm.push("1;", "", "__END__", "=head1 NAME", "", `${model.moduleName} - Generated functions from ${model.component.name}`, "", "=head1 API", "");
-	for(const item of model.exports)
+	if(api.some(op => op.names)) pm.splice(pm.indexOf("=head1 NAME"), 0, "", "=encoding utf8", "");
+	for(const { item, declaration, names, checked: available } of api)
 	{
 		pm.push(`=head2 ${item.publicName}`, "", `Calls C<${item.name}> in the compiled Lean component.`, "");
+		if(names)
+		{
+			const args = names.map(n => "$" + n).join(", ");
+			const fn = item.publicName;
+			pm.push(`    ${model.moduleName}::${fn}(${args})`, "");
+			for(const line of editorOverview(model.bindingIr, declaration, names))
+				if(line) pm.push(line.replace(/^=/u, "E<61>"), "");
+			for(const [i, slot] of names.entries())
+				for(const rule of constraints(item.refinements?.parameters[i], names, slot)) pm.push(rule + ".", "");
+			if(available) pm.push(`    my ($inputs, $error) = ${model.moduleName}::Checked::try_${fn}(${args});`
+				, `    my $result = ${model.moduleName}::Checked::call_${fn}($inputs) unless $error;`, ""
+				, `Use C<check_${fn}> instead of C<try_${fn}> to throw the error. The check copies the arguments without calling the operation. The call uses this private copy. A rejection has C<code>, C<path>, and C<parameters> methods. Invalid Perl representations still throw exceptions.`, "");
+		}
 		const bounds = perlFinBounds(model, item);
 		if(bounds) pm.push(`Checked Lean ${bounds.includes(" checked by ") || bounds.includes("proof-backed record") ? "refinements" : "Fin bounds"}: ${bounds}.`, "");
 		if(aliases.length) pm.push(perlAliasApiDocs(model, item), "");
