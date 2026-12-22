@@ -210,14 +210,18 @@ public readonly record struct Result<T, E>
 `;
 export const copiedCompoundTypes = copiedOptionType + "\n" + copiedResultType;
 
-/** C# scoped scratch allocation. Native results use their own generated clear functions. */
-export const copiedScope = `internal sealed unsafe class Scope : IDisposable
+/**
+ * C# scoped scratch allocation. Native results use their own generated clear functions.
+ *
+ * @param checked - Keep the copy limit distinct from invalid host values during preflight.
+ */
+export const copiedScope = checked => `internal sealed unsafe class Scope : IDisposable
 {
     private readonly global::System.Collections.Generic.List<nint> allocations = new();
-    private int remaining = 16 * 1024 * 1024;
+    private int remaining = 16 * 1024 * 1024;${checked ? "\n    internal bool OverBudget { get; private set; }" : ""}
     internal void Charge(int count, int width)
     {
-        if (count < 0 || width <= 0 || count > remaining / width) throw new ArgumentException("Lean Bridge copy budget exceeded (16 MiB per call)");
+        if (count < 0 || width <= 0 || count > remaining / width) ${checked ? "{ OverBudget = true; " : ""}throw new ArgumentException("Lean Bridge copy budget exceeded (16 MiB per call)");${checked ? " }" : ""}
         remaining -= count * width;
     }
     internal nint Allocate(int count, int width, int chargeWidth = 0)

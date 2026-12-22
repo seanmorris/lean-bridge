@@ -4,6 +4,7 @@
  * @file
  */
 import { hashBindingIr } from "../../binding-ir/canonical.mjs";
+import { checkedDotnet, namedDotnetCall, dotnetEditorDocs } from "./checked.mjs";
 import { verifiedDotnetAssets } from "./verified-assets.mjs";
 import { compileCopiedDotnetModel } from "./copied-model.mjs";
 import { copiedConversions, copiedNativeTypes, copiedScope, copiedCompoundTypes } from "./copied-conversions.mjs";
@@ -62,7 +63,7 @@ const loader = evidence => `    static Native() => NativeLibrary.SetDllImportRes
 ${verifiedDotnetAssets(evidence)}
     }`;
 
-const runtimeSource = (model, evidence) => {
+const runtimeSource = (model, evidence, checked) => {
 	const { surface } = model;
 	return `using System;
 using System.IO;
@@ -80,7 +81,7 @@ internal struct NativeError
     internal nuint Length;
 }
 
-${copiedScope}
+${copiedScope(Boolean(checked))}
 ${surface.callbacks.size ? dotnetCallableState : ""}
 ${dotnetCallableTypes(model)}
 
@@ -95,7 +96,7 @@ internal static unsafe class Runtime
         throw new LeanBridgeException(status, message);
     }
 ${copiedConversions(model)}
-${dotnetCallableSupport(model)}
+${dotnetCallableSupport(model)}${checked?.methods ?? ""}
 ${surface.functions.map((fn, index) => dotnetNativeCall(model, { name: `Call${index}`, native: `Call${index}`, parameters: fn.declaration.parameters, result: fn.declaration.result })).join("\n")}
 }
 
@@ -105,7 +106,7 @@ internal static class Native
 ${loader(evidence)}
 ${surface.functions.map((fn, index) => `    [DllImport(Library, EntryPoint = "${fn.name}", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
     internal static extern int Call${index}(${fn.declaration.parameters.map((site, n) => { const copy = dotnetValue(model, site.type); return `${copy.aggregate || copy.type?.callable ? "in " : ""}${model.nativeType(copy)} input${n}`; }).concat(returnsUnit(fn) ? [] : [`ref ${dotnetValue(model, fn.declaration.result.type).type?.callable ? "nint" : model.nativeType(dotnetValue(model, fn.declaration.result.type))} output`]).concat("out NativeError error").join(", ")});`).join("\n")}
-${dotnetCallableImports(model)}
+${dotnetCallableImports(model)}${checked?.imports ?? ""}
 ${surface.copies.filter(copy => copy.aggregate).map(copy => `    [DllImport(Library, EntryPoint = "${copy.name}_clear", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
     internal static extern void Clear${copy.index}(ref ${model.nativeType(copy)} value);`).join("\n")}
 }
@@ -120,6 +121,8 @@ ${surface.copies.filter(copy => copy.aggregate).map(copy => `    [DllImport(Libr
  */
 export const renderCopiedDotnetPackage = (model, evidence = null) => {
 	const path = `src/${model.assembly}`, publicFiles = [`${path}/Api.cs`], internalFiles = [`${path}/Runtime.cs`], packageFiles = [`${path}/${model.assembly}.csproj`, "NuGet.Config"];
+	const checked = checkedDotnet(model);
+	const functions = model.surface.functions.map(namedDotnetCall);
 	const files = {
 		[publicFiles[0]]: `namespace ${model.namespace};
 
@@ -142,11 +145,11 @@ ${model.surface.callbacks.size ? dotnetClosurePublic : ""}
 /// <summary>The functions selected by the Lean package author.</summary>
 ${dotnetAliasCatalogDocs(model)}public static class Api
 {
-${model.surface.functions.map((fn, index) => `${dotnetAliasSiteDocs(model, fn.declaration.parameters.map((site, index) => ({ name: fn.parameters[index].name, type: site.type })), fn.declaration.result.type, returnsUnit(fn)).replace(/^\/\/\//gm, "    ///")}${finRemarks(fn, model.ir.types)}    public static ${resultType(model, fn)} ${fn.publicName}(${parameters(model, fn)}) => Interop.Runtime.Call${index}(${args(fn)});
+${functions.map((fn, index) => `${dotnetAliasSiteDocs(model, fn.declaration.parameters.map((site, index) => ({ name: fn.parameters[index].name, type: site.type })), fn.declaration.result.type, returnsUnit(fn)).replace(/^\/\/\//gm, "    ///")}${dotnetEditorDocs(model, fn) ?? finRemarks(fn, model.ir.types)}    public static ${resultType(model, fn)} ${fn.publicName}(${parameters(model, fn)}) => Interop.Runtime.Call${index}(${args(fn)});
 ${defaultOverloads(model, fn, index).join("\n")}`).join("\n")}
 }
 `
-		, [internalFiles[0]]: runtimeSource(model, evidence)
+		, [internalFiles[0]]: runtimeSource(model, evidence, checked)
 		, [packageFiles[0]]: `<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
@@ -167,7 +170,13 @@ ${defaultOverloads(model, fn, index).join("\n")}`).join("\n")}
 		, "NuGet.Config": '<configuration><packageSources><clear /></packageSources></configuration>\n'
 		, "README.md": `# ${model.assembly}\n\nGenerated C# API: ${model.namespace}.Api. Nat and Int use System.Numerics.BigInteger; arrays and byte arrays own copied managed storage. Strings use strict UTF-8 and preserve embedded NUL. Unit parameters use default(Unit); Unit results return void. Native conversions share a 16 MiB per-call copy budget and accept nested arrays/acyclic records up to 32 types deep. Null records, strings and arrays, negative Nat values and invalid UTF-16 fail before invoking Lean. Callbacks use typed Func/Action delegates and borrow the synchronous call. Async delegates are rejected; callback arguments are independent managed copies. Callback exceptions retain identity and their original stack after native cleanup. Returned LeanClosure<TDelegate> values expose Invoke and IsClosed; use using/Dispose to release them. Invocation requires the creating thread; disposal can run on another thread and defers until active invocation finishes. Finalization is a fallback. Retaining Invoke retains the same lease, and all aliases reject after disposal. Calls after fork require a fresh process. The compiled NuGet release includes its runtime and checks native library hashes when loading.\n`
 	};
-	const finFunctions = model.surface.functions.filter(fn => finBounds(fn, model.ir.types));
+	if(checked)
+	{
+		publicFiles.push(`${path}/Checked.cs`);
+		files[publicFiles[1]] = checked.source;
+		files["README.md"] += "\nFor copied inputs with Lean checks, use the Checked namespace. TryCreate checks and saves an independent copy without running the operation. Create throws ValidationException on failure. Call runs the operation on the saved copy. A rejected input has a zero-based argument position and a path of field names and array indexes. Conversion and budget failures are separate from Lean rejections.\n";
+	}
+	const finFunctions = functions.filter(fn => finBounds(fn, model.ir.types));
 	if(finFunctions.length) files["README.md"] += `\n${nativeRefinementReadme(finFunctions.map(fn => fn.declaration), `Lean Fin n parameters and results are System.Numerics.BigInteger values below n. The bundled native library compares each argument with its exact bound, including bounds wider than 64 bits, before any Lean code runs. A negative value throws ArgumentOutOfRangeException, as for Nat; a value at or above its bound throws ArgumentException whose message names the Lean parameter and bound. Fin 0 has no values, so every call to a method taking one is rejected. Results are BigInteger values below their declared bound. ${dependentFin(finFunctions, model.ir.types) ? "A bound listed below as an earlier parameter name, from a Lean signature such as (n : Nat) → Fin n → α, is that argument's value in the same call: both BigInteger arguments are checked as Nat first, and the ArgumentException message names the value and its bound parameter, such as \"arg1 is not below its dependent Fin bound arg0\". " : ""}${nativeFinContainerNote(finFunctions.map(fn => fn.declaration), "NuGet packages", model.ir.types)}`, "NuGet packages", model.ir.types)}\n\n${finFunctions.map(fn => `- ${model.namespace}.Api.${fn.publicName}: ${finBounds(fn, model.ir.types)}`).join("\n")}\n`;
 	files["README.md"] += "\nLean HostNull T uses the direct nullable CLR carrier T?: null is the HostNull null branch and every non-null T is its value branch. HostNull (Option T) is Option<T>?, while Option (HostNull T) is Option<T?>, retaining None, Some(null), and Some(value) as distinct values. Directly nested HostNull is rejected because one CLR null cannot retain both branches. Lean Option uses Option<T>.None or Option<T>.Some(value); default(Option<T>) is None. Except E T uses Result<T, E>.Ok(value) or .Err(error); default(Result<T, E>) is invalid. Branches expose IsSome/Value or IsOk/IsError/Value/Error, and accessing an inactive payload throws. Domain errors return Err; bridge failures throw exceptions. Binary products use C# (A, B) tuples and retain their nesting. These values can nest with arrays and copied records. Null payloads reject unless their declared type is HostNull; a missing option never reads its inactive payload. Returned arrays own independent storage. Compound callable values and resource-containing copies remain unsupported.\n";
 	files["README.md"] += "\nGenerated records, named cases, Option and Result compare copied payloads structurally, including nested arrays and tuples. Equality retains record type and branch identity; equal values have equal hash codes. Floating equality follows .NET, including equal NaNs and signed zeros. Direct arrays and tuples keep C# equality rules; use System.Collections.StructuralComparisons.StructuralEqualityComparer for a deep comparison. Contained arrays remain mutable. Do not mutate a value while it is a dictionary key or hash-set member.\n";

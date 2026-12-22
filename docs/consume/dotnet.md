@@ -52,6 +52,50 @@ Nat and Int use `BigInteger`. Fixed-width numbers use their corresponding C# num
 
 Null strings, arrays and records, negative Nat inputs, and oversized input copies throw before invoking the Lean function. Managed input copying has a 16 MiB accounting budget. Native copying shares a separate 16 MiB budget across inputs and outputs, including array slots and record storage. These budgets do not bound every managed allocation or Lean working memory. An oversized result throws after Lean returns. Generated code releases temporary input buffers and native results on failure. Native library hashes and runtime compatibility are checked automatically when loading. See the [author guide](../publish/nuget.md#build-an-ordinary-lean-project) for admitted signatures.
 
+### Check an interval before using it
+
+The [Intervals example](../../integrations/guarantees/intervals/Intervals.lean)
+calculates the distance between two endpoints. You can call `Api.Width`
+directly. If you're editing a table of intervals and want to flag mistakes
+before calculating any widths, use `WidthsInput.TryCreate` instead.
+
+Use the project above with the local `intervals` package at version
+`[1.0.0]` in place of `Acme.Aurora`. Enable nullable reference types with
+`<Nullable>enable</Nullable>` in the property group. Save this as `Program.cs`:
+
+```csharp
+using System;
+using LeanBridge.Intervals;
+using LeanBridge.Intervals.Checked;
+
+Interval[][] rows = [[new Interval(3, 10)]];
+if (!WidthsInput.TryCreate(rows, out var saved, out var problem))
+{
+    Console.WriteLine(problem.Code ?? problem.Kind.ToString());
+    return;
+}
+
+rows[0][0] = new Interval(3, 20);
+Console.WriteLine($"Saved width: {saved.Call()[0][0]}"); // 7
+Console.WriteLine($"Current width: {Api.Widths(rows)[0][0]}"); // 17
+```
+
+Try reversing the original endpoints to `new Interval(10, 3)`. Lean rejects
+the interval. The reason is `interval.reversed`, and `problem.Path` is
+`[0, 0, "hi"]`: the upper endpoint in the first cell of the first row.
+Positions start at zero. A negative endpoint can't represent a Lean natural
+number, so it produces a `Conversion` issue instead. A copy over the managed
+limit produces a `Budget` issue.
+
+`TryCreate` checks the arguments without calculating widths. `Create`
+performs the same check but throws `ValidationException` with an `Issue`
+on failure. Both save a copy of the supplied data. `Call` runs the ordinary
+operation on that copy, including its input checks.
+
+Hover over `Api.Width` in a C# editor that reads XML documentation.
+The theorems about constructing an interval are separate from the theorem
+about its width. The package includes the XML next to the assembly.
+
 ### Call synchronous IO
 
 A NuGet release marked `native-dotnet-io-v1` exposes ordinary C# methods.

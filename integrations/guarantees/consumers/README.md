@@ -495,6 +495,26 @@ against the installed header. The examples use a shared meter, call
 a function returned by Lean, read a record after closing the binding,
 and wait for a task after releasing the original pointer.
 
+## Check intervals in C#
+
+Use .NET 8 on Linux x86-64 and an empty output path. Set
+`LEAN_BRIDGE_DOTNET` if the SDK isn't on your path.
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/dotnet-consumers
+node "$clients/build.mjs" "$out" nuget intervals
+node "$clients/dotnet-intervals.mjs" "$out"
+```
+
+The [runner](dotnet-intervals.mjs) verifies each receipt and restores
+the archive from a local feed in a new workspace. It reads the installed
+XML documentation and compiles the [guide](../../../docs/consume/dotnet.md#check-an-interval-before-using-it)
+with nullable warnings treated as errors. The [client](Intervals.cs)
+checks nested error paths, copy limits, and recovery. It also tries to
+bypass the constructor. The [results](dotnet-intervals-evidence.json)
+record the argument names, archive hashes, and output for both authoring routes.
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

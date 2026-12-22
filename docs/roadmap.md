@@ -178,6 +178,10 @@ meters alive. A function that calls back into Lean needs an open binding.
 You can also [pass a meter to a task](consume/cpp.md#await-work-on-an-application-object)
 and release your own pointer before the task finishes.
 
+The [C# interval example](consume/dotnet.md#check-an-interval-before-using-it)
+shows how to find a reversed pair of endpoints in a table. You can fix the
+table without changing a calculation you saved earlier.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.
