@@ -49,7 +49,7 @@ if(handoff && (!["cargo", "c"].includes(target) || !selected.length))
 const supported = [...examples];
 if(["cargo", "c", "cpp"].includes(target) && !handoff) supported.push("dials");
 if(target === "c" && !handoff) supported.push("pulse", "capacity", "parties");
-if(target === "pypi") supported.push("capacity", "parties");
+if(target === "pypi") supported.push("capacity", "parties", "recursive", "mutualcheckedrecords");
 if(["c", "cpp", "nuget"].includes(target)) supported.push("recursive");
 if(target === "cpp") supported.push("borrow", "transfer", "callbacksubtypes", "pulse");
 if(target === "nuget") supported.push("workshop", "workers", "gauge", "dials", "pulse", "borrow", "transfer", "callbacksubtypes", "mutualcheckedrecords");

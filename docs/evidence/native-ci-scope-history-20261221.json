@@ -1083,7 +1083,7 @@
       "previousSha256": "321a6c9bef620219652953e5d3008cf3577720a2c8eb0154ee9aea4c9e23ba81"
     },
     {
-      "currentSha256": "2cd10a93036fb82ab40c8ec8daefa44efaf402b053b088ec634d108d9af3fb50",
+      "currentSha256": "00df08ba0445c66c9c119ec0a4ead8e14c8c7f7a9dc4dd30fd29bf942a38179a",
       "edits": [
         {
           "current": "### Check an interval before using it\n\nThe Intervals wheel defines a frozen Python record with two endpoints.\nYou can write `Interval(10, 3)`, but Lean won't calculate its width.\nThe first endpoint must be less than or equal to the second.\n\nFor a single calculation, call `width(Interval(3, 10))`. If you need\nto check a list now and use it later, save a checked copy. Install the\nIntervals wheel from the [examples](../../integrations/guarantees/consumers/README.md)\nand run this as `measure.py`:\n\n```python\nfrom lean_intervals import Interval, checked, widths\n\nrows = [[Interval(3, 10)]]\nsaved = checked.WidthsInput.create(rows=rows)\nrows[0][0] = Interval(3, 20)\n\nprint(\"Saved width:\", saved.call()[0][0])\nprint(\"Current width:\", widths(rows=rows)[0][0])\n```\n\nThe saved width is 7. The current width is 17. The check saves the inputs,\nnot the answer. Each call measures the saved intervals again.\n\nUse `try_create` if you want to show someone which entry needs fixing:\n\n```python\nfrom lean_intervals import Interval, checked\n\nresult = checked.WidthsInput.try_create([[Interval(10, 3)]])\nif isinstance(result, checked.Issue):\n    print(result.code, result.path)\nelse:\n    print(result.call())\n```\n\nThis prints `interval.reversed (0, 0, 'hi')`. The first two zeros mean\nthe first row and its first interval. The last part names the upper endpoint.\n`create` raises `checked.ValidationError` with the same information in\n`.issue`. A conversion error, such as passing `True` for an endpoint,\nor exceeding the copy budget has its own `kind` and no Lean rejection code.\n\n### Read the interval theorems offline\n\nHover over `width` in an editor that reads Python stubs, or call\n`help(width)`. In the ordinary wheel the argument is named `value`.\nIn the reviewed wheel the author chose `interval`. Use the keyword shown\nin your installed signature, or pass the interval by position.\n\nTo see the full statements without importing the package, save this as\n`claims.py`. Run `python claims.py path/to/intervals.whl` with the\nverified wheel you installed:\n\n```python\nimport json\nimport sys\nfrom zipfile import ZipFile\n\nwith ZipFile(sys.argv[1]) as wheel:\n    api = json.loads(wheel.read(\"lean_intervals/lean_bridge/component/binding-ir.json\"))\n\nwidth = next(fn for fn in api[\"declarations\"] if fn[\"name\"] == \"width\")\nfor claim in width[\"source\"][\"extensions\"][\"lean-lang.org/checked-claims\"]:\n    print(claim[\"theorem\"], claim[\"notation\"])\n    print(\"Axioms:\", claim[\"axioms\"])\n```\n\nThe first three theorems describe the constructor. An interval it returns\nis ordered, it accepts exactly the ordered pairs, and it keeps both\nendpoints. The fourth, `Intervals.distance`, says that adding the width to\nthe lower endpoint gives the upper endpoint. This reads the statements\nrecorded during the build. It doesn't run Lean again.\n\n### Reserve seats\n\nUse the Capacity wheel to reserve seats in an eight-seat van. The driver\nonly has eight seats to offer, even if ten people ask for a ride:\n\n```python\nfrom lean_capacity import empty_van, reserve\n\nprint(reserve(10, empty_van()))\n```\n\nThe result is 8. The theorem `Capacity.fits` says the reservation never\nexceeds the available seats. The arguments are Lean `UInt32` values:\npass integers from 0 through 4,294,967,295. Python considers `bool` a\nsubclass of `int`, but the adapter rejects `True` and `False`.\n\n### Check a table of groups\n\nThe Parties wheel counts the guests who accompany each group leader.\nZero fits in a `UInt32`, but a group needs at least one person.\n\n```python\nfrom lean_parties import checked\n\ngroups = [[2], [3, 8]]\nresult = checked.RowsInput.try_create(groups)\nif isinstance(result, checked.Issue):\n    print(\"Check the group at\", result.path)\nelse:\n    print(result.call())\n```\n\nThis prints `((1,), (2, 7))`. Change 8 to 0 and you'll see\n`Check the group at (1, 1)`. Both positions start at zero.\n\n",
@@ -1091,24 +1091,29 @@
           "start": 4501
         },
         {
+          "current": "### Find a cycle in a tree\n\nIn the Recursive wheel, a branch can hold a list of children. What happens\nif you add the branch to its own list?\n\n```python\nfrom lean_recursive import Tree, TreeBranch, checked\n\nchildren: list[Tree] = []\nroot = TreeBranch(children)\nsaved = checked.TreeInput.create(root)\nchildren.append(root)\n\nresult = checked.TreeInput.try_create(root)\nif isinstance(result, checked.Issue):\n    print(result.kind, result.path)\n\noriginal = saved.call()\nif isinstance(original, TreeBranch):\n    print(len(original.children))\n```\n\nThe first line prints `conversion ('children', 0)`. Following the first\nchild leads straight back to the parent. Python can't copy that cycle into\na finite Lean tree. The second line prints `0`: the saved input contains\nthe empty branch you checked before changing the list.\n\n### Check a rule inside a nested record\n\nThe MutualCheckedRecords wheel has a record called `Envelope`. A link can\nlead to another envelope. Every envelope has a `mode` of type `Fin 3`,\nso the only valid modes are 0, 1, and 2.\n\n```python\nfrom lean_mutualcheckedrecords import Envelope, Some, StepMore, checked\n\ninner = Envelope(value=40, mode=3, next=None)\nouter = Envelope(value=10, mode=1, next=Some(StepMore(inner)))\nresult = checked.FirstInput.try_create(outer)\nif isinstance(result, checked.Issue):\n    print(result.code, result.path, result.bound)\n\nvalid = Envelope(value=40, mode=2, next=None)\nprint(checked.FirstInput.create(valid).call())\nprint(checked.SecondInput.create(valid).call())\n```\n\nLean rejects the inner mode. The issue has code `validation.fin`, path\n`(\"next\", \"value\", \"more\", \"packet\", \"mode\")`, and upper bound `\"3\"`.\nFollow `next` through the value inside `Some`, then open the packet in\nthe `more` case to find the field.\n\nThe final lines print `41` and `42`. The constructor for `first` adds one\nto values below 100. The constructor for `second` adds two to values below\n90. A saved input belongs to one operation, even when two operations take\nthe same Python record. Each call starts from the original data.\n\n",
+          "previous": "",
+          "start": 31669
+        },
+        {
           "current": "### Find out why a callback failed\n\nIn the CallbackSubtypes wheel, Lean calls your Python function with `1`\nand expects a positive integer back. A fallback lets Lean finish unwinding\nthe call if your function fails. You still get the error, not the fallback.\n\n```python\nfrom lean_callbacksubtypes import checked, with_recovery\n\n\ndef add_one(value: int) -> int:\n    return value + 1\n\n\nrequest = checked.CallHostInput.try_create(with_recovery(add_one, 0))\nif isinstance(request, checked.Issue):\n    print(request.code, request.path)\n\nready = checked.CallHostInput.create(with_recovery(add_one, 1))\nprint(ready.call())\n```\n\nThe first check reports `validation.callback.recovery` at `(\"recovery\",)`.\nZero isn't positive. Neither check calls `add_one`. The last line calls it\nonce and prints `2`. If it returns zero instead, `call()` raises\n`checked.ValidationError` with code `validation.callback.result` at\n`(\"result\",)`. A Python exception passes through unchanged.\n\nA function returned by Lean can also reject an argument. Use a `with`\nblock to release the function when you're done:\n\n```python\nfrom lean_callbacksubtypes import checked, make_closure\n\nwith make_closure(seed=9) as positive:\n    try:\n        positive(0)\n    except checked.ValidationError as error:\n        print(error.issue.code, error.issue.argument)\n    print(positive(3))\n```\n\nThe first call reports `validation.closure.argument` at argument `0`.\nArgument numbers and list indices start at zero. The same function still\nworks after rejection: the next call prints `3`.\n\n",
           "previous": "",
-          "start": 33625
+          "start": 35681
         },
         {
           "current": "#### Check before transferring a ticket\n\nThese two examples use different wheels that both import as\n`lean_owned_aggregates`. Install them in separate environments. Look up\n`retain_ticket` in each package with `help()`: one takes ownership, and the\nother returns a borrowed view.\n\nWith the Transfer wheel, insert these lines just before\n`with retain_ticket(original)` in the example below:\n\n```python\nfrom lean_owned_aggregates import input_checks\n\ninput_checks.retain_ticket(original)\nprint(serial(original))  # 42\n```\n\nThe check returns `None` on success. It doesn't move the ticket. If another\ncall closes the ticket, you can't transfer it even though this check passed.\n\n",
           "previous": "",
-          "start": 44471
+          "start": 46527
         },
         {
           "current": "Why keep a separate ticket? Try this inside the first `with` block, just\nafter `independent = view.retain()`:\n\n```python\n    try:\n        api.input_checks.transfer_ticket(view)\n    except api.LeanBridgeError:\n        print(\"A borrowed ticket cannot be transferred.\")\n    api.input_checks.transfer_ticket(independent)\n```\n\nThe check rejects the borrowed view. The second check succeeds because\n`independent` owns its ticket. Neither check keeps the original ticket alive.\n\n",
           "previous": "",
-          "start": 47520
+          "start": 49576
         },
         {
           "current": "### Diagnose wheel compatibility\n",
           "previous": "#### Diagnose wheel compatibility\n",
-          "start": 102751
+          "start": 104807
         }
       ],
       "path": "docs/consume/python.md",
@@ -1405,7 +1410,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "3e488b24b1c00d3adf92a0c289e316a54fb053218970ccc43316173e5e12a75a",
+      "currentSha256": "af6ad5efdd0f067f41ad9be6721353a8402d5ae8719b51434496cdfb1b1340ff",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -1608,6 +1613,21 @@
           "start": 61194
         },
         {
+          "current": "          \"sha256\": \"81ca81a9dcd07d804dadaf69454d63a702cdecd000d3c72a6fd144b042ba761e\"\n",
+          "previous": "          \"sha256\": \"62b4911d90f1a7ba5b06cbdbf11924830109f3c50e5e787592fe5106ee5b3a81\"\n",
+          "start": 63358
+        },
+        {
+          "current": "          \"sha256\": \"9cb5515438fa155de844e3e783b7b7cbe4a3624ea40796843be49371390f6296\"\n",
+          "previous": "          \"sha256\": \"6ab88e08f1203362614a51af51046549a79fbc78c9c800704a40138ccda5c3a1\"\n",
+          "start": 63532
+        },
+        {
+          "current": "          \"sha256\": \"bdc84f5630f4dbe914447bf03295c24476f8ddd22081957839e862fa8404da90\"\n",
+          "previous": "          \"sha256\": \"7e3070d8a43e01fea41ce423557f0d7233fd656a476fe32335018d9b2a24e868\"\n",
+          "start": 63705
+        },
+        {
           "current": "          \"sha256\": \"61a2d9493841106b00ff7decd921e629e600e9448181167fc25b35b1a27449cd\"\n",
           "previous": "          \"sha256\": \"a5ade1f4a0a053ae4e8887fcc5ef36e2e81a20131ed0a72e9475682a41d7f0c2\"\n",
           "start": 65219
@@ -1738,6 +1758,21 @@
           "start": 83594
         },
         {
+          "current": "          \"sha256\": \"81ca81a9dcd07d804dadaf69454d63a702cdecd000d3c72a6fd144b042ba761e\"\n",
+          "previous": "          \"sha256\": \"62b4911d90f1a7ba5b06cbdbf11924830109f3c50e5e787592fe5106ee5b3a81\"\n",
+          "start": 84266
+        },
+        {
+          "current": "          \"sha256\": \"9cb5515438fa155de844e3e783b7b7cbe4a3624ea40796843be49371390f6296\"\n",
+          "previous": "          \"sha256\": \"6ab88e08f1203362614a51af51046549a79fbc78c9c800704a40138ccda5c3a1\"\n",
+          "start": 84440
+        },
+        {
+          "current": "          \"sha256\": \"bdc84f5630f4dbe914447bf03295c24476f8ddd22081957839e862fa8404da90\"\n",
+          "previous": "          \"sha256\": \"7e3070d8a43e01fea41ce423557f0d7233fd656a476fe32335018d9b2a24e868\"\n",
+          "start": 84613
+        },
+        {
           "current": "          \"sha256\": \"61a2d9493841106b00ff7decd921e629e600e9448181167fc25b35b1a27449cd\"\n",
           "previous": "          \"sha256\": \"a5ade1f4a0a053ae4e8887fcc5ef36e2e81a20131ed0a72e9475682a41d7f0c2\"\n",
           "start": 86127
@@ -1866,6 +1901,21 @@
           "current": "          \"sha256\": \"ecc5fb292d6a673139bc4410c791289aea670c02ea0da574fb1f563e0ebf3f9c\"\n",
           "previous": "          \"sha256\": \"f838ca814a6795d632ba973bc4849158777663ee6ca07f634fb99c3880c616dc\"\n",
           "start": 100797
+        },
+        {
+          "current": "          \"sha256\": \"81ca81a9dcd07d804dadaf69454d63a702cdecd000d3c72a6fd144b042ba761e\"\n",
+          "previous": "          \"sha256\": \"62b4911d90f1a7ba5b06cbdbf11924830109f3c50e5e787592fe5106ee5b3a81\"\n",
+          "start": 101469
+        },
+        {
+          "current": "          \"sha256\": \"9cb5515438fa155de844e3e783b7b7cbe4a3624ea40796843be49371390f6296\"\n",
+          "previous": "          \"sha256\": \"6ab88e08f1203362614a51af51046549a79fbc78c9c800704a40138ccda5c3a1\"\n",
+          "start": 101643
+        },
+        {
+          "current": "          \"sha256\": \"bdc84f5630f4dbe914447bf03295c24476f8ddd22081957839e862fa8404da90\"\n",
+          "previous": "          \"sha256\": \"7e3070d8a43e01fea41ce423557f0d7233fd656a476fe32335018d9b2a24e868\"\n",
+          "start": 101816
         },
         {
           "current": "          \"sha256\": \"61a2d9493841106b00ff7decd921e629e600e9448181167fc25b35b1a27449cd\"\n",
@@ -2518,7 +2568,7 @@
           "start": 231090
         },
         {
-          "current": "          \"sha256\": \"2cd10a93036fb82ab40c8ec8daefa44efaf402b053b088ec634d108d9af3fb50\"\n",
+          "current": "          \"sha256\": \"00df08ba0445c66c9c119ec0a4ead8e14c8c7f7a9dc4dd30fd29bf942a38179a\"\n",
           "previous": "          \"sha256\": \"4c767f974613b27914d592351015450c2b961beac5776ff48fd53b2d6842f782\"\n",
           "start": 231242
         },
@@ -6123,6 +6173,21 @@
           "start": 1034341
         },
         {
+          "current": "          \"sha256\": \"81ca81a9dcd07d804dadaf69454d63a702cdecd000d3c72a6fd144b042ba761e\"\n",
+          "previous": "          \"sha256\": \"62b4911d90f1a7ba5b06cbdbf11924830109f3c50e5e787592fe5106ee5b3a81\"\n",
+          "start": 1036012
+        },
+        {
+          "current": "          \"sha256\": \"9cb5515438fa155de844e3e783b7b7cbe4a3624ea40796843be49371390f6296\"\n",
+          "previous": "          \"sha256\": \"6ab88e08f1203362614a51af51046549a79fbc78c9c800704a40138ccda5c3a1\"\n",
+          "start": 1036186
+        },
+        {
+          "current": "          \"sha256\": \"bdc84f5630f4dbe914447bf03295c24476f8ddd22081957839e862fa8404da90\"\n",
+          "previous": "          \"sha256\": \"7e3070d8a43e01fea41ce423557f0d7233fd656a476fe32335018d9b2a24e868\"\n",
+          "start": 1036359
+        },
+        {
           "current": "          \"sha256\": \"b451e8400f04704529881b9e7670c447afc2ae39c68c2710d0b42f0e84a92cc3\"\n",
           "previous": "          \"sha256\": \"7e2a051f45f0517c216c66c8181ab23e0016492ea137883d72f947dc92ea2834\"\n",
           "start": 1036525
@@ -6908,7 +6973,7 @@
           "start": 1198659
         },
         {
-          "current": "          \"sha256\": \"c6ebad8093223b9396a06cea833541731d3d555117303a58601bf51663cae887\"\n",
+          "current": "          \"sha256\": \"38bd52de38190f7d6eea0b9268ec2d3db79fad9c970212be608a99485712a08a\"\n",
           "previous": "          \"sha256\": \"e6034f91ed9b5abe3fb8d4d38e0489519a468e8e997894a988f69981442d2374\"\n",
           "start": 1199166
         },
@@ -6921,6 +6986,21 @@
           "current": "          \"sha256\": \"7a0d2706d2fe289e0d07d6242e8a4d5533e7c96c8bb77929b761141d4550a60d\"\n",
           "previous": "          \"sha256\": \"6ce78e0026137983154a9ed1b73b4fa1388c917e7a51375b4883558ee63a7862\"\n",
           "start": 1199516
+        },
+        {
+          "current": "          \"sha256\": \"81ca81a9dcd07d804dadaf69454d63a702cdecd000d3c72a6fd144b042ba761e\"\n",
+          "previous": "          \"sha256\": \"62b4911d90f1a7ba5b06cbdbf11924830109f3c50e5e787592fe5106ee5b3a81\"\n",
+          "start": 1199861
+        },
+        {
+          "current": "          \"sha256\": \"9cb5515438fa155de844e3e783b7b7cbe4a3624ea40796843be49371390f6296\"\n",
+          "previous": "          \"sha256\": \"6ab88e08f1203362614a51af51046549a79fbc78c9c800704a40138ccda5c3a1\"\n",
+          "start": 1200035
+        },
+        {
+          "current": "          \"sha256\": \"bdc84f5630f4dbe914447bf03295c24476f8ddd22081957839e862fa8404da90\"\n",
+          "previous": "          \"sha256\": \"7e3070d8a43e01fea41ce423557f0d7233fd656a476fe32335018d9b2a24e868\"\n",
+          "start": 1200208
         },
         {
           "current": "          \"sha256\": \"b451e8400f04704529881b9e7670c447afc2ae39c68c2710d0b42f0e84a92cc3\"\n",
@@ -7358,6 +7438,21 @@
           "start": 1261485
         },
         {
+          "current": "          \"sha256\": \"81ca81a9dcd07d804dadaf69454d63a702cdecd000d3c72a6fd144b042ba761e\"\n",
+          "previous": "          \"sha256\": \"62b4911d90f1a7ba5b06cbdbf11924830109f3c50e5e787592fe5106ee5b3a81\"\n",
+          "start": 1262157
+        },
+        {
+          "current": "          \"sha256\": \"9cb5515438fa155de844e3e783b7b7cbe4a3624ea40796843be49371390f6296\"\n",
+          "previous": "          \"sha256\": \"6ab88e08f1203362614a51af51046549a79fbc78c9c800704a40138ccda5c3a1\"\n",
+          "start": 1262331
+        },
+        {
+          "current": "          \"sha256\": \"bdc84f5630f4dbe914447bf03295c24476f8ddd22081957839e862fa8404da90\"\n",
+          "previous": "          \"sha256\": \"7e3070d8a43e01fea41ce423557f0d7233fd656a476fe32335018d9b2a24e868\"\n",
+          "start": 1262504
+        },
+        {
           "current": "          \"sha256\": \"61a2d9493841106b00ff7decd921e629e600e9448181167fc25b35b1a27449cd\"\n",
           "previous": "          \"sha256\": \"a5ade1f4a0a053ae4e8887fcc5ef36e2e81a20131ed0a72e9475682a41d7f0c2\"\n",
           "start": 1264706
@@ -7556,6 +7651,21 @@
           "current": "          \"sha256\": \"ecc5fb292d6a673139bc4410c791289aea670c02ea0da574fb1f563e0ebf3f9c\"\n",
           "previous": "          \"sha256\": \"f838ca814a6795d632ba973bc4849158777663ee6ca07f634fb99c3880c616dc\"\n",
           "start": 1294606
+        },
+        {
+          "current": "          \"sha256\": \"81ca81a9dcd07d804dadaf69454d63a702cdecd000d3c72a6fd144b042ba761e\"\n",
+          "previous": "          \"sha256\": \"62b4911d90f1a7ba5b06cbdbf11924830109f3c50e5e787592fe5106ee5b3a81\"\n",
+          "start": 1297625
+        },
+        {
+          "current": "          \"sha256\": \"9cb5515438fa155de844e3e783b7b7cbe4a3624ea40796843be49371390f6296\"\n",
+          "previous": "          \"sha256\": \"6ab88e08f1203362614a51af51046549a79fbc78c9c800704a40138ccda5c3a1\"\n",
+          "start": 1297799
+        },
+        {
+          "current": "          \"sha256\": \"bdc84f5630f4dbe914447bf03295c24476f8ddd22081957839e862fa8404da90\"\n",
+          "previous": "          \"sha256\": \"7e3070d8a43e01fea41ce423557f0d7233fd656a476fe32335018d9b2a24e868\"\n",
+          "start": 1297972
         },
         {
           "current": "          \"sha256\": \"61a2d9493841106b00ff7decd921e629e600e9448181167fc25b35b1a27449cd\"\n",
@@ -10663,7 +10773,7 @@
           "start": 53281603
         },
         {
-          "current": "          \"sha256\": \"c6ebad8093223b9396a06cea833541731d3d555117303a58601bf51663cae887\"\n",
+          "current": "          \"sha256\": \"38bd52de38190f7d6eea0b9268ec2d3db79fad9c970212be608a99485712a08a\"\n",
           "previous": "          \"sha256\": \"e6034f91ed9b5abe3fb8d4d38e0489519a468e8e997894a988f69981442d2374\"\n",
           "start": 53283613
         },
@@ -15126,47 +15236,52 @@
       "previousSha256": "01a1734d2d1ee3df73729b33da9a780804c53aaab134e3d200cc65e44e2c2599"
     },
     {
-      "currentSha256": "c6ebad8093223b9396a06cea833541731d3d555117303a58601bf51663cae887",
+      "currentSha256": "38bd52de38190f7d6eea0b9268ec2d3db79fad9c970212be608a99485712a08a",
       "edits": [
         {
-          "current": "// Round-trip only copied data. Native input storage belongs to this scope, so\n// no ctypes pointer (or callback trampoline) survives the preparation step.\nconst snapshot = (fn, raw) => {\n\tconst args = fn.parameters.map((_, i) => \"arg\" + i);\n\tconst lines = [`_inputs${fn.index} = _WeakKeyDictionary()`, \"\"\n\t\t, `def _prepare${fn.index}(throw, ${args.join(\", \")}):`\n\t\t, \"    _GraphAssets._ensure_process()\"\n\t\t, \"    scope = _GraphScope()\"\n\t\t, \"    saved = _GraphScope()\"\n\t\t, \"    try:\", \"        try:\"];\n\tfor(const [i, p] of fn.parameters.entries())\n\t{\n\t\tconst host = p.callback?.direction === \"host\";\n\t\tconst node = p.callback?.result ?? p.node;\n\t\tlines.push(`            position = ${i}`);\n\t\tif(p.callback && !host)\n\t\t{\n\t\t\tlines.push(`            _graph_require_callback(arg${i})`, `            copy${i} = arg${i}`);\n\t\t\tcontinue;\n\t\t}\n\t\tif(host) lines.push(`            if type(arg${i}) is not WithRecovery: raise TypeError(\"Expected with_recovery\")`\n\t\t\t, `            _graph_require_callback(arg${i}.function)`);\n\t\tlines.push(`            value = _graph_input${node.index}(arg${i}${host ? \".recovery\" : \"\"}, scope)`);\n\t\tif(host)\n\t\t{\n\t\t\tconst pointer = node.aggregate ? \"value\" : `scope.value(${raw.get(node.id)}, value)`;\n\t\t\tlines.push(`            _validate_recovery(_validate${p.callback.index}, _c.byref(${pointer}), ${i})`);\n\t\t}\n\t\tconst copy = `_graph_output${node.index}(value, saved)`;\n\t\tlines.push(`            copy${i} = ${host ? `WithRecovery(arg${i}.function, ${copy})` : copy}`);\n\t}\n\tlines.push(\"        except _Checked.ValidationError as failure:\", \"            issue = failure.issue\"\n\t\t, \"        except _GraphLimit:\", '            issue = _Checked.Issue(\"budget\", position)'\n\t\t, \"        except (TypeError, ValueError, AttributeError, OverflowError):\"\n\t\t, '            issue = _Checked.Issue(\"conversion\", position)'\n\t\t, \"        else:\", `            item = object.__new__(_Checked.${fn.inputClass})`\n\t\t, `            _inputs${fn.index}[item] = (${args.map((_, i) => \"copy\" + i).join(\", \")},)`\n\t\t, \"            return item\", \"        if throw:\", \"            raise _Checked.ValidationError(issue)\"\n\t\t, \"        return issue\", \"    finally:\", \"        scope.close()\", \"        saved.close()\", \"\"\n\t\t, `def _saved_call${fn.index}(item):`\n\t\t, `    if type(item) is not _Checked.${fn.inputClass} or item not in _inputs${fn.index}:`\n\t\t, `        raise TypeError(\"Expected a checked ${fn.inputClass}\")`\n\t\t, `    return _call${fn.index}(*_inputs${fn.index}[item])`, \"\");\n\treturn lines;\n};\n\nconst closureChecks = prefix => String.raw`\nimport re as _re\n_location = _GraphAssets._LIBRARY[\"${prefix}_callable_graph_error_location\"]\n_location.argtypes = [_c.POINTER(_c.c_uint32)]\n_location.restype = _c.c_char_p\n\ndef _closure_failure(arity):\n    argument = _c.c_uint32()\n    data = _location(_c.byref(argument))\n    if data is None:\n        return\n    invalid = _GraphInvalidNative(\"Malformed closure rejection\")\n    if argument.value >= arity or len(data) > 16384:\n        raise invalid\n    path = []\n    at = 0\n    for part in _re.finditer(rb\"\\?|\\[([0-9]+)\\]|\\.([a-zA-Z0-9_]+)\", data):\n        if part.start() != at:\n            raise invalid\n        at = part.end()\n        name = part[1] or part[2] or b\"value\"\n        if name.isdigit():\n            if len(name) > 10 or int(name) > 2147483647:\n                raise invalid\n            path.append(int(name))\n        else:\n            path.append(name.decode(\"ascii\"))\n    if at != len(data):\n        raise invalid\n    raise _Checked.ValidationError(_Checked.Issue(\n        \"rejected\", argument.value, \"validation.closure.argument\", tuple(path)))\n`;\n\nconst recoveryChecks = `\ndef _validate_recovery(validate, value, argument):\n    status = validate(value)\n    if status == 10:\n        raise _Checked.ValidationError(_Checked.Issue(\n            \"rejected\", argument, \"validation.callback.recovery\", (\"recovery\",)))\n    _graph_status(status)\n`;\n\n",
+          "current": "import { pythonGraphLocation, pythonGraphSnapshot } from \"./checked.mjs\";\n\n",
           "previous": "",
-          "start": 3574
+          "start": 276
         },
         {
-          "current": "\tconst { checks } = model;\n\tif(checks.enabled) source.push(\"from . import checked as _Checked\", \"from weakref import WeakKeyDictionary as _WeakKeyDictionary\");\n\tif(checks.locations) source.push(closureChecks(model.prefix));\n\tif(checks.recovery) source.push(recoveryChecks);\n",
+          "current": "const recoveryChecks = `\ndef _validate_recovery(validate, value, argument):\n    status = validate(value)\n    if status == 10:\n        raise _Checked.ValidationError(_Checked.Issue(\n            \"rejected\", argument, \"validation.callback.recovery\", (\"recovery\",)))\n    _graph_status(status)\n`;\n\n",
           "previous": "",
-          "start": 8490
+          "start": 3649
+        },
+        {
+          "current": "\tconst { checks } = model;\n\tif(checks.enabled) source.push(\"from . import checked as _Checked\", \"from weakref import WeakKeyDictionary as _WeakKeyDictionary\");\n\tif(checks.locations) source.push(pythonGraphLocation(model.prefix));\n\tif(checks.recovery) source.push(recoveryChecks);\n",
+          "previous": "",
+          "start": 4958
         },
         {
           "current": "\t\tif(host && checks.recovery)\n\t\t\tsource.push(`_validate${index} = _GraphAssets._LIBRARY[\"${model.prefix}_callback_${callback.key}_validate_recovery\"]`\n\t\t\t\t, `_validate${index}.argtypes = [${pointer(result)}]`, `_validate${index}.restype = _c.c_uint32`, \"\");\n",
           "previous": "",
-          "start": 9276
+          "start": 5750
         },
         {
           "current": "\t\t\t, `def _callback${index}(value, frame${host && checks.recovery ? \", argument\" : \"\"}):`\n",
           "previous": "\t\t\t, `def _callback${index}(value, frame):`\n",
-          "start": 10538
+          "start": 7012
         },
         {
           "current": "\t\t\t, ...host && checks.recovery ? [\"            frame.argument = argument\"] : []\n",
           "previous": "",
-          "start": 11221
+          "start": 7695
         },
         {
           "current": "\t\t\t? checking ? `_check_callback${parameter.callback.index}(arg${i}, checked)`\n\t\t\t\t: `_callback${parameter.callback.index}(arg${i}, frame${checks.recovery && parameter.callback.direction === \"host\" ? \", \" + i : \"\"})`\n",
           "previous": "\t\t\t? checking ? `_check_callback${parameter.callback.index}(arg${i}, checked)` : `_callback${parameter.callback.index}(arg${i}, frame)`\n",
-          "start": 12634
+          "start": 9108
         },
         {
           "current": "\t\t\t, ...leading && checks.locations ? [`        if status == 1: _closure_failure(${args.length})`] : []\n\t\t\t, ...checks.recovery ? parameters.flatMap((p, i) => p.callback?.direction === \"host\"\n\t\t\t\t? [\"        if status == 1 and frame.failure is None:\"\n\t\t\t\t\t, `            _validate_recovery(_validate${p.callback.index}, input${i}.recovery, ${i})`] : []) : []\n\t\t\t, ...checks.recovery && parameters.some(p => p.callback?.direction === \"host\")\n\t\t\t\t? [\"        if status == 10 and frame.failure is None:\"\n\t\t\t\t\t, \"            raise _Checked.ValidationError(_Checked.Issue(\"\n\t\t\t\t\t, '                \"rejected\", frame.argument, \"validation.callback.result\", (\"result\",)))'] : []\n",
           "previous": "",
-          "start": 13926
+          "start": 10400
         },
         {
-          "current": "\t\tif(fn.inputClass) source.push(...snapshot(fn, raw));\n",
+          "current": "\t\tif(fn.inputClass) source.push(...pythonGraphSnapshot(fn, raw));\n",
           "previous": "",
-          "start": 16171
+          "start": 12645
         }
       ],
       "path": "src/backends/python/callable-graph-conversions.mjs",
@@ -15235,6 +15350,132 @@
       ],
       "path": "src/backends/python/callable-graph-package.mjs",
       "previousSha256": "6ce78e0026137983154a9ed1b73b4fa1388c917e7a51375b4883558ee63a7862"
+    },
+    {
+      "currentSha256": "81ca81a9dcd07d804dadaf69454d63a702cdecd000d3c72a6fd144b042ba761e",
+      "edits": [
+        {
+          "current": " * @param options.traceInputs - Track the nested location during snapshot conversion.\n",
+          "previous": "",
+          "start": 6004
+        },
+        {
+          "current": "export const generateCopiedPythonGraphConversions = (ir, { refinementDiagnostics = false, traceInputs = false } = {}) => {\n",
+          "previous": "export const generateCopiedPythonGraphConversions = (ir, { refinementDiagnostics = false } = {}) => {\n",
+          "start": 6094
+        },
+        {
+          "current": "\t\tconst trace = (key, line) => traceInputs\n\t\t\t? [`if scope.path is not None: scope.path.append(${key})`, line, \"if scope.path is not None: scope.path.pop()\"] : [line];\n\t\tconst inputField = (field, slot, destination, key = JSON.stringify(field.publicName)) => {\n",
+          "previous": "\t\tconst inputField = (field, slot, destination) => {\n",
+          "start": 9104
+        },
+        {
+          "current": "\t\t\treturn [...trace(key, `child = _graph_input${child.index}(${slot}, scope, depth + 1, ${field.storage === \"pointer\" ? \"True\" : \"False\"})`)\n",
+          "previous": "\t\t\treturn [`child = _graph_input${child.index}(${slot}, scope, depth + 1, ${field.storage === \"pointer\" ? \"True\" : \"False\"})`\n",
+          "start": 9405
+        },
+        {
+          "current": "\t\t\t\t, \"for index in range(length):\"\n\t\t\t\t, ...trace(\"index\", `child = _graph_input${child.index}(value[index], scope, depth + 1, False)`).map(line => \"    \" + line)\n\t\t\t\t, \"    if not scope.check_only: buffer[index] = child\"\n",
+          "previous": "\t\t\t\t, \"for index in range(length):\", `    child = _graph_input${child.index}(value[index], scope, depth + 1, False)`, \"    if not scope.check_only: buffer[index] = child\"\n",
+          "start": 14302
+        },
+        {
+          "current": "\t\t\t\t\t, ...inputField(field, \"value.value\", `out.field${j}`, '\"value\"').map(line => `    ${line}`), \"    return out\");\n",
+          "previous": "\t\t\t\t\t, ...inputField(field, \"value.value\", `out.field${j}`).map(line => `    ${line}`), \"    return out\");\n",
+          "start": 16803
+        },
+        {
+          "current": "\t\t\t\t, ...node.fields.flatMap((field, j) => inputField(field, tuple ? `value[${j}]` : `value.${field.publicName}`, `out.field${j}`, tuple ? j : undefined)), \"return out\");\n",
+          "previous": "\t\t\t\t, ...node.fields.flatMap((field, j) => inputField(field, tuple ? `value[${j}]` : `value.${field.publicName}`, `out.field${j}`)), \"return out\");\n",
+          "start": 17625
+        },
+        {
+          "current": "\tconst prelude = traceInputs ? support.replace(\"class _GraphScope:\", \"class _GraphScope:\\n    path = None\") : support;\n",
+          "previous": "",
+          "start": 20457
+        },
+        {
+          "current": "\t\t, source: [prelude, ...refinementDiagnostics ? [diagnosticSupport] : []\n",
+          "previous": "\t\t, source: [support, ...refinementDiagnostics ? [diagnosticSupport] : []\n",
+          "start": 20755
+        }
+      ],
+      "path": "src/backends/python/copied-graph-conversions.mjs",
+      "previousSha256": "62b4911d90f1a7ba5b06cbdbf11924830109f3c50e5e787592fe5106ee5b3a81"
+    },
+    {
+      "currentSha256": "9cb5515438fa155de844e3e783b7b7cbe4a3624ea40796843be49371390f6296",
+      "edits": [
+        {
+          "current": "import { pythonCheckedSurface, pythonFactory, pythonGraphLocation, pythonGraphSnapshot } from \"./checked.mjs\";\nimport { editorOverview } from \"../../binding-ir/editor-docs.mjs\";\n",
+          "previous": "",
+          "start": 453
+        },
+        {
+          "current": "\tconst factories = new Set([\"Issue\", \"ValidationError\"]);\n",
+          "previous": "",
+          "start": 1791
+        },
+        {
+          "current": "\t\tlet inputClass;\n\t\tif(fn.keywords && fn.parameters.length)\n\t\t{\n\t\t\tinputClass = fn.publicName.split(\"_\").map(s => s.charAt(0).toUpperCase() + s.slice(1)).join(\"\") + \"Input\";\n\t\t\tif(factories.has(inputClass)) throw new TypeError(\"Duplicate Python graph input class: \" + inputClass);\n\t\t\tfactories.add(inputClass);\n\t\t}\n\t\tconst validate = inputClass && fn.declaration.source.extensions[\"lean-lang.org/refinements\"]?.parameters?.some(Boolean);\n\t\treturn { ...fn, index, root, inputClass, validate\n",
+          "previous": "\t\treturn { ...fn, index, root\n",
+          "start": 1975
+        },
+        {
+          "current": "const editorDocs = (model, fn) => {\n\tif(!fn.keywords && (fn.parameters.length || !fn.declaration.source.extensions[\"lean-lang.org/source-position\"])) return \"\";\n\tconst lines = editorOverview(model.ir, fn.declaration, fn.parameters);\n\tif(!lines.length) lines.push(\"Call \" + fn.publicName + \".\");\n\tlines.push(\"The result is an independent copy.\");\n\tif(fn.validate) lines.push(\"Lean checks nested constraints. Use checked.\" + fn.inputClass + \".try_create to locate a rejected input.\");\n\treturn \"    \" + JSON.stringify(lines.join(\"\\n\")) + \"\\n\";\n};\n\nconst publicChecks = (calls, stub) => {\n\tconst factories = calls.filter(fn => fn.inputClass).map(fn => pythonFactory({\n\t\ttype: fn.inputClass, field: fn.publicName, index: fn.index\n\t\t, signature: fn.signature\n\t\t, args: fn.parameters.join(\", \")\n\t\t, output: fn.output\n\t}));\n\tif(!factories.length) return \"\";\n\treturn pythonCheckedSurface(factories)(stub) + (stub ? \"\" : \"from . import _native\\n\");\n};\n\n",
+          "previous": "",
+          "start": 2675
+        },
+        {
+          "current": "${editorDocs(model, fn)}    ${stub ? \"...\" : `return _GraphNative._call${fn.index}(${fn.parameters.join(\", \")})`}\n",
+          "previous": "    ${stub ? \"...\" : `return _GraphNative._call${fn.index}(${fn.parameters.join(\", \")})`}\n",
+          "start": 4070
+        },
+        {
+          "current": "${publicChecks(calls, stub)}${stub ? \"\" : \"from . import _native as _GraphNative\\n\"}`;\n\nconst nativeChecks = (model, generated, calls) => {\n\tif(!calls.some(fn => fn.inputClass)) return \"\";\n\tconst nodes = new Map(model.types.map(node => [node.id, node]));\n\tconst raw = new Map(generated.rawTypes.map(node => [node.id, node.name]));\n\tconst lines = [\"from . import checked as _Checked\", \"from weakref import WeakKeyDictionary as _WeakKeyDictionary\"];\n\tif(calls.some(fn => fn.validate)) lines.push(pythonGraphLocation(model.prefix, true));\n\tfor(const fn of calls.filter(item => item.inputClass))\n\t{\n\t\tif(fn.validate) lines.push(`_validate${fn.index} = _GraphAssets._LIBRARY[\"${fn.name}_graph_validate\"]`\n\t\t\t, `_validate${fn.index}.argtypes = _fn${fn.index}.argtypes[:-1]`\n\t\t\t, `_validate${fn.index}.restype = _c.c_uint32`);\n\t\tconst parameters = fn.root.parameters.map(id => ({ node: nodes.get(id) }));\n\t\tlines.push(...pythonGraphSnapshot({ ...fn, parameters, trackPath: true }, raw));\n\t}\n\treturn lines.join(\"\\n\");\n};\n",
+          "previous": "${stub ? \"\" : \"from . import _native as _GraphNative\\n\"}`;\n",
+          "start": 4199
+        },
+        {
+          "current": "\tconst calls = functions(model);\n\tconst traceInputs = calls.some(fn => fn.inputClass);\n\tconst generated = { ...generateCopiedPythonGraphConversions(ir, { refinementDiagnostics, traceInputs })\n",
+          "previous": "\tconst generated = { ...generateCopiedPythonGraphConversions(ir, { refinementDiagnostics })\n",
+          "start": 7460
+        },
+        {
+          "current": "\tconst exports = [\"LeanBridgeError\", ...model.exports, ...calls.map(fn => fn.publicName)];\n\tif(traceInputs)\n\t{\n\t\tif(exports.includes(\"checked\")) throw new TypeError(\"Python graph export collides with checked\");\n\t\texports.push(\"checked\");\n\t}\n",
+          "previous": "\tconst calls = functions(model), exports = [\"LeanBridgeError\", ...model.exports, ...calls.map(fn => fn.publicName)];\n",
+          "start": 7681
+        },
+        {
+          "current": "\t\t, [`${packageDir}/_native.py`]: nativeSource(model, generated, calls) + nativeChecks(model, generated, calls)\n",
+          "previous": "\t\t, [`${packageDir}/_native.py`]: nativeSource(model, generated, calls)\n",
+          "start": 8174
+        }
+      ],
+      "path": "src/backends/python/copied-graph-package.mjs",
+      "previousSha256": "6ab88e08f1203362614a51af51046549a79fbc78c9c800704a40138ccda5c3a1"
+    },
+    {
+      "currentSha256": "bdc84f5630f4dbe914447bf03295c24476f8ddd22081957839e862fa8404da90",
+      "edits": [
+        {
+          "current": "import { pythonKeywords } from \"./checked.mjs\";\n",
+          "previous": "",
+          "start": 328
+        },
+        {
+          "current": "\t\tconst keywords = pythonKeywords(declaration, reserved);\n\t\tconst parameters = declaration.parameters.map((parameter, i) => {\n\t\t\tconst name = keywords?.[i] ?? cIdentifier(parameter.name);\n",
+          "previous": "\t\tconst parameters = declaration.parameters.map(parameter => {\n\t\t\tconst name = cIdentifier(parameter.name);\n",
+          "start": 3512
+        },
+        {
+          "current": "\t\treturn { ...root, publicName, parameters, declaration, keywords };\n",
+          "previous": "\t\treturn { ...root, publicName, parameters, declaration };\n",
+          "start": 3869
+        }
+      ],
+      "path": "src/backends/python/copied-graph-values.mjs",
+      "previousSha256": "7e3070d8a43e01fea41ce423557f0d7233fd656a476fe32335018d9b2a24e868"
     },
     {
       "currentSha256": "b451e8400f04704529881b9e7670c447afc2ae39c68c2710d0b42f0e84a92cc3",
@@ -18861,6 +19102,18 @@
       ],
       "path": "tests/python-fin.test.mjs",
       "previousSha256": "85d0a6910859d6aaadbe33b21a5fadef45d9bf0cb89263e013b1d27af42fa6ac"
+    },
+    {
+      "currentSha256": "019904b8fb438af7eb83c19604427168da90dea82b39e0aec22446522a3c60eb",
+      "edits": [
+        {
+          "current": "test(\"Python graph diagnostics distinguish malformed locations from nested validation errors\", () => {\n\tconst ir = mutualCheckedRecordReview();\n\tfor(const d of ir.declarations) d.source.extensions[\"lean-lang.org/parameter-names\"] = [\"nextItem\"];\n\tconst files = generateCopiedPythonGraphPackage(ir, null, { refinementDiagnostics: true });\n\tassert.ok(auditPythonPackage(ir, files).exports.includes(\"checked\"));\n\tconst code = files[native];\n\tassert.equal(code.match(/_graph_validate\"\\]/gu).length, 5);\n\tassert.doesNotMatch(code, /produce_graph_validate/u);\n\tfor(const ext of [\"py\", \"pyi\"])\n\t{\n\t\tconst api = files[\"lean_mutualcheckedrecords/__init__.\" + ext];\n\t\tassert.ok(api.includes(\"def first(next_item: Envelope) -> int:\"));\n\t\tassert.ok(api.includes(\"def create(next_item: Envelope) -> checked.FirstInput:\"));\n\t}\n\tconst reader = code.slice(code.indexOf(\"def _input_failure(\"), code.indexOf(\"\\n\\n\", code.indexOf(\"def _input_failure(\")));\n\tconst program = `\nimport ctypes as _c\nimport re as _re\nclass _GraphInvalidNative(Exception): pass\nclass _Checked:\n    class ValidationError(Exception): pass\n    Issue = staticmethod(lambda *args: args)\n${reader}\ndef _location(argument, bound, dependency):\n    argument._obj.value = 1\n    bound._obj.value = maximum\n    dependency._obj.value = source\n    return path\nfor path, maximum, source in [(b\".\", None, 0), (b\"[1\", None, 0), (b\"\", b\"03\", 0xffffffff),\n                              (b\"\", b\"3\", 0), (b\"\", None, 1), (b\".field!\", None, 0)]:\n    try: _input_failure(2)\n    except _GraphInvalidNative: pass\n    else: raise AssertionError(\"Accepted a malformed issue\")\npath, maximum, source = b\"[2]?.more.packet.mode\", None, 0\ntry: _input_failure(2)\nexcept _Checked.ValidationError as error:\n    assert error.args[0] == (\"rejected\", 1, \"validation.fin\", (2, \"value\", \"more\", \"packet\", \"mode\"), None, 0)\nelse: raise AssertionError(\"Missing dependent bound\")\n`;\n\texecFileSync(\"python3\", [\"-I\", \"-B\", \"-c\", program]);\n});\n\n",
+          "previous": "",
+          "start": 5075
+        }
+      ],
+      "path": "tests/python-graph-refinement-diagnostics.test.mjs",
+      "previousSha256": "22ed5db133c1052eb401c74381d7a575cda4d77afcc0a27fac18df79609fa641"
     },
     {
       "currentSha256": "a75a5c9beed00fd6d10c19a431685cf2dee6f6b9bbec264768650a9451265272",

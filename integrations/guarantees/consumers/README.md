@@ -700,6 +700,26 @@ reuses a function after rejection, and confirms that closing it prevents
 further calls. The [recorded results](python-callbacks-evidence.json) include
 both the ordinary `callback` keyword and the reviewed `handler` keyword.
 
+## Check recursive Python inputs
+
+Use the same Python interpreters and offline typing dependency as the ticket
+example. Build both examples in a new directory:
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/python-graphs
+node "$clients/build.mjs" "$out" pypi mutualcheckedrecords recursive
+node "$clients/python-graphs.mjs" "$out"
+```
+
+The runner type-checks and executes the [tree](../../../docs/consume/python.md#find-a-cycle-in-a-tree)
+and [nested record](../../../docs/consume/python.md#check-a-rule-inside-a-nested-record)
+examples. The [tree client](trees.py) checks the index of an invalid child,
+saved copies, depth and node limits, and recovery. The [envelope client](envelopes.py)
+checks which constructor runs, what it changes, and where it failed.
+The [results](python-graphs-evidence.json) include a separate run of the
+existing recursive client on each installed Recursive wheel.
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

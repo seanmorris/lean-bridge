@@ -1,0 +1,106 @@
+[
+  {
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "9c81891c99b41ddbad08a1f953d636537f1f336a694d12bca4e4e7b70af98e22",
+    "archives": [
+      {
+        "bytes": 51408459,
+        "path": "archives/mutualcheckedrecords-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "sha256": "c54d39293aab1d12f4a3459f934baa08c4621bdc1978141584731702c324dba3"
+      }
+    ],
+    "bindingIrSha256": "9ec844ac6641b9fec0337b0c7f9fff51f0a44568286a63d23515101412fe570d",
+    "sourceSha256": "28be149e76cd49d17b3b662a24f29ff16f792e82870aa8d160c4338ead8e36b9",
+    "stubSha256": "93bc2ec3ee42c76b726bef711faf4aebefc6278b77c66a4e2486af56422c8c79",
+    "route": "ordinary",
+    "name": "mutualcheckedrecords",
+    "keyword": "value",
+    "output": "validation.fin ('next', 'value', 'more', 'packet', 'mode') 3\n41\n42",
+    "guideSha256": "9fb84a1548fe87403c2107fe6091bbe5b41543189f4975aa95a53ae21ed16b01",
+    "clientSha256": "4f31c1bdc34c94e51b95f607d3d4562c0a5440c2ffe2a02dc30a39d0b99e113e"
+  },
+  {
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "b102b3822650678acdab2f10e6f63c4439dcf2a17792202a9edd336d8c76283b",
+    "archives": [
+      {
+        "bytes": 51955070,
+        "path": "archives/recursive-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "sha256": "a921530deded1207c6fe44b65808185df31ce2f002106111f2a3df57ece09947"
+      }
+    ],
+    "bindingIrSha256": "052ee1c3c0491fcd87a0c40a47c608449fc5138c8da317a0c09f6a20549cf2c0",
+    "sourceSha256": "1f57db4bd6f83e0b6398dc8f5a7fd7308dd5bba819691392714b264c4ae4e259",
+    "stubSha256": "ea01ad5ea1343d28aab595f87d4d94cc4a325d44b23bed079f49248c5a4811f5",
+    "route": "ordinary",
+    "name": "recursive",
+    "keyword": "value",
+    "output": "conversion ('children', 0)\n0",
+    "guideSha256": "dda269b2a2a06e1c52943e2982d1319b92e7f071fea7f3025f11b96f2d470ccf",
+    "clientSha256": "174223f827ae250570f1771f6fd9d03ede93d6e3c55646a387a6d2afd1677518",
+    "baseline": {
+      "checks": 308,
+      "rejected": 76,
+      "functions": 18,
+      "threads": 4,
+      "threadedCalls": 256,
+      "python": "3.11.16"
+    },
+    "originalSha256": "8b1aa93e8aefcf17192dff06f9a1351635bfa29cd18559096609ab6c33be44cd",
+    "typedSha256": "18ccda32e785c92926c3013d0bb40bb090cd5ef336dcab9855f1c0fde803133c"
+  },
+  {
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "12d80ca31c754fb23c33f889361d1ea906a302775beba8bcf485fac21480a387",
+    "archives": [
+      {
+        "bytes": 51412607,
+        "path": "archives/mutualcheckedrecords-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "sha256": "980f9cb2af0b941ab9b1a61bddff91c87b20d084a172fb9f11491ebe27f33c66"
+      }
+    ],
+    "bindingIrSha256": "681c1e12a8bcd8b7424ffbb89a5d61dd55cf246f50167971fe82c8e6def7ff1d",
+    "sourceSha256": "21df8ff8a4402352eaae7386d9982fc0db8ffc70c36cee057e8f101c938c7557",
+    "stubSha256": "cbab91bf85cfc5a2a41fa06a7c8cfed44f8ce7175c7ed499d096209a28203033",
+    "route": "reviewed",
+    "name": "mutualcheckedrecords",
+    "keyword": "value0",
+    "output": "validation.fin ('next', 'value', 'more', 'packet', 'mode') 3\n41\n42",
+    "guideSha256": "9fb84a1548fe87403c2107fe6091bbe5b41543189f4975aa95a53ae21ed16b01",
+    "clientSha256": "08b28d6cea819312fe4e31268f29a51471f3159e0a40bd370c8f013589c7bbae"
+  },
+  {
+    "python": "3.11.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "217740f9b66af9d118b0bc6a6be9c4e080518535d8552f9bd657f80be8b6bb60",
+    "archives": [
+      {
+        "bytes": 51965842,
+        "path": "archives/recursive-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "sha256": "787201197757228f29711fbaf1c69ec19265d9eac01d850d12d6ae1d095ee88e"
+      }
+    ],
+    "bindingIrSha256": "6911bd70ac499573ddd4126d6170087af7a39db12570f7c218f0e4b41dea50e8",
+    "sourceSha256": "f317eabad87af459a2d91530a33291619eb9fb00dfdb546249b7f905eb3df6bd",
+    "stubSha256": "33a4eb4a0f99ca591e8f4846c6bcb2d80939d5755152004bc4698e49ccd4f507",
+    "route": "reviewed",
+    "name": "recursive",
+    "keyword": "value0",
+    "output": "conversion ('children', 0)\n0",
+    "guideSha256": "dda269b2a2a06e1c52943e2982d1319b92e7f071fea7f3025f11b96f2d470ccf",
+    "clientSha256": "b53bb1e83c8f03368ce6d6cf82e7c5dd6583023972775cea1b8c330d066137b1",
+    "baseline": {
+      "checks": 308,
+      "rejected": 76,
+      "functions": 18,
+      "threads": 4,
+      "threadedCalls": 256,
+      "python": "3.11.16"
+    },
+    "originalSha256": "8b1aa93e8aefcf17192dff06f9a1351635bfa29cd18559096609ab6c33be44cd",
+    "typedSha256": "18ccda32e785c92926c3013d0bb40bb090cd5ef336dcab9855f1c0fde803133c"
+  }
+]

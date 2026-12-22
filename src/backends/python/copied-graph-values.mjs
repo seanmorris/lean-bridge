@@ -6,6 +6,7 @@
  */
 import { compileCopiedCGraphLayout } from "../c/copied-graph-layout.mjs";
 import { pythonCompoundNames, pythonCompoundPublic } from "./compounds.mjs";
+import { pythonKeywords } from "./checked.mjs";
 import { cIdentifier } from "../c/generate.mjs";
 
 const reserved = new Set("False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield match case type list tuple str bytes bytearray int float bool object dict set frozenset len range super property staticmethod classmethod isinstance getattr setattr dataclass abs ord chr sum min max enumerate callable BaseException Exception RuntimeError TypeError ValueError MemoryError ImportError LeanBridgeError LeanClosure Some Option Ok Err Result invoke dispatch handle token".split(" "));
@@ -54,12 +55,13 @@ export const generateCopiedPythonGraphValues = ir => {
 	const functions = layout.roots.map(root => {
 		const declaration = ir.declarations.find(item => item.id === root.bindingId), publicName = claim(root.name.slice(layout.prefix.length + 1));
 		const seen = new Set();
-		const parameters = declaration.parameters.map(parameter => {
-			const name = cIdentifier(parameter.name);
+		const keywords = pythonKeywords(declaration, reserved);
+		const parameters = declaration.parameters.map((parameter, i) => {
+			const name = keywords?.[i] ?? cIdentifier(parameter.name);
 			if(reserved.has(name) || seen.has(name)) throw new TypeError(`Python graph parameter name is reserved or duplicated: ${name}`);
 			seen.add(name); return name;
 		});
-		return { ...root, publicName, parameters, declaration };
+		return { ...root, publicName, parameters, declaration, keywords };
 	});
 	const compoundModel = { surface: { copies: models.map(node => ({ compound: node.kind })) } };
 	const nominalExports = definitions.flatMap(definition => {

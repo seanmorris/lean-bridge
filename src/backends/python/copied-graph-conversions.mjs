@@ -162,8 +162,9 @@ def _graph_checked_status(status, diagnostic):
  * @param ir - Concrete compiler-checked copied graph contract.
  * @param options - Generated call features.
  * @param options.refinementDiagnostics - Report exact checked-refinement failures.
+ * @param options.traceInputs - Track the nested location during snapshot conversion.
  */
-export const generateCopiedPythonGraphConversions = (ir, { refinementDiagnostics = false } = {}) => {
+export const generateCopiedPythonGraphConversions = (ir, { refinementDiagnostics = false, traceInputs = false } = {}) => {
 	if(typeof refinementDiagnostics !== "boolean") throw new TypeError("Python graph refinement diagnostics must be explicit");
 	const values = generateCopiedPythonGraphValues(ir), { layout } = values;
 	const nodes = new Map(values.types.map(node => [node.id, { ...node, raw: node.aggregate ? `_Raw${node.index}` : `_c.${primitives[node.ref.name]}` }]));
@@ -218,9 +219,11 @@ export const generateCopiedPythonGraphConversions = (ir, { refinementDiagnostics
 	for(const node of nodes.values())
 	{
 		const i = node.index, input = [], output = [];
-		const inputField = (field, slot, destination) => {
+		const trace = (key, line) => traceInputs
+			? [`if scope.path is not None: scope.path.append(${key})`, line, "if scope.path is not None: scope.path.pop()"] : [line];
+		const inputField = (field, slot, destination, key = JSON.stringify(field.publicName)) => {
 			const child = nodes.get(field.type);
-			return [`child = _graph_input${child.index}(${slot}, scope, depth + 1, ${field.storage === "pointer" ? "True" : "False"})`
+			return [...trace(key, `child = _graph_input${child.index}(${slot}, scope, depth + 1, ${field.storage === "pointer" ? "True" : "False"})`)
 				, "if not scope.check_only:"
 				, `    ${destination} = ${field.storage === "pointer" ? "_c.addressof(child)" : "child"}`];
 		};
@@ -285,7 +288,9 @@ export const generateCopiedPythonGraphConversions = (ir, { refinementDiagnostics
 			const child = nodes.get(node.element);
 			input.push('if type(value) not in (list, tuple): raise TypeError("Expected a list or tuple")', "length = len(value)", 'if length > scope.nodes: raise _GraphLimit("Copied graph node limit exceeded")'
 				, `scope.charge("native", length, _c.sizeof(${child.raw}))`, `out = scope.value(${node.raw})`, `buffer = scope.allocate(${child.raw}, length)`
-				, "for index in range(length):", `    child = _graph_input${child.index}(value[index], scope, depth + 1, False)`, "    if not scope.check_only: buffer[index] = child"
+				, "for index in range(length):"
+				, ...trace("index", `child = _graph_input${child.index}(value[index], scope, depth + 1, False)`).map(line => "    " + line)
+				, "    if not scope.check_only: buffer[index] = child"
 				, 'if len(value) != length: raise ValueError("Do not mutate copied input during conversion")', "if not scope.check_only:", "    out.data = _c.addressof(buffer) if length else None", "    out.length = length", "return out");
 			output.push('if value.length > scope.nodes: raise _GraphLimit("Copied graph node limit exceeded")'
 				, `scope.charge("native", value.length, _c.sizeof(${child.raw}))`, 'scope.charge("storage", value.length, 16)', 'scope.charge("storage", 128)'
@@ -314,7 +319,7 @@ export const generateCopiedPythonGraphConversions = (ir, { refinementDiagnostics
 			node.fields.forEach((field, j) => {
 				const name = option ? "Some" : j ? "Err" : "Ok", tag = j ? 0 : 1;
 				input.push(`if type(value) is _GraphValues.${name}:`, `    out = scope.value(${node.raw})`, `    if not scope.check_only: out.${flag} = ${tag}`
-					, ...inputField(field, "value.value", `out.field${j}`).map(line => `    ${line}`), "    return out");
+					, ...inputField(field, "value.value", `out.field${j}`, '"value"').map(line => `    ${line}`), "    return out");
 				output.push(`if value.${flag} == ${tag}:`, '    scope.charge("storage", 272)', "    _graph_checkpoint()", `    return _GraphValues.${name}(${outputField(field, `value.field${j}`)})`);
 			});
 			input.push(`raise TypeError("Expected ${option ? "None or Some(value)" : "Ok(value) or Err(value)"}")`);
@@ -324,7 +329,7 @@ export const generateCopiedPythonGraphConversions = (ir, { refinementDiagnostics
 		{
 			const tuple = node.kind === "tuple";
 			input.push(tuple ? 'if type(value) is not tuple or len(value) != 2: raise TypeError("Prod requires a two-element tuple")' : `if type(value) is not _GraphValues.${node.publicType}: raise TypeError("Expected ${node.publicType}")`, `out = scope.value(${node.raw})`
-				, ...node.fields.flatMap((field, j) => inputField(field, tuple ? `value[${j}]` : `value.${field.publicName}`, `out.field${j}`)), "return out");
+				, ...node.fields.flatMap((field, j) => inputField(field, tuple ? `value[${j}]` : `value.${field.publicName}`, `out.field${j}`, tuple ? j : undefined)), "return out");
 			const items = node.fields.map((field, j) => outputField(field, `value.field${j}`)).join(", ");
 			output.push(`scope.charge("storage", ${256 + node.fields.length * 16})`, "_graph_checkpoint()", `return ${tuple ? `(${items})` : `_GraphValues.${node.publicType}(${items})`}`);
 		}
@@ -350,9 +355,10 @@ export const generateCopiedPythonGraphConversions = (ir, { refinementDiagnostics
 			, "        return result", "    except _GraphInvalidNative:", "        if lifecycle is not None: lifecycle[2]()", "        raise"
 			, "    finally:", "        try:", "            _graph_clear(output)", "        finally:", "            scope.close()", "");
 	}
+	const prelude = traceInputs ? support.replace("class _GraphScope:", "class _GraphScope:\n    path = None") : support;
 	return { ...values, valuesSource: values.source
 		, rawTypes: [...nodes.values()].map(node => ({ id: node.id, name: node.raw, index: node.index }))
 		, rawSource: raw.join("\n")
-		, source: [support, ...refinementDiagnostics ? [diagnosticSupport] : []
+		, source: [prelude, ...refinementDiagnostics ? [diagnosticSupport] : []
 			, publicSource, ...raw, ...conversions, ...calls, ""].join("\n") };
 };

@@ -228,3 +228,116 @@ def _decode(raw, count, labels):
         raise invalid
     return checked.Issue("rejected", arg, code, tuple(path), bound, source)
 `;
+
+/**
+ * Only copied data makes a round trip. Input storage is temporary, so no
+ * ctypes pointer or callback trampoline survives preparation.
+ *
+ * @param fn - Public factory and verified parameter nodes.
+ * @param raw - Native ctypes name for each node.
+ */
+export const pythonGraphSnapshot = (fn, raw) => {
+	const args = fn.parameters.map((_, i) => "arg" + i);
+	const path = fn.trackPath ? ", path=tuple(scope.path)" : "";
+	const lines = [`_inputs${fn.index} = _WeakKeyDictionary()`, ""
+		, `def _prepare${fn.index}(throw, ${args.join(", ")}):`
+		, "    _GraphAssets._ensure_process()"
+		, "    scope = _GraphScope()"
+		, "    saved = _GraphScope()"
+		, ...fn.trackPath ? ["    scope.path = []"] : []
+		, "    try:", "        try:"];
+	for(const [i, p] of fn.parameters.entries())
+	{
+		const host = p.callback?.direction === "host";
+		const node = p.callback?.result ?? p.node;
+		lines.push(`            position = ${i}`);
+		if(p.callback && !host)
+		{
+			lines.push(`            _graph_require_callback(arg${i})`, `            copy${i} = arg${i}`);
+			continue;
+		}
+		if(host) lines.push(`            if type(arg${i}) is not WithRecovery: raise TypeError("Expected with_recovery")`
+			, `            _graph_require_callback(arg${i}.function)`);
+		lines.push(`            value = _graph_input${node.index}(arg${i}${host ? ".recovery" : ""}, scope)`);
+		if(fn.validate)
+			lines.push(`            input${i} = ${node.aggregate ? "value" : `scope.value(${raw.get(node.id)}, value)`}`);
+		if(host)
+		{
+			const pointer = node.aggregate ? "value" : `scope.value(${raw.get(node.id)}, value)`;
+			lines.push(`            _validate_recovery(_validate${p.callback.index}, _c.byref(${pointer}), ${i})`);
+		}
+		const copy = `_graph_output${node.index}(value, saved)`;
+		lines.push(`            copy${i} = ${host ? `WithRecovery(arg${i}.function, ${copy})` : copy}`);
+	}
+	if(fn.validate)
+	{
+		const params = args.map((_, i) => `_c.byref(input${i})`);
+		lines.push(`            status = _validate${fn.index}(${params.join(", ")})`
+			, `            if status == 1: _input_failure(${args.length})`, "            _graph_status(status)");
+	}
+	lines.push("        except _Checked.ValidationError as failure:", "            issue = failure.issue"
+		, "        except _GraphLimit:", `            issue = _Checked.Issue("budget", position${path})`
+		, "        except (TypeError, ValueError, AttributeError, OverflowError):"
+		, `            issue = _Checked.Issue("conversion", position${path})`
+		, "        else:", `            item = object.__new__(_Checked.${fn.inputClass})`
+		, `            _inputs${fn.index}[item] = (${args.map((_, i) => "copy" + i).join(", ")},)`
+		, "            return item", "        if throw:", "            raise _Checked.ValidationError(issue)"
+		, "        return issue", "    finally:", "        scope.close()", "        saved.close()", ""
+		, `def _saved_call${fn.index}(item):`
+		, `    if type(item) is not _Checked.${fn.inputClass} or item not in _inputs${fn.index}:`
+		, `        raise TypeError("Expected a checked ${fn.inputClass}")`
+		, `    return _call${fn.index}(*_inputs${fn.index}[item])`, "");
+	return lines;
+};
+
+/**
+ * Decode the one-shot path before another call replaces it.
+ *
+ * @param prefix - Native graph symbol prefix.
+ * @param copied - Read the bound or earlier argument for a checked record.
+ */
+export const pythonGraphLocation = (prefix, copied = false) => String.raw`
+import re as _re
+_location = _GraphAssets._LIBRARY["${prefix}_${copied ? "" : "callable_"}graph_error_location"]
+_location.argtypes = [_c.POINTER(_c.c_uint32)${copied ? ", _c.POINTER(_c.c_char_p), _c.POINTER(_c.c_uint32)" : ""}]
+_location.restype = _c.c_char_p
+
+def _${copied ? "input" : "closure"}_failure(arity):
+    argument = _c.c_uint32()
+${copied ? `    bound = _c.c_char_p()
+    dependency = _c.c_uint32(0xffffffff)
+    data = _location(_c.byref(argument), _c.byref(bound), _c.byref(dependency))` : "    data = _location(_c.byref(argument))"}
+    if data is None:
+        return
+    invalid = _GraphInvalidNative("Malformed ${copied ? "input" : "closure"} rejection")
+    if argument.value >= arity or len(data) > 16384:
+        raise invalid
+    path = []
+    at = 0
+    for part in _re.finditer(rb"\?|\[([0-9]+)\]|\.([a-zA-Z0-9_]+)", data):
+        if part.start() != at:
+            raise invalid
+        at = part.end()
+        name = part[1] or part[2] or b"value"
+        if name.isdigit():
+            if len(name) > 10 or int(name) > 2147483647:
+                raise invalid
+            path.append(int(name))
+        else:
+            path.append(name.decode("ascii"))
+    if at != len(data):
+        raise invalid
+${copied ? `    maximum = bound.value
+    if maximum is not None:
+        if len(maximum) > 16384 or not _re.fullmatch(rb"0|[1-9][0-9]*", maximum):
+            raise invalid
+        maximum = maximum.decode("ascii")
+    source = None if dependency.value == 0xffffffff else dependency.value
+    if source is not None and (maximum is not None or source >= argument.value):
+        raise invalid
+    code = "validation.rejected" if maximum is None and source is None else "validation.fin"
+    raise _Checked.ValidationError(_Checked.Issue(
+        "rejected", argument.value, code, tuple(path), maximum, source))`
+	: `    raise _Checked.ValidationError(_Checked.Issue(
+        "rejected", argument.value, "validation.closure.argument", tuple(path)))`}
+`;

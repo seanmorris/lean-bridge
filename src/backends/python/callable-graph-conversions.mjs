@@ -6,6 +6,8 @@
 import { generateCopiedPythonGraphConversions } from "./copied-graph-conversions.mjs";
 import { compileCallablePythonGraphPackageModel } from "./callable-graph-model.mjs";
 
+import { pythonGraphLocation, pythonGraphSnapshot } from "./checked.mjs";
+
 const support = `import inspect as _inspect
 import os as _os
 import threading as _threading
@@ -107,85 +109,6 @@ def _graph_own(output, invoke, dispose):
     return result
 `;
 
-// Round-trip only copied data. Native input storage belongs to this scope, so
-// no ctypes pointer (or callback trampoline) survives the preparation step.
-const snapshot = (fn, raw) => {
-	const args = fn.parameters.map((_, i) => "arg" + i);
-	const lines = [`_inputs${fn.index} = _WeakKeyDictionary()`, ""
-		, `def _prepare${fn.index}(throw, ${args.join(", ")}):`
-		, "    _GraphAssets._ensure_process()"
-		, "    scope = _GraphScope()"
-		, "    saved = _GraphScope()"
-		, "    try:", "        try:"];
-	for(const [i, p] of fn.parameters.entries())
-	{
-		const host = p.callback?.direction === "host";
-		const node = p.callback?.result ?? p.node;
-		lines.push(`            position = ${i}`);
-		if(p.callback && !host)
-		{
-			lines.push(`            _graph_require_callback(arg${i})`, `            copy${i} = arg${i}`);
-			continue;
-		}
-		if(host) lines.push(`            if type(arg${i}) is not WithRecovery: raise TypeError("Expected with_recovery")`
-			, `            _graph_require_callback(arg${i}.function)`);
-		lines.push(`            value = _graph_input${node.index}(arg${i}${host ? ".recovery" : ""}, scope)`);
-		if(host)
-		{
-			const pointer = node.aggregate ? "value" : `scope.value(${raw.get(node.id)}, value)`;
-			lines.push(`            _validate_recovery(_validate${p.callback.index}, _c.byref(${pointer}), ${i})`);
-		}
-		const copy = `_graph_output${node.index}(value, saved)`;
-		lines.push(`            copy${i} = ${host ? `WithRecovery(arg${i}.function, ${copy})` : copy}`);
-	}
-	lines.push("        except _Checked.ValidationError as failure:", "            issue = failure.issue"
-		, "        except _GraphLimit:", '            issue = _Checked.Issue("budget", position)'
-		, "        except (TypeError, ValueError, AttributeError, OverflowError):"
-		, '            issue = _Checked.Issue("conversion", position)'
-		, "        else:", `            item = object.__new__(_Checked.${fn.inputClass})`
-		, `            _inputs${fn.index}[item] = (${args.map((_, i) => "copy" + i).join(", ")},)`
-		, "            return item", "        if throw:", "            raise _Checked.ValidationError(issue)"
-		, "        return issue", "    finally:", "        scope.close()", "        saved.close()", ""
-		, `def _saved_call${fn.index}(item):`
-		, `    if type(item) is not _Checked.${fn.inputClass} or item not in _inputs${fn.index}:`
-		, `        raise TypeError("Expected a checked ${fn.inputClass}")`
-		, `    return _call${fn.index}(*_inputs${fn.index}[item])`, "");
-	return lines;
-};
-
-const closureChecks = prefix => String.raw`
-import re as _re
-_location = _GraphAssets._LIBRARY["${prefix}_callable_graph_error_location"]
-_location.argtypes = [_c.POINTER(_c.c_uint32)]
-_location.restype = _c.c_char_p
-
-def _closure_failure(arity):
-    argument = _c.c_uint32()
-    data = _location(_c.byref(argument))
-    if data is None:
-        return
-    invalid = _GraphInvalidNative("Malformed closure rejection")
-    if argument.value >= arity or len(data) > 16384:
-        raise invalid
-    path = []
-    at = 0
-    for part in _re.finditer(rb"\?|\[([0-9]+)\]|\.([a-zA-Z0-9_]+)", data):
-        if part.start() != at:
-            raise invalid
-        at = part.end()
-        name = part[1] or part[2] or b"value"
-        if name.isdigit():
-            if len(name) > 10 or int(name) > 2147483647:
-                raise invalid
-            path.append(int(name))
-        else:
-            path.append(name.decode("ascii"))
-    if at != len(data):
-        raise invalid
-    raise _Checked.ValidationError(_Checked.Issue(
-        "rejected", argument.value, "validation.closure.argument", tuple(path)))
-`;
-
 const recoveryChecks = `
 def _validate_recovery(validate, value, argument):
     status = validate(value)
@@ -215,7 +138,7 @@ export const generateCallablePythonGraphConversions = ir => {
 		, generated.source, support];
 	const { checks } = model;
 	if(checks.enabled) source.push("from . import checked as _Checked", "from weakref import WeakKeyDictionary as _WeakKeyDictionary");
-	if(checks.locations) source.push(closureChecks(model.prefix));
+	if(checks.locations) source.push(pythonGraphLocation(model.prefix));
 	if(checks.recovery) source.push(recoveryChecks);
 	for(const [name, result] of [["initialize", "_c.c_uint32"], ["ready", "_c.c_int"], ["retire", "None"]])
 		source.push(`_graph_${name} = _GraphAssets._LIBRARY["${model.prefix}_graph_${name}"]`
@@ -312,7 +235,7 @@ export const generateCallablePythonGraphConversions = ir => {
 			, `_fn${fn.index}.argtypes = [${[...fn.parameters.map(parameter => parameter.callback ? `_c.POINTER(${parameter.callback.raw})` : pointer(parameter.node)), fn.result.callback ? "_c.POINTER(_c.c_uint64)" : pointer(fn.result.node)].join(", ")}]`
 			, `_fn${fn.index}.restype = _c.c_uint32`, "");
 		call(`_call${fn.index}`, `_fn${fn.index}`, fn.parameters, fn.result);
-		if(fn.inputClass) source.push(...snapshot(fn, raw));
+		if(fn.inputClass) source.push(...pythonGraphSnapshot(fn, raw));
 	}
 	return { model, source: source.join("\n"), rawTypes: generated.rawTypes };
 };

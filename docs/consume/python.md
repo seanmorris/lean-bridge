@@ -693,6 +693,63 @@ The [recursive wheel checks](../evidence/python-recursive-packages-20260923.md)
 exercise both source paths on CPython 3.11 and 3.12, strict typing, three-package
 runtime sharing, failed conversions, and fork rejection with a held runtime lock.
 
+### Find a cycle in a tree
+
+In the Recursive wheel, a branch can hold a list of children. What happens
+if you add the branch to its own list?
+
+```python
+from lean_recursive import Tree, TreeBranch, checked
+
+children: list[Tree] = []
+root = TreeBranch(children)
+saved = checked.TreeInput.create(root)
+children.append(root)
+
+result = checked.TreeInput.try_create(root)
+if isinstance(result, checked.Issue):
+    print(result.kind, result.path)
+
+original = saved.call()
+if isinstance(original, TreeBranch):
+    print(len(original.children))
+```
+
+The first line prints `conversion ('children', 0)`. Following the first
+child leads straight back to the parent. Python can't copy that cycle into
+a finite Lean tree. The second line prints `0`: the saved input contains
+the empty branch you checked before changing the list.
+
+### Check a rule inside a nested record
+
+The MutualCheckedRecords wheel has a record called `Envelope`. A link can
+lead to another envelope. Every envelope has a `mode` of type `Fin 3`,
+so the only valid modes are 0, 1, and 2.
+
+```python
+from lean_mutualcheckedrecords import Envelope, Some, StepMore, checked
+
+inner = Envelope(value=40, mode=3, next=None)
+outer = Envelope(value=10, mode=1, next=Some(StepMore(inner)))
+result = checked.FirstInput.try_create(outer)
+if isinstance(result, checked.Issue):
+    print(result.code, result.path, result.bound)
+
+valid = Envelope(value=40, mode=2, next=None)
+print(checked.FirstInput.create(valid).call())
+print(checked.SecondInput.create(valid).call())
+```
+
+Lean rejects the inner mode. The issue has code `validation.fin`, path
+`("next", "value", "more", "packet", "mode")`, and upper bound `"3"`.
+Follow `next` through the value inside `Some`, then open the packet in
+the `more` case to find the field.
+
+The final lines print `41` and `42`. The constructor for `first` adds one
+to values below 100. The constructor for `second` adds two to values below
+90. A saved input belongs to one operation, even when two operations take
+the same Python record. Each call starts from the original data.
+
 ### Callbacks and returned Lean closures
 
 Ordinary-source and compiler-checked reviewed wheels accept synchronous Python callables with primitive, structured, and bounded recursive arguments and results. The same nineteen primitive conversions apply inside callbacks and returned closures, including exact integers and Unicode scalars.
