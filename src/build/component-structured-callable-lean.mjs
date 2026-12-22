@@ -256,9 +256,10 @@ export const componentStructuredClosureRefusals = (abi, { finDirections = false,
  * @param sourceExports - Compiler-selected declarations, symbols and applications.
  * @param options - Backend-specific callback-role recovery controls.
  * @param options.finDirections - Recover Fin-only callback roles from exports.
+ * @param options.nativeRecovery - Emit a check-only entry point for a copied native fallback.
  * @param options.hostProjection - Compiler-authenticated HostNull wrapper and constructors.
  */
-export const componentStructuredCallableLeanSource = (abi, sourceExports, { finDirections = false, hostProjection = null } = {}) => {
+export const componentStructuredCallableLeanSource = (abi, sourceExports, { finDirections = false, hostProjection = null, nativeRecovery = false } = {}) => {
 	assertComponentStructuredCallableAbi(abi);
 	const structuredType = (type, callbacks = new Map(), refinement = null) => componentStructuredLeanType(type, callbacks, refinement, hostProjection);
 	const callbacks = new Map(abi.callbacks.map(type => [type.id, type]));
@@ -346,7 +347,10 @@ export const componentStructuredCallableLeanSource = (abi, sourceExports, { finD
 				, `opaque reject_${key} (token : _root_.USize) (recovery : ${carrier(signature.result)}) : ${carrier(signature.result)} := recovery`, ""
 				, `@[export ${prefix}_wrap]`
 				, `def wrap_${key} (token : _root_.USize) : ${closure} := #[token]`, "");
-			// Only the component transport has a separate check-only frame.
+			// Native callers validate the copied value without registering a host function.
+			if(nativeRecovery) lines.push(`@[export ${prefix}_validate_recovery]`
+				, `def validateRecovery_${key} (input : ${carrier(signature.result)}) : _root_.Bool :=`
+				, `  (do let raw ← carrierValue input; ${componentRefinementConversion(refinements.result, "raw")}).isSome`, "");
 			if(!finDirections) lines.push(`@[export ${prefix}_check_recovery]`
 				, `def checkRecovery_${key} (token : _root_.USize) : _root_.Bool :=`
 				, `  (do let raw ← carrierValue (recovery_${key} token); ${componentRefinementConversion(refinements.result, "raw")}).isSome`, "");

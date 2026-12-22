@@ -11,7 +11,7 @@ import { join, resolve } from "node:path";
 import test from "node:test";
 import { sha256 } from "../../src/capsule/node.mjs";
 import { beforeFinRefinementSource } from "./fin-refinement-source-history.mjs";
-import { beforeNativeReplyReviewSource } from "./native-reply-review-source-history.mjs";
+import { nativeReplyInventory } from "./native-reply-inventory.mjs";
 import { beforeNativeReplySymbolFixSource, nativeReplySymbolFixChangedPaths, nativeReplySymbolFixHistoryPath, reverseNativeReplySymbolFixUpdate } from "./native-reply-symbol-fix-source-history.mjs";
 
 test("Native reply symbol fix integration authenticates each exact source predecessor", async () => {
@@ -34,21 +34,9 @@ test("Native reply symbol fix integration authenticates each exact source predec
 });
 
 test("Native reply symbol fix source pins do not change observations or other inventory claims", async () => {
-	const path = "docs/type-surface.v1.json", text = beforeNativeReplyReviewSource(path, await readFile(path, "utf8"));
-	const document = JSON.parse(text), previous = JSON.parse(beforeNativeReplySymbolFixSource(path, text));
-	const record = JSON.parse(await readFile(nativeReplySymbolFixHistoryPath, "utf8"));
-	const byPath = new Map(record.updates.map(update => [update.path, update]));
-	let refreshed = 0;
-	for(const evidence of previous.evidence) for(const file of evidence.files)
-	{
-		const update = byPath.get(file.path);
-		if(update && update.previousSha256 === file.sha256)
-		{
-			assert.equal(sha256(beforeNativeReplyReviewSource(file.path, await readFile(file.path, "utf8"))), update.currentSha256);
-			file.sha256 = update.currentSha256; refreshed++;
-		}
-	}
-	assert.ok(refreshed > 0);
+	const { document, previous } = await nativeReplyInventory(
+		nativeReplySymbolFixHistoryPath, reverseNativeReplySymbolFixUpdate
+	);
 	assert.deepEqual(document, previous);
 });
 

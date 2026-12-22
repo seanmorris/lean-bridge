@@ -1,0 +1,109 @@
+[
+  {
+    "package": "example/transfer",
+    "version": "1.0.0",
+    "archive": {
+      "bytes": 54103127,
+      "path": "archives/example-transfer-1.0.0-linux-x86_64.zip",
+      "sha256": "5c190bde451ce012ad6e96d13368ad75a09d7172cce64c4f752b72c51ff8562b"
+    },
+    "route": "ordinary",
+    "receiptSha256": "fcc85b7094fe5cf09eb8f905e8408d073537e23b5dd0dcb74dac023faa5334ca",
+    "apiSha256": "1975c81321adbca83cb37a80c19da0be7b2e2a297114c529667ae7db3d05b07e",
+    "profiles": [
+      {
+        "bindingIrSha256": "db7da55dcba1e9fb340cef35833ffac19e895d27a88366f907471784715be0af",
+        "id": "native-library-v1",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0"
+      }
+    ],
+    "calls": [
+      {
+        "strict": 0,
+        "clientSha256": "83d5def0b97b26f598f1fd76babd26f2fe3965bad2e65b86e48d9b5b0d1a4d14",
+        "php": "8.2.36",
+        "operation": "retain_ticket",
+        "parameter": "ticket",
+        "serial": "42",
+        "compatibility": {
+          "clientSha256": "1846a0c8f4d36ffa787b975a87fda7b660f52d8bb4ebd5714b286f72983cd24a",
+          "checks": 277,
+          "functions": [
+            "bundle",
+            "callback_record",
+            "callback_recursive",
+            "echo_alias",
+            "echo_array",
+            "echo_chain",
+            "echo_list",
+            "echo_mixed",
+            "echo_nested",
+            "echo_option",
+            "echo_record",
+            "echo_recursive",
+            "echo_result",
+            "echo_row",
+            "echo_tuple",
+            "echo_variant",
+            "label",
+            "make_record",
+            "make_recursive",
+            "new_record_callback",
+            "new_ticket",
+            "payload",
+            "primary",
+            "retain_ticket",
+            "serial",
+            "transfer_callback"
+          ],
+          "heldOriginalError": true,
+          "ordinaryAutoload": true,
+          "iniDisabled": false
+        }
+      },
+      {
+        "strict": 1,
+        "clientSha256": "03fcfa94e3431077eb892d53e2afe2e75a16f0e28ed5e2eaeb6d8bcde9d15221",
+        "php": "8.2.36",
+        "operation": "retain_ticket",
+        "parameter": "ticket",
+        "serial": "42",
+        "compatibility": {
+          "clientSha256": "a01d4c7e0ac2a07b06fe308d14ab93c9572de74260c353d197916c6af9a60825",
+          "checks": 277,
+          "functions": [
+            "bundle",
+            "callback_record",
+            "callback_recursive",
+            "echo_alias",
+            "echo_array",
+            "echo_chain",
+            "echo_list",
+            "echo_mixed",
+            "echo_nested",
+            "echo_option",
+            "echo_record",
+            "echo_recursive",
+            "echo_result",
+            "echo_row",
+            "echo_tuple",
+            "echo_variant",
+            "label",
+            "make_record",
+            "make_recursive",
+            "new_record_callback",
+            "new_ticket",
+            "payload",
+            "primary",
+            "retain_ticket",
+            "serial",
+            "transfer_callback"
+          ],
+          "heldOriginalError": true,
+          "ordinaryAutoload": true,
+          "iniDisabled": false
+        }
+      }
+    ]
+  }
+]

@@ -33,7 +33,7 @@ const owned = {
 const read = async path => JSON.parse(await readFile(path, "utf8"));
 for(const route of ["ordinary", "reviewed"])
 {
-	for(const name of target === "npm" ? ["intervals", "callbacksubtypes", ...Object.keys(owned)] : ["intervals"])
+	for(const name of ["intervals", "callbacksubtypes", ...Object.keys(owned)])
 	{
 		const reviewed = route === "reviewed", base = join(root, route, name);
 		const projectRoot = join(base, "project"), outputRoot = join(base, "release");
@@ -61,8 +61,11 @@ for(const route of ["ordinary", "reviewed"])
 			await cp(callbackSubtypeFixture, projectRoot, { recursive: true });
 			config = callbackSubtypeConfiguration(route);
 			if(reviewed) review = callbackSubtypeReviewedIr(await read(
-				join(root, "ordinary", name, "release/bundle/binding/binding-ir.json")
+				join(root, "ordinary", name, "release", target === "npm" ? "bundle/binding/binding-ir.json" : "native/component/binding-ir.json")
 			));
+			if(reviewed && target === "php-native")
+				for(const declaration of review.declarations)
+					declaration.parameters[0].name = declaration.name.startsWith("callHost") ? "handler" : "seed";
 		}
 		else
 		{
@@ -77,7 +80,7 @@ for(const route of ["ordinary", "reviewed"])
 		if(target === "php-native")
 		{
 			config ??= await read(join(projectRoot, configPath));
-			config.targets = { [target]: { name: "example/intervals", version: "1.0.0" } };
+			config.targets = { [target]: { name: "example/" + name, version: "1.0.0" } };
 		}
 		if(config) await saveLakeFile(projectRoot, configPath, JSON.stringify(config));
 		if(review) await saveLakeFile(projectRoot, owned[name] ? "reviewed.binding-ir.json" : "api.binding-ir.json", canonicalJson(review));

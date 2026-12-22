@@ -8,6 +8,7 @@ import { canonicalJson, sha256 } from "../../capsule/node.mjs";
 import { compileCopiedPhpModel } from "./copied-model.mjs";
 import { parameterNamesKey } from "../../binding-ir/public-parameters.mjs";
 import { phpOverview } from "./copied-names.mjs";
+import { checkedClass, inputName, withIssue } from "./checked-inputs.mjs";
 import { phpCopiedAliases, phpAliasCatalogDocs, phpAliasContract, phpAliasReadme } from "./copied-aliases.mjs";
 import { copiedPhpAssets, copiedPhpLoader } from "./copied-assets.mjs";
 import { copiedPhpValues, copiedPhpHelpers } from "./copied-support.mjs";
@@ -87,7 +88,6 @@ const copiedDefaultLines = (model, fn) => fn.parameters.flatMap(
 	}
 );
 
-const inputName = fn => fn.publicName[0].toUpperCase() + fn.publicName.slice(1) + "Input";
 const checkedInputs = model => {
 	const parent = "\\" + model.namespace + "\\";
 	const names = new Set(["Bytes", ...model.branches, ...model.surface.copies.map(copy => copy.publicName)]);
@@ -102,64 +102,12 @@ const checkedInputs = model => {
 			return "     * @param " + qualify(type) + " $" + p.name;
 		}).join("\n");
 		const result = phpValue(model, fn.declaration.result.type);
-		// Keep the original, validated inputs private. A normalizing constructor
-		// must never receive its own output in place of the caller's input.
-		return [String.raw`/** Inputs accepted by the Lean checks for ${fn.publicName}. */
-final class ${inputName(fn)}
-{
-    private static ?\WeakMap $inputs = null;
-    private function __construct() {}
-    private function __clone() {}
-    public function __serialize(): array { throw new \LogicException('Checked inputs cannot be serialized'); }
-    public function __unserialize(array $data): void { throw new \LogicException('Checked inputs cannot be restored'); }
-
-    /** Check the inputs without running ${fn.publicName}. Throws LeanBridgeError if Lean rejects them.
-${docs}
-     */
-    public static function create(${params}): self {
-${defaults.length ? defaults.join("\n") + "\n" : ""}        return self::save(${parent}Internal\Native::probe${index}(${args}));
-    }
-
-    /** Return the rejection instead of throwing it. Type and runtime errors still throw.
-${docs}
-     */
-    public static function tryCreate(${params}): self|${parent}LeanBridgeError {
-${defaults.length ? defaults.join("\n") + "\n" : ""}        try { return self::create(${args}); }
-        catch (${parent}LeanBridgeError $error) {
-            if ($error->issue === null) throw $error;
-            return $error;
-        }
-    }
-
-    private static function save(array $inputs): self {
-        $key = new self();
-        self::$inputs ??= new \WeakMap();
-        self::$inputs[$key] = $inputs;
-        return $key;
-    }
-
-    /** Run ${fn.publicName} with a private copy of the inputs.
-     * @return ${qualify(result.docType)}
-     */
-    public function run(): ${qualify(result.publicType)} {
-        if (!isset(self::$inputs[$this])) throw new \LogicException('Unrecognized checked input');
-        return ${parent}${fn.publicName}(...self::$inputs[$this]);
-    }
-}`];
+		return [checkedClass({ fn, parent, params, args, docs, defaults
+			, probe: `${parent}Internal\\Native::probe${index}(${args})`
+			, result: { docType: qualify(result.docType), publicType: qualify(result.publicType) } })];
 	});
 	return classes.length ? "\nnamespace " + model.namespace + "\\Checked;\n\n" + classes.join("\n\n") + "\n" : "";
 };
-
-const withIssue = copiedPhpValues.replace("extends \\RuntimeException {}", String.raw`extends \RuntimeException
-{
-    /** A rejected Lean input, or null for other failures. The argument and list indexes start at zero.
-     * @var array{status:int,kind:string,code:string,argument:int,path:list<int|string>,parameters:array}|null */
-    public readonly ?array $issue;
-    public function __construct(string $message = '', int $code = 0, ?\Throwable $previous = null, ?array $issue = null) {
-        parent::__construct($message, $code, $previous);
-        $this->issue = $issue;
-    }
-}`);
 
 const issueReader = String.raw`
     private static function issue(int $status, mixed $pointer, int $arity, array $labels): ?array {
@@ -213,7 +161,7 @@ export const copiedPhpPublicSource = (model, diagnostics = false) => `<?php
 declare(strict_types=1);
 namespace ${model.namespace};
 
-${phpAliasCatalogDocs(model)}${diagnostics ? withIssue : copiedPhpValues}
+${phpAliasCatalogDocs(model)}${diagnostics ? withIssue(copiedPhpValues) : copiedPhpValues}
 ${model.branches.map(name => name === "None" ? `final readonly class None
 {
     public function __construct() {

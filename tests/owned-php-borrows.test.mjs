@@ -10,6 +10,8 @@ import { join } from "node:path";
 import test from "node:test";
 import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
 import { generateOwnedPhpCalls } from "../src/backends/php/owned-calls.mjs";
+import { compileOwnedPhpZendModel } from "../src/backends/php/owned-zend-model.mjs";
+import { generateOwnedPhpZendPhp } from "../src/backends/php/owned-zend-php.mjs";
 import { ownedAggregateReviewedIr } from "./helpers/owned-aggregate-fixture.mjs";
 import { ownedRustTransferReviewedIr } from "./helpers/owned-rust-transfer-fixture.mjs";
 import { ownedRustBorrowReviewedIr, ownedRustBorrowConfiguration, ownedRustBorrowSource } from "./helpers/owned-rust-borrow-fixture.mjs";
@@ -20,6 +22,28 @@ import { rejectOwnedPhpBorrowMutants } from "./helpers/owned-php-borrow-mutants.
 import { ownedBorrowConfiguration, ownedBorrowReviewedIr } from "./helpers/owned-borrow-fixture.mjs";
 
 const options = { transferredInputs: true, anchoredResults: true };
+
+test("PHP ownership hints and selectors use the same public names without moving the anchor", () => {
+	const ir = ownedRustBorrowReviewedIr();
+	const fn = ir.declarations.find(item => item.name === "mixedTicket");
+	fn.source.extensions["lean-lang.org/parameter-names"] = ["original", "moving"];
+	const ffi = generateOwnedPhpCalls(ir, options);
+	const zend = compileOwnedPhpZendModel(ir, options);
+	for(const model of [ffi, zend])
+	{
+		const projected = model.functions.find(item => item.id === fn.id);
+		assert.equal(projected.anchor, 0);
+		assert.deepEqual(projected.transfers, [1]);
+	}
+	for(const files of [ffi.files, generateOwnedPhpZendPhp(zend)])
+	{
+		const api = files["src/Api.php"];
+		assert.ok(api.includes("function mixed_ticket(mixed $original, mixed $moving)"));
+		assert.ok(api.includes("The result borrows from $original."));
+		assert.ok(api.includes("Once Lean receives $moving,"));
+		assert.ok(Object.values(files).join("").includes("mixed_ticket/original"));
+	}
+});
 
 test("PHP borrowed-result signatures preserve explicit anchors and unanchored APIs", () => {
 	const ir = ownedRustBorrowReviewedIr(), before = structuredClone(ir);

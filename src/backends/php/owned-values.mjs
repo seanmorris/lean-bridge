@@ -4,7 +4,7 @@
  * @file
  */
 import { generateOwnedCValues, ownedCProjectionRequiresValueCopies } from "../c/owned-values.mjs";
-import { phpClassName, phpFieldName, reservedPhpNames } from "./copied-names.mjs";
+import { phpClassName, phpFieldName, phpParameterNames, reservedPhpNames } from "./copied-names.mjs";
 import { copiedPhpValues } from "./copied-support.mjs";
 import { phpValueMethods } from "./copied-equality.mjs";
 import { phpGraphScalars } from "./copied-graph-scalars.mjs";
@@ -118,7 +118,7 @@ export const generateOwnedPhpValues = (ir, { integerBits = 64, wordBits = intege
 		functionNames.add(publicName.toLowerCase()); const seen = new Set();
 		let receiverName = "receiver";
 		while(declaration.parameters.some(parameter => phpFieldName(parameter.name, fail) === receiverName)) receiverName += "_";
-		const publicParameters = [...declaration.receiver ? [{ name: receiverName }] : [], ...declaration.parameters].map(parameter => {
+		const publicParameters = phpParameterNames(declaration) ?? [...declaration.receiver ? [{ name: receiverName }] : [], ...declaration.parameters].map(parameter => {
 			const name = phpFieldName(parameter.name, fail);
 			if(seen.has(name)) fail(`duplicate parameter: ${name}`); seen.add(name); return name;
 		});

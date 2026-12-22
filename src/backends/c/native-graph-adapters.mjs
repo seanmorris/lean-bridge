@@ -46,6 +46,7 @@ const finBoundLimbs = bound => {
  * @param root0.layout - Generated graph layout.
  * @param root0.table - Graph nodes keyed by node identifier.
  * @param root0.walker - Resolve a graph node to its generated walker name.
+ * @param root0.locations - Expose argument indexes and path slices apart from diagnostic prose.
  * @param root0.normalized - Prebuilt normalized sites and cycles, instead of the export mirrors.
  * @param root0.roots - Parameter graph nodes by site, instead of the export layout roots.
  * @param root0.modes - Diagnostic passes in order.
@@ -55,7 +56,7 @@ export const nativeGraphRefinementDiagnostics = ({
 	abi, exports, nominalRefinements, layout, table, walker
 	, normalized: prebuilt = null
 	, roots: siteRoots = null
-	, modes = ["fin", "constructor"]
+	, modes = ["fin", "constructor"], locations = false
 	, accessor = `${layout.prefix}_graph_error`
 }) => {
 	if(!prebuilt && !exports.length) return null;
@@ -250,7 +251,16 @@ export const nativeGraphRefinementDiagnostics = ({
 	const support = `
 enum { NG_REFINEMENT_MESSAGE_LIMIT = 16384 };
 static _Thread_local char ng_refinement_message[NG_REFINEMENT_MESSAGE_LIMIT + 1];
-static _Thread_local size_t ng_refinement_length;
+static _Thread_local size_t ng_refinement_length;${locations ? `
+static _Thread_local uint32_t ng_refinement_argument;
+static _Thread_local size_t ng_path_start, ng_path_end;
+const char *${accessor}_location(uint32_t *argument) {
+  if (!argument || !ng_refinement_length || ng_path_end < ng_path_start || ng_path_end >= ng_refinement_length) return NULL;
+  *argument = ng_refinement_argument;
+  ng_refinement_message[ng_path_end] = 0;
+  ng_refinement_length = 0;
+  return ng_refinement_message + ng_path_start;
+}` : ""}
 static inline void ng_refinement_reset(void) { ng_refinement_length = 0; ng_refinement_message[0] = 0; }
 static inline size_t ng_refinement_mark(void) { return ng_refinement_length; }
 static inline void ng_refinement_restore(size_t mark) { ng_refinement_length = mark; ng_refinement_message[mark] = 0; }
@@ -270,7 +280,7 @@ static inline int ng_refinement_index(size_t value) {
   while (length) if (!ng_refinement_text(&digits[--length], 1)) return 0;
   return ng_refinement_text("]", 1);
 }
-static inline uint32_t ng_refinement_reject(const char *suffix) {
+static inline uint32_t ng_refinement_reject(const char *suffix) {${locations ? "\n  ng_path_end = ng_refinement_length;" : ""}
   return ng_refinement_text(suffix, strlen(suffix)) ? NG_INVALID : NG_LIMIT;
 }
 static inline int ng_fin_below(const uint32_t *data, size_t length, const uint32_t *bound, size_t bound_length) {
@@ -302,6 +312,7 @@ const char *${accessor}(void) {
 					const mark = `refinement_mark_${passIndex}_${checkIndex}`;
 					return [`  size_t ${mark} = ng_refinement_mark();`
 						, `  if (!ng_refinement_text(${JSON.stringify(label)}, sizeof(${JSON.stringify(label)}) - 1)) return NG_LIMIT;`
+						, ...locations ? [`  ng_refinement_argument = ${index}; ng_path_start = ng_refinement_length;`] : []
 						, ...(dependency ? [
 							`  if (!ng_fin_below(a${index}->data, a${index}->length, a${dependency.index}->data, a${dependency.index}->length))`
 							, `    return ng_refinement_reject(${JSON.stringify(` is not below its dependent Fin bound ${dependency.label}`)});`

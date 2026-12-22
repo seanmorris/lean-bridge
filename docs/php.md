@@ -134,6 +134,46 @@ It checks them again when calling Lean. The [installed examples](../integrations
 cover the ordinary and reviewed native FFI packages. Check your package for
 the `Checked` namespace before using it with another transport.
 
+### Check a callback before passing it to Lean
+
+Suppose a PHP function has to return a positive integer. You can check a
+fallback value right away. You can’t check the function’s reply until the
+function runs. The native FFI example separates those two decisions:
+
+```php
+<?php
+require __DIR__ . '/vendor/autoload.php';
+
+use Brick\Math\BigInteger;
+use LeanCallbacksubtypes\LeanBridgeError;
+use LeanCallbacksubtypes\Checked\CallHostInput;
+use function LeanCallbacksubtypes\with_recovery;
+
+$reply = fn(BigInteger $value) => BigInteger::zero();
+$input = CallHostInput::tryCreate(with_recovery($reply, BigInteger::one()));
+if ($input instanceof LeanBridgeError) {
+    echo $input->issue['code']; // A zero fallback gives validation.callback.recovery.
+    return;
+}
+
+try {
+    $input->run(); // This is the first time PHP calls $reply.
+} catch (LeanBridgeError $error) {
+    if ($error->issue === null) throw $error;
+    echo $error->issue['code']; // validation.callback.result
+}
+```
+
+Lean uses the fallback to finish the failed call. PHP reports the rejection
+instead of returning the fallback as a successful result. If your function
+throws, you get the original exception. Change the reply to `$value->plus(1)`
+to make this example return `2`.
+
+For a function returned by Lean, `validation.closure.argument` identifies
+an input that failed its Lean check. For example, `argument: 0` and
+`path: [1, 'value']` point to the `Some` value at index 1 of
+the first argument. [Run the installed PHP examples](../integrations/guarantees/consumers/README.md#check-callbacks-with-native-php).
+
 ### Let Lean call an application object
 
 A native Composer package that imports PHP classes exposes `withHosts()`.
@@ -1022,6 +1062,13 @@ arguments. Pass the same PHP values you use for borrowed arguments; no transfer
 wrapper is needed for packages without owner-anchored results. In
 packages with that result contract, consuming inputs use the
 [whole-value owners](#owner-anchored-results) described below.
+
+Look at the PHPDoc before you pass a ticket to a function. In the
+[borrowing example](../integrations/guarantees/consumers/README.md#check-native-php-ownership),
+`retain_ticket` returns a view of `$ticket`. Closing the ticket closes that
+view too. To keep a separate handle, call `$ticket->retain()` before passing
+the original to `transfer_ticket`. Assigning `$alias = $ticket` gives the same
+object a second name, so both names stop working after the transfer.
 
 With the [consuming author configuration](publish/php.md#export-consuming-inputs),
 save this as `consume.php`:

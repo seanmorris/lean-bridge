@@ -1,4 +1,4 @@
-# Check installed npm packages
+# Check installed npm and Composer packages
 
 Start with [intervals.mjs](intervals.mjs): the user edits the form, but the calculation still uses the endpoints they checked. Each example imports the public package and its `/checked` entry. Run the JavaScript clients first to see what happens without a type checker. Then compare [intervals.mts](intervals.mts) to see which mistakes TypeScript can catch before the program runs.
 
@@ -55,7 +55,8 @@ in both typing modes, not the reviewed extension or PHP-Wasm.
 
 ## Check intervals with native PHP
 
-Build two Composer archives in a new directory, then run each client separately:
+Build the native Composer packages in a new directory, then run the two
+interval clients separately:
 
 ```sh
 node integrations/guarantees/consumers/build.mjs build/php-inputs php-native
@@ -75,7 +76,48 @@ part of the evidence hash, so the build script keeps distinct native pins.
 If a pin changes, compare the statement, assumptions, toolchain, and source
 locations before accepting the change.
 
-## Run the same packages in a browser
+## Check callbacks with native PHP
+
+The same `build.mjs build/php-inputs php-native` run builds two more archives:
+
+```sh
+node integrations/guarantees/consumers/php-names.mjs build/php-inputs/ordinary/callbacksubtypes/release ordinary callbacksubtypes
+node integrations/guarantees/consumers/php-names.mjs build/php-inputs/reviewed/callbacksubtypes/release reviewed callbacksubtypes
+```
+
+The [client](php-callbacksubtypes.php) passes the callback by name: `callback`
+in the ordinary API and `handler` in the reviewed one. It counts calls, checks
+PHPDoc, rejects a missing or invalid fallback, distinguishes a rejected reply
+from a thrown exception, and uses a returned function again after rejecting
+a nested argument. The [recorded runs](php-callbacksubtypes-evidence.json)
+identify the installed Composer archives and the weak and strict clients.
+Each installation also runs the [original callback client](../../../tests/fixtures/callback-subtype-consumers/php-native.php)
+to check that existing calls, exceptions, and cleanup still work.
+
+## Check native PHP ownership
+
+The native build also produces `borrow` and `transfer` packages. Install them
+separately: they export the same PHP namespace with different lifetime rules.
+
+```sh
+for route in ordinary reviewed; do
+  for example in borrow transfer; do
+    node integrations/guarantees/consumers/php-names.mjs \
+      "build/php-inputs/$route/$example/release" "$route" "$example"
+  done
+done
+```
+
+The [client](php-ownership.php) checks the parameter name and PHPDoc, then
+tries an invalid transfer. It uses the original ticket again, transfers it,
+and reads ticket 42 through a separately retained handle. Each installation
+also runs the existing [borrow](../../../tests/fixtures/structured-types/owned-installed-php-borrows.php)
+or [transfer](../../../tests/fixtures/structured-types/owned-installed-php-transfers.php)
+client in weak and strict mode. The [borrow results](php-borrow-evidence.json)
+and [transfer results](php-transfer-evidence.json) record the archive, public API,
+and exact caller for each run.
+
+## Run the npm packages in a browser
 
 With the repository’s Playwright browsers and system dependencies installed, run:
 

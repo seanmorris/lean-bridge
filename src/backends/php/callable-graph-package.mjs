@@ -7,6 +7,7 @@ import { canonicalJson, sha256 } from '../../capsule/node.mjs';
 import { hashBindingIr } from '../../binding-ir/canonical.mjs';
 import { generateCallablePhpGraphSources } from './callable-graph-calls.mjs';
 import { copiedPhpAssets, copiedPhpLoader } from './copied-assets.mjs';
+import { inputName } from './checked-inputs.mjs';
 
 const evidenceFor = (model, evidence) => {
 	if(evidence === null) return;
@@ -50,6 +51,10 @@ export const generateCallablePhpGraphPackage = (ir, evidence = null) => {
 		, '    private static function load(): \\FFI {'
 		, '        ' + copiedPhpAssets(evidence)
 		, '    }'
+		, '    public static function probe(string $name, array $arguments): array {'
+		, '        self::$runtime ??= new CallableRuntime(static fn(): \\FFI => self::load(), CallableTypes::CATALOG);'
+		, '        return self::$runtime->call($name, $arguments, true);'
+		, '    }'
 		, '    public static function call(string $name, array $arguments): mixed {'
 		, '        self::$runtime ??= new CallableRuntime(static fn(): \\FFI => self::load(), CallableTypes::CATALOG);'
 		, '        try {'
@@ -65,8 +70,15 @@ export const generateCallablePhpGraphPackage = (ir, evidence = null) => {
 		, ''
 	].join('\n');
 	const recovery = [...model.callbacks.values()].some(callback => callback.direction === 'host');
-	files['README.md'] = '# ' + model.namespace + '\n\nInstall this package with Composer and load vendor/autoload.php. The package\nloads its bundled native libraries automatically. Native execution requires\nPHP 8.2+ NTS CLI on Linux x86-64 with FFI enabled.\n\nSynchronous callbacks accept finite copied values, including recursive records\nand variants. ' + (recovery ? 'A host callback with checked Lean Fin, Subtype or checked-record semantics must be wrapped with with_recovery(function, value); the typed recovery value is validated before native libraries load and is used only if Lean rejects the callback reply. ' : '') + 'Returned LeanClosure objects are invokable; close them in a\nfinally block. Destruction provides cleanup for abandoned closures. Callback\nexceptions retain their Throwable identity.\n\nCopied conversion is bounded to 128 levels, 262144 visited values and separate\n16 MiB host/native budgets per call. Lean working memory is not included.\nCallback reply buffers remain alive through native copying. Malformed native\noutput retires the shared runtime. Calls must use the main PHP execution\ncontext in the originating process; start a fresh PHP process after fork.\n';
+	files['README.md'] = '# ' + model.namespace + '\n\nInstall this package with Composer and load vendor/autoload.php. The package\nloads its bundled native libraries automatically. Native execution requires\nPHP 8.2+ NTS CLI on Linux x86-64 with FFI enabled.\n\nSynchronous callbacks accept finite copied values, including recursive records\nand variants. ' + (recovery ? 'A host callback with checked Lean Fin, Subtype or checked-record semantics requires with_recovery(function, value). PHP checks the shape of the fallback, then Lean checks its constraint before the callback runs. If Lean rejects the callback reply, it uses the fallback to finish the call and PHP reports the error. ' : '') + 'Returned LeanClosure objects are invokable; close them in a\nfinally block. Destruction provides cleanup for abandoned closures. Callback\nexceptions retain their Throwable identity.\n\nCopied conversion is bounded to 128 levels, 262144 visited values and separate\n16 MiB host/native budgets per call. Lean working memory is not included.\nCallback reply buffers remain alive through native copying. Malformed native\noutput retires the shared runtime. Calls must use the main PHP execution\ncontext in the originating process; start a fresh PHP process after fork.\n';
 	const exports = ['Bytes', 'LeanBridgeError', 'Some', 'Ok', 'Err', 'LeanClosure', ...recovery ? ['WithRecovery', 'with_recovery'] : [], ...model.types.filter(node => node.kind === 'variant').map(node => node.publicType), ...model.records.map(record => record.name), ...model.functions.map(fn => fn.publicName)].map(name => model.namespace + '\\' + name);
+	if(model.checked.length) files['README.md'] += '\nUse Checked input factories to validate copied inputs and fallback values without running the operation. Callback replies and returned closure arguments are checked when used. Read LeanBridgeError::$issue for validation details.\n';
+	for(const fn of model.checked)
+	{
+		const name = model.namespace + '\\Checked\\' + inputName(fn);
+		exports.push(name);
+		files['README.md'] += '- ' + name + '::tryCreate for ' + fn.publicName + '\n';
+	}
 	files['binding-manifest.json'] = canonicalJson({
 		schemaVersion: 1
 		, generator: { id: 'lean-wasm/php-callable-graph', version: 1 }

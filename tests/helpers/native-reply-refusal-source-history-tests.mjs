@@ -20,7 +20,8 @@ test("native reply refusal history restores the exact executed intermediate only
 	assert.equal(record.producerUpdates.length, 1);
 	const [update] = record.producerUpdates, path = "tests/native-fin-callbacks.test.mjs";
 	assert.equal(update.path, path); assert.equal(update.previousSha256, nativeReplyRefusalProducerTestSha256);
-	const source = beforeBrowserGenericPromotionSource(path, await readFile(path, "utf8"));
+	const source = beforeFinRefinementSource(path, await readFile(path, "utf8"), update.currentSha256);
+	assert.equal(sha256(source), update.currentSha256);
 	const restored = beforeNativeReplyRefusalSource(path, source, update.previousSha256);
 	assert.equal(sha256(restored), nativeReplyRefusalProducerTestSha256);
 	assert.equal(reverseNativeReplyRefusalUpdate(source, update), restored);

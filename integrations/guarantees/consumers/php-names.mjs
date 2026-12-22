@@ -14,7 +14,10 @@ const { receipt } = await readVerifiedPackageSetReceipt({ receiptPath });
 const pkg = receipt.packages.find(p => p.target === "php-native" && p.ecosystem === "composer");
 const route = process.argv[3];
 if(route !== undefined) assert.ok(["ordinary", "reviewed"].includes(route));
-assert.equal(pkg.name, route ? "example/intervals" : "lean-bridge/onboarding-small");
+const example = process.argv[4] ?? "intervals";
+const ownership = example === "borrow" || example === "transfer";
+assert.ok(ownership || ["intervals", "callbacksubtypes"].includes(example));
+assert.equal(pkg.name, route ? "example/" + example : "lean-bridge/onboarding-small");
 assert.equal(pkg.artifacts.length, 1);
 const [archive] = pkg.artifacts;
 const zip = join(root, archive.path);
@@ -38,7 +41,8 @@ try
 	], { cwd, env: { ...process.env, COMPOSER_HOME: join(cwd, "composer-home"), COMPOSER_DISABLE_NETWORK: "1" } });
 	const api = await readFile(join(cwd, "vendor", pkg.name, "src/Api.php"));
 	assert.deepEqual(api, execFileSync("unzip", ["-p", zip, "src/Api.php"]));
-	const client = await readFile(new URL(route ? "./php-intervals.php" : "./php-names.php", import.meta.url), "utf8");
+	const source = ownership ? "ownership" : route ? example : "names";
+	const client = await readFile(new URL("./php-" + source + ".php", import.meta.url), "utf8");
 	assert.match(client, /^<\?php\ndeclare\(strict_types=0\);/u);
 	const calls = [];
 	for(const strict of [0, 1])
@@ -46,10 +50,41 @@ try
 		const code = client.replace("strict_types=0", "strict_types=" + strict);
 		await writeFile(join(cwd, "client.php"), code);
 		const result = execFileSync(process.env.LEAN_BRIDGE_PHP ?? "php", [
-			"-d", "ffi.enable=true", "client.php", ...route ? [route] : []
+			"-d", "ffi.enable=true", "client.php", ...route ? [route, example] : []
 		], { cwd, encoding: "utf8" });
-		calls.push({ strict, clientSha256: sha256(code), ...JSON.parse(result) });
+		const call = { strict, clientSha256: sha256(code), ...JSON.parse(result) };
+		if(example === "callbacksubtypes")
+		{
+			const original = await readFile(new URL("../../../tests/fixtures/callback-subtype-consumers/php-native.php", import.meta.url), "utf8");
+			const compatibility = original.replace("strict_types=0", "strict_types=" + strict);
+			assert.ok(compatibility.includes("declare(strict_types=" + strict + ");"));
+			await writeFile(join(cwd, "original.php"), compatibility);
+			const output = execFileSync(process.env.LEAN_BRIDGE_PHP ?? "php", [
+				"-d", "ffi.enable=true", "original.php"
+			], { cwd, encoding: "utf8" });
+			assert.equal(output.trim(), "callback-subtype-remaining-ok:14");
+			call.compatibility = { clientSha256: sha256(compatibility), checks: 14 };
+		}
+		if(ownership)
+		{
+			const file = "../../../tests/fixtures/structured-types/owned-installed-php-" + example + "s.php";
+			const original = await readFile(new URL(file, import.meta.url), "utf8");
+			const compatibility = original.replace("strict_types=1", "strict_types=" + strict);
+			assert.ok(compatibility.includes("declare(strict_types=" + strict + ");"));
+			await writeFile(join(cwd, "original.php"), compatibility);
+			const observed = JSON.parse(execFileSync(process.env.LEAN_BRIDGE_PHP ?? "php", [
+				"-d", "ffi.enable=true", "original.php"
+			], { cwd, encoding: "utf8" }));
+			assert.equal(observed.heldOriginalError, true);
+			assert.equal(observed.ordinaryAutoload, true);
+			if(example === "transfer") assert.equal(observed.checks, 277);
+			else assert.ok(observed.checks >= 150);
+			assert.ok(observed.functions.includes(call.operation));
+			call.compatibility = { clientSha256: sha256(compatibility), ...observed };
+		}
+		calls.push(call);
 	}
+	if(ownership) assert.deepEqual(calls[0].compatibility.functions, calls[1].compatibility.functions);
 	console.log(JSON.stringify({
 		package: pkg.name, version: pkg.version, archive, route
 		, receiptSha256: sha256(await readFile(receiptPath)), apiSha256: sha256(api)

@@ -4,6 +4,7 @@
  * @file
  */
 import { phpCallableLiteral as literal } from "./callable-graph-calls.mjs";
+import { phpOwnedOverview } from "./copied-names.mjs";
 import { copiedPhpWasmLoader } from "./php-wasm-copied-loader.mjs";
 import { ownedZendPhpWire } from "./owned-zend-wire.mjs";
 import { ownedZendRecordPhp } from "./owned-zend-host-records.mjs";
@@ -205,6 +206,8 @@ export const generateOwnedPhpZendPhp = model => {
 		, ...model.callbackResultAnchors && Object.hasOwn(fn, "automaticRecovery")
 			? { anchor: fn.anchor === undefined ? null : fn.anchor - 1 } : {}
 		, ...Object.hasOwn(fn, "automaticRecovery") ? { automaticRecovery: fn.automaticRecovery } : {} });
+	const ir = model.layout.model.bindingIr;
+	const declarations = new Map(ir.declarations.map(fn => [fn.id, fn]));
 	const exports = [...model.functions,...model.recordInputs?.functions ?? []];
 	const functions = exports.map(fn => signature(fn, `call${fn.index}`));
 	const callbacks = Object.fromEntries(model.callbacks.map(fn => [fn.type, signature(fn, `invoke${fn.index}`)]));
@@ -225,7 +228,7 @@ function with_recovery(mixed $callback, mixed $value): WithRecovery {
 	files["src/Api.php"] += `\
 require_once __DIR__ . '/Internal/Native.php';
 ${exports.map(fn => `/**
-${fn.parameters.map((id, index) => ` * @param ${fn.records?.[index] ? fn.records[index].input.split("\\").at(-1)+"|"+nodes.get(id).docType : wholeOwners && (fn.anchor === index || fn.transfers?.includes(index)) ? nodes.get(id).ownerType ?? `Value<${nodes.get(id).docType}>` : fn.hostArguments[index] ? `callable|${nodes.get(id).docType}|WithRecovery` : nodes.get(id).docType} $${fn.publicParameters[index]}`).join("\n")}${fn.transfers?.length ? `\n * Consumes ${wholeOwners ? "original whole owners" : "resource leases"} in ${fn.transfers.map(index => "$" + fn.publicParameters[index]).join(", ")} at the Lean call boundary.` : ""}
+${phpOwnedOverview(ir, declarations.get(fn.id), fn)}${fn.parameters.map((id, index) => ` * @param ${fn.records?.[index] ? fn.records[index].input.split("\\").at(-1)+"|"+nodes.get(id).docType : wholeOwners && (fn.anchor === index || fn.transfers?.includes(index)) ? nodes.get(id).ownerType ?? `Value<${nodes.get(id).docType}>` : fn.hostArguments[index] ? `callable|${nodes.get(id).docType}|WithRecovery` : nodes.get(id).docType} $${fn.publicParameters[index]}`).join("\n")}${fn.transfers?.length ? `\n * Consumes ${wholeOwners ? "original whole owners" : "resource leases"} in ${fn.transfers.map(index => "$" + fn.publicParameters[index]).join(", ")} at the Lean call boundary.` : ""}
  * @return ${fn.whole ? nodes.get(fn.result).ownerType ?? `Value<${nodes.get(fn.result).docType}>` : nodes.get(fn.result).docType}
  */
 function ${fn.publicName}(${fn.publicParameters.map(name => `mixed $${name}`).join(", ")}): ${fn.whole ? nodes.get(fn.result).ownerType ?? "Value" : nodes.get(fn.result).publicType} {

@@ -50,7 +50,11 @@ In [React](javascript-typescript.md#load-from-an-effect), cleanup released ticke
 
 The [native PHP example](php.md#read-a-function-signature-in-your-editor) shows how to find the Lean rule behind a named argument. Both weak and strict callers rejected the wrong PHP type and a negative input where Lean requires a natural number.
 
-You can also [check an interval before calculating its width](php.md#check-an-interval-before-calculating-its-width). Both native FFI packages identified the exact field in a nested list and accepted the next valid input. Next we’ll check the PHP extension, resource ownership, callbacks, and PHP-Wasm.
+You can also [check an interval before calculating its width](php.md#check-an-interval-before-calculating-its-width). Both native FFI packages identified the exact field in a nested list and accepted the next valid input.
+
+The [PHP callback example](php.md#check-a-callback-before-passing-it-to-lean) distinguishes a bad fallback from a bad reply. Checking the fallback doesn’t call your function.
+
+For [PHP resource handles](php.md#consuming-inputs), editor hints identify the argument that keeps a borrowed result alive. The native examples show when an alias stops working and how to keep a ticket with `retain()`. The separate extension and PHP-Wasm checks are still in progress.
 
 ### Type conversions
 

@@ -46,6 +46,24 @@ export const phpOverview = (ir, declaration, names) => {
 };
 
 /**
+ * Explain lifetimes using the same public names as the function signature.
+ *
+ * @param ir - Binding metadata.
+ * @param declaration - Original export, if this is not a synthetic helper.
+ * @param fn - PHP argument names and positional ownership rules.
+ */
+export const phpOwnedOverview = (ir, declaration, fn) => {
+	if(!declaration?.source.extensions[parameterNamesKey]) return "";
+	let overview = phpOverview(ir, declaration, fn.publicParameters);
+	if(Number.isInteger(fn.anchor))
+		overview += " * The result borrows from $" + fn.publicParameters[fn.anchor] + ". Closing that owner also closes the result.\n";
+	if(fn.transfers?.length)
+		overview += " * Once Lean receives " + fn.transfers.map(index => "$" + fn.publicParameters[index]).join(", ")
+			+ ", you can no longer use the original handles. Call retain() first to keep a separate handle.\n";
+	return overview;
+};
+
+/**
  * Escape public arguments without changing internal ABI or ownership slots.
  * A legacy declaration has no binder metadata and keeps its existing names.
  *

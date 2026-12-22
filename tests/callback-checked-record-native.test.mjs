@@ -284,6 +284,11 @@ test("managed, PHP and WIT callable packages expose proof-free checked-record re
 	assert.doesNotMatch(php["src/Api.php"], /\$ordered/u);
 	assert.match(php["src/Api.php"], /function with_recovery\(/u);
 	assert.match(php["README.md"], /checked Lean Fin, Subtype or checked-record/u);
+	const factories = JSON.parse(php["binding-manifest.json"]).exports.filter(name => name.includes("\\Checked\\"));
+	assert.deepEqual(factories, ["CallArray", "TwiceArray", "MakeArray"].map(name => "LeanStructured\\Checked\\" + name + "Input"));
+	assert.ok(php["src/Api.php"].includes("WithRecovery<callable(Interval): Interval, Interval> $value1"));
+	assert.ok(php["src/Api.php"].includes("Native::probe('call_array', [$value0, $value1])"));
+	assert.match(php["README.md"], /Lean checks its constraint before the callback runs/u);
 
 	const wit = compileCallableWitGraphPackageModel(ir);
 	assert.match(wit.hostHeader, /const structured_interval_t \*recovery/u);
