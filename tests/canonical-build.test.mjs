@@ -11,7 +11,7 @@ import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import { promisify } from "node:util";
-import { dirname, join, relative, resolve } from "node:path";
+import { basename, dirname, join, relative, resolve } from "node:path";
 import test from "node:test";
 import "./helpers/process-failure-diagnostics-tests.mjs";
 import "./helpers/canonical-fixture-plan-tests.mjs";
@@ -80,6 +80,51 @@ test("backend selection prefers Docker, falls back to Nix, and honors explicit p
     detectBuildBackend({ runner: both, environment: { LEAN_BRIDGE_BUILD_BACKEND: "podman" } }),
     error => error.code === "invalid-build-backend",
   );
+});
+
+test("backend detection covers every combination of available tools and requests", async () => {
+  const probed = [];
+  const tools = installed => ({
+    capture: async ({ command }) => {
+      probed.push(command);
+      if(!installed.includes(command)) throw unavailable(command);
+      return { code: 0, stdout: command === "docker" ? "24.0.9\n" : "nix (Nix) 2.24.11\n", stderr: "" };
+    }
+  });
+  const linux = "linux/x64";
+  // Available tools, then the outcome for auto, docker, and nix: a backend or a refusal code.
+  const table = [
+    [["docker", "nix"], ["docker", "docker", "nix"]]
+    , [["docker"], ["docker", "docker", "nix-unavailable"]]
+    , [["nix"], ["nix", "docker-unavailable", "nix"]]
+    , [[], ["build-tools-unavailable", "docker-unavailable", "nix-unavailable"]]
+  ];
+  for(const [installed, outcomes] of table)
+  {
+    for(const [index, requested] of ["auto", "docker", "nix"].entries())
+    {
+      const label = `${installed.join("+") || "neither"} with ${requested}`;
+      const selection = detectBuildBackend({ runner: tools(installed), environment: { LEAN_BRIDGE_BUILD_BACKEND: requested }, platform: linux });
+      if(["docker", "nix"].includes(outcomes[index]))
+        assert.equal((await selection).backend, outcomes[index], label);
+      else
+        await assert.rejects(selection, error => error instanceof CanonicalBuildError && error.code === outcomes[index] && Boolean(error.hint), label);
+    }
+  }
+  // With neither, auto gives one remedy that names both ways to proceed.
+  await assert.rejects(detectBuildBackend({ runner: tools([]), environment: {}, platform: linux })
+    , error => error.code === "build-tools-unavailable" && /Install and start Docker, or install Nix/.test(error.hint));
+  // Off x86-64 Linux, auto never selects Nix, and an explicit nix request stops before probing.
+  const mac = "darwin/arm64";
+  await assert.rejects(detectBuildBackend({ runner: tools(["nix"]), environment: {}, platform: mac })
+    , error => error.code === "build-tools-unavailable" && /only on x86-64 Linux/.test(error.hint));
+  assert.equal((await detectBuildBackend({ runner: tools(["docker", "nix"]), environment: {}, platform: mac })).backend, "docker");
+  probed.length = 0;
+  for(const requested of ["podman", "host"])
+    await assert.rejects(detectBuildBackend({ runner: tools(["docker", "nix"]), environment: { LEAN_BRIDGE_BUILD_BACKEND: requested }, platform: linux }));
+  await assert.rejects(detectBuildBackend({ runner: tools(["docker", "nix"]), environment: { LEAN_BRIDGE_BUILD_BACKEND: "nix" }, platform: mac })
+    , error => error.code === "nix-system-unsupported");
+  assert.deepEqual(probed, [], "a refused setting probes nothing");
 });
 
 test("Docker mounts the complete shared Git alternate-object closure read-only", async () => {
@@ -639,6 +684,37 @@ test("Python and CPAN packages build in the locked native engine with a pinned r
     assert.deepEqual(docker.args.slice(-2), [image, "component"]);
     assert.ok(docker.args.some(argument => argument.endsWith(",target=/workspace/component,readonly")), "the source is mounted read-only");
     assert.equal(calls.some(call => call.args.includes("--project")), false, "nothing ran outside the engine");
+    // Once the engine has started, a failure is final: with Nix also available, nothing runs
+    // after the failed Docker build, neither Nix nor a host compiler, and no output appears.
+    // With Nix present, Docker first copies the engine closure into a host cache, as real Nix does.
+    calls.length = 0;
+    const cacheRoot = join(scratch, "docker-nix-cache");
+    const both = runner(["docker", "nix"]);
+    const withCache = { capture: async request => {
+      const verb = request.command === "nix" ? request.args.find(argument => ["build", "copy"].includes(argument)) : undefined;
+      if(verb === "build")
+      {
+        calls.push(request);
+        const engineOutput = request.args.at(-1).split("#").at(-1);
+        return { code: 0, stdout: `/nix/store/${"a".repeat(32)}-lean-bridge-${engineOutput.replace("-build-engine", "-engine")}\n`, stderr: "" };
+      }
+      if(verb === "copy")
+      {
+        calls.push(request);
+        const storePath = request.args.at(-1), program = join(cacheRoot, storePath, "bin", basename(storePath).slice(33));
+        await mkdir(dirname(program), { recursive: true });
+        await writeFile(program, "");
+        return { code: 0, stdout: "", stderr: "" };
+      }
+      return both.capture(request);
+    } };
+    const environment = { ...dockerOnly.environment, LEAN_BRIDGE_DOCKER_NIX_CACHE_ROOT: cacheRoot };
+    await assert.rejects(buildCanonicalProject({ ...dockerOnly, environment, runner: withCache }), error => error.code === "test-stop");
+    const started = calls.findIndex(call => call.command === "docker" && call.args[0] === "run");
+    assert.ok(started >= 0, "the Docker engine started");
+    assert.deepEqual(calls.slice(started + 1), [], "nothing runs after the engine fails");
+    assert.equal(calls.some(call => ["lean", "lake", "cc", "gcc", "c++", "perl", "python3"].includes(basename(call.command))), false, "no host tool ran");
+    await assert.rejects(access(output, constants.F_OK), error => error.code === "ENOENT");
     // Each request takes the smallest output whose toolchains cover it: the base engine for C,
     // C++, Python and CPAN, the base plus one family, or the full engine for a set that spans
     // families.
