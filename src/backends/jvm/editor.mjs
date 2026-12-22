@@ -26,14 +26,27 @@ export const jvmParameterNames = declaration => publicParameterNames(declaration
  * @param declaration - Original source operation.
  * @param names - Legal host identifiers in call order.
  * @param kotlin - Emit KDoc rather than Javadoc.
- * @param existing - Generated JVM alias or resource documentation.
+ * @param existing - Generated JVM alias documentation.
+ * @param ownership - Public owned call with zero-based owner and transfer slots.
  */
-export function jvmDocs(ir, declaration, names, kotlin = false, existing = "")
+export function jvmDocs(ir, declaration, names, kotlin = false, existing = "", ownership = null)
 {
 	const extra = declaration.source.extensions;
+	const indent = kotlin ? "        " : "    ";
+	const moved = ownership?.transfers?.map(i => names[i]).join(", ");
 	if(!extra[parameterNamesKey] && (names.length || !extra["lean-lang.org/source-position"]
-		|| !ir.declarations.some(fn => fn.source.extensions[parameterNamesKey]))) return existing;
+		|| !ir.declarations.some(fn => fn.source.extensions[parameterNamesKey])))
+		return moved ? `${indent}/** Consumes resource leases in ${moved} at the Lean call boundary. Shared aliases close; independent retains survive. Pre-handoff errors preserve ownership. */\n` : existing;
 	const lines = editorOverview(ir, declaration, names);
+	if(ownership?.anchor !== undefined)
+	{
+		const owner = names[ownership.anchor];
+		lines.push("", "The result borrows from " + owner + ". Transferring that owner or closing its last shared handle invalidates the result."
+			, "Call retain() on the result to keep an independent handle.");
+	}
+	if(moved) lines.push("", "Once Lean receives " + moved + ", the original handles and their shared aliases close."
+		, "If validation fails before the transfer, you can still use the originals."
+		, "Call retain() first to keep an independent handle.");
 	const rules = extra["lean-lang.org/refinements"];
 	for(const [index, site] of declaration.parameters.entries())
 	{
@@ -45,8 +58,7 @@ export function jvmDocs(ir, declaration, names, kotlin = false, existing = "")
 	for(const fact of constraints(rules?.result, names, "The result")) lines.push(editorText(fact) + ".");
 	if(!lines.length) return existing;
 	// KDoc supports nested comments. A stray opener can swallow the declaration.
-	const indent = kotlin ? "        " : "    ";
 	const body = lines.map(line => indent + " *" + (line ? " " + line.replaceAll("/*", "/ *") : "")).join("\n");
-	return existing ? existing.replace("/**", "/**\n" + body + "\n" + indent + " *\n" + indent)
+	return existing ? existing.replace("/**", () => "/**\n" + body + "\n" + indent + " *")
 		: indent + "/**\n" + body + "\n" + indent + " */\n";
 }

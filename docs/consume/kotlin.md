@@ -731,10 +731,19 @@ to Kotlin. `use` can close an already consumed wrapper safely.
 
 #### Borrowed results and whole owners
 
-Packages with parameter-anchored results return `Value<T>` for resource-bearing
-values. `get()` checks the owner; `share()` adds a guard on the same owner;
-`retain()` creates an independent owner. Closing the last shared guard or
-transferring that owner expires its borrowed descendants, including empty values.
+If a result borrows from an argument, the package returns a `Value<T>`.
+Its KDoc names the argument that keeps it alive. Read the result with
+`get()` inside the owner’s `use` block.
+
+Use `share()` for another handle to the same owner. The borrowed result
+stays usable until the last shared handle closes or you transfer the
+owner. To keep using the result after that, call `retain()` first and
+close the independent handle in its own `use` block.
+
+The [ticket examples](../../integrations/guarantees/consumers/README.md#check-ticket-ownership)
+show how two packages can give `retainTicket` different contracts. One
+borrows the ticket. The other consumes it. The KDoc explains which
+handles you can still use after the call.
 
 For the owned-aggregates package with `retainTicket` anchored to its input, save
 `OwnedBorrowExample.kt`:

@@ -208,6 +208,36 @@ original array after checking it. The checked copy still gives a width of 7.
 The [recorded results](jvm-intervals-evidence.json) include archive hashes,
 the compiler errors for incorrect calls, and the nested rejection path.
 
+## Check ticket ownership
+
+Use the same JDK, Kotlin compiler, Maven, and offline feed as in the
+[interval example](#check-intervals-in-java-and-kotlin). Build the two
+packages in a new directory:
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/jvm-tickets
+node "$clients/build.mjs" "$out" maven borrow transfer
+for route in ordinary reviewed; do
+  for example in borrow transfer; do
+    for language in java kotlin; do
+      node "$clients/jvm.mjs" "$out/$route/$example/release" "$route" "$language" "$example"
+    done
+  done
+done
+```
+
+The borrowing clients ([Java](Borrow.java) and [Kotlin](Borrow.kt)) keep a
+view alive with a shared handle. A transfer closes all shared handles. The
+transfer clients ([Java](Transfer.java) and [Kotlin](Transfer.kt)) first
+try to transfer the same ticket twice in a single call. Lean Bridge rejects
+the call before consuming the ticket. The next transfer succeeds.
+
+The [installed results](jvm-ownership-evidence.json) record each archive,
+source attachment, and client. Status 1 means the input was rejected,
+status 4 means a handle expired, and 42 is the serial number read from the
+independently retained ticket.
+
 ## Run the npm packages in a browser
 
 With the repository’s Playwright browsers and system dependencies installed, run:

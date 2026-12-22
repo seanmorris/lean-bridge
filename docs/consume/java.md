@@ -833,11 +833,20 @@ when another thread checks it. Calls still require the creating platform thread.
 
 #### Borrowed results and whole owners
 
-Packages with parameter-anchored results return `Value<T>` for resource-bearing
-values. `get()` checks the owner before exposing its contents. A borrowed result
-expires when its original owner closes or transfers, including empty arrays and
-absent options. `share()` keeps another guard on that same owner; `retain()`
-creates an independent owner.
+If a result borrows from an argument, the package returns a `Value<T>`.
+Call `get()` to read it. The Javadoc names the argument that keeps the
+result alive.
+
+Use `share()` when two parts of your program need the same owner. Closing
+one handle leaves the other usable. A borrowed result expires when you
+close the last shared handle or transfer the owner, even if the result is
+an empty array or an absent option. Use `retain()` to keep an independent
+handle that survives either event.
+
+In the [ticket examples](../../integrations/guarantees/consumers/README.md#check-ticket-ownership),
+the two packages give `retainTicket` different contracts. One borrows the
+ticket. The other consumes it. Read the method’s Javadoc before deciding
+whether you can use the original again.
 
 For the owned-aggregates package with `retainTicket` anchored to its input, save
 `OwnedBorrowExample.java`:

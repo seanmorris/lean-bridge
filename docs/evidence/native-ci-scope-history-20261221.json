@@ -683,24 +683,34 @@
       "previousSha256": "338cc860267c6defdb954b3fc229cb0887db2aae6387d4f69f71d23e25f6a8aa"
     },
     {
-      "currentSha256": "14ed69681cb10194a15e19734715ff9a7d91d60d0c12a9aa7943fa99a553e4ad",
+      "currentSha256": "ff51df8f3de45e3478a96434a73568111219e3851652ae052daf805b0d78fc15",
       "edits": [
         {
           "current": "### Check an interval before calculating its width\n\nThe [Intervals example](../../integrations/guarantees/consumers/README.md#check-intervals-in-java-and-kotlin)\nuses a different package from Maple. An `Interval` holds two endpoints. Creating\nthe record doesn’t check their order. Call `Api.width(range)` to check and\ncalculate in one step, or use a factory to check now and calculate later:\n\n```java\nimport java.math.BigInteger;\nimport org.leanbridge.intervals.Api;\nimport org.leanbridge.intervals.Interval;\n\nclass Measure {\n    public static void main(String[] args) {\n        var range = new Interval(BigInteger.valueOf(3), BigInteger.TEN);\n        try {\n            var checked = Api.WidthInput.create(range);\n            System.out.println(checked.run()); // 7\n        } catch (Api.ValidationException error) {\n            System.out.println(error.code() + \" \" + error.path());\n        }\n    }\n}\n```\n\nSwap the endpoints and the factory reports `interval.reversed [hi]`. The\nexception extends `IllegalArgumentException`. Its `argument()` is zero for\nthe first argument. For a table, `Api.WidthsInput.create(rows)` can report\n`[1, 2, hi]`: the upper endpoint in the second row, third column. The factory\nkeeps a private copy, so edits to the table don’t change the checked inputs.\n\nTo see the Lean documentation in your editor, attach the matching\n`intervals-1.0.0-sources.jar`. With a local Maven installation, add\n`\"-Dsources=/absolute/path/to/intervals-1.0.0-sources.jar\"` to the\n`install-file` command. The [Maven guide](../publish/maven.md#attach-editor-sources)\nshows where to find the file. The Javadoc separates the theorems about\nbuilding an interval from the one about measuring its width.\n\n",
           "previous": "",
           "start": 2974
+        },
+        {
+          "current": "If a result borrows from an argument, the package returns a `Value<T>`.\nCall `get()` to read it. The Javadoc names the argument that keeps the\nresult alive.\n\nUse `share()` when two parts of your program need the same owner. Closing\none handle leaves the other usable. A borrowed result expires when you\nclose the last shared handle or transfer the owner, even if the result is\nan empty array or an absent option. Use `retain()` to keep an independent\nhandle that survives either event.\n\nIn the [ticket examples](../../integrations/guarantees/consumers/README.md#check-ticket-ownership),\nthe two packages give `retainTicket` different contracts. One borrows the\nticket. The other consumes it. Read the method’s Javadoc before deciding\nwhether you can use the original again.\n",
+          "previous": "Packages with parameter-anchored results return `Value<T>` for resource-bearing\nvalues. `get()` checks the owner before exposing its contents. A borrowed result\nexpires when its original owner closes or transfers, including empty arrays and\nabsent options. `share()` keeps another guard on that same owner; `retain()`\ncreates an independent owner.\n",
+          "start": 43613
         }
       ],
       "path": "docs/consume/java.md",
       "previousSha256": "fb658935aa53c928aced9e8ae46479cf40f57157dd14dd9f689151fc21beebff"
     },
     {
-      "currentSha256": "699a903876ea219e6d472812ecb18b71890174e2f7ac98cba55d8131b99e738e",
+      "currentSha256": "c25ccd4ddfabee07b5859c15ed7244d9c0a65d5dbe35a88af99865308e672942",
       "edits": [
         {
           "current": "### Check an interval before calculating its width\n\nInstall the [Intervals example](../../integrations/guarantees/consumers/README.md#check-intervals-in-java-and-kotlin).\nUse the Kotlin `Api` for named arguments. Both languages catch the same\nexception, so import `ValidationException` from the Java API.\n\n```kotlin\nimport java.math.BigInteger\nimport org.leanbridge.intervals.Api.ValidationException\nimport org.leanbridge.intervals.kotlin.Api\nimport org.leanbridge.intervals.kotlin.Interval\n\nfun main() {\n    val range = Interval(lo = BigInteger.valueOf(3), hi = BigInteger.TEN)\n    try {\n        val checked = Api.WidthInput.create(value = range)\n        println(checked.run()) // 7\n    } catch (error: ValidationException) {\n        println(\"${error.code()} ${error.path()}\")\n    }\n}\n```\n\nUse `Api.width(value = range)` to check and calculate in one call. Both\nforms report `interval.reversed [hi]` if you swap the endpoints. Kotlin\nrejects `null` at compile time. Lean checks the endpoint order at runtime.\n\nThe ordinary package calls the argument `value`. The reviewed example names\nit `interval`, so use `Api.width(interval = range)` there. Attach the matching\n[Maven sources](../publish/maven.md#attach-editor-sources) to see the KDoc\nfor the version you installed.\n\n",
           "previous": "",
           "start": 2002
+        },
+        {
+          "current": "If a result borrows from an argument, the package returns a `Value<T>`.\nIts KDoc names the argument that keeps it alive. Read the result with\n`get()` inside the owner’s `use` block.\n\nUse `share()` for another handle to the same owner. The borrowed result\nstays usable until the last shared handle closes or you transfer the\nowner. To keep using the result after that, call `retain()` first and\nclose the independent handle in its own `use` block.\n\nThe [ticket examples](../../integrations/guarantees/consumers/README.md#check-ticket-ownership)\nshow how two packages can give `retainTicket` different contracts. One\nborrows the ticket. The other consumes it. The KDoc explains which\nhandles you can still use after the call.\n",
+          "previous": "Packages with parameter-anchored results return `Value<T>` for resource-bearing\nvalues. `get()` checks the owner; `share()` adds a guard on the same owner;\n`retain()` creates an independent owner. Closing the last shared guard or\ntransferring that owner expires its borrowed descendants, including empty values.\n",
+          "start": 35313
         }
       ],
       "path": "docs/consume/kotlin.md",
@@ -937,7 +947,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "a284563b55824db1d0702d51b6b9d4c5ccf9421e16556a50c12139bdc19d0754",
+      "currentSha256": "e64ae6e72fff9da1b8400c56fe1d5b84a1422ad347971c3f99e499dc4c77a4f7",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -1010,12 +1020,12 @@
           "start": 44076
         },
         {
-          "current": "          \"sha256\": \"14ed69681cb10194a15e19734715ff9a7d91d60d0c12a9aa7943fa99a553e4ad\"\n",
+          "current": "          \"sha256\": \"ff51df8f3de45e3478a96434a73568111219e3851652ae052daf805b0d78fc15\"\n",
           "previous": "          \"sha256\": \"fb658935aa53c928aced9e8ae46479cf40f57157dd14dd9f689151fc21beebff\"\n",
           "start": 47623
         },
         {
-          "current": "          \"sha256\": \"699a903876ea219e6d472812ecb18b71890174e2f7ac98cba55d8131b99e738e\"\n",
+          "current": "          \"sha256\": \"c25ccd4ddfabee07b5859c15ed7244d9c0a65d5dbe35a88af99865308e672942\"\n",
           "previous": "          \"sha256\": \"321a6c9bef620219652953e5d3008cf3577720a2c8eb0154ee9aea4c9e23ba81\"\n",
           "start": 47775
         },
@@ -1475,7 +1485,7 @@
           "start": 145305
         },
         {
-          "current": "          \"sha256\": \"699a903876ea219e6d472812ecb18b71890174e2f7ac98cba55d8131b99e738e\"\n",
+          "current": "          \"sha256\": \"c25ccd4ddfabee07b5859c15ed7244d9c0a65d5dbe35a88af99865308e672942\"\n",
           "previous": "          \"sha256\": \"321a6c9bef620219652953e5d3008cf3577720a2c8eb0154ee9aea4c9e23ba81\"\n",
           "start": 145457
         },
@@ -1685,12 +1695,12 @@
           "start": 209337
         },
         {
-          "current": "          \"sha256\": \"14ed69681cb10194a15e19734715ff9a7d91d60d0c12a9aa7943fa99a553e4ad\"\n",
+          "current": "          \"sha256\": \"ff51df8f3de45e3478a96434a73568111219e3851652ae052daf805b0d78fc15\"\n",
           "previous": "          \"sha256\": \"fb658935aa53c928aced9e8ae46479cf40f57157dd14dd9f689151fc21beebff\"\n",
           "start": 209487
         },
         {
-          "current": "          \"sha256\": \"699a903876ea219e6d472812ecb18b71890174e2f7ac98cba55d8131b99e738e\"\n",
+          "current": "          \"sha256\": \"c25ccd4ddfabee07b5859c15ed7244d9c0a65d5dbe35a88af99865308e672942\"\n",
           "previous": "          \"sha256\": \"321a6c9bef620219652953e5d3008cf3577720a2c8eb0154ee9aea4c9e23ba81\"\n",
           "start": 209639
         },
@@ -5350,12 +5360,12 @@
           "start": 1325327
         },
         {
-          "current": "          \"sha256\": \"14ed69681cb10194a15e19734715ff9a7d91d60d0c12a9aa7943fa99a553e4ad\"\n",
+          "current": "          \"sha256\": \"ff51df8f3de45e3478a96434a73568111219e3851652ae052daf805b0d78fc15\"\n",
           "previous": "          \"sha256\": \"fb658935aa53c928aced9e8ae46479cf40f57157dd14dd9f689151fc21beebff\"\n",
           "start": 1325652
         },
         {
-          "current": "          \"sha256\": \"699a903876ea219e6d472812ecb18b71890174e2f7ac98cba55d8131b99e738e\"\n",
+          "current": "          \"sha256\": \"c25ccd4ddfabee07b5859c15ed7244d9c0a65d5dbe35a88af99865308e672942\"\n",
           "previous": "          \"sha256\": \"321a6c9bef620219652953e5d3008cf3577720a2c8eb0154ee9aea4c9e23ba81\"\n",
           "start": 1325804
         },
@@ -5520,12 +5530,12 @@
           "start": 1374275
         },
         {
-          "current": "          \"sha256\": \"14ed69681cb10194a15e19734715ff9a7d91d60d0c12a9aa7943fa99a553e4ad\"\n",
+          "current": "          \"sha256\": \"ff51df8f3de45e3478a96434a73568111219e3851652ae052daf805b0d78fc15\"\n",
           "previous": "          \"sha256\": \"fb658935aa53c928aced9e8ae46479cf40f57157dd14dd9f689151fc21beebff\"\n",
           "start": 1374752
         },
         {
-          "current": "          \"sha256\": \"699a903876ea219e6d472812ecb18b71890174e2f7ac98cba55d8131b99e738e\"\n",
+          "current": "          \"sha256\": \"c25ccd4ddfabee07b5859c15ed7244d9c0a65d5dbe35a88af99865308e672942\"\n",
           "previous": "          \"sha256\": \"321a6c9bef620219652953e5d3008cf3577720a2c8eb0154ee9aea4c9e23ba81\"\n",
           "start": 1374904
         },
@@ -5595,12 +5605,12 @@
           "start": 1393942
         },
         {
-          "current": "          \"sha256\": \"14ed69681cb10194a15e19734715ff9a7d91d60d0c12a9aa7943fa99a553e4ad\"\n",
+          "current": "          \"sha256\": \"ff51df8f3de45e3478a96434a73568111219e3851652ae052daf805b0d78fc15\"\n",
           "previous": "          \"sha256\": \"fb658935aa53c928aced9e8ae46479cf40f57157dd14dd9f689151fc21beebff\"\n",
           "start": 1394419
         },
         {
-          "current": "          \"sha256\": \"699a903876ea219e6d472812ecb18b71890174e2f7ac98cba55d8131b99e738e\"\n",
+          "current": "          \"sha256\": \"c25ccd4ddfabee07b5859c15ed7244d9c0a65d5dbe35a88af99865308e672942\"\n",
           "previous": "          \"sha256\": \"321a6c9bef620219652953e5d3008cf3577720a2c8eb0154ee9aea4c9e23ba81\"\n",
           "start": 1394571
         },
@@ -9553,7 +9563,7 @@
       "previousSha256": "f838ca814a6795d632ba973bc4849158777663ee6ca07f634fb99c3880c616dc"
     },
     {
-      "currentSha256": "68a2f373deda634aa24f69866c204b693643d21dcb2bde4bf6535181f003caaa",
+      "currentSha256": "383a5a566725b8457f1a0fec76c4566d9d4518df9fd2472581abaf93e0d7715e",
       "edits": [
         {
           "current": "import { jvmDocs, jvmParameterNames } from \"./editor.mjs\";\n",
@@ -9566,14 +9576,14 @@
           "start": 3079
         },
         {
-          "current": "${functions.map(fn => `${jvmDocs(ir, declarations.get(fn.id), fn.parameterNames, false, fn.transfers?.length ? `    /** Consumes resource leases in ${fn.transfers.map(i => fn.parameterNames[i]).join(\", \")} at the Lean call boundary. Shared aliases close; independent retains survive. Pre-handoff errors preserve ownership. */\\n` : \"\")}    public static ${unit(fn.result) ? \"void\" : wholeOwners ? model.returnType(fn, false) : model.type(fn.result, false)} ${fn.publicName}(${fn.parameters.map((id, i) => `${javaType(fn, id, i)} ${fn.parameterNames[i]}`).join(\", \")}) {\n",
+          "current": "${functions.map(fn => `${jvmDocs(ir, declarations.get(fn.id), fn.parameterNames, false, \"\", fn)}    public static ${unit(fn.result) ? \"void\" : wholeOwners ? model.returnType(fn, false) : model.type(fn.result, false)} ${fn.publicName}(${fn.parameters.map((id, i) => `${javaType(fn, id, i)} ${fn.parameterNames[i]}`).join(\", \")}) {\n",
           "previous": "${functions.map(fn => `${fn.transfers?.length ? `    /** Consumes resource leases in ${fn.transfers.map(i => fn.parameterNames[i]).join(\", \")} at the Lean call boundary. Shared aliases close; independent retains survive. Pre-handoff errors preserve ownership. */\\n` : \"\"}    public static ${unit(fn.result) ? \"void\" : wholeOwners ? model.returnType(fn, false) : model.type(fn.result, false)} ${fn.publicName}(${fn.parameters.map((id, i) => `${javaType(fn, id, i)} ${fn.parameterNames[i]}`).join(\", \")}) {\n",
           "start": 7766
         },
         {
-          "current": "${functions.map((fn, index) => `${jvmDocs(ir, declarations.get(fn.id), fn.parameterNames, true, fn.transfers?.length ? `        /** Consumes resource leases in ${fn.transfers.map(i => fn.parameterNames[i]).join(\", \")} at the Lean call boundary. Shared aliases close; independent retains survive. Pre-handoff errors preserve ownership. */\\n` : \"\")}        @kotlin.jvm.JvmStatic fun ${quoted(fn.publicName)}(${fn.parameters.map((id, i) => `${quoted(fn.parameterNames[i])}: ${kotlinType(fn, id, i)}`).join(\", \")}): ${kotlinResult(fn)} =\n",
+          "current": "${functions.map((fn, index) => `${jvmDocs(ir, declarations.get(fn.id), fn.parameterNames, true, \"\", fn)}        @kotlin.jvm.JvmStatic fun ${quoted(fn.publicName)}(${fn.parameters.map((id, i) => `${quoted(fn.parameterNames[i])}: ${kotlinType(fn, id, i)}`).join(\", \")}): ${kotlinResult(fn)} =\n",
           "previous": "${functions.map((fn, index) => `${fn.transfers?.length ? `        /** Consumes resource leases in ${fn.transfers.map(i => fn.parameterNames[i]).join(\", \")} at the Lean call boundary. Shared aliases close; independent retains survive. Pre-handoff errors preserve ownership. */\\n` : \"\"}        @kotlin.jvm.JvmStatic fun ${quoted(fn.publicName)}(${fn.parameters.map((id, i) => `${quoted(fn.parameterNames[i])}: ${kotlinType(fn, id, i)}`).join(\", \")}): ${kotlinResult(fn)} =\n",
-          "start": 9738
+          "start": 9499
         }
       ],
       "path": "src/backends/jvm/owned-package.mjs",
@@ -12415,6 +12425,18 @@
       ],
       "path": "tests/owned-javascript-transfer-packaging.test.mjs",
       "previousSha256": "2fe22915fdb599a2299313dc951df286c2fbd20b1b8b2b793332732da7a1b929"
+    },
+    {
+      "currentSha256": "3c7164672b0a95c117d7481b874ab059c139916ad2595b96c2f8cec1d7e103a3",
+      "edits": [
+        {
+          "current": "test(\"both JVM editors name the owner of a view and the input consumed by a transfer\", () => {\n\tconst ir = ownedRustBorrowReviewedIr();\n\tfor(const fn of ir.declarations)\n\t\tfn.source.extensions[\"lean-lang.org/parameter-names\"] = fn.parameters.map((_, i) => \"ticket\" + i);\n\tconst generated = generateOwnedJvmPackage(ir, null, capabilities);\n\tconst apis = Object.keys(generated.files).filter(path => /\\/Api\\.(java|kt)$/u.test(path));\n\tassert.equal(apis.length, 2);\n\tfor(const path of apis)\n\t{\n\t\tconst source = generated.files[path];\n\t\tassert.ok(source.includes(\"The result borrows from ticket2.\"));\n\t\tassert.ok(source.includes(\"closing its last shared handle\"));\n\t\tassert.ok(source.includes(\"Once Lean receives ticket1,\"));\n\t\tassert.ok(source.includes(\"If validation fails before the transfer\"));\n\t}\n});\n\n",
+          "previous": "",
+          "start": 3459
+        }
+      ],
+      "path": "tests/owned-jvm-borrow-packaging.test.mjs",
+      "previousSha256": "f6e6d85544392c156fc11085c1043f3acf11f2e2c710d129a9a4986800026bad"
     },
     {
       "currentSha256": "811fc9b871d974b528315d2a7b4c2f17224989d8f3f1212829fbe1e2bab398e1",

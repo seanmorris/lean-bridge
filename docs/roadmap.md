@@ -64,6 +64,11 @@ examples show how to check an interval before using it. Attach the matching
 Maven sources to see which theorems apply to construction and which apply
 to the calculation.
 
+The ticket examples in [Java](consume/java.md#borrowed-results-and-whole-owners)
+and [Kotlin](consume/kotlin.md#borrowed-results-and-whole-owners) show how
+to read ownership rules in your editor. You can see which argument keeps a
+result alive and when you need an independent handle.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

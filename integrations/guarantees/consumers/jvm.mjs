@@ -13,13 +13,22 @@ const root = resolve(process.argv[2]), route = process.argv[3], language = proce
 assert.ok(["ordinary", "reviewed"].includes(route));
 assert.ok(["java", "kotlin"].includes(language));
 const kotlin = language === "kotlin";
+const name = process.argv[5] ?? "intervals";
+const examples = {
+	intervals: ["Intervals", "width", "value", "interval"]
+	, borrow: ["Borrow", "transferTicket", "value", "owner0"]
+	, transfer: ["Transfer", "retainTicket", "ticket", "arg0"]
+};
+assert.ok(Object.hasOwn(examples, name));
+const [client, operation, ordinary, reviewed] = examples[name];
+const intervals = name === "intervals";
 const receiptPath = join(root, "package-set-receipt.json");
 const { receipt } = await readVerifiedPackageSetReceipt({ receiptPath });
 const pkg = receipt.packages.find(p => p.ecosystem === "maven");
-assert.equal(pkg.name, "org.leanbridge:intervals");
+assert.equal(pkg.name, "org.leanbridge:" + name);
 assert.equal(pkg.version, "1.0.0");
-const base = "intervals-1.0.0", coordinate = "org/leanbridge/intervals/1.0.0";
-const directory = await mkdtemp(join(tmpdir(), "intervals-client-"));
+const base = name + "-1.0.0", coordinate = "org/leanbridge/" + name + "/1.0.0";
+const directory = await mkdtemp(join(tmpdir(), "jvm-client-"));
 const path = file => join(directory, file);
 const digest = async file => sha256(await readFile(file));
 const text = file => readFile(path(file), "utf8");
@@ -69,29 +78,40 @@ try
 	assert.deepEqual(files.sort(), originals.map(name => name.replace(/^(?:java|kotlin)\//u, "")).sort());
 	for(const file of originals)
 		assert.equal(await digest(path(embedded + file)), await digest(path("sources/" + file.replace(/^(?:java|kotlin)\//u, ""))));
-	const parameter = route === "reviewed" ? "interval" : "value";
-	const names = "org/leanbridge/intervals/";
+	const parameter = route === "reviewed" ? reviewed : ordinary;
+	const names = "org/leanbridge/" + (intervals ? "intervals" : "owned_aggregates") + "/";
 	const api = "sources/" + names + (kotlin ? "kotlin/Api.kt" : "Api.java");
 	const docs = await text(api);
-	assert.ok(docs.includes("Building " + parameter + " with Intervals.make — Intervals.keeps"));
-	assert.ok(docs.includes("Calling width — Intervals.distance"));
-	assert.ok(docs.includes("Return the distance between the endpoints."));
+	const hint = intervals ? "Calling width — Intervals.distance" : "Once Lean receives " + parameter;
+	assert.ok(docs.includes(hint));
+	if(intervals)
+	{
+		assert.ok(docs.includes("Building " + parameter + " with Intervals.make — Intervals.keeps"));
+		assert.ok(docs.includes("Return the distance between the endpoints."));
+	}
+	if(name === "borrow")
+	{
+		assert.ok(docs.includes("The result borrows from " + (route === "ordinary" ? "ticket" : "owner0")));
+		assert.ok(docs.includes("closing its last shared handle"));
+	}
 	const ir = JSON.parse(await text(metadata + "component/binding-ir.json"));
-	assert.equal(ir.declarations[0].source.extensions["lean-lang.org/parameter-names"][0], parameter);
+	const fn = ir.declarations.find(item => item.name === operation);
+	assert.equal(fn.source.extensions["lean-lang.org/parameter-names"][0], parameter);
 	if(!kotlin)
 	{
 		run("javadoc", ["-quiet", "-Xdoclint:all,-missing", "-d", "docs", "-classpath", classpath, api]);
-		assert.ok((await text("docs/" + names + "Api.html")).includes("Intervals.distance"));
+		assert.ok((await text("docs/" + names + "Api.html")).includes(intervals ? "Intervals.distance" : hint));
 	}
-	const extension = kotlin ? "kt" : "java", file = "Intervals." + extension;
-	const body = (await readFile(new URL("./" + file, import.meta.url), "utf8")).replaceAll("value = ", parameter + " = ");
+	const extension = kotlin ? "kt" : "java", file = client + "." + extension;
+	const program = await readFile(new URL("./" + file, import.meta.url), "utf8");
+	const body = kotlin ? program.replaceAll(ordinary + " = ", parameter + " = ") : program;
 	await writeFile(path(file), body);
 	const compile = (name, failure) => kotlin
 		? run("kotlinc", ["-jvm-target", "22", "-Werror", "-Xrender-internal-diagnostic-names", "-classpath", classpath, "-d", "classes", name], failure)
 		: run("javac", ["-XDrawDiagnostics", "-proc:none", "-classpath", classpath, "-d", "classes", name], failure);
 	await mkdir(path("classes"));
 	compile(file);
-	const negative = kotlin ? [
+	const negative = !intervals ? [] : kotlin ? [
 		["Api.width(" + parameter + " = null)", "NULL_FOR_NONNULL_TYPE"]
 		, ["Api.WidthInput.create(1)", "ARGUMENT_TYPE_MISMATCH"]
 		, ["Api.WidthInput(arrayOf())", "INVISIBLE_REFERENCE"]
@@ -108,9 +128,10 @@ try
 	}
 	const output = run("java", ["-ea", "--enable-native-access=ALL-UNNAMED"
 		, "-classpath", "classes" + delimiter + classpath
-		, kotlin ? "IntervalsKt" : "Intervals", parameter]);
-	assert.equal(output, "interval.reversed [hi]\n".repeat(2)
-		+ "interval.reversed [1, 2, hi]\n".repeat(2) + "width=7 snapshot=7");
+		, kotlin ? client + "Kt" : client, parameter]);
+	assert.equal(output, intervals ? "interval.reversed [hi]\n".repeat(2)
+		+ "interval.reversed [1, 2, hi]\n".repeat(2) + "width=7 snapshot=7"
+		: "rejected=1 expired=4 retained=42");
 	console.log(JSON.stringify({
 		language, route, parameter, receiptSha256: await digest(receiptPath)
 		, archives: pkg.artifacts
