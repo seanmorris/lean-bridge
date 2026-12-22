@@ -631,6 +631,8 @@ test("the npm effects engine boundary holds its entry script's import closure in
     }
 }
   for(const notice of [...cli].filter(path => path.startsWith("notices/runtime/"))) assert.ok(included.has(notice), notice);
+  // Files the build reads by path rather than by import.
+  for(const path of ["src/build/ResolveLakeWorkspace.lean", "src/analyze/NativeExports.lean"]) assert.ok(included.has(path), path);
 });
 
 test("the reviewed Debian builder contains Nix, not a second compiler policy", async () => {
