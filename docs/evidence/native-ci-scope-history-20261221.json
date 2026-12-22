@@ -607,29 +607,29 @@
       "previousSha256": "c72267a73464c93496cca0d3b56054e7b5b031cd17d8b1d683e33b7a0702b49b"
     },
     {
-      "currentSha256": "e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4",
+      "currentSha256": "006b8ec040a673cc659025958f71f4f3c772d9f38441100e509e5d9d96b28cb4",
       "edits": [
         {
-          "current": "\t\t\"src/backends/javascript/editor-docs.mjs\",\n\t\t\"src/backends/javascript/parameter-names.mjs\",\n\t\t\"src/backends/php/php-wasm-copied-loader.mjs\",\n\t\t\"src/binding-ir/public-parameters.mjs\"\n",
+          "current": "\t\t\"src/backends/javascript/editor-docs.mjs\",\n\t\t\"src/backends/javascript/parameter-names.mjs\",\n\t\t\"src/backends/php/php-wasm-copied-loader.mjs\",\n\t\t\"src/binding-ir/editor-docs.mjs\",\n\t\t\"src/binding-ir/public-parameters.mjs\"\n",
           "previous": "\t\t\"src/backends/php/php-wasm-copied-loader.mjs\"\n",
           "start": 155
         },
         {
           "current": "\t\t{\n\t\t\t\"path\": \"src/backends/javascript/checked-inputs.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n\t\t},\n",
           "previous": "",
-          "start": 72213
+          "start": 72249
         },
         {
           "current": "\t\t},\n\t\t{\n\t\t\t\"path\": \"src/cli/inspect.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n",
           "previous": "",
-          "start": 79710
+          "start": 79746
         }
       ],
       "path": "config/checked-javascript.json",
       "previousSha256": "43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f"
     },
     {
-      "currentSha256": "b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1",
+      "currentSha256": "5f4cecf189f7d413d58148e7d64c7a5a434df54a36480c4a010c57b1ee1820ce",
       "edits": [
         {
           "current": "    \"src/backends/javascript/checked-inputs.mjs\",\n",
@@ -647,14 +647,14 @@
           "start": 16098
         },
         {
-          "current": "    \"src/binding-ir/public-parameters.mjs\",\n",
+          "current": "    \"src/binding-ir/editor-docs.mjs\",\n    \"src/binding-ir/public-parameters.mjs\",\n",
           "previous": "",
           "start": 40928
         },
         {
           "current": "    \"src/cli/inspect.mjs\",\n",
           "previous": "",
-          "start": 46920
+          "start": 46958
         }
       ],
       "path": "config/cli-package.v1.json",
@@ -818,6 +818,18 @@
       "previousSha256": "532ed2b1d2bae8f4c4d01b1ed97eb9349feac6078bf87289c50ba0f44bbba33c"
     },
     {
+      "currentSha256": "9cff63aed34a4e4bc11714d0ad3c8241f11085210116807538c16fe112b554e0",
+      "edits": [
+        {
+          "current": "### Read a function signature in your editor\n\nIn the native `lean-bridge/onboarding-small` example, hover over `add` or open\n`vendor/lean-bridge/onboarding-small/src/Api.php`. The PHPDoc shows the\nauthor’s description, the Lean source location, and the rule for each input:\nboth numbers must be nonnegative. PHP calls the arguments `$left` and `$right`,\nso you can pass them by name in either order.\n\n```php\n<?php\nrequire __DIR__ . '/vendor/autoload.php';\n\nuse Brick\\Math\\BigInteger;\nuse function LeanOnboardingSmall\\add;\n\necho add(right: BigInteger::of(22), left: BigInteger::of(20)); // 42\n```\n\n`BigInteger` stores integers larger than PHP’s built-in `int`. Passing\n`20` instead of `BigInteger::of(20)` raises a `TypeError` that names `$left`.\nA negative `BigInteger` has the right PHP type but falls outside Lean’s `Nat`,\nso the call raises a `ValueError`. Both checks apply even when strict typing is off.\n\nWhen upgrading, check the installed signature before using named arguments.\nOlder packages may call these parameters `$arg0` and `$arg1`. Positional calls\nwork with both spellings. A `mixed` parameter can still require a specific\ntype: for example, `is_empty` checks for a string so that PHP won’t convert `0` to `\"0\"`.\n\n",
+          "previous": "",
+          "start": 5501
+        }
+      ],
+      "path": "docs/php.md",
+      "previousSha256": "0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3"
+    },
+    {
       "currentSha256": "7246dc4d5ac1882a891c4872fae30b3771c002e57f73257de7707aee77c3765c",
       "edits": [
         {
@@ -869,7 +881,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "12e5a04eb806eaf6365a990a6ca87e822861b9a969aad2b21463ab152e7f14c3",
+      "currentSha256": "c5383d0bf46061051426d7077a11f64f6162b2c05c67557259e86a9ca3a3aa05",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -917,17 +929,22 @@
           "start": 43112
         },
         {
-          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
+          "current": "          \"sha256\": \"9cff63aed34a4e4bc11714d0ad3c8241f11085210116807538c16fe112b554e0\"\n",
+          "previous": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
+          "start": 49941
+        },
+        {
+          "current": "          \"sha256\": \"006b8ec040a673cc659025958f71f4f3c772d9f38441100e509e5d9d96b28cb4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 55736
         },
         {
-          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
+          "current": "          \"sha256\": \"5f4cecf189f7d413d58148e7d64c7a5a434df54a36480c4a010c57b1ee1820ce\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 55892
         },
         {
-          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
+          "current": "          \"sha256\": \"061e0ecb20f935ebeae349c477e9e9f16bc5da22b71060642230156b8aaa7507\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 56928
         },
@@ -952,17 +969,17 @@
           "start": 78134
         },
         {
-          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
+          "current": "          \"sha256\": \"006b8ec040a673cc659025958f71f4f3c772d9f38441100e509e5d9d96b28cb4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 78294
         },
         {
-          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
+          "current": "          \"sha256\": \"5f4cecf189f7d413d58148e7d64c7a5a434df54a36480c4a010c57b1ee1820ce\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 78450
         },
         {
-          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
+          "current": "          \"sha256\": \"061e0ecb20f935ebeae349c477e9e9f16bc5da22b71060642230156b8aaa7507\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 79486
         },
@@ -987,17 +1004,17 @@
           "start": 95329
         },
         {
-          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
+          "current": "          \"sha256\": \"006b8ec040a673cc659025958f71f4f3c772d9f38441100e509e5d9d96b28cb4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 95489
         },
         {
-          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
+          "current": "          \"sha256\": \"5f4cecf189f7d413d58148e7d64c7a5a434df54a36480c4a010c57b1ee1820ce\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 95645
         },
         {
-          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
+          "current": "          \"sha256\": \"061e0ecb20f935ebeae349c477e9e9f16bc5da22b71060642230156b8aaa7507\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 96689
         },
@@ -1022,17 +1039,17 @@
           "start": 111630
         },
         {
-          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
+          "current": "          \"sha256\": \"006b8ec040a673cc659025958f71f4f3c772d9f38441100e509e5d9d96b28cb4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 111790
         },
         {
-          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
+          "current": "          \"sha256\": \"5f4cecf189f7d413d58148e7d64c7a5a434df54a36480c4a010c57b1ee1820ce\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 111946
         },
         {
-          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
+          "current": "          \"sha256\": \"061e0ecb20f935ebeae349c477e9e9f16bc5da22b71060642230156b8aaa7507\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 112982
         },
@@ -1077,7 +1094,7 @@
           "start": 135680
         },
         {
-          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
+          "current": "          \"sha256\": \"5f4cecf189f7d413d58148e7d64c7a5a434df54a36480c4a010c57b1ee1820ce\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 135836
         },
@@ -1167,6 +1184,11 @@
           "start": 181658
         },
         {
+          "current": "          \"sha256\": \"9cff63aed34a4e4bc11714d0ad3c8241f11085210116807538c16fe112b554e0\"\n",
+          "previous": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
+          "start": 182153
+        },
+        {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
           "previous": "          \"sha256\": \"0f0b8a95044a925d25dca0090488e222de15dc5d2375fec0461f87bfaa04fd22\"\n",
           "start": 182473
@@ -1177,9 +1199,29 @@
           "start": 182792
         },
         {
+          "current": "          \"sha256\": \"f558bad4771b9ceac8fb5eddfce30c93e93f52c37ecbb40fc8b58ced0920573f\"\n",
+          "previous": "          \"sha256\": \"1e16a76a8677eaca28f05e628cb802b2d285fdeb76f7fc0d82f2009a1b7b8302\"\n",
+          "start": 183625
+        },
+        {
+          "current": "          \"sha256\": \"937b7994f3b5cc911dff7768829529f97201580da00b4d10c7aea4754059b7d7\"\n",
+          "previous": "          \"sha256\": \"60351667632751e3b478e19e173d40251dfbf7dd77a26f1a453f6e283fff99a0\"\n",
+          "start": 183788
+        },
+        {
+          "current": "          \"sha256\": \"45e956bab6602f6044710ba19fbaecc56e739186316a7657216e2c8ff9cf9e19\"\n",
+          "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
+          "start": 183952
+        },
+        {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "previous": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
           "start": 196553
+        },
+        {
+          "current": "          \"sha256\": \"9cff63aed34a4e4bc11714d0ad3c8241f11085210116807538c16fe112b554e0\"\n",
+          "previous": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
+          "start": 197052
         },
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -1190,6 +1232,21 @@
           "current": "          \"sha256\": \"427e5ded92db5b66f24e76d95ae67b61b370bfb0a7b402c2ae53a91bb7181a2c\"\n",
           "previous": "          \"sha256\": \"698290c02a98726511fd27dc0d2b679d8cf0e1664b5bc4c62f3fbd5fe5762751\"\n",
           "start": 197691
+        },
+        {
+          "current": "          \"sha256\": \"f558bad4771b9ceac8fb5eddfce30c93e93f52c37ecbb40fc8b58ced0920573f\"\n",
+          "previous": "          \"sha256\": \"1e16a76a8677eaca28f05e628cb802b2d285fdeb76f7fc0d82f2009a1b7b8302\"\n",
+          "start": 198849
+        },
+        {
+          "current": "          \"sha256\": \"937b7994f3b5cc911dff7768829529f97201580da00b4d10c7aea4754059b7d7\"\n",
+          "previous": "          \"sha256\": \"60351667632751e3b478e19e173d40251dfbf7dd77a26f1a453f6e283fff99a0\"\n",
+          "start": 199012
+        },
+        {
+          "current": "          \"sha256\": \"45e956bab6602f6044710ba19fbaecc56e739186316a7657216e2c8ff9cf9e19\"\n",
+          "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
+          "start": 199341
         },
         {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
@@ -1332,6 +1389,16 @@
           "start": 287017
         },
         {
+          "current": "          \"sha256\": \"f558bad4771b9ceac8fb5eddfce30c93e93f52c37ecbb40fc8b58ced0920573f\"\n",
+          "previous": "          \"sha256\": \"1e16a76a8677eaca28f05e628cb802b2d285fdeb76f7fc0d82f2009a1b7b8302\"\n",
+          "start": 287684
+        },
+        {
+          "current": "          \"sha256\": \"45e956bab6602f6044710ba19fbaecc56e739186316a7657216e2c8ff9cf9e19\"\n",
+          "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
+          "start": 287848
+        },
+        {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "previous": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
           "start": 298165
@@ -1345,6 +1412,16 @@
           "current": "          \"sha256\": \"427e5ded92db5b66f24e76d95ae67b61b370bfb0a7b402c2ae53a91bb7181a2c\"\n",
           "previous": "          \"sha256\": \"698290c02a98726511fd27dc0d2b679d8cf0e1664b5bc4c62f3fbd5fe5762751\"\n",
           "start": 299156
+        },
+        {
+          "current": "          \"sha256\": \"f558bad4771b9ceac8fb5eddfce30c93e93f52c37ecbb40fc8b58ced0920573f\"\n",
+          "previous": "          \"sha256\": \"1e16a76a8677eaca28f05e628cb802b2d285fdeb76f7fc0d82f2009a1b7b8302\"\n",
+          "start": 300471
+        },
+        {
+          "current": "          \"sha256\": \"45e956bab6602f6044710ba19fbaecc56e739186316a7657216e2c8ff9cf9e19\"\n",
+          "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
+          "start": 300635
         },
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -1492,6 +1569,16 @@
           "start": 391568
         },
         {
+          "current": "          \"sha256\": \"f558bad4771b9ceac8fb5eddfce30c93e93f52c37ecbb40fc8b58ced0920573f\"\n",
+          "previous": "          \"sha256\": \"1e16a76a8677eaca28f05e628cb802b2d285fdeb76f7fc0d82f2009a1b7b8302\"\n",
+          "start": 392231
+        },
+        {
+          "current": "          \"sha256\": \"45e956bab6602f6044710ba19fbaecc56e739186316a7657216e2c8ff9cf9e19\"\n",
+          "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
+          "start": 392395
+        },
+        {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "previous": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
           "start": 401229
@@ -1505,6 +1592,16 @@
           "current": "          \"sha256\": \"427e5ded92db5b66f24e76d95ae67b61b370bfb0a7b402c2ae53a91bb7181a2c\"\n",
           "previous": "          \"sha256\": \"698290c02a98726511fd27dc0d2b679d8cf0e1664b5bc4c62f3fbd5fe5762751\"\n",
           "start": 402218
+        },
+        {
+          "current": "          \"sha256\": \"f558bad4771b9ceac8fb5eddfce30c93e93f52c37ecbb40fc8b58ced0920573f\"\n",
+          "previous": "          \"sha256\": \"1e16a76a8677eaca28f05e628cb802b2d285fdeb76f7fc0d82f2009a1b7b8302\"\n",
+          "start": 403041
+        },
+        {
+          "current": "          \"sha256\": \"45e956bab6602f6044710ba19fbaecc56e739186316a7657216e2c8ff9cf9e19\"\n",
+          "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
+          "start": 403205
         },
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -1552,17 +1649,17 @@
           "start": 432662
         },
         {
-          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
+          "current": "          \"sha256\": \"006b8ec040a673cc659025958f71f4f3c772d9f38441100e509e5d9d96b28cb4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 432822
         },
         {
-          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
+          "current": "          \"sha256\": \"5f4cecf189f7d413d58148e7d64c7a5a434df54a36480c4a010c57b1ee1820ce\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 432978
         },
         {
-          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
+          "current": "          \"sha256\": \"061e0ecb20f935ebeae349c477e9e9f16bc5da22b71060642230156b8aaa7507\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 433628
         },
@@ -1757,6 +1854,16 @@
           "start": 484157
         },
         {
+          "current": "          \"sha256\": \"f558bad4771b9ceac8fb5eddfce30c93e93f52c37ecbb40fc8b58ced0920573f\"\n",
+          "previous": "          \"sha256\": \"1e16a76a8677eaca28f05e628cb802b2d285fdeb76f7fc0d82f2009a1b7b8302\"\n",
+          "start": 485147
+        },
+        {
+          "current": "          \"sha256\": \"45e956bab6602f6044710ba19fbaecc56e739186316a7657216e2c8ff9cf9e19\"\n",
+          "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
+          "start": 485311
+        },
+        {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "previous": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
           "start": 493743
@@ -1782,6 +1889,16 @@
           "start": 495391
         },
         {
+          "current": "          \"sha256\": \"f558bad4771b9ceac8fb5eddfce30c93e93f52c37ecbb40fc8b58ced0920573f\"\n",
+          "previous": "          \"sha256\": \"1e16a76a8677eaca28f05e628cb802b2d285fdeb76f7fc0d82f2009a1b7b8302\"\n",
+          "start": 496705
+        },
+        {
+          "current": "          \"sha256\": \"45e956bab6602f6044710ba19fbaecc56e739186316a7657216e2c8ff9cf9e19\"\n",
+          "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
+          "start": 497034
+        },
+        {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "previous": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
           "start": 503440
@@ -1805,6 +1922,16 @@
           "current": "          \"sha256\": \"6f6e9d7839dbac9bbbd9dce98083f1cc9bcd6123c33e2051cd419f7be704a3be\"\n",
           "previous": "          \"sha256\": \"32044430087ef0cbd157ac4dbdfd73c7d7e3b5ad69fda08e403ee55bc34c6383\"\n",
           "start": 505080
+        },
+        {
+          "current": "          \"sha256\": \"f558bad4771b9ceac8fb5eddfce30c93e93f52c37ecbb40fc8b58ced0920573f\"\n",
+          "previous": "          \"sha256\": \"1e16a76a8677eaca28f05e628cb802b2d285fdeb76f7fc0d82f2009a1b7b8302\"\n",
+          "start": 506394
+        },
+        {
+          "current": "          \"sha256\": \"45e956bab6602f6044710ba19fbaecc56e739186316a7657216e2c8ff9cf9e19\"\n",
+          "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
+          "start": 506723
         },
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -2032,6 +2159,16 @@
           "start": 584306
         },
         {
+          "current": "          \"sha256\": \"f558bad4771b9ceac8fb5eddfce30c93e93f52c37ecbb40fc8b58ced0920573f\"\n",
+          "previous": "          \"sha256\": \"1e16a76a8677eaca28f05e628cb802b2d285fdeb76f7fc0d82f2009a1b7b8302\"\n",
+          "start": 585296
+        },
+        {
+          "current": "          \"sha256\": \"45e956bab6602f6044710ba19fbaecc56e739186316a7657216e2c8ff9cf9e19\"\n",
+          "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
+          "start": 585460
+        },
+        {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "previous": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
           "start": 592921
@@ -2055,6 +2192,16 @@
           "current": "          \"sha256\": \"6f6e9d7839dbac9bbbd9dce98083f1cc9bcd6123c33e2051cd419f7be704a3be\"\n",
           "previous": "          \"sha256\": \"32044430087ef0cbd157ac4dbdfd73c7d7e3b5ad69fda08e403ee55bc34c6383\"\n",
           "start": 594569
+        },
+        {
+          "current": "          \"sha256\": \"f558bad4771b9ceac8fb5eddfce30c93e93f52c37ecbb40fc8b58ced0920573f\"\n",
+          "previous": "          \"sha256\": \"1e16a76a8677eaca28f05e628cb802b2d285fdeb76f7fc0d82f2009a1b7b8302\"\n",
+          "start": 595883
+        },
+        {
+          "current": "          \"sha256\": \"45e956bab6602f6044710ba19fbaecc56e739186316a7657216e2c8ff9cf9e19\"\n",
+          "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
+          "start": 596212
         },
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -2457,9 +2604,29 @@
           "start": 700487
         },
         {
+          "current": "          \"sha256\": \"f558bad4771b9ceac8fb5eddfce30c93e93f52c37ecbb40fc8b58ced0920573f\"\n",
+          "previous": "          \"sha256\": \"1e16a76a8677eaca28f05e628cb802b2d285fdeb76f7fc0d82f2009a1b7b8302\"\n",
+          "start": 704836
+        },
+        {
+          "current": "          \"sha256\": \"45e956bab6602f6044710ba19fbaecc56e739186316a7657216e2c8ff9cf9e19\"\n",
+          "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
+          "start": 705000
+        },
+        {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "previous": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
           "start": 709515
+        },
+        {
+          "current": "          \"sha256\": \"f558bad4771b9ceac8fb5eddfce30c93e93f52c37ecbb40fc8b58ced0920573f\"\n",
+          "previous": "          \"sha256\": \"1e16a76a8677eaca28f05e628cb802b2d285fdeb76f7fc0d82f2009a1b7b8302\"\n",
+          "start": 718740
+        },
+        {
+          "current": "          \"sha256\": \"45e956bab6602f6044710ba19fbaecc56e739186316a7657216e2c8ff9cf9e19\"\n",
+          "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
+          "start": 718904
         },
         {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
@@ -2567,6 +2734,11 @@
           "start": 828064
         },
         {
+          "current": "          \"sha256\": \"f558bad4771b9ceac8fb5eddfce30c93e93f52c37ecbb40fc8b58ced0920573f\"\n",
+          "previous": "          \"sha256\": \"1e16a76a8677eaca28f05e628cb802b2d285fdeb76f7fc0d82f2009a1b7b8302\"\n",
+          "start": 828888
+        },
+        {
           "current": "          \"sha256\": \"8a812d1d6bb822f5ff86b6c4cb778c42f2336ee376047ec9ac366aab29c1abff\"\n",
           "previous": "          \"sha256\": \"46ac8db882f1590131f03984c20eb713553203c1a7f37a9a6451321fa5704263\"\n",
           "start": 831047
@@ -2590,6 +2762,11 @@
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "previous": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
           "start": 844749
+        },
+        {
+          "current": "          \"sha256\": \"f558bad4771b9ceac8fb5eddfce30c93e93f52c37ecbb40fc8b58ced0920573f\"\n",
+          "previous": "          \"sha256\": \"1e16a76a8677eaca28f05e628cb802b2d285fdeb76f7fc0d82f2009a1b7b8302\"\n",
+          "start": 847059
         },
         {
           "current": "          \"sha256\": \"a9c1e29193ad71b950f1b4b626f9a960f2804122a29baf8e189707f8628e802a\"\n",
@@ -2627,9 +2804,29 @@
           "start": 866183
         },
         {
+          "current": "          \"sha256\": \"f558bad4771b9ceac8fb5eddfce30c93e93f52c37ecbb40fc8b58ced0920573f\"\n",
+          "previous": "          \"sha256\": \"1e16a76a8677eaca28f05e628cb802b2d285fdeb76f7fc0d82f2009a1b7b8302\"\n",
+          "start": 868165
+        },
+        {
+          "current": "          \"sha256\": \"45e956bab6602f6044710ba19fbaecc56e739186316a7657216e2c8ff9cf9e19\"\n",
+          "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
+          "start": 868494
+        },
+        {
           "current": "          \"sha256\": \"6f6e9d7839dbac9bbbd9dce98083f1cc9bcd6123c33e2051cd419f7be704a3be\"\n",
           "previous": "          \"sha256\": \"32044430087ef0cbd157ac4dbdfd73c7d7e3b5ad69fda08e403ee55bc34c6383\"\n",
           "start": 876848
+        },
+        {
+          "current": "          \"sha256\": \"f558bad4771b9ceac8fb5eddfce30c93e93f52c37ecbb40fc8b58ced0920573f\"\n",
+          "previous": "          \"sha256\": \"1e16a76a8677eaca28f05e628cb802b2d285fdeb76f7fc0d82f2009a1b7b8302\"\n",
+          "start": 878640
+        },
+        {
+          "current": "          \"sha256\": \"45e956bab6602f6044710ba19fbaecc56e739186316a7657216e2c8ff9cf9e19\"\n",
+          "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
+          "start": 879302
         },
         {
           "current": "          \"sha256\": \"6f6e9d7839dbac9bbbd9dce98083f1cc9bcd6123c33e2051cd419f7be704a3be\"\n",
@@ -2757,17 +2954,17 @@
           "start": 1012152
         },
         {
-          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
+          "current": "          \"sha256\": \"006b8ec040a673cc659025958f71f4f3c772d9f38441100e509e5d9d96b28cb4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1012312
         },
         {
-          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
+          "current": "          \"sha256\": \"5f4cecf189f7d413d58148e7d64c7a5a434df54a36480c4a010c57b1ee1820ce\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1012468
         },
         {
-          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
+          "current": "          \"sha256\": \"061e0ecb20f935ebeae349c477e9e9f16bc5da22b71060642230156b8aaa7507\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1013515
         },
@@ -2815,6 +3012,36 @@
           "current": "          \"sha256\": \"8849293a802b3700cb15a60cab9258fe2eaf404943c832b121c7d90e4197e747\"\n",
           "previous": "          \"sha256\": \"c9a1a81b4a7be83d21633c00c99a82bedb4f8d193c9b4efd9862c82e95ca44cd\"\n",
           "start": 1024955
+        },
+        {
+          "current": "          \"sha256\": \"ca69b662ef63c66e4a8941f1df0a3a4e0443795d7c9ce86970590458a0875d68\"\n",
+          "previous": "          \"sha256\": \"e43a70269bfd67a6f8a3179ea9a5257428548d78ade673c325ec3d0c05afc323\"\n",
+          "start": 1031650
+        },
+        {
+          "current": "          \"sha256\": \"e0c781675d8d7bd44c1baf846571883eebfa6da6aad56e65c2fd6c2091e28dcf\"\n",
+          "previous": "          \"sha256\": \"ee217e566cda2c62e1beb3abd296e1cca6497484dabe09e7e5b2b0a9b40aefe4\"\n",
+          "start": 1032163
+        },
+        {
+          "current": "          \"sha256\": \"dcaecdb7db7fcc545f7d59473974ee94e378f331efb9e471f8ff31a7ef9ae677\"\n",
+          "previous": "          \"sha256\": \"c6d838d56124cd33531ad92687e1013817cdd424547838c97dd726bc0ed2cc54\"\n",
+          "start": 1032843
+        },
+        {
+          "current": "          \"sha256\": \"f558bad4771b9ceac8fb5eddfce30c93e93f52c37ecbb40fc8b58ced0920573f\"\n",
+          "previous": "          \"sha256\": \"1e16a76a8677eaca28f05e628cb802b2d285fdeb76f7fc0d82f2009a1b7b8302\"\n",
+          "start": 1033006
+        },
+        {
+          "current": "          \"sha256\": \"937b7994f3b5cc911dff7768829529f97201580da00b4d10c7aea4754059b7d7\"\n",
+          "previous": "          \"sha256\": \"60351667632751e3b478e19e173d40251dfbf7dd77a26f1a453f6e283fff99a0\"\n",
+          "start": 1033169
+        },
+        {
+          "current": "          \"sha256\": \"45e956bab6602f6044710ba19fbaecc56e739186316a7657216e2c8ff9cf9e19\"\n",
+          "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
+          "start": 1033498
         },
         {
           "current": "          \"sha256\": \"8a812d1d6bb822f5ff86b6c4cb778c42f2336ee376047ec9ac366aab29c1abff\"\n",
@@ -2997,12 +3224,12 @@
           "start": 1137784
         },
         {
-          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
+          "current": "          \"sha256\": \"006b8ec040a673cc659025958f71f4f3c772d9f38441100e509e5d9d96b28cb4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1137944
         },
         {
-          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
+          "current": "          \"sha256\": \"5f4cecf189f7d413d58148e7d64c7a5a434df54a36480c4a010c57b1ee1820ce\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1138100
         },
@@ -3022,7 +3249,7 @@
           "start": 1139281
         },
         {
-          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
+          "current": "          \"sha256\": \"061e0ecb20f935ebeae349c477e9e9f16bc5da22b71060642230156b8aaa7507\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1139594
         },
@@ -3112,6 +3339,16 @@
           "start": 1149508
         },
         {
+          "current": "          \"sha256\": \"f558bad4771b9ceac8fb5eddfce30c93e93f52c37ecbb40fc8b58ced0920573f\"\n",
+          "previous": "          \"sha256\": \"1e16a76a8677eaca28f05e628cb802b2d285fdeb76f7fc0d82f2009a1b7b8302\"\n",
+          "start": 1150852
+        },
+        {
+          "current": "          \"sha256\": \"45e956bab6602f6044710ba19fbaecc56e739186316a7657216e2c8ff9cf9e19\"\n",
+          "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
+          "start": 1151016
+        },
+        {
           "current": "          \"sha256\": \"dab345f97257e9f03cabdbce51af7a6883903d62fd0f058a47428c57c8beecab\"\n",
           "previous": "          \"sha256\": \"3ce7d5489005fbd9ed568ff01bdee4818bfac667992d860d1965166aa0579eea\"\n",
           "start": 1152001
@@ -3132,17 +3369,17 @@
           "start": 1167344
         },
         {
-          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
+          "current": "          \"sha256\": \"006b8ec040a673cc659025958f71f4f3c772d9f38441100e509e5d9d96b28cb4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1167504
         },
         {
-          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
+          "current": "          \"sha256\": \"5f4cecf189f7d413d58148e7d64c7a5a434df54a36480c4a010c57b1ee1820ce\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1167660
         },
         {
-          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
+          "current": "          \"sha256\": \"061e0ecb20f935ebeae349c477e9e9f16bc5da22b71060642230156b8aaa7507\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1168992
         },
@@ -3157,17 +3394,17 @@
           "start": 1177458
         },
         {
-          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
+          "current": "          \"sha256\": \"006b8ec040a673cc659025958f71f4f3c772d9f38441100e509e5d9d96b28cb4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1177618
         },
         {
-          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
+          "current": "          \"sha256\": \"5f4cecf189f7d413d58148e7d64c7a5a434df54a36480c4a010c57b1ee1820ce\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1177774
         },
         {
-          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
+          "current": "          \"sha256\": \"061e0ecb20f935ebeae349c477e9e9f16bc5da22b71060642230156b8aaa7507\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1179252
         },
@@ -3182,12 +3419,12 @@
           "start": 1189219
         },
         {
-          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
+          "current": "          \"sha256\": \"006b8ec040a673cc659025958f71f4f3c772d9f38441100e509e5d9d96b28cb4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1189379
         },
         {
-          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
+          "current": "          \"sha256\": \"5f4cecf189f7d413d58148e7d64c7a5a434df54a36480c4a010c57b1ee1820ce\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1189535
         },
@@ -3197,7 +3434,7 @@
           "start": 1192432
         },
         {
-          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
+          "current": "          \"sha256\": \"061e0ecb20f935ebeae349c477e9e9f16bc5da22b71060642230156b8aaa7507\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1193345
         },
@@ -3227,12 +3464,12 @@
           "start": 1221780
         },
         {
-          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
+          "current": "          \"sha256\": \"006b8ec040a673cc659025958f71f4f3c772d9f38441100e509e5d9d96b28cb4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1221940
         },
         {
-          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
+          "current": "          \"sha256\": \"5f4cecf189f7d413d58148e7d64c7a5a434df54a36480c4a010c57b1ee1820ce\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1222096
         },
@@ -3242,7 +3479,7 @@
           "start": 1224975
         },
         {
-          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
+          "current": "          \"sha256\": \"061e0ecb20f935ebeae349c477e9e9f16bc5da22b71060642230156b8aaa7507\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1225889
         },
@@ -3272,12 +3509,12 @@
           "start": 1252059
         },
         {
-          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
+          "current": "          \"sha256\": \"006b8ec040a673cc659025958f71f4f3c772d9f38441100e509e5d9d96b28cb4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1252219
         },
         {
-          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
+          "current": "          \"sha256\": \"5f4cecf189f7d413d58148e7d64c7a5a434df54a36480c4a010c57b1ee1820ce\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1252375
         },
@@ -3287,7 +3524,7 @@
           "start": 1255254
         },
         {
-          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
+          "current": "          \"sha256\": \"061e0ecb20f935ebeae349c477e9e9f16bc5da22b71060642230156b8aaa7507\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1256171
         },
@@ -3317,12 +3554,12 @@
           "start": 1285045
         },
         {
-          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
+          "current": "          \"sha256\": \"006b8ec040a673cc659025958f71f4f3c772d9f38441100e509e5d9d96b28cb4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1285370
         },
         {
-          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
+          "current": "          \"sha256\": \"5f4cecf189f7d413d58148e7d64c7a5a434df54a36480c4a010c57b1ee1820ce\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1285526
         },
@@ -3337,7 +3574,7 @@
           "start": 1288677
         },
         {
-          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
+          "current": "          \"sha256\": \"061e0ecb20f935ebeae349c477e9e9f16bc5da22b71060642230156b8aaa7507\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1289134
         },
@@ -3367,12 +3604,12 @@
           "start": 1324846
         },
         {
-          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
+          "current": "          \"sha256\": \"006b8ec040a673cc659025958f71f4f3c772d9f38441100e509e5d9d96b28cb4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1325171
         },
         {
-          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
+          "current": "          \"sha256\": \"5f4cecf189f7d413d58148e7d64c7a5a434df54a36480c4a010c57b1ee1820ce\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1325327
         },
@@ -3382,7 +3619,12 @@
           "start": 1329631
         },
         {
-          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
+          "current": "          \"sha256\": \"9cff63aed34a4e4bc11714d0ad3c8241f11085210116807538c16fe112b554e0\"\n",
+          "previous": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
+          "start": 1329931
+        },
+        {
+          "current": "          \"sha256\": \"061e0ecb20f935ebeae349c477e9e9f16bc5da22b71060642230156b8aaa7507\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1330686
         },
@@ -3402,12 +3644,12 @@
           "start": 1351581
         },
         {
-          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
+          "current": "          \"sha256\": \"006b8ec040a673cc659025958f71f4f3c772d9f38441100e509e5d9d96b28cb4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1351741
         },
         {
-          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
+          "current": "          \"sha256\": \"5f4cecf189f7d413d58148e7d64c7a5a434df54a36480c4a010c57b1ee1820ce\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1351897
         },
@@ -3417,7 +3659,12 @@
           "start": 1355479
         },
         {
-          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
+          "current": "          \"sha256\": \"9cff63aed34a4e4bc11714d0ad3c8241f11085210116807538c16fe112b554e0\"\n",
+          "previous": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
+          "start": 1355779
+        },
+        {
+          "current": "          \"sha256\": \"061e0ecb20f935ebeae349c477e9e9f16bc5da22b71060642230156b8aaa7507\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1356238
         },
@@ -3432,12 +3679,12 @@
           "start": 1373959
         },
         {
-          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
+          "current": "          \"sha256\": \"006b8ec040a673cc659025958f71f4f3c772d9f38441100e509e5d9d96b28cb4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1374119
         },
         {
-          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
+          "current": "          \"sha256\": \"5f4cecf189f7d413d58148e7d64c7a5a434df54a36480c4a010c57b1ee1820ce\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1374275
         },
@@ -3447,9 +3694,29 @@
           "start": 1378159
         },
         {
-          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
+          "current": "          \"sha256\": \"061e0ecb20f935ebeae349c477e9e9f16bc5da22b71060642230156b8aaa7507\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1378775
+        },
+        {
+          "current": "          \"sha256\": \"5c2fb4f9252801b93eaeb3487aa08486cc9ceed58b440208909259db6b41ec22\"\n",
+          "previous": "          \"sha256\": \"cdb2462379e509503e44046e9855d6cb11a42460e1cb64001c1567bf5f8546e8\"\n",
+          "start": 1379266
+        },
+        {
+          "current": "          \"sha256\": \"4a6d9ef495cb75a6acdaeef93ebcefd51045109e6cce28bd251658e48e3644e4\"\n",
+          "previous": "          \"sha256\": \"0878a1a79ba05f7a82587959d36b699c1f507ef5cd9f92c6b867ff984b6860fa\"\n",
+          "start": 1379437
+        },
+        {
+          "current": "          \"sha256\": \"f558bad4771b9ceac8fb5eddfce30c93e93f52c37ecbb40fc8b58ced0920573f\"\n",
+          "previous": "          \"sha256\": \"1e16a76a8677eaca28f05e628cb802b2d285fdeb76f7fc0d82f2009a1b7b8302\"\n",
+          "start": 1379946
+        },
+        {
+          "current": "          \"sha256\": \"45e956bab6602f6044710ba19fbaecc56e739186316a7657216e2c8ff9cf9e19\"\n",
+          "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
+          "start": 1380110
         },
         {
           "current": "          \"sha256\": \"dab345f97257e9f03cabdbce51af7a6883903d62fd0f058a47428c57c8beecab\"\n",
@@ -3462,12 +3729,12 @@
           "start": 1393626
         },
         {
-          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
+          "current": "          \"sha256\": \"006b8ec040a673cc659025958f71f4f3c772d9f38441100e509e5d9d96b28cb4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1393786
         },
         {
-          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
+          "current": "          \"sha256\": \"5f4cecf189f7d413d58148e7d64c7a5a434df54a36480c4a010c57b1ee1820ce\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1393942
         },
@@ -3477,9 +3744,19 @@
           "start": 1397851
         },
         {
-          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
+          "current": "          \"sha256\": \"061e0ecb20f935ebeae349c477e9e9f16bc5da22b71060642230156b8aaa7507\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1398467
+        },
+        {
+          "current": "          \"sha256\": \"deb8d909d7817f87139bda6bbe92923880edd8db00436d370cb1dc2a0718bb49\"\n",
+          "previous": "          \"sha256\": \"079575863ad91c034f008c199821b3d90fcc991584ea361f73a09a788cac9ca4\"\n",
+          "start": 1399313
+        },
+        {
+          "current": "          \"sha256\": \"dcaecdb7db7fcc545f7d59473974ee94e378f331efb9e471f8ff31a7ef9ae677\"\n",
+          "previous": "          \"sha256\": \"c6d838d56124cd33531ad92687e1013817cdd424547838c97dd726bc0ed2cc54\"\n",
+          "start": 1400005
         },
         {
           "current": "          \"sha256\": \"dab345f97257e9f03cabdbce51af7a6883903d62fd0f058a47428c57c8beecab\"\n",
@@ -3492,12 +3769,12 @@
           "start": 1417014
         },
         {
-          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
+          "current": "          \"sha256\": \"006b8ec040a673cc659025958f71f4f3c772d9f38441100e509e5d9d96b28cb4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1417174
         },
         {
-          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
+          "current": "          \"sha256\": \"5f4cecf189f7d413d58148e7d64c7a5a434df54a36480c4a010c57b1ee1820ce\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1417330
         },
@@ -3512,7 +3789,7 @@
           "start": 1418336
         },
         {
-          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
+          "current": "          \"sha256\": \"061e0ecb20f935ebeae349c477e9e9f16bc5da22b71060642230156b8aaa7507\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1418957
         },
@@ -3532,7 +3809,12 @@
           "start": 1428642
         },
         {
-          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
+          "current": "          \"sha256\": \"9cff63aed34a4e4bc11714d0ad3c8241f11085210116807538c16fe112b554e0\"\n",
+          "previous": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
+          "start": 1429159
+        },
+        {
+          "current": "          \"sha256\": \"061e0ecb20f935ebeae349c477e9e9f16bc5da22b71060642230156b8aaa7507\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1429450
         },
@@ -3960,6 +4242,11 @@
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
           "previous": "          \"sha256\": \"0f0b8a95044a925d25dca0090488e222de15dc5d2375fec0461f87bfaa04fd22\"\n",
           "start": 1495008
+        },
+        {
+          "current": "          \"sha256\": \"45e956bab6602f6044710ba19fbaecc56e739186316a7657216e2c8ff9cf9e19\"\n",
+          "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
+          "start": 1512471
         },
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -5667,6 +5954,16 @@
           "start": 53281603
         },
         {
+          "current": "          \"sha256\": \"5c2fb4f9252801b93eaeb3487aa08486cc9ceed58b440208909259db6b41ec22\"\n",
+          "previous": "          \"sha256\": \"cdb2462379e509503e44046e9855d6cb11a42460e1cb64001c1567bf5f8546e8\"\n",
+          "start": 53287340
+        },
+        {
+          "current": "          \"sha256\": \"4a6d9ef495cb75a6acdaeef93ebcefd51045109e6cce28bd251658e48e3644e4\"\n",
+          "previous": "          \"sha256\": \"0878a1a79ba05f7a82587959d36b699c1f507ef5cd9f92c6b867ff984b6860fa\"\n",
+          "start": 53287511
+        },
+        {
           "current": "          \"sha256\": \"3c165208d7f5174228c3408ea6be274ebef26cc7e0eb031a8f61888a7f4d3d1b\"\n",
           "previous": "          \"sha256\": \"b6c35e4e75a795dd25f162a8c00d37a079e94e44ba83382092db8095c56f2620\"\n",
           "start": 67817145
@@ -5712,12 +6009,12 @@
           "start": 75698548
         },
         {
-          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
+          "current": "          \"sha256\": \"5f4cecf189f7d413d58148e7d64c7a5a434df54a36480c4a010c57b1ee1820ce\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 75698704
         },
         {
-          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
+          "current": "          \"sha256\": \"061e0ecb20f935ebeae349c477e9e9f16bc5da22b71060642230156b8aaa7507\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75698846
         },
@@ -5727,12 +6024,12 @@
           "start": 75703383
         },
         {
-          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
+          "current": "          \"sha256\": \"5f4cecf189f7d413d58148e7d64c7a5a434df54a36480c4a010c57b1ee1820ce\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 75703539
         },
         {
-          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
+          "current": "          \"sha256\": \"061e0ecb20f935ebeae349c477e9e9f16bc5da22b71060642230156b8aaa7507\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75703681
         },
@@ -5742,7 +6039,7 @@
           "start": 75708368
         },
         {
-          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
+          "current": "          \"sha256\": \"061e0ecb20f935ebeae349c477e9e9f16bc5da22b71060642230156b8aaa7507\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75708510
         },
@@ -5757,7 +6054,7 @@
           "start": 75715242
         },
         {
-          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
+          "current": "          \"sha256\": \"061e0ecb20f935ebeae349c477e9e9f16bc5da22b71060642230156b8aaa7507\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75715384
         },
@@ -5772,7 +6069,7 @@
           "start": 75722127
         },
         {
-          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
+          "current": "          \"sha256\": \"061e0ecb20f935ebeae349c477e9e9f16bc5da22b71060642230156b8aaa7507\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75722269
         },
@@ -5787,7 +6084,7 @@
           "start": 75729053
         },
         {
-          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
+          "current": "          \"sha256\": \"061e0ecb20f935ebeae349c477e9e9f16bc5da22b71060642230156b8aaa7507\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75729195
         },
@@ -5888,10 +6185,10 @@
       "previousSha256": "75bd5edfb7bb6fd9ccf9acab1909e0992386e579684fd344fb344894c4c9dbdc"
     },
     {
-      "currentSha256": "4036b418b6b1b86a7d0e9f226865dc4765a512d678db9fb10d592c4250d1bfab",
+      "currentSha256": "4f479933975bbaf8973e4de7b188e4b4db8dc4e86d02bd00dd9201be9c0233ce",
       "edits": [
         {
-          "current": "\t\t\"src/backends/javascript/editor-docs.mjs\",\n\t\t\"src/backends/javascript/parameter-names.mjs\",\n\t\t\"src/backends/php/php-wasm-copied-loader.mjs\",\n\t\t\"src/binding-ir/public-parameters.mjs\"\n",
+          "current": "\t\t\"src/backends/javascript/editor-docs.mjs\",\n\t\t\"src/backends/javascript/parameter-names.mjs\",\n\t\t\"src/backends/php/php-wasm-copied-loader.mjs\",\n\t\t\"src/binding-ir/editor-docs.mjs\",\n\t\t\"src/binding-ir/public-parameters.mjs\"\n",
           "previous": "\t\t\"src/backends/php/php-wasm-copied-loader.mjs\"\n",
           "start": 488
         }
@@ -5900,7 +6197,7 @@
       "previousSha256": "2b6fa56d0d1962d84ccc215fcfdb3aa35e44e8ebb719a772fa8750fd4ac17d9e"
     },
     {
-      "currentSha256": "edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080",
+      "currentSha256": "061e0ecb20f935ebeae349c477e9e9f16bc5da22b71060642230156b8aaa7507",
       "edits": [
         {
           "current": "    \"src/backends/javascript/checked-inputs.mjs\",\n",
@@ -5918,14 +6215,14 @@
           "start": 15977
         },
         {
-          "current": "    \"src/binding-ir/public-parameters.mjs\",\n",
+          "current": "    \"src/binding-ir/editor-docs.mjs\",\n    \"src/binding-ir/public-parameters.mjs\",\n",
           "previous": "",
           "start": 40807
         },
         {
           "current": "    \"src/cli/inspect.mjs\",\n",
           "previous": "",
-          "start": 46799
+          "start": 46837
         }
       ],
       "path": "package.json",
@@ -6637,6 +6934,174 @@
       ],
       "path": "src/backends/native/owned-value-runtime.mjs",
       "previousSha256": "f982c0649dd9ba7cd95e4481a10258d5f1ef710bafb403e192f90fd95d0001af"
+    },
+    {
+      "currentSha256": "5c2fb4f9252801b93eaeb3487aa08486cc9ceed58b440208909259db6b41ec22",
+      "edits": [
+        {
+          "current": "import { phpOverview } from \"./copied-names.mjs\";\n",
+          "previous": "",
+          "start": 95
+        },
+        {
+          "current": "\t\t'/**' + phpOverview(model.ir, fn.declaration, fn.parameterNames).replace(/^(?=.)/u, '\\n').trimEnd()\n",
+          "previous": "\t\t'/**'\n",
+          "start": 3620
+        }
+      ],
+      "path": "src/backends/php/callable-graph-calls.mjs",
+      "previousSha256": "cdb2462379e509503e44046e9855d6cb11a42460e1cb64001c1567bf5f8546e8"
+    },
+    {
+      "currentSha256": "4a6d9ef495cb75a6acdaeef93ebcefd51045109e6cce28bd251658e48e3644e4",
+      "edits": [
+        {
+          "current": "import { phpClassName, phpFieldName, phpParameterNames } from './copied-names.mjs';\n",
+          "previous": "import { phpClassName, phpFieldName } from './copied-names.mjs';\n",
+          "start": 526
+        },
+        {
+          "current": "\t\tconst parameterNames = phpParameterNames(declaration) ?? declaration.parameters.map(site => phpFieldName(site.name, message => { throw new TypeError(message); }));\n",
+          "previous": "\t\tconst parameterNames = declaration.parameters.map(site => phpFieldName(site.name, message => { throw new TypeError(message); }));\n",
+          "start": 2529
+        }
+      ],
+      "path": "src/backends/php/callable-graph-model.mjs",
+      "previousSha256": "0878a1a79ba05f7a82587959d36b699c1f507ef5cd9f92c6b867ff984b6860fa"
+    },
+    {
+      "currentSha256": "deb8d909d7817f87139bda6bbe92923880edd8db00436d370cb1dc2a0718bb49",
+      "edits": [
+        {
+          "current": "import { phpOverview } from \"./copied-names.mjs\";\n",
+          "previous": "",
+          "start": 101
+        },
+        {
+          "current": "${phpOverview(model.ir, fn.declaration, fn.parameterNames)}${fn.parameters.map((site, index) => ` * @param ${site.callback?.direction === \"host\" ? \"WithRecovery\" : doc(site)} $${fn.parameterNames[index]}`).join(\"\\n\")}\n",
+          "previous": "${fn.parameters.map((site, index) => ` * @param ${site.callback?.direction === \"host\" ? \"WithRecovery\" : doc(site)} $${fn.parameterNames[index]}`).join(\"\\n\")}\n",
+          "start": 12221
+        }
+      ],
+      "path": "src/backends/php/callable-graph-zend-php.mjs",
+      "previousSha256": "079575863ad91c034f008c199821b3d90fcc991584ea361f73a09a788cac9ca4"
+    },
+    {
+      "currentSha256": "ca69b662ef63c66e4a8941f1df0a3a4e0443795d7c9ce86970590458a0875d68",
+      "edits": [
+        {
+          "current": "import { phpOverview } from \"./copied-names.mjs\";\n",
+          "previous": "",
+          "start": 98
+        },
+        {
+          "current": "${phpOverview(ir, fn.declaration, fn.parameters)}${root.parameters.map((id, n) => ` * @param ${nodes.get(id).docType} $${fn.parameters[n]}`).join(\"\\n\")}\n",
+          "previous": "${root.parameters.map((id, n) => ` * @param ${nodes.get(id).docType} $${fn.parameters[n]}`).join(\"\\n\")}\n",
+          "start": 2150
+        }
+      ],
+      "path": "src/backends/php/copied-graph-package.mjs",
+      "previousSha256": "e43a70269bfd67a6f8a3179ea9a5257428548d78ade673c325ec3d0c05afc323"
+    },
+    {
+      "currentSha256": "e0c781675d8d7bd44c1baf846571883eebfa6da6aad56e65c2fd6c2091e28dcf",
+      "edits": [
+        {
+          "current": "import { phpClassName, phpFieldName, phpParameterNames, reservedPhpNames } from \"./copied-names.mjs\";\n",
+          "previous": "import { phpClassName, phpFieldName, reservedPhpNames } from \"./copied-names.mjs\";\n",
+          "start": 175
+        },
+        {
+          "current": "\t\tconst binders = phpParameterNames(declaration);\n\t\tconst parameters = declaration.parameters.map((parameter, index) => {\n\t\t\tconst name = phpFieldName(binders?.[index] ?? parameter.name, fail);\n",
+          "previous": "\t\tconst parameters = declaration.parameters.map(parameter => {\n\t\t\tconst name = phpFieldName(parameter.name, fail);\n",
+          "start": 6246
+        }
+      ],
+      "path": "src/backends/php/copied-graph-values.mjs",
+      "previousSha256": "ee217e566cda2c62e1beb3abd296e1cca6497484dabe09e7e5b2b0a9b40aefe4"
+    },
+    {
+      "currentSha256": "dcaecdb7db7fcc545f7d59473974ee94e378f331efb9e471f8ff31a7ef9ae677",
+      "edits": [
+        {
+          "current": "import { phpOverview } from \"./copied-names.mjs\";\n",
+          "previous": "",
+          "start": 168
+        },
+        {
+          "current": "${phpOverview(ir, fn.declaration, fn.parameters)}${root.parameters.map((id, n) => ` * @param ${nodes.get(id).docType} $${fn.parameters[n]}`).join(\"\\n\")}\n",
+          "previous": "${root.parameters.map((id, n) => ` * @param ${nodes.get(id).docType} $${fn.parameters[n]}`).join(\"\\n\")}\n",
+          "start": 11210
+        }
+      ],
+      "path": "src/backends/php/copied-graph-zend.mjs",
+      "previousSha256": "c6d838d56124cd33531ad92687e1013817cdd424547838c97dd726bc0ed2cc54"
+    },
+    {
+      "currentSha256": "f558bad4771b9ceac8fb5eddfce30c93e93f52c37ecbb40fc8b58ced0920573f",
+      "edits": [
+        {
+          "current": "import { reservedPhpNames as reserved, phpClassName, phpFieldName, phpParameterNames } from \"./copied-names.mjs\";\n",
+          "previous": "import { reservedPhpNames as reserved, phpClassName, phpFieldName } from \"./copied-names.mjs\";\n",
+          "start": 220
+        },
+        {
+          "current": "\t\tconst binders = phpParameterNames(fn.declaration);\n\t\tif(binders) fn.parameters = fn.parameters.map((site, index) => ({ ...site, name: binders[index] }));\n",
+          "previous": "",
+          "start": 5887
+        }
+      ],
+      "path": "src/backends/php/copied-model.mjs",
+      "previousSha256": "1e16a76a8677eaca28f05e628cb802b2d285fdeb76f7fc0d82f2009a1b7b8302"
+    },
+    {
+      "currentSha256": "937b7994f3b5cc911dff7768829529f97201580da00b4d10c7aea4754059b7d7",
+      "edits": [
+        {
+          "current": " * Separate PHP class keywords from case-sensitive variables and public binders.\n",
+          "previous": " * Separate PHP class keywords from case-sensitive constructor variables.\n",
+          "start": 4
+        },
+        {
+          "current": "import { parameterNamesKey, publicParameterNames } from \"../../binding-ir/public-parameters.mjs\";\nimport { constraints, editorOverview, editorText } from \"../../binding-ir/editor-docs.mjs\";\n\n",
+          "previous": "",
+          "start": 101
+        },
+        {
+          "current": "/**\n * Describe the Lean operation and its checked inputs before PHPDoc type tags.\n *\n * @param ir Package contract.\n * @param declaration Original Lean slots.\n * @param names Public PHP variable names without dollar signs.\n */\nexport const phpOverview = (ir, declaration, names) => {\n\tconst extra = declaration.source.extensions;\n\t// Even historical zero-argument exports can have source positions. Only\n\t// a package with public binder metadata opts into the new PHPDoc layout.\n\tif(!extra[parameterNamesKey] && (names.length || !extra[\"lean-lang.org/source-position\"]\n\t\t|| !ir.declarations.some(fn => fn.source.extensions[parameterNamesKey]))) return \"\";\n\tconst slots = names.map(name => \"$\" + name);\n\tconst lines = editorOverview(ir, declaration, slots);\n\tconst rules = extra[\"lean-lang.org/refinements\"];\n\tfor(const [index, site] of declaration.parameters.entries())\n\t{\n\t\tconst facts = constraints(rules?.parameters?.[index], slots, slots[index]);\n\t\tif(site.type.kind === \"primitive\" && site.type.name === \"nat\")\n\t\t\tfacts.unshift(slots[index] + \" must be a nonnegative integer\");\n\t\tfor(const fact of facts) lines.push(editorText(fact) + \".\");\n\t}\n\tfor(const fact of constraints(rules?.result, slots, \"The result\"))\n\t\tlines.push(editorText(fact) + \".\");\n\treturn lines.length ? lines.map(line => line ? \" * \" + line + \"\\n\" : \" *\\n\").join(\"\") + \" *\\n\" : \"\";\n};\n\n/**\n * Escape public arguments without changing internal ABI or ownership slots.\n * A legacy declaration has no binder metadata and keeps its existing names.\n *\n * @param declaration Compiler or reviewed declaration with runtime slots.\n */\nexport const phpParameterNames = declaration => publicParameterNames(declaration, name => {\n\tconst escaped = name.replace(/[^A-Za-z0-9_]/gu, char => \"_u\" + char.codePointAt(0).toString(16) + \"_\");\n\tif(forbiddenFields.has(escaped) || reservedPhpNames.has(escaped.toLowerCase())) return escaped + \"_\";\n\treturn /^[0-9]/u.test(escaped) ? \"_\" + escaped : escaped;\n});\n\n",
+          "previous": "",
+          "start": 1466
+        }
+      ],
+      "path": "src/backends/php/copied-names.mjs",
+      "previousSha256": "60351667632751e3b478e19e173d40251dfbf7dd77a26f1a453f6e283fff99a0"
+    },
+    {
+      "currentSha256": "45e956bab6602f6044710ba19fbaecc56e739186316a7657216e2c8ff9cf9e19",
+      "edits": [
+        {
+          "current": "import { parameterNamesKey } from \"../../binding-ir/public-parameters.mjs\";\nimport { phpOverview } from \"./copied-names.mjs\";\n",
+          "previous": "",
+          "start": 287
+        },
+        {
+          "current": "\tconst type = phpValue(model, fn.declaration.parameters[index].type).publicType;\n\t// Scalar type hints coerce arguments in weak callers. A class hint cannot.\n\tconst exact = !value && type === \"\\\\Brick\\\\Math\\\\BigInteger\" && fn.declaration.source.extensions[parameterNamesKey];\n\treturn `${exact ? type : \"mixed\"} $${parameter.name}${value ? ` = ${value.signature}` : \"\"}`;\n",
+          "previous": "\treturn `mixed $${parameter.name}${value ? ` = ${value.signature}` : \"\"}`;\n",
+          "start": 3254
+        },
+        {
+          "current": "\tconst overview = phpOverview(model.ir, fn.declaration, fn.parameters.map(p => p.name));\n",
+          "previous": "",
+          "start": 5973
+        },
+        {
+          "current": "${overview || finDoc(fn, model.ir.types)}${fn.parameters.map((parameter, i) => ` * @param ${phpValue(model, fn.declaration.parameters[i].type).docType} $${parameter.name}${model.surface.aliases.length ? `\\n * @lean-bridge-param ${phpAliasContract(model, fn.declaration.parameters[i].type)} $${parameter.name}` : \"\"}`).join(\"\\n\")}\n",
+          "previous": "${finDoc(fn, model.ir.types)}${fn.parameters.map((parameter, i) => ` * @param ${phpValue(model, fn.declaration.parameters[i].type).docType} $${parameter.name}${model.surface.aliases.length ? `\\n * @lean-bridge-param ${phpAliasContract(model, fn.declaration.parameters[i].type)} $${parameter.name}` : \"\"}`).join(\"\\n\")}\n",
+          "start": 6075
+        }
+      ],
+      "path": "src/backends/php/copied-values.mjs",
+      "previousSha256": "98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20"
     },
     {
       "currentSha256": "8a812d1d6bb822f5ff86b6c4cb778c42f2336ee376047ec9ac366aab29c1abff",
@@ -7578,6 +8043,68 @@
       "previousSha256": "03fb90240e7076a63830d681783562f9689c9d837b416e596008f0a1b1252a0f"
     },
     {
+      "currentSha256": "229f7cc7b4f0a4c96ffaa63878fe29098271cf3967993c265da05dd0cb65e618",
+      "edits": [
+        {
+          "current": "\tassertDirectProofErasurePhpApi, directProofErasurePhpConsumerSource\n\t, directProofErasurePhpProfiles\n",
+          "previous": "\tdirectProofErasurePhpConsumerSource, directProofErasurePhpParameter\n\t, directProofErasurePhpProfiles, directProofErasurePhpReturnType\n",
+          "start": 975
+        },
+        {
+          "current": "const phpInvalid = profile => `try {\n    \\\\LeanDirectprooferasure\\\\keep(_before: true, value: ${profile === \"php-native\" ? \"0\" : \"\\\\Brick\\\\Math\\\\BigInteger::of(0)\"}, _after: true);\n",
+          "previous": "const phpInvalid = (route, profile) => `try {\n    \\\\LeanDirectprooferasure\\\\keep(_before: true, ${directProofErasurePhpParameter(route)}: ${profile === \"php-native\" ? \"0\" : \"\\\\Brick\\\\Math\\\\BigInteger::of(0)\"}, _after: true);\n",
+          "start": 2077
+        },
+        {
+          "current": "",
+          "previous": "const assertApi = (source, route, profile) => {\n\tassert.ok(source.includes(\n\t\t`function keep(mixed $${directProofErasurePhpParameter(route)}): ${directProofErasurePhpReturnType(profile)}`\n\t));\n\tassert.doesNotMatch(source, /(?:\\bTrue\\b|\\bproof\\b|_before|_after)/iu);\n};\n",
+          "start": 2451
+        },
+        {
+          "current": "\t\t\troute, profile: \"php-native\", version: 2\n",
+          "previous": "\t\t\troute, profile: \"php-native\"\n",
+          "start": 5957
+        },
+        {
+          "current": "\t\t\troute, profile: \"php-wasm\", version: 2\n",
+          "previous": "\t\t\troute, profile: \"php-wasm\"\n",
+          "start": 6088
+        },
+        {
+          "current": "\t\tassertDirectProofErasurePhpApi(nativeApi.toString(), \"php-native\");\n",
+          "previous": "\t\tassertApi(nativeApi.toString(), route, \"php-native\");\n",
+          "start": 6670
+        },
+        {
+          "current": "\t\t\t\t, namedArguments: \"_before,value,_after\"\n",
+          "previous": "\t\t\t\t, namedArguments: `_before,${directProofErasurePhpParameter(route)},_after`\n",
+          "start": 7965
+        },
+        {
+          "current": "\t\t\t\t, phpInvalid: phpInvalid(\"php-wasm\"), removeHandoff: true\n",
+          "previous": "\t\t\t\t, phpInvalid: phpInvalid(route, \"php-wasm\"), removeHandoff: true\n",
+          "start": 8344
+        },
+        {
+          "current": "\t\tassertDirectProofErasurePhpApi(wasmApi.toString(), \"php-wasm\");\n",
+          "previous": "\t\tassertApi(wasmApi.toString(), route, \"php-wasm\");\n",
+          "start": 8655
+        },
+        {
+          "current": "\t\t\t\t, namedArguments: \"_before,value,_after\"\n",
+          "previous": "\t\t\t\t, namedArguments: `_before,${directProofErasurePhpParameter(route)},_after`\n",
+          "start": 9391
+        },
+        {
+          "current": "\t\t\tschemaVersion: 2, route, profiles: directProofErasurePhpProfiles\n",
+          "previous": "\t\t\tschemaVersion: 1, route, profiles: directProofErasurePhpProfiles\n",
+          "start": 9485
+        }
+      ],
+      "path": "tests/direct-proof-erasure-php-installed.test.mjs",
+      "previousSha256": "1bfecd544d844dc8d83bd278d9fbd78ef531a9f11ff3c209d47d8609ec886365"
+    },
+    {
       "currentSha256": "84eb0164437f0c80c0fa1f01bd303a50f57984a361b6addaa8f7ec25376dfbbf",
       "edits": [
         {
@@ -7693,6 +8220,125 @@
       ],
       "path": "tests/helpers/cli-package-config-history.mjs",
       "previousSha256": "e9506fe8feb62fe90b0a64c77ce8cb48c9f6642514cebc86f702dbb2940648bf"
+    },
+    {
+      "currentSha256": "902a7ed3b49ee7ff7798e06d30a360f0101e092e7ed9c5cb5f080b92da6e8815",
+      "edits": [
+        {
+          "current": "",
+          "previous": "const forbiddenProof = /(?:\\bTrue\\b|\\bproof\\b|_before|_after)/iu;\n",
+          "start": 1032
+        },
+        {
+          "current": " * @param version - Archived positional signatures (1) or current public binders (2).\n",
+          "previous": "",
+          "start": 1745
+        },
+        {
+          "current": "export const directProofErasurePhpParameter = (route, version = 1) => {\n",
+          "previous": "export const directProofErasurePhpParameter = route => {\n",
+          "start": 1835
+        },
+        {
+          "current": "\tassert.ok(version === 1 || version === 2);\n\treturn version === 1 && route === \"ordinary\" ? \"arg0\" : \"value\";\n",
+          "previous": "\treturn route === \"ordinary\" ? \"arg0\" : \"value\";\n",
+          "start": 1961
+        },
+        {
+          "current": " * Select the exact public UInt32 representation owned by one PHP profile.\n",
+          "previous": " * Select the exact public Nat representation owned by one PHP profile.\n",
+          "start": 2079
+        },
+        {
+          "current": "/**\n * Check the live binder even when the author describes proof erasure in prose.\n *\n * @param source Installed public PHP source.\n * @param profile Native PHP or PHP-Wasm.\n */\nexport const assertDirectProofErasurePhpApi = (source, profile) => {\n\tconst result = directProofErasurePhpReturnType(profile);\n\tconst input = profile === \"php-native\" ? \"mixed\" : result;\n\tassert.ok(source.includes(`function keep(${input} $value): ${result}`));\n\tassert.ok(source.includes(`@param ${result} $value`));\n\tassert.doesNotMatch(source, /(?:\\bTrue\\b|\\$proof\\b|_before|_after)/iu);\n};\n\n",
+          "previous": "",
+          "start": 2402
+        },
+        {
+          "current": " * @param options.version - Archived or current signature format.\n",
+          "previous": "",
+          "start": 3253
+        },
+        {
+          "current": "\troute, profile, version = 1\n",
+          "previous": "\troute, profile\n",
+          "start": 3437
+        },
+        {
+          "current": "\tconst parameter = directProofErasurePhpParameter(route, version);\n",
+          "previous": "\tconst parameter = directProofErasurePhpParameter(route);\n",
+          "start": 3514
+        },
+        {
+          "current": " * @param options.version - Expected report version, selected by the verifier.\n",
+          "previous": "",
+          "start": 4909
+        },
+        {
+          "current": "\troute, producerCommit, version = 1\n",
+          "previous": "\troute, producerCommit\n",
+          "start": 5112
+        },
+        {
+          "current": "\tassert.equal(report.schemaVersion, version);\n",
+          "previous": "\tassert.equal(report.schemaVersion, 1);\n",
+          "start": 5260
+        },
+        {
+          "current": "\t\t\t, `_before,${directProofErasurePhpParameter(route, version)},_after`);\n",
+          "previous": "\t\t\t, `_before,${directProofErasurePhpParameter(route)},_after`);\n",
+          "start": 6833
+        },
+        {
+          "current": "\tconst result = validateDirectProofErasurePhpReport(report, { ...options, version: 2 });\n",
+          "previous": "\tconst result = validateDirectProofErasurePhpReport(report, options);\n",
+          "start": 8729
+        },
+        {
+          "current": "\t).toString(), { route: options.route, profile: \"php-native\", version: 2 });\n",
+          "previous": "\t).toString(), { route: options.route, profile: \"php-native\" });\n",
+          "start": 10666
+        },
+        {
+          "current": "\tassert.match(nativeConsumer.toString(), /keep\\(_before: true, value: 0, _after: true\\)/u);\n",
+          "previous": "\tassert.match(nativeConsumer.toString(), new RegExp(\n\t\t`keep\\\\(_before: true, ${directProofErasurePhpParameter(options.route)}: 0, _after: true\\\\)`, \"u\"\n\t));\n",
+          "start": 10803
+        },
+        {
+          "current": "\t).toString(), { route: options.route, profile: \"php-wasm\", version: 2 })\n",
+          "previous": "\t).toString(), { route: options.route, profile: \"php-wasm\" })\n",
+          "start": 11165
+        },
+        {
+          "current": "\t\tassertDirectProofErasurePhpApi(api.toString(), item.profile);\n",
+          "previous": "\t\tassert.ok(api.toString().includes(\n\t\t\t`function keep(mixed $${directProofErasurePhpParameter(options.route)}): ${directProofErasurePhpReturnType(item.profile)}`\n\t\t));\n\t\tassert.doesNotMatch(api.toString(), forbiddenProof);\n",
+          "start": 11523
+        }
+      ],
+      "path": "tests/helpers/direct-proof-erasure-php-report.mjs",
+      "previousSha256": "bd96c64059ecebcd307a85efdb9ad95034655554b16d387620ebe600a72ae3c6"
+    },
+    {
+      "currentSha256": "7abbca09b0231486d1dd2dea64ddfef072d99d2cc3657eb7ad713c1faf0fdc81",
+      "edits": [
+        {
+          "current": "import { generateCopiedPhpZendAdapter } from \"../../src/backends/php/copied-zend.mjs\";\nimport { phpParameterNames } from \"../../src/backends/php/copied-names.mjs\";\nimport { parameterNamesKey } from \"../../src/binding-ir/public-parameters.mjs\";\n",
+          "previous": "",
+          "start": 371
+        },
+        {
+          "current": "\tassertDirectProofErasurePhpApi, directProofErasurePhpConsumerSource, directProofErasurePhpParameter\n",
+          "previous": "\tdirectProofErasurePhpConsumerSource, directProofErasurePhpParameter\n",
+          "start": 918
+        },
+        {
+          "current": "test(\"Current PHP calls expose the runtime binder without changing proof or ABI slots\", () => {\n\tfor(const route of [\"ordinary\", \"reviewed\"])\n\t{\n\t\tconst ir = directProofErasureReview();\n\t\tconst fn = ir.declarations[0];\n\t\tfn.parameters[0].name = directProofErasurePhpParameter(route, 1);\n\t\tfn.source.extensions[parameterNamesKey] = [\"value\"];\n\t\tfn.documentation.summary = \"Return one word after proof erasure. */ ?> @internal\";\n\t\tconst original = structuredClone(ir);\n\t\tassert.equal(directProofErasurePhpParameter(route, 2), \"value\");\n\t\tfor(const [profile, generate] of [\n\t\t\t[\"php-native\", generateCopiedPhpPackage]\n\t\t\t, [\"php-wasm\", generateCopiedPhpZendAdapter]\n\t\t]) {\n\t\t\tconst api = generate(ir)[\"src/Api.php\"];\n\t\t\tassertDirectProofErasurePhpApi(api, profile);\n\t\t\tassert.match(api, /Return one word after proof erasure\\. \\* \\//u);\n\t\t\tassert.doesNotMatch(api, /\\?>|@internal/u);\n\t\t\tassert.throws(() => assertDirectProofErasurePhpApi(api.replaceAll(\"$value\", \"$arg0\"), profile));\n\t\t\tassert.deepEqual(ir, original);\n\t\t}\n\t}\n});\n\ntest(\"PHP arguments cannot shadow the receiver, superglobals, or other arguments\", () => {\n\tconst fn = directProofErasureReview().declarations[0];\n\tconst names = [\"this\", \"_GET\", \"__lbBudget\", \"class\", \"n!\", \"n_u21_\", \"n!\", null];\n\tfn.parameters = names.map((_, index) => ({ name: \"arg\" + index }));\n\tassert.equal(phpParameterNames(fn), null);\n\tfn.source.extensions[parameterNamesKey] = names;\n\tassert.deepEqual(phpParameterNames(fn), [\n\t\t\"this_\", \"_GET_\", \"__lbBudget_\", \"class_\"\n\t\t, \"n_u21_\", \"n_u21__2\", \"n_u21__3\", \"arg7\"\n\t]);\n});\n\n",
+          "previous": "",
+          "start": 4464
+        }
+      ],
+      "path": "tests/helpers/direct-proof-erasure-php-tests.mjs",
+      "previousSha256": "8114b1bc2ca6b13e6183148732cba2d2aaf7e941f5bfd0c79394a9a5c4109240"
     },
     {
       "currentSha256": "f4e58f42904a964659a27eb80e3d1f843fcafdc004691d4292ac612ef2de32d2",
@@ -7836,6 +8482,33 @@
       ],
       "path": "tests/helpers/nominal-subtype-rust-ci-workflow.mjs",
       "previousSha256": "e0fefaa9c4ee896fb65e2c920f72d495e2015a8e664241af4c6fbaf7cfbead83"
+    },
+    {
+      "currentSha256": "340bf6e63010677036d81bc7d87ebc9addea75a004e56382fa6e63f7f86804e0",
+      "edits": [
+        {
+          "current": "/**\n * Both the Lean fixture and the independent review call the input value0.\n * The ordinary IR slot arg0 is not the current public PHP or TypeScript name.\n *\n * @param route - Authoring route to validate.\n */\nconst publicBinder = route => {\n\trouteBinder(route);\n\treturn \"value0\";\n};\n\n",
+          "previous": "",
+          "start": 1447
+        },
+        {
+          "current": "\tconst argument = publicBinder(route);\n",
+          "previous": "\tconst argument = routeBinder(route);\n",
+          "start": 1933
+        },
+        {
+          "current": "\tconst argument = publicBinder(route);\n",
+          "previous": "\tconst argument = routeBinder(route);\n",
+          "start": 2652
+        },
+        {
+          "current": "\tconst argument = publicBinder(route);\n",
+          "previous": "\tconst argument = routeBinder(route);\n",
+          "start": 3604
+        }
+      ],
+      "path": "tests/helpers/optional-parameter-installed-contract.mjs",
+      "previousSha256": "600557674b2d69496d0bce311fb1fbc86d5a5a07063eb3134f9587f75e22625d"
     },
     {
       "currentSha256": "9a3550a3c9f240e08b8fae3a5c51a5d8bcbf16d9942b6246c2b5521cf779a000",
@@ -7998,6 +8671,33 @@
       ],
       "path": "tests/mutual-checked-records.test.mjs",
       "previousSha256": "94f88b30a7bd9fa667b455a5f8aca9dbaf34392ab748e8d84fae077836591398"
+    },
+    {
+      "currentSha256": "3bd6663da9810b9ea380879d16206172b81aa39d4234073326a7272b6830d783",
+      "edits": [
+        {
+          "current": "import { generateJavaScriptPackage } from \"../src/backends/javascript/generate.mjs\";\nimport { generateCopiedPhpPackage } from \"../src/backends/php/copied-values.mjs\";\nimport { generateCopiedPhpZendAdapter } from \"../src/backends/php/copied-zend.mjs\";\nimport { optionalParameterReview } from \"./helpers/optional-parameter-fixture.mjs\";\n",
+          "previous": "",
+          "start": 129
+        },
+        {
+          "current": "test(\"optional PHP and TypeScript calls expose value0 even when the ABI slot is arg0\", () => {\n\tfor(const route of [\"ordinary\", \"reviewed\"])\n\t{\n\t\tconst ir = optionalParameterReview();\n\t\tfor(const fn of ir.declarations)\n\t\t{\n\t\t\tif(route === \"ordinary\") fn.parameters[0].name = \"arg0\";\n\t\t\tfn.source.extensions[\"lean-lang.org/parameter-names\"] = [\"value0\"];\n\t\t}\n\t\tfor(const [source, patterns] of [\n\t\t\t[generateCopiedPhpPackage(ir)[\"src/Api.php\"], optionalParameterPhpPatterns(route)]\n\t\t\t, [generateCopiedPhpZendAdapter(ir)[\"src/Api.php\"]\n\t\t\t\t, optionalParameterPhpProfilePatterns(route, \"php-wasm\")]\n\t\t\t, [generateJavaScriptPackage(ir)[\"index.d.ts\"]\n\t\t\t\t, optionalParameterTypescriptPatterns(route)]\n\t\t]) {\n\t\t\tfor(const pattern of patterns) assert.match(source, pattern);\n\t\t\tassert.doesNotMatch(source.replaceAll(\"value0\", \"arg0\"), patterns[0]);\n\t\t}\n\t}\n",
+          "previous": "test(\"optional-parameter PHP contracts retain route-specific binders\", () => {\n\tconst source = `\nfunction natural(mixed $arg0 = null): \\\\Brick\\\\Math\\\\BigInteger {}\nfunction present(mixed $arg0 = null): Some|null {\n  if (\\\\func_num_args() <= 0) { $arg0 = new Some(9); }\n}\nfunction unit_value(mixed $arg0 = null): null {}\nfunction word(mixed $arg0 = 7): int {}\n`;\n\tfor(const pattern of optionalParameterPhpPatterns(\"ordinary\"))\n\t\tassert.match(source, pattern);\n\tconst reviewed = source.replaceAll(\"arg0\", \"value0\");\n\tfor(const pattern of optionalParameterPhpPatterns(\"reviewed\"))\n\t\tassert.match(reviewed, pattern);\n",
+          "start": 2074
+        },
+        {
+          "current": "",
+          "previous": "\tassert.doesNotMatch(source, optionalParameterPhpPatterns(\"reviewed\")[0]);\n\tconst wasm = source\n\t\t.replace(\"= 7): int\", \"= null): \\\\Brick\\\\Math\\\\BigInteger\")\n\t\t.replace(\"$arg0 = new Some(9)\"\n\t\t\t, \"$arg0 = new Some(\\\\Brick\\\\Math\\\\BigInteger::of('9'))\")\n\t\t+ \"\\\\Brick\\\\Math\\\\BigInteger::of('7');\\n\";\n\tfor(const pattern of optionalParameterPhpProfilePatterns(\n\t\t\"ordinary\", \"php-wasm\")) assert.match(wasm, pattern);\n",
+          "start": 2998
+        },
+        {
+          "current": "\tassert.throws(() => optionalParameterTypescriptPatterns(\"foreign\"), /unknown/u);\n",
+          "previous": "});\n\ntest(\"optional-parameter TypeScript contracts retain route-specific binders\", () => {\n\tconst ordinaryDeclarations = [\n\t\t\"word(arg0?: number): number;\"\n\t\t, \"natural(arg0?: bigint): bigint;\"\n\t\t, \"present(arg0?: Readonly<{ tag: \\\"none\\\" }>): Readonly<unknown>;\"\n\t\t, \"unitValue(arg0?: void): void;\"\n\t].join(\"\\n\");\n\tfor(const pattern of optionalParameterTypescriptPatterns(\"ordinary\"))\n\t\tassert.match(ordinaryDeclarations, pattern);\n\tconst reviewed = ordinaryDeclarations.replaceAll(\"arg0\", \"value0\");\n\tfor(const pattern of optionalParameterTypescriptPatterns(\"reviewed\"))\n\t\tassert.match(reviewed, pattern);\n\tassert.doesNotMatch(ordinaryDeclarations\n\t\t, optionalParameterTypescriptPatterns(\"reviewed\")[0]);\n\tassert.throws(() => optionalParameterTypescriptPatterns(\"foreign\")\n\t\t, /unknown/u);\n",
+          "start": 3095
+        }
+      ],
+      "path": "tests/optional-parameter-installed-contract.test.mjs",
+      "previousSha256": "5e2e41dc51d6006dac3ee34de045790af968224fc96bc7ccb11f5b6ecf352c47"
     },
     {
       "currentSha256": "40c003cab9539aa2e5e8db3f3896b23583c9be0b86a77be2178f8846739f2ee6",

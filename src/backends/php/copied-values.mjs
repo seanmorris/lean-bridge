@@ -6,6 +6,8 @@
 import { hashBindingIr } from "../../binding-ir/canonical.mjs";
 import { canonicalJson, sha256 } from "../../capsule/node.mjs";
 import { compileCopiedPhpModel } from "./copied-model.mjs";
+import { parameterNamesKey } from "../../binding-ir/public-parameters.mjs";
+import { phpOverview } from "./copied-names.mjs";
 import { phpCopiedAliases, phpAliasCatalogDocs, phpAliasContract, phpAliasReadme } from "./copied-aliases.mjs";
 import { copiedPhpAssets, copiedPhpLoader } from "./copied-assets.mjs";
 import { copiedPhpValues, copiedPhpHelpers } from "./copied-support.mjs";
@@ -70,7 +72,10 @@ const copiedParameterDefault = (model, declaration, index) => {
 
 const copiedParameterCode = (model, fn, parameter, index) => {
 	const value = copiedParameterDefault(model, fn.declaration, index);
-	return `mixed $${parameter.name}${value ? ` = ${value.signature}` : ""}`;
+	const type = phpValue(model, fn.declaration.parameters[index].type).publicType;
+	// Scalar type hints coerce arguments in weak callers. A class hint cannot.
+	const exact = !value && type === "\\Brick\\Math\\BigInteger" && fn.declaration.source.extensions[parameterNamesKey];
+	return `${exact ? type : "mixed"} $${parameter.name}${value ? ` = ${value.signature}` : ""}`;
 };
 
 const copiedDefaultLines = (model, fn) => fn.parameters.flatMap(
@@ -126,8 +131,9 @@ require_once __DIR__ . '/Internal/Native.php';
 
 ${model.surface.functions.map((fn, index) => {
 	const defaults = copiedDefaultLines(model, fn);
+	const overview = phpOverview(model.ir, fn.declaration, fn.parameters.map(p => p.name));
 	return `/**
-${finDoc(fn, model.ir.types)}${fn.parameters.map((parameter, i) => ` * @param ${phpValue(model, fn.declaration.parameters[i].type).docType} $${parameter.name}${model.surface.aliases.length ? `\n * @lean-bridge-param ${phpAliasContract(model, fn.declaration.parameters[i].type)} $${parameter.name}` : ""}`).join("\n")}
+${overview || finDoc(fn, model.ir.types)}${fn.parameters.map((parameter, i) => ` * @param ${phpValue(model, fn.declaration.parameters[i].type).docType} $${parameter.name}${model.surface.aliases.length ? `\n * @lean-bridge-param ${phpAliasContract(model, fn.declaration.parameters[i].type)} $${parameter.name}` : ""}`).join("\n")}
  * @return ${phpValue(model, fn.declaration.result.type).type?.callable ? "LeanClosure" : phpValue(model, fn.declaration.result.type).docType}${model.surface.aliases.length ? `\n * @lean-bridge-return ${phpAliasContract(model, fn.declaration.result.type)}` : ""}
  */
 function ${fn.publicName}(${fn.parameters.map((parameter, i) => copiedParameterCode(model, fn, parameter, i)).join(", ")}): ${phpValue(model, fn.declaration.result.type).type?.callable ? "LeanClosure" : phpValue(model, fn.declaration.result.type).publicType} {

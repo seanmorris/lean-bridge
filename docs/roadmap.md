@@ -46,7 +46,9 @@ All eight installations passed strict TypeScript checks with NodeNext and Bundle
 
 Chromium, Firefox, and WebKit each ran the eight installed examples. We checked that a rejected input leaves the component usable and that borrowed values expire when you dispose of their owner.
 
-In [React](javascript-typescript.md#load-from-an-effect), cleanup released tickets and prevented outdated results from replacing newer ones. [Browser workers](javascript-typescript.md#send-inputs-and-return-results) accepted copied data and rejected tokens and tickets from the page. Next we’ll extend editor help and input checks to PHP.
+In [React](javascript-typescript.md#load-from-an-effect), cleanup released tickets and prevented outdated results from replacing newer ones. [Browser workers](javascript-typescript.md#send-inputs-and-return-results) accepted copied data and rejected tokens and tickets from the page.
+
+The [native PHP example](php.md#read-a-function-signature-in-your-editor) shows how to find the Lean rule behind a named argument. Both weak and strict callers rejected the wrong PHP type and a negative input where Lean requires a natural number. Next we’ll test checked records, resource ownership, and callbacks in native PHP and PHP-Wasm.
 
 ### Type conversions
 

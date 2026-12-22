@@ -1,0 +1,68 @@
+{
+  "package": "lean-bridge/onboarding-small",
+  "version": "1.0.0",
+  "archive": {
+    "bytes": 51339248,
+    "path": "archives/lean-bridge-onboarding-small-1.0.0-linux-x86_64.zip",
+    "sha256": "3b82bd207c05909a84b4a270c08251bfd84f36aaf334e42506609de7486246f3"
+  },
+  "receiptSha256": "3067495ec96a273772e92889216f7458e9f2ceb1f488d340115293f50f02fcad",
+  "apiSha256": "3ab8c1f393aa34a2c0d46379c5f445af29b2e325b43adae0361e035cf43d694b",
+  "profiles": [
+    {
+      "bindingIrSha256": "92b2601f41a2169b364978f251d29d9d689431ae261953fbea96151090b042ea",
+      "id": "native-library-v1",
+      "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0"
+    }
+  ],
+  "calls": [
+    {
+      "strict": 0,
+      "clientSha256": "4ca78819df3a86aeebf02f28612eefacd704a075742247a102601b68a687c36c",
+      "php": "8.2.36",
+      "rejections": [
+        [
+          "TypeError",
+          "($left)"
+        ],
+        [
+          "TypeError",
+          "($right)"
+        ],
+        [
+          "ValueError",
+          "unsigned integer"
+        ],
+        [
+          "TypeError",
+          "UTF-8 string"
+        ]
+      ],
+      "sum": "42"
+    },
+    {
+      "strict": 1,
+      "clientSha256": "18f432d19745fbddf56928af35223941e40d62a1025c2be18005f1693a39c8f5",
+      "php": "8.2.36",
+      "rejections": [
+        [
+          "TypeError",
+          "($left)"
+        ],
+        [
+          "TypeError",
+          "($right)"
+        ],
+        [
+          "ValueError",
+          "unsigned integer"
+        ],
+        [
+          "TypeError",
+          "UTF-8 string"
+        ]
+      ],
+      "sum": "42"
+    }
+  ]
+}

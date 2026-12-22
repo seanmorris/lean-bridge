@@ -5,7 +5,7 @@
  */
 import { compilePrimitiveCSurface } from "../c/primitive-surface.mjs";
 import { configurePhpVariant } from "./copied-variants.mjs";
-import { reservedPhpNames as reserved, phpClassName, phpFieldName } from "./copied-names.mjs";
+import { reservedPhpNames as reserved, phpClassName, phpFieldName, phpParameterNames } from "./copied-names.mjs";
 
 const bigInteger = "\\Brick\\Math\\BigInteger";
 const primitives = { char: "string", unit: "null", bool: "bool", uint8: "int", uint16: "int", uint32: "int", uint64: bigInteger, int8: "int", int16: "int", int32: "int", int64: "int", nat: bigInteger, int: bigInteger, float32: "float", float64: "float", string: "string", bytes: "Bytes" };
@@ -79,6 +79,8 @@ export const compileCopiedPhpModel = (ir, { integerBits = 64, wordBits = integer
 		fn.publicName = phpClassName(fn.field);
 		if(names.has(fn.publicName.toLowerCase())) fail(fn.declaration, `PHP function name is reserved or duplicated: ${fn.publicName}`);
 		names.add(fn.publicName.toLowerCase());
+		const binders = phpParameterNames(fn.declaration);
+		if(binders) fn.parameters = fn.parameters.map((site, index) => ({ ...site, name: binders[index] }));
 		for(const parameter of fn.parameters) if(reserved.has(parameter.name.toLowerCase())) fail(fn.declaration, `PHP parameter name is reserved: ${parameter.name}`);
 	}
 	for(const [index, callback] of [...surface.callbacks.values()].entries())

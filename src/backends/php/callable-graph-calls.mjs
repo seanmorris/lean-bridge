@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { phpOverview } from "./copied-names.mjs";
 import { compileCallablePhpGraphPackageModel } from './callable-graph-model.mjs';
 import { phpClosurePublic } from './callables.mjs';
 import { phpCallableGraphTransfers, phpCallableGraphLease, phpCallableGraphRuntime } from './callable-graph-runtime.mjs';
@@ -57,7 +58,7 @@ function with_recovery(mixed $function, mixed $recovery): WithRecovery {
 }
 ` : '';
 	files['src/Api.php'] += '\n' + phpClosurePublic + recovery + "\nrequire_once __DIR__ . '/Internal/Native.php';\n\n" + model.functions.map(fn => [
-		'/**'
+		'/**' + phpOverview(model.ir, fn.declaration, fn.parameterNames).replace(/^(?=.)/u, '\n').trimEnd()
 		, ...fn.parameters.map((site, index) => ' * @param ' + (site.callback?.direction === 'host' ? 'WithRecovery' : doc(site)) + ' $' + fn.parameterNames[index])
 		, ' * @return ' + (fn.result.callback ? 'LeanClosure&' + doc(fn.result) : doc(fn.result))
 		, ' */'

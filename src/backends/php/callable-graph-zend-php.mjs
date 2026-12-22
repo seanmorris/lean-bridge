@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { phpOverview } from "./copied-names.mjs";
 import { phpCallableLiteral } from "./callable-graph-calls.mjs";
 import { phpClosurePublic } from "./callables.mjs";
 import { phpGraphWire } from "./copied-graph-wire.mjs";
@@ -208,7 +209,7 @@ function with_recovery(mixed $function, mixed $recovery): WithRecovery {
 }
 ` : "";
 	files["src/Api.php"] += `\n${phpClosurePublic}${recovery}\nrequire_once __DIR__ . '/Internal/Native.php';\n\n${model.functions.map(fn => `/**
-${fn.parameters.map((site, index) => ` * @param ${site.callback?.direction === "host" ? "WithRecovery" : doc(site)} $${fn.parameterNames[index]}`).join("\n")}
+${phpOverview(model.ir, fn.declaration, fn.parameterNames)}${fn.parameters.map((site, index) => ` * @param ${site.callback?.direction === "host" ? "WithRecovery" : doc(site)} $${fn.parameterNames[index]}`).join("\n")}
  * @return ${fn.result.callback ? "LeanClosure&" : ""}${doc(fn.result)}
  */
 function ${fn.publicName}(${fn.parameterNames.map(name => `mixed $${name}`).join(", ")}): ${fn.result.callback ? "LeanClosure" : fn.result.node.publicType} {

@@ -39,12 +39,23 @@ export const optionalParameterWitPatterns = route => {
 };
 
 /**
+ * Both the Lean fixture and the independent review call the input value0.
+ * The ordinary IR slot arg0 is not the current public PHP or TypeScript name.
+ *
+ * @param route - Authoring route to validate.
+ */
+const publicBinder = route => {
+	routeBinder(route);
+	return "value0";
+};
+
+/**
  * Return exact public PHP signatures for one authoring route.
  *
  * @param route - Ordinary or independently reviewed authoring route.
  */
 export const optionalParameterPhpPatterns = route => {
-	const argument = routeBinder(route);
+	const argument = publicBinder(route);
 	return Object.freeze([
 		new RegExp(`function word\\(mixed \\$${argument} = 7\\): int`, "u")
 		, new RegExp(`function natural\\(mixed \\$${argument} = null\\)`, "u")
@@ -62,7 +73,7 @@ export const optionalParameterPhpPatterns = route => {
  * @param profile - Native PHP or PHP-Wasm package profile.
  */
 export const optionalParameterPhpProfilePatterns = (route, profile) => {
-	const argument = routeBinder(route);
+	const argument = publicBinder(route);
 	if(!["php-native", "php-wasm"].includes(profile))
 		throw new TypeError("unknown optional-parameter PHP profile");
 	if(profile === "php-native") return optionalParameterPhpPatterns(route);
@@ -85,7 +96,7 @@ export const optionalParameterPhpProfilePatterns = (route, profile) => {
  * @param route - Ordinary or independently reviewed authoring route.
  */
 export const optionalParameterTypescriptPatterns = route => {
-	const argument = routeBinder(route);
+	const argument = publicBinder(route);
 	return Object.freeze([
 		new RegExp(`word\\(${argument}\\?: number\\): number;`, "u")
 		, new RegExp(`natural\\(${argument}\\?: bigint\\): bigint;`, "u")

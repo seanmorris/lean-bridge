@@ -4,7 +4,7 @@
  * @file
  */
 import { compileCopiedCGraphLayout } from "../c/copied-graph-layout.mjs";
-import { phpClassName, phpFieldName, reservedPhpNames } from "./copied-names.mjs";
+import { phpClassName, phpFieldName, phpParameterNames, reservedPhpNames } from "./copied-names.mjs";
 import { copiedPhpValues } from "./copied-support.mjs";
 import { phpValueMethods } from "./copied-equality.mjs";
 import { phpGraphScalars } from "./copied-graph-scalars.mjs";
@@ -91,8 +91,9 @@ export const generateCopiedPhpGraphValues = (ir, { integerBits = 64, wordBits = 
 		const declaration = ir.declarations.find(item => item.id === root.bindingId), publicName = phpClassName(root.name.slice(layout.prefix.length + 1));
 		if(functionNames.has(publicName.toLowerCase())) fail(`duplicate function: ${publicName}`);
 		functionNames.add(publicName.toLowerCase()); const seen = new Set();
-		const parameters = declaration.parameters.map(parameter => {
-			const name = phpFieldName(parameter.name, fail);
+		const binders = phpParameterNames(declaration);
+		const parameters = declaration.parameters.map((parameter, index) => {
+			const name = phpFieldName(binders?.[index] ?? parameter.name, fail);
 			if(seen.has(name)) fail(`duplicate parameter: ${name}`); seen.add(name); return name;
 		});
 		return { ...root, declaration, publicName, parameters };

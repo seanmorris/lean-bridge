@@ -62,6 +62,34 @@ Parameters use `mixed` with precise PHPDoc so generated checks can reject numeri
 
 Validation, PHP conversion, and native copying each have a 16 MiB accounting limit. PHP lists count at least 32 bytes per element. These limits do not bound Lean working memory. `finally` releases native outputs after conversion errors. Compatible packages share one process runtime; post-fork calls and already loaded foreign Lean runtimes are rejected. Loading needs readable `/proc/self/maps` to detect foreign runtime mappings. See [installed PHP evidence](evidence/native-php-copied-20260915.md).
 
+### Read a function signature in your editor
+
+In the native `lean-bridge/onboarding-small` example, hover over `add` or open
+`vendor/lean-bridge/onboarding-small/src/Api.php`. The PHPDoc shows the
+author’s description, the Lean source location, and the rule for each input:
+both numbers must be nonnegative. PHP calls the arguments `$left` and `$right`,
+so you can pass them by name in either order.
+
+```php
+<?php
+require __DIR__ . '/vendor/autoload.php';
+
+use Brick\Math\BigInteger;
+use function LeanOnboardingSmall\add;
+
+echo add(right: BigInteger::of(22), left: BigInteger::of(20)); // 42
+```
+
+`BigInteger` stores integers larger than PHP’s built-in `int`. Passing
+`20` instead of `BigInteger::of(20)` raises a `TypeError` that names `$left`.
+A negative `BigInteger` has the right PHP type but falls outside Lean’s `Nat`,
+so the call raises a `ValueError`. Both checks apply even when strict typing is off.
+
+When upgrading, check the installed signature before using named arguments.
+Older packages may call these parameters `$arg0` and `$arg1`. Positional calls
+work with both spellings. A `mixed` parameter can still require a specific
+type: for example, `is_empty` checks for a string so that PHP won’t convert `0` to `"0"`.
+
 ### Let Lean call an application object
 
 A native Composer package that imports PHP classes exposes `withHosts()`.

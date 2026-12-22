@@ -37,6 +37,22 @@ This checks and runs each client with both NodeNext and Bundler resolution. The 
 
 The output is `node-typescript.json`. It includes the JavaScript results, the TypeScript client hashes, and the gallery declaration hashes.
 
+## Check native PHP named arguments
+
+From the repository root, build a fresh native package and run the client:
+
+```sh
+lean-bridge build --project tests/fixtures/onboarding/small --target php-native --output build/php-names
+node integrations/guarantees/consumers/php-names.mjs build/php-names
+```
+
+The runner verifies the receipt, installs the archive and Brick Math offline
+with Composer, and checks that the installed API matches the archive. Set
+`LEAN_BRIDGE_PHP` to select a PHP CLI with FFI. The [client](php-names.php)
+checks the PHPDoc and signature, calls by name, and retries after each invalid
+input. The [results](php-names-evidence.json) cover the ordinary native package
+in both typing modes, not the reviewed extension or PHP-Wasm.
+
 ## Run the same packages in a browser
 
 With the repository’s Playwright browsers and system dependencies installed, run:

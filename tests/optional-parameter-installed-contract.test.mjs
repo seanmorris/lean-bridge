@@ -2,6 +2,10 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { generateJavaScriptPackage } from "../src/backends/javascript/generate.mjs";
+import { generateCopiedPhpPackage } from "../src/backends/php/copied-values.mjs";
+import { generateCopiedPhpZendAdapter } from "../src/backends/php/copied-zend.mjs";
+import { optionalParameterReview } from "./helpers/optional-parameter-fixture.mjs";
 import {
 	managedCompilationDiagnostic, managedDiagnosticCount, managedDiagnosticPattern
 	, optionalParameterCppPattern, optionalParameterPhpPatterns
@@ -41,49 +45,30 @@ test("optional-parameter WIT contracts retain route-specific binders", () => {
 	assert.doesNotMatch(ordinary, optionalParameterWitPatterns("reviewed").at(-2));
 });
 
-test("optional-parameter PHP contracts retain route-specific binders", () => {
-	const source = `
-function natural(mixed $arg0 = null): \\Brick\\Math\\BigInteger {}
-function present(mixed $arg0 = null): Some|null {
-  if (\\func_num_args() <= 0) { $arg0 = new Some(9); }
-}
-function unit_value(mixed $arg0 = null): null {}
-function word(mixed $arg0 = 7): int {}
-`;
-	for(const pattern of optionalParameterPhpPatterns("ordinary"))
-		assert.match(source, pattern);
-	const reviewed = source.replaceAll("arg0", "value0");
-	for(const pattern of optionalParameterPhpPatterns("reviewed"))
-		assert.match(reviewed, pattern);
+test("optional PHP and TypeScript calls expose value0 even when the ABI slot is arg0", () => {
+	for(const route of ["ordinary", "reviewed"])
+	{
+		const ir = optionalParameterReview();
+		for(const fn of ir.declarations)
+		{
+			if(route === "ordinary") fn.parameters[0].name = "arg0";
+			fn.source.extensions["lean-lang.org/parameter-names"] = ["value0"];
+		}
+		for(const [source, patterns] of [
+			[generateCopiedPhpPackage(ir)["src/Api.php"], optionalParameterPhpPatterns(route)]
+			, [generateCopiedPhpZendAdapter(ir)["src/Api.php"]
+				, optionalParameterPhpProfilePatterns(route, "php-wasm")]
+			, [generateJavaScriptPackage(ir)["index.d.ts"]
+				, optionalParameterTypescriptPatterns(route)]
+		]) {
+			for(const pattern of patterns) assert.match(source, pattern);
+			assert.doesNotMatch(source.replaceAll("value0", "arg0"), patterns[0]);
+		}
+	}
 	assert.throws(() => optionalParameterPhpPatterns("foreign"), /unknown/u);
-	assert.doesNotMatch(source, optionalParameterPhpPatterns("reviewed")[0]);
-	const wasm = source
-		.replace("= 7): int", "= null): \\Brick\\Math\\BigInteger")
-		.replace("$arg0 = new Some(9)"
-			, "$arg0 = new Some(\\Brick\\Math\\BigInteger::of('9'))")
-		+ "\\Brick\\Math\\BigInteger::of('7');\n";
-	for(const pattern of optionalParameterPhpProfilePatterns(
-		"ordinary", "php-wasm")) assert.match(wasm, pattern);
 	assert.throws(() => optionalParameterPhpProfilePatterns(
 		"ordinary", "foreign"), /unknown/u);
-});
-
-test("optional-parameter TypeScript contracts retain route-specific binders", () => {
-	const ordinaryDeclarations = [
-		"word(arg0?: number): number;"
-		, "natural(arg0?: bigint): bigint;"
-		, "present(arg0?: Readonly<{ tag: \"none\" }>): Readonly<unknown>;"
-		, "unitValue(arg0?: void): void;"
-	].join("\n");
-	for(const pattern of optionalParameterTypescriptPatterns("ordinary"))
-		assert.match(ordinaryDeclarations, pattern);
-	const reviewed = ordinaryDeclarations.replaceAll("arg0", "value0");
-	for(const pattern of optionalParameterTypescriptPatterns("reviewed"))
-		assert.match(reviewed, pattern);
-	assert.doesNotMatch(ordinaryDeclarations
-		, optionalParameterTypescriptPatterns("reviewed")[0]);
-	assert.throws(() => optionalParameterTypescriptPatterns("foreign")
-		, /unknown/u);
+	assert.throws(() => optionalParameterTypescriptPatterns("foreign"), /unknown/u);
 });
 
 test("optional language contracts preserve Python binders and normalize Ruby positions", () => {
