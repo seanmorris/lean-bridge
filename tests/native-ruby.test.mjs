@@ -75,6 +75,32 @@ test("ordinary Ruby generation is source-named, deterministic and keeps Fiddle p
 	assert.equal(rubyLiteral('#{abort "injected"} #@instance #$global'), '"\\#{abort \\"injected\\"} \\#@instance \\#$global"');
 });
 
+test("Ruby help and RBS follow public slots without changing the native signature", () => {
+	const ir = corpusReviewedIr({ id: "fins" }, [
+		{ name: "Fins.label", parameters: ["nat", "nat", "string"], result: "string" }
+	]);
+	const fn = ir.declarations[0];
+	fn.source.extensions["lean-lang.org/parameter-names"] = ["end", "groupSize", "group_size"];
+	fn.source.extensions["lean-lang.org/refinements"] = {
+		parameters: [null, { kind: "fin-parameter", parameter: 0 }, null]
+		, result: null
+	};
+	fn.documentation.summary = "Count λ.\nend\n#{raise 1} /tmp/build/input.lean";
+	const files = generateRubyBindingPackage(ir);
+	const source = files["lib/lean_bridge/fins.rb"], rbs = files["sig/lean_bridge/fins.rbs"];
+	assert.ok(source.includes("def label(end_, group_size, group_size_2)"));
+	assert.ok(rbs.includes("def self.label: (::Integer end_, ::Integer group_size, ::String group_size_2) -> ::String"));
+	for(const text of [source, rbs])
+	{
+		assert.ok(text.includes("Count λ."));
+		assert.ok(text.includes("group_size is below end_"));
+		assert.ok(!text.includes("/tmp/build"));
+		assert.ok(!text.includes("#{raise"));
+		assert.ok(text.includes("class LabelInput"));
+	}
+	assert.ok(files["lib/lean_bridge/fins/native.rb"].includes("def call0(arg0, arg1, arg2)"));
+});
+
 test("ordinary Ruby admission rejects reserved names and normalized gem versions", () => {
 	for(const name of ["send", "object_id", "module_function"])
 	{

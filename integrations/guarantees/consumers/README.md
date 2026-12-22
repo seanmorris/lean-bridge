@@ -765,6 +765,27 @@ returned Lean function, and an asynchronous callback. The
 [results](python-objects-evidence.json) include the help for `Box.read`,
 binding lifetimes, and the outcome of each installed client.
 
+## Check Ruby intervals and seat reservations
+
+Use MRI Ruby 3.3 on Linux x86-64 with glibc 2.38 or newer. The checks use
+RBS 3.4.0. Set `LEAN_BRIDGE_RUBY` to the absolute path of your Ruby executable.
+Use a fresh output directory for the builds:
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/ruby-copies
+node "$clients/build.mjs" "$out" rubygems intervals capacity parties
+node "$clients/ruby-copies.mjs" "$out"
+```
+
+The runner installs each gem offline, moves the installation, checks its files
+against the receipt, and validates the shipped RBS. It compares the signatures
+with Ruby's parameter names, reads the selected theorems, and runs the
+[guide examples](../../../docs/consume/ruby.md#check-an-interval-before-using-it).
+The [interval client](intervals.rb) changes an input and a previous result,
+then calls the saved operation again. It also checks rejection, recovery,
+and the copy budget. Compare the [six results](ruby-copies-evidence.json).
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

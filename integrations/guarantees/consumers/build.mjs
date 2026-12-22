@@ -32,9 +32,9 @@ const nativePins = {
 };
 const root = resolve(process.argv[2]);
 const target = process.argv[3] ?? "npm";
-const native = ["cargo", "c", "cpp", "php-native", "maven", "nuget", "pypi"].includes(target);
+const native = ["cargo", "c", "cpp", "php-native", "maven", "nuget", "pypi", "rubygems"].includes(target);
 if(!native && target !== "npm" && target !== "php-wasm")
-	throw new TypeError("Expected npm, php-native, php-wasm, cargo, c, cpp, maven, nuget, or pypi");
+	throw new TypeError("Expected npm, php-native, php-wasm, cargo, c, cpp, maven, nuget, pypi, or rubygems");
 await mkdir(root);
 const owned = {
 	borrow: [ownedRustBorrowSource, ownedRustBorrowConfiguration, ownedRustBorrowReviewedIr]
@@ -49,6 +49,7 @@ if(handoff && (!["cargo", "c"].includes(target) || !selected.length))
 const supported = [...examples];
 if(["cargo", "c", "cpp"].includes(target) && !handoff) supported.push("dials");
 if(target === "c" && !handoff) supported.push("pulse", "capacity", "parties");
+if(target === "rubygems") supported.push("capacity", "parties");
 const pythonEffects = ["timers", "counting", "retained"];
 const pythonMeters = ["rack", "closures", "meters"];
 if(target === "pypi") supported.push("capacity", "parties", "recursive", "mutualcheckedrecords", ...pythonEffects, ...pythonMeters);

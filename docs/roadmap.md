@@ -231,6 +231,11 @@ The [Python meter example](consume/python.md#bind-a-python-object-that-lean-call
 shows which methods your class needs, how long a returned Lean function
 can call them, and what happens to pending work when you leave the binding.
 
+The [Ruby interval example](consume/ruby.md#check-an-interval-before-using-it)
+shows how to save a checked copy and locate a rejected field. Compare the
+[RBS signatures](consume/ruby.md#read-a-ruby-signature) in the ordinary and
+reviewed gems: parameter names can change without changing call order.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

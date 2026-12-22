@@ -40,6 +40,86 @@ Fixed-width integers use range-checked Ruby `Integer`. Nat and Int remain exact 
 
 Calls copy nested values. Invalid types, numeric ranges, and encodings raise exceptions. `nil` is valid only at an `Option` position. Native input/output conversions share a 16 MiB budget; input scratch has its own bound. Generated cleanup releases temporary and owned output buffers even when a conversion raises. Native libraries load from the installed gem, verify their embedded hashes, and share a compatible Lean runtime. No runtime-path setting is needed.
 
+### Check an interval before using it
+
+Install the Intervals gem from the [package examples](../../integrations/guarantees/consumers/README.md).
+An interval has two endpoints. Lean can only measure its width if the lower
+endpoint is less than or equal to the upper one.
+
+Use `width` for a single calculation. If you want to check a whole table
+now and measure it later, save a checked copy:
+
+```ruby
+require "lean_bridge/intervals"
+
+api = LeanBridge::Intervals
+rows = [[api::Interval.new(lo: 3, hi: 10)]]
+saved = api::Checked::WidthsInput.create(rows)
+rows[0][0] = api::Interval.new(lo: 3, hi: 20)
+
+p saved.call       # [[7]]
+p api.widths(rows) # [[17]]
+```
+
+`create` saves the inputs, not the answer. Each `call` runs the operation
+on that copy. Use `try_create` to find a problem without raising an exception:
+
+```ruby
+require "lean_bridge/intervals"
+
+api = LeanBridge::Intervals
+bad = api::Interval.new(lo: 10, hi: 3)
+result = api::Checked::WidthsInput.try_create([[], [bad]])
+if result.is_a?(api::Checked::Issue)
+  p [result.code, result.path]
+else
+  p result.call
+end
+```
+
+This prints `["interval.reversed", [1, 0, "hi"]]`. Starting at zero, go to
+row 1, then interval 0, then the upper endpoint. For the same input, `create`
+raises `Checked::ValidationError` with the issue in `error.issue`. Check
+`issue.kind` to distinguish a Lean rejection (`:rejected`) from a Ruby value
+that can't be converted (`:conversion`) or a copy that's too large (`:budget`).
+
+### Read a Ruby signature
+
+Look up `LeanBridge::Intervals.width` in an editor that reads RBS, or open
+`sig/lean_bridge/intervals.rbs` in the installed gem. The ordinary signature
+calls the argument `value`. The reviewed one calls it `interval`. Both take
+the interval by position. The comments separate the three theorems about
+building an interval from `Intervals.distance`, which says that adding the
+width to the lower endpoint gives the upper endpoint.
+
+### Reserve seats
+
+In the Capacity gem, `reserve` takes the group size first and the available
+seats second. The van has eight seats, so the call below returns `8`:
+
+```ruby
+require "lean_bridge/capacity"
+
+api = LeanBridge::Capacity
+puts api.reserve(10, api.empty_van)
+```
+
+The Parties gem has a different rule: every group must include a leader.
+`rows` subtracts one leader per group. A group of zero fails the check:
+
+```ruby
+require "lean_bridge/parties"
+
+api = LeanBridge::Parties
+result = api::Checked::RowsInput.try_create([[2], [4, 0]])
+p result.path if result.is_a?(api::Checked::Issue)
+p api.rows([[2], [4, 1]])
+```
+
+The path `[1, 1]` points to the second group in the second row. After the
+correction, the guest counts are `[[1], [3, 0]]`. This constructor reports
+`validation.rejected` because it doesn't supply a more specific reason.
+
 ### Supply a Ruby object to Lean
 
 When a gem imports a Ruby class, pass the class to its `bind_hosts` block.

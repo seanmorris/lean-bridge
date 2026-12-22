@@ -11,12 +11,15 @@ import { rubyCopiedAliases, rubyAliasCatalogDocs, rubyAliasSiteDocs, rubyAliasRe
 import { rubyValue, rubyClosurePublic, rubyNativeCall, rubyCallableTypes, rubyCallableSupport } from "./callables.mjs";
 import { nativeFinSummary, nativeFinContainerNote, nativeFinRefinements, nativeRefinementReadme } from "../native/fin-refinements.mjs";
 import { renderRubyDefault } from "./default-value.mjs";
+import { rubyChecks } from "./checked.mjs";
+import { rubyHelp, rubyParameters, rubySignatures } from "./editor.mjs";
 
 const args = fn => fn.declaration.parameters.map((_, index) => `arg${index}`);
+const names = fn => rubyParameters(fn.declaration) ?? args(fn);
 const publicArgs = (model, fn) => fn.declaration.parameters.map((parameter, index) =>
-	`arg${index}${parameter.optional ? ` = ${renderRubyDefault(parameter.default
+	`${names(fn)[index]}${parameter.optional ? ` = ${renderRubyDefault(parameter.default
 		, parameter.type, id => model.ir.types.find(type => type.id === id))}` : ""}`);
-const finBounds = (fn, types) => nativeFinSummary(fn.declaration, args(fn), types);
+const finBounds = (fn, types) => nativeFinSummary(fn.declaration, names(fn), types);
 // A dependent Fin bound is an earlier Nat argument of the same call, not a constant.
 const dependentFin = (functions, types) => functions.some(fn =>
 	nativeFinRefinements(fn.declaration, types)?.parameters.some(site => site?.kind === "fin-parameter"));
@@ -50,7 +53,7 @@ ${branch.fields.map(field => `        @${field.rubyName} = ${field.rubyName}`).j
       end
 ${valueMethods(branch.fields)}
     end`).join("\n")}`).join("");
-const publicSource = model => `# frozen_string_literal: true
+const publicSource = (model, checks) => `# frozen_string_literal: true
 module LeanBridge
   module ${model.componentName}
 ${rubyAliasCatalogDocs(model)}\
@@ -69,12 +72,12 @@ ${copy.fields.map(field => `        @${field.rubyName} = ${field.rubyName}`).joi
       end
 ${valueMethods(copy.fields)}
     end`).join("\n")}${variants(model)}
-    module_function
+${checks.source}    module_function
 ${model.surface.functions.map((fn, index) => {
-	const parameters = args(fn), signature = publicArgs(model, fn);
+	const parameters = names(fn), signature = publicArgs(model, fn);
 	const last = parameters.at(-1);
 	const block = fn.declaration.parameters.length && model.surface.callbacks.has(fn.declaration.parameters.at(-1).type.id);
-	return `${rubyAliasSiteDocs(model, fn.declaration.parameters.map((site, n) => ({ name: `arg${n}`, type: site.type })), fn.declaration.result.type)}${finComment(fn, model.ir.types)}    def ${fn.field}(${(block ? [...signature.slice(0, -1), `${last} = nil`, "&block"] : signature).join(", ")})
+	return `${rubyAliasSiteDocs(model, fn.declaration.parameters.map((site, n) => ({ name: parameters[n], type: site.type })), fn.declaration.result.type)}${rubyHelp(model, fn, rubyParameters(fn.declaration))}${finComment(fn, model.ir.types)}    def ${fn.field}(${(block ? [...signature.slice(0, -1), `${last} = nil`, "&block"] : signature).join(", ")})
       ${block ? `raise ArgumentError, "Pass a callable or a block, not both" if !${last}.nil? && block\n      ${last} = block if ${last}.nil?` : ""}
       Native.call${index}(${parameters.join(", ")})
     end`;
@@ -84,7 +87,7 @@ end
 require_relative "${model.surface.prefix}/native"
 LeanBridge::${model.componentName}.private_constant :Native
 `;
-const nativeSource = (model, evidence) => `# frozen_string_literal: true
+const nativeSource = (model, evidence, checks) => `# frozen_string_literal: true
 require "fiddle"
 require "digest"
 require "digest/sha2"
@@ -99,7 +102,7 @@ ${rubyCallableTypes(model)}
 ${model.surface.copies.filter(copy => copy.aggregate).map(copy => `      CLEAR${copy.index} = ::Fiddle::Function.new(LIBRARY["${copy.name}_clear"], [::Fiddle::TYPE_VOIDP], ::Fiddle::TYPE_VOID)`).join("\n")}
 ${copiedRubyHelpers}
 ${copiedRubyConversions(model)}
-${model.surface.callbacks.size ? rubyCallableSupport(model) : ""}
+${checks.native}${model.surface.callbacks.size ? rubyCallableSupport(model) : ""}
 ${model.surface.functions.map((fn, index) => {
 	if(model.surface.callbacks.size) return rubyNativeCall(model, { ...fn.declaration, name: `call${index}`, symbol: `CALL${index}` });
 	const copy = model.surface.copy(fn.declaration.result.type), unit = fn.resultType === "void";
@@ -139,10 +142,19 @@ end
 export const renderCopiedRubyPackage = (model, evidence = null) => {
 	const entry = `lib/${model.requirePath}.rb`, internal = `lib/${model.requirePath}/native.rb`;
 	const shared = "lib/lean_bridge/native_copied_runtime_v1.rb";
-	const files = { [entry]: publicSource(model)
-		, [internal]: nativeSource(model, evidence)
+	const checks = rubyChecks(model, publicArgs);
+	const files = { [entry]: publicSource(model, checks)
+		, [internal]: nativeSource(model, evidence, checks)
 		, [shared]: copiedRubyRuntime
 		, "README.md": `# ${model.namespace}\n\nRequire "${model.requirePath}" and call ${model.namespace} functions. Prepared gems include the native component and shared runtime, which load automatically. Requires MRI Ruby 3.3 on Linux x86-64. No Lean compiler or extension build is needed by consumers.\n\nUnit is ${model.namespace}::UNIT in every position. Integers remain exact; fixed-width values are range checked and Nat rejects negatives. Float32 rounds to binary32. Strings require valid UTF-8 or US-ASCII, including embedded NUL; ByteArray uses binary String. Arrays and generated keyword-initialized record values are copied at each call. Nil is rejected outside Option positions; implicit numeric coercions are rejected. Copied types must be pure, acyclic and at most 32 levels deep. Native input/output copies share a 16 MiB budget; input scratch is separately bounded. Native buffers are freed on failure. Compatible gems share one runtime for the process lifetime. Ractors and native-library unloading are not supported.\n\n${model.surface.functions.map(fn => `- ${model.namespace}.${fn.field}: ${fn.declaration.id}`).join("\n")}\n` };
+	const rbs = rubySignatures(model, checks.factories);
+	const publicFiles = [entry];
+	if(rbs)
+	{
+		const path = `sig/${model.requirePath}.rbs`;
+		files[path] = rbs;
+		publicFiles.push(path);
+	}
 	const finFunctions = model.surface.functions.filter(fn => finBounds(fn, model.ir.types));
 	if(finFunctions.length) files["README.md"] += `\n${nativeRefinementReadme(finFunctions.map(fn => fn.declaration), `Lean Fin n parameters and results are exact Integer values below n. The bundled native library compares each argument with its exact bound, including bounds wider than 64 bits, before any Lean code runs. A non-Integer argument raises TypeError and a negative Integer raises RangeError, as for Nat; an Integer at or above its bound raises RangeError whose message names the Lean parameter and bound. Fin 0 has no values, so every call to a function taking one is rejected. Results are Integer values below their declared bound. ${dependentFin(finFunctions, model.ir.types) ? "A bound listed below as an earlier parameter name, from a Lean signature such as (n : Nat) → Fin n → α, is that argument's value in the same call: both Integers are checked as Nat first, and the RangeError message names the value and its bound parameter, such as \"arg1 is not below its dependent Fin bound arg0\". " : ""}${nativeFinContainerNote(finFunctions.map(fn => fn.declaration), "Ruby gems", model.ir.types)}`, "Ruby gems", model.ir.types)}\n\n${finFunctions.map(fn => `- ${model.namespace}.${fn.field}: ${finBounds(fn, model.ir.types)}`).join("\n")}\n`;
 	if(model.surface.callbacks.size) files["README.md"] += "\nSynchronous primitive callbacks accept callable objects or a final Ruby block. Borrowed callbacks expire when the exporting call returns. Returned LeanClosure values support call, close, closed?, and with { |closure| ... } for scoped cleanup. Invoke them on their creating thread. Exceptions are re-raised after native cleanup; non-local block exits raise LocalJumpError. Re-entry is limited to 64 native calls. Closures cannot be copied or serialized. Forked children, Ractors and RUBY_MN_THREADS are unsupported.\n";
@@ -156,7 +168,7 @@ export const renderCopiedRubyPackage = (model, evidence = null) => {
 	files["README.md"] += "\nConversions use builtin exact-type checks and bounded snapshots of String bytes and Array slots. Overridden instance methods cannot change the native allocation size, copy length or element selection. Generated record and constructor fields are read from stored values, not overridden accessors. Inputs must not be mutated concurrently if a consistent snapshot of the entire nested value is required.\n";
 	if(model.surface.copies.some(copy => copy.record || copy.variant))
 		files["README.md"] += "\nGenerated records and variant constructors support field-by-field ==, eql?, hash and deconstruct_keys. Equality requires the same Ruby class and follows the contained values' Ruby semantics, including floating-point behavior. Objects are frozen; nested arrays and strings remain mutable. Do not mutate a nested payload while using its containing value as a Hash key.\n";
-	files["binding-manifest.json"] = `${JSON.stringify({ schemaVersion: 1, generator: "ruby-copied-v1", target: "ruby", component: model.ir.component.id, bindingIrSha256: hashBindingIr(model.ir), namespace: model.namespace, files: Object.keys(files), publicFiles: [entry], internalFiles: [internal, shared], packageFiles: [], supportedFeatures: ["direct-functions", "copied-values", "deterministic-close", ...model.surface.callbacks.size ? ["primitive-callbacks", "returned-closures"] : []], capabilityGaps: [{ feature: "identity-and-effects", reason: "Ordinary RubyGems admits copied values and synchronous primitive callables; resource identities, compound callables and async effects remain unsupported." }, { feature: "additional-platforms", reason: "The compiled profile is MRI Ruby 3.3 on Linux x86-64." }] }, null, 2)}\n`;
+	files["binding-manifest.json"] = `${JSON.stringify({ schemaVersion: 1, generator: "ruby-copied-v1", target: "ruby", component: model.ir.component.id, bindingIrSha256: hashBindingIr(model.ir), namespace: model.namespace, files: Object.keys(files), publicFiles, internalFiles: [internal, shared], packageFiles: [], supportedFeatures: ["direct-functions", "copied-values", "deterministic-close", ...model.surface.callbacks.size ? ["primitive-callbacks", "returned-closures"] : []], capabilityGaps: [{ feature: "identity-and-effects", reason: "Ordinary RubyGems admits copied values and synchronous primitive callables; resource identities, compound callables and async effects remain unsupported." }, { feature: "additional-platforms", reason: "The compiled profile is MRI Ruby 3.3 on Linux x86-64." }] }, null, 2)}\n`;
 	if(model.surface.copies.some(copy => copy.ref.kind === "apply" && copy.ref.constructor === "list"))
 		files["README.md"] += "\nLean List inputs, results and record fields use copied Ruby Array values. Exact Array instances are required; no implicit to_ary conversion is used. Empty Lists, order, duplicates and nesting are preserved. Returned arrays and mutable payloads own independent storage. List and Array retain distinct IR/native identities. Native sequence lengths, missing buffers and alignment are checked before allocation or reads. List callback payloads remain unsupported.\n";
 	files["README.md"] += rubyAliasReadme(model);
