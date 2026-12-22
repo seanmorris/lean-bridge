@@ -52,7 +52,7 @@ The [native PHP example](php.md#read-a-function-signature-in-your-editor) shows 
 
 You can also [check an interval before calculating its width](php.md#check-an-interval-before-calculating-its-width). The native FFI and PHP-Wasm examples identify the exact field in a nested list and accept the next valid input. The 32-bit example uses `BigInteger` to calculate a width of 4,294,967,296.
 
-The [PHP callback example](php.md#check-a-callback-before-passing-it-to-lean) distinguishes a bad fallback from a bad reply. Checking the fallback doesn’t call your function.
+The [PHP callback example](php.md#check-a-callback-before-passing-it-to-lean) shows when a callback runs in native PHP and PHP-Wasm. You can check the fallback without calling your function. If the function later returns an invalid value, PHP tells you the reply failed.
 
 For [PHP resource handles](php.md#consuming-inputs), editor hints identify the argument that keeps a borrowed result alive. The native and PHP-Wasm examples show when an alias stops working and how to keep a ticket with `retain()`.
 

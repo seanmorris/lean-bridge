@@ -52,6 +52,42 @@ export const generateCallablePhpGraphSources = ir => {
 		])
 		, ...functions.map(fn => 'uint32_t ' + fn.symbol + '(' + Array(fn.parameters.length + 1).fill('void *').join(', ') + ');')
 	].join('\n');
+	const checked = appendPhpCallableApi(model, files, fn => phpCallableLiteral(fn.publicName));
+	files['src/Internal/CallableRuntime.php'] = [
+		'<?php'
+		, 'declare(strict_types=1);'
+		, 'namespace ' + model.namespace + '\\Internal;'
+		, ''
+		, "require_once __DIR__ . '/Runtime.php';"
+		, "require_once __DIR__ . '/GraphNative.php';"
+		, ''
+		, phpCallableGraphTransfers
+		, phpCallableGraphLease
+		, phpCallableGraphRuntime
+	].join('\n').replaceAll('GRAPH_NAMESPACE', '\\' + model.namespace);
+	files['src/Internal/CallableTypes.php'] = [
+		'<?php'
+		, 'declare(strict_types=1);'
+		, 'namespace ' + model.namespace + '\\Internal;'
+		, ''
+		, 'final class CallableTypes'
+		, '{'
+		, '    public const CATALOG = ' + phpCallableLiteral({ prefix: model.prefix, callbacks, functions, locations }) + ';'
+		, '}'
+		, ''
+	].join('\n');
+	if(Object.values(files).reduce((sum, text) => sum + Buffer.byteLength(text), 0) > 16 * 1024 * 1024) throw new TypeError('PHP callable sources exceed 16 MiB');
+	return { ...model, files, definitions, checked, catalog: { prefix: model.prefix, callbacks, functions, locations } };
+};
+
+/**
+ * Share named calls, PHPDoc, and input factories across PHP transports.
+ *
+ * @param model - Compiled callable projection.
+ * @param files - Generated public sources.
+ * @param key - Private dispatch key: FFI name or Zend index.
+ */
+export const appendPhpCallableApi = (model, files, key) => {
 	const doc = site => site.callback ? site.callback.docType : site.node.docType;
 	const recovery = [...model.callbacks.values()].some(callback => callback.direction === 'host') ? `
 /** @template TCallback of callable
@@ -89,7 +125,7 @@ function with_recovery(mixed $function, mixed $recovery): WithRecovery {
 		, ' */'
 		, 'function ' + fn.publicName + '(' + fn.parameterNames.map(name => 'mixed $' + name).join(', ') + '): ' + (fn.result.callback ? 'LeanClosure' : fn.result.node.publicType) + ' {'
 		, '    if (\\func_num_args() !== ' + fn.parameters.length + ") throw new \\ArgumentCountError('" + fn.publicName + ' requires exactly ' + fn.parameters.length + " arguments');"
-		, "    return Internal\\Native::call('" + fn.publicName + "', [" + fn.parameterNames.map(name => '$' + name).join(', ') + ']);'
+		, "    return Internal\\Native::call(" + key(fn) + ", [" + fn.parameterNames.map(name => '$' + name).join(', ') + ']);'
 		, '}'
 	].join('\n')).join('\n\n') + '\n';
 	const parent = '\\' + model.namespace + '\\';
@@ -114,33 +150,9 @@ function with_recovery(mixed $function, mixed $recovery): WithRecovery {
 		const docs = fn.parameters.map((site, i) => '     * @param ' + qualify(inputDoc(site)) + ' $' + fn.parameterNames[i]).join('\n');
 		return checkedClass({
 			fn, parent, params, args, docs
-			, probe: parent + "Internal\\Native::probe('" + fn.publicName + "', [" + args + "])"
+			, probe: parent + "Internal\\Native::probe(" + key(fn) + ", [" + args + "])"
 			, result: { docType: qualify((fn.result.callback ? 'LeanClosure&' : '') + doc(fn.result))
 				, publicType: qualify(fn.result.callback ? 'LeanClosure' : fn.result.node.publicType) } });
 	}).join('\n\n') + '\n';
-	files['src/Internal/CallableRuntime.php'] = [
-		'<?php'
-		, 'declare(strict_types=1);'
-		, 'namespace ' + model.namespace + '\\Internal;'
-		, ''
-		, "require_once __DIR__ . '/Runtime.php';"
-		, "require_once __DIR__ . '/GraphNative.php';"
-		, ''
-		, phpCallableGraphTransfers
-		, phpCallableGraphLease
-		, phpCallableGraphRuntime
-	].join('\n').replaceAll('GRAPH_NAMESPACE', '\\' + model.namespace);
-	files['src/Internal/CallableTypes.php'] = [
-		'<?php'
-		, 'declare(strict_types=1);'
-		, 'namespace ' + model.namespace + '\\Internal;'
-		, ''
-		, 'final class CallableTypes'
-		, '{'
-		, '    public const CATALOG = ' + phpCallableLiteral({ prefix: model.prefix, callbacks, functions, locations }) + ';'
-		, '}'
-		, ''
-	].join('\n');
-	if(Object.values(files).reduce((sum, text) => sum + Buffer.byteLength(text), 0) > 16 * 1024 * 1024) throw new TypeError('PHP callable sources exceed 16 MiB');
-	return { ...model, files, definitions, checked, catalog: { prefix: model.prefix, callbacks, functions, locations } };
+	return checked;
 };

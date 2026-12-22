@@ -6,6 +6,7 @@
 import { canonicalJson, sha256 } from "../capsule/node.mjs";
 import { generateCopiedPhpGraphZendAdapter } from "../backends/php/copied-graph-zend.mjs";
 import { generateCallablePhpGraphZendAdapter } from "../backends/php/callable-graph-zend.mjs";
+import { phpWasmRecovery } from "../backends/php/callable-graph-zend-model.mjs";
 import { generateNativeCopiedGraphAdapters } from "../backends/c/native-graph-adapters.mjs";
 import { generateNativeCallableGraphCalls } from "../backends/c/native-callable-graph-calls.mjs";
 import { generateNativeCallableGraphTrampolines } from "./native-callable-graph.mjs";
@@ -29,7 +30,7 @@ export const generateCompiledPhpWasmGraph = (model, adapters) => {
 		, ...(item.refinements ? { refinements: item.refinements } : {})
 	}));
 	const transport = callable ? generateNativeCallableGraphCalls(
-		model.bindingIr, model.copiedGraph, { initializer, wordBits: 32, finDirections: true }
+		model.bindingIr, model.copiedGraph, { initializer, wordBits: 32, finDirections: true, nativeRecovery: phpWasmRecovery(model.bindingIr) }
 	) : generateNativeCopiedGraphAdapters(
 		model.bindingIr, abi, {
 			initializer, wordBits: 32, refinementExports

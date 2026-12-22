@@ -23,7 +23,7 @@ export const generateCallablePhpGraphZendAdapter = (ir, { finDirections = false 
 	const model = compileCallablePhpGraphZendModel(ir, { finDirections }), prefix = model.layout.prefix;
 	const native = generateNativeCallableGraphCalls(ir, model.descriptor, { wordBits: 32
 		, initializer: `initialize_LeanBridgeNative${sha256(ir.component.id).slice(0, 16)}`
-		, finDirections });
+		, finDirections, nativeRecovery: model.nativeRecovery });
 	if(canonicalJson(native.layout) !== canonicalJson(model.layout) || native.typesHeader !== model.typesHeader)
 		throw new TypeError("Zend callable payloads differ from their native ABI");
 	const files = generateCallablePhpGraphZendPhp(model);
@@ -56,7 +56,9 @@ static ZEND_FUNCTION(lgc_retire) {
 }
 static const zend_function_entry lgc_functions[] = {
 ${model.functions.map(fn => `  ZEND_NS_NAMED_FE(${JSON.stringify(model.transport)}, call${fn.index}, zif_lgc_call${fn.index}, lgc_args_call${fn.index})`).join("\n")}
-${[...model.callbacks.values()].filter(cb => cb.direction !== "host").flatMap(cb => [
+${[...model.callbacks.values()].flatMap(cb => cb.direction === "host" ? model.nativeRecovery ? [
+	`  ZEND_NS_NAMED_FE(${JSON.stringify(model.transport)}, validate${cb.index}, zif_lgc_validate${cb.index}, lgc_args_validate${cb.index})`
+] : [] : [
 	`  ZEND_NS_NAMED_FE(${JSON.stringify(model.transport)}, invoke${cb.index}, zif_lgc_invoke${cb.index}, lgc_args_invoke${cb.index})`
 	, `  ZEND_NS_NAMED_FE(${JSON.stringify(model.transport)}, close${cb.index}, zif_lgc_close${cb.index}, lgc_close_args${cb.index})`
 ]).join("\n")}

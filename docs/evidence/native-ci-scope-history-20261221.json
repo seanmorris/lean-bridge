@@ -828,22 +828,22 @@
       "previousSha256": "532ed2b1d2bae8f4c4d01b1ed97eb9349feac6078bf87289c50ba0f44bbba33c"
     },
     {
-      "currentSha256": "5d3f2eab309bebb63afc3ed1d6aab5f93692051a13202070b300782bf8c207e6",
+      "currentSha256": "67f976a82ec51c043c21a95d1940e843628aca5b56cb7a3f95056c8502d8fb24",
       "edits": [
         {
-          "current": "### Read a function signature in your editor\n\nIn the native `lean-bridge/onboarding-small` example, hover over `add` or open\n`vendor/lean-bridge/onboarding-small/src/Api.php`. The PHPDoc shows the\nauthor’s description, the Lean source location, and the rule for each input:\nboth numbers must be nonnegative. PHP calls the arguments `$left` and `$right`,\nso you can pass them by name in either order.\n\n```php\n<?php\nrequire __DIR__ . '/vendor/autoload.php';\n\nuse Brick\\Math\\BigInteger;\nuse function LeanOnboardingSmall\\add;\n\necho add(right: BigInteger::of(22), left: BigInteger::of(20)); // 42\n```\n\n`BigInteger` stores integers larger than PHP’s built-in `int`. Passing\n`20` instead of `BigInteger::of(20)` raises a `TypeError` that names `$left`.\nA negative `BigInteger` has the right PHP type but falls outside Lean’s `Nat`,\nso the call raises a `ValueError`. Both checks apply even when strict typing is off.\n\nWhen upgrading, check the installed signature before using named arguments.\nOlder packages may call these parameters `$arg0` and `$arg1`. Positional calls\nwork with both spellings. A `mixed` parameter can still require a specific\ntype: for example, `is_empty` checks for a string so that PHP won’t convert `0` to `\"0\"`.\n\n### Check an interval before calculating its width\n\nIn this example, an `Interval` holds two numbers. Creating it checks\nthat each endpoint is a natural number. It doesn’t check their order. For\nexample, `10` and `3` are both natural numbers, but an interval starting at\n`10` can’t end at `3`.\n\nThe ordinary `width($interval)` call checks the order and throws a\n`LeanBridgeError` if the interval is reversed. If you want to show a form error\nbefore calculating the width, use the same package’s `Checked` namespace:\n\n```php\n<?php\nrequire __DIR__ . '/vendor/autoload.php';\n\nuse Brick\\Math\\BigInteger;\nuse LeanIntervals\\{Interval, LeanBridgeError};\nuse LeanIntervals\\Checked\\WidthInput;\n\n$interval = new Interval(BigInteger::of(10), BigInteger::of(3));\n$input = WidthInput::tryCreate($interval);\n\nif ($input instanceof LeanBridgeError) {\n    echo $input->issue['code']; // interval.reversed\n    return;\n}\n\necho $input->run(); // Change the endpoints to 3 and 10 to get 7.\n```\n\n`tryCreate` returns the rejection only when Lean rejects the input. Passing a\nstring instead of an `Interval` still throws a `TypeError`. Use `create` if you\nwant a rejected interval to throw, too.\n\nFor a single reversed interval, `$input->issue['path']` is `['hi']`. For\n`WidthsInput::tryCreate($rows)`, a path of `[1, 2, 'hi']` points to the upper\nendpoint of the third interval in the second row. Both indexes start at zero.\nYour application supplies the wording shown to the user.\n\nOn success, `run()` uses the saved inputs even if you change the original rows.\nIt checks them again when calling Lean.\n\nThe [native PHP client](../integrations/guarantees/consumers/README.md#check-intervals-with-native-php)\nuses Composer. With [PHP-Wasm](#ordinary-php-wasm-packages), load the descriptor\nfirst. If it already loaded the embedded PHP files, omit the `require` line.\nBoth versions use `BigInteger` for Lean’s natural numbers. On 32-bit PHP,\nuse `BigInteger::of('4294967296')` for a large endpoint. The quotes keep PHP\nfrom treating the number as a floating-point value.\n\n### Check a callback before passing it to Lean\n\nSuppose a PHP function has to return a positive integer. You can check a\nfallback value right away. You can’t check the function’s reply until the\nfunction runs. The native FFI example separates those two decisions:\n\n```php\n<?php\nrequire __DIR__ . '/vendor/autoload.php';\n\nuse Brick\\Math\\BigInteger;\nuse LeanCallbacksubtypes\\LeanBridgeError;\nuse LeanCallbacksubtypes\\Checked\\CallHostInput;\nuse function LeanCallbacksubtypes\\with_recovery;\n\n$reply = fn(BigInteger $value) => BigInteger::zero();\n$input = CallHostInput::tryCreate(with_recovery($reply, BigInteger::one()));\nif ($input instanceof LeanBridgeError) {\n    echo $input->issue['code']; // A zero fallback gives validation.callback.recovery.\n    return;\n}\n\ntry {\n    $input->run(); // This is the first time PHP calls $reply.\n} catch (LeanBridgeError $error) {\n    if ($error->issue === null) throw $error;\n    echo $error->issue['code']; // validation.callback.result\n}\n```\n\nLean uses the fallback to finish the failed call. PHP reports the rejection\ninstead of returning the fallback as a successful result. If your function\nthrows, you get the original exception. Change the reply to `$value->plus(1)`\nto make this example return `2`.\n\nFor a function returned by Lean, `validation.closure.argument` identifies\nan input that failed its Lean check. For example, `argument: 0` and\n`path: [1, 'value']` point to the `Some` value at index 1 of\nthe first argument. [Run the installed PHP examples](../integrations/guarantees/consumers/README.md#check-callbacks-with-native-php).\n\n",
+          "current": "### Read a function signature in your editor\n\nIn the native `lean-bridge/onboarding-small` example, hover over `add` or open\n`vendor/lean-bridge/onboarding-small/src/Api.php`. The PHPDoc shows the\nauthor’s description, the Lean source location, and the rule for each input:\nboth numbers must be nonnegative. PHP calls the arguments `$left` and `$right`,\nso you can pass them by name in either order.\n\n```php\n<?php\nrequire __DIR__ . '/vendor/autoload.php';\n\nuse Brick\\Math\\BigInteger;\nuse function LeanOnboardingSmall\\add;\n\necho add(right: BigInteger::of(22), left: BigInteger::of(20)); // 42\n```\n\n`BigInteger` stores integers larger than PHP’s built-in `int`. Passing\n`20` instead of `BigInteger::of(20)` raises a `TypeError` that names `$left`.\nA negative `BigInteger` has the right PHP type but falls outside Lean’s `Nat`,\nso the call raises a `ValueError`. Both checks apply even when strict typing is off.\n\nWhen upgrading, check the installed signature before using named arguments.\nOlder packages may call these parameters `$arg0` and `$arg1`. Positional calls\nwork with both spellings. A `mixed` parameter can still require a specific\ntype: for example, `is_empty` checks for a string so that PHP won’t convert `0` to `\"0\"`.\n\n### Check an interval before calculating its width\n\nIn this example, an `Interval` holds two numbers. Creating it checks\nthat each endpoint is a natural number. It doesn’t check their order. For\nexample, `10` and `3` are both natural numbers, but an interval starting at\n`10` can’t end at `3`.\n\nThe ordinary `width($interval)` call checks the order and throws a\n`LeanBridgeError` if the interval is reversed. If you want to show a form error\nbefore calculating the width, use the same package’s `Checked` namespace:\n\n```php\n<?php\nrequire __DIR__ . '/vendor/autoload.php';\n\nuse Brick\\Math\\BigInteger;\nuse LeanIntervals\\{Interval, LeanBridgeError};\nuse LeanIntervals\\Checked\\WidthInput;\n\n$interval = new Interval(BigInteger::of(10), BigInteger::of(3));\n$input = WidthInput::tryCreate($interval);\n\nif ($input instanceof LeanBridgeError) {\n    echo $input->issue['code']; // interval.reversed\n    return;\n}\n\necho $input->run(); // Change the endpoints to 3 and 10 to get 7.\n```\n\n`tryCreate` returns the rejection only when Lean rejects the input. Passing a\nstring instead of an `Interval` still throws a `TypeError`. Use `create` if you\nwant a rejected interval to throw, too.\n\nFor a single reversed interval, `$input->issue['path']` is `['hi']`. For\n`WidthsInput::tryCreate($rows)`, a path of `[1, 2, 'hi']` points to the upper\nendpoint of the third interval in the second row. Both indexes start at zero.\nYour application supplies the wording shown to the user.\n\nOn success, `run()` uses the saved inputs even if you change the original rows.\nIt checks them again when calling Lean.\n\nThe [native PHP client](../integrations/guarantees/consumers/README.md#check-intervals-with-native-php)\nuses Composer. With [PHP-Wasm](#ordinary-php-wasm-packages), load the descriptor\nfirst. If it already loaded the embedded PHP files, omit the `require` line.\nBoth versions use `BigInteger` for Lean’s natural numbers. On 32-bit PHP,\nuse `BigInteger::of('4294967296')` for a large endpoint. The quotes keep PHP\nfrom treating the number as a floating-point value.\n\n### Check a callback before passing it to Lean\n\nSuppose a PHP function has to return a positive integer. You can check a\nfallback value right away. You can’t check the function’s reply until the\nfunction runs. The native FFI and PHP-Wasm packages use the same PHP calls\nfor both checks. This example uses `BigInteger` for Lean’s `Nat`, even for\nsmall numbers like zero and one.\n\n```php\n<?php\nrequire __DIR__ . '/vendor/autoload.php';\n\nuse Brick\\Math\\BigInteger;\nuse LeanCallbacksubtypes\\LeanBridgeError;\nuse LeanCallbacksubtypes\\Checked\\CallHostInput;\nuse function LeanCallbacksubtypes\\with_recovery;\n\n$reply = fn(BigInteger $value) => BigInteger::zero();\n$input = CallHostInput::tryCreate(with_recovery($reply, BigInteger::one()));\nif ($input instanceof LeanBridgeError) {\n    echo $input->issue['code']; // A zero fallback gives validation.callback.recovery.\n    return;\n}\n\ntry {\n    $input->run(); // This is the first time PHP calls $reply.\n} catch (LeanBridgeError $error) {\n    if ($error->issue === null) throw $error;\n    echo $error->issue['code']; // validation.callback.result\n}\n```\n\nLean uses the fallback to finish the failed call. PHP reports the rejection\ninstead of returning the fallback as a successful result. If your function\nthrows, you get the original exception. Change the reply to `$value->plus(1)`\nto make this example return `2`.\n\nFor a function returned by Lean, `validation.closure.argument` identifies\nan input that failed its Lean check. For example, `argument: 0` and\n`path: [1, 'value']` point to the `Some` value at index 1 of\nthe first argument. Correct that value and you can call the same function\nagain. Call `close()` when you’re done with it.\n\nRun the same example in [native PHP](../integrations/guarantees/consumers/README.md#check-callbacks-with-native-php)\nor [PHP-Wasm in Node and Chromium](../integrations/guarantees/consumers/README.md#check-php-wasm-in-node-and-chromium).\n\n",
           "previous": "",
           "start": 5501
         },
         {
           "current": "Look at the PHPDoc before you pass a ticket to a function. In the\n[borrowing example](../integrations/guarantees/consumers/README.md#check-native-php-ownership),\n`retain_ticket` returns a view of `$ticket`. Closing the ticket closes that\nview too. To keep a separate handle, call `$ticket->retain()` before passing\nthe original to `transfer_ticket`. Assigning `$alias = $ticket` gives the same\nobject a second name, so both names stop working after the transfer.\n\n",
           "previous": "",
-          "start": 51074
+          "start": 51414
         },
         {
           "current": "Pass an integer to `makeAdder(base: 2)`. The string `\"2\"` raises `TypeError` even if your file doesn’t enable strict typing. The same rule applies when you call the returned function. If `$adder(value: \"40\")` fails, you can still call `$adder(value: 40)` and get `42`.\n\nWhy does the generated PHP source say `mixed` when your editor shows `int`? In a file without strict typing, PHP can turn a numeric string into an integer before a function sees it. The wrapper keeps the original value until it can check the type and range. PHPDoc and the editor stub describe the required input.\n\nCallback exceptions cross back to the PHP caller. Catch errors at your application boundary and keep cleanup in `finally`.\n",
           "previous": "Generated validators reject incorrect PHP types and out-of-range values. Callback exceptions cross back to the PHP caller. Catch errors at your application boundary and keep cleanup in `finally`.\n",
-          "start": 115485
+          "start": 115825
         }
       ],
       "path": "docs/php.md",
@@ -901,7 +901,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "84ea34a68e17e7a462679e7bfa13d9e317bffaa095f6066f787db1a39a7d27cb",
+      "currentSha256": "f84c6fdb6f4ea5ba8cbfd63c8ad8cc638b1f30c516397bcb70298239075f1109",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -974,7 +974,7 @@
           "start": 44076
         },
         {
-          "current": "          \"sha256\": \"5d3f2eab309bebb63afc3ed1d6aab5f93692051a13202070b300782bf8c207e6\"\n",
+          "current": "          \"sha256\": \"67f976a82ec51c043c21a95d1940e843628aca5b56cb7a3f95056c8502d8fb24\"\n",
           "previous": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
           "start": 49941
         },
@@ -1319,7 +1319,7 @@
           "start": 181658
         },
         {
-          "current": "          \"sha256\": \"5d3f2eab309bebb63afc3ed1d6aab5f93692051a13202070b300782bf8c207e6\"\n",
+          "current": "          \"sha256\": \"67f976a82ec51c043c21a95d1940e843628aca5b56cb7a3f95056c8502d8fb24\"\n",
           "previous": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
           "start": 182153
         },
@@ -1384,7 +1384,7 @@
           "start": 196553
         },
         {
-          "current": "          \"sha256\": \"5d3f2eab309bebb63afc3ed1d6aab5f93692051a13202070b300782bf8c207e6\"\n",
+          "current": "          \"sha256\": \"67f976a82ec51c043c21a95d1940e843628aca5b56cb7a3f95056c8502d8fb24\"\n",
           "previous": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
           "start": 197052
         },
@@ -3854,6 +3854,16 @@
           "start": 1048947
         },
         {
+          "current": "          \"sha256\": \"b19eb83a3f30dc54158caa64f487c096ae5b59cd59a7c5f05e3dedfabf29ad43\"\n",
+          "previous": "          \"sha256\": \"943ea63cb9b212e23b5cebecb52e3845dcab2f188930da3dbf3e23cf7bf325f9\"\n",
+          "start": 1051403
+        },
+        {
+          "current": "          \"sha256\": \"e9cc2bc8e092cfbf2cfcc71311980b7ab6b60313418b7398c18ba21c79d54c09\"\n",
+          "previous": "          \"sha256\": \"7ffd92fb33e733f09540af819f958a40c8724670b41d9fa844b08137d9a25559\"\n",
+          "start": 1051567
+        },
+        {
           "current": "          \"sha256\": \"8b2e79a44289e7f5148cca3e8a24ba71e87aefe4b9cfa20b809eec5ff97e8d8a\"\n",
           "previous": "          \"sha256\": \"18de9ad319e8b2dcbc0cbd5eb8227a785d53f7fd6e12a153c67e1677b7596d19\"\n",
           "start": 1053519
@@ -4609,7 +4619,7 @@
           "start": 1329631
         },
         {
-          "current": "          \"sha256\": \"5d3f2eab309bebb63afc3ed1d6aab5f93692051a13202070b300782bf8c207e6\"\n",
+          "current": "          \"sha256\": \"67f976a82ec51c043c21a95d1940e843628aca5b56cb7a3f95056c8502d8fb24\"\n",
           "previous": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
           "start": 1329931
         },
@@ -4684,7 +4694,7 @@
           "start": 1355479
         },
         {
-          "current": "          \"sha256\": \"5d3f2eab309bebb63afc3ed1d6aab5f93692051a13202070b300782bf8c207e6\"\n",
+          "current": "          \"sha256\": \"67f976a82ec51c043c21a95d1940e843628aca5b56cb7a3f95056c8502d8fb24\"\n",
           "previous": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
           "start": 1355779
         },
@@ -4724,7 +4734,7 @@
           "start": 1378775
         },
         {
-          "current": "          \"sha256\": \"449b388db9e5ba2c81a9d248c9e79f77175d04e3f1538f920512c4a72d5d1aa2\"\n",
+          "current": "          \"sha256\": \"58f468f087705b289c37b6021bb110fcc78aaf34f87faf8977b35f31c7efd840\"\n",
           "previous": "          \"sha256\": \"cdb2462379e509503e44046e9855d6cb11a42460e1cb64001c1567bf5f8546e8\"\n",
           "start": 1379266
         },
@@ -4789,9 +4799,24 @@
           "start": 1398467
         },
         {
-          "current": "          \"sha256\": \"deb8d909d7817f87139bda6bbe92923880edd8db00436d370cb1dc2a0718bb49\"\n",
+          "current": "          \"sha256\": \"67981664a67fd80125a5652c886c5c049ec647341a64f548d2f49972f30435ef\"\n",
+          "previous": "          \"sha256\": \"4ceaf8d6b797a4777f0a79bfb55c03fdad5127d66542b59a7d1f1dc8bcaf7749\"\n",
+          "start": 1398963
+        },
+        {
+          "current": "          \"sha256\": \"e1d5c8b8c429498400699cacb796a2d0ba78fcb57f66eb2722b9d5e1e1273eb3\"\n",
+          "previous": "          \"sha256\": \"c73a0b0983919bd0528c817548e97850203d2b3655d9b023d245a3e00714a42e\"\n",
+          "start": 1399139
+        },
+        {
+          "current": "          \"sha256\": \"0e937d132b02568453903ea694f6250fd047fd6b04eb2b820b444b285941cb68\"\n",
           "previous": "          \"sha256\": \"079575863ad91c034f008c199821b3d90fcc991584ea361f73a09a788cac9ca4\"\n",
           "start": 1399313
+        },
+        {
+          "current": "          \"sha256\": \"64e58840ac0821a1ca19b5c21e36a9530e2eee549def110216dfe516e23ff39b\"\n",
+          "previous": "          \"sha256\": \"441c34ce060c8aab9a037007fda0c7e250743205e875d8a13674fef2709e1f83\"\n",
+          "start": 1399661
         },
         {
           "current": "          \"sha256\": \"dcaecdb7db7fcc545f7d59473974ee94e378f331efb9e471f8ff31a7ef9ae677\"\n",
@@ -4804,9 +4829,24 @@
           "start": 1400511
         },
         {
+          "current": "          \"sha256\": \"b19eb83a3f30dc54158caa64f487c096ae5b59cd59a7c5f05e3dedfabf29ad43\"\n",
+          "previous": "          \"sha256\": \"943ea63cb9b212e23b5cebecb52e3845dcab2f188930da3dbf3e23cf7bf325f9\"\n",
+          "start": 1401169
+        },
+        {
+          "current": "          \"sha256\": \"e9cc2bc8e092cfbf2cfcc71311980b7ab6b60313418b7398c18ba21c79d54c09\"\n",
+          "previous": "          \"sha256\": \"7ffd92fb33e733f09540af819f958a40c8724670b41d9fa844b08137d9a25559\"\n",
+          "start": 1401333
+        },
+        {
           "current": "          \"sha256\": \"dab345f97257e9f03cabdbce51af7a6883903d62fd0f058a47428c57c8beecab\"\n",
           "previous": "          \"sha256\": \"3ce7d5489005fbd9ed568ff01bdee4818bfac667992d860d1965166aa0579eea\"\n",
           "start": 1401828
+        },
+        {
+          "current": "          \"sha256\": \"a1f19a8ae94cfe06430343ff5ce8df78d26ee26ae271fefecec69c1c8c578098\"\n",
+          "previous": "          \"sha256\": \"a9c84f45d9963d65f071a635c52db28aecca63932e241171db2790f7228b22a4\"\n",
+          "start": 1410965
         },
         {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
@@ -4854,7 +4894,7 @@
           "start": 1428642
         },
         {
-          "current": "          \"sha256\": \"5d3f2eab309bebb63afc3ed1d6aab5f93692051a13202070b300782bf8c207e6\"\n",
+          "current": "          \"sha256\": \"67f976a82ec51c043c21a95d1940e843628aca5b56cb7a3f95056c8502d8fb24\"\n",
           "previous": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
           "start": 1429159
         },
@@ -7274,7 +7314,7 @@
           "start": 53285016
         },
         {
-          "current": "          \"sha256\": \"449b388db9e5ba2c81a9d248c9e79f77175d04e3f1538f920512c4a72d5d1aa2\"\n",
+          "current": "          \"sha256\": \"58f468f087705b289c37b6021bb110fcc78aaf34f87faf8977b35f31c7efd840\"\n",
           "previous": "          \"sha256\": \"cdb2462379e509503e44046e9855d6cb11a42460e1cb64001c1567bf5f8546e8\"\n",
           "start": 53287340
         },
@@ -8480,7 +8520,7 @@
       "previousSha256": "f982c0649dd9ba7cd95e4481a10258d5f1ef710bafb403e192f90fd95d0001af"
     },
     {
-      "currentSha256": "449b388db9e5ba2c81a9d248c9e79f77175d04e3f1538f920512c4a72d5d1aa2",
+      "currentSha256": "58f468f087705b289c37b6021bb110fcc78aaf34f87faf8977b35f31c7efd840",
       "edits": [
         {
           "current": "import { phpOverview } from \"./copied-names.mjs\";\nimport { checkedClass, withIssue } from \"./checked-inputs.mjs\";\nimport { componentStructuredClosureRefuses } from \"../../abi/component-structured-callables.mjs\";\n",
@@ -8508,44 +8548,19 @@
           "start": 2806
         },
         {
-          "current": "/** @template TCallback of callable\n * @template TValue\n */\n",
-          "previous": "",
-          "start": 3373
-        },
-        {
-          "current": "    /** @param TCallback $function\n     * @param TValue $recovery\n     */\n",
-          "previous": "",
-          "start": 3469
-        },
-        {
-          "current": "/** Supply a fallback that Lean can use to finish unwinding a rejected callback.\n * @template TCallback of callable\n * @template TValue\n * @param TCallback $function\n * @param TValue $recovery\n * @return WithRecovery<TCallback, TValue>\n */\n",
-          "previous": "",
-          "start": 3864
-        },
-        {
-          "current": "\tfiles['src/Api.php'] = withIssue(files['src/Api.php']);\n\tconst inputDoc = site => site.callback?.direction === 'host'\n\t\t? 'WithRecovery<' + doc(site) + ', ' + site.callback.result.docType + '>' : doc(site);\n",
-          "previous": "",
-          "start": 4356
-        },
-        {
-          "current": "\t\t'/**' + phpOverview(model.ir, fn.declaration, fn.parameterNames).replace(/^(?=.)/u, '\\n').trimEnd()\n\t\t, ...fn.parameters.map((site, index) => ' * @param ' + inputDoc(site) + ' $' + fn.parameterNames[index])\n",
-          "previous": "\t\t'/**'\n\t\t, ...fn.parameters.map((site, index) => ' * @param ' + (site.callback?.direction === 'host' ? 'WithRecovery' : doc(site)) + ' $' + fn.parameterNames[index])\n",
-          "start": 4711
-        },
-        {
-          "current": "\tconst parent = '\\\\' + model.namespace + '\\\\';\n\tconst local = new Set([\n\t\t'Bytes', 'WithRecovery', 'LeanClosure', 'Some', 'Ok', 'Err'\n\t\t, ...model.records.map(r => r.name)\n\t\t, ...model.types.filter(n => n.kind === 'variant').map(n => n.publicType)]);\n\tconst qualify = type => type.replace(/[\\\\\\w]+/gu, part => local.has(part) ? parent + part : part);\n\tconst classNames = new Set();\n\tconst checked = model.functions.filter(fn => fn.parameters.some(site => site.callback?.direction === 'host')\n\t\t|| fn.result.callback && componentStructuredClosureRefuses(model.descriptor, model.descriptor.callbacks[fn.result.callback.index], true)\n\t).map(fn => {\n\t\tconst base = fn.publicName.replace(/(?:^|_)([a-z])/gu, (_, letter) => letter.toUpperCase());\n\t\tlet checkedName = base + 'Input';\n\t\tfor(let n = 2; classNames.has(checkedName.toLowerCase()); ++n) checkedName = base + 'Input' + n;\n\t\tclassNames.add(checkedName.toLowerCase());\n\t\treturn { ...fn, checkedName };\n\t});\n\tif(checked.length) files['src/Api.php'] += '\\nnamespace ' + model.namespace + '\\\\Checked;\\n\\n' + checked.map(fn => {\n\t\tconst params = fn.parameterNames.map(name => 'mixed $' + name).join(', ');\n\t\tconst args = fn.parameterNames.map(name => '$' + name).join(', ');\n\t\tconst docs = fn.parameters.map((site, i) => '     * @param ' + qualify(inputDoc(site)) + ' $' + fn.parameterNames[i]).join('\\n');\n\t\treturn checkedClass({\n\t\t\tfn, parent, params, args, docs\n\t\t\t, probe: parent + \"Internal\\\\Native::probe('\" + fn.publicName + \"', [\" + args + \"])\"\n\t\t\t, result: { docType: qualify((fn.result.callback ? 'LeanClosure&' : '') + doc(fn.result))\n\t\t\t\t, publicType: qualify(fn.result.callback ? 'LeanClosure' : fn.result.node.publicType) } });\n\t}).join('\\n\\n') + '\\n';\n",
-          "previous": "",
-          "start": 5556
+          "current": "\tconst checked = appendPhpCallableApi(model, files, fn => phpCallableLiteral(fn.publicName));\n",
+          "previous": "\tconst doc = site => site.callback ? site.callback.docType : site.node.docType;\n\tconst recovery = [...model.callbacks.values()].some(callback => callback.direction === 'host') ? `\nfinal readonly class WithRecovery\n{\n    public function __construct(public mixed $function, public mixed $recovery) {\n        if (\\\\func_num_args() !== 2) throw new \\\\ArgumentCountError('WithRecovery requires a callback and typed value');\n        if (!\\\\is_callable($function)) throw new \\\\TypeError('WithRecovery requires a synchronous callable');\n    }\n}\nfunction with_recovery(mixed $function, mixed $recovery): WithRecovery {\n    if (\\\\func_num_args() !== 2) throw new \\\\ArgumentCountError('with_recovery requires a callback and typed value');\n    return new WithRecovery($function, $recovery);\n}\n` : '';\n\tfiles['src/Api.php'] += '\\n' + phpClosurePublic + recovery + \"\\nrequire_once __DIR__ . '/Internal/Native.php';\\n\\n\" + model.functions.map(fn => [\n\t\t'/**'\n\t\t, ...fn.parameters.map((site, index) => ' * @param ' + (site.callback?.direction === 'host' ? 'WithRecovery' : doc(site)) + ' $' + fn.parameterNames[index])\n\t\t, ' * @return ' + (fn.result.callback ? 'LeanClosure&' + doc(fn.result) : doc(fn.result))\n\t\t, ' */'\n\t\t, 'function ' + fn.publicName + '(' + fn.parameterNames.map(name => 'mixed $' + name).join(', ') + '): ' + (fn.result.callback ? 'LeanClosure' : fn.result.node.publicType) + ' {'\n\t\t, '    if (\\\\func_num_args() !== ' + fn.parameters.length + \") throw new \\\\ArgumentCountError('\" + fn.publicName + ' requires exactly ' + fn.parameters.length + \" arguments');\"\n\t\t, \"    return Internal\\\\Native::call('\" + fn.publicName + \"', [\" + fn.parameterNames.map(name => '$' + name).join(', ') + ']);'\n\t\t, '}'\n\t].join('\\n')).join('\\n\\n') + '\\n';\n",
+          "start": 3193
         },
         {
           "current": "\t\t, '    public const CATALOG = ' + phpCallableLiteral({ prefix: model.prefix, callbacks, functions, locations }) + ';'\n",
           "previous": "\t\t, '    public const CATALOG = ' + phpCallableLiteral({ prefix: model.prefix, callbacks, functions }) + ';'\n",
-          "start": 7855
+          "start": 3871
         },
         {
-          "current": "\treturn { ...model, files, definitions, checked, catalog: { prefix: model.prefix, callbacks, functions, locations } };\n",
+          "current": "\treturn { ...model, files, definitions, checked, catalog: { prefix: model.prefix, callbacks, functions, locations } };\n};\n\n/**\n * Share named calls, PHPDoc, and input factories across PHP transports.\n *\n * @param model - Compiled callable projection.\n * @param files - Generated public sources.\n * @param key - Private dispatch key: FFI name or Zend index.\n */\nexport const appendPhpCallableApi = (model, files, key) => {\n\tconst doc = site => site.callback ? site.callback.docType : site.node.docType;\n\tconst recovery = [...model.callbacks.values()].some(callback => callback.direction === 'host') ? `\n/** @template TCallback of callable\n * @template TValue\n */\nfinal readonly class WithRecovery\n{\n    /** @param TCallback $function\n     * @param TValue $recovery\n     */\n    public function __construct(public mixed $function, public mixed $recovery) {\n        if (\\\\func_num_args() !== 2) throw new \\\\ArgumentCountError('WithRecovery requires a callback and typed value');\n        if (!\\\\is_callable($function)) throw new \\\\TypeError('WithRecovery requires a synchronous callable');\n    }\n}\n/** Supply a fallback that Lean can use to finish unwinding a rejected callback.\n * @template TCallback of callable\n * @template TValue\n * @param TCallback $function\n * @param TValue $recovery\n * @return WithRecovery<TCallback, TValue>\n */\nfunction with_recovery(mixed $function, mixed $recovery): WithRecovery {\n    if (\\\\func_num_args() !== 2) throw new \\\\ArgumentCountError('with_recovery requires a callback and typed value');\n    return new WithRecovery($function, $recovery);\n}\n` : '';\n\tfiles['src/Api.php'] = withIssue(files['src/Api.php']);\n\tconst inputDoc = site => site.callback?.direction === 'host'\n\t\t? 'WithRecovery<' + doc(site) + ', ' + site.callback.result.docType + '>' : doc(site);\n\tfiles['src/Api.php'] += '\\n' + phpClosurePublic + recovery + \"\\nrequire_once __DIR__ . '/Internal/Native.php';\\n\\n\" + model.functions.map(fn => [\n\t\t'/**' + phpOverview(model.ir, fn.declaration, fn.parameterNames).replace(/^(?=.)/u, '\\n').trimEnd()\n\t\t, ...fn.parameters.map((site, index) => ' * @param ' + inputDoc(site) + ' $' + fn.parameterNames[index])\n\t\t, ' * @return ' + (fn.result.callback ? 'LeanClosure&' + doc(fn.result) : doc(fn.result))\n\t\t, ' */'\n\t\t, 'function ' + fn.publicName + '(' + fn.parameterNames.map(name => 'mixed $' + name).join(', ') + '): ' + (fn.result.callback ? 'LeanClosure' : fn.result.node.publicType) + ' {'\n\t\t, '    if (\\\\func_num_args() !== ' + fn.parameters.length + \") throw new \\\\ArgumentCountError('\" + fn.publicName + ' requires exactly ' + fn.parameters.length + \" arguments');\"\n\t\t, \"    return Internal\\\\Native::call(\" + key(fn) + \", [\" + fn.parameterNames.map(name => '$' + name).join(', ') + ']);'\n\t\t, '}'\n\t].join('\\n')).join('\\n\\n') + '\\n';\n\tconst parent = '\\\\' + model.namespace + '\\\\';\n\tconst local = new Set([\n\t\t'Bytes', 'WithRecovery', 'LeanClosure', 'Some', 'Ok', 'Err'\n\t\t, ...model.records.map(r => r.name)\n\t\t, ...model.types.filter(n => n.kind === 'variant').map(n => n.publicType)]);\n\tconst qualify = type => type.replace(/[\\\\\\w]+/gu, part => local.has(part) ? parent + part : part);\n\tconst classNames = new Set();\n\tconst checked = model.functions.filter(fn => fn.parameters.some(site => site.callback?.direction === 'host')\n\t\t|| fn.result.callback && componentStructuredClosureRefuses(model.descriptor, model.descriptor.callbacks[fn.result.callback.index], true)\n\t).map(fn => {\n\t\tconst base = fn.publicName.replace(/(?:^|_)([a-z])/gu, (_, letter) => letter.toUpperCase());\n\t\tlet checkedName = base + 'Input';\n\t\tfor(let n = 2; classNames.has(checkedName.toLowerCase()); ++n) checkedName = base + 'Input' + n;\n\t\tclassNames.add(checkedName.toLowerCase());\n\t\treturn { ...fn, checkedName };\n\t});\n\tif(checked.length) files['src/Api.php'] += '\\nnamespace ' + model.namespace + '\\\\Checked;\\n\\n' + checked.map(fn => {\n\t\tconst params = fn.parameterNames.map(name => 'mixed $' + name).join(', ');\n\t\tconst args = fn.parameterNames.map(name => '$' + name).join(', ');\n\t\tconst docs = fn.parameters.map((site, i) => '     * @param ' + qualify(inputDoc(site)) + ' $' + fn.parameterNames[i]).join('\\n');\n\t\treturn checkedClass({\n\t\t\tfn, parent, params, args, docs\n\t\t\t, probe: parent + \"Internal\\\\Native::probe(\" + key(fn) + \", [\" + args + \"])\"\n\t\t\t, result: { docType: qualify((fn.result.callback ? 'LeanClosure&' : '') + doc(fn.result))\n\t\t\t\t, publicType: qualify(fn.result.callback ? 'LeanClosure' : fn.result.node.publicType) } });\n\t}).join('\\n\\n') + '\\n';\n\treturn checked;\n",
           "previous": "\treturn { ...model, files, definitions, catalog: { prefix: model.prefix, callbacks, functions } };\n",
-          "start": 8165
+          "start": 4181
         }
       ],
       "path": "src/backends/php/callable-graph-calls.mjs",
@@ -8653,21 +8668,197 @@
       "previousSha256": "948f3525c540fbf43f515c34b83ab50d2586dd767b829c126c6860f392a62852"
     },
     {
-      "currentSha256": "deb8d909d7817f87139bda6bbe92923880edd8db00436d370cb1dc2a0718bb49",
+      "currentSha256": "67981664a67fd80125a5652c886c5c049ec647341a64f548d2f49972f30435ef",
       "edits": [
         {
-          "current": "import { phpOverview } from \"./copied-names.mjs\";\n",
+          "current": "import { componentStructuredClosureRefuses } from \"../../abi/component-structured-callables.mjs\";\n\n",
           "previous": "",
+          "start": 102
+        },
+        {
+          "current": "\tif(model.nativeRecovery) for(const cb of model.callbacks.values())\n\t{\n\t\tif(cb.direction !== \"host\") continue;\n\t\tfunctions.push({\n\t\t\tentry: `validate${cb.index}`, validate: true\n\t\t\t, native: `${model.layout.prefix}_callback_${cb.key}_validate_recovery`\n\t\t\t, parameters: [{ node: cb.result }], result: { node: cb.result }\n\t\t});\n\t}\n",
+          "previous": "",
+          "start": 488
+        },
+        {
+          "current": "\treturn functions.map(({ entry, native, parameters, result, closure, validate }) => {\n",
+          "previous": "\treturn functions.map(({ entry, native, parameters, result, closure }) => {\n",
+          "start": 1075
+        },
+        {
+          "current": "\t\tconst refusal = model.nativeRecovery && closure\n\t\t\t&& componentStructuredClosureRefuses(model.descriptor, model.descriptor.callbacks[closure.index], true);\n\t\t// User results are positional values or resources, never keyed arrays.\n\t\tconst rejected = model.nativeRecovery && (validate || parameters.some(site => site.callback?.direction === \"host\"))\n\t\t\t? `if (call->status == 10) {\n    call->status = 0;\n    array_init(&call->wire);\n    add_assoc_bool(&call->wire, \"rejected\", 1);\n    return;\n  }` : \"if (call->status == 10) call->status = 1;\";\n\t\tconst dispose = validate ? \"\" : owned ? `${result.callback.dispose}(ctx->output); ctx->output = 0;`\n",
+          "previous": "\t\tconst dispose = owned ? `${result.callback.dispose}(ctx->output); ctx->output = 0;`\n",
+          "start": 1303
+        },
+        {
+          "current": "${recoveryFields}${validate ? \"\" : `  ${owned ? \"uint64_t\" : result.node.name} output;`}\n",
+          "previous": "${recoveryFields}  ${owned ? \"uint64_t\" : result.node.name} output;\n",
+          "start": 3721
+        },
+        {
+          "current": "    uint32_t status = ${native}(${[...closure ? [\"owner->token\"] : [], ...parameters.map((_, index) => `&ctx->input${index}`), ...validate ? [] : [\"&ctx->output\"]].join(\", \")});\n",
+          "previous": "    uint32_t status = ${native}(${[...closure ? [\"owner->token\"] : [], ...parameters.map((_, index) => `&ctx->input${index}`), \"&ctx->output\"].join(\", \")});\n",
+          "start": 4414
+        },
+        {
+          "current": "  ${rejected}\n",
+          "previous": "  if (call->status == 10) call->status = 1;\n",
+          "start": 4642
+        },
+        {
+          "current": "  ${refusal ? `if (call->status == 1) {\n    uint32_t argument = 0;\n    const char *path = ${prefix}_callable_graph_error_location(&argument);\n    if (path) {\n      call->status = 0;\n      array_init(&call->wire);\n      add_assoc_long(&call->wire, \"argument\", argument);\n      add_assoc_string(&call->wire, \"path\", path);\n      return;\n    }\n  }\n  ` : \"\"}if (call->status || EG(exception) || call->bailout || call->walk.scope.error) return;\n  ${validate ? \"ZVAL_NULL(&call->wire);\" : owned ? `if (!ctx->output) { ${prefix}_graph_retire(); call->status = 4; return; }\n",
+          "previous": "  if (call->status || EG(exception) || call->bailout || call->walk.scope.error) return;\n  ${owned ? `if (!ctx->output) { ${prefix}_graph_retire(); call->status = 4; return; }\n",
+          "start": 4754
+        }
+      ],
+      "path": "src/backends/php/callable-graph-zend-calls.mjs",
+      "previousSha256": "4ceaf8d6b797a4777f0a79bfb55c03fdad5127d66542b59a7d1f1dc8bcaf7749"
+    },
+    {
+      "currentSha256": "e1d5c8b8c429498400699cacb796a2d0ba78fcb57f66eb2722b9d5e1e1273eb3",
+      "edits": [
+        {
+          "current": "import { parameterNamesKey } from \"../../binding-ir/public-parameters.mjs\";\n",
+          "previous": "",
+          "start": 326
+        },
+        {
+          "current": "import { phpClassName, phpFieldName, phpParameterNames } from \"./copied-names.mjs\";\n\n/**\n * All three generators must agree on whether the validation ABI is present.\n * Earlier contracts without public binders replay the original entry points.\n *\n * @param ir - Public PHP-Wasm binding contract.\n */\nexport const phpWasmRecovery = ir => ir.declarations.some(fn => fn.source.extensions[parameterNamesKey]);\n",
+          "previous": "import { phpClassName, phpFieldName } from \"./copied-names.mjs\";\n",
+          "start": 712
+        },
+        {
+          "current": "\t\tconst parameterNames = phpParameterNames(declaration) ?? declaration.parameters.map(site => phpFieldName(site.name, message => { throw new TypeError(message); }));\n",
+          "previous": "\t\tconst parameterNames = declaration.parameters.map(site => phpFieldName(site.name, message => { throw new TypeError(message); }));\n",
+          "start": 3280
+        },
+        {
+          "current": "\t\t, callableGraph: true, nativeRecovery: phpWasmRecovery(ir)\n\t\t, identity, stem, library: `php8.4-${stem}.so`\n",
+          "previous": "\t\t, callableGraph: true, identity, stem, library: `php8.4-${stem}.so`\n",
+          "start": 4432
+        }
+      ],
+      "path": "src/backends/php/callable-graph-zend-model.mjs",
+      "previousSha256": "c73a0b0983919bd0528c817548e97850203d2b3655d9b023d245a3e00714a42e"
+    },
+    {
+      "currentSha256": "0e937d132b02568453903ea694f6250fd047fd6b04eb2b820b444b285941cb68",
+      "edits": [
+        {
+          "current": "import { phpOverview } from \"./copied-names.mjs\";\nimport { appendPhpCallableApi, phpCallableLiteral } from \"./callable-graph-calls.mjs\";\n",
+          "previous": "import { phpCallableLiteral } from \"./callable-graph-calls.mjs\";\n",
           "start": 101
         },
         {
-          "current": "${phpOverview(model.ir, fn.declaration, fn.parameterNames)}${fn.parameters.map((site, index) => ` * @param ${site.callback?.direction === \"host\" ? \"WithRecovery\" : doc(site)} $${fn.parameterNames[index]}`).join(\"\\n\")}\n",
-          "previous": "${fn.parameters.map((site, index) => ` * @param ${site.callback?.direction === \"host\" ? \"WithRecovery\" : doc(site)} $${fn.parameterNames[index]}`).join(\"\\n\")}\n",
-          "start": 12221
+          "current": "    public ?int $replyArgument = null;\n",
+          "previous": "",
+          "start": 1637
+        },
+        {
+          "current": "    private static function borrow(int $signature, mixed $value, CallableFrame $frame, int $argument): \\Closure {\n",
+          "previous": "    private static function borrow(int $signature, mixed $value, CallableFrame $frame): \\Closure {\n",
+          "start": 4587
+        },
+        {
+          "current": "        return static function (mixed ...$wire) use ($callback, $frame, $fn, $argument): mixed {\n",
+          "previous": "        return static function (mixed ...$wire) use ($callback, $frame, $fn): mixed {\n",
+          "start": 5319
+        },
+        {
+          "current": "                $result = CallableTransfers::wire($fn['result'], $reply, false, $frame->writing);\n                $frame->replyArgument = $argument;\n                return $result;\n",
+          "previous": "                return CallableTransfers::wire($fn['result'], $reply, false, $frame->writing);\n",
+          "start": 6066
+        },
+        {
+          "current": "    private static function reject(string $code, int $argument, array $path, string $message): never {\n        throw new GRAPH_NAMESPACE\\LeanBridgeError($message, 1, null, [\n            'status'=>1, 'kind'=>'validation', 'code'=>'validation.'.$code,\n            'argument'=>$argument, 'path'=>$path, 'parameters'=>[]\n        ]);\n    }\n    private static function symbol(string $entry): string {\n        $symbol = self::TRANSPORT . '\\\\' . $entry;\n        if (!function_exists($symbol)) {\n            try { \\LeanBridge\\CopiedPhpWasmV1\\Loader::load(self::LIBRARY, $symbol); }\n            catch (\\Throwable $error) { throw new GRAPH_NAMESPACE\\LeanBridgeError($error->getMessage(), 0, $error); }\n        }\n        return $symbol;\n    }\n    private static function validateFallback(int $signature, int $index, mixed $value): void {\n        $validate = self::symbol('validate' . $signature);\n        try { $answer = $validate($value); }\n        catch (\\Exception $error) { throw new GRAPH_NAMESPACE\\LeanBridgeError($error->getMessage(), $error->getCode(), $error); }\n        if ($answer === ['rejected' => true]) self::reject('callback.recovery', $index, ['recovery'], 'Lean rejected the callback fallback');\n        if ($answer !== null) self::malformed(new GraphInvalidWire('Invalid fallback check result'));\n    }\n    private static function closureFailure(mixed $argument, mixed $text, int $arity): never {\n        if (!is_int($argument) || $argument < 0 || $argument >= $arity || !is_string($text) || strlen($text) > 16384)\n            self::malformed(new GraphInvalidWire('Invalid closure rejection'));\n        $path = [];\n        for ($offset = 0; $offset < strlen($text); $offset += strlen($part[0])) {\n            if (!preg_match('/\\G(?:\\[(\\d+)\\]|\\?|\\.([^.?\\[\\]]+))/u', $text, $part, 0, $offset))\n                self::malformed(new GraphInvalidWire('Invalid closure rejection path'));\n            $step = $part[0] === '?' ? 'value' : ($part[2] ?? $part[1]);\n            $path[] = preg_match('/^\\d+$/D', $step) ? (int) $step : $step;\n        }\n        self::reject('closure.argument', $argument, $path, 'Lean rejected a closure argument');\n    }\n    private static function execute(string $entry, array $parameters, array $result, array $arguments, mixed $token = null, bool $probe = false): mixed {\n",
+          "previous": "    private static function execute(string $entry, array $parameters, array $result, array $arguments, mixed $token = null): mixed {\n",
+          "start": 7550
+        },
+        {
+          "current": "                        if (!$arguments[$index] instanceof GRAPH_NAMESPACE\\WithRecovery) {\n                            if ($probe && is_callable($arguments[$index])) self::reject('callback.recovery', $index, ['recovery'], 'Missing callback fallback');\n",
+          "previous": "                        if (!$arguments[$index] instanceof GRAPH_NAMESPACE\\WithRecovery)\n",
+          "start": 10523
+        },
+        {
+          "current": "                        }\n",
+          "previous": "",
+          "start": 10882
+        },
+        {
+          "current": "                        self::borrow($site['callback'], $arguments[$index]->function, $frame, $index),\n",
+          "previous": "                        self::borrow($site['callback'], $arguments[$index]->function, $frame),\n",
+          "start": 11417
+        },
+        {
+          "current": "                    else $inputs[$index] = self::borrow($site['callback'], $arguments[$index], $frame, $index);\n",
+          "previous": "                    else $inputs[$index] = self::borrow($site['callback'], $arguments[$index], $frame);\n",
+          "start": 11661
+        },
+        {
+          "current": "            if ($probe) {\n                $saved = [];\n                foreach ($parameters as $index => $site) {\n                    if (!isset($site['callback'])) {\n                        $saved[] = self::decode($site['type'], $inputs[$index], $frame);\n                        continue;\n                    }\n                    $fn = self::CALLBACKS[$site['callback']];\n                    if ($fn['direction'] === 'host') {\n                        self::validateFallback($site['callback'], $index, $inputs[$index][1]);\n                        $saved[] = new GRAPH_NAMESPACE\\WithRecovery(\\Closure::fromCallable($arguments[$index]->function),\n                            self::decode($fn['result'], $inputs[$index][1], $frame));\n                    } else $saved[] = \\Closure::fromCallable($arguments[$index]);\n                }\n                return $saved;\n",
+          "previous": "            $symbol = self::TRANSPORT . '\\\\' . $entry;\n            if (!function_exists($symbol)) {\n                try { \\LeanBridge\\CopiedPhpWasmV1\\Loader::load(self::LIBRARY, $symbol); }\n                catch (\\Throwable $error) { throw new GRAPH_NAMESPACE\\LeanBridgeError($error->getMessage(), 0, $error); }\n",
+          "start": 11940
+        },
+        {
+          "current": "            $symbol = self::symbol($entry);\n",
+          "previous": "",
+          "start": 12817
+        },
+        {
+          "current": "                if (self::CHECKED && $error instanceof \\Exception && $error->getCode() === 1) {\n                    foreach ($parameters as $index => $site)\n                        if (isset($site['callback']) && self::CALLBACKS[$site['callback']]['direction'] === 'host')\n                            self::validateFallback($site['callback'], $index, $inputs[$index][1]);\n                }\n",
+          "previous": "",
+          "start": 13069
+        },
+        {
+          "current": "            if ($output === ['rejected' => true] && $frame->replyArgument !== null)\n                self::reject('callback.result', $frame->replyArgument, ['result'], 'Host callback result failed its Lean constructor');\n            if ($token !== null && is_array($output) && isset($output['argument'], $output['path']))\n                self::closureFailure($output['argument'], $output['path'], count($arguments));\n",
+          "previous": "",
+          "start": 13710
+        },
+        {
+          "current": "    public static function probe(int $index, array $arguments): array {\n        $fn = self::FUNCTIONS[$index] ?? throw new \\TypeError('Unknown Lean callable');\n        return self::execute('call' . $index, $fn['parameters'], $fn['result'], $arguments, null, true);\n    }\n",
+          "previous": "",
+          "start": 14590
+        },
+        {
+          "current": "\tif(model.nativeRecovery) appendPhpCallableApi(model, files, fn => String(fn.index));\n\telse\n\t{\n\t\tconst doc = site => site.callback ? site.callback.docType : site.node.docType;\n\t\tconst recovery = [...model.callbacks.values()].some(callback => callback.direction === \"host\") ? `\n",
+          "previous": "\tconst doc = site => site.callback ? site.callback.docType : site.node.docType;\n\tconst recovery = [...model.callbacks.values()].some(callback => callback.direction === \"host\") ? `\n",
+          "start": 15521
+        },
+        {
+          "current": "\t\tfiles[\"src/Api.php\"] += `\\n${phpClosurePublic}${recovery}\\nrequire_once __DIR__ . '/Internal/Native.php';\\n\\n${model.functions.map(fn => `/**\n${phpOverview(model.ir, fn.declaration, fn.parameterNames)}${fn.parameters.map((site, index) => ` * @param ${site.callback?.direction === \"host\" ? \"WithRecovery\" : doc(site)} $${fn.parameterNames[index]}`).join(\"\\n\")}\n",
+          "previous": "\tfiles[\"src/Api.php\"] += `\\n${phpClosurePublic}${recovery}\\nrequire_once __DIR__ . '/Internal/Native.php';\\n\\n${model.functions.map(fn => `/**\n${fn.parameters.map((site, index) => ` * @param ${site.callback?.direction === \"host\" ? \"WithRecovery\" : doc(site)} $${fn.parameterNames[index]}`).join(\"\\n\")}\n",
+          "start": 16394
+        },
+        {
+          "current": "\t}\n",
+          "previous": "",
+          "start": 17277
+        },
+        {
+          "current": "    private const CHECKED = ${phpCallableLiteral(model.nativeRecovery)};\n",
+          "previous": "",
+          "start": 17737
         }
       ],
       "path": "src/backends/php/callable-graph-zend-php.mjs",
       "previousSha256": "079575863ad91c034f008c199821b3d90fcc991584ea361f73a09a788cac9ca4"
+    },
+    {
+      "currentSha256": "64e58840ac0821a1ca19b5c21e36a9530e2eee549def110216dfe516e23ff39b",
+      "edits": [
+        {
+          "current": "\t\t, finDirections, nativeRecovery: model.nativeRecovery });\n",
+          "previous": "\t\t, finDirections });\n",
+          "start": 1390
+        },
+        {
+          "current": "${[...model.callbacks.values()].flatMap(cb => cb.direction === \"host\" ? model.nativeRecovery ? [\n\t`  ZEND_NS_NAMED_FE(${JSON.stringify(model.transport)}, validate${cb.index}, zif_lgc_validate${cb.index}, lgc_args_validate${cb.index})`\n] : [] : [\n",
+          "previous": "${[...model.callbacks.values()].filter(cb => cb.direction !== \"host\").flatMap(cb => [\n",
+          "start": 3169
+        }
+      ],
+      "path": "src/backends/php/callable-graph-zend.mjs",
+      "previousSha256": "441c34ce060c8aab9a037007fda0c7e250743205e875d8a13674fef2709e1f83"
     },
     {
       "currentSha256": "b8ebfb62bdbd8e04ae16bfb034dc07f0c5de5f63707d677e3d03524ce7072357",
@@ -9430,6 +9621,50 @@
       ],
       "path": "src/build/native-graph-sources.mjs",
       "previousSha256": "27bf2b859edd097ec165a6016d9bb742b629a847fa90af714f63ce826d64d09e"
+    },
+    {
+      "currentSha256": "b19eb83a3f30dc54158caa64f487c096ae5b59cd59a7c5f05e3dedfabf29ad43",
+      "edits": [
+        {
+          "current": "import { phpWasmRecovery } from \"../backends/php/callable-graph-zend-model.mjs\";\n",
+          "previous": "",
+          "start": 348
+        },
+        {
+          "current": "\t\tmodel.bindingIr, model.copiedGraph, { initializer, wordBits: 32, finDirections: true, nativeRecovery: phpWasmRecovery(model.bindingIr) }\n",
+          "previous": "\t\tmodel.bindingIr, model.copiedGraph, { initializer, wordBits: 32, finDirections: true }\n",
+          "start": 1726
+        }
+      ],
+      "path": "src/build/php-wasm-graph-component.mjs",
+      "previousSha256": "943ea63cb9b212e23b5cebecb52e3845dcab2f188930da3dbf3e23cf7bf325f9"
+    },
+    {
+      "currentSha256": "e9cc2bc8e092cfbf2cfcc71311980b7ab6b60313418b7398c18ba21c79d54c09",
+      "edits": [
+        {
+          "current": "import { phpWasmRecovery } from \"../backends/php/callable-graph-zend-model.mjs\";\n",
+          "previous": "",
+          "start": 450
+        },
+        {
+          "current": "\tconst options = { finDirections: true, nativeRecovery: phpWasmRecovery(model.bindingIr) };\n",
+          "previous": "",
+          "start": 8495
+        },
+        {
+          "current": "\t\t, ...(abi.callbacks ? componentStructuredCallableLeanSource(abi, exports, options)\n",
+          "previous": "\t\t, ...(abi.callbacks ? componentStructuredCallableLeanSource(abi, exports, { finDirections: true })\n",
+          "start": 9141
+        },
+        {
+          "current": "\t\t? carrierHeader(componentStructuredCopiedView(abi), false) + nativeCallableGraphHeader(abi, options)\n",
+          "previous": "\t\t? carrierHeader(componentStructuredCopiedView(abi), false) + nativeCallableGraphHeader(abi, { finDirections: true })\n",
+          "start": 9390
+        }
+      ],
+      "path": "src/build/php-wasm-graph-model.mjs",
+      "previousSha256": "7ffd92fb33e733f09540af819f958a40c8724670b41d9fa844b08137d9a25559"
     },
     {
       "currentSha256": "95e0d041f35baf5a732e8e74d695a9cbafce19bf505191046e0bcbcdee1d992e",
@@ -11136,6 +11371,23 @@
       ],
       "path": "tests/php-generator.test.mjs",
       "previousSha256": "9a1dd814fc162b818f28cd80eed7eefe2870c830aaaba55e491c87130dfd5c52"
+    },
+    {
+      "currentSha256": "a1f19a8ae94cfe06430343ff5ce8df78d26ee26ae271fefecec69c1c8c578098",
+      "edits": [
+        {
+          "current": "import { parameterNamesKey } from \"../src/binding-ir/public-parameters.mjs\";\n",
+          "previous": "",
+          "start": 344
+        },
+        {
+          "current": "test(\"PHP-Wasm pairs checked callback factories with the matching Lean fallback validator\", () => {\n\tconst { ir, host } = structuredCallableDirectionalSubtypeIr();\n\tconst declaration = ir.declarations.find(fn => fn.name === \"callArray\");\n\tconst legacy = generateCallablePhpGraphZendAdapter(ir);\n\tassert.doesNotMatch(legacy[\"src/Api.php\"], /class CallArrayInput/u);\n\tdeclaration.source.extensions[parameterNamesKey] = [\"values\", \"handler\"];\n\tconst model = compileCallablePhpGraphZendModel(ir);\n\tconst files = generateCallablePhpGraphZendAdapter(ir);\n\tconst callback = model.callbacks.get(host.id);\n\tassert.match(files[\"src/Api.php\"], /function call_array\\(mixed \\$values, mixed \\$handler\\)/u);\n\tassert.match(files[\"src/Api.php\"], /final class CallArrayInput/u);\n\tassert.match(files[\"src/Internal/Native.php\"], /self::validateFallback\\(\\$site\\['callback'\\]/u);\n\tconst symbol = model.layout.prefix + \"_callback_\" + callback.key + \"_validate_recovery\";\n\tassert.ok(files[\"include/structured-graph.h\"].includes(symbol));\n\tassert.ok(files[\"extension/\" + model.stem + \".c\"].includes(symbol));\n\tassert.ok(!legacy[\"include/structured-graph.h\"].includes(\"_validate_recovery\"));\n});\n\n",
+          "previous": "",
+          "start": 8547
+        }
+      ],
+      "path": "tests/php-wasm-recursive-callable-contract.test.mjs",
+      "previousSha256": "a9c84f45d9963d65f071a635c52db28aecca63932e241171db2790f7228b22a4"
     },
     {
       "currentSha256": "5971102065a4d3ff8d078c04224c7a3eb0830c3ee67e5e5042b5f9a8839b0950",

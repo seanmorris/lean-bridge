@@ -147,9 +147,9 @@ and Chromium. It doesn’t compile Lean.
 ```sh
 clients=integrations/guarantees/consumers
 out=build/php-wasm-example
-node "$clients/build.mjs" "$out" php-wasm intervals borrow transfer
+node "$clients/build.mjs" "$out" php-wasm intervals borrow transfer callbacksubtypes
 for route in ordinary reviewed; do
-  for example in intervals borrow transfer; do
+  for example in intervals borrow transfer callbacksubtypes; do
     node "$clients/php-wasm.mjs" "$out/$route/$example/release" "$route" "$example"
   done
 done
@@ -174,6 +174,12 @@ after a failed transfer, a successful transfer, and cleanup. Compare the
 [borrowing results](php-wasm-borrow-evidence.json) with the
 [transfer results](php-wasm-transfer-evidence.json). The parameter names
 come from the public API of each package, not the internal argument slots.
+
+The [callback client](php-callbacksubtypes.php) checks the fallback without
+calling the PHP function. It then tries a bad reply and a valid reply.
+The [callback results](php-wasm-callbacksubtypes-evidence.json) also show
+which argument Lean rejected inside a list passed to a returned function.
+The client corrects the input, calls the same function again, and closes it.
 
 ## Run the npm packages in a browser
 

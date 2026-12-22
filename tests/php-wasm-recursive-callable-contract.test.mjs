@@ -8,6 +8,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import "./helpers/callback-subtype-php-wasm-source-history-tests.mjs";
 import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
+import { parameterNamesKey } from "../src/binding-ir/public-parameters.mjs";
 import { createCompiledPhpWasmModel, generateCompiledPhpWasmLeanAdapters, phpWasmGraphCarrierAbi } from "../src/build/php-wasm-graph-model.mjs";
 import { createNativeCallableGraphDescriptor } from "../src/build/native-callable-graph.mjs";
 import { generateNativeCallableGraphCalls } from "../src/backends/c/native-callable-graph-calls.mjs";
@@ -119,6 +120,24 @@ test("directional PHP-Wasm callbacks carry typed recovery and expose only closur
 	assert.match(files["src/Api.php"], /function with_recovery\(/u);
 	assert.match(files["src/Internal/Native.php"], /'direction' => 'host'/u);
 	assert.match(files["src/Internal/Native.php"], /requires with_recovery\(function, value\)/u);
+});
+
+test("PHP-Wasm pairs checked callback factories with the matching Lean fallback validator", () => {
+	const { ir, host } = structuredCallableDirectionalSubtypeIr();
+	const declaration = ir.declarations.find(fn => fn.name === "callArray");
+	const legacy = generateCallablePhpGraphZendAdapter(ir);
+	assert.doesNotMatch(legacy["src/Api.php"], /class CallArrayInput/u);
+	declaration.source.extensions[parameterNamesKey] = ["values", "handler"];
+	const model = compileCallablePhpGraphZendModel(ir);
+	const files = generateCallablePhpGraphZendAdapter(ir);
+	const callback = model.callbacks.get(host.id);
+	assert.match(files["src/Api.php"], /function call_array\(mixed \$values, mixed \$handler\)/u);
+	assert.match(files["src/Api.php"], /final class CallArrayInput/u);
+	assert.match(files["src/Internal/Native.php"], /self::validateFallback\(\$site\['callback'\]/u);
+	const symbol = model.layout.prefix + "_callback_" + callback.key + "_validate_recovery";
+	assert.ok(files["include/structured-graph.h"].includes(symbol));
+	assert.ok(files["extension/" + model.stem + ".c"].includes(symbol));
+	assert.ok(!legacy["include/structured-graph.h"].includes("_validate_recovery"));
 });
 
 test("Fin-only PHP-Wasm callbacks derive host and closure roles from authenticated export sites", () => {

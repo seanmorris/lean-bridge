@@ -143,7 +143,9 @@ from treating the number as a floating-point value.
 
 Suppose a PHP function has to return a positive integer. You can check a
 fallback value right away. You can’t check the function’s reply until the
-function runs. The native FFI example separates those two decisions:
+function runs. The native FFI and PHP-Wasm packages use the same PHP calls
+for both checks. This example uses `BigInteger` for Lean’s `Nat`, even for
+small numbers like zero and one.
 
 ```php
 <?php
@@ -177,7 +179,11 @@ to make this example return `2`.
 For a function returned by Lean, `validation.closure.argument` identifies
 an input that failed its Lean check. For example, `argument: 0` and
 `path: [1, 'value']` point to the `Some` value at index 1 of
-the first argument. [Run the installed PHP examples](../integrations/guarantees/consumers/README.md#check-callbacks-with-native-php).
+the first argument. Correct that value and you can call the same function
+again. Call `close()` when you’re done with it.
+
+Run the same example in [native PHP](../integrations/guarantees/consumers/README.md#check-callbacks-with-native-php)
+or [PHP-Wasm in Node and Chromium](../integrations/guarantees/consumers/README.md#check-php-wasm-in-node-and-chromium).
 
 ### Let Lean call an application object
 
