@@ -32,6 +32,12 @@ test("named methods omit only the receiver and keep the original borrowing slot"
 	const files = generateJavaScriptPackage(ir);
 	assert.match(files["index.mjs"], /chooseTicket\(current, replacement\)/);
 	assert.match(files["index.d.ts"], /"chooseTicket"\(replacement: TicketValue\): TicketValue/);
+	assert.match(files["index.d.ts"], /Receiver: \{@link Ticket\}/);
+	for(const source of [files["index.d.ts"], files["index.mjs"]])
+	{
+		assert.match(source, /@param current \{@link Ticket\}/);
+		assert.match(source, /@returns \{@link Ticket\}\. Borrowed from replacement; expires with its owner/);
+	}
 	assert.match(files["index.d.ts"], /"chooseTicket", 0 \| "owner1" \| "replacement"/);
 	assert.deepEqual(fn, before);
 });

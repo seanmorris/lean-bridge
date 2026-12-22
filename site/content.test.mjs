@@ -191,7 +191,14 @@ test('Markdown metadata matches generated headings and keeps search text separat
 	assert.doesNotMatch(compiled.code, /from ["'](?:shiki|@mdx-js|node:)/u);
 });
 
-test('raw HTML, images, and non-canonical sources cannot enter compiled modules', async () => {
+test('only reviewed local guide images are allowed', async () => {
+	const result = await compileDocumentationPage('![Parameter help](images/typescript-signature.png)', page, { revision });
+	assert.ok(result.code.includes('../../../assets/typescript-signature.png'));
+	await assert.rejects(compileDocumentationPage('![Remote](https://example.com/typescript-signature.png)',
+		page, { revision }), /not allowlisted/u);
+});
+
+test('raw HTML, private images, and non-canonical sources cannot enter compiled modules', async () => {
 	await assert.rejects(compileDocumentationPage('<script>alert(1)</script>', page, { revision }),
 		/raw HTML/u);
 	await assert.rejects(compileDocumentationPage('![private](../bad-ledge-fill.png)', page, { revision }),

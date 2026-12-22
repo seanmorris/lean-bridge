@@ -392,6 +392,18 @@ node dist/index.js
 
 The program prints `{"sum":"42","empty":true}`. TypeScript resolves declarations from the installed package.
 
+### Read the constraints in your editor
+
+In the [dependent index example](lean/existing-package.md#export-a-direct-value-dependent-fin-parameter), `mirror` counts backward from the last index. With eight positions numbered 0 through 7, `mirror(8n, 2n)` returns `5n`.
+
+Hover over `mirror` to see the [Lean author’s description](../integrations/guarantees/mirror/DependentFin.lean), the source location, and the rule for each argument. These screenshots show Monaco reading the installed `dependentfin` package’s TypeScript declarations. No Lean plugin is required.
+
+![Hovering over mirror shows two bigint arguments, the Lean source location, the return type, and when the call throws.](images/typescript-hover.png)
+
+Move the cursor to the second argument to see its constraint. Both arguments are `bigint` values, so TypeScript also accepts `mirror(8n, 8n)`. The package rejects that call at runtime because the index must be smaller than the bound.
+
+![Signature help highlights the second argument, value, and explains that it must be nonnegative and below bound.](images/typescript-signature.png)
+
 ### Check rejected types
 
 Optionally save `typecheck.ts`:

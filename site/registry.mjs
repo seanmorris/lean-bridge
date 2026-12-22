@@ -298,5 +298,8 @@ export const prerenderPaths = Object.freeze([
 		.map(demo => demo.canonicalPage)
 ]);
 
-// These initial canonical guides contain no images. New assets require review.
-export const documentationImages = Object.freeze({});
+// Only reviewed, local screenshots may appear in the guides.
+export const documentationImages = Object.freeze({
+	'docs/images/typescript-hover.png': { file: 'assets/typescript-hover.png', width: 1452, height: 828 }
+	, 'docs/images/typescript-signature.png': { file: 'assets/typescript-signature.png', width: 1452, height: 632 }
+});

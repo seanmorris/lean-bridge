@@ -1,4 +1,20 @@
-# Read checkout guarantees in TypeScript
+# TypeScript editor help
+
+## Read constraints from a package
+
+New npm builds include JSDoc in the public JavaScript and TypeScript files. The [mirror example](mirror/DependentFin.lean) supplies the hover text through a Lean docstring. The generator gets the rule for `value` from its `Fin bound` type. Changing the docstring does not change the check.
+
+Use the [author setup](../../docs/lean/setup.md) and the [npm build and installation steps](../../docs/lean/first-component.md) with [mirror](mirror) as the Lake project. In a TypeScript consumer, hover over `mirror` and request signature help on `2n`:
+
+```ts
+import { mirror } from "dependentfin";
+
+const i = mirror(8n, 2n);
+```
+
+The [guide screenshots](../../docs/javascript-typescript.md#read-the-constraints-in-your-editor) use Monaco 0.52.2 and the installed declarations. The separate policy example covers generated record links and cleanup. After [installing the policy archives](../../demos/lean-policy/README.md), run `node integrations/guarantees/check-native-help.mjs /path/to/consumer` from the repository root. The script reads TypeScript’s quick info and signature help without an overlay.
+
+## Inspect a specific checkout guarantee
 
 This offline prototype adds hover text to three functions in the [discount package](../../demos/lean-discount/README.md). It leaves the installed files and runtime imports alone. No editor plugin, network access, or Lean installation is required to read the evidence.
 

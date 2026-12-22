@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto';
 import { cp, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { build } from 'vite';
-import { docPages, demos, demoGroups } from '../site/registry.mjs';
+import { docPages, demos, demoGroups, documentationImages } from '../site/registry.mjs';
 import { featuredDemos } from '../site/demo-presentation.mjs';
 import { normalizeBase } from '../site/paths.mjs';
 import { readBuildContext } from '../site/build-context.mjs';
@@ -292,6 +292,14 @@ try
 		, record: await packageRecord()
 	}));
 	await provedExample();
+	for(const [source, image] of Object.entries(documentationImages))
+	{
+		const bytes = await readFile(join(root, source));
+		if(bytes.toString('hex', 0, 8) !== '89504e470d0a1a0a'
+			|| bytes.readUInt32BE(16) !== image.width || bytes.readUInt32BE(20) !== image.height)
+			throw new Error('Check the reviewed PNG dimensions for ' + source);
+		await writeFile(join(scratch, 'static', image.file), bytes);
+	}
 	// Every gallery card shows its demo; a demo without a captured thumbnail cannot be published.
 	for(const { slug } of demos)
 		await cp(join(project, 'thumbnails', slug + '.jpg'), join(assets, 'thumbnails', slug + '.jpg'));

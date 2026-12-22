@@ -21,6 +21,7 @@ import { emitCopiedValidators } from "./copied-validators.mjs";
 import { compileOwnedJavaScriptPackageModel, renderOwnedJavaScriptPackageLayout } from "./owned-package.mjs";
 import { emitJavaScriptDefaults } from "./default-value.mjs";
 import { javascriptSignatures } from "./parameter-names.mjs";
+import { editorComment, editorText } from "./editor-docs.mjs";
 import { javaScriptTaskAbi } from "../../abi/javascript-wasm-tasks.mjs";
 
 const fail = (code, message, details = {}) => {
@@ -119,7 +120,7 @@ const deliveredType = (declaration, typeMap, threaded = false, immediate = false
 };
 
 const docComment = (documentation, extra = []) => {
-	const lines = [documentation.summary, documentation.details, ...extra].filter(Boolean);
+	const lines = [documentation.summary, documentation.details, ...extra].filter(Boolean).map(editorText);
 	return ["/**", ...lines.map(line => ` * ${line}`), " */"].join("\n");
 };
 
@@ -579,7 +580,7 @@ const emitDeclarations = (original, typeMap, threaded = false, immediate) => {
 		{
 			const plan = compileGenericSpecializationV1(ir, declaration.id);
 			const parameter = declaration.parameters[0];
-			output.push(docComment(declaration.documentation));
+			output.push(editorComment(ir, declaration) ?? docComment(declaration.documentation));
 			output.push(`export function ${declaration.name}(${parameter.name}) {`);
 			for(const branch of plan.branches)
 			{
@@ -607,7 +608,7 @@ const emitDeclarations = (original, typeMap, threaded = false, immediate) => {
 			// Do not add "async": it would wrap and lose the native Promise's
 			// cancellation method. Iterator failures occur at next(), not open().
 			const translate = declarationErrors(ir,declaration).length ? ", translateDeclaredError" : "";
-			output.push(docComment(declaration.documentation)
+			output.push(editorComment(ir, declaration) ?? docComment(declaration.documentation)
 				, `export function ${declaration.name}(${declaration.parameters.map(p => p.name).join(", ")}) {`
 				, `  return runtime.invoke(${quote(declaration.id)}, Array.from(arguments)${translate});`, "}", "");
 			exports.push(declaration.name); continue;
@@ -615,7 +616,7 @@ const emitDeclarations = (original, typeMap, threaded = false, immediate) => {
 		const refinements = declarationRefinements(declaration, ir.types);
 		const parameterExpressions = declaration.parameters.map(parameter => parameter.name);
 		const asyncPrefix = declaration.resultMode === "promise" ? "async " : "";
-		output.push(docComment(declaration.documentation));
+		output.push(editorComment(ir, declaration) ?? docComment(declaration.documentation));
 		output.push(
 			`export ${asyncPrefix}function ${declaration.name}(${declaration.parameters.map(parameter => parameter.name).join(", ")}) {`,
 		);
@@ -854,7 +855,7 @@ const emitTypeScript = (original, typeMap, threaded = false, immediate) => {
 	for(const declaration of ir.declarations)
 	{
 		if(consumed.has(declaration.id)) continue;
-		lines.push(docComment(declaration.documentation));
+		lines.push(editorComment(ir, declaration) ?? docComment(declaration.documentation));
 		if(declaration.typeParameters.length > 0)
 		{
 			const plan = compileGenericSpecializationV1(ir, declaration.id);

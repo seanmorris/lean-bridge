@@ -209,6 +209,21 @@ export function rewriteDocumentationLink(value, page, options)
 }
 
 /**
+ * Resolve only reviewed guide images, relative to the route under any Pages base.
+ *
+ * @param value - Image destination in Markdown.
+ * @param page - Registered guide.
+ */
+export function documentationImage(value, page)
+{
+	const target = value && sourceTarget(value, page.source);
+	if(!target || !Object.hasOwn(documentationImages, target))
+		throw new Error('Image is not allowlisted: ' + page.source);
+	const { file, width, height } = documentationImages[target];
+	return { src: path.posix.relative(page.route, '/' + file), width, height };
+}
+
+/**
  * Adds headings and rewrites links while collecting a separate search record.
  *
  * @param page - Registered source page.
@@ -246,12 +261,7 @@ function markdownMetadata(page, options, metadata)
 			}
 			if(node.type === 'image' || node.type === 'imageReference')
 			{
-				const target = node.url && sourceTarget(node.url, page.source);
-				if(!target || !Object.hasOwn(documentationImages, target))
-				{
-					throw new Error(`Image is not allowlisted: ${page.source}`);
-				}
-				node.url = documentationImages[target];
+				node.url = documentationImage(node.url, page).src;
 			}
 			if(node.type === 'link' || node.type === 'definition')
 			{

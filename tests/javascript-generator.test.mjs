@@ -25,6 +25,25 @@ import { JavaScriptProjectionError } from "../src/backends/javascript/projection
 
 const clone = value => structuredClone(value);
 
+test("native help separates authored text, assurance records, and related theorems", () => {
+	const ir = clone(alpha.bindingIr);
+	const fn = ir.declarations.find(item => item.name === "roundTrip");
+	fn.documentation.summary = "π → 你好 */ export const injected = 1; /*\n@deprecated <script> {@link bad} [x](command:run) /tmp/private/file";
+	fn.source.extensions["lean-lang.org/parameter-names"] = ["record"];
+	fn.source.extensions["lean-lang.org/theorem-references"] = ["Alpha.related"];
+	fn.source.extensions["lean-lang.org/source-position"] = { path: "/home/name/Foo.lean", startLine: 2 };
+	const files = generateJavaScriptPackage(ir);
+	for(const output of [files["index.d.ts"], files["index.mjs"]])
+	{
+		assert.match(output, /π → 你好/u);
+		assert.doesNotMatch(output, /@deprecated|<script>|\{@link bad|command:|\/tmp\/|\/home\/|\*\/ export/u);
+		assert.match(output, /@param record \{@link Payload\}/u);
+		assert.match(output, /Related theorems \(references only\): Alpha\.related/u);
+		assert.match(output, /Declared assurance \(unverified\)/u);
+		assert.match(output, /Assumptions: The current POC/u);
+	}
+});
+
 test("JavaScript model and render stages preserve audited package bytes", () => {
 	const model = compileJavaScriptPackageModel(alpha.bindingIr);
 	const files = renderJavaScriptPackageLayout(model);

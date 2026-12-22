@@ -32,7 +32,7 @@ New npm builds use [Lean parameter names](lean/existing-package.md#name-the-argu
 
 The role policy pilot passed 18 checks with a freshly installed npm package.
 
-Other language bindings, editor documentation, and structured rejection details are next. A general command for inspecting a symbol’s evidence is still planned.
+TypeScript now shows [parameter constraints and source locations](javascript-typescript.md#read-the-constraints-in-your-editor) in the editor. Next we’ll connect exported functions to specific theorem statements and their assumptions. Other language bindings, structured rejection details, and an offline command for inspecting a symbol’s evidence are planned.
 
 ### Type conversions
 

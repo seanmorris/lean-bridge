@@ -120,6 +120,10 @@ const LOW_LEVEL_TYPES = Object.freeze([
 	})
 ]);
 
+// Only skip complete, generated JSDoc blocks. An early terminator or a line
+// outside the renderer's layout must leave the code visible to the audit.
+const withoutHelp = source => source.replace(/^\/\*\*\n(?: \*(?!\/)(?:(?!\*\/)[^\n])*\n)* \*\/$/gmu, "");
+
 const namedRuntimeExports = source => {
 	const names = [];
 	const expression = /\bexport\s+(?:async\s+)?(?:class|function|const|let|var)\s+([A-Za-z_$][A-Za-z0-9_$]*)/g;
@@ -137,7 +141,7 @@ const assertGeneratedEntry = (ir, source, expectedExports) => {
 			{ expectedMarker: marker },
 		);
 	}
-	const actual = namedRuntimeExports(source);
+	const actual = namedRuntimeExports(withoutHelp(source));
 	if(JSON.stringify(actual) !== JSON.stringify(expectedExports))
 	{
 		fail("public-export-drift", "index.mjs exports do not match Binding IR", {
@@ -246,7 +250,7 @@ export const auditJavaScriptPackage = (ir, files) => {
 	assertPackageExports(packageManifest);
 
 	forbid(entry, "index.mjs", LOW_LEVEL_SURFACE);
-	forbid(types, "index.d.ts", LOW_LEVEL_TYPES);
+	forbid(withoutHelp(types), "index.d.ts", LOW_LEVEL_TYPES);
 	forbid(documentation, "README.md", LOW_LEVEL_SURFACE);
 	forbid(bindingManifest, "binding-manifest.json", LOW_LEVEL_SURFACE);
 	forbid(packageManifest, "package.json", LOW_LEVEL_SURFACE);

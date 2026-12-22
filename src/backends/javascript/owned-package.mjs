@@ -6,6 +6,7 @@
  */
 import { compileOwnedJavaScriptWasmLayout } from "./owned-wasm-layout.mjs";
 import { javascriptParameterNames } from "./parameter-names.mjs";
+import { editorComment, editorText } from "./editor-docs.mjs";
 import { canonicalizeJsonValue } from "../../binding-ir/canonical.mjs";
 
 const fail = message => { throw Object.assign(new TypeError(message), { code: "owned-javascript-projection" }); };
@@ -13,7 +14,7 @@ const reserved = new Set(("await break case catch class const continue debugger 
 	+ "Array ReadonlyArray Readonly Uint8Array Symbol Promise Object Function Boolean Number String BigInt Map Set WeakMap WeakSet undefined never unknown any boolean number string bigint symbol object").split(" "));
 const json = value => JSON.stringify(value, null, 2) + "\n";
 const named = (type, direction) => type.name + (type.kind === "resource" ? "" : type.kind === "callback" ? direction === "output" ? "Lease" : "" : direction === "input" ? "Input" : "");
-const description = value => `/** ${value.documentation.summary.replaceAll("*/", "* /").replaceAll(/\r?\n/gu, " ")} */`;
+const description = value => `/** ${editorText(value.documentation.summary)} */`;
 const inputs = declaration => [...declaration.receiver ? [{ ...declaration.receiver, name: "receiver" }] : [], ...declaration.parameters];
 // Selectors historically accepted either the slot or its IR name. Never let
 // a public alias redirect an existing selector to another owner.
@@ -124,9 +125,11 @@ const declarations = (ir, anchored = false, ownerTypes = []) => {
 		, "export interface LeanValue<T> {", "  readonly [leanValue]: T;"
 		, "  readonly disposed: boolean;", "  get(): T;", "  dispose(): boolean;"
 		, "  share(): LeanValue<T>;", "  retain(): LeanValue<T>;", "}", "");
-	const members = (type, raw = false) => ir.declarations.filter(fn => fn.owner === type.id && (!raw || (fn.receiver.ownership !== "transfer" && fn.result.lifetime?.scope !== "receiver"))).map(fn => fn.kind === "property"
-		? `  readonly ${JSON.stringify(fn.name)}: ${delivered(fn.result)};`
-		: `  ${JSON.stringify(fn.name)}(${parameters(fn.parameters, "input", fn.result, javascriptParameterNames(fn)?.slice(1))}): ${delivered(fn.result)};`);
+	const members = (type, raw = false) => ir.declarations.filter(fn => fn.owner === type.id && (!raw || (fn.receiver.ownership !== "transfer" && fn.result.lifetime?.scope !== "receiver"))).flatMap(fn => [
+		...[editorComment(ir, fn, true)].filter(Boolean).map(text => "  " + text.replaceAll("\n", "\n  "))
+		, fn.kind === "property"
+			? `  readonly ${JSON.stringify(fn.name)}: ${delivered(fn.result)};`
+			: `  ${JSON.stringify(fn.name)}(${parameters(fn.parameters, "input", fn.result, javascriptParameterNames(fn)?.slice(1))}): ${delivered(fn.result)};`]);
 	if(ownerTypes.length) lines.push("export type LeanOwner<T> = " + ownerTypes.map(id => {
 		const type = definitions.get(id); return `T extends ${named(type, "output")} ? ${type.name}Value : `;
 	}).join("") + "LeanValue<T>;", "");
@@ -164,7 +167,7 @@ const declarations = (ir, anchored = false, ownerTypes = []) => {
 			}
 		}
 	}
-	for(const declaration of ir.declarations) lines.push(description(declaration)
+	for(const declaration of ir.declarations) lines.push(editorComment(ir, declaration) ?? description(declaration)
 		, `export function ${declaration.name}(${parameters(inputs(declaration), "input", declaration.result, javascriptParameterNames(declaration))}): ${delivered(declaration.result)};`, "");
 	if(anchored) for(const declaration of ir.declarations)
 	{
@@ -243,7 +246,7 @@ export const renderOwnedJavaScriptPackageLayout = model => {
 	for(const declaration of ir.declarations)
 	{
 		const args = (javascriptParameterNames(declaration) ?? inputs(declaration).map((_, index) => `arg${index}`)).join(", ");
-		entry.push(description(declaration), `export function ${declaration.name}(${args}) {`
+		entry.push(editorComment(ir, declaration) ?? description(declaration), `export function ${declaration.name}(${args}) {`
 			, `  return runtime.call(${JSON.stringify(declaration.id)}, Array.from(arguments));`, "}", "");
 	}
 	if(anchored) entry.push(copyEntry(ir, receivers));

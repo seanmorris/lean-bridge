@@ -9,7 +9,7 @@ import { createHash } from 'node:crypto';
 import { cp, lstat, mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { demos, docPages, prerenderPaths } from '../site/registry.mjs';
+import { demos, docPages, documentationImages, prerenderPaths } from '../site/registry.mjs';
 import { normalizeBase, withBase } from '../site/paths.mjs';
 import { readBuildContext } from '../site/build-context.mjs';
 
@@ -301,6 +301,8 @@ export async function assembleSite(options = {})
 			await mkdir(dirname(resolve(staging, destination)), { recursive: true });
 			await cp(resolve(client, source), resolve(staging, destination));
 		}
+		for(const [source, image] of Object.entries(documentationImages))
+			await cp(resolve(root, source), resolve(staging, image.file));
 		const routes = {
 			prerender: prerenderPaths
 			, docs: docPages
