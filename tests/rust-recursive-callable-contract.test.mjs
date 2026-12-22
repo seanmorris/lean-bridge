@@ -30,6 +30,19 @@ test("Rust recursive callbacks use authenticated payloads and expose safe typed 
 	assert.match(files["README.md"], /4,096-identity/);
 });
 
+test("Rust callable editor names stay public and do not require unused recovery symbols", () => {
+	const ir = nativeRecursiveCallableReviewedIr();
+	const old = generateCallableRustGraphPackage(ir);
+	for(const fn of ir.declarations)
+		fn.source.extensions["lean-lang.org/parameter-names"] = fn.parameters.map((_, i) => i ? "handler" + i : "type");
+	const files = generateCallableRustGraphPackage(ir);
+	assert.match(files["src/lib.rs"], /pub fn call_recursive\(type_: &Tree, handler1: impl FnMut/u);
+	assert.match(files["src/lib.rs"], /Call the returned function on this thread/u);
+	assert.doesNotMatch(files["src/lib.rs"], /pub mod checked/u);
+	assert.doesNotMatch(files["src/__runtime.rs"], /validate_recovery|callable_graph_error_location/u);
+	assert.equal(files["src/__runtime.rs"], old["src/__runtime.rs"]);
+});
+
 test("Cargo-only recursive callables agree with every selected supported native target", () => {
 	const ir = nativeRecursiveCallableReviewedIr(), expected = compileCallableRustGraphPackageModel(ir).layoutSha256;
 	for(const targets of [["cargo"], ["cargo", "c"], ["cpp", "cargo"], ["pypi", "cargo"], ["cargo", "rubygems"], ["cargo", "nuget"], ["cargo", "maven"], ["cargo", "php-native"], ["cargo", "c", "cpp", "pypi", "rubygems", "nuget", "maven", "php-native"]])

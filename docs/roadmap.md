@@ -93,6 +93,10 @@ shows when Rust can check a transfer without giving up a ticket. A
 [borrowed result](consume/rust.md#borrowed-results) still expires when
 you close its last owner.
 
+The [Rust callback example](consume/rust.md#find-a-rejected-callback-value)
+shows how to tell whether Lean rejected a fallback before a callback
+ran or rejected the value the callback returned.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

@@ -49,7 +49,7 @@ impl<F> LeanClosure<F> {
 }
 ${model.closureSignatures.map(callback => `impl LeanClosure<${callback.signature}> {
     pub fn call(&self, ${parameters(callback)}) -> Result<${callback.result.publicType}, Error> {
-        __runtime::invoke${callback.index}(&self.inner, ${args(callback)})
+        __runtime::invoke${callback.index}(&self.inner, ${args(callback)}${model.locations ? ", None" : ""})
     }
 }`).join("\n")}
 ` : "";

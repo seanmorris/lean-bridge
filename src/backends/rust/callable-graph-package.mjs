@@ -6,6 +6,8 @@
 import { compileCallableRustGraphPackageModel } from "./callable-graph-model.mjs";
 import { rustCallableGraphNative } from "./callable-graph-conversions.mjs";
 import { rustCallablePublic } from "./callables.mjs";
+import { editorOverview } from "../../binding-ir/editor-docs.mjs";
+import { rustCheckErrors, rustDoc } from "./checked.mjs";
 import { copiedRustAssets } from "./copied-assets.mjs";
 import { validateOrdinaryCargoSettings } from "./copied-model.mjs";
 import { cargoPackageMetadata, validatePackageMetadata } from "../../analyze/package-metadata.mjs";
@@ -41,11 +43,74 @@ impl std::error::Error for Error {}
 
 const entries = model => [
 	...model.functions.map(fn => [`call${fn.index}`, fn.symbol, fn.native])
+	, ...model.locations ? [["location", model.prefix + "_callable_graph_error_location", "unsafe extern \"C\" fn(*mut u32) -> *const std::ffi::c_char"]] : []
+	, ...model.recovery ? [...model.callbacks.values()].filter(cb => cb.direction === "host").map(cb => [
+		`validate${cb.index}`
+		, `${model.prefix}_callback_${cb.key}_validate_recovery`
+		, `unsafe extern "C" fn(*const ${cb.result.raw}) -> u32`
+	]) : []
 	, ...[...model.callbacks.values()].filter(cb => cb.direction !== "host").flatMap(cb => [
 		[`owned${cb.index}`, `${model.prefix}_callback_${cb.key}_lease_call`, cb.native]
 		, [`dispose${cb.index}`, `${model.prefix}_callback_${cb.key}_lease_dispose`, 'unsafe extern "C" fn(u64)']
 	])
 ];
+
+const publicCalls = model => {
+	const checked = [], names = new Set(model.functions.map(fn => fn.name));
+	const ordinary = model.functions.map(fn => {
+		const { name, index, parameters, result, declaration } = fn;
+		const host = model.recovery && parameters.some(p => p.value.direction === "host");
+		const signature = parameters.map(({ value }, i) => fn.names[i] + ": " + value.inputType).join(", ");
+		const args = fn.names.join(", "), output = result.publicType;
+		const docs = model.current ? editorOverview(model.ir, declaration, fn.names) : [];
+		if(host)
+		{
+			if(names.has("validate_" + name)) throw new TypeError("Rust callback validator collides with " + name);
+			docs.push("", "Supply a valid fallback with with_recovery. Lean checks the fallback before the callback runs.");
+			const refs = parameters.map(({ value }, i) =>
+				fn.names[i] + ": " + (value.signature ? "&" : "") + value.inputType).join(", ");
+			checked.push(`    /// Check the inputs and fallback without running the callback.
+    pub fn validate_${name}(${refs}) -> Result<(), CheckError> {
+        __runtime::probe${index}(${args})
+    }
+    /// Call [super::${name}] once and distinguish a rejected fallback from a rejected reply.
+    pub fn ${name}(${signature}) -> Result<${output}, CheckError> {
+        diagnose(|issue| __runtime::call${index}(${args}, Some(issue)))
+    }`);
+		}
+		if(model.current && result.signature) docs.push("", "Call the returned function on this thread. Use close() or let it drop when you’re done.");
+		const comment = model.current ? docs.map(rustDoc).join("\n") : "/// Lean export: " + declaration.id + ".";
+		return `${comment}
+pub fn ${name}(${signature}) -> Result<${output}, Error> {
+    __runtime::call${index}(${args}${host ? ", None" : ""})
+}
+`;
+	}).join("\n");
+	if(!model.locations && !model.recovery) return ordinary;
+	if(model.locations) for(const cb of model.closureSignatures)
+	{
+		const params = cb.parameters.map((p, i) => `arg${i}: ${p.inputType}`).join(", ");
+		const args = cb.parameters.map((_, i) => `arg${i}`).join(", ");
+		checked.push(`    impl LeanClosure<${cb.signature}> {
+        /// Report which argument Lean rejected. The closure stays open for another call.
+        pub fn call_checked(&self, ${params}) -> Result<${cb.result.publicType}, CheckError> {
+            diagnose(|issue| __runtime::invoke${cb.index}(&self.inner, ${args}, Some(issue)))
+        }
+    }`);
+	}
+	return ordinary + `
+/// Check fallback values and report the location of refused inputs.
+pub mod checked {
+    use super::*;
+${rustCheckErrors}
+    fn diagnose<T>(call: impl FnOnce(&mut Option<CheckError>) -> Result<T, Error>) -> Result<T, CheckError> {
+        let mut issue = None;
+        call(&mut issue).map_err(|error| issue.unwrap_or(CheckError::Bridge(error)))
+    }
+${checked.join("\n")}
+}
+`;
+};
 
 const nativeSource = model => `${model.generated.source}
 #[path = "assets.rs"] mod assets;
@@ -113,11 +178,7 @@ pub struct WithRecovery<F, R> { function: F, recovery: R }
 pub fn with_recovery<F, R>(function: F, recovery: R) -> WithRecovery<F, R> { WithRecovery { function, recovery } }
 ` : ""}\
 `;
-	files["src/lib.rs"] = lib + rustCallablePublic(model) + model.functions.map(fn => `/// Lean export: ${fn.declaration.id}.
-pub fn ${fn.name}(${fn.parameters.map(({value},i)=>`arg${i}: ${value.inputType}`).join(', ')}) -> Result<${fn.result.publicType}, Error> {
-    __runtime::call${fn.index}(${fn.parameters.map((_,i)=>`arg${i}`).join(', ')})
-}
-`).join('\n');
+	files["src/lib.rs"] = lib + rustCallablePublic(model) + publicCalls(model);
 	files["src/__runtime.rs"] = nativeSource(model);
 	files["src/assets.rs"] = copiedRustAssets(evidence);
 	files["Cargo.toml"] = `[package]\nname = "${name}"\nversion = "${version}"\nedition = "2021"\nrust-version = "1.90"\n${cargoPackageMetadata({ description: "Compiled Lean API with recursive copied values and owned closures", ...validatePackageMetadata(settings.metadata ?? {}) })}\nreadme = "README.md"\ninclude = ["src/**", "native/**", "lean-bridge/**", "README.md", "Cargo.lock", "binding-manifest.json"]\n\n[dependencies]\nnum-bigint = "=0.4.6"\nsha2 = "=0.10.9"\n`;

@@ -67,7 +67,7 @@ const editorRule = rule => {
 	return { ...rule, arguments: rule.arguments?.map(editorRule) };
 };
 
-const api = String.raw`
+export const rustCheckErrors = String.raw`
     /// One step from a function argument to the rejected value.
     #[derive(Debug, Clone, PartialEq, Eq)]
     pub enum PathPart { Field(String), Index(usize) }
@@ -215,7 +215,7 @@ ${inputs.map((v, i) => `    let input${i} = to${v.index}(&arg${i}, &mut scope)?;
 /// Validate copied arguments without running the operation.
 pub mod checked {
     use super::*;
-${api}
+${rustCheckErrors}
 ${types.join("\n\n")}
 }
 `

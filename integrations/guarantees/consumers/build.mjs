@@ -37,9 +37,10 @@ const read = async path => JSON.parse(await readFile(path, "utf8"));
 const examples = ["intervals", "callbacksubtypes", ...Object.keys(owned)];
 const handoff = process.argv[4] === "--handoff-only";
 const selected = handoff ? process.argv.slice(5) : process.argv.length > 4 ? process.argv.slice(4) : examples;
-if(handoff && (target !== "cargo" || !selected.length || selected.includes("callbacksubtypes")))
-	throw new TypeError("Use --handoff-only with cargo and explicit intervals, borrow, or transfer examples");
+if(handoff && (target !== "cargo" || !selected.length))
+	throw new TypeError("Use --handoff-only with cargo and explicit examples");
 if(selected.some(name => !examples.includes(name))) throw new TypeError("Unknown example");
+let callbackIr;
 for(const route of ["ordinary", "reviewed"])
 {
 	for(const name of selected)
@@ -72,9 +73,9 @@ for(const route of ["ordinary", "reviewed"])
 			if(reviewed)
 			{
 				const source = join(root, "ordinary", name, "release");
-				review = callbackSubtypeReviewedIr(target === "php-wasm"
+				review = callbackSubtypeReviewedIr(callbackIr ?? (target === "php-wasm"
 					? (await read(join(source, "php-wasm/component/model.json"))).bindingIr
-					: await read(join(source, target === "npm" ? "bundle/binding/binding-ir.json" : "native/component/binding-ir.json")));
+					: await read(join(source, target === "npm" ? "bundle/binding/binding-ir.json" : "native/component/binding-ir.json"))));
 			}
 			if(reviewed && target !== "npm")
 				for(const declaration of review.declarations)
@@ -116,6 +117,8 @@ for(const route of ["ordinary", "reviewed"])
 				const source = join(stage, "release");
 				await buildCanonicalProject({ projectRoot, outputRoot: source, targets: [target] });
 				await retainPackageSetEvidence(source, outputRoot);
+				if(!reviewed && name === "callbacksubtypes")
+					callbackIr = await read(join(source, "native/component/binding-ir.json"));
 			}
 			finally
 			{

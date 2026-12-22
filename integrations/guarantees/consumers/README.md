@@ -225,6 +225,20 @@ and sending a ticket to another thread. Compare both builds with the
 [borrow results](rust-borrow-evidence.json) and
 [transfer results](rust-transfer-evidence.json).
 
+## Check a Rust callback and a returned function
+
+```sh
+node integrations/guarantees/consumers/build.mjs build/rust-callbacks cargo --handoff-only callbacksubtypes
+node integrations/guarantees/consumers/rust.mjs build/rust-callbacks callbacksubtypes
+```
+
+The [client](callbacksubtypes.rs) checks the fallback before the callback
+runs. It then tries a bad reply once per API, distinguishes the application’s
+own error from a rejected reply, and corrects a bad argument to a returned
+function. The [recorded results](rust-callbacksubtypes-evidence.json) include
+the guide example and the expected compiler errors. Both installations also
+run the [original 17 checks](../../../tests/fixtures/callback-subtype-consumers/rust.rs).
+
 ## Check intervals in Java and Kotlin
 
 Use JDK 22, Kotlin 2.2.0, and Maven. Set `LEAN_BRIDGE_CONSUMER_MAVEN_FEED`

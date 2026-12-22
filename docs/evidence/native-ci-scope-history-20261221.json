@@ -824,7 +824,7 @@
       "previousSha256": "4c767f974613b27914d592351015450c2b961beac5776ff48fd53b2d6842f782"
     },
     {
-      "currentSha256": "422455fd6385714eec9af5f675a03c74b13d90a847b9043a4086fe151a845ef3",
+      "currentSha256": "d047cad6d9f197bf77a12447f32acda17db08b26b8000f6c9c76d7c3c1e13edf",
       "edits": [
         {
           "current": "### Check an interval before calculating its width\n\nSuppose someone enters 10 as the lower endpoint and 3 as the upper one.\nBoth numbers fit in a `BigUint`. The problem is their order. The\n`intervals` example crate lets you check the pair before you calculate\nanything:\n\n```rust\nuse intervals::{Interval, checked::{CheckError, WidthInput}};\n\nfn main() -> Result<(), Box<dyn std::error::Error>> {\n    let range = Interval { lo: 3u32.into(), hi: 10u32.into() };\n    match WidthInput::try_new(&range) {\n        Ok(input) => println!(\"Width: {}\", input.call()?),\n        Err(CheckError::Rejected { code, path, .. }) => println!(\"{code}: {path:?}\"),\n        Err(CheckError::Bridge(error)) => return Err(error.into()),\n    }\n    Ok(())\n}\n```\n\nThis prints `Width: 7`. Swap the endpoints and you get the code\n`interval.reversed` and the field `hi`. For a table of intervals,\n`WidthsInput::try_new(&rows)` can report `[Index(1), Index(2), Field(\"hi\")]`:\nthe upper endpoint in the second row, third column. Indexes start at zero.\nIf the library fails to load, handle the bridge error separately. Changing\nthe endpoints won’t fix it.\n\n`WidthInput` borrows the interval. Rust prevents edits or moves while you\nstill need that borrow. Calling `input.call()` runs the ordinary function\nwith the original endpoints and checks them again. If you don’t need a\nseparate check, call `intervals::width(&range)` directly.\n\nOpen `width` in Rustdoc. The list under **Building** describes what Lean\nproved about accepting and preserving the endpoints. The **Calling** entry\ndescribes the width calculation. See the [installed Rust example](../../integrations/guarantees/consumers/intervals.rs)\nfor both failure and recovery. These input types are generated for copied\narguments with a validation entry point, not for callbacks or live handles.\n\n",
@@ -840,6 +840,11 @@
           "current": "The [borrow client](../../integrations/guarantees/consumers/borrow.rs)\nchecks a view, closes its last owner, and then tries to read the view.\nThe read returns `Error::Closed`. The earlier check didn’t extend the\nview’s lifetime. Rustdoc names the argument that keeps each result alive.\nYou can’t transfer that owner in the same call that borrows from it,\neven through another view.\n\n",
           "previous": "",
           "start": 41189
+        },
+        {
+          "current": "#### Find a rejected callback value\n\nIn the [Rust callback example](../../integrations/guarantees/consumers/callbacksubtypes.rs),\nLean expects a positive number. There are two places you can give it\nzero: the fallback you supply up front or the reply your callback returns.\nThe checked API tells you which one failed.\n\n```rust\nuse callbacksubtypes::{checked, with_recovery, BigUint};\n\nfn main() -> Result<(), checked::CheckError> {\n    let reply = |_: BigUint| Ok(0u32.into());\n    let callback = with_recovery(reply, 1u32.into());\n    checked::validate_call_host(&callback)?; // Checks the fallback, not the reply.\n    match checked::call_host(callback) {\n        Err(checked::CheckError::Rejected { code, .. }) => println!(\"{code}\"),\n        Err(error) => return Err(error),\n        Ok(value) => println!(\"{value}\"),\n    }\n    Ok(())\n}\n```\n\nThis prints `validation.callback.result`. Change the fallback to zero\nand the first check returns `validation.callback.recovery` without\nrunning the callback. You can skip that first check if you’re ready to\nmake the call. An error returned by your own code stays inside\n`CheckError::Bridge`.\n\nFor a function returned by Lean, use `call_checked`. If the second item\nin a list is `Some(0)`, the example reports `validation.closure.argument`\nat argument 0 with the path `[Index(1), Field(\"value\")]`. Indexes start\nat zero. Correct the item and use the same function again.\n\n",
+          "previous": "",
+          "start": 59504
         }
       ],
       "path": "docs/consume/rust.md",
@@ -1064,7 +1069,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "be24219d7f55385240dc846956a5d868de03084773c573714e20fda7cfc93ff0",
+      "currentSha256": "f1ccaf5d52700b6db89e6c4117744e9002dd301a8e8c1c92347ff4be39656afe",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -1222,7 +1227,7 @@
           "start": 61194
         },
         {
-          "current": "          \"sha256\": \"666c2ab16523f4f940a9adcd9c5104731735af82bae9cc3076ecbe9ebea6cf15\"\n",
+          "current": "          \"sha256\": \"61a2d9493841106b00ff7decd921e629e600e9448181167fc25b35b1a27449cd\"\n",
           "previous": "          \"sha256\": \"a5ade1f4a0a053ae4e8887fcc5ef36e2e81a20131ed0a72e9475682a41d7f0c2\"\n",
           "start": 65219
         },
@@ -1327,7 +1332,7 @@
           "start": 83594
         },
         {
-          "current": "          \"sha256\": \"666c2ab16523f4f940a9adcd9c5104731735af82bae9cc3076ecbe9ebea6cf15\"\n",
+          "current": "          \"sha256\": \"61a2d9493841106b00ff7decd921e629e600e9448181167fc25b35b1a27449cd\"\n",
           "previous": "          \"sha256\": \"a5ade1f4a0a053ae4e8887fcc5ef36e2e81a20131ed0a72e9475682a41d7f0c2\"\n",
           "start": 86127
         },
@@ -1432,7 +1437,7 @@
           "start": 100797
         },
         {
-          "current": "          \"sha256\": \"666c2ab16523f4f940a9adcd9c5104731735af82bae9cc3076ecbe9ebea6cf15\"\n",
+          "current": "          \"sha256\": \"61a2d9493841106b00ff7decd921e629e600e9448181167fc25b35b1a27449cd\"\n",
           "previous": "          \"sha256\": \"a5ade1f4a0a053ae4e8887fcc5ef36e2e81a20131ed0a72e9475682a41d7f0c2\"\n",
           "start": 101977
         },
@@ -1537,7 +1542,7 @@
           "start": 117090
         },
         {
-          "current": "          \"sha256\": \"666c2ab16523f4f940a9adcd9c5104731735af82bae9cc3076ecbe9ebea6cf15\"\n",
+          "current": "          \"sha256\": \"61a2d9493841106b00ff7decd921e629e600e9448181167fc25b35b1a27449cd\"\n",
           "previous": "          \"sha256\": \"a5ade1f4a0a053ae4e8887fcc5ef36e2e81a20131ed0a72e9475682a41d7f0c2\"\n",
           "start": 117578
         },
@@ -1942,7 +1947,7 @@
           "start": 222557
         },
         {
-          "current": "          \"sha256\": \"422455fd6385714eec9af5f675a03c74b13d90a847b9043a4086fe151a845ef3\"\n",
+          "current": "          \"sha256\": \"d047cad6d9f197bf77a12447f32acda17db08b26b8000f6c9c76d7c3c1e13edf\"\n",
           "previous": "          \"sha256\": \"b4f6805a14b6127bea1ebb6373d955f97cfface3fd6a1567380dc081d2b7bf79\"\n",
           "start": 222707
         },
@@ -2312,7 +2317,7 @@
           "start": 349302
         },
         {
-          "current": "          \"sha256\": \"666c2ab16523f4f940a9adcd9c5104731735af82bae9cc3076ecbe9ebea6cf15\"\n",
+          "current": "          \"sha256\": \"61a2d9493841106b00ff7decd921e629e600e9448181167fc25b35b1a27449cd\"\n",
           "previous": "          \"sha256\": \"a5ade1f4a0a053ae4e8887fcc5ef36e2e81a20131ed0a72e9475682a41d7f0c2\"\n",
           "start": 349795
         },
@@ -3172,7 +3177,7 @@
           "start": 554438
         },
         {
-          "current": "          \"sha256\": \"666c2ab16523f4f940a9adcd9c5104731735af82bae9cc3076ecbe9ebea6cf15\"\n",
+          "current": "          \"sha256\": \"61a2d9493841106b00ff7decd921e629e600e9448181167fc25b35b1a27449cd\"\n",
           "previous": "          \"sha256\": \"a5ade1f4a0a053ae4e8887fcc5ef36e2e81a20131ed0a72e9475682a41d7f0c2\"\n",
           "start": 554931
         },
@@ -3577,7 +3582,7 @@
           "start": 643482
         },
         {
-          "current": "          \"sha256\": \"666c2ab16523f4f940a9adcd9c5104731735af82bae9cc3076ecbe9ebea6cf15\"\n",
+          "current": "          \"sha256\": \"61a2d9493841106b00ff7decd921e629e600e9448181167fc25b35b1a27449cd\"\n",
           "previous": "          \"sha256\": \"a5ade1f4a0a053ae4e8887fcc5ef36e2e81a20131ed0a72e9475682a41d7f0c2\"\n",
           "start": 643975
         },
@@ -4027,7 +4032,7 @@
           "start": 771448
         },
         {
-          "current": "          \"sha256\": \"666c2ab16523f4f940a9adcd9c5104731735af82bae9cc3076ecbe9ebea6cf15\"\n",
+          "current": "          \"sha256\": \"61a2d9493841106b00ff7decd921e629e600e9448181167fc25b35b1a27449cd\"\n",
           "previous": "          \"sha256\": \"a5ade1f4a0a053ae4e8887fcc5ef36e2e81a20131ed0a72e9475682a41d7f0c2\"\n",
           "start": 777917
         },
@@ -4687,7 +4692,7 @@
           "start": 1034341
         },
         {
-          "current": "          \"sha256\": \"666c2ab16523f4f940a9adcd9c5104731735af82bae9cc3076ecbe9ebea6cf15\"\n",
+          "current": "          \"sha256\": \"61a2d9493841106b00ff7decd921e629e600e9448181167fc25b35b1a27449cd\"\n",
           "previous": "          \"sha256\": \"a5ade1f4a0a053ae4e8887fcc5ef36e2e81a20131ed0a72e9475682a41d7f0c2\"\n",
           "start": 1038873
         },
@@ -4817,7 +4822,7 @@
           "start": 1087100
         },
         {
-          "current": "          \"sha256\": \"666c2ab16523f4f940a9adcd9c5104731735af82bae9cc3076ecbe9ebea6cf15\"\n",
+          "current": "          \"sha256\": \"61a2d9493841106b00ff7decd921e629e600e9448181167fc25b35b1a27449cd\"\n",
           "previous": "          \"sha256\": \"a5ade1f4a0a053ae4e8887fcc5ef36e2e81a20131ed0a72e9475682a41d7f0c2\"\n",
           "start": 1087891
         },
@@ -5292,7 +5297,7 @@
           "start": 1198659
         },
         {
-          "current": "          \"sha256\": \"666c2ab16523f4f940a9adcd9c5104731735af82bae9cc3076ecbe9ebea6cf15\"\n",
+          "current": "          \"sha256\": \"61a2d9493841106b00ff7decd921e629e600e9448181167fc25b35b1a27449cd\"\n",
           "previous": "          \"sha256\": \"a5ade1f4a0a053ae4e8887fcc5ef36e2e81a20131ed0a72e9475682a41d7f0c2\"\n",
           "start": 1200702
         },
@@ -5427,7 +5432,22 @@
           "start": 1231203
         },
         {
-          "current": "          \"sha256\": \"666c2ab16523f4f940a9adcd9c5104731735af82bae9cc3076ecbe9ebea6cf15\"\n",
+          "current": "          \"sha256\": \"47543410edbfaeb4f928ecf9941f7d01411faddbf1260ac6d6abbd5eaf2a5b6f\"\n",
+          "previous": "          \"sha256\": \"8226ed342c4c5e49a68ff7b8ac2cf7a3f51bda514a677b1c14bda78d8b5b716d\"\n",
+          "start": 1231708
+        },
+        {
+          "current": "          \"sha256\": \"e6c49644e6a8d4efe65434b4a3b4692426ecb976efaac135684b19848437b019\"\n",
+          "previous": "          \"sha256\": \"dd86c88b770fe343f42cd2580bc1122c2afbc273049ceb1d825f8ab0b78ee9fb\"\n",
+          "start": 1231880
+        },
+        {
+          "current": "          \"sha256\": \"bae2d034d5d05710c214138eab0f600314c3087ad56ba498c7b54a4b27a29e16\"\n",
+          "previous": "          \"sha256\": \"e765ca297a43b6585d5ac0baebf6ddf38502f5f4b60eb20afac1414210efe400\"\n",
+          "start": 1232054
+        },
+        {
+          "current": "          \"sha256\": \"61a2d9493841106b00ff7decd921e629e600e9448181167fc25b35b1a27449cd\"\n",
           "previous": "          \"sha256\": \"a5ade1f4a0a053ae4e8887fcc5ef36e2e81a20131ed0a72e9475682a41d7f0c2\"\n",
           "start": 1232215
         },
@@ -5475,6 +5495,11 @@
           "current": "          \"sha256\": \"16e11045ffe6db0d7de7d6c89d9f5c7ddac2c97b59bd1eef947f00b408de442d\"\n",
           "previous": "          \"sha256\": \"bc8b7f9413fa038b4d91d00b0970d4211ee1187592b0c61b7a5213df03a8251f\"\n",
           "start": 1247325
+        },
+        {
+          "current": "          \"sha256\": \"9626fc6637b9f984751c9662b7f0da6c172a44110e5c431bd938efd35c1fab09\"\n",
+          "previous": "          \"sha256\": \"0f0d59de072f511d49c034eb26b7a5fcede967d8f366620fe8f5dd5fc1576737\"\n",
+          "start": 1248857
         },
         {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
@@ -5567,7 +5592,7 @@
           "start": 1261485
         },
         {
-          "current": "          \"sha256\": \"666c2ab16523f4f940a9adcd9c5104731735af82bae9cc3076ecbe9ebea6cf15\"\n",
+          "current": "          \"sha256\": \"61a2d9493841106b00ff7decd921e629e600e9448181167fc25b35b1a27449cd\"\n",
           "previous": "          \"sha256\": \"a5ade1f4a0a053ae4e8887fcc5ef36e2e81a20131ed0a72e9475682a41d7f0c2\"\n",
           "start": 1264706
         },
@@ -5610,6 +5635,11 @@
           "current": "          \"sha256\": \"16e11045ffe6db0d7de7d6c89d9f5c7ddac2c97b59bd1eef947f00b408de442d\"\n",
           "previous": "          \"sha256\": \"bc8b7f9413fa038b4d91d00b0970d4211ee1187592b0c61b7a5213df03a8251f\"\n",
           "start": 1280257
+        },
+        {
+          "current": "          \"sha256\": \"9626fc6637b9f984751c9662b7f0da6c172a44110e5c431bd938efd35c1fab09\"\n",
+          "previous": "          \"sha256\": \"0f0d59de072f511d49c034eb26b7a5fcede967d8f366620fe8f5dd5fc1576737\"\n",
+          "start": 1282660
         },
         {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
@@ -5707,7 +5737,7 @@
           "start": 1294606
         },
         {
-          "current": "          \"sha256\": \"666c2ab16523f4f940a9adcd9c5104731735af82bae9cc3076ecbe9ebea6cf15\"\n",
+          "current": "          \"sha256\": \"61a2d9493841106b00ff7decd921e629e600e9448181167fc25b35b1a27449cd\"\n",
           "previous": "          \"sha256\": \"a5ade1f4a0a053ae4e8887fcc5ef36e2e81a20131ed0a72e9475682a41d7f0c2\"\n",
           "start": 1299486
         },
@@ -5837,6 +5867,11 @@
           "start": 1347627
         },
         {
+          "current": "          \"sha256\": \"9626fc6637b9f984751c9662b7f0da6c172a44110e5c431bd938efd35c1fab09\"\n",
+          "previous": "          \"sha256\": \"0f0d59de072f511d49c034eb26b7a5fcede967d8f366620fe8f5dd5fc1576737\"\n",
+          "start": 1348681
+        },
+        {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "previous": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
           "start": 1351422
@@ -5947,6 +5982,11 @@
           "start": 1369332
         },
         {
+          "current": "          \"sha256\": \"9626fc6637b9f984751c9662b7f0da6c172a44110e5c431bd938efd35c1fab09\"\n",
+          "previous": "          \"sha256\": \"0f0d59de072f511d49c034eb26b7a5fcede967d8f366620fe8f5dd5fc1576737\"\n",
+          "start": 1371061
+        },
+        {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "previous": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
           "start": 1373959
@@ -6030,6 +6070,11 @@
           "current": "          \"sha256\": \"5909b0f318a99868c1997af89bf9de9fc8e76929a9b1ca3ba016ba405dad1a5f\"\n",
           "previous": "          \"sha256\": \"48326b31b12f4f265adf0cd52a71b8506f6b9bc868999ef3969406d4e1d11df4\"\n",
           "start": 1388377
+        },
+        {
+          "current": "          \"sha256\": \"9626fc6637b9f984751c9662b7f0da6c172a44110e5c431bd938efd35c1fab09\"\n",
+          "previous": "          \"sha256\": \"0f0d59de072f511d49c034eb26b7a5fcede967d8f366620fe8f5dd5fc1576737\"\n",
+          "start": 1390953
         },
         {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
@@ -8607,6 +8652,16 @@
           "start": 53281603
         },
         {
+          "current": "          \"sha256\": \"47543410edbfaeb4f928ecf9941f7d01411faddbf1260ac6d6abbd5eaf2a5b6f\"\n",
+          "previous": "          \"sha256\": \"8226ed342c4c5e49a68ff7b8ac2cf7a3f51bda514a677b1c14bda78d8b5b716d\"\n",
+          "start": 53284319
+        },
+        {
+          "current": "          \"sha256\": \"bae2d034d5d05710c214138eab0f600314c3087ad56ba498c7b54a4b27a29e16\"\n",
+          "previous": "          \"sha256\": \"e765ca297a43b6585d5ac0baebf6ddf38502f5f4b60eb20afac1414210efe400\"\n",
+          "start": 53284493
+        },
+        {
           "current": "          \"sha256\": \"16e11045ffe6db0d7de7d6c89d9f5c7ddac2c97b59bd1eef947f00b408de442d\"\n",
           "previous": "          \"sha256\": \"bc8b7f9413fa038b4d91d00b0970d4211ee1187592b0c61b7a5213df03a8251f\"\n",
           "start": 53285016
@@ -8690,6 +8745,11 @@
           "current": "          \"sha256\": \"9a4a78d517bc0ac58bddbc542656fbea204b8eedf029dafabbfb3fbb57b0ebc9\"\n",
           "previous": "          \"sha256\": \"c72267a73464c93496cca0d3b56054e7b5b031cd17d8b1d683e33b7a0702b49b\"\n",
           "start": 73551676
+        },
+        {
+          "current": "          \"sha256\": \"bae2d034d5d05710c214138eab0f600314c3087ad56ba498c7b54a4b27a29e16\"\n",
+          "previous": "          \"sha256\": \"e765ca297a43b6585d5ac0baebf6ddf38502f5f4b60eb20afac1414210efe400\"\n",
+          "start": 74241265
         },
         {
           "current": "          \"sha256\": \"7b07add51b8903999b1233bc1965c49f3cb987e785e23b4d041369c745c13d17\"\n",
@@ -11165,7 +11225,128 @@
       "previousSha256": "01a1734d2d1ee3df73729b33da9a780804c53aaab134e3d200cc65e44e2c2599"
     },
     {
-      "currentSha256": "666c2ab16523f4f940a9adcd9c5104731735af82bae9cc3076ecbe9ebea6cf15",
+      "currentSha256": "47543410edbfaeb4f928ecf9941f7d01411faddbf1260ac6d6abbd5eaf2a5b6f",
+      "edits": [
+        {
+          "current": "const location = String.raw`\nfn rejected_closure(runtime: &GraphNative, arity: usize) -> Option<checked::CheckError> {\n    use checked::{CheckError, PathPart};\n    let mut argument = 0;\n    // The adapter owns this diagnostic until the next call on this thread.\n    let raw = unsafe { (runtime.location)(&mut argument) };\n    if raw.is_null() { return None; }\n    let invalid = Some(CheckError::Bridge(Error::InvalidNative));\n    let argument = argument as usize;\n    if argument >= arity { return invalid; }\n    let Ok(mut text) = unsafe { std::ffi::CStr::from_ptr(raw) }.to_str() else { return invalid; };\n    if text.len() > 16384 { return invalid; }\n    let mut path = Vec::new();\n    while !text.is_empty() {\n        if let Some(rest) = text.strip_prefix('?') {\n            path.push(PathPart::Field(\"value\".into()));\n            text = rest;\n        } else if let Some(rest) = text.strip_prefix('[') {\n            let Some((digits, tail)) = rest.split_once(']') else { return invalid; };\n            if !digits.bytes().all(|b| b.is_ascii_digit()) { return invalid; }\n            let Ok(index) = digits.parse() else { return invalid; };\n            path.push(PathPart::Index(index));\n            text = tail;\n        } else if let Some(rest) = text.strip_prefix('.') {\n            let end = rest.find(['.', '?', '[', ']']).unwrap_or(rest.len());\n            if end == 0 { return invalid; }\n            let field = &rest[..end];\n            if field.bytes().all(|b| b.is_ascii_digit()) {\n                let Ok(index) = field.parse() else { return invalid; };\n                path.push(PathPart::Index(index));\n            } else { path.push(PathPart::Field(field.into())); }\n            text = &rest[end..];\n        } else { return invalid; }\n    }\n    Some(CheckError::Rejected { code: \"validation.closure.argument\".into(), argument, path, bound: None })\n}\n`;\n\nconst rejection = (site, argument) => `checked::CheckError::Rejected {\n            code: \"validation.callback.${site}\".into(), argument: ${argument},\n            path: vec![checked::PathPart::Field(\"${site}\".into())], bound: None,\n        }`;\n\nconst trampoline = (callback, track) => {\n",
+          "previous": "const trampoline = callback => {\n",
+          "start": 3281
+        },
+        {
+          "current": "${track ? \"    argument: usize, last: &'a std::cell::Cell<usize>,\\n\" : \"\"}\\\n",
+          "previous": "",
+          "start": 5859
+        },
+        {
+          "current": "${track ? \"    context.last.set(context.argument);\\n\" : \"\"}\\\n",
+          "previous": "",
+          "start": 6436
+        },
+        {
+          "current": "const call = (name, parameters, result, symbol, { lease = false, recovery, locations, index }) => {\n",
+          "previous": "const call = (name, parameters, result, symbol, { lease = false } = {}) => {\n",
+          "start": 7919
+        },
+        {
+          "current": "\tconst host = node => node.direction === \"host\";\n\tconst diagnose = lease ? locations : recovery && parameters.some(host);\n\tconst slot = diagnose ? [ \"issue: Option<&mut Option<checked::CheckError>>\" ] : [];\n",
+          "previous": "",
+          "start": 8111
+        },
+        {
+          "current": "\t\treturn `    let context${i} = Context${node.index} { ${diagnose && host(node) ? `argument: ${i}, last: &last, ` : \"\"}function: std::cell::RefCell::new(&mut ${callableValue}), state: &state };${recovery}\n",
+          "previous": "\t\treturn `    let context${i} = Context${node.index} { function: std::cell::RefCell::new(&mut ${callableValue}), state: &state };${recovery}\n",
+          "start": 9111
+        },
+        {
+          "current": "\tconst fallback = render => parameters.map((node, i) => host(node) ? render(node, i) : \"\").filter(Boolean).join(\"\\n\");\n\tconst probe = diagnose && !lease ? `pub(super) fn probe${index}(${parameters.map((node, i) => `arg${i}: ${callable(node) ? \"&\" : \"\"}${node.inputType}`).join(\", \")}) -> Result<(), checked::CheckError> {\n    let mut budget = GraphBudget::new();\n${parameters.map(preflight).filter(Boolean).join('\\n')}\n    let runtime = graph_runtime()?;\n    callable_status(unsafe { (runtime.lifecycle.initialize)() }, runtime)?;\n    let mut scope = GraphScope::new(budget);\n${fallback((node, i) => `    let value = graph_to${node.result.index}(&arg${i}.recovery, &mut scope).map_err(graph_error)?;\n    let status = unsafe { (runtime.validate${node.index})(&value) };\n    if status == 10 { return Err(${rejection(\"recovery\", i)}); }\n    callable_status(status, runtime)?;`)}\n    Ok(())\n}\n` : \"\";\n\tconst report = !diagnose ? \"\" : lease ? `    if let Some(issue) = issue {\n        if status == 1 { *issue = rejected_closure(runtime, ${parameters.length}); }\n    }\n` : `    if let Some(issue) = issue {\n        if status == 10 {\n            *issue = Some(${rejection(\"result\", \"last.get()\")});\n        } else if status == 1 {\n${fallback((node, i) => `            if issue.is_none() && unsafe { (runtime.validate${node.index})(&recovery${i}) } == 10 {\n                *issue = Some(${rejection(\"recovery\", i)});\n            }`)}\n        }\n    }\n`;\n\treturn `${probe}pub(super) fn ${name}(${[...lease ? [\"lease: &Lease\"] : [], ...parameters.map((node, i) => `${callable(node) ? \"mut \" : \"\"}arg${i}: ${node.inputType}`), ...slot].join(\", \")}) -> Result<${result.publicType}, Error> {\n${diagnose && !lease ? \"    let last = std::cell::Cell::new(0);\\n\" : \"\"}\\\n",
+          "previous": "\treturn `pub(super) fn ${name}(${[...lease ? [\"lease: &Lease\"] : [], ...parameters.map((node, i) => `${callable(node) ? \"mut \" : \"\"}arg${i}: ${node.inputType}`)].join(\", \")}) -> Result<${result.publicType}, Error> {\n",
+          "start": 9538
+        },
+        {
+          "current": "${report}    callable_status(status, runtime)?;\n",
+          "previous": "    callable_status(status, runtime)?;\n",
+          "start": 12588
+        },
+        {
+          "current": "\t+ (model.locations ? location : \"\")\n\t+ [...model.callbacks.values()].map(cb => trampoline(cb, model.recovery && cb.direction === \"host\")).join(\"\\n\")\n\t+ model.functions.map(fn => call(`call${fn.index}`, fn.parameters.map(site => site.value), fn.result, `call${fn.index}`, { recovery: model.recovery, index: fn.index })).join(\"\\n\")\n\t+ model.closureSignatures.map(callback => call(`invoke${callback.index}`, callback.parameters, callback.result, callback.native, { lease: true, locations: model.locations })).join(\"\\n\");\n",
+          "previous": "\t+ [...model.callbacks.values()].map(trampoline).join(\"\\n\")\n\t+ model.functions.map(fn => call(`call${fn.index}`, fn.parameters.map(site => site.value), fn.result, `call${fn.index}`)).join(\"\\n\")\n\t+ model.closureSignatures.map(callback => call(`invoke${callback.index}`, callback.parameters, callback.result, callback.native, { lease: true })).join(\"\\n\");\n",
+          "start": 13204
+        }
+      ],
+      "path": "src/backends/rust/callable-graph-conversions.mjs",
+      "previousSha256": "8226ed342c4c5e49a68ff7b8ac2cf7a3f51bda514a677b1c14bda78d8b5b716d"
+    },
+    {
+      "currentSha256": "e6c49644e6a8d4efe65434b4a3b4692426ecb976efaac135684b19848437b019",
+      "edits": [
+        {
+          "current": "import { createNativeCallableGraphDescriptor, nativeCallableGraphCarrierAbi } from \"../../build/native-callable-graph.mjs\";\nimport { componentStructuredClosureRefusals } from \"../../build/component-structured-callable-lean.mjs\";\nimport { parameterNamesKey } from \"../../binding-ir/public-parameters.mjs\";\nimport { rustNames } from \"./checked.mjs\";\n",
+          "previous": "import { createNativeCallableGraphDescriptor } from \"../../build/native-callable-graph.mjs\";\n",
+          "start": 323
+        },
+        {
+          "current": "\t// Older archives predate both the authenticated names and the native check-only symbols.\n\tconst current = ir.declarations.some(fn => fn.source.extensions[parameterNamesKey]);\n",
+          "previous": "",
+          "start": 2023
+        },
+        {
+          "current": "\tif(current) occupied.add(\"checked\");\n",
+          "previous": "",
+          "start": 2440
+        },
+        {
+          "current": "\t\t\t, names: rustNames(declaration, reserved) ?? parameters.map((_, i) => \"arg\" + i)\n",
+          "previous": "",
+          "start": 5357
+        },
+        {
+          "current": "\tconst recovery = current && [...callbacks.values()].some(cb => cb.direction === \"host\");\n\tconst locations = current && Boolean(componentStructuredClosureRefusals(nativeCallableGraphCarrierAbi(descriptor, ir), { finDirections: true }));\n",
+          "previous": "",
+          "start": 5783
+        },
+        {
+          "current": "\t\t, current, recovery, locations\n",
+          "previous": "",
+          "start": 6084
+        },
+        {
+          "current": "\t\t\t, ...recovery || locations ? [\"checked\"] : []\n",
+          "previous": "",
+          "start": 6200
+        }
+      ],
+      "path": "src/backends/rust/callable-graph-model.mjs",
+      "previousSha256": "dd86c88b770fe343f42cd2580bc1122c2afbc273049ceb1d825f8ab0b78ee9fb"
+    },
+    {
+      "currentSha256": "bae2d034d5d05710c214138eab0f600314c3087ad56ba498c7b54a4b27a29e16",
+      "edits": [
+        {
+          "current": "import { editorOverview } from \"../../binding-ir/editor-docs.mjs\";\nimport { rustCheckErrors, rustDoc } from \"./checked.mjs\";\n",
+          "previous": "",
+          "start": 312
+        },
+        {
+          "current": "\t, ...model.locations ? [[\"location\", model.prefix + \"_callable_graph_error_location\", \"unsafe extern \\\"C\\\" fn(*mut u32) -> *const std::ffi::c_char\"]] : []\n\t, ...model.recovery ? [...model.callbacks.values()].filter(cb => cb.direction === \"host\").map(cb => [\n\t\t`validate${cb.index}`\n\t\t, `${model.prefix}_callback_${cb.key}_validate_recovery`\n\t\t, `unsafe extern \"C\" fn(*const ${cb.result.raw}) -> u32`\n\t]) : []\n",
+          "previous": "",
+          "start": 2053
+        },
+        {
+          "current": "const publicCalls = model => {\n\tconst checked = [], names = new Set(model.functions.map(fn => fn.name));\n\tconst ordinary = model.functions.map(fn => {\n\t\tconst { name, index, parameters, result, declaration } = fn;\n\t\tconst host = model.recovery && parameters.some(p => p.value.direction === \"host\");\n\t\tconst signature = parameters.map(({ value }, i) => fn.names[i] + \": \" + value.inputType).join(\", \");\n\t\tconst args = fn.names.join(\", \"), output = result.publicType;\n\t\tconst docs = model.current ? editorOverview(model.ir, declaration, fn.names) : [];\n\t\tif(host)\n\t\t{\n\t\t\tif(names.has(\"validate_\" + name)) throw new TypeError(\"Rust callback validator collides with \" + name);\n\t\t\tdocs.push(\"\", \"Supply a valid fallback with with_recovery. Lean checks the fallback before the callback runs.\");\n\t\t\tconst refs = parameters.map(({ value }, i) =>\n\t\t\t\tfn.names[i] + \": \" + (value.signature ? \"&\" : \"\") + value.inputType).join(\", \");\n\t\t\tchecked.push(`    /// Check the inputs and fallback without running the callback.\n    pub fn validate_${name}(${refs}) -> Result<(), CheckError> {\n        __runtime::probe${index}(${args})\n    }\n    /// Call [super::${name}] once and distinguish a rejected fallback from a rejected reply.\n    pub fn ${name}(${signature}) -> Result<${output}, CheckError> {\n        diagnose(|issue| __runtime::call${index}(${args}, Some(issue)))\n    }`);\n\t\t}\n\t\tif(model.current && result.signature) docs.push(\"\", \"Call the returned function on this thread. Use close() or let it drop when you’re done.\");\n\t\tconst comment = model.current ? docs.map(rustDoc).join(\"\\n\") : \"/// Lean export: \" + declaration.id + \".\";\n\t\treturn `${comment}\npub fn ${name}(${signature}) -> Result<${output}, Error> {\n    __runtime::call${index}(${args}${host ? \", None\" : \"\"})\n}\n`;\n\t}).join(\"\\n\");\n\tif(!model.locations && !model.recovery) return ordinary;\n\tif(model.locations) for(const cb of model.closureSignatures)\n\t{\n\t\tconst params = cb.parameters.map((p, i) => `arg${i}: ${p.inputType}`).join(\", \");\n\t\tconst args = cb.parameters.map((_, i) => `arg${i}`).join(\", \");\n\t\tchecked.push(`    impl LeanClosure<${cb.signature}> {\n        /// Report which argument Lean rejected. The closure stays open for another call.\n        pub fn call_checked(&self, ${params}) -> Result<${cb.result.publicType}, CheckError> {\n            diagnose(|issue| __runtime::invoke${cb.index}(&self.inner, ${args}, Some(issue)))\n        }\n    }`);\n\t}\n\treturn ordinary + `\n/// Check fallback values and report the location of refused inputs.\npub mod checked {\n    use super::*;\n${rustCheckErrors}\n    fn diagnose<T>(call: impl FnOnce(&mut Option<CheckError>) -> Result<T, Error>) -> Result<T, CheckError> {\n        let mut issue = None;\n        call(&mut issue).map_err(|error| issue.unwrap_or(CheckError::Bridge(error)))\n    }\n${checked.join(\"\\n\")}\n}\n`;\n};\n\n",
+          "previous": "",
+          "start": 2752
+        },
+        {
+          "current": "\tfiles[\"src/lib.rs\"] = lib + rustCallablePublic(model) + publicCalls(model);\n",
+          "previous": "\tfiles[\"src/lib.rs\"] = lib + rustCallablePublic(model) + model.functions.map(fn => `/// Lean export: ${fn.declaration.id}.\npub fn ${fn.name}(${fn.parameters.map(({value},i)=>`arg${i}: ${value.inputType}`).join(', ')}) -> Result<${fn.result.publicType}, Error> {\n    __runtime::call${fn.index}(${fn.parameters.map((_,i)=>`arg${i}`).join(', ')})\n}\n`).join('\\n');\n",
+          "start": 9346
+        }
+      ],
+      "path": "src/backends/rust/callable-graph-package.mjs",
+      "previousSha256": "e765ca297a43b6585d5ac0baebf6ddf38502f5f4b60eb20afac1414210efe400"
+    },
+    {
+      "currentSha256": "61a2d9493841106b00ff7decd921e629e600e9448181167fc25b35b1a27449cd",
       "edits": [
         {
           "current": " * @param checked - The private validation entry takes a leading context, mode, and diagnostic pointer.\n",
@@ -11181,6 +11362,11 @@
           "current": "\t.concat(\"*mut NativeError\", checked ? [\"i32\", \"*mut *const std::ffi::c_char\"] : []).join(\", \")}) -> i32`;\n",
           "previous": "\t.concat(\"*mut NativeError\").join(\", \")}) -> i32`;\n",
           "start": 1461
+        },
+        {
+          "current": "        __runtime::invoke${callback.index}(&self.inner, ${args(callback)}${model.locations ? \", None\" : \"\"})\n",
+          "previous": "        __runtime::invoke${callback.index}(&self.inner, ${args(callback)})\n",
+          "start": 2679
         }
       ],
       "path": "src/backends/rust/callables.mjs",
@@ -13709,6 +13895,18 @@
       ],
       "path": "tests/rust-fin.test.mjs",
       "previousSha256": "1f797d913c7e1d4a8b556601db2955e09ceec1999a76bb061e5a423ff8a0f47d"
+    },
+    {
+      "currentSha256": "9626fc6637b9f984751c9662b7f0da6c172a44110e5c431bd938efd35c1fab09",
+      "edits": [
+        {
+          "current": "test(\"Rust callable editor names stay public and do not require unused recovery symbols\", () => {\n\tconst ir = nativeRecursiveCallableReviewedIr();\n\tconst old = generateCallableRustGraphPackage(ir);\n\tfor(const fn of ir.declarations)\n\t\tfn.source.extensions[\"lean-lang.org/parameter-names\"] = fn.parameters.map((_, i) => i ? \"handler\" + i : \"type\");\n\tconst files = generateCallableRustGraphPackage(ir);\n\tassert.match(files[\"src/lib.rs\"], /pub fn call_recursive\\(type_: &Tree, handler1: impl FnMut/u);\n\tassert.match(files[\"src/lib.rs\"], /Call the returned function on this thread/u);\n\tassert.doesNotMatch(files[\"src/lib.rs\"], /pub mod checked/u);\n\tassert.doesNotMatch(files[\"src/__runtime.rs\"], /validate_recovery|callable_graph_error_location/u);\n\tassert.equal(files[\"src/__runtime.rs\"], old[\"src/__runtime.rs\"]);\n});\n\n",
+          "previous": "",
+          "start": 2202
+        }
+      ],
+      "path": "tests/rust-recursive-callable-contract.test.mjs",
+      "previousSha256": "0f0d59de072f511d49c034eb26b7a5fcede967d8f366620fe8f5dd5fc1576737"
     },
     {
       "currentSha256": "9643c28e8be16ef0016dcdaf1954e290d53f5a8f3e802756b2217fc68260a6eb",

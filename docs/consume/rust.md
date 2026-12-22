@@ -1063,6 +1063,40 @@ copied-value callbacks. Retained or asynchronous host callbacks are outside the
 hosted callback Subtype acceptance. Owned `Subtype` fields have the hosted
 acceptance stated under [type conversions](#type-conversions).
 
+#### Find a rejected callback value
+
+In the [Rust callback example](../../integrations/guarantees/consumers/callbacksubtypes.rs),
+Lean expects a positive number. There are two places you can give it
+zero: the fallback you supply up front or the reply your callback returns.
+The checked API tells you which one failed.
+
+```rust
+use callbacksubtypes::{checked, with_recovery, BigUint};
+
+fn main() -> Result<(), checked::CheckError> {
+    let reply = |_: BigUint| Ok(0u32.into());
+    let callback = with_recovery(reply, 1u32.into());
+    checked::validate_call_host(&callback)?; // Checks the fallback, not the reply.
+    match checked::call_host(callback) {
+        Err(checked::CheckError::Rejected { code, .. }) => println!("{code}"),
+        Err(error) => return Err(error),
+        Ok(value) => println!("{value}"),
+    }
+    Ok(())
+}
+```
+
+This prints `validation.callback.result`. Change the fallback to zero
+and the first check returns `validation.callback.recovery` without
+running the callback. You can skip that first check if you’re ready to
+make the call. An error returned by your own code stays inside
+`CheckError::Bridge`.
+
+For a function returned by Lean, use `call_checked`. If the second item
+in a list is `Some(0)`, the example reports `validation.closure.argument`
+at argument 0 with the path `[Index(1), Field("value")]`. Indexes start
+at zero. Correct the item and use the same function again.
+
 ### Subtypes in copied records
 
 Use the generated structs and enums for acyclic records and variants. A checked

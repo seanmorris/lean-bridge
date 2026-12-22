@@ -8,10 +8,12 @@ import { sha256 } from "../../../src/capsule/node.mjs";
 import { readVerifiedPackageSetReceipt } from "../../../src/release/package-set-receipt.mjs";
 
 const name = process.argv[3] ?? "intervals";
-assert.ok(["intervals", "borrow", "transfer"].includes(name));
+assert.ok(["intervals", "borrow", "transfer", "callbacksubtypes"].includes(name));
 const root = resolve(process.argv[2]);
 const guide = await readFile(new URL("../../../docs/consume/rust.md", import.meta.url), "utf8");
-const example = guide.split("### Check an interval before calculating its width")[1]
+const callbacks = name === "callbacksubtypes";
+const heading = callbacks ? "#### Find a rejected callback value" : "### Check an interval before calculating its width";
+const example = guide.split(heading)[1]
 	.split("```rust\n")[1].split("```")[0];
 const checkOwnership = async ({ run, text, api, route, path, parameter }) => {
 	const borrow = name === "borrow";
@@ -40,6 +42,37 @@ const checkOwnership = async ({ run, text, api, route, path, parameter }) => {
 			+ probe + " }\n";
 		await writeFile(path("src/main.rs"), source);
 		run("cargo", ["check", "--offline", "--locked"], reason);
+	}
+	return negative;
+};
+
+const checkCallbacks = async ({ run, text, api, path, parameter }) => {
+	assert.ok(api.includes("pub fn call_host(" + parameter + ": WithRecovery<"));
+	assert.ok(api.includes("pub fn validate_call_host(" + parameter + ": &WithRecovery<"));
+	const docs = await text("target/doc/callbacksubtypes/fn.call_host.html");
+	assert.ok(docs.includes("Lean checks the fallback before the callback runs."));
+	const checked = await text("target/doc/callbacksubtypes/checked/fn.validate_call_host.html");
+	assert.ok(checked.includes("without running the callback"));
+	const closure = await text("target/doc/callbacksubtypes/struct.LeanClosure.html");
+	assert.ok(closure.includes("method.call_checked"));
+	await writeFile(path("src/main.rs"), example);
+	assert.equal(run("cargo", ["run", "--locked", "--offline"]), "validation.callback.result");
+	// Keep exercising the original API, with just the installed crate name aliased.
+	const fixture = new URL("../../../tests/fixtures/callback-subtype-consumers/rust.rs", import.meta.url);
+	const original = await readFile(fixture, "utf8");
+	await writeFile(path("src/main.rs"), "extern crate callbacksubtypes as callback_subtypes;\n" + original);
+	assert.equal(run("cargo", ["run", "--locked", "--offline"]), "callback-subtype-language-ok:17");
+	const negative = [
+		["std::thread::spawn(move || drop(f));", "E0277"]
+		, ["let _ = f.call_checked(1u32);", "E0308"]
+		, ["let other = f; drop(f);", "E0382"]
+	];
+	for(const [probe, reason] of negative)
+	{
+		const source = "fn main() { let f = callbacksubtypes::make_closure(&0u32.into()).unwrap(); "
+			+ probe + " }\n";
+		await writeFile(path("src/main.rs"), source);
+		run("cargo", ["check", "--locked", "--offline"], reason);
 	}
 	return negative;
 };
@@ -116,10 +149,11 @@ for(const route of routes)
 		const api = await text(base + "/src/lib.rs");
 		const ir = JSON.parse(await text(base + "/lean-bridge/component/binding-ir.json"));
 		const intervals = name === "intervals";
-		const operation = intervals ? "width" : name === "borrow" ? "transferTicket" : "retainTicket";
+		const operation = { intervals: "width", borrow: "transferTicket", transfer: "retainTicket", callbacksubtypes: "callHost" }[name];
 		const parameter = {
 			intervals: ["value", "interval"], borrow: ["value", "owner0"]
 			, transfer: ["ticket", "arg0"]
+			, callbacksubtypes: ["callback", "handler"]
 		}[name][Number(route === "reviewed")];
 		const fn = ir.declarations.find(entry => entry.name === operation);
 		assert.equal(fn.source.extensions["lean-lang.org/parameter-names"][0], parameter);
@@ -139,15 +173,17 @@ ${name} = { path = "./${base}" }
 			intervals: "interval.reversed [1, 2, hi] recovered=7,0,2"
 			, borrow: "rejected=borrow,ancestor expired=true retained=42 closure=42"
 			, transfer: "rejected=duplicate expired=true retained=42 callbacks=1"
+			, callbacksubtypes: "fallback=0 replies=2 path=[1, value] recovered=1 closed=true"
 		}[name]);
-		const inspect = intervals ? checkIntervals : checkOwnership;
+		const inspect = intervals ? checkIntervals : name === "callbacksubtypes" ? checkCallbacks : checkOwnership;
 		const negative = await inspect({ run, text, api, route, path, parameter });
 		reports.push({
 			route, parameter, receiptSha256: result.receiptSha256
 			, archives: pkg.artifacts
 			, bindingIrSha256: receipt.profiles[0].bindingIrSha256
 			, apiSha256: sha256(api), clientSha256: sha256(client)
-			, ...intervals ? { guideExampleSha256: sha256(example) } : { name }
+			, ...!intervals ? { name } : {}
+			, ...intervals || callbacks ? { guideExampleSha256: sha256(example) } : {}
 			, rustc: run("rustc", ["--version"])
 			, rejected: negative.map(row => row[1]), output
 		});
