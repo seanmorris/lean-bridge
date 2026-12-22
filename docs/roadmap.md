@@ -62,7 +62,8 @@ The [Java](consume/java.md#check-an-interval-before-calculating-its-width)
 and [Kotlin](consume/kotlin.md#check-an-interval-before-calculating-its-width)
 examples show how to check an interval before using it. Attach the matching
 Maven sources to see which theorems apply to construction and which apply
-to the calculation.
+to the calculation. The [Java and Kotlin audit](../integrations/guarantees/consumers/README.md#audit-java-and-kotlin-calls)
+compares errors the compiler catches with errors reported at runtime.
 
 The ticket examples in [Java](consume/java.md#borrowed-results-and-whole-owners)
 and [Kotlin](consume/kotlin.md#borrowed-results-and-whole-owners) show how

@@ -1552,6 +1552,30 @@ fallback prevents the call. A valid fallback lets the callback run once,
 but the caller still gets the error. The [results](jvm-callbacks-evidence.json)
 also record a nested rejection, a successful retry, and closure cleanup.
 
+## Audit Java and Kotlin calls
+
+Use the interval, ticket, and callback releases above with JDK 22 and
+Kotlin 2.2.0. Pass each pair in order: ordinary first, then reviewed.
+
+```sh
+node integrations/guarantees/consumers/jvm-rejections.mjs \
+  build/jvm-examples/ordinary/intervals/release build/jvm-examples/reviewed/intervals/release \
+  build/jvm-tickets/ordinary/borrow/release build/jvm-tickets/reviewed/borrow/release \
+  build/jvm-tickets/ordinary/transfer/release build/jvm-tickets/reviewed/transfer/release \
+  build/jvm-callbacks/ordinary/callbacksubtypes/release build/jvm-callbacks/reviewed/callbacksubtypes/release
+```
+
+The [audit](jvm-rejections.mjs) installs each release in a fresh offline
+Maven repository. Both compilers reject an integer where the API expects
+an interval. Kotlin also rejects `null` and a named argument from the
+other release. Java callers pass arguments by position, so the Java
+client reads the name from the installed class instead.
+
+Reversing the endpoints is different. Both programs compile, and Lean
+rejects the input when the program runs. The [results](jvm-rejections-evidence.json)
+pair the runtime output with each invalid call’s source location and
+compiler error. A missing import cannot count as a rejected call.
+
 ## Check Java futures and Kotlin coroutines
 
 Use the JDK and Kotlin versions from the interval example. Here the offline

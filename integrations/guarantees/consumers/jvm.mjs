@@ -8,12 +8,14 @@ import { sha256 } from "../../../src/capsule/node.mjs";
 import { readVerifiedPackageSetReceipt } from "../../../src/release/package-set-receipt.mjs";
 import { seedConsumerMaven } from "../../../scripts/lib/consumer-maven-feed.mjs";
 import { jvmConsumerPom, mavenGoals, mavenSettings } from "../../../tests/helpers/type-corpus-jvm-tools.mjs";
+import { rejectionInventory } from "./rejection-inventory.mjs";
 
 const root = resolve(process.argv[2]), route = process.argv[3], language = process.argv[4];
 assert.ok(["ordinary", "reviewed"].includes(route));
 assert.ok(["java", "kotlin"].includes(language));
 const kotlin = language === "kotlin";
 const name = process.argv[5] ?? "intervals";
+const audit = process.argv[6] === "--audit";
 const examples = {
 	intervals: ["Intervals", "width", "value", "interval"]
 	, timers: ["Timers", "immediate", "n", "n"]
@@ -47,6 +49,7 @@ const run = (command, args, failure, cwd = directory) => {
 	});
 	if(result.error) throw result.error;
 	const log = result.stdout + result.stderr;
+	if(failure === "diagnostics") return { log, status: result.status };
 	if(failure)
 	{
 		assert.equal(result.status, 1, log);
@@ -151,7 +154,52 @@ try
 		["Api.WidthInput.create(1)", "compiler.err.cant.apply.symbol"]
 		, ["new Api.WidthInput(new Object[0])", "compiler.err.report.access"]
 	];
-	for(const [call, reason] of negative)
+	let rejection;
+	if(audit)
+	{
+		assert.ok(!taskPackage);
+		const bad = "Reject." + extension;
+		const imported = names.replaceAll("/", ".") + (kotlin ? "kotlin.Api" : "Api");
+		const lines = ["import " + imported + (kotlin ? "" : ";")
+			, kotlin ? "fun invalid() {" : "class Reject { void invalid() {"];
+		const controls = [];
+		const add = (call, position, code) => {
+			const source = call + (kotlin ? "" : ";");
+			lines.push(source);
+			controls.push({ source, position, code, line: lines.length });
+		};
+		const wrong = kotlin ? "ARGUMENT_TYPE_MISMATCH" : "compiler.err.cant.apply.symbol";
+		add("Api." + operation + "(1)", operation + ".argument", wrong);
+		if(kotlin)
+		{
+			add("Api." + operation + "(" + parameter + " = null)", operation + ".null", "NULL_FOR_NONNULL_TYPE");
+			const stale = route === "reviewed" ? ordinary : reviewed;
+			add("Api." + operation + "(" + parameter + " = TODO(), " + stale + " = 1)",
+				operation + ".otherRoute", "NAMED_PARAMETER_NOT_FOUND");
+		}
+		if(intervals)
+		{
+			add("Api.WidthInput.create(1)", "width.constructor", wrong);
+			const [call, reason] = negative.at(-1);
+			add(call, "width.private", reason);
+		}
+		else if(callbacks) add("Api.CallHostInput.create(1)", "callHost.constructor", wrong);
+		else add("Api.serial(1)", "serial.ticket", wrong);
+		lines.push(kotlin ? "}" : "} }");
+		await writeFile(path(bad), lines.join("\n") + "\n");
+		const { log, status } = compile(bad, "diagnostics");
+		const diagnostics = [], unexpected = [];
+		for(const row of log.trim().split(/\r?\n/u))
+		{
+			const match = kotlin ? /^([^:]+):(\d+):(\d+): error: \[([A-Z_0-9]+)\]/u.exec(row)
+				: /^([^:]+):(\d+):(\d+): (compiler\.err\.[\w.]+)/u.exec(row);
+			if(match) diagnostics.push({ file: match[1], line: +match[2], column: +match[3], code: match[4] });
+			else if((!kotlin && !/^\d+ errors?$/u.test(row)) || /error:|exception|fatal/iu.test(row)) unexpected.push(row);
+		}
+		rejection = rejectionInventory({ file: bad, controls, diagnostics, status });
+		rejection.issues.push(...unexpected);
+	}
+	else for(const [call, reason] of negative)
 	{
 		const bad = "Reject." + extension;
 		await writeFile(path(bad), kotlin ? "import org.leanbridge.intervals.kotlin.Api\nfun invalid() { " + call + " }\n"
@@ -166,13 +214,14 @@ try
 		: timers ? "task=42 stream=2 recovered=1"
 			: callbacks ? "fallback=0 replies=1 path=[1, value] recovered=1 closed=true"
 				: "rejected=1 expired=4 retained=42");
-	console.log(JSON.stringify({
+	const report = {
 		language, route, parameter, receiptSha256: await digest(receiptPath)
 		, archives: pkg.artifacts
 		, bindingIrSha256: receipt.profiles[0].bindingIrSha256
 		, sourcesSha256, apiSha256: sha256(docs)
 		, clientSha256: sha256(body), rejected: negative.map(row => row[1]), output
-	}, null, 2));
+	};
+	console.log(JSON.stringify(audit ? { ...rejection, report } : report, null, 2));
 }
 finally
 {
