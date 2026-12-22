@@ -164,6 +164,26 @@ In the last example, `boundArgument` points to the second input, the
 row size. It doesn't repeat the supplied value. Changing the last
 argument to 2 gives seat 102.
 
+### Use a result in a second package
+
+Suppose a row runs from position 3 up to, but not including, position
+10. The [two-package client](../../integrations/guarantees/consumers/wit-composition.c)
+asks Intervals for the width, closes that session, and passes the
+copied result to Bounds. There are seven seats. Index 7 fails the
+check, and index 6 gives seat number 7.
+
+Pass the number, not the token that represents the checked interval.
+The C compiler rejects that token where a seat token is expected.
+Copying its numeric key into a seat token doesn't work either. Bounds
+looks up the key in its own session.
+
+For a [shared installation](../../integrations/guarantees/consumers/README.md#use-two-wit-packages-together),
+check both receipts and compare the runtime identities. Put the
+executable in `bin/` and the libraries in `lib/`. Keep one copy of a
+library only when both packages supply identical bytes. Use regular
+files for the libraries. The WIT host refuses a symbolic link in place
+of a library file, even if the link points to the right bytes.
+
 ### Run an async application with guest-owned objects
 
 If your receipt lists `native-wit-object-task-v1`, extract the whole archive. Build your object provider against the `owner` world in `wit/deps/objects.wit` and your application against the `application` world in `wit/`. Its `run: async func() -> s64` can await Lean futures, read streams, and call synchronous operations on the same objects.

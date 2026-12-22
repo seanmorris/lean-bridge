@@ -298,6 +298,10 @@ argument. The [group example](../integrations/guarantees/consumers/README.md#che
 checks what happens when two functions apply different rules to
 the same number.
 
+The [two-package client](consume/wit-wasi.md#use-a-result-in-a-second-package)
+passes a row's width from Intervals to Bounds. Both packages share one
+Lean runtime, but each checks its own inputs.
+
 The [ticket examples](consume/wit-wasi.md#check-a-ticket-before-handing-it-over)
 show how to check ownership before a call. You can borrow a ticket
 or hand it over. Only the second operation consumes its owner.

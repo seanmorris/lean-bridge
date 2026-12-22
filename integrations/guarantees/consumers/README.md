@@ -1152,6 +1152,23 @@ on the same saved group of four should return five each time.
 Compare the [bounds results](wit-bounds-evidence.json) and
 [group results](wit-parties-evidence.json).
 
+## Use two WIT packages together
+
+The [client](wit-composition.c) uses the width of an interval as the
+number of seats in a row. Run the [installation check](wit-composition.mjs)
+on Linux with GCC and the two package sets:
+
+```sh
+clients=integrations/guarantees/consumers
+node "$clients/build.mjs" build/wit-rows wit-wasi intervals
+node "$clients/build.mjs" build/wit-seats wit-wasi bounds
+node "$clients/wit-composition.mjs" build/wit-rows build/wit-seats
+```
+
+Both routes print `Seat 7`. The [results](wit-composition-evidence.json)
+record the archives, shared runtime, and rejection checks. See
+[how to lay out the libraries](../../../docs/consume/wit-wasi.md#use-a-result-in-a-second-package).
+
 ## Check ticket ownership in WIT
 
 The [runner](wit-owned.mjs) compiles the [ticket client](tickets.c)
