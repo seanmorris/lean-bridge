@@ -9,18 +9,61 @@ import { corpusCases, corpusHostCase, corpusSignatures } from "../fixtures/type-
 
 const fixture = await readFile(new URL("../fixtures/type-corpus/consumers/php.php", import.meta.url), "utf8");
 
+// Independent expectations from Shop/Pricing.lean and Telemetry/Readings.lean,
+// not inferred from the package we are testing. PHP reserves the Bytes helper.
+const namedArguments = `function expectedParameter(string $operation, int $index): string {
+    if (PARAMETER_PREFIX === 'value') return 'value' . $index;
+    $names = match ($operation) {
+        'quoteUnits' => 'units', 'basketTotal' => 'price quantity', 'refund' => 'balance amount',
+        'receiptLabel' => 'heading suffix', 'restock' => 'values amount', 'regroup' => 'values',
+        'revise' => 'basket', 'nextSerial' => 'serial', 'previousBalance' => 'balance',
+        'enabled' => 'flag', 'keepMarker' => 'marker', 'reverseBlob' => 'bytes_',
+        'nextTag' => 'tag', 'nextBatch' => 'batch', 'reduceGrade' => 'grade',
+        'reduceStock' => 'stock', 'reduceOffset' => 'offset', 'reverseRate' => 'rate',
+        'reversePrice' => 'price', 'measureTick' => 'tick', 'accumulate' => 'total samples',
+        'calibrate' => 'reading offset', 'channelLabel' => 'channel suffix',
+        'offsetSamples' => 'values offset', 'rotateRows' => 'values', 'advanceFrame' => 'frame',
+        'wrapClock' => 'clock', 'nextOffset' => 'offset', 'invertStatus' => 'flag',
+        'acknowledge' => 'marker', 'mirrorPayload' => 'bytes_', 'advanceTag' => 'tag',
+        'advanceSequence' => 'sequence', 'raiseGrade' => 'grade', 'raiseLevel' => 'level',
+        'raiseBaseline' => 'baseline', 'halveSample' => 'sample', 'halveMeasure' => 'measure'
+    };
+    return explode(' ', $names)[$index];
+}
+`;
+
 /**
  * Put every public call in the selected PHP lexical caller mode.
  *
  * @param mode - Weak or strict caller typing.
  * @param profile - Native or wasm32 PHP transport.
  * @param sourcePath - Source contract whose exact argument names must survive.
+ * @param signature - Current public binders or the unmodified archived client.
  */
-export const corpusPhpSource = (mode, profile = "php-native", sourcePath = "ordinary-source") => {
+export const corpusPhpSource = (mode, profile = "php-native", sourcePath = "ordinary-source", signature = "positional") => {
 	assert.ok(["weak", "strict"].includes(mode));
 	assert.ok(["php-native", "php-wasm"].includes(profile));
 	assert.ok(["ordinary-source", "reviewed-ir"].includes(sourcePath));
-	const source = fixture.replace('const PROFILE = "php-native";', 'const PROFILE = "' + profile + '";');
+	assert.ok(["positional", "named"].includes(signature));
+	let source = fixture.replace('const PROFILE = "php-native";', 'const PROFILE = "' + profile + '";');
+	if(signature === "named")
+	{
+		assert.equal(source.split("PARAMETER_PREFIX . $i").length, 3);
+		assert.equal(source.split("$parameter->getType() === 'mixed'").length, 3);
+		const observation = "$observed = encode($result, $signature['result'], $module);";
+		assert.equal(source.split(observation).length, 2);
+		source = source.replace("function declarations(", namedArguments + "function declarations(")
+			.replace(observation, observation + `
+    if (count($args) > 1) {
+        $named = [];
+        foreach (array_reverse($args, true) as $i => $argument)
+            $named[expectedParameter($entry['operation'], $i)] = $argument;
+        check(encode($call(...$named), $signature['result'], $module) === $observed, 'Named call mismatch');
+    }`)
+			.replaceAll("PARAMETER_PREFIX . $i", "expectedParameter($operation, $i)")
+			.replace("$parameter->getType() === 'mixed'"
+				, "$parameter->getType() === (in_array($signature['parameters'][$i], exactTypes(), true) ? \\Brick\\Math\\BigInteger::class : 'mixed')");
+	}
 	return source.replace("declare(strict_types=0);", `declare(strict_types=${mode === "strict" ? 1 : 0});`).replace('const MODE = "weak";', `const MODE = "${mode}";`)
 		.replace('const PARAMETER_PREFIX = "arg";', `const PARAMETER_PREFIX = "${sourcePath === "reviewed-ir" ? "value" : "arg"}";`);
 };

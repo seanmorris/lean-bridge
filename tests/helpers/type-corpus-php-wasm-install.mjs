@@ -200,7 +200,7 @@ const composerInstall = async ({ project, handoff, pkg, environment, clean }) =>
  */
 export const installedPhpWasmCorpus = async options => {
 	const { t, library, consumer, handoff, receipt, packageSet, environment, clean, sourcePath = "ordinary-source", fixture } = options;
-	const source = mode => fixture ? fixture.source(mode, sourcePath) : corpusPhpSource(mode, "php-wasm", sourcePath);
+	const source = mode => fixture ? fixture.source(mode, sourcePath) : corpusPhpSource(mode, "php-wasm", sourcePath, "named");
 	const request = arrangement => fixture ? fixture.request(arrangement, sourcePath) : corpusPhpRequestJson(library, "php-wasm", arrangement);
 	const project = join(consumer, "project"), deployment = join(consumer, "relocated");
 	const bin = join(project, "bin"), cache = join(project, "npm-cache");
@@ -286,6 +286,7 @@ export const installedPhpWasmCorpus = async options => {
 		, offlineInstall: true, emptyCaches: true, lockedInstall: true
 		, relocated: true, publicApiOnly: true, repeatExecution: true
 		, unchangedDeployment: true, compilerFreeExecution: true
+		, ...fixture ? {} : { signature: "named" }
 		, consumerSources: Object.fromEntries(["weak", "strict"].map(mode => [mode, sha256(source(mode))]))
 		, requests: Object.fromEntries(["embedded", "composer"].map(arrangement => [arrangement, sha256(request(arrangement))]))
 		, deployment: await phpWasmInventory(deployment), executions: [] };

@@ -5,7 +5,7 @@
  */
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -13,6 +13,9 @@ import { compileCopiedPhpModel } from "../src/backends/php/copied-model.mjs";
 import { generateCopiedPhpPackage } from "../src/backends/php/copied-values.mjs";
 import { generateCopiedPhpZendAdapter } from "../src/backends/php/copied-zend.mjs";
 import { collectionReviewedIr } from "./helpers/collection-fixture.mjs";
+import { corpusLibraries } from "./fixtures/type-corpus/cases.mjs";
+import { corpusReviewedIr } from "./helpers/type-corpus-reviewed-ir.mjs";
+import { corpusPhpRequest, corpusPhpSource } from "./helpers/type-corpus-php-source.mjs";
 import { runCopied } from "./helpers/copied-fixture-install.mjs";
 import { saveLakeFile } from "./helpers/lake-workspace.mjs";
 
@@ -75,6 +78,52 @@ test("PHP record names retain underscores and reject reserved variables or escap
 });
 
 const php = process.env.LEAN_BRIDGE_PHP ?? "/usr/bin/php";
+
+test("Shop and Telemetry callers check PHP names and integer widths before loading Lean",
+	{ skip: !existsSync(php) }, async t => {
+		const root = await mkdtemp(join(tmpdir(), "lean-php-reflection-"));
+		t.after(() => rm(root, { recursive: true, force: true }));
+		for(const library of corpusLibraries)
+		{
+			const lean = await readFile("tests/fixtures/type-corpus/"
+				+ library.module.replaceAll(".", "/") + ".lean", "utf8");
+			for(const route of ["ordinary-source", "reviewed-ir"])
+			{
+				const ir = corpusReviewedIr(library);
+				for(const fn of ir.declarations)
+				{
+					// The two fixtures use simple grouped binders. Compare to the
+					// independent table in the PHP caller, not to generated PHP.
+					const line = lean.split("\n").find(s => s.startsWith("def " + fn.name + " "));
+					const names = [...line.matchAll(/\(([a-zA-Z ]+) :/gu)].flatMap(m => m[1].split(" "));
+					assert.equal(names.length, fn.parameters.length, fn.name);
+					fn.source.extensions["lean-lang.org/parameter-names"] = route === "reviewed-ir"
+						? fn.parameters.map(p => p.name) : names;
+				}
+				for(const [target, generate] of generators)
+				{
+					const wasm = target === "zend32";
+					const profile = wasm ? "php-wasm" : "php-native";
+					const request = corpusPhpRequest(library, profile);
+					const source = corpusPhpSource("strict", profile, route, "named");
+					await saveLakeFile(root, "request.json", JSON.stringify(request));
+					// Reflect the actual declarations; omit the transport and model
+					// the target width only in the independent expected types.
+					const api = generate(ir)["src/Api.php"].replace("require_once __DIR__ . '/Internal/Native.php';", "");
+					const reflection = source.split("$root = rtrim(__DIR__")[0]
+						.replaceAll("PHP_INT_SIZE", wasm ? "4" : "8");
+					await saveLakeFile(root, "Api.php", api);
+					await saveLakeFile(root, "client.php", reflection
+						+ "require 'Api.php'; declarations(json_decode(file_get_contents('request.json'), true)); echo 'ok';");
+					const result = await runCopied(php, ["-n", "client.php"], root);
+					assert.equal(result.stdout, "ok");
+					assert.equal(result.stderr, "");
+				}
+			}
+		}
+	}
+);
+
 test("PHP record constructors parse and reject extra or uninitialized fields without a Lean runtime", { skip: !existsSync(php) }, async t => {
 	const root = await mkdtemp(join(tmpdir(), "lean-bridge-php-collection-contract-"));
 	t.after(() => rm(root, { recursive: true, force: true }));

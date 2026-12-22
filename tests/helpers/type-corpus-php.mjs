@@ -52,7 +52,7 @@ export const phpIsolationFlags = Object.freeze([
  */
 export const installedPhpCorpus = async ({ library, consumer, handoff, pkg, environment, clean, sourcePath = "ordinary-source", fixture }) => {
 	const request = fixture ? fixture.request(sourcePath) : corpusPhpRequestJson(library);
-	const source = mode => fixture ? fixture.source(mode, sourcePath) : corpusPhpSource(mode, "php-native", sourcePath);
+	const source = mode => fixture ? fixture.source(mode, sourcePath) : corpusPhpSource(mode, "php-native", sourcePath, "named");
 	const root = join(consumer, "php-native"), project = join(root, "project");
 	const feed = join(project, "feed"), home = join(project, "composer-home"), cache = join(project, "cache");
 	for(const directory of [feed, home, cache]) await mkdir(directory, { recursive: true });
@@ -145,6 +145,7 @@ export const installedPhpCorpus = async ({ library, consumer, handoff, pkg, envi
 		, bindingIrSha256: receipt.bindingIrSha256, archiveSha256: archive.sha256
 		, declarationsSha256: await digest(join(packageRoot, "src/Api.php"))
 		, requestSha256: sha256(request)
+		, ...fixture ? {} : { signature: "named" }
 		, consumerSources: Object.fromEntries(["weak", "strict"].map(mode => [mode, sha256(source(mode))]))
 		, ...Object.fromEntries(phpIsolationFlags.map(key => [key, true])) };
 	const deployment = join(root, "relocated");
@@ -271,7 +272,7 @@ export const validatePhpEvidence = (run, library, validate) => {
 		assert.equal(observation.callerMode, mode); assert.equal(observation.integerBytes, 8);
 		assert.ok(observation.threadSafe === 0 || observation.threadSafe === false); assert.equal(observation.sapi, "cli");
 		assert.equal(observation.iniDisabled, true); assert.equal(observation.copiedValuesCollected, true);
-		assert.equal(evidence.consumerSources[mode], sha256(corpusPhpSource(mode, "php-native", run.path)));
+		assert.equal(evidence.consumerSources[mode], sha256(corpusPhpSource(mode, "php-native", run.path, evidence.signature)));
 		assert.equal(evidence.deployment[mode + ".php"].sha256, evidence.consumerSources[mode]);
 		assert.ok(observation.apiLocation.endsWith("/relocated/" + prefix + "src/Api.php"));
 		const root = observation.apiLocation.slice(0, -(prefix + "src/Api.php").length);
