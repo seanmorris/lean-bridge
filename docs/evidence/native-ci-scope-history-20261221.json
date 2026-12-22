@@ -1205,7 +1205,7 @@
       "previousSha256": "4c767f974613b27914d592351015450c2b961beac5776ff48fd53b2d6842f782"
     },
     {
-      "currentSha256": "cdc6f1217a2cc903d5430f856753a990b201e2309fee633eea2cdbcd71ba95f1",
+      "currentSha256": "581629e9c8135467326ad24c3429fd90f7e5866af5df20b9eb83719a946a0a60",
       "edits": [
         {
           "current": "### Check an interval before using it\n\nInstall the Intervals gem from the [package examples](../../integrations/guarantees/consumers/README.md).\nAn interval has two endpoints. Lean can only measure its width if the lower\nendpoint is less than or equal to the upper one.\n\nUse `width` for a single calculation. If you want to check a whole table\nnow and measure it later, save a checked copy:\n\n```ruby\nrequire \"lean_bridge/intervals\"\n\napi = LeanBridge::Intervals\nrows = [[api::Interval.new(lo: 3, hi: 10)]]\nsaved = api::Checked::WidthsInput.create(rows)\nrows[0][0] = api::Interval.new(lo: 3, hi: 20)\n\np saved.call       # [[7]]\np api.widths(rows) # [[17]]\n```\n\n`create` saves the inputs, not the answer. Each `call` runs the operation\non that copy. Use `try_create` to find a problem without raising an exception:\n\n```ruby\nrequire \"lean_bridge/intervals\"\n\napi = LeanBridge::Intervals\nbad = api::Interval.new(lo: 10, hi: 3)\nresult = api::Checked::WidthsInput.try_create([[], [bad]])\nif result.is_a?(api::Checked::Issue)\n  p [result.code, result.path]\nelse\n  p result.call\nend\n```\n\nThis prints `[\"interval.reversed\", [1, 0, \"hi\"]]`. Starting at zero, go to\nrow 1, then interval 0, then the upper endpoint. For the same input, `create`\nraises `Checked::ValidationError` with the issue in `error.issue`. Check\n`issue.kind` to distinguish a Lean rejection (`:rejected`) from a Ruby value\nthat can't be converted (`:conversion`) or a copy that's too large (`:budget`).\n\n### Read a Ruby signature\n\nLook up `LeanBridge::Intervals.width` in an editor that reads RBS, or open\n`sig/lean_bridge/intervals.rbs` in the installed gem. The ordinary signature\ncalls the argument `value`. The reviewed one calls it `interval`. Both take\nthe interval by position. The comments separate the three theorems about\nbuilding an interval from `Intervals.distance`, which says that adding the\nwidth to the lower endpoint gives the upper endpoint.\n\n### Reserve seats\n\nIn the Capacity gem, `reserve` takes the group size first and the available\nseats second. The van has eight seats, so the call below returns `8`:\n\n```ruby\nrequire \"lean_bridge/capacity\"\n\napi = LeanBridge::Capacity\nputs api.reserve(10, api.empty_van)\n```\n\nThe Parties gem has a different rule: every group must include a leader.\n`rows` subtracts one leader per group. A group of zero fails the check:\n\n```ruby\nrequire \"lean_bridge/parties\"\n\napi = LeanBridge::Parties\nresult = api::Checked::RowsInput.try_create([[2], [4, 0]])\np result.path if result.is_a?(api::Checked::Issue)\np api.rows([[2], [4, 1]])\n```\n\nThe path `[1, 1]` points to the second group in the second row. After the\ncorrection, the guest counts are `[[1], [3, 0]]`. This constructor reports\n`validation.rejected` because it doesn't supply a more specific reason.\n\n### Check a seat index\n\nIn a row of four seats, the index starts at zero, but the printed numbers\nstart at one. The Bounds gem takes the number of seats first and the index\nsecond. Both arguments are Ruby integers. Lean's `Fin seats` means the\nindex must be at least zero and less than the number of seats in this call.\n\n```ruby\nrequire \"lean_bridge/bounds\"\n\napi = LeanBridge::Bounds\nputs api.seat(4, 3)\nresult = api::Checked::SeatInput.try_create(4, 4)\nif result.is_a?(api::Checked::Issue)\n  p [result.code, result.argument, result.bound_argument]\nend\nputs api::Checked::SeatInput.create(5, 4).call\n```\n\nThe first call prints `4`. The next index is out of range, so you get\n`[\"validation.fin\", 1, 0]`. The two numbers are argument positions, counted\nfrom zero: the second argument failed the limit set by the first. The same\nindex works with five seats, so the last call prints `5`.\n\nFor a fixed limit, `api.day(0)` returns `1` for Monday. An index of seven\nwould fall outside the week. In that case, `api::Checked::DayInput.try_create(7)`\nreports the limit as the string `\"7\"` in `bound` and sets `bound_argument` to `nil`.\nCalling either operation directly with an out-of-range index raises `RangeError`.\n\n",
@@ -1221,6 +1221,11 @@
           "current": "#### Can I transfer a borrowed ticket?\n\nUse the borrowing gem for this example, in a separate Ruby process from\nthe transfer example. The two gems use the same module name but define\ndifferent ownership rules. This time, `retain_ticket` returns a view.\nYou can read the ticket through that view, but only its owner can give it up:\n\n```ruby\nrequire \"lean_bridge/owned_aggregates\"\n\napi = LeanBridge::OwnedAggregates\napi.new_ticket(42, \"shipment\").with do |owner|\n  api.retain_ticket(owner).with do |view|\n    begin\n      api::InputChecks.transfer_ticket(view)\n    rescue api::LeanBridgeError => error\n      raise unless error.status == 1\n      puts \"A view cannot transfer its owner.\"\n    end\n    api::InputChecks.transfer_ticket(owner)\n    puts api.serial(view.get)\n  end\nend\n```\n\nNeither check closes the owner, so the last line inside the block prints\n`42`. A check on a callback argument doesn't invoke the callback. The\noperation checks the inputs again before it runs.\n\n#### How long does a view last?\n\n",
           "previous": "",
           "start": 41490
+        },
+        {
+          "current": "### Find out why a callback failed\n\nThe Callbacksubtypes gem asks your Ruby function for a positive number.\nIf your function fails, Lean needs a valid value to finish the call and\nrelease temporary data. Supply that value with `with_recovery`. You still\nget the error, never the recovery value as a successful answer.\n\n```ruby\nrequire \"lean_bridge/callbacksubtypes\"\n\napi = LeanBridge::Callbacksubtypes\nincrement = ->(number) { number + 1 }\ninput = api::Checked::CallHostInput\nissue = input.try_create(api.with_recovery(increment, 0))\np [issue.code, issue.path]\nready = input.create(api.with_recovery(increment, 1))\nputs ready.call\n```\n\nZero fails before Ruby runs `increment`. The first line of output is\n`[\"validation.callback.recovery\", [\"recovery\"]]`. With a valid recovery\nvalue, `ready.call` passes `1` to your function and prints `2`. If the\nfunction itself returns zero, the error code is `validation.callback.result`.\nAn exception you raise comes back as the same exception object.\n\nIn the other direction, a function returned by Lean checks what you pass\nto it. This one takes an array of optional positive numbers:\n\n```ruby\nrequire \"lean_bridge/callbacksubtypes\"\n\napi = LeanBridge::Callbacksubtypes\napi.make_container_closure(0).with do |lookup|\n  begin\n    lookup.call([nil, api::Some.new(0)])\n  rescue api::Checked::ValidationError => error\n    p [error.issue.code, error.issue.path]\n  end\n  p lookup.call([nil])\nend\n```\n\nThe path `[1, \"value\"]` points to the zero inside the second element.\nThe same function accepts the corrected array and returns `nil`. The\n`with` block closes the function when the block ends, even on an exception.\n\n",
+          "previous": "",
+          "start": 59676
         }
       ],
       "path": "docs/consume/ruby.md",
@@ -1517,7 +1522,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "c264cd0f2f2c1f0dc0a6e2ce65f99275cca6ddc422e45148e7040d348bef0055",
+      "currentSha256": "340ffb9e85a332679c7afe78d290ce34c794e369c88ced36accb1c94b75ed440",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -2755,7 +2760,7 @@
           "start": 248537
         },
         {
-          "current": "          \"sha256\": \"cdc6f1217a2cc903d5430f856753a990b201e2309fee633eea2cdbcd71ba95f1\"\n",
+          "current": "          \"sha256\": \"581629e9c8135467326ad24c3429fd90f7e5866af5df20b9eb83719a946a0a60\"\n",
           "previous": "          \"sha256\": \"f951b01a49135006cfa3f52102b8c62a9ae4219799a8ddf838e2c8f9299ffb28\"\n",
           "start": 248687
         },
@@ -7625,6 +7630,21 @@
           "start": 1262504
         },
         {
+          "current": "          \"sha256\": \"de0630af94c4ff5b00bd0d03edd2bea1991b7633719de9e87fc4757144b1d65f\"\n",
+          "previous": "          \"sha256\": \"63947f8ec7d447cc58375a6c4eca235acd579a7823a30c3420a63267044d0545\"\n",
+          "start": 1262682
+        },
+        {
+          "current": "          \"sha256\": \"67557fd28b1fa30e3f633e159a2d955c5971a7d594875106587ad61708ffc445\"\n",
+          "previous": "          \"sha256\": \"1282d0700817823423d50c626c5518d7d07c65ae1c08f812844c789edf80c68e\"\n",
+          "start": 1262854
+        },
+        {
+          "current": "          \"sha256\": \"35c91a3ef0de7bdd54313be2fa9985d717bc975479820af9f7a2bff9deaa5f70\"\n",
+          "previous": "          \"sha256\": \"1e5c1660c5c1dac63fcd5c656489aba16171826eb81214a40ad306078c839d88\"\n",
+          "start": 1263028
+        },
+        {
           "current": "          \"sha256\": \"711e62b9175483594083ea82141502c19feeeef1af382eda8096a1f732100602\"\n",
           "previous": "          \"sha256\": \"f69ddb6f39efaa6659384bc83cd9dc13cd56dcf4a37d60a021bb500e3c96c074\"\n",
           "start": 1264545
@@ -7703,6 +7723,11 @@
           "current": "          \"sha256\": \"16e11045ffe6db0d7de7d6c89d9f5c7ddac2c97b59bd1eef947f00b408de442d\"\n",
           "previous": "          \"sha256\": \"bc8b7f9413fa038b4d91d00b0970d4211ee1187592b0c61b7a5213df03a8251f\"\n",
           "start": 1280257
+        },
+        {
+          "current": "          \"sha256\": \"f9a1562ad632699255d19130d098131d1b7ebd12cd600ed15713c947eb5f3aa6\"\n",
+          "previous": "          \"sha256\": \"f8d3b87c761d32570b915a9d3f7b8ec1295758e474ae79e32ddaf546b48365ad\"\n",
+          "start": 1281611
         },
         {
           "current": "          \"sha256\": \"9626fc6637b9f984751c9662b7f0da6c172a44110e5c431bd938efd35c1fab09\"\n",
@@ -7925,6 +7950,11 @@
           "start": 1319229
         },
         {
+          "current": "          \"sha256\": \"f9a1562ad632699255d19130d098131d1b7ebd12cd600ed15713c947eb5f3aa6\"\n",
+          "previous": "          \"sha256\": \"f8d3b87c761d32570b915a9d3f7b8ec1295758e474ae79e32ddaf546b48365ad\"\n",
+          "start": 1321791
+        },
+        {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "previous": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
           "start": 1324846
@@ -8085,6 +8115,11 @@
           "start": 1347627
         },
         {
+          "current": "          \"sha256\": \"f9a1562ad632699255d19130d098131d1b7ebd12cd600ed15713c947eb5f3aa6\"\n",
+          "previous": "          \"sha256\": \"f8d3b87c761d32570b915a9d3f7b8ec1295758e474ae79e32ddaf546b48365ad\"\n",
+          "start": 1348326
+        },
+        {
           "current": "          \"sha256\": \"9626fc6637b9f984751c9662b7f0da6c172a44110e5c431bd938efd35c1fab09\"\n",
           "previous": "          \"sha256\": \"0f0d59de072f511d49c034eb26b7a5fcede967d8f366620fe8f5dd5fc1576737\"\n",
           "start": 1348681
@@ -8215,6 +8250,11 @@
           "start": 1369332
         },
         {
+          "current": "          \"sha256\": \"f9a1562ad632699255d19130d098131d1b7ebd12cd600ed15713c947eb5f3aa6\"\n",
+          "previous": "          \"sha256\": \"f8d3b87c761d32570b915a9d3f7b8ec1295758e474ae79e32ddaf546b48365ad\"\n",
+          "start": 1370884
+        },
+        {
           "current": "          \"sha256\": \"9626fc6637b9f984751c9662b7f0da6c172a44110e5c431bd938efd35c1fab09\"\n",
           "previous": "          \"sha256\": \"0f0d59de072f511d49c034eb26b7a5fcede967d8f366620fe8f5dd5fc1576737\"\n",
           "start": 1371061
@@ -8318,6 +8358,11 @@
           "current": "          \"sha256\": \"5909b0f318a99868c1997af89bf9de9fc8e76929a9b1ca3ba016ba405dad1a5f\"\n",
           "previous": "          \"sha256\": \"48326b31b12f4f265adf0cd52a71b8506f6b9bc868999ef3969406d4e1d11df4\"\n",
           "start": 1388377
+        },
+        {
+          "current": "          \"sha256\": \"f9a1562ad632699255d19130d098131d1b7ebd12cd600ed15713c947eb5f3aa6\"\n",
+          "previous": "          \"sha256\": \"f8d3b87c761d32570b915a9d3f7b8ec1295758e474ae79e32ddaf546b48365ad\"\n",
+          "start": 1390776
         },
         {
           "current": "          \"sha256\": \"9626fc6637b9f984751c9662b7f0da6c172a44110e5c431bd938efd35c1fab09\"\n",
@@ -10970,6 +11015,16 @@
           "start": 53283789
         },
         {
+          "current": "          \"sha256\": \"de0630af94c4ff5b00bd0d03edd2bea1991b7633719de9e87fc4757144b1d65f\"\n",
+          "previous": "          \"sha256\": \"63947f8ec7d447cc58375a6c4eca235acd579a7823a30c3420a63267044d0545\"\n",
+          "start": 53283967
+        },
+        {
+          "current": "          \"sha256\": \"35c91a3ef0de7bdd54313be2fa9985d717bc975479820af9f7a2bff9deaa5f70\"\n",
+          "previous": "          \"sha256\": \"1e5c1660c5c1dac63fcd5c656489aba16171826eb81214a40ad306078c839d88\"\n",
+          "start": 53284141
+        },
+        {
           "current": "          \"sha256\": \"47543410edbfaeb4f928ecf9941f7d01411faddbf1260ac6d6abbd5eaf2a5b6f\"\n",
           "previous": "          \"sha256\": \"8226ed342c4c5e49a68ff7b8ac2cf7a3f51bda514a677b1c14bda78d8b5b716d\"\n",
           "start": 53284319
@@ -11083,6 +11138,11 @@
           "current": "          \"sha256\": \"7a0d2706d2fe289e0d07d6242e8a4d5533e7c96c8bb77929b761141d4550a60d\"\n",
           "previous": "          \"sha256\": \"6ce78e0026137983154a9ed1b73b4fa1388c917e7a51375b4883558ee63a7862\"\n",
           "start": 74240917
+        },
+        {
+          "current": "          \"sha256\": \"35c91a3ef0de7bdd54313be2fa9985d717bc975479820af9f7a2bff9deaa5f70\"\n",
+          "previous": "          \"sha256\": \"1e5c1660c5c1dac63fcd5c656489aba16171826eb81214a40ad306078c839d88\"\n",
+          "start": 74241091
         },
         {
           "current": "          \"sha256\": \"bae2d034d5d05710c214138eab0f600314c3087ad56ba498c7b54a4b27a29e16\"\n",
@@ -15924,6 +15984,117 @@
       "previousSha256": "855ef2c96455fd982383a039e9c12d38f1e58ff57be04b6813466f9b3b856469"
     },
     {
+      "currentSha256": "de0630af94c4ff5b00bd0d03edd2bea1991b7633719de9e87fc4757144b1d65f",
+      "edits": [
+        {
+          "current": "        attr_accessor :failure, :argument\n",
+          "previous": "        attr_accessor :failure\n",
+          "start": 1979
+        },
+        {
+          "current": "\t\tconst diagnostic = [];\n\t\tif(leading && model.checks.locations)\n\t\t\tdiagnostic.push(`closure_failure(${args.length}) if status == 1`);\n\t\tif(model.checks.recovery)\n\t\t{\n\t\t\tfor(const [i, site] of parameters.entries())\n\t\t\t\tif(site.callback?.direction === \"host\")\n\t\t\t\t\tdiagnostic.push(`check_recovery(VALIDATE${site.callback.index}, input${i}[16, 8].unpack1(\"Q<\"), ${i}) if status == 1 && !frame.failure`);\n\t\t\tif(parameters.some(site => site.callback?.direction === \"host\"))\n\t\t\t\tdiagnostic.push('reject_graph(frame.argument, \"validation.callback.result\", [\"result\".freeze]) if status == 10 && !frame.failure');\n\t\t}\n",
+          "previous": "",
+          "start": 5884
+        },
+        {
+          "current": "\t\t\t? checking ? `check_callback${parameter.callback.index}(arg${i}, checked)` : `callback${parameter.callback.index}(arg${i}, frame${model.checks.recovery && parameter.callback.direction === \"host\" ? \", \" + i : \"\"})`\n",
+          "previous": "\t\t\t? checking ? `check_callback${parameter.callback.index}(arg${i}, checked)` : `callback${parameter.callback.index}(arg${i}, frame)`\n",
+          "start": 6557
+        },
+        {
+          "current": "            ${[...diagnostic, callableStatus].join(\"\\n            \")}\n",
+          "previous": "            ${callableStatus}\n",
+          "start": 8173
+        },
+        {
+          "current": "\t\tconst track = host && model.checks.recovery;\n\t\tif(track) constants.push(`      VALIDATE${index} = ::Fiddle::Function.new(LIBRARY[\"${model.prefix}_callback_${callback.key}_validate_recovery\"], [::Fiddle::TYPE_VOIDP], ::Fiddle::TYPE_INT, need_gvl: true)`);\n",
+          "previous": "",
+          "start": 9291
+        },
+        {
+          "current": "      def callback${index}(value, frame${track ? \", argument\" : \"\"})\n",
+          "previous": "      def callback${index}(value, frame)\n",
+          "start": 10305
+        },
+        {
+          "current": "${track ? \"\\t          frame.argument = argument\\n\" : \"\"}\t          callback_invoke${index}(callback_value, frame, context, ${[...args, \"output\"].join(\", \")})\n",
+          "previous": "\t          callback_invoke${index}(callback_value, frame, context, ${[...args, \"output\"].join(\", \")})\n",
+          "start": 10803
+        }
+      ],
+      "path": "src/backends/ruby/callable-graph-conversions.mjs",
+      "previousSha256": "63947f8ec7d447cc58375a6c4eca235acd579a7823a30c3420a63267044d0545"
+    },
+    {
+      "currentSha256": "67557fd28b1fa30e3f633e159a2d955c5971a7d594875106587ad61708ffc445",
+      "edits": [
+        {
+          "current": "import { callableChecks } from \"../c/checked-callable.mjs\";\nimport { rubyParameters } from \"./editor.mjs\";\n",
+          "previous": "",
+          "start": 724
+        },
+        {
+          "current": "\tconst checks = callableChecks(ir, { ...values, descriptor, callbacks });\n\tconst factories = new Set();\n\tif(checks.enabled && (values.componentName === \"Checked\" || values.exports.includes(\"Checked\")))\n\t\tthrow new TypeError(\"Ruby checked namespace collides with Checked\");\n",
+          "previous": "",
+          "start": 2388
+        },
+        {
+          "current": "\t\tconst slots = rubyParameters(declaration);\n\t\tlet inputClass;\n\t\tif(checks.enabled && declaration.parameters.length)\n\t\t{\n\t\t\tinputClass = publicName.split(\"_\").map(s => s.charAt(0).toUpperCase() + s.slice(1)).join(\"\") + \"Input\";\n\t\t\tif(factories.has(inputClass)) throw new TypeError(\"Duplicate Ruby checked input: \" + inputClass);\n\t\t\tfactories.add(inputClass);\n\t\t}\n\t\treturn { declaration, index, publicName, slots, inputClass\n",
+          "previous": "\t\treturn { declaration, index, publicName\n",
+          "start": 3118
+        },
+        {
+          "current": "\treturn { ...values, ir, descriptor, payloads, callbacks, functions, checks\n",
+          "previous": "\treturn { ...values, ir, descriptor, payloads, callbacks, functions\n",
+          "start": 3740
+        }
+      ],
+      "path": "src/backends/ruby/callable-graph-model.mjs",
+      "previousSha256": "1282d0700817823423d50c626c5518d7d07c65ae1c08f812844c789edf80c68e"
+    },
+    {
+      "currentSha256": "35c91a3ef0de7bdd54313be2fa9985d717bc975479820af9f7a2bff9deaa5f70",
+      "edits": [
+        {
+          "current": "import { rubyGraphChecks } from \"./checked.mjs\";\nimport { rubyGraphHelp, rubyGraphSignatures } from \"./editor.mjs\";\n",
+          "previous": "",
+          "start": 455
+        },
+        {
+          "current": "\tconst checked = rubyGraphChecks(model);\n\tconst rbs = rubyGraphSignatures(model);\n",
+          "previous": "",
+          "start": 973
+        },
+        {
+          "current": "\t\tconst args = fn.slots ?? fn.parameters.map((_, i) => \"arg\" + i), ordinary = block ? args.slice(0, -1) : args;\n\t\tconst rest = fn.slots ? \"_callback\" : \"callback\";\n\t\treturn `${rubyGraphHelp(ir, fn)}    def ${fn.publicName}(${[...ordinary, ...block ? [\"*\" + rest, \"&block\"] : []].join(\", \")})\n${block ? `      raise ArgumentError, \"Pass one callback argument or one block\" unless ${rest}.length == (block ? 0 : 1)\\n      ${args.at(-1)} = block || ${rest}[0]\\n` : \"\"}      Native.call${fn.index}(${args.join(\", \")})\n",
+          "previous": "\t\tconst args = fn.parameters.map((_, i) => \"arg\" + i), ordinary = block ? args.slice(0, -1) : args;\n\t\treturn `    def ${fn.publicName}(${[...ordinary, ...block ? [\"*callback\", \"&block\"] : []].join(\", \")})\n${block ? `      raise ArgumentError, \"Pass one callback argument or one block\" unless callback.length == (block ? 0 : 1)\\n      ${args.at(-1)} = block || callback[0]\\n` : \"\"}      Native.call${fn.index}(${args.join(\", \")})\n",
+          "start": 1317
+        },
+        {
+          "current": "${checked.source}${rubyClosurePublic}\n",
+          "previous": "${rubyClosurePublic}\n",
+          "start": 2151
+        },
+        {
+          "current": "${checked.native}${methods}\n",
+          "previous": "${methods}\n",
+          "start": 3355
+        },
+        {
+          "current": "\tif(rbs) files[`sig/${model.requirePath}.rbs`] = rbs;\n\tif(checked.source) files[\"README.md\"] += \"\\nChecked input classes save the recovery data without running your callback. Use try_create for an Issue or create to raise ValidationError. The callback itself remains live. Call the saved input to run the operation.\\n\";\n",
+          "previous": "",
+          "start": 6633
+        },
+        {
+          "current": "\t\t, exports: [\"LeanBridgeError\", \"LeanClosure\", ...checked.source ? [\"Checked\"] : [], ...callbackRecovery ? [\"WithRecovery\", \"with_recovery\"] : [], ...model.exports, ...model.functions.map(fn => fn.publicName)]\n",
+          "previous": "\t\t, exports: [\"LeanBridgeError\", \"LeanClosure\", ...callbackRecovery ? [\"WithRecovery\", \"with_recovery\"] : [], ...model.exports, ...model.functions.map(fn => fn.publicName)]\n",
+          "start": 7283
+        }
+      ],
+      "path": "src/backends/ruby/callable-graph-package.mjs",
+      "previousSha256": "1e5c1660c5c1dac63fcd5c656489aba16171826eb81214a40ad306078c839d88"
+    },
+    {
       "currentSha256": "711e62b9175483594083ea82141502c19feeeef1af382eda8096a1f732100602",
       "edits": [
         {
@@ -19697,6 +19868,18 @@
       ],
       "path": "tests/reviewed-telemetry-aliases.test.mjs",
       "previousSha256": "c748ce6c7836a08b3f334db77a2888bd40ce087198a72650c511543b590cda99"
+    },
+    {
+      "currentSha256": "f9a1562ad632699255d19130d098131d1b7ebd12cd600ed15713c947eb5f3aa6",
+      "edits": [
+        {
+          "current": "test(\"Ruby editor signatures keep recursive blocks and closure calls distinct\", () => {\n\tconst ir = nativeRecursiveCallableReviewedIr();\n\tconst path = \"sig/lean_bridge/structured.rbs\";\n\tassert.equal(generateCallableRubyGraphPackage(ir)[path], undefined);\n\tfor(const d of ir.declarations)\n\t\td.source.extensions[\"lean-lang.org/parameter-names\"] = d.parameters.map(p => p.name);\n\tconst operation = ir.declarations.find(d => d.name === \"callRecursive\");\n\toperation.source.extensions[\"lean-lang.org/parameter-names\"] = [\"inputTree\", \"transform\"];\n\tconst files = generateCallableRubyGraphPackage(ir), rbs = files[path];\n\tassert.ok(rbs.includes(\"def self.call_recursive: (Tree input_tree, ^(Tree) -> Tree transform) -> Tree\"));\n\tassert.ok(rbs.includes(\"| (Tree input_tree) { (Tree) -> Tree } -> Tree\"));\n\tassert.ok(rbs.includes(\"def call: (bool, Tree) -> Tree\"));\n\tassert.ok(!rbs.includes(\"module Checked\"));\n\tassert.ok(files[\"lib/lean_bridge/structured.rb\"].includes(\"def call_recursive(input_tree, *_callback, &block)\"));\n});\n\n",
+          "previous": "",
+          "start": 2867
+        }
+      ],
+      "path": "tests/ruby-recursive-callable-contract.test.mjs",
+      "previousSha256": "f8d3b87c761d32570b915a9d3f7b8ec1295758e474ae79e32ddaf546b48365ad"
     },
     {
       "currentSha256": "be119c7640c45f97416806555de75018540f67808c80da6689928a33cad6cfae",

@@ -48,7 +48,7 @@ const support = `
       end
       class GraphCallableFrame
         attr_reader :scope, :thread, :alive, :nonlocal_failure
-        attr_accessor :failure
+        attr_accessor :failure, :argument
         def initialize
           @callbacks = []
           @scope = GraphScope.new
@@ -145,8 +145,19 @@ export const generateCallableRubyGraphConversions = ir => {
 	const callableStatus = `raise frame.failure if frame.failure\n            raise LeanBridgeError.new(6, "Host callback failed") if status == 6\n            raise LeanBridgeError.new(1, "Host callback result failed its Lean constructor") if status == 10\n            graph_status(status)`;
 	const makeCall = (name, symbol, parameters, result, leading = false) => {
 		const args = parameters.map((_, i) => `arg${i}`);
+		const diagnostic = [];
+		if(leading && model.checks.locations)
+			diagnostic.push(`closure_failure(${args.length}) if status == 1`);
+		if(model.checks.recovery)
+		{
+			for(const [i, site] of parameters.entries())
+				if(site.callback?.direction === "host")
+					diagnostic.push(`check_recovery(VALIDATE${site.callback.index}, input${i}[16, 8].unpack1("Q<"), ${i}) if status == 1 && !frame.failure`);
+			if(parameters.some(site => site.callback?.direction === "host"))
+				diagnostic.push('reject_graph(frame.argument, "validation.callback.result", ["result".freeze]) if status == 10 && !frame.failure');
+		}
 		const input = (parameter, i, checking) => parameter.callback
-			? checking ? `check_callback${parameter.callback.index}(arg${i}, checked)` : `callback${parameter.callback.index}(arg${i}, frame)`
+			? checking ? `check_callback${parameter.callback.index}(arg${i}, checked)` : `callback${parameter.callback.index}(arg${i}, frame${model.checks.recovery && parameter.callback.direction === "host" ? ", " + i : ""})`
 			: `graph_input${parameter.node.index}(arg${i}, ${checking ? "checked" : "frame.scope"})`;
 		return `      def ${name}(${[...leading ? ["token"] : [], ...args].join(", ")})
         graph_context
@@ -170,7 +181,7 @@ ${result.node?.kind === "variant" ? '            output[16, 4] = [(1 << 32) - 1]
             ensure
               graph_leave_call
             end
-            ${callableStatus}
+            ${[...diagnostic, callableStatus].join("\n            ")}
             raise LeanBridgeError.new(5, "Lean runtime is unavailable") if READY.call == 0
 ${result.callback ? `            owned = graph_own(output, method(:invoke${result.callback.index}), DISPOSE${result.callback.index})\n            output = nil\n            owned` : `            graph_output${result.node.index}(${read(result.node, "output")}, frame.scope)`}
           rescue GraphInvalidNative
@@ -191,18 +202,20 @@ ${result.callback ? `            owned = graph_own(output, method(:invoke${resul
 		const { index, parameters, result } = callback, host = callback.direction === "host";
 		const args = parameters.map((_, i) => "arg" + i);
 		const ffi = Array(parameters.length + 2).fill("::Fiddle::TYPE_VOIDP");
+		const track = host && model.checks.recovery;
+		if(track) constants.push(`      VALIDATE${index} = ::Fiddle::Function.new(LIBRARY["${model.prefix}_callback_${callback.key}_validate_recovery"], [::Fiddle::TYPE_VOIDP], ::Fiddle::TYPE_INT, need_gvl: true)`);
 		constants.push(`      ARGS${index} = [${ffi.join(", ")}].freeze${host ? "" : `\n      OWNED${index} = ::Fiddle::Function.new(LIBRARY["${callback.call}"], [-::Fiddle::TYPE_LONG_LONG, ${ffi.slice(1).join(", ")}], ::Fiddle::TYPE_INT, need_gvl: true)\n      DISPOSE${index} = ::Fiddle::Function.new(LIBRARY["${callback.dispose}"], [-::Fiddle::TYPE_LONG_LONG], ::Fiddle::TYPE_VOID, need_gvl: true)`}`);
 		methods.push(`      def check_callback${index}(value, scope)
 ${host ? `        raise TypeError, "This callback requires with_recovery(function, value)" unless EXACT.bind_call(value, WithRecovery)
         graph_require_callback(value.function)
         graph_input${result.index}(value.recovery, scope)` : "        graph_require_callback(value)"}
       end
-      def callback${index}(value, frame)
+      def callback${index}(value, frame${track ? ", argument" : ""})
 ${host ? `        raise TypeError, "This callback requires with_recovery(function, value)" unless EXACT.bind_call(value, WithRecovery)
         callback_value, recovery_value = value.function, value.recovery` : "        callback_value = value"}
 	        graph_require_callback(callback_value)
 	        function = ::Fiddle::Closure::BlockCaller.new(::Fiddle::TYPE_INT, ARGS${index}) do |context, ${[...args, "output"].join(", ")}|
-	          callback_invoke${index}(callback_value, frame, context, ${[...args, "output"].join(", ")})
+${track ? "\t          frame.argument = argument\n" : ""}	          callback_invoke${index}(callback_value, frame, context, ${[...args, "output"].join(", ")})
 	        end
 	        frame.retain(function)
 ${host ? `        converted_recovery = graph_input${result.index}(recovery_value, frame.scope)

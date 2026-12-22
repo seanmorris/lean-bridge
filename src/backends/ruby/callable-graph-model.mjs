@@ -11,6 +11,8 @@ import { compileNativeCallableGraphPayloads } from "../c/native-callable-graph-p
 import { compileCopiedRubyGraphPackageModel } from "./copied-graph-package.mjs";
 import { compileCopiedRubyGraphLayout } from "./copied-graph-layout.mjs";
 import { cIdentifier } from "../c/generate.mjs";
+import { callableChecks } from "../c/checked-callable.mjs";
+import { rubyParameters } from "./editor.mjs";
 
 const reserved = new Set("nil true false self super class module def end begin rescue ensure return yield alias and or not if unless while until case when then else elsif for in do break next redo retry undef defined initialize initialize_copy new send public_send method_missing object_id freeze frozen hash eql equal dup clone tap inspect to_s respond_to const_get const_set module_function private_constant deconstruct deconstruct_keys raise with_recovery".split(" "));
 
@@ -35,6 +37,10 @@ export const compileCallableRubyGraphPackageModel = ir => {
 		return [signature.id, callback];
 	}));
 	const names = new Set();
+	const checks = callableChecks(ir, { ...values, descriptor, callbacks });
+	const factories = new Set();
+	if(checks.enabled && (values.componentName === "Checked" || values.exports.includes("Checked")))
+		throw new TypeError("Ruby checked namespace collides with Checked");
 	const value = site => {
 		const callback = callbacks.get(site.type.id);
 		return { callback, node: callback ? null : copy(site.type) };
@@ -44,12 +50,20 @@ export const compileCallableRubyGraphPackageModel = ir => {
 		if(!/^[a-z][a-z0-9_]*$/.test(publicName) || reserved.has(publicName) || names.has(publicName))
 			throw new TypeError(`Reserved or duplicate Ruby function ${publicName}`);
 		names.add(publicName);
-		return { declaration, index, publicName
+		const slots = rubyParameters(declaration);
+		let inputClass;
+		if(checks.enabled && declaration.parameters.length)
+		{
+			inputClass = publicName.split("_").map(s => s.charAt(0).toUpperCase() + s.slice(1)).join("") + "Input";
+			if(factories.has(inputClass)) throw new TypeError("Duplicate Ruby checked input: " + inputClass);
+			factories.add(inputClass);
+		}
+		return { declaration, index, publicName, slots, inputClass
 			, parameters: declaration.parameters.map(value)
 			, result: value(declaration.result)
 			, native: descriptor.exports.find(entry => entry.bindingId === declaration.id).symbol + "_graph" };
 	});
-	return { ...values, ir, descriptor, payloads, callbacks, functions
+	return { ...values, ir, descriptor, payloads, callbacks, functions, checks
 		, callableGraph: true
 		, layoutSha256: sha256(canonicalJson({ layout: values.layout, descriptor })) };
 };

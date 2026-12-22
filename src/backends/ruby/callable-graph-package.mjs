@@ -8,6 +8,8 @@ import { copiedRubyAssets, copiedRubyRuntime } from "./copied-assets.mjs";
 import { rubyClosurePublic } from "./callables.mjs";
 import { generateCallableRubyGraphConversions } from "./callable-graph-conversions.mjs";
 import { hashBindingIr } from "../../binding-ir/canonical.mjs";
+import { rubyGraphChecks } from "./checked.mjs";
+import { rubyGraphHelp, rubyGraphSignatures } from "./editor.mjs";
 
 /**
  * Keep the public API independent of private Fiddle storage and lease tokens.
@@ -17,12 +19,15 @@ import { hashBindingIr } from "../../binding-ir/canonical.mjs";
  */
 export const generateCallableRubyGraphPackage = (ir, evidence = null) => {
 	const { model, source, constants, methods } = generateCallableRubyGraphConversions(ir);
+	const checked = rubyGraphChecks(model);
+	const rbs = rubyGraphSignatures(model);
 	const callbackRecovery = [...model.callbacks.values()].some(callback => callback.direction === "host");
 	const publicFunctions = model.functions.map(fn => {
 		const block = !!fn.parameters.at(-1)?.callback && fn.parameters.at(-1).callback.direction !== "host";
-		const args = fn.parameters.map((_, i) => "arg" + i), ordinary = block ? args.slice(0, -1) : args;
-		return `    def ${fn.publicName}(${[...ordinary, ...block ? ["*callback", "&block"] : []].join(", ")})
-${block ? `      raise ArgumentError, "Pass one callback argument or one block" unless callback.length == (block ? 0 : 1)\n      ${args.at(-1)} = block || callback[0]\n` : ""}      Native.call${fn.index}(${args.join(", ")})
+		const args = fn.slots ?? fn.parameters.map((_, i) => "arg" + i), ordinary = block ? args.slice(0, -1) : args;
+		const rest = fn.slots ? "_callback" : "callback";
+		return `${rubyGraphHelp(ir, fn)}    def ${fn.publicName}(${[...ordinary, ...block ? ["*" + rest, "&block"] : []].join(", ")})
+${block ? `      raise ArgumentError, "Pass one callback argument or one block" unless ${rest}.length == (block ? 0 : 1)\n      ${args.at(-1)} = block || ${rest}[0]\n` : ""}      Native.call${fn.index}(${args.join(", ")})
     end`;
 	}).join("\n");
 	const files = {
@@ -36,7 +41,7 @@ module LeanBridge
         @status = status
       end
 	    end
-${rubyClosurePublic}
+${checked.source}${rubyClosurePublic}
 ${callbackRecovery ? `    WithRecovery = ::Data.define(:function, :recovery)
     def self.with_recovery(function, recovery)
       WithRecovery.new(function: function, recovery: recovery)
@@ -62,7 +67,7 @@ ${copiedRubyAssets(model, evidence)}
       READY = ::Fiddle::Function.new(LIBRARY["${model.prefix}_graph_ready"], [], ::Fiddle::TYPE_INT, need_gvl: true)
       RETIRE = ::Fiddle::Function.new(LIBRARY["${model.prefix}_graph_retire"], [], ::Fiddle::TYPE_VOID, need_gvl: true)
 ${constants}
-${methods}
+${checked.native}${methods}
     end
   end
 end
@@ -87,13 +92,15 @@ Integers remain exact. Nat rejects negative values, fixed-width integers reject 
 `
 	};
 	const entry = `lib/${model.requirePath}.rb`, internal = `lib/${model.requirePath}/native.rb`, shared = "lib/lean_bridge/native_copied_runtime_v1.rb";
+	if(rbs) files[`sig/${model.requirePath}.rbs`] = rbs;
+	if(checked.source) files["README.md"] += "\nChecked input classes save the recovery data without running your callback. Use try_create for an Issue or create to raise ValidationError. The callback itself remains live. Call the saved input to run the operation.\n";
 	files["binding-manifest.json"] = JSON.stringify({ schemaVersion: 1
 		, generator: "ruby-callable-graph-v1"
 		, target: "ruby", component: ir.component.id
 		, bindingIrSha256: hashBindingIr(ir), namespace: model.namespace
 		, files: Object.keys(files)
 		, publicFiles: [entry], internalFiles: [internal, shared], packageFiles: []
-		, exports: ["LeanBridgeError", "LeanClosure", ...callbackRecovery ? ["WithRecovery", "with_recovery"] : [], ...model.exports, ...model.functions.map(fn => fn.publicName)]
+		, exports: ["LeanBridgeError", "LeanClosure", ...checked.source ? ["Checked"] : [], ...callbackRecovery ? ["WithRecovery", "with_recovery"] : [], ...model.exports, ...model.functions.map(fn => fn.publicName)]
 		, aliases: model.aliases
 		, copiedGraph: { schemaVersion: 1, layoutSha256: model.layoutSha256 }
 		, supportedFeatures: ["direct-functions", "copied-values", "recursive-values", "callbacks", "deterministic-close"]

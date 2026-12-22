@@ -130,6 +130,121 @@ const lease = `      def retain: () -> self
       def with: [A] () { (self) -> A } -> A`;
 
 /**
+ * Help for a synchronous callback or closure factory.
+ *
+ * @param ir - Authenticated declarations.
+ * @param fn - Public Ruby operation.
+ */
+export function rubyGraphHelp(ir, fn)
+{
+	if(!fn.slots && !fn.declaration.source.extensions["lean-lang.org/source-position"]) return "";
+	const lines = editorOverview(ir, fn.declaration, fn.slots ?? []);
+	for(const [i, p] of fn.parameters.entries())
+	{
+		if(!p.callback) continue;
+		const name = fn.slots?.[i] ?? "arg" + i;
+		if(p.callback.direction === "host")
+			lines.push("Use with_recovery for " + name + ". Lean checks the recovery value before calling your function.",
+				"A failed callback raises an error. The recovery value never becomes the answer.");
+		else lines.push("Pass a synchronous callable for " + name + ". It is used only during this call.");
+	}
+	if(fn.result.callback) lines.push("Call the returned function on this thread. Use with to close it when the block ends.");
+	return lines.map(line => "    #" + (line ? " " + line : "") + "\n").join("");
+}
+
+/**
+ * Ruby signatures for recursive copied data and synchronous callback boundaries.
+ *
+ * @param model - Projected public operations and payloads.
+ */
+export function rubyGraphSignatures(model)
+{
+	if(!model.checks.current) return "";
+	const nodes = new Map(model.types.map(n => [n.id, n]));
+	const describe = node => {
+		if(node.kind === "primitive") return {
+			unit: "::Object", bool: "bool", string: "::String", char: "::String"
+			, bytes: "::String", float32: "::Float", float64: "::Float"
+		}[node.ref.name] ?? "::Integer";
+		if(node.element) return "::Array[" + describe(nodes.get(node.element)) + "]";
+		const child = f => describe(nodes.get(f.type));
+		if(node.kind === "tuple") return "[" + node.fields.map(child).join(", ") + "]";
+		if(node.kind === "option") return "(Some[" + child(node.fields[0]) + "] | nil)";
+		if(node.kind === "result") return "(Ok[" + child(node.fields[0]) + "] | Err[" + child(node.fields[1]) + "])";
+		return node.publicType;
+	};
+	const lines = ["module LeanBridge", "  module " + model.componentName
+		, "    UNIT: ::Object", "    class LeanBridgeError < ::StandardError"
+		, "      attr_reader status: ::Integer", "    end"];
+	for(const name of ["Some", "Ok", "Err"].filter(k => model.exports.includes(k)))
+		lines.push("    class " + name + "[T]", "      def self.new: [A] (A value) -> " + name + "[A]"
+			, "      attr_reader value: T", "    end");
+	const record = (name, fields) => {
+		const inputs = fields.map(f => f.publicName + ": " + describe(nodes.get(f.type)));
+		lines.push("    class " + name, "      def initialize: (" + inputs.join(", ") + ") -> void");
+		for(const field of inputs) lines.push("      attr_reader " + field);
+		lines.push("    end");
+	};
+	for(const node of model.types)
+	{
+		if(node.kind === "record") record(node.publicType, node.fields);
+		if(node.kind === "variant")
+		{
+			lines.push("    class " + node.publicType, "    end");
+			for(const branch of node.cases) record(branch.publicName + " < " + node.publicType, branch.fields);
+		}
+	}
+	const callable = cb => "(" + cb.parameters.map(describe).join(", ") + ") -> " + describe(cb.result);
+	const input = ({ callback, node }) => {
+		if(!callback) return describe(node);
+		const type = "^" + callable(callback);
+		return callback.direction === "host" ? "WithRecovery[" + type + ", " + describe(callback.result) + "]" : type;
+	};
+	if([...model.callbacks.values()].some(cb => cb.direction === "host"))
+		lines.push(`    class WithRecovery[F, R]
+      attr_reader function: F
+      attr_reader recovery: R
+    end
+    def self.with_recovery: [F, R] (F function, R recovery) -> WithRecovery[F, R]`);
+	const checked = [];
+	for(const fn of model.functions)
+	{
+		const cb = fn.result.callback;
+		const result = cb ? "_" + fn.publicName.split("_").map(s => s.charAt(0).toUpperCase() + s.slice(1)).join("") + "Closure"
+			: describe(fn.result.node);
+		if(cb) lines.push(`    interface ${result}
+      def call: ${callable(cb)}
+      def closed?: () -> bool
+      def close: () -> nil
+      def with: [A] () { (self) -> A } -> A
+    end`);
+		const args = fn.parameters.map((site, i) => input(site) + " " + (fn.slots?.[i] ?? "arg" + i));
+		lines.push(rubyGraphHelp(model.ir, fn) + `    def self.${fn.publicName}: (${args.join(", ")}) -> ${result}`);
+		const block = fn.parameters.at(-1)?.callback;
+		if(block && block.direction !== "host")
+			lines.push(`      | (${args.slice(0, -1).join(", ")}) { ${callable(block)} } -> ${result}`);
+		if(fn.inputClass) checked.push(`      class ${fn.inputClass}
+        def self.create: (${args.join(", ")}) -> ${fn.inputClass}
+        def self.try_create: (${args.join(", ")}) -> (${fn.inputClass} | Issue)
+        def call: () -> ${result}
+      end`);
+	}
+	if(model.checks.enabled) lines.push(`    module Checked
+      class Issue
+        attr_reader kind: ::Symbol
+        attr_reader argument: ::Integer
+        attr_reader code: ::String?
+        attr_reader path: ::Array[::Integer | ::String]
+        attr_reader bound: ::String?
+        attr_reader bound_argument: ::Integer?
+      end
+      class ValidationError < LeanBridgeError
+        attr_reader issue: Issue
+      end`, ...checked, "    end");
+	return [...lines, "  end", "end", ""].join("\n");
+}
+
+/**
  * Distinguish a whole result owner from the value returned by its get method.
  *
  * @param model - Generated Ruby ownership and callback layouts.

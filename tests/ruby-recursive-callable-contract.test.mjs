@@ -36,6 +36,22 @@ test("RubyGems recursive callbacks agree with every selected supported native ta
 		assert.throws(() => compileNativeGraphProjection(ir, targets), { code: "native-graph-projection-unavailable" });
 });
 
+test("Ruby editor signatures keep recursive blocks and closure calls distinct", () => {
+	const ir = nativeRecursiveCallableReviewedIr();
+	const path = "sig/lean_bridge/structured.rbs";
+	assert.equal(generateCallableRubyGraphPackage(ir)[path], undefined);
+	for(const d of ir.declarations)
+		d.source.extensions["lean-lang.org/parameter-names"] = d.parameters.map(p => p.name);
+	const operation = ir.declarations.find(d => d.name === "callRecursive");
+	operation.source.extensions["lean-lang.org/parameter-names"] = ["inputTree", "transform"];
+	const files = generateCallableRubyGraphPackage(ir), rbs = files[path];
+	assert.ok(rbs.includes("def self.call_recursive: (Tree input_tree, ^(Tree) -> Tree transform) -> Tree"));
+	assert.ok(rbs.includes("| (Tree input_tree) { (Tree) -> Tree } -> Tree"));
+	assert.ok(rbs.includes("def call: (bool, Tree) -> Tree"));
+	assert.ok(!rbs.includes("module Checked"));
+	assert.ok(files["lib/lean_bridge/structured.rb"].includes("def call_recursive(input_tree, *_callback, &block)"));
+});
+
 test("Ruby recursive callbacks reject hidden identities and asynchronous delivery", () => {
 	for(const change of [
 		ir => { ir.types.find(type => type.kind === "callback").callable.resultMode = "promise"; }

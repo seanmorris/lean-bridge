@@ -1263,6 +1263,52 @@ They cover both author routes.
 These local runs do not measure dispatch counts or establish hosted
 release-floor acceptance.
 
+### Find out why a callback failed
+
+The Callbacksubtypes gem asks your Ruby function for a positive number.
+If your function fails, Lean needs a valid value to finish the call and
+release temporary data. Supply that value with `with_recovery`. You still
+get the error, never the recovery value as a successful answer.
+
+```ruby
+require "lean_bridge/callbacksubtypes"
+
+api = LeanBridge::Callbacksubtypes
+increment = ->(number) { number + 1 }
+input = api::Checked::CallHostInput
+issue = input.try_create(api.with_recovery(increment, 0))
+p [issue.code, issue.path]
+ready = input.create(api.with_recovery(increment, 1))
+puts ready.call
+```
+
+Zero fails before Ruby runs `increment`. The first line of output is
+`["validation.callback.recovery", ["recovery"]]`. With a valid recovery
+value, `ready.call` passes `1` to your function and prints `2`. If the
+function itself returns zero, the error code is `validation.callback.result`.
+An exception you raise comes back as the same exception object.
+
+In the other direction, a function returned by Lean checks what you pass
+to it. This one takes an array of optional positive numbers:
+
+```ruby
+require "lean_bridge/callbacksubtypes"
+
+api = LeanBridge::Callbacksubtypes
+api.make_container_closure(0).with do |lookup|
+  begin
+    lookup.call([nil, api::Some.new(0)])
+  rescue api::Checked::ValidationError => error
+    p [error.issue.code, error.issue.path]
+  end
+  p lookup.call([nil])
+end
+```
+
+The path `[1, "value"]` points to the zero inside the second element.
+The same function accepts the corrected array and returns `nil`. The
+`with` block closes the function when the block ends, even on an exception.
+
 ### Subtypes across callback boundaries
 
 When a host callback returns a selected `Subtype`, wrap it with one valid value

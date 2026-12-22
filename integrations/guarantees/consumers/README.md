@@ -821,6 +821,24 @@ The [ticket client](tickets.rb) tries to transfer an alias twice, use a
 borrow after its owner closes, and return an invalid callback result.
 Compare the [four installed gems](ruby-owned-evidence.json).
 
+## Check Ruby callbacks and returned functions
+
+With the Ruby setup above, run both package routes:
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/ruby-callbacks
+node "$clients/build.mjs" "$out" rubygems callbacksubtypes
+node "$clients/ruby-callbacks.mjs" "$out"
+```
+
+The runner executes the [guide examples](../../../docs/consume/ruby.md#find-out-why-a-callback-failed)
+and the existing callback acceptance client. The [additional checks](callbacks.rb)
+distinguish a rejected recovery value from an invalid reply and a rejected
+closure argument. They also exercise nested calls, copying mutable recovery
+data, reusing a function after a rejection, and closing it. Compare the
+[installed results](ruby-callbacks-evidence.json).
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

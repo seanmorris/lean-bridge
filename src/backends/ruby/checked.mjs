@@ -4,13 +4,13 @@ import { nativeFinRefinements } from "../native/fin-refinements.mjs";
 import { rubyLiteral } from "./copied-assets.mjs";
 import { rubyParameters } from "./editor.mjs";
 
-const publicTypes = `    module Checked
+const checkedTypes = (parent, prefix) => `    module Checked
       Issue = ::Data.define(:kind, :argument, :code, :path, :bound, :bound_argument)
-      class ValidationError < ::RangeError
+      class ValidationError < ${parent}
         attr_reader :issue
         def initialize(issue)
           @issue = issue
-          super(issue.code || issue.kind.to_s)
+          super(${prefix}issue.code || issue.kind.to_s)
         end
       end
 `;
@@ -148,7 +148,122 @@ export function rubyChecks(model, signature)
 	if(model.componentName === "Checked" || model.surface.copies.some(c => c.publicName === "Checked"))
 		throw new TypeError("Ruby checked namespace collides with Checked");
 	return {
-		factories, source: publicTypes + publicMethods.join("\n") + "\n    end\n"
+		factories
+		, source: checkedTypes("::RangeError", "") + publicMethods.join("\n") + "\n    end\n"
 		, native: '      require "json"\n' + helpers + native.join("\n") + "\n"
+	};
+}
+
+const closureLocation = prefix => String.raw`      LOCATION = ::Fiddle::Function.new(LIBRARY["${prefix}_callable_graph_error_location"],
+        [::Fiddle::TYPE_VOIDP], ::Fiddle::TYPE_VOIDP, need_gvl: true)
+      def closure_failure(arity)
+        argument = [0].pack("L<")
+        pointer = LOCATION.call(argument)
+        return if pointer.null?
+        data = pointer.to_s
+        index = argument.unpack1("L<")
+        invalid = GraphInvalidNative.new("Malformed closure rejection")
+        raise invalid if index >= arity || data.bytesize > 16384
+        path = []
+        at = 0
+        while at < data.bytesize
+          part = /\G(?:\?|\[([0-9]+)\]|\.([a-zA-Z0-9_]+))/.match(data, at)
+          raise invalid unless part
+          name = part[1] || part[2] || "value"
+          if /\A[0-9]+\z/.match?(name)
+            raise invalid if name.size > 10 || name.to_i > 2147483647
+            name = name.to_i
+          end
+          path << name.freeze
+          at = part.end(0)
+        end
+        reject_graph(index, "validation.closure.argument", path)
+      end
+`;
+
+const recoveryCheck = `      def check_recovery(validate, pointer, index)
+        status = validate.call(pointer)
+        reject_graph(index, "validation.callback.recovery", ["recovery".freeze]) if status == 10
+        graph_status(status)
+      end
+`;
+
+const graphCopy = (parameter, i) => {
+	const { callback } = parameter;
+	const node = callback?.result ?? parameter.node;
+	const lines = ["position = " + i];
+	if(callback && callback.direction !== "host")
+		return [...lines, `graph_require_callback(arg${i})`, `copy${i} = arg${i}`];
+	if(callback)
+		lines.push(`raise TypeError unless EXACT.bind_call(arg${i}, WithRecovery)`
+			, `function, recovery = DATA_FIELDS.bind_call(arg${i})`, "graph_require_callback(function)");
+	lines.push(`value = graph_input${node.index}(${callback ? "recovery" : "arg" + i}, scope)`);
+	if(callback)
+	{
+		const pointer = node.aggregate ? "value" : `[value].pack("${node.pack}")`;
+		lines.push(`check_recovery(VALIDATE${callback.index}, ${pointer}, ${i})`);
+	}
+	const snapshot = `graph_output${node.index}(value, saved)`;
+	lines.push(`copy${i} = ${callback ? `WithRecovery.new(function, ${snapshot})` : snapshot}`);
+	return lines;
+};
+
+const graphPrepare = fn => {
+	const i = fn.index;
+	const args = fn.parameters.map((_, j) => "arg" + j);
+	const copies = fn.parameters.map((_, j) => "copy" + j);
+	return `      SAVED${i} = ::ObjectSpace::WeakKeyMap.new
+      def prepare${i}(${args.join(", ")})
+        graph_context
+        ::Thread.handle_interrupt(Exception => :never) do
+          scope = GraphScope.new
+          saved = GraphScope.new
+          position = 0
+          begin
+${fn.parameters.flatMap(graphCopy).map(line => "            " + line).join("\n")}
+            item = ::Class.instance_method(:allocate).bind_call(Checked::${fn.inputClass}).freeze
+            SAVED${i}[item] = [${copies.join(", ")}].freeze
+            item
+          rescue Checked::ValidationError => error
+            error.issue
+          rescue GraphLimit
+            Checked::Issue.new(:budget, position, nil, [].freeze, nil, nil)
+          rescue ::TypeError, ::RangeError, ::ArgumentError, ::EncodingError
+            Checked::Issue.new(:conversion, position, nil, [].freeze, nil, nil)
+          ensure
+            scope.close
+            saved.close
+          end
+        end
+      end
+      def saved${i}(item)
+        unless EXACT.bind_call(item, Checked::${fn.inputClass}) && SAME.bind_call(SAVED${i}.getkey(item), item)
+          raise TypeError, "Expected a checked ${fn.inputClass}"
+        end
+        call${i}(*SAVED${i}[item])
+      end`;
+};
+
+/**
+ * Generate snapshots without invoking the callback or retaining native buffers.
+ *
+ * @param model - Authenticated Ruby graph projection.
+ */
+export function rubyGraphChecks(model)
+{
+	const inputs = model.functions.filter(fn => fn.inputClass);
+	if(!model.checks.enabled) return { source: "", native: "" };
+	const methods = inputs.map(fn => {
+		const params = (fn.slots ?? fn.parameters.map((_, i) => "arg" + i)).join(", ");
+		return factory(fn.inputClass, params, params, fn.index);
+	});
+	return {
+		source: checkedTypes("LeanBridgeError", "1, ") + methods.join("\n") + "\n    end\n"
+		, native: `      def reject_graph(index, code, path)
+        issue = Checked::Issue.new(:rejected, index, code.freeze, path.freeze, nil, nil)
+        raise Checked::ValidationError.new(issue)
+      end
+` + (model.checks.recovery ? recoveryCheck : "") + (model.checks.locations ? closureLocation(model.prefix) : "")
+		+ inputs.map(graphPrepare).join("\n") + "\n"
 	};
 }
