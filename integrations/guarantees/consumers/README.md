@@ -396,6 +396,21 @@ and [ownership tests](tickets.cpp) with both sets of installed headers.
 It checks repeated references, expired tickets, nested resources, callback
 exceptions, and recovery. Compare the four [recorded results](cpp-owned-evidence.json).
 
+## Check C++ callbacks and returned functions
+
+```sh
+clients=integrations/guarantees/consumers
+node "$clients/build.mjs" "$work/cpp-callbacks" cpp callbacksubtypes
+node "$clients/cpp-callbacks.mjs" "$work/cpp-callbacks"
+```
+
+Both installations run the [guide example](../../../docs/consume/cpp.md#find-out-why-a-callback-failed)
+with a valid reply, an invalid reply, and an invalid fallback.
+The [client](callbacks.cpp) counts calls, keeps a nested rejection
+separate from its caller, and retries after a thrown exception.
+It also checks moved, closed, and wrong-thread functions.
+Compare the [recorded results](cpp-callbacks-evidence.json).
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

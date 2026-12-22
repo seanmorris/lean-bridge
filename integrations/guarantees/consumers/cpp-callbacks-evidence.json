@@ -1,0 +1,36 @@
+[
+  {
+    "route": "ordinary",
+    "parameter": "callback",
+    "receiptSha256": "7b465bed88ba9535894e1807e683ac71b9a44a6c9d558a56f842f926e600daa7",
+    "archives": [
+      {
+        "bytes": 51810551,
+        "path": "archives/callbacksubtypes-1.0.0-cpp.tar.gz",
+        "sha256": "2f9ee6dc2732ca94f863278959c422f4eb929a54959cab26b655f4ef3e6e63a3"
+      }
+    ],
+    "bindingIrSha256": "c52bbc9404344c46c13be78297d40eda7bb52750584110936cd4305c4374620c",
+    "headerSha256": "fd96e50429d07f0c59398c1214329616c2ca858d0ac0ee79b9596c7235408e50",
+    "clientSha256": "c09dc214c8fa8b48fc9ef69e6e6128a1b017d33c4627e8ed6f732e24cdd2db4f",
+    "guideExampleSha256": "64b85589822d0e13fa1b68d3c2973c574e0528377cff61689e7f33c7bd06a02b",
+    "output": "Callback checks passed"
+  },
+  {
+    "route": "reviewed",
+    "parameter": "handler",
+    "receiptSha256": "24f89f3535a9b49cefd02c7d95f212304352953c26f651781ef08c401b086290",
+    "archives": [
+      {
+        "bytes": 51814097,
+        "path": "archives/callbacksubtypes-1.0.0-cpp.tar.gz",
+        "sha256": "3776c3436f985d68bb8822764ab83af1dc9415f0a82a042c5d15aaccaf09b1a8"
+      }
+    ],
+    "bindingIrSha256": "3b09e1a6bb6c7374cfd87748f91821a1f75f2990e318fcedf1b2aadc4065567f",
+    "headerSha256": "5e9d768ddc856b2a1ef5aa620350db06978056233b801278ce08c54ca718c44f",
+    "clientSha256": "c09dc214c8fa8b48fc9ef69e6e6128a1b017d33c4627e8ed6f732e24cdd2db4f",
+    "guideExampleSha256": "64b85589822d0e13fa1b68d3c2973c574e0528377cff61689e7f33c7bd06a02b",
+    "output": "Callback checks passed"
+  }
+]

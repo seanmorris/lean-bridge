@@ -606,6 +606,52 @@ Use the archive's CMake target or pkg-config flags to compile it. Callback resul
 
 The [installed structured checks](../evidence/cpp-structured-callables-20260924.md) cover all eight acyclic shapes on both source paths, nested empty and nonempty constructors, allocation failures, and compiler-free deployment. These signatures allow acyclic copied types up to 32 levels deep and share the 16 MiB native conversion budget. Recursive callback values use the graph API below. This structured-callable profile does not place callback identities inside copied values or make calls asynchronous. Values that carry resources use the [resource-containing values](#resource-containing-values) API, and tasks have [their own section](#await-a-task-or-pull-a-stream).
 
+### Find out why a callback failed
+
+The [positive number example](../../tests/fixtures/onboarding/callback-subtypes/CallbackSubtypes.lean)
+asks your C++ function for a number greater than zero. Both the reply
+and the fallback must meet that rule. The fallback lets Lean finish
+cleanup after an error. You never receive it as a successful reply.
+
+```cpp
+#include <callbacksubtypes.hpp>
+#include <iostream>
+
+namespace api = lean_bridge::callbacksubtypes;
+
+int main() {
+    auto handler = api::with_recovery(
+        [](const api::Nat&) { return api::Nat(0); }, api::Nat(1));
+    if (auto issue = api::checked::check_call_host(handler)) {
+        std::cout << issue->code << '\n';
+        return 1;
+    }
+    try {
+        std::cout << api::call_host(handler) << '\n';
+    } catch (const api::Error& error) {
+        if (!error.issue) throw;
+        std::cout << error.issue->code << '\n';
+    }
+}
+```
+
+The check accepts the fallback of one without calling your function.
+The call prints `validation.callback.result` because the function
+returns zero. Change its reply to `api::Nat(2)` and the call prints
+`2`. Change the fallback to zero and the check reports
+`validation.callback.recovery` before the call.
+
+For a function returned by Lean, `validation.closure.argument` tells
+you which input failed. Both the argument number and list positions
+start at zero. For example, pass `{std::nullopt, api::Nat(0)}` to
+the function returned by `api::make_container_closure(1)`. Argument
+zero has the path `[1, "value"]`: the second entry contains zero.
+Each path step holds either a `size_t` index or a `std::string` field.
+
+A closed function or a value that C++ can't convert raises `api::Error`
+without a validation issue. If your callback throws, you get your
+original exception back.
+
 ### Recursive callbacks
 
 Recursive callbacks use the same named variants and owned containers as ordinary

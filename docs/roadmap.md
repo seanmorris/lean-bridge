@@ -158,6 +158,10 @@ The C++ guide shows how to [check a ticket before giving it up](consume/cpp.md#t
 and [see when a borrowed ticket expires](consume/cpp.md#borrowed-results).
 The check leaves the ticket with its owner and doesn't call application code.
 
+The [C++ callback example](consume/cpp.md#find-out-why-a-callback-failed)
+shows how to tell a bad fallback from a bad reply and locate an invalid
+argument in a list passed to a function that Lean returned.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

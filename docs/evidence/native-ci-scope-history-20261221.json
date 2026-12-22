@@ -845,7 +845,7 @@
       "previousSha256": "b7ea1873af7c8dd19aa60ca7477e50bf75490c616e2bb5bca7f6055150c3e777"
     },
     {
-      "currentSha256": "6924d5f49422f9def3a582b040c41d01c4d8c8e37908fc93a86218310f1a76d3",
+      "currentSha256": "293076add3aa9e1eed96ba7ea510e1d1ec5c6f4878c53e02862a3915c477709d",
       "edits": [
         {
           "current": "## Check an interval before using it\n\nThe [Intervals example](../../integrations/guarantees/intervals/Intervals.lean)\nexpects two natural numbers in order. If you need the width immediately,\ncall `api::width({3, 10})`. If you want to check an entry on a form and\ncalculate later, use `try_new`. You get either a private copy of the inputs\nor an issue you can show the user.\n\n```cpp\n#include <intervals.hpp>\n#include <iostream>\n\nnamespace api = lean_bridge::intervals;\nusing Width = api::checked::width_input;\n\nint main() {\n    api::Interval range{3, 10};\n    auto result = Width::try_new(range);\n    if (auto* issue = std::get_if<api::checked::Issue>(&result)) {\n        if (issue->code == \"interval.reversed\")\n            std::cerr << \"The upper endpoint is below the lower endpoint.\\n\";\n        return 1;\n    }\n    auto saved = std::get<Width>(std::move(result));\n    range.hi = 20;\n    std::cout << \"Saved width: \" << saved.call() << '\\n';\n    std::cout << \"Current width: \" << api::width(range) << '\\n';\n}\n```\n\nThe program prints `Saved width: 7` and `Current width: 17`. Move a checked\ninput to give it to another part of your program. You can’t copy it.\nCalling `call()` on the old object after a move throws `std::logic_error`.\nThe new owner releases the copy automatically, even when an exception\nleaves the function. The operation still runs its normal input checks.\n\nTry `{10, 3}`. The constructor rejects the pair before calculating a width.\nThe issue identifies argument zero, code `interval.reversed`, and field\n`hi`. For `api::checked::widths_input`, a path of `[1, 2, \"hi\"]` means the\nupper endpoint in the second row, third column. Use `std::get_if<size_t>`\nfor an index and `std::get_if<std::string>` for a field.\n\nOnly `Kind::rejected` means a Lean predicate failed. A negative natural\nnumber fails conversion first. If you prefer exceptions, `Width::make(range)`\nthrows `api::checked::Failure` with the same `issue` on failure.\nLook above `width` in `intervals.hpp` for the theorems about building an\ninterval and the separate theorem about calculating its width.\n\n## Use fixed-width integers\n\nThese examples use Lean’s `UInt32`. You pass ordinary `uint32_t` values.\nNeither package needs Boost.Multiprecision or GMP.\n\n### Reserve seats\n\nA group of ten wants a ride in an eight-seat van. The\n[Capacity package](../../integrations/guarantees/consumers/Capacity.lean)\ntakes the smaller of the group size and the available seats.\n\n```cpp\n#include <capacity.hpp>\n#include <iostream>\n\nnamespace api = lean_bridge::capacity;\n\nint main() {\n    auto seats = api::reserve(10, api::empty_van());\n    std::cout << \"Seats reserved: \" << seats << '\\n';\n}\n```\n\nThis prints `Seats reserved: 8`. In `capacity.hpp`, the comment above\n`reserve` names `Capacity.fits`, which proves the result never exceeds\nthe available seats. Both inputs can be any `UInt32`, so there’s no\nseparate input check.\n\n### Check a table of groups\n\nThe [Parties package](../../integrations/guarantees/consumers/Parties.lean)\nrequires at least one person per group. The leader takes one seat. How\nmany guests does each group bring?\n\n```cpp\n#include <parties.hpp>\n#include <iostream>\n\nnamespace api = lean_bridge::parties;\n\nint main() {\n    std::vector<std::vector<uint32_t>> bookings{{4, 1}, {3, 8}};\n    auto saved = api::checked::rows_input::make(bookings);\n    auto guests = saved.call();\n    std::cout << \"Guests in the last group: \" << guests[1][1] << '\\n';\n}\n```\n\nThe last group brings seven guests. Change `8` to `0` and `make` throws\n`api::checked::Failure`. Its issue has the code `validation.rejected` and\npath `[1, 1]`. Use `try_new` instead to handle it without an exception.\nIf the table is too large, the issue has kind `budget` and no rejection\ncode. Split the table into smaller batches before trying again.\n\n",
@@ -853,14 +853,19 @@
           "start": 3463
         },
         {
+          "current": "### Find out why a callback failed\n\nThe [positive number example](../../tests/fixtures/onboarding/callback-subtypes/CallbackSubtypes.lean)\nasks your C++ function for a number greater than zero. Both the reply\nand the fallback must meet that rule. The fallback lets Lean finish\ncleanup after an error. You never receive it as a successful reply.\n\n```cpp\n#include <callbacksubtypes.hpp>\n#include <iostream>\n\nnamespace api = lean_bridge::callbacksubtypes;\n\nint main() {\n    auto handler = api::with_recovery(\n        [](const api::Nat&) { return api::Nat(0); }, api::Nat(1));\n    if (auto issue = api::checked::check_call_host(handler)) {\n        std::cout << issue->code << '\\n';\n        return 1;\n    }\n    try {\n        std::cout << api::call_host(handler) << '\\n';\n    } catch (const api::Error& error) {\n        if (!error.issue) throw;\n        std::cout << error.issue->code << '\\n';\n    }\n}\n```\n\nThe check accepts the fallback of one without calling your function.\nThe call prints `validation.callback.result` because the function\nreturns zero. Change its reply to `api::Nat(2)` and the call prints\n`2`. Change the fallback to zero and the check reports\n`validation.callback.recovery` before the call.\n\nFor a function returned by Lean, `validation.closure.argument` tells\nyou which input failed. Both the argument number and list positions\nstart at zero. For example, pass `{std::nullopt, api::Nat(0)}` to\nthe function returned by `api::make_container_closure(1)`. Argument\nzero has the path `[1, \"value\"]`: the second entry contains zero.\nEach path step holds either a `size_t` index or a `std::string` field.\n\nA closed function or a value that C++ can't convert raises `api::Error`\nwithout a validation issue. If your callback throws, you get your\noriginal exception back.\n\n",
+          "previous": "",
+          "start": 35840
+        },
+        {
           "current": "Use `checked::check_retain_ticket(input)` to check the ticket without\ngiving it up. Pass the ticket by reference, without `std::move`. The check\nreturns a status and does not run the operation or any callback. The\noperation checks again when you call it.\n\nTry inserting these lines before `auto output`:\n\n```cpp\n    assert(api::checked::check_retain_ticket(input) == OWNED_AGGREGATES_OK);\n    assert(api::serial(input) == 41);\n```\n\n",
           "previous": "",
-          "start": 45820
+          "start": 47600
         },
         {
           "current": "Checking the borrowed ticket doesn't extend its lifetime. After the\nowner closes, the check reports `OWNED_AGGREGATES_CLOSED`. The independent\ncopy in `kept` still prints `42`.\n\nReplace `owner.close();` with these lines to see the change:\n\n```cpp\n    assert(api::checked::check_retain_ticket(borrowed) == OWNED_AGGREGATES_OK);\n    owner.close();\n    assert(api::checked::check_retain_ticket(borrowed) == OWNED_AGGREGATES_CLOSED);\n```\n\n",
           "previous": "",
-          "start": 47709
+          "start": 49489
         }
       ],
       "path": "docs/consume/cpp.md",
@@ -1248,7 +1253,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "04e5d88d6c298ece6e2d8173bbcd3499af3e52d05f4de7f680e664dddb748f5b",
+      "currentSha256": "d9494465365947cbe1c6900e6eb1e6ec56138c0c81f6e1f5d764b5942ffecbfb",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -1391,6 +1396,11 @@
           "start": 59213
         },
         {
+          "current": "          \"sha256\": \"94fbdbddc8b7dcc1b73b3311290c880920efdd97da2b767365e6368e3d14fed4\"\n",
+          "previous": "          \"sha256\": \"50c4bf05b6f3b431a0f30e1da33773f1abc379aac1fe32bf3a76b22ee5fe1ed2\"\n",
+          "start": 59880
+        },
+        {
           "current": "          \"sha256\": \"b56dec58f8bd8bc46f207e486745b6637cae82672719e3f09784275205149a64\"\n",
           "previous": "          \"sha256\": \"a53ead38455f0181878d7da88e37fd4cd4b0f490e2875fb98528ad750a0144ee\"\n",
           "start": 60040
@@ -1514,6 +1524,11 @@
           "current": "          \"sha256\": \"fb2b5f296e720d95008f5513f200824e8986c21062a63117949737a66516996c\"\n",
           "previous": "          \"sha256\": \"7094b832173c6583556af10b86d94313b6be690424a9bc87c102e14928d6931c\"\n",
           "start": 81613
+        },
+        {
+          "current": "          \"sha256\": \"94fbdbddc8b7dcc1b73b3311290c880920efdd97da2b767365e6368e3d14fed4\"\n",
+          "previous": "          \"sha256\": \"50c4bf05b6f3b431a0f30e1da33773f1abc379aac1fe32bf3a76b22ee5fe1ed2\"\n",
+          "start": 82280
         },
         {
           "current": "          \"sha256\": \"b56dec58f8bd8bc46f207e486745b6637cae82672719e3f09784275205149a64\"\n",
@@ -1641,6 +1656,11 @@
           "start": 98816
         },
         {
+          "current": "          \"sha256\": \"94fbdbddc8b7dcc1b73b3311290c880920efdd97da2b767365e6368e3d14fed4\"\n",
+          "previous": "          \"sha256\": \"50c4bf05b6f3b431a0f30e1da33773f1abc379aac1fe32bf3a76b22ee5fe1ed2\"\n",
+          "start": 99483
+        },
+        {
           "current": "          \"sha256\": \"b56dec58f8bd8bc46f207e486745b6637cae82672719e3f09784275205149a64\"\n",
           "previous": "          \"sha256\": \"a53ead38455f0181878d7da88e37fd4cd4b0f490e2875fb98528ad750a0144ee\"\n",
           "start": 99643
@@ -1766,6 +1786,11 @@
           "start": 115109
         },
         {
+          "current": "          \"sha256\": \"94fbdbddc8b7dcc1b73b3311290c880920efdd97da2b767365e6368e3d14fed4\"\n",
+          "previous": "          \"sha256\": \"50c4bf05b6f3b431a0f30e1da33773f1abc379aac1fe32bf3a76b22ee5fe1ed2\"\n",
+          "start": 115776
+        },
+        {
           "current": "          \"sha256\": \"b56dec58f8bd8bc46f207e486745b6637cae82672719e3f09784275205149a64\"\n",
           "previous": "          \"sha256\": \"a53ead38455f0181878d7da88e37fd4cd4b0f490e2875fb98528ad750a0144ee\"\n",
           "start": 115936
@@ -1869,6 +1894,11 @@
           "current": "          \"sha256\": \"fb2b5f296e720d95008f5513f200824e8986c21062a63117949737a66516996c\"\n",
           "previous": "          \"sha256\": \"7094b832173c6583556af10b86d94313b6be690424a9bc87c102e14928d6931c\"\n",
           "start": 128560
+        },
+        {
+          "current": "          \"sha256\": \"94fbdbddc8b7dcc1b73b3311290c880920efdd97da2b767365e6368e3d14fed4\"\n",
+          "previous": "          \"sha256\": \"50c4bf05b6f3b431a0f30e1da33773f1abc379aac1fe32bf3a76b22ee5fe1ed2\"\n",
+          "start": 129061
         },
         {
           "current": "          \"sha256\": \"deff30e782a1e92bd6196eba6c72c1fbe7e60404c56c7cc43048e5ed1b41a0d2\"\n",
@@ -2376,7 +2406,7 @@
           "start": 257058
         },
         {
-          "current": "          \"sha256\": \"6924d5f49422f9def3a582b040c41d01c4d8c8e37908fc93a86218310f1a76d3\"\n",
+          "current": "          \"sha256\": \"293076add3aa9e1eed96ba7ea510e1d1ec5c6f4878c53e02862a3915c477709d\"\n",
           "previous": "          \"sha256\": \"cb9805291411cb5c2321f63286d3f05655de75d45dad95042e94f51d6dab7402\"\n",
           "start": 257207
         },
@@ -5606,6 +5636,11 @@
           "start": 1020736
         },
         {
+          "current": "          \"sha256\": \"94fbdbddc8b7dcc1b73b3311290c880920efdd97da2b767365e6368e3d14fed4\"\n",
+          "previous": "          \"sha256\": \"50c4bf05b6f3b431a0f30e1da33773f1abc379aac1fe32bf3a76b22ee5fe1ed2\"\n",
+          "start": 1021563
+        },
+        {
           "current": "          \"sha256\": \"01a71e1512bf37b66944c5a50572fea5ea30ef7b3c6b4699217530ada84dde20\"\n",
           "previous": "          \"sha256\": \"5d6606ec06aeed5971cde7d68aebfae0e71cff91c22d2c4eaa6bb3923d3336ea\"\n",
           "start": 1021727
@@ -6301,6 +6336,11 @@
           "start": 1180777
         },
         {
+          "current": "          \"sha256\": \"4c6e81bd05e2efc86c39d84f540346ce04b38d0e7d6d7f5056e13425108df926\"\n",
+          "previous": "          \"sha256\": \"585e4beee1d00aceea39ed17af4f29735e6d5393c9b01130cd909bfce283b0de\"\n",
+          "start": 1180950
+        },
+        {
           "current": "          \"sha256\": \"deff30e782a1e92bd6196eba6c72c1fbe7e60404c56c7cc43048e5ed1b41a0d2\"\n",
           "previous": "          \"sha256\": \"684edc3b6ddc3ec05fe9dab1f3a13bad01371fa29a7e0fbe8ff635a44d88cf7b\"\n",
           "start": 1181113
@@ -6324,6 +6364,11 @@
           "current": "          \"sha256\": \"10b2bdc199391b8650fb21f8f9231b9e7ca77d56bf134e867c4d2575a469867d\"\n",
           "previous": "          \"sha256\": \"7cbf7d8832b0b41ea7d7b08b23d6d919aa1889286b801a4bdad93c862d527ce5\"\n",
           "start": 1182442
+        },
+        {
+          "current": "          \"sha256\": \"7744b75b53ac23b48c608080e2bb79f8ffc6b44471d5c247df5c3f1d7b8a4f08\"\n",
+          "previous": "          \"sha256\": \"14d5fb187bef90882f8c60c9c541709dc4ae6235d84fad8e305bcbbd97ccaa25\"\n",
+          "start": 1182782
         },
         {
           "current": "          \"sha256\": \"dab345f97257e9f03cabdbce51af7a6883903d62fd0f058a47428c57c8beecab\"\n",
@@ -6421,6 +6466,16 @@
           "start": 1196505
         },
         {
+          "current": "          \"sha256\": \"4c6e81bd05e2efc86c39d84f540346ce04b38d0e7d6d7f5056e13425108df926\"\n",
+          "previous": "          \"sha256\": \"585e4beee1d00aceea39ed17af4f29735e6d5393c9b01130cd909bfce283b0de\"\n",
+          "start": 1197000
+        },
+        {
+          "current": "          \"sha256\": \"94fbdbddc8b7dcc1b73b3311290c880920efdd97da2b767365e6368e3d14fed4\"\n",
+          "previous": "          \"sha256\": \"50c4bf05b6f3b431a0f30e1da33773f1abc379aac1fe32bf3a76b22ee5fe1ed2\"\n",
+          "start": 1197345
+        },
+        {
           "current": "          \"sha256\": \"b56dec58f8bd8bc46f207e486745b6637cae82672719e3f09784275205149a64\"\n",
           "previous": "          \"sha256\": \"a53ead38455f0181878d7da88e37fd4cd4b0f490e2875fb98528ad750a0144ee\"\n",
           "start": 1197505
@@ -6499,6 +6554,11 @@
           "current": "          \"sha256\": \"10b2bdc199391b8650fb21f8f9231b9e7ca77d56bf134e867c4d2575a469867d\"\n",
           "previous": "          \"sha256\": \"7cbf7d8832b0b41ea7d7b08b23d6d919aa1889286b801a4bdad93c862d527ce5\"\n",
           "start": 1205793
+        },
+        {
+          "current": "          \"sha256\": \"7744b75b53ac23b48c608080e2bb79f8ffc6b44471d5c247df5c3f1d7b8a4f08\"\n",
+          "previous": "          \"sha256\": \"14d5fb187bef90882f8c60c9c541709dc4ae6235d84fad8e305bcbbd97ccaa25\"\n",
+          "start": 1206308
         },
         {
           "current": "          \"sha256\": \"dab345f97257e9f03cabdbce51af7a6883903d62fd0f058a47428c57c8beecab\"\n",
@@ -6594,6 +6654,16 @@
           "current": "          \"sha256\": \"fb2b5f296e720d95008f5513f200824e8986c21062a63117949737a66516996c\"\n",
           "previous": "          \"sha256\": \"7094b832173c6583556af10b86d94313b6be690424a9bc87c102e14928d6931c\"\n",
           "start": 1229049
+        },
+        {
+          "current": "          \"sha256\": \"4c6e81bd05e2efc86c39d84f540346ce04b38d0e7d6d7f5056e13425108df926\"\n",
+          "previous": "          \"sha256\": \"585e4beee1d00aceea39ed17af4f29735e6d5393c9b01130cd909bfce283b0de\"\n",
+          "start": 1229544
+        },
+        {
+          "current": "          \"sha256\": \"94fbdbddc8b7dcc1b73b3311290c880920efdd97da2b767365e6368e3d14fed4\"\n",
+          "previous": "          \"sha256\": \"50c4bf05b6f3b431a0f30e1da33773f1abc379aac1fe32bf3a76b22ee5fe1ed2\"\n",
+          "start": 1229889
         },
         {
           "current": "          \"sha256\": \"b56dec58f8bd8bc46f207e486745b6637cae82672719e3f09784275205149a64\"\n",
@@ -6694,6 +6764,11 @@
           "current": "          \"sha256\": \"10b2bdc199391b8650fb21f8f9231b9e7ca77d56bf134e867c4d2575a469867d\"\n",
           "previous": "          \"sha256\": \"7cbf7d8832b0b41ea7d7b08b23d6d919aa1889286b801a4bdad93c862d527ce5\"\n",
           "start": 1237146
+        },
+        {
+          "current": "          \"sha256\": \"7744b75b53ac23b48c608080e2bb79f8ffc6b44471d5c247df5c3f1d7b8a4f08\"\n",
+          "previous": "          \"sha256\": \"14d5fb187bef90882f8c60c9c541709dc4ae6235d84fad8e305bcbbd97ccaa25\"\n",
+          "start": 1237486
         },
         {
           "current": "          \"sha256\": \"dab345f97257e9f03cabdbce51af7a6883903d62fd0f058a47428c57c8beecab\"\n",
@@ -6806,6 +6881,16 @@
           "start": 1259331
         },
         {
+          "current": "          \"sha256\": \"4c6e81bd05e2efc86c39d84f540346ce04b38d0e7d6d7f5056e13425108df926\"\n",
+          "previous": "          \"sha256\": \"585e4beee1d00aceea39ed17af4f29735e6d5393c9b01130cd909bfce283b0de\"\n",
+          "start": 1259826
+        },
+        {
+          "current": "          \"sha256\": \"94fbdbddc8b7dcc1b73b3311290c880920efdd97da2b767365e6368e3d14fed4\"\n",
+          "previous": "          \"sha256\": \"50c4bf05b6f3b431a0f30e1da33773f1abc379aac1fe32bf3a76b22ee5fe1ed2\"\n",
+          "start": 1260171
+        },
+        {
           "current": "          \"sha256\": \"b56dec58f8bd8bc46f207e486745b6637cae82672719e3f09784275205149a64\"\n",
           "previous": "          \"sha256\": \"a53ead38455f0181878d7da88e37fd4cd4b0f490e2875fb98528ad750a0144ee\"\n",
           "start": 1260331
@@ -6884,6 +6969,11 @@
           "current": "          \"sha256\": \"10b2bdc199391b8650fb21f8f9231b9e7ca77d56bf134e867c4d2575a469867d\"\n",
           "previous": "          \"sha256\": \"7cbf7d8832b0b41ea7d7b08b23d6d919aa1889286b801a4bdad93c862d527ce5\"\n",
           "start": 1270123
+        },
+        {
+          "current": "          \"sha256\": \"7744b75b53ac23b48c608080e2bb79f8ffc6b44471d5c247df5c3f1d7b8a4f08\"\n",
+          "previous": "          \"sha256\": \"14d5fb187bef90882f8c60c9c541709dc4ae6235d84fad8e305bcbbd97ccaa25\"\n",
+          "start": 1270463
         },
         {
           "current": "          \"sha256\": \"dab345f97257e9f03cabdbce51af7a6883903d62fd0f058a47428c57c8beecab\"\n",
@@ -6991,6 +7081,16 @@
           "start": 1292452
         },
         {
+          "current": "          \"sha256\": \"4c6e81bd05e2efc86c39d84f540346ce04b38d0e7d6d7f5056e13425108df926\"\n",
+          "previous": "          \"sha256\": \"585e4beee1d00aceea39ed17af4f29735e6d5393c9b01130cd909bfce283b0de\"\n",
+          "start": 1292947
+        },
+        {
+          "current": "          \"sha256\": \"94fbdbddc8b7dcc1b73b3311290c880920efdd97da2b767365e6368e3d14fed4\"\n",
+          "previous": "          \"sha256\": \"50c4bf05b6f3b431a0f30e1da33773f1abc379aac1fe32bf3a76b22ee5fe1ed2\"\n",
+          "start": 1293292
+        },
+        {
           "current": "          \"sha256\": \"b56dec58f8bd8bc46f207e486745b6637cae82672719e3f09784275205149a64\"\n",
           "previous": "          \"sha256\": \"a53ead38455f0181878d7da88e37fd4cd4b0f490e2875fb98528ad750a0144ee\"\n",
           "start": 1293452
@@ -7069,6 +7169,11 @@
           "current": "          \"sha256\": \"10b2bdc199391b8650fb21f8f9231b9e7ca77d56bf134e867c4d2575a469867d\"\n",
           "previous": "          \"sha256\": \"7cbf7d8832b0b41ea7d7b08b23d6d919aa1889286b801a4bdad93c862d527ce5\"\n",
           "start": 1305061
+        },
+        {
+          "current": "          \"sha256\": \"7744b75b53ac23b48c608080e2bb79f8ffc6b44471d5c247df5c3f1d7b8a4f08\"\n",
+          "previous": "          \"sha256\": \"14d5fb187bef90882f8c60c9c541709dc4ae6235d84fad8e305bcbbd97ccaa25\"\n",
+          "start": 1305563
         },
         {
           "current": "          \"sha256\": \"dab345f97257e9f03cabdbce51af7a6883903d62fd0f058a47428c57c8beecab\"\n",
@@ -7161,6 +7266,11 @@
           "start": 1332211
         },
         {
+          "current": "          \"sha256\": \"4c6e81bd05e2efc86c39d84f540346ce04b38d0e7d6d7f5056e13425108df926\"\n",
+          "previous": "          \"sha256\": \"585e4beee1d00aceea39ed17af4f29735e6d5393c9b01130cd909bfce283b0de\"\n",
+          "start": 1332384
+        },
+        {
           "current": "          \"sha256\": \"deff30e782a1e92bd6196eba6c72c1fbe7e60404c56c7cc43048e5ed1b41a0d2\"\n",
           "previous": "          \"sha256\": \"684edc3b6ddc3ec05fe9dab1f3a13bad01371fa29a7e0fbe8ff635a44d88cf7b\"\n",
           "start": 1333921
@@ -7184,6 +7294,11 @@
           "current": "          \"sha256\": \"10b2bdc199391b8650fb21f8f9231b9e7ca77d56bf134e867c4d2575a469867d\"\n",
           "previous": "          \"sha256\": \"7cbf7d8832b0b41ea7d7b08b23d6d919aa1889286b801a4bdad93c862d527ce5\"\n",
           "start": 1335901
+        },
+        {
+          "current": "          \"sha256\": \"7744b75b53ac23b48c608080e2bb79f8ffc6b44471d5c247df5c3f1d7b8a4f08\"\n",
+          "previous": "          \"sha256\": \"14d5fb187bef90882f8c60c9c541709dc4ae6235d84fad8e305bcbbd97ccaa25\"\n",
+          "start": 1336241
         },
         {
           "current": "          \"sha256\": \"dab345f97257e9f03cabdbce51af7a6883903d62fd0f058a47428c57c8beecab\"\n",
@@ -11716,6 +11831,120 @@
       "previousSha256": "2e2b4b3a55041e74d30f3c2850fd64ae6a7ff2ff72f0bc113ee4a9ad7e52976b"
     },
     {
+      "currentSha256": "4c6e81bd05e2efc86c39d84f540346ce04b38d0e7d6d7f5056e13425108df926",
+      "edits": [
+        {
+          "current": "import { callableChecks } from \"../c/checked-callable.mjs\";\nimport { cComment, publicSlots } from \"../c/editor.mjs\";\nimport { editorOverview } from \"../../binding-ir/editor-docs.mjs\";\n\nconst issues = `\nnamespace checked {\nusing PathPart = std::variant<size_t, std::string>;\n/** Index into the current call's inputs, then follow the path from that input. */\nstruct Issue {\n  size_t argument;\n  std::string code;\n  std::vector<PathPart> path;\n};\n}`;\n\n// Copy the native location before another call can overwrite the thread-local buffer.\n// The grammar is generated by native-graph-adapters, not derived from error prose.\nconst readLocation = p => `\ninline std::optional<checked::Issue> closure_issue(size_t count) {\n  uint32_t argument = 0;\n  auto* raw = ${p}_callable_graph_error_location(&argument);\n  if (!raw) return std::nullopt;\n  if (argument >= count) callable_fail(2);\n  checked::Issue issue{argument, \"validation.closure.argument\", {}};\n  std::string_view path(raw);\n  constexpr std::string_view digits = \"0123456789\";\n  constexpr std::string_view fields = \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_\";\n  while (!path.empty()) {\n    char kind = path.front();\n    path.remove_prefix(1);\n    if (kind == '?') { issue.path.emplace_back(\"value\"); continue; }\n    if (kind != '.' && kind != '[') callable_fail(2);\n    auto token = path.substr(0, path.find_first_not_of(kind == '[' ? digits : fields));\n    if (token.empty()) callable_fail(2);\n    path.remove_prefix(token.size());\n    if (kind == '[') {\n      if (!path.starts_with(']')) callable_fail(2);\n      path.remove_prefix(1);\n    }\n    if (token.find_first_not_of(digits) != std::string_view::npos) {\n      issue.path.emplace_back(std::string(token));\n    } else {\n      size_t n{};\n      if (std::from_chars(token.data(), token.data() + token.size(), n).ec != std::errc{}) callable_fail(2);\n      issue.path.emplace_back(n);\n    }\n  }\n  return issue;\n}\n`;\n\nconst graphHelp = (ir, fn, names) => {\n\tconst lines = editorOverview(ir, fn.declaration, names);\n\tfor(const [i, node] of fn.parameters.entries())\n\t{\n\t\tconst note = node.direction === \"host\" ? \"Pass with_recovery(function, fallback). Lean checks the fallback and each reply.\"\n\t\t\t: node.kind === \"callback\" ? \"Called synchronously. Exceptions propagate to the caller.\" : \"Read during the call.\";\n\t\tlines.push(\"@param \" + names[i] + \" \" + note);\n\t}\n\tif(fn.result.kind === \"callback\") lines.push(\"@return Move-only function. Call it on this thread. Close it or let it go out of scope.\");\n\telse if(fn.result.ref?.name !== \"unit\") lines.push(\"@return A value owned by the caller.\");\n\tlines.push(\"@throws Error for invalid inputs or native failures.\");\n\treturn cComment(lines);\n};\n\n",
+          "previous": "",
+          "start": 390
+        },
+        {
+          "current": "\tconst checks = callableChecks(ir, model);\n\tconst type = node => {\n\t\tconst host = nodes.get(node.id).host;\n\t\treturn checks.current ? host.spelling : host.name;\n\t};\n",
+          "previous": "\tconst type = node => nodes.get(node.id).host.name;\n",
+          "start": 3748
+        },
+        {
+          "current": "\tif(checks.enabled && (model.functions.some(fn => fn.field === \"checked\") || ir.types.some(t => t.name === \"checked\")))\n\t\tthrow new TypeError(\"C++ export collides with the checked namespace\");\n\tconst support = `${checks.enabled ? issues : \"\"}\n",
+          "previous": "\tconst support = `\n",
+          "start": 4408
+        },
+        {
+          "current": "  ${p}_status status; ${p}_error_code code;${checks.enabled ? \"\\n  std::optional<checked::Issue> issue;\" : \"\"}\n",
+          "previous": "  ${p}_status status; ${p}_error_code code;\n",
+          "start": 4707
+        },
+        {
+          "current": "${checks.enabled ? `[[noreturn]] inline void reject_issue(checked::Issue issue) {\n  ${p}_error error{};\n  auto status = ${p}_graph_finish(1, &error);\n  Error failure(status, error);\n  failure.issue = std::move(issue);\n  throw failure;\n}\n` : \"\"}${checks.locations ? readLocation(p) : \"\"}inline const std::shared_ptr<const char>& callable_thread() {\n",
+          "previous": "inline const std::shared_ptr<const char>& callable_thread() {\n",
+          "start": 5609
+        },
+        {
+          "current": "  std::exception_ptr failure;${checks.recovery ? \"\\n  std::optional<size_t> last_callback;\" : \"\"}\n",
+          "previous": "  std::exception_ptr failure;\n",
+          "start": 6763
+        },
+        {
+          "current": "  Function& function; GraphCallbackState& state;${checks.recovery && callback.direction === \"host\" ? \"\\n  size_t argument = 0;\" : \"\"}\n",
+          "previous": "  Function& function; GraphCallbackState& state;\n",
+          "start": 10170
+        },
+        {
+          "current": "    if (self.state.failure) return 6;${checks.recovery && callback.direction === \"host\" ? \"\\n    self.state.last_callback = self.argument;\" : \"\"}\n",
+          "previous": "    if (self.state.failure) return 6;\n",
+          "start": 11120
+        },
+        {
+          "current": "\tconst invokeBody = (params, result, native, lease = null, slots = [], inspect = false) => {\n",
+          "previous": "\tconst invokeBody = (params, result, native, lease = null) => {\n",
+          "start": 12062
+        },
+        {
+          "current": "\t\tif(resultCallback && !inspect) body.push(`    auto owned = std::make_shared<detail::GraphLease>(detail::${result.dispose});`);\n\t\tconst validate = [];\n",
+          "previous": "\t\tif(resultCallback) body.push(`    auto owned = std::make_shared<detail::GraphLease>(detail::${result.dispose});`);\n",
+          "start": 12277
+        },
+        {
+          "current": "\t\t\tconst arg = slots[index] ?? \"a\" + index;\n\t\t\tif(node.kind === \"callback\")\n\t\t\t{\n\t\t\t\tconst recovery = node.direction === \"host\";\n\t\t\t\tif(recovery) body.push(`    detail::graph_check${copy(node.result).index}(detail::graph_recovery(${arg}), 0, true, state.budget);`);\n\t\t\t\tif(!inspect || recovery)\n\t\t\t\t\tbody.push(`    detail::GraphCallback${node.index}<std::remove_reference_t<Function${index}>> callback${index}(${arg}, state);`);\n\t\t\t\telse body.push(`    (void)${arg};`);\n\t\t\t\tif(checks.recovery && recovery)\n\t\t\t\t{\n\t\t\t\t\tif(!inspect) body.push(`    callback${index}.argument = ${index};`);\n\t\t\t\t\tvalidate.push(`    const auto recovery${index} = detail::${node.name}_validate_recovery(&callback${index}.recovery->value);`\n\t\t\t\t\t\t, `    if (recovery${index} == 10) ${inspect ? \"return checked::Issue\" : \"detail::reject_issue(checked::Issue\"}{${index}, \"validation.callback.recovery\", {std::string(\"recovery\")}}${inspect ? \"\" : \")\"};`\n\t\t\t\t\t\t, `    if (recovery${index}) detail::callable_fail(recovery${index});`);\n\t\t\t\t}\n\t\t\t\tif(!inspect) body.push(`    detail::${node.name} view${index}{decltype(callback${index})::invoke, &callback${index}${recovery ? `, &callback${index}.recovery->value` : \"\"}};`);\n\t\t\t}\n",
+          "previous": "\t\t\tif(node.kind === \"callback\") body.push(...node.direction === \"host\" ? [\n\t\t\t\t`    detail::graph_check${copy(node.result).index}(detail::graph_recovery(a${index}), 0, true, state.budget);`\n\t\t\t] : [], `    detail::GraphCallback${node.index}<std::remove_reference_t<Function${index}>> callback${index}(a${index}, state);`\n\t\t\t\t, `    detail::${node.name} view${index}{decltype(callback${index})::invoke, &callback${index}${node.direction === \"host\" ? `, &callback${index}.recovery->value` : \"\"}};`);\n",
+          "start": 12465
+        },
+        {
+          "current": "\t\t\t\tbody.push(`    detail::graph_check${n.index}(${arg}, 0, true, state.budget);`);\n\t\t\t\tif(!inspect) body.push(`    detail::GraphView${n.index} view${index}(${arg});`);\n",
+          "previous": "\t\t\t\tbody.push(`    detail::graph_check${n.index}(a${index}, 0, true, state.budget);`\n\t\t\t\t\t, `    detail::GraphView${n.index} view${index}(a${index});`);\n",
+          "start": 13709
+        },
+        {
+          "current": "\t\tconst finish = [\"  } catch (const detail::GraphConversionError& error) { detail::callable_fail(error.status); }\", \"}\"];\n\t\tif(inspect) return [...body, ...validate, \"    state.finish(0);\", \"    return std::nullopt;\", ...finish];\n",
+          "previous": "",
+          "start": 13889
+        },
+        {
+          "current": "\t\tconst call = `detail::${native}(${args.join(\", \")})`;\n\t\tif(validate.length || (lease && checks.locations))\n\t\t{\n\t\t\tbody.push(`    const auto status = ${call};`);\n\t\t\tif(validate.length) body.push(\"    if (!state.failure && status == 10 && state.last_callback)\"\n\t\t\t\t, '      detail::reject_issue({*state.last_callback, \"validation.callback.result\", {std::string(\"result\")}});'\n\t\t\t\t, \"    if (!state.failure && status == 1) {\", ...validate.map(line => \"  \" + line), \"    }\");\n\t\t\tif(lease && checks.locations) body.push(`    if (status == 1) if (auto issue = detail::closure_issue(${params.length})) detail::reject_issue(std::move(*issue));`);\n\t\t\tbody.push(\"    state.finish(status);\");\n\t\t}\n\t\telse body.push(`    state.finish(${call});`);\n",
+          "previous": "\t\tbody.push(`    state.finish(detail::${native}(${args.join(\", \")}));`);\n",
+          "start": 14550
+        },
+        {
+          "current": "\t\tbody.push(...finish);\n",
+          "previous": "\t\tbody.push(\"  } catch (const detail::GraphConversionError& error) { detail::callable_fail(error.status); }\", \"}\");\n",
+          "start": 15632
+        },
+        {
+          "current": "\t\tconst names = publicSlots(fn.declaration, p, false, [\n\t\t\t\"std\", \"detail\", \"checked\", \"boost\", \"state\", \"status\"\n\t\t\t, \"value\", \"owned\", \"owner\", \"lease\", \"uintptr_t\", \"intptr_t\"\n\t\t\t, ...fn.parameters.flatMap((_, i) => [\"callback\" + i, \"view\" + i, \"recovery\" + i])]);\n\t\tconst slots = names ?? fn.parameters.map((_, i) => \"a\" + i);\n\t\tconst params = fn.parameters.map((node, index) => node.kind === \"callback\" ? `Function${index}&& ${slots[index]}` : `const ${type(node)}& ${slots[index]}`).join(\", \");\n\t\tconst prefix = callbacks.length ? [`template<${callbacks.map(({ index }) => `class Function${index}`).join(\", \")}>`\n\t\t\t, `requires (${callbacks.map(({ node, index }) => `detail::GraphAccepts${node.index}<std::remove_reference_t<Function${index}>>`).join(\" && \")})`] : [];\n\t\tif(names) functions.push(graphHelp(ir, fn, names));\n\t\tfunctions.push(...prefix, `inline ${publicResult(fn.result)} ${fn.field}(${params}) {`\n\t\t\t, ...invokeBody(fn.parameters, fn.result, fn.native, null, slots));\n\t\tif(checks.recovery && callbacks.some(({node}) => node.direction === \"host\"))\n\t\t\tfunctions.push(\"namespace checked {\", \"/** Check fallback values without calling application code. A valid fallback returns nullopt. */\"\n\t\t\t\t, ...prefix, `[[nodiscard]] inline std::optional<Issue> check_${fn.field}(${params}) {`\n\t\t\t\t, ...invokeBody(fn.parameters, fn.result, fn.native, null, slots, true), \"}\");\n",
+          "previous": "\t\tif(callbacks.length) functions.push(`template<${callbacks.map(({ index }) => `class Function${index}`).join(\", \")}>`\n\t\t\t, `requires (${callbacks.map(({ node, index }) => `detail::GraphAccepts${node.index}<std::remove_reference_t<Function${index}>>`).join(\" && \")})`);\n\t\tfunctions.push(`inline ${publicResult(fn.result)} ${fn.field}(${fn.parameters.map((node, index) => node.kind === \"callback\" ? `Function${index}&& a${index}` : `const ${type(node)}& a${index}`).join(\", \")}) {`\n\t\t\t, ...invokeBody(fn.parameters, fn.result, fn.native));\n",
+          "start": 16323
+        },
+        {
+          "current": "\t\t, ...checks.enabled ? [\"#include <charconv>\", \"#include <optional>\", \"#include <string_view>\", \"#include <variant>\", \"#include <vector>\"] : []\n",
+          "previous": "",
+          "start": 18139
+        }
+      ],
+      "path": "src/backends/cpp/callable-graph-package.mjs",
+      "previousSha256": "585e4beee1d00aceea39ed17af4f29735e6d5393c9b01130cd909bfce283b0de"
+    },
+    {
+      "currentSha256": "94fbdbddc8b7dcc1b73b3311290c880920efdd97da2b767365e6368e3d14fed4",
+      "edits": [
+        {
+          "current": "\t// Expand the outer containers in signatures, but keep a bound on the\n\t// displayed type when a nested pair reuses the same subtree on both sides.\n\tconst type = (id, depth = 0) => {\n",
+          "previous": "\tconst type = id => {\n",
+          "start": 4282
+        },
+        {
+          "current": "\t\tif(depth <= 0 && emitted.has(id)) return containerNames.get(id);\n\t\tif(node.element) return `std::vector<${type(node.element, depth - 1)}>`;\n\t\tconst parameters = node.fields.map(field => boxed(id, field) ? `Box<${type(field.type, depth - 1)}>` : type(field.type, depth - 1));\n",
+          "previous": "\t\tif(emitted.has(id)) return containerNames.get(id);\n\t\tif(node.element) return `std::vector<${type(node.element)}>`;\n\t\tconst parameters = node.fields.map(field => boxed(id, field) ? `Box<${type(field.type)}>` : type(field.type));\n",
+          "start": 4644
+        },
+        {
+          "current": "\t\t, types: layout.nodes.map(node => ({\n\t\t\tid: node.id, name: type(node.id), spelling: type(node.id, 5)\n",
+          "previous": "\t\t, types: layout.nodes.map(node => ({ id: node.id, name: type(node.id)\n",
+          "start": 8092
+        }
+      ],
+      "path": "src/backends/cpp/copied-graph-values.mjs",
+      "previousSha256": "50c4bf05b6f3b431a0f30e1da33773f1abc379aac1fe32bf3a76b22ee5fe1ed2"
+    },
+    {
       "currentSha256": "01a71e1512bf37b66944c5a50572fea5ea30ef7b3c6b4699217530ada84dde20",
       "edits": [
         {
@@ -15384,6 +15613,18 @@
       ],
       "path": "tests/cpp-generator.test.mjs",
       "previousSha256": "a3ee91f5f195665576f2639cf7b60de0d7f197df6f572c367e06aafcbe1d189e"
+    },
+    {
+      "currentSha256": "7744b75b53ac23b48c608080e2bb79f8ffc6b44471d5c247df5c3f1d7b8a4f08",
+      "edits": [
+        {
+          "current": "test(\"C++ closure locations preserve paths and reject malformed diagnostics\", async t => {\n\tconst directory = await mkdtemp(join(tmpdir(), \"cpp-closure-location-\"));\n\tt.after(() => rm(directory, { recursive: true, force: true }));\n\tconst { ir } = structuredCallableDirectionalSubtypeIr();\n\tassert.doesNotMatch(generateCallableCppGraphPackage(ir).files[\"include/structured.hpp\"], /closure_issue/u);\n\tfor(const d of ir.declarations)\n\t\td.source.extensions[\"lean-lang.org/parameter-names\"] = d.parameters.map((_, i) => \"view\" + i);\n\tconst generated = generateCallableCppGraphPackage(ir);\n\tassert.match(generated.files[\"include/structured.hpp\"], /@param view0_ /u);\n\tconst native = generateNativeCallableGraphCalls(ir, createNativeCallableGraphDescriptor(ir), {\n\t\tinitializer: \"initialize_LeanBridgeNative0123456789abcdef\"\n\t\t, nativeRecovery: true, finDirections: true\n\t});\n\tconst files = {\n\t\t...generated.files, ...boostSources()\n\t\t, \"include/detail/structured-graph-types.h\": native.typesHeader\n\t\t, \"include/detail/structured-callable-borrows.h\": native.borrowsHeader\n\t\t, \"include/detail/structured-graph.h\": native.header + '\\nextern \"C\" { int structured_graph_ready(void); void structured_graph_retire(void); }\\n'\n\t\t, \"location.cpp\": `#include \"structured.hpp\"\n#include <cassert>\nnamespace api = lean_bridge::structured;\nstatic const char* location;\nnamespace lean_bridge::structured::detail {\nextern \"C\" void structured_graph_retire() { std::abort(); }\nextern \"C\" const char* structured_callable_graph_error_location(uint32_t* arg) {\n    *arg = 1;\n    return location;\n}\n}\nint main() {\n    assert(!api::detail::closure_issue(2));\n    location = \"[3]?.first.0\";\n    auto issue = api::detail::closure_issue(2);\n    assert(issue && issue->argument == 1 && issue->path.size() == 4);\n    assert(std::get<size_t>(issue->path[0]) == 3);\n    assert(std::get<std::string>(issue->path[1]) == \"value\");\n    assert(std::get<std::string>(issue->path[2]) == \"first\");\n    assert(std::get<size_t>(issue->path[3]) == 0);\n    for (auto bad : {\"[0\", \"[]\", \".\", \"[1x]\", \"[18446744073709551616]\", \".field!\", \"[0]\"}) {\n        location = bad;\n        try { api::detail::closure_issue(location == std::string_view(\"[0]\") ? 1 : 2); assert(false); }\n        catch (const api::Error& error) { assert(!error.issue); }\n    }\n}\n`\n\t};\n\tfor(const [path, source] of Object.entries(files)) await saveLakeFile(directory, path, source);\n\tawait runCopied(\"/usr/bin/c++\", [\n\t\t\"-std=c++20\", \"-Wall\", \"-Wextra\", \"-Werror\", \"-Iinclude\"\n\t\t, \"location.cpp\", \"-o\", \"location\"\n\t], directory, { PATH: \"/usr/bin:/bin\" });\n\tawait runCopied(join(directory, \"location\"), [], directory);\n});\n\n",
+          "previous": "",
+          "start": 5632
+        }
+      ],
+      "path": "tests/cpp-recursive-callable-package.test.mjs",
+      "previousSha256": "14d5fb187bef90882f8c60c9c541709dc4ae6235d84fad8e305bcbbd97ccaa25"
     },
     {
       "currentSha256": "229f7cc7b4f0a4c96ffaa63878fe29098271cf3967993c265da05dd0cb65e618",
