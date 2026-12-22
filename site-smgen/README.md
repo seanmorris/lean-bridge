@@ -101,7 +101,7 @@ and build revisions cannot be packaged for deployment.
   reading the installed `@lean-gallery/dijkstra` declarations. To refresh
   it, use the arrays from `demos/lean-dijkstra/example.mjs` as named
   constants and trigger TypeScript signature help on the third argument
-  of `prepare(offsets, targets, weights)`. Capture at 540 × 452 CSS pixels
+  of `prepare(offsets, targets, weights)`. Capture at 690 × 348 CSS pixels
   and 2× resolution. The site serves the screenshot without loading Monaco.
 - The home hero shows the bridge model `hero/lean-bridge.glb` beside the
   text where the page is at least 1040 px wide. A theme-matched picture

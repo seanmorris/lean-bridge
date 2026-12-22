@@ -89,7 +89,7 @@ try
 			await image.decode();
 			return [image.naturalWidth, image.naturalHeight, image.currentSrc === image.parentElement.href];
 		});
-		assert.deepEqual(dimensions, [1080, 904, true]);
+		assert.deepEqual(dimensions, [1380, 696, true]);
 		const example = page.locator('.interval-example');
 		assert.equal(await example.locator('a').evaluate(link => link.href), url('/docs/concepts/dependent-types/'));
 		assert.match(await example.innerText(), /ordered : lo ≤ hi/);
