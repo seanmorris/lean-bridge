@@ -181,6 +181,9 @@ and release your own pointer before the task finishes.
 The [C# interval example](consume/dotnet.md#check-an-interval-before-using-it)
 shows how to find a reversed pair of endpoints in a table. You can fix the
 table without changing a calculation you saved earlier.
+The [C# rejection audit](../integrations/guarantees/consumers/README.md#audit-rejected-calls-in-c)
+distinguishes mistakes the compiler catches, such as passing a number
+instead of an interval, from rules Lean checks when the code runs.
 The [seat reservation examples](consume/dotnet.md#reserve-seats) show when
 an ordinary C# integer is enough and when Lean checks an extra rule.
 

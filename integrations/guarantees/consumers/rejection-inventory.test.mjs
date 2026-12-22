@@ -1,0 +1,52 @@
+/** @file Negative controls for the installed rejection inventory. */
+import assert from "node:assert/strict";
+import test from "node:test";
+import { collectChecks, rejectionInventory } from "./rejection-inventory.mjs";
+
+const file = "Program.cs";
+const controls = [
+	{ position: "width.name", source: "WidthInput.Create(interval: good);", line: 9, code: "CS1739" }
+	, { position: "ticket.owner", source: "InputChecks.RetainTicket(42);", line: 10, code: "CS1503" }
+];
+const diagnostics = controls.map(({ line, code }) => ({ file, line, code, column: 15 }));
+const inventory = changes => rejectionInventory({ file, controls, diagnostics, status: 1, ...changes });
+
+test("rejections must match their own source position and reason", () => {
+	const result = inventory({ diagnostics: diagnostics.toReversed() });
+	assert.deepEqual(result.issues, []);
+	assert.deepEqual(result.observed.map(d => d.position), ["ticket.owner", "width.name"]);
+	const mutations = [
+		{ file: "Unrelated.cs" }
+		, { line: 10 }
+		, { column: 0 }
+		, { column: 60 }
+		, { code: "CS0246" }
+	];
+	for(const change of mutations)
+	{
+		const wrong = inventory({ diagnostics: [{ ...diagnostics[0], ...change }, diagnostics[1]] });
+		assert.equal(wrong.observed.length, 1);
+		assert.equal(wrong.issues.length, 2);
+		assert.match(wrong.issues[1], /Missing CS1739/u);
+	}
+	assert.equal(inventory({ diagnostics: [...diagnostics, diagnostics[1]] }).issues.length, 1);
+	assert.equal(inventory({ status: null }).issues.length, 1);
+	assert.equal(inventory({ status: 0, diagnostics: [] }).issues.length, 3);
+	assert.equal(inventory({ controls: [], diagnostics: [] }).issues.length, 1);
+});
+
+test("an unavailable compiler and an unrelated import never hide missing checks", async () => {
+	const results = await collectChecks([
+		["missing tool", async () => {
+			throw new Error("spawn ENOENT");
+		}]
+		, ["invalid import", async () => inventory({ diagnostics: [{ file, line: 1, column: 1, code: "CS0246" }] })]
+		, ["valid", async () => inventory({})]
+	]);
+	assert.equal(results.issues.length, 4);
+	assert.match(results.issues[0], /ENOENT/u);
+	assert.match(results.issues[1], /CS0246/u);
+	assert.match(results.issues[2], /width.name/u);
+	assert.match(results.issues[3], /ticket.owner/u);
+	assert.equal(results.results[1].observed.length, 2);
+});

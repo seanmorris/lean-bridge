@@ -36,11 +36,15 @@ export async function exerciseNuget(release, name, exercise)
 		, TMPDIR: workspace
 	};
 	const run = (args, status = 0) => {
+		const task = invoke(args);
+		assert.equal(task.status, status, task.stderr + task.stdout);
+		return task.stdout.trim();
+	};
+	const invoke = args => {
 		const task = spawnSync(process.env.LEAN_BRIDGE_DOTNET ?? "dotnet", args,
 			{ cwd: client, env, encoding: "utf8", timeout: 90_000 });
 		if(task.error) throw task.error;
-		assert.equal(task.status, status, task.stderr + task.stdout);
-		return task.stdout.trim();
+		return task;
 	};
 	try
 	{
@@ -69,7 +73,15 @@ export async function exerciseNuget(release, name, exercise)
 			if(failure) return assert.match(log, failure);
 			return run(["bin/Release/net8.0/Consumer.dll", ...args]);
 		};
-		return await exercise({ sdk, pkg, receipt, result, build });
+		// Return the actual compiler outcome. A nonzero exit is not, by
+		// itself, evidence that any particular call was rejected.
+		const diagnose = async program => {
+			await writeFile(join(client, "Program.cs"), program);
+			const args = ["build", "-c", "Release", "--no-restore", "--disable-build-servers", "--no-incremental", "-clp:NoSummary"];
+			const task = invoke(args);
+			return { status: task.status, log: task.stdout + task.stderr, path: join(client, "Program.cs") };
+		};
+		return await exercise({ sdk, pkg, receipt, result, build, diagnose });
 	}
 	finally
 	{

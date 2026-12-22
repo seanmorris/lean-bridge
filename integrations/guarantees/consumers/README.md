@@ -518,6 +518,30 @@ The [offline reader](../../../docs/consume/dotnet.md#read-the-proof-statements-o
 prints the four theorem statements and their axioms without loading the
 library. The runner compares that output with the claims in each package.
 
+## Audit rejected calls in C#
+
+Use the same released archives that you tested with the interval and
+ticket clients. For the recorded [Interval](dotnet-intervals-evidence.json)
+and [ticket](dotnet-owned-evidence.json) runs, pass the two directories
+that contain `ordinary/` and `reviewed/`:
+
+```sh
+clients=integrations/guarantees/consumers
+node --test "$clients/rejection-inventory.test.mjs"
+node "$clients/dotnet-rejections.mjs" build/dotnet-consumers build/dotnet-tickets
+```
+
+The [audit](dotnet-rejections.mjs) compares the receipt, archive, and
+client hashes with those runs. It compiles and runs each valid client
+before it tries invalid calls. For example, `WidthInput.Create(7)` has
+the wrong type. Passing an interval with endpoints 10 and 3 has the
+right type, but Lean rejects the order at runtime.
+
+Each [recorded diagnostic](dotnet-rejections-evidence.json) identifies
+the invalid call and its source line. A missing tool, an unresolved
+import, or a diagnostic on another line fails the audit. The runner
+reports all six clients together.
+
 ## Check fixed-width integers in C#
 
 With the same prerequisites as the interval client, run:
