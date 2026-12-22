@@ -54,6 +54,26 @@ test("Ruby graph diagnostics bind the adapter reader once and route every call",
 		.replaceAll(", DIAGNOSTIC)", ")"), off[native]);
 });
 
+test("named Ruby graph inputs expose matching checked factories and native locations", () => {
+	const ir = recursiveCheckedRecordReview();
+	for(const d of ir.declarations)
+		(d.source.extensions ??= {})["lean-lang.org/parameter-names"] = d.parameters.map(p => p.name);
+	const before = structuredClone(ir);
+	const files = generateCopiedRubyGraphPackage(ir, null, { refinementDiagnostics: true });
+	assert.deepEqual(ir, before);
+	const entry = files["lib/lean_bridge/recursivecheckedrecords.rb"];
+	const sig = files["sig/lean_bridge/recursivecheckedrecords.rbs"];
+	assert.ok(entry.includes("def first(value0)"));
+	assert.ok(entry.includes("def self.try_create(value0)"));
+	assert.ok(sig.includes("def self.first: (Packet value0) -> ::Integer"));
+	assert.ok(sig.includes("def self.try_create: (Packet value0) -> (FirstInput | Issue)"));
+	assert.ok(files[native].includes("scope.path&.push(index)"));
+	assert.ok(files[native].includes('scope.path&.push("value")'));
+	assert.ok(files[native].includes("recursivecheckedrecords_graph_error_location"));
+	assert.ok(files[native].includes("recursivecheckedrecords_first_graph_validate"));
+	assert.ok(!files[native].includes("recursivecheckedrecords_produce_graph_validate"));
+});
+
 test("Ruby graph diagnostics read once, only for invalid input, and reject malformed text", async t => {
 	if(await access(ruby).then(() => false, () => true))
 	{

@@ -49,7 +49,7 @@ if(handoff && (!["cargo", "c"].includes(target) || !selected.length))
 const supported = [...examples];
 if(["cargo", "c", "cpp"].includes(target) && !handoff) supported.push("dials");
 if(target === "c" && !handoff) supported.push("pulse", "capacity", "parties");
-if(target === "rubygems") supported.push("capacity", "parties", "bounds");
+if(target === "rubygems") supported.push("capacity", "parties", "bounds", "recursive", "mutualcheckedrecords");
 const pythonEffects = ["timers", "counting", "retained"];
 const pythonMeters = ["rack", "closures", "meters"];
 if(target === "pypi") supported.push("capacity", "parties", "recursive", "mutualcheckedrecords", ...pythonEffects, ...pythonMeters);

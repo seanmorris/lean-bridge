@@ -664,6 +664,62 @@ fresh process after forking. Compatible packages share the runtime automatically
 Callbacks, closures, resources, and asynchronous operations cannot be nested in
 this copied profile.
 
+### Find a cycle in a tree
+
+A branch can contain other branches, but it can't contain itself. Ruby
+lets you create that cycle by editing the array of children. Check the
+tree before passing it to Lean:
+
+```ruby
+require "lean_bridge/recursive"
+
+api = LeanBridge::Recursive
+children = []
+root = api::Tree::Branch.new(children: children)
+children << root
+issue = api::Checked::TreeInput.try_create(root)
+p [issue.kind, issue.path]
+
+children.clear
+saved = api::Checked::TreeInput.create(root)
+children << root
+puts saved.call.children.length
+```
+
+The path `["children", 0]` points to the first child, which leads back to
+the root. The last line prints `0`: the saved copy still has no children,
+even though you edited the original array again.
+
+### Check a rule inside a nested record
+
+In the Mutualcheckedrecords gem, each envelope can link to another
+envelope. Its `mode` must be 0, 1, or 2. Here the outer envelope is valid
+on its own, but the inner one uses mode 3:
+
+```ruby
+require "lean_bridge/mutualcheckedrecords"
+
+api = LeanBridge::Mutualcheckedrecords
+inner = api::Envelope.new(value: 40, mode: 3, next_: nil)
+link = api::Some.new(api::Step::More.new(packet: inner))
+outer = api::Envelope.new(value: 1, mode: 1, next_: link)
+issue = api::Checked::FirstInput.try_create(outer)
+p [issue.path, issue.bound]
+
+fixed = api::Envelope.new(value: 40, mode: 1, next_: nil)
+puts api::Checked::FirstInput.create(fixed).call
+puts api::Checked::SecondInput.create(fixed).call
+```
+
+The path is `["next", "value", "more", "packet", "mode"]`. It uses Lean's
+field name `next`; Ruby spells it `next_` because `next` is a keyword.
+The bound `"3"` is the first number outside the allowed range.
+
+Why do the last two calls print `41` and `42`? Each operation chooses its
+own Lean constructor. The first accepts values below 100 and adds one.
+The second accepts values below 90 and adds two. Check the input for the
+operation you intend to call.
+
 ### Callbacks and returned Lean closures
 
 Ordinary gems accept synchronous callable objects, `Proc` values, method objects, and a final Ruby block. Callback arguments and results support all nineteen primitives, [acyclic copied structures](#structured-callback-values) and [recursive copied values](#recursive-callback-values), with the same conversions as direct calls.

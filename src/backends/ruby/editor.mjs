@@ -139,6 +139,8 @@ export function rubyGraphHelp(ir, fn)
 {
 	if(!fn.slots && !fn.declaration.source.extensions["lean-lang.org/source-position"]) return "";
 	const lines = editorOverview(ir, fn.declaration, fn.slots ?? []);
+	if(fn.validate) lines.push("Use Checked::" + fn.inputClass + ".try_create to find which value failed its Lean check.");
+	else if(fn.trackPath && fn.inputClass) lines.push("Use Checked::" + fn.inputClass + ".create to save a copy before editing the input.");
 	for(const [i, p] of fn.parameters.entries())
 	{
 		if(!p.callback) continue;

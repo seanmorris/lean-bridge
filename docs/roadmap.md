@@ -243,6 +243,9 @@ Both gems let you check the inputs while you still own the ticket.
 The [Ruby callback example](consume/ruby.md#find-out-why-a-callback-failed)
 shows how to tell whether Lean rejected a recovery value, a callback's
 reply, or an argument passed to a function that Lean returned.
+The [tree](consume/ruby.md#find-a-cycle-in-a-tree) and
+[nested record](consume/ruby.md#check-a-rule-inside-a-nested-record)
+examples show how Ruby reports a cycle or a field that breaks a Lean rule.
 
 ### Type conversions
 

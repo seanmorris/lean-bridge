@@ -839,6 +839,25 @@ closure argument. They also exercise nested calls, copying mutable recovery
 data, reusing a function after a rejection, and closing it. Compare the
 [installed results](ruby-callbacks-evidence.json).
 
+## Check Ruby trees and nested records
+
+Use the same Ruby setup to build both examples and install each gem offline
+in its own client:
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/ruby-graphs
+node "$clients/build.mjs" "$out" rubygems mutualcheckedrecords recursive
+node "$clients/ruby-graphs.mjs" "$out"
+```
+
+The runner verifies the archives, checks Ruby and RBS parameter names, and
+runs the [guide examples](../../../docs/consume/ruby.md#find-a-cycle-in-a-tree).
+The [tree client](trees.rb) locates a cycle and checks that changes to the
+original tree leave the saved copy intact. The [record client](envelopes.rb)
+locates the field that failed a Lean check inside a nested record. Compare
+the [installed results](ruby-graphs-evidence.json) for both package routes.
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

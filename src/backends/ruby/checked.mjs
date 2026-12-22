@@ -154,15 +154,17 @@ export function rubyChecks(model, signature)
 	};
 }
 
-const closureLocation = prefix => String.raw`      LOCATION = ::Fiddle::Function.new(LIBRARY["${prefix}_callable_graph_error_location"],
-        [::Fiddle::TYPE_VOIDP], ::Fiddle::TYPE_VOIDP, need_gvl: true)
-      def closure_failure(arity)
+const graphLocation = (prefix, copied) => String.raw`      LOCATION = ::Fiddle::Function.new(LIBRARY["${prefix}_${copied ? "" : "callable_"}graph_error_location"],
+        [${Array(copied ? 3 : 1).fill("::Fiddle::TYPE_VOIDP").join(", ")}], ::Fiddle::TYPE_VOIDP, need_gvl: true)
+      def ${copied ? "input" : "closure"}_failure(arity)
         argument = [0].pack("L<")
-        pointer = LOCATION.call(argument)
+${copied ? `        bound = [0].pack("Q<")
+        dependency = [0xffffffff].pack("L<")
+        pointer = LOCATION.call(argument, bound, dependency)` : "        pointer = LOCATION.call(argument)"}
         return if pointer.null?
         data = pointer.to_s
         index = argument.unpack1("L<")
-        invalid = GraphInvalidNative.new("Malformed closure rejection")
+        invalid = GraphInvalidNative.new("Malformed ${copied ? "input" : "closure"} rejection")
         raise invalid if index >= arity || data.bytesize > 16384
         path = []
         at = 0
@@ -177,7 +179,18 @@ const closureLocation = prefix => String.raw`      LOCATION = ::Fiddle::Function
           path << name.freeze
           at = part.end(0)
         end
-        reject_graph(index, "validation.closure.argument", path)
+${copied ? String.raw`        address = bound.unpack1("Q<")
+        limit = nil
+        unless address.zero?
+          limit = ::Fiddle::Pointer.new(address).to_s.freeze
+          raise invalid if limit.bytesize > 16384 || !/\A(?:0|[1-9][0-9]*)\z/.match?(limit)
+        end
+        source = dependency.unpack1("L<")
+        source = nil if source == 0xffffffff
+        raise invalid if source && (limit || source >= index)
+        code = limit || source ? "validation.fin" : "validation.rejected"
+        issue = Checked::Issue.new(:rejected, index, code.freeze, path.freeze, limit, source)
+        raise Checked::ValidationError.new(issue)` : '        reject_graph(index, "validation.closure.argument", path)'}
       end
 `;
 
@@ -188,7 +201,7 @@ const recoveryCheck = `      def check_recovery(validate, pointer, index)
       end
 `;
 
-const graphCopy = (parameter, i) => {
+const graphCopy = (parameter, i, validate) => {
 	const { callback } = parameter;
 	const node = callback?.result ?? parameter.node;
 	const lines = ["position = " + i];
@@ -198,6 +211,7 @@ const graphCopy = (parameter, i) => {
 		lines.push(`raise TypeError unless EXACT.bind_call(arg${i}, WithRecovery)`
 			, `function, recovery = DATA_FIELDS.bind_call(arg${i})`, "graph_require_callback(function)");
 	lines.push(`value = graph_input${node.index}(${callback ? "recovery" : "arg" + i}, scope)`);
+	if(validate) lines.push(`input${i} = ${node.aggregate ? "value" : `[value].pack("${node.pack}")`}`);
 	if(callback)
 	{
 		const pointer = node.aggregate ? "value" : `[value].pack("${node.pack}")`;
@@ -212,24 +226,32 @@ const graphPrepare = fn => {
 	const i = fn.index;
 	const args = fn.parameters.map((_, j) => "arg" + j);
 	const copies = fn.parameters.map((_, j) => "copy" + j);
-	return `      SAVED${i} = ::ObjectSpace::WeakKeyMap.new
+	const path = fn.trackPath ? "scope.path.each(&:freeze).freeze" : "[].freeze";
+	const validate = fn.validate ? `      VALIDATE${i} = ::Fiddle::Function.new(LIBRARY["${fn.name}_graph_validate"],
+        [${args.map(() => "::Fiddle::TYPE_VOIDP").join(", ")}], ::Fiddle::TYPE_INT, need_gvl: true)
+` : "";
+	return `${validate}      SAVED${i} = ::ObjectSpace::WeakKeyMap.new
       def prepare${i}(${args.join(", ")})
         graph_context
         ::Thread.handle_interrupt(Exception => :never) do
-          scope = GraphScope.new
+          scope = GraphScope.new${fn.trackPath ? "\n          scope.path = []" : ""}
           saved = GraphScope.new
           position = 0
           begin
-${fn.parameters.flatMap(graphCopy).map(line => "            " + line).join("\n")}
+${fn.parameters.flatMap((p, j) => graphCopy(p, j, fn.validate)).map(line => "            " + line).join("\n")}
+${fn.validate ? `            status = VALIDATE${i}.call(${args.map((_, j) => "input" + j).join(", ")})
+            input_failure(${args.length}) if status == 1
+            graph_status(status)
+` : ""}\
             item = ::Class.instance_method(:allocate).bind_call(Checked::${fn.inputClass}).freeze
             SAVED${i}[item] = [${copies.join(", ")}].freeze
             item
           rescue Checked::ValidationError => error
             error.issue
           rescue GraphLimit
-            Checked::Issue.new(:budget, position, nil, [].freeze, nil, nil)
+            Checked::Issue.new(:budget, position, nil, ${path}, nil, nil)
           rescue ::TypeError, ::RangeError, ::ArgumentError, ::EncodingError
-            Checked::Issue.new(:conversion, position, nil, [].freeze, nil, nil)
+            Checked::Issue.new(:conversion, position, nil, ${path}, nil, nil)
           ensure
             scope.close
             saved.close
@@ -259,11 +281,19 @@ export function rubyGraphChecks(model)
 	});
 	return {
 		source: checkedTypes("LeanBridgeError", "1, ") + methods.join("\n") + "\n    end\n"
-		, native: `      def reject_graph(index, code, path)
+		, native: (model.checks.copied ? `      def graph_context
+        if (reason = NativeCopiedRuntimeV1.context_error)
+          raise LeanBridgeError.new(5, reason)
+        end
+      end
+      class GraphScope
+        attr_accessor :path
+      end
+` : `      def reject_graph(index, code, path)
         issue = Checked::Issue.new(:rejected, index, code.freeze, path.freeze, nil, nil)
         raise Checked::ValidationError.new(issue)
       end
-` + (model.checks.recovery ? recoveryCheck : "") + (model.checks.locations ? closureLocation(model.prefix) : "")
+`) + (model.checks.recovery ? recoveryCheck : "") + (model.checks.locations ? graphLocation(model.prefix, model.checks.copied) : "")
 		+ inputs.map(graphPrepare).join("\n") + "\n"
 	};
 }
