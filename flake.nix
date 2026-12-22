@@ -594,8 +594,9 @@
           };
 
           # npm packages with synchronous IO or host imports build here, from an empty environment
-          # with the component engine's pinned Lean, Emscripten and runtime. Emscripten writes to
-          # its cache, so each run gets a private copy. Threaded tasks are not built here yet.
+          # with the component engine's pinned Lean, Emscripten and Lean runtime. The shared runtime
+          # the package embeds arrives beside the request, pinned by hash. Emscripten writes to its
+          # cache, so each run gets a private copy. Threaded tasks are not built here yet.
           npm-effects-build-engine = let
             engineInputs = [
               pkgs.nodejs_22 pkgs.python3 pkgs.bash pkgs.coreutils pkgs.gnutar pkgs.gzip
@@ -635,7 +636,6 @@
                 LEAN_BRIDGE_JS_EMSDK='${wasmToolchain.emsdk}' \
                 LEAN_BRIDGE_JS_TARGET_RUNTIME='${component-runtime}' \
                 LEAN_BRIDGE_EMCC='${wasmToolchain.emsdk}/upstream/emscripten/emcc' \
-                LEAN_BRIDGE_RUNTIME_ROOT='${component-runtime}' \
                 '${pkgs.nodejs_22}/bin/node' '${engineSource}/scripts/run-npm-effects-engine.mjs' "$@"
             '';
             meta.platforms = [ "x86_64-linux" ];

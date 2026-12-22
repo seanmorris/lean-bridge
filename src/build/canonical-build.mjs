@@ -7,6 +7,7 @@
 import { createHash } from "node:crypto";
 import { createReadStream } from "node:fs";
 import {
+	copyFile,
 	cp,
 	mkdir,
 	mkdtemp,
@@ -42,11 +43,12 @@ import { hashBindingIr, parseBindingIr } from "../binding-ir/canonical.mjs";
 import { readVerifiedCanonicalBundle } from "../release/canonical-bundle-input.mjs";
 import { validateComponentReleaseBundleManifest } from "../release/component-release-bundle.mjs";
 import { parsePublicationIndex } from "../release/release-rehearsal.mjs";
+import { resolveComponentRuntimeRoot } from "../release/component-runtime-root.mjs";
 import { CanonicalBuildError } from "./build-error.mjs";
 import { decodeComponentEngineFailure } from "./component-engine-failure.mjs";
 import { readNativeReviewedSource } from "../analyze/reviewed-owned-source.mjs";
 import { processBuildRunner } from "./process-runner.mjs";
-import { buildNativeProject } from "./native-project.mjs";
+import { buildNativeProject, preflightNativeProject } from "./native-project.mjs";
 import { buildMultiProfileProject } from "./multi-profile-project.mjs";
 import { buildPhpWasmProject } from "./php-wasm-project.mjs";
 import { buildOwnedJavaScriptProject, usesOwnedJavaScript } from "./javascript-wasm-owned-project.mjs";
@@ -127,6 +129,12 @@ const lockedOutputsFor = (routes, targets) => [...new Set(routes.flatMap(route =
  * @param root0.targets - Requested targets, reported in failures.
  */
 export const resolveBuildPolicy = ({ environment = process.env, routes, targets = [] }) => {
+	// Test suites set LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND=1 so that a real build which never said
+	// where it should run fails here, instead of silently taking the default. Authors never set it.
+	if(environment.LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND === "1" && environment.LEAN_BRIDGE_BUILD_BACKEND === undefined)
+		fail("undeclared-build-backend", "This build does not declare LEAN_BRIDGE_BUILD_BACKEND, which this test run requires", {
+			hint: "Set LEAN_BRIDGE_BUILD_BACKEND to auto, docker, nix, or host in the test's build environment."
+		});
 	const requested = environment.LEAN_BRIDGE_BUILD_BACKEND ?? "auto";
 	if(!buildBackendNames.has(requested))
 		fail("invalid-build-backend", `LEAN_BRIDGE_BUILD_BACKEND must be auto, docker, nix, or host; received ${requested}`);
@@ -1299,8 +1307,10 @@ export const inspectUniversalFixture = async (root, signal = undefined) => {
  * @param root0.fields - Request fields beyond the source identity, such as targets.
  * @param root0.engineOutput - Flake output to run, from the closed set.
  * @param root0.message - Progress message while the engine builds.
+ * @param root0.stage - Writes inputs the request pins into the request directory, which the
+ * engine reads read-only.
  */
-const runLockedEngine = async ({ root, engine, output, environment, runner, signal, onProgress, kind, fields = {}, engineOutput, message }) => {
+const runLockedEngine = async ({ root, engine, output, environment, runner, signal, onProgress, kind, fields = {}, engineOutput, message, stage = null }) => {
 	const inventory = await inspectLeanProject(root, { signal });
 	const lakeSnapshot = await prepareLakeDependencySnapshot({ projectRoot: root, includeProject: true, allowMissingLock: true, signal });
 	const selectedRunner = signal === undefined ? runner : Object.freeze({ capture: request => runner.capture({ ...request, signal }) });
@@ -1313,6 +1323,7 @@ const runLockedEngine = async ({ root, engine, output, environment, runner, sign
 	{
 		const requestPath = join(work, "request", `${kind.replace(/^lean-bridge-/u, "")}.json`);
 		await mkdir(dirname(requestPath));
+		if(stage) await stage(dirname(requestPath));
 		await writeFile(requestPath, canonicalJson({
 			schemaVersion: 1
 			, kind
@@ -1360,6 +1371,9 @@ const runLockedEngine = async ({ root, engine, output, environment, runner, sign
 const buildNativeProjectInEngine = async ({ root, engine, outputRoot, environment, runner, targets, signal, onProgress }) => {
 	if(targets.some(target => !nativeEngineTargets.includes(target)))
 		fail("isolated-build-unavailable", `The native engine does not build ${targets.filter(target => !nativeEngineTargets.includes(target)).join(", ")}`);
+	// A request the engine would refuse, such as reviewed inputs or invalid settings, stops here
+	// with the same code, before any Docker or Nix probe.
+	await preflightNativeProject({ projectRoot: root, targets, signal });
 	const output = await assertOutputIsAbsent({
 		projectRoot: root
 		, outputRoot: outputRoot ?? join(root, targets.length === 1 && targets[0] === "cpan" ? "build/lean-bridge-perl" : "build/lean-bridge-native")
@@ -1399,6 +1413,13 @@ const npmEffectsManifests = ["javascript-wasm-io-release.json", "javascript-wasm
  */
 const buildNpmEffectsInEngine = async ({ root, engine, outputRoot, environment, runner, signal, onProgress }) => {
 	const output = await assertOutputIsAbsent({ projectRoot: root, outputRoot: outputRoot ?? join(root, "build/lean-bridge-release") });
+	// The shared runtime the package embeds is the installed CLI's prepared runtime, not something
+	// the engine compiles. It goes in beside the request, pinned by hash.
+	const runtimeRoot = await resolveComponentRuntimeRoot({ engineRoot: engine, environment });
+	const runtime = {
+		mainModuleSha256: await fileSha256(join(runtimeRoot, "main.mjs"))
+		, mainWasmSha256: await fileSha256(join(runtimeRoot, "main.wasm"))
+	};
 	const backend = await runLockedEngine({
 		root
 		, engine
@@ -1408,8 +1429,13 @@ const buildNpmEffectsInEngine = async ({ root, engine, outputRoot, environment, 
 		, signal
 		, onProgress
 		, kind: "lean-bridge-npm-effects-build-request"
+		, fields: { runtime }
 		, engineOutput: "npm-effects-build-engine"
 		, message: "Building the npm package in the locked engine"
+		, stage: async directory => {
+			await mkdir(join(directory, "runtime"));
+			for(const name of ["main.mjs", "main.wasm"]) await copyFile(join(runtimeRoot, name), join(directory, "runtime", name));
+		}
 	});
 	const present = [];
 	for(const name of npmEffectsManifests)
@@ -1507,6 +1533,10 @@ export const buildCanonicalProject = async ({
 			, ...(phpWasm ? ["php-wasm"] : [])
 			, ...(normalized.includes("npm") ? [ownedNpm ? "owned-npm" : "primitive-npm"] : [])
 			, ...((normalized.includes("npm") || phpWasm) && normalized.length > 1 ? ["combined"] : [])];
+	// Tool-free input checks come before the backend decision: a request that cannot build anywhere,
+	// such as reviewed inputs its targets do not accept, says so instead of naming a backend.
+	if(mixed)
+		await preflightReview(root, signal, normalized.every(target => ["c", "cpp", "cargo", "pypi", "rubygems", "nuget", "maven", "cpan", "php-native", "php-wasm", "wit-wasi", ...(ownedNpm ? ["npm"] : [])].includes(target)));
 	const policy = resolveBuildPolicy({ environment, routes, targets: normalized });
 	const prepared = await prepareBuilderRecord({ policy, targets: normalized, environment, runner, project: root, engine, signal });
 	const recordedRoutes = policy.routes.filter(route => route !== "combined");
@@ -1525,8 +1555,6 @@ export const buildCanonicalProject = async ({
 				return finish(buildJavaScriptIOProject({projectRoot: root,engineRoot: engine,outputRoot,environment,runner,cache,signal,onProgress,lakeSnapshot,record,threaded: false,phpWasm: true,policy}));
 			return finish(buildPhpWasmProject({ projectRoot: root, engineRoot: engine, outputRoot, environment, signal, onProgress, lakeSnapshot }));
 		}
-		if(normalized.includes("npm") || phpWasm)
-			await preflightReview(root, signal, normalized.every(target => ["c", "cpp", "cargo", "pypi", "rubygems", "nuget", "maven", "cpan", "php-native", "php-wasm", "wit-wasi", ...(ownedNpm ? ["npm"] : [])].includes(target)));
 		if(!normalized.includes("npm") && !phpWasm)
 			return finish(policy.mode === "isolated"
 				? buildNativeProjectInEngine({ root, engine, outputRoot, environment, runner, cache, targets: normalized, signal, onProgress })

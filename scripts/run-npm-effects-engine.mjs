@@ -9,8 +9,9 @@
  *
  * @file
  */
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
-import { resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readExportConfiguration } from "../src/analyze/export-configuration.mjs";
 import { inspectLeanProject } from "../src/analyze/lean-project.mjs";
@@ -33,12 +34,21 @@ for(const required of ["--request", "--component", "--output"])
 	if(!flags.has(required)) throw new Error(`The npm effects engine needs ${required}`);
 
 const request = JSON.parse(await readFile(flags.get("--request"), "utf8"));
-const fields = ["configurationSha256", "kind", "lakeSnapshotSha256", "schemaVersion", "sourceTreeSha256"];
+const fields = ["configurationSha256", "kind", "lakeSnapshotSha256", "runtime", "schemaVersion", "sourceTreeSha256"];
+const hash = value => typeof value === "string" && /^[a-f0-9]{64}$/u.test(value);
 if(!request || typeof request !== "object" || Array.isArray(request)
 	|| JSON.stringify(Object.keys(request).sort()) !== JSON.stringify(fields)
 	|| request.schemaVersion !== 1 || request.kind !== requestKind
-	|| ![request.configurationSha256, request.sourceTreeSha256, request.lakeSnapshotSha256].every(value => typeof value === "string" && /^[a-f0-9]{64}$/u.test(value)))
-	throw new Error("The npm effects build request must be closed: schemaVersion 1, kind, configurationSha256, sourceTreeSha256 and lakeSnapshotSha256");
+	|| ![request.configurationSha256, request.sourceTreeSha256, request.lakeSnapshotSha256].every(hash)
+	|| !request.runtime || JSON.stringify(Object.keys(request.runtime).sort()) !== JSON.stringify(["mainModuleSha256", "mainWasmSha256"])
+	|| !hash(request.runtime.mainModuleSha256) || !hash(request.runtime.mainWasmSha256))
+	throw new Error("The npm effects build request must be closed: schemaVersion 1, kind, configurationSha256, sourceTreeSha256, lakeSnapshotSha256 and the runtime hashes");
+
+// The shared runtime the package embeds arrives beside the request; it must be the one pinned.
+const runtimeRoot = join(dirname(resolve(flags.get("--request"))), "runtime");
+for(const [name, expected] of [["main.mjs", request.runtime.mainModuleSha256], ["main.wasm", request.runtime.mainWasmSha256]])
+	if(createHash("sha256").update(await readFile(join(runtimeRoot, name))).digest("hex") !== expected)
+		throw new Error(`The staged shared runtime ${name} differs from the one the build request pinned`);
 
 const projectRoot = resolve(flags.get("--component"));
 // Build only the source the front door pinned: the read-only copy must hash the same here.
@@ -59,7 +69,7 @@ const result = await buildJavaScriptIOProject({
 	projectRoot
 	, engineRoot
 	, outputRoot: resolve(flags.get("--output"))
-	, environment: process.env
+	, environment: { ...process.env, LEAN_BRIDGE_RUNTIME_ROOT: runtimeRoot }
 	, runner: processBuildRunner
 	, cache: { policy: "off", directory: null }
 	, record

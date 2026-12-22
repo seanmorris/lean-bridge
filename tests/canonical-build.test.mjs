@@ -25,7 +25,7 @@ import {
 } from "../src/build/canonical-build.mjs";
 import { executeComponentEngineRequest } from "../src/build/component-engine.mjs";
 import { cpanXsPerls } from "../src/build/cpan-projection.mjs";
-import { canonicalJson } from "../src/capsule/node.mjs";
+import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
 import { rehearseRelease } from "../src/release/release-rehearsal.mjs";
 import { buildUniversalReleaseBundle } from "../src/release/universal-release-bundle.mjs";
 
@@ -202,6 +202,16 @@ test("the backend selector refuses host requests and native Nix off x86-64 Linux
     error => error.code === "build-tools-unavailable" && /Native Nix builds run only on x86-64 Linux/.test(error.hint) && error.details.platform === "linux/arm64");
   assert.equal((await detectBuildBackend({ runner: both, environment: {}, platform: "darwin/arm64" })).backend, "docker");
   assert.equal((await detectBuildBackend({ runner: nixOnly, environment: {}, platform: "linux/x64" })).backend, "nix");
+});
+
+test("a test run that requires a declared backend refuses a build that declares none", () => {
+  const strict = { LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1" };
+  assert.throws(() => resolveBuildPolicy({ environment: strict, routes: ["native-engine"] }),
+    error => error.code === "undeclared-build-backend" && /LEAN_BRIDGE_BUILD_BACKEND/.test(error.hint));
+  // Any explicit choice satisfies it, the default included; without the requirement nothing changes.
+  for(const declared of ["auto", "docker", "nix", "host"])
+    assert.equal(resolveBuildPolicy({ environment: { ...strict, LEAN_BRIDGE_BUILD_BACKEND: declared }, routes: ["native-engine"] }).mode, declared === "host" ? "host" : "isolated");
+  assert.equal(resolveBuildPolicy({ environment: {}, routes: ["native-engine"] }).mode, "isolated");
 });
 
 test("refused build requests run nothing and write nothing", async () => {
@@ -550,22 +560,38 @@ test("npm packages with IO or host imports build in the npm effects engine, and 
   const scratch = await mkdtemp(join(tmpdir(), "lean-bridge-npm-effects-engine-"));
   try
 {
-    const project = join(scratch, "project");
+    const project = join(scratch, "project"), runtime = join(scratch, "runtime");
     await cp("tests/fixtures/javascript-host-meter", project, { recursive: true });
+    await mkdir(runtime);
+    await writeFile(join(runtime, "main.mjs"), "export default {};\n");
+    await writeFile(join(runtime, "main.wasm"), Buffer.from([0, 97, 115, 109, 1, 0, 0, 0]));
     const calls = [];
+    let staged = null;
     const runner = { capture: async request => {
       calls.push(request);
       if(request.command === "docker" && request.args[0] === "run")
+      {
+        // The shared runtime arrives beside the request, pinned by hash, on a read-only mount.
+        const mount = request.args.find(argument => argument.endsWith(",target=/workspace/request,readonly"));
+        const directory = /source=([^,]+)/.exec(mount)[1];
+        const [name] = (await readdir(directory)).filter(entry => entry.endsWith(".json"));
+        staged = { request: JSON.parse(await readFile(join(directory, name), "utf8")), files: (await readdir(join(directory, "runtime"))).sort() };
         throw Object.assign(new Error("engine stopped by the test"), { code: "test-stop" });
+      }
       if(request.command === "docker") return { code: 0, stdout: "24.0.9\n", stderr: "" };
       throw unavailable(request.command);
     } };
     const image = `lean-bridge-builder@sha256:${"a".repeat(64)}`;
     const output = join(scratch, "result");
-    await assert.rejects(buildCanonicalProject({ projectRoot: project, outputRoot: output, runner, environment: { LEAN_BRIDGE_BUILDER_IMAGE: image }, targets: ["npm"] }));
+    await assert.rejects(buildCanonicalProject({ projectRoot: project, outputRoot: output, runner, environment: { LEAN_BRIDGE_BUILDER_IMAGE: image, LEAN_BRIDGE_RUNTIME_ROOT: runtime }, targets: ["npm"] }));
     const docker = calls.find(call => call.command === "docker" && call.args[0] === "run");
     assert.ok(docker, "the npm effects build ran through Docker");
     assert.ok(docker.args.includes("LEAN_BRIDGE_ENGINE_OUTPUT=npm-effects-build-engine"));
+    assert.deepEqual(staged.files, ["main.mjs", "main.wasm"]);
+    assert.deepEqual(staged.request.runtime, {
+      mainModuleSha256: sha256(await readFile(join(runtime, "main.mjs")))
+      , mainWasmSha256: sha256(await readFile(join(runtime, "main.wasm")))
+    });
     assert.ok(docker.args.some(argument => argument.endsWith(",target=/workspace/component,readonly")), "the source is mounted read-only");
     await assert.rejects(access(output, constants.F_OK), error => error.code === "ENOENT");
 
