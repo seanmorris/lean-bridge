@@ -38,7 +38,9 @@ New npm builds can [identify a rejected field](javascript-typescript.md#find-the
 
 You can [check inputs before calling a function](javascript-typescript.md#check-inputs-before-calling-a-function). We’ve tested intervals, balanced journal entries, and budget splits in installed npm packages. You can also [check a resource before transferring it](javascript-typescript.md#check-a-resource-before-transferring-it). The package checks ownership again when you use the resource.
 
-The npm packages [check callback replies](javascript-typescript.md#what-if-the-function-takes-a-callback) without running a callback in advance. We’ve tested numbers, records, and borrowed resources. Next we’ll check the installed interfaces in each supported environment and extend editor help to more languages.
+The npm packages [check callback replies](javascript-typescript.md#what-if-the-function-takes-a-callback) without running a callback in advance. We’ve tested numbers, records, and borrowed resources.
+
+In Node.js, we [installed four examples](../integrations/guarantees/consumers/README.md) twice: once with the author’s export settings and once with a reviewed interface. Both versions rejected copied tokens, caught invalid callback replies, and accepted valid calls afterward. Next we’ll check TypeScript, browsers, React, and workers, then extend editor help to more languages.
 
 ### Type conversions
 

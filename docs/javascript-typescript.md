@@ -145,6 +145,8 @@ if (result.ok) {
 
 The token belongs to one function in one loaded package. You can reuse this interval token, but you can’t copy it, send it to a worker, or pass it to `widths`. Send the original data and check it in the worker instead.
 
+This also works in plain JavaScript. For example, `width(structuredClone(result.value))` throws even if you never changed the endpoints. The function recognizes the original token by its identity, not by its fields. If two parts of your app load separate copies of the package, pass the endpoints between them instead of the token.
+
 The package checks all arguments together. For example, if the second argument is an index into a list of a given length, the token also keeps that length. When you use the token, Lean can check the original inputs again. A constructor that adjusts an input always starts from the original, never from its own previous result.
 
 For packages that only copy data, look for synchronous functions with a constraint on an input. A constraint on the return value alone doesn’t create a checked input. If an older compiled component asks for a rebuild, ask the author for a fresh build of the component and its npm archives.
