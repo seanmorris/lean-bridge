@@ -53,6 +53,28 @@ checks the PHPDoc and signature, calls by name, and retries after each invalid
 input. The [results](php-names-evidence.json) cover the ordinary native package
 in both typing modes, not the reviewed extension or PHP-Wasm.
 
+## Check intervals with native PHP
+
+Build two Composer archives in a new directory, then run each client separately:
+
+```sh
+node integrations/guarantees/consumers/build.mjs build/php-inputs php-native
+node integrations/guarantees/consumers/php-names.mjs build/php-inputs/ordinary/intervals/release ordinary
+node integrations/guarantees/consumers/php-names.mjs build/php-inputs/reviewed/intervals/release reviewed
+```
+
+Both use PHP FFI. The [client](php-intervals.php) checks that PHPDoc separates
+the three constructor guarantees from the width calculation. It also checks
+ordinary calls, checked inputs, changes to the original array, rejected values,
+and recovery. The [results](php-intervals-evidence.json) identify both archives,
+their receipts, and the weak and strict callers.
+
+The reviewed input selects the same four theorems as npm. The native build
+records `Intervals.lean` where npm records `root/Intervals.lean`. The path is
+part of the evidence hash, so the build script keeps distinct native pins.
+If a pin changes, compare the statement, assumptions, toolchain, and source
+locations before accepting the change.
+
 ## Run the same packages in a browser
 
 With the repository’s Playwright browsers and system dependencies installed, run:

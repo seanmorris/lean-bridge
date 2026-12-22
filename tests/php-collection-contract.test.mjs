@@ -9,6 +9,9 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
+import { compilePrimitiveCSurface } from "../src/backends/c/primitive-surface.mjs";
+import { generateCopiedNativeCalls } from "../src/backends/c/native-copied-values.mjs";
+import { finRecordCompilerModel } from "./helpers/fin-record-model.mjs";
 import { compileCopiedPhpModel } from "../src/backends/php/copied-model.mjs";
 import { generateCopiedPhpPackage } from "../src/backends/php/copied-values.mjs";
 import { generateCopiedPhpZendAdapter } from "../src/backends/php/copied-zend.mjs";
@@ -77,7 +80,73 @@ test("PHP record names retain underscores and reject reserved variables or escap
 	}
 });
 
+test("PHP and C select the same checked inputs for bounds stored on nominal fields", () => {
+	const model = structuredClone(finRecordCompilerModel());
+	for(const fn of model.bindingIr.declarations)
+		fn.source.extensions["lean-lang.org/parameter-names"] = fn.parameters.map(p => p.name);
+	const files = generateCopiedPhpPackage(model.bindingIr);
+	const surface = compilePrimitiveCSurface(model.bindingIr, {
+		wordBits: model.pointerBits, callables: true, structuredCallables: true
+		, compounds: true, lists: true, variants: true
+	});
+	const calls = generateCopiedNativeCalls(model, surface);
+	const symbols = text => [...text.matchAll(/\b(lb_checked_[a-f0-9]{24})\(/gu)].map(m => m[1]);
+	const ffi = symbols(files["src/Internal/Native.php"]);
+	assert.equal(new Set(ffi).size, 12);
+	assert.deepEqual(new Set(ffi), new Set(symbols(calls)));
+	assert.match(files["src/Api.php"], /final class Tile_sumInput/u);
+	assert.doesNotMatch(files["src/Api.php"], /Make_shapeInput/u);
+	assert.ok(calls.includes(JSON.stringify('[0,"validation.fin",["digit"],{"bound":"5"}]')));
+	assert.ok(calls.includes(JSON.stringify('[0,"validation.fin",["never","value"],{"bound":"0"}]')));
+});
+
 const php = process.env.LEAN_BRIDGE_PHP ?? "/usr/bin/php";
+
+test("checked calls expose only constrained inputs and reject malformed diagnostics",
+	{ skip: !existsSync(php) }, async t => {
+		const root = await mkdtemp(join(tmpdir(), "lean-php-checked-"));
+		t.after(() => rm(root, { recursive: true, force: true }));
+		const ir = JSON.parse(await readFile("integrations/guarantees/consumers/intervals.binding-ir.json", "utf8"));
+		assert.doesNotMatch(generateCopiedPhpPackage(ir)["src/Api.php"], /WidthInput/u);
+		for(const fn of ir.declarations)
+			fn.source.extensions["lean-lang.org/parameter-names"] = fn.parameters.map(p => p.name);
+		const files = generateCopiedPhpPackage(ir);
+		assert.deepEqual(JSON.parse(files["binding-manifest.json"]).exports.slice(-2),
+			["LeanIntervals\\Checked\\WidthInput", "LeanIntervals\\Checked\\WidthsInput"]);
+		for(const [file, bytes] of Object.entries(files)) await saveLakeFile(root, file, bytes);
+		const ordinary = collectionReviewedIr();
+		for(const fn of ordinary.declarations)
+			fn.source.extensions["lean-lang.org/parameter-names"] = fn.parameters.map(p => p.name);
+		assert.doesNotMatch(generateCopiedPhpPackage(ordinary)["src/Api.php"], /function tryCreate/u);
+		await saveLakeFile(root, "issue.php", String.raw`<?php
+require 'src/Api.php';
+$method = new ReflectionMethod(LeanIntervals\Internal\Native::class, 'issue');
+$read = fn($data, $status = 1) => $method->invoke(null, $status, $data, 2, [['interval.reversed', 'hi']]);
+if ($read(null) !== null) throw new RuntimeException('Missing diagnostic');
+foreach ([
+    '[0,"validation.rejected",[],{}]', '[0,"interval.reversed",[0,1,"hi"],{}]',
+    '[0,"validation.fin",[],{"bound":"18446744073709551616"}]',
+    '[1,"validation.fin",[],{"boundArgument":0}]'
+] as $wire) {
+    $issue = $read($wire);
+    if ($issue['kind'] !== 'validation' || $issue['status'] !== 1) throw new RuntimeException($wire);
+}
+foreach ([
+    '[0,"interval.reversed",["lo"],{}]', '[0,"other.error",["hi"],{}]',
+    '[0,"validation.rejected",[-1],{}]', '[2,"validation.rejected",[],{}]',
+    '[0,"validation.rejected",[],{"private":"data"}]', '[1,"validation.fin",[],{"boundArgument":1}]',
+    '[1,"validation.fin",[],{"bound":3}]', '[0,"validation.rejected",{},{}]', '[]', '{'
+] as $wire) {
+    try { $read($wire); } catch (UnexpectedValueException|JsonException $e) { continue; }
+    throw new RuntimeException("Malformed issue accepted: $wire");
+}
+try { $read('[0,"validation.rejected",[],{}]', 2); }
+catch (UnexpectedValueException $e) { exit(0); }
+throw new RuntimeException('Unexpected status accepted');
+`);
+		await runCopied(php, ["-n", "issue.php"], root);
+	}
+);
 
 test("Shop and Telemetry callers check PHP names and integer widths before loading Lean",
 	{ skip: !existsSync(php) }, async t => {

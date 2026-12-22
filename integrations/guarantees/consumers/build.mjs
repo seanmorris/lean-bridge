@@ -1,4 +1,4 @@
-/** @file Build fresh npm components from both author routes. Run from the repository root. */
+/** @file Build fresh npm or native PHP components from both author routes. Run from the repository root. */
 import { copyFile, cp, mkdir, readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { buildCanonicalProject } from "../../../src/build/canonical-build.mjs";
@@ -14,7 +14,17 @@ import {
 	ownedRustTransferConfiguration, ownedRustTransferReviewedIr, ownedRustTransferSource
 } from "../../../tests/helpers/owned-rust-transfer-fixture.mjs";
 
+// Source paths are part of the claim. Native packages capture Intervals.lean,
+// whereas npm captures root/Intervals.lean. Never derive pins from the build under test.
+const nativePins = {
+	"Intervals.ordered": "583c307f1cf0fabccecac041d070beebfac72238188dd2712a590978ba99066c"
+	, "Intervals.accepts": "edc41ef1252492997e625d41d785dec232001a80436a2c857b777b56d9ecbbec"
+	, "Intervals.keeps": "c3274e5a44fcfa76240a12ba78e147b771af85929099acd6b33fe5acb0073dfa"
+	, "Intervals.distance": "3a67d1120c76dc738aabf96623ff9c10c2271aa35ed940fe7bc978c1bc948dd6"
+};
 const root = resolve(process.argv[2]);
+const target = process.argv[3] ?? "npm";
+if(!["npm", "php-native"].includes(target)) throw new TypeError("Expected npm or php-native");
 await mkdir(root);
 const owned = {
 	borrow: [ownedRustBorrowSource, ownedRustBorrowConfiguration, ownedRustBorrowReviewedIr]
@@ -23,7 +33,7 @@ const owned = {
 const read = async path => JSON.parse(await readFile(path, "utf8"));
 for(const route of ["ordinary", "reviewed"])
 {
-	for(const name of ["intervals", "callbacksubtypes", ...Object.keys(owned)])
+	for(const name of target === "npm" ? ["intervals", "callbacksubtypes", ...Object.keys(owned)] : ["intervals"])
 	{
 		const reviewed = route === "reviewed", base = join(root, route, name);
 		const projectRoot = join(base, "project"), outputRoot = join(base, "release");
@@ -36,7 +46,14 @@ for(const route of ["ordinary", "reviewed"])
 			{
 				const { schemaVersion, modules, targets } = await read(join(projectRoot, configPath));
 				config = { schemaVersion, modules, targets };
-				await copyFile(new URL("intervals.binding-ir.json", import.meta.url), join(projectRoot, "api.binding-ir.json"));
+				const file = new URL("intervals.binding-ir.json", import.meta.url);
+				if(target === "npm") await copyFile(file, join(projectRoot, "api.binding-ir.json"));
+				else
+				{
+					review = await read(file);
+					for(const claim of review.declarations[0].source.extensions["lean-lang.org/claim-selection"])
+						claim.evidenceSha256 = nativePins[claim.theorem];
+				}
 			}
 		}
 		else if(name === "callbacksubtypes")
@@ -57,9 +74,14 @@ for(const route of ["ordinary", "reviewed"])
 			config.targets = { npm: { name: "@owned/" + name, version: "1.0.1" } };
 			if(reviewed) review = contract();
 		}
+		if(target === "php-native")
+		{
+			config ??= await read(join(projectRoot, configPath));
+			config.targets = { [target]: { name: "example/intervals", version: "1.0.0" } };
+		}
 		if(config) await saveLakeFile(projectRoot, configPath, JSON.stringify(config));
 		if(review) await saveLakeFile(projectRoot, owned[name] ? "reviewed.binding-ir.json" : "api.binding-ir.json", canonicalJson(review));
 		console.log("Building", route, name);
-		await buildCanonicalProject({ projectRoot, outputRoot, targets: ["npm"] });
+		await buildCanonicalProject({ projectRoot, outputRoot, targets: [target] });
 	}
 }

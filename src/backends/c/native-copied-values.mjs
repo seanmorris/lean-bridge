@@ -5,7 +5,7 @@
  */
 import { nativeCType, nativeObjectType, nativeTypeKey } from "../../build/native-model.mjs";
 import { canonicalJson, sha256 } from "../../capsule/node.mjs";
-import { finDiagnosticRejection, refinementDiagnosticRejection } from "./fin-diagnostic.mjs";
+import { checkedCallSymbol, checkedRejection, finDiagnosticRejection, refinementDiagnosticRejection } from "./fin-diagnostic.mjs";
 import { constructorRefinementLeaves } from "../../build/component-refinements.mjs";
 
 /**
@@ -74,7 +74,7 @@ export const finRefinementWalk = ({ refinement, type: root, value: argument, con
 			const limbs = finBoundLimbs(site.bound), name = sites === 0 && refinement.kind === "fin" ? constant : `${constant}_${sites}`;
 			sites += 1;
 			if(limbs.length) bounds.push(`static const uint32_t ${name}[${limbs.length}] = {${limbs.map(limb => `0x${limb.toString(16)}u`).join(", ")}};`);
-			const rejected = finDiagnosticRejection({ path, bound: site.bound, name, indent, reject });
+			const rejected = finDiagnosticRejection({ path, bound: site.bound, name, indent, reject: text => reject(text, path, site) });
 			return [`${indent}if (!lb_fin_below(${value}->data, ${value}->length, ${limbs.length ? name : "NULL"}, ${limbs.length})) ${rejected}`];
 		}
 		if(site.kind === "fin-parameter")
@@ -86,7 +86,7 @@ export const finRefinementWalk = ({ refinement, type: root, value: argument, con
 				throw new TypeError("Dependent Fin requires its earlier copied Nat parameter");
 			const rejected = refinementDiagnosticRejection({
 				path, suffix: ` is not below its dependent Fin bound ${bound.label}`
-				, name, indent, reject
+				, name, indent, reject: text => reject(text, path, site)
 			});
 			return [`${indent}if (!lb_fin_below(${value}->data, ${value}->length, ${bound.value}->data, ${bound.value}->length)) ${rejected}`];
 		}
@@ -138,7 +138,7 @@ export const constructorRefinementWalk = ({ refinement, type: root, value: argum
 		if(site.kind === "subtype")
 		{
 			const name = `${symbol}${suffix}`;
-			const rejected = refinementDiagnosticRejection({ path, suffix: ` was rejected by ${site.constructor}`, name, indent, reject });
+			const rejected = refinementDiagnosticRejection({ path, suffix: ` was rejected by ${site.constructor}`, name, indent, reject: text => reject(text, path, site) });
 			return [`${indent}if (!${name}(${input(type, value)})) ${rejected}`];
 		}
 		if(site.kind === "checked-record")
@@ -148,7 +148,7 @@ export const constructorRefinementWalk = ({ refinement, type: root, value: argum
 				child, type.fields[index].type, `(&${value}->${fields[index].name})`, indent
 				, [...path, `.${site.fields[index]}`], `${suffix}_${index}`)) : [];
 			const name = `${symbol}${suffix}`;
-			const rejected = refinementDiagnosticRejection({ path, suffix: ` was rejected by ${site.constructor}`, name, indent, reject });
+			const rejected = refinementDiagnosticRejection({ path, suffix: ` was rejected by ${site.constructor}`, name, indent, reject: text => reject(text, path, site) });
 			return [...nested, `${indent}if (!${name}(${input(type, value)})) ${rejected}`];
 		}
 		if(site.kind === "record")
@@ -336,7 +336,11 @@ export const generateCopiedNativeCalls = (model, surface) => {
 	});
 	const exports = new Map(model.exports.map(item => [`lean:${item.name}`, item])), bounds = [];
 	const calls = surface.functions.filter(fn => ![...fn.declaration.parameters, fn.declaration.result].some(site => surface.callbacks.has(site.type.id))).map(fn => {
-		const native = exports.get(fn.declaration.id), lines = [`static ${p}_status lb_call_${fn.field}(${fn.signature}) {`
+		const native = exports.get(fn.declaration.id);
+		const checked = checkedCallSymbol(fn, native.refinements);
+		const lines = [checked
+			? `${p}_status ${checked}(${fn.signature}, int _lb_only, const char **_lb_issue) {`
+			: `static ${p}_status lb_call_${fn.field}(${fn.signature}) {`
 			// Public C parameter names start with a lowercase letter. Keep every
 			// generator-owned local in the disjoint _lb_ namespace so an admitted
 			// Lean parameter such as `value`, `result`, `status` or `budget` cannot
@@ -344,6 +348,14 @@ export const generateCopiedNativeCalls = (model, surface) => {
 			, "  (void)context; size_t _lb_budget = 16u * 1024u * 1024u;"
 			, `  if (lb_ready(error) != ${macro}_STATUS_OK) return ${macro}_STATUS_UNEXPECTED_ERROR;`];
 		const refinements = native.refinements?.parameters ?? [];
+		if(checked)
+		{
+			const pointers = fn.parameters.filter((_, i) => copy(native.parameters[i].type).aggregate).map(x => "!" + x.name);
+			if(fn.resultType !== "void") pointers.push("(!_lb_only && !out)");
+			lines.push("  if (_lb_issue) *_lb_issue = NULL;");
+			if(pointers.length) lines.push(`  if (${pointers.join(" || ")}) return lb_invalid(error, "Missing copied argument");`);
+		}
+		const rejectAt = i => checked ? checkedRejection(fn, i) : message => `return lb_invalid(error, ${message});`;
 		const parameterBounds = fn.parameters.map(({ name }, index) => ({
 			label: name
 			, value: copy(native.parameters[index].type).aggregate ? name : `(&${name})`
@@ -360,7 +372,7 @@ export const generateCopiedNativeCalls = (model, surface) => {
 		refinements.forEach((refinement, i) => {
 			if(!refinement) return;
 			const value = copy(native.parameters[i].type).aggregate ? fn.parameters[i].name : `(&${fn.parameters[i].name})`;
-			const reject = message => `return lb_invalid(error, ${message});`;
+			const reject = rejectAt(i);
 			lines.push(...finRefinementWalk({ refinement, type: native.parameters[i].type, value, constant: `lb_fin_${fn.field}_${i}`, label: fn.parameters[i].name, copy, bounds, reject, parameterBounds }));
 		});
 		// Author-checked constructors run only after every structural and Fin check, on a fresh
@@ -373,8 +385,9 @@ export const generateCopiedNativeCalls = (model, surface) => {
 				, symbol: `${native.symbol}_refinement_${i}`
 				, label: fn.parameters[i].name, copy
 				, input: (child, expression) => `${id(child)}_in(${expression})`
-				, reject: message => `return lb_invalid(error, ${message});` }));
+				, reject: rejectAt(i) }));
 		});
+		if(checked) lines.push(`  if (_lb_only) { if (error) *error = (${p}_error){0}; return ${macro}_STATUS_OK; }`);
 		if(refinements.some(Boolean))
 		{
 			const nestedConstructor = refinements.some((refinement, i) => refinement && !constructed(refinement) && constructorRefinementLeaves(refinement, native.parameters[i].type).length);
@@ -397,6 +410,13 @@ export const generateCopiedNativeCalls = (model, surface) => {
 				, `  if (lb_ready(error) != ${macro}_STATUS_OK) { ${copy(native.result).aggregate ? `${copy(native.result).name}_clear(&_lb_result); ` : ""}return ${macro}_STATUS_UNEXPECTED_ERROR; }`, "  *out = _lb_result;");
 		} else lines.push("  lean_dec(_lb_value); (void)_lb_budget;", `  if (lb_ready(error) != ${macro}_STATUS_OK) return ${macro}_STATUS_UNEXPECTED_ERROR;`);
 		lines.push(`  if (error) *error = (${p}_error){0};`, `  return ${macro}_STATUS_OK;`, "}");
+		if(checked)
+		{
+			const inputs = ["context", ...fn.parameters.map(x => x.name)];
+			if(fn.resultType !== "void") inputs.push("out");
+			lines.push(`static ${p}_status lb_call_${fn.field}(${fn.signature}) {`
+				, `  return ${checked}(${inputs.join(", ")}, error, 0, NULL);`, "}");
+		}
 		return lines.join("\n");
 	});
 	// A leased closure's checked arguments use the same comparison in the callable section below.

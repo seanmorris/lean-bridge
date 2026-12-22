@@ -12,7 +12,9 @@ const root = resolve(process.argv[2]);
 const receiptPath = join(root, "package-set-receipt.json");
 const { receipt } = await readVerifiedPackageSetReceipt({ receiptPath });
 const pkg = receipt.packages.find(p => p.target === "php-native" && p.ecosystem === "composer");
-assert.equal(pkg.name, "lean-bridge/onboarding-small");
+const route = process.argv[3];
+if(route !== undefined) assert.ok(["ordinary", "reviewed"].includes(route));
+assert.equal(pkg.name, route ? "example/intervals" : "lean-bridge/onboarding-small");
 assert.equal(pkg.artifacts.length, 1);
 const [archive] = pkg.artifacts;
 const zip = join(root, archive.path);
@@ -36,7 +38,7 @@ try
 	], { cwd, env: { ...process.env, COMPOSER_HOME: join(cwd, "composer-home"), COMPOSER_DISABLE_NETWORK: "1" } });
 	const api = await readFile(join(cwd, "vendor", pkg.name, "src/Api.php"));
 	assert.deepEqual(api, execFileSync("unzip", ["-p", zip, "src/Api.php"]));
-	const client = await readFile(new URL("./php-names.php", import.meta.url), "utf8");
+	const client = await readFile(new URL(route ? "./php-intervals.php" : "./php-names.php", import.meta.url), "utf8");
 	assert.match(client, /^<\?php\ndeclare\(strict_types=0\);/u);
 	const calls = [];
 	for(const strict of [0, 1])
@@ -44,12 +46,12 @@ try
 		const code = client.replace("strict_types=0", "strict_types=" + strict);
 		await writeFile(join(cwd, "client.php"), code);
 		const result = execFileSync(process.env.LEAN_BRIDGE_PHP ?? "php", [
-			"-d", "ffi.enable=true", "client.php"
+			"-d", "ffi.enable=true", "client.php", ...route ? [route] : []
 		], { cwd, encoding: "utf8" });
 		calls.push({ strict, clientSha256: sha256(code), ...JSON.parse(result) });
 	}
 	console.log(JSON.stringify({
-		package: pkg.name, version: pkg.version, archive
+		package: pkg.name, version: pkg.version, archive, route
 		, receiptSha256: sha256(await readFile(receiptPath)), apiSha256: sha256(api)
 		, profiles: receipt.profiles, calls
 	}, null, 2));

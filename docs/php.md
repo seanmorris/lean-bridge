@@ -90,6 +90,50 @@ Older packages may call these parameters `$arg0` and `$arg1`. Positional calls
 work with both spellings. A `mixed` parameter can still require a specific
 type: for example, `is_empty` checks for a string so that PHP won’t convert `0` to `"0"`.
 
+### Check an interval before calculating its width
+
+In the native PHP example, an `Interval` holds two numbers. Creating it checks
+that each endpoint is a natural number. It doesn’t check their order. For
+example, `10` and `3` are both natural numbers, but an interval starting at
+`10` can’t end at `3`.
+
+The ordinary `width($interval)` call checks the order and throws a
+`LeanBridgeError` if the interval is reversed. If you want to show a form error
+before calculating the width, use the same package’s `Checked` namespace:
+
+```php
+<?php
+require __DIR__ . '/vendor/autoload.php';
+
+use Brick\Math\BigInteger;
+use LeanIntervals\{Interval, LeanBridgeError};
+use LeanIntervals\Checked\WidthInput;
+
+$interval = new Interval(BigInteger::of(10), BigInteger::of(3));
+$input = WidthInput::tryCreate($interval);
+
+if ($input instanceof LeanBridgeError) {
+    echo $input->issue['code']; // interval.reversed
+    return;
+}
+
+echo $input->run(); // Change the endpoints to 3 and 10 to get 7.
+```
+
+`tryCreate` returns the rejection only when Lean rejects the input. Passing a
+string instead of an `Interval` still throws a `TypeError`. Use `create` if you
+want a rejected interval to throw, too.
+
+For a single reversed interval, `$input->issue['path']` is `['hi']`. For
+`WidthsInput::tryCreate($rows)`, a path of `[1, 2, 'hi']` points to the upper
+endpoint of the third interval in the second row. Both indexes start at zero.
+Your application supplies the wording shown to the user.
+
+On success, `run()` uses the saved inputs even if you change the original rows.
+It checks them again when calling Lean. The [installed examples](../integrations/guarantees/consumers/README.md#check-intervals-with-native-php)
+cover the ordinary and reviewed native FFI packages. Check your package for
+the `Checked` namespace before using it with another transport.
+
 ### Let Lean call an application object
 
 A native Composer package that imports PHP classes exposes `withHosts()`.
