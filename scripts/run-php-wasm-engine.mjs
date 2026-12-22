@@ -19,6 +19,14 @@ import { inspectLeanProject } from "../src/analyze/lean-project.mjs";
 import { prepareLakeDependencySnapshot } from "../src/build/lake-dependency-snapshot.mjs";
 import { buildPhpWasmProject } from "../src/build/php-wasm-project.mjs";
 import { readVerifiedPhpWasmCompilerInputs } from "../src/release/php-wasm-compiler-inputs.mjs";
+import { describeComponentEngineFailure, encodeComponentEngineFailure } from "../src/build/component-engine-failure.mjs";
+
+// Any failure, a refusal below included, ends stderr with the one structured line the front door
+// decodes, as in the component engine, so the CLI reports its code and message.
+process.on("uncaughtException", error => {
+	process.stderr.write(describeComponentEngineFailure(error) + encodeComponentEngineFailure(error));
+	process.exitCode = 1;
+});
 
 // The flake supplies the compiler and Lean. The compiler inputs come only from the request's
 // staged copy, so no outer setting may name another source, runtime, or input directory.

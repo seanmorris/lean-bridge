@@ -30,6 +30,7 @@ import {
 import { executeComponentEngineRequest } from "../src/build/component-engine.mjs";
 import { phpWasmToolchain } from "../src/build/php-wasm-copied-component.mjs";
 import { verifyLeanInitArchive } from "../src/build/lean-init-sources.mjs";
+import { decodeComponentEngineFailure } from "../src/build/component-engine-failure.mjs";
 import { phpWasmCopiedCompilerFiles, phpWasmCopiedPins } from "../src/build/php-wasm-copied-artifacts.mjs";
 import { cpanXsPerls } from "../src/build/cpan-projection.mjs";
 import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
@@ -402,6 +403,27 @@ test("the PHP-Wasm SDK check accepts a release archive that names its emsdk comm
   {
     await writeFile(join(root, "lean-bridge-toolchain.json"), JSON.stringify(declared));
     await assert.rejects(phpWasmToolchain(root, runner), /pinned Emscripten 3\.1\.68/);
+  }
+});
+
+test("the npm effects and PHP-Wasm engines report a refusal in the line the front door decodes", async () => {
+  const run = promisify(execFile);
+  const absent = ["--request", "/absent/request.json", "--component", "/absent", "--output", "/absent/out"];
+  const refusals = [
+    ["scripts/run-npm-effects-engine.mjs", "The npm effects engine needs LEAN_BRIDGE_JS_TARGET_RUNTIME, the compiler's Lean runtime from the flake"]
+    , ["scripts/run-php-wasm-engine.mjs", "The PHP-Wasm engine needs LEAN_BRIDGE_PHP_EMSDK from the flake"]
+  ];
+  for(const [script, message] of refusals)
+  {
+    const failure = await run(process.execPath, [script, ...absent], { env: { PATH: process.env.PATH } }).then(() => null, error => error);
+    assert.ok(failure, `${script} must refuse`);
+    assert.equal(failure.code, 1);
+    // The runner reports a non-zero engine as build-command-failed, which the CLI shows only as a
+    // generic failure; the decoded line restores the engine's own message.
+    const decoded = decodeComponentEngineFailure(Object.assign(new Error("engine exited with status 1")
+      , { code: "build-command-failed", details: { command: "nix", stderr: failure.stderr } }));
+    assert.equal(decoded.code, "component-engine-failed", script);
+    assert.equal(decoded.message, message);
   }
 });
 

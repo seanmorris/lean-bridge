@@ -20,6 +20,14 @@ import { prepareLakeDependencySnapshot } from "../src/build/lake-dependency-snap
 import { processBuildRunner } from "../src/build/process-runner.mjs";
 import { buildJavaScriptIOProject } from "../src/build/javascript-wasm-io-project.mjs";
 import { resolveBuildPolicy } from "../src/build/canonical-build.mjs";
+import { describeComponentEngineFailure, encodeComponentEngineFailure } from "../src/build/component-engine-failure.mjs";
+
+// Any failure, a refusal below included, ends stderr with the one structured line the front door
+// decodes, as in the component engine, so the CLI reports its code and message.
+process.on("uncaughtException", error => {
+	process.stderr.write(describeComponentEngineFailure(error) + encodeComponentEngineFailure(error));
+	process.exitCode = 1;
+});
 
 // Two runtimes, kept apart: the flake gives the compiler's Lean runtime closure as
 // LEAN_BRIDGE_JS_TARGET_RUNTIME, and LEAN_BRIDGE_RUNTIME_ROOT below names only the packaged
