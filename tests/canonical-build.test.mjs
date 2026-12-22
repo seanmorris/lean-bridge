@@ -248,6 +248,11 @@ test("a host build names its tools before compiling and stops when one is missin
     await assert.rejects(access(output, constants.F_OK), error => error.code === "ENOENT");
     assert.deepEqual(calls, [`${await realpath(join(prefix, "bin", "lean"))} --version`], "only the tools already found were queried, and nothing compiled");
     assert.deepEqual(await readdir(project), []);
+    // Python and CPAN host builds compile with the same C compiler, so they check it too.
+    calls.length = 0;
+    await assert.rejects(buildCanonicalProject({ projectRoot: project, outputRoot: output, runner, environment, targets: ["pypi"] }),
+      error => error.code === "host-tool-unavailable" && /lean-bridge-missing-cc/.test(error.message));
+    await assert.rejects(access(output, constants.F_OK), error => error.code === "ENOENT");
 } finally
 {
     await rm(scratch, { recursive: true, force: true });

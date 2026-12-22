@@ -206,7 +206,8 @@ const describeHostToolchain = async ({ routes, targets, environment, runner, pro
 	const leanPrefix = environment.LEAN_BRIDGE_LEAN_PREFIX
 		?? (await runner.capture({ command: "lean", args: ["--print-prefix"], cwd: project, env: environment, signal })).stdout.trim();
 	const wanted = new Map([["lean", join(leanPrefix, "bin", "lean")]]);
-	if(routes.includes("native")) wanted.set("cc", environment.CC ?? "cc");
+	// Both native routes compile with the C compiler when they build on the host.
+	if(routes.includes("native") || routes.includes("native-engine")) wanted.set("cc", environment.CC ?? "cc");
 	if(targets.includes("cpp")) wanted.set("c++", environment.CXX ?? "c++");
 	if(routes.some(route => route.endsWith("npm")))
 		wanted.set("emcc", join(environment.LEAN_BRIDGE_JS_EMSDK ?? join(engine, ".toolchains/emsdk"), "upstream/emscripten/emcc"));
