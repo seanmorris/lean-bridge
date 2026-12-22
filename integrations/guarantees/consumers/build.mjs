@@ -7,6 +7,9 @@ import { canonicalJson } from "../../../src/capsule/node.mjs";
 import { saveLakeFile } from "../../../tests/helpers/lake-workspace.mjs";
 import { retainPackageSetEvidence } from "../../../tests/helpers/package-set.mjs";
 import { nativeRecursiveReviewedIr } from "../../../tests/helpers/native-recursive-reviewed.mjs";
+import {
+	mutualCheckedRecordFixtureRoot, mutualCheckedRecordConfiguration, mutualCheckedRecordReview
+} from "../../../tests/helpers/mutual-checked-record-fixture.mjs";
 import { nativeRecursiveSource } from "../../../tests/helpers/native-recursive-transport.mjs";
 import {
 	callbackSubtypeFixture, callbackSubtypeConfiguration, callbackSubtypeReviewedIr
@@ -45,9 +48,9 @@ if(handoff && (!["cargo", "c"].includes(target) || !selected.length))
 const supported = [...examples];
 if(["cargo", "c", "cpp"].includes(target) && !handoff) supported.push("dials");
 if(target === "c" && !handoff) supported.push("pulse", "capacity", "parties");
-if(["c", "cpp"].includes(target)) supported.push("recursive");
+if(["c", "cpp", "nuget"].includes(target)) supported.push("recursive");
 if(target === "cpp") supported.push("borrow", "transfer", "callbacksubtypes", "pulse");
-if(target === "nuget") supported.push("borrow", "transfer", "callbacksubtypes");
+if(target === "nuget") supported.push("borrow", "transfer", "callbacksubtypes", "mutualcheckedrecords");
 if(selected.some(name => !supported.includes(name))) throw new TypeError("Choose from: " + supported.join(", "));
 let callbackIr;
 for(const route of ["ordinary", "reviewed"])
@@ -58,7 +61,13 @@ for(const route of ["ordinary", "reviewed"])
 		const projectRoot = join(base, "project"), outputRoot = join(base, "release");
 		const configPath = "lean-bridge.exports.json";
 		let config, review;
-		if(name === "recursive")
+		if(name === "mutualcheckedrecords")
+		{
+			await cp(mutualCheckedRecordFixtureRoot, projectRoot, { recursive: true });
+			config = mutualCheckedRecordConfiguration(route);
+			if(reviewed) review = mutualCheckedRecordReview();
+		}
+		else if(name === "recursive")
 		{
 			const ir = nativeRecursiveReviewedIr();
 			await saveLakeFile(projectRoot, "Recursive.lean", await nativeRecursiveSource());

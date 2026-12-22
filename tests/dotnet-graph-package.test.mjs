@@ -134,6 +134,20 @@ test("recursive C# package APIs are deterministic, typed and separate from nativ
 	assert.match(files["README.md"], /262,144 visited values/);
 });
 
+test("recursive C# inputs use public names, typed snapshots and parameter documentation", () => {
+	const ir = dotnetConversionIr();
+	const tree = ir.declarations.find(d => d.name === "tree");
+	tree.source.extensions["lean-lang.org/parameter-names"] = ["root"];
+	const files = generateCopiedDotnetGraphPackage(ir);
+	const [api, checked] = auditManagedBindingPackage(ir, files, "dotnet").publicFiles;
+	assert.match(files[api], /Tree\(_V\.Tree @root\)/u);
+	assert.match(files[api], /<param name="root">Copied into Lean/u);
+	assert.match(files[checked], /TryCreate\(_V\.Tree @root,/u);
+	assert.doesNotMatch(files[checked], /Callbacks stay live|unsafe|delegate\*/u);
+	ir.types.find(t => t.id === "lean:Recursive.EmptyRecord").name = "Checked";
+	assert.throws(() => generateCopiedDotnetGraphPackage(ir), /Checked namespace/u);
+});
+
 test("recursive C# loading requires exact native identities and safe parameter names", () => {
 	const ir = dotnetConversionIr(), evidence = loadingEvidence();
 	const files = generateCopiedDotnetGraphPackage(ir, evidence), calls = files["src/LeanBridge.Recursive/Calls.cs"];
@@ -196,8 +210,10 @@ test("recursive C# package assemblies compile and cold invalid calls never load 
 	for(const collision of [false, true])
 	{
 		const ir = collision ? dotnetCollisionIr() : dotnetConversionIr(), unit = { kind: "primitive", name: "unit" };
+		ir.declarations.find(d => d.name === "tree").source.extensions["lean-lang.org/parameter-names"] = ["root"];
 		if(collision) ir.types.find(type => type.id === "lean:Recursive.EmptyRecord").name = "NativeLibrary";
 		const fn = structuredClone(ir.declarations[0]);
+		delete fn.source.extensions["lean-lang.org/parameter-names"];
 		Object.assign(fn, { id: "lean:Recursive.touch", name: "touch", overloadKey: "touch" });
 		fn.parameters[0].type = unit; fn.parameters[0].name = "Interop"; fn.result.type = unit; ir.declarations.push(fn);
 		const files = generateCopiedDotnetGraphPackage(ir, collision ? loadingEvidence() : null), directory = join(root, collision ? "collision" : "ordinary");
@@ -214,6 +230,8 @@ internal static class Program
         var checks = 0;
         static void Reject(global::System.Action call) { try { call(); } catch (global::System.ArgumentException) { return; } throw new global::System.Exception("Expected validation before native loading"); }
         Reject(() => V.Api.Tree(null!)); checks++;
+        if (V.Checked.TreeInput.TryCreate(root: null!, out _, out var error) ||
+            error.Kind != V.Checked.IssueKind.Conversion) throw new global::System.Exception("Invalid root accepted");
         Reject(() => V.Api.JoinTrees(new V.${collision ? "GraphRuntime" : "Tree"}Branch(global::System.Array.Empty<V.${collision ? "GraphRuntime" : "Tree"}>()), null!)); checks++;
         var children = new V.${collision ? "GraphRuntime" : "Tree"}[1]; var cycle = new V.${collision ? "GraphRuntime" : "Tree"}Branch(children); children[0] = cycle;
         Reject(() => V.Api.Tree(cycle)); checks++;

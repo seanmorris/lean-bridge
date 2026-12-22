@@ -568,6 +568,38 @@ It also tests thrown exceptions, closed functions, thread ownership,
 and recovery. The [results](dotnet-callbacks-evidence.json) record both
 installations.
 
+## Check recursive C# inputs
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/dotnet-graph
+node "$clients/build.mjs" "$out" nuget recursive
+node "$clients/dotnet-graph.mjs" "$out"
+```
+
+The [runner](dotnet-graph.mjs) installs both packages in separate clients.
+It runs the [original consumer](../../../tests/fixtures/structured-types/recursive-dotnet-installed.cs)
+and the [guide examples](../../../docs/consume/dotnet.md#recursive-values).
+[TreeChecks.cs](TreeChecks.cs) checks the location of a negative number in
+the second argument, changes the original array and a returned array, and
+tests the depth and size limits. The [results](dotnet-graph-evidence.json)
+record the installed XML and the program output.
+
+## Check Lean rules in nested C# records
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/dotnet-mutual
+node "$clients/build.mjs" "$out" nuget mutualcheckedrecords
+node "$clients/dotnet-mutual.mjs" "$out"
+```
+
+The [client](dotnet-mutual.mjs) runs the
+[nested example](../../../docs/consume/dotnet.md#check-a-rule-inside-a-nested-record)
+and the original C# tests. It checks that a saved input uses the right
+constructor, even after another call fails. The
+[results](dotnet-mutual-evidence.json) include both installations.
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

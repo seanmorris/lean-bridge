@@ -34,6 +34,27 @@ internal readonly unsafe struct GraphLifecycle
 internal sealed unsafe class GraphScope : global::System.IDisposable
 {
     internal readonly bool CheckOnly;
+    // Only a checked snapshot needs a path. Keep the active branch and box
+    // array indexes only if a conversion fails.
+    internal sealed class InputPath
+    {
+        private readonly (string? Name, int Index)[] slots = new (string?, int)[${componentRecursiveLimits.valueDepth + 1}];
+        private int length;
+        internal void Set(int depth, string? name, int index = 0)
+        {
+            slots[depth] = (name, index);
+            length = depth + 1;
+        }
+        internal void Reset() => length = 0;
+        internal global::System.Collections.Generic.IReadOnlyList<object> Copy()
+        {
+            var values = new object[length];
+            for (int i = 0; i < length; ++i)
+                values[i] = slots[i].Name is string name ? name : slots[i].Index;
+            return global::System.Array.AsReadOnly(values);
+        }
+    }
+    internal InputPath? Trace { get; init; }
     internal int Nodes = ${componentRecursiveLimits.valueNodes};
     private nuint nativeRemaining = 16 * 1024 * 1024;
     private nuint storageRemaining = 16 * 1024 * 1024;

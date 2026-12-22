@@ -32,6 +32,23 @@ test("recursive checked-record C# packages consume only authenticated native dia
 		.includes("checked-refinement-diagnostics"));
 });
 
+test("recursive C# preflight calls the selected refinement without calling the operation", () => {
+	const ir = mutualCheckedRecordDotnetReview();
+	for(const d of ir.declarations) d.source.extensions["lean-lang.org/parameter-names"] = d.parameters.map(p => p.name);
+	const model = compileCopiedDotnetGraphPackageModel(ir);
+	const files = generateCopiedDotnetGraphPackage(ir);
+	const calls = files["src/" + model.assembly + "/Calls.cs"];
+	assert.match(calls, /mutualcheckedrecords_graph_error_location/u);
+	assert.match(calls, /mutualcheckedrecords_first_graph_validate/u);
+	assert.doesNotMatch(calls, /mutualcheckedrecords_produce_graph_validate/u);
+	const index = model.functions.findIndex(fn => fn.publicName === "First");
+	const method = calls.split(" Prepare" + index + "(")[1].split("\n    }")[0];
+	assert.match(method, /if \(status == 1\) Refused\(symbols\[\d+\], 1\);/u);
+	assert.ok(method.includes("return () => Call" + index + "(saved0);"));
+	assert.doesNotMatch(method.split("return () =>")[0], /\bCall\d+\(/u);
+	assert.match(calls, /"validation.fin" : "validation.rejected"/u);
+});
+
 test("ordinary recursive C# packages do not resolve an unavailable diagnostic export", () => {
 	const model = compileCopiedDotnetGraphPackageModel(dotnetConversionIr());
 	const files = generateCopiedDotnetGraphPackage(dotnetConversionIr());

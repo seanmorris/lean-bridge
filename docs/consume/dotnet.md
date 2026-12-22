@@ -488,6 +488,77 @@ ordinary input and allocation failures remain recoverable. See
 returned closures. For structures containing resources, use the
 [ownership profile](#resource-containing-values).
 
+### Find a cycle in a tree
+
+A branch can contain other branches. What if a branch contains itself?
+Following its children would take you back to the same branch forever.
+In the local `recursive` package, use `TreeInput.TryCreate` to find the
+link that closes the loop before calling Lean.
+
+```csharp
+using System;
+using LeanBridge.Recursive;
+using LeanBridge.Recursive.Checked;
+
+var children = new Tree[1];
+var root = new TreeBranch(children);
+children[0] = root;
+
+if (!TreeInput.TryCreate(root, out _, out var issue))
+{
+    Console.WriteLine($"{issue.Kind}: {string.Join(" → ", issue.Path!)}");
+}
+
+children[0] = new TreeBranch([]);
+var saved = TreeInput.Create(root);
+children[0] = root;
+var copy = (TreeBranch)saved.Call();
+Console.WriteLine(((TreeBranch)copy.Children[0]).Children.Length);
+```
+
+The first line prints `Conversion: Children → 0`. The first child points
+back to its parent. We replace it with an empty branch and save the tree.
+Even after we put the loop back in the original, the saved child still has
+zero children. That's why the last line prints `0`.
+
+The check covers the input. A function that adds another branch can still
+produce a result that's too deep to copy back.
+
+### Check a rule inside a nested record
+
+In the `mutualcheckedrecords` example, an envelope can hold another
+envelope. Each has a `Mode` field. Lean uses `Fin 3`, so the only valid
+modes are 0, 1, and 2. The inner envelope below has mode 3.
+
+```csharp
+using System;
+using LeanBridge.Mutualcheckedrecords;
+using LeanBridge.Mutualcheckedrecords.Checked;
+
+var inner = new Envelope(10, 3, Option<Step>.None);
+var outer = new Envelope(40, 2, Option<Step>.Some(new StepMore(inner)));
+
+if (!FirstInput.TryCreate(outer, out _, out var issue))
+{
+    Console.WriteLine($"{issue.Code}: {issue.Path![^1]} must be below {issue.Bound}");
+}
+
+var simple = new Envelope(40, 2, Option<Step>.None);
+Console.WriteLine(FirstInput.Create(simple).Call());
+Console.WriteLine(SecondInput.Create(simple).Call());
+```
+
+The first line prints `validation.fin: mode must be below 3`. Inspect
+`issue.Path` to find which envelope failed. A negative number would fail
+earlier, while converting the C# value to a Lean natural number.
+
+Why do the next lines print `41` and `42`? The
+[Lean constructors](../../tests/fixtures/onboarding/mutual-checked-records/MutualCheckedRecords.lean)
+apply different rules to the same field. `First` accepts values below 100
+and adds one. `Second` accepts values below 90 and adds two. The saved
+input keeps the original 40. Each call starts from that number, so checking
+before calling doesn't add the adjustment twice.
+
 ### Resource-containing values
 
 Install the prepared ownership-profile NuGet package using the same local-feed

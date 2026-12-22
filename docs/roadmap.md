@@ -192,6 +192,11 @@ The [C# callback example](consume/dotnet.md#find-out-why-a-callback-failed)
 shows how to tell whether Lean rejected a fallback before a callback ran
 or a reply after it ran.
 
+The [C# tree example](consume/dotnet.md#find-a-cycle-in-a-tree) shows which
+child points back to a parent and how to keep a copy after fixing the loop.
+The [nested record example](consume/dotnet.md#check-a-rule-inside-a-nested-record)
+shows why two functions can apply different checks to the same C# record.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

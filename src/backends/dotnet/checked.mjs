@@ -161,13 +161,14 @@ const decoder = `
  * @param result - Public result type.
  * @param invoke - Managed delegate signature.
  * @param runtime - Class implementing the snapshot.
+ * @param live - The input includes live callable references.
  */
-export const factory = (fn, index, types, result, invoke, runtime = "Runtime") => {
+export const factory = (fn, index, types, result, invoke, runtime = "Runtime", live = runtime === "GraphCalls") => {
 	const name = fn.publicName + "Input";
 	const signature = types.map((type, i) => type + " @" + fn.parameters[i].name).join(", ");
 	const args = fn.parameters.map(p => "@" + p.name).join(", ");
 	return `
-/// <summary>${runtime === "Runtime" ? `A checked copy of the arguments to Api.${fn.publicName}. Later edits to the originals do not change it.` : `Inputs for Api.${fn.publicName}. Data is copied. Callbacks stay live and run only on Call.`}</summary>
+/// <summary>${!live ? `A checked copy of the arguments to Api.${fn.publicName}. Later edits to the originals do not change it.` : `Inputs for Api.${fn.publicName}. Data is copied. Callbacks stay live and run only on Call.`}</summary>
 public sealed class ${name}
 {
     private readonly ${invoke} invoke;

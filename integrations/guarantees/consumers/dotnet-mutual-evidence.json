@@ -1,0 +1,38 @@
+[
+  {
+    "route": "ordinary",
+    "receiptSha256": "dc6e62920be3631364b313a2d3e5d8809da1f627d735c8cb6b7c55519fc0a82e",
+    "archives": [
+      {
+        "bytes": 51433153,
+        "path": "archives/mutualcheckedrecords.1.0.0.nupkg",
+        "sha256": "d2dbdc6550824c196fc53f66a5c45f154745d70b616d5634f31b299f6d401065"
+      }
+    ],
+    "bindingIrSha256": "e996dbc5ce6e394c984d4d8d520c1eb88d95039dce63fc596b51ccb44661da13",
+    "xmlSha256": "aa794c4844d415b4c55528560f6531e9714ec45a4300bd4c5e9f360337766b0e",
+    "guideExampleSha256": "ce5cda5b1bf8ca0e838b690eea11fc9eb9ae2b530412979ce765043e42c5be69",
+    "originalSha256": "b6900edf216ccd1d09a3185d140b2c67bf3b4de54cbe21c6952510ffc024fbfa",
+    "checks": 1359,
+    "clientSha256": "b1098abecd317d9366b7e1febf65375d923248f49c540038083a72829361bec3",
+    "output": "validation.fin: mode must be below 3\n41\n42"
+  },
+  {
+    "route": "reviewed",
+    "receiptSha256": "bccf49ada4f5da5ca33da783d1e1eeafce408f140802fdbb6a326684d30f31d5",
+    "archives": [
+      {
+        "bytes": 51437305,
+        "path": "archives/mutualcheckedrecords.1.0.0.nupkg",
+        "sha256": "e3b1ec411d99a4c39f8e2c0744d0d6a76a8e90b2ff616be5faccfb35c798d728"
+      }
+    ],
+    "bindingIrSha256": "4573ec079890e0f177087a6fe70ff47602d240d148fd4a0b4033c0548d26ec38",
+    "xmlSha256": "bef2740dbb82b54713b1a43f6ce585af92fd6023c9d7c79f967777b108ec6a7a",
+    "guideExampleSha256": "ce5cda5b1bf8ca0e838b690eea11fc9eb9ae2b530412979ce765043e42c5be69",
+    "originalSha256": "b6900edf216ccd1d09a3185d140b2c67bf3b4de54cbe21c6952510ffc024fbfa",
+    "checks": 1359,
+    "clientSha256": "b1098abecd317d9366b7e1febf65375d923248f49c540038083a72829361bec3",
+    "output": "validation.fin: mode must be below 3\n41\n42"
+  }
+]

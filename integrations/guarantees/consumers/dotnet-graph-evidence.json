@@ -1,0 +1,40 @@
+[
+  {
+    "route": "ordinary",
+    "param": "value",
+    "receiptSha256": "e9f99e5a9016708fa2ce1c0f84f9a05efe0d3611ab5b5d4dce313a0f38d8e162",
+    "archives": [
+      {
+        "bytes": 52024354,
+        "path": "archives/recursive.1.0.0.nupkg",
+        "sha256": "4b017a221c78051283f9b8d2453caaa8f0dada6ea15507ada3f276aca37801e0"
+      }
+    ],
+    "bindingIrSha256": "d2e2b3dd1e1027a5f52946d288d504c021f39fa674c30537af7bb8d7b15d8233",
+    "xmlSha256": "fa80ff07a0e055ad03a8cad28024e439f041fc94787c5a3b82b3a2d784a6953b",
+    "guideExampleSha256": "e8ea057952b5ac297fa3c3b44d9189166451ab66593679bd700bef71d3a9a4d1",
+    "originalSha256": "5121e5bed61943918230ea585a3f30e6972c1ee3e0da2e3e502ffbb3f3455dd9",
+    "baseline": "recursive-dotnet-installed:685:256",
+    "clientSha256": "4579dcf2f89dfee2aed07f80a9a93365b83145ca638d9e9c85f66666f97e07f1",
+    "output": "Conversion: Children → 0\n0"
+  },
+  {
+    "route": "reviewed",
+    "param": "value0",
+    "receiptSha256": "e8c8c17bb9c94d8c6c6e4ce517689166bb8b3f29f924d0a52f8057fee76b4f55",
+    "archives": [
+      {
+        "bytes": 52035083,
+        "path": "archives/recursive.1.0.0.nupkg",
+        "sha256": "3146849492b66f7bb1f9422806b746153f3796e76e8aa57e5f06b27b23540b95"
+      }
+    ],
+    "bindingIrSha256": "815c47ca3ee97ba14bdd6f690f68bac3ad734c5dfd1eba9c7e1628aefc3ba733",
+    "xmlSha256": "738a17816463067ab5b986fa8297dc929e34ad49ba254055dffd7052db5208f2",
+    "guideExampleSha256": "e8ea057952b5ac297fa3c3b44d9189166451ab66593679bd700bef71d3a9a4d1",
+    "originalSha256": "5121e5bed61943918230ea585a3f30e6972c1ee3e0da2e3e502ffbb3f3455dd9",
+    "baseline": "recursive-dotnet-installed:685:256",
+    "clientSha256": "8676d90fc833df40c88971a2100a8992e6917f110904ee3d502e693c6a711fcc",
+    "output": "Conversion: Children → 0\n0"
+  }
+]

@@ -4,7 +4,7 @@
  * @file
  */
 import { callableChecks } from "../c/checked-callable.mjs";
-import { callableFactories, callbackDocs, closureLocation, diagnose, probe } from "./callable-checked.mjs";
+import { graphFactories, graphDocs, closureLocation, diagnose, probe } from "./callable-checked.mjs";
 import { state, publicClosure } from "./callable-graph-runtime.mjs";
 import { dotnetGraphAssets } from "./copied-graph-assets.mjs";
 
@@ -31,7 +31,7 @@ export const generateCallableDotnetGraphSources = (model, evidence) => {
 	const publicType = value => value.callback ? value.callback.inputType : value.node.publicType;
 	const unit = value => !value.callback && value.node.ref.kind === "primitive" && value.node.ref.name === "unit";
 	const resultType = value => value.callback ? `_V.LeanClosure<${value.callback.publicType}>` : unit(value) ? "void" : value.node.publicType;
-	const factories = checks.enabled ? callableFactories(model, publicType, resultType, validator) : null;
+	const factories = checks.enabled ? graphFactories(model, publicType, resultType, validator) : null;
 	const render = (name, parameters, result, native, lease = null) => {
 		const args = parameters.map((p, index) => `${publicType(p)} arg${index}`);
 		const output = result.callback ? "ulong" : result.node.raw;
@@ -120,7 +120,7 @@ namespace ${model.namespace};
 ${publicClosure(callbacks.some(callback => callback.direction === "host"))}
 public static class Api
 {
-${model.functions.map(fn=>`${checks.current ? callbackDocs(model, fn) : ""}    public static ${resultType(fn.result)} ${fn.publicName}(${fn.parameters.map((p,i)=>`${publicType(p)} @${fn.parameterNames[i]}`).join(', ')}) => Interop.GraphCalls.Call${fn.index}(${fn.parameterNames.map(name=>'@'+name).join(', ')});`).join('\n')}
+${model.functions.map(fn=>`${checks.current ? graphDocs(model, fn) : ""}    public static ${resultType(fn.result)} ${fn.publicName}(${fn.parameters.map((p,i)=>`${publicType(p)} @${fn.parameterNames[i]}`).join(', ')}) => Interop.GraphCalls.Call${fn.index}(${fn.parameterNames.map(name=>'@'+name).join(', ')});`).join('\n')}
 }
 `;
 	const loading = dotnetGraphAssets(model, evidence, symbols);
