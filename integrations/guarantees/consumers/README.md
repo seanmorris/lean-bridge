@@ -1121,6 +1121,10 @@ node "$clients/wit.mjs" "$out"
 The [runner](wit.mjs) checks the names in both the WIT source and
 compiled component. It verifies the four theorem references and runs
 the [installed client](intervals-wit.c) before and after moving the SDK.
+The client uses both the generated session helpers and a caller-owned
+Wasmtime linker. It checks the field path on a rejected row, borrows
+a saved interval after freeing the original, and rejects stale handles
+and handles from another session or operation.
 Compare the [results](wit-intervals-evidence.json). These local checks
 used `LEAN_BRIDGE_NATIVE_TEST_GLIBC_FLOOR=2.36`. The release default
 remains 2.38.

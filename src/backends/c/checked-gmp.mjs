@@ -38,7 +38,14 @@ static lb_check_slot *lb_check_lookup(uint64_t key, uint64_t nonce, unsigned tag
   return slot->tag == tag && slot->nonce == nonce ? slot : NULL;
 }
 
-/* Only the private adapter produces this restricted tuple. Paths contain
+${checkedIssueSource(g)}`;
+
+/**
+ * Decode the validator's restricted issue tuple into an owned C result.
+ *
+ * @param g - SDK prefix for the issue structure.
+ */
+export const checkedIssueSource = g => `/* Only the private adapter produces this restricted tuple. Paths contain
  * indices and identifier fields; parameters contain numeric bounds only.
  * Copy all details before returning. Never parse a free-form error message. */
 static int lb_check_issue(const char *text, ${g}_issue *out) {

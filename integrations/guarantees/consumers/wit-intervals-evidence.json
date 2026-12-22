@@ -3,20 +3,20 @@
     "route": "ordinary",
     "slot": "value",
     "archive": {
-      "bytes": 59216361,
+      "bytes": 59231629,
       "path": "archives/intervals-1.0.0-wit-wasi.tar.gz",
-      "sha256": "3b95f2d4c471dbad5ff8fc52d50d5227174b146e7446ea04f166b7cfade8afb7"
+      "sha256": "2ee06fdc0f2f74742ecc9b4695c7aa9f5c0eedd73caf240bd45ac59750195e45"
     },
-    "componentSha256": "f52239b14794e912e281913396b55aaef7eb8d529474523087c148504617408b",
-    "witSha256": "2a2e631665481ab3116f6188fa1f5c12560bff33330272534dd41ecad14a6bbd",
-    "consumerSha256": "0607721107c2f4aa88220a82852c7e3a1ea2b0e2bde488976b0bc83f1bd362c8",
-    "checks": 5,
+    "componentSha256": "21d369a6fb8bf81f14c54aeaae8e565621df6b943adda6b9659ee6c898ad5601",
+    "witSha256": "fd440f0ca0da1e60b7f7a628582ca6d15de14ae876d3872667c2617ca017957c",
+    "consumerSha256": "95d0602c3ac97aabadb813ce65a69f01c549ddf26c6b147da4883c704aac7ff7",
+    "checks": 86,
     "deployment": {
       "installed": {
         "providers": {
           "libintervals_wasmtime.so": {
             "file": "wit-wasi/intervals-1.0.0-wit-wasi/lib/libintervals_wasmtime.so",
-            "sha256": "8c04f2fdb7b87dff84cf0a749fd562ddaa81a3ee6b4177a2f842f28681730029"
+            "sha256": "27787f4de943eed232f17c66dfc35c647b251839f16b49a88d823a9e88ecc03f"
           },
           "libwasmtime.so": {
             "file": "wit-wasi/intervals-1.0.0-wit-wasi/lib/libwasmtime.so",
@@ -39,14 +39,14 @@
             "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
           }
         },
-        "binary": "bb6f8e850d8ac8e389686cf8e72d817ffadff4100c074cf408da7bfb49e3da2b",
-        "stdout": "24708bc05b4471fbe1e8d4c8afd14a8027ae5d43828289113754557a64d0c9ea"
+        "binary": "d456e61fab5723e583e05cfa6e162452faa7758cc7b5ca5c995603153e794af1",
+        "stdout": "e9717fd27629a07459c320aaa6223ce38aad0ca90ed12e6a3775193a25d9ea2d"
       },
       "moved": {
         "providers": {
           "libintervals_wasmtime.so": {
             "file": "relocated/intervals-1.0.0-wit-wasi/lib/libintervals_wasmtime.so",
-            "sha256": "8c04f2fdb7b87dff84cf0a749fd562ddaa81a3ee6b4177a2f842f28681730029"
+            "sha256": "27787f4de943eed232f17c66dfc35c647b251839f16b49a88d823a9e88ecc03f"
           },
           "libwasmtime.so": {
             "file": "relocated/intervals-1.0.0-wit-wasi/lib/libwasmtime.so",
@@ -69,14 +69,14 @@
             "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
           }
         },
-        "binary": "bb6f8e850d8ac8e389686cf8e72d817ffadff4100c074cf408da7bfb49e3da2b",
-        "stdout": "24708bc05b4471fbe1e8d4c8afd14a8027ae5d43828289113754557a64d0c9ea"
+        "binary": "d456e61fab5723e583e05cfa6e162452faa7758cc7b5ca5c995603153e794af1",
+        "stdout": "e9717fd27629a07459c320aaa6223ce38aad0ca90ed12e6a3775193a25d9ea2d"
       },
       "reoccupied": {
         "providers": {
           "libintervals_wasmtime.so": {
             "file": "relocated/intervals-1.0.0-wit-wasi/lib/libintervals_wasmtime.so",
-            "sha256": "8c04f2fdb7b87dff84cf0a749fd562ddaa81a3ee6b4177a2f842f28681730029"
+            "sha256": "27787f4de943eed232f17c66dfc35c647b251839f16b49a88d823a9e88ecc03f"
           },
           "libwasmtime.so": {
             "file": "relocated/intervals-1.0.0-wit-wasi/lib/libwasmtime.so",
@@ -99,8 +99,8 @@
             "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
           }
         },
-        "binary": "bb6f8e850d8ac8e389686cf8e72d817ffadff4100c074cf408da7bfb49e3da2b",
-        "stdout": "24708bc05b4471fbe1e8d4c8afd14a8027ae5d43828289113754557a64d0c9ea"
+        "binary": "d456e61fab5723e583e05cfa6e162452faa7758cc7b5ca5c995603153e794af1",
+        "stdout": "e9717fd27629a07459c320aaa6223ce38aad0ca90ed12e6a3775193a25d9ea2d"
       }
     }
   },
@@ -108,20 +108,20 @@
     "route": "reviewed",
     "slot": "interval",
     "archive": {
-      "bytes": 59218757,
+      "bytes": 59232273,
       "path": "archives/intervals-1.0.0-wit-wasi.tar.gz",
-      "sha256": "1ead21aafd3ad92342092a01e7de54d499d7a8befb5e125cb64f258388a15e58"
+      "sha256": "4d340426c88865222ed4272ad1b1888d0c5aa5ccd5cde136be7955c133143f6f"
     },
-    "componentSha256": "58f02f5235323b02c9d0d21f31f65e51587b8580522f694e2b5e98d45b093195",
-    "witSha256": "76b2fc51b8fd9865519a6a540e2b238e97241b0ebc41896dd2a93c6acc8429ec",
-    "consumerSha256": "0607721107c2f4aa88220a82852c7e3a1ea2b0e2bde488976b0bc83f1bd362c8",
-    "checks": 5,
+    "componentSha256": "8660ea07629203342fd3362a9b7e137d3637f8a6cb8769b7a95e0125de78daa5",
+    "witSha256": "213741ce213bf445b2e3e7fa9c731b55af673197f4e98276c01365968bb04300",
+    "consumerSha256": "95d0602c3ac97aabadb813ce65a69f01c549ddf26c6b147da4883c704aac7ff7",
+    "checks": 86,
     "deployment": {
       "installed": {
         "providers": {
           "libintervals_wasmtime.so": {
             "file": "wit-wasi/intervals-1.0.0-wit-wasi/lib/libintervals_wasmtime.so",
-            "sha256": "d4eab6edcc2a27d49afbaf806eb5a1326a851a4140d0e17b2a48a6e21b541305"
+            "sha256": "5316c3b7546a99ebd4a01e7c49aeba7087e32d6449e3cb78a0f29c7a2167aa8a"
           },
           "libwasmtime.so": {
             "file": "wit-wasi/intervals-1.0.0-wit-wasi/lib/libwasmtime.so",
@@ -144,14 +144,14 @@
             "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
           }
         },
-        "binary": "bb6f8e850d8ac8e389686cf8e72d817ffadff4100c074cf408da7bfb49e3da2b",
-        "stdout": "24708bc05b4471fbe1e8d4c8afd14a8027ae5d43828289113754557a64d0c9ea"
+        "binary": "d456e61fab5723e583e05cfa6e162452faa7758cc7b5ca5c995603153e794af1",
+        "stdout": "e9717fd27629a07459c320aaa6223ce38aad0ca90ed12e6a3775193a25d9ea2d"
       },
       "moved": {
         "providers": {
           "libintervals_wasmtime.so": {
             "file": "relocated/intervals-1.0.0-wit-wasi/lib/libintervals_wasmtime.so",
-            "sha256": "d4eab6edcc2a27d49afbaf806eb5a1326a851a4140d0e17b2a48a6e21b541305"
+            "sha256": "5316c3b7546a99ebd4a01e7c49aeba7087e32d6449e3cb78a0f29c7a2167aa8a"
           },
           "libwasmtime.so": {
             "file": "relocated/intervals-1.0.0-wit-wasi/lib/libwasmtime.so",
@@ -174,14 +174,14 @@
             "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
           }
         },
-        "binary": "bb6f8e850d8ac8e389686cf8e72d817ffadff4100c074cf408da7bfb49e3da2b",
-        "stdout": "24708bc05b4471fbe1e8d4c8afd14a8027ae5d43828289113754557a64d0c9ea"
+        "binary": "d456e61fab5723e583e05cfa6e162452faa7758cc7b5ca5c995603153e794af1",
+        "stdout": "e9717fd27629a07459c320aaa6223ce38aad0ca90ed12e6a3775193a25d9ea2d"
       },
       "reoccupied": {
         "providers": {
           "libintervals_wasmtime.so": {
             "file": "relocated/intervals-1.0.0-wit-wasi/lib/libintervals_wasmtime.so",
-            "sha256": "d4eab6edcc2a27d49afbaf806eb5a1326a851a4140d0e17b2a48a6e21b541305"
+            "sha256": "5316c3b7546a99ebd4a01e7c49aeba7087e32d6449e3cb78a0f29c7a2167aa8a"
           },
           "libwasmtime.so": {
             "file": "relocated/intervals-1.0.0-wit-wasi/lib/libwasmtime.so",
@@ -204,8 +204,8 @@
             "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
           }
         },
-        "binary": "bb6f8e850d8ac8e389686cf8e72d817ffadff4100c074cf408da7bfb49e3da2b",
-        "stdout": "24708bc05b4471fbe1e8d4c8afd14a8027ae5d43828289113754557a64d0c9ea"
+        "binary": "d456e61fab5723e583e05cfa6e162452faa7758cc7b5ca5c995603153e794af1",
+        "stdout": "e9717fd27629a07459c320aaa6223ce38aad0ca90ed12e6a3775193a25d9ea2d"
       }
     }
   }

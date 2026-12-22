@@ -108,6 +108,43 @@ slot untouched. The client then measures a valid interval on the same
 session. When both endpoints match, the width is zero. WIT represents
 that natural number as an empty list of 32-bit words.
 
+### Save a checked interval for later
+
+Call `width` directly if you only need one measurement. If you want
+to check the endpoints first and measure later, use the two exports
+below. These are the names in the ordinary package:
+
+```wit
+try-width: func(value: interval) -> result<own<width-input>, validation-issue>;
+call-width: func(input: borrow<width-input>) -> bridge-value-0;
+```
+
+`try-width` asks Lean to check the endpoints without calculating the
+width. For `[3, 10]`, it returns a resource that owns a copy of the
+input. You can change or free the original. Each call to `call-width`
+borrows the copy and returns 7. Drop the resource when you're done.
+
+For `[10, 3]`, you get a `validation-issue` instead. Its code is
+`interval.reversed`, and `path-json` is `["hi"]`. For nested rows,
+`try-widths` can return `[1,0,"hi"]`: check the upper endpoint of the
+first interval in the second row. Positions start at zero.
+
+In the [installed C example](../../integrations/guarantees/consumers/intervals-wit.c),
+`intervals_wasmtime_width_try_new` fills a zeroed
+`intervals_wasmtime_width_input`. Check its return value first:
+
+1. A non-null error means the call failed. For example, a list isn't
+   an interval record. Delete the error with `wasmtime_error_delete`.
+2. If there's no error but `issue.code` isn't empty, Lean rejected
+   the endpoints. The input is still empty.
+3. Otherwise, use `intervals_wasmtime_width_call` on the same session
+   and thread. Release each result with `wasmtime_component_val_delete`.
+   When finished, call `intervals_wasmtime_width_drop` once.
+
+Copying the C handle doesn't make another owner. Dropping it invalidates
+every copy. Closing the session releases any remaining inputs. A session
+can hold up to 4,096 saved inputs across all operations.
+
 ### Run an async application with guest-owned objects
 
 If your receipt lists `native-wit-object-task-v1`, extract the whole archive. Build your object provider against the `owner` world in `wit/deps/objects.wit` and your application against the `application` world in `wit/`. Its `run: async func() -> s64` can await Lean futures, read streams, and call synchronous operations on the same objects.

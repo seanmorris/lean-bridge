@@ -27,6 +27,10 @@ for(const route of ["ordinary", "reviewed"])
 		const signatures = [
 			new RegExp("width: func\\(" + slot + ": interval\\) -> bridge-value-0;", "u")
 			, /widths: func\(rows: bridge-value-3\) -> bridge-value-5;/u
+			, new RegExp("try-width: func\\(" + slot + ": interval\\) -> result<(?:own<width-input>|width-input), validation-issue>;", "u")
+			, /try-widths: func\(rows: bridge-value-3\) -> result<(?:own<widths-input>|widths-input), validation-issue>;/u
+			, /call-width: func\(input: borrow<width-input>\) -> bridge-value-0;/u
+			, /call-widths: func\(input: borrow<widths-input>\) -> bridge-value-5;/u
 		];
 		const installed = await installCopiedConsumer({
 			profile
@@ -34,7 +38,7 @@ for(const route of ["ordinary", "reviewed"])
 			, handoff
 			, packages
 			, environment: { LEAN_BRIDGE_WASM_TOOLS: wasmTools }
-			, fixture: { source: () => source, success: "intervals-wit", expectedChecks: 5, wit: signatures }
+			, fixture: { source: () => source, success: "intervals-wit", expectedChecks: 86, wit: signatures }
 		});
 		const folder = join(consumer, profile), name = "intervals-1.0.0-wit-wasi";
 		const sdk = join(folder, name);
@@ -53,6 +57,9 @@ for(const route of ["ordinary", "reviewed"])
 		for(const theorem of ["ordered", "accepts", "keeps"])
 			assert.ok(api.includes("Building " + slot + " with Intervals.make — Intervals." + theorem));
 		assert.ok(api.includes("Calling width — Intervals.distance"));
+		const header = await readFile(join(sdk, "include/intervals_wasmtime.h"), "utf8");
+		assert.ok(header.includes("intervals_wasmtime_width_try_new(intervals_wasmtime *session, const wasmtime_component_val_t *" + slot + ","));
+		assert.ok(header.includes("Borrow the saved arguments."));
 		const metadata = JSON.parse(await readFile(join(sdk, "share/lean-bridge/component/binding-ir.json"), "utf8"));
 		const width = metadata.declarations.find(d => d.name === "width");
 		const claims = width.source.extensions["lean-lang.org/checked-claims"];
@@ -63,7 +70,7 @@ for(const route of ["ordinary", "reviewed"])
 			, "Intervals.ordered"
 		]);
 		const componentSha256 = sha256(await readFile(binary));
-		const deployment = await moveCopiedClient(folder, join(consumer, "relocated"), name, "intervals-wit:5\n");
+		const deployment = await moveCopiedClient(folder, join(consumer, "relocated"), name, "intervals-wit:86\n");
 		rows.push({
 			route, slot, archive: packages[0].artifacts[0], componentSha256
 			, witSha256: sha256(wit), consumerSha256: installed.consumerSha256

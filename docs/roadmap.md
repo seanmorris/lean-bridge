@@ -287,7 +287,10 @@ as data.
 
 The [WIT interval example](consume/wit-wasi.md#inspect-an-interval-before-calling-lean)
 shows where the component describes the record fields and where Lean
-checks the relationship between them.
+checks the relationship between them. You can now
+[save a checked interval](consume/wit-wasi.md#save-a-checked-interval-for-later)
+and measure it more than once. A rejected input identifies the field
+to correct, even inside a list of lists.
 
 ### Type conversions
 
