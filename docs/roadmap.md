@@ -88,6 +88,11 @@ The [Rust interval example](consume/rust.md#check-an-interval-before-calculating
 shows how to find a reversed pair of endpoints in a table. Rust keeps
 the original values from changing while you use the checked input.
 
+The [ticket example](consume/rust.md#check-a-transfer-before-committing-to-it)
+shows when Rust can check a transfer without giving up a ticket. A
+[borrowed result](consume/rust.md#borrowed-results) still expires when
+you close its last owner.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

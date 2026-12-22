@@ -5,6 +5,9 @@
  * @file
  */
 import { generateOwnedRustConversions } from "./owned-conversions.mjs";
+import { editorOverview } from "../../binding-ir/editor-docs.mjs";
+import { rustNames, rustDoc } from "./checked.mjs";
+import { reserved } from "./owned-values.mjs";
 import { ownedCallbackRecovery } from "../../build/owned-callback-carriers.mjs";
 import { ownedRustInputTransfers } from "./owned-transfers.mjs";
 import { ownedRustAnchoredTransfers, ownedRustValueCopies } from "./owned-borrows.mjs";
@@ -56,7 +59,24 @@ export const generateOwnedRustCallables = (ir, { dynamic = false, transferredInp
 	const all = [...c.functions, ...c.callbacks, ...c.retains, ...c.copies ?? [], ...c.hostFieldCalls];
 	const wrappedResult = item => wholeOwners && !item.retain && !item.copy && nodes.get(item.result).representation !== "copied";
 	const returnType = item => wrappedResult(item) ? `Value<${nodes.get(item.result).hostName}>` : nodes.get(item.result).hostName;
-	const raw = [], helpers = [], traits = [], publicCalls = [], nativeEntries = [];
+	const raw = [], helpers = [], traits = [], publicCalls = [], nativeEntries = [], checks = [];
+	const declarations = new Map(ir.declarations.map(d => [d.id, d]));
+	const editor = (item, offset) => {
+		const declaration = declarations.get(item.id);
+		if(!declaration) return null;
+		const names = rustNames(declaration, reserved);
+		if(!names) return null;
+		if(names.length !== item.parameters.length) throw new TypeError("Rust parameter count differs for " + item.id);
+		if(offset && item.receiver === 0) names[0] = "self";
+		const lines = editorOverview(ir, declaration, names);
+		if(item.anchor !== undefined)
+			lines.push("", "The result borrows from " + names[item.anchor] + ". Transferring that owner or closing its last handle invalidates the result."
+				, "Use retain() before then to keep an independent handle.");
+		if(item.transfers?.length)
+			lines.push("", "Once Lean receives " + item.transfers.map(i => names[i]).join(" and ") + ", all handles sharing those owners close."
+				, "If validation fails before the transfer, the original handles remain usable.");
+		return { names, docs: lines.map(rustDoc) };
+	};
 	raw.push(...ownedRustRawRecords(nodes));
 	if(hostCallbacks && callbackAnchors) traits.push(
 		"mod owned_callback_reply_sealed {"
@@ -73,6 +93,8 @@ export const generateOwnedRustCallables = (ir, { dynamic = false, transferredInp
 	for(const t of ir.types) if(t.name) usedNames.add(t.name);
 	for(const n of nodes.values()) if(n.hostInput) usedNames.add(n.hostInput.name);
 	const signature = (item, offset = 0, infer = false) => {
+		const info = editor(item, offset);
+		const name = i => info?.names[i] ?? "a" + i;
 		const params = item.parameters.map(id => nodes.get(id));
 		const host = params.map((_, index) => Boolean(c.hostArgument?.(item, index)));
 		const wrapped = params.map((_, index) => wholeOwners && (item.anchor === index || item.transfers?.includes(index)));
@@ -82,11 +104,22 @@ export const generateOwnedRustCallables = (ir, { dynamic = false, transferredInp
 		const generic = slots.flatMap(({ node, index }) => host[index]
 			? [`F${index}: ${(infer ? directBounds.get(node.id) : null) ?? "OwnedCallback" + node.index}`]
 			: records[index]?.generic ?? []);
-		return { params, host, wrapped, records
+		const input = (node, i) => wrapped[i] ? `Value<${node.hostName}>` : node.input;
+		const type = (node, i, internal, check) => {
+			if(records[i]) return check ? records[i].argType.replace(/^&mut /u, "&") : records[i].argType;
+			if(host[i]) return (check ? "&" : "") + "F" + i;
+			const borrow = item.transfers?.includes(i) && !check ? "&mut " : internal || !node.scalar ? "&" : "";
+			return borrow + input(node, i);
+		};
+		const list = (internal, check) => slots.map(({node, index}) => {
+			const param = internal ? (host[index] && !check ? "mut " : "") + "a" + index : name(index);
+			return param + ": " + type(node, index, internal, check);
+		}).join(", ");
+		return { params, host, wrapped, records, info
 			, generic: generic.length ? `<${generic.join(", ")}>` : ""
-			, publicParams: slots.map(({ node, index }) => `a${index}: ${records[index]?.argType ?? (host[index] ? `F${index}` : `${item.transfers?.includes(index) ? "&mut " : node.scalar ? "" : "&"}${wrapped[index] ? `Value<${node.hostName}>` : node.input}`)}`).join(", ")
-			, privateParams: slots.map(({ node, index }) => `${host[index] ? "mut " : ""}a${index}: ${records[index]?.argType ?? (host[index] ? `F${index}` : `&${item.transfers?.includes(index) ? "mut " : ""}${wrapped[index] ? `Value<${node.hostName}>` : node.input}`)}`).join(", ")
-			, arguments: slots.map(({ node, index }) => `${!host[index] && node.scalar ? "&" : ""}a${index}`).join(", ") };
+			, publicParams: list(false, false), privateParams: list(true, false)
+			, checkParams: list(false, true), checkSlots: list(true, true)
+			, arguments: slots.map(({ node, index }) => (!host[index] && node.scalar ? "&" : "") + name(index)).join(", ") };
 	};
 	all.forEach((item, index) => {
 		const { params, host, records } = signature(item), result = nodes.get(item.result);
@@ -177,10 +210,37 @@ export const generateOwnedRustCallables = (ir, { dynamic = false, transferredInp
 	all.forEach((item, index) => {
 		const sig = signature(item), result = nodes.get(item.result);
 		const moving = item.transfers ?? [];
+		const rooted = conversions.trackRoots && item.anchor !== undefined;
+		const validate = check => [
+			"    let state = current_state()?;"
+			, `    let ${sig.params.length ? "mut " : ""}budget = OwnedBudget::new();`
+			, ...rooted && (!check || moving.length) ? [`    let root = a${item.anchor}.owned_root()?;`] : []
+			, ...sig.wrapped.flatMap((wrapped, i) => wrapped ? [
+				check && item.anchor === i ? `    a${i}.lease(&state)?;` : `    let owner${i} = a${i}.lease(&state)?;`
+				, `    let a${i} = a${i}.get()?;`] : [])
+			, ...sig.params.flatMap((param, i) => sig.records[i]?.check ?? [sig.host[i]
+				? `    owned_check_callback${param.index}(${check ? "" : "&"}a${i}, &mut budget, &state)?;`
+				: `    owned_check${param.index}(a${i}, 0, &mut budget, &state)?;`])
+		];
+		const collect = moving.length ? [
+			`    let mut moves = OwnedInputTransfers::new(Rc::clone(&state), ${moving.length})?;`
+			, ...moving.map((parameter, group) => wholeOwners ? `    moves.add(Rc::clone(&owner${parameter}), ${group})?;` : `    owned_move_leases${sig.params[parameter].index}(a${parameter}, 0, &mut moves, ${group})?;`)
+		] : [];
+		// A dry run never creates native snapshots, arms a move, or invokes a callback.
+		if(sig.info && (c.functions.includes(item) || item.hostRecordSlots) && sig.params.length)
+		{
+			const name = item.cName.slice(c.prefix.length + 1);
+			helpers.push(`pub(crate) fn owned_validate${index}${sig.generic}(${sig.checkSlots}) -> Result<(), Error> {`
+				, ...validate(true), ...collect
+				, ...rooted ? moving.map(i => `    if root.ptr_eq(&Rc::downgrade(&owner${i})) { return Err(Error::InvalidArgument); }`) : []
+				, "    Ok(())", "}");
+			checks.push(`    /// Check the inputs to [super::${name}] without calling Lean code for the operation or transferring ownership.`
+				, "    /// A later call checks ownership again. A successful check does not keep a borrow alive."
+				, `    pub fn ${name}${sig.generic}(${sig.checkParams}) -> Result<(), Error> {`
+				, `        super::owned_values::owned_validate${index}(${sig.arguments})`, "    }");
+		}
 		helpers.push(`pub(crate) fn owned_invoke${index}${sig.generic}(${sig.privateParams}) -> Result<${returnType(item)}, Error> {`
-			, "    let state = current_state()?;", `    let ${sig.params.length ? "mut " : ""}budget = OwnedBudget::new();`
-			, ...sig.wrapped.flatMap((wrapped, i) => wrapped ? [`    let owner${i} = a${i}.lease(&state)?;`, `    let a${i} = a${i}.get()?;`] : [])
-			, ...sig.params.flatMap((param, i) => sig.records[i]?.check ?? [`    ${sig.host[i] ? `owned_check_callback${param.index}(&a${i}, &mut budget, &state)?;` : `owned_check${param.index}(a${i}, 0, &mut budget, &state)?;`}`])
+			, ...validate(false)
 			, "    let call = OwnedCall::new(Rc::clone(&state), budget.clone());"
 			, `    let ${sig.params.length ? "mut " : ""}scope = OwnedScope::new(budget);`);
 		sig.params.forEach((param, i) => {
@@ -192,8 +252,7 @@ export const generateOwnedRustCallables = (ir, { dynamic = false, transferredInp
 				helpers.push(...ownedRustCallbackView({node: param, callback, result, suffix: i, argument: "a" + i, generic: "F" + i}));
 			}
 		});
-		if(moving.length) helpers.push(`    let mut moves = OwnedInputTransfers::new(Rc::clone(&state), ${moving.length})?;`
-			, ...moving.map((parameter, group) => wholeOwners ? `    moves.add(Rc::clone(&owner${parameter}), ${group})?;` : `    owned_move_leases${sig.params[parameter].index}(a${parameter}, 0, &mut moves, ${group})?;`)
+		if(moving.length) helpers.push(...collect
 			, ...wholeOwners ? [] : moving.flatMap((parameter, group) => {
 				const node = sig.params[parameter], copyIndex = all.findIndex(root => (root.retain || root.copy) && root.id === node.id);
 				if(copyIndex < 0) throw new TypeError(`Missing owned Rust input snapshot for ${node.id}`);
@@ -210,8 +269,8 @@ export const generateOwnedRustCallables = (ir, { dynamic = false, transferredInp
 			, ...moving.length ? ["    moves.finish();"] : []
 			, "    call.finish(status)?;", "    let mut result_scope = OwnedScope::new(call.budget.into_inner());"
 			, ...wrappedResult(item) ? [`    let value = unsafe { owned_from${result.index}(&raw, 0, &mut result_scope, &mut output)? };`
-				, "    owned_checkpoint()?; Value::from_owned(output.hold()?, value)"] : [`    unsafe { owned_from${result.index}(&raw, 0, &mut result_scope, &mut output) }`], "}");
-		if(c.functions.includes(item) || item.hostRecordSlots) publicCalls.push(`pub fn ${item.cName.slice(c.prefix.length + 1)}${sig.generic}(${sig.publicParams}) -> Result<${returnType(item)}, Error> {`
+				, rooted ? "    owned_checkpoint()?; Value::from_anchored(root, output.hold()?, value)" : "    owned_checkpoint()?; Value::from_owned(output.hold()?, value)"] : [`    unsafe { owned_from${result.index}(&raw, 0, &mut result_scope, &mut output) }`], "}");
+		if(c.functions.includes(item) || item.hostRecordSlots) publicCalls.push(...sig.info?.docs ?? [], `pub fn ${item.cName.slice(c.prefix.length + 1)}${sig.generic}(${sig.publicParams}) -> Result<${returnType(item)}, Error> {`
 			, `    owned_values::owned_invoke${index}(${sig.arguments})`, "}");
 		if(c.functions.includes(item) && sig.params.some((p,i) => sig.host[i] && directBounds.has(p.id)))
 		{
@@ -220,7 +279,7 @@ export const generateOwnedRustCallables = (ir, { dynamic = false, transferredInp
 			while(usedNames.has(name)) name += "_closure";
 			usedNames.add(name);
 			closureEntries.push({declaration: item.id, original, name});
-			publicCalls.push("/// Accepts a Rust closure and infers the type of its incoming Lean function."
+			publicCalls.push(...sig.info?.docs ?? [], "/// Accepts a Rust closure and infers the type of its incoming Lean function."
 				, `pub fn ${name}${inferred.generic}(${inferred.publicParams}) -> Result<${returnType(item)}, Error> {`
 				, `    owned_values::owned_invoke${index}(${inferred.arguments})`, "}");
 		}
@@ -266,14 +325,14 @@ export const generateOwnedRustCallables = (ir, { dynamic = false, transferredInp
 	{
 		const sig = signature(item, 1), node = sig.params[0];
 		const name = item.cName.slice(c.prefix.length + 1), moving = item.transfers?.includes(0);
-		if(["close", "is_closed", "get", "retain", "try_equal", "same_identity", "lease", "from_owned", "raw", "transfer_lease", "call"].includes(name))
+		if(["close", "is_closed", "get", "retain", "try_equal", "same_identity", "lease", "from_owned", "raw", "transfer_lease", "call", "owned_root", "from_anchored"].includes(name))
 			throw new TypeError(`Owned Rust receiver member is reserved: ${name}`);
 		const owners = [{ type: `Value<${node.hostName}>`, wrapped: true }];
 		if(node.identity && !sig.wrapped[0]) owners.push({ type: `Resource<${node.identityTag}>`, wrapped: false });
 		for(const owner of owners)
 		{
 			const argument = owner.wrapped && !sig.wrapped[0] ? "self.get()?" : "self";
-			publicCalls.push(`impl ${owner.type} {`
+			publicCalls.push(`impl ${owner.type} {`, ...sig.info?.docs.map(line => "    " + line) ?? []
 				, `    pub fn ${name}${sig.generic}(&${moving ? "mut " : ""}self${sig.publicParams ? `, ${sig.publicParams}` : ""}) -> Result<${returnType(item)}, Error> {`
 				, `        owned_values::owned_invoke${all.indexOf(item)}(${argument}${sig.arguments ? ", " + sig.arguments : ""})`, "    }", "}");
 		}
@@ -287,7 +346,9 @@ export const generateOwnedRustCallables = (ir, { dynamic = false, transferredInp
 		, ...hostCallbacks && c.callbacks.length ? ["/// A typed failure-path value for Lean cleanup, never a successful callback reply."
 			, "pub struct WithRecovery<F, R> { function: F, recovery: R }"
 			, "pub fn with_recovery<F, R>(function: F, recovery: R) -> WithRecovery<F, R> { WithRecovery { function, recovery } }"] : []
-		, ...traits, ...publicCalls, ""].join("\n");
+		, ...traits, ...publicCalls
+		, ...checks.length ? ["/// Check inputs without transferring ownership.", "pub mod checked {", "    use super::*;", ...checks, "}"] : []
+		, ""].join("\n");
 	return { ...conversions, apiSource, nativeEntries, closureEntries
 		, source: [conversions.source, support, ...c.functions.some(item => item.transfers?.length) ? [wholeOwners ? ownedRustAnchoredTransfers : ownedRustInputTransfers(conversions)] : [], ...raw, ...helpers, ""].join("\n") };
 };

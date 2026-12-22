@@ -203,6 +203,28 @@ They try to bypass the constructor, pass the wrong type, edit a borrowed
 interval, or move it before the last call. Compare the output with
 [the recorded results](rust-intervals-evidence.json).
 
+## Check ownership in Rust
+
+Use the same Rust toolchain and Cargo cache as above. To save space,
+`--handoff-only` stages each build in a temporary directory and keeps
+the verified archive, package receipt, and receipt hash. It doesn’t change
+the crate. Omit the flag to inspect the full build.
+
+```sh
+node integrations/guarantees/consumers/build.mjs build/rust-tickets cargo --handoff-only borrow transfer
+node integrations/guarantees/consumers/rust.mjs build/rust-tickets borrow
+node integrations/guarantees/consumers/rust.mjs build/rust-tickets transfer
+```
+
+The [borrow client](borrow.rs) follows two views of the same ticket and
+keeps an independent handle. The [transfer client](transfer.rs) tries
+to transfer the same ticket twice, corrects the input, and tries again.
+Both clients check the non-consuming call first. The compiler must reject
+using a moved ticket, passing an immutable reference to a consuming call,
+and sending a ticket to another thread. Compare both builds with the
+[borrow results](rust-borrow-evidence.json) and
+[transfer results](rust-transfer-evidence.json).
+
 ## Check intervals in Java and Kotlin
 
 Use JDK 22, Kotlin 2.2.0, and Maven. Set `LEAN_BRIDGE_CONSUMER_MAVEN_FEED`

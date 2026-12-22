@@ -9,14 +9,22 @@
  *
  * @param options - Actual call capabilities, not requested projection flags.
  * @param options.inputOwners - An anchor or transfer needs the original owner.
+ * @param options.trackRoots - Compare a proposed transfer to the root of a borrow without retaining it.
  */
-export const ownedRustAnchoredValues = ({ inputOwners = true } = {}) => `
-struct OwnedValueStorage<T> { lease: std::rc::Rc<owned_runtime::Lease>, value: T }
+export const ownedRustAnchoredValues = ({ inputOwners = true, trackRoots = false } = {}) => `
+struct OwnedValueStorage<T> { lease: std::rc::Rc<owned_runtime::Lease>, ${trackRoots ? "root: std::rc::Weak<owned_runtime::Lease>, " : ""}value: T }
 pub struct Value<T> { storage: Option<std::rc::Rc<OwnedValueStorage<T>>> }
 impl<T> Value<T> {
     pub(crate) fn from_owned(lease: std::rc::Rc<owned_runtime::Lease>, value: T) -> Result<Self, Error> {
+${trackRoots ? `        Self::from_anchored(std::rc::Rc::downgrade(&lease), lease, value)
+    }
+    pub(crate) fn owned_root(&self) -> Result<std::rc::Weak<owned_runtime::Lease>, Error> {
+        Ok(self.storage.as_ref().ok_or(Error::Closed)?.root.clone())
+    }
+    pub(crate) fn from_anchored(root: std::rc::Weak<owned_runtime::Lease>, lease: std::rc::Rc<owned_runtime::Lease>, value: T) -> Result<Self, Error> {
+` : ""}\
         lease.require()?;
-        Ok(Self { storage: Some(std::rc::Rc::new(OwnedValueStorage { lease, value })) })
+        Ok(Self { storage: Some(std::rc::Rc::new(OwnedValueStorage { lease, ${trackRoots ? "root, " : ""}value })) })
     }
 ${inputOwners ? `    pub(crate) fn lease(&self, state: &std::rc::Rc<owned_runtime::State>) -> Result<std::rc::Rc<owned_runtime::Lease>, Error> {
         let storage = self.storage.as_ref().ok_or(Error::Closed)?;

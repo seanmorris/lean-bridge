@@ -1,9 +1,11 @@
 /** @file Build fresh npm, PHP, Cargo, or Maven components from both author routes. Run from the repository root. */
-import { copyFile, cp, mkdir, readFile } from "node:fs/promises";
+import { copyFile, cp, mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { buildCanonicalProject } from "../../../src/build/canonical-build.mjs";
 import { canonicalJson } from "../../../src/capsule/node.mjs";
 import { saveLakeFile } from "../../../tests/helpers/lake-workspace.mjs";
+import { retainPackageSetEvidence } from "../../../tests/helpers/package-set.mjs";
 import {
 	callbackSubtypeFixture, callbackSubtypeConfiguration, callbackSubtypeReviewedIr
 } from "../../../tests/helpers/callback-subtype-fixture.mjs";
@@ -33,7 +35,10 @@ const owned = {
 };
 const read = async path => JSON.parse(await readFile(path, "utf8"));
 const examples = ["intervals", "callbacksubtypes", ...Object.keys(owned)];
-const selected = process.argv.length > 4 ? process.argv.slice(4) : examples;
+const handoff = process.argv[4] === "--handoff-only";
+const selected = handoff ? process.argv.slice(5) : process.argv.length > 4 ? process.argv.slice(4) : examples;
+if(handoff && (target !== "cargo" || !selected.length || selected.includes("callbacksubtypes")))
+	throw new TypeError("Use --handoff-only with cargo and explicit intervals, borrow, or transfer examples");
 if(selected.some(name => !examples.includes(name))) throw new TypeError("Unknown example");
 for(const route of ["ordinary", "reviewed"])
 {
@@ -102,6 +107,20 @@ for(const route of ["ordinary", "reviewed"])
 		if(config) await saveLakeFile(projectRoot, configPath, JSON.stringify(config));
 		if(review) await saveLakeFile(projectRoot, owned[name] ? "reviewed.binding-ir.json" : "api.binding-ir.json", canonicalJson(review));
 		console.log("Building", route, name);
-		await buildCanonicalProject({ projectRoot, outputRoot, targets: [target] });
+		if(!handoff) await buildCanonicalProject({ projectRoot, outputRoot, targets: [target] });
+		else
+		{
+			const stage = await mkdtemp(join(tmpdir(), "lean-cargo-producer-"));
+			try
+			{
+				const source = join(stage, "release");
+				await buildCanonicalProject({ projectRoot, outputRoot: source, targets: [target] });
+				await retainPackageSetEvidence(source, outputRoot);
+			}
+			finally
+			{
+				await rm(stage, { recursive: true, force: true });
+			}
+		}
 	}
 }

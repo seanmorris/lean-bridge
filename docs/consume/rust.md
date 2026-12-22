@@ -703,6 +703,27 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Run `cargo run --release`. `retain_ticket` is the example's consuming Lean export;
 the wrapper's `retain()` method creates independent ownership without consuming it.
 
+#### Check a transfer before committing to it
+
+In a new build of the transfer example, import `owned_transfers::checked`.
+The difference between the two calls is visible in their signatures:
+
+```rust
+checked::retain_ticket(&ticket)?;           // Check without moving the ticket.
+let received = retain_ticket(&mut ticket)?; // Give Lean the original ticket.
+```
+
+The check returns `Result<(), Error>`. Use it when you want to report a
+problem before submitting a group of tickets. The real call checks again,
+so skip the first line if you’re ready to transfer them immediately.
+
+For example, `bundle` takes ownership of both a primary ticket and a list
+of peers. If the same ticket appears in both arguments, `checked::bundle`
+returns `Error::InvalidArgument`. You can still use the ticket. If two
+entries in the peer list refer to one ticket, they move together.
+See the [transfer client](../../integrations/guarantees/consumers/transfer.rs)
+for both cases.
+
 Consumption closes every alias sharing a submitted resource lease, including
 sibling resources from the same result owner. Copied fields remain normal Rust
 values. Host-assembled containers can combine resources from several owners;
@@ -740,6 +761,13 @@ fn main() -> Result<(), Error> {
 the others keep that owner alive. `retain()` and `copy_value(&host_value)` create
 independent owners. A reference previously returned by `get()` does not recheck
 ordinary copied field reads. Resource operations still check their own lifetime.
+
+The [borrow client](../../integrations/guarantees/consumers/borrow.rs)
+checks a view, closes its last owner, and then tries to read the view.
+The read returns `Error::Closed`. The earlier check didn’t extend the
+view’s lifetime. Rustdoc names the argument that keeps each result alive.
+You can’t transfer that owner in the same call that borrows from it,
+even through another view.
 
 `try_equal()` and resource `same_identity()` report invalid lifetimes as errors.
 `PartialEq` returns false for invalid lifetimes and compares canonical resource

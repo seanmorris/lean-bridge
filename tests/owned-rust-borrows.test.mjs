@@ -17,6 +17,24 @@ import { ownedRustBorrowReviewedIr, ownedRustBorrowConfiguration, ownedRustBorro
 import { saveLakeFile } from "./helpers/lake-workspace.mjs";
 import { runCopied } from "./helpers/copied-fixture-install.mjs";
 
+test("Rust ownership preflight uses public names without arming a transfer or invoking the operation", () => {
+	const ir = ownedRustBorrowReviewedIr();
+	for(const fn of ir.declarations)
+		fn.source.extensions["lean-lang.org/parameter-names"] = fn.parameters.map(site => site.name);
+	const mixed = ir.declarations.find(fn => fn.name === "mixedTicket");
+	mixed.source.extensions["lean-lang.org/parameter-names"] = ["owner", "consumed"];
+	const generated = generateOwnedRustCallables(ir, { transferredInputs: true, anchoredResults: true });
+	assert.match(generated.apiSource, /mixed_ticket\(owner: &Value<Ticket>, consumed: &mut Value<Ticket>\)/u);
+	assert.match(generated.apiSource, /mixed_ticket\(owner: &Value<Ticket>, consumed: &Value<Ticket>\)/u);
+	assert.match(generated.apiSource, /The result borrows from owner/u);
+	assert.match(generated.apiSource, /Once Lean receives consumed/u);
+	const index = generated.c.functions.findIndex(fn => fn.id === mixed.id);
+	const check = generated.source.split("pub(crate) fn owned_validate" + index + "(")[1].split("\n}")[0];
+	assert.match(check, /root\.ptr_eq\(&Rc::downgrade\(&owner1\)\)/u);
+	assert.match(check, /moves\.add/u);
+	assert.doesNotMatch(check, /moves\.arm|owned_native|owned_invoke/u);
+});
+
 test("Rust borrowed results require whole-value roots and preserve unanchored source", () => {
 	const ir = ownedRustBorrowReviewedIr(), before = structuredClone(ir);
 	assert.throws(() => generateOwnedRustCallables(ir, { transferredInputs: true }), /explicit output leases/u);

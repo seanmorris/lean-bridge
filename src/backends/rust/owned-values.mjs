@@ -9,9 +9,10 @@ import { generateOwnedCValues, ownedCProjectionRequiresValueCopies } from "../c/
 import { planNativeGraphStorage } from "../c/copied-graph-layout.mjs";
 import { ownedRustRuntime } from "./owned-runtime.mjs";
 import { ownedRustAnchoredValues } from "./owned-borrows.mjs";
+import { parameterNamesKey } from "../../binding-ir/public-parameters.mjs";
 
 const keywords = new Set("as async await break const continue crate dyn else enum extern false fn for if impl in let loop match mod move mut pub ref return self Self static struct super trait true type unsafe use where while abstract become box do final gen macro override priv typeof unsized virtual yield try union".split(" "));
-const reserved = new Set([...keywords, ..."std num_bigint owned_runtime owned_values Error Resource Result Ok Err Vec String BigUint BigInt Sign Option Some None Box Drop Copy Clone Send Sync Default WithRecovery with_recovery bool u8 u16 u32 u64 u128 i8 i16 i32 i64 i128 f32 f64 str usize isize char".split(" ")]);
+export const reserved = new Set([...keywords, ..."std num_bigint owned_runtime owned_values Error Resource Result Ok Err Vec String BigUint BigInt Sign Option Some None Box Drop Copy Clone Send Sync Default WithRecovery with_recovery bool u8 u16 u32 u64 u128 i8 i16 i32 i64 i128 f32 f64 str usize isize char".split(" ")]);
 const scalars = {
 	unit: "()", bool: "bool", string: "String", bytes: "Vec<u8>"
 	, nat: "BigUint", int: "BigInt", char: "char", usize: "u64", isize: "i64"
@@ -95,8 +96,10 @@ export const generateOwnedRustValues = (ir, options = {}) => {
 		return [node.id, { fields: members(node.id, node.fields), cases }];
 	}));
 	const bigint = c.nodes.some(node => node.integer);
+	const trackRoots = c.functions.some(fn => fn.anchor !== undefined && fn.transfers?.length
+		&& ir.declarations.find(d => d.id === fn.id)?.source.extensions[parameterNamesKey]);
 	const lines = [ownedRustRuntime(c.prefix, { ...options, transferredInputs: c.functions.some(item => item.transfers?.length), anchoredResults: anchors, callbackArgumentViews: c.callbackArgumentViews, receiverExports: receivers })
-		, ...wholeOwners ? [ownedRustAnchoredValues({ inputOwners: anchors || c.functions.some(item => item.transfers?.length) })] : []
+		, ...wholeOwners ? [ownedRustAnchoredValues({ trackRoots, inputOwners: anchors || c.functions.some(item => item.transfers?.length) })] : []
 		, ...bigint ? ["pub use num_bigint::{BigInt, BigUint};", ""] : []];
 	const fieldType = field => field.boxed ? `Box<${type(field.type)}>` : type(field.type);
 	const inputs = new Map();
@@ -149,7 +152,7 @@ export const generateOwnedRustValues = (ir, options = {}) => {
 		const args = node.fields.map(field => boxed(id, field) ? `Box<${canonical(field.type)}>` : canonical(field.type));
 		return node.kind === "tuple" ? `(${args.join(", ")})` : `${{ option: "Option", result: "Result" }[node.kind]}<${args.join(", ")}>`;
 	};
-	return { c, layout, source: lines.join("\n") + "\n", bigint
+	return { c, layout, source: lines.join("\n") + "\n", bigint, trackRoots
 		, types: [...nodes.values()].map(node => ({ ...node, hostName: type(node.id)
 			, ...inputs.has(node.id) ? { hostInput: inputs.get(node.id) } : {}
 			, identityTag: identities.get(node.id), ...models.get(node.id)

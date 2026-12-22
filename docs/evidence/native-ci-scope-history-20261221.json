@@ -824,12 +824,22 @@
       "previousSha256": "4c767f974613b27914d592351015450c2b961beac5776ff48fd53b2d6842f782"
     },
     {
-      "currentSha256": "d43c6fd4e180c1d73dc71b5680506b909968a4c78d17905401c70972b5f60bca",
+      "currentSha256": "422455fd6385714eec9af5f675a03c74b13d90a847b9043a4086fe151a845ef3",
       "edits": [
         {
           "current": "### Check an interval before calculating its width\n\nSuppose someone enters 10 as the lower endpoint and 3 as the upper one.\nBoth numbers fit in a `BigUint`. The problem is their order. The\n`intervals` example crate lets you check the pair before you calculate\nanything:\n\n```rust\nuse intervals::{Interval, checked::{CheckError, WidthInput}};\n\nfn main() -> Result<(), Box<dyn std::error::Error>> {\n    let range = Interval { lo: 3u32.into(), hi: 10u32.into() };\n    match WidthInput::try_new(&range) {\n        Ok(input) => println!(\"Width: {}\", input.call()?),\n        Err(CheckError::Rejected { code, path, .. }) => println!(\"{code}: {path:?}\"),\n        Err(CheckError::Bridge(error)) => return Err(error.into()),\n    }\n    Ok(())\n}\n```\n\nThis prints `Width: 7`. Swap the endpoints and you get the code\n`interval.reversed` and the field `hi`. For a table of intervals,\n`WidthsInput::try_new(&rows)` can report `[Index(1), Index(2), Field(\"hi\")]`:\nthe upper endpoint in the second row, third column. Indexes start at zero.\nIf the library fails to load, handle the bridge error separately. Changing\nthe endpoints won’t fix it.\n\n`WidthInput` borrows the interval. Rust prevents edits or moves while you\nstill need that borrow. Calling `input.call()` runs the ordinary function\nwith the original endpoints and checks them again. If you don’t need a\nseparate check, call `intervals::width(&range)` directly.\n\nOpen `width` in Rustdoc. The list under **Building** describes what Lean\nproved about accepting and preserving the endpoints. The **Calling** entry\ndescribes the width calculation. See the [installed Rust example](../../integrations/guarantees/consumers/intervals.rs)\nfor both failure and recovery. These input types are generated for copied\narguments with a validation entry point, not for callbacks or live handles.\n\n",
           "previous": "",
           "start": 4132
+        },
+        {
+          "current": "#### Check a transfer before committing to it\n\nIn a new build of the transfer example, import `owned_transfers::checked`.\nThe difference between the two calls is visible in their signatures:\n\n```rust\nchecked::retain_ticket(&ticket)?;           // Check without moving the ticket.\nlet received = retain_ticket(&mut ticket)?; // Give Lean the original ticket.\n```\n\nThe check returns `Result<(), Error>`. Use it when you want to report a\nproblem before submitting a group of tickets. The real call checks again,\nso skip the first line if you’re ready to transfer them immediately.\n\nFor example, `bundle` takes ownership of both a primary ticket and a list\nof peers. If the same ticket appears in both arguments, `checked::bundle`\nreturns `Error::InvalidArgument`. You can still use the ticket. If two\nentries in the peer list refer to one ticket, they move together.\nSee the [transfer client](../../integrations/guarantees/consumers/transfer.rs)\nfor both cases.\n\n",
+          "previous": "",
+          "start": 38540
+        },
+        {
+          "current": "The [borrow client](../../integrations/guarantees/consumers/borrow.rs)\nchecks a view, closes its last owner, and then tries to read the view.\nThe read returns `Error::Closed`. The earlier check didn’t extend the\nview’s lifetime. Rustdoc names the argument that keeps each result alive.\nYou can’t transfer that owner in the same call that borrows from it,\neven through another view.\n\n",
+          "previous": "",
+          "start": 41189
         }
       ],
       "path": "docs/consume/rust.md",
@@ -1054,7 +1064,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "df27bd16e7a22f5621604964b5a8f17bcaf4e2fa3a4dcdd128d1369c4d96e531",
+      "currentSha256": "be24219d7f55385240dc846956a5d868de03084773c573714e20fda7cfc93ff0",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -1932,7 +1942,7 @@
           "start": 222557
         },
         {
-          "current": "          \"sha256\": \"d43c6fd4e180c1d73dc71b5680506b909968a4c78d17905401c70972b5f60bca\"\n",
+          "current": "          \"sha256\": \"422455fd6385714eec9af5f675a03c74b13d90a847b9043a4086fe151a845ef3\"\n",
           "previous": "          \"sha256\": \"b4f6805a14b6127bea1ebb6373d955f97cfface3fd6a1567380dc081d2b7bf79\"\n",
           "start": 222707
         },
@@ -11251,6 +11261,137 @@
       "previousSha256": "023e04388229e75641395f20152bb6f9ceb52f46a583f0fd72250c80ceab2ec9"
     },
     {
+      "currentSha256": "0fd36d93905a12850609d960853948bd5db3e54e32cc37934d955e0ece3fb7ef",
+      "edits": [
+        {
+          "current": " * @param options.trackRoots - Compare a proposed transfer to the root of a borrow without retaining it.\n",
+          "previous": "",
+          "start": 340
+        },
+        {
+          "current": "export const ownedRustAnchoredValues = ({ inputOwners = true, trackRoots = false } = {}) => `\nstruct OwnedValueStorage<T> { lease: std::rc::Rc<owned_runtime::Lease>, ${trackRoots ? \"root: std::rc::Weak<owned_runtime::Lease>, \" : \"\"}value: T }\n",
+          "previous": "export const ownedRustAnchoredValues = ({ inputOwners = true } = {}) => `\nstruct OwnedValueStorage<T> { lease: std::rc::Rc<owned_runtime::Lease>, value: T }\n",
+          "start": 449
+        },
+        {
+          "current": "${trackRoots ? `        Self::from_anchored(std::rc::Rc::downgrade(&lease), lease, value)\n    }\n    pub(crate) fn owned_root(&self) -> Result<std::rc::Weak<owned_runtime::Lease>, Error> {\n        Ok(self.storage.as_ref().ok_or(Error::Closed)?.root.clone())\n    }\n    pub(crate) fn from_anchored(root: std::rc::Weak<owned_runtime::Lease>, lease: std::rc::Rc<owned_runtime::Lease>, value: T) -> Result<Self, Error> {\n` : \"\"}\\\n",
+          "previous": "",
+          "start": 892
+        },
+        {
+          "current": "        Ok(Self { storage: Some(std::rc::Rc::new(OwnedValueStorage { lease, ${trackRoots ? \"root, \" : \"\"}value })) })\n",
+          "previous": "        Ok(Self { storage: Some(std::rc::Rc::new(OwnedValueStorage { lease, value })) })\n",
+          "start": 1342
+        }
+      ],
+      "path": "src/backends/rust/owned-borrows.mjs",
+      "previousSha256": "85801f4fe508c2983a57034f9bb09f524879f59f7f144ee07bae665813e904ac"
+    },
+    {
+      "currentSha256": "6aa41216f0fc29a14d561f9edbe71dffb4037b6cb22d4df8eed80d1fce5fd3b7",
+      "edits": [
+        {
+          "current": "import { editorOverview } from \"../../binding-ir/editor-docs.mjs\";\nimport { rustNames, rustDoc } from \"./checked.mjs\";\nimport { reserved } from \"./owned-values.mjs\";\n",
+          "previous": "",
+          "start": 246
+        },
+        {
+          "current": "\tconst raw = [], helpers = [], traits = [], publicCalls = [], nativeEntries = [], checks = [];\n\tconst declarations = new Map(ir.declarations.map(d => [d.id, d]));\n\tconst editor = (item, offset) => {\n\t\tconst declaration = declarations.get(item.id);\n\t\tif(!declaration) return null;\n\t\tconst names = rustNames(declaration, reserved);\n\t\tif(!names) return null;\n\t\tif(names.length !== item.parameters.length) throw new TypeError(\"Rust parameter count differs for \" + item.id);\n\t\tif(offset && item.receiver === 0) names[0] = \"self\";\n\t\tconst lines = editorOverview(ir, declaration, names);\n\t\tif(item.anchor !== undefined)\n\t\t\tlines.push(\"\", \"The result borrows from \" + names[item.anchor] + \". Transferring that owner or closing its last handle invalidates the result.\"\n\t\t\t\t, \"Use retain() before then to keep an independent handle.\");\n\t\tif(item.transfers?.length)\n\t\t\tlines.push(\"\", \"Once Lean receives \" + item.transfers.map(i => names[i]).join(\" and \") + \", all handles sharing those owners close.\"\n\t\t\t\t, \"If validation fails before the transfer, the original handles remain usable.\");\n\t\treturn { names, docs: lines.map(rustDoc) };\n\t};\n",
+          "previous": "\tconst raw = [], helpers = [], traits = [], publicCalls = [], nativeEntries = [];\n",
+          "start": 3589
+        },
+        {
+          "current": "\t\tconst info = editor(item, offset);\n\t\tconst name = i => info?.names[i] ?? \"a\" + i;\n",
+          "previous": "",
+          "start": 5744
+        },
+        {
+          "current": "\t\tconst input = (node, i) => wrapped[i] ? `Value<${node.hostName}>` : node.input;\n\t\tconst type = (node, i, internal, check) => {\n\t\t\tif(records[i]) return check ? records[i].argType.replace(/^&mut /u, \"&\") : records[i].argType;\n\t\t\tif(host[i]) return (check ? \"&\" : \"\") + \"F\" + i;\n\t\t\tconst borrow = item.transfers?.includes(i) && !check ? \"&mut \" : internal || !node.scalar ? \"&\" : \"\";\n\t\t\treturn borrow + input(node, i);\n\t\t};\n\t\tconst list = (internal, check) => slots.map(({node, index}) => {\n\t\t\tconst param = internal ? (host[index] && !check ? \"mut \" : \"\") + \"a\" + index : name(index);\n\t\t\treturn param + \": \" + type(node, index, internal, check);\n\t\t}).join(\", \");\n\t\treturn { params, host, wrapped, records, info\n",
+          "previous": "\t\treturn { params, host, wrapped, records\n",
+          "start": 6547
+        },
+        {
+          "current": "\t\t\t, publicParams: list(false, false), privateParams: list(true, false)\n\t\t\t, checkParams: list(false, true), checkSlots: list(true, true)\n\t\t\t, arguments: slots.map(({ node, index }) => (!host[index] && node.scalar ? \"&\" : \"\") + name(index)).join(\", \") };\n",
+          "previous": "\t\t\t, publicParams: slots.map(({ node, index }) => `a${index}: ${records[index]?.argType ?? (host[index] ? `F${index}` : `${item.transfers?.includes(index) ? \"&mut \" : node.scalar ? \"\" : \"&\"}${wrapped[index] ? `Value<${node.hostName}>` : node.input}`)}`).join(\", \")\n\t\t\t, privateParams: slots.map(({ node, index }) => `${host[index] ? \"mut \" : \"\"}a${index}: ${records[index]?.argType ?? (host[index] ? `F${index}` : `&${item.transfers?.includes(index) ? \"mut \" : \"\"}${wrapped[index] ? `Value<${node.hostName}>` : node.input}`)}`).join(\", \")\n\t\t\t, arguments: slots.map(({ node, index }) => `${!host[index] && node.scalar ? \"&\" : \"\"}a${index}`).join(\", \") };\n",
+          "start": 7321
+        },
+        {
+          "current": "\t\tconst rooted = conversions.trackRoots && item.anchor !== undefined;\n\t\tconst validate = check => [\n\t\t\t\"    let state = current_state()?;\"\n\t\t\t, `    let ${sig.params.length ? \"mut \" : \"\"}budget = OwnedBudget::new();`\n\t\t\t, ...rooted && (!check || moving.length) ? [`    let root = a${item.anchor}.owned_root()?;`] : []\n\t\t\t, ...sig.wrapped.flatMap((wrapped, i) => wrapped ? [\n\t\t\t\tcheck && item.anchor === i ? `    a${i}.lease(&state)?;` : `    let owner${i} = a${i}.lease(&state)?;`\n\t\t\t\t, `    let a${i} = a${i}.get()?;`] : [])\n\t\t\t, ...sig.params.flatMap((param, i) => sig.records[i]?.check ?? [sig.host[i]\n\t\t\t\t? `    owned_check_callback${param.index}(${check ? \"\" : \"&\"}a${i}, &mut budget, &state)?;`\n\t\t\t\t: `    owned_check${param.index}(a${i}, 0, &mut budget, &state)?;`])\n\t\t];\n\t\tconst collect = moving.length ? [\n\t\t\t`    let mut moves = OwnedInputTransfers::new(Rc::clone(&state), ${moving.length})?;`\n\t\t\t, ...moving.map((parameter, group) => wholeOwners ? `    moves.add(Rc::clone(&owner${parameter}), ${group})?;` : `    owned_move_leases${sig.params[parameter].index}(a${parameter}, 0, &mut moves, ${group})?;`)\n\t\t] : [];\n\t\t// A dry run never creates native snapshots, arms a move, or invokes a callback.\n\t\tif(sig.info && (c.functions.includes(item) || item.hostRecordSlots) && sig.params.length)\n\t\t{\n\t\t\tconst name = item.cName.slice(c.prefix.length + 1);\n\t\t\thelpers.push(`pub(crate) fn owned_validate${index}${sig.generic}(${sig.checkSlots}) -> Result<(), Error> {`\n\t\t\t\t, ...validate(true), ...collect\n\t\t\t\t, ...rooted ? moving.map(i => `    if root.ptr_eq(&Rc::downgrade(&owner${i})) { return Err(Error::InvalidArgument); }`) : []\n\t\t\t\t, \"    Ok(())\", \"}\");\n\t\t\tchecks.push(`    /// Check the inputs to [super::${name}] without calling Lean code for the operation or transferring ownership.`\n\t\t\t\t, \"    /// A later call checks ownership again. A successful check does not keep a borrow alive.\"\n\t\t\t\t, `    pub fn ${name}${sig.generic}(${sig.checkParams}) -> Result<(), Error> {`\n\t\t\t\t, `        super::owned_values::owned_validate${index}(${sig.arguments})`, \"    }\");\n\t\t}\n",
+          "previous": "",
+          "start": 16555
+        },
+        {
+          "current": "\t\t\t, ...validate(false)\n",
+          "previous": "\t\t\t, \"    let state = current_state()?;\", `    let ${sig.params.length ? \"mut \" : \"\"}budget = OwnedBudget::new();`\n\t\t\t, ...sig.wrapped.flatMap((wrapped, i) => wrapped ? [`    let owner${i} = a${i}.lease(&state)?;`, `    let a${i} = a${i}.get()?;`] : [])\n\t\t\t, ...sig.params.flatMap((param, i) => sig.records[i]?.check ?? [`    ${sig.host[i] ? `owned_check_callback${param.index}(&a${i}, &mut budget, &state)?;` : `owned_check${param.index}(a${i}, 0, &mut budget, &state)?;`}`])\n",
+          "start": 18758
+        },
+        {
+          "current": "\t\tif(moving.length) helpers.push(...collect\n",
+          "previous": "\t\tif(moving.length) helpers.push(`    let mut moves = OwnedInputTransfers::new(Rc::clone(&state), ${moving.length})?;`\n\t\t\t, ...moving.map((parameter, group) => wholeOwners ? `    moves.add(Rc::clone(&owner${parameter}), ${group})?;` : `    owned_move_leases${sig.params[parameter].index}(a${parameter}, 0, &mut moves, ${group})?;`)\n",
+          "start": 19404
+        },
+        {
+          "current": "\t\t\t\t, rooted ? \"    owned_checkpoint()?; Value::from_anchored(root, output.hold()?, value)\" : \"    owned_checkpoint()?; Value::from_owned(output.hold()?, value)\"] : [`    unsafe { owned_from${result.index}(&raw, 0, &mut result_scope, &mut output) }`], \"}\");\n\t\tif(c.functions.includes(item) || item.hostRecordSlots) publicCalls.push(...sig.info?.docs ?? [], `pub fn ${item.cName.slice(c.prefix.length + 1)}${sig.generic}(${sig.publicParams}) -> Result<${returnType(item)}, Error> {`\n",
+          "previous": "\t\t\t\t, \"    owned_checkpoint()?; Value::from_owned(output.hold()?, value)\"] : [`    unsafe { owned_from${result.index}(&raw, 0, &mut result_scope, &mut output) }`], \"}\");\n\t\tif(c.functions.includes(item) || item.hostRecordSlots) publicCalls.push(`pub fn ${item.cName.slice(c.prefix.length + 1)}${sig.generic}(${sig.publicParams}) -> Result<${returnType(item)}, Error> {`\n",
+          "start": 21156
+        },
+        {
+          "current": "\t\t\tpublicCalls.push(...sig.info?.docs ?? [], \"/// Accepts a Rust closure and infers the type of its incoming Lean function.\"\n",
+          "previous": "\t\t\tpublicCalls.push(\"/// Accepts a Rust closure and infers the type of its incoming Lean function.\"\n",
+          "start": 22081
+        },
+        {
+          "current": "\t\tif([\"close\", \"is_closed\", \"get\", \"retain\", \"try_equal\", \"same_identity\", \"lease\", \"from_owned\", \"raw\", \"transfer_lease\", \"call\", \"owned_root\", \"from_anchored\"].includes(name))\n",
+          "previous": "\t\tif([\"close\", \"is_closed\", \"get\", \"retain\", \"try_equal\", \"same_identity\", \"lease\", \"from_owned\", \"raw\", \"transfer_lease\", \"call\"].includes(name))\n",
+          "start": 25243
+        },
+        {
+          "current": "\t\t\tpublicCalls.push(`impl ${owner.type} {`, ...sig.info?.docs.map(line => \"    \" + line) ?? []\n",
+          "previous": "\t\t\tpublicCalls.push(`impl ${owner.type} {`\n",
+          "start": 25790
+        },
+        {
+          "current": "\t\t, ...traits, ...publicCalls\n\t\t, ...checks.length ? [\"/// Check inputs without transferring ownership.\", \"pub mod checked {\", \"    use super::*;\", ...checks, \"}\"] : []\n\t\t, \"\"].join(\"\\n\");\n",
+          "previous": "\t\t, ...traits, ...publicCalls, \"\"].join(\"\\n\");\n",
+          "start": 26716
+        }
+      ],
+      "path": "src/backends/rust/owned-callables.mjs",
+      "previousSha256": "f43fc7f38fac6515082480a9630db33a88a5335e62edfcaae030e47c01049bf7"
+    },
+    {
+      "currentSha256": "d80db21703adac52462b79f79923ec6b78d65d64ad4d33eff240c9eac433151c",
+      "edits": [
+        {
+          "current": "import { parameterNamesKey } from \"../../binding-ir/public-parameters.mjs\";\n",
+          "previous": "",
+          "start": 503
+        },
+        {
+          "current": "export const reserved = new Set([...keywords, ...\"std num_bigint owned_runtime owned_values Error Resource Result Ok Err Vec String BigUint BigInt Sign Option Some None Box Drop Copy Clone Send Sync Default WithRecovery with_recovery bool u8 u16 u32 u64 u128 i8 i16 i32 i64 i128 f32 f64 str usize isize char\".split(\" \")]);\n",
+          "previous": "const reserved = new Set([...keywords, ...\"std num_bigint owned_runtime owned_values Error Resource Result Ok Err Vec String BigUint BigInt Sign Option Some None Box Drop Copy Clone Send Sync Default WithRecovery with_recovery bool u8 u16 u32 u64 u128 i8 i16 i32 i64 i128 f32 f64 str usize isize char\".split(\" \")]);\n",
+          "start": 911
+        },
+        {
+          "current": "\tconst trackRoots = c.functions.some(fn => fn.anchor !== undefined && fn.transfers?.length\n\t\t&& ir.declarations.find(d => d.id === fn.id)?.source.extensions[parameterNamesKey]);\n",
+          "previous": "",
+          "start": 6119
+        },
+        {
+          "current": "\t\t, ...wholeOwners ? [ownedRustAnchoredValues({ trackRoots, inputOwners: anchors || c.functions.some(item => item.transfers?.length) })] : []\n",
+          "previous": "\t\t, ...wholeOwners ? [ownedRustAnchoredValues({ inputOwners: anchors || c.functions.some(item => item.transfers?.length) })] : []\n",
+          "start": 6527
+        },
+        {
+          "current": "\treturn { c, layout, source: lines.join(\"\\n\") + \"\\n\", bigint, trackRoots\n",
+          "previous": "\treturn { c, layout, source: lines.join(\"\\n\") + \"\\n\", bigint\n",
+          "start": 10012
+        }
+      ],
+      "path": "src/backends/rust/owned-values.mjs",
+      "previousSha256": "446231a262cdea11e7961c88c1bd6e4d7ed52c9556bc66700f88c2b873ee4286"
+    },
+    {
       "currentSha256": "f6be1f37cda269549730d9ae853ccb6abc7623d8791c9efe987f51ad87811500",
       "edits": [
         {
@@ -13400,6 +13541,30 @@
       ],
       "path": "tests/owned-php-borrows.test.mjs",
       "previousSha256": "780e5f9dbe19880dfc031668eb2c10fb3f88e9a10d8bdf7946b7fa9ec3bc16db"
+    },
+    {
+      "currentSha256": "860f52a12e6aff8d0a23035a9341f52b8ced51696a992d63236c3b601d1dd771",
+      "edits": [
+        {
+          "current": "test(\"Rust ownership preflight uses public names without arming a transfer or invoking the operation\", () => {\n\tconst ir = ownedRustBorrowReviewedIr();\n\tfor(const fn of ir.declarations)\n\t\tfn.source.extensions[\"lean-lang.org/parameter-names\"] = fn.parameters.map(site => site.name);\n\tconst mixed = ir.declarations.find(fn => fn.name === \"mixedTicket\");\n\tmixed.source.extensions[\"lean-lang.org/parameter-names\"] = [\"owner\", \"consumed\"];\n\tconst generated = generateOwnedRustCallables(ir, { transferredInputs: true, anchoredResults: true });\n\tassert.match(generated.apiSource, /mixed_ticket\\(owner: &Value<Ticket>, consumed: &mut Value<Ticket>\\)/u);\n\tassert.match(generated.apiSource, /mixed_ticket\\(owner: &Value<Ticket>, consumed: &Value<Ticket>\\)/u);\n\tassert.match(generated.apiSource, /The result borrows from owner/u);\n\tassert.match(generated.apiSource, /Once Lean receives consumed/u);\n\tconst index = generated.c.functions.findIndex(fn => fn.id === mixed.id);\n\tconst check = generated.source.split(\"pub(crate) fn owned_validate\" + index + \"(\")[1].split(\"\\n}\")[0];\n\tassert.match(check, /root\\.ptr_eq\\(&Rc::downgrade\\(&owner1\\)\\)/u);\n\tassert.match(check, /moves\\.add/u);\n\tassert.doesNotMatch(check, /moves\\.arm|owned_native|owned_invoke/u);\n});\n\n",
+          "previous": "",
+          "start": 1026
+        }
+      ],
+      "path": "tests/owned-rust-borrows.test.mjs",
+      "previousSha256": "0517a5c1d0dab67372a17bba8bd3a09334506d891c8bcce3738c29e5c4bbaf87"
+    },
+    {
+      "currentSha256": "cc05382edbf7b15647c5ed0fca469142574b8a86aa4fd2b7810c6b728582299d",
+      "edits": [
+        {
+          "current": "test(\"Rust receiver docs distinguish self from an argument that owns the result\", () => {\n\tconst ir = ownedRustReceiverReviewedIr();\n\tfor(const fn of ir.declarations.filter(item => item.receiver))\n\t\tfn.source.extensions[\"lean-lang.org/parameter-names\"] = [\"ticket\", ...fn.parameters.map(p => p.name)];\n\tconst { apiSource } = generateOwnedRustPackage(ir, null, {}, capabilities);\n\tassert.match(apiSource, /The result borrows from ticket\\.[^\\n]*\\n\\/\\/\\/ [^\\n]*\\npub fn retain_ticket\\(ticket:/u);\n\tassert.match(apiSource, /The result borrows from self\\.[^\\n]*\\n {4}\\/\\/\\/ [^\\n]*\\n {4}pub fn retain_ticket\\(&self\\)/u);\n\tassert.match(apiSource, /The result borrows from owner1\\.[^\\n]*\\n {4}\\/\\/\\/ [^\\n]*\\n {4}pub fn choose_ticket\\(&self, owner1:/u);\n});\n\n",
+          "previous": "",
+          "start": 1214
+        }
+      ],
+      "path": "tests/owned-rust-receivers.test.mjs",
+      "previousSha256": "b2b28cd304e76e72763168033c95cc6f651c99c8ea48353e680d74f22961e632"
     },
     {
       "currentSha256": "5211d045ed672967e68a5d25b33b2546c9a90e934ccccd41f8b71d6a3b19126c",

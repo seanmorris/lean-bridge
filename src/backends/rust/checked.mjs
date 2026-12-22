@@ -10,6 +10,24 @@ const prose = line => line.trim().replace(/[\\`*_[\]<>#|~!]/gu, "\\$&");
 const typeName = field => field.split("_").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join("") + "Input";
 
 /**
+ * Escape Rust keywords before assigning collision suffixes to public parameters.
+ *
+ * @param declaration - Compiler-checked export.
+ * @param reserved - Rust keywords and generated names.
+ */
+export const rustNames = (declaration, reserved) => publicParameterNames(declaration, raw => {
+	const id = raw.replace(/[^a-zA-Z0-9_]/gu, "_").replace(/^(?=\d|_$)/u, "p_");
+	return reserved.has(id) || id === "super" || id === "checked" ? id + "_" : id;
+});
+
+/**
+ * Render a single line of Rustdoc, keeping authored Markdown literal.
+ *
+ * @param line - One line of prose.
+ */
+export const rustDoc = line => "///" + (line.trim() ? " " + prose(line) : "");
+
+/**
  * Use authenticated binders only in public signatures. C transport names stay positional.
  *
  * @param model - Copied Rust model.
@@ -19,10 +37,7 @@ const typeName = field => field.split("_").map(word => word.charAt(0).toUpperCas
 export function rustEditor(model, fn, reserved)
 {
 	const declaration = fn.declaration;
-	const names = publicParameterNames(declaration, raw => {
-		const id = raw.replace(/[^a-zA-Z0-9_]/gu, "_").replace(/^(?=\d|_$)/u, "p_");
-		return reserved.has(id) || id === "super" || id === "checked" ? id + "_" : id;
-	});
+	const names = rustNames(declaration, reserved);
 	const legacy = "/// Lean export: " + declaration.id + ".\n";
 	if(!names && (fn.parameters.length || !model.ir.declarations.some(d => d.source.extensions[parameterNamesKey])))
 		return { names: fn.parameters.map(p => p.name), docs: legacy, legacy: true };
@@ -37,7 +52,7 @@ export function rustEditor(model, fn, reserved)
 	for(const fact of nativeFinBoundPaths(rules?.result ?? null, "result", true, slots))
 		lines.push("", fact.replace(" < ", " is below ") + ".");
 	if(callable) lines.push("", "Callbacks run on this thread. A callback error stops the call. Close returned closures or let them drop.");
-	const docs = lines.map(line => "///" + (line.trim() ? " " + prose(line) : "") + "\n").join("");
+	const docs = lines.map(rustDoc).join("\n") + "\n";
 	if(!symbol) return { names: slots, docs };
 	const type = typeName(fn.field);
 	return { names: slots, symbol, type, docs: docs + "///\n/// To check the inputs before calling, use [`checked::" + type + "::try_new`].\n" };
