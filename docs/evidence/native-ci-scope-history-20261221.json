@@ -828,7 +828,7 @@
       "previousSha256": "532ed2b1d2bae8f4c4d01b1ed97eb9349feac6078bf87289c50ba0f44bbba33c"
     },
     {
-      "currentSha256": "af61ef275cca76f24e5056a968dff843cb57c8abfae095a878aed1e2615e9825",
+      "currentSha256": "8014f5a284e408e13575fb42d8054356d6508f7b149ac3e164bac17710784e5a",
       "edits": [
         {
           "current": "### Read a function signature in your editor\n\nIn the native `lean-bridge/onboarding-small` example, hover over `add` or open\n`vendor/lean-bridge/onboarding-small/src/Api.php`. The PHPDoc shows the\nauthor’s description, the Lean source location, and the rule for each input:\nboth numbers must be nonnegative. PHP calls the arguments `$left` and `$right`,\nso you can pass them by name in either order.\n\n```php\n<?php\nrequire __DIR__ . '/vendor/autoload.php';\n\nuse Brick\\Math\\BigInteger;\nuse function LeanOnboardingSmall\\add;\n\necho add(right: BigInteger::of(22), left: BigInteger::of(20)); // 42\n```\n\n`BigInteger` stores integers larger than PHP’s built-in `int`. Passing\n`20` instead of `BigInteger::of(20)` raises a `TypeError` that names `$left`.\nA negative `BigInteger` has the right PHP type but falls outside Lean’s `Nat`,\nso the call raises a `ValueError`. Both checks apply even when strict typing is off.\n\nWhen upgrading, check the installed signature before using named arguments.\nOlder packages may call these parameters `$arg0` and `$arg1`. Positional calls\nwork with both spellings. A `mixed` parameter can still require a specific\ntype: for example, `is_empty` checks for a string so that PHP won’t convert `0` to `\"0\"`.\n\n### Check an interval before calculating its width\n\nIn the native PHP example, an `Interval` holds two numbers. Creating it checks\nthat each endpoint is a natural number. It doesn’t check their order. For\nexample, `10` and `3` are both natural numbers, but an interval starting at\n`10` can’t end at `3`.\n\nThe ordinary `width($interval)` call checks the order and throws a\n`LeanBridgeError` if the interval is reversed. If you want to show a form error\nbefore calculating the width, use the same package’s `Checked` namespace:\n\n```php\n<?php\nrequire __DIR__ . '/vendor/autoload.php';\n\nuse Brick\\Math\\BigInteger;\nuse LeanIntervals\\{Interval, LeanBridgeError};\nuse LeanIntervals\\Checked\\WidthInput;\n\n$interval = new Interval(BigInteger::of(10), BigInteger::of(3));\n$input = WidthInput::tryCreate($interval);\n\nif ($input instanceof LeanBridgeError) {\n    echo $input->issue['code']; // interval.reversed\n    return;\n}\n\necho $input->run(); // Change the endpoints to 3 and 10 to get 7.\n```\n\n`tryCreate` returns the rejection only when Lean rejects the input. Passing a\nstring instead of an `Interval` still throws a `TypeError`. Use `create` if you\nwant a rejected interval to throw, too.\n\nFor a single reversed interval, `$input->issue['path']` is `['hi']`. For\n`WidthsInput::tryCreate($rows)`, a path of `[1, 2, 'hi']` points to the upper\nendpoint of the third interval in the second row. Both indexes start at zero.\nYour application supplies the wording shown to the user.\n\nOn success, `run()` uses the saved inputs even if you change the original rows.\nIt checks them again when calling Lean. The [installed examples](../integrations/guarantees/consumers/README.md#check-intervals-with-native-php)\ncover the ordinary and reviewed native FFI packages. Check your package for\nthe `Checked` namespace before using it with another transport.\n\n### Check a callback before passing it to Lean\n\nSuppose a PHP function has to return a positive integer. You can check a\nfallback value right away. You can’t check the function’s reply until the\nfunction runs. The native FFI example separates those two decisions:\n\n```php\n<?php\nrequire __DIR__ . '/vendor/autoload.php';\n\nuse Brick\\Math\\BigInteger;\nuse LeanCallbacksubtypes\\LeanBridgeError;\nuse LeanCallbacksubtypes\\Checked\\CallHostInput;\nuse function LeanCallbacksubtypes\\with_recovery;\n\n$reply = fn(BigInteger $value) => BigInteger::zero();\n$input = CallHostInput::tryCreate(with_recovery($reply, BigInteger::one()));\nif ($input instanceof LeanBridgeError) {\n    echo $input->issue['code']; // A zero fallback gives validation.callback.recovery.\n    return;\n}\n\ntry {\n    $input->run(); // This is the first time PHP calls $reply.\n} catch (LeanBridgeError $error) {\n    if ($error->issue === null) throw $error;\n    echo $error->issue['code']; // validation.callback.result\n}\n```\n\nLean uses the fallback to finish the failed call. PHP reports the rejection\ninstead of returning the fallback as a successful result. If your function\nthrows, you get the original exception. Change the reply to `$value->plus(1)`\nto make this example return `2`.\n\nFor a function returned by Lean, `validation.closure.argument` identifies\nan input that failed its Lean check. For example, `argument: 0` and\n`path: [1, 'value']` point to the `Some` value at index 1 of\nthe first argument. [Run the installed PHP examples](../integrations/guarantees/consumers/README.md#check-callbacks-with-native-php).\n\n",
@@ -839,6 +839,11 @@
           "current": "Look at the PHPDoc before you pass a ticket to a function. In the\n[borrowing example](../integrations/guarantees/consumers/README.md#check-native-php-ownership),\n`retain_ticket` returns a view of `$ticket`. Closing the ticket closes that\nview too. To keep a separate handle, call `$ticket->retain()` before passing\nthe original to `transfer_ticket`. Assigning `$alias = $ticket` gives the same\nobject a second name, so both names stop working after the transfer.\n\n",
           "previous": "",
           "start": 50863
+        },
+        {
+          "current": "Pass an integer to `makeAdder(base: 2)`. The string `\"2\"` raises `TypeError` even if your file doesn’t enable strict typing. The same rule applies when you call the returned function. If `$adder(value: \"40\")` fails, you can still call `$adder(value: 40)` and get `42`.\n\nWhy does the generated PHP source say `mixed` when your editor shows `int`? In a file without strict typing, PHP can turn a numeric string into an integer before a function sees it. The wrapper keeps the original value until it can check the type and range. PHPDoc and the editor stub describe the required input.\n\nCallback exceptions cross back to the PHP caller. Catch errors at your application boundary and keep cleanup in `finally`.\n",
+          "previous": "Generated validators reject incorrect PHP types and out-of-range values. Callback exceptions cross back to the PHP caller. Catch errors at your application boundary and keep cleanup in `finally`.\n",
+          "start": 115274
         }
       ],
       "path": "docs/php.md",
@@ -896,7 +901,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "7130aca30870c8a46fa8a37d73845ce456a53b28a264398e4d379e3f21390871",
+      "currentSha256": "9eaca69332bc93fcf6fd8fff9111170fa434b603b0b710e7dead7e1f4e178332",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -969,7 +974,7 @@
           "start": 44076
         },
         {
-          "current": "          \"sha256\": \"af61ef275cca76f24e5056a968dff843cb57c8abfae095a878aed1e2615e9825\"\n",
+          "current": "          \"sha256\": \"8014f5a284e408e13575fb42d8054356d6508f7b149ac3e164bac17710784e5a\"\n",
           "previous": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
           "start": 49941
         },
@@ -1314,7 +1319,7 @@
           "start": 181658
         },
         {
-          "current": "          \"sha256\": \"af61ef275cca76f24e5056a968dff843cb57c8abfae095a878aed1e2615e9825\"\n",
+          "current": "          \"sha256\": \"8014f5a284e408e13575fb42d8054356d6508f7b149ac3e164bac17710784e5a\"\n",
           "previous": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
           "start": 182153
         },
@@ -1374,7 +1379,7 @@
           "start": 196553
         },
         {
-          "current": "          \"sha256\": \"af61ef275cca76f24e5056a968dff843cb57c8abfae095a878aed1e2615e9825\"\n",
+          "current": "          \"sha256\": \"8014f5a284e408e13575fb42d8054356d6508f7b149ac3e164bac17710784e5a\"\n",
           "previous": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
           "start": 197052
         },
@@ -1659,6 +1664,11 @@
           "start": 300635
         },
         {
+          "current": "          \"sha256\": \"4b7f257d91be968e4c1d66974b776e1950355158f259aaffd60c5f2fa41fa7b4\"\n",
+          "previous": "          \"sha256\": \"5ba2c2f86c81db1435cfc0c7b78844312f3d0b4164056809f58899ac0ff7f797\"\n",
+          "start": 300960
+        },
+        {
           "current": "          \"sha256\": \"1818242f1aed9143edb7c223d1e99becc2a70a99aec6c4ca6dfe9c6516b8c8b3\"\n",
           "previous": "          \"sha256\": \"46f9428900f9a81c536f3d46accb633838d2778e43e62b5f78f84dafeeecc502\"\n",
           "start": 305205
@@ -1907,6 +1917,11 @@
           "current": "          \"sha256\": \"9ac76e1d2f995d94b50fde3dd955a4f4117e7f7d15ed69a340b00d234c5aabd6\"\n",
           "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
           "start": 403205
+        },
+        {
+          "current": "          \"sha256\": \"4b7f257d91be968e4c1d66974b776e1950355158f259aaffd60c5f2fa41fa7b4\"\n",
+          "previous": "          \"sha256\": \"5ba2c2f86c81db1435cfc0c7b78844312f3d0b4164056809f58899ac0ff7f797\"\n",
+          "start": 403364
         },
         {
           "current": "          \"sha256\": \"1818242f1aed9143edb7c223d1e99becc2a70a99aec6c4ca6dfe9c6516b8c8b3\"\n",
@@ -2279,6 +2294,11 @@
           "start": 497034
         },
         {
+          "current": "          \"sha256\": \"4b7f257d91be968e4c1d66974b776e1950355158f259aaffd60c5f2fa41fa7b4\"\n",
+          "previous": "          \"sha256\": \"5ba2c2f86c81db1435cfc0c7b78844312f3d0b4164056809f58899ac0ff7f797\"\n",
+          "start": 497355
+        },
+        {
           "current": "          \"sha256\": \"1818242f1aed9143edb7c223d1e99becc2a70a99aec6c4ca6dfe9c6516b8c8b3\"\n",
           "previous": "          \"sha256\": \"46f9428900f9a81c536f3d46accb633838d2778e43e62b5f78f84dafeeecc502\"\n",
           "start": 500859
@@ -2332,6 +2352,11 @@
           "current": "          \"sha256\": \"9ac76e1d2f995d94b50fde3dd955a4f4117e7f7d15ed69a340b00d234c5aabd6\"\n",
           "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
           "start": 506723
+        },
+        {
+          "current": "          \"sha256\": \"4b7f257d91be968e4c1d66974b776e1950355158f259aaffd60c5f2fa41fa7b4\"\n",
+          "previous": "          \"sha256\": \"5ba2c2f86c81db1435cfc0c7b78844312f3d0b4164056809f58899ac0ff7f797\"\n",
+          "start": 507044
         },
         {
           "current": "          \"sha256\": \"1818242f1aed9143edb7c223d1e99becc2a70a99aec6c4ca6dfe9c6516b8c8b3\"\n",
@@ -3159,6 +3184,11 @@
           "start": 719073
         },
         {
+          "current": "          \"sha256\": \"4b7f257d91be968e4c1d66974b776e1950355158f259aaffd60c5f2fa41fa7b4\"\n",
+          "previous": "          \"sha256\": \"5ba2c2f86c81db1435cfc0c7b78844312f3d0b4164056809f58899ac0ff7f797\"\n",
+          "start": 719561
+        },
+        {
           "current": "          \"sha256\": \"1818242f1aed9143edb7c223d1e99becc2a70a99aec6c4ca6dfe9c6516b8c8b3\"\n",
           "previous": "          \"sha256\": \"46f9428900f9a81c536f3d46accb633838d2778e43e62b5f78f84dafeeecc502\"\n",
           "start": 721689
@@ -3399,6 +3429,11 @@
           "start": 877349
         },
         {
+          "current": "          \"sha256\": \"4b7f257d91be968e4c1d66974b776e1950355158f259aaffd60c5f2fa41fa7b4\"\n",
+          "previous": "          \"sha256\": \"5ba2c2f86c81db1435cfc0c7b78844312f3d0b4164056809f58899ac0ff7f797\"\n",
+          "start": 878313
+        },
+        {
           "current": "          \"sha256\": \"f558bad4771b9ceac8fb5eddfce30c93e93f52c37ecbb40fc8b58ced0920573f\"\n",
           "previous": "          \"sha256\": \"1e16a76a8677eaca28f05e628cb802b2d285fdeb76f7fc0d82f2009a1b7b8302\"\n",
           "start": 878640
@@ -3574,9 +3609,29 @@
           "start": 990919
         },
         {
+          "current": "          \"sha256\": \"4b7f257d91be968e4c1d66974b776e1950355158f259aaffd60c5f2fa41fa7b4\"\n",
+          "previous": "          \"sha256\": \"5ba2c2f86c81db1435cfc0c7b78844312f3d0b4164056809f58899ac0ff7f797\"\n",
+          "start": 996057
+        },
+        {
+          "current": "          \"sha256\": \"a48c939865659a9ca4a467d6bea21fd6bceee58de6b011647fbcb452dafa5df0\"\n",
+          "previous": "          \"sha256\": \"9a1dd814fc162b818f28cd80eed7eefe2870c830aaaba55e491c87130dfd5c52\"\n",
+          "start": 997712
+        },
+        {
+          "current": "          \"sha256\": \"4591be8f4d3da25fba7ecdfe9cae19c3636b145a569fe81a64083103cf6c9cde\"\n",
+          "previous": "          \"sha256\": \"37e7565c90e2258b7ce701c97807afa3e81b694a84f3a15fe299335f3c3557e0\"\n",
+          "start": 998056
+        },
+        {
           "current": "          \"sha256\": \"957b5175ff436913fad8a144b1345a9f50a5044ced63d0fabbf09094618922fa\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 1001480
+        },
+        {
+          "current": "          \"sha256\": \"4b7f257d91be968e4c1d66974b776e1950355158f259aaffd60c5f2fa41fa7b4\"\n",
+          "previous": "          \"sha256\": \"5ba2c2f86c81db1435cfc0c7b78844312f3d0b4164056809f58899ac0ff7f797\"\n",
+          "start": 1002644
         },
         {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
@@ -4007,6 +4062,11 @@
           "current": "          \"sha256\": \"9ac76e1d2f995d94b50fde3dd955a4f4117e7f7d15ed69a340b00d234c5aabd6\"\n",
           "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
           "start": 1151016
+        },
+        {
+          "current": "          \"sha256\": \"4b7f257d91be968e4c1d66974b776e1950355158f259aaffd60c5f2fa41fa7b4\"\n",
+          "previous": "          \"sha256\": \"5ba2c2f86c81db1435cfc0c7b78844312f3d0b4164056809f58899ac0ff7f797\"\n",
+          "start": 1151175
         },
         {
           "current": "          \"sha256\": \"dab345f97257e9f03cabdbce51af7a6883903d62fd0f058a47428c57c8beecab\"\n",
@@ -4474,7 +4534,7 @@
           "start": 1329631
         },
         {
-          "current": "          \"sha256\": \"af61ef275cca76f24e5056a968dff843cb57c8abfae095a878aed1e2615e9825\"\n",
+          "current": "          \"sha256\": \"8014f5a284e408e13575fb42d8054356d6508f7b149ac3e164bac17710784e5a\"\n",
           "previous": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
           "start": 1329931
         },
@@ -4549,7 +4609,7 @@
           "start": 1355479
         },
         {
-          "current": "          \"sha256\": \"af61ef275cca76f24e5056a968dff843cb57c8abfae095a878aed1e2615e9825\"\n",
+          "current": "          \"sha256\": \"8014f5a284e408e13575fb42d8054356d6508f7b149ac3e164bac17710784e5a\"\n",
           "previous": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
           "start": 1355779
         },
@@ -4617,6 +4677,11 @@
           "current": "          \"sha256\": \"9ac76e1d2f995d94b50fde3dd955a4f4117e7f7d15ed69a340b00d234c5aabd6\"\n",
           "previous": "          \"sha256\": \"98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20\"\n",
           "start": 1380110
+        },
+        {
+          "current": "          \"sha256\": \"4b7f257d91be968e4c1d66974b776e1950355158f259aaffd60c5f2fa41fa7b4\"\n",
+          "previous": "          \"sha256\": \"5ba2c2f86c81db1435cfc0c7b78844312f3d0b4164056809f58899ac0ff7f797\"\n",
+          "start": 1380269
         },
         {
           "current": "          \"sha256\": \"dab345f97257e9f03cabdbce51af7a6883903d62fd0f058a47428c57c8beecab\"\n",
@@ -4709,7 +4774,7 @@
           "start": 1428642
         },
         {
-          "current": "          \"sha256\": \"af61ef275cca76f24e5056a968dff843cb57c8abfae095a878aed1e2615e9825\"\n",
+          "current": "          \"sha256\": \"8014f5a284e408e13575fb42d8054356d6508f7b149ac3e164bac17710784e5a\"\n",
           "previous": "          \"sha256\": \"0ee5dd00c93329da0b31ccdb10cbf5d7f18d94bd9060602480e68daf71b95af3\"\n",
           "start": 1429159
         },
@@ -7502,6 +7567,18 @@
       "previousSha256": "42ef30d1c027f6d25e22dc89dc17285d5b92001f588e11388470025821f8e311"
     },
     {
+      "currentSha256": "e450cac4cfaef89fbb732da8dc92f32e9fd393040220b304ca1f505a24db61d2",
+      "edits": [
+        {
+          "current": "\t\trun(\"php\", [\"-r\", \"echo json_encode(['version' => PHP_VERSION, 'versionId' => PHP_VERSION_ID, 'zts' => (int) PHP_ZTS, 'os' => PHP_OS_FAMILY], JSON_THROW_ON_ERROR);\"])\n",
+          "previous": "\t\trun(\"php\", [\"-r\", \"echo json_encode(['version' => PHP_VERSION, 'versionId' => PHP_VERSION_ID, 'zts' => PHP_ZTS, 'os' => PHP_OS_FAMILY], JSON_THROW_ON_ERROR);\"])\n",
+          "start": 4081
+        }
+      ],
+      "path": "scripts/build-php-native-package.mjs",
+      "previousSha256": "9b78f3997b5e9aeb7c37293a458732039db9560873c51ab160b3f88501772af7"
+    },
+    {
       "currentSha256": "bfe034805ef9f4903edee6b17f658491ca7e0c386640e3c65ffadda3db902e9d",
       "edits": [
         {
@@ -7541,6 +7618,28 @@
       ],
       "path": "scripts/lean-bridge.mjs",
       "previousSha256": "555ec05d847fe4b56889b5f6356ff44dc5059fe8aa70e7572faa92a9bbb86b20"
+    },
+    {
+      "currentSha256": "4591be8f4d3da25fba7ecdfe9cae19c3636b145a569fe81a64083103cf6c9cde",
+      "edits": [
+        {
+          "current": "\tconst argumentSource = await readFile(new URL(\"../tests/fixtures/php-strict-arguments.php\", import.meta.url), \"utf8\");\n\tconst argumentChecks = {};\n",
+          "previous": "",
+          "start": 3392
+        },
+        {
+          "current": "\t\tconst probe = async (name, source) => {\n\t\t\tconst file = join(consumer, `${name}-${mode}.php`);\n\t\t\tassert.ok(source.includes(\"declare(strict_types=1);\"));\n\t\t\tawait writeFile(file, source.replace(\"strict_types=1\", `strict_types=${strict}`));\n\t\t\tconst { stdout, stderr } = await run(\"php\", [\n\t\t\t\t\"-n\", \"-d\", `extension=${extension}`, \"-r\"\n\t\t\t\t, `require ${JSON.stringify(join(composerPackage, \"vendor/autoload.php\"))}; echo json_encode(require ${JSON.stringify(file)}, JSON_THROW_ON_ERROR);`\n\t\t\t]);\n\t\t\tassert.equal(stderr, \"\");\n\t\t\treturn JSON.parse(stdout);\n\t\t};\n\t\targumentChecks[mode] = await probe(\"arguments\", argumentSource);\n\t\tassert.deepEqual(argumentChecks[mode], {\n\t\t\trejected: [\"box\", \"enabled\", \"count\", \"label\", \"element\", \"bytes\", \"capture\", \"callback\", \"adder\"]\n\t\t\t, reused: 42\n\t\t});\n\t\tconst report = await probe(\"uint32\", boundarySource);\n",
+          "previous": "\t\tconst boundaryFile = join(consumer, `uint32-${mode}.php`);\n\t\tawait writeFile(boundaryFile, boundarySource.replace(\"strict_types=1\", `strict_types=${strict}`));\n\t\tconst { stdout, stderr } = await run(\"php\", [\n\t\t\t\"-n\", \"-d\", `extension=${extension}`, \"-r\"\n\t\t\t, `require ${JSON.stringify(join(composerPackage, \"vendor/autoload.php\"))}; echo json_encode(require ${JSON.stringify(boundaryFile)}, JSON_THROW_ON_ERROR);`\n\t\t]);\n\t\tassert.equal(stderr, \"\");\n\t\tconst report = JSON.parse(stdout);\n",
+          "start": 3630
+        },
+        {
+          "current": "\tprocess.stdout.write(`${JSON.stringify({ ...result, boundaryChecks, argumentChecks }, null, 2)}\\n`);\n",
+          "previous": "\tprocess.stdout.write(`${JSON.stringify({ ...result, boundaryChecks }, null, 2)}\\n`);\n",
+          "start": 6596
+        }
+      ],
+      "path": "scripts/test-php-native-package-consumer.mjs",
+      "previousSha256": "37e7565c90e2258b7ce701c97807afa3e81b694a84f3a15fe299335f3c3557e0"
     },
     {
       "currentSha256": "944892b3993fe6c9a6dfcff0e05071f4d519b722111716374342cfce7697a7ba",
@@ -8715,6 +8814,53 @@
       ],
       "path": "src/backends/php/copied-values.mjs",
       "previousSha256": "98dd8879932d849bdb5674ddbc77b097c03605b81629160e0aace9e93939ea20"
+    },
+    {
+      "currentSha256": "4b7f257d91be968e4c1d66974b776e1950355158f259aaffd60c5f2fa41fa7b4",
+      "edits": [
+        {
+          "current": "// PHP uses the caller's strict_types setting for scalar parameters. Keep the\n// original value until this file's strict call to Validators; publish the\n// narrower type in PHPDoc and the editor stub.\nconst coercible = type => /^(?:bool|int|float|string)(?:\\|null)?$/u.test(type);\nconst parameterTags = (ir, projection, parameters) => parameters.flatMap(parameter => {\n\tconst ref = resolveAlias(ir, parameter.type);\n\treturn coercible(phpType(projection, ref))\n\t\t? [`@param ${phpDocType(projection, ref)} $${parameter.name}`] : [];\n});\nconst parameterDocs = (ir, projection, parameters) => {\n\tconst tags = parameterTags(ir, projection, parameters);\n\treturn tags.length ? [\"    /**\", ...tags.map(tag => \"     * \" + tag), \"     */\"] : [];\n};\n\nconst parameterCode = (ir, projection, parameter, stub = false) => {\n\tconst declared = phpType(projection, parameter.type, { role: \"parameter\", ownership: parameter.ownership });\n\tconst type = !stub && coercible(declared) ? \"mixed\" : declared;\n",
+          "previous": "const parameterCode = (ir, projection, parameter) => {\n\tconst type = phpType(projection, parameter.type, { role: \"parameter\", ownership: parameter.ownership });\n",
+          "start": 12052
+        },
+        {
+          "current": "    /** @param string $value */\n    public static function fromString(mixed $value): self\n",
+          "previous": "    public static function fromString(string $value): self\n",
+          "start": 28071
+        },
+        {
+          "current": "\tconst parameters = type.fields.map(field => parameterCode(ir, projection, { name: field.name, type: resolveAlias(ir, field.type) }));\n\tlines.push(...parameterDocs(ir, projection, type.fields), `    public function __construct(${parameters.join(\", \")})`, \"    {\");\n",
+          "previous": "\tconst parameters = type.fields.map(field => `${phpType(projection, resolveAlias(ir, field.type))} $${field.name}`);\n\tlines.push(`    public function __construct(${parameters.join(\", \")})`, \"    {\");\n",
+          "start": 30118
+        },
+        {
+          "current": "\tlines.push(...parameterDocs(ir, projection, declaration.parameters), `    public function __construct(${declaration.parameters.map(parameter => parameterCode(ir, projection, parameter)).join(\", \")})`, \"    {\");\n",
+          "previous": "\tlines.push(`    public function __construct(${declaration.parameters.map(parameter => parameterCode(ir, projection, parameter)).join(\", \")})`, \"    {\");\n",
+          "start": 34907
+        },
+        {
+          "current": "\t\tlines.push(...docBlock(method.documentation, parameterTags(ir, projection, method.parameters)), `    public function ${method.name}(${method.parameters.map(parameter => parameterCode(ir, projection, parameter)).join(\", \")}): ${resultType(projection, operation)}`, \"    {\", \"        $this->requireOpen();\");\n",
+          "previous": "\t\tlines.push(...docBlock(method.documentation), `    public function ${method.name}(${method.parameters.map(parameter => parameterCode(ir, projection, parameter)).join(\", \")}): ${resultType(projection, operation)}`, \"    {\", \"        $this->requireOpen();\");\n",
+          "start": 36007
+        },
+        {
+          "current": "\tlines.push(...docBlock(type.documentation), `final class ${type.name}`, \"{\", \"    private Identity $identity;\", \"    private bool $closed;\", \"\", \"    private function __construct()\", \"    {\", \"    }\", \"\", ...parameterDocs(ir, projection, type.callable.parameters), `    public function __invoke(${type.callable.parameters.map(parameter => parameterCode(ir, projection, parameter)).join(\", \")}): ${call.delivery.phpType}`, \"    {\", \"        $this->requireOpen();\");\n",
+          "previous": "\tlines.push(...docBlock(type.documentation), `final class ${type.name}`, \"{\", \"    private Identity $identity;\", \"    private bool $closed;\", \"\", \"    private function __construct()\", \"    {\", \"    }\", \"\", `    public function __invoke(${type.callable.parameters.map(parameter => parameterCode(ir, projection, parameter)).join(\", \")}): ${call.delivery.phpType}`, \"    {\", \"        $this->requireOpen();\");\n",
+          "start": 40064
+        },
+        {
+          "current": "\t\tlines.push(...docBlock(declaration.documentation, parameterTags(ir, projection, declaration.parameters)), `function ${declaration.name}(${declaration.parameters.map(parameter => parameterCode(ir, projection, parameter)).join(\", \")}): ${resultType(projection, operation)}`, \"{\");\n",
+          "previous": "\t\tlines.push(...docBlock(declaration.documentation), `function ${declaration.name}(${declaration.parameters.map(parameter => parameterCode(ir, projection, parameter)).join(\", \")}): ${resultType(projection, operation)}`, \"{\");\n",
+          "start": 42755
+        },
+        {
+          "current": "const stubParameter = (ir, projection, parameter) => parameterCode(ir, projection, parameter, true);\n",
+          "previous": "const stubParameter = (ir, projection, parameter) => parameterCode(ir, projection, parameter);\n",
+          "start": 43565
+        }
+      ],
+      "path": "src/backends/php/generate.mjs",
+      "previousSha256": "5ba2c2f86c81db1435cfc0c7b78844312f3d0b4164056809f58899ac0ff7f797"
     },
     {
       "currentSha256": "28eb99173a83b7a06e123c00cf0b38e12702cfccf542ccce2d53adf829a6e303",
@@ -10791,6 +10937,43 @@
       ],
       "path": "tests/php-collection-contract.test.mjs",
       "previousSha256": "57f0d4b3c0b80d4c0001af06e3310f8c2f6700e8750b5fbb76fb3a817b553e62"
+    },
+    {
+      "currentSha256": "a48c939865659a9ca4a467d6bea21fd6bceee58de6b011647fbcb452dafa5df0",
+      "edits": [
+        {
+          "current": "import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from \"node:fs/promises\";\n",
+          "previous": "import { mkdir, mkdtemp, readdir, rm, writeFile } from \"node:fs/promises\";\n",
+          "start": 188
+        },
+        {
+          "current": "\t\t\t, signature: /__construct\\(mixed \\$value = 9\\)/u\n",
+          "previous": "\t\t\t, signature: /__construct\\(int\\|null \\$value = 9\\)/u\n",
+          "start": 8489
+        },
+        {
+          "current": "\t\t\t, signature: /__construct\\(mixed \\$value = null\\)/u\n",
+          "previous": "\t\t\t, signature: /__construct\\(int\\|null \\$value = null\\)/u\n",
+          "start": 8716
+        },
+        {
+          "current": "\t\tassert.match(generated[\"src/Box.php\"], /__construct\\(mixed \\$value = 9\\)/u);\n",
+          "previous": "\t\tassert.match(generated[\"src/Box.php\"], /__construct\\(int\\|null \\$value = 9\\)/u);\n",
+          "start": 10677
+        },
+        {
+          "current": "\tassert.match(generated[\"src/Box.php\"], /function __construct\\(mixed \\$value = 7\\)/u);\n\tassert.ok(generated[\"src/functions.php\"].includes(\"@param int<0, 4294967295> $base\"));\n\tassert.ok(generated[\"stubs/lean_alpha.php\"].includes(\"function makeAdder(int $base)\"));\n",
+          "previous": "\tassert.match(generated[\"src/Box.php\"], /function __construct\\(int \\$value = 7\\)/u);\n",
+          "start": 14431
+        },
+        {
+          "current": "\tconst source = await readFile(new URL(\"./fixtures/php-strict-arguments.php\", import.meta.url), \"utf8\");\n\tfor(const strict of [0, 1])\n\t{\n\t\tawait writeFile(join(directory, \"arguments.php\"), source.replace(\"strict_types=1\", \"strict_types=\" + strict));\n\t\tconst { stdout } = await run(\"php\", [\"-r\"\n\t\t\t, 'require \"vendor/autoload.php\"; require \"FakeTransport.php\"; LeanAlpha\\\\Internal\\\\Runtime::install(new Test\\\\FakeTransport()); echo json_encode(require \"arguments.php\");'\n\t\t], { cwd: directory });\n\t\tassert.deepEqual(JSON.parse(stdout), {\n\t\t\trejected: [\"box\", \"enabled\", \"count\", \"label\", \"element\", \"bytes\", \"capture\", \"callback\", \"adder\"]\n\t\t\t, reused: 42\n\t\t});\n\t}\n",
+          "previous": "",
+          "start": 16496
+        }
+      ],
+      "path": "tests/php-generator.test.mjs",
+      "previousSha256": "9a1dd814fc162b818f28cd80eed7eefe2870c830aaaba55e491c87130dfd5c52"
     },
     {
       "currentSha256": "5971102065a4d3ff8d078c04224c7a3eb0830c3ee67e5e5042b5f9a8839b0950",

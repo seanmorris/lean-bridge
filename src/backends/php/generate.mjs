@@ -307,8 +307,23 @@ const phpDefault = (ir, projection, value, type) => {
 const parameterDefault = (ir, projection, parameter) => parameter.optional
 	? phpDefault(ir, projection, parameter.default, parameter.type) : null;
 
-const parameterCode = (ir, projection, parameter) => {
-	const type = phpType(projection, parameter.type, { role: "parameter", ownership: parameter.ownership });
+// PHP uses the caller's strict_types setting for scalar parameters. Keep the
+// original value until this file's strict call to Validators; publish the
+// narrower type in PHPDoc and the editor stub.
+const coercible = type => /^(?:bool|int|float|string)(?:\|null)?$/u.test(type);
+const parameterTags = (ir, projection, parameters) => parameters.flatMap(parameter => {
+	const ref = resolveAlias(ir, parameter.type);
+	return coercible(phpType(projection, ref))
+		? [`@param ${phpDocType(projection, ref)} $${parameter.name}`] : [];
+});
+const parameterDocs = (ir, projection, parameters) => {
+	const tags = parameterTags(ir, projection, parameters);
+	return tags.length ? ["    /**", ...tags.map(tag => "     * " + tag), "     */"] : [];
+};
+
+const parameterCode = (ir, projection, parameter, stub = false) => {
+	const declared = phpType(projection, parameter.type, { role: "parameter", ownership: parameter.ownership });
+	const type = !stub && coercible(declared) ? "mixed" : declared;
 	const value = parameterDefault(ir, projection, parameter);
 	return `${value?.omitted ? nullable(type) : type} $${parameter.name}${value ? ` = ${value.signature}` : ""}`;
 };
@@ -684,7 +699,8 @@ final readonly class Bytes implements \\Countable, \\Stringable
     {
     }
 
-    public static function fromString(string $value): self
+    /** @param string $value */
+    public static function fromString(mixed $value): self
     {
         return new self($value);
     }
@@ -747,8 +763,8 @@ const emitRecord = (ir, projection, type, projected) => {
 		lines.push(`    public ${phpType(projection, resolveAlias(ir, field.type))} $${field.name};`);
 	}
 	lines.push("");
-	const parameters = type.fields.map(field => `${phpType(projection, resolveAlias(ir, field.type))} $${field.name}`);
-	lines.push(`    public function __construct(${parameters.join(", ")})`, "    {");
+	const parameters = type.fields.map(field => parameterCode(ir, projection, { name: field.name, type: resolveAlias(ir, field.type) }));
+	lines.push(...parameterDocs(ir, projection, type.fields), `    public function __construct(${parameters.join(", ")})`, "    {");
 	for(const field of type.fields)
 	{
 		const ref = resolveAlias(ir, field.type);
@@ -844,7 +860,7 @@ const emitResource = (ir, projection, type, projected) => {
 	lines.push(...docBlock(type.documentation, propertyTags), `final class ${type.name}`, "{", "    private Identity $identity;", "    private bool $closed;", "");
 	if(!constructor) fail("missing-constructor", `${type.id} has no generated PHP constructor`);
 	const declaration = ir.declarations.find(item => item.id === constructor.id);
-	lines.push(`    public function __construct(${declaration.parameters.map(parameter => parameterCode(ir, projection, parameter)).join(", ")})`, "    {");
+	lines.push(...parameterDocs(ir, projection, declaration.parameters), `    public function __construct(${declaration.parameters.map(parameter => parameterCode(ir, projection, parameter)).join(", ")})`, "    {");
 	emitPhpDefaults(lines, ir, projection, declaration.parameters, "        ");
 	for(const parameter of declaration.parameters)
 	{
@@ -863,7 +879,7 @@ const emitResource = (ir, projection, type, projected) => {
 	for(const operation of operations.filter(item => item.public.kind === "method"))
 	{
 		const method = ir.declarations.find(item => item.id === operation.id);
-		lines.push(...docBlock(method.documentation), `    public function ${method.name}(${method.parameters.map(parameter => parameterCode(ir, projection, parameter)).join(", ")}): ${resultType(projection, operation)}`, "    {", "        $this->requireOpen();");
+		lines.push(...docBlock(method.documentation, parameterTags(ir, projection, method.parameters)), `    public function ${method.name}(${method.parameters.map(parameter => parameterCode(ir, projection, parameter)).join(", ")}): ${resultType(projection, operation)}`, "    {", "        $this->requireOpen();");
 		emitPhpDefaults(lines, ir, projection, method.parameters, "        ");
 		for(const parameter of method.parameters) lines.push(`        Validators::${validatorName(resolveAlias(ir, parameter.type))}($${parameter.name}, ${phpString(`${method.name}.${parameter.name}`)});`);
 		const args = ["$this->identity", ...method.parameters.map(parameter => transportArgument(ir, parameter))];
@@ -954,7 +970,7 @@ const emitCallback = (ir, projection, type) => {
 	const lines = fileHeader(projection.package.namespace, projection.bindingIrSha256, imports);
 	const call = projection.lifecycle.find(operation => operation.kind === "callable-call" && operation.type === type.id);
 	const close = projection.lifecycle.find(operation => operation.kind === "callable-close" && operation.type === type.id);
-	lines.push(...docBlock(type.documentation), `final class ${type.name}`, "{", "    private Identity $identity;", "    private bool $closed;", "", "    private function __construct()", "    {", "    }", "", `    public function __invoke(${type.callable.parameters.map(parameter => parameterCode(ir, projection, parameter)).join(", ")}): ${call.delivery.phpType}`, "    {", "        $this->requireOpen();");
+	lines.push(...docBlock(type.documentation), `final class ${type.name}`, "{", "    private Identity $identity;", "    private bool $closed;", "", "    private function __construct()", "    {", "    }", "", ...parameterDocs(ir, projection, type.callable.parameters), `    public function __invoke(${type.callable.parameters.map(parameter => parameterCode(ir, projection, parameter)).join(", ")}): ${call.delivery.phpType}`, "    {", "        $this->requireOpen();");
 	emitPhpDefaults(lines, ir, projection, type.callable.parameters, "        ");
 	for(const parameter of type.callable.parameters) lines.push(`        Validators::${validatorName(resolveAlias(ir, parameter.type))}($${parameter.name}, ${phpString(`${type.name}.${parameter.name}`)});`);
 	const expression = `Runtime::transport()->${call.transportMethod}($this->identity${type.callable.parameters.length ? ", " : ""}${type.callable.parameters.map(parameter => `$${parameter.name}`).join(", ")})`;
@@ -1011,7 +1027,7 @@ const emitFunctions = (ir, projection) => {
 	for(const operation of projection.operations.filter(item => item.public.kind === "function"))
 	{
 		const declaration = ir.declarations.find(item => item.id === operation.id);
-		lines.push(...docBlock(declaration.documentation), `function ${declaration.name}(${declaration.parameters.map(parameter => parameterCode(ir, projection, parameter)).join(", ")}): ${resultType(projection, operation)}`, "{");
+		lines.push(...docBlock(declaration.documentation, parameterTags(ir, projection, declaration.parameters)), `function ${declaration.name}(${declaration.parameters.map(parameter => parameterCode(ir, projection, parameter)).join(", ")}): ${resultType(projection, operation)}`, "{");
 		emitPhpDefaults(lines, ir, projection, declaration.parameters, "    ");
 		for(const parameter of declaration.parameters) lines.push(`    Validators::${validatorName(resolveAlias(ir, parameter.type))}($${parameter.name}, ${phpString(`${declaration.name}.${parameter.name}`)});`);
 		lines.push(...operationBody(ir, projection, operation, `Runtime::transport()->${operation.transportMethod}(${declaration.parameters.map(parameter => transportArgument(ir, parameter)).join(", ")})`, ""), "}", "");
@@ -1019,7 +1035,7 @@ const emitFunctions = (ir, projection) => {
 	return lines.join("\n");
 };
 
-const stubParameter = (ir, projection, parameter) => parameterCode(ir, projection, parameter);
+const stubParameter = (ir, projection, parameter) => parameterCode(ir, projection, parameter, true);
 
 const emitStub = (ir, projection, support) => {
 	const lines = ["<?php", `// Generated from Binding IR SHA-256 ${projection.bindingIrSha256}.`, `namespace ${projection.package.namespace};`, ""];

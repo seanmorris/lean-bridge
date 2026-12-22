@@ -54,7 +54,9 @@ You can also [check an interval before calculating its width](php.md#check-an-in
 
 The [PHP callback example](php.md#check-a-callback-before-passing-it-to-lean) distinguishes a bad fallback from a bad reply. Checking the fallback doesn’t call your function.
 
-For [PHP resource handles](php.md#consuming-inputs), editor hints identify the argument that keeps a borrowed result alive. The native examples show when an alias stops working and how to keep a ticket with `retain()`. The separate extension and PHP-Wasm checks are still in progress.
+For [PHP resource handles](php.md#consuming-inputs), editor hints identify the argument that keeps a borrowed result alive. The native examples show when an alias stops working and how to keep a ticket with `retain()`.
+
+The [native Alpha extension](php.md#native-php-ownership-and-errors) rejects numeric strings even when a caller disables strict typing. Tests cover constructors, callback inputs, and returned functions. PHP-Wasm has a separate set of checks.
 
 ### Type conversions
 

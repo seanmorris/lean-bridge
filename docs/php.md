@@ -2188,7 +2188,11 @@ The program uses explicit checks, so it fails even when PHP assertions are disab
 
 `Box` owns a Lean resource. `identity()` returns the same PHP wrapper, so closing either reference closes that resource. The returned callable also owns a Lean value. Close both in `finally`; their destructors provide fallback cleanup. Repeated `close()` calls are allowed, and using a closed wrapper raises `LeanAlpha\DisposedResource`.
 
-Generated validators reject incorrect PHP types and out-of-range values. Callback exceptions cross back to the PHP caller. Catch errors at your application boundary and keep cleanup in `finally`.
+Pass an integer to `makeAdder(base: 2)`. The string `"2"` raises `TypeError` even if your file doesn’t enable strict typing. The same rule applies when you call the returned function. If `$adder(value: "40")` fails, you can still call `$adder(value: 40)` and get `42`.
+
+Why does the generated PHP source say `mixed` when your editor shows `int`? In a file without strict typing, PHP can turn a numeric string into an integer before a function sees it. The wrapper keeps the original value until it can check the type and range. PHPDoc and the editor stub describe the required input.
+
+Callback exceptions cross back to the PHP caller. Catch errors at your application boundary and keep cleanup in `finally`.
 
 ### Native PHP troubleshooting
 

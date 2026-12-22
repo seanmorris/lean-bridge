@@ -117,6 +117,26 @@ client in weak and strict mode. The [borrow results](php-borrow-evidence.json)
 and [transfer results](php-transfer-evidence.json) record the archive, public API,
 and exact caller for each run.
 
+## Check the native Alpha extension
+
+Use the PHP CLI, development headers, and Composer from the same build
+environment. Start with an empty output directory.
+
+```sh
+node scripts/build-php-native-package.mjs \
+  --manifest poc/lean-link-spike/bindings/php-native.package.json \
+  --output "$out/alpha-native"
+node integrations/guarantees/consumers/php-extension.mjs "$out/alpha-native"
+```
+
+The [runner](php-extension.mjs) compares the generated PHP, extension, and
+runtime sources to the installed package and checks the release hashes.
+The [caller](../../../tests/fixtures/php-strict-arguments.php) passes the
+wrong types to constructors, a function with a callback, and a returned
+function. It then calls the same returned function with an integer.
+The [results](php-extension-evidence.json) identify the extension, runtime,
+and callers. These tests use the Alpha extension, not the FFI packages above.
+
 ## Run the npm packages in a browser
 
 With the repository’s Playwright browsers and system dependencies installed, run:

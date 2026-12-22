@@ -146,7 +146,7 @@ const normalizeTimes = async (directory, epoch) => {
 
 const observedTarget = async facts => {
 	const [{ stdout: php }, { stdout: phpInclude }, { stdout: architecture }, buildFacts] = await Promise.all([
-		run("php", ["-r", "echo json_encode(['version' => PHP_VERSION, 'versionId' => PHP_VERSION_ID, 'zts' => PHP_ZTS, 'os' => PHP_OS_FAMILY], JSON_THROW_ON_ERROR);"])
+		run("php", ["-r", "echo json_encode(['version' => PHP_VERSION, 'versionId' => PHP_VERSION_ID, 'zts' => (int) PHP_ZTS, 'os' => PHP_OS_FAMILY], JSON_THROW_ON_ERROR);"])
 		, run("php-config", ["--include-dir"])
 		, run("uname", ["-m"])
 		, readFile(join(facts.build_root, "audit/build-facts.txt"), "utf8")
