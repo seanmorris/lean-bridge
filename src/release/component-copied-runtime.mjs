@@ -100,7 +100,7 @@ export const compileComponentCopiedCall = (module, operation, signature, poison,
 	if(version === componentCopiedAbi) for(const type of types) componentArrayShape(type);
 	const codecs = recursive ? types.map(root => compileComponentRecursiveCodec({ schemaVersion: 1, root, types: records }))
 		: types.map(type => compileComponentCopiedCodec(version === componentCopiedAbi ? type : resolveComponentRecordType(type, records, [componentCompoundAbi, componentNominalAbi].includes(version), version === componentNominalAbi)));
-	return args => {
+	return (args, validateOnly = false) => {
 		if(args.length !== signature.parameters.length) throw new TypeError(`Expected ${signature.parameters.length} arguments`);
 		const allocations = [], spans = [], budget = recursive ? createComponentRecursiveBudget() : createComponentCopyBudget();
 		let frame = 0, unsafe = false;
@@ -132,7 +132,7 @@ export const compileComponentCopiedCall = (module, operation, signature, poison,
 			const size = scalarFrameHeaderBytes + scalarSlotBytes * args.length;
 			frame = allocate(size);
 			module.HEAP8.fill(0, frame, frame + size);
-			view().setUint32(frame, version, true);
+			view().setUint32(frame, validateOnly ? version | 0x80000000 : version, true);
 			view().setUint32(frame + 4, size, true);
 			view().setUint32(frame + 12, args.length, true);
 			args.forEach((value, index) => codecs[index].write(module, frame + scalarFrameHeaderBytes + index * scalarSlotBytes, value, allocate, budget));
@@ -141,6 +141,13 @@ export const compileComponentCopiedCall = (module, operation, signature, poison,
 			{ status = operation(frame); }
 			catch(error)
 			{ unsafe = true; poison(); throw error; }
+			// Older side modules reject the marked version without consuming
+			// the frame. A refused probe must not retire unrelated components.
+			if(validateOnly && status === 1 && view().getUint32(frame + 8, true) === 1
+				&& view().getUint32(frame, true) === version + 0x80000000
+				&& view().getUint32(frame + 4, true) === size && view().getUint32(frame + 12, true) === args.length
+				&& !view().getBigUint64(frame + 16, true) && !view().getBigUint64(frame + 24, true))
+				throw new Error("This component must be rebuilt to validate inputs separately");
 			if(view().getUint32(frame, true) !== version || view().getUint32(frame + 4, true) !== size
 				|| view().getUint32(frame + 12, true) !== args.length || view().getUint32(frame + 8, true) !== status){ unsafe = true; poison(); throw new Error("Invalid component copied frame result"); }
 			if(status)
@@ -163,6 +170,13 @@ export const compileComponentCopiedCall = (module, operation, signature, poison,
 			}
 			try
 			{
+				if(validateOnly)
+				{
+					if(view().getUint32(frame + 16, true) !== 0xfffffffd
+						|| view().getUint32(frame + 20, true) || view().getBigUint64(frame + 24, true))
+						throw new Error("Invalid component validation acknowledgment");
+					return;
+				}
 				if(!recursive) return codecs.at(-1).read(module, frame + 16, budget);
 				const receipt = recursiveOutputReceipt(module, frame, spans);
 				const result = codecs.at(-1).readOwned(module, frame + 16, budget, receipt.claim);

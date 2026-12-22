@@ -34,7 +34,9 @@ The role policy pilot passed 18 checks with a freshly installed npm package.
 
 TypeScript now shows [parameter constraints and source locations](javascript-typescript.md#read-the-constraints-in-your-editor) in the editor. The [interval example](concepts/dependent-types.md#the-constructor-keeps-both-endpoints) shows why a proof about the input check differs from a proof about the calculation. Authors can [select theorems for each](lean/existing-package.md#connect-a-theorem-to-an-export). You can now [inspect an npm function offline](concepts/auditable-claims.md#inspect-an-installed-function).
 
-New npm builds can [identify a rejected field](javascript-typescript.md#find-the-rejected-field), even inside nested arrays. The interval example reports the row, column, and endpoint without including the customer’s values. Next we’ll work on reusing validated inputs and bringing editor help to more languages.
+New npm builds can [identify a rejected field](javascript-typescript.md#find-the-rejected-field), even inside nested arrays. The interval example reports the row, column, and endpoint without including the customer’s values.
+
+You can [check copied inputs before calling a function](javascript-typescript.md#check-inputs-before-calling-a-function). We’ve tested intervals, balanced journal entries, and budget splits in installed npm packages. Next we’ll work on inputs that borrow or transfer resources, callbacks, and editor help for more languages.
 
 ### Type conversions
 

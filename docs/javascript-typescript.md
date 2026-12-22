@@ -123,6 +123,32 @@ The package doesn’t include either endpoint in the error. Its `parameters` obj
 
 New npm builds report `validation.rejected` when a checked record’s constructor returns `none` without a [specific label](lean/existing-package.md#name-a-rejected-input). Older packages may have only an error message. Don’t interpret the number 5 in that message as a failed input check. Missing fields, copy limits, and runtime failures need separate handling.
 
+### Check inputs before calling a function
+
+Suppose you want to enable a button only when the user enters a valid interval. Import `width` from the package’s `checked` entry. The regular `width` import still accepts ordinary objects.
+
+```js
+import { width } from "intervals/checked";
+
+const form = { lo: 3n, hi: 10n };
+const result = width.tryCreate(form);
+if (result.ok) {
+  // The user changes the form after you checked it.
+  form.hi = 1n;
+  console.log(width(result.value)); // 7n, using the original endpoints
+} else {
+  console.error(result.error);
+}
+```
+
+`tryCreate` copies and checks the arguments without running `width`. A successful result contains a **token**: an object that lets you call this function with that copy. To use the new form values, check them again. If you prefer an exception on failure, use `width.create(form)`.
+
+The token belongs to one function in one loaded package. You can reuse it, but you can’t copy it, send it to a worker, or pass it to `widths`. Send the original data and check it in the worker instead.
+
+The package checks all arguments together. For example, if the second argument is an index into a list of a given length, the token also keeps that length. When you use the token, Lean can check the original inputs again. A constructor that adjusts an input always starts from the original, never from its own previous result.
+
+This entry is for synchronous functions with constrained, copied inputs. A constraint on the return value alone doesn’t create a checked input. Packages with resources or callbacks use their existing interfaces. If an older compiled component asks for a rebuild, ask the author for a fresh build of the component and its npm archives.
+
 ### Synchronous Lean IO
 
 Install the component normally. Its declared dependency loads the shared

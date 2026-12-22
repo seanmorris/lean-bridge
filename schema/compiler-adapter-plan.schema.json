@@ -76,6 +76,7 @@
         "parameters": { "type": "array", "items": { "$ref": "#/$defs/parameter" } },
         "leanResultType": { "type": "string", "minLength": 1 },
         "refinements": { "$ref": "#/$defs/refinements" },
+        "rejections": { "$ref": "elaborated-export-metadata.schema.json#/$defs/declaration/properties/rejections" },
         "erasedProofs": { "$ref": "#/$defs/erasedProofs" },
         "resultMode": { "enum": ["value", "promise"] },
         "leanEffect": { "type": ["string", "null"], "enum": ["IO", "Task", null] }

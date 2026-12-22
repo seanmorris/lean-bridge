@@ -607,7 +607,7 @@
       "previousSha256": "c72267a73464c93496cca0d3b56054e7b5b031cd17d8b1d683e33b7a0702b49b"
     },
     {
-      "currentSha256": "e5b511de1cd7476b935fdc86bd86403b85daedc831a489454bfd52c6cc74471c",
+      "currentSha256": "e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4",
       "edits": [
         {
           "current": "\t\t\"src/backends/javascript/editor-docs.mjs\",\n\t\t\"src/backends/javascript/parameter-names.mjs\",\n\t\t\"src/backends/php/php-wasm-copied-loader.mjs\",\n\t\t\"src/binding-ir/public-parameters.mjs\"\n",
@@ -615,36 +615,46 @@
           "start": 155
         },
         {
+          "current": "\t\t{\n\t\t\t\"path\": \"src/backends/javascript/checked-inputs.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n\t\t},\n",
+          "previous": "",
+          "start": 72213
+        },
+        {
           "current": "\t\t},\n\t\t{\n\t\t\t\"path\": \"src/cli/inspect.mjs\",\n\t\t\t\"classification\": \"strict-migration-backlog\"\n",
           "previous": "",
-          "start": 79596
+          "start": 79710
         }
       ],
       "path": "config/checked-javascript.json",
       "previousSha256": "43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f"
     },
     {
-      "currentSha256": "a3f94342503e3ab9a674542cfe6263c045f10edd52a78a21a00e047b46268f77",
+      "currentSha256": "b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1",
       "edits": [
+        {
+          "current": "    \"src/backends/javascript/checked-inputs.mjs\",\n",
+          "previous": "",
+          "start": 14922
+        },
         {
           "current": "    \"src/backends/javascript/editor-docs.mjs\",\n",
           "previous": "",
-          "start": 15068
+          "start": 15118
         },
         {
           "current": "    \"src/backends/javascript/parameter-names.mjs\",\n",
           "previous": "",
-          "start": 16048
+          "start": 16098
         },
         {
           "current": "    \"src/binding-ir/public-parameters.mjs\",\n",
           "previous": "",
-          "start": 40878
+          "start": 40928
         },
         {
           "current": "    \"src/cli/inspect.mjs\",\n",
           "previous": "",
-          "start": 46870
+          "start": 46920
         }
       ],
       "path": "config/cli-package.v1.json",
@@ -719,7 +729,7 @@
       "previousSha256": "e077a6cb213ae1bc123949b7fe7f6046b1a7985f8b5bba6bb15bac8f7e457c55"
     },
     {
-      "currentSha256": "4b0ba08e2ac9e68ae2207805b37762129517d01fdc0a16b025195c37c4c48046",
+      "currentSha256": "f4f7e17cf62818d361ef895e612d4d087bb59e85c9acdc5e1349c2b03d99dd18",
       "edits": [
         {
           "current": "### Verify the handoff\n",
@@ -732,44 +742,44 @@
           "start": 2130
         },
         {
-          "current": "### Pass a record with a mathematical constraint\n\nIn the separate `checkedrecords` example, `width({ lo: 3n, hi: 10n })` returns `7n`. Swap the endpoints and the call throws. Both objects have the same TypeScript shape. The package calls a Lean constructor to check the relationship between their values.\n\n[See how dependent types enforce the rule](concepts/dependent-types.md).\n\n### Find the rejected field\n\nThe [intervals example](../integrations/guarantees/intervals/Intervals.lean) names the field that failed its check. After installing the example’s npm archives, try this in a JavaScript module:\n\n```js\nimport { width, widths } from \"intervals\";\n\nconst valid = { lo: 3n, hi: 10n };\nconst reversed = { lo: 10n, hi: 3n };\n\ntry {\n  widths([[], [valid, valid, reversed]]);\n} catch (error) {\n  if (error.kind !== \"validation\" || error.code !== \"interval.reversed\") {\n    throw error;\n  }\n  console.log(error.argument, error.path); // 0, [1, 2, \"hi\"]\n}\n\nconsole.log(width(valid)); // 7n\n```\n\nCount from zero. The error points into the first argument, then the second row, the third interval, and its upper endpoint. Calling `width(reversed)` directly gives the shorter path `[\"hi\"]`. The application chooses how to explain the problem to the user.\n\nThe package doesn’t include either endpoint in the error. Its `parameters` object is empty here. A fixed `Fin` limit can appear as a decimal string in `parameters.bound`.\n\nNew npm builds report `validation.rejected` when a checked record’s constructor returns `none` without a [specific label](lean/existing-package.md#name-a-rejected-input). Older packages may have only an error message. Don’t interpret the number 5 in that message as a failed input check. Missing fields, copy limits, and runtime failures need separate handling.\n\n",
+          "current": "### Pass a record with a mathematical constraint\n\nIn the separate `checkedrecords` example, `width({ lo: 3n, hi: 10n })` returns `7n`. Swap the endpoints and the call throws. Both objects have the same TypeScript shape. The package calls a Lean constructor to check the relationship between their values.\n\n[See how dependent types enforce the rule](concepts/dependent-types.md).\n\n### Find the rejected field\n\nThe [intervals example](../integrations/guarantees/intervals/Intervals.lean) names the field that failed its check. After installing the example’s npm archives, try this in a JavaScript module:\n\n```js\nimport { width, widths } from \"intervals\";\n\nconst valid = { lo: 3n, hi: 10n };\nconst reversed = { lo: 10n, hi: 3n };\n\ntry {\n  widths([[], [valid, valid, reversed]]);\n} catch (error) {\n  if (error.kind !== \"validation\" || error.code !== \"interval.reversed\") {\n    throw error;\n  }\n  console.log(error.argument, error.path); // 0, [1, 2, \"hi\"]\n}\n\nconsole.log(width(valid)); // 7n\n```\n\nCount from zero. The error points into the first argument, then the second row, the third interval, and its upper endpoint. Calling `width(reversed)` directly gives the shorter path `[\"hi\"]`. The application chooses how to explain the problem to the user.\n\nThe package doesn’t include either endpoint in the error. Its `parameters` object is empty here. A fixed `Fin` limit can appear as a decimal string in `parameters.bound`.\n\nNew npm builds report `validation.rejected` when a checked record’s constructor returns `none` without a [specific label](lean/existing-package.md#name-a-rejected-input). Older packages may have only an error message. Don’t interpret the number 5 in that message as a failed input check. Missing fields, copy limits, and runtime failures need separate handling.\n\n### Check inputs before calling a function\n\nSuppose you want to enable a button only when the user enters a valid interval. Import `width` from the package’s `checked` entry. The regular `width` import still accepts ordinary objects.\n\n```js\nimport { width } from \"intervals/checked\";\n\nconst form = { lo: 3n, hi: 10n };\nconst result = width.tryCreate(form);\nif (result.ok) {\n  // The user changes the form after you checked it.\n  form.hi = 1n;\n  console.log(width(result.value)); // 7n, using the original endpoints\n} else {\n  console.error(result.error);\n}\n```\n\n`tryCreate` copies and checks the arguments without running `width`. A successful result contains a **token**: an object that lets you call this function with that copy. To use the new form values, check them again. If you prefer an exception on failure, use `width.create(form)`.\n\nThe token belongs to one function in one loaded package. You can reuse it, but you can’t copy it, send it to a worker, or pass it to `widths`. Send the original data and check it in the worker instead.\n\nThe package checks all arguments together. For example, if the second argument is an index into a list of a given length, the token also keeps that length. When you use the token, Lean can check the original inputs again. A constructor that adjusts an input always starts from the original, never from its own previous result.\n\nThis entry is for synchronous functions with constrained, copied inputs. A constraint on the return value alone doesn’t create a checked input. Packages with resources or callbacks use their existing interfaces. If an older compiled component asks for a rebuild, ask the author for a fresh build of the component and its npm archives.\n\n",
           "previous": "",
           "start": 5180
         },
         {
           "current": "### Read the constraints in your editor\n\nIn the [dependent index example](lean/existing-package.md#export-a-direct-value-dependent-fin-parameter), `mirror` counts backward from the last index. With eight positions numbered 0 through 7, `mirror(8n, 2n)` returns `5n`.\n\nHover over `mirror` to see the [Lean author’s description](../integrations/guarantees/mirror/DependentFin.lean), the source location, and the rule for each argument. These screenshots show Monaco reading the installed `dependentfin` package’s TypeScript declarations. No Lean plugin is required.\n\n![Hovering over mirror shows two bigint arguments, the Lean source location, the return type, and when the call throws.](images/typescript-hover.png)\n\nMove the cursor to the second argument to see its constraint. Both arguments are `bigint` values, so TypeScript also accepts `mirror(8n, 8n)`. The package rejects that call at runtime because the index must be smaller than the bound.\n\n![Signature help highlights the second argument, value, and explains that it must be nonnegative and below bound.](images/typescript-signature.png)\n\n### Check rejected types\n",
           "previous": "#### Check rejected types\n",
-          "start": 18499
+          "start": 20210
         },
         {
           "current": "### Build and serve browser assets\n",
           "previous": "#### Build and serve browser assets\n",
-          "start": 107157
+          "start": 108868
         },
         {
           "current": "If you know every Lean package the production app will load, including lazy imports, we strongly recommend [specializing the shared runtime](concepts/shared-runtime.md#specialize-a-browser-build). This optional Vite build step reduces the first download. Keep the default runtime if the app can discover new packages after deployment.\n\n",
           "previous": "",
-          "start": 107591
+          "start": 109302
         },
         {
           "current": "### Load from an effect\n",
           "previous": "#### Load from an effect\n",
-          "start": 108926
+          "start": 110637
         },
         {
           "current": "### Configure the React build\n",
           "previous": "#### Configure the React build\n",
-          "start": 110725
+          "start": 112436
         },
         {
           "current": "### Send inputs and return results\n",
           "previous": "#### Send inputs and return results\n",
-          "start": 111758
+          "start": 113469
         },
         {
           "current": "### Terminate the worker with its owner\n",
           "previous": "#### Terminate the worker with its owner\n",
-          "start": 113479
+          "start": 115190
         }
       ],
       "path": "docs/javascript-typescript.md",
@@ -849,7 +859,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "957863380154d0fc1d4bfcdc4e82a1d87b00c7eeccc679f2045a3521d66e1de4",
+      "currentSha256": "4ced6e886c0e9e2877e0f371150266fa7e54cd09dade23bae43b13e5a52e1b0d",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -897,17 +907,17 @@
           "start": 43112
         },
         {
-          "current": "          \"sha256\": \"e5b511de1cd7476b935fdc86bd86403b85daedc831a489454bfd52c6cc74471c\"\n",
+          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 55736
         },
         {
-          "current": "          \"sha256\": \"a3f94342503e3ab9a674542cfe6263c045f10edd52a78a21a00e047b46268f77\"\n",
+          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 55892
         },
         {
-          "current": "          \"sha256\": \"093d092f6614a6858f8b087b597630fab90211bc024f502404d273d3834b3b88\"\n",
+          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 56928
         },
@@ -932,17 +942,17 @@
           "start": 78134
         },
         {
-          "current": "          \"sha256\": \"e5b511de1cd7476b935fdc86bd86403b85daedc831a489454bfd52c6cc74471c\"\n",
+          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 78294
         },
         {
-          "current": "          \"sha256\": \"a3f94342503e3ab9a674542cfe6263c045f10edd52a78a21a00e047b46268f77\"\n",
+          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 78450
         },
         {
-          "current": "          \"sha256\": \"093d092f6614a6858f8b087b597630fab90211bc024f502404d273d3834b3b88\"\n",
+          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 79486
         },
@@ -967,17 +977,17 @@
           "start": 95329
         },
         {
-          "current": "          \"sha256\": \"e5b511de1cd7476b935fdc86bd86403b85daedc831a489454bfd52c6cc74471c\"\n",
+          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 95489
         },
         {
-          "current": "          \"sha256\": \"a3f94342503e3ab9a674542cfe6263c045f10edd52a78a21a00e047b46268f77\"\n",
+          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 95645
         },
         {
-          "current": "          \"sha256\": \"093d092f6614a6858f8b087b597630fab90211bc024f502404d273d3834b3b88\"\n",
+          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 96689
         },
@@ -1002,17 +1012,17 @@
           "start": 111630
         },
         {
-          "current": "          \"sha256\": \"e5b511de1cd7476b935fdc86bd86403b85daedc831a489454bfd52c6cc74471c\"\n",
+          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 111790
         },
         {
-          "current": "          \"sha256\": \"a3f94342503e3ab9a674542cfe6263c045f10edd52a78a21a00e047b46268f77\"\n",
+          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 111946
         },
         {
-          "current": "          \"sha256\": \"093d092f6614a6858f8b087b597630fab90211bc024f502404d273d3834b3b88\"\n",
+          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 112982
         },
@@ -1057,9 +1067,14 @@
           "start": 135680
         },
         {
-          "current": "          \"sha256\": \"a3f94342503e3ab9a674542cfe6263c045f10edd52a78a21a00e047b46268f77\"\n",
+          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 135836
+        },
+        {
+          "current": "          \"sha256\": \"7668190472a26d2722d8178fc32f08297f59d6a8030ed56310df795fca30c2d0\"\n",
+          "previous": "          \"sha256\": \"df6ef2093c540f3e407e1b0b3886bcedcefa7eb85b2998a92f9a6634e9d5b606\"\n",
+          "start": 137387
         },
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -1067,7 +1082,7 @@
           "start": 138040
         },
         {
-          "current": "          \"sha256\": \"b0c8d8784a43956378eeaf52ad2ba1246f1356b988da224fcd8430bd0f19b80f\"\n",
+          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 138381
         },
@@ -1077,12 +1092,12 @@
           "start": 138542
         },
         {
-          "current": "          \"sha256\": \"4780fbbbcdeef70f0ecce502f99c706f4f5ce2c8c7dae15cba0e48a89e93098b\"\n",
+          "current": "          \"sha256\": \"f3b8be0ef5123d2005fc2fe2883df1d66b610f6bfb5411c337b0bafda0989021\"\n",
           "previous": "          \"sha256\": \"9763799b3d929bc35c2958163d32f5e86dafa80c7c35e388034ee6c2d93f0b5a\"\n",
           "start": 138885
         },
         {
-          "current": "          \"sha256\": \"757154add80f0a09e98c3bacb86f6885c8e06d47adb8ce478fcfe13628897ea1\"\n",
+          "current": "          \"sha256\": \"01b765362bb1f9dd4db6c736abd10c967d0bd0be4e616175b016d71cc1394753\"\n",
           "previous": "          \"sha256\": \"8f2038ea549d064a02806a1142f8fd1c41f7ef52e112375fcfb39fcb7733d69a\"\n",
           "start": 139551
         },
@@ -1092,7 +1107,12 @@
           "start": 139889
         },
         {
-          "current": "          \"sha256\": \"82c8f09e73505ab4a4e185b9129fbb9a60fd5a5736bec9cf24633e2c458fef00\"\n",
+          "current": "          \"sha256\": \"8db58195a02b5aad52f7a22ed6d9137996f7ed2af9cb14210d49665e5e3cf7fd\"\n",
+          "previous": "          \"sha256\": \"27c2696762d9d374b1299b8d1b15257fdafc9649ee68b5f7b0bcc40482140ab9\"\n",
+          "start": 140227
+        },
+        {
+          "current": "          \"sha256\": \"094ca7ea8dbd37d25f8126818dbb48af366cbcbfb5c03b02463f7aea2ad267dd\"\n",
           "previous": "          \"sha256\": \"467f3868a7849ef0691ce316850c6f362e0160a19564904749aadee6d6c6f76f\"\n",
           "start": 140562
         },
@@ -1512,17 +1532,17 @@
           "start": 432662
         },
         {
-          "current": "          \"sha256\": \"e5b511de1cd7476b935fdc86bd86403b85daedc831a489454bfd52c6cc74471c\"\n",
+          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 432822
         },
         {
-          "current": "          \"sha256\": \"a3f94342503e3ab9a674542cfe6263c045f10edd52a78a21a00e047b46268f77\"\n",
+          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 432978
         },
         {
-          "current": "          \"sha256\": \"093d092f6614a6858f8b087b597630fab90211bc024f502404d273d3834b3b88\"\n",
+          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 433628
         },
@@ -1612,9 +1632,19 @@
           "start": 461008
         },
         {
+          "current": "          \"sha256\": \"ecc1a7844a42c0bd6f066b23e9c273c22022e102d38eec0ba5525875990eb97f\"\n",
+          "previous": "          \"sha256\": \"952a9c763c184ce9e602879d61e4cb5f110c50a1f5d700d2e04ab3ef4953d2be\"\n",
+          "start": 461500
+        },
+        {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "previous": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
           "start": 465561
+        },
+        {
+          "current": "          \"sha256\": \"7668190472a26d2722d8178fc32f08297f59d6a8030ed56310df795fca30c2d0\"\n",
+          "previous": "          \"sha256\": \"df6ef2093c540f3e407e1b0b3886bcedcefa7eb85b2998a92f9a6634e9d5b606\"\n",
+          "start": 466407
         },
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -1627,7 +1657,7 @@
           "start": 467367
         },
         {
-          "current": "          \"sha256\": \"b0c8d8784a43956378eeaf52ad2ba1246f1356b988da224fcd8430bd0f19b80f\"\n",
+          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 467533
         },
@@ -1637,9 +1667,19 @@
           "start": 467694
         },
         {
-          "current": "          \"sha256\": \"757154add80f0a09e98c3bacb86f6885c8e06d47adb8ce478fcfe13628897ea1\"\n",
+          "current": "          \"sha256\": \"ecc1a7844a42c0bd6f066b23e9c273c22022e102d38eec0ba5525875990eb97f\"\n",
+          "previous": "          \"sha256\": \"952a9c763c184ce9e602879d61e4cb5f110c50a1f5d700d2e04ab3ef4953d2be\"\n",
+          "start": 468034
+        },
+        {
+          "current": "          \"sha256\": \"01b765362bb1f9dd4db6c736abd10c967d0bd0be4e616175b016d71cc1394753\"\n",
           "previous": "          \"sha256\": \"8f2038ea549d064a02806a1142f8fd1c41f7ef52e112375fcfb39fcb7733d69a\"\n",
           "start": 468701
+        },
+        {
+          "current": "          \"sha256\": \"8db58195a02b5aad52f7a22ed6d9137996f7ed2af9cb14210d49665e5e3cf7fd\"\n",
+          "previous": "          \"sha256\": \"27c2696762d9d374b1299b8d1b15257fdafc9649ee68b5f7b0bcc40482140ab9\"\n",
+          "start": 469031
         },
         {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
@@ -1927,7 +1967,7 @@
           "start": 578149
         },
         {
-          "current": "          \"sha256\": \"b0c8d8784a43956378eeaf52ad2ba1246f1356b988da224fcd8430bd0f19b80f\"\n",
+          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 578481
         },
@@ -1935,6 +1975,11 @@
           "current": "          \"sha256\": \"8a812d1d6bb822f5ff86b6c4cb778c42f2336ee376047ec9ac366aab29c1abff\"\n",
           "previous": "          \"sha256\": \"46ac8db882f1590131f03984c20eb713553203c1a7f37a9a6451321fa5704263\"\n",
           "start": 578799
+        },
+        {
+          "current": "          \"sha256\": \"ecc1a7844a42c0bd6f066b23e9c273c22022e102d38eec0ba5525875990eb97f\"\n",
+          "previous": "          \"sha256\": \"952a9c763c184ce9e602879d61e4cb5f110c50a1f5d700d2e04ab3ef4953d2be\"\n",
+          "start": 578968
         },
         {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
@@ -2147,6 +2192,11 @@
           "start": 664785
         },
         {
+          "current": "          \"sha256\": \"7668190472a26d2722d8178fc32f08297f59d6a8030ed56310df795fca30c2d0\"\n",
+          "previous": "          \"sha256\": \"df6ef2093c540f3e407e1b0b3886bcedcefa7eb85b2998a92f9a6634e9d5b606\"\n",
+          "start": 665804
+        },
+        {
           "current": "          \"sha256\": \"a9c1e29193ad71b950f1b4b626f9a960f2804122a29baf8e189707f8628e802a\"\n",
           "previous": "          \"sha256\": \"258f96a2e32d205497bea8ab6cd33223d67924794e0f0ae71285bd91dae2bcb5\"\n",
           "start": 665979
@@ -2172,7 +2222,7 @@
           "start": 667264
         },
         {
-          "current": "          \"sha256\": \"b0c8d8784a43956378eeaf52ad2ba1246f1356b988da224fcd8430bd0f19b80f\"\n",
+          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 667596
         },
@@ -2182,14 +2232,29 @@
           "start": 667757
         },
         {
-          "current": "          \"sha256\": \"757154add80f0a09e98c3bacb86f6885c8e06d47adb8ce478fcfe13628897ea1\"\n",
+          "current": "          \"sha256\": \"ecc1a7844a42c0bd6f066b23e9c273c22022e102d38eec0ba5525875990eb97f\"\n",
+          "previous": "          \"sha256\": \"952a9c763c184ce9e602879d61e4cb5f110c50a1f5d700d2e04ab3ef4953d2be\"\n",
+          "start": 668097
+        },
+        {
+          "current": "          \"sha256\": \"01b765362bb1f9dd4db6c736abd10c967d0bd0be4e616175b016d71cc1394753\"\n",
           "previous": "          \"sha256\": \"8f2038ea549d064a02806a1142f8fd1c41f7ef52e112375fcfb39fcb7733d69a\"\n",
           "start": 669090
+        },
+        {
+          "current": "          \"sha256\": \"8db58195a02b5aad52f7a22ed6d9137996f7ed2af9cb14210d49665e5e3cf7fd\"\n",
+          "previous": "          \"sha256\": \"27c2696762d9d374b1299b8d1b15257fdafc9649ee68b5f7b0bcc40482140ab9\"\n",
+          "start": 669420
         },
         {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "previous": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
           "start": 674004
+        },
+        {
+          "current": "          \"sha256\": \"7668190472a26d2722d8178fc32f08297f59d6a8030ed56310df795fca30c2d0\"\n",
+          "previous": "          \"sha256\": \"df6ef2093c540f3e407e1b0b3886bcedcefa7eb85b2998a92f9a6634e9d5b606\"\n",
+          "start": 675019
         },
         {
           "current": "          \"sha256\": \"a9c1e29193ad71b950f1b4b626f9a960f2804122a29baf8e189707f8628e802a\"\n",
@@ -2207,7 +2272,7 @@
           "start": 675998
         },
         {
-          "current": "          \"sha256\": \"b0c8d8784a43956378eeaf52ad2ba1246f1356b988da224fcd8430bd0f19b80f\"\n",
+          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 676164
         },
@@ -2217,14 +2282,29 @@
           "start": 676325
         },
         {
-          "current": "          \"sha256\": \"757154add80f0a09e98c3bacb86f6885c8e06d47adb8ce478fcfe13628897ea1\"\n",
+          "current": "          \"sha256\": \"ecc1a7844a42c0bd6f066b23e9c273c22022e102d38eec0ba5525875990eb97f\"\n",
+          "previous": "          \"sha256\": \"952a9c763c184ce9e602879d61e4cb5f110c50a1f5d700d2e04ab3ef4953d2be\"\n",
+          "start": 676665
+        },
+        {
+          "current": "          \"sha256\": \"01b765362bb1f9dd4db6c736abd10c967d0bd0be4e616175b016d71cc1394753\"\n",
           "previous": "          \"sha256\": \"8f2038ea549d064a02806a1142f8fd1c41f7ef52e112375fcfb39fcb7733d69a\"\n",
           "start": 677331
+        },
+        {
+          "current": "          \"sha256\": \"8db58195a02b5aad52f7a22ed6d9137996f7ed2af9cb14210d49665e5e3cf7fd\"\n",
+          "previous": "          \"sha256\": \"27c2696762d9d374b1299b8d1b15257fdafc9649ee68b5f7b0bcc40482140ab9\"\n",
+          "start": 677661
         },
         {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "previous": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
           "start": 681344
+        },
+        {
+          "current": "          \"sha256\": \"7668190472a26d2722d8178fc32f08297f59d6a8030ed56310df795fca30c2d0\"\n",
+          "previous": "          \"sha256\": \"df6ef2093c540f3e407e1b0b3886bcedcefa7eb85b2998a92f9a6634e9d5b606\"\n",
+          "start": 682543
         },
         {
           "current": "          \"sha256\": \"a9c1e29193ad71b950f1b4b626f9a960f2804122a29baf8e189707f8628e802a\"\n",
@@ -2242,7 +2322,7 @@
           "start": 683683
         },
         {
-          "current": "          \"sha256\": \"b0c8d8784a43956378eeaf52ad2ba1246f1356b988da224fcd8430bd0f19b80f\"\n",
+          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 683849
         },
@@ -2252,9 +2332,19 @@
           "start": 684010
         },
         {
-          "current": "          \"sha256\": \"757154add80f0a09e98c3bacb86f6885c8e06d47adb8ce478fcfe13628897ea1\"\n",
+          "current": "          \"sha256\": \"7d38a28f52455583d1f283ed5e1f1a594079a3477c4003be8ee7f02c781eec32\"\n",
+          "previous": "          \"sha256\": \"7a5286c8d3b0fc6822b03ed4e92c585243a3a4791aa57f7683a851f0d1366e3e\"\n",
+          "start": 684350
+        },
+        {
+          "current": "          \"sha256\": \"01b765362bb1f9dd4db6c736abd10c967d0bd0be4e616175b016d71cc1394753\"\n",
           "previous": "          \"sha256\": \"8f2038ea549d064a02806a1142f8fd1c41f7ef52e112375fcfb39fcb7733d69a\"\n",
           "start": 685016
+        },
+        {
+          "current": "          \"sha256\": \"8db58195a02b5aad52f7a22ed6d9137996f7ed2af9cb14210d49665e5e3cf7fd\"\n",
+          "previous": "          \"sha256\": \"27c2696762d9d374b1299b8d1b15257fdafc9649ee68b5f7b0bcc40482140ab9\"\n",
+          "start": 685346
         },
         {
           "current": "          \"sha256\": \"8a812d1d6bb822f5ff86b6c4cb778c42f2336ee376047ec9ac366aab29c1abff\"\n",
@@ -2270,6 +2360,16 @@
           "current": "          \"sha256\": \"34ac5c577b0db89b6c0058b2afc6e9f0eb0c5db1fda37b63e7dc6035a62f18a4\"\n",
           "previous": "          \"sha256\": \"fbb2ec316a7cabc86c90259bc160c674c341ea9fbece8aa776aa2a5db03b2628\"\n",
           "start": 691625
+        },
+        {
+          "current": "          \"sha256\": \"8db58195a02b5aad52f7a22ed6d9137996f7ed2af9cb14210d49665e5e3cf7fd\"\n",
+          "previous": "          \"sha256\": \"27c2696762d9d374b1299b8d1b15257fdafc9649ee68b5f7b0bcc40482140ab9\"\n",
+          "start": 692116
+        },
+        {
+          "current": "          \"sha256\": \"7668190472a26d2722d8178fc32f08297f59d6a8030ed56310df795fca30c2d0\"\n",
+          "previous": "          \"sha256\": \"df6ef2093c540f3e407e1b0b3886bcedcefa7eb85b2998a92f9a6634e9d5b606\"\n",
+          "start": 693125
         },
         {
           "current": "          \"sha256\": \"a9c1e29193ad71b950f1b4b626f9a960f2804122a29baf8e189707f8628e802a\"\n",
@@ -2392,7 +2492,7 @@
           "start": 826738
         },
         {
-          "current": "          \"sha256\": \"b0c8d8784a43956378eeaf52ad2ba1246f1356b988da224fcd8430bd0f19b80f\"\n",
+          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 828064
         },
@@ -2400,6 +2500,16 @@
           "current": "          \"sha256\": \"8a812d1d6bb822f5ff86b6c4cb778c42f2336ee376047ec9ac366aab29c1abff\"\n",
           "previous": "          \"sha256\": \"46ac8db882f1590131f03984c20eb713553203c1a7f37a9a6451321fa5704263\"\n",
           "start": 831047
+        },
+        {
+          "current": "          \"sha256\": \"43c4cfa96d000c282ac64de6c7a6718096ddbdaa49d15567e427ae4c5bdc613e\"\n",
+          "previous": "          \"sha256\": \"0b8de77d44907bf98ef1c2ebd77fc63e3fed9e6382cfb1fe7c4d5e140d3ef5e1\"\n",
+          "start": 831216
+        },
+        {
+          "current": "          \"sha256\": \"8db58195a02b5aad52f7a22ed6d9137996f7ed2af9cb14210d49665e5e3cf7fd\"\n",
+          "previous": "          \"sha256\": \"27c2696762d9d374b1299b8d1b15257fdafc9649ee68b5f7b0bcc40482140ab9\"\n",
+          "start": 831702
         },
         {
           "current": "          \"sha256\": \"dab345f97257e9f03cabdbce51af7a6883903d62fd0f058a47428c57c8beecab\"\n",
@@ -2427,7 +2537,17 @@
           "start": 857342
         },
         {
-          "current": "          \"sha256\": \"b0c8d8784a43956378eeaf52ad2ba1246f1356b988da224fcd8430bd0f19b80f\"\n",
+          "current": "          \"sha256\": \"43c4cfa96d000c282ac64de6c7a6718096ddbdaa49d15567e427ae4c5bdc613e\"\n",
+          "previous": "          \"sha256\": \"0b8de77d44907bf98ef1c2ebd77fc63e3fed9e6382cfb1fe7c4d5e140d3ef5e1\"\n",
+          "start": 857511
+        },
+        {
+          "current": "          \"sha256\": \"8db58195a02b5aad52f7a22ed6d9137996f7ed2af9cb14210d49665e5e3cf7fd\"\n",
+          "previous": "          \"sha256\": \"27c2696762d9d374b1299b8d1b15257fdafc9649ee68b5f7b0bcc40482140ab9\"\n",
+          "start": 857674
+        },
+        {
+          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 857840
         },
@@ -2542,12 +2662,22 @@
           "start": 978651
         },
         {
-          "current": "          \"sha256\": \"b0c8d8784a43956378eeaf52ad2ba1246f1356b988da224fcd8430bd0f19b80f\"\n",
+          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 990428
         },
         {
-          "current": "          \"sha256\": \"b0c8d8784a43956378eeaf52ad2ba1246f1356b988da224fcd8430bd0f19b80f\"\n",
+          "current": "          \"sha256\": \"43c4cfa96d000c282ac64de6c7a6718096ddbdaa49d15567e427ae4c5bdc613e\"\n",
+          "previous": "          \"sha256\": \"0b8de77d44907bf98ef1c2ebd77fc63e3fed9e6382cfb1fe7c4d5e140d3ef5e1\"\n",
+          "start": 990756
+        },
+        {
+          "current": "          \"sha256\": \"8db58195a02b5aad52f7a22ed6d9137996f7ed2af9cb14210d49665e5e3cf7fd\"\n",
+          "previous": "          \"sha256\": \"27c2696762d9d374b1299b8d1b15257fdafc9649ee68b5f7b0bcc40482140ab9\"\n",
+          "start": 990919
+        },
+        {
+          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 1001480
         },
@@ -2557,17 +2687,17 @@
           "start": 1012152
         },
         {
-          "current": "          \"sha256\": \"e5b511de1cd7476b935fdc86bd86403b85daedc831a489454bfd52c6cc74471c\"\n",
+          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1012312
         },
         {
-          "current": "          \"sha256\": \"a3f94342503e3ab9a674542cfe6263c045f10edd52a78a21a00e047b46268f77\"\n",
+          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1012468
         },
         {
-          "current": "          \"sha256\": \"093d092f6614a6858f8b087b597630fab90211bc024f502404d273d3834b3b88\"\n",
+          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1013515
         },
@@ -2597,12 +2727,12 @@
           "start": 1018608
         },
         {
-          "current": "          \"sha256\": \"b0c8d8784a43956378eeaf52ad2ba1246f1356b988da224fcd8430bd0f19b80f\"\n",
+          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 1024784
         },
         {
-          "current": "          \"sha256\": \"b389b6ed3f8550ec7134d99ec8ef68600e6028cec3e8189d48f7dbc315b26c04\"\n",
+          "current": "          \"sha256\": \"8849293a802b3700cb15a60cab9258fe2eaf404943c832b121c7d90e4197e747\"\n",
           "previous": "          \"sha256\": \"c9a1a81b4a7be83d21633c00c99a82bedb4f8d193c9b4efd9862c82e95ca44cd\"\n",
           "start": 1024955
         },
@@ -2612,9 +2742,19 @@
           "start": 1044008
         },
         {
-          "current": "          \"sha256\": \"4780fbbbcdeef70f0ecce502f99c706f4f5ce2c8c7dae15cba0e48a89e93098b\"\n",
+          "current": "          \"sha256\": \"ecc1a7844a42c0bd6f066b23e9c273c22022e102d38eec0ba5525875990eb97f\"\n",
+          "previous": "          \"sha256\": \"952a9c763c184ce9e602879d61e4cb5f110c50a1f5d700d2e04ab3ef4953d2be\"\n",
+          "start": 1044676
+        },
+        {
+          "current": "          \"sha256\": \"f3b8be0ef5123d2005fc2fe2883df1d66b610f6bfb5411c337b0bafda0989021\"\n",
           "previous": "          \"sha256\": \"9763799b3d929bc35c2958163d32f5e86dafa80c7c35e388034ee6c2d93f0b5a\"\n",
           "start": 1044848
+        },
+        {
+          "current": "          \"sha256\": \"43c4cfa96d000c282ac64de6c7a6718096ddbdaa49d15567e427ae4c5bdc613e\"\n",
+          "previous": "          \"sha256\": \"0b8de77d44907bf98ef1c2ebd77fc63e3fed9e6382cfb1fe7c4d5e140d3ef5e1\"\n",
+          "start": 1045185
         },
         {
           "current": "          \"sha256\": \"8d3220cfccdf596db55c75f6f42bdc3dd6bff665b71d132980fcfd544dd988b4\"\n",
@@ -2772,12 +2912,12 @@
           "start": 1137784
         },
         {
-          "current": "          \"sha256\": \"e5b511de1cd7476b935fdc86bd86403b85daedc831a489454bfd52c6cc74471c\"\n",
+          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1137944
         },
         {
-          "current": "          \"sha256\": \"a3f94342503e3ab9a674542cfe6263c045f10edd52a78a21a00e047b46268f77\"\n",
+          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1138100
         },
@@ -2797,9 +2937,14 @@
           "start": 1139281
         },
         {
-          "current": "          \"sha256\": \"093d092f6614a6858f8b087b597630fab90211bc024f502404d273d3834b3b88\"\n",
+          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1139594
+        },
+        {
+          "current": "          \"sha256\": \"7668190472a26d2722d8178fc32f08297f59d6a8030ed56310df795fca30c2d0\"\n",
+          "previous": "          \"sha256\": \"df6ef2093c540f3e407e1b0b3886bcedcefa7eb85b2998a92f9a6634e9d5b606\"\n",
+          "start": 1139764
         },
         {
           "current": "          \"sha256\": \"a9c1e29193ad71b950f1b4b626f9a960f2804122a29baf8e189707f8628e802a\"\n",
@@ -2822,9 +2967,14 @@
           "start": 1140917
         },
         {
-          "current": "          \"sha256\": \"4780fbbbcdeef70f0ecce502f99c706f4f5ce2c8c7dae15cba0e48a89e93098b\"\n",
+          "current": "          \"sha256\": \"f3b8be0ef5123d2005fc2fe2883df1d66b610f6bfb5411c337b0bafda0989021\"\n",
           "previous": "          \"sha256\": \"9763799b3d929bc35c2958163d32f5e86dafa80c7c35e388034ee6c2d93f0b5a\"\n",
           "start": 1141260
+        },
+        {
+          "current": "          \"sha256\": \"8db58195a02b5aad52f7a22ed6d9137996f7ed2af9cb14210d49665e5e3cf7fd\"\n",
+          "previous": "          \"sha256\": \"27c2696762d9d374b1299b8d1b15257fdafc9649ee68b5f7b0bcc40482140ab9\"\n",
+          "start": 1142471
         },
         {
           "current": "          \"sha256\": \"dab345f97257e9f03cabdbce51af7a6883903d62fd0f058a47428c57c8beecab\"\n",
@@ -2857,17 +3007,17 @@
           "start": 1167344
         },
         {
-          "current": "          \"sha256\": \"e5b511de1cd7476b935fdc86bd86403b85daedc831a489454bfd52c6cc74471c\"\n",
+          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1167504
         },
         {
-          "current": "          \"sha256\": \"a3f94342503e3ab9a674542cfe6263c045f10edd52a78a21a00e047b46268f77\"\n",
+          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1167660
         },
         {
-          "current": "          \"sha256\": \"093d092f6614a6858f8b087b597630fab90211bc024f502404d273d3834b3b88\"\n",
+          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1168992
         },
@@ -2882,17 +3032,17 @@
           "start": 1177458
         },
         {
-          "current": "          \"sha256\": \"e5b511de1cd7476b935fdc86bd86403b85daedc831a489454bfd52c6cc74471c\"\n",
+          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1177618
         },
         {
-          "current": "          \"sha256\": \"a3f94342503e3ab9a674542cfe6263c045f10edd52a78a21a00e047b46268f77\"\n",
+          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1177774
         },
         {
-          "current": "          \"sha256\": \"093d092f6614a6858f8b087b597630fab90211bc024f502404d273d3834b3b88\"\n",
+          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1179252
         },
@@ -2907,12 +3057,12 @@
           "start": 1189219
         },
         {
-          "current": "          \"sha256\": \"e5b511de1cd7476b935fdc86bd86403b85daedc831a489454bfd52c6cc74471c\"\n",
+          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1189379
         },
         {
-          "current": "          \"sha256\": \"a3f94342503e3ab9a674542cfe6263c045f10edd52a78a21a00e047b46268f77\"\n",
+          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1189535
         },
@@ -2922,7 +3072,7 @@
           "start": 1192432
         },
         {
-          "current": "          \"sha256\": \"093d092f6614a6858f8b087b597630fab90211bc024f502404d273d3834b3b88\"\n",
+          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1193345
         },
@@ -2952,12 +3102,12 @@
           "start": 1221780
         },
         {
-          "current": "          \"sha256\": \"e5b511de1cd7476b935fdc86bd86403b85daedc831a489454bfd52c6cc74471c\"\n",
+          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1221940
         },
         {
-          "current": "          \"sha256\": \"a3f94342503e3ab9a674542cfe6263c045f10edd52a78a21a00e047b46268f77\"\n",
+          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1222096
         },
@@ -2967,7 +3117,7 @@
           "start": 1224975
         },
         {
-          "current": "          \"sha256\": \"093d092f6614a6858f8b087b597630fab90211bc024f502404d273d3834b3b88\"\n",
+          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1225889
         },
@@ -2997,12 +3147,12 @@
           "start": 1252059
         },
         {
-          "current": "          \"sha256\": \"e5b511de1cd7476b935fdc86bd86403b85daedc831a489454bfd52c6cc74471c\"\n",
+          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1252219
         },
         {
-          "current": "          \"sha256\": \"a3f94342503e3ab9a674542cfe6263c045f10edd52a78a21a00e047b46268f77\"\n",
+          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1252375
         },
@@ -3012,7 +3162,7 @@
           "start": 1255254
         },
         {
-          "current": "          \"sha256\": \"093d092f6614a6858f8b087b597630fab90211bc024f502404d273d3834b3b88\"\n",
+          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1256171
         },
@@ -3042,12 +3192,12 @@
           "start": 1285045
         },
         {
-          "current": "          \"sha256\": \"e5b511de1cd7476b935fdc86bd86403b85daedc831a489454bfd52c6cc74471c\"\n",
+          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1285370
         },
         {
-          "current": "          \"sha256\": \"a3f94342503e3ab9a674542cfe6263c045f10edd52a78a21a00e047b46268f77\"\n",
+          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1285526
         },
@@ -3062,7 +3212,7 @@
           "start": 1288677
         },
         {
-          "current": "          \"sha256\": \"093d092f6614a6858f8b087b597630fab90211bc024f502404d273d3834b3b88\"\n",
+          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1289134
         },
@@ -3092,12 +3242,12 @@
           "start": 1324846
         },
         {
-          "current": "          \"sha256\": \"e5b511de1cd7476b935fdc86bd86403b85daedc831a489454bfd52c6cc74471c\"\n",
+          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1325171
         },
         {
-          "current": "          \"sha256\": \"a3f94342503e3ab9a674542cfe6263c045f10edd52a78a21a00e047b46268f77\"\n",
+          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1325327
         },
@@ -3107,7 +3257,7 @@
           "start": 1329631
         },
         {
-          "current": "          \"sha256\": \"093d092f6614a6858f8b087b597630fab90211bc024f502404d273d3834b3b88\"\n",
+          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1330686
         },
@@ -3127,12 +3277,12 @@
           "start": 1351581
         },
         {
-          "current": "          \"sha256\": \"e5b511de1cd7476b935fdc86bd86403b85daedc831a489454bfd52c6cc74471c\"\n",
+          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1351741
         },
         {
-          "current": "          \"sha256\": \"a3f94342503e3ab9a674542cfe6263c045f10edd52a78a21a00e047b46268f77\"\n",
+          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1351897
         },
@@ -3142,7 +3292,7 @@
           "start": 1355479
         },
         {
-          "current": "          \"sha256\": \"093d092f6614a6858f8b087b597630fab90211bc024f502404d273d3834b3b88\"\n",
+          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1356238
         },
@@ -3157,12 +3307,12 @@
           "start": 1373959
         },
         {
-          "current": "          \"sha256\": \"e5b511de1cd7476b935fdc86bd86403b85daedc831a489454bfd52c6cc74471c\"\n",
+          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1374119
         },
         {
-          "current": "          \"sha256\": \"a3f94342503e3ab9a674542cfe6263c045f10edd52a78a21a00e047b46268f77\"\n",
+          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1374275
         },
@@ -3172,7 +3322,7 @@
           "start": 1378159
         },
         {
-          "current": "          \"sha256\": \"093d092f6614a6858f8b087b597630fab90211bc024f502404d273d3834b3b88\"\n",
+          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1378775
         },
@@ -3187,12 +3337,12 @@
           "start": 1393626
         },
         {
-          "current": "          \"sha256\": \"e5b511de1cd7476b935fdc86bd86403b85daedc831a489454bfd52c6cc74471c\"\n",
+          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1393786
         },
         {
-          "current": "          \"sha256\": \"a3f94342503e3ab9a674542cfe6263c045f10edd52a78a21a00e047b46268f77\"\n",
+          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1393942
         },
@@ -3202,7 +3352,7 @@
           "start": 1397851
         },
         {
-          "current": "          \"sha256\": \"093d092f6614a6858f8b087b597630fab90211bc024f502404d273d3834b3b88\"\n",
+          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1398467
         },
@@ -3217,12 +3367,12 @@
           "start": 1417014
         },
         {
-          "current": "          \"sha256\": \"e5b511de1cd7476b935fdc86bd86403b85daedc831a489454bfd52c6cc74471c\"\n",
+          "current": "          \"sha256\": \"e44b6d49afd7180484f571cdec1e1debe4691a0d90cb68f8df06fdeef12cc3f4\"\n",
           "previous": "          \"sha256\": \"43ca1916885bf1de423e6c9c8c225cd525a880a06bb1563ed38e81a0b1b0f02f\"\n",
           "start": 1417174
         },
         {
-          "current": "          \"sha256\": \"a3f94342503e3ab9a674542cfe6263c045f10edd52a78a21a00e047b46268f77\"\n",
+          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 1417330
         },
@@ -3237,7 +3387,7 @@
           "start": 1418336
         },
         {
-          "current": "          \"sha256\": \"093d092f6614a6858f8b087b597630fab90211bc024f502404d273d3834b3b88\"\n",
+          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1418957
         },
@@ -3257,7 +3407,7 @@
           "start": 1428642
         },
         {
-          "current": "          \"sha256\": \"093d092f6614a6858f8b087b597630fab90211bc024f502404d273d3834b3b88\"\n",
+          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 1429450
         },
@@ -3265,6 +3415,11 @@
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
           "previous": "          \"sha256\": \"0f0b8a95044a925d25dca0090488e222de15dc5d2375fec0461f87bfaa04fd22\"\n",
           "start": 1432180
+        },
+        {
+          "current": "          \"sha256\": \"7668190472a26d2722d8178fc32f08297f59d6a8030ed56310df795fca30c2d0\"\n",
+          "previous": "          \"sha256\": \"df6ef2093c540f3e407e1b0b3886bcedcefa7eb85b2998a92f9a6634e9d5b606\"\n",
+          "start": 1433862
         },
         {
           "current": "          \"sha256\": \"81caa4812588a98bdde036e8d705dc4bb498789ca5edecba0d4ee0549e79138a\"\n",
@@ -3292,7 +3447,7 @@
           "start": 1434833
         },
         {
-          "current": "          \"sha256\": \"b0c8d8784a43956378eeaf52ad2ba1246f1356b988da224fcd8430bd0f19b80f\"\n",
+          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 1435174
         },
@@ -3302,7 +3457,7 @@
           "start": 1435335
         },
         {
-          "current": "          \"sha256\": \"4780fbbbcdeef70f0ecce502f99c706f4f5ce2c8c7dae15cba0e48a89e93098b\"\n",
+          "current": "          \"sha256\": \"f3b8be0ef5123d2005fc2fe2883df1d66b610f6bfb5411c337b0bafda0989021\"\n",
           "previous": "          \"sha256\": \"9763799b3d929bc35c2958163d32f5e86dafa80c7c35e388034ee6c2d93f0b5a\"\n",
           "start": 1435678
         },
@@ -3327,7 +3482,7 @@
           "start": 1438747
         },
         {
-          "current": "          \"sha256\": \"b0c8d8784a43956378eeaf52ad2ba1246f1356b988da224fcd8430bd0f19b80f\"\n",
+          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 1438913
         },
@@ -3352,9 +3507,24 @@
           "start": 1440055
         },
         {
-          "current": "          \"sha256\": \"4780fbbbcdeef70f0ecce502f99c706f4f5ce2c8c7dae15cba0e48a89e93098b\"\n",
+          "current": "          \"sha256\": \"7d38a28f52455583d1f283ed5e1f1a594079a3477c4003be8ee7f02c781eec32\"\n",
+          "previous": "          \"sha256\": \"7a5286c8d3b0fc6822b03ed4e92c585243a3a4791aa57f7683a851f0d1366e3e\"\n",
+          "start": 1440224
+        },
+        {
+          "current": "          \"sha256\": \"ecc1a7844a42c0bd6f066b23e9c273c22022e102d38eec0ba5525875990eb97f\"\n",
+          "previous": "          \"sha256\": \"952a9c763c184ce9e602879d61e4cb5f110c50a1f5d700d2e04ab3ef4953d2be\"\n",
+          "start": 1440393
+        },
+        {
+          "current": "          \"sha256\": \"f3b8be0ef5123d2005fc2fe2883df1d66b610f6bfb5411c337b0bafda0989021\"\n",
           "previous": "          \"sha256\": \"9763799b3d929bc35c2958163d32f5e86dafa80c7c35e388034ee6c2d93f0b5a\"\n",
           "start": 1440565
+        },
+        {
+          "current": "          \"sha256\": \"7668190472a26d2722d8178fc32f08297f59d6a8030ed56310df795fca30c2d0\"\n",
+          "previous": "          \"sha256\": \"df6ef2093c540f3e407e1b0b3886bcedcefa7eb85b2998a92f9a6634e9d5b606\"\n",
+          "start": 1443908
         },
         {
           "current": "          \"sha256\": \"a9c1e29193ad71b950f1b4b626f9a960f2804122a29baf8e189707f8628e802a\"\n",
@@ -3377,7 +3547,7 @@
           "start": 1444574
         },
         {
-          "current": "          \"sha256\": \"b0c8d8784a43956378eeaf52ad2ba1246f1356b988da224fcd8430bd0f19b80f\"\n",
+          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 1444740
         },
@@ -3387,12 +3557,27 @@
           "start": 1444901
         },
         {
+          "current": "          \"sha256\": \"ecc1a7844a42c0bd6f066b23e9c273c22022e102d38eec0ba5525875990eb97f\"\n",
+          "previous": "          \"sha256\": \"952a9c763c184ce9e602879d61e4cb5f110c50a1f5d700d2e04ab3ef4953d2be\"\n",
+          "start": 1445070
+        },
+        {
+          "current": "          \"sha256\": \"43c4cfa96d000c282ac64de6c7a6718096ddbdaa49d15567e427ae4c5bdc613e\"\n",
+          "previous": "          \"sha256\": \"0b8de77d44907bf98ef1c2ebd77fc63e3fed9e6382cfb1fe7c4d5e140d3ef5e1\"\n",
+          "start": 1445404
+        },
+        {
           "current": "          \"sha256\": \"08e013130c63fe6bdf105bca38fe8685fc3dbddf16f57fa7a122d1e125bb3f3c\"\n",
           "previous": "          \"sha256\": \"02437390d2058ea785799a521ebeadd04138c2a9868c6e649b7ea4be497190e4\"\n",
           "start": 1445568
         },
         {
-          "current": "          \"sha256\": \"4780fbbbcdeef70f0ecce502f99c706f4f5ce2c8c7dae15cba0e48a89e93098b\"\n",
+          "current": "          \"sha256\": \"7d38a28f52455583d1f283ed5e1f1a594079a3477c4003be8ee7f02c781eec32\"\n",
+          "previous": "          \"sha256\": \"7a5286c8d3b0fc6822b03ed4e92c585243a3a4791aa57f7683a851f0d1366e3e\"\n",
+          "start": 1446581
+        },
+        {
+          "current": "          \"sha256\": \"f3b8be0ef5123d2005fc2fe2883df1d66b610f6bfb5411c337b0bafda0989021\"\n",
           "previous": "          \"sha256\": \"9763799b3d929bc35c2958163d32f5e86dafa80c7c35e388034ee6c2d93f0b5a\"\n",
           "start": 1446753
         },
@@ -3402,7 +3587,7 @@
           "start": 1451788
         },
         {
-          "current": "          \"sha256\": \"b0c8d8784a43956378eeaf52ad2ba1246f1356b988da224fcd8430bd0f19b80f\"\n",
+          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 1452114
         },
@@ -3417,7 +3602,27 @@
           "start": 1456629
         },
         {
-          "current": "          \"sha256\": \"757154add80f0a09e98c3bacb86f6885c8e06d47adb8ce478fcfe13628897ea1\"\n",
+          "current": "          \"sha256\": \"ecc1a7844a42c0bd6f066b23e9c273c22022e102d38eec0ba5525875990eb97f\"\n",
+          "previous": "          \"sha256\": \"952a9c763c184ce9e602879d61e4cb5f110c50a1f5d700d2e04ab3ef4953d2be\"\n",
+          "start": 1456798
+        },
+        {
+          "current": "          \"sha256\": \"7d38a28f52455583d1f283ed5e1f1a594079a3477c4003be8ee7f02c781eec32\"\n",
+          "previous": "          \"sha256\": \"7a5286c8d3b0fc6822b03ed4e92c585243a3a4791aa57f7683a851f0d1366e3e\"\n",
+          "start": 1456967
+        },
+        {
+          "current": "          \"sha256\": \"43c4cfa96d000c282ac64de6c7a6718096ddbdaa49d15567e427ae4c5bdc613e\"\n",
+          "previous": "          \"sha256\": \"0b8de77d44907bf98ef1c2ebd77fc63e3fed9e6382cfb1fe7c4d5e140d3ef5e1\"\n",
+          "start": 1457136
+        },
+        {
+          "current": "          \"sha256\": \"8db58195a02b5aad52f7a22ed6d9137996f7ed2af9cb14210d49665e5e3cf7fd\"\n",
+          "previous": "          \"sha256\": \"27c2696762d9d374b1299b8d1b15257fdafc9649ee68b5f7b0bcc40482140ab9\"\n",
+          "start": 1457635
+        },
+        {
+          "current": "          \"sha256\": \"01b765362bb1f9dd4db6c736abd10c967d0bd0be4e616175b016d71cc1394753\"\n",
           "previous": "          \"sha256\": \"8f2038ea549d064a02806a1142f8fd1c41f7ef52e112375fcfb39fcb7733d69a\"\n",
           "start": 1457805
         },
@@ -3450,6 +3655,11 @@
           "current": "          \"sha256\": \"8a812d1d6bb822f5ff86b6c4cb778c42f2336ee376047ec9ac366aab29c1abff\"\n",
           "previous": "          \"sha256\": \"46ac8db882f1590131f03984c20eb713553203c1a7f37a9a6451321fa5704263\"\n",
           "start": 1467832
+        },
+        {
+          "current": "          \"sha256\": \"ecc1a7844a42c0bd6f066b23e9c273c22022e102d38eec0ba5525875990eb97f\"\n",
+          "previous": "          \"sha256\": \"952a9c763c184ce9e602879d61e4cb5f110c50a1f5d700d2e04ab3ef4953d2be\"\n",
+          "start": 1468001
         },
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -3497,6 +3707,11 @@
           "start": 1487248
         },
         {
+          "current": "          \"sha256\": \"7668190472a26d2722d8178fc32f08297f59d6a8030ed56310df795fca30c2d0\"\n",
+          "previous": "          \"sha256\": \"df6ef2093c540f3e407e1b0b3886bcedcefa7eb85b2998a92f9a6634e9d5b606\"\n",
+          "start": 1489681
+        },
+        {
           "current": "          \"sha256\": \"81caa4812588a98bdde036e8d705dc4bb498789ca5edecba0d4ee0549e79138a\"\n",
           "previous": "          \"sha256\": \"1d851279e823fc6ae6126ac04600d32fb1d3cc1c8eaf1a3e419acd2a0fb9da7f\"\n",
           "start": 1490006
@@ -3522,7 +3737,7 @@
           "start": 1490657
         },
         {
-          "current": "          \"sha256\": \"b0c8d8784a43956378eeaf52ad2ba1246f1356b988da224fcd8430bd0f19b80f\"\n",
+          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 1490998
         },
@@ -3532,9 +3747,14 @@
           "start": 1491159
         },
         {
-          "current": "          \"sha256\": \"4780fbbbcdeef70f0ecce502f99c706f4f5ce2c8c7dae15cba0e48a89e93098b\"\n",
+          "current": "          \"sha256\": \"f3b8be0ef5123d2005fc2fe2883df1d66b610f6bfb5411c337b0bafda0989021\"\n",
           "previous": "          \"sha256\": \"9763799b3d929bc35c2958163d32f5e86dafa80c7c35e388034ee6c2d93f0b5a\"\n",
           "start": 1491502
+        },
+        {
+          "current": "          \"sha256\": \"8db58195a02b5aad52f7a22ed6d9137996f7ed2af9cb14210d49665e5e3cf7fd\"\n",
+          "previous": "          \"sha256\": \"27c2696762d9d374b1299b8d1b15257fdafc9649ee68b5f7b0bcc40482140ab9\"\n",
+          "start": 1492374
         },
         {
           "current": "          \"sha256\": \"08e013130c63fe6bdf105bca38fe8685fc3dbddf16f57fa7a122d1e125bb3f3c\"\n",
@@ -3947,6 +4167,16 @@
           "start": 1667486
         },
         {
+          "current": "          \"sha256\": \"43c4cfa96d000c282ac64de6c7a6718096ddbdaa49d15567e427ae4c5bdc613e\"\n",
+          "previous": "          \"sha256\": \"0b8de77d44907bf98ef1c2ebd77fc63e3fed9e6382cfb1fe7c4d5e140d3ef5e1\"\n",
+          "start": 1668177
+        },
+        {
+          "current": "          \"sha256\": \"7d38a28f52455583d1f283ed5e1f1a594079a3477c4003be8ee7f02c781eec32\"\n",
+          "previous": "          \"sha256\": \"7a5286c8d3b0fc6822b03ed4e92c585243a3a4791aa57f7683a851f0d1366e3e\"\n",
+          "start": 1668346
+        },
+        {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
           "previous": "          \"sha256\": \"0f0b8a95044a925d25dca0090488e222de15dc5d2375fec0461f87bfaa04fd22\"\n",
           "start": 1671351
@@ -3960,6 +4190,16 @@
           "current": "          \"sha256\": \"81caa4812588a98bdde036e8d705dc4bb498789ca5edecba0d4ee0549e79138a\"\n",
           "previous": "          \"sha256\": \"1d851279e823fc6ae6126ac04600d32fb1d3cc1c8eaf1a3e419acd2a0fb9da7f\"\n",
           "start": 1671831
+        },
+        {
+          "current": "          \"sha256\": \"43c4cfa96d000c282ac64de6c7a6718096ddbdaa49d15567e427ae4c5bdc613e\"\n",
+          "previous": "          \"sha256\": \"0b8de77d44907bf98ef1c2ebd77fc63e3fed9e6382cfb1fe7c4d5e140d3ef5e1\"\n",
+          "start": 1672522
+        },
+        {
+          "current": "          \"sha256\": \"7d38a28f52455583d1f283ed5e1f1a594079a3477c4003be8ee7f02c781eec32\"\n",
+          "previous": "          \"sha256\": \"7a5286c8d3b0fc6822b03ed4e92c585243a3a4791aa57f7683a851f0d1366e3e\"\n",
+          "start": 1672691
         },
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -3977,6 +4217,16 @@
           "start": 1676188
         },
         {
+          "current": "          \"sha256\": \"43c4cfa96d000c282ac64de6c7a6718096ddbdaa49d15567e427ae4c5bdc613e\"\n",
+          "previous": "          \"sha256\": \"0b8de77d44907bf98ef1c2ebd77fc63e3fed9e6382cfb1fe7c4d5e140d3ef5e1\"\n",
+          "start": 1676879
+        },
+        {
+          "current": "          \"sha256\": \"7d38a28f52455583d1f283ed5e1f1a594079a3477c4003be8ee7f02c781eec32\"\n",
+          "previous": "          \"sha256\": \"7a5286c8d3b0fc6822b03ed4e92c585243a3a4791aa57f7683a851f0d1366e3e\"\n",
+          "start": 1677048
+        },
+        {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
           "previous": "          \"sha256\": \"0f0b8a95044a925d25dca0090488e222de15dc5d2375fec0461f87bfaa04fd22\"\n",
           "start": 1680073
@@ -3990,6 +4240,16 @@
           "current": "          \"sha256\": \"81caa4812588a98bdde036e8d705dc4bb498789ca5edecba0d4ee0549e79138a\"\n",
           "previous": "          \"sha256\": \"1d851279e823fc6ae6126ac04600d32fb1d3cc1c8eaf1a3e419acd2a0fb9da7f\"\n",
           "start": 1680553
+        },
+        {
+          "current": "          \"sha256\": \"43c4cfa96d000c282ac64de6c7a6718096ddbdaa49d15567e427ae4c5bdc613e\"\n",
+          "previous": "          \"sha256\": \"0b8de77d44907bf98ef1c2ebd77fc63e3fed9e6382cfb1fe7c4d5e140d3ef5e1\"\n",
+          "start": 1681244
+        },
+        {
+          "current": "          \"sha256\": \"7d38a28f52455583d1f283ed5e1f1a594079a3477c4003be8ee7f02c781eec32\"\n",
+          "previous": "          \"sha256\": \"7a5286c8d3b0fc6822b03ed4e92c585243a3a4791aa57f7683a851f0d1366e3e\"\n",
+          "start": 1681413
         },
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -4172,6 +4432,11 @@
           "start": 1914738
         },
         {
+          "current": "          \"sha256\": \"ecc1a7844a42c0bd6f066b23e9c273c22022e102d38eec0ba5525875990eb97f\"\n",
+          "previous": "          \"sha256\": \"952a9c763c184ce9e602879d61e4cb5f110c50a1f5d700d2e04ab3ef4953d2be\"\n",
+          "start": 1915063
+        },
+        {
           "current": "          \"sha256\": \"427e5ded92db5b66f24e76d95ae67b61b370bfb0a7b402c2ae53a91bb7181a2c\"\n",
           "previous": "          \"sha256\": \"698290c02a98726511fd27dc0d2b679d8cf0e1664b5bc4c62f3fbd5fe5762751\"\n",
           "start": 1923368
@@ -4180,6 +4445,11 @@
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
           "previous": "          \"sha256\": \"0f0b8a95044a925d25dca0090488e222de15dc5d2375fec0461f87bfaa04fd22\"\n",
           "start": 1923528
+        },
+        {
+          "current": "          \"sha256\": \"ecc1a7844a42c0bd6f066b23e9c273c22022e102d38eec0ba5525875990eb97f\"\n",
+          "previous": "          \"sha256\": \"952a9c763c184ce9e602879d61e4cb5f110c50a1f5d700d2e04ab3ef4953d2be\"\n",
+          "start": 1923853
         },
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -4202,6 +4472,11 @@
           "start": 1936877
         },
         {
+          "current": "          \"sha256\": \"ecc1a7844a42c0bd6f066b23e9c273c22022e102d38eec0ba5525875990eb97f\"\n",
+          "previous": "          \"sha256\": \"952a9c763c184ce9e602879d61e4cb5f110c50a1f5d700d2e04ab3ef4953d2be\"\n",
+          "start": 1938768
+        },
+        {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
           "previous": "          \"sha256\": \"0f0b8a95044a925d25dca0090488e222de15dc5d2375fec0461f87bfaa04fd22\"\n",
           "start": 1942891
@@ -4210,6 +4485,11 @@
           "current": "          \"sha256\": \"34ac5c577b0db89b6c0058b2afc6e9f0eb0c5db1fda37b63e7dc6035a62f18a4\"\n",
           "previous": "          \"sha256\": \"fbb2ec316a7cabc86c90259bc160c674c341ea9fbece8aa776aa2a5db03b2628\"\n",
           "start": 1943214
+        },
+        {
+          "current": "          \"sha256\": \"ecc1a7844a42c0bd6f066b23e9c273c22022e102d38eec0ba5525875990eb97f\"\n",
+          "previous": "          \"sha256\": \"952a9c763c184ce9e602879d61e4cb5f110c50a1f5d700d2e04ab3ef4953d2be\"\n",
+          "start": 1945105
         },
         {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
@@ -5237,12 +5517,12 @@
           "start": 75698548
         },
         {
-          "current": "          \"sha256\": \"a3f94342503e3ab9a674542cfe6263c045f10edd52a78a21a00e047b46268f77\"\n",
+          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 75698704
         },
         {
-          "current": "          \"sha256\": \"093d092f6614a6858f8b087b597630fab90211bc024f502404d273d3834b3b88\"\n",
+          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75698846
         },
@@ -5252,12 +5532,12 @@
           "start": 75703383
         },
         {
-          "current": "          \"sha256\": \"a3f94342503e3ab9a674542cfe6263c045f10edd52a78a21a00e047b46268f77\"\n",
+          "current": "          \"sha256\": \"b7c00f2763536524c6ab05d5ac6f6dae2032d366ef7d56e80153220ae0599dc1\"\n",
           "previous": "          \"sha256\": \"087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5\"\n",
           "start": 75703539
         },
         {
-          "current": "          \"sha256\": \"093d092f6614a6858f8b087b597630fab90211bc024f502404d273d3834b3b88\"\n",
+          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75703681
         },
@@ -5267,7 +5547,7 @@
           "start": 75708368
         },
         {
-          "current": "          \"sha256\": \"093d092f6614a6858f8b087b597630fab90211bc024f502404d273d3834b3b88\"\n",
+          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75708510
         },
@@ -5282,7 +5562,7 @@
           "start": 75715242
         },
         {
-          "current": "          \"sha256\": \"093d092f6614a6858f8b087b597630fab90211bc024f502404d273d3834b3b88\"\n",
+          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75715384
         },
@@ -5297,7 +5577,7 @@
           "start": 75722127
         },
         {
-          "current": "          \"sha256\": \"093d092f6614a6858f8b087b597630fab90211bc024f502404d273d3834b3b88\"\n",
+          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75722269
         },
@@ -5312,7 +5592,7 @@
           "start": 75729053
         },
         {
-          "current": "          \"sha256\": \"093d092f6614a6858f8b087b597630fab90211bc024f502404d273d3834b3b88\"\n",
+          "current": "          \"sha256\": \"edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080\"\n",
           "previous": "          \"sha256\": \"2adebec4bdce94066b74a3dec29329047c24d7c32f95956acba4a492eb9f48a7\"\n",
           "start": 75729195
         },
@@ -5425,27 +5705,32 @@
       "previousSha256": "2b6fa56d0d1962d84ccc215fcfdb3aa35e44e8ebb719a772fa8750fd4ac17d9e"
     },
     {
-      "currentSha256": "093d092f6614a6858f8b087b597630fab90211bc024f502404d273d3834b3b88",
+      "currentSha256": "edc57da1d402b66f554b193969841f6084279b97088de526ec2e9d7313831080",
       "edits": [
+        {
+          "current": "    \"src/backends/javascript/checked-inputs.mjs\",\n",
+          "previous": "",
+          "start": 14801
+        },
         {
           "current": "    \"src/backends/javascript/editor-docs.mjs\",\n",
           "previous": "",
-          "start": 14947
+          "start": 14997
         },
         {
           "current": "    \"src/backends/javascript/parameter-names.mjs\",\n",
           "previous": "",
-          "start": 15927
+          "start": 15977
         },
         {
           "current": "    \"src/binding-ir/public-parameters.mjs\",\n",
           "previous": "",
-          "start": 40757
+          "start": 40807
         },
         {
           "current": "    \"src/cli/inspect.mjs\",\n",
           "previous": "",
-          "start": 46749
+          "start": 46799
         }
       ],
       "path": "package.json",
@@ -5472,6 +5757,18 @@
       ],
       "path": "schema/cli-result.schema.json",
       "previousSha256": "1ba45e32fbba936a0379c0e9a91c65e3dab420ae0a768edfdc6246051e513cb4"
+    },
+    {
+      "currentSha256": "7668190472a26d2722d8178fc32f08297f59d6a8030ed56310df795fca30c2d0",
+      "edits": [
+        {
+          "current": "        \"rejections\": { \"$ref\": \"elaborated-export-metadata.schema.json#/$defs/declaration/properties/rejections\" },\n",
+          "previous": "",
+          "start": 3416
+        }
+      ],
+      "path": "schema/compiler-adapter-plan.schema.json",
+      "previousSha256": "df6ef2093c540f3e407e1b0b3886bcedcefa7eb85b2998a92f9a6634e9d5b606"
     },
     {
       "currentSha256": "a9c1e29193ad71b950f1b4b626f9a960f2804122a29baf8e189707f8628e802a",
@@ -5779,57 +6076,102 @@
       "previousSha256": "32044430087ef0cbd157ac4dbdfd73c7d7e3b5ad69fda08e403ee55bc34c6383"
     },
     {
-      "currentSha256": "b0c8d8784a43956378eeaf52ad2ba1246f1356b988da224fcd8430bd0f19b80f",
+      "currentSha256": "f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e",
       "edits": [
+        {
+          "current": "import { checkedInputFiles } from \"./checked-inputs.mjs\";\n",
+          "previous": "",
+          "start": 932
+        },
         {
           "current": "import { javascriptSignatures } from \"./parameter-names.mjs\";\nimport { editorComment, editorText } from \"./editor-docs.mjs\";\n",
           "previous": "",
-          "start": 1104
+          "start": 1162
         },
         {
           "current": "\tconst lines = [documentation.summary, documentation.details, ...extra].filter(Boolean).map(editorText);\n",
           "previous": "\tconst lines = [documentation.summary, documentation.details, ...extra].filter(Boolean);\n",
-          "start": 6206
+          "start": 6264
         },
         {
           "current": "const emitDeclarations = (original, typeMap, threaded = false, immediate) => {\n\tconst ir = javascriptSignatures(original);\n",
           "previous": "const emitDeclarations = (ir, typeMap, threaded = false, immediate) => {\n",
-          "start": 13026
+          "start": 13084
         },
         {
           "current": "\t\t`// Generated from Binding IR SHA-256 ${hashBindingIr(original)}.`\n",
           "previous": "\t\t`// Generated from Binding IR SHA-256 ${hashBindingIr(ir)}.`\n",
-          "start": 13167
+          "start": 13225
         },
         {
           "current": "\t\t\toutput.push(editorComment(ir, declaration) ?? docComment(declaration.documentation));\n",
           "previous": "\t\t\toutput.push(docComment(declaration.documentation));\n",
-          "start": 23339
+          "start": 23397
         },
         {
           "current": "\t\t\toutput.push(editorComment(ir, declaration) ?? docComment(declaration.documentation)\n",
           "previous": "\t\t\toutput.push(docComment(declaration.documentation)\n",
-          "start": 24620
+          "start": 24678
+        },
+        {
+          "current": "",
+          "previous": "\t\tconst parameterExpressions = declaration.parameters.map(parameter => parameter.name);\n",
+          "start": 25089
         },
         {
           "current": "\t\toutput.push(editorComment(ir, declaration) ?? docComment(declaration.documentation));\n",
           "previous": "\t\toutput.push(docComment(declaration.documentation));\n",
-          "start": 25195
+          "start": 25165
+        },
+        {
+          "current": "\t\temitInputChecks(output, declaration, typeMap, refinements);\n",
+          "previous": "\t\temitJavaScriptDefaults(output, declaration.parameters, typeMap, \"  \");\n\t\tdeclaration.parameters.forEach((parameter, index) => {\n      output.push(\n        `  validate.${validatorName(parameter.type, typeMap)}(${parameter.name}, ${quote(`${declaration.name}.${parameter.name}`)});`,\n      );\n\t\t\temitFinCheck(output, refinements.parameters[index], parameter.name, `${declaration.name}.${parameter.name}`, \"  \", parameterExpressions);\n\t\t});\n",
+          "start": 25402
         },
         {
           "current": "const emitTypeScript = (original, typeMap, threaded = false, immediate) => {\n\tconst ir = javascriptSignatures(original);\n",
           "previous": "const emitTypeScript = (ir, typeMap, threaded = false, immediate) => {\n",
-          "start": 35706
+          "start": 35298
         },
         {
           "current": "\t\t`// Generated from Binding IR SHA-256 ${hashBindingIr(original)}.`\n",
           "previous": "\t\t`// Generated from Binding IR SHA-256 ${hashBindingIr(ir)}.`\n",
-          "start": 35844
+          "start": 35436
         },
         {
           "current": "\t\tlines.push(editorComment(ir, declaration) ?? docComment(declaration.documentation));\n",
           "previous": "\t\tlines.push(docComment(declaration.documentation));\n",
-          "start": 39093
+          "start": 38685
+        },
+        {
+          "current": "const emitInputChecks = (output, declaration, typeMap, refinements) => {\n\tconst expressions = declaration.parameters.map(parameter => parameter.name);\n\temitJavaScriptDefaults(output, declaration.parameters, typeMap, \"  \");\n\tdeclaration.parameters.forEach((parameter, index) => {\n\t\tconst path = `${declaration.name}.${parameter.name}`;\n\t\toutput.push(`  validate.${validatorName(parameter.type, typeMap)}(${parameter.name}, ${quote(path)});`);\n\t\temitFinCheck(output, refinements.parameters[index], parameter.name, path, \"  \", expressions);\n\t});\n};\n\n",
+          "previous": "",
+          "start": 42267
+        },
+        {
+          "current": "\tconst checked = checkedInputFiles(javascriptSignatures(ir), (output, item) =>\n\t\temitInputChecks(output, item, typeMap, declarationRefinements(item, ir.types)));\n",
+          "previous": "",
+          "start": 43237
+        },
+        {
+          "current": "\t\t\t, ...checked[\"checked.mjs\"] ? { \"./checked\": {\n\t\t\t\ttypes: \"./checked.d.ts\", import: \"./checked.mjs\", default: \"./checked.mjs\"\n\t\t\t} } : {}\n",
+          "previous": "",
+          "start": 43639
+        },
+        {
+          "current": "\t\t\t, ...Object.keys(checked)\n",
+          "previous": "",
+          "start": 43892
+        },
+        {
+          "current": "\t\t, ...Object.keys(checked)\n",
+          "previous": "",
+          "start": 44079
+        },
+        {
+          "current": "\t\t, ...checked\n",
+          "previous": "",
+          "start": 44764
         }
       ],
       "path": "src/backends/javascript/generate.mjs",
@@ -5903,22 +6245,47 @@
       "previousSha256": "983069f03f50549e669a045869c07291551507488a1d197c2c5148437d8ecebd"
     },
     {
-      "currentSha256": "b389b6ed3f8550ec7134d99ec8ef68600e6028cec3e8189d48f7dbc315b26c04",
+      "currentSha256": "8849293a802b3700cb15a60cab9258fe2eaf404943c832b121c7d90e4197e747",
       "edits": [
+        {
+          "current": "import { copiedCheckSites } from \"./checked-inputs.mjs\";\n",
+          "previous": "",
+          "start": 285
+        },
         {
           "current": "// Only skip complete, generated JSDoc blocks. An early terminator or a line\n// outside the renderer's layout must leave the code visible to the audit.\nconst withoutHelp = source => source.replace(/^\\/\\*\\*\\n(?: \\*(?!\\/)(?:(?!\\*\\/)[^\\n])*\\n)* \\*\\/$/gmu, \"\");\n\n",
           "previous": "",
-          "start": 3711
+          "start": 3768
         },
         {
           "current": "\tconst actual = namedRuntimeExports(withoutHelp(source));\n",
           "previous": "\tconst actual = namedRuntimeExports(source);\n",
-          "start": 4551
+          "start": 4608
+        },
+        {
+          "current": "const assertPackageExports = (source, checked) => {\n",
+          "previous": "const assertPackageExports = source => {\n",
+          "start": 6477
+        },
+        {
+          "current": "    || Object.keys(manifest.exports ?? {}).length !== (checked ? 2 : 1)\n    || checked && (manifest.exports[\"./checked\"]?.types !== \"./checked.d.ts\"\n\t\t\t|| manifest.exports[\"./checked\"].import !== \"./checked.mjs\"\n\t\t\t|| manifest.exports[\"./checked\"].default !== \"./checked.mjs\"\n\t\t\t|| Object.keys(manifest.exports[\"./checked\"]).length !== 3\n\t\t\t|| ![\"checked.mjs\", \"checked.d.ts\"].every(file => manifest.files?.includes(file)))\n",
+          "previous": "    || Object.keys(manifest.exports ?? {}).length !== 1\n",
+          "start": 6734
+        },
+        {
+          "current": "\t\t\t\"package.json must expose the typed root and only supported public subpaths\",\n",
+          "previous": "\t\t\t\"package.json must expose one typed root entry and no internal subpaths\",\n",
+          "start": 7313
+        },
+        {
+          "current": "\tconst checked = copiedCheckSites(ir).length > 0;\n\tassertPackageExports(packageManifest, checked);\n\tif(checked)\n\t{\n\t\tforbid(requireFile(files, \"checked.mjs\"), \"checked.mjs\", LOW_LEVEL_SURFACE);\n\t\tforbid(requireFile(files, \"checked.d.ts\"), \"checked.d.ts\", LOW_LEVEL_TYPES);\n\t}\n",
+          "previous": "\tassertPackageExports(packageManifest);\n",
+          "start": 8828
         },
         {
           "current": "\tforbid(withoutHelp(types), \"index.d.ts\", LOW_LEVEL_TYPES);\n",
           "previous": "\tforbid(types, \"index.d.ts\", LOW_LEVEL_TYPES);\n",
-          "start": 8477
+          "start": 9153
         }
       ],
       "path": "src/backends/javascript/package-audit.mjs",
@@ -5967,32 +6334,86 @@
       "previousSha256": "46ac8db882f1590131f03984c20eb713553203c1a7f37a9a6451321fa5704263"
     },
     {
-      "currentSha256": "4780fbbbcdeef70f0ecce502f99c706f4f5ce2c8c7dae15cba0e48a89e93098b",
+      "currentSha256": "7d38a28f52455583d1f283ed5e1f1a594079a3477c4003be8ee7f02c781eec32",
       "edits": [
         {
-          "current": "import { componentRecursiveDiagnostics, rejectionSuffix } from \"./component-recursive-diagnostics.mjs\";\n",
+          "current": "import { checkFrameFinish, checkFrameStart } from \"./component-scalar-adapters.mjs\";\n",
+          "previous": "",
+          "start": 191
+        },
+        {
+          "current": "\t\t\t, ...(refinements.some(Boolean) ? checkFrameStart(abi.version) : [])\n",
+          "previous": "",
+          "start": 2366
+        },
+        {
+          "current": "\t\tif(refinements.some(Boolean)) lines.push(checkFrameFinish(rejectionCleanup));\n",
+          "previous": "",
+          "start": 3821
+        }
+      ],
+      "path": "src/build/component-copied-adapters.mjs",
+      "previousSha256": "7a5286c8d3b0fc6822b03ed4e92c585243a3a4791aa57f7683a851f0d1366e3e"
+    },
+    {
+      "currentSha256": "ecc1a7844a42c0bd6f066b23e9c273c22022e102d38eec0ba5525875990eb97f",
+      "edits": [
+        {
+          "current": "import { checkFrameFinish, checkFrameStart } from \"./component-scalar-adapters.mjs\";\n",
+          "previous": "",
+          "start": 582
+        },
+        {
+          "current": "\t\t\t, `LEAN_EXPORT uint32_t ${item.symbol}(bridge_scalar_frame *frame) {`, ...(refinements.some(Boolean) ? checkFrameStart(abi.version) : [])\n\t\t\t, `  uint32_t status = bridge_${mode}_frame_validate(frame, ${item.parameters.length});`\n",
+          "previous": "\t\t\t, `LEAN_EXPORT uint32_t ${item.symbol}(bridge_scalar_frame *frame) {`, `  uint32_t status = bridge_${mode}_frame_validate(frame, ${item.parameters.length});`\n",
+          "start": 24683
+        },
+        {
+          "current": "\t\tif(refinements.some(Boolean)) lines.push(checkFrameFinish(rejectionCleanup));\n",
+          "previous": "",
+          "start": 25766
+        }
+      ],
+      "path": "src/build/component-record-adapters.mjs",
+      "previousSha256": "952a9c763c184ce9e602879d61e4cb5f110c50a1f5d700d2e04ab3ef4953d2be"
+    },
+    {
+      "currentSha256": "f3b8be0ef5123d2005fc2fe2883df1d66b610f6bfb5411c337b0bafda0989021",
+      "edits": [
+        {
+          "current": "import { componentRecursiveDiagnostics, rejectionSuffix } from \"./component-recursive-diagnostics.mjs\";\nimport { checkFrameFinish, checkFrameStart } from \"./component-scalar-adapters.mjs\";\n",
           "previous": "import { componentRecursiveDiagnostics } from \"./component-recursive-diagnostics.mjs\";\n",
           "start": 597
         },
         {
           "current": "\t\tconst source = exports.find(value => value.bindingId === item.bindingId);\n\t\tconst refinements = source?.refinements?.parameters ?? [];\n",
           "previous": "\t\tconst refinements = exports.find(value => value.bindingId === item.bindingId)?.refinements?.parameters ?? [];\n",
-          "start": 14510
+          "start": 14595
         },
         {
           "current": "\t\t\tconst root = JSON.stringify(`[${JSON.stringify(check.root)},\"`);\n",
           "previous": "\t\t\tconst root = JSON.stringify(check.root);\n",
-          "start": 15390
+          "start": 15475
         },
         {
           "current": "\t\t\t\t, `    crd_argument = ${index};`\n",
           "previous": "",
-          "start": 15553
+          "start": 15638
+        },
+        {
+          "current": "\t\t\t, ...(refinements.some(Boolean) || nominalRefinements.length ? checkFrameStart(abi.version) : [])\n",
+          "previous": "",
+          "start": 16326
         },
         {
           "current": "\t\t\tlet details = diagnostic(\"constructor\", index);\n\t\t\tif(!details && [\"checked-record\", \"subtype\"].includes(refinement.kind))\n\t\t\t{\n\t\t\t\tconst label = JSON.stringify('[\"\",\"' + rejectionSuffix(refinement, source.rejections));\n\t\t\t\tdetails = [\n\t\t\t\t\t`    static const char rejection[] = ${label};`\n\t\t\t\t\t, `    ${cleanup} bridge_recursive_frame_clear(frame);`\n\t\t\t\t\t, `    frame->result.kind = UINT32_MAX - 1u; frame->result.flags = ${index};`\n\t\t\t\t\t, \"    frame->result.bits = ((uint64_t)(sizeof(rejection) - 1) << 32) | (uint32_t)(uintptr_t)rejection;\"\n\t\t\t\t\t, \"    frame->status = 5; return 5;\"\n\t\t\t\t];\n\t\t\t}\n",
           "previous": "\t\t\tconst details = diagnostic(\"constructor\", index);\n",
-          "start": 18508
+          "start": 18694
+        },
+        {
+          "current": "\t\tif(refinements.some(Boolean) || nominalRefinements.length) lines.push(checkFrameFinish(cleanup + \" bridge_recursive_frame_clear(frame);\"));\n",
+          "previous": "",
+          "start": 19593
         }
       ],
       "path": "src/build/component-recursive-adapters.mjs",
@@ -6054,6 +6475,28 @@
       ],
       "path": "src/build/component-recursive-diagnostics.mjs",
       "previousSha256": "6ff6d8c94178dbf0eb86a5b173e46071227a575c10c4b1cb47108818407fd37e"
+    },
+    {
+      "currentSha256": "43c4cfa96d000c282ac64de6c7a6718096ddbdaa49d15567e427ae4c5bdc613e",
+      "edits": [
+        {
+          "current": "// The high bit marks a validation-only frame. Older adapters reject this\n// version before invoking Lean. Never steal a parameter or result bit: those\n// slots include ownership flags. The dispatcher checks header bounds first.\n/**\n * Recognize the check-only version before validating the ordinary frame.\n *\n * @param version - Expected private frame ABI.\n */\nexport const checkFrameStart = version => [\n\t\"  if (!frame || (uintptr_t)frame % 8) return 1;\"\n\t, \"#ifdef __wasm__\"\n\t, \"  if ((uint64_t)(uintptr_t)frame + 32u > (uint64_t)__builtin_wasm_memory_size(0) * 65536u) return 1;\"\n\t, \"#endif\"\n\t, `  int validate_only = frame->version == (0x80000000u | ${version}u);`\n\t, `  if (validate_only) frame->version = ${version}u;`\n];\n\n/**\n * Acknowledge validation before dispatch to the operation.\n *\n * @param cleanup - Release every decoded argument before returning the acknowledgment.\n */\nexport const checkFrameFinish = cleanup =>\n\t`  if (validate_only) { ${cleanup} frame->result.kind = UINT32_MAX - 2u; return 0; }`;\n\n",
+          "previous": "",
+          "start": 660
+        },
+        {
+          "current": "\t\tif(refinements.some(Boolean)) lines.push(...checkFrameStart(abi.version));\n",
+          "previous": "",
+          "start": 3101
+        },
+        {
+          "current": "\t\tif(refinements.some(Boolean)) lines.push(checkFrameFinish(rejectionCleanup));\n",
+          "previous": "",
+          "start": 4565
+        }
+      ],
+      "path": "src/build/component-scalar-adapters.mjs",
+      "previousSha256": "0b8de77d44907bf98ef1c2ebd77fc63e3fed9e6382cfb1fe7c4d5e140d3ef5e1"
     },
     {
       "currentSha256": "95e0d041f35baf5a732e8e74d695a9cbafce19bf505191046e0bcbcdee1d992e",
@@ -6142,7 +6585,7 @@
       "previousSha256": "09d81b00651425314fd078976abafe4460294037f0de470931427db87ad07317"
     },
     {
-      "currentSha256": "757154add80f0a09e98c3bacb86f6885c8e06d47adb8ce478fcfe13628897ea1",
+      "currentSha256": "01b765362bb1f9dd4db6c736abd10c967d0bd0be4e616175b016d71cc1394753",
       "edits": [
         {
           "current": "const rejectionKind = 0xfffffffe;\n",
@@ -6165,14 +6608,34 @@
           "start": 4059
         },
         {
+          "current": "\treturn (args, validateOnly = false) => {\n",
+          "previous": "\treturn args => {\n",
+          "start": 5558
+        },
+        {
+          "current": "\t\t\tview().setUint32(frame, validateOnly ? version | 0x80000000 : version, true);\n",
+          "previous": "\t\t\tview().setUint32(frame, version, true);\n",
+          "start": 6982
+        },
+        {
+          "current": "\t\t\t// Older side modules reject the marked version without consuming\n\t\t\t// the frame. A refused probe must not retire unrelated components.\n\t\t\tif(validateOnly && status === 1 && view().getUint32(frame + 8, true) === 1\n\t\t\t\t&& view().getUint32(frame, true) === version + 0x80000000\n\t\t\t\t&& view().getUint32(frame + 4, true) === size && view().getUint32(frame + 12, true) === args.length\n\t\t\t\t&& !view().getBigUint64(frame + 16, true) && !view().getBigUint64(frame + 24, true))\n\t\t\t\tthrow new Error(\"This component must be rebuilt to validate inputs separately\");\n",
+          "previous": "",
+          "start": 7423
+        },
+        {
           "current": "\t\t\t\t{ diagnostic = failureDiagnostic(module, frame, codecs); }\n",
           "previous": "\t\t\t\t{ diagnostic = failureDiagnostic(module, frame); }\n",
-          "start": 7695
+          "start": 8315
         },
         {
           "current": "\t\t\t\t\t: diagnostic ?? new Error(`Component copied call failed (${status})`);\n",
           "previous": "\t\t\t\t\t: new Error(diagnostic ?? `Component copied call failed (${status})`);\n",
-          "start": 8315
+          "start": 8935
+        },
+        {
+          "current": "\t\t\t\tif(validateOnly)\n\t\t\t\t{\n\t\t\t\t\tif(view().getUint32(frame + 16, true) !== 0xfffffffd\n\t\t\t\t\t\t|| view().getUint32(frame + 20, true) || view().getBigUint64(frame + 24, true))\n\t\t\t\t\t\tthrow new Error(\"Invalid component validation acknowledgment\");\n\t\t\t\t\treturn;\n\t\t\t\t}\n",
+          "previous": "",
+          "start": 9028
         }
       ],
       "path": "src/release/component-copied-runtime.mjs",
@@ -6194,6 +6657,38 @@
       ],
       "path": "src/release/component-recursive-codec.mjs",
       "previousSha256": "18de9ad319e8b2dcbc0cbd5eb8227a785d53f7fd6e12a153c67e1677b7596d19"
+    },
+    {
+      "currentSha256": "8db58195a02b5aad52f7a22ed6d9137996f7ed2af9cb14210d49665e5e3cf7fd",
+      "edits": [
+        {
+          "current": "\t\tview().setUint32(frame, lifecycle?.validateOnly ? componentScalarAbi | 0x80000000 : componentScalarAbi, true);\n",
+          "previous": "\t\tview().setUint32(frame, componentScalarAbi, true);\n",
+          "start": 4582
+        },
+        {
+          "current": "\t\tif(lifecycle?.validateOnly && !populated && status === 1\n\t\t\t&& view().getUint32(frame, true) === componentScalarAbi + 0x80000000)\n\t\t\tthrow new Error(\"This component must be rebuilt to validate inputs separately\");\n\t\tif(succeeded && lifecycle?.validateOnly) native(() => {\n\t\t\tif(view().getUint32(frame, true) !== componentScalarAbi\n\t\t\t\t|| view().getUint32(frame + 16, true) !== 0xfffffffd\n\t\t\t\t|| view().getUint32(frame + 20, true) || view().getBigUint64(frame + 24, true))\n\t\t\t\tthrow new Error(\"Invalid component validation acknowledgment\");\n\t\t});\n\t\telse if(succeeded || populated) value = native(() => readComponentScalarSlot(module, frame + 16, signature.result.name));\n",
+          "previous": "\t\tif(succeeded || populated) value = native(() => readComponentScalarSlot(module, frame + 16, signature.result.name));\n",
+          "start": 5413
+        },
+        {
+          "current": "\t\t\t\t\tconst call = (args, validateOnly) => {\n\t\t\t\t\t\tassertOpen();\n\t\t\t\t\t\treturn copiedCall ? copiedCall(args, validateOnly)\n\t\t\t\t\t\t\t: callComponentScalar(module, operations.get(abi.bindingId), abi, args, { assertOpen, poison, validateOnly });\n\t\t\t\t\t};\n",
+          "previous": "\t\t\t\t\tconst call = args => { assertOpen(); return copiedCall ? copiedCall(args) : callComponentScalar(module, operations.get(abi.bindingId), abi, args, { assertOpen, poison }); };\n",
+          "start": 19876
+        },
+        {
+          "current": "\t\t\t\tconst dispatch = (id, args, validateOnly) => {\n",
+          "previous": "\t\t\t\treturn Object.freeze({ call: (id, args) => {\n",
+          "start": 20167
+        },
+        {
+          "current": "\t\t\t\t\treturn call(args, validateOnly);\n\t\t\t\t};\n\t\t\t\treturn Object.freeze({\n\t\t\t\t\tcall: (id, args) => dispatch(id, args, false)\n\t\t\t\t\t, check: (id, args) => dispatch(id, args, true)\n\t\t\t\t});\n",
+          "previous": "\t\t\t\t\treturn call(args);\n\t\t\t\t} });\n",
+          "start": 20321
+        }
+      ],
+      "path": "src/release/component-runtime.mjs",
+      "previousSha256": "27c2696762d9d374b1299b8d1b15257fdafc9649ee68b5f7b0bcc40482140ab9"
     },
     {
       "currentSha256": "04160c8d3c5436fac96ffe040080c8a8c79e76429e3123b4645c650810140a24",
@@ -6223,7 +6718,7 @@
       "previousSha256": "6c24b04aae8306c129762e1352042a90c349951c8663db0d59c70664adc07293"
     },
     {
-      "currentSha256": "82c8f09e73505ab4a4e185b9129fbb9a60fd5a5736bec9cf24633e2c458fef00",
+      "currentSha256": "094ca7ea8dbd37d25f8126818dbb48af366cbcbfb5c03b02463f7aea2ad267dd",
       "edits": [
         {
           "current": "",
@@ -6231,14 +6726,14 @@
           "start": 1601
         },
         {
-          "current": "const rejectionCall = (f, text, argument = 1) => {\n\tconst interval = {\n\t\tid: \"lean:Intervals.Interval\", kind: \"record\", erased: [\"ordered\"]\n\t\t, fields: [\"lo\", \"hi\"].map(name => ({ name, type: u32 }))\n\t};\n\tconst rows = apply(\"array\", apply(\"array\", { kind: \"named\", id: interval.id }));\n\tconst operation = frame => diagnosticFailure(f, frame, text, () => {\n\t\tf.view().setUint32(frame + 16, 0xfffffffe, true);\n\t\tf.view().setUint32(frame + 20, argument, true);\n\t});\n\tconst call = compileComponentCopiedCall(f.module, operation\n\t\t, { parameters: [u32, rows], result: strings }, f.poison, 8, [interval]);\n\treturn () => call([42, [[], [{ lo: 5000001, hi: 3 }]]]);\n};\n\ntest(\"validation preserves public positions and never attaches input values to errors\", () => {\n\tconst f = arenaFixture();\n\tfor(const [location, code, path] of [\n\t\t[\"[1][0].hi\", \"interval.reversed\", [1, 0, \"hi\"]]\n\t\t, [\"[1][0]\", \"validation.rejected\", [1, 0]]\n\t]) {\n\t\tconst text = JSON.stringify([\"widths.rows\", location, \"Intervals.make\", code, {}]);\n\t\tassert.throws(rejectionCall(f, text), error => {\n\t\t\tassert.deepEqual({ ...error }, {\n\t\t\t\tkind: \"validation\", status: 5, argument: 1, code, path, parameters: {}\n\t\t\t});\n\t\t\tassert.ok(Object.isFrozen(error.path) && Object.isFrozen(error.parameters));\n\t\t\tassert.equal(error.message, `widths.rows${location} was rejected by Intervals.make`);\n\t\t\treturn true;\n\t\t});\n\t}\n\tconst fin = JSON.stringify([\"widths.rows\", \"[1][0].hi\", null, \"validation.fin\", { bound: \"3\" }]);\n\tassert.throws(rejectionCall(f, fin), error => error.parameters.bound === \"3\");\n\tconst noDetails = arenaCall(f, frame => { f.view().setUint32(frame + 8, 5, true); return 5; });\n\tassert.throws(() => noDetails([]), error => !error.kind && !error.code && !error.path);\n\tassert.deepEqual(arenaCall(f, frame => { f.output(frame); return 0; })([]), [\"A\", \"\"]);\n\tassert.equal(f.state().poisoned, false);\n});\n\ntest(\"malformed validation details cannot expose private fields or impersonate another failure\", () => {\n\tconst label = (path, code = \"interval.reversed\", parameters = {}) =>\n\t\tJSON.stringify([\"widths.rows\", path, \"Intervals.make\", code, parameters]);\n\tfor(const [text, position] of [\n\t\t[\"not JSON\"], [\"[]\"], [label(\"[1][0].ordered\")], [label(\"[1][0].__proto__\")]\n\t\t, [label(\"[1][0].hi\", \"validation.ownership\")]\n\t\t, [label(\"[1][0].hi\", \"bad code\")]\n\t\t, [label(\"[1][0].hi\", \"interval.reversed\", { actual: 5000001 })]\n\t\t, [label(\"[1][0].hi\"), 2], [label(\"[0][0].hi\")], [label(\"[01][0]\")]\n\t\t, [label(\"[1][0].hi.\")], [label(\"[1][0].hi[0]\")]\n\t]) {\n\t\tconst f = arenaFixture();\n\t\tassert.throws(rejectionCall(f, text, position), /Invalid component copied failure diagnostic/u);\n\t\tassert.deepEqual(f.state(), { clears: 0, frees: 0, poisoned: true });\n\t}\n});\n\n",
+          "current": "const rejectionCall = (f, text, argument = 1) => {\n\tconst interval = {\n\t\tid: \"lean:Intervals.Interval\", kind: \"record\", erased: [\"ordered\"]\n\t\t, fields: [\"lo\", \"hi\"].map(name => ({ name, type: u32 }))\n\t};\n\tconst rows = apply(\"array\", apply(\"array\", { kind: \"named\", id: interval.id }));\n\tconst operation = frame => diagnosticFailure(f, frame, text, () => {\n\t\tf.view().setUint32(frame + 16, 0xfffffffe, true);\n\t\tf.view().setUint32(frame + 20, argument, true);\n\t});\n\tconst call = compileComponentCopiedCall(f.module, operation\n\t\t, { parameters: [u32, rows], result: strings }, f.poison, 8, [interval]);\n\treturn () => call([42, [[], [{ lo: 5000001, hi: 3 }]]]);\n};\n\ntest(\"validation preserves public positions and never attaches input values to errors\", () => {\n\tconst f = arenaFixture();\n\tfor(const [location, code, path] of [\n\t\t[\"[1][0].hi\", \"interval.reversed\", [1, 0, \"hi\"]]\n\t\t, [\"[1][0]\", \"validation.rejected\", [1, 0]]\n\t]) {\n\t\tconst text = JSON.stringify([\"widths.rows\", location, \"Intervals.make\", code, {}]);\n\t\tassert.throws(rejectionCall(f, text), error => {\n\t\t\tassert.deepEqual({ ...error }, {\n\t\t\t\tkind: \"validation\", status: 5, argument: 1, code, path, parameters: {}\n\t\t\t});\n\t\t\tassert.ok(Object.isFrozen(error.path) && Object.isFrozen(error.parameters));\n\t\t\tassert.equal(error.message, `widths.rows${location} was rejected by Intervals.make`);\n\t\t\treturn true;\n\t\t});\n\t}\n\tconst fin = JSON.stringify([\"widths.rows\", \"[1][0].hi\", null, \"validation.fin\", { bound: \"3\" }]);\n\tassert.throws(rejectionCall(f, fin), error => error.parameters.bound === \"3\");\n\tconst noDetails = arenaCall(f, frame => { f.view().setUint32(frame + 8, 5, true); return 5; });\n\tassert.throws(() => noDetails([]), error => !error.kind && !error.code && !error.path);\n\tassert.deepEqual(arenaCall(f, frame => { f.output(frame); return 0; })([]), [\"A\", \"\"]);\n\tassert.equal(f.state().poisoned, false);\n});\n\ntest(\"malformed validation details cannot expose private fields or impersonate another failure\", () => {\n\tconst label = (path, code = \"interval.reversed\", parameters = {}) =>\n\t\tJSON.stringify([\"widths.rows\", path, \"Intervals.make\", code, parameters]);\n\tfor(const [text, position] of [\n\t\t[\"not JSON\"], [\"[]\"], [label(\"[1][0].ordered\")], [label(\"[1][0].__proto__\")]\n\t\t, [label(\"[1][0].hi\", \"validation.ownership\")]\n\t\t, [label(\"[1][0].hi\", \"bad code\")]\n\t\t, [label(\"[1][0].hi\", \"interval.reversed\", { actual: 5000001 })]\n\t\t, [label(\"[1][0].hi\"), 2], [label(\"[0][0].hi\")], [label(\"[01][0]\")]\n\t\t, [label(\"[1][0].hi.\")], [label(\"[1][0].hi[0]\")]\n\t]) {\n\t\tconst f = arenaFixture();\n\t\tassert.throws(rejectionCall(f, text, position), /Invalid component copied failure diagnostic/u);\n\t\tassert.deepEqual(f.state(), { clears: 0, frees: 0, poisoned: true });\n\t}\n});\n\ntest(\"checking copied arguments requires an explicit acknowledgment and cannot fall through to a regular call\", () => {\n\tconst f = arenaFixture();\n\tlet ran = 0;\n\tconst call = arenaCall(f, frame => {\n\t\tif(f.view().getUint32(frame, true) === 0x80000008)\n\t\t{\n\t\t\tf.view().setUint32(frame, 8, true);\n\t\t\tf.view().setUint32(frame + 16, 0xfffffffd, true);\n\t\t\treturn 0;\n\t\t}\n\t\tran++;\n\t\tf.output(frame);\n\t\treturn 0;\n\t});\n\tassert.equal(call([], true), undefined);\n\tassert.equal(ran, 0);\n\tconst old = arenaCall(f, frame => { f.view().setUint32(frame + 8, 1, true); return 1; });\n\tassert.throws(() => old([], true), /rebuilt/u);\n\tassert.deepEqual(call([]), [\"A\", \"\"]);\n\tassert.equal(ran, 1);\n\tassert.equal(f.state().poisoned, false);\n\tconst corrupt = arenaCall(f, frame => { f.view().setUint32(frame, 8, true); return 0; });\n\tassert.throws(() => corrupt([], true), /acknowledgment/u);\n\tassert.equal(f.state().poisoned, true);\n});\n\n",
           "previous": "",
           "start": 48708
         },
         {
           "current": "\tconst { assertRecursiveSourceHistory } = await import(\"./helpers/recursive-source-history.mjs\");\n",
           "previous": "",
-          "start": 55933
+          "start": 56850
         }
       ],
       "path": "tests/component-structured-codec.test.mjs",
@@ -6640,12 +7135,22 @@
       "previousSha256": "f5fd1771a2a7b63cd19d4a9403f0533289f364e19a5a07765de2c0bc00f3e793"
     },
     {
-      "currentSha256": "83b6c02e5bd79694785da447191cdfe81f27b6af93ce7c824fcf9fcc1086c249",
+      "currentSha256": "5390d324afaf761c930d6ea1acf04bd8f509367f99844867b92d03a8508762ed",
       "edits": [
+        {
+          "current": "import { checkedRecordReview } from \"./helpers/checked-record-fixture.mjs\";\n",
+          "previous": "",
+          "start": 734
+        },
         {
           "current": "test(\"native help separates authored text, assurance records, and related theorems\", () => {\n\tconst ir = clone(alpha.bindingIr);\n\tconst fn = ir.declarations.find(item => item.name === \"roundTrip\");\n\tfn.documentation.summary = \"π → 你好 */ export const injected = 1; /*\\n@deprecated <script> {@link bad} [x](command:run) /tmp/private/file\";\n\tfn.source.extensions[\"lean-lang.org/parameter-names\"] = [\"record\"];\n\tfn.source.extensions[\"lean-lang.org/theorem-references\"] = [\"Alpha.related\"];\n\tfn.source.extensions[\"lean-lang.org/source-position\"] = { path: \"/home/name/Foo.lean\", startLine: 2 };\n\tconst files = generateJavaScriptPackage(ir);\n\tfor(const output of [files[\"index.d.ts\"], files[\"index.mjs\"]])\n\t{\n\t\tassert.match(output, /π → 你好/u);\n\t\tassert.doesNotMatch(output, /@deprecated|<script>|\\{@link bad|command:|\\/tmp\\/|\\/home\\/|\\*\\/ export/u);\n\t\tassert.match(output, /@param record \\{@link Payload\\}/u);\n\t\tassert.match(output, /Related theorems \\(references only\\): Alpha\\.related/u);\n\t\tassert.match(output, /Declared assurance \\(unverified\\)/u);\n\t\tassert.match(output, /Assumptions: The current POC/u);\n\t}\n});\n\n",
           "previous": "",
-          "start": 783
+          "start": 859
+        },
+        {
+          "current": "test(\"a result-only package has no input constructors or checked subpath\", () => {\n\tconst ir = checkedRecordReview();\n\tir.declarations = ir.declarations.filter(item => item.name === \"repeated\");\n\tconst files = generateJavaScriptPackage(ir);\n\tassert.equal(files[\"checked.mjs\"], undefined);\n\tassert.deepEqual(Object.keys(JSON.parse(files[\"package.json\"]).exports), [\".\"]);\n});\n\ntest(\"checked inputs are private snapshots and never invoke the operation during construction\", async () => {\n\tconst ir = checkedRecordReview();\n\tconst files = generateJavaScriptPackage(ir);\n\tconst runtime = `\nexport const counts = { calls: 0, checks: 0 };\nexport const runtime = {\n  check(id, [input]) {\n    counts.checks++;\n    if (input.lo > input.hi) throw new Error(\"reversed\");\n  },\n  call(id, [input]) {\n    counts.calls++;\n    return input.hi - input.lo;\n  }\n};`;\n\tawait withGeneratedPackage({ ...files, \"internal/runtime.mjs\": runtime }, async directory => {\n\t\tconst load = name => import(pathToFileURL(join(directory, name)));\n\t\tconst { counts } = await load(\"internal/runtime.mjs\");\n\t\tconst { width, span, repeated } = await load(\"checked.mjs\");\n\t\tassert.equal(repeated, undefined);\n\t\tconst value = { lo: 1n, hi: 10n };\n\t\tconst inputs = width.create(value);\n\t\tvalue.hi = 0n;\n\t\tassert.ok(Object.isFrozen(inputs));\n\t\tassert.equal(width.tryCreate(value).ok, false);\n\t\tassert.throws(() => width.create(value), /reversed/u);\n\t\tassert.throws(() => width(value), /checked/u);\n\t\tassert.throws(() => width(structuredClone(inputs)), /checked/u);\n\t\tassert.throws(() => span(inputs), /checked/u);\n\t\tlet reads = 0;\n\t\tconst access = Object.defineProperty({ hi: 3n }, \"lo\", {\n\t\t\tget: () => { reads++; return 2n; }\n\t\t});\n\t\tassert.equal(width.tryCreate(access).ok, false);\n\t\tassert.equal(reads, 0);\n\t\tassert.deepEqual(counts, { calls: 0, checks: 3 });\n\t\tassert.equal(width(inputs), 9n);\n\t\tassert.equal(width(inputs), 9n);\n\t\tassert.equal(counts.calls, 2);\n\t});\n});\n\n",
+          "previous": "",
+          "start": 2800
         }
       ],
       "path": "tests/javascript-generator.test.mjs",

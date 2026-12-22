@@ -10,6 +10,7 @@ import { compileComponentCopiedGraph, componentRecursiveLimits } from "../abi/co
 import { componentRecursiveHelper, componentRecursiveTypes } from "./component-recursive-lean.mjs";
 import { hasComponentNominalRefinements } from "./component-refinement-mirrors.mjs";
 import { componentRecursiveDiagnostics, rejectionSuffix } from "./component-recursive-diagnostics.mjs";
+import { checkFrameFinish, checkFrameStart } from "./component-scalar-adapters.mjs";
 import { componentDependentFinGuard } from "./component-dependent-fin.mjs";
 
 /**
@@ -252,6 +253,7 @@ export const generateComponentRecursiveAdapters = (abi, { exportFrames = true, e
 		};
 		lines.push(`extern lean_object *${item.symbol}_lean(${Array(Math.max(1, item.parameters.length)).fill("lean_object *").join(", ")});`
 			, `LEAN_EXPORT uint32_t ${item.symbol}(bridge_scalar_frame *frame) {`
+			, ...(refinements.some(Boolean) || nominalRefinements.length ? checkFrameStart(abi.version) : [])
 			, `  uint32_t status = bridge_recursive_frame_validate(frame, ${item.parameters.length});`
 			, "  if (status) return status;", "  if (bridge_recursive_abi() != 1) return 6;"
 			, `  recursive_budget budget = { .bytes = 16u * 1024u * 1024u, .nodes = ${componentRecursiveLimits.valueNodes}, .owner = NULL, .path = {0} };`);
@@ -299,6 +301,7 @@ export const generateComponentRecursiveAdapters = (abi, { exportFrames = true, e
 					, ...details, "  }"].join("\n")
 				: `  if (!${item.symbol}_refinement_${index}(a${index})) { ${cleanup} bridge_recursive_frame_clear(frame); frame->status = 5; return 5; }`);
 		}
+		if(refinements.some(Boolean) || nominalRefinements.length) lines.push(checkFrameFinish(cleanup + " bridge_recursive_frame_clear(frame);"));
 		lines.push(`  lean_object *result = ${item.symbol}_lean(${item.parameters.length ? item.parameters.map((_, index) => `a${index}`).join(", ") : "lean_box(0)"});`
 			, `  status = ${walker(item.result)}_encode(&frame->result, result, 0, &budget);`
 			, "  if (status) bridge_recursive_frame_clear(frame);", "  return status;", "}", "");

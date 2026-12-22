@@ -18,6 +18,7 @@ import { analyzeJavaScriptCoverage } from "./coverage.mjs";
 import { javaScriptIOAbi } from "../../abi/component-sync-io.mjs";
 import { sha256 } from "../../capsule/node.mjs";
 import { emitCopiedValidators } from "./copied-validators.mjs";
+import { checkedInputFiles } from "./checked-inputs.mjs";
 import { compileOwnedJavaScriptPackageModel, renderOwnedJavaScriptPackageLayout } from "./owned-package.mjs";
 import { emitJavaScriptDefaults } from "./default-value.mjs";
 import { javascriptSignatures } from "./parameter-names.mjs";
@@ -614,19 +615,12 @@ const emitDeclarations = (original, typeMap, threaded = false, immediate) => {
 			exports.push(declaration.name); continue;
 		}
 		const refinements = declarationRefinements(declaration, ir.types);
-		const parameterExpressions = declaration.parameters.map(parameter => parameter.name);
 		const asyncPrefix = declaration.resultMode === "promise" ? "async " : "";
 		output.push(editorComment(ir, declaration) ?? docComment(declaration.documentation));
 		output.push(
 			`export ${asyncPrefix}function ${declaration.name}(${declaration.parameters.map(parameter => parameter.name).join(", ")}) {`,
 		);
-		emitJavaScriptDefaults(output, declaration.parameters, typeMap, "  ");
-		declaration.parameters.forEach((parameter, index) => {
-      output.push(
-        `  validate.${validatorName(parameter.type, typeMap)}(${parameter.name}, ${quote(`${declaration.name}.${parameter.name}`)});`,
-      );
-			emitFinCheck(output, refinements.parameters[index], parameter.name, `${declaration.name}.${parameter.name}`, "  ", parameterExpressions);
-		});
+		emitInputChecks(output, declaration, typeMap, refinements);
 		const operation = declaration.resultMode === "iterator" ? "iterate" : declaration.resultMode === "async-iterator" ? "iterateAsync" : "call";
 		const callbackWrapper = (type, value, path) => {
 			const definition = typeMap.get(type.id);
@@ -942,6 +936,16 @@ export const compileJavaScriptPackageModel = (ir, threadedTaskIdentity, immediat
 	return Object.freeze({ ir, typeMap, ...(taskAbi ? {threaded: true} : {}), ...immediate?{immediate}:{} });
 };
 
+const emitInputChecks = (output, declaration, typeMap, refinements) => {
+	const expressions = declaration.parameters.map(parameter => parameter.name);
+	emitJavaScriptDefaults(output, declaration.parameters, typeMap, "  ");
+	declaration.parameters.forEach((parameter, index) => {
+		const path = `${declaration.name}.${parameter.name}`;
+		output.push(`  validate.${validatorName(parameter.type, typeMap)}(${parameter.name}, ${quote(path)});`);
+		emitFinCheck(output, refinements.parameters[index], parameter.name, path, "  ", expressions);
+	});
+};
+
 /**
  * Renders and lays out deterministic JavaScript package files from one model.
  *
@@ -951,6 +955,8 @@ export const renderJavaScriptPackageLayout = model => {
 	if(model.kind === "owned-javascript-package") return renderOwnedJavaScriptPackageLayout(model);
 	const { ir, typeMap } = model;
 	const generated = emitDeclarations(ir, typeMap, model.threaded, model.immediate);
+	const checked = checkedInputFiles(javascriptSignatures(ir), (output, item) =>
+		emitInputChecks(output, item, typeMap, declarationRefinements(item, ir.types)));
 	const packageManifest = {
 		version: ir.component.version
 		, type: "module"
@@ -962,6 +968,9 @@ export const renderJavaScriptPackageLayout = model => {
 				, import: "./index.mjs"
 				, default: "./index.mjs"
 			}
+			, ...checked["checked.mjs"] ? { "./checked": {
+				types: "./checked.d.ts", import: "./checked.mjs", default: "./checked.mjs"
+			} } : {}
 		}
 		, files: [
 			"index.mjs"
@@ -969,6 +978,7 @@ export const renderJavaScriptPackageLayout = model => {
 			, "README.md"
 			, "binding-manifest.json"
 			, "internal"
+			, ...Object.keys(checked)
 		]
 	};
 	const generatedFiles = [
@@ -978,6 +988,7 @@ export const renderJavaScriptPackageLayout = model => {
 		, "README.md"
 		, "binding-manifest.json"
 		, "package.json"
+		, ...Object.keys(checked)
 	];
 	const manifest = {
 		schemaVersion: 1
@@ -998,6 +1009,7 @@ export const renderJavaScriptPackageLayout = model => {
 		, "README.md": emitDocumentation(ir)
 		, "binding-manifest.json": `${JSON.stringify(manifest, null, 2)}\n`
 		, "package.json": `${JSON.stringify(packageManifest, null, 2)}\n`
+		, ...checked
 	};
 	return Object.freeze(files);
 };

@@ -86,7 +86,7 @@ export const callComponentScalar = (module, operation, signature, args, lifecycl
 		const size = scalarFrameHeaderBytes + scalarSlotBytes * args.length;
 		frame = allocate(size);
 		module.HEAP8.fill(0, frame, frame + size);
-		view().setUint32(frame, componentScalarAbi, true);
+		view().setUint32(frame, lifecycle?.validateOnly ? componentScalarAbi | 0x80000000 : componentScalarAbi, true);
 		view().setUint32(frame + 4, size, true);
 		view().setUint32(frame + 12, args.length, true);
 		for(const [index, parameter] of signature.parameters.entries())
@@ -99,7 +99,16 @@ export const callComponentScalar = (module, operation, signature, args, lifecycl
 		// Cleanup follows the result's ownership bits. Validate a populated reply
 		// even on failure, and quarantine malformed pointers before reentering C.
 		const populated = view().getBigUint64(frame + 16, true) !== 0n || view().getBigUint64(frame + 24, true) !== 0n;
-		if(succeeded || populated) value = native(() => readComponentScalarSlot(module, frame + 16, signature.result.name));
+		if(lifecycle?.validateOnly && !populated && status === 1
+			&& view().getUint32(frame, true) === componentScalarAbi + 0x80000000)
+			throw new Error("This component must be rebuilt to validate inputs separately");
+		if(succeeded && lifecycle?.validateOnly) native(() => {
+			if(view().getUint32(frame, true) !== componentScalarAbi
+				|| view().getUint32(frame + 16, true) !== 0xfffffffd
+				|| view().getUint32(frame + 20, true) || view().getBigUint64(frame + 24, true))
+				throw new Error("Invalid component validation acknowledgment");
+		});
+		else if(succeeded || populated) value = native(() => readComponentScalarSlot(module, frame + 16, signature.result.name));
 		if(!succeeded) throw new Error(`Component scalar call failed (${status})`);
 	}
 	catch(error)
@@ -359,14 +368,22 @@ export const createComponentRuntime = async (createMain, mainWasm) => {
 				if(callable) return callables.bind(descriptor.privateAbi, operations);
 				const calls = new Map(descriptor.privateAbi.exports.map(abi => {
 					const copiedCall = copied ? compileComponentCopiedCall(module, operations.get(abi.bindingId), abi, poison, descriptor.privateAbi.version, descriptor.privateAbi.types ?? descriptor.privateAbi.records) : null;
-					const call = args => { assertOpen(); return copiedCall ? copiedCall(args) : callComponentScalar(module, operations.get(abi.bindingId), abi, args, { assertOpen, poison }); };
+					const call = (args, validateOnly) => {
+						assertOpen();
+						return copiedCall ? copiedCall(args, validateOnly)
+							: callComponentScalar(module, operations.get(abi.bindingId), abi, args, { assertOpen, poison, validateOnly });
+					};
 					return [abi.bindingId, call];
 				}));
-				return Object.freeze({ call: (id, args) => {
+				const dispatch = (id, args, validateOnly) => {
 					const call = calls.get(id);
 					if(!call) throw new TypeError(`Unknown Lean declaration ${id}`);
-					return call(args);
-				} });
+					return call(args, validateOnly);
+				};
+				return Object.freeze({
+					call: (id, args) => dispatch(id, args, false)
+					, check: (id, args) => dispatch(id, args, true)
+				});
 			};
 			const promise = linkQueue.then(link);
 			linkQueue = promise.catch(() => {});

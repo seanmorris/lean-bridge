@@ -18,6 +18,8 @@ The [guide screenshots](../../docs/javascript-typescript.md#read-the-constraints
 
 Build [intervals](intervals) as the Lake project using the same npm steps. Install the component and runtime archives. Run `lean-bridge inspect --package node_modules/intervals --symbol width` from your application directory. The [walkthrough](../../docs/concepts/auditable-claims.md#inspect-an-installed-function) explains the difference between checking the input and proving the calculation.
 
+Copy [checked-intervals.mts](checked-intervals.mts) into that application. Run `npx tsc --strict --target ES2022 --module NodeNext checked-intervals.mts`, then `node checked-intervals.mjs`. The example checks ordinary calls, rejected inputs, and the difference between changing the form and changing the checked copy.
+
 ## Inspect a specific checkout guarantee
 
 This offline prototype adds hover text to three functions in the [discount package](../../demos/lean-discount/README.md). It leaves the installed files and runtime imports alone. No editor plugin, network access, or Lean installation is required to read the evidence.

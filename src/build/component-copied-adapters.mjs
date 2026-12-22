@@ -4,6 +4,7 @@
  * @file
  */
 import { assertComponentCopiedAbi, componentArrayShape } from "../abi/component-copied.mjs";
+import { checkFrameFinish, checkFrameStart } from "./component-scalar-adapters.mjs";
 import { componentDependentFinGuard } from "./component-dependent-fin.mjs";
 
 const object = type => type.kind === "apply" || ["unit", "nat", "int", "string", "bytes"].includes(type.name);
@@ -34,6 +35,7 @@ export const generateComponentCopiedAdapters = (abi, exports = []) => {
 				&& refinement.kind !== "fin-parameter"
 				? [`extern uint8_t ${item.symbol}_refinement_${index}(${cType(item.parameters[index])});`] : [])
 			, `LEAN_EXPORT uint32_t ${item.symbol}(bridge_scalar_frame *frame) {`
+			, ...(refinements.some(Boolean) ? checkFrameStart(abi.version) : [])
 			, `  uint32_t status = bridge_copied_frame_validate(frame, ${item.parameters.length});`
 			, "  if (status) return status;", "  if (bridge_copied_abi() != 1) return 6;"
 			, "  uint32_t budget = 16u * 1024u * 1024u;");
@@ -58,6 +60,7 @@ export const generateComponentCopiedAdapters = (abi, exports = []) => {
 				lines.push(`  if (!${item.symbol}_refinement_${index}(a${index})) { ${rejectionCleanup} return 5; }`);
 			}
 		}
+		if(refinements.some(Boolean)) lines.push(checkFrameFinish(rejectionCleanup));
 		lines.push(`  ${cType(item.result)} result = ${item.symbol}_lean(${item.parameters.length ? item.parameters.map((_, index) => `a${index}`).join(", ") : "lean_box(0)"});`
 			, `  return bridge_copied_encode(&frame->result, ${shape(item.result)}, ${object(item.result) ? "result" : `lean_box${suffix(item.result)}(result)`}, &budget);`
 			, "}", "");

@@ -910,6 +910,32 @@ test("malformed validation details cannot expose private fields or impersonate a
 	}
 });
 
+test("checking copied arguments requires an explicit acknowledgment and cannot fall through to a regular call", () => {
+	const f = arenaFixture();
+	let ran = 0;
+	const call = arenaCall(f, frame => {
+		if(f.view().getUint32(frame, true) === 0x80000008)
+		{
+			f.view().setUint32(frame, 8, true);
+			f.view().setUint32(frame + 16, 0xfffffffd, true);
+			return 0;
+		}
+		ran++;
+		f.output(frame);
+		return 0;
+	});
+	assert.equal(call([], true), undefined);
+	assert.equal(ran, 0);
+	const old = arenaCall(f, frame => { f.view().setUint32(frame + 8, 1, true); return 1; });
+	assert.throws(() => old([], true), /rebuilt/u);
+	assert.deepEqual(call([]), ["A", ""]);
+	assert.equal(ran, 1);
+	assert.equal(f.state().poisoned, false);
+	const corrupt = arenaCall(f, frame => { f.view().setUint32(frame, 8, true); return 0; });
+	assert.throws(() => corrupt([], true), /acknowledgment/u);
+	assert.equal(f.state().poisoned, true);
+});
+
 test("recursive traps, invalid status and frame corruption retire the heap without freeing it", () => {
 	for(const action of [
 		() => { throw new WebAssembly.RuntimeError("injected trap"); }
