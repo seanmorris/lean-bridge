@@ -13,6 +13,8 @@ const interpreters = JSON.parse(process.env.LEAN_BRIDGE_PERLS);
 assert.equal(interpreters.length, checkedRecordPerlConfigurations.length);
 const rows = [];
 const name = process.argv[4] ?? "intervals";
+const audit = process.argv[5];
+if(audit !== undefined) assert.ok(checkedRecordPerlConfigurations.includes(audit));
 const checkOwnership = (pod, slot, expected) => {
 	const calls = [...pod.matchAll(/^ +LeanBridge::\w+::(\w+)\((.*)\)$/gmu)];
 	const checks = [...pod.matchAll(/^ +LeanBridge::\w+::InputChecks::(\w+)\((.*)\)$/gmu)];
@@ -186,7 +188,7 @@ for(const route of process.argv[3] && process.argv[3] !== "both" ? [process.argv
 {
 	assert.ok(["ordinary", "reviewed"].includes(route));
 	const release = resolve(process.argv[2], route, name, "release");
-	const { receipt } = await readVerifiedPackageSetReceipt({ receiptPath: join(release, "package-set-receipt.json") });
+	const { receipt, result } = await readVerifiedPackageSetReceipt({ receiptPath: join(release, "package-set-receipt.json") });
 	const archives = ["runtime", "component"].map(role => {
 		const pkg = receipt.packages.find(p => p.role === role && p.ecosystem === "cpan");
 		assert.equal(pkg.artifacts.length, 1);
@@ -196,10 +198,11 @@ for(const route of process.argv[3] && process.argv[3] !== "both" ? [process.argv
 	const slots = spec[route];
 	for(const [index, perl] of interpreters.entries())
 	{
+		const configuration = checkedRecordPerlConfigurations[index];
+		if(audit && audit !== configuration) continue;
 		const root = await mkdtemp(join(tmpdir(), "cpan-consumer-"));
 		try
 		{
-			const configuration = checkedRecordPerlConfigurations[index];
 			const probe = await probeCheckedRecordPerl(configuration, perl, root);
 			const prefix = join(root, "prefix"), moved = join(root, "moved");
 			for(const archive of archives) await installCpanArchive({
@@ -247,6 +250,7 @@ for(const route of process.argv[3] && process.argv[3] !== "both" ? [process.argv
 				, ...(name === "intervals" ? { slot: slots[0] } : { slots })
 				, podSha256: sha256(pod)
 				, callerSha256: sha256(caller)
+				, ...audit ? { audit: { tap, receiptSha256: result.receiptSha256 } } : {}
 				, ...spec.result ? { result: tap } : { tapSha256: sha256(tap) }
 				, guideSha256: guide.map(code => sha256(code))
 				, output });

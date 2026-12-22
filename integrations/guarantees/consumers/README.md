@@ -1106,6 +1106,25 @@ caller unchanged. It locates a bad argument in a nested array and checks
 that the function still accepts a valid argument afterward. Compare the
 [installed results](perl-callbacksubtypes-evidence.json).
 
+## Audit rejected Perl calls
+
+Use the four output directories above and the same `LEAN_BRIDGE_PERLS`
+setting. The [audit](perl-rejections.mjs) installs each pair of CPAN
+archives on all four Perl builds and checks both authoring routes.
+
+```sh
+node integrations/guarantees/consumers/perl-rejections.mjs \
+  build/perl-intervals build/perl-borrow build/perl-transfer build/perl-callbacks
+```
+
+The [results](perl-rejections-evidence.json) list how many times each
+named assertion passed. For example, the borrowing client tries to borrow
+and move the same ticket using the owner, an alias, and a view. All three
+attempts must fail. Other checks distinguish a wrong argument type from
+a reversed interval or an invalid callback reply. The audit also compares
+the installed help, caller, complete test output, and guide results with
+the original run for that Perl build.
+
 ## Check linked envelopes in Perl
 
 Use the same four Perl interpreters:

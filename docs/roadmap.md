@@ -274,6 +274,11 @@ show how Lean uses your own classes. You can also
 [read a theorem in an installed gem](consume/ruby.md#read-a-theorem-without-calling-lean)
 without loading the native extension.
 
+The [Perl audit](../integrations/guarantees/consumers/README.md#audit-rejected-perl-calls)
+checks what happens when a caller passes the wrong type, a value that
+breaks a Lean rule, or a ticket it no longer owns. We ran the same examples
+on threaded and unthreaded builds of Perl 5.36.3 and 5.38.2.
+
 The [Perl interval example](consume/perl.md#check-an-interval-before-using-it)
 shows how to find a rejected endpoint in a nested array and reuse checked
 inputs after editing the original data.
