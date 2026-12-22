@@ -495,6 +495,28 @@ against the installed header. The examples use a shared meter, call
 a function returned by Lean, read a record after closing the binding,
 and wait for a task after releasing the original pointer.
 
+## Audit the native headers
+
+The [GCC audit](c-rejections.mjs) takes a language followed by the
+Interval, Borrow, and Transfer package directories, in that order.
+Use the exact archives from the corresponding client runs. If the
+ticket packages share an output directory, pass it twice. For example:
+
+```sh
+audit=integrations/guarantees/consumers/c-rejections.mjs
+node "$audit" c build/c-inputs build/c-owners build/c-owners
+node "$audit" cpp "$work/cpp" "$work/cpp-owned" "$work/cpp-owned"
+node "$audit" wit-wasi build/wit-intervals build/wit-borrow build/wit-transfer
+```
+
+The [C](c-rejections-evidence.json) and [WIT](wit-rejections-evidence.json)
+checks pass the wrong token type or the wrong kind of pointer. The
+[C++](cpp-rejections-evidence.json) checks try to copy a move-only
+input or pass an owner where a different reference is required.
+The compiler must flag the intended line. The client also runs against
+each installed library, where a token of the right type can still have
+an expired owner.
+
 ## Check intervals in C#
 
 Use .NET 8 on Linux x86-64 and an empty output path. Set

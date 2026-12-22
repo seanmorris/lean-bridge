@@ -1,0 +1,144 @@
+[
+  {
+    "label": "cpp/ordinary/intervals",
+    "issues": [],
+    "archive": {
+      "bytes": 51762978,
+      "path": "archives/intervals-1.0.0-cpp.tar.gz",
+      "sha256": "4ee0d4454040b5cff53a2e7dea3a9128b0bdbe64a7b2a93413cf5bd538172f7e"
+    },
+    "receiptSha256": "49632c711aecf99aed96c7e751b577b04c4fb6b9e59f0a72d215d7ccd6df5f22",
+    "clientSha256": "a6517fd899d92d5a4065ac93bafee26567722b4fa235f458c0daa577a2e360ec",
+    "observed": [
+      {
+        "position": "width.copy",
+        "file": "invalid.cpp",
+        "line": 3,
+        "column": 37,
+        "code": "deleted",
+        "sourceSha256": "a1dfb2a25eb6187536d8774ad11b6f83aff11ba484d3b654cfdb85b074526333"
+      },
+      {
+        "position": "width.default",
+        "file": "invalid.cpp",
+        "line": 4,
+        "column": 30,
+        "code": "constructor",
+        "sourceSha256": "5a4844a9469a6da00cb5a157a16904747246583e429b2b47f9be0ffc296da767"
+      }
+    ]
+  },
+  {
+    "label": "cpp/ordinary/borrow",
+    "issues": [],
+    "archive": {
+      "bytes": 54405243,
+      "path": "archives/borrow-1.0.0-cpp.tar.gz",
+      "sha256": "0db2b0cf898df865673f7fdd5260669420a6336585827863e96837824160a1ba"
+    },
+    "receiptSha256": "234fd24204095089359ae06a7eadf6a0f76a703f1fa45b8a0609d51ddcc32359",
+    "clientSha256": "5c4c6b9d27db3fb3b6601e5ef929bb493a84ec51220e40414642792824a47dcc",
+    "observed": [
+      {
+        "position": "retainTicket.owner",
+        "file": "invalid.cpp",
+        "line": 3,
+        "column": 53,
+        "code": "reference",
+        "sourceSha256": "b7d2bc237c89628c7283bde731b537b981066ffb8bd11091a476489a9f3884c8"
+      }
+    ]
+  },
+  {
+    "label": "cpp/ordinary/transfer",
+    "issues": [],
+    "archive": {
+      "bytes": 54440199,
+      "path": "archives/transfer-1.0.0-cpp.tar.gz",
+      "sha256": "2f43bb63e99724e1477bbd11136090ac1106c0b885f804c0aba12653ee8ccee7"
+    },
+    "receiptSha256": "fc0a286b166c825f5747f332a145ebf900e77d00c152fbdc62a8c0905c252121",
+    "clientSha256": "5c4c6b9d27db3fb3b6601e5ef929bb493a84ec51220e40414642792824a47dcc",
+    "observed": [
+      {
+        "position": "retainTicket.owner",
+        "file": "invalid.cpp",
+        "line": 3,
+        "column": 53,
+        "code": "reference",
+        "sourceSha256": "b7d2bc237c89628c7283bde731b537b981066ffb8bd11091a476489a9f3884c8"
+      }
+    ]
+  },
+  {
+    "label": "cpp/reviewed/intervals",
+    "issues": [],
+    "archive": {
+      "bytes": 51763879,
+      "path": "archives/intervals-1.0.0-cpp.tar.gz",
+      "sha256": "b60696609919a0c5d8a3230e2b9a6381eb94314799bc50a977ea8cf485774719"
+    },
+    "receiptSha256": "c1380e499b4d6897322b2ccbb30ab22d7feb516d5e2bc7812fb1859f53912b87",
+    "clientSha256": "a6517fd899d92d5a4065ac93bafee26567722b4fa235f458c0daa577a2e360ec",
+    "observed": [
+      {
+        "position": "width.copy",
+        "file": "invalid.cpp",
+        "line": 3,
+        "column": 37,
+        "code": "deleted",
+        "sourceSha256": "a1dfb2a25eb6187536d8774ad11b6f83aff11ba484d3b654cfdb85b074526333"
+      },
+      {
+        "position": "width.default",
+        "file": "invalid.cpp",
+        "line": 4,
+        "column": 30,
+        "code": "constructor",
+        "sourceSha256": "5a4844a9469a6da00cb5a157a16904747246583e429b2b47f9be0ffc296da767"
+      }
+    ]
+  },
+  {
+    "label": "cpp/reviewed/borrow",
+    "issues": [],
+    "archive": {
+      "bytes": 54410652,
+      "path": "archives/borrow-1.0.0-cpp.tar.gz",
+      "sha256": "2d33583e3a2de7c10ae4676c49eed561a52135780c15284926324a001c5f761c"
+    },
+    "receiptSha256": "1617063d610f825d0f1bafd92e979297497d55a39e2231027523b8b41aa3e3ca",
+    "clientSha256": "5c4c6b9d27db3fb3b6601e5ef929bb493a84ec51220e40414642792824a47dcc",
+    "observed": [
+      {
+        "position": "retainTicket.owner",
+        "file": "invalid.cpp",
+        "line": 3,
+        "column": 53,
+        "code": "reference",
+        "sourceSha256": "b7d2bc237c89628c7283bde731b537b981066ffb8bd11091a476489a9f3884c8"
+      }
+    ]
+  },
+  {
+    "label": "cpp/reviewed/transfer",
+    "issues": [],
+    "archive": {
+      "bytes": 54447550,
+      "path": "archives/transfer-1.0.0-cpp.tar.gz",
+      "sha256": "b2708cf6bd431036ff3105801ac102561e0aed6f771625b064675c644d4f8548"
+    },
+    "receiptSha256": "6d1d025b051cab0750c872ad0baab33a9c0dd7678994b83d9bae22d51d519f97",
+    "clientSha256": "5c4c6b9d27db3fb3b6601e5ef929bb493a84ec51220e40414642792824a47dcc",
+    "observed": [
+      {
+        "position": "retainTicket.owner",
+        "file": "invalid.cpp",
+        "line": 3,
+        "column": 53,
+        "code": "reference",
+        "sourceSha256": "b7d2bc237c89628c7283bde731b537b981066ffb8bd11091a476489a9f3884c8"
+      }
+    ]
+  }
+]

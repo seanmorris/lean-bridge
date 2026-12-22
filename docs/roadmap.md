@@ -149,6 +149,10 @@ handles you keep and how to call a function that Lean returns.
 The [C++ interval example](consume/cpp.md#check-an-interval-before-using-it)
 shows how to keep a checked copy of a value, move it to another owner,
 and find the field that Lean rejected.
+The [native header audit](../integrations/guarantees/consumers/README.md#audit-the-native-headers)
+checks which mistakes the C, C++, and WIT clients can catch before
+they run. For example, the C++ compiler rejects copies of a move-only
+input. The running program checks whether its owner is still alive.
 
 The [C++ seat reservation examples](consume/cpp.md#use-fixed-width-integers)
 use ordinary 32-bit integers. One takes any group size. The other

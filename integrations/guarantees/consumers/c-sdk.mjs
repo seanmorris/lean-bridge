@@ -34,7 +34,7 @@ export async function exerciseSdk(release, name, libraries, exercise, language =
 	const run = (command, args, status = 0) => {
 		const task = spawnSync(command, args, { cwd: workspace, env, encoding: "utf8", timeout: 60_000 });
 		if(task.error) throw task.error;
-		assert.equal(task.status, status, task.stderr);
+		if(status !== null) assert.equal(task.status, status, task.stderr);
 		return task;
 	};
 	try
@@ -46,7 +46,10 @@ export async function exerciseSdk(release, name, libraries, exercise, language =
 		await rename(join(workspace, paths[0]), sdk);
 		const manifest = JSON.parse(await text(join(sdk, "lean-bridge-package.json")));
 		await verifyNativeFiles(sdk, manifest.files);
-		assert.equal(manifest.pkgConfig, wit ? name + "-wit" : name);
+		const coordinate = wit ? name + "-wit" : name;
+		if(wit && manifest.kind === "lean-bridge-ordinary-wit-package" && !Object.hasOwn(manifest, "pkgConfig"))
+			assert.ok(manifest.files["lib/pkgconfig/" + coordinate + ".pc"]);
+		else assert.equal(manifest.pkgConfig, coordinate);
 		assert.equal(manifest.bindingIrSha256, receipt.profiles[0].bindingIrSha256);
 		const delivery = ["native-" + language + "-io-v1", "native-" + language + "-task-v1"].includes(pkg.profile);
 		const gmp = delivery ? !cpp && manifest.exactIntegers : manifest.ownedValues || libraries.some(lib => lib.endsWith("_gmp.so"));
@@ -55,7 +58,7 @@ export async function exerciseSdk(release, name, libraries, exercise, language =
 		if(manifest.ownedValues) assert.equal(components.length, 1);
 
 		env.PKG_CONFIG_PATH = join(sdk, "lib/pkgconfig");
-		const flags = run("pkg-config", ["--cflags", "--libs", manifest.pkgConfig]).stdout.trim().split(/\s+/);
+		const flags = run("pkg-config", ["--cflags", "--libs", coordinate]).stdout.trim().split(/\s+/);
 		const options = [cpp ? "-std=c++20" : "-std=c11", "-Wall", "-Wextra", "-Werror"];
 		const bin = await prepareSdkBin(join(workspace, "deployment"), sdk);
 		const build = async (program, source, status = 0, defines = []) => {
@@ -80,7 +83,13 @@ export async function exerciseSdk(release, name, libraries, exercise, language =
 			assert.ok(probe.stderr.includes(file));
 			assert.match(probe.stderr, expected);
 		};
-		return await exercise({ sdk, ir, manifest, pkg, result, build, reject });
+		const diagnose = async source => {
+			const file = cpp ? "invalid.cpp" : "invalid.c";
+			await writeFile(join(workspace, file), source);
+			const probe = run(compiler, [...options, "-fsyntax-only", "-fdiagnostics-format=json", file, ...flags], null);
+			return { file, status: probe.status, errors: JSON.parse(probe.stderr) };
+		};
+		return await exercise({ sdk, ir, manifest, pkg, result, build, reject, diagnose });
 	}
 	finally
 	{
