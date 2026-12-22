@@ -117,7 +117,7 @@ export const assembleOwnedJavaScriptNpmPackages = async ({ componentRoot, runtim
 		, license: metadata.license ?? "UNLICENSED"
 		, ...npmPackageMetadata(metadata), engines: { node: ">=22" }
 		, files: [...packageJson.files, "metadata", "notices"]
-		, exports: { ".": { ...packageJson.exports["."], browser: "./index.mjs" } }
+		, exports: { ...packageJson.exports, ".": { ...packageJson.exports["."], browser: "./index.mjs" } }
 		, dependencies: { "@lean-bridge/runtime": runtime.version }
 		, leanBridge: { component: model.component.id, profile
 			, bindingIrSha256: model.bindingIrSha256

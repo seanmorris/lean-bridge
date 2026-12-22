@@ -7,6 +7,7 @@
 import { compileOwnedJavaScriptWasmLayout } from "./owned-wasm-layout.mjs";
 import { javascriptParameterNames } from "./parameter-names.mjs";
 import { editorComment, editorText } from "./editor-docs.mjs";
+import { checkedInputFiles } from "./checked-inputs.mjs";
 import { canonicalizeJsonValue } from "../../binding-ir/canonical.mjs";
 
 const fail = message => { throw Object.assign(new TypeError(message), { code: "owned-javascript-projection" }); };
@@ -253,15 +254,22 @@ export const renderOwnedJavaScriptPackageLayout = model => {
 	entry.push("export function close() { return runtime.close(); }"
 		, "export function withRecovery(operation, recovery) { return runtime.withRecovery(operation, recovery); }"
 		, `export default Object.freeze({ ${exports.join(", ")} });`, "");
-	const paths = ["index.mjs", "index.d.ts", "README.md", "binding-manifest.json", "package.json"];
+	const checked = checkedInputFiles(ir);
+	const paths = ["index.mjs", "index.d.ts", "README.md", "binding-manifest.json", "package.json", ...Object.keys(checked)];
 	return Object.freeze({
-		"index.mjs": entry.join("\n")
+		...checked
+		, "index.mjs": entry.join("\n")
 		, "index.d.ts": declarations(ir, anchored, ownerTypes)
 		, "README.md": [`# ${ir.component.name}`, "", ir.documentation.summary, ""
 			, "Call the named exports with JavaScript values. The package loads its shared runtime automatically."
 			, "Records use source field names. Variants use kind and named payload fields. Arrays and lists use arrays."
 			, 'Options use { tag: "none" } or { tag: "some", value }. Results use { ok } or { error }.'
 			, "Nat, Int, UInt64 and Int64 use bigint. Unit uses undefined; bytes use Uint8Array."
+			, ...checked["checked.mjs"] ? [
+				"", "## Check inputs before a call", ""
+				, "Import a function from the package's /checked entry. Call fn.create(...args) to get a token or fn.tryCreate(...args) to handle a rejection."
+				, "Checking copies data without transferring resources. Call fn(token) while the owners are still valid. A token cannot extend a borrow or repeat a transfer."
+			] : []
 			, "", "## Resource lifetime", ""
 			, ...receivers ? [
 				"Named whole-value owners expose the declared methods and read-only properties. share() and retain() preserve those members."
@@ -309,7 +317,10 @@ export const renderOwnedJavaScriptPackageLayout = model => {
 			, files: paths, requiredInternalFiles: ["internal/runtime.mjs"] })
 		, "package.json": json({ version: ir.component.version
 			, type: "module", sideEffects: false, types: "./index.d.ts"
-			, exports: { ".": { types: "./index.d.ts", import: "./index.mjs", default: "./index.mjs" } }
+			, exports: { ".": { types: "./index.d.ts", import: "./index.mjs", default: "./index.mjs" }
+				, ...checked["checked.mjs"] ? {
+					"./checked": { types: "./checked.d.ts", import: "./checked.mjs", default: "./checked.mjs" }
+				} : {} }
 			, files: [...paths.filter(path => path !== "package.json"), "internal"] })
 	});
 };

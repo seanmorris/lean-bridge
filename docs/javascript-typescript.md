@@ -143,11 +143,32 @@ if (result.ok) {
 
 `tryCreate` copies and checks the arguments without running `width`. A successful result contains a **token**: an object that lets you call this function with that copy. To use the new form values, check them again. If you prefer an exception on failure, use `width.create(form)`.
 
-The token belongs to one function in one loaded package. You can reuse it, but you can’t copy it, send it to a worker, or pass it to `widths`. Send the original data and check it in the worker instead.
+The token belongs to one function in one loaded package. You can reuse this interval token, but you can’t copy it, send it to a worker, or pass it to `widths`. Send the original data and check it in the worker instead.
 
 The package checks all arguments together. For example, if the second argument is an index into a list of a given length, the token also keeps that length. When you use the token, Lean can check the original inputs again. A constructor that adjusts an input always starts from the original, never from its own previous result.
 
-This entry is for synchronous functions with constrained, copied inputs. A constraint on the return value alone doesn’t create a checked input. Packages with resources or callbacks use their existing interfaces. If an older compiled component asks for a rebuild, ask the author for a fresh build of the component and its npm archives.
+For packages that only copy data, look for synchronous functions with a constraint on an input. A constraint on the return value alone doesn’t create a checked input. If an older compiled component asks for a rebuild, ask the author for a fresh build of the component and its npm archives.
+
+#### Check a resource before transferring it
+
+Suppose a ticket belongs to a reservation. You can check whether you can transfer the ticket without giving it up. Here `api` is the reservation package and `checked` is its `/checked` entry.
+
+```js
+const ticket = api.newTicket(42n, "reservation");
+const transfer = checked.transferTicket.create(ticket);
+console.log(api.serial(ticket)); // 42n: the ticket is still yours.
+const moved = checked.transferTicket(transfer);
+try {
+  console.log(ticket.disposed); // true: the transfer used the original ticket.
+  console.log(api.serial(moved)); // 42n
+} finally {
+  moved.dispose();
+}
+```
+
+Checking copies ordinary fields, such as a list of prices, but keeps a reference to each resource. If two fields refer to the same ticket, they still do after the check. A rejected check leaves the ticket with you.
+
+The package checks ownership again when you use the token. A second transfer fails, as does a read after you close the owner of a borrowed ticket. If you need an independent ticket, call `retain()` while the original is still valid, then check that copy. For functions that take callbacks, use the regular entry point.
 
 ### Synchronous Lean IO
 

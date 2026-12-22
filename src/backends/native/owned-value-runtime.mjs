@@ -41,6 +41,10 @@ typedef struct ov_result_owner {
   lb_owned_context *context;
   lb_owned_batch batch;
   ov_allocation *allocations;
+${wordBits === 32 ? `#ifdef LB_OWNED_INPUT_CHECK
+  unsigned validate_only;
+#endif
+` : ""}\
 } ov_result_owner;
 ${anchoredResults ? `typedef struct {
   const lb_owned_batch *batch;

@@ -1,5 +1,5 @@
 /**
- * Checked copied arguments for generated ESM packages.
+ * Checked arguments for generated ESM packages.
  *
  * @file
  */
@@ -33,10 +33,29 @@ export const copiedCheckSites = ir => {
 		&& !ir.declarations.some(other => other !== item && other.name === item.name));
 };
 
+// Owned calls use the same decoder for validation and execution. A callback
+// cannot be checked by calling it ahead of time.
+const ownedCheckSites = ir => {
+	const definitions = new Map(ir.types.map(type => [type.id, type]));
+	const callable = (type, seen) => {
+		if(type.kind === "apply") return type.arguments.some(child => callable(child, seen));
+		if(type.kind !== "named" || seen.has(type.id)) return false;
+		seen.add(type.id);
+		const definition = definitions.get(type.id);
+		if(definition.kind === "callback") return true;
+		if(definition.kind === "alias") return callable(definition.target, seen);
+		const fields = definition.kind === "variant"
+			? definition.cases.flatMap(item => item.fields) : definition.fields ?? [];
+		return fields.some(field => callable(field.type, seen));
+	};
+	return ir.declarations.filter(item => (item.receiver || item.parameters.length)
+		&& ![item.receiver, ...item.parameters].some(input => input && callable(input.type, new Set())));
+};
+
 // Keep the raw copy private. Reapplying a pure constructor to that original
 // input is safe; applying it to its own normalized output need not be.
-const operations = `import * as ordinary from "./index.mjs";
-import * as validate from "./internal/validators.mjs";
+const operations = owned => `import * as ordinary from "./index.mjs";
+${owned ? "" : 'import * as validate from "./internal/validators.mjs";\n'}\
 import { runtime } from "./internal/runtime.mjs";
 
 function snapshot(args) {
@@ -44,6 +63,7 @@ function snapshot(args) {
   function copy(value, depth) {
     if (--nodes < 0 || depth > ${componentRecursiveLimits.valueDepth}) throw new RangeError("Checked input exceeds copy limits");
     if (value === null || typeof value !== "object") return value;
+${owned ? "    if (runtime.isIdentity(value)) return value;\n" : ""}\
     if (value instanceof Uint8Array) {
       if ((bytes -= value.byteLength) < 0) throw new RangeError("Checked input exceeds copy limits");
       return new Uint8Array(value);
@@ -84,17 +104,17 @@ function checked(id, invoke, prepare) {
 }
 `;
 
-const declarations = `import type * as ordinary from "./index.js";
+const declarations = owned => `import type * as ordinary from "./index.js";
 
 declare const checkedInputs: unique symbol;
 export type CheckedInputs<Id extends string> = { readonly [checkedInputs]: Id };
 export type CheckResult<T> = { ok: true; value: T } | { ok: false; error: unknown };
 export interface CheckedOperation<Id extends string, Args extends unknown[], Output> {
-  /** Run the function with a previously checked copy of its arguments. */
+  /** ${owned ? "Run the function. Borrowed resources must still be valid." : "Run the function with a previously checked copy of its arguments."} */
   (value: CheckedInputs<Id>): Output;
-  /** Copy and validate the arguments. Throw if validation fails. */
+  /** ${owned ? "Check the arguments without transferring resources. Throw on failure." : "Copy and validate the arguments. Throw if validation fails."} */
   create(...args: Args): CheckedInputs<Id>;
-  /** Copy and validate the arguments without running the operation. */
+  /** ${owned ? "Check the arguments without running the operation or extending a borrow." : "Copy and validate the arguments without running the operation."} */
   tryCreate(...args: Args): CheckResult<CheckedInputs<Id>>;
 }
 `;
@@ -106,17 +126,23 @@ export interface CheckedOperation<Id extends string, Args extends unknown[], Out
  * @param emit - Emit the argument checks shared with the ordinary function.
  */
 export const checkedInputFiles = (ir, emit) => {
-	const sites = copiedCheckSites(ir);
+	const owned = ir.schemaVersion === 4;
+	const sites = owned ? ownedCheckSites(ir) : copiedCheckSites(ir);
 	if(!sites.length) return {};
-	const js = [operations], ts = [declarations];
+	const js = [operations(owned)], ts = [declarations(owned)];
 	for(const [index, item] of sites.entries())
 	{
 		const id = JSON.stringify(item.id), fn = `ordinary.${item.name}`;
-		const args = item.parameters.map(value => value.name).join(", ");
-		js.push(`const op${index} = checked(${id}, ${fn}, function (${args}) {`
-			, `  if (arguments.length > ${item.parameters.length}) throw new TypeError("Too many arguments");`);
-		emit(js, item);
-		js.push(`  return [${args}];`, "});", `export { op${index} as ${item.name} };`, "");
+		if(owned) js.push(`const op${index} = checked(${id}, ${fn}, (...args) => args);`);
+		else
+		{
+			const args = item.parameters.map(value => value.name).join(", ");
+			js.push(`const op${index} = checked(${id}, ${fn}, function (${args}) {`
+				, `  if (arguments.length > ${item.parameters.length}) throw new TypeError("Too many arguments");`);
+			emit(js, item);
+			js.push(`  return [${args}];`, "});");
+		}
+		js.push(`export { op${index} as ${item.name} };`, "");
 		const help = editorComment(ir, item);
 		if(help) ts.push(help);
 		ts.push(`export declare const ${item.name}: CheckedOperation<${id}, Parameters<typeof ${fn}>, ReturnType<typeof ${fn}>>;`, "");

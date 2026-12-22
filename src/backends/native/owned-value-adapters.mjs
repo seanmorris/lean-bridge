@@ -289,6 +289,13 @@ static inline void ov_callback_fail(ov_callback_frame *frame, int status) {
 				] : [])
 				, "    arguments = lean_array_push(arguments, child);", "  }"])
 			, ...hasAnchors ? ["  transaction.anchor_input = 0;"] : []
+			// In the Wasm adapter the scratch owner belongs to this one call.
+			// Roll back temporary pins before the irreversible transfer boundary.
+			, ...wordBits === 32 ? [
+				"#ifdef LB_OWNED_INPUT_CHECK"
+				, "  if (owner->validate_only) { lean_dec(arguments); return ov_abort(&transaction, 0); }"
+				, "#endif"
+			] : []
 			, ...transfers.length ? [
 				"  transaction.input_transfer = 0; transaction.input_owner = NULL;"
 				, "  status = lb_owned_scope_transfer_many(&transaction.scope, batches, batch_count);"

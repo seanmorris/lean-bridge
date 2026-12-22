@@ -88,6 +88,7 @@ static void ${p}_free(void *value) {
 }
 #define LB_OWNED_ALLOC ${p}_allocate
 #define LB_OWNED_FREE ${p}_free
+#define LB_OWNED_INPUT_CHECK 1
 #include "owned-values-codec.h"
 #include "owned-js-layout.h"
 extern lean_object *initialize_${generated.carriers.module}(uint8_t);
@@ -130,7 +131,8 @@ int ${symbols.init}(void) {
 int ${symbols.dispatch}(unsigned index, const uintptr_t *args, void *out, unsigned key${transfers ? `, ${p}_input_frame *inputs` : ""}${anchors ? ", unsigned anchor_key" : ""}) {
   ov_result_owner *owner = ${find}(key); if (!owner) return LB_OWNED_INVALID;
 ${tracked ? `  if (${p}_slot(key)->published || ${p}_slot(key)->consumed || ${p}_slot(key)->moving${anchors ? ` || ${p}_slot(key)->closed` : ""}) return LB_OWNED_INVALID;\n` : ""}\
-  switch (index) {
+  owner->validate_only = index >> 31;
+  switch (index & 0x7fffffffu) {
 ${signatures.map((fn, index) => {
 		const params = fn.parameters.map(id => types.get(id)), result = types.get(fn.result);
 		const checks = [
@@ -149,7 +151,7 @@ ${signatures.map((fn, index) => {
     ov_input_transfers transfer = { .owners = moves.owners, .count = ${fn.transfers.length}, .consume = ${p}_moves_consume, .context = &moves };
     if (!status) status = ${fn.symbol}(&${context}, ${callArgs});
     status = ${p}_moves_finish(&moves, status);` : `int status = ${fn.symbol}(&${context}, ${callArgs});`}
-    if (!status) ${p}_slot(key)->published = 1;
+    if (!status && !owner->validate_only) ${p}_slot(key)->published = 1;
     return status;
   }`;
 		}
