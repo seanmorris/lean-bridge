@@ -60,6 +60,13 @@ export function constraints(rule, names, path = "value")
 			facts.push(...constraints(field.refinement, names, path + "." + branch.name + "." + field.name));
 	for(const [index, child] of (rule.arguments ?? []).entries())
 	{
+		if(rule.kind === "array" || rule.kind === "list")
+		{
+			if(child?.kind === rule.kind && child.arguments?.length === 1)
+				facts.push(...constraints(child.arguments[0], names, "each item in the inner " + rule.kind + "s of " + path));
+			else facts.push(...constraints(child, names, "each item in " + path));
+			continue;
+		}
 		const suffix = rule.kind === "tuple" ? "[" + index + "]" : rule.kind === "result" ? index ? ".error" : ".ok"
 			: rule.kind === "option" ? ".some" : rule.kind === "host-null" ? " when present" : " element";
 		facts.push(...constraints(child, names, path + suffix));
@@ -148,7 +155,7 @@ export function editorComment(ir, fn, member = false)
 		if(site.ownership === "transfer") parts.push("Transfers ownership at handoff.");
 		else if(site.ownership === "borrow") parts.push("Borrowed for the call.");
 		else if(site.ownership === "lease") parts.push("Requires a live lease.");
-		const facts = constraints(rules.parameters?.[index] ?? null, visible);
+		const facts = constraints(rules.parameters?.[index] ?? null, visible, receiver && member ? "the receiver" : slots[index]);
 		if(facts.length) parts.push("Requires: " + editorText(facts.join("; ")) + ".");
 		lines.push((receiver && member ? "Receiver: " : "@param " + slots[index] + " ") + parts.join(" "));
 	}
@@ -162,7 +169,7 @@ export function editorComment(ir, fn, member = false)
 		returned.push(anchor ? "Borrowed from " + anchor + "; expires with its owner." : "Borrowed value.");
 	}
 	else if(result.ownership === "lease" || result.ownership === "transfer") returned.push("Dispose when finished.");
-	const facts = constraints(rules.result ?? null, visible);
+	const facts = constraints(rules.result ?? null, visible, "the result");
 	if(facts.length) returned.push(editorText(facts.join("; ")) + ".");
 	lines.push("@returns " + returned.join(" "));
 	if(params.length) lines.push("@throws If an argument fails a boundary check.");
