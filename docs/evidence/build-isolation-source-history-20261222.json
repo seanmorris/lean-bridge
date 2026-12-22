@@ -1,6 +1,6 @@
 {
   "baseline": "28cb74030df393d07bd3684759538bc86ee5ce13",
-  "release": "bc1a9b75c96b451fb0329c93597a88c6276b9879",
+  "release": "595610414c70f7f7d3f320d14b30a07598981c14",
   "schemaVersion": 1,
   "updates": [
     {
@@ -542,7 +542,7 @@
       "previousSha256": "7246dc4d5ac1882a891c4872fae30b3771c002e57f73257de7707aee77c3765c"
     },
     {
-      "currentSha256": "2dc00195646cff1b60a3634bfffd1cf20bc6885396cda46c95401fab8d440765",
+      "currentSha256": "707218eb131f73ac20871b3ee3d547513c6590f7805f707ecb8cbc4b903c6e57",
       "edits": [
         {
           "current": "For a package that exports Lean tasks or on-demand iterators, see [Build a threaded npm handoff](#build-a-threaded-npm-handoff). In Docker or Nix it compiles against a threaded SDK the engine builds with its own Emscripten; with `LEAN_BRIDGE_BUILD_BACKEND=host` it uses a pinned local author SDK.\n",
@@ -585,34 +585,56 @@
           "start": 11799
         },
         {
+          "current": "By default the build runs in Docker or native Nix, and the engine builds the threaded SDK with its own Lean and Emscripten, so nothing else needs to be set. A host build, which is for local work and cannot be published, needs the SDK on this machine: select `LEAN_BRIDGE_BUILD_BACKEND=host`, and use an author CLI containing the threaded SDK or set `LEAN_BRIDGE_JS_TASK_INPUTS` to the prepared SDK directory. Then set `LEAN_BRIDGE_LEAN_PREFIX` to Lean 4.32.2 and `LEAN_BRIDGE_JS_EMSDK` to the matching pinned Emscripten 6.0.6 installation. A separately supplied `LEAN_BRIDGE_JS_TASK_INPUTS_SHA256` pins the SDK manifest to an identity from a trusted source. A single-threaded browser runtime cannot substitute for this kit.\n",
+          "previous": "Use an author CLI containing the threaded SDK, or set `LEAN_BRIDGE_JS_TASK_INPUTS` to the prepared SDK directory. Set `LEAN_BRIDGE_LEAN_PREFIX` to Lean 4.32.2 and `LEAN_BRIDGE_JS_EMSDK` to the matching pinned Emscripten 6.0.6 installation. A separately supplied `LEAN_BRIDGE_JS_TASK_INPUTS_SHA256` pins the SDK manifest to an identity from a trusted source. A single-threaded browser runtime cannot substitute for this kit.\n",
+          "start": 18152
+        },
+        {
           "current": "Set the author SDK paths and select the host backend. A host build is for\nlocal work and cannot be published:\n",
           "previous": "Set the author SDK paths and select `auto`:\n",
-          "start": 20040
+          "start": 20340
         },
         {
           "current": "export LEAN_BRIDGE_BUILD_BACKEND=host\n",
           "previous": "export LEAN_BRIDGE_BUILD_BACKEND=auto\n",
-          "start": 20283
+          "start": 20583
         },
         {
           "current": "The dry run compiles two independent clean checkouts in Docker or Nix and\ncompares the complete release, including both npm archives. It validates the owned package-set receipt,\n",
           "previous": "The dry run compiles two independent clean checkouts and compares the complete\nrelease, including both npm archives. It validates the owned package-set receipt,\n",
-          "start": 25879
+          "start": 26179
         },
         {
           "current": "Both copies must build in Docker or Nix. With `LEAN_BRIDGE_BUILD_BACKEND=host`, the dry run stops with `host-build-not-publishable` before it checks out or builds anything. The reproducibility report records how each copy was built, and `publish` refuses a manifest whose report does not show two Docker or Nix builds, including one from a dry run made before this check. Host builds remain available for local work.\n\n",
           "previous": "",
-          "start": 39150
+          "start": 39450
         }
       ],
       "path": "docs/publish/npm.md",
       "previousSha256": "60c9b5d2916b78bc932f5db2b54e3666066e307dcf68b417a4864903bffc8cd5"
     },
     {
-      "currentSha256": "4d05cb65de97bcfa412429311484c758ceed5fa50ffa3d17eaf61788c26e087f",
+      "currentSha256": "16b0406dcbe3ad1166eddd111b4f894ed43f5e9e2bc3d53550d8866a76cc00a4",
       "edits": [
         {
-          "current": "The npm [local handoff](publish/local-handoff.md) reproduces the source build and writes archives plus a receipt. The [Perl guide](publish/cpan.md) documents its native build, two-build comparison, ABI matrix, and CPAN archives.\n\nFor targets other than npm, and for npm packages with [synchronous IO or host imports](publish/npm.md#export-synchronous-lean-io), `lean-bridge publish --project . --target pypi --dry-run --output <new directory>` (name each target with its own `--target`) builds the package set twice from clean checkouts in Docker or Nix, verifies each package-set receipt, and compares every output file. When they match, it writes the archives under `release/`, the comparison under `evidence/reproducibility.json`, and `release-authorization.json`, which binds the archive hashes to both builds and records how each one ran. For npm packages with effects, it also records the SHA-256 of the shared JavaScript runtime each build embedded; the two must match. Lean Bridge uploads nothing for these ecosystems: publish the authorized archives with each ecosystem's own tool. A host build, or any byte difference, stops the dry run without an authorization. Repository fixture builds and the universal reproducibility gate belong to [Contributing](contributing/testing.md).\n",
+          "current": "By default the build runs in Docker or native Nix, which supply Lean 4.32.2 and the bundle's pinned Emscripten 3.1.68 and use these compiler inputs. A host build, which is for local work and cannot be published, needs both installed on this machine:\n",
+          "previous": "Authors still need Lean 4.32.2 and the bundle's pinned Emscripten 3.1.68 installation:\n",
+          "start": 50987
+        },
+        {
+          "current": "export LEAN_BRIDGE_BUILD_BACKEND=host\n",
+          "previous": "",
+          "start": 51244
+        }
+      ],
+      "path": "docs/publish/php.md",
+      "previousSha256": "eb1d84f9c43cbb31fd5dd0acdccddf699cb3de8dcd765d8d944f88c1b1c38709"
+    },
+    {
+      "currentSha256": "ddb2cdc559b3c4ea9ea65f6f8265ea9fda27140db740c51bd283e21341f9010b",
+      "edits": [
+        {
+          "current": "The npm [local handoff](publish/local-handoff.md) reproduces the source build and writes archives plus a receipt. The [Perl guide](publish/cpan.md) documents its native build, two-build comparison, ABI matrix, and CPAN archives.\n\nFor targets other than npm, and for npm packages with [synchronous IO, host imports](publish/npm.md#export-synchronous-lean-io), [threaded tasks, or async iterators](publish/npm.md#build-a-threaded-npm-handoff), `lean-bridge publish --project . --target pypi --dry-run --output <new directory>` (name each target with its own `--target`) builds the package set twice from clean checkouts in Docker or Nix, verifies each package-set receipt, and compares every output file. When they match, it writes the archives under `release/`, the comparison under `evidence/reproducibility.json`, and `release-authorization.json`, which binds the archive hashes to both builds and records how each one ran. For npm packages with effects, it also records the SHA-256 of the shared JavaScript runtime each build embedded; the two must match. Lean Bridge uploads nothing for these ecosystems: publish the authorized archives with each ecosystem's own tool. A host build, or any byte difference, stops the dry run without an authorization. Repository fixture builds and the universal reproducibility gate belong to [Contributing](contributing/testing.md).\n",
           "previous": "The npm [local handoff](publish/local-handoff.md) reproduces the source build and writes archives plus a receipt. The [Perl guide](publish/cpan.md) documents its native build, two-build comparison, ABI matrix, and CPAN archives. Repository fixture builds and the universal reproducibility gate belong to [Contributing](contributing/testing.md).\n",
           "start": 13646
         }
