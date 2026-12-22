@@ -306,7 +306,9 @@ export const checkPhpWasmGraphPackages = async (directory, diagnostic = () => {}
 	diagnostic("Checking the constructor guard against the actual wasm32 headers");
 	const allocationGuard = await checkAllocationGuard(directory, runtime.root, emsdkRoot);
 	const environment = { ...process.env
-		, LEAN_BRIDGE_LEAN_PREFIX: leanPrefix, LEAN_BRIDGE_PHP_EMSDK: emsdkRoot
+		, LEAN_BRIDGE_BUILD_BACKEND: process.env.LEAN_BRIDGE_BUILD_BACKEND ?? "host"
+		, LEAN_BRIDGE_LEAN_PREFIX: leanPrefix
+		, LEAN_BRIDGE_PHP_EMSDK: emsdkRoot
 		, LEAN_BRIDGE_PHP_SOURCE: resolve(process.env.LEAN_BRIDGE_PHP_SOURCE ?? "build/php-wasm-sdk/php8.4-src")
 		, LEAN_BRIDGE_PHP_COPIED_RUNTIME: runtime.root };
 	delete environment.LEAN_BRIDGE_PHP_INPUTS;

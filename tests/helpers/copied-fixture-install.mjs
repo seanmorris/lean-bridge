@@ -22,6 +22,9 @@ import { pkgConfigArguments } from "./pkg-config-arguments.mjs";
  * @param profiles - Explicit profiles selected for this installed run.
  */
 export const nativeFixtureEnvironment = profiles => ({ ...process.env
+	// These fixtures build with the pinned host toolchains below, so they ask for a host build.
+	// An explicit outer choice, such as a CI job's, still wins.
+	, LEAN_BRIDGE_BUILD_BACKEND: process.env.LEAN_BRIDGE_BUILD_BACKEND ?? "host"
 	, LEAN_BRIDGE_LEAN_PREFIX: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2")
 	, LEAN_BRIDGE_PERLS: JSON.stringify(profiles.includes("perl") ? [process.env.LEAN_BRIDGE_CORPUS_PERL ?? "/usr/bin/perl"] : ["/unavailable/perl"])
 	, LEAN_BRIDGE_DOTNET: resolve(process.env.LEAN_BRIDGE_DOTNET ?? ".toolchains/dotnet/dotnet")

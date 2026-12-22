@@ -123,7 +123,7 @@ test("ordinary Lean copied APIs execute after relocation in one 32-bit PHP-Wasm 
 	assert.equal((await readVerifiedPhpWasmCompilerInputs(installedInputs)).identity, compilerInputs.identity);
 	await rename(compilerInputs.directory, `${compilerInputs.directory}-unavailable`);
 	const build = async (projectRoot, outputRoot, inputRoot = null) => {
-		const environment = { ...process.env, LEAN_BRIDGE_LEAN_PREFIX: leanPrefix, LEAN_BRIDGE_PHP_EMSDK: emsdkRoot, LEAN_BRIDGE_RUNTIME_ROOT: "/unused-npm-runtime" };
+		const environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: process.env.LEAN_BRIDGE_BUILD_BACKEND ?? "host", LEAN_BRIDGE_LEAN_PREFIX: leanPrefix, LEAN_BRIDGE_PHP_EMSDK: emsdkRoot, LEAN_BRIDGE_RUNTIME_ROOT: "/unused-npm-runtime" };
 		for(const name of ["LEAN_BRIDGE_PHP_SOURCE", "LEAN_BRIDGE_PHP_COPIED_RUNTIME", "LEAN_BRIDGE_PHP_LEAN_RUNTIME", "LEAN_BRIDGE_PHP_INPUTS"]) delete environment[name];
 		if(inputRoot) environment.LEAN_BRIDGE_PHP_INPUTS = inputRoot;
 		const response = await processBuildRunner.capture({
