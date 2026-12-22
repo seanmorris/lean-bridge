@@ -1,7 +1,7 @@
 /** @file C11 argument names and plain-text editor help shared by public headers. */
 import { cIdentifier, cKeywords } from "./generate.mjs";
 import { editorOverview } from "../../binding-ir/editor-docs.mjs";
-import { publicParameterNames } from "../../binding-ir/public-parameters.mjs";
+import { parameterNamesKey, publicParameterNames } from "../../binding-ir/public-parameters.mjs";
 
 /**
  * Keep names in public signatures without hiding a typedef or wrapper target.
@@ -21,6 +21,18 @@ export const publicSlots = (declaration, prefix, owned = false, reserved = []) =
 });
 
 /**
+ * Host exports already contain only the checked, live parameters.
+ *
+ * @param prefix - Package namespace, without its separator.
+ * @param parameters - Inputs in the public declaration, including any receiver.
+ * @param reserved - Names of adjacent adapter arguments.
+ */
+export const hostSlots = (prefix, parameters, reserved = []) => publicSlots({
+	parameters
+	, source: { extensions: { [parameterNamesKey]: parameters.map(a => a.name) } }
+}, prefix, false, ["intptr_t", "uintptr_t", ...reserved]);
+
+/**
  * Render a plain C comment without interpreting author text as markup.
  *
  * @param ir - Compiler metadata.
@@ -32,7 +44,15 @@ export const publicComment = (ir, declaration, names, guidance) => {
 	const lines = editorOverview(ir, declaration, names);
 	if(!lines.length) lines.push("Lean export: " + declaration.source.declaration + ".");
 	lines.push("", ...guidance ?? ["Read the result only when the status is OK. Otherwise, check the error before the next call."]);
-	// Avoid nested comments and C11 trigraphs, including a spliced newline.
+	return cComment(lines);
+};
+
+/**
+ * Avoid nested comments and C11 trigraphs, including a spliced newline.
+ *
+ * @param lines - Plain text from the editor model and generated guidance.
+ */
+export const cComment = lines => {
 	const escape = text => text.replaceAll("/*", "/ *").replaceAll("*/", "* /").replace(/\?(?=\?)/gu, "? ");
 	return "/**\n" + lines.map(line => line ? " * " + escape(line) : " *").join("\n") + "\n */";
 };

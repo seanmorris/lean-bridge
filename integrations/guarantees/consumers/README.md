@@ -298,6 +298,35 @@ in one application with pkg-config and CMake. It runs the
 and checks how the task releases callbacks after errors and cancellation.
 Omit `--build` to repeat that check with the same archives.
 
+## Check C application objects
+
+Use the same C11 toolchain, with the CLI dependencies available offline.
+Run these from the repository root, one at a time. Each test installs
+the CLI from a local archive, builds the packages, and runs a separate
+application against the installed headers.
+
+```sh
+out="$PWD/build/c-host-checks"
+helpers=tests/helpers
+LEAN_BRIDGE_C_HOST_DOCS_OUTPUT="$out/sync" \
+  node --test "$helpers/c-host-packages.mjs"
+LEAN_BRIDGE_C_HOST_DOCS_OUTPUT="$out/workers" \
+  LEAN_BRIDGE_C_HOST_WORKERS=1 node --test "$helpers/c-host-packages.mjs"
+LEAN_BRIDGE_C_HOST_DOCS_OUTPUT="$out/records" \
+  LEAN_BRIDGE_C_HOST_RECORD_OUTPUT="$out/record-execution" \
+  node --test --test-name-pattern="installed C11" "$helpers/c-host-record-installed.mjs"
+LEAN_BRIDGE_C_HOST_DOCS_OUTPUT="$out/closures" \
+  node --test "$helpers/c-host-closures-installed.mjs"
+```
+
+Compare the declaration counts, receipt hashes, and installed header
+hashes with the [recorded results](c-host-evidence.json). The tests
+check each exported signature against the installed metadata and run
+the [meter, reader, and record examples](../../../docs/consume/c.md#supply-c-objects-to-lean).
+The worker client also checks callback cleanup and borrowed references
+between two packages, linked in both orders. The returned-function
+test includes a third package that combines the reader with a task.
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

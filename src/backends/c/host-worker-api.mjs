@@ -4,8 +4,18 @@ import {cIdentifier} from "./generate.mjs";
 
 const fail=s=>{throw new TypeError("Invalid C host worker: "+s);};
 const eq=(a,b)=>a!==undefined && b!==undefined && canonicalJson(a)===canonicalJson(b);
-const roles={start:"const uint64_t *,uint64_t *,uint64_t *,uint8_t *",take:"uint64_t *,uint64_t *,uint8_t *",poll:"uint64_t *,int *",close:"uint64_t *",pull:"uint64_t *",
-	callbacks:"uint64_t *,int *",next:"uint64_t *,uint32_t *",arg:"uint64_t *,uint32_t,uint64_t *",reply:"uint64_t *,uint32_t,const uint64_t *",fail:"uint64_t *,const uint64_t *,uint32_t *"};
+const roles={
+	start: "const uint64_t *,uint64_t *,uint64_t *,uint8_t *"
+	, take: "uint64_t *,uint64_t *,uint8_t *"
+	, poll: "uint64_t *,int *"
+	, close: "uint64_t *"
+	, pull: "uint64_t *"
+	, callbacks: "uint64_t *,int *"
+	, next: "uint64_t *,uint32_t *"
+	, arg: "uint64_t *,uint32_t,uint64_t *"
+	, reply: "uint64_t *,uint32_t,const uint64_t *"
+	, fail: "uint64_t *,const uint64_t *,uint32_t *"
+};
 
 /**
  * Generate callback lifetimes and concrete start/poll/take/close methods.
@@ -15,7 +25,7 @@ const roles={start:"const uint64_t *,uint64_t *,uint64_t *,uint8_t *",take:"uint
  * @param api - Shared C header, member codec and symbol generators.
  */
 export const cHostWorkers=(o,api)=>{
-	const {workerWire:w,domainId,model,ir,identity,prefix,workerEntries}=o;
+	const {workerWire: w,domainId,model,ir,identity,prefix,workerEntries}=o;
 	const {p,byRef,add,reserve,defs}=api, priv=[],cbTypes=new Map();
 	if(!/^lbwire_lbc_[a-z][a-z0-9_]*_v1_clear$/u.test(w.clear) || !workerEntries.length || workerEntries.length!==w.methods.length)fail("wire");
 	const stem=w.clear.slice(0,-6),owner=o.wit?"wit-wasi":o.cpp?"cpp":"c";
@@ -25,8 +35,8 @@ export const cHostWorkers=(o,api)=>{
 		if(!lease?.host || lease.type!=="host:"+hash || lease.hash!==hash || lease.name!==t.name || lease.tag!==3+i || lease.symbol!==stem+"_lease_"+i)fail(t.id);
 		return [t.id,lease.type];
 	}));
-	const shape=t=>t.kind==="io-callback"?"callback":t.kind==="primitive"?t.name:t.kind==="named"?kinds.get(t.id):
-		t.kind==="apply" && t.constructor==="result" && t.arguments.length===2?t.arguments.map(shape):fail("carrier");
+	const shape=t=>t.kind==="io-callback"?"callback":t.kind==="primitive"?t.name:t.kind==="named"?kinds.get(t.id)
+		:t.kind==="apply" && t.constructor==="result" && t.arguments.length===2?t.arguments.map(shape):fail("carrier");
 	if(w.leases.length!==kinds.size || w.wait.open!==stem+"_wait_open" || w.wait.close!==stem+"_wait_close")fail("ownership");
 	priv.push("extern void "+w.clear+"(uint64_t *);","extern int "+w.wait.open+"(int,int,int *);","extern void "+w.wait.close+"(int *);",
 		"#define LBW(n) "+p+"##n","#define LBW_VISIT "+prefix+"_visit","#define LBW_OBJECT "+prefix+"_object",
@@ -67,11 +77,12 @@ done: lw_discard(q.out); ${v.clear("arg")} ${r.clear("reply")} LBW(diagnostic_cl
     c->fn=fn;c->base.context=context;c->base.dispose=dispose;c->base.invoke=${local}_invoke;
     lw_status s=lw_callback_ticket(${k},&c->base,out->_private);if(s)free(c);return s;`);
 		for(const [suffix,revoke] of [["drop",0],["close",1]])add(name+"_"+suffix,p+"status",p+name+" *v","return v?lw_callback_drop("+k+",v->_private,"+revoke+"):LBW(INVALID);");
-		const def={type:p+name,key:k};cbTypes.set(shapeKey,def);return def;
+		const def={type: p+name,key: k};cbTypes.set(shapeKey,def);return def;
 	};
-	for(const [i,e] of workerEntries.entries()){
+	for(const [i,e] of workerEntries.entries())
+	{
 		const m=w.methods[i],name=cIdentifier(e.name),ops="lwo_"+i,stream=e.delivery==="async-iterator";
-		const cb=e.parameters.flatMap(({type:t},j)=>t.kind==="io-callback"?[[j,shape(t.argument),shape(t.reply)]]:[]);
+		const cb=e.parameters.flatMap(({type: t},j)=>t.kind==="io-callback"?[[j,shape(t.argument),shape(t.reply)]]:[]);
 		const error=e.effect==="EIO"?shape(e.error):e.effect==="IO" && !cb.length?"string":null;
 		const terminal=e.stepError?shape(e.stepError):e.taskIO || e.stepIO?"string":null;
 		if(!["task","async-iterator"].includes(e.delivery) || e.name!==m.name || e.declaration!==m.declaration || e.effect!==m.effect || e.delivery!==m.delivery
@@ -79,12 +90,13 @@ done: lw_discard(q.out); ${v.clear("arg")} ${r.clear("reply")} LBW(diagnostic_cl
 			|| !eq(m.error,error) || (cb.length?m.terminal!==undefined:!eq(m.terminal,terminal))
 			|| (stream && (e.protocol.next!==m.stepDeclaration || Boolean(e.stepIO)!==Boolean(m.stepIO))))fail(e.name);
 		const opFields=[];
-		for(const f of ["start","take","poll","close",...stream?["pull"]:[],...cb.length?["callbacks","next","arg","reply","fail"]:[]]){
+		for(const f of ["start","take","poll","close",...stream?["pull"]:[],...cb.length?["callbacks","next","arg","reply","fail"]:[]])
+		{
 			if(m.names[f]!==m.symbol+"_"+f)fail(f);
 			priv.push("extern int "+m.names[f]+"("+roles[f]+");");opFields.push("."+f+"="+m.names[f]);
 		}
 		priv.push("static const lw_ops "+ops+"={.key="+key("job",e.declaration)+","+opFields.join(",")+"};");
-		const args=e.parameters.map(({type:t})=>t.kind==="io-callback"?{cb:callback(t)}:byRef(t,name+"_arg"));
+		const args=e.parameters.map(({type: t})=>t.kind==="io-callback"?{cb: callback(t)}:byRef(t,name+"_arg"));
 		const value=byRef(e.result,name+"_value"),err=e.effect==="EIO"?byRef(e.error,name+"_failure"):null,step=e.stepError?byRef(e.stepError,name+"_step_failure"):null;
 		for(const [suffix,t,v] of [["value",e.result,value],["failure",e.error,err],["step_failure",e.stepError,step]])
 			if(v && t.kind==="apply")add(name+"_"+suffix+"_clear","void",v.type+" *v","if(v){"+v.clear("*v")+" *v=("+v.type+"){0};}");
@@ -93,7 +105,9 @@ done: lw_discard(q.out); ${v.clear("arg")} ${r.clear("reply")} LBW(diagnostic_cl
 		const cleanErr=v=>v?" || !failure || !"+v.empty("*failure"):"";
 		const common="if(!lw_empty(diag)",diag=p+"diagnostic *diag";
 		const io='if(q.out[3]!=1){'+internal+'} diag->message=(LBW(buffer)){(uint8_t *)(uintptr_t)q.out[0],q.out[1]};q.out[3]=0;';
-		add(name+"_start",p+"status",[p+"binding binding",...args.map((v,j)=>(v.cb?.type??v.arg)+" a"+j),h+" *out",...startError?[startError.type+" *failure"]:[],diag].join(", "),
+		const inputs=api.help(e);
+		const params=names=>[p+"binding binding",...args.map((v,j)=>(v.cb?.type??v.arg)+" "+(names?.[j]??"a"+j)),h+" *out",...startError?[startError.type+" *failure"]:[],diag].join(", ");
+		add(name+"_start",p+"status",params(),
 			`${common} || !out || !lw_fresh(out->_private)${cleanErr(startError)})return LBW(INVALID);
     lw_job *j=NULL;lw_status s=lw_new((lb_cr_ref){binding._private[0],binding._private[1]},&${ops},${args.length},&j);if(s)return s;
     lw_begin(j);size_t budget=0;uint64_t words[${Math.max(1,args.length*3)}]={0};
@@ -104,7 +118,7 @@ done: lw_discard(q.out); ${v.clear("arg")} ${r.clear("reply")} LBW(diagnostic_cl
     if(!rc){if(!j->h[0]){${internal}}out->_private[0]=j->ticket.domain;out->_private[1]=j->ticket.ticket;}
     ${startError?"else if(rc==3){"+unpack(startError,"*failure",internal)+"}":""}
     ${e.effect==="IO"&&!cb.length?"else if(rc==4){"+io+"}":""}
-done:lw_discard(q.out);lw_end(j);if(s)lw_finish(j);return s;`);
+done:lw_discard(q.out);lw_end(j);if(s)lw_finish(j);return s;`,params(inputs));
 		add(name+"_poll",p+"status",h+" handle, int *fd","return lw_poll(&"+ops+",handle._private,fd);");
 		if(o.wit && cb.length)add(name+"_wakeup",p+"status",h+" handle, int *fd","return lwit_wait(&"+ops+",handle._private,fd);");
 		if(o.cpp && cb.length)for(const [suffix,callback] of [["interest",0],["callback_fd",1]])

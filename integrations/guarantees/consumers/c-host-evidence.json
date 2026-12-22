@@ -1,0 +1,74 @@
+[
+  {
+    "declarations": 7,
+    "guideClientSha256": "b90ed9fe69e545acd5c412a54682d01a233988b16c388a2869787240c1821626",
+    "headerSha256": "1f92125b210b494351d978588c616d3817ecfbc74bd66b2c7f077a86bca91319",
+    "receipt": "b63b4d18566aa988d9a759ce53bc6470ce66294088f3b8949ee88ebcf9c90018",
+    "route": "ordinary",
+    "scenario": "sync"
+  },
+  {
+    "declarations": 7,
+    "guideClientSha256": "b90ed9fe69e545acd5c412a54682d01a233988b16c388a2869787240c1821626",
+    "headerSha256": "ce1dc455d3292bf32b6e9649634b90f2c85c15a0da2f8b718f5344c3b87f41fb",
+    "receipt": "68d7273a4964e07490d0551de42d8cd259ed037ba1036e889a24f5df8e79d27c",
+    "route": "reviewed",
+    "scenario": "sync"
+  },
+  {
+    "declarations": 23,
+    "guideClientSha256": "2ebed176b049198c13f22232093c87ee5cefb85f523e097a8b9281878af60c95",
+    "headerSha256": "dabb952bfe59538edd371fe6a90a4872ec3c8394e1c9abc5f795635929315877",
+    "receipt": "d526fa6d85a0bb39d6495fec930754cb136ac61b11e9b8c681bb3b06d3a607ba",
+    "route": "ordinary",
+    "scenario": "workers"
+  },
+  {
+    "declarations": 23,
+    "guideClientSha256": "2ebed176b049198c13f22232093c87ee5cefb85f523e097a8b9281878af60c95",
+    "headerSha256": "cc550b5846475ea106dd4911a3ec4cfeaa737ab8317f8aff3b3d860e7fd1c3bc",
+    "receipt": "1405b7d79570ca566b021eec470f439208faeb5ce9c05479d340da8c9789ba3e",
+    "route": "reviewed",
+    "scenario": "workers"
+  },
+  {
+    "declarations": 5,
+    "guideClientSha256": "c30547ea107e615808e6c4f72c349bef0797c154b2bb6b184581ab47265501d8",
+    "headerSha256": "39690eae737e41627fd3de38e6490b04e2401dfa113e752b6a2768f972e5c31a",
+    "receipt": "a9e941dd6ee4d41a3981be9e20b3a51c2dbb0697bf66c7a910f1fe3f2adfc44e",
+    "route": "ordinary",
+    "scenario": "records"
+  },
+  {
+    "declarations": 5,
+    "guideClientSha256": "c30547ea107e615808e6c4f72c349bef0797c154b2bb6b184581ab47265501d8",
+    "headerSha256": "7a0742ac3a292de1d76167ff126403c2678d358905e0ee73d38dc6eb293f9de6",
+    "receipt": "b3423546127c3367f0050b5fa1a3d0673479c780cc2afbbda5f0247994d2deb5",
+    "route": "reviewed",
+    "scenario": "records"
+  },
+  {
+    "declarations": 10,
+    "guideClientSha256": "1e7ba9dce978d8cb844ab4981369d5d2dff611746361207655b1ce32eb015a8b",
+    "headerSha256": "cf8386fdbf221d9645bd6e83a938ef65fd55d816100d9c8d910b6c4b64aa3b10",
+    "receipt": "63cbbc4cbddbc1d9b5d9c7ef69f5660db415c6d41dd62194f56ce73698b3494b",
+    "route": "ordinary",
+    "scenario": "closures"
+  },
+  {
+    "declarations": 10,
+    "guideClientSha256": "1e7ba9dce978d8cb844ab4981369d5d2dff611746361207655b1ce32eb015a8b",
+    "headerSha256": "bab6c9ff3e88d67c8a97fac13fed61805615759bc22a3176851f57e722250eb7",
+    "receipt": "ba6520ef31a6f05bdd02dea2b0c3b4b9d51a08f5c3250b15c1868fc95fdb0d15",
+    "route": "reviewed",
+    "scenario": "closures"
+  },
+  {
+    "declarations": 6,
+    "guideClientSha256": "1e7ba9dce978d8cb844ab4981369d5d2dff611746361207655b1ce32eb015a8b",
+    "headerSha256": "1b62ca89717680f896ebb4a381be0b041366f59fe22b845d6a3943460ce24acc",
+    "receipt": "4ce3f77015e092c581310364f0c1db34f10b29dcaffd1727516f2c01f67529fa",
+    "route": "worker",
+    "scenario": "closures"
+  }
+]

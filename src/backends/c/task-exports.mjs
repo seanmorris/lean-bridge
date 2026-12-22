@@ -9,8 +9,7 @@ import { emitRetainedTask, retainedLean, retainedPrototypes, retainedTask, wasmR
 import {nativeOnceC,nativeOnceLean,nativeOncePrototypes} from "../native/task-callback.mjs";
 import { cResourceApi, cResourceSupport, taskResourceTypes } from "./task-resources.mjs";
 import { cHostCallbacks } from "./task-host-callback.mjs";
-import { publicComment, publicSlots } from "./editor.mjs";
-import { parameterNamesKey } from "../../binding-ir/public-parameters.mjs";
+import { hostSlots, publicComment } from "./editor.mjs";
 import { hostExportSummary } from "../../analyze/host-export-model.mjs";
 
 const baseStatuses = "OK PENDING END TYPED_ERROR IO_ERROR INVALID CLOSED BUSY IDLE WRONG_CONTEXT UNAVAILABLE NO_MEMORY LIMIT".split(" ");
@@ -169,10 +168,7 @@ export const generateCTaskExports = options => {
 			if(!d || d.name !== entry.name || d.parameters.length !== entry.parameters.length
 				|| d.parameters.some((a, i) => a.name !== entry.parameters[i].name))
 				throw new TypeError("C task signature differs from the public declaration: " + entry.declaration);
-			// Host exports already contain only the checked, live parameters.
-			const names = publicSlots({ ...d, source: { ...d.source, extensions: {
-				...d.source.extensions, [parameterNamesKey]: d.parameters.map(a => a.name)
-			} } }, p, false, ["io_error", "intptr_t", "uintptr_t"]);
+			const names = hostSlots(p, d.parameters, ["io_error"]);
 			for(const [i, slot] of names.entries())
 			{
 				const suffix = " v" + i;

@@ -263,6 +263,12 @@ package uses. Fill in that table and pass it, plus your application context,
 to `workshop_with_hosts`. Those names come from the example package; use the
 names in your installed header.
 
+The header describes both sides of the call. For example,
+`workshop_read` calls Lean from C. Lean can then ask your application
+to read a meter through `box_read`. Your callback receives the context
+you supplied, a handle to the meter, and a place to write the reading.
+Return zero on success. Here, 37 is an error code chosen by the application.
+
 ```c
 static uint32_t read_meter(void *context, workshop_box meter, uint32_t *out) {
     (void)context;
@@ -299,6 +305,11 @@ owner. Dropping either alias revokes future calls. Closing the binding
 revokes its remaining functions without closing a sibling binding. Calling
 a stale handle doesn't run Lean.
 
+Look up `workshop_reader` in the header. Its comment names the Lean
+function, `Closures.reader`, and the C functions that call and release
+the result. The reader remembers the meter, not its reading. If you
+change the meter before the next call, the reader sees the new value.
+
 A member's nonzero return code reaches `diagnostic.host_code` if it escapes
 Lean unchanged. A Lean `IO.Error` carries a message; a thrown `EIO` writes its
 declared payload to a separate output; a returned `Except` is an ordinary
@@ -329,7 +340,11 @@ assert(workshop_box_drop(&lead) == workshop_OK);
 A struct assignment aliases the same owner. Use `workshop_pair_clone` if
 both variables need to outlive each other. Getters for byte buffers and
 wide integers return independent copies; use the header's clear function
-when done. The [complete C client](../../tests/fixtures/c-host-record/consumer.c)
+when done. In the header, the arguments to `workshop_pair_make` follow
+the Lean fields: `lead`, `sample`, `sequence`, and `spare`. Look above
+each getter for the field description.
+
+The [complete C client](../../tests/fixtures/c-host-record/consumer.c)
 also handles an application error and checks that a stale record cannot
 trigger a meter read. See the [installed C11 record results](../evidence/c-host-record-fields-20261126.md).
 

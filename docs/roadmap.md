@@ -134,6 +134,10 @@ show how to wait for one result or request one item at a time. The
 installed header explains when to close the handle and where to check
 for callback errors.
 
+The [C object examples](consume/c.md#supply-c-objects-to-lean) show
+how Lean reads an application's meter. The header identifies which
+handles you keep and how to call a function that Lean returns.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

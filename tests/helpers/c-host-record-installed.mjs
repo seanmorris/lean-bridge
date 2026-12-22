@@ -10,6 +10,7 @@ import {readVerifiedPackageSetReceipt} from "../../src/release/package-set-recei
 import {runNativeTool as run} from "./native-effect-consumers.mjs";
 import {prepareNativeHostFixture} from "./native-host-import-check.mjs";
 import {installOfflineAuthor} from "./offline-author-cli.mjs";
+import {inspectCHost} from "./c-host-editor.mjs";
 
 const json = async path => JSON.parse(await readFile(path));
 const checkPackage = target => async t => {
@@ -57,6 +58,11 @@ const checkPackage = target => async t => {
 		await mkdir(unpacked); await mkdir(app); await run("tar", ["-xzf", join(release, pkg.artifacts[0].path), "--strip-components=1", "-C", unpacked], work, env);
 		await rename(unpacked, install); await rm(release, {recursive: true}); await rm(src, {recursive: true});
 		await copyFile(source, join(app, file));
+		if(!cpp && env.LEAN_BRIDGE_C_HOST_DOCS_OUTPUT)
+			await inspectCHost({
+				sdk: install, scenario: "records", route, receipt: result.receiptSha256
+				, output: env.LEAN_BRIDGE_C_HOST_DOCS_OUTPUT, client: app, env
+			});
 		const pc = {...env, PKG_CONFIG_PATH: "", PKG_CONFIG_LIBDIR: join(install, "lib/pkgconfig")};
 		const binary = join(await prepareSdkBin(join(app, "deployment"), install), "pkg-client");
 		const flags = (await run("pkg-config", ["--cflags", "--libs", "workshop"], app, pc)).split(/\s+/u);

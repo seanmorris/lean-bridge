@@ -12,6 +12,7 @@ import {runNativeApplication, runNativeTool as run} from "./native-effect-consum
 import {prepareNativeHostFixture} from "./native-host-import-check.mjs";
 import {addStaticWorkerJobs} from "./static-worker-project.mjs";
 import {checkHostErrorInterface} from "./check-host-error-interface.mjs";
+import {inspectCHost} from "./c-host-editor.mjs";
 
 const cpp=process.env.LEAN_BRIDGE_CPP_HOST_TEST==="1",target=cpp?"cpp":"c",label=cpp?"C++":"C";
 const workers=process.env.LEAN_BRIDGE_C_HOST_WORKERS==="1";
@@ -111,6 +112,12 @@ test(label+(replay?" retained host archives replay without Lean":" offline CLI p
 			const bytes=await readFile(join(dest,path)); assert.equal(bytes.length,expected.bytes); assert.equal(sha256(bytes),expected.sha256);
 		}
 		if(!workers) checkHostErrorInterface(JSON.parse(ir));
+		if(!cpp && route !== "peer" && env.LEAN_BRIDGE_C_HOST_DOCS_OUTPUT)
+			await inspectCHost({
+				sdk: dest, scenario: workers ? "workers" : "sync", route
+				, receipt: result.receiptSha256, client: root, env
+				, output: env.LEAN_BRIDGE_C_HOST_DOCS_OUTPUT
+			});
 		manifests[route]=manifest; prefixes[route]=dest;
 		reports.push({route,receipt: result.receiptSha256
 			, archive: pkg.artifacts[0].sha256, interface: manifest.bindingIrSha256

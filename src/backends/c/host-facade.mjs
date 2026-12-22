@@ -4,6 +4,51 @@ import {hostDeclarationName} from "../../abi/host-member-names.mjs";
 import {cHostCodecs} from "./host-codecs.mjs";
 import {cHostRecords} from "./host-records.mjs";
 import {cHostWorkers} from "./host-worker-api.mjs";
+import {cComment,hostSlots} from "./editor.mjs";
+import {editorOverview} from "../../binding-ir/editor-docs.mjs";
+import {hostExportSummary} from "../../analyze/host-export-model.mjs";
+
+const hostEntryHelp = (api, prefix, defs) => {
+	const bySource = new Map(api?.declarations.map(d => [d.source.declaration, d]));
+	return (entry, apply = false) => {
+		if(!api) return null;
+		const d = bySource.get(entry.declaration);
+		if(!d || d.name !== entry.name || d.receiver || d.parameters.length !== entry.parameters.length
+			|| d.parameters.some((p, i) => p.name !== entry.parameters[i].name))
+			throw new TypeError("C host signature differs from the public declaration: " + entry.declaration);
+		const reserved = ["binding", "diag", "value", "failure", "fn"];
+		if(apply)
+		{
+			const type = api.types.find(t => t.id === d.result.type.id);
+			if(type?.callable?.parameters.length !== 1) throw new TypeError("Missing C host closure: " + d.name);
+			defs.push(cComment(["Call the function returned by " + prefix + d.name + " on its binding thread."
+				, "Closing the binding or dropping an alias makes this handle stale."]));
+			return hostSlots(prefix.slice(0, -1), type.callable.parameters, reserved);
+		}
+		const names = hostSlots(prefix.slice(0, -1), d.parameters, reserved);
+		const lines = editorOverview(api, d, names);
+		if(d.documentation.summary === hostExportSummary(entry)) lines.shift();
+		lines.push("Lean: " + entry.declaration + ".", "Call on the main thread. Start with zeroed outputs and diagnostics.");
+		if(entry.delivery)
+		{
+			if(entry.delivery === "async-iterator") lines.push("Use _pull to request one item at a time.");
+			lines.push("Check _poll for readiness, then use _take. Closing the binding cancels outstanding work.");
+			if(entry.parameters.some(p => p.type.kind === "io-callback"))
+				lines.push("The task keeps its own callback reference. Check _take for callback failures.");
+		}
+		for(const [i, param] of entry.parameters.entries())
+			if(["named", "host-record"].includes(param.type.kind))
+				lines.push("You keep " + names[i] + "." + (entry.delivery ? " A successful start keeps its own reference." : ""));
+		if(entry.result.kind === "io-closure")
+			lines.push("Use " + prefix + d.name + "_call to invoke the function and " + prefix + d.name + "_drop to release it.");
+		if(entry.result.kind === "named" || entry.result.kind === "host-record")
+			lines.push("Drop the returned handle after its last use.");
+		if(entry.result.constructor === "result") lines.push("A returned Except is a value, not a failed call.");
+		lines.push("Clear the diagnostic before reusing it.");
+		defs.push(cComment(lines));
+		return names;
+	};
+};
 
 /**
  * The application sees ordinary C member function pointers, typed references
@@ -27,8 +72,9 @@ export const cHostFacade=o=>{
 			"typedef struct { uint64_t *data; size_t len; bool negative; } "+p+"integer;",
 			"typedef struct { uint32_t host_code; "+p+"buffer message; "+(o.workerWire?"void *payload; void (*dispose_payload)(void *); ":"")+"} "+p+"diagnostic;");
 	}
-	const add=(suffix,ret,args,body)=>{
-		reserve(suffix);const n=p+suffix,decl=ret+" "+n+"("+args+")"; defs.push(decl+";");symbols.push(n);
+	const help=hostEntryHelp(o.api,p,defs);
+	const add=(suffix,ret,args,body,publicArgs=args)=>{
+		reserve(suffix);const n=p+suffix,decl=ret+" "+n+"("+args+")"; defs.push(ret+" "+n+"("+publicArgs+");");symbols.push(n);
 		code.push('__attribute__((visibility("default"))) '+decl+" {\n"+body+"\n}");
 	};
 	add("diagnostic_clear","void",p+"diagnostic *d",o.workerWire?"if(d){"+p+"diagnostic v=*d;*d=("+p+"diagnostic){0};free(v.message.data);if(v.dispose_payload)v.dispose_payload(v.payload);}":"if(d) { free(d->message.data); *d=("+p+"diagnostic){0}; }");
@@ -46,7 +92,7 @@ export const cHostFacade=o=>{
 		add(label+"_drop",p+"status",type+" *ref",`if(!ref) return ${p}INVALID; lb_cr_ref r=${v.raw("*ref")}; int c=LB_CR(drop)(${check},&r); if(!c) *ref=(${type}){0}; return lb_status(c);`);
 		add(label+"_same",p+"status",type+" a, "+type+" b, bool *equal",`if(!equal) return ${p}INVALID; int eq=0,c=LB_CR(same)(${check},${v.raw("a")},${v.raw("b")},&eq); if(!c) *equal=eq!=0; return lb_status(c);`);
 	});
-	const records=cHostRecords({entries,p,byRef,defs,code,reserve,add});
+	const records=cHostRecords({entries,p,byRef,defs,code,reserve,add,api: o.api});
 	const site=(t,n)=>records.get(t.declaration)??byRef(t,n);
 	const fields=[],cases=[],labels=new Set();
 	for(const [i,m] of model.members.entries())
@@ -54,7 +100,17 @@ export const cHostFacade=o=>{
 		const d=ir.declarations.find(e=>e.id===m.id), label=cIdentifier(model.kinds[m.owner].name)+"_"+cIdentifier(hostDeclarationName(d));
 		if(labels.has(label)) throw new TypeError("C host member collision: "+label);labels.add(label);
 		const args=m.args.map(scalar),result=scalar(m.result),hasResult=m.result!=="unit";
-		fields.push("    uint32_t (*"+label+")("+["void *context",...args.map((v,j)=>v.arg+" a"+j),...hasResult?[result.type+" *out"]:[]].join(", ")+");");
+		const slots=o.api && hostSlots(p.slice(0,-1),[...d.receiver?[{name: "receiver"}]:[],...d.parameters],["context"]);
+		if(slots)
+		{
+			const lines=editorOverview(ir,d,slots);
+			lines.push("Return zero on success or an application error code on failure.");
+			for(const [j,v] of args.entries())
+				if(v.nominal) lines.push(m.inputOwnership[j]==="borrow"?"Borrow "+slots[j]+" for this call.":"You own "+slots[j]+". Drop it when finished.");
+			if(m.anchor!==null) lines.push("Borrow the result from "+slots[m.anchor]+".");
+			fields.push(cComment(lines));
+		}
+		fields.push("    uint32_t (*"+label+")("+["void *context",...args.map((v,j)=>v.arg+" "+(slots?.[j]??"a"+j)),...hasResult?[result.type+" *out"]:[]].join(", ")+");");
 		const bad=()=>"goto done;",ownedInput=args.map((a,j)=>a.nominal && m.inputOwnership[j]!=="borrow");
 		const cleanup=args.flatMap((a,j)=>a.nominal?[(ownedInput[j]?"if(!called) ":"")+a.clear("a"+j)]:[]);
 		cases.push(`case ${i}: {
@@ -113,14 +169,15 @@ done_${i}:
 		const r=factory?ticketResult(e):site(apply?e.result.reply:e.result,name+"_value"),err=e.effect==="EIO" && byRef(e.error,name+"_failure");
 		if(e.result.kind==="apply") add(name+"_value_clear","void",r.type+" *v","if(v) { "+r.clear("*v")+" *v=("+r.type+"){0}; }");
 		if(err && e.error.kind==="apply") add(name+"_failure_clear","void",err.type+" *v","if(v) { "+err.clear("*v")+" *v=("+err.type+"){0}; }");
-		const params=[apply?"const "+ticketType(e)+" *fn":binding+" binding",...a.map((v,j)=>v.arg+" a"+j),r.type+" *value",...err?[err.type+" *failure"]:[],p+"diagnostic *diag"];
+		const inputs=help(e,apply);
+		const params=names=>[apply?"const "+ticketType(e)+" *fn":binding+" binding",...a.map((v,j)=>v.arg+" "+(names?.[j]??"a"+j)),r.type+" *value",...err?[err.type+" *failure"]:[],p+"diagnostic *diag"];
 		const bad=c=>"return lb_status("+c+");",retired=()=>"lean_bridge_native_runtime_retire(); status="+p+"UNAVAILABLE; goto exit;";
 		let count=Number(!!apply);
 		const pack=a.map((v,j)=>{
 			const off=count; count+=v.count??1;
 			return v.record?v.packAt("a"+j,off,bad):v.pack("a"+j,"w+"+3*off,bad);
 		}).join("\n    ");
-		add(name,p+"status",params.join(", "),`if(!value || !${r.empty("*value")} || ${o.workerWire?"!lw_empty(diag)":"!diag || diag->message.data || diag->message.len"}${err?" || !failure || !"+err.empty("*failure"):""}) return ${p}INVALID;
+		add(name,p+"status",params().join(", "),`if(!value || !${r.empty("*value")} || ${o.workerWire?"!lw_empty(diag)":"!diag || diag->message.data || diag->message.len"}${err?" || !failure || !"+err.empty("*failure"):""}) return ${p}INVALID;
     ${apply?"if(!fn || !fn->_private[2]) return "+p+"STALE;\n    ":""}lb_cr_ref binding_ref=${br(apply?"*fn":"binding")}; void *app=NULL; int c=LB_CR(binding_get)(lb_component_key,binding_ref,&app); if(c) return lb_status(c);
     ${o.workerWire || closures?"if(((lb_app*)app)->closing) return "+p+"BUSY;\n    ":""}if(((lb_app*)app)->depth>=64) return ${p}LIMIT;
     size_t budget=0; uint64_t w[${Math.max(1,count*3)}]={${apply?"fn->_private[2]":"0"}},out[4]={0}; uint8_t tags[65]={0}; uint32_t fault=0;
@@ -133,7 +190,7 @@ done_${i}:
     else if(rc==4) { diag->message=(${p}buffer){(uint8_t *)(uintptr_t)out[0],out[1]}; out[3]=0; }
     else if(rc==13) diag->host_code=fault;
     goto exit;
-exit: ${prefix}_clear(out); ${r.record?"if(lb_record_exports_drop(&scope)){ (void)"+r.type+"_drop(value); lean_bridge_native_runtime_retire(); status="+p+"UNAVAILABLE; } ":""}lb_reset(&scope); --scope.app->depth; return status;`);
+exit: ${prefix}_clear(out); ${r.record?"if(lb_record_exports_drop(&scope)){ (void)"+r.type+"_drop(value); lean_bridge_native_runtime_retire(); status="+p+"UNAVAILABLE; } ":""}lb_reset(&scope); --scope.app->depth; return status;`,params(inputs).join(", "));
 	}
 	for(const {e,i} of factories)
 	{
@@ -162,7 +219,7 @@ exit: ${prefix}_clear(out); ${r.record?"if(lb_record_exports_drop(&scope)){ (voi
     return rc==${p}STALE?${p}OK:rc;`);
 		}
 	}
-	const worker=o.workerWire?cHostWorkers(o,{p,byRef,add,reserve,defs}):"";
+	const worker=o.workerWire?cHostWorkers(o,{p,byRef,add,reserve,defs,help}):"";
 	const header="#ifndef "+guard+"\n#define "+guard+"\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#ifdef __cplusplus\nextern \"C\" {\n#endif\n"+defs.join("\n")+"\n#ifdef __cplusplus\n}\n#endif\n#endif\n";
 	const source=`#include "public.h"
 #include "host-registry.h"

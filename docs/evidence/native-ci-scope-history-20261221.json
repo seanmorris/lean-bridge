@@ -748,7 +748,7 @@
       "previousSha256": "338cc860267c6defdb954b3fc229cb0887db2aae6387d4f69f71d23e25f6a8aa"
     },
     {
-      "currentSha256": "f9369a4c850d1e598016358887b2a3e25f05a490e9e58b702132432e58eb2ade",
+      "currentSha256": "56a6e86a29be3f0b609dea2ba8a8291b52ffc9f076486efefdaca41bfec313a9",
       "edits": [
         {
           "current": "## Check an interval before calculating its width\n\nAn interval has two endpoints. The example package checks that the lower\nendpoint is no greater than the upper one. Both endpoints are Lean natural\nnumbers, so this C package uses GMP integers.\n\nIf you just need the width, call `intervals_width`. It checks the endpoints\nand does the calculation in one call. Use `intervals_width_try_new` when\nyou want to check an entry now and calculate with it later. For example,\na form could highlight a reversed pair before someone submits a table.\n\nWith the [intervals example package](../../integrations/guarantees/consumers/README.md#check-intervals-in-c)\ninstalled, save this as `example.c`:\n\n```c\n#include <intervals.h>\n#include <stdio.h>\n\nint main(void) {\n    intervals_interval range;\n    intervals_interval_init(&range);\n    mpz_set_ui(range.lo, 3);\n    mpz_set_ui(range.hi, 10);\n\n    intervals_width_input input = {0};\n    intervals_issue issue;\n    intervals_error error;\n    intervals_status status = intervals_width_try_new(&range, &input, &issue, &error);\n    intervals_interval_clear(&range);\n    if (status != INTERVALS_STATUS_OK) {\n        if (issue.code[0]) printf(\"%s at %s\\n\", issue.code, issue.path);\n        else fprintf(stderr, \"Could not check the interval (status %d)\\n\", (int)status);\n        return 1;\n    }\n\n    mpz_t width;\n    mpz_init(width);\n    status = intervals_width_call(input, width, &error);\n    if (status == INTERVALS_STATUS_OK) gmp_printf(\"Width: %Zd\\n\", width);\n    mpz_clear(width);\n    intervals_status released = intervals_width_drop(&input);\n    return status != INTERVALS_STATUS_OK || released != INTERVALS_STATUS_OK;\n}\n```\n\nSet `SDK` to the extracted directory containing `include` and `lib`.\nBuild the program beside the supplied libraries:\n\n```sh\nexport PKG_CONFIG_PATH=\"$SDK/lib/pkgconfig\"\nmkdir -p \"$SDK/bin\"\ncc -std=c11 -Wall -Wextra -Werror example.c $(pkg-config --cflags --libs intervals) -o \"$SDK/bin/example\"\n\"$SDK/bin/example\"\n```\n\nThis prints `Width: 7`. Swap the two endpoint values and run it again.\nYou’ll see `interval.reversed at [\"hi\"]`. A negative endpoint fails during\nconversion to a natural number, before Lean checks the order. In that\ncase the issue code is empty. Use the status to distinguish a failed\ncall from a rejected value.\n\nFor a table, `intervals_widths_try_new` can return a path such as\n`[1,2,\"hi\"]`: the upper endpoint in the second row, third column.\n`issue.argument` counts from zero. The code, JSON path, and JSON parameters\nare bounded strings in your own `intervals_issue`. You can read them after\nthe next call.\n\nThe handle owns a snapshot, so clearing `range` before the calculation\nis safe. Use the same package on the main thread and release each\nsuccessful input once. Copying the handle gives you another name for\nthe same input. Dropping either copy invalidates both. One library can\nhold up to 4,096 live checked inputs. A handle lookup checks the ticket,\nbut you must still supply valid C pointers and initialize your GMP values.\n\nLook up `intervals_width` in `intervals.h` to see which theorems cover\nconstruction and which cover the calculation. These extra input handles\napply to refined copied arguments in the C/GMP interface. They don’t\nwrap callbacks, live resources, or result-only checks.\n\n",
@@ -761,59 +761,74 @@
           "start": 9575
         },
         {
+          "current": "The header describes both sides of the call. For example,\n`workshop_read` calls Lean from C. Lean can then ask your application\nto read a meter through `box_read`. Your callback receives the context\nyou supplied, a handle to the meter, and a place to write the reading.\nReturn zero on success. Here, 37 is an error code chosen by the application.\n\n",
+          "previous": "",
+          "start": 11057
+        },
+        {
+          "current": "Look up `workshop_reader` in the header. Its comment names the Lean\nfunction, `Closures.reader`, and the C functions that call and release\nthe result. The reader remembers the meter, not its reading. If you\nchange the meter before the next call, the reader sees the new value.\n\n",
+          "previous": "",
+          "start": 12971
+        },
+        {
+          "current": "when done. In the header, the arguments to `workshop_pair_make` follow\nthe Lean fields: `lead`, `sample`, `sequence`, and `spare`. Look above\neach getter for the field description.\n\nThe [complete C client](../../tests/fixtures/c-host-record/consumer.c)\n",
+          "previous": "when done. The [complete C client](../../tests/fixtures/c-host-record/consumer.c)\n",
+          "start": 14793
+        },
+        {
           "current": "Look at the comment above the function ending in `_start` in the installed\nheader. It tells you whether to request each item with `_pull` or wait for\none result. For example, `lbc_pulse_series_start` opens a stream, but\n`lbc_pulse_late_start` starts a single task. A successful start gives you a\nhandle, not the result.\n\n",
           "previous": "",
-          "start": 16452
+          "start": 17249
         },
         {
           "current": "You can release your reference as soon as the start succeeds. For this\nfactory, `_take` reports both a failure to start the Lean work and a\nfailure from the callback. Check the status of `_start` first: a rejected\nhandle never starts the task.\n\n",
           "previous": "",
-          "start": 19861
+          "start": 20658
         },
         {
           "current": "In the `recursive` example, a tree is either a leaf or a branch with a\nlist of children. This program creates a branch with no children, passes\nit to Lean, and frees both trees. The copy belongs to the caller.\n",
           "previous": "For the recursive acceptance package, this copies an empty branch through Lean:\n",
-          "start": 31220
+          "start": 32017
         },
         {
           "current": "",
           "previous": "    recursive_tree_t_select(&input, RECURSIVE_TREE_T_KIND_BRANCH);\n",
-          "start": 31584
+          "start": 32381
         },
         {
           "current": "    recursive_status status = recursive_tree_t_select(&input, RECURSIVE_TREE_T_KIND_BRANCH);\n    if (status == RECURSIVE_STATUS_OK)\n        status = recursive_tree(&input, &output, &error);\n    int copied = status == RECURSIVE_STATUS_OK &&\n        output.kind == RECURSIVE_TREE_T_KIND_BRANCH &&\n        output.cases.branch.children.length == 0;\n",
           "previous": "    recursive_status status = recursive_tree(&input, &output, &error);\n",
-          "start": 31617
+          "start": 32414
         },
         {
           "current": "    return !copied;\n",
           "previous": "    return status != RECURSIVE_STATUS_OK;\n",
-          "start": 32035
+          "start": 32832
         },
         {
           "current": "Look up `recursive_tree` in `recursive.h` to see its argument names and\ncleanup rules. Even a function with no inputs, such as `recursive_empty`,\ncan return a tree you must clear.\n\n",
           "previous": "",
-          "start": 32062
+          "start": 32859
         },
         {
           "current": "If the header declares an `_check` function, you can ask whether the call\nwould accept the inputs before handing them over. For example, suppose\n`echoRecord` takes ownership of a record. Pass `input_owner` to the check\nand `&input_owner` to the operation:\n",
           "previous": "For an `echoRecord` export with this contract, pass the owner beside the value:\n",
-          "start": 40618
+          "start": 41415
         },
         {
           "current": "owned_aggregates_status status = owned_aggregates_echo_record_check(\n    session, &input, input_owner);\nif (status == OWNED_AGGREGATES_OK) {\n    status = owned_aggregates_echo_record(\n        session, &input, &input_owner, &output, &output_owner);\n}\n",
           "previous": "owned_aggregates_status status = owned_aggregates_echo_record(\n    session, &input, &input_owner, &output, &output_owner);\n",
-          "start": 40880
+          "start": 41677
         },
         {
           "current": "The check leaves the owner with you. It doesn't call the operation, run\nyour callbacks, or extend the lifetime of a borrowed value. Skip it if\nyou're ready to hand over the record: the operation checks the inputs again.\n\n",
           "previous": "",
-          "start": 41135
+          "start": 41932
         },
         {
           "current": "### Find out why a callback failed\n\nSuppose a Lean function asks your C callback for a positive number. You\ngive it a fallback in `host.recovery` in case the callback fails. Both the\nfallback and the reply must be positive.\n\nIn the [callback example](../../integrations/guarantees/consumers/callbacks.c),\n`host` is a `callbacksubtypes_call_host_argument0_t`, and `out` is an\ninitialized GMP integer. Check the fallback without running the callback:\n\n```c\ncallbacksubtypes_issue issue = {0};\ncallbacksubtypes_error error = {0};\ncallbacksubtypes_status status = callbacksubtypes_call_host_check(&host, &issue, &error);\nif (status == CALLBACKSUBTYPES_STATUS_OK) {\n    status = callbacksubtypes_call_host_checked(&host, out, &issue, &error);\n}\n```\n\nOnly read `out` on success. If the call fails, check `issue.code`:\n\n| Code | What to correct |\n| --- | --- |\n| `validation.callback.recovery` | The fallback. Your callback hasn't run. |\n| `validation.callback.result` | The reply. Your callback ran, so account for any side effects before retrying. |\n| `validation.closure.argument` | An argument to a function Lean returned to you. |\n| Empty | Check the status and `error` for a failure outside these rules. |\n\n`issue.argument` counts from zero. The JSON path `[1,\"value\"]` means\nthe second element's optional value. Fix it and call the same function\nagain. You own the diagnostic; another call only replaces it if you pass\nthe same `issue` again.\n\nUse these helpers where the installed header declares them. The original\nfunctions still work if you only need a status and an error message.\n\n",
           "previous": "",
-          "start": 61062
+          "start": 61859
         }
       ],
       "path": "docs/consume/c.md",
@@ -1201,7 +1216,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "793b0ca75297b4d237649e509de3e27b66ba5a7bafd4bc7fb1a2b619f642859a",
+      "currentSha256": "471d16db4bb5835c98df2b74d37cbb3125a669ee82b562c9c90d2b1ae50f7590",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -2259,7 +2274,7 @@
           "start": 256911
         },
         {
-          "current": "          \"sha256\": \"f9369a4c850d1e598016358887b2a3e25f05a490e9e58b702132432e58eb2ade\"\n",
+          "current": "          \"sha256\": \"56a6e86a29be3f0b609dea2ba8a8291b52ffc9f076486efefdaca41bfec313a9\"\n",
           "previous": "          \"sha256\": \"b7ea1873af7c8dd19aa60ca7477e50bf75490c616e2bb5bca7f6055150c3e777\"\n",
           "start": 257058
         },
@@ -10279,6 +10294,147 @@
       "previousSha256": "f12bcb11f0bcf0810ea8bdee8184085d96c47e002feae081b15f3f711b6bdecc"
     },
     {
+      "currentSha256": "9ade2a2f03fc15efd4eb19983a6c6ff00e4040c71fc064da8edafb4c23d48dbd",
+      "edits": [
+        {
+          "current": "import {cComment,hostSlots} from \"./editor.mjs\";\nimport {editorOverview} from \"../../binding-ir/editor-docs.mjs\";\nimport {hostExportSummary} from \"../../analyze/host-export-model.mjs\";\n\nconst hostEntryHelp = (api, prefix, defs) => {\n\tconst bySource = new Map(api?.declarations.map(d => [d.source.declaration, d]));\n\treturn (entry, apply = false) => {\n\t\tif(!api) return null;\n\t\tconst d = bySource.get(entry.declaration);\n\t\tif(!d || d.name !== entry.name || d.receiver || d.parameters.length !== entry.parameters.length\n\t\t\t|| d.parameters.some((p, i) => p.name !== entry.parameters[i].name))\n\t\t\tthrow new TypeError(\"C host signature differs from the public declaration: \" + entry.declaration);\n\t\tconst reserved = [\"binding\", \"diag\", \"value\", \"failure\", \"fn\"];\n\t\tif(apply)\n\t\t{\n\t\t\tconst type = api.types.find(t => t.id === d.result.type.id);\n\t\t\tif(type?.callable?.parameters.length !== 1) throw new TypeError(\"Missing C host closure: \" + d.name);\n\t\t\tdefs.push(cComment([\"Call the function returned by \" + prefix + d.name + \" on its binding thread.\"\n\t\t\t\t, \"Closing the binding or dropping an alias makes this handle stale.\"]));\n\t\t\treturn hostSlots(prefix.slice(0, -1), type.callable.parameters, reserved);\n\t\t}\n\t\tconst names = hostSlots(prefix.slice(0, -1), d.parameters, reserved);\n\t\tconst lines = editorOverview(api, d, names);\n\t\tif(d.documentation.summary === hostExportSummary(entry)) lines.shift();\n\t\tlines.push(\"Lean: \" + entry.declaration + \".\", \"Call on the main thread. Start with zeroed outputs and diagnostics.\");\n\t\tif(entry.delivery)\n\t\t{\n\t\t\tif(entry.delivery === \"async-iterator\") lines.push(\"Use _pull to request one item at a time.\");\n\t\t\tlines.push(\"Check _poll for readiness, then use _take. Closing the binding cancels outstanding work.\");\n\t\t\tif(entry.parameters.some(p => p.type.kind === \"io-callback\"))\n\t\t\t\tlines.push(\"The task keeps its own callback reference. Check _take for callback failures.\");\n\t\t}\n\t\tfor(const [i, param] of entry.parameters.entries())\n\t\t\tif([\"named\", \"host-record\"].includes(param.type.kind))\n\t\t\t\tlines.push(\"You keep \" + names[i] + \".\" + (entry.delivery ? \" A successful start keeps its own reference.\" : \"\"));\n\t\tif(entry.result.kind === \"io-closure\")\n\t\t\tlines.push(\"Use \" + prefix + d.name + \"_call to invoke the function and \" + prefix + d.name + \"_drop to release it.\");\n\t\tif(entry.result.kind === \"named\" || entry.result.kind === \"host-record\")\n\t\t\tlines.push(\"Drop the returned handle after its last use.\");\n\t\tif(entry.result.constructor === \"result\") lines.push(\"A returned Except is a value, not a failed call.\");\n\t\tlines.push(\"Clear the diagnostic before reusing it.\");\n\t\tdefs.push(cComment(lines));\n\t\treturn names;\n\t};\n};\n",
+          "previous": "",
+          "start": 356
+        },
+        {
+          "current": "\tconst help=hostEntryHelp(o.api,p,defs);\n\tconst add=(suffix,ret,args,body,publicArgs=args)=>{\n\t\treserve(suffix);const n=p+suffix,decl=ret+\" \"+n+\"(\"+args+\")\"; defs.push(ret+\" \"+n+\"(\"+publicArgs+\");\");symbols.push(n);\n",
+          "previous": "\tconst add=(suffix,ret,args,body)=>{\n\t\treserve(suffix);const n=p+suffix,decl=ret+\" \"+n+\"(\"+args+\")\"; defs.push(decl+\";\");symbols.push(n);\n",
+          "start": 4670
+        },
+        {
+          "current": "\tconst records=cHostRecords({entries,p,byRef,defs,code,reserve,add,api: o.api});\n",
+          "previous": "\tconst records=cHostRecords({entries,p,byRef,defs,code,reserve,add});\n",
+          "start": 6800
+        },
+        {
+          "current": "\t\tconst slots=o.api && hostSlots(p.slice(0,-1),[...d.receiver?[{name: \"receiver\"}]:[],...d.parameters],[\"context\"]);\n\t\tif(slots)\n\t\t{\n\t\t\tconst lines=editorOverview(ir,d,slots);\n\t\t\tlines.push(\"Return zero on success or an application error code on failure.\");\n\t\t\tfor(const [j,v] of args.entries())\n\t\t\t\tif(v.nominal) lines.push(m.inputOwnership[j]===\"borrow\"?\"Borrow \"+slots[j]+\" for this call.\":\"You own \"+slots[j]+\". Drop it when finished.\");\n\t\t\tif(m.anchor!==null) lines.push(\"Borrow the result from \"+slots[m.anchor]+\".\");\n\t\t\tfields.push(cComment(lines));\n\t\t}\n\t\tfields.push(\"    uint32_t (*\"+label+\")(\"+[\"void *context\",...args.map((v,j)=>v.arg+\" \"+(slots?.[j]??\"a\"+j)),...hasResult?[result.type+\" *out\"]:[]].join(\", \")+\");\");\n",
+          "previous": "\t\tfields.push(\"    uint32_t (*\"+label+\")(\"+[\"void *context\",...args.map((v,j)=>v.arg+\" a\"+j),...hasResult?[result.type+\" *out\"]:[]].join(\", \")+\");\");\n",
+          "start": 7349
+        },
+        {
+          "current": "\t\tconst inputs=help(e,apply);\n\t\tconst params=names=>[apply?\"const \"+ticketType(e)+\" *fn\":binding+\" binding\",...a.map((v,j)=>v.arg+\" \"+(names?.[j]??\"a\"+j)),r.type+\" *value\",...err?[err.type+\" *failure\"]:[],p+\"diagnostic *diag\"];\n",
+          "previous": "\t\tconst params=[apply?\"const \"+ticketType(e)+\" *fn\":binding+\" binding\",...a.map((v,j)=>v.arg+\" a\"+j),r.type+\" *value\",...err?[err.type+\" *failure\"]:[],p+\"diagnostic *diag\"];\n",
+          "start": 12712
+        },
+        {
+          "current": "\t\tadd(name,p+\"status\",params().join(\", \"),`if(!value || !${r.empty(\"*value\")} || ${o.workerWire?\"!lw_empty(diag)\":\"!diag || diag->message.data || diag->message.len\"}${err?\" || !failure || !\"+err.empty(\"*failure\"):\"\"}) return ${p}INVALID;\n",
+          "previous": "\t\tadd(name,p+\"status\",params.join(\", \"),`if(!value || !${r.empty(\"*value\")} || ${o.workerWire?\"!lw_empty(diag)\":\"!diag || diag->message.data || diag->message.len\"}${err?\" || !failure || !\"+err.empty(\"*failure\"):\"\"}) return ${p}INVALID;\n",
+          "start": 13260
+        },
+        {
+          "current": "exit: ${prefix}_clear(out); ${r.record?\"if(lb_record_exports_drop(&scope)){ (void)\"+r.type+\"_drop(value); lean_bridge_native_runtime_retire(); status=\"+p+\"UNAVAILABLE; } \":\"\"}lb_reset(&scope); --scope.app->depth; return status;`,params(inputs).join(\", \"));\n",
+          "previous": "exit: ${prefix}_clear(out); ${r.record?\"if(lb_record_exports_drop(&scope)){ (void)\"+r.type+\"_drop(value); lean_bridge_native_runtime_retire(); status=\"+p+\"UNAVAILABLE; } \":\"\"}lb_reset(&scope); --scope.app->depth; return status;`);\n",
+          "start": 14620
+        },
+        {
+          "current": "\tconst worker=o.workerWire?cHostWorkers(o,{p,byRef,add,reserve,defs,help}):\"\";\n",
+          "previous": "\tconst worker=o.workerWire?cHostWorkers(o,{p,byRef,add,reserve,defs}):\"\";\n",
+          "start": 16924
+        }
+      ],
+      "path": "src/backends/c/host-facade.mjs",
+      "previousSha256": "a70bd2db2dd73d8ecdc36b52ec1fdc3b378affe9c42c0c7e2c308b66cee42952"
+    },
+    {
+      "currentSha256": "0eb87a3d1d68ce680f02b4503d7b04d5b5e6e40ad8238e5db69f0e06a15a4424",
+      "edits": [
+        {
+          "current": "import {cComment, hostSlots} from \"./editor.mjs\";\nimport {editorText} from \"../../binding-ir/editor-docs.mjs\";\n",
+          "previous": "",
+          "start": 147
+        },
+        {
+          "current": " * @param o.api - Checked declarations and reviewed field documentation for C clients.\n",
+          "previous": "",
+          "start": 2038
+        },
+        {
+          "current": "export const cHostRecords = ({entries, p, byRef, defs, code, reserve, add, api}) => {\n",
+          "previous": "export const cHostRecords = ({entries, p, byRef, defs, code, reserve, add}) => {\n",
+          "start": 2129
+        },
+        {
+          "current": "\t\tconst record = api?.types.find(r => r.id === \"lean:\" + t.declaration);\n\t\tif(api && (record?.fields?.length !== fs.length || record.fields.some((f, i) => cIdentifier(f.name) !== fs[i].name)))\n\t\t\tthrow new TypeError(\"C host record fields differ from \" + t.declaration);\n\t\tconst slots = record && hostSlots(p.slice(0, -1), record.fields);\n\t\tconst symbol = (label, args, body) => {\n\t\t\tconst publicArgs = slots && label === \"make\" ? [...fs.map(({c}, i) => c.arg + \" \" + slots[i]), name + \" *out\"] : args;\n\t\t\tadd(suffix + \"_\" + label, p + \"status\", args.join(\", \"), body.replaceAll(\"LB_RECORD_LIMIT\", p + \"LIMIT\"), publicArgs.join(\", \"));\n\t\t};\n\t\tif(record) defs.push(cComment([\"Keep your inputs. The record holds its own references and copies scalar data.\"\n\t\t\t, \"Start with a zeroed output. Use \" + name + \"_drop to release the record.\"]));\n",
+          "previous": "\t\tconst symbol = (label, args, body) => add(suffix + \"_\" + label, p + \"status\", args.join(\", \"), body.replaceAll(\"LB_RECORD_LIMIT\", p + \"LIMIT\"));\n",
+          "start": 3650
+        },
+        {
+          "current": "\t\t{\n\t\t\tif(record)\n\t\t\t{\n\t\t\t\tconst doc = record.fields[i].documentation;\n\t\t\t\tdefs.push(cComment([...[doc.summary, doc.details].filter(Boolean).map(editorText)\n\t\t\t\t\t, c.nominal ? \"Drop the returned handle separately.\" : \"The output is an independent copy.\"]));\n\t\t\t}\n",
+          "previous": "",
+          "start": 5779
+        },
+        {
+          "current": "\t\t}\n",
+          "previous": "",
+          "start": 6324
+        }
+      ],
+      "path": "src/backends/c/host-records.mjs",
+      "previousSha256": "3df88c4d448b1ff2414495efe5f6ceee3f72a987219398b43a4cbc617377d2ae"
+    },
+    {
+      "currentSha256": "4758664a4fb42876408667ae666a5bf59d7faa3ce5be5b367522e458cf17e996",
+      "edits": [
+        {
+          "current": "const roles={\n\tstart: \"const uint64_t *,uint64_t *,uint64_t *,uint8_t *\"\n\t, take: \"uint64_t *,uint64_t *,uint8_t *\"\n\t, poll: \"uint64_t *,int *\"\n\t, close: \"uint64_t *\"\n\t, pull: \"uint64_t *\"\n\t, callbacks: \"uint64_t *,int *\"\n\t, next: \"uint64_t *,uint32_t *\"\n\t, arg: \"uint64_t *,uint32_t,uint64_t *\"\n\t, reply: \"uint64_t *,uint32_t,const uint64_t *\"\n\t, fail: \"uint64_t *,const uint64_t *,uint32_t *\"\n};\n",
+          "previous": "const roles={start:\"const uint64_t *,uint64_t *,uint64_t *,uint8_t *\",take:\"uint64_t *,uint64_t *,uint8_t *\",poll:\"uint64_t *,int *\",close:\"uint64_t *\",pull:\"uint64_t *\",\n\tcallbacks:\"uint64_t *,int *\",next:\"uint64_t *,uint32_t *\",arg:\"uint64_t *,uint32_t,uint64_t *\",reply:\"uint64_t *,uint32_t,const uint64_t *\",fail:\"uint64_t *,const uint64_t *,uint32_t *\"};\n",
+          "start": 331
+        },
+        {
+          "current": "\tconst {workerWire: w,domainId,model,ir,identity,prefix,workerEntries}=o;\n",
+          "previous": "\tconst {workerWire:w,domainId,model,ir,identity,prefix,workerEntries}=o;\n",
+          "start": 1066
+        },
+        {
+          "current": "\tconst shape=t=>t.kind===\"io-callback\"?\"callback\":t.kind===\"primitive\"?t.name:t.kind===\"named\"?kinds.get(t.id)\n\t\t:t.kind===\"apply\" && t.constructor===\"result\" && t.arguments.length===2?t.arguments.map(shape):fail(\"carrier\");\n",
+          "previous": "\tconst shape=t=>t.kind===\"io-callback\"?\"callback\":t.kind===\"primitive\"?t.name:t.kind===\"named\"?kinds.get(t.id):\n\t\tt.kind===\"apply\" && t.constructor===\"result\" && t.arguments.length===2?t.arguments.map(shape):fail(\"carrier\");\n",
+          "start": 1872
+        },
+        {
+          "current": "\t\tconst def={type: p+name,key: k};cbTypes.set(shapeKey,def);return def;\n",
+          "previous": "\t\tconst def={type:p+name,key:k};cbTypes.set(shapeKey,def);return def;\n",
+          "start": 5479
+        },
+        {
+          "current": "\tfor(const [i,e] of workerEntries.entries())\n\t{\n",
+          "previous": "\tfor(const [i,e] of workerEntries.entries()){\n",
+          "start": 5555
+        },
+        {
+          "current": "\t\tconst cb=e.parameters.flatMap(({type: t},j)=>t.kind===\"io-callback\"?[[j,shape(t.argument),shape(t.reply)]]:[]);\n",
+          "previous": "\t\tconst cb=e.parameters.flatMap(({type:t},j)=>t.kind===\"io-callback\"?[[j,shape(t.argument),shape(t.reply)]]:[]);\n",
+          "start": 5702
+        },
+        {
+          "current": "\t\tfor(const f of [\"start\",\"take\",\"poll\",\"close\",...stream?[\"pull\"]:[],...cb.length?[\"callbacks\",\"next\",\"arg\",\"reply\",\"fail\"]:[]])\n\t\t{\n",
+          "previous": "\t\tfor(const f of [\"start\",\"take\",\"poll\",\"close\",...stream?[\"pull\"]:[],...cb.length?[\"callbacks\",\"next\",\"arg\",\"reply\",\"fail\"]:[]]){\n",
+          "start": 6595
+        },
+        {
+          "current": "\t\tconst args=e.parameters.map(({type: t})=>t.kind===\"io-callback\"?{cb: callback(t)}:byRef(t,name+\"_arg\"));\n",
+          "previous": "\t\tconst args=e.parameters.map(({type:t})=>t.kind===\"io-callback\"?{cb:callback(t)}:byRef(t,name+\"_arg\"));\n",
+          "start": 6974
+        },
+        {
+          "current": "\t\tconst inputs=api.help(e);\n\t\tconst params=names=>[p+\"binding binding\",...args.map((v,j)=>(v.cb?.type??v.arg)+\" \"+(names?.[j]??\"a\"+j)),h+\" *out\",...startError?[startError.type+\" *failure\"]:[],diag].join(\", \");\n\t\tadd(name+\"_start\",p+\"status\",params(),\n",
+          "previous": "\t\tadd(name+\"_start\",p+\"status\",[p+\"binding binding\",...args.map((v,j)=>(v.cb?.type??v.arg)+\" a\"+j),h+\" *out\",...startError?[startError.type+\" *failure\"]:[],diag].join(\", \"),\n",
+          "start": 7879
+        },
+        {
+          "current": "done:lw_discard(q.out);lw_end(j);if(s)lw_finish(j);return s;`,params(inputs));\n",
+          "previous": "done:lw_discard(q.out);lw_end(j);if(s)lw_finish(j);return s;`);\n",
+          "start": 9097
+        }
+      ],
+      "path": "src/backends/c/host-worker-api.mjs",
+      "previousSha256": "ee8e06696327e6672d63979331b01e1ee39b57af4299aff8446ca6249fb458ee"
+    },
+    {
       "currentSha256": "2f279e569dfa2de9cd06f9ad5535873c50a47f5fb38e82d88a92acb31bb1e116",
       "edits": [
         {
@@ -10518,27 +10674,27 @@
       "previousSha256": "8e582ed07f4c9ece42699315d7d67efbdea064b5dc31e2d85083869ba9d61d60"
     },
     {
-      "currentSha256": "37de8d8fd93ff6ed8e9f7c3a74537b500553d18bf97c14b9a8f3b5b02abe728b",
+      "currentSha256": "816999a2c243aee375e34a10689418cdf794702a74ff74b5f1183727b9fe645b",
       "edits": [
         {
-          "current": "import { publicComment, publicSlots } from \"./editor.mjs\";\nimport { parameterNamesKey } from \"../../binding-ir/public-parameters.mjs\";\nimport { hostExportSummary } from \"../../analyze/host-export-model.mjs\";\n",
+          "current": "import { hostSlots, publicComment } from \"./editor.mjs\";\nimport { hostExportSummary } from \"../../analyze/host-export-model.mjs\";\n",
           "previous": "",
           "start": 622
         },
         {
           "current": "const entryHelp = (entry, names, budgets) => {\n\tconst lines = [\"Call on the main thread.\"];\n\tif(!entry.delivery)\n\t{\n\t\tlines.push(\"This call finishes before returning. Read the output only on OK.\");\n\t\treturn lines;\n\t}\n\tlines.push(\"Start with a zero-initialized handle.\");\n\tif(entry.delivery === \"iterator\")\n\t\tlines.push(\"Call _next to read one item. END closes the cursor. Call _close to stop early.\");\n\telse\n\t{\n\t\tif(entry.delivery === \"async-iterator\") lines.push(\"Call _pull once per item. Wait for _take before the next pull.\");\n\t\tlines.push(\"Check _poll for readiness, then call _take. Use _close to stop waiting.\");\n\t}\n\tif(retainedTask(entry))\n\t{\n\t\tlines.push(\"The task retains the callbacks. Release your own references after starting it.\",\n\t\t\t\"Read Lean startup errors and callback failures from _take.\");\n\t\tfor(const slot of budgets?.get(entry.declaration) ?? [])\n\t\t\tlines.push(\"Lean can call \" + names[slot] + \" at most once per task, even if the call fails.\");\n\t}\n\telse if(entry.effect === \"EIO\" || entry.effect === \"IO\")\n\t\tlines.push(\"If startup fails, this call returns an error instead of a handle.\");\n\tif(entry.taskIO) lines.push(\"If the running task reports an IO error, _take returns TASK_IO_ERROR.\");\n\tif(entry.stepError || entry.stepIO) lines.push(\"A failed Lean step closes the sequence.\");\n\treturn lines;\n};\n\n",
           "previous": "",
-          "start": 1044
+          "start": 966
         },
         {
-          "current": "\tconst declarationsByName = publicC && options.api\n\t\t? new Map(options.api.declarations.map(d => [d.source.declaration, d])) : null;\n\tconst fn = (name, args, body, entry) => {\n\t\tconst signature = params => `${p}_status ${name}(${params.join(\", \") || \"void\"})`;\n\t\tconst inputs = [...args];\n\t\tif(entry && declarationsByName)\n\t\t{\n\t\t\tconst d = declarationsByName.get(entry.declaration);\n\t\t\tif(!d || d.name !== entry.name || d.parameters.length !== entry.parameters.length\n\t\t\t\t|| d.parameters.some((a, i) => a.name !== entry.parameters[i].name))\n\t\t\t\tthrow new TypeError(\"C task signature differs from the public declaration: \" + entry.declaration);\n\t\t\t// Host exports already contain only the checked, live parameters.\n\t\t\tconst names = publicSlots({ ...d, source: { ...d.source, extensions: {\n\t\t\t\t...d.source.extensions, [parameterNamesKey]: d.parameters.map(a => a.name)\n\t\t\t} } }, p, false, [\"io_error\", \"intptr_t\", \"uintptr_t\"]);\n\t\t\tfor(const [i, slot] of names.entries())\n\t\t\t{\n\t\t\t\tconst suffix = \" v\" + i;\n\t\t\t\tif(!inputs[i].endsWith(suffix)) throw new TypeError(\"Unexpected C input slot for \" + entry.declaration);\n\t\t\t\tinputs[i] = inputs[i].slice(0, -suffix.length) + \" \" + slot;\n\t\t\t}\n\t\t\tconst doc = d.documentation.summary === hostExportSummary(entry)\n\t\t\t\t? { ...d, documentation: { ...d.documentation, summary: \"\" } } : d;\n\t\t\tprototypes.push(publicComment(options.api, doc, names, entryHelp(entry, names, budgets)));\n\t\t}\n\t\tsymbols.push(name); prototypes.push(signature(inputs) + \";\"); functions.push(`${signature(args)} {\\n    ${body}\\n}`);\n",
+          "current": "\tconst declarationsByName = publicC && options.api\n\t\t? new Map(options.api.declarations.map(d => [d.source.declaration, d])) : null;\n\tconst fn = (name, args, body, entry) => {\n\t\tconst signature = params => `${p}_status ${name}(${params.join(\", \") || \"void\"})`;\n\t\tconst inputs = [...args];\n\t\tif(entry && declarationsByName)\n\t\t{\n\t\t\tconst d = declarationsByName.get(entry.declaration);\n\t\t\tif(!d || d.name !== entry.name || d.parameters.length !== entry.parameters.length\n\t\t\t\t|| d.parameters.some((a, i) => a.name !== entry.parameters[i].name))\n\t\t\t\tthrow new TypeError(\"C task signature differs from the public declaration: \" + entry.declaration);\n\t\t\tconst names = hostSlots(p, d.parameters, [\"io_error\"]);\n\t\t\tfor(const [i, slot] of names.entries())\n\t\t\t{\n\t\t\t\tconst suffix = \" v\" + i;\n\t\t\t\tif(!inputs[i].endsWith(suffix)) throw new TypeError(\"Unexpected C input slot for \" + entry.declaration);\n\t\t\t\tinputs[i] = inputs[i].slice(0, -suffix.length) + \" \" + slot;\n\t\t\t}\n\t\t\tconst doc = d.documentation.summary === hostExportSummary(entry)\n\t\t\t\t? { ...d, documentation: { ...d.documentation, summary: \"\" } } : d;\n\t\t\tprototypes.push(publicComment(options.api, doc, names, entryHelp(entry, names, budgets)));\n\t\t}\n\t\tsymbols.push(name); prototypes.push(signature(inputs) + \";\"); functions.push(`${signature(args)} {\\n    ${body}\\n}`);\n",
           "previous": "\tconst fn = (name, args, body) => {\n\t\tconst signature = `${p}_status ${name}(${args.join(\", \") || \"void\"})`;\n\t\tsymbols.push(name); prototypes.push(signature + \";\"); functions.push(`${signature} {\\n    ${body}\\n}`);\n",
-          "start": 12385
+          "start": 12307
         },
         {
           "current": "    lean_dec(io); ${handle ? \"if (s == LB(OK)) { out->id = owner->id; out->domain = lb_domain; } else lb_drop(owner);\" : \"\"} return s;`, e);\n",
           "previous": "    lean_dec(io); ${handle ? \"if (s == LB(OK)) { out->id = owner->id; out->domain = lb_domain; } else lb_drop(owner);\" : \"\"} return s;`);\n",
-          "start": 19626
+          "start": 19324
         }
       ],
       "path": "src/backends/c/task-exports.mjs",
@@ -12841,6 +12997,18 @@
       "previousSha256": "717e1042cafcb41a23e3b2347d178d1abf499817637ef0d0ce78794f0f2f6299"
     },
     {
+      "currentSha256": "aeccd6349406dd9e3562cfbc87e51436407ecaf4635ad493b660368e65bfe9a0",
+      "edits": [
+        {
+          "current": "\tconst facadeFor=(identity,prefix)=>rust?{header: \"\",source: \"\",symbols: [prefix+\"_call\",prefix+\"_clear\"]}:cHostFacade({ir,...target===\"c\"?{api: checked.api}:{},entries: direct,model,name: cpp?\"lb_cpp_detail_\"+identity:o.name,identity,prefix,cpp,wit,...publicWorkers?{domainId,workerWire: kernel.wire,workerEntries: checked.entries.filter(e=>e.delivery)}:{}});\n",
+          "previous": "\tconst facadeFor=(identity,prefix)=>rust?{header: \"\",source: \"\",symbols: [prefix+\"_call\",prefix+\"_clear\"]}:cHostFacade({ir,entries: direct,model,name: cpp?\"lb_cpp_detail_\"+identity:o.name,identity,prefix,cpp,wit,...publicWorkers?{domainId,workerWire: kernel.wire,workerEntries: checked.entries.filter(e=>e.delivery)}:{}});\n",
+          "start": 8872
+        }
+      ],
+      "path": "src/build/c-host-component.mjs",
+      "previousSha256": "835c7e83105fdb2248f1c9520e96e02167b2b7fb368cd9f8fb0ccd4b442930cf"
+    },
+    {
       "currentSha256": "f6be1f37cda269549730d9ae853ccb6abc7623d8791c9efe987f51ad87811500",
       "edits": [
         {
@@ -14181,6 +14349,69 @@
       ],
       "path": "tests/export-configuration.test.mjs",
       "previousSha256": "ecaaf59904d97076d94302464a1e511d2ba432822eebe73a4f10896ac63f5e8e"
+    },
+    {
+      "currentSha256": "4613cbaa591128dd4f80047db2ce1640bb40496f7c62494c5b3b11caffe584c7",
+      "edits": [
+        {
+          "current": "\tconst api={\n\t\tdeclarations: [{\n\t\t\tname: entry.name, parameters: entry.parameters, result: {type: {id: \"fn\"}}\n\t\t\t, source: {declaration: entry.declaration, extensions: {}}\n\t\t\t, documentation: {summary: \"Remember this box. */\", details: \"\"}\n\t\t}]\n\t\t, types: [{id: \"fn\", callable: {parameters: [{name: \"value\"}]}}]\n\t\t, assurance: []\n\t};\n\tconst render=()=>cHostFacade({...o,api,model,name: \"demo\",prefix: wire.prefix});\n\tconst documented=render();\n\tassert.equal(documented.source,pub.source);\n\tassert.deepEqual(documented.symbols,pub.symbols);\n\tassert.ok(documented.header.includes(\"Remember this box. * /\"));\n\tassert.ok(documented.header.includes(\"demo_remember(demo_binding binding, demo_box box,\"));\n\tassert.ok(documented.header.includes(\"demo_remember_call(const demo_remember_closure *fn, uint32_t value_,\"));\n\tassert.ok(documented.header.includes(\"Closing the binding or dropping an alias makes this handle stale.\"));\n\tapi.declarations[0].parameters=[{name: \"other\",type: box}];\n\tassert.throws(render,/C host signature differs/u);\n",
+          "previous": "",
+          "start": 1829
+        }
+      ],
+      "path": "tests/helpers/c-host-closure-model.mjs",
+      "previousSha256": "1923976464c1a67bd887427b52d48eb38f28397b8b8a3ee47a1316f3271ce2c8"
+    },
+    {
+      "currentSha256": "fba79429444e49042da1685fc476e61ab1f3ff5d318f4df5412a048a0a001708",
+      "edits": [
+        {
+          "current": "import {inspectCHost} from \"./c-host-editor.mjs\";\n",
+          "previous": "",
+          "start": 767
+        },
+        {
+          "current": "\t\tif(!cpp && env.LEAN_BRIDGE_C_HOST_DOCS_OUTPUT)\n\t\t\tawait inspectCHost({\n\t\t\t\tsdk: installed, route, scenario: \"closures\"\n\t\t\t\t, receipt: result.receiptSha256, client, env\n\t\t\t\t, output: env.LEAN_BRIDGE_C_HOST_DOCS_OUTPUT\n\t\t\t});\n",
+          "previous": "",
+          "start": 4553
+        }
+      ],
+      "path": "tests/helpers/c-host-closures-installed.mjs",
+      "previousSha256": "5f35eaed3663830f8ea65426ed579650dc28024b28e9415583cfc42d7f1cf26b"
+    },
+    {
+      "currentSha256": "5205c2474cf902b0c024969722fe9015bf25b0dcb946bb336e8d295b6f3942aa",
+      "edits": [
+        {
+          "current": "import {inspectCHost} from \"./c-host-editor.mjs\";\n",
+          "previous": "",
+          "start": 936
+        },
+        {
+          "current": "\t\tif(!cpp && route !== \"peer\" && env.LEAN_BRIDGE_C_HOST_DOCS_OUTPUT)\n\t\t\tawait inspectCHost({\n\t\t\t\tsdk: dest, scenario: workers ? \"workers\" : \"sync\", route\n\t\t\t\t, receipt: result.receiptSha256, client: root, env\n\t\t\t\t, output: env.LEAN_BRIDGE_C_HOST_DOCS_OUTPUT\n\t\t\t});\n",
+          "previous": "",
+          "start": 8023
+        }
+      ],
+      "path": "tests/helpers/c-host-packages.mjs",
+      "previousSha256": "6e8c8ad7042d2751b8a697b241b43cb5f38e4444ed6e7c40cbf6625df1399c40"
+    },
+    {
+      "currentSha256": "2082b1df7e5f0ef94e473cbfd929dc31abc0ed612b2cfe9511e636f8314b9124",
+      "edits": [
+        {
+          "current": "import {inspectCHost} from \"./c-host-editor.mjs\";\n",
+          "previous": "",
+          "start": 750
+        },
+        {
+          "current": "\t\tif(!cpp && env.LEAN_BRIDGE_C_HOST_DOCS_OUTPUT)\n\t\t\tawait inspectCHost({\n\t\t\t\tsdk: install, scenario: \"records\", route, receipt: result.receiptSha256\n\t\t\t\t, output: env.LEAN_BRIDGE_C_HOST_DOCS_OUTPUT, client: app, env\n\t\t\t});\n",
+          "previous": "",
+          "start": 4152
+        }
+      ],
+      "path": "tests/helpers/c-host-record-installed.mjs",
+      "previousSha256": "609d7192f09d59570d5983a36ecce4f77c94d4ee5618d91292006546900016f5"
     },
     {
       "currentSha256": "b9a53b573f977c2e2a321e65a0e08278b0fb8fa6855ca8b4be3555b606a7ed05",
