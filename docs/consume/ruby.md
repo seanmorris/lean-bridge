@@ -92,6 +92,34 @@ the interval by position. The comments separate the three theorems about
 building an interval from `Intervals.distance`, which says that adding the
 width to the lower endpoint gives the upper endpoint.
 
+### Read a theorem without calling Lean
+
+The [CLI inspector](../reference/cli.md#inspect-an-npm-function) reads npm
+packages. For the installed Intervals gem, save this as `claims.rb` and run
+`ruby claims.rb`. It reads the gem's metadata without loading the native
+extension:
+
+```ruby
+require "json"
+
+root = Gem::Specification.find_by_name("intervals").full_gem_path
+file = File.join(root, "lean-bridge", "component", "binding-ir.json")
+api = JSON.parse(File.read(file))
+width = api.fetch("declarations").find { |d| d["name"] == "width" }
+claims = width.fetch("source").fetch("extensions").fetch("lean-lang.org/checked-claims")
+claims.each do |claim|
+  puts "#{claim.fetch('subject')}: #{claim.fetch('theorem')}"
+  puts claim.fetch("statement")
+  p claim.fetch("axioms")
+end
+```
+
+Look for `Intervals.make: Intervals.keeps`. It says the constructor keeps
+the endpoints you supplied. Compare that with `Intervals.width: Intervals.distance`,
+which describes the calculation. The last line for each theorem lists the
+axioms it uses. Reading this file does not rerun the proof or authenticate
+the gem. [Verify the release](receive-package.md) before relying on it.
+
 ### Reserve seats
 
 In the Capacity gem, `reserve` takes the group size first and the available
@@ -151,19 +179,26 @@ Calling either operation directly with an out-of-range index raises `RangeError`
 
 ### Supply a Ruby object to Lean
 
-When a gem imports a Ruby class, pass the class to its `bind_hosts` block.
-Use ordinary Ruby objects inside the block. For example, this component calls
-the public `level=` and `level` methods on the exact instance you give it:
+When a gem imports a Ruby class, pass the class to `bind_hosts` and use
+its instances inside the block. The examples below share this class:
 
 ```ruby
-require "lean_bridge/workshop"
-
 class Box
   attr_accessor :level
   def initialize(level) = (@level = level)
   def read = level
   def identity = self
 end
+```
+
+In the Workshop gem, look up `update` in your editor. Its signature is
+`(_Host_Box box, ::Integer value) -> ::Integer`. The RBS interface
+`_Host_Box` lists the methods Lean can call on an instance. You supply
+the class. You don't need to inherit from a generated class or copy the
+object into a wrapper.
+
+```ruby
+require "lean_bridge/workshop"
 
 api = LeanBridge::Workshop
 api.bind_hosts(box: Box) do
@@ -232,7 +267,8 @@ a panel carries two such objects and a threshold. With the gem that exports
 `Panel` and the `Box` class above:
 
 ```ruby
-api = LeanBridge::Workshop
+require "lean_bridge/station"
+api = LeanBridge::Station
 first, spare = Box.new(11), Box.new(7)
 api.bind_hosts(box: Box) do
   api::Panel.new(first, 3, spare).with do |panel|
@@ -256,11 +292,18 @@ until the last matching binding closes. Passing an object to a call that
 fails argument validation does not pin it. Once the call enters Lean, a
 later exception does not undo that admission.
 
-A gem can also use the bound class in tasks and pull streams. Keep that work
-inside the same block and on the same fiber:
+The Workers gem uses two classes. Supply both when you bind it, even if
+you only pass a box to this task. Keep the task and stream inside the
+same block and on the same fiber:
 
 ```ruby
-api.bind_hosts(box: Box) do
+require "lean_bridge/workers"
+class Leaf
+  def read = 9
+end
+
+api = LeanBridge::Workers
+api.bind_hosts(box: Box, leaf: Leaf) do
   box = Box.new(4)
   task = api.relay(box) { |original| api.update(original, 17); original }
   puts task.await.equal?(box) # true

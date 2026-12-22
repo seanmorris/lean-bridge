@@ -897,6 +897,27 @@ failed stream and checks cancellation. The [callback client](retained.rb)
 awaits the same task twice and counts calls to the Ruby function. Compare
 the [six installed results](ruby-effects-evidence.json).
 
+## Check Ruby classes supplied by an application
+
+Build the ordinary and reviewed gems and run the
+[examples that use a box](../../../docs/consume/ruby.md#supply-a-ruby-object-to-lean):
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/ruby-hosts
+node "$clients/build.mjs" "$out" rubygems workshop station workers
+node "$clients/ruby-hosts.mjs" "$out"
+```
+
+The [closure client](../../../tests/fixtures/ruby-host-closures/consumer.rb)
+checks that a returned function closes when the binding ends. The
+[panel client](../../../tests/fixtures/ruby-host-record/consumer.rb) checks
+that closing the panel does not close the boxes it holds. The runner changes
+only the panel client's require path and module name to use the Station gem.
+The [worker client](workers.rb) checks that the callback runs on the original
+fiber, receives the same box, and cannot run after the binding ends. Compare
+the [installed results](ruby-hosts-evidence.json).
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

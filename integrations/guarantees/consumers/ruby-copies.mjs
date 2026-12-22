@@ -9,6 +9,7 @@ const guide = await readFile("docs/consume/ruby.md", "utf8");
 const snippets = title => guide.split("### " + title + "\n")[1].split("\n### ")[0]
 	.split("\x60\x60\x60ruby\n").slice(1).map(text => text.split("\x60\x60\x60")[0]);
 const intervals = snippets("Check an interval before using it");
+const [inspect] = snippets("Read a theorem without calling Lean");
 const [capacity, parties] = snippets("Reserve seats");
 const client = await readFile(new URL("intervals.rb", import.meta.url), "utf8");
 const rows = [];
@@ -59,6 +60,10 @@ for(const route of process.argv[3] ? [process.argv[3]] : ["ordinary", "reviewed"
 			{
 				assert.ok(rbs.includes("Building " + spec.args.width[0] + " with Intervals.make"));
 				assert.ok(rbs.includes("Calling width — Intervals.distance"));
+				const report = claims.flatMap(c => [
+					c.subject + ": " + c.theorem, c.statement, JSON.stringify(c.axioms)
+				]).join("\n");
+				assert.equal(await test(inspect + '\nraise if defined?(LeanBridge::Intervals)\n'), report);
 				assert.equal(await test(client), "ok");
 			}
 			if(name === "capacity")
@@ -82,7 +87,7 @@ raise unless saved.call == [[1], [3, 0]]`);
 			return {
 				name, route, args: spec.args, theorems: spec.theorems, output
 				, guideSha256: spec.examples.map(code => sha256(code))
-				, ...name === "intervals" ? { clientSha256: sha256(client) } : {}
+				, ...name === "intervals" ? { clientSha256: sha256(client), inspectSha256: sha256(inspect) } : {}
 			};
 		}));
 	}

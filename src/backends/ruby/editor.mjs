@@ -176,6 +176,101 @@ export function rubySignatures(model, factories)
 const wireOwner = `      def with: [A] () { (self) -> A } -> A
       def close: () -> bool`;
 
+const hostKey = name => name.replace(/([a-z0-9])([A-Z])/gu, "$1_$2").toLowerCase();
+const hostType = name => "_Host_" + name;
+const hostClass = name => "_Class_" + name;
+
+/**
+ * Describe a Ruby application's classes, not generated stand-ins. The
+ * extension still enforces the class selected at bind_hosts time.
+ *
+ * @param api - Elaborated package declarations.
+ * @param ir - Imported Ruby class contract.
+ * @param entries - Immediate native operations (not worker methods).
+ * @param ns - Component module constant.
+ */
+export function rubyHostEditor(api, ir, entries, ns)
+{
+	const lines = [], wrappers = [], records = new Map();
+	const type = t => {
+		if(t.kind === "primitive") return wireScalar(t.name);
+		if(t.kind === "named") return hostType(ir.types.find(r => r.id === t.id).name);
+		if(t.kind === "host-record")
+		{
+			const name = t.declaration.split(".").at(-1);
+			records.set(name, t.fields);
+			return name;
+		}
+		if(t.kind === "io-closure") return "LeanClosure[" + type(t.argument) + ", " + type(t.reply) + "]";
+		if(t.kind === "apply" && t.constructor === "result")
+			return "(Ok[" + type(t.arguments[0]) + "] | Err[" + type(t.arguments[1]) + "])";
+		throw new TypeError("Unknown Ruby host type " + t.kind);
+	};
+	const bind = [];
+	for(const r of ir.types)
+	{
+		bind.push(hostKey(r.name) + ": " + hostClass(r.name));
+		for(const instance of [true, false])
+		{
+			lines.push("    interface " + (instance ? hostType : hostClass)(r.name));
+			for(const d of ir.declarations)
+			{
+				if(d.owner !== r.id || Boolean(d.receiver) !== instance) continue;
+				const setter = d.kind === "property" && d.parameters.length;
+				const field = d.kind === "constructor" ? "new" : hostKey(d.name) + (setter ? "=" : "");
+				const args = d.parameters.map(p => type(p.type));
+				lines.push(`      def ${field}: (${args.join(", ")}) -> ${setter ? "void" : type(d.result.type)}`);
+			}
+			lines.push("    end");
+		}
+	}
+	lines.push("    # Call the component on this fiber inside the block."
+		, `    def self.bind_hosts: [T] (${bind.join(", ")}) { () -> T } -> T`);
+	if(entries.some(e => e.result.kind === "io-closure"))
+		lines.push(`    class LeanClosure[A, R]
+      def call: (A) -> R
+      def to_proc: () -> ^(A) -> R
+      def close: () -> nil
+      def closed?: () -> bool
+    end`);
+	for(const [i, e] of entries.entries())
+	{
+		const { names, help } = rubyWireHelp(api, { ...e, args: e.parameters });
+		const args = e.parameters.map((p, j) => type(p.type) + " " + names[j]);
+		const notes = help + (e.result.kind === "io-closure"
+			? "    # Call the returned function on this fiber. It closes when bind_hosts ends.\n"
+			: "    # Call this method inside bind_hosts on the fiber that entered the block.\n");
+		lines.push(notes + `    def self.${e.name}: (${args.join(", ")}) -> ${type(e.result)}`);
+		const params = names.join(", ");
+		wrappers.push(`    alias __lean_call_${i} ${e.name}
+    private :__lean_call_${i}
+${notes}    def ${e.name}(${params})
+      __lean_call_${i}(${params})
+    end`);
+	}
+	for(const [name, fields] of records)
+	{
+		const args = fields.map(f => ({
+			name: hostKey(f.name.replace(/([A-Z]+)([A-Z][a-z])/gu, "$1_$2"))
+			, type: type(f.type)
+		}));
+		lines.push("    class " + name
+			, "      def initialize: (" + args.map(f => f.type + " " + f.name).join(", ") + ") -> void"
+			, ...args.map(f => "      attr_reader " + f.name + ": " + f.type)
+			, "      def closed?: () -> bool", wireOwner, "    end");
+	}
+	return { lines
+		, wrappers: wrappers.length ? `class << LeanBridge::${ns}
+${wrappers.join("\n")}
+end
+` : "" };
+}
+
+const wireScalar = name => ({
+	bool: "bool", unit: "::Object", char: "::String", string: "::String"
+	, bytes: "::String", float32: "::Float", float64: "::Float"
+}[name] ?? "::Integer");
+
 const iteratorRbs = name => `    class ${name}[T]
       include ::Enumerable[T]
       def next: () -> T
@@ -190,8 +285,9 @@ ${name === "Cursor" ? "      def close: () -> void" : wireOwner}
  * @param ns - Component constant.
  * @param methods - Named public wire operations.
  * @param leases - Resource classes exposed by this component.
+ * @param provider - Optional host signatures and matching object kinds.
  */
-export function rubyWireSignatures(ns, methods, leases)
+export function rubyWireSignatures(ns, methods, leases, provider = null)
 {
 	const lines = [`module LeanBridge
   module ${ns}
@@ -202,19 +298,20 @@ export function rubyWireSignatures(ns, methods, leases)
     class Err[E]
       attr_reader value: E
     end
-    class BoundaryError < ::StandardError
+${provider && !methods.length ? "" : `    class BoundaryError < ::StandardError
     end
     class WrongContext < BoundaryError
     end
     class Unavailable < BoundaryError
     end
-    class IOError < ::IOError
+`}    class IOError < ::IOError
       attr_reader declaration: ::String
     end
     class DeclaredError < ::StandardError
       attr_reader declaration: ::String
       attr_reader payload: ::Object
     end`];
+	if(provider) lines.push(...provider.lines);
 	if(methods.some(m => m.delivery === "iterator")) lines.push(iteratorRbs("Cursor"));
 	if(methods.some(m => m.delivery === "task" || m.delivery === "async-iterator"))
 		lines.push(`    class Busy < BoundaryError
@@ -255,11 +352,8 @@ ${wireOwner}
 	const type = t => {
 		if(Array.isArray(t)) return "(Ok[" + type(t[0]) + "] | Err[" + type(t[1]) + "])";
 		if(t.startsWith("lease:")) return leases.find(l => l.type === t).name;
-		if(t.startsWith("host:")) throw new TypeError("Host class needs an explicit Ruby provider");
-		return {
-			bool: "bool", unit: "::Object", char: "::String", string: "::String"
-			, bytes: "::String", float32: "::Float", float64: "::Float"
-		}[t] ?? "::Integer";
+		if(t.startsWith("host:")) return hostType(provider.workerKinds.find(r => "host:" + r.hash === t).name);
+		return wireScalar(t);
 	};
 	for(const m of methods)
 	{

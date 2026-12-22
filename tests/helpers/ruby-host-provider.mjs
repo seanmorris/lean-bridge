@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { generateRubyHostProvider } from "../../src/backends/ruby/host-provider.mjs";
+import { rubyHostEditor, rubyWireSignatures } from "../../src/backends/ruby/editor.mjs";
 
 const source = new URL("../fixtures/ruby-host-meter/lean-bridge.hosts.json", import.meta.url);
 const contract = async () => JSON.parse(await readFile(source, "utf8"));
@@ -33,6 +34,29 @@ test("MRI validates the flattened record arity and public names before packaging
 	const field = {...type.fields[0], name: "close", projection: "Station.Panel.close"};
 	assert.throws(() => build({...type, fields: [field]}), /reserved or invalid field/u);
 	assert.throws(() => build({...type, fields: [type.fields[0], type.fields[0]]}), /ambiguous fields/u);
+});
+
+test("Ruby signatures distinguish the class supplied at bind time from an instance", async () => {
+	const ir = await contract(), box = { kind: "named", id: ir.types[0].id };
+	const parameters = [{ name: "activeBox", type: box }];
+	const entry = { name: "identity", declaration: "Workshop.identity", effect: "IO", parameters, result: box };
+	const api = {
+		assurance: []
+		, declarations: [{
+			source: { declaration: entry.declaration, extensions: {} }
+			, documentation: { summary: "Return the same box.", details: "" }
+			, parameters
+		}]
+	};
+	const editor = rubyHostEditor(api, ir, [entry], "Workshop");
+	const rbs = rubyWireSignatures("Workshop", [], [], editor);
+	assert.ok(editor.wrappers.includes("def identity(active_box)"));
+	assert.ok(editor.wrappers.includes("private :__lean_call_0"));
+	assert.ok(rbs.includes("def self.identity: (_Host_Box active_box) -> _Host_Box"));
+	assert.ok(rbs.includes("def self.bind_hosts: [T] (box: _Class_Box) { () -> T } -> T"));
+	assert.ok(rbs.includes("def new: (::Integer) -> _Host_Box"));
+	assert.ok(rbs.includes("def level=: (::Integer) -> void"));
+	assert.doesNotMatch(rbs, /__lean_call_|class Box|class Task/u);
 });
 
 test("Ruby binder keywords, operations and member dispatch cannot silently collide", async () => {

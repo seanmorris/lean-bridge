@@ -250,6 +250,10 @@ The [Ruby callback signatures](consume/ruby.md#read-a-callback-signature)
 show when you can pass a block and how long Lean can use it.
 The [cursor and task examples](consume/ruby.md#read-a-cursor-or-task-signature)
 show how to tell whether to read one item at a time or wait for one result.
+The [Ruby host examples](consume/ruby.md#supply-a-ruby-object-to-lean)
+show how Lean uses your own classes. You can also
+[read a theorem in an installed gem](consume/ruby.md#read-a-theorem-without-calling-lean)
+without loading the native extension.
 
 ### Type conversions
 

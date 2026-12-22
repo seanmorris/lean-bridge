@@ -12,6 +12,7 @@ import { copiedRubyRuntime } from "../backends/ruby/copied-assets.mjs";
 import { isReservedRubyName } from "../backends/ruby/copied-model.mjs";
 import { verifiedRubyAssets } from "../backends/ruby/verified-assets.mjs";
 import { generateRubySyncSources } from "../backends/ruby/sync-io.mjs";
+import { rubyHostEditor, rubyWireSignatures } from "../backends/ruby/editor.mjs";
 import { writeRubySyncRelease } from "./ruby-sync-package.mjs";
 
 const domain = "liblean_bridge_ruby_host_v1.so";
@@ -79,18 +80,21 @@ export const buildRubyHostPackage = async o => {
 		const path = "lean_bridge/" + slug;
 		const loader = 'require "fiddle"\nrequire "digest"\nmodule LeanBridge\n  module ' + ns + '\n    module HostLoader\n' + verifiedRubyAssets({ componentId: api.component.id, library: lib, libraries, runtimeIdentity })
 			+ '\n    end\n    private_constant :HostLoader\n  end\nend\nrequire_relative "native/linux-x64/' + options.extension + '"\n' + generated.privateMethods;
-		const source = kernel ? await generateRubySyncSources({name
+		const editor = rubyHostEditor(api, ir, options.entries, ns);
+		const source = kernel ? await generateRubySyncSources({name, api
 			, wire: kernel.wire
 			, ledgerId: kernel.ledger.id
-			, hostProvider: {...generated,extension: options.extension,names: options.entries.map(e => e.name)}
+			, hostProvider: {...generated, lines: editor.lines, extension: options.extension, names: options.entries.map(e => e.name)}
 			, evidence: {componentId: api.component.id,library: lib,libraries,runtimeIdentity}}) : {
 			namespace: "LeanBridge::" + ns, requirePath: path
 			, files: {
 				["lib/" + path + ".rb"]: generated.ruby + 'require_relative "' + slug + '/host_loader"\n'
+				, ["sig/" + path + ".rbs"]: rubyWireSignatures(ns, [], [], editor)
 				, ["lib/" + path + "/host_loader.rb"]: loader
 				, "lib/lean_bridge/native_copied_runtime_v1.rb": copiedRubyRuntime
 			}
 			};
+		source.files["lib/" + path + ".rb"] += editor.wrappers;
 		return await writeRubySyncRelease({ ...o, prefix: options.extension.slice(3), host: { domain, source }, ...kernel ? {wire: kernel.wire,ledgerId: kernel.ledger.id} : {}, files, api, evidence, manifest, runtimeIdentity, componentIdentity, bindingIrSha256, floor });
 	} finally
 	{ await rm(app, { recursive: true, force: true }); }

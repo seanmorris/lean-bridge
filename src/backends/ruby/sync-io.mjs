@@ -182,7 +182,7 @@ end
 	return { namespace: "LeanBridge::" + ns, requirePath: path
 		, files: { [`lib/${path}.rb`]: (provider?.ruby ?? "") + pub + (provider ? 'require_relative "' + slug + '/native/linux-x64/' + provider.extension + '"\n' + provider.privateMethods : "")
 			, [`lib/${path}/native.rb`]: native
-			, ...options.api ? { [`sig/${path}.rbs`]: rubyWireSignatures(ns, methods, leases) } : {}
+			, ...options.api ? { [`sig/${path}.rbs`]: rubyWireSignatures(ns, methods, leases, provider) } : {}
 			, ...direct ? { [`lib/${path}/sync_iterator.rb`]: (await readFile(new URL("sync-iterator.rb", import.meta.url), "utf8")).replaceAll("LeanBridge::GeneratedSyncComponent", "LeanBridge::" + ns) } : {}
 			, "lib/lean_bridge/native_copied_runtime_v1.rb": copiedRubyRuntime
 			, ...leases.length ? { "lib/lean_bridge/native_resource_lease_v1.rb": await readFile(new URL("resource-lease.rb", import.meta.url), "utf8") } : {}

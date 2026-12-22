@@ -56,6 +56,8 @@ if(target === "rubygems") supported.push("capacity", "parties", "bounds", "recur
 const effects = ["timers", "counting", "retained"];
 if(target === "rubygems") supported.push(...effects);
 const pythonMeters = ["rack", "closures", "meters"];
+const rubyBoxes = ["workshop", "station", "workers"];
+if(target === "rubygems") supported.push(...rubyBoxes);
 if(target === "pypi") supported.push("capacity", "parties", "recursive", "mutualcheckedrecords", ...effects, ...pythonMeters);
 if(["c", "cpp", "nuget"].includes(target)) supported.push("recursive");
 if(target === "cpp") supported.push("borrow", "transfer", "callbacksubtypes", "pulse");
@@ -70,7 +72,57 @@ for(const route of ["ordinary", "reviewed"])
 		const projectRoot = join(base, "project"), outputRoot = join(base, "release");
 		const configPath = "lean-bridge.exports.json";
 		let config, review;
-		if(pythonMeters.includes(name))
+		if(target === "rubygems" && rubyBoxes.includes(name))
+		{
+			await cp("tests/fixtures/ruby-host-meter", projectRoot, { recursive: true, filter: p => !p.endsWith(".rb") });
+			await copyFile("LICENSE", join(projectRoot, "LICENSE"));
+			config = await read(join(projectRoot, configPath));
+			const [folder, module, operation, summary] = {
+				station: ["record", "Workshop", "switch_meters", "Swap the meters and add the first reading to the threshold."]
+				, workshop: ["closures", "Closures", "reader", "Add the argument to the current reading of the captured box."]
+				, workers: ["workers", "Workers", "relay", "Pass the box to the Ruby callback and return its reply."]
+			}[name];
+			const file = module + ".lean";
+			await copyFile(join("tests/fixtures/ruby-host-" + folder, file), join(projectRoot, file));
+			if(name === "station")
+				config.exports = ["Station.mirror", "Station.switchMeters", "Station.current", "Station.combined"];
+			else
+			{
+				const lake = await readFile(join(projectRoot, "lakefile.toml"), "utf8");
+				await saveLakeFile(projectRoot, "lakefile.toml", lake + '\n[[lean_lib]]\nname = "' + module + '"\n');
+				config.modules.push(module);
+				if(name === "workshop") config.exports.push("Closures.remember", "Closures.reader");
+				else
+				{
+					const hostFile = join(projectRoot, "lean-bridge.hosts.json");
+					const ir = await read(hostFile);
+					const leaf = structuredClone(ir.types[0]);
+					leaf.id = "host:meter.Leaf";
+					leaf.name = leaf.source.declaration = "Leaf";
+					leaf.resource.kindId = "resource:meter.Leaf";
+					const reader = structuredClone(ir.declarations.find(d => d.name === "read"));
+					reader.id = leaf.id + ".read";
+					reader.owner = reader.receiver.type.id = leaf.id;
+					reader.overloadKey = "Leaf.read()";
+					reader.source.declaration = "Leaf.read";
+					ir.types[0].host.identity = "strong-canonical";
+					ir.types.push(leaf);
+					ir.declarations.push(reader);
+					await saveLakeFile(projectRoot, "lean-bridge.hosts.json", canonicalJson(ir));
+					config.taskIOErrors = ["Workers.relay", "Workers.fallback"];
+					config.taskExports = [...config.taskIOErrors, "Workers.outcome", "Workers.reject", "Workers.checkPair", "Workers.weakEcho"];
+					config.asyncIterators = [{ open: "Workers.openCursor", next: "Workers.pull", close: "Workers.close" }];
+					config.exports.push(...config.taskExports, "Workers.openCursor", "Workers.readLeaf");
+				}
+			}
+			if(reviewed)
+			{
+				delete config.exports;
+				review = await read(join(root, "ordinary", name, "release/binding-ir.json"));
+				review.declarations.find(d => d.name === operation).documentation.summary = summary;
+			}
+		}
+		else if(pythonMeters.includes(name))
 		{
 			await cp("tests/fixtures/python-host-meter", projectRoot, { recursive: true });
 			config = await read(join(projectRoot, configPath));
