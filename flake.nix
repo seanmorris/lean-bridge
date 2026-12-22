@@ -361,13 +361,17 @@
           # the caller. Nix's linker wrapper would add a RUNPATH for every library directory,
           # including /nix/store paths and the build's temporary directory, so it is told not to:
           # shipped libraries must load on a machine without Nix and build to the same bytes.
-          # Python and CPAN packages build here; other native targets follow.
+          # CC and CXX are bare names that resolve on that PATH: GMP writes its compiler into
+          # gmp.h, and a store path there would ship in the C package.
+          # C, C++, Python, and CPAN packages build here; other native targets follow.
           native-build-engine = let
             engineInputs = [
               pkgs.nodejs_22 pkgs.stdenv.cc pkgs.binutils pkgs.perl pkgs.python3
               pkgs.gnumake pkgs.gnutar pkgs.gzip pkgs.xz pkgs.m4
               pkgs.gnused pkgs.gnugrep pkgs.gawk pkgs.diffutils pkgs.findutils
               pkgs.coreutils pkgs.glibc.bin pkgs.git
+              # The C package builds GMP from its pinned source with `sh configure`.
+              pkgs.bash
             ];
             engineSource = builtins.path {
               name = "lean-bridge-native-engine-source";
@@ -388,7 +392,7 @@
                 HOME="$work_home" TMPDIR="$work_home" LANG=C.UTF-8 LC_ALL=C.UTF-8 TZ=UTC \
                 NIX_STORE=/nix/store NIX_DONT_SET_RPATH_x86_64_unknown_linux_gnu=1 \
                 LEAN_BRIDGE_LEAN_PREFIX='${wasmToolchain.leanHost}' \
-                CC='${pkgs.stdenv.cc}/bin/cc' CXX='${pkgs.stdenv.cc}/bin/c++' \
+                CC=cc CXX=c++ \
                 LEAN_BRIDGE_PYTHON='${pkgs.python3}/bin/python3' \
                 LEAN_BRIDGE_PERL_XS=source-only \
                 C_INCLUDE_PATH='${pkgs.lib.getDev pkgs.libxcrypt}/include' \

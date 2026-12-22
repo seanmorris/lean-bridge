@@ -17,7 +17,7 @@ import { inspectLeanProject } from "../src/analyze/lean-project.mjs";
 import { prepareLakeDependencySnapshot } from "../src/build/lake-dependency-snapshot.mjs";
 
 // Targets whose tools this environment supplies. The rest build on the host until #2515.
-const engineTargets = new Set(["cpan", "pypi"]);
+const engineTargets = new Set(["cpan", "pypi", "c", "cpp"]);
 const requestKind = "lean-bridge-native-build-request";
 const legacy = new Set(["--project", "--output", "--targets"]);
 const closed = new Set(["--request", "--component", "--output", "--engine", "--backend"]);

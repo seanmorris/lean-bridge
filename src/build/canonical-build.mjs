@@ -76,14 +76,15 @@ export const buildRouteCapabilities = Object.freeze({
 	, "npm-effects": Object.freeze({ label: "An npm package with IO, tasks, or host imports", isolated: false, host: true })
 	, "php-wasm": Object.freeze({ label: "A PHP-Wasm package", isolated: false, host: true })
 	, native: Object.freeze({ label: "A native package", isolated: false, host: true })
-	, "native-engine": Object.freeze({ label: "A Python or CPAN package", isolated: true, host: true })
+	, "native-engine": Object.freeze({ label: "A C, C++, Python, or CPAN package", isolated: true, host: true })
 	// The combined route builds its native members on the host even when asked for an
 	// isolated build, so combined sets stay host-only until #2516 gives them the engine.
 	, combined: Object.freeze({ label: "A combined package set", isolated: false, host: true })
 });
 // Native targets the locked native engine builds. CPAN packages from the engine ship their XS
-// as source (LEAN_BRIDGE_PERL_XS=source-only). The rest stay host-only until #2515.
-const nativeEngineTargets = ["pypi", "cpan"];
+// as source (LEAN_BRIDGE_PERL_XS=source-only). C and C++ need only the engine's own compiler.
+// The rest stay host-only until #2515 gives the engine their tools.
+const nativeEngineTargets = ["pypi", "cpan", "c", "cpp"];
 
 /**
  * Decide, before anything is compiled, whether a request builds in an isolated
@@ -1260,7 +1261,7 @@ export const inspectUniversalFixture = async (root, signal = undefined) => {
  */
 const buildNativeProjectInEngine = async ({ root, engine, outputRoot, environment, runner, targets, signal, onProgress }) => {
 	if(targets.some(target => !nativeEngineTargets.includes(target)))
-		fail("isolated-build-unavailable", "The native engine builds only Python and CPAN packages so far");
+		fail("isolated-build-unavailable", "The native engine builds only C, C++, Python, and CPAN packages so far");
 	const output = await assertOutputIsAbsent({
 		projectRoot: root
 		, outputRoot: outputRoot ?? join(root, targets.length === 1 && targets[0] === "cpan" ? "build/lean-bridge-perl" : "build/lean-bridge-native")

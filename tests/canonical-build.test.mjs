@@ -209,7 +209,7 @@ test("refused build requests run nothing and write nothing", async () => {
     const project = join(scratch, "project");
     await mkdir(project);
     const cases = [
-      [["c"], "auto", "isolated-build-unavailable"]
+      [["cargo"], "auto", "isolated-build-unavailable"]
       , [["pypi", "cargo"], undefined, "isolated-build-unavailable"]
       , [["rubygems"], "docker", "isolated-build-unavailable"]
       , [["php-wasm"], "nix", "isolated-build-unavailable"]
@@ -317,8 +317,12 @@ test("Python and CPAN packages build in the locked native engine with a pinned r
     assert.deepEqual(docker.args.slice(-2), [image, "component"]);
     assert.ok(docker.args.some(argument => argument.endsWith(",target=/workspace/component,readonly")), "the source is mounted read-only");
     assert.equal(calls.some(call => call.args.includes("--project")), false, "nothing ran outside the engine");
-    await assert.rejects(buildCanonicalProject({ projectRoot: project, outputRoot: output, runner: runner(["nix"]), environment: {}, targets: ["pypi", "c"] }),
-      error => error.code === "isolated-build-unavailable" && error.details.routes[0] === "native", "C still builds only on the host");
+    // C and C++ need only the engine's own compiler, so they take the same engine.
+    calls.length = 0;
+    await assert.rejects(buildCanonicalProject({ ...dockerOnly, targets: ["c", "cpp"] }));
+    assert.ok(calls.find(call => call.command === "docker" && call.args[0] === "run")?.args.includes("LEAN_BRIDGE_ENGINE_OUTPUT=native-build-engine"));
+    await assert.rejects(buildCanonicalProject({ projectRoot: project, outputRoot: output, runner: runner(["nix"]), environment: {}, targets: ["pypi", "cargo"] }),
+      error => error.code === "isolated-build-unavailable" && error.details.routes[0] === "native", "Rust still builds only on the host");
 } finally
 {
     await rm(scratch, { recursive: true, force: true });

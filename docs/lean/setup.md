@@ -58,8 +58,8 @@ Not every package builds in Docker or Nix yet. When yours does not, the build st
 | npm, primitive values | Docker or native Nix | Not available |
 | npm, owned values | Docker or native Nix | Local author SDK |
 | npm with IO, tasks, or host imports | Not yet | Local author SDK |
-| Python and CPAN | Docker or native Nix | Installed tools |
-| C, C++, Rust, .NET, Java, Kotlin, Ruby, native PHP, and WIT/WASI | Not yet | Installed tools |
+| C, C++, Python, and CPAN | Docker or native Nix | Installed tools |
+| Rust, .NET, Java, Kotlin, Ruby, native PHP, and WIT/WASI | Not yet | Installed tools |
 | PHP-Wasm | Not yet | Installed tools |
 | Combined sets of these | Not yet | Installed tools, except for npm packages of primitive values |
 
