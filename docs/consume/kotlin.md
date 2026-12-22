@@ -250,6 +250,11 @@ fun main() = runBlocking {
 
 Canceling the awaiting coroutine also cancels its underlying Lean task. A non-cooperative worker may finish later; its result is discarded. A collector requests one item at a time, after the previous emission returns. Operators such as `take(1)` close the cursor early. The generated POM declares `kotlinx-coroutines-core-jvm` 1.8.0, which Maven and Gradle resolve. If you compile with `kotlinc` directly, add that JAR to the compile and run classpaths; Kotlin 2.2.0 ships it in its `lib/` directory. Synchronous companions need no coroutine.
 
+For a named call, write `Api.immediate(n = BigInteger.valueOf(41))`.
+The [matching source JAR](../publish/maven.md#attach-editor-sources)
+explains why `n` must be nonnegative. The [installed client](../../integrations/guarantees/consumers/Timers.kt)
+tries a negative value, then calls the same function with zero.
+
 Catch a declared exception around the suspend call or around collection.
 A returned `Result.Err` is data, not an exception.
 

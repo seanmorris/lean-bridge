@@ -74,6 +74,11 @@ The [Java](consume/java.md#which-value-did-lean-reject) and
 show how to tell a bad fallback from a bad reply and how to correct an
 argument without closing the function Lean returned.
 
+The Timers examples show how the same task appears as a
+[Java future](consume/java.md#await-tasks-and-consume-streams) and a
+[Kotlin suspend function](consume/kotlin.md#await-tasks-and-consume-streams).
+Both use the same JAR, and the editor shows the argument names and constraints.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

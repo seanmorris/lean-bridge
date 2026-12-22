@@ -164,7 +164,7 @@ for(const target of ["c","cpp","rust","ruby","dotnet","jvm","php","perl","wit"])
 	}
 	if(target==="jvm")
 	{
-		const emit=(api,wire)=>generateJvmIO({api,wire,invoke: "budget_jvm_invoke",retire: "budget_retire",task: "budget_task",watch: "budget_watch",evidence: null});
+		const emit=(api,wire,editor=false)=>generateJvmIO({api,wire,editor,invoke: "budget_jvm_invoke",retire: "budget_retire",task: "budget_task",watch: "budget_watch",evidence: null});
 		const prior=generateSyncWire(plain.prefix,entries,{tasks: true});
 		const wire=generateSyncWire(built.prefix,entries,{tasks: true,onceByDeclaration});
 		const shifted=generateSyncWire(built.prefix,entries,{tasks: true,onceByDeclaration: new Map([[name,[1]]])});
@@ -176,6 +176,12 @@ for(const target of ["c","cpp","rust","ruby","dotnet","jvm","php","perl","wit"])
 			{tasks: true,onceByDeclaration: new Map([[name,bad]])}),/Invalid one-call wire slots/u);
 		const plainSources=await emit(unbounded,prior),enabled=await emit(api,wire);
 		const java="src/main/java/org/leanbridge/budget/";
+		const current=await emit(api,wire,true);
+		// The public callback named f must not shadow the private frame lambda.
+		assert.match(current.files[java+"Api.java"],/probe\(long n, .* f, .* g\) \{ return _call0\(n, f, g\);/u);
+		assert.match(enabled.files[java+"Api.java"],/probe\(long a0,/u);
+		for(const path of [java+"Api.java","src/main/kotlin/org/leanbridge/budget/kotlin/Api.kt"])
+			assert.match(current.files[path],/Await the Lean task returned by Budget.probe\./u);
 		assert.doesNotMatch(Object.values(plainSources.files).join("\n"),/CallbackAlreadyInvokedException/u);
 		assert.match(enabled.files[java+"CallbackAlreadyInvokedException.java"],/extends IllegalStateException/u);
 		assert.match(enabled.files[java+"Api.java"],/if \(status == 16\) throw new CallbackAlreadyInvokedException\("Budget.probe"\);/u);

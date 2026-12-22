@@ -313,6 +313,12 @@ class Example {
 
 Call `future.cancel(false)` to release your interest in a task and ask its Lean worker to stop. Non-cooperative work can finish later; it cannot change the canceled future. Call `subscription.cancel()` to close a cursor early. A nonpositive request fails the subscription. A failed factory, a failed task or stream step, and a returned `Result.Err` remain distinct. A retired runtime wakes pending calls. Synchronous companions stay ordinary methods.
 
+With the [matching source JAR](../publish/maven.md#attach-editor-sources)
+attached, look up `Api.immediate`. The signature names the argument `n`.
+Its Javadoc explains why a negative `BigInteger` fails: the function
+expects a Lean natural number. The [installed client](../../integrations/guarantees/consumers/Timers.java)
+checks that failure and tries again with zero.
+
 Use `CompletionException.getCause()` when `join()` reports a Lean failure.
 A subscriber receives the original error in `onError`. A returned
 `Result.Err` is an ordinary value in either API.

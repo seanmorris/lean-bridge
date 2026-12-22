@@ -42,7 +42,7 @@ Test the original archives with the [Java](../consume/java.md#call-an-ordinary-l
 
 ### Attach editor sources
 
-For ordinary copied and resource packages, publish the matching
+For copied values, resources, IO, tasks, and streams, publish the matching
 `-sources.jar` alongside the binary JAR and POM. For Maple, look in
 `packages/maven/repository/com/acme/maple-api/2.0.0-rc.1/`. Maven calls
 this extra file the `sources` classifier. It puts generated Java and Kotlin
@@ -52,7 +52,13 @@ The source archive is optional for running the library. The package-set
 receipt covers the binary and POM. To check the attachment, compare its
 SHA-256 with `META-INF/lean-bridge/sources.jar.sha256` in the verified
 binary JAR. That JAR also carries the original generated files under
-`META-INF/lean-bridge/jvm/src/main/`.
+`META-INF/lean-bridge/jvm/src/main/` for copied values and resources, or
+`META-INF/lean-bridge/generated/src/main/` for IO, tasks, and streams.
+
+For example, after attaching the Timers sources, look up `immediate` in
+the Java and Kotlin APIs. Both should show what the argument means and
+which Lean function runs. Java returns a future. Kotlin suspends the
+calling coroutine until the result is ready.
 
 ## Import an application-owned JVM class
 

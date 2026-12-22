@@ -13,6 +13,7 @@ import { jvmHostTaskRuntime } from "../backends/jvm/host-task-runtime.mjs";
 import { compileJvmSources } from "../build/compile-jvm-sources.mjs";
 import { nativeArtifactPaths } from "../build/native-artifacts.mjs";
 import { createDeterministicZip } from "./deterministic-zip.mjs";
+import { attachMavenSources } from "./maven-sources.mjs";
 import { writePackageSetReceipt } from "./package-set-receipt.mjs";
 
 /**
@@ -37,7 +38,7 @@ export const writeJvmIORelease = async o => {
 	const auth = { library, libraries, runtimeIdentity, componentId: component.id, componentReceiptSha256: componentIdentity, ...ledger ? { ledgerId: ledger.id } : {} };
 	if(host)
 	{ auth.hostDomainId = host.domain.id; auth.veneerSha256 = host.veneer.sha256; }
-	const { namespace, files: sources } = host ? generateJvmHostApi({ api, ...host, evidence: auth }) : await generateJvmIO({ api, wire: o.wire, ...o.jvmEntry, evidence: auth });
+	const { namespace, files: sources } = host ? generateJvmHostApi({ api, ...host, evidence: auth }) : await generateJvmIO({ api, wire: o.wire, ...o.jvmEntry, evidence: auth, editor: true });
 	if(host && tasks) Object.assign(sources, await jvmHostTaskRuntime({ ns: namespace, wire: o.wire, options: o.jvmEntry }));
 	const stage = await mkdtemp(join(workRoot, ".jvm-io-")), root = join(stage, "jar"), compiler = join(stage, "compiler");
 	const write = async (dir, path, bytes) => { await mkdir(dirname(join(dir, path)), { recursive: true }); await writeFile(join(dir, path), bytes, { flag: "wx" }); };
@@ -65,6 +66,10 @@ export const writeJvmIORelease = async o => {
 		for(const f of ["LICENSE", "LICENSES"]) await save(meta + "licenses/Lean-" + f, await readFile(join(o.leanPrefix, f)));
 		for(const [p, b] of Object.entries(projectContract.notices)) await save(meta + "licenses/" + p, b);
 		const [group, artifact] = name.split(":");
+		await mkdir(join(workRoot, "packages/maven"), { recursive: true });
+		const repo = join(workRoot, "packages/maven/repository", ...group.split("."), artifact, version);
+		const sourceHash = await attachMavenSources(join(workRoot, "packages/maven"), repo, artifact + "-" + version, sources);
+		await save(meta + "sources.jar.sha256", sourceHash);
 		const coroutines = tasks ? "<dependency><groupId>org.jetbrains.kotlinx</groupId><artifactId>kotlinx-coroutines-core-jvm</artifactId><version>1.8.0</version></dependency>" : "";
 		const pom = `<?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion><groupId>${group}</groupId><artifactId>${artifact}</artifactId><version>${version}</version>${mavenPackageMetadata(projectContract.metadata ?? {})}<properties><maven.compiler.release>22</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding></properties><dependencies><dependency><groupId>org.jetbrains.kotlin</groupId><artifactId>kotlin-stdlib</artifactId><version>2.2.0</version></dependency>${coroutines}</dependencies></project>\n`;
@@ -81,7 +86,7 @@ export const writeJvmIORelease = async o => {
 			, ...ledger ? { ledger } : {}
 			, libraries, files: inventory }));
 		const jar = await createDeterministicZip({ directory: root, sourceDateEpoch: 315532800 });
-		const repo = join(workRoot, "packages/maven/repository", ...group.split("."), artifact, version), artifacts = [];
+		const artifacts = [];
 		for(const [ext, bytes] of [["jar", jar], ["pom", Buffer.from(pom)]])
 		{
 			const archive = artifact + "-" + version + "." + ext, hash = sha256(bytes);

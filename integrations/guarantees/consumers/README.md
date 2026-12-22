@@ -259,6 +259,37 @@ fallback prevents the call. A valid fallback lets the callback run once,
 but the caller still gets the error. The [results](jvm-callbacks-evidence.json)
 also record a nested rejection, a successful retry, and closure cleanup.
 
+## Check Java futures and Kotlin coroutines
+
+Use the JDK and Kotlin versions from the interval example. Here the offline
+Maven repository needs the task dependencies as well as the plugins. Set
+`LEAN_BRIDGE_JVM_TASK_M2_SEED` to the absolute path of a repository seeded
+with [these dependencies](../../../tests/fixtures/jvm-tasks/prerequisites.xml),
+Maven Install Plugin 3.1.4, and Maven Dependency Plugin 3.8.1. Leave
+`com.acme` out of the seed so the clients install the freshly built JARs.
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/jvm-timers
+LEAN_BRIDGE_JVM_TASK_BUILD="$out" node --test tests/helpers/jvm-tasks-installed.mjs
+for route in ordinary reviewed; do
+  for language in java kotlin; do
+    node "$clients/jvm.mjs" "$out/$route/handoff" "$route" "$language" timers
+  done
+done
+LEAN_BRIDGE_JVM_TASK_CAPTURE="$out" LEAN_BRIDGE_JVM_PARKED_PULL_OUTPUT="$out/parked" \
+  node --test tests/helpers/jvm-tasks-acceptance.mjs
+```
+
+The [Java client](Timers.java) reads the parameter name from the class
+file. The [Kotlin client](Timers.kt) passes the same argument by name.
+Both [installed clients](jvm-timers-evidence.json) get 42 from the task,
+count two stream items, and retry with zero after a rejected negative input.
+The final command runs the examples in the guides and loads Timers and
+Alarm in both orders. The [stream results](jvm-streams-evidence.json)
+include cancellation while the next item is still pending. Run the build
+and capture in a fresh directory each time.
+
 ## Run the npm packages in a browser
 
 With the repository’s Playwright browsers and system dependencies installed, run:

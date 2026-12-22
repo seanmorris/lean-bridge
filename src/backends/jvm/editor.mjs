@@ -34,7 +34,7 @@ export function jvmDocs(ir, declaration, names, kotlin = false, existing = "", o
 	const extra = declaration.source.extensions;
 	const indent = kotlin ? "        " : "    ";
 	const moved = ownership?.transfers?.map(i => names[i]).join(", ");
-	if(!extra[parameterNamesKey] && (names.length || !extra["lean-lang.org/source-position"]
+	if(!extra[parameterNamesKey] && !extra["lean-bridge.dev/host-members"] && (names.length || !extra["lean-lang.org/source-position"]
 		|| !ir.declarations.some(fn => fn.source.extensions[parameterNamesKey])))
 		return moved ? `${indent}/** Consumes resource leases in ${moved} at the Lean call boundary. Shared aliases close; independent retains survive. Pre-handoff errors preserve ownership. */\n` : existing;
 	const lines = editorOverview(ir, declaration, names);

@@ -1,7 +1,7 @@
 /** @file Compile separate Java and Kotlin clients against an offline Maven installation. */
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { cp, mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { delimiter, join, resolve } from "node:path";
 import { sha256 } from "../../../src/capsule/node.mjs";
@@ -16,6 +16,7 @@ const kotlin = language === "kotlin";
 const name = process.argv[5] ?? "intervals";
 const examples = {
 	intervals: ["Intervals", "width", "value", "interval"]
+	, timers: ["Timers", "immediate", "n", "n"]
 	, callbacksubtypes: ["Callbacks", "callHost", "callback", "handler"]
 	, borrow: ["Borrow", "transferTicket", "value", "owner0"]
 	, transfer: ["Transfer", "retainTicket", "ticket", "arg0"]
@@ -23,13 +24,15 @@ const examples = {
 assert.ok(Object.hasOwn(examples, name));
 const [client, operation, ordinary, reviewed] = examples[name];
 const intervals = name === "intervals";
+const timers = name === "timers";
 const callbacks = name === "callbacksubtypes";
 const receiptPath = join(root, "package-set-receipt.json");
 const { receipt } = await readVerifiedPackageSetReceipt({ receiptPath });
 const pkg = receipt.packages.find(p => p.ecosystem === "maven");
-assert.equal(pkg.name, "org.leanbridge:" + name);
+const group = timers ? "com.acme" : "org.leanbridge";
+assert.equal(pkg.name, group + ":" + name);
 assert.equal(pkg.version, "1.0.0");
-const base = name + "-1.0.0", coordinate = "org/leanbridge/" + name + "/1.0.0";
+const base = name + "-1.0.0", coordinate = group.replaceAll(".", "/") + "/" + name + "/1.0.0";
 const directory = await mkdtemp(join(tmpdir(), "jvm-client-"));
 const path = file => join(directory, file);
 const digest = async file => sha256(await readFile(file));
@@ -51,7 +54,14 @@ const run = (command, args, failure, cwd = directory) => {
 };
 try
 {
-	assert.ok(await seedConsumerMaven(path("repo")), "Set LEAN_BRIDGE_CONSUMER_MAVEN_FEED to the pinned Maven plugin feed");
+	if(timers)
+	{
+		await cp(process.env.LEAN_BRIDGE_JVM_TASK_M2_SEED, path("repo"), { recursive: true });
+		await assert.rejects(readdir(path("repo/com/acme")), { code: "ENOENT" });
+		assert.equal(await digest(path("repo/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.8.0/kotlinx-coroutines-core-jvm-1.8.0.jar")),
+			"9860906a1937490bf5f3b06d2f0e10ef451e65b95b269f22daf68a3d1f5065c5");
+	}
+	else assert.ok(await seedConsumerMaven(path("repo")), "Set LEAN_BRIDGE_CONSUMER_MAVEN_FEED to the pinned Maven plugin feed");
 	await writeFile(path("pom.xml"), jvmConsumerPom(pkg));
 	await writeFile(path("settings.xml"), mavenSettings);
 	const source = join(root, "packages/maven/repository", coordinate, base + "-sources.jar");
@@ -71,21 +81,23 @@ try
 	for(const file of pkg.artifacts) assert.equal(await digest(installed + file.path.slice(-4)), file.sha256);
 	assert.equal(await digest(installed + "-sources.jar"), sourcesSha256);
 	const metadata = "META-INF/lean-bridge/";
-	run("jar", ["xf", installed + ".jar", metadata + "jvm/src", metadata + "component/binding-ir.json"]);
+	const input = metadata + (timers ? "generated/src" : "jvm/src");
+	const binding = metadata + (timers ? "" : "component/") + "binding-ir.json";
+	run("jar", ["xf", installed + ".jar", input, binding]);
 	await mkdir(path("sources"));
 	run("jar", ["--extract", "--file", installed + "-sources.jar"], null, path("sources"));
-	const embedded = metadata + "jvm/src/main/";
+	const embedded = input + "/main/";
 	const files = (await readdir(path("sources"), { recursive: true })).filter(name => /\.(?:java|kt)$/u.test(name));
 	const originals = (await readdir(path(embedded), { recursive: true })).filter(name => /\.(?:java|kt)$/u.test(name));
 	assert.deepEqual(files.sort(), originals.map(name => name.replace(/^(?:java|kotlin)\//u, "")).sort());
 	for(const file of originals)
 		assert.equal(await digest(path(embedded + file)), await digest(path("sources/" + file.replace(/^(?:java|kotlin)\//u, ""))));
 	const parameter = route === "reviewed" ? reviewed : ordinary;
-	const names = "org/leanbridge/" + (intervals || callbacks ? name : "owned_aggregates") + "/";
+	const names = "org/leanbridge/" + (intervals || callbacks || timers ? name : "owned_aggregates") + "/";
 	const api = "sources/" + names + (kotlin ? "kotlin/Api.kt" : "Api.java");
 	const docs = await text(api);
 	const hint = intervals ? "Calling width — Intervals.distance"
-		: callbacks ? "CallbackSubtypes.callHost" : "Once Lean receives " + parameter;
+		: timers ? "Timers.immediate" : callbacks ? "CallbackSubtypes.callHost" : "Once Lean receives " + parameter;
 	assert.ok(docs.includes(hint));
 	if(intervals)
 	{
@@ -97,9 +109,15 @@ try
 		assert.ok(docs.includes("The result borrows from " + (route === "ordinary" ? "ticket" : "owner0")));
 		assert.ok(docs.includes("closing its last shared handle"));
 	}
-	const ir = JSON.parse(await text(metadata + "component/binding-ir.json"));
+	const ir = JSON.parse(await text(binding));
 	const fn = ir.declarations.find(item => item.name === operation);
-	assert.equal(fn.source.extensions["lean-lang.org/parameter-names"][0], parameter);
+	if(timers)
+	{
+		assert.equal(fn.parameters[0].name, parameter);
+		assert.ok(docs.includes("n must be a nonnegative integer."));
+		assert.ok(docs.includes("Timers.units"));
+	}
+	else assert.equal(fn.source.extensions["lean-lang.org/parameter-names"][0], parameter);
 	if(!kotlin)
 	{
 		run("javadoc", ["-quiet", "-Xdoclint:all,-missing", "-d", "docs", "-classpath", classpath, api]);
@@ -107,7 +125,7 @@ try
 	}
 	const extension = kotlin ? "kt" : "java", file = client + "." + extension;
 	const program = await readFile(new URL("./" + file, import.meta.url), "utf8");
-	const body = kotlin ? program.replaceAll(ordinary + " = ", parameter + " = ") : program;
+	const body = kotlin && ordinary !== parameter ? program.replaceAll(ordinary + " = ", parameter + " = ") : program;
 	await writeFile(path(file), body);
 	const compile = (name, failure) => kotlin
 		? run("kotlinc", ["-jvm-target", "22", "-Werror", "-Xrender-internal-diagnostic-names", "-classpath", classpath, "-d", "classes", name], failure)
@@ -134,8 +152,9 @@ try
 		, kotlin ? client + "Kt" : client, parameter]);
 	assert.equal(output, intervals ? "interval.reversed [hi]\n".repeat(2)
 		+ "interval.reversed [1, 2, hi]\n".repeat(2) + "width=7 snapshot=7"
-		: callbacks ? "fallback=0 replies=1 path=[1, value] recovered=1 closed=true"
-			: "rejected=1 expired=4 retained=42");
+		: timers ? "task=42 stream=2 recovered=1"
+			: callbacks ? "fallback=0 replies=1 path=[1, value] recovered=1 closed=true"
+				: "rejected=1 expired=4 retained=42");
 	console.log(JSON.stringify({
 		language, route, parameter, receiptSha256: await digest(receiptPath)
 		, archives: pkg.artifacts
