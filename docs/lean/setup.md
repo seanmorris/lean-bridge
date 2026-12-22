@@ -61,7 +61,7 @@ Not every package builds in Docker or Nix yet. When yours does not, the build st
 | npm with threaded tasks or async iterators | Docker or native Nix | Local author SDK |
 | C, C++, Python, CPAN, Ruby, native PHP, .NET, Java, Kotlin, Rust, and WIT/WASI | Docker or native Nix | Installed tools |
 | PHP-Wasm | Docker or native Nix | Installed tools |
-| PHP-Wasm with tasks or host imports | Not yet | Installed tools |
+| PHP-Wasm with tasks or host imports | Docker or native Nix, in the npm engine | Local author SDK |
 | Native packages combined with npm | Docker or native Nix, each member in its own engine | Installed tools, except for npm packages of primitive values |
 | Sets that include PHP-Wasm | Docker or native Nix, each member in its own engine | Installed tools, except for npm packages of primitive values |
 

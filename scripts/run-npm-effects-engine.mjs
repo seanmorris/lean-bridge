@@ -3,7 +3,8 @@
  * with its own Lean, Emscripten, and component runtime, and nothing from the caller's PATH.
  *
  * `--request REQUEST --component SOURCE --output NEW_DIRECTORY [--engine ROOT] [--backend NAME]`
- * builds the npm package of a project with synchronous IO or host imports. The request is
+ * builds the npm package of a project with synchronous IO, host imports, tasks or async
+ * iterators, or the PHP-Wasm package of class bindings over the same runtime. The request is
  * closed, and the engine recomputes the configuration, source tree, and Lake snapshot hashes it
  * names before compiling anything. Tasks and async iterators use the flake's threaded SDK.
  *
@@ -42,15 +43,16 @@ for(const required of ["--request", "--component", "--output"])
 	if(!flags.has(required)) throw new Error(`The npm effects engine needs ${required}`);
 
 const request = JSON.parse(await readFile(flags.get("--request"), "utf8"));
-const fields = ["configurationSha256", "kind", "lakeSnapshotSha256", "runtime", "schemaVersion", "sourceTreeSha256"];
+const fields = ["configurationSha256", "kind", "lakeSnapshotSha256", "runtime", "schemaVersion", "sourceTreeSha256", "target"];
 const hash = value => typeof value === "string" && /^[a-f0-9]{64}$/u.test(value);
 if(!request || typeof request !== "object" || Array.isArray(request)
 	|| JSON.stringify(Object.keys(request).sort()) !== JSON.stringify(fields)
 	|| request.schemaVersion !== 1 || request.kind !== requestKind
 	|| ![request.configurationSha256, request.sourceTreeSha256, request.lakeSnapshotSha256].every(hash)
 	|| !request.runtime || JSON.stringify(Object.keys(request.runtime).sort()) !== JSON.stringify(["mainModuleSha256", "mainWasmSha256"])
-	|| !hash(request.runtime.mainModuleSha256) || !hash(request.runtime.mainWasmSha256))
-	throw new Error("The npm effects build request must be closed: schemaVersion 1, kind, configurationSha256, sourceTreeSha256, lakeSnapshotSha256 and the runtime hashes");
+	|| !hash(request.runtime.mainModuleSha256) || !hash(request.runtime.mainWasmSha256)
+	|| !["npm", "php-wasm"].includes(request.target))
+	throw new Error("The npm effects build request must be closed: schemaVersion 1, kind, configurationSha256, sourceTreeSha256, lakeSnapshotSha256, the runtime hashes and an npm or php-wasm target");
 
 // The shared runtime the package embeds arrives beside the request; it must be the one pinned.
 const runtimeRoot = join(dirname(resolve(flags.get("--request"))), "runtime");
@@ -85,6 +87,8 @@ const result = await buildJavaScriptIOProject({
 	, cache: { policy: "off", directory: null }
 	, record
 	, threaded
+	// PHP-Wasm packages with effects are PHP class bindings over the same JavaScript-Wasm runtime.
+	, phpWasm: request.target === "php-wasm"
 	, lakeSnapshot: snapshot
 	, policy
 	, onProgress: event => process.stderr.write(`${event.message}\n`)

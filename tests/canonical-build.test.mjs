@@ -405,25 +405,54 @@ test("the PHP-Wasm SDK check accepts a release archive that names its emsdk comm
   }
 });
 
-test("PHP-Wasm with tasks stops before anything runs when an isolated build is asked for", async t => {
-  const scratch = await mkdtemp(join(tmpdir(), "lean-bridge-php-effects-"));
+test("every npm effects profile, npm or PHP-Wasm, returns its release through the locked engine", async t => {
+  const scratch = await mkdtemp(join(tmpdir(), "lean-bridge-effects-profiles-"));
   t.after(() => rm(scratch, { recursive: true, force: true }));
-  const project = join(scratch, "project");
+  const runtime = join(scratch, "runtime");
+  await mkdir(runtime);
+  await writeFile(join(runtime, "main.mjs"), "export default {};\n");
+  await writeFile(join(runtime, "main.wasm"), Buffer.from([0, 97, 115, 109, 1, 0, 0, 0]));
+  const image = `lean-bridge-builder@sha256:${"a".repeat(64)}`;
   // The generated-task fixture, aimed at PHP-Wasm as tests/helpers/php-wasm-task-cli.mjs does.
-  await cp("tests/fixtures/javascript-wasm-generated-tasks", project, { recursive: true });
-  const configuration = JSON.parse(await readFile(join(project, "lean-bridge.exports.json"), "utf8"));
-  configuration.targets = { "php-wasm": { npm: { name: "@example/depot-php", version: "1.0.0" }, composer: { name: "example/lean-depot", version: "1.0.0" } } };
-  await writeFile(join(project, "lean-bridge.exports.json"), JSON.stringify(configuration));
-  const calls = [];
-  const runner = { capture: async request => { calls.push(request.command); throw unavailable(request.command); } };
-  for(const requested of [undefined, "nix", "docker"])
+  const phpTasks = async project => {
+    const configuration = JSON.parse(await readFile(join(project, "lean-bridge.exports.json"), "utf8"));
+    configuration.targets = { "php-wasm": { npm: { name: "@example/depot-php", version: "1.0.0" }, composer: { name: "example/lean-depot", version: "1.0.0" } } };
+    await writeFile(join(project, "lean-bridge.exports.json"), JSON.stringify(configuration));
+  };
+  const cases = [
+    ["javascript-host-meter", "npm", "javascript-wasm-host-release.json", null]
+    , ["javascript-wasm-generated-tasks", "npm", "javascript-wasm-task-release.json", null]
+    , ["javascript-wasm-generated-tasks", "php-wasm", "php-wasm-task-release.json", phpTasks]
+  ];
+  for(const [fixture, target, manifest, prepare] of cases)
   {
-    const environment = requested === undefined ? {} : { LEAN_BRIDGE_BUILD_BACKEND: requested };
-    await assert.rejects(buildCanonicalProject({ projectRoot: project, outputRoot: join(scratch, "out"), runner, environment, targets: ["php-wasm"] }),
-      error => error.code === "isolated-build-unavailable" && /LEAN_BRIDGE_BUILD_BACKEND=host/.test(error.hint), requested ?? "auto");
+    const project = join(scratch, `${fixture}-${target}`), output = join(scratch, `${fixture}-${target}-release`);
+    await cp(`tests/fixtures/${fixture}`, project, { recursive: true });
+    if(prepare) await prepare(project);
+    let request = null;
+    const runner = { capture: async call => {
+      if(call.command !== "docker") throw unavailable(call.command);
+      if(call.args[0] !== "run") return { code: 0, stdout: "24.0.9\n", stderr: "" };
+      // Stand in for the engine: read the staged request and write one release manifest where the
+      // engine writes its output.
+      const mount = flag => /source=([^,]+)/.exec(call.args.find(argument => argument.endsWith(flag)))[1];
+      const requestDirectory = mount(",target=/workspace/request,readonly");
+      request = JSON.parse(await readFile(join(requestDirectory, (await readdir(requestDirectory)).find(name => name.endsWith(".json"))), "utf8"));
+      const name = call.args.find(argument => argument.startsWith("LEAN_BRIDGE_OUTPUT=")).slice("LEAN_BRIDGE_OUTPUT=/workspace/output/".length);
+      const execution = join(mount(",target=/workspace/output"), name);
+      await mkdir(execution, { recursive: true });
+      await writeFile(join(execution, manifest), JSON.stringify({ schemaVersion: 1, profile: manifest.replace(/-release\.json$/u, "") }));
+      return { code: 0, stdout: "", stderr: "" };
+    } };
+    const environment = { LEAN_BRIDGE_BUILDER_IMAGE: image, LEAN_BRIDGE_RUNTIME_ROOT: runtime };
+    const result = await buildCanonicalProject({ projectRoot: project, outputRoot: output, runner, environment, targets: [target] });
+    assert.equal(request.kind, "lean-bridge-npm-effects-build-request", fixture);
+    assert.equal(request.target, target, `${fixture} names its target in the closed request`);
+    assert.deepEqual(result.targets, [target]);
+    assert.equal(result.profile, manifest.replace(/-release\.json$/u, ""));
+    assert.equal(result.builder.mode, "isolated");
+    assert.ok(await access(join(output, manifest), constants.F_OK).then(() => true));
   }
-  assert.deepEqual(calls, []);
-  await assert.rejects(access(join(scratch, "out"), constants.F_OK), error => error.code === "ENOENT");
 });
 
 test("a test run that requires a declared backend refuses a build that declares none", () => {

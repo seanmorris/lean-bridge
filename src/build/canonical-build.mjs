@@ -79,8 +79,8 @@ export const buildRouteCapabilities = Object.freeze({
 	// Synchronous IO, host imports, threaded tasks and async iterators build in the npm effects
 	// engine, which builds its own threaded SDK with its own Emscripten.
 	, "npm-effects": Object.freeze({ label: "An npm package with IO, tasks, or host imports", isolated: true, host: true })
-	// Ordinary and owned PHP-Wasm build in the PHP-Wasm engine; tasks and host imports have no
-	// locked build yet and stop when an isolated build is asked for.
+	// Ordinary and owned PHP-Wasm build in the PHP-Wasm engine; tasks and host imports build in
+	// the npm effects engine, whose toolchain they use.
 	, "php-wasm": Object.freeze({ label: "A PHP-Wasm package", isolated: true, host: true })
 	, native: Object.freeze({ label: "A native package", isolated: false, host: true })
 	, "native-engine": Object.freeze({ label: "A package for a native language", isolated: true, host: true })
@@ -1404,7 +1404,13 @@ const buildNativeProjectInEngine = async ({ root, engine, outputRoot, environmen
 };
 
 // Release manifests the npm effects build writes, one per profile.
-const npmEffectsManifests = ["javascript-wasm-io-release.json", "javascript-wasm-host-release.json"];
+const npmEffectsManifests = [
+	"javascript-wasm-io-release.json"
+	, "javascript-wasm-host-release.json"
+	, "javascript-wasm-task-release.json"
+	, "php-wasm-host-release.json"
+	, "php-wasm-task-release.json"
+];
 
 // npm packages with synchronous IO, host imports, tasks, or async iterators build on the effects
 // route and embed the shared JavaScript runtime; everything else is a component package.
@@ -1428,10 +1434,12 @@ export const selectsNpmEffects = async ({ projectRoot, signal = undefined }) => 
 };
 
 /**
- * Build an npm package with synchronous IO or host imports in the locked npm effects engine.
- * Threaded tasks have no locked build yet and stop before anything runs.
+ * Build a package with synchronous IO, host imports, tasks or async iterators in the locked npm
+ * effects engine: an npm package, or a PHP-Wasm package of class bindings over the same
+ * JavaScript-Wasm runtime. The engine builds both with one toolchain and threaded SDK.
  *
  * @param root0 - Build request.
+ * @param root0.target - The package target: "npm", or "php-wasm" for PHP class bindings.
  * @param root0.root - Source project root.
  * @param root0.engine - Engine root holding the flake.
  * @param root0.outputRoot - Absent output directory, or null for the default.
@@ -1440,7 +1448,7 @@ export const selectsNpmEffects = async ({ projectRoot, signal = undefined }) => 
  * @param root0.signal - Abort signal.
  * @param root0.onProgress - Progress observer.
  */
-const buildNpmEffectsInEngine = async ({ root, engine, outputRoot, environment, runner, signal, onProgress }) => {
+const buildNpmEffectsInEngine = async ({ root, engine, outputRoot, environment, runner, signal, onProgress, target = "npm" }) => {
 	const output = await assertOutputIsAbsent({ projectRoot: root, outputRoot: outputRoot ?? join(root, "build/lean-bridge-release") });
 	// The shared runtime the package embeds is the installed CLI's prepared runtime, not something
 	// the engine compiles. It goes in beside the request, pinned by hash.
@@ -1458,9 +1466,9 @@ const buildNpmEffectsInEngine = async ({ root, engine, outputRoot, environment, 
 		, signal
 		, onProgress
 		, kind: "lean-bridge-npm-effects-build-request"
-		, fields: { runtime }
+		, fields: { runtime, target }
 		, engineOutput: "npm-effects-build-engine"
-		, message: "Building the npm package in the locked engine"
+		, message: `Building the ${target === "npm" ? "npm" : "PHP-Wasm"} package in the locked engine`
 		, stage: async directory => {
 			await mkdir(join(directory, "runtime"));
 			for(const name of ["main.mjs", "main.wasm"]) await copyFile(join(runtimeRoot, name), join(directory, "runtime", name));
@@ -1472,7 +1480,7 @@ const buildNpmEffectsInEngine = async ({ root, engine, outputRoot, environment, 
 	if(present.length !== 1) fail("invalid-engine-output", "The npm effects engine must write exactly one release manifest");
 	const manifest = JSON.parse(await readFile(join(output, present[0]), "utf8"));
 	// The runtime is an input the engine did not build; the gate records it for both builds.
-	return Object.freeze({ ...manifest, output, targets: ["npm"], backend, sharedRuntime: Object.freeze(runtime) });
+	return Object.freeze({ ...manifest, output, targets: [target], backend, sharedRuntime: Object.freeze(runtime) });
 };
 
 /**
@@ -1629,10 +1637,10 @@ export const buildCanonicalProject = async ({
 		{
 			const record=await readExportConfiguration(root,{signal});
 			const effects = record.configuration.taskExports?.length || record.configuration.asyncIterators?.length || record.configuration.hostImports;
+			// Tasks and host imports make PHP class bindings over the JavaScript-Wasm runtime, so they
+			// build with the npm effects engine's toolchain and threaded SDK.
 			if(policy.mode === "isolated" && effects)
-				fail("isolated-build-unavailable", "PHP-Wasm packages with tasks, async iterators, or host imports cannot be built in Docker or Nix yet", {
-					hint: "Set LEAN_BRIDGE_BUILD_BACKEND=host to build them with the local author SDK."
-				});
+				return finish(buildNpmEffectsInEngine({ root, engine, outputRoot, environment, runner, signal, onProgress, target: "php-wasm" }));
 			if(policy.mode === "isolated")
 				return finish(buildPhpWasmInEngine({ root, engine, outputRoot, environment, runner, signal, onProgress }));
 			if(record.configuration.taskExports?.length || record.configuration.asyncIterators?.length)
