@@ -620,6 +620,27 @@ test("a host build names its tools before compiling and stops when one is missin
     await assert.rejects(buildCanonicalProject({ projectRoot: project, outputRoot: output, runner, environment, targets: ["pypi"] }),
       error => error.code === "host-tool-unavailable" && /lean-bridge-missing-cc/.test(error.message));
     await assert.rejects(access(output, constants.F_OK), error => error.code === "ENOENT");
+    // A target's own tool is checked too: its setting when given, otherwise the packager's
+    // default on PATH, so a missing python3 or perl stops the build before it compiles.
+    const tool = join(scratch, "tool");
+    await writeFile(tool, "#!/bin/sh\n", { mode: 0o755 });
+    const withCc = { ...environment, CC: tool };
+    for(const [targets, missing] of [[["pypi"], "python3"], [["cpan"], "perl"], [["nuget"], "dotnet"], [["wit-wasi"], "wasm-tools"]])
+    {
+      calls.length = 0;
+      await assert.rejects(buildCanonicalProject({ projectRoot: project, outputRoot: output, runner, environment: withCc, targets }),
+        error => error.code === "host-tool-unavailable" && error.message.includes(`needs ${missing},`), missing);
+      await assert.rejects(access(output, constants.F_OK), error => error.code === "ENOENT");
+    }
+    calls.length = 0;
+    const cpan = perls => {
+      const selected = { ...withCc, LEAN_BRIDGE_PERLS: perls };
+      return buildCanonicalProject({ projectRoot: project, outputRoot: output, runner, environment: selected, targets: ["cpan"] });
+    };
+    await assert.rejects(cpan(JSON.stringify([tool, join(scratch, "absent-perl")]))
+      , error => error.code === "host-tool-unavailable" && /absent-perl/.test(error.message));
+    assert.ok(calls.includes(`${await realpath(tool)} --version`), "each listed Perl is queried in turn");
+    await assert.rejects(cpan("perl"), error => error.code === "invalid-perl-selection");
 } finally
 {
     await rm(scratch, { recursive: true, force: true });

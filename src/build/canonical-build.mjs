@@ -46,6 +46,7 @@ import { parsePublicationIndex } from "../release/release-rehearsal.mjs";
 import { resolveComponentRuntimeRoot } from "../release/component-runtime-root.mjs";
 import { CanonicalBuildError } from "./build-error.mjs";
 import { decodeComponentEngineFailure } from "./component-engine-failure.mjs";
+import { cpanXsPerls } from "./cpan-projection.mjs";
 import { readNativeReviewedSource } from "../analyze/reviewed-owned-source.mjs";
 import { processBuildRunner } from "./process-runner.mjs";
 import { buildNativeProject, preflightNativeProject } from "./native-project.mjs";
@@ -197,15 +198,16 @@ const executableOnPath = async (command, environment) => {
 // Target tools a host build uses, resolved by the same rules the routes use. A tool is
 // recorded only when one of its targets is built and the author configured its path;
 // a packager that finds its tool on PATH by itself is not recorded.
+// Each target's packager runs its tool from the setting, or else the same default it names.
 const configuredHostTools = [
-	["python", "LEAN_BRIDGE_PYTHON", "pypi"]
-	, ["ruby", "LEAN_BRIDGE_RUBY", "rubygems"]
-	, ["rustc", "LEAN_BRIDGE_RUSTC", "cargo"]
-	, ["cargo", "LEAN_BRIDGE_CARGO", "cargo"]
-	, ["dotnet", "LEAN_BRIDGE_DOTNET", "nuget"]
-	, ["javac", "LEAN_BRIDGE_JAVAC", "maven"]
-	, ["php", "LEAN_BRIDGE_PHP", "php-native"]
-	, ["wasm-tools", "LEAN_BRIDGE_WASM_TOOLS", "wit-wasi"]
+	["python", "LEAN_BRIDGE_PYTHON", "pypi", "python3"]
+	, ["ruby", "LEAN_BRIDGE_RUBY", "rubygems", "ruby"]
+	, ["rustc", "LEAN_BRIDGE_RUSTC", "cargo", "rustc"]
+	, ["cargo", "LEAN_BRIDGE_CARGO", "cargo", "cargo"]
+	, ["dotnet", "LEAN_BRIDGE_DOTNET", "nuget", "dotnet"]
+	, ["javac", "LEAN_BRIDGE_JAVAC", "maven", "javac"]
+	, ["php", "LEAN_BRIDGE_PHP", "php-native", "php"]
+	, ["wasm-tools", "LEAN_BRIDGE_WASM_TOOLS", "wit-wasi", "wasm-tools"]
 ];
 
 const describeLockedDefinition = async (engine, { routes, targets }) => Object.freeze({
@@ -236,8 +238,8 @@ const toolVersion = async ({ tool, executable, runner, environment, signal }) =>
 
 /**
  * Name and hash each tool a host build will use, before it compiles anything, so the build
- * stops early when a tool is missing. Versions come from each tool's `--version`; no path
- * is recorded.
+ * stops early when a tool is missing. A target's tool comes from its setting or else the
+ * packager's default on PATH. Versions come from each tool's `--version`; no path is recorded.
  *
  * @param options - Host build to describe.
  * @param options.routes - Routes the build takes.
@@ -259,8 +261,19 @@ const describeHostToolchain = async ({ routes, targets, environment, runner, pro
 		wanted.set("emcc", join(environment.LEAN_BRIDGE_JS_EMSDK ?? join(engine, ".toolchains/emsdk"), "upstream/emscripten/emcc"));
 	if(routes.includes("php-wasm") && environment.LEAN_BRIDGE_PHP_EMSDK)
 		wanted.set("emcc-php", join(environment.LEAN_BRIDGE_PHP_EMSDK, "upstream/emscripten/emcc"));
-	for(const [tool, variable, target] of configuredHostTools)
-		if(environment[variable] && targets.includes(target)) wanted.set(tool, environment[variable]);
+	for(const [tool, variable, target, fallback] of configuredHostTools)
+		if(targets.includes(target)) wanted.set(tool, environment[variable] ?? fallback);
+	// CPAN compiles prebuilt XS with each Perl its packager selects: the listed ones, or the one
+	// on PATH. Source-only XS needs none.
+	if(targets.includes("cpan"))
+	{
+		let perls;
+		try
+		{ perls = cpanXsPerls(environment); }
+		catch(error)
+		{ fail("invalid-perl-selection", error.message); }
+		perls.forEach((perl, index) => wanted.set(index ? `perl-${index + 1}` : "perl", perl));
+	}
 	const tools = [];
 	for(const [tool, command] of wanted)
 	{
