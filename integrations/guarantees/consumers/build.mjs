@@ -43,10 +43,10 @@ const selected = handoff ? process.argv.slice(5) : process.argv.length > 4 ? pro
 if(handoff && (!["cargo", "c"].includes(target) || !selected.length))
 	throw new TypeError("Use --handoff-only with cargo or c and explicit examples");
 const supported = [...examples];
-if(["cargo", "c"].includes(target) && !handoff) supported.push("dials");
+if(["cargo", "c", "cpp"].includes(target) && !handoff) supported.push("dials");
 if(target === "c" && !handoff) supported.push("pulse", "capacity", "parties");
 if(["c", "cpp"].includes(target)) supported.push("recursive");
-if(target === "cpp") supported.push("borrow", "transfer", "callbacksubtypes");
+if(target === "cpp") supported.push("borrow", "transfer", "callbacksubtypes", "pulse");
 if(selected.some(name => !supported.includes(name))) throw new TypeError("Choose from: " + supported.join(", "));
 let callbackIr;
 for(const route of ["ordinary", "reviewed"])

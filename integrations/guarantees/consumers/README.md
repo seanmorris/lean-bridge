@@ -435,6 +435,42 @@ both authoring routes. The test removes the author project, relocates
 the installation, and runs the clients again without the archives.
 The allocation failure counts are faults injected to check cleanup.
 
+## Check C++ tasks, streams, and synchronous cursors
+
+Use a C++20 compiler, pkg-config, CMake, and the native build tools above.
+Choose a new directory under `$work` for each build.
+
+```sh
+clients=integrations/guarantees/consumers
+node "$clients/build.mjs" "$work/cpp-delivery" cpp dials pulse
+node "$clients/cpp-delivery.mjs" "$work/cpp-delivery"
+```
+
+The [four installed clients](cpp-delivery-evidence.json) compile the
+[loop](../../../docs/consume/cpp.md#iterate-without-a-dispatcher) and
+[coroutine](../../../docs/consume/cpp.md#await-a-task-or-pull-a-stream)
+examples. They check the parameter names, where errors are reported, and
+that the compiler rejects a copy of a cursor or future.
+
+## Check callbacks held by a C++ task
+
+```sh
+clients=integrations/guarantees/consumers
+LEAN_BRIDGE_CPP_CALLBACK_TEST=1 LEAN_BRIDGE_CPP_CALLBACK_EVIDENCE="$work/retained" \
+  node --test tests/helpers/cpp-retained-task-installed.mjs
+mkdir "$work/budgets"
+LEAN_BRIDGE_NATIVE_BUDGET_KEEP="$work/budgets" LEAN_BRIDGE_NATIVE_BUDGET_OUTPUT="$work/results" \
+  node --test --test-name-pattern='^cpp ' tests/helpers/native-budget-installed.mjs
+node "$clients/cpp-retained.mjs" "$work/retained" "$work"/budgets/handoffs-* "$work/results"
+```
+
+The first test compiles the [lambda example](../../../docs/consume/cpp.md#pass-a-callback-to-a-lean-task)
+and checks exception identity, cancellation, and shutdown. The second
+races two workers for a single allowed call. It checks the call count
+and waits for the notification worker to release its last reference.
+The last command matches the [recorded results](cpp-retained-evidence.json)
+to the package receipts and checks the limits in the headers.
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

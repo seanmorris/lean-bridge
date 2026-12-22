@@ -217,6 +217,13 @@ for(const target of ["c","cpp","rust","ruby","dotnet","jvm","php","perl","wit"])
 	if(target==="cpp")
 	{
 		const header={entries,prefix: built.prefix};
+		const visible=generateCppTaskHeader({...header,api,onceByDeclaration});
+		assert.match(visible,/@param g The task may call this function at most once/u);
+		assert.match(visible,/@param f The task keeps this callback/u);
+		assert.doesNotMatch(visible,/Await the Lean task/u);
+		const stale=structuredClone(api);
+		stale.declarations[0].parameters[0].name="loop";
+		assert.throws(()=>generateCppTaskHeader({...header,api: stale,onceByDeclaration}),/signature differs/u);
 		assert.match(generateCppTaskHeader({...header,onceByDeclaration}),/throw CallbackAlreadyInvoked\{\}/u);
 		const declaration="Budget.CallbackAlreadyInvoked",id="lean:"+declaration;
 		const source={declaration,extensions: {"lean-bridge.dev/resource-identity": componentIdentity}};

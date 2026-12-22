@@ -165,6 +165,12 @@ argument in a list passed to a function that Lean returned.
 The [C++ chain example](consume/cpp.md#recursive-copied-values)
 shows how to read a nested result and what happens if a link is missing.
 
+The C++ examples show how to [stop a loop early](consume/cpp.md#iterate-without-a-dispatcher),
+[tell a stream item from a failed request](consume/cpp.md#await-a-task-or-pull-a-stream),
+and [pass a lambda to a task](consume/cpp.md#pass-a-callback-to-a-lean-task).
+The generated header tells you how many times the task may call your
+lambda when the author sets a limit.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

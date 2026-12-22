@@ -1,0 +1,96 @@
+{
+  "callbacks": {
+    "clientSources": {
+      "CMakeLists.txt": "8985843f685472fb0bd822f5eaf88801be85a8bdf0cbc5e75e06cb09289574bb",
+      "audit.hpp": "cb6d13a808fc3a47be81fa68c153054a778c7d720eb2de7b1f6aef7e8696fd86",
+      "consumer.cpp": "eabbfc9e1436d6e66daff15450470c12f01149ba7a948df335f4fe54f18bd735",
+      "example.hpp": "ea8fa90107b16d24d3d60bbbf9b55aee75703bb873d89bd38f74679aeee6c7b4",
+      "scalars.hpp": "6dcb4eecb0b08d4bcd024514c72cb86cabd1efb7664ecb1f7b46eb74ad0bf74c"
+    },
+    "installers": [
+      "pkg-config",
+      "CMake"
+    ],
+    "isolated": [
+      "trap",
+      "peer-trap",
+      "cancel-trap",
+      "retire",
+      "shutdown"
+    ],
+    "routes": [
+      {
+        "archive": {
+          "bytes": 51796198,
+          "path": "archives/cpp-retained-1.0.0-cpp.tar.gz",
+          "sha256": "ba74c75e9f2b53baeefee4a40079e11ada5c6a76f15fbfe48b1d59e3911ba952"
+        },
+        "bindingIrSha256": "8d607370c68c3a69c98eee3133db4043375a5feab8dc3f18fe2acf431c725e07",
+        "componentIdentity": "95c882fbbb531d0291eaf60640afd49a0fe379483470fc367f22ca9e92511aab",
+        "extractorSha256": "9089c5ac52e9c5b65714a26cc33aa20c809e0130ebc8bf326ae1f5efdeb764cd",
+        "receiptSha256": "bca3d3b8b9335d58d95cf9649a06071ac4a2a0712fee4f478ceab586c5a73792",
+        "route": "ordinary",
+        "sourceTreeSha256": "e82ec912fe93610221d51ae13411a702c5c08671609f858e2138f04810b24151",
+        "headerSha256": "63b8bbe38bbd1020da80d462e77c57e92085ee6a24ed566026087ae022e2e88d",
+        "nativeHeaderSha256": "643b0e3e8f052c3569a507c71cbbac4324ead82024303ffa1f2c3ef59f3d24cd"
+      },
+      {
+        "archive": {
+          "bytes": 51795962,
+          "path": "archives/cpp-peer-1.0.0-cpp.tar.gz",
+          "sha256": "895e9963234491812c8b9f9f28fb08b6fb0711b2079c3e95aed71f86fc15078c"
+        },
+        "bindingIrSha256": "8d607370c68c3a69c98eee3133db4043375a5feab8dc3f18fe2acf431c725e07",
+        "componentIdentity": "79cd90cb4ee8ce025fd2997d1d9df5385558f10bb72473894eab1a6c40fde37e",
+        "extractorSha256": "9089c5ac52e9c5b65714a26cc33aa20c809e0130ebc8bf326ae1f5efdeb764cd",
+        "receiptSha256": "2cda96a283c0d06ddf64c22f3dd30b400d2a6e958e1b7f263b320e87539bd04b",
+        "route": "reviewed",
+        "sourceTreeSha256": "6baac326bb5aee38366b5fedb6c6497d4e0c5526173e24d640b1a608822ffd30",
+        "headerSha256": "e026b3603fae148219e2c30857c5fde462ff9e3f8f20a62f7007bdd5def278fd",
+        "nativeHeaderSha256": "e0608ae21cb9d2fd02828b17565cbaed1873e13cf3700bd8b8e4272bf4ceb178"
+      }
+    ],
+    "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+    "schemaVersion": 1
+  },
+  "limits": [
+    {
+      "archive": {
+        "bytes": 51351838,
+        "path": "archives/cpp-budget-1.0.0-cpp.tar.gz",
+        "sha256": "9fcb79742f01391b083ba86f75c05390a7e5638d6e9368dd5ffa5f6915c272e5"
+      },
+      "bindingIrSha256": "e3cbff51e69657a37d72265c073c159f5aa7cd998d671f3789487a9aae84c475",
+      "clientSha256": "68d112d7fb781951d6bd4f79ce5afaf9eec61a828946227cd000f6d94a06f9d5",
+      "observation": "C++20: one-call admission; 16 worker races; separate start, terminal and original exception; capture released; zero leases",
+      "observerSha256": "15cc44da9fdb744387513e81e536a7db30e3231665658df7a0e2927030b1888a",
+      "receiptSha256": "017dc89db810ae30eb6e5be890551be4a1978a4c86e074c72e6750fd45120390",
+      "reviewedSourceSha256": null,
+      "route": "ordinary",
+      "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+      "sourceTreeSha256": "ed2dd5cdbf2230cad7222bb8be997fc1fc0bf674d5d28491000218fd37a51c6b",
+      "target": "cpp",
+      "headerSha256": "68e2d31504afed3205d93ded987e5c96d7c1546bfda183154246f24b7101d7c2",
+      "nativeHeaderSha256": "2b820731dd4b4e9919d0fd160ab3fd9429397ab91c8f7748b7b3c1357fdd68fe"
+    },
+    {
+      "archive": {
+        "bytes": 51351909,
+        "path": "archives/cpp-budget-1.0.0-cpp.tar.gz",
+        "sha256": "7aa7e030a11793baa0a602934ca1897afe9fca3477743c62f953b2d7a1cdf5db"
+      },
+      "bindingIrSha256": "d587a2efa0df003ae65a2b19d09c89ad75cc5697247841fb328c7ecd5a783f3c",
+      "clientSha256": "68d112d7fb781951d6bd4f79ce5afaf9eec61a828946227cd000f6d94a06f9d5",
+      "observation": "C++20: one-call admission; 16 worker races; separate start, terminal and original exception; capture released; zero leases",
+      "observerSha256": "15cc44da9fdb744387513e81e536a7db30e3231665658df7a0e2927030b1888a",
+      "receiptSha256": "e3b1c640aff95d53f948ae002d18ad1dc9da2d0f9674751253a31fbdb247af16",
+      "reviewedSourceSha256": "53531818b35fed50a59c4ca75978100b9b94fda7e32e4b7675eb9ea074a6e051",
+      "route": "reviewed",
+      "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+      "sourceTreeSha256": "b7e44a0f1cd7b98e22b3f20784a15866dbf01288a7646eb015b3ed68dacb2365",
+      "target": "cpp",
+      "headerSha256": "68e2d31504afed3205d93ded987e5c96d7c1546bfda183154246f24b7101d7c2",
+      "nativeHeaderSha256": "2b820731dd4b4e9919d0fd160ab3fd9429397ab91c8f7748b7b3c1357fdd68fe"
+    }
+  ]
+}

@@ -5,6 +5,48 @@
  */
 import { taskResourceTypes } from "../c/task-resources.mjs";
 import { cppCallbackFaults, cppRetainedEntry } from "./task-callback.mjs";
+import { hostSlots, publicComment } from "../c/editor.mjs";
+import { hostExportSummary } from "../../analyze/host-export-model.mjs";
+
+// Match each public signature to the authenticated metadata. Keep vN as private
+// references so a caller's name cannot change a capture or a conversion.
+const deliveryHelp = (api, declarations, p, entry, once, synchronous) => {
+	if(!api) return { slots: entry.parameters.map((_, i) => "v" + i), aliases: "", comment: "" };
+	const d = declarations.get(entry.declaration);
+	if(!d || d.name !== entry.name || d.parameters.length !== entry.parameters.length
+		|| d.parameters.some((a, i) => a.name !== entry.parameters[i].name))
+		throw new TypeError("C++ task signature differs from the public declaration: " + entry.declaration);
+	const slots = hostSlots(p, d.parameters, [
+		"std", "boost", "detail", "sync_v1", "async_v2", "loop", "owner", "fd"
+		, "faults", "handle", "s", "value", "msg", "available"
+		, "uintptr_t", "intptr_t"
+		, ...d.parameters.flatMap((_, i) => ["v" + i, "limbs" + i, "arg_v" + i])
+	]);
+	const aliases = slots.map((slot, i) => "\n    auto& v" + i + " = " + slot + ";").join("");
+	const doc = d.documentation.summary === hostExportSummary(entry)
+		? { ...d, documentation: { ...d.documentation, summary: "" } } : d;
+	const lines = ["Call on the main thread."];
+	const retained = entry.parameters.some(a => a.type.kind === "io-callback");
+	for(const [i, param] of entry.parameters.entries())
+	{
+		const note = param.type.kind !== "io-callback" ? "Read during the call."
+			: once?.includes(i) ? "The task may call this function at most once, even if it throws."
+				: "The task keeps this callback until it finishes or closes.";
+		lines.push("@param " + slots[i] + " " + note);
+	}
+	if(entry.delivery === "iterator") lines.push("@return A single-pass cursor. Read one item with next() or stop early with close().");
+	else if(entry.delivery === "async-iterator") lines.push("@return A stream. Finish each next() before starting another. Use close() to stop.");
+	else if(entry.delivery === "task") lines.push("@return A task. Use co_await or get() to read the result. Use cancel() to stop waiting.");
+	else lines.push("This call finishes before returning.");
+	if(retained) lines.push("Await the task to receive errors from startup or the callback.");
+	else if(entry.effect === "IO") lines.push("@throws IOError if the Lean IO action fails.");
+	else if(entry.effect === "EIO") lines.push("@throws " + (synchronous ? "DeclaredError" : "StartError") + " if Lean reports a typed error.");
+	if(entry.taskIO) lines.push("Await the task to receive a TaskIOError from the worker.");
+	if(entry.stepError) lines.push("A failed next() raises " + (entry.delivery === "iterator" ? "DeclaredError" : "StepError") + ".");
+	if(entry.stepIO) lines.push("A failed next() raises IOError.");
+	return { slots, aliases, comment: publicComment(api, doc, slots, lines) + "\n" };
+};
+
 const reserved = new Set(("alignas alignof and and_eq asm atomic_cancel atomic_commit atomic_noexcept auto bitand bitor bool break case catch char char8_t char16_t char32_t class compl concept const consteval constexpr constinit const_cast continue co_await co_return co_yield decltype default delete do double dynamic_cast else enum explicit export extern false float for friend goto if inline int long mutable namespace new noexcept not not_eq nullptr operator or or_eq private protected public reflexpr register reinterpret_cast requires return short signed sizeof static static_assert static_cast struct switch synchronized template this thread_local throw true try typedef typeid typename union unsigned using virtual void volatile wchar_t while xor xor_eq detail run_one shutdown").split(" "));
 const scalars = {
 	unit: "std::monostate", char: "char32_t", bool: "bool"
@@ -73,7 +115,9 @@ export const generateCppTaskHeader = options => {
 		else names.add(r.name);
 	const value = t => codec(t, resources, synchronous ? "sync_v1::detail::LeaseAccess" : "async_v2::detail::LeaseAccess");
 	let bigint = false, retained = false;
+	const declarations = new Map(options.api?.declarations.map(d => [d.source.declaration, d]));
 	const functions = entries.map(e => {
+		const { slots, aliases, comment } = deliveryHelp(options.api, declarations, p, e, options.onceByDeclaration?.get(e.declaration), synchronous);
 		const name = reserved.has(e.name) ? e.name + "_" : e.name;
 		if(!/^[a-z][a-z0-9_]*$/u.test(name) || name.includes("__") || names.has(name)) throw new TypeError("Invalid or colliding C++ task name");
 		names.add(name);
@@ -82,8 +126,8 @@ export const generateCppTaskHeader = options => {
 		if(e.taskIO && e.delivery !== "task") throw new TypeError("Terminal IO errors require a real Task");
 		if(e.parameters.some(a => a.type.kind === "io-callback"))
 		{
-			const result = cppRetainedEntry({ e, name, c, p, codec: value, slot, guards: inputGuards, once: options.onceByDeclaration?.has(e.declaration) });
-			retained = true; bigint ||= result.bigint; return result.source;
+			const result = cppRetainedEntry({ e, slots, aliases, name, c, p, codec: value, slot, guards: inputGuards, once: options.onceByDeclaration?.has(e.declaration) });
+			retained = true; bigint ||= result.bigint; return comment + result.source;
 		}
 		const args = e.parameters.map(v => value(v.type)), item = value(e.result);
 		if(args.some(a => !a.arg)) throw new TypeError("C++ task arguments must be copied scalars");
@@ -100,7 +144,7 @@ export const generateCppTaskHeader = options => {
 		const read = slot(c + "_value", "value", item);
 		if(direct)
 		{
-			return `inline Cursor<${item.type}> ${name}(${args.map((a, i) => `${a.arg} v${i}`).join(", ")}) {
+			return `${comment}inline Cursor<${item.type}> ${name}(${args.map((a, i) => `${a.arg} ${slots[i]}`).join(", ")}) {${aliases}
     ${resources.length ? "sync_v1::detail::enter_leases();" : ""}
     return sync_v1::detail::make_cursor<${item.type}, WrongContext, ${c}_handle, ${c}_close>(
         [&](auto *handle) {
@@ -135,7 +179,7 @@ export const generateCppTaskHeader = options => {
         [owner] { detail::check(${c}_pull(owner->handle)); }, ${poll}, ${take}, ${close}));`
 			: async ? `return async_v2::detail::future<${type}>(loop, ${poll}, ${take}, ${close});`
 			: unit ? "return;" : `return ${item.read("value.value")};`;
-		return `inline ${out} ${name}(${args.map((a, i) => `${a.arg} v${i}`).join(", ")}) {
+		return `${comment}inline ${out} ${name}(${args.map((a, i) => `${a.arg} ${slots[i]}`).join(", ")}) {${aliases}
     ${synchronous ? resources.length ? "sync_v1::detail::enter_leases();" : "" : "auto &loop = async_v2::detail::Loop::main(); loop.enter();"}
     ${cursors ? "sync_v1::detail::enter_cursors<WrongContext>(); " : ""}${guards}${async ? `auto owner = std::make_shared<detail::Owner<${c}_handle, ${c}_close>>();` : read}
     ${startError}

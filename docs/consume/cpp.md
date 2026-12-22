@@ -219,6 +219,10 @@ for (auto value : lean_bridge::lbc_dials::sequence(10)) {
 }
 ```
 
+The parameter `limit` in `sequence(limit)` is the first number to leave
+out. With a limit of 10, the range would produce 0 through 9. Here the
+loop stops at 2, so it never asks Lean for 3.
+
 The temporary range closes at loop exit. If you keep the range in a
 variable, you can resume it or call `close()`. Its `next()` returns
 `std::optional<T>`; an empty optional means exhaustion. Factory and step
@@ -342,6 +346,13 @@ pulse::Routine<unsigned> count_items() {
 int main() { return count_items().get() == 2 ? 0 : 1; }
 ```
 
+The signature `series(fail, paused, label)` explains the two switches.
+With both off, the first item holds the label and the second holds 73.
+The loop counts both items, even though the label comes back in the
+`Err` branch. Set `fail` to `true` to see the difference: the second
+pull throws `StepError` instead of delivering an item. Leave `paused`
+off unless another part of your program calls `release()`.
+
 A task starts at the call. Await its `Future<T>`, or call `.get()` if a blocking
 wait is appropriate. A stream waits for `.next()` before requesting an item;
 only one pull can be outstanding. `std::nullopt` means exhaustion. A returned
@@ -408,6 +419,11 @@ inline std::string guide_example() {
     return repeat_call("hello", [](std::string s) { return s + "!"; }).get();
 }
 ```
+
+The first call turns `"hello"` into `"hello!"`. Lean sends that string
+back through the same lambda, so `.get()` returns `"hello!!"`. Check the
+parameter description in the header before reusing this pattern. A
+callback marked for a single call can't run twice.
 
 The future owns the callable, including a move-only capture. For early
 revocation, pass a `RetainedCallback<R(A)>` and call its `.close()`. A call

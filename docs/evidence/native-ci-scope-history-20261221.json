@@ -845,7 +845,7 @@
       "previousSha256": "b7ea1873af7c8dd19aa60ca7477e50bf75490c616e2bb5bca7f6055150c3e777"
     },
     {
-      "currentSha256": "8ca076a5b208bd81cccc458f8869cbaa0252eca8a0beba84823bd7c8348fd386",
+      "currentSha256": "af020f395bc6a97ad4b068e71fb20fac5083d945cc08d031fb8ac13e0fafd64c",
       "edits": [
         {
           "current": "## Check an interval before using it\n\nThe [Intervals example](../../integrations/guarantees/intervals/Intervals.lean)\nexpects two natural numbers in order. If you need the width immediately,\ncall `api::width({3, 10})`. If you want to check an entry on a form and\ncalculate later, use `try_new`. You get either a private copy of the inputs\nor an issue you can show the user.\n\n```cpp\n#include <intervals.hpp>\n#include <iostream>\n\nnamespace api = lean_bridge::intervals;\nusing Width = api::checked::width_input;\n\nint main() {\n    api::Interval range{3, 10};\n    auto result = Width::try_new(range);\n    if (auto* issue = std::get_if<api::checked::Issue>(&result)) {\n        if (issue->code == \"interval.reversed\")\n            std::cerr << \"The upper endpoint is below the lower endpoint.\\n\";\n        return 1;\n    }\n    auto saved = std::get<Width>(std::move(result));\n    range.hi = 20;\n    std::cout << \"Saved width: \" << saved.call() << '\\n';\n    std::cout << \"Current width: \" << api::width(range) << '\\n';\n}\n```\n\nThe program prints `Saved width: 7` and `Current width: 17`. Move a checked\ninput to give it to another part of your program. You can’t copy it.\nCalling `call()` on the old object after a move throws `std::logic_error`.\nThe new owner releases the copy automatically, even when an exception\nleaves the function. The operation still runs its normal input checks.\n\nTry `{10, 3}`. The constructor rejects the pair before calculating a width.\nThe issue identifies argument zero, code `interval.reversed`, and field\n`hi`. For `api::checked::widths_input`, a path of `[1, 2, \"hi\"]` means the\nupper endpoint in the second row, third column. Use `std::get_if<size_t>`\nfor an index and `std::get_if<std::string>` for a field.\n\nOnly `Kind::rejected` means a Lean predicate failed. A negative natural\nnumber fails conversion first. If you prefer exceptions, `Width::make(range)`\nthrows `api::checked::Failure` with the same `issue` on failure.\nLook above `width` in `intervals.hpp` for the theorems about building an\ninterval and the separate theorem about calculating its width.\n\n## Use fixed-width integers\n\nThese examples use Lean’s `UInt32`. You pass ordinary `uint32_t` values.\nNeither package needs Boost.Multiprecision or GMP.\n\n### Reserve seats\n\nA group of ten wants a ride in an eight-seat van. The\n[Capacity package](../../integrations/guarantees/consumers/Capacity.lean)\ntakes the smaller of the group size and the available seats.\n\n```cpp\n#include <capacity.hpp>\n#include <iostream>\n\nnamespace api = lean_bridge::capacity;\n\nint main() {\n    auto seats = api::reserve(10, api::empty_van());\n    std::cout << \"Seats reserved: \" << seats << '\\n';\n}\n```\n\nThis prints `Seats reserved: 8`. In `capacity.hpp`, the comment above\n`reserve` names `Capacity.fits`, which proves the result never exceeds\nthe available seats. Both inputs can be any `UInt32`, so there’s no\nseparate input check.\n\n### Check a table of groups\n\nThe [Parties package](../../integrations/guarantees/consumers/Parties.lean)\nrequires at least one person per group. The leader takes one seat. How\nmany guests does each group bring?\n\n```cpp\n#include <parties.hpp>\n#include <iostream>\n\nnamespace api = lean_bridge::parties;\n\nint main() {\n    std::vector<std::vector<uint32_t>> bookings{{4, 1}, {3, 8}};\n    auto saved = api::checked::rows_input::make(bookings);\n    auto guests = saved.call();\n    std::cout << \"Guests in the last group: \" << guests[1][1] << '\\n';\n}\n```\n\nThe last group brings seven guests. Change `8` to `0` and `make` throws\n`api::checked::Failure`. Its issue has the code `validation.rejected` and\npath `[1, 1]`. Use `try_new` instead to handle it without an exception.\nIf the table is too large, the issue has kind `budget` and no rejection\ncode. Split the table into smaller batches before trying again.\n\n",
@@ -853,29 +853,44 @@
           "start": 3463
         },
         {
+          "current": "The parameter `limit` in `sequence(limit)` is the first number to leave\nout. With a limit of 10, the range would produce 0 through 9. Here the\nloop stops at 2, so it never asks Lean for 3.\n\n",
+          "previous": "",
+          "start": 8628
+        },
+        {
+          "current": "The signature `series(fail, paused, label)` explains the two switches.\nWith both off, the first item holds the label and the second holds 73.\nThe loop counts both items, even though the label comes back in the\n`Err` branch. Set `fail` to `true` to see the difference: the second\npull throws `StepError` instead of delivering an item. Leave `paused`\noff unless another part of your program calls `release()`.\n\n",
+          "previous": "",
+          "start": 14669
+        },
+        {
+          "current": "The first call turns `\"hello\"` into `\"hello!\"`. Lean sends that string\nback through the same lambda, so `.get()` returns `\"hello!!\"`. Check the\nparameter description in the header before reusing this pattern. A\ncallback marked for a single call can't run twice.\n\n",
+          "previous": "",
+          "start": 19005
+        },
+        {
           "current": "### Find out why a callback failed\n\nThe [positive number example](../../tests/fixtures/onboarding/callback-subtypes/CallbackSubtypes.lean)\nasks your C++ function for a number greater than zero. Both the reply\nand the fallback must meet that rule. The fallback lets Lean finish\ncleanup after an error. You never receive it as a successful reply.\n\n```cpp\n#include <callbacksubtypes.hpp>\n#include <iostream>\n\nnamespace api = lean_bridge::callbacksubtypes;\n\nint main() {\n    auto handler = api::with_recovery(\n        [](const api::Nat&) { return api::Nat(0); }, api::Nat(1));\n    if (auto issue = api::checked::check_call_host(handler)) {\n        std::cout << issue->code << '\\n';\n        return 1;\n    }\n    try {\n        std::cout << api::call_host(handler) << '\\n';\n    } catch (const api::Error& error) {\n        if (!error.issue) throw;\n        std::cout << error.issue->code << '\\n';\n    }\n}\n```\n\nThe check accepts the fallback of one without calling your function.\nThe call prints `validation.callback.result` because the function\nreturns zero. Change its reply to `api::Nat(2)` and the call prints\n`2`. Change the fallback to zero and the check reports\n`validation.callback.recovery` before the call.\n\nFor a function returned by Lean, `validation.closure.argument` tells\nyou which input failed. Both the argument number and list positions\nstart at zero. For example, pass `{std::nullopt, api::Nat(0)}` to\nthe function returned by `api::make_container_closure(1)`. Argument\nzero has the path `[1, \"value\"]`: the second entry contains zero.\nEach path step holds either a `size_t` index or a `std::string` field.\n\nA closed function or a value that C++ can't convert raises `api::Error`\nwithout a validation issue. If your callback throws, you get your\noriginal exception back.\n\n",
           "previous": "",
-          "start": 35840
+          "start": 36702
         },
         {
           "current": "The [recursive example package](../../integrations/guarantees/consumers/cpp-graph.mjs)\nincludes a chain called `Spine`. A link (`SpineNext`) points to the rest\nof the chain. The last link (`SpineLeaf`) holds a number. This example\npasses a two-link chain to Lean and reads the number from the returned copy:\n",
           "previous": "For the recursive acceptance package:\n",
-          "start": 41970
+          "start": 42832
         },
         {
           "current": "copies, including exact Boost integers. In `recursive.hpp`, the comment\nabove `spine` names the Lean input and explains who owns the result.\nPass `api::SpineNext{}` without a next link and the call throws\n`api::Error`. Nested options preserve `None` versus `Some(None)`.\n",
           "previous": "copies, including exact Boost integers. Required empty boxes reject; nested\noptions preserve `None` versus `Some(None)`.\n",
-          "start": 42716
+          "start": 43578
         },
         {
           "current": "Use `checked::check_retain_ticket(input)` to check the ticket without\ngiving it up. Pass the ticket by reference, without `std::move`. The check\nreturns a status and does not run the operation or any callback. The\noperation checks again when you call it.\n\nTry inserting these lines before `auto output`:\n\n```cpp\n    assert(api::checked::check_retain_ticket(input) == OWNED_AGGREGATES_OK);\n    assert(api::serial(input) == 41);\n```\n\n",
           "previous": "",
-          "start": 48020
+          "start": 48882
         },
         {
           "current": "Checking the borrowed ticket doesn't extend its lifetime. After the\nowner closes, the check reports `OWNED_AGGREGATES_CLOSED`. The independent\ncopy in `kept` still prints `42`.\n\nReplace `owner.close();` with these lines to see the change:\n\n```cpp\n    assert(api::checked::check_retain_ticket(borrowed) == OWNED_AGGREGATES_OK);\n    owner.close();\n    assert(api::checked::check_retain_ticket(borrowed) == OWNED_AGGREGATES_CLOSED);\n```\n\n",
           "previous": "",
-          "start": 49909
+          "start": 50771
         }
       ],
       "path": "docs/consume/cpp.md",
@@ -1263,7 +1278,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "757c06a390f1fb5acfe82e444797d9588eb7114022de222130eed5eafd64f7f2",
+      "currentSha256": "7e73795017845f1e0a9cde175350d6205dbf51e4de6f68fb4658f7e2fba41d06",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -2416,7 +2431,7 @@
           "start": 257058
         },
         {
-          "current": "          \"sha256\": \"8ca076a5b208bd81cccc458f8869cbaa0252eca8a0beba84823bd7c8348fd386\"\n",
+          "current": "          \"sha256\": \"af020f395bc6a97ad4b068e71fb20fac5083d945cc08d031fb8ac13e0fafd64c\"\n",
           "previous": "          \"sha256\": \"cb9805291411cb5c2321f63286d3f05655de75d45dad95042e94f51d6dab7402\"\n",
           "start": 257207
         },
@@ -12098,6 +12113,65 @@
       "previousSha256": "bfe37f410126f8b410243802d0d3225584e1a62ae36951d5d0ca03a5bf28d9ed"
     },
     {
+      "currentSha256": "e38f7362d207900c872bcfbef8c159f37da9123b0a88195ada337734db250c26",
+      "edits": [
+        {
+          "current": "\tconst { e, slots, aliases, name, c, p, codec, slot, guards } = options;\n",
+          "previous": "\tconst { e, name, c, p, codec, slot, guards } = options;\n",
+          "start": 1604
+        },
+        {
+          "current": "\tconst params = ps.map(x => x.c ? x.c.arg + \" \" + slots[x.j] : `RetainedCallback<${x.noReply ? \"void\" : x.reply.type}(${x.noArg ? \"\" : x.input.type})> ${slots[x.j]}`);\n",
+          "previous": "\tconst params = ps.map(x => x.c ? x.c.arg + \" v\" + x.j : `RetainedCallback<${x.noReply ? \"void\" : x.reply.type}(${x.noArg ? \"\" : x.input.type})> v${x.j}`);\n",
+          "start": 2362
+        },
+        {
+          "current": "\tconst source = `inline Future<${result}> ${name}(${params.join(\", \")}) {${aliases}\n",
+          "previous": "\tconst source = `inline Future<${result}> ${name}(${params.join(\", \")}) {\n",
+          "start": 3738
+        }
+      ],
+      "path": "src/backends/cpp/task-callback.mjs",
+      "previousSha256": "b34103b23b1dd74e656047519a2327ce463168a38f12f0ca1a9ca6ef68c055c9"
+    },
+    {
+      "currentSha256": "4796008cfb593fa2d6802c3a63053d49a3291d3a2a95545bc89b470e045a8738",
+      "edits": [
+        {
+          "current": "import { hostSlots, publicComment } from \"../c/editor.mjs\";\nimport { hostExportSummary } from \"../../analyze/host-export-model.mjs\";\n\n// Match each public signature to the authenticated metadata. Keep vN as private\n// references so a caller's name cannot change a capture or a conversion.\nconst deliveryHelp = (api, declarations, p, entry, once, synchronous) => {\n\tif(!api) return { slots: entry.parameters.map((_, i) => \"v\" + i), aliases: \"\", comment: \"\" };\n\tconst d = declarations.get(entry.declaration);\n\tif(!d || d.name !== entry.name || d.parameters.length !== entry.parameters.length\n\t\t|| d.parameters.some((a, i) => a.name !== entry.parameters[i].name))\n\t\tthrow new TypeError(\"C++ task signature differs from the public declaration: \" + entry.declaration);\n\tconst slots = hostSlots(p, d.parameters, [\n\t\t\"std\", \"boost\", \"detail\", \"sync_v1\", \"async_v2\", \"loop\", \"owner\", \"fd\"\n\t\t, \"faults\", \"handle\", \"s\", \"value\", \"msg\", \"available\"\n\t\t, \"uintptr_t\", \"intptr_t\"\n\t\t, ...d.parameters.flatMap((_, i) => [\"v\" + i, \"limbs\" + i, \"arg_v\" + i])\n\t]);\n\tconst aliases = slots.map((slot, i) => \"\\n    auto& v\" + i + \" = \" + slot + \";\").join(\"\");\n\tconst doc = d.documentation.summary === hostExportSummary(entry)\n\t\t? { ...d, documentation: { ...d.documentation, summary: \"\" } } : d;\n\tconst lines = [\"Call on the main thread.\"];\n\tconst retained = entry.parameters.some(a => a.type.kind === \"io-callback\");\n\tfor(const [i, param] of entry.parameters.entries())\n\t{\n\t\tconst note = param.type.kind !== \"io-callback\" ? \"Read during the call.\"\n\t\t\t: once?.includes(i) ? \"The task may call this function at most once, even if it throws.\"\n\t\t\t\t: \"The task keeps this callback until it finishes or closes.\";\n\t\tlines.push(\"@param \" + slots[i] + \" \" + note);\n\t}\n\tif(entry.delivery === \"iterator\") lines.push(\"@return A single-pass cursor. Read one item with next() or stop early with close().\");\n\telse if(entry.delivery === \"async-iterator\") lines.push(\"@return A stream. Finish each next() before starting another. Use close() to stop.\");\n\telse if(entry.delivery === \"task\") lines.push(\"@return A task. Use co_await or get() to read the result. Use cancel() to stop waiting.\");\n\telse lines.push(\"This call finishes before returning.\");\n\tif(retained) lines.push(\"Await the task to receive errors from startup or the callback.\");\n\telse if(entry.effect === \"IO\") lines.push(\"@throws IOError if the Lean IO action fails.\");\n\telse if(entry.effect === \"EIO\") lines.push(\"@throws \" + (synchronous ? \"DeclaredError\" : \"StartError\") + \" if Lean reports a typed error.\");\n\tif(entry.taskIO) lines.push(\"Await the task to receive a TaskIOError from the worker.\");\n\tif(entry.stepError) lines.push(\"A failed next() raises \" + (entry.delivery === \"iterator\" ? \"DeclaredError\" : \"StepError\") + \".\");\n\tif(entry.stepIO) lines.push(\"A failed next() raises IOError.\");\n\treturn { slots, aliases, comment: publicComment(api, doc, slots, lines) + \"\\n\" };\n};\n\n",
+          "previous": "",
+          "start": 252
+        },
+        {
+          "current": "\tconst declarations = new Map(options.api?.declarations.map(d => [d.source.declaration, d]));\n",
+          "previous": "",
+          "start": 8210
+        },
+        {
+          "current": "\t\tconst { slots, aliases, comment } = deliveryHelp(options.api, declarations, p, e, options.onceByDeclaration?.get(e.declaration), synchronous);\n",
+          "previous": "",
+          "start": 8342
+        },
+        {
+          "current": "\t\t\tconst result = cppRetainedEntry({ e, slots, aliases, name, c, p, codec: value, slot, guards: inputGuards, once: options.onceByDeclaration?.has(e.declaration) });\n\t\t\tretained = true; bigint ||= result.bigint; return comment + result.source;\n",
+          "previous": "\t\t\tconst result = cppRetainedEntry({ e, name, c, p, codec: value, slot, guards: inputGuards, once: options.onceByDeclaration?.has(e.declaration) });\n\t\t\tretained = true; bigint ||= result.bigint; return result.source;\n",
+          "start": 9119
+        },
+        {
+          "current": "\t\t\treturn `${comment}inline Cursor<${item.type}> ${name}(${args.map((a, i) => `${a.arg} ${slots[i]}`).join(\", \")}) {${aliases}\n",
+          "previous": "\t\t\treturn `inline Cursor<${item.type}> ${name}(${args.map((a, i) => `${a.arg} v${i}`).join(\", \")}) {\n",
+          "start": 10628
+        },
+        {
+          "current": "\t\treturn `${comment}inline ${out} ${name}(${args.map((a, i) => `${a.arg} ${slots[i]}`).join(\", \")}) {${aliases}\n",
+          "previous": "\t\treturn `inline ${out} ${name}(${args.map((a, i) => `${a.arg} v${i}`).join(\", \")}) {\n",
+          "start": 13173
+        }
+      ],
+      "path": "src/backends/cpp/task-exports.mjs",
+      "previousSha256": "7012ea899bf2d8c7055f0a63e28d4b9deea7def0d789ea74d5c41a9dba3f381f"
+    },
+    {
       "currentSha256": "b1301e98f29cee621d86552350d864e13f48c85a180c5bd77aea336d8fc8bc76",
       "edits": [
         {
@@ -14909,12 +14983,17 @@
       "previousSha256": "09d81b00651425314fd078976abafe4460294037f0de470931427db87ad07317"
     },
     {
-      "currentSha256": "79a269f6b84eeb14a252feb941ce8011fb47556a209dfc2d882c19bc8279b1a2",
+      "currentSha256": "ea144e5f51d6e39a51b2020e8d67c3947a7fd4773207491c1cc867567fb96bcd",
       "edits": [
         {
           "current": "\t\tif(target === \"c\") config.api = api;\n",
           "previous": "",
           "start": 7038
+        },
+        {
+          "current": "\t\t\tconst hpp = generateCppTaskHeader({ prefix: p, entries, resources, api, synchronousIO: synchronous, onceByDeclaration: config.onceByDeclaration });\n",
+          "previous": "\t\t\tconst hpp = generateCppTaskHeader({ prefix: p, entries, resources, synchronousIO: synchronous, onceByDeclaration: config.onceByDeclaration });\n",
+          "start": 14322
         }
       ],
       "path": "src/release/c-task-package.mjs",
@@ -15795,6 +15874,23 @@
       ],
       "path": "tests/export-configuration.test.mjs",
       "previousSha256": "ecaaf59904d97076d94302464a1e511d2ba432822eebe73a4f10896ac63f5e8e"
+    },
+    {
+      "currentSha256": "15cc44da9fdb744387513e81e536a7db30e3231665658df7a0e2927030b1888a",
+      "edits": [
+        {
+          "current": "#include <poll.h>\n",
+          "previous": "",
+          "start": 119
+        },
+        {
+          "current": "    assert(read_snapshot);\n    /* The task can finish before its notification worker drops the last\n       runtime identity. Only allow that cleanup to catch up; never replay\n       the task or ignore an initialization error or a leaked identity. */\n    for (unsigned i = 0; ; ++i) {\n        read_snapshot(&s);\n        assert(s.abi == 1 && s.init == 1);\n        if (!s.live || i == 1000) break;\n        (void)poll(NULL, 0, 1);\n    }\n",
+          "previous": "    assert(read_snapshot); read_snapshot(&s);\n",
+          "start": 509
+        }
+      ],
+      "path": "tests/fixtures/native-callback-budget/observer.h",
+      "previousSha256": "9b9ae00dbb12ed9db474a8050c9674322062b2ce273cbc9de026ccf4f94220bb"
     },
     {
       "currentSha256": "4613cbaa591128dd4f80047db2ce1640bb40496f7c62494c5b3b11caffe584c7",
@@ -16685,7 +16781,7 @@
       "previousSha256": "7f476367b9a77d3a39d68c1ac5a8e48f0e1274a5742b3810e17bb0875cab2372"
     },
     {
-      "currentSha256": "f2bb7b1fbbb5051f5ba087c26be0de9ffee1a6d1e6f79d543c1ae58d6d243b45",
+      "currentSha256": "6406746e6c01a62ad1f6dd240b9ef0ce6ac8f38ffad23dc495b6b97bde12eb66",
       "edits": [
         {
           "current": "\tif(target===\"c\")\n\t{\n\t\tconst emit=api=>generateCTaskExports({...opts,api,onceByDeclaration});\n\t\tconst visible=emit(api);\n\t\tassert.match(visible.header,/lbc_budget_probe_start\\(uint32_t n, \\w+ f, \\w+ g, lbc_budget_probe_handle \\*out\\)/u);\n\t\tassert.match(visible.header,/Lean can call g at most once per task/u);\n\t\tassert.match(visible.header,/callback failures from _take/u);\n\t\tassert.doesNotMatch(visible.header,/Await the Lean task|at most once.*\\n.*at most once/u);\n\t\tassert.equal(visible.source,built.source);\n\t\tassert.deepEqual(visible.symbols,built.symbols);\n\t\tconst stale=structuredClone(api);\n\t\tstale.declarations[0].parameters[1].name=\"other\";\n\t\tassert.throws(()=>emit(stale),/signature differs/u);\n\t}\n",
@@ -16701,6 +16797,11 @@
           "current": "\t\tconst current=await emit(api,wire,true);\n\t\t// The public callback named f must not shadow the private frame lambda.\n\t\tassert.match(current.files[java+\"Api.java\"],/probe\\(long n, .* f, .* g\\) \\{ return _call0\\(n, f, g\\);/u);\n\t\tassert.match(enabled.files[java+\"Api.java\"],/probe\\(long a0,/u);\n\t\tfor(const path of [java+\"Api.java\",\"src/main/kotlin/org/leanbridge/budget/kotlin/Api.kt\"])\n\t\t\tassert.match(current.files[path],/Await the Lean task returned by Budget.probe\\./u);\n",
           "previous": "",
           "start": 12984
+        },
+        {
+          "current": "\t\tconst visible=generateCppTaskHeader({...header,api,onceByDeclaration});\n\t\tassert.match(visible,/@param g The task may call this function at most once/u);\n\t\tassert.match(visible,/@param f The task keeps this callback/u);\n\t\tassert.doesNotMatch(visible,/Await the Lean task/u);\n\t\tconst stale=structuredClone(api);\n\t\tstale.declarations[0].parameters[0].name=\"loop\";\n\t\tassert.throws(()=>generateCppTaskHeader({...header,api: stale,onceByDeclaration}),/signature differs/u);\n",
+          "previous": "",
+          "start": 14934
         }
       ],
       "path": "tests/native-callback-budget.test.mjs",

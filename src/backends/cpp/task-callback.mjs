@@ -37,7 +37,7 @@ struct CallbackFaults {
  * @param options - Checked declaration, symbols, codecs and ownership helpers.
  */
 export const cppRetainedEntry = options => {
-	const { e, name, c, p, codec, slot, guards } = options;
+	const { e, slots, aliases, name, c, p, codec, slot, guards } = options;
 	if(e.delivery !== "task") throw new TypeError("Retained C++ callbacks require a compiled Task");
 	const ps = e.parameters.map(({ type }, j) => type.kind === "io-callback"
 		? { j, input: codec(type.argument), reply: codec(type.reply), noArg: type.argument.name === "unit", noReply: type.reply.name === "unit" }
@@ -45,7 +45,7 @@ export const cppRetainedEntry = options => {
 	const callbacks = ps.filter(x => x.input), args = ps.filter(x => x.c), item = codec(e.result);
 	const err = e.effect === "EIO" && codec(e.error), result = e.result.name === "unit" ? "void" : item.type;
 	const decl = JSON.stringify(e.declaration), bigint = [item, err, ...ps.flatMap(x => x.c ? [x.c] : [x.input, x.reply])].some(v => v?.bigint);
-	const params = ps.map(x => x.c ? x.c.arg + " v" + x.j : `RetainedCallback<${x.noReply ? "void" : x.reply.type}(${x.noArg ? "" : x.input.type})> v${x.j}`);
+	const params = ps.map(x => x.c ? x.c.arg + " " + slots[x.j] : `RetainedCallback<${x.noReply ? "void" : x.reply.type}(${x.noArg ? "" : x.input.type})> ${slots[x.j]}`);
 	const cases = callbacks.map(({ j, input, reply, noArg, noReply }) => `case ${j}: {
                 ${slot(c + "_callback_arg_" + j, "in", input)}
                 detail::check(${c}_arg_${j}(owner->handle, &in.value));
@@ -60,7 +60,7 @@ export const cppRetainedEntry = options => {
                 ${noReply ? "" : "auto &v = *result;"} ${reply.direct ? `std::size_t available = 16u * 1024u * 1024u; detail::IntegerIn arg_v(v, detail::count(v, ${reply.natural}, available));` : ""}
                 detail::check(${c}_reply_${j}(owner->handle, ${noReply ? "0" : reply.input("v")})); break;
             }`);
-	const source = `inline Future<${result}> ${name}(${params.join(", ")}) {
+	const source = `inline Future<${result}> ${name}(${params.join(", ")}) {${aliases}
     auto &loop = async_v2::detail::Loop::main(); loop.enter();
     ${guards(ps.map(x => x.c))}auto owner = std::make_shared<detail::Owner<${c}_handle, ${c}_close>>();
     auto faults = std::make_shared<detail::CallbackFaults>();

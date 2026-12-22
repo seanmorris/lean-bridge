@@ -183,7 +183,7 @@ export const buildCTaskPackage = async options => {
 		files.set(`include/${p}.h`, gen.header);
 		if(cpp)
 		{
-			const hpp = generateCppTaskHeader({ prefix: p, entries, resources, synchronousIO: synchronous, onceByDeclaration: config.onceByDeclaration });
+			const hpp = generateCppTaskHeader({ prefix: p, entries, resources, api, synchronousIO: synchronous, onceByDeclaration: config.onceByDeclaration });
 			if(boost) for(const [path, value] of Object.entries(boost))
 			{
 				files.set(path, value);

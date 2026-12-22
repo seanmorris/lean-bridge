@@ -48,8 +48,8 @@ export async function exerciseSdk(release, name, libraries, exercise, language =
 		await verifyNativeFiles(sdk, manifest.files);
 		assert.equal(manifest.pkgConfig, name);
 		assert.equal(manifest.bindingIrSha256, receipt.profiles[0].bindingIrSha256);
-		const delivery = ["native-c-io-v1", "native-c-task-v1"].includes(pkg.profile);
-		const gmp = delivery ? manifest.exactIntegers : manifest.ownedValues || libraries.some(lib => lib.endsWith("_gmp.so"));
+		const delivery = ["native-" + language + "-io-v1", "native-" + language + "-task-v1"].includes(pkg.profile);
+		const gmp = delivery ? !cpp && manifest.exactIntegers : manifest.ownedValues || libraries.some(lib => lib.endsWith("_gmp.so"));
 		const ir = JSON.parse(await text(join(sdk, "share/lean-bridge", delivery ? "" : "component", "binding-ir.json")));
 		const components = Object.keys(manifest.files).filter(path => /^lib\/libcomponent_\w+\.so$/u.test(path));
 		if(manifest.ownedValues) assert.equal(components.length, 1);
