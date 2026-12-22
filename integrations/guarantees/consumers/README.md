@@ -317,6 +317,30 @@ and repeats the example in a package with worker support. The
 [results](rust-values-evidence.json) identify the installed receipts,
 the examples, and the types inspected.
 
+## Check recursive Rust values
+
+Run the recursive Cargo installation test with the copied-value
+dependencies available in your Cargo cache. Set the output directory
+to generate Rustdoc for each installed crate and exercise an explicit
+review of the parameter names and description for `join_trees`.
+
+```sh
+LEAN_BRIDGE_RUST_GRAPH_DOCS_OUTPUT="$PWD/build/recursive/rust-docs" \
+LEAN_BRIDGE_RUST_GRAPH_PACKAGE_TEST=1 \
+node --test --test-name-pattern='prepared recursive Cargo crates install' \
+  tests/rust-graph-package.test.mjs
+node integrations/guarantees/consumers/rust-graph.mjs \
+  build/recursive/rust-packages.json build/recursive/rust-docs
+```
+
+The test checks the installed Rustdoc against the public interface,
+then runs the [guide example](../../../docs/consume/rust.md#recursive-values)
+after removing the producer and consumer sources. The second command
+checks that the Rustdoc and installed tests used the same public source
+and that the example in the guide matches the one they ran. Compare the
+argument names and compiler errors with the [recorded checks](rust-graph-evidence.json).
+Receipt hashes identify a specific build and can differ on a new build.
+
 ## Check intervals in Java and Kotlin
 
 Use JDK 22, Kotlin 2.2.0, and Maven. Set `LEAN_BRIDGE_CONSUMER_MAVEN_FEED`

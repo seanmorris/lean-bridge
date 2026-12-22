@@ -824,62 +824,72 @@
       "previousSha256": "4c767f974613b27914d592351015450c2b961beac5776ff48fd53b2d6842f782"
     },
     {
-      "currentSha256": "2efb71e00e88d9f1c9dd64b1e3e218cecec1c3058b2425708413df8d335dfa63",
+      "currentSha256": "610ea48e601fb6aa702d5c3f229f13a4abe38ccf838e5f7f31df665ea8c97060",
       "edits": [
         {
-          "current": "### Check an interval before calculating its width\n\nSuppose someone enters 10 as the lower endpoint and 3 as the upper one.\nBoth numbers fit in a `BigUint`. The problem is their order. The\n`intervals` example crate lets you check the pair before you calculate\nanything:\n\n```rust\nuse intervals::{Interval, checked::{CheckError, WidthInput}};\n\nfn main() -> Result<(), Box<dyn std::error::Error>> {\n    let range = Interval { lo: 3u32.into(), hi: 10u32.into() };\n    match WidthInput::try_new(&range) {\n        Ok(input) => println!(\"Width: {}\", input.call()?),\n        Err(CheckError::Rejected { code, path, .. }) => println!(\"{code}: {path:?}\"),\n        Err(CheckError::Bridge(error)) => return Err(error.into()),\n    }\n    Ok(())\n}\n```\n\nThis prints `Width: 7`. Swap the endpoints and you get the code\n`interval.reversed` and the field `hi`. For a table of intervals,\n`WidthsInput::try_new(&rows)` can report `[Index(1), Index(2), Field(\"hi\")]`:\nthe upper endpoint in the second row, third column. Indexes start at zero.\nIf the library fails to load, handle the bridge error separately. Changing\nthe endpoints won’t fix it.\n\n`WidthInput` borrows the interval. Rust prevents edits or moves while you\nstill need that borrow. Calling `input.call()` runs the ordinary function\nwith the original endpoints and checks them again. If you don’t need a\nseparate check, call `intervals::width(&range)` directly.\n\nOpen `width` in Rustdoc. The list under **Building** describes what Lean\nproved about accepting and preserving the endpoints. The **Calling** entry\ndescribes the width calculation. See the [installed Rust example](../../integrations/guarantees/consumers/intervals.rs)\nfor both failure and recovery. These input types are generated for copied\narguments with a validation entry point, not for callbacks or live handles.\n\n",
-          "previous": "",
-          "start": 4132
+          "current": "Compiled libraries are embedded in your executable. The first call verifies their hashes and loads them through a private temporary directory; compatible crates share one runtime. You can move the executable without retaining the Cargo source tree. Each crate embeds its assets, so multi-crate executable size can grow even when loading is shared. Loading needs Linux `/proc` and writable `/tmp` that permits shared-library loading, not a `noexec` mount. Temporary library files are removed after loading, and a small process registry is removed at normal exit. The libraries stay loaded until process exit. This copied-value package supports calls from multiple threads. The object and task examples below require the main thread. Reuse after `fork` and composition with foreign runtime loaders are rejected. See the [installed-crate evidence](../evidence/native-rust-20260915.md).\n\n### Read the installed API offline\n\nOnce Cargo has the dependencies, run this from your application directory.\nReplace `intervals` with the package name in the publisher’s `Cargo.toml`.\n\n```sh\ncargo doc --offline --no-deps --package intervals\n```\n\nWith Cargo's default output directory, open\n`target/doc/intervals/index.html` and select `width`. The function page\nshows its signature, the Lean declaration, and the claims the author\nselected. A related theorem is a reading suggestion, not a guarantee\nabout this call.\n\nFor a Cargo package, use Rustdoc. The `lean-bridge inspect` command\ncurrently reads npm installations. To check the files you received,\n[verify the release receipt](receive-package.md) before building the crate.\n\n### When to check inputs separately\n\nCall the ordinary function if you're ready to run it. If you need to\nexplain a problem before doing any work, look for a `checked` module\nin your crate's Rustdoc. The available checks depend on the operation.\n\n| What you want to check | Example | What still happens during the call |\n| --- | --- | --- |\n| [Two endpoints](#check-an-interval-before-calculating-its-width) | `WidthInput::try_new(&range)` checks their order and borrows the range. | `input.call()` checks again and calculates the width. |\n| [An ownership transfer](#check-a-transfer-before-committing-to-it) | `checked::retain_ticket(&ticket)` checks the ticket without moving it. | The transfer checks ownership again. The earlier check doesn't reserve the ticket. |\n| [A callback's fallback](#find-a-rejected-callback-value) | `checked::validate_call_host(&callback)` checks the fallback without running the callback. | Lean checks the reply when the callback returns it. |\n\nThe [recursive tree example](#recursive-values) has no separate input\nconstructor. Call `grow(&leaf)` and handle the returned `Result`.\nThe bridge checks the size and depth of the input before calling Lean.\n\n### Check an interval before calculating its width\n\nSuppose someone enters 10 as the lower endpoint and 3 as the upper one.\nBoth numbers fit in a `BigUint`. The problem is their order. The\n`intervals` example crate lets you check the pair before you calculate\nanything:\n\n```rust\nuse intervals::{Interval, checked::{CheckError, WidthInput}};\n\nfn main() -> Result<(), Box<dyn std::error::Error>> {\n    let range = Interval { lo: 3u32.into(), hi: 10u32.into() };\n    match WidthInput::try_new(&range) {\n        Ok(input) => println!(\"Width: {}\", input.call()?),\n        Err(CheckError::Rejected { code, path, .. }) => println!(\"{code}: {path:?}\"),\n        Err(CheckError::Bridge(error)) => return Err(error.into()),\n    }\n    Ok(())\n}\n```\n\nThis prints `Width: 7`. Swap the endpoints and you get the code\n`interval.reversed` and the field `hi`. For a table of intervals,\n`WidthsInput::try_new(&rows)` can report `[Index(1), Index(2), Field(\"hi\")]`:\nthe upper endpoint in the second row, third column. Indexes start at zero.\nIf the library fails to load, handle the bridge error separately. Changing\nthe endpoints won’t fix it.\n\n`WidthInput` borrows the interval. Rust prevents edits or moves while you\nstill need that borrow. Calling `input.call()` runs the ordinary function\nwith the original endpoints and checks them again. If you don’t need a\nseparate check, call `intervals::width(&range)` directly.\n\nOpen `width` in Rustdoc. The list under **Building** describes what Lean\nproved about accepting and preserving the endpoints. The **Calling** entry\ndescribes the width calculation. See the [installed Rust example](../../integrations/guarantees/consumers/intervals.rs)\nfor both failure and recovery. These input types are generated for copied\narguments with a validation entry point, not for callbacks or live handles.\n",
+          "previous": "Compiled libraries are embedded in your executable. The first call verifies their hashes and loads them through a private temporary directory; compatible crates share one runtime. You can move the executable without retaining the Cargo source tree. Each crate embeds its assets, so multi-crate executable size can grow even when loading is shared. Loading needs Linux `/proc` and writable `/tmp` that permits shared-library loading, not a `noexec` mount. Temporary library files are removed after loading, and a small process registry is removed at normal exit. The libraries stay loaded until process exit. Calls from multiple threads are supported; reuse after `fork` and composition with foreign runtime loaders are rejected. See the [installed-crate evidence](../evidence/native-rust-20260915.md).\n",
+          "start": 3329
         },
         {
           "current": "In Rustdoc, `next()` means the next item is available through a\nsynchronous call. If the help says `next().await`, you have a stream\ninstead. Either way, drop the iterator or stream to stop early.\n\n",
           "previous": "",
-          "start": 6957
+          "start": 8957
         },
         {
           "current": "\n    let parent = api.make(30)?;\n    let dial = api.child_from(&meter, &parent)?;\n    drop(parent);\n    assert_eq!(api.read_dial(&dial)?, 31); // The example initializes each dial one tick higher.\n",
           "previous": "",
-          "start": 8552
+          "start": 10552
         },
         {
           "current": "Call the binding on the process main thread. Pass an `Rc<T>` you already\nown or a returned `HostRef<T>`. Both refer to the original object.\n\nHover over `api.child_from` or open its Rustdoc. The two arguments have\nthe same Rust type, so look at their names: `box_` is the meter whose\nmethod runs, and `parent` is the meter that must stay alive. The trailing\nunderscore avoids the reserved Rust word `box`.\n\nWhen you implement the method, return `Borrowed::new(&parent, child_rc)`\nfor the parent named in the contract. The returned `HostRef` keeps that\nparent alive. Keep the handle if you need that guarantee. Cloning just\nthe inner `Rc` keeps the child alive but loses the link to its parent.\nThe [installed examples](../../integrations/guarantees/consumers/README.md#check-rust-object-bindings)\ncheck the argument names and run the code above.\n",
           "previous": "Call the binding on the process main thread. Pass an `Rc<T>` you already own or a returned `HostRef<T>`. Both refer to the original object. If a member returns a child borrowed from its receiver or another argument, return `Borrowed::new(&parent, child_rc)` for the parent named in the contract. The returned `HostRef` keeps that parent alive. Keep the handle, not just a clone of the inner `Rc`, when the parent must stay alive.\n",
-          "start": 8785
+          "start": 10785
         },
         {
           "current": "Here, `remember` keeps a handle to `first`. The `value` argument in the\ntooltip for `call` is the meter you pass each time. This example reads\nboth meters and returns the first one.\n\nYou can call the function repeatedly on the binding thread. Drop it or\ncall `close()` to release its handle. Closing or dropping the binding\nalso disables its functions. A call already inside a member can finish,\nbut the next call returns `HostCallError::Boundary(Fault::Closed)`.\nThe function is not `Send`, so Rust won't let you move it to another thread.\n",
           "previous": "The function can be called repeatedly on the binding thread. Dropping it\nreleases its capture; call `close()` to release it earlier. Closing or dropping\nthe binding revokes its functions. A call already inside a member can finish,\nbut a later call returns `HostCallError::Boundary(Fault::Closed)`.\nThe function is not `Send` and does not keep a discarded binding alive.\n",
-          "start": 10466
+          "start": 12466
         },
         {
           "current": "Hover over `Pair::new` in the Gauge package. The signature names four\nfields in order: `lead`, `sample`, `sequence`, and `spare`. The record\nkeeps handles to the two meters and owns the byte vector and the number.\nHere, `flip` exchanges the meters and advances the sequence:\n",
           "previous": "The generated record constructor takes your original objects by reference.\nFor example, the Gauge package accepts two application-owned meters, a byte\nvector, and a natural number:\n",
-          "start": 11056
+          "start": 13056
         },
         {
           "current": "The [installed guide checks](../../integrations/guarantees/consumers/README.md#check-rust-records-and-returned-functions)\nrun both examples and inspect the help for each field and returned function.\n",
           "previous": "",
-          "start": 12084
+          "start": 14084
         },
         {
           "current": "#### Where to handle an error\n\nRead the return type from the outside in. In `task_lab::checked`, each\nquestion mark handles a different failure. The last `Result` is the\nvalue the task computed.\n\n| Expression | What can go wrong |\n| --- | --- |\n| `checked(true, false, \"item\")?` | Lean declines to start the task. You get `Error::Start` and no task to await. |\n| `task.await?` | The task can fail to finish. For example, canceling it before you await it gives `Error::Boundary(Fault::Cancelled)`. |\n| `value` | Starting with `checked(false, true, \"item\")` gives an inner `Err(\"item\")` after both steps succeed. This is Lean’s `Except` value. |\n\nThe generated help for each function explains when to handle its errors.\nFor example, a task that accepts a retained callback can report a startup\nfailure **on await**, because Lean can call your code while starting up.\nThe [installed examples](../../integrations/guarantees/consumers/README.md#check-rust-tasks-and-iterators)\nrun both package versions and inspect their Rustdoc pages.\nThe [earlier task results](../evidence/rust-tasks-20261122.json) record the original release checks.\n",
           "previous": "The [installed Rust task evidence](../evidence/rust-tasks-20261122.json) records both source routes, the exact archives, and the checks made by a consumer using both crates.\n",
-          "start": 15515
+          "start": 17515
+        },
+        {
+          "current": "names. The signature tells you which inputs Rust borrows. For example,\n`grow` takes `&Spine`, so you can still use the original value after calling\nit. The result owns its own copy.\n",
+          "previous": "names. Inputs are borrowed, and returned values own independent copies.\n",
+          "start": 29283
+        },
+        {
+          "current": "In the [installed examples](../../integrations/guarantees/consumers/README.md#check-recursive-rust-values),\n`join_trees` takes two trees of the same type. The Lean source names them\n`left` and `right`. The reviewed package uses `first_tree` and `second_tree`\nand explains that the branch keeps the children in that order. Hover over\nthe function to see the names for your package. Either way, Rust passes\nthe arguments in the order you supply them.\n\n",
+          "previous": "",
+          "start": 30038
         },
         {
           "current": "#### Check a transfer before committing to it\n\nIn a new build of the transfer example, import `owned_transfers::checked`.\nThe difference between the two calls is visible in their signatures:\n\n```rust\nchecked::retain_ticket(&ticket)?;           // Check without moving the ticket.\nlet received = retain_ticket(&mut ticket)?; // Give Lean the original ticket.\n```\n\nThe check returns `Result<(), Error>`. Use it when you want to report a\nproblem before submitting a group of tickets. The real call checks again,\nso skip the first line if you’re ready to transfer them immediately.\n\nFor example, `bundle` takes ownership of both a primary ticket and a list\nof peers. If the same ticket appears in both arguments, `checked::bundle`\nreturns `Error::InvalidArgument`. You can still use the ticket. If two\nentries in the peer list refer to one ticket, they move together.\nSee the [transfer client](../../integrations/guarantees/consumers/transfer.rs)\nfor both cases.\n\n",
           "previous": "",
-          "start": 40772
+          "start": 43332
         },
         {
           "current": "The [borrow client](../../integrations/guarantees/consumers/borrow.rs)\nchecks a view, closes its last owner, and then tries to read the view.\nThe read returns `Error::Closed`. The earlier check didn’t extend the\nview’s lifetime. Rustdoc names the argument that keeps each result alive.\nYou can’t transfer that owner in the same call that borrows from it,\neven through another view.\n\n",
           "previous": "",
-          "start": 43421
+          "start": 45981
         },
         {
           "current": "#### Find a rejected callback value\n\nIn the [Rust callback example](../../integrations/guarantees/consumers/callbacksubtypes.rs),\nLean expects a positive number. There are two places you can give it\nzero: the fallback you supply up front or the reply your callback returns.\nThe checked API tells you which one failed.\n\n```rust\nuse callbacksubtypes::{checked, with_recovery, BigUint};\n\nfn main() -> Result<(), checked::CheckError> {\n    let reply = |_: BigUint| Ok(0u32.into());\n    let callback = with_recovery(reply, 1u32.into());\n    checked::validate_call_host(&callback)?; // Checks the fallback, not the reply.\n    match checked::call_host(callback) {\n        Err(checked::CheckError::Rejected { code, .. }) => println!(\"{code}\"),\n        Err(error) => return Err(error),\n        Ok(value) => println!(\"{value}\"),\n    }\n    Ok(())\n}\n```\n\nThis prints `validation.callback.result`. Change the fallback to zero\nand the first check returns `validation.callback.recovery` without\nrunning the callback. You can skip that first check if you’re ready to\nmake the call. An error returned by your own code stays inside\n`CheckError::Bridge`.\n\nFor a function returned by Lean, use `call_checked`. If the second item\nin a list is `Some(0)`, the example reports `validation.closure.argument`\nat argument 0 with the path `[Index(1), Field(\"value\")]`. Indexes start\nat zero. Correct the item and use the same function again.\n\n",
           "previous": "",
-          "start": 61736
+          "start": 64296
         }
       ],
       "path": "docs/consume/rust.md",
@@ -1104,7 +1114,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "85272f4c8ea169d8d5618122aec09546841d653d35793f8c547d35c02cdc1e44",
+      "currentSha256": "ad45d24bf054aa2778c813d53555d5b5aa9e710098caac9b801199aa102c0bf3",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -1267,6 +1277,16 @@
           "start": 65219
         },
         {
+          "current": "          \"sha256\": \"02884e29f953ff5667c6d7e0063d39436035b615ad7bdc0f83c9fef0785e1964\"\n",
+          "previous": "          \"sha256\": \"f81136d472823fae6d869d6eaf5e2afc78c7b54b6c7edb7911d9df46a6591877\"\n",
+          "start": 65732
+        },
+        {
+          "current": "          \"sha256\": \"988d3744b5390c6357f6517466cd18872c3619bdb16da2b272d673751196e54a\"\n",
+          "previous": "          \"sha256\": \"38339e1f0af95c27853dc0da4a9e8c37820f08c32eaaa940b91967d8a2115c3b\"\n",
+          "start": 65903
+        },
+        {
           "current": "          \"sha256\": \"cb9b85059046ee2cf90a69bc28204de541588c44fa35d22a8c214c0b5fa5004d\"\n",
           "previous": "          \"sha256\": \"023e04388229e75641395f20152bb6f9ceb52f46a583f0fd72250c80ceab2ec9\"\n",
           "start": 66068
@@ -1370,6 +1390,16 @@
           "current": "          \"sha256\": \"61a2d9493841106b00ff7decd921e629e600e9448181167fc25b35b1a27449cd\"\n",
           "previous": "          \"sha256\": \"a5ade1f4a0a053ae4e8887fcc5ef36e2e81a20131ed0a72e9475682a41d7f0c2\"\n",
           "start": 86127
+        },
+        {
+          "current": "          \"sha256\": \"02884e29f953ff5667c6d7e0063d39436035b615ad7bdc0f83c9fef0785e1964\"\n",
+          "previous": "          \"sha256\": \"f81136d472823fae6d869d6eaf5e2afc78c7b54b6c7edb7911d9df46a6591877\"\n",
+          "start": 86640
+        },
+        {
+          "current": "          \"sha256\": \"988d3744b5390c6357f6517466cd18872c3619bdb16da2b272d673751196e54a\"\n",
+          "previous": "          \"sha256\": \"38339e1f0af95c27853dc0da4a9e8c37820f08c32eaaa940b91967d8a2115c3b\"\n",
+          "start": 86811
         },
         {
           "current": "          \"sha256\": \"cb9b85059046ee2cf90a69bc28204de541588c44fa35d22a8c214c0b5fa5004d\"\n",
@@ -1477,6 +1507,16 @@
           "start": 101977
         },
         {
+          "current": "          \"sha256\": \"02884e29f953ff5667c6d7e0063d39436035b615ad7bdc0f83c9fef0785e1964\"\n",
+          "previous": "          \"sha256\": \"f81136d472823fae6d869d6eaf5e2afc78c7b54b6c7edb7911d9df46a6591877\"\n",
+          "start": 102490
+        },
+        {
+          "current": "          \"sha256\": \"988d3744b5390c6357f6517466cd18872c3619bdb16da2b272d673751196e54a\"\n",
+          "previous": "          \"sha256\": \"38339e1f0af95c27853dc0da4a9e8c37820f08c32eaaa940b91967d8a2115c3b\"\n",
+          "start": 102661
+        },
+        {
           "current": "          \"sha256\": \"cb9b85059046ee2cf90a69bc28204de541588c44fa35d22a8c214c0b5fa5004d\"\n",
           "previous": "          \"sha256\": \"023e04388229e75641395f20152bb6f9ceb52f46a583f0fd72250c80ceab2ec9\"\n",
           "start": 102826
@@ -1582,6 +1622,16 @@
           "start": 117578
         },
         {
+          "current": "          \"sha256\": \"02884e29f953ff5667c6d7e0063d39436035b615ad7bdc0f83c9fef0785e1964\"\n",
+          "previous": "          \"sha256\": \"f81136d472823fae6d869d6eaf5e2afc78c7b54b6c7edb7911d9df46a6591877\"\n",
+          "start": 118091
+        },
+        {
+          "current": "          \"sha256\": \"988d3744b5390c6357f6517466cd18872c3619bdb16da2b272d673751196e54a\"\n",
+          "previous": "          \"sha256\": \"38339e1f0af95c27853dc0da4a9e8c37820f08c32eaaa940b91967d8a2115c3b\"\n",
+          "start": 118262
+        },
+        {
           "current": "          \"sha256\": \"cb9b85059046ee2cf90a69bc28204de541588c44fa35d22a8c214c0b5fa5004d\"\n",
           "previous": "          \"sha256\": \"023e04388229e75641395f20152bb6f9ceb52f46a583f0fd72250c80ceab2ec9\"\n",
           "start": 118427
@@ -1600,6 +1650,16 @@
           "current": "          \"sha256\": \"44277a3cf3d4738962fea33239b7a8c0fc574f7c4415042c00da692d04c21179\"\n",
           "previous": "          \"sha256\": \"ca4ac5403b4ba8a6ef237f74ef84f573a13661d414c3129bc06c8ffc0fd60f3a\"\n",
           "start": 121501
+        },
+        {
+          "current": "          \"sha256\": \"8fb61bfdc2c303c07793b48ce00832e871b449634441d61e4f463b72bd5147b1\"\n",
+          "previous": "          \"sha256\": \"57cd380809cf08f5978ecf2e3677183aded59f15a22c24a0f73a85aad4225bce\"\n",
+          "start": 123567
+        },
+        {
+          "current": "          \"sha256\": \"ebb8b3fb39e1a7accfe53b51e728e2a528348a0d31bf221c2d1b5881836a71ae\"\n",
+          "previous": "          \"sha256\": \"c71ccd976011619323a48eba320f09ceda0283c61e16a15b26ec195f26f98b1d\"\n",
+          "start": 124582
         },
         {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
@@ -1630,6 +1690,11 @@
           "current": "          \"sha256\": \"c1296009595221f148d060ee3ad199585dcd39a979f8e5e75053386c7503b70d\"\n",
           "previous": "          \"sha256\": \"9037a61e56622ecccfbd25627a2e2d9e4b181792549c36fe5a3d2e1fd329e1c3\"\n",
           "start": 130363
+        },
+        {
+          "current": "          \"sha256\": \"02884e29f953ff5667c6d7e0063d39436035b615ad7bdc0f83c9fef0785e1964\"\n",
+          "previous": "          \"sha256\": \"f81136d472823fae6d869d6eaf5e2afc78c7b54b6c7edb7911d9df46a6591877\"\n",
+          "start": 133469
         },
         {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
@@ -1750,6 +1815,11 @@
           "current": "          \"sha256\": \"8843a44960339b86c5f419e66171319a2b997ef261d9ce88a21a268baba28e7f\"\n",
           "previous": "          \"sha256\": \"f628584c60ce8546810d3dad0d32943c68b5720746241f64797f86669e0b7aec\"\n",
           "start": 163826
+        },
+        {
+          "current": "          \"sha256\": \"02884e29f953ff5667c6d7e0063d39436035b615ad7bdc0f83c9fef0785e1964\"\n",
+          "previous": "          \"sha256\": \"f81136d472823fae6d869d6eaf5e2afc78c7b54b6c7edb7911d9df46a6591877\"\n",
+          "start": 166020
         },
         {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
@@ -1982,7 +2052,7 @@
           "start": 222557
         },
         {
-          "current": "          \"sha256\": \"2efb71e00e88d9f1c9dd64b1e3e218cecec1c3058b2425708413df8d335dfa63\"\n",
+          "current": "          \"sha256\": \"610ea48e601fb6aa702d5c3f229f13a4abe38ccf838e5f7f31df665ea8c97060\"\n",
           "previous": "          \"sha256\": \"b4f6805a14b6127bea1ebb6373d955f97cfface3fd6a1567380dc081d2b7bf79\"\n",
           "start": 222707
         },
@@ -4732,6 +4802,16 @@
           "start": 1038873
         },
         {
+          "current": "          \"sha256\": \"02884e29f953ff5667c6d7e0063d39436035b615ad7bdc0f83c9fef0785e1964\"\n",
+          "previous": "          \"sha256\": \"f81136d472823fae6d869d6eaf5e2afc78c7b54b6c7edb7911d9df46a6591877\"\n",
+          "start": 1039556
+        },
+        {
+          "current": "          \"sha256\": \"988d3744b5390c6357f6517466cd18872c3619bdb16da2b272d673751196e54a\"\n",
+          "previous": "          \"sha256\": \"38339e1f0af95c27853dc0da4a9e8c37820f08c32eaaa940b91967d8a2115c3b\"\n",
+          "start": 1039727
+        },
+        {
           "current": "          \"sha256\": \"ceda664d223a0950d5a7f5886dec686da3972eafec010f18a163408085c62855\"\n",
           "previous": "          \"sha256\": \"3217f203aabb3c3efc3d1b92bafd35faeecdc2ebb5d74686e2fcb520f5c29164\"\n",
           "start": 1039891
@@ -4805,6 +4885,11 @@
           "current": "          \"sha256\": \"dab345f97257e9f03cabdbce51af7a6883903d62fd0f058a47428c57c8beecab\"\n",
           "previous": "          \"sha256\": \"3ce7d5489005fbd9ed568ff01bdee4818bfac667992d860d1965166aa0579eea\"\n",
           "start": 1058553
+        },
+        {
+          "current": "          \"sha256\": \"ebb8b3fb39e1a7accfe53b51e728e2a528348a0d31bf221c2d1b5881836a71ae\"\n",
+          "previous": "          \"sha256\": \"c71ccd976011619323a48eba320f09ceda0283c61e16a15b26ec195f26f98b1d\"\n",
+          "start": 1069560
         },
         {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
@@ -5337,6 +5422,16 @@
           "start": 1200702
         },
         {
+          "current": "          \"sha256\": \"02884e29f953ff5667c6d7e0063d39436035b615ad7bdc0f83c9fef0785e1964\"\n",
+          "previous": "          \"sha256\": \"f81136d472823fae6d869d6eaf5e2afc78c7b54b6c7edb7911d9df46a6591877\"\n",
+          "start": 1201215
+        },
+        {
+          "current": "          \"sha256\": \"988d3744b5390c6357f6517466cd18872c3619bdb16da2b272d673751196e54a\"\n",
+          "previous": "          \"sha256\": \"38339e1f0af95c27853dc0da4a9e8c37820f08c32eaaa940b91967d8a2115c3b\"\n",
+          "start": 1201386
+        },
+        {
           "current": "          \"sha256\": \"cb9b85059046ee2cf90a69bc28204de541588c44fa35d22a8c214c0b5fa5004d\"\n",
           "previous": "          \"sha256\": \"023e04388229e75641395f20152bb6f9ceb52f46a583f0fd72250c80ceab2ec9\"\n",
           "start": 1201551
@@ -5487,6 +5582,16 @@
           "start": 1232215
         },
         {
+          "current": "          \"sha256\": \"02884e29f953ff5667c6d7e0063d39436035b615ad7bdc0f83c9fef0785e1964\"\n",
+          "previous": "          \"sha256\": \"f81136d472823fae6d869d6eaf5e2afc78c7b54b6c7edb7911d9df46a6591877\"\n",
+          "start": 1232728
+        },
+        {
+          "current": "          \"sha256\": \"988d3744b5390c6357f6517466cd18872c3619bdb16da2b272d673751196e54a\"\n",
+          "previous": "          \"sha256\": \"38339e1f0af95c27853dc0da4a9e8c37820f08c32eaaa940b91967d8a2115c3b\"\n",
+          "start": 1232899
+        },
+        {
           "current": "          \"sha256\": \"ceda664d223a0950d5a7f5886dec686da3972eafec010f18a163408085c62855\"\n",
           "previous": "          \"sha256\": \"3217f203aabb3c3efc3d1b92bafd35faeecdc2ebb5d74686e2fcb520f5c29164\"\n",
           "start": 1233063
@@ -5527,9 +5632,19 @@
           "start": 1237821
         },
         {
+          "current": "          \"sha256\": \"8fb61bfdc2c303c07793b48ce00832e871b449634441d61e4f463b72bd5147b1\"\n",
+          "previous": "          \"sha256\": \"57cd380809cf08f5978ecf2e3677183aded59f15a22c24a0f73a85aad4225bce\"\n",
+          "start": 1243769
+        },
+        {
           "current": "          \"sha256\": \"16e11045ffe6db0d7de7d6c89d9f5c7ddac2c97b59bd1eef947f00b408de442d\"\n",
           "previous": "          \"sha256\": \"bc8b7f9413fa038b4d91d00b0970d4211ee1187592b0c61b7a5213df03a8251f\"\n",
           "start": 1247325
+        },
+        {
+          "current": "          \"sha256\": \"ebb8b3fb39e1a7accfe53b51e728e2a528348a0d31bf221c2d1b5881836a71ae\"\n",
+          "previous": "          \"sha256\": \"c71ccd976011619323a48eba320f09ceda0283c61e16a15b26ec195f26f98b1d\"\n",
+          "start": 1248517
         },
         {
           "current": "          \"sha256\": \"9626fc6637b9f984751c9662b7f0da6c172a44110e5c431bd938efd35c1fab09\"\n",
@@ -5630,6 +5745,16 @@
           "current": "          \"sha256\": \"61a2d9493841106b00ff7decd921e629e600e9448181167fc25b35b1a27449cd\"\n",
           "previous": "          \"sha256\": \"a5ade1f4a0a053ae4e8887fcc5ef36e2e81a20131ed0a72e9475682a41d7f0c2\"\n",
           "start": 1264706
+        },
+        {
+          "current": "          \"sha256\": \"02884e29f953ff5667c6d7e0063d39436035b615ad7bdc0f83c9fef0785e1964\"\n",
+          "previous": "          \"sha256\": \"f81136d472823fae6d869d6eaf5e2afc78c7b54b6c7edb7911d9df46a6591877\"\n",
+          "start": 1265219
+        },
+        {
+          "current": "          \"sha256\": \"988d3744b5390c6357f6517466cd18872c3619bdb16da2b272d673751196e54a\"\n",
+          "previous": "          \"sha256\": \"38339e1f0af95c27853dc0da4a9e8c37820f08c32eaaa940b91967d8a2115c3b\"\n",
+          "start": 1265390
         },
         {
           "current": "          \"sha256\": \"cb9b85059046ee2cf90a69bc28204de541588c44fa35d22a8c214c0b5fa5004d\"\n",
@@ -5775,6 +5900,16 @@
           "current": "          \"sha256\": \"61a2d9493841106b00ff7decd921e629e600e9448181167fc25b35b1a27449cd\"\n",
           "previous": "          \"sha256\": \"a5ade1f4a0a053ae4e8887fcc5ef36e2e81a20131ed0a72e9475682a41d7f0c2\"\n",
           "start": 1299486
+        },
+        {
+          "current": "          \"sha256\": \"02884e29f953ff5667c6d7e0063d39436035b615ad7bdc0f83c9fef0785e1964\"\n",
+          "previous": "          \"sha256\": \"f81136d472823fae6d869d6eaf5e2afc78c7b54b6c7edb7911d9df46a6591877\"\n",
+          "start": 1299999
+        },
+        {
+          "current": "          \"sha256\": \"988d3744b5390c6357f6517466cd18872c3619bdb16da2b272d673751196e54a\"\n",
+          "previous": "          \"sha256\": \"38339e1f0af95c27853dc0da4a9e8c37820f08c32eaaa940b91967d8a2115c3b\"\n",
+          "start": 1300170
         },
         {
           "current": "          \"sha256\": \"cb9b85059046ee2cf90a69bc28204de541588c44fa35d22a8c214c0b5fa5004d\"\n",
@@ -11442,6 +11577,50 @@
       "previousSha256": "a5ade1f4a0a053ae4e8887fcc5ef36e2e81a20131ed0a72e9475682a41d7f0c2"
     },
     {
+      "currentSha256": "02884e29f953ff5667c6d7e0063d39436035b615ad7bdc0f83c9fef0785e1964",
+      "edits": [
+        {
+          "current": "import { generateCopiedRustGraphValues, graphParameterNames } from \"./copied-graph-values.mjs\";\nimport { editorOverview } from \"../../binding-ir/editor-docs.mjs\";\nimport { parameterNamesKey } from \"../../binding-ir/public-parameters.mjs\";\nimport { nativeFinSummary } from \"../native/fin-refinements.mjs\";\nimport { rustDoc } from \"./checked.mjs\";\n",
+          "previous": "import { generateCopiedRustGraphValues } from \"./copied-graph-values.mjs\";\n",
+          "start": 325
+        },
+        {
+          "current": "// The ABI and Rust's private conversion functions still use numbered slots.\n// Older compiler reports have no binder metadata. Preserve those releases.\nconst publicEntry = (model, declaration, parameters) => {\n\tconst names = graphParameterNames(declaration);\n\tif(!names && (parameters.length || !model.ir.declarations.some(d => d.source.extensions[parameterNamesKey])))\n\t\treturn { slots: parameters.map((_, i) => \"arg\" + i), docs: \"/// Lean export: \" + declaration.id + \".\" };\n\tconst slots = names ?? [];\n\tconst lines = editorOverview(model.ir, declaration, slots);\n\tfor(const [i, p] of parameters.entries())\n\t\tif(p.borrowed) lines.push(\"This call borrows \" + slots[i] + \". You can keep using it after the call.\");\n\tconst bounds = nativeFinSummary(declaration, slots, model.ir.types);\n\tif(bounds) lines.push(\"Bounds: \" + bounds + \".\");\n\tlines.push(\"If the value exceeds the depth, node, or storage limit, the call returns Error::Limit.\");\n\tconst source = \"Lean: \" + declaration.source.declaration;\n\tif(!lines.some(line => line.startsWith(source + \" (\"))) lines.push(\"\", source + \".\");\n\treturn { slots, docs: lines.map(rustDoc).join(\"\\n\") };\n};\n\n",
+          "previous": "",
+          "start": 2811
+        },
+        {
+          "current": "\t\t\t, ...publicEntry(model, declaration, parameters)\n",
+          "previous": "",
+          "start": 5033
+        },
+        {
+          "current": "${exports.map(fn => `${fn.docs}\npub fn ${fn.field}(${fn.parameters.map((param, i) => `${fn.slots[i]}: ${param.type}`).join(\", \")}) -> Result<${fn.output}, Error> {\n    __runtime::call${fn.index}(${fn.slots.join(\", \")})\n",
+          "previous": "${exports.map(fn => `/// Lean export: ${fn.bindingId}.\npub fn ${fn.field}(${fn.parameters.map((param, i) => `arg${i}: ${param.type}`).join(\", \")}) -> Result<${fn.output}, Error> {\n    __runtime::call${fn.index}(${fn.parameters.map((_, i) => `arg${i}`).join(\", \")})\n",
+          "start": 10762
+        }
+      ],
+      "path": "src/backends/rust/copied-graph-package.mjs",
+      "previousSha256": "f81136d472823fae6d869d6eaf5e2afc78c7b54b6c7edb7911d9df46a6591877"
+    },
+    {
+      "currentSha256": "988d3744b5390c6357f6517466cd18872c3619bdb16da2b272d673751196e54a",
+      "edits": [
+        {
+          "current": "import { rustNames } from \"./checked.mjs\";\n",
+          "previous": "",
+          "start": 300
+        },
+        {
+          "current": "\n/**\n * Apply the same keyword policy to function arguments and struct fields.\n *\n * @param declaration - Checked public signature of a copied operation.\n */\nexport const graphParameterNames = declaration => rustNames(declaration, keywords);\n\n",
+          "previous": "",
+          "start": 1010
+        }
+      ],
+      "path": "src/backends/rust/copied-graph-values.mjs",
+      "previousSha256": "38339e1f0af95c27853dc0da4a9e8c37820f08c32eaaa940b91967d8a2115c3b"
+    },
+    {
       "currentSha256": "ceda664d223a0950d5a7f5886dec686da3972eafec010f18a163408085c62855",
       "edits": [
         {
@@ -13680,6 +13859,33 @@
       "previousSha256": "f5fd1771a2a7b63cd19d4a9403f0533289f364e19a5a07765de2c0bc00f3e793"
     },
     {
+      "currentSha256": "8fb61bfdc2c303c07793b48ce00832e871b449634441d61e4f463b72bd5147b1",
+      "edits": [
+        {
+          "current": "\tif(reviewed && environment.LEAN_BRIDGE_RUST_GRAPH_DOCS_OUTPUT)\n\t{\n\t\tconst joinTrees = ir.declarations.find(d => d.source.declaration === \"Recursive.joinTrees\");\n\t\tjoinTrees.parameters[0].name = \"first_tree\";\n\t\tjoinTrees.parameters[1].name = \"second_tree\";\n\t\tjoinTrees.documentation.summary = \"Create a branch with two children, in the order supplied.\";\n\t}\n",
+          "previous": "",
+          "start": 3677
+        },
+        {
+          "current": "const install = async ({ consumer, handoff, peerHandoff, peer, pkg, dependencies, environment, diagnostic, reviewed }) => {\n",
+          "previous": "const install = async ({ consumer, handoff, peerHandoff, peer, pkg, dependencies, environment, diagnostic }) => {\n",
+          "start": 9393
+        },
+        {
+          "current": "\tif(environment.LEAN_BRIDGE_RUST_GRAPH_DOCS_OUTPUT)\n\t{\n\t\tconst rustdoc = resolve(environment.LEAN_BRIDGE_RUSTC, \"../rustdoc\");\n\t\tawait runCopied(environment.LEAN_BRIDGE_CARGO, [\"doc\", ...args, \"--no-deps\", \"-p\", pkg.name], project\n\t\t\t, {...env, RUSTDOC: rustdoc, RUSTDOCFLAGS: \"-Dwarnings\"});\n\t\tconst api = await json(join(installed,\"lean-bridge/component/binding-ir.json\"));\n\t\tconst methods = [];\n\t\tfor(const d of api.declarations)\n\t\t{\n\t\t\tconst name = d.name.replace(/([a-z0-9])([A-Z])/gu,\"$1_$2\").toLowerCase();\n\t\t\tconst html = await readFile(join(project,\"target\",target,\"doc/recursive_api\",\"fn.\" + name + \".html\"),\"utf8\");\n\t\t\tconst text = html.replace(/<[^>]*>/gu,\"\").replace(/\\s+/gu,\" \");\n\t\t\tconst slots = d.source.extensions[\"lean-lang.org/parameter-names\"] ?? [];\n\t\t\tassert.equal(slots.length, d.parameters.length, name);\n\t\t\tfor(const [i, p] of slots.entries()) assert.ok(text.includes((p ?? \"arg\" + i) + \":\"), name + \" missing \" + p);\n\t\t\tassert.ok(text.includes(\"Lean: \" + d.source.declaration) && text.includes(\"Error::Limit\"), name);\n\t\t\tif(name === \"grow\") assert.ok(text.includes(\"This call borrows \"));\n\t\t\tif(name === \"join_trees\") assert.equal(text.includes(\"Create a branch with two children\"), reviewed);\n\t\t\tmethods.push({name, slots});\n\t\t}\n\t\tconst names = methods.find(m => m.name === \"join_trees\").slots;\n\t\tassert.deepEqual(names, reviewed ? [\"first_tree\",\"second_tree\"] : [\"left\",\"right\"]);\n\t\tawait saveLakeFile(environment.LEAN_BRIDGE_RUST_GRAPH_DOCS_OUTPUT, reviewed ? \"reviewed.json\" : \"ordinary.json\"\n\t\t\t, canonicalJson({methods, publicSourceSha256: await digest(join(installed,\"src/lib.rs\"))}));\n\t}\n",
+          "previous": "",
+          "start": 13892
+        },
+        {
+          "current": "\t\tconst installed = await install({ consumer, handoff, peerHandoff, peer, environment, ...prepared, diagnostic, reviewed });\n",
+          "previous": "\t\tconst installed = await install({ consumer, handoff, peerHandoff, peer, environment, ...prepared, diagnostic });\n",
+          "start": 22288
+        }
+      ],
+      "path": "tests/helpers/rust-graph-packages.mjs",
+      "previousSha256": "57cd380809cf08f5978ecf2e3677183aded59f15a22c24a0f73a85aad4225bce"
+    },
+    {
       "currentSha256": "7cb9b3360b035f43eab703aa0030819605e0520266d14b5142104f070d192ac4",
       "edits": [
         {
@@ -14282,6 +14488,18 @@
       ],
       "path": "tests/rust-fin.test.mjs",
       "previousSha256": "1f797d913c7e1d4a8b556601db2955e09ceec1999a76bb061e5a423ff8a0f47d"
+    },
+    {
+      "currentSha256": "ebb8b3fb39e1a7accfe53b51e728e2a528348a0d31bf221c2d1b5881836a71ae",
+      "edits": [
+        {
+          "current": "test(\"recursive Rust signatures use public names without changing private graph conversions\", () => {\n\tconst ir = nativeRecursiveReviewedIr(), legacy = generateCopiedRustGraphPackage(ir);\n\tconst join = ir.declarations.find(d => d.name === \"joinTrees\");\n\tjoin.source.extensions[\"lean-lang.org/parameter-names\"] = [\"type\", \"type_\"];\n\tjoin.source.extensions[\"lean-lang.org/source-position\"] = {path: \"Recursive.lean\", startLine: 65};\n\tjoin.documentation = { summary: \"Join two trees.\", details: \"Keeps both inputs.\" };\n\tconst files = generateCopiedRustGraphPackage(ir), source = files[\"src/lib.rs\"];\n\tassert.match(source, /pub fn join_trees\\(type_: &Tree, type__2: &Tree\\)/u);\n\tassert.ok(source.includes(\"/// Join two trees.\\n/// Keeps both inputs.\"));\n\tassert.equal(source.match(/Lean: Recursive\\.joinTrees/gu)?.length, 1);\n\tassert.ok(source.includes(\"Lean: Recursive.joinTrees (Recursive.lean:65).\"));\n\tassert.ok(source.includes(\"/// This call borrows type\\\\_.\"));\n\tassert.ok(source.includes(\"Lean: Recursive.empty.\"));\n\tassert.equal(files[\"src/__runtime.rs\"], legacy[\"src/__runtime.rs\"]);\n\tjoin.source.extensions[\"lean-lang.org/parameter-names\"] = [null, \"arg0\"];\n\tassert.match(generateCopiedRustGraphPackage(ir)[\"src/lib.rs\"], /join_trees\\(arg0_2: &Tree, arg0: &Tree\\)/u);\n});\n\n",
+          "previous": "",
+          "start": 1403
+        }
+      ],
+      "path": "tests/rust-graph-package.test.mjs",
+      "previousSha256": "c71ccd976011619323a48eba320f09ceda0283c61e16a15b26ec195f26f98b1d"
     },
     {
       "currentSha256": "9626fc6637b9f984751c9662b7f0da6c172a44110e5c431bd938efd35c1fab09",

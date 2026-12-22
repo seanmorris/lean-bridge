@@ -1,0 +1,148 @@
+[
+  {
+    "route": "ordinary",
+    "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+    "receiptSha256": "813561cc6c93bf2a9462a2d6c2e401a908260d9f3ccee8aea44d477007f74998",
+    "bindingIrSha256": "11f9e1822711d0a42ed0140168ed74a9460ea887606aac82511850902e3c55e1",
+    "publicSourceSha256": "e988e4a5da2d5c02cf9c5615158a62f40d7ae67b973797ab118bec6da9134591",
+    "guideSha256": "3a1d48b90a9e398f12be076e72d36487dd9e258bc871e92000a846a90e2e955d",
+    "checks": 365,
+    "checkpoints": 28,
+    "rejected": [
+      "E0308",
+      "E0308",
+      "E0308",
+      "E0599",
+      "E0063",
+      "E0308"
+    ],
+    "methods": {
+      "empty": [],
+      "empty_record": [
+        "value"
+      ],
+      "envelope": [
+        "value"
+      ],
+      "forest": [
+        "value"
+      ],
+      "grow": [
+        "value"
+      ],
+      "inspect": [
+        "value"
+      ],
+      "join_trees": [
+        "left",
+        "right"
+      ],
+      "left": [
+        "value"
+      ],
+      "marker": [
+        "value"
+      ],
+      "never": [
+        "value"
+      ],
+      "right": [
+        "value"
+      ],
+      "scalars": [
+        "value"
+      ],
+      "signed_min": [
+        "value"
+      ],
+      "spine": [
+        "value"
+      ],
+      "tree": [
+        "value"
+      ],
+      "units": [
+        "value"
+      ],
+      "wide": [
+        "value"
+      ],
+      "word_max": [
+        "value"
+      ]
+    }
+  },
+  {
+    "route": "reviewed",
+    "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+    "receiptSha256": "a97d9328b8b06172e9396b3665b028b43706dc371a3433d08927201613d3e810",
+    "bindingIrSha256": "21a994d893191401fd3ef2bd612558d2f0510779ec3ac630de1bbc9cfc598e01",
+    "publicSourceSha256": "6bc9d31ebd873a0b0a667fd2498cdc25edb13179ddaa1710ffffe3bc03ef96d9",
+    "guideSha256": "3a1d48b90a9e398f12be076e72d36487dd9e258bc871e92000a846a90e2e955d",
+    "checks": 365,
+    "checkpoints": 28,
+    "rejected": [
+      "E0308",
+      "E0308",
+      "E0308",
+      "E0599",
+      "E0063",
+      "E0308"
+    ],
+    "methods": {
+      "empty": [],
+      "empty_record": [
+        "value0"
+      ],
+      "envelope": [
+        "value0"
+      ],
+      "forest": [
+        "value0"
+      ],
+      "grow": [
+        "value0"
+      ],
+      "inspect": [
+        "value0"
+      ],
+      "join_trees": [
+        "first_tree",
+        "second_tree"
+      ],
+      "left": [
+        "value0"
+      ],
+      "marker": [
+        "value0"
+      ],
+      "never": [
+        "value0"
+      ],
+      "right": [
+        "value0"
+      ],
+      "scalars": [
+        "value0"
+      ],
+      "signed_min": [
+        "value0"
+      ],
+      "spine": [
+        "value0"
+      ],
+      "tree": [
+        "value0"
+      ],
+      "units": [
+        "value0"
+      ],
+      "wide": [
+        "value0"
+      ],
+      "word_max": [
+        "value0"
+      ]
+    }
+  }
+]

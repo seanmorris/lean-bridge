@@ -68,6 +68,13 @@ const faults = `
 const prepare = async ({ author, handoff, environment, reviewed, diagnostic }) => {
 	const projectRoot = join(author, "project"), outputRoot = join(author, "release");
 	const ir = nativeRecursiveReviewedIr();
+	if(reviewed && environment.LEAN_BRIDGE_RUST_GRAPH_DOCS_OUTPUT)
+	{
+		const joinTrees = ir.declarations.find(d => d.source.declaration === "Recursive.joinTrees");
+		joinTrees.parameters[0].name = "first_tree";
+		joinTrees.parameters[1].name = "second_tree";
+		joinTrees.documentation.summary = "Create a branch with two children, in the order supplied.";
+	}
 	await saveLakeFile(projectRoot, "Recursive.lean", await nativeRecursiveSource());
 	await saveLakeFile(projectRoot, "lean-toolchain", "leanprover/lean4:v4.32.2\n");
 	await saveLakeFile(projectRoot, "lakefile.toml", 'name = "recursive"\nversion = "1.0.0"\n[[lean_lib]]\nname = "Recursive"\n');
@@ -143,7 +150,7 @@ const preparePeer = async ({ author, handoff, environment }) => {
 	return receipt.packages[0];
 };
 
-const install = async ({ consumer, handoff, peerHandoff, peer, pkg, dependencies, environment, diagnostic }) => {
+const install = async ({ consumer, handoff, peerHandoff, peer, pkg, dependencies, environment, diagnostic, reviewed }) => {
 	const project = join(consumer, "project"), vendor = join(project, "vendor"), tools = join(project, "tools");
 	await mkdir(vendor, { recursive: true }); await mkdir(tools);
 	const unpack = path => runCopied("/usr/bin/tar", ["--use-compress-program=/usr/bin/gzip", "-xf", path, "-C", vendor], consumer);
@@ -197,6 +204,31 @@ const install = async ({ consumer, handoff, peerHandoff, peer, pkg, dependencies
 	await cargo(["build", ...args, "--bin", "recursive-consumer"]);
 	await cargo(["build", ...args, "--bin", "composition"]);
 	await cargo(["build", ...args, "--bin", "documentation"]);
+	if(environment.LEAN_BRIDGE_RUST_GRAPH_DOCS_OUTPUT)
+	{
+		const rustdoc = resolve(environment.LEAN_BRIDGE_RUSTC, "../rustdoc");
+		await runCopied(environment.LEAN_BRIDGE_CARGO, ["doc", ...args, "--no-deps", "-p", pkg.name], project
+			, {...env, RUSTDOC: rustdoc, RUSTDOCFLAGS: "-Dwarnings"});
+		const api = await json(join(installed,"lean-bridge/component/binding-ir.json"));
+		const methods = [];
+		for(const d of api.declarations)
+		{
+			const name = d.name.replace(/([a-z0-9])([A-Z])/gu,"$1_$2").toLowerCase();
+			const html = await readFile(join(project,"target",target,"doc/recursive_api","fn." + name + ".html"),"utf8");
+			const text = html.replace(/<[^>]*>/gu,"").replace(/\s+/gu," ");
+			const slots = d.source.extensions["lean-lang.org/parameter-names"] ?? [];
+			assert.equal(slots.length, d.parameters.length, name);
+			for(const [i, p] of slots.entries()) assert.ok(text.includes((p ?? "arg" + i) + ":"), name + " missing " + p);
+			assert.ok(text.includes("Lean: " + d.source.declaration) && text.includes("Error::Limit"), name);
+			if(name === "grow") assert.ok(text.includes("This call borrows "));
+			if(name === "join_trees") assert.equal(text.includes("Create a branch with two children"), reviewed);
+			methods.push({name, slots});
+		}
+		const names = methods.find(m => m.name === "join_trees").slots;
+		assert.deepEqual(names, reviewed ? ["first_tree","second_tree"] : ["left","right"]);
+		await saveLakeFile(environment.LEAN_BRIDGE_RUST_GRAPH_DOCS_OUTPUT, reviewed ? "reviewed.json" : "ordinary.json"
+			, canonicalJson({methods, publicSourceSha256: await digest(join(installed,"src/lib.rs"))}));
+	}
 	const negatives = [
 		["api::tree(&7)", "E0308"]
 		, ["api::Tree::Leaf { payload: 0 }", "E0308"]
@@ -305,7 +337,7 @@ export const checkInstalledRustGraphs = async (directory, diagnostic = () => {})
 		const peerAuthor = join(root, "peer-author"), peerHandoff = join(consumer, "peer-handoff");
 		const peer = await preparePeer({ author: peerAuthor, handoff: peerHandoff, environment });
 		await rm(peerAuthor, { recursive: true, force: true });
-		const installed = await install({ consumer, handoff, peerHandoff, peer, environment, ...prepared, diagnostic });
+		const installed = await install({ consumer, handoff, peerHandoff, peer, environment, ...prepared, diagnostic, reviewed });
 		assert.equal(installed.publicSourceSha256, prepared.provenance.publicSourceSha256);
 		observations.push({ reviewed, ...prepared.provenance, package: prepared.pkg, ...installed });
 		diagnostic(`${reviewed ? "reviewed" : "ordinary"}: ${installed.checks} source-free checks; ${installed.checkpoints} allocation/unwind checkpoints`);

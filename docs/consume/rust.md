@@ -53,7 +53,42 @@ Ordinary packages support pure functions over 19 primitive types, arrays, Lists,
 
 Rust conversion and native copying each use a 16 MiB accounting budget. Non-recursive adapters count at least eight bytes per Array or List element. Recursive adapters also limit depth and visited nodes, as described below. These budgets do not bound every Rust allocation or Lean working memory. Native results and temporary buffers are released on errors and Rust unwinding. Process abort cannot run destructors.
 
-Compiled libraries are embedded in your executable. The first call verifies their hashes and loads them through a private temporary directory; compatible crates share one runtime. You can move the executable without retaining the Cargo source tree. Each crate embeds its assets, so multi-crate executable size can grow even when loading is shared. Loading needs Linux `/proc` and writable `/tmp` that permits shared-library loading, not a `noexec` mount. Temporary library files are removed after loading, and a small process registry is removed at normal exit. The libraries stay loaded until process exit. Calls from multiple threads are supported; reuse after `fork` and composition with foreign runtime loaders are rejected. See the [installed-crate evidence](../evidence/native-rust-20260915.md).
+Compiled libraries are embedded in your executable. The first call verifies their hashes and loads them through a private temporary directory; compatible crates share one runtime. You can move the executable without retaining the Cargo source tree. Each crate embeds its assets, so multi-crate executable size can grow even when loading is shared. Loading needs Linux `/proc` and writable `/tmp` that permits shared-library loading, not a `noexec` mount. Temporary library files are removed after loading, and a small process registry is removed at normal exit. The libraries stay loaded until process exit. This copied-value package supports calls from multiple threads. The object and task examples below require the main thread. Reuse after `fork` and composition with foreign runtime loaders are rejected. See the [installed-crate evidence](../evidence/native-rust-20260915.md).
+
+### Read the installed API offline
+
+Once Cargo has the dependencies, run this from your application directory.
+Replace `intervals` with the package name in the publisher’s `Cargo.toml`.
+
+```sh
+cargo doc --offline --no-deps --package intervals
+```
+
+With Cargo's default output directory, open
+`target/doc/intervals/index.html` and select `width`. The function page
+shows its signature, the Lean declaration, and the claims the author
+selected. A related theorem is a reading suggestion, not a guarantee
+about this call.
+
+For a Cargo package, use Rustdoc. The `lean-bridge inspect` command
+currently reads npm installations. To check the files you received,
+[verify the release receipt](receive-package.md) before building the crate.
+
+### When to check inputs separately
+
+Call the ordinary function if you're ready to run it. If you need to
+explain a problem before doing any work, look for a `checked` module
+in your crate's Rustdoc. The available checks depend on the operation.
+
+| What you want to check | Example | What still happens during the call |
+| --- | --- | --- |
+| [Two endpoints](#check-an-interval-before-calculating-its-width) | `WidthInput::try_new(&range)` checks their order and borrows the range. | `input.call()` checks again and calculates the width. |
+| [An ownership transfer](#check-a-transfer-before-committing-to-it) | `checked::retain_ticket(&ticket)` checks the ticket without moving it. | The transfer checks ownership again. The earlier check doesn't reserve the ticket. |
+| [A callback's fallback](#find-a-rejected-callback-value) | `checked::validate_call_host(&callback)` checks the fallback without running the callback. | Lean checks the reply when the callback returns it. |
+
+The [recursive tree example](#recursive-values) has no separate input
+constructor. Call `grow(&leaf)` and handle the returned `Result`.
+The bridge checks the size and depth of the input before calling Lean.
 
 ### Check an interval before calculating its width
 
@@ -478,7 +513,9 @@ callback identities or resources.
 Finite recursive Lean values become owned Rust structs and enums. Recursive
 fields use `Box<T>` where needed; arrays and Lists use `Vec<T>`. A recursive
 optional child can use `Option<Box<T>>`. Concrete aliases keep their public
-names. Inputs are borrowed, and returned values own independent copies.
+names. The signature tells you which inputs Rust borrows. For example,
+`grow` takes `&Spine`, so you can still use the original value after calling
+it. The result owns its own copy.
 
 For the `recursive-api` acceptance package, add its prepared crate as your
 Cargo dependency and save this as `src/main.rs`:
@@ -497,6 +534,13 @@ fn main() -> Result<(), Error> {
 
 Run `cargo run --release`. No constructor numbers, native declarations, or manual
 runtime initialization are needed. Rust drops returned values normally.
+
+In the [installed examples](../../integrations/guarantees/consumers/README.md#check-recursive-rust-values),
+`join_trees` takes two trees of the same type. The Lean source names them
+`left` and `right`. The reviewed package uses `first_tree` and `second_tree`
+and explains that the branch keeps the children in that order. Hover over
+the function to see the names for your package. Either way, Rust passes
+the arguments in the order you supply them.
 
 Each call permits depth 128 and 262,144 visited nodes. Inputs and the result
 share a 16 MiB native-copy budget and a separate 16 MiB accounted Rust storage

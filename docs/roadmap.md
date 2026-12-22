@@ -109,6 +109,9 @@ The [Rust record example](consume/rust.md#pass-a-record-containing-your-rust-obj
 shows which fields keep the original object alive and which return a copy.
 You can read that distinction in the help for each getter.
 
+For [recursive Rust values](consume/rust.md#recursive-values), the help
+shows the argument names and explains which inputs you can reuse.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

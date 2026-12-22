@@ -6,9 +6,18 @@
  */
 import { sha256 } from "../../capsule/node.mjs";
 import { compileCopiedCGraphLayout } from "../c/copied-graph-layout.mjs";
+import { rustNames } from "./checked.mjs";
 
 const keywords = new Set("as async await break const continue crate dyn else enum extern false fn for if impl in let loop match mod move mut pub ref return self Self static struct super trait true type unsafe use where while abstract become box do final gen macro override priv typeof unsized virtual yield try union".split(" "));
 const reserved = new Set([...keywords, ..."std num_bigint __runtime Error Result Ok Err Vec String BigUint BigInt Sign Option Some None Box Drop Copy Clone Send Sync Default GraphError GraphBudget GraphScope GraphOwner GraphOutput GraphLifecycle bool u8 u16 u32 u64 u128 i8 i16 i32 i64 i128 f32 f64 str usize isize char".split(" ")]);
+
+/**
+ * Apply the same keyword policy to function arguments and struct fields.
+ *
+ * @param declaration - Checked public signature of a copied operation.
+ */
+export const graphParameterNames = declaration => rustNames(declaration, keywords);
+
 const scalars = {
 	unit: "()"
 	, bool: "bool"

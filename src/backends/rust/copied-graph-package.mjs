@@ -6,7 +6,11 @@
 import { canonicalJson, sha256 } from "../../capsule/node.mjs";
 import { hashBindingIr } from "../../binding-ir/canonical.mjs";
 import { cargoPackageMetadata, validatePackageMetadata } from "../../analyze/package-metadata.mjs";
-import { generateCopiedRustGraphValues } from "./copied-graph-values.mjs";
+import { generateCopiedRustGraphValues, graphParameterNames } from "./copied-graph-values.mjs";
+import { editorOverview } from "../../binding-ir/editor-docs.mjs";
+import { parameterNamesKey } from "../../binding-ir/public-parameters.mjs";
+import { nativeFinSummary } from "../native/fin-refinements.mjs";
+import { rustDoc } from "./checked.mjs";
 import { generateCopiedRustGraphConversions } from "./copied-graph-conversions.mjs";
 import { copiedRustAssets } from "./copied-assets.mjs";
 import { validateOrdinaryCargoSettings } from "./copied-model.mjs";
@@ -49,6 +53,24 @@ export const compileCopiedRustGraphPackageModel = ir => {
 	return { ...values, ir, prefix, layoutSha256: sha256(canonicalJson(layout)) };
 };
 
+// The ABI and Rust's private conversion functions still use numbered slots.
+// Older compiler reports have no binder metadata. Preserve those releases.
+const publicEntry = (model, declaration, parameters) => {
+	const names = graphParameterNames(declaration);
+	if(!names && (parameters.length || !model.ir.declarations.some(d => d.source.extensions[parameterNamesKey])))
+		return { slots: parameters.map((_, i) => "arg" + i), docs: "/// Lean export: " + declaration.id + "." };
+	const slots = names ?? [];
+	const lines = editorOverview(model.ir, declaration, slots);
+	for(const [i, p] of parameters.entries())
+		if(p.borrowed) lines.push("This call borrows " + slots[i] + ". You can keep using it after the call.");
+	const bounds = nativeFinSummary(declaration, slots, model.ir.types);
+	if(bounds) lines.push("Bounds: " + bounds + ".");
+	lines.push("If the value exceeds the depth, node, or storage limit, the call returns Error::Limit.");
+	const source = "Lean: " + declaration.source.declaration;
+	if(!lines.some(line => line.startsWith(source + " ("))) lines.push("", source + ".");
+	return { slots, docs: lines.map(rustDoc).join("\n") };
+};
+
 const functions = (model, generated) => {
 	const nodes = new Map(model.layout.nodes.map(node => [node.id, node]));
 	const values = new Map(generated.types.map(node => [node.id, node]));
@@ -64,6 +86,7 @@ const functions = (model, generated) => {
 			return { id, borrowed, type: `${borrowed ? "&" : ""}${name}`, raw: raw.get(id), argument: `${borrowed ? "" : "&"}arg${i}` };
 		});
 		return { ...root, index, parameters
+			, ...publicEntry(model, declaration, parameters)
 			, field: root.name.slice(model.prefix.length + 1)
 			, output: output(root.result, declaration.result.type)
 			, signature: `unsafe extern "C" fn(${[...parameters.map(param => `*const ${param.raw.name}`), `*mut ${raw.get(root.result).name}`].join(", ")}) -> u32` };
@@ -154,9 +177,9 @@ compile_error!("This Lean crate requires Linux x86-64 with glibc");
 mod __runtime;
 ${errorSource}
 ${generated.valuesSource}
-${exports.map(fn => `/// Lean export: ${fn.bindingId}.
-pub fn ${fn.field}(${fn.parameters.map((param, i) => `arg${i}: ${param.type}`).join(", ")}) -> Result<${fn.output}, Error> {
-    __runtime::call${fn.index}(${fn.parameters.map((_, i) => `arg${i}`).join(", ")})
+${exports.map(fn => `${fn.docs}
+pub fn ${fn.field}(${fn.parameters.map((param, i) => `${fn.slots[i]}: ${param.type}`).join(", ")}) -> Result<${fn.output}, Error> {
+    __runtime::call${fn.index}(${fn.slots.join(", ")})
 }
 `).join("\n")}`
 		, "src/__runtime.rs": nativeSource(model, generated, exports, refinementDiagnostics)
