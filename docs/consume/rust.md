@@ -146,12 +146,30 @@ fn check_identity() -> Result<(), Box<dyn std::error::Error>> {
     let meter = api.make(15)?;
     let same = api.identity(&meter)?;
     assert!(same.ptr_eq(&meter));
+
+    let parent = api.make(30)?;
+    let dial = api.child_from(&meter, &parent)?;
+    drop(parent);
+    assert_eq!(api.read_dial(&dial)?, 31); // The example initializes each dial one tick higher.
     api.close()?;
     Ok(())
 }
 ```
 
-Call the binding on the process main thread. Pass an `Rc<T>` you already own or a returned `HostRef<T>`. Both refer to the original object. If a member returns a child borrowed from its receiver or another argument, return `Borrowed::new(&parent, child_rc)` for the parent named in the contract. The returned `HostRef` keeps that parent alive. Keep the handle, not just a clone of the inner `Rc`, when the parent must stay alive.
+Call the binding on the process main thread. Pass an `Rc<T>` you already
+own or a returned `HostRef<T>`. Both refer to the original object.
+
+Hover over `api.child_from` or open its Rustdoc. The two arguments have
+the same Rust type, so look at their names: `box_` is the meter whose
+method runs, and `parent` is the meter that must stay alive. The trailing
+underscore avoids the reserved Rust word `box`.
+
+When you implement the method, return `Borrowed::new(&parent, child_rc)`
+for the parent named in the contract. The returned `HostRef` keeps that
+parent alive. Keep the handle if you need that guarantee. Cloning just
+the inner `Rc` keeps the child alive but loses the link to its parent.
+The [installed examples](../../integrations/guarantees/consumers/README.md#check-rust-object-bindings)
+check the argument names and run the code above.
 
 A fallible member can return `MemberResult<T>`. A host error propagated through Lean comes back as `HostCallError::Host` with the original error object. A Lean `IO.Error`, a declared `EIO` error, and a bridge failure have separate variants; a returned `Except` is a value. The [complete Rust application](../../tests/fixtures/rust-host-members/archives.rs) implements both classes and uses them from two packages.
 

@@ -90,7 +90,7 @@ export const writeRustTaskRelease = async o => {
 	common.set("lean-bridge/package-receipt.json", canonicalJson({ ...descriptor, supportId, files: inventory(common) }));
 	const provider = pack(common, runtimeName, runtimeVersion);
 	const assets={ runtimeIdentity, library: lib, libraries };
-	const generated = host ? {"src/lib.rs": rustHostFacade({...host,entries,prefix,embedded: true}),"src/assets.rs": copiedRustAssets(assets,{task: true})}
+	const generated = host ? {"src/lib.rs": rustHostFacade({...host,entries,prefix,api,embedded: true}),"src/assets.rs": copiedRustAssets(assets,{task: true})}
 		: await generateRustTaskSources({ prefix, entries, api, synchronousIO: synchronous, resources: api.types.filter(t => t.kind === "resource"), evidence: assets, onceStatus: gen.onceStatus, onceByDeclaration: o.onceByDeclaration });
 	for(const [f, s] of Object.entries(generated)) app.set(f, s);
 	const metadata = cargoPackageMetadata({ description: synchronous ? "Synchronous compiled Lean IO" : "Compiled Lean tasks and pull streams", ...projectContract.metadata });

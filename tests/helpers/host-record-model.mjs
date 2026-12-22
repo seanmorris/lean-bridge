@@ -14,6 +14,27 @@ import {perlHostRecords} from "../../src/backends/perl/host-records.mjs";
 import {lowerWordHostRecord} from "../../src/backends/native/word-host-records.mjs";
 
 const box = {id: "host:meter.Box", name: "Box"};
+test("Rust binding names do not capture positional slots or collide after escaping", () => {
+	const id = "a".repeat(64), result = {kind: "primitive", name: "uint32"};
+	const parameters = ["v1", "v0", "box", "box_", "self", "scratch"].map(name => ({name, type: result}));
+	const entry = {name: "combine", declaration: "Meter.combine", effect: "IO", parameters, result};
+	const d = {
+		name: entry.name, parameters
+		, source: {declaration: entry.declaration, extensions: {}}
+		, documentation: {summary: "Combine two readings."}
+	};
+	const pkg = {
+		ir: {types: []}, model: {kinds: [], members: []}, entries: [entry]
+		, domainId: id, prefix: "lb_rust_host_" + id
+	};
+	const emit = params => rustHostFacade({...pkg, api: {declarations: [{...d, parameters: params}], assurance: []}});
+	const generated = emit(parameters);
+	assert.ok(generated.includes("/// Combine two readings."));
+	assert.ok(generated.includes("let (v0,v1,v2,v3,v4,v5,)=(v1,v0,box__2,box_,self_,scratch,);"));
+	assert.ok(rustHostFacade(pkg).includes("combine(&self,v0:u32,v1:u32"));
+	assert.throws(() => emit(parameters.slice(1)), /signature differs/u);
+});
+
 const selection = {hostModule: "LeanBridge.Host.Python", exportModules: ["Workshop"], nativeEffectPolicy: "native-host-io-v1"};
 const record = {
 	kind: "host-record", module: "Workshop"

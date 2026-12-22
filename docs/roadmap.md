@@ -101,6 +101,10 @@ Rust’s [task guide](consume/rust.md#where-to-handle-an-error) distinguishes
 a task that never started from one that finished and returned an error
 as its result. The same distinction appears in the generated Rustdoc.
 
+The [Rust object example](consume/rust.md#let-lean-call-your-rust-objects)
+shows why names matter when two arguments have the same type. One meter
+receives the call, and the returned dial keeps the other meter alive.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

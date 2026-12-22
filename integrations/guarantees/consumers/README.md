@@ -269,6 +269,31 @@ It creates a new consumer lockfile because Cargo can replay a lockfile
 that contains a yanked crate even when a new project can’t select it.
 Compare the [recorded results](rust-delivery-evidence.json).
 
+## Check Rust object bindings
+
+Use the Rust toolchain and Cargo cache described above. Run the two
+profiles separately so their results go to different directories.
+
+```sh
+out="$PWD/build/rust-objects"
+test_file=tests/helpers/rust-host-packages.mjs
+LEAN_BRIDGE_RUST_HOST_DOCS_OUTPUT="$out/sync" \
+LEAN_BRIDGE_RUST_HOST_ERROR_OUTPUT="$out/sync-execution" \
+node --test --test-name-pattern='Rust host' "$test_file"
+LEAN_BRIDGE_RUST_HOST_DOCS_OUTPUT="$out/workers" \
+LEAN_BRIDGE_RUST_WORKER_OBJECT_OUTPUT="$out/worker-execution" \
+node --test --test-name-pattern='Rust worker' "$test_file"
+```
+
+Each test builds ordinary and reviewed Workshop packages and installs
+them alongside a second package that uses the same runtime. It checks
+every public Lean method on `Binding` in the installed Rustdoc. The
+[Rust guide](../../../docs/consume/rust.md#let-lean-call-your-rust-objects)
+provides the code that runs against the application’s meter and dial.
+The worker package also runs the example that awaits a callback and
+pulls one item from a stream. Compare the receipt hashes and method
+counts with the [recorded results](rust-host-evidence.json).
+
 ## Check intervals in Java and Kotlin
 
 Use JDK 22, Kotlin 2.2.0, and Maven. Set `LEAN_BRIDGE_CONSUMER_MAVEN_FEED`

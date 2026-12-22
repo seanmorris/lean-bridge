@@ -1,0 +1,174 @@
+[
+  {
+    "identitySha256": "6318ed4d391e17e0ac07b5219eb4ca0935abc74d941ef104d09ad312f2aa90a0",
+    "methods": 17,
+    "releases": [
+      {
+        "bindingIr": "a34b73951a5516463b4d6301b1d6ac27b1800a4927355f4f7a86879499e363ca",
+        "component": "d85c17007ba3d1c8cd602b10435f5d3f35ccb0aabbff7f06627c7a695fdce6ca",
+        "name": "ordinary",
+        "receipt": "ecde0a2077f8c436f99c2228a6fb8c73ec652d75dcb9b83c9a5b26bf216a068a",
+        "reviewed": null,
+        "runtime": "0268ea5d14bf07feaee87739372b0bbb30c66d063b981bdd53a94ac49d0c982d",
+        "source": "9f980c6c02ca2ff1fe0ebaef81bea66562dc81d0398d25e95e067f751b0eaab4"
+      },
+      {
+        "bindingIr": "fe9c912264e4f2ecb2aad8996a64680e547b00d1f53f237725c2c1e812693738",
+        "component": "03cafa4f41cf1f91745a8b5bb34cc26f171c8db689b8ffb426c29b01b23efcc1",
+        "name": "peer",
+        "receipt": "483e12bd7b2d1d3f5e98bc19d70c361927dc53bc26863c8215bd5abaddec844b",
+        "reviewed": null,
+        "runtime": "0268ea5d14bf07feaee87739372b0bbb30c66d063b981bdd53a94ac49d0c982d",
+        "source": "88bfb7e96a6e59d29d85fc124c6d84cd20ea561fd457cefe31fe8a3fc7d593f2"
+      }
+    ],
+    "route": "ordinary",
+    "workers": false,
+    "executions": [
+      {
+        "mode": "policy-forward",
+        "observation": "error policy: sole owner 23->42; drops 1; caught nested panic; reads 1,1"
+      },
+      {
+        "mode": "policy-reverse",
+        "observation": "error policy: sole owner 23->42; drops 1; caught nested panic; reads 1,1"
+      }
+    ],
+    "consumerSha256": "8dc3f7f7cba257ca418f225093418ba2077e97a3bf577034dca7230b64ddc180"
+  },
+  {
+    "identitySha256": "6318ed4d391e17e0ac07b5219eb4ca0935abc74d941ef104d09ad312f2aa90a0",
+    "methods": 17,
+    "releases": [
+      {
+        "bindingIr": "a34b73951a5516463b4d6301b1d6ac27b1800a4927355f4f7a86879499e363ca",
+        "component": "6a21a016f96f314f050b17a8c957a8023406e335dea5d8a95b1a27c814513007",
+        "name": "reviewed",
+        "receipt": "2ef3ebdb9eb0ebe411d7f93518811d79315b0be097bdd4a234be16e566c93b21",
+        "reviewed": "9c55961db54034745cdd77d6e2d944c318558e0b77f6b4d490993bcac1f21b26",
+        "runtime": "0268ea5d14bf07feaee87739372b0bbb30c66d063b981bdd53a94ac49d0c982d",
+        "source": "2e643df3949832bb68dd8dd57fb769850a5a3f54f8a31fcc51cd5871e5aad8b6"
+      },
+      {
+        "bindingIr": "fe9c912264e4f2ecb2aad8996a64680e547b00d1f53f237725c2c1e812693738",
+        "component": "03cafa4f41cf1f91745a8b5bb34cc26f171c8db689b8ffb426c29b01b23efcc1",
+        "name": "peer",
+        "receipt": "483e12bd7b2d1d3f5e98bc19d70c361927dc53bc26863c8215bd5abaddec844b",
+        "reviewed": null,
+        "runtime": "0268ea5d14bf07feaee87739372b0bbb30c66d063b981bdd53a94ac49d0c982d",
+        "source": "88bfb7e96a6e59d29d85fc124c6d84cd20ea561fd457cefe31fe8a3fc7d593f2"
+      }
+    ],
+    "route": "reviewed",
+    "workers": false,
+    "executions": [
+      {
+        "mode": "policy-forward",
+        "observation": "error policy: sole owner 23->42; drops 1; caught nested panic; reads 1,1"
+      },
+      {
+        "mode": "policy-reverse",
+        "observation": "error policy: sole owner 23->42; drops 1; caught nested panic; reads 1,1"
+      }
+    ],
+    "consumerSha256": "8dc3f7f7cba257ca418f225093418ba2077e97a3bf577034dca7230b64ddc180"
+  },
+  {
+    "identitySha256": "6318ed4d391e17e0ac07b5219eb4ca0935abc74d941ef104d09ad312f2aa90a0",
+    "methods": 33,
+    "releases": [
+      {
+        "bindingIr": "b6ef2b292ce7ef45081a007523cbb756cbb1ac2e43ae25eeea871e1565bd907c",
+        "component": "60a4b62130837106d7c3502c96d460d13ac7360d37d0cfb526a422857b0bee6c",
+        "name": "ordinary",
+        "owner": "rust",
+        "receipt": "f2a38592ee891d8351596b07bcf45f5d7721bed85242b77e46318807bec74244",
+        "reviewed": null,
+        "runtime": "0268ea5d14bf07feaee87739372b0bbb30c66d063b981bdd53a94ac49d0c982d",
+        "source": "24c2204a2de311f7ac423daf4778f4ce590b25775a3315d424760c947885118f"
+      },
+      {
+        "bindingIr": "d5fe3e9010e7350949bccdfd218c17b74b236ba636fc7f876b7f094e4d7a9151",
+        "component": "056429b1a619d695d489cc543eb86b207c3a37c3eb6b288bbf3a8437a7853269",
+        "name": "peer",
+        "owner": "rust",
+        "receipt": "01a1898baa6ab7a05feb5d6f64950777091eefeeb416c78677aeea3bb915dadf",
+        "reviewed": null,
+        "runtime": "0268ea5d14bf07feaee87739372b0bbb30c66d063b981bdd53a94ac49d0c982d",
+        "source": "83e53e16c12ebdbdc9840e1a7280559e8cd96e5903a125f49b8399fc8313b0d0"
+      }
+    ],
+    "route": "ordinary",
+    "workerSha256": "091b1dd12bb9df4449b13d58422050816f41e8538ccab9ca7c2487fd5bbb4326",
+    "workers": true,
+    "executions": [
+      {
+        "mode": "workers",
+        "observations": [
+          "object positions: immediate Box identity; callback received Box and returned the original Dial",
+          "worker checks passed: exact identity, errors, reentry, cancellation, wake and cleanup"
+        ]
+      },
+      {
+        "mode": "panic-worker",
+        "observations": [
+          "worker checks passed: panic retirement and cleanup"
+        ]
+      }
+    ],
+    "sources": {
+      "effects.rs": "23f6876d593862df89af30f372297c0e8a3f2b05fd8aaf9e735998df376e343f",
+      "main.rs": "c4dd2a6a415ac6a4a689a06df32c373a279b3d38509ed1588b55d83e6a37709a",
+      "synchronous.rs": "8dc3f7f7cba257ca418f225093418ba2077e97a3bf577034dca7230b64ddc180"
+    }
+  },
+  {
+    "identitySha256": "6318ed4d391e17e0ac07b5219eb4ca0935abc74d941ef104d09ad312f2aa90a0",
+    "methods": 33,
+    "releases": [
+      {
+        "bindingIr": "b6ef2b292ce7ef45081a007523cbb756cbb1ac2e43ae25eeea871e1565bd907c",
+        "component": "88a9938c747b5911faf2cc070bfee2079d6a98ba1644c93684aa6fefa5853a01",
+        "name": "reviewed",
+        "owner": "rust",
+        "receipt": "fba01139915349c48c4a0f751882e84d63107f26339879b03c30d3b33e123208",
+        "reviewed": "c458f8475c13e9ac06563e8637700a40067d3b6546214371d84be0f19e6df288",
+        "runtime": "0268ea5d14bf07feaee87739372b0bbb30c66d063b981bdd53a94ac49d0c982d",
+        "source": "71d9c80775900d093099801a845be2aab91ff550452165aaaec359f31e93e6d3"
+      },
+      {
+        "bindingIr": "d5fe3e9010e7350949bccdfd218c17b74b236ba636fc7f876b7f094e4d7a9151",
+        "component": "056429b1a619d695d489cc543eb86b207c3a37c3eb6b288bbf3a8437a7853269",
+        "name": "peer",
+        "owner": "rust",
+        "receipt": "01a1898baa6ab7a05feb5d6f64950777091eefeeb416c78677aeea3bb915dadf",
+        "reviewed": null,
+        "runtime": "0268ea5d14bf07feaee87739372b0bbb30c66d063b981bdd53a94ac49d0c982d",
+        "source": "83e53e16c12ebdbdc9840e1a7280559e8cd96e5903a125f49b8399fc8313b0d0"
+      }
+    ],
+    "route": "reviewed",
+    "workerSha256": "091b1dd12bb9df4449b13d58422050816f41e8538ccab9ca7c2487fd5bbb4326",
+    "workers": true,
+    "executions": [
+      {
+        "mode": "workers",
+        "observations": [
+          "object positions: immediate Box identity; callback received Box and returned the original Dial",
+          "worker checks passed: exact identity, errors, reentry, cancellation, wake and cleanup"
+        ]
+      },
+      {
+        "mode": "panic-worker",
+        "observations": [
+          "worker checks passed: panic retirement and cleanup"
+        ]
+      }
+    ],
+    "sources": {
+      "effects.rs": "23f6876d593862df89af30f372297c0e8a3f2b05fd8aaf9e735998df376e343f",
+      "main.rs": "c4dd2a6a415ac6a4a689a06df32c373a279b3d38509ed1588b55d83e6a37709a",
+      "synchronous.rs": "8dc3f7f7cba257ca418f225093418ba2077e97a3bf577034dca7230b64ddc180"
+    }
+  }
+]

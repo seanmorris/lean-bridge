@@ -25,10 +25,15 @@ for(const n of [8, 16, 32, 64])
 	for(const [p, r] of [["u", "u"], ["", "i"]]) widths[p + "int" + n] = [r + n, r + n];
 const quote = JSON.stringify;
 
-// The public declaration carries reviewed prose. Only the compiled entry can
-// tell us whether errors arrive on the initial call, on await, or on a pull.
-const taskDocs = (options, declaration, e) => {
-	const args = e.parameters.map(p => ident(p.name));
+/**
+ * Explain when a call can fail and who owns the values it returns.
+ *
+ * @param options - Release model and delivery policies.
+ * @param declaration - Public signature with reviewed prose.
+ * @param e - Compiled entry with the actual error and delivery modes.
+ * @param args - Escaped names from the generated Rust signature.
+ */
+export const rustEntryDocs = (options, declaration, e, args = e.parameters.map(p => ident(p.name))) => {
 	if(!declaration || declaration.name !== e.name || declaration.parameters.length !== args.length
 		|| declaration.parameters.some((p, i) => p.name !== e.parameters[i].name))
 		throw new TypeError("Rust task signature differs from the public declaration: " + e.declaration);
@@ -57,13 +62,20 @@ const taskDocs = (options, declaration, e) => {
 	else if(!e.delivery)
 	{
 		lines.push("Call this function on the main thread. It finishes before returning, so there is no future to await.");
-		if(e.effect === "EIO") lines.push((options.synchronousIO ? "CallError::Declared" : "Error::Start") + " contains the error value that Lean threw.");
-		if(e.effect === "IO") lines.push((options.synchronousIO ? "CallError::Io" : "Fault::Io") + " contains the Lean error message.");
+		const error = options.hostObjects ? "HostCallError" : options.synchronousIO ? "CallError" : null;
+		if(e.effect === "EIO") lines.push((error ? error + "::Declared" : "Error::Start") + " contains the error value that Lean threw.");
+		if(e.effect === "IO") lines.push((error ? error + "::Io" : "Fault::Io") + " contains the Lean error message.");
 	}
 	if(e.result.constructor === "result") lines.push("Lean returns Except as a nested Result. An inner Err is data, not a failure of the call.");
 	for(const [i, p] of e.parameters.entries())
 		if(p.type.kind === "named") lines.push("This call borrows " + args[i] + ". You keep the handle.");
-	if(e.result.kind === "named") lines.push("Use try_clone() for another handle to the same object. Close or drop each handle separately.");
+	if(options.hostObjects)
+	{
+		if(e.delivery) lines.push("Keep the binding open until you finish. Closing it cancels outstanding work.");
+		if(e.result.kind === "named") lines.push("Keep the returned HostRef to keep the object and any parent it borrows from alive.");
+		if(e.result.kind === "io-closure") lines.push("Call the returned function on the binding thread. Closing the binding also closes the function.");
+	}
+	else if(e.result.kind === "named") lines.push("Use try_clone() for another handle to the same object. Close or drop each handle separately.");
 	if(lines.length && lines.at(-1)) lines.push("");
 	lines.push("Lean: " + e.declaration + ".");
 	return lines.map(rustDoc).join("\n");
@@ -157,7 +169,7 @@ export const generateRustTaskSources = async options => {
 	const declarations = new Map(options.api?.declarations.map(d => [d.source.declaration, d]));
 	for(const [i, e] of entries.entries())
 	{
-		const docs = options.api && taskDocs(options, declarations.get(e.declaration), e);
+		const docs = options.api && rustEntryDocs(options, declarations.get(e.declaration), e);
 		if(retainedTask(e))
 		{
 			const name = ident(e.name);
