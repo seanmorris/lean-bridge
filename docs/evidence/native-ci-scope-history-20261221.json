@@ -729,7 +729,7 @@
       "previousSha256": "e077a6cb213ae1bc123949b7fe7f6046b1a7985f8b5bba6bb15bac8f7e457c55"
     },
     {
-      "currentSha256": "a13a322f82f73a2ab2009b885c9528412f0d844a06f1c573b1d0fa3c103d18c4",
+      "currentSha256": "3b9ffc7fb4c84d764e19e303e7bd1bf755b5beaec532c2e3825494068f2cece2",
       "edits": [
         {
           "current": "### Verify the handoff\n",
@@ -772,19 +772,24 @@
           "start": 115008
         },
         {
+          "current": "If an effect creates a ticket or another resource, release it with `dispose()` in that effect’s cleanup. For example, when a user edits a form, a result for the old inputs might arrive after the new ones. Ignore that result and release its ticket. Calling `close()` instead can shut down a component that another part of the page still uses.\n\n",
+          "previous": "",
+          "start": 115986
+        },
+        {
           "current": "### Configure the React build\n",
           "previous": "#### Configure the React build\n",
-          "start": 116807
+          "start": 117150
         },
         {
           "current": "### Send inputs and return results\n",
           "previous": "#### Send inputs and return results\n",
-          "start": 117840
+          "start": 118183
         },
         {
           "current": "### Terminate the worker with its owner\n",
           "previous": "#### Terminate the worker with its owner\n",
-          "start": 119561
+          "start": 119904
         }
       ],
       "path": "docs/javascript-typescript.md",

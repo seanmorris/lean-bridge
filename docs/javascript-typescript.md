@@ -1555,6 +1555,8 @@ export function LeanSum() {
 
 React development StrictMode runs an extra effect setup and cleanup. ESM shares the import across those effects; the retired effect skips its update. The cleanup flag does not cancel initialization or a synchronous Lean call. The runtime remains available to other consumers in the page.
 
+If an effect creates a ticket or another resource, release it with `dispose()` in that effect’s cleanup. For example, when a user edits a form, a result for the old inputs might arrive after the new ones. Ignore that result and release its ticket. Calling `close()` instead can shut down a component that another part of the page still uses.
+
 For a threaded package, a task *can* be canceled. Keep its original return
 value in a ref before awaiting it; the promise returned by `.then()` is not
 the cancelable handle. If the component owns the work, call `cancel()` from

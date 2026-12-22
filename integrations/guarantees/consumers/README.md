@@ -49,4 +49,12 @@ Each case loads a new page in Chromium, Firefox, and WebKit. An import map point
 
 [Browser results](browser-evidence.json) record the engines, versions, component archives, rejection outcomes, and shared runtime. A number or a `TypeError` for an ownership conflict is distinct from an interval constructor’s named validation error.
 
+### React
+
+```sh
+node "$clients/browser.mjs" "$out" react
+```
+
+The [React component](react.mjs) deliberately finishes one request after a newer one and another after unmount. Both completions must be ignored. It also checks rejection, recovery, and remount. The [results](react-evidence.json) count effect cleanups and released tickets. Cancellation here means skipping a pending update, not interrupting a synchronous Lean call.
+
 [Recorded results](node-evidence.json) identify the archives, receipts, declarations, checks, and Lean evidence used in this run. The components were built with pinned local Lean and Emscripten through the test transport. This run checks installed behavior, not isolation in Nix or Docker. Compare the identities from your own build; changing the toolchain or source can change the hashes.

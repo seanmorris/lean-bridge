@@ -2,13 +2,30 @@
 import assert from "node:assert/strict";
 import { readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { chromium, firefox, webkit } from "playwright";
+import { build } from "vite";
 import { sha256 } from "../../../src/capsule/node.mjs";
 
 const root = resolve(process.argv[2]), origin = "http://localhost";
 const read = async path => JSON.parse(await readFile(path, "utf8"));
 const report = await read(join(root, "node-javascript.json"));
-const calls = await readFile(new URL("web-calls.mjs", import.meta.url));
+const profile = process.argv[3] ?? "javascript";
+assert.ok(["javascript", "react"].includes(profile));
+const entry = new URL(profile === "react" ? "react.mjs" : "web-calls.mjs", import.meta.url);
+const source = await readFile(entry);
+let calls = source;
+if(profile === "react")
+{
+	const [chunk] = await build({ configFile: false, logLevel: "error"
+		, define: { "process.env.NODE_ENV": JSON.stringify("production") }
+		, build: { write: false
+			, lib: { entry: fileURLToPath(entry), formats: ["es"] }
+		}
+	});
+	assert.equal(chunk.output.length, 1);
+	calls = Buffer.from(chunk.output[0].code);
+}
 const runs = [], failures = [];
 
 /**
@@ -67,7 +84,8 @@ async function exercise(page, item)
 	assert.deepEqual(failed, []);
 	assert.ok([...wasm].some(path => path.startsWith(coordinate + "/")));
 	assert.ok([...wasm].some(path => path.startsWith("@lean-bridge/runtime/")));
-	return { route, coordinate, componentSha256: item.componentSha256, rejection };
+	return { route, coordinate, componentSha256: item.componentSha256
+		, ...profile === "react" ? rejection : { rejection } };
 }
 
 const expected = ["intervals", "callbacksubtypes", "@owned/borrow", "@owned/transfer"];
@@ -99,5 +117,5 @@ for(const engine of [chromium, firefox, webkit])
 	{ await browser.close(); }
 }
 assert.deepEqual(failures, []);
-const evidence = { runtimeSha256: report.runtimeSha256, checksSha256: sha256(calls), runs };
-await writeFile(join(root, "browser-javascript.json"), JSON.stringify(evidence, null, 2) + "\n");
+const evidence = { runtimeSha256: report.runtimeSha256, checksSha256: sha256(source), runs };
+await writeFile(join(root, "browser-" + profile + ".json"), JSON.stringify(evidence, null, 2) + "\n");
