@@ -86,6 +86,7 @@ test("ordinary component evidence signs, publishes, resumes, and rejects byte or
 	await writeFile(join(project, "lean-bridge.exports.json"), canonicalJson({
 		schemaVersion: 1
 		, package: packageMetadataFixture("signed")
+		, arities: { "OnboardingSmall.add": 2 }
 		, targets: { npm: { name: "@example/verified-math", version: "2.3.4-beta.1" } }
 	}));
 	await execute("git", ["init", "--quiet"], { cwd: project });
@@ -158,6 +159,13 @@ test("ordinary component evidence signs, publishes, resumes, and rejects byte or
 			, () => {
 			const configuration = JSON.parse(retained.get(configurationPath));
 			configuration.package.description = "Substituted description";
+			return writeFile(configurationPath, canonicalJson(configuration));
+			}
+			, /export configuration differs from the captured source bytes/]
+		, ["changed export arity"
+			, () => {
+			const configuration = JSON.parse(retained.get(configurationPath));
+			configuration.arities["OnboardingSmall.add"] = 1;
 			return writeFile(configurationPath, canonicalJson(configuration));
 			}
 			, /export configuration differs from the captured source bytes/]
