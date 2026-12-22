@@ -1,0 +1,116 @@
+[
+  {
+    "name": "borrow",
+    "route": "ordinary",
+    "receiptSha256": "e84377abd518ad15cba0153ee57a6504807b690d134d9f7ca80527f0c87e93c4",
+    "archives": [
+      {
+        "bytes": 91185,
+        "path": "packages/php-wasm/archives/example-borrow-1.0.0-php-wasm.zip",
+        "sha256": "6a155cb2c456b3c0b45314ff3cf3426f9038befe97ea9fe92b842f4b874598b5"
+      },
+      {
+        "bytes": 234598,
+        "path": "packages/php-wasm/archives/example-borrow-1.0.0.tgz",
+        "sha256": "d8aea3d9b972275167cc153e9c4929c87ce6399e1a4cd8c98a7a1a7927e8d0f0"
+      },
+      {
+        "bytes": 1661058,
+        "path": "packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.c93cdbe80111c6037b8bec315879bc3563a3bff22dd6eeb249763d46e95ff420.tgz",
+        "sha256": "a66d944cb2e2070eae0903db4fea7f50202d2b465e009407113b76f876b46761"
+      }
+    ],
+    "bindingIrSha256": "0eb4533762017618295e30611b84938c9f18657eb957b9ab03e6e018f446422f",
+    "apiSha256": "df5a2d87cd6623bf72e9bc21a6efe1898dfca49cceecf705b4a22baf79ce0105",
+    "host": "96cf2f53b47f2890d6b1046bec811d74500fee6a74611a2c4d8a9114e7664250",
+    "chromium": "156.0.8078.149",
+    "browserSha256": "0546d4595bc204943a98b259cde55f663bbb79e0c5337df93eceff62f7c167e0",
+    "sources": {
+      "weak": "8c8f9ab9512e8554c5fd3f8035e60df27da1249b7c2d66aea38c5f50d321a180",
+      "strict": "9d42b59c48df99192380809f2d988a7ff7df00df53021106585ba1bf1bef9ac0"
+    },
+    "composerEntrySha256": "8b6c4debca839f168aa1ebdd9b72d2fe54e0ebddbabb4e2fd81f7eb9ef1be459",
+    "driverSha256": "e881e52e87a80cb844c6482670b36c98269d6fb79920f39b56b0ce8e2d1d7d78",
+    "calls": [
+      "node/embedded/startup/weak",
+      "node/embedded/startup/strict",
+      "node/embedded/lazy/weak",
+      "node/embedded/lazy/strict",
+      "node/composer/startup/weak",
+      "node/composer/startup/strict",
+      "node/composer/lazy/weak",
+      "node/composer/lazy/strict",
+      "chromium/bundled/startup/weak",
+      "chromium/bundled/startup/strict",
+      "chromium/bundled/lazy/weak",
+      "chromium/bundled/lazy/strict",
+      "chromium/composer/startup/weak",
+      "chromium/composer/startup/strict",
+      "chromium/composer/lazy/weak",
+      "chromium/composer/lazy/strict"
+    ],
+    "observation": {
+      "php": "8.4.1",
+      "operation": "transfer_ticket",
+      "parameter": "value",
+      "serial": "42"
+    }
+  },
+  {
+    "name": "borrow",
+    "route": "reviewed",
+    "receiptSha256": "14daa2725e97e21cef85fc1bce4aceeb5845dbcf50e5a403f1b9fabbe6459e5b",
+    "archives": [
+      {
+        "bytes": 93579,
+        "path": "packages/php-wasm/archives/example-borrow-1.0.0-php-wasm.zip",
+        "sha256": "34b7c465fc9d3828f830751c28fca4221859ce6189508a43dbcd10512f462503"
+      },
+      {
+        "bytes": 240220,
+        "path": "packages/php-wasm/archives/example-borrow-1.0.0.tgz",
+        "sha256": "d0ed4459bba8f2986238bb19addce6325c322a0914b2c6649658a82d1af9054b"
+      },
+      {
+        "bytes": 1661058,
+        "path": "packages/php-wasm/archives/lean-bridge-php-wasm-copied-runtime-0.0.0-copied1.c93cdbe80111c6037b8bec315879bc3563a3bff22dd6eeb249763d46e95ff420.tgz",
+        "sha256": "a66d944cb2e2070eae0903db4fea7f50202d2b465e009407113b76f876b46761"
+      }
+    ],
+    "bindingIrSha256": "04c8ace382ba74fc3b4b416e134609a0e9b671d3be32dd1c1ce8d62e817da9f7",
+    "apiSha256": "ecebcd61b2d4e35a6ca8856b454ed1902ab2121f9e377721715c3025dc150de4",
+    "host": "96cf2f53b47f2890d6b1046bec811d74500fee6a74611a2c4d8a9114e7664250",
+    "chromium": "156.0.8078.149",
+    "browserSha256": "0546d4595bc204943a98b259cde55f663bbb79e0c5337df93eceff62f7c167e0",
+    "sources": {
+      "weak": "b839c55e07872ebce7079b3a6cd71d112efdb83248bcdbb4ecbf7cf69d5c23ab",
+      "strict": "46e65f4039c6a84214d7c7c35760006fce46648da3180deb5afcaea4d7618184"
+    },
+    "composerEntrySha256": "8b6c4debca839f168aa1ebdd9b72d2fe54e0ebddbabb4e2fd81f7eb9ef1be459",
+    "driverSha256": "e881e52e87a80cb844c6482670b36c98269d6fb79920f39b56b0ce8e2d1d7d78",
+    "calls": [
+      "node/embedded/startup/weak",
+      "node/embedded/startup/strict",
+      "node/embedded/lazy/weak",
+      "node/embedded/lazy/strict",
+      "node/composer/startup/weak",
+      "node/composer/startup/strict",
+      "node/composer/lazy/weak",
+      "node/composer/lazy/strict",
+      "chromium/bundled/startup/weak",
+      "chromium/bundled/startup/strict",
+      "chromium/bundled/lazy/weak",
+      "chromium/bundled/lazy/strict",
+      "chromium/composer/startup/weak",
+      "chromium/composer/startup/strict",
+      "chromium/composer/lazy/weak",
+      "chromium/composer/lazy/strict"
+    ],
+    "observation": {
+      "php": "8.4.1",
+      "operation": "transfer_ticket",
+      "parameter": "owner0",
+      "serial": "42"
+    }
+  }
+]

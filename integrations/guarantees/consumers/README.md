@@ -168,8 +168,12 @@ The [interval results](php-wasm-intervals-evidence.json) identify the package,
 caller, and nested rejection path for each author route. This example uses
 copied values. Don’t assume recursive graphs or packages that also export
 callbacks include the same checked factories.
+
 The [ownership client](php-ownership.php) checks which ticket is still usable
-after a failed transfer, a successful transfer, and cleanup.
+after a failed transfer, a successful transfer, and cleanup. Compare the
+[borrowing results](php-wasm-borrow-evidence.json) with the
+[transfer results](php-wasm-transfer-evidence.json). The parameter names
+come from the public API of each package, not the internal argument slots.
 
 ## Run the npm packages in a browser
 

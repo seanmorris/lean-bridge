@@ -59,6 +59,8 @@ try
 		...options, consumer, handoff: root, receipt, packageSet
 		, clean: copiedCleanEnvironment, fixture: { settings, source, request }
 	});
+	assert.equal(run.component.pointerBits, 32);
+	assert.equal(Object.hasOwn(run.component.sourceIdentity, "reviewedBindingIr"), route === "reviewed");
 	// Repeat the browser checks with the real Composer vendor tree instead
 	// of the embedded PHP library. Only the browser entry point changes.
 	const deployment = join(consumer, "relocated");
@@ -69,8 +71,12 @@ try
 	const browser = await browserPhpWasmCorpus({ ...options, deployment });
 	assert.equal(browser.executableSha256, run.browserSha256);
 	const calls = [...run.executions, ...browser.executions.map(call => ({ ...call, arrangement: "composer" }))];
-	assert.equal(calls.length, 16);
-	assert.equal(new Set(calls.map(call => [call.realm, call.arrangement, call.loading, call.mode].join("/"))).size, 16);
+	const contexts = calls.map(call => [call.realm, call.arrangement, call.loading, call.mode].join("/"));
+	assert.equal(contexts.length, 16);
+	for(const host of ["node/embedded", "node/composer", "chromium/bundled", "chromium/composer"])
+	for(const loading of ["startup", "lazy"])
+	for(const mode of ["weak", "strict"])
+		assert.ok(contexts.includes([host, loading, mode].join("/")));
 	for(const { observation, phases, loading } of calls)
 	{
 		assert.deepEqual(observation, calls[0].observation);
@@ -87,7 +93,7 @@ try
 		, chromium: run.browserVersion, browserSha256: run.browserSha256
 		, sources: run.consumerSources
 		, composerEntrySha256: sha256(entry), driverSha256: run.driverSha256
-		, calls: calls.map(call => [call.realm, call.arrangement, call.loading, call.mode].join("/"))
+		, calls: contexts
 		, observation: calls[0].observation
 	}, null, 2));
 }
