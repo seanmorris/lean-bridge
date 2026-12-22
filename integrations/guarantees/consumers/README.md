@@ -942,6 +942,23 @@ Compare the [installed results](perl-intervals-evidence.json). These local
 Linux x86-64 builds used `LEAN_BRIDGE_PERL_TEST_GLIBC_FLOOR=2.36` to test on
 glibc 2.36. This test setting does not change the release default of 2.38.
 
+## Check fixed and variable limits in Perl
+
+Using the same Perl interpreters and a fresh directory, run:
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/perl-bounds
+node "$clients/build.mjs" "$out" cpan bounds
+node "$clients/cpan.mjs" "$out" both bounds
+```
+
+The [caller](bounds.pl) tries the last valid seat and the first invalid one
+in rows of different sizes, including a row with no seats. It checks the
+argument names in the error and verifies that editing the row size after
+validation doesn’t change the saved copy. Compare the
+[installed results](perl-bounds-evidence.json).
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

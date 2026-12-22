@@ -258,6 +258,8 @@ without loading the native extension.
 The [Perl interval example](consume/perl.md#check-an-interval-before-using-it)
 shows how to find a rejected endpoint in a nested array and reuse checked
 inputs after editing the original data.
+The [seat index example](consume/perl.md#check-a-seat-index) shows how to
+identify the argument that sets a limit.
 
 ### Type conversions
 

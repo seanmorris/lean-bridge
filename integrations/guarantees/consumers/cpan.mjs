@@ -12,22 +12,30 @@ import { copiedCleanEnvironment, runCopied } from "../../../tests/helpers/copied
 const interpreters = JSON.parse(process.env.LEAN_BRIDGE_PERLS);
 assert.equal(interpreters.length, checkedRecordPerlConfigurations.length);
 const rows = [];
+const name = process.argv[4] ?? "intervals";
+assert.ok(["intervals", "bounds"].includes(name));
+const bounds = name === "bounds";
+const moduleName = bounds ? "Bounds" : "Intervals";
+const title = bounds ? "Check a seat index" : "Check an interval before using it";
 const guide = (await readFile("docs/consume/perl.md", "utf8"))
-	.split("### Check an interval before using it\n")[1].split("\n### ")[0]
+	.split("### " + title + "\n")[1].split("\n### ")[0]
 	.split("\x60\x60\x60perl\n").slice(1).map(block => block.split("\x60\x60\x60")[0]);
-assert.equal(guide.length, 2);
-for(const route of process.argv[3] ? [process.argv[3]] : ["ordinary", "reviewed"])
+assert.equal(guide.length, bounds ? 1 : 2);
+for(const route of process.argv[3] && process.argv[3] !== "both" ? [process.argv[3]] : ["ordinary", "reviewed"])
 {
 	assert.ok(["ordinary", "reviewed"].includes(route));
-	const release = resolve(process.argv[2], route, "intervals", "release");
+	const release = resolve(process.argv[2], route, name, "release");
 	const { receipt } = await readVerifiedPackageSetReceipt({ receiptPath: join(release, "package-set-receipt.json") });
 	const archives = ["runtime", "component"].map(role => {
 		const pkg = receipt.packages.find(p => p.role === role && p.ecosystem === "cpan");
 		assert.equal(pkg.artifacts.length, 1);
 		return pkg.artifacts[0];
 	});
-	const caller = await readFile(new URL("intervals.pl", import.meta.url), "utf8");
-	const slot = route === "reviewed" ? "interval" : "value";
+	const caller = await readFile(new URL(name + ".pl", import.meta.url), "utf8");
+	const slots = bounds ? route === "reviewed"
+		? ["seatCount", "seatIndex", "dayIndex", "rowSize", "position"]
+		: ["seats", "index", "weekday", "seats", "offset"]
+		: [route === "reviewed" ? "interval" : "value"];
 	for(const [index, perl] of interpreters.entries())
 	{
 		const root = await mkdtemp(join(tmpdir(), "cpan-consumer-"));
@@ -51,20 +59,32 @@ for(const route of process.argv[3] ? [process.argv[3]] : ["ordinary", "reviewed"
 				assert.equal(stderr, "");
 				return stdout.trim();
 			};
-			const pm = await run(["-MLeanBridge::Intervals", "-e", 'print $INC{"LeanBridge/Intervals.pm"}']);
+			const pm = await run(["-MLeanBridge::" + moduleName, "-e", `print $INC{"LeanBridge/${moduleName}.pm"}`]);
 			assert.ok(pm.startsWith(moved + "/"));
 			const pod = await run(["-CO", "-MPod::Simple::Text", "-e", "Pod::Simple::Text->new->parse_file(shift)", pm]);
-			assert.ok(pod.includes("width($" + slot + ")"));
-			assert.ok(pod.includes("Building " + slot + " with Intervals.make"));
-			for(const theorem of ["ordered", "accepts", "keeps", "distance"]) assert.ok(pod.includes("Intervals." + theorem));
-			const tap = await run(["-e", caller, slot]);
+			if(bounds)
+			{
+				assert.ok(pod.includes("seat($" + slots[0] + ", $" + slots[1] + ")"));
+				assert.ok(pod.includes(slots[1] + " is below " + slots[0]));
+				assert.ok(pod.includes(slots[2] + " is below 7"));
+			}
+			else
+			{
+				assert.ok(pod.includes("width($" + slots[0] + ")"));
+				assert.ok(pod.includes("Building " + slots[0] + " with Intervals.make"));
+				for(const theorem of ["ordered", "accepts", "keeps", "distance"]) assert.ok(pod.includes("Intervals." + theorem));
+			}
+			const tap = await run(["-e", caller, ...slots]);
 			assert.doesNotMatch(tap, /^not ok/mu);
-			assert.match(tap, /1\.\.21$/u);
+			assert.match(tap, bounds ? /1\.\.33$/u : /1\.\.21$/u);
 			const output = [];
 			for(const example of guide) output.push(await run(["-e", example]));
-			assert.deepEqual(output, ["7\n17", "interval.reversed: rows.1.0.hi"]);
+			assert.deepEqual(output, bounds ? ["validation.fin\n5"] : ["7\n17", "interval.reversed: rows.1.0.hi"]);
 			rows.push({
-				route, archives, ...probe, slot
+				route
+				, archives
+				, ...probe
+				, ...(bounds ? { slots } : { slot: slots[0] })
 				, podSha256: sha256(pod)
 				, callerSha256: sha256(caller)
 				, tapSha256: sha256(tap)

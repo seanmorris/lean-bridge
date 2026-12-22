@@ -920,6 +920,38 @@ A Lean `Subtype` parameter or result over a primitive base, such as `{ value : S
 
 Ordinary-source packages have [installed checks](../evidence/perl-refinements-20261009.md) for `String`, `Nat`, `Int`, `ByteArray`, and `UInt32` on Perl 5.36.3 and 5.38.2, threaded and unthreaded. These checks include rejection, normalization, recovery, and a full rerun after moving the installed package. Reviewed packages have the separate twelve-export acceptance described above.
 
+### Check a seat index
+
+The Bounds example uses `Fin seats` for a seat index. The first seat
+has index zero. An index of four is too large for a row of four seats,
+but it works in a row of five:
+
+```perl
+use strict;
+use warnings;
+use Math::BigInt;
+use LeanBridge::Bounds;
+
+my $index = Math::BigInt->new(4);
+my ($inputs, $error) = LeanBridge::Bounds::Checked::try_seat(
+    Math::BigInt->new(4), $index
+);
+print $error->code, "\n" if $error;
+my $saved = LeanBridge::Bounds::Checked::check_seat(
+    Math::BigInt->new(5), $index
+);
+print LeanBridge::Bounds::Checked::call_seat($saved), "\n";
+```
+
+The first line prints `validation.fin`. The last prints `5`, the number
+on the seat. To find the argument that sets the limit, read
+`$error->parameters->{boundParameter}`. It's `seats` in the ordinary
+package and `seatCount` in the reviewed one.
+
+For a fixed limit such as `Fin 7`, `try_day` reports the exclusive limit
+as `$error->parameters->{bound}` instead. It’s a decimal string, so even
+a limit larger than a machine integer keeps every digit.
+
 ### Check an interval before using it
 
 An interval has two endpoints. Lean accepts it if the first endpoint is
