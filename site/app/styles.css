@@ -145,13 +145,11 @@ code { overflow-wrap: anywhere; }
 .home-evidence pre { margin: 0; overflow-x: auto; color: var(--site-code-text, #e6edf3); font-size: .9rem; line-height: 1.6; }
 .home-evidence strong { color: var(--mint); }
 .home-evidence .rejected { color: var(--site-syntax-coral, #ff988e); }
-.editor-example { grid-template-columns: minmax(0, 1fr) minmax(0, 540px); gap: 24px 48px; }
-.editor-example .editor-shot { display: block; max-width: 540px; justify-self: center; cursor: zoom-in; }
-.editor-shot img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
-@media (max-width: 1020px) {
-	.home-evidence.editor-example { grid-template-columns: minmax(0, 1fr); }
-}
+/* Keep the call and signature help in view. The full capture includes the graph data. */
+.editor-shot { grid-column: 2 / -1; display: grid; justify-items: center; min-width: 0; overflow: hidden; cursor: zoom-in; background: #1e1e1e; border-radius: 8px; border: 1px solid var(--line); }
+.editor-shot img { display: block; width: 100%; max-width: 540px; height: auto; aspect-ratio: 540 / 304; object-fit: cover; object-position: bottom; }
 @media (max-width: 1060px) {
+	.editor-shot { grid-column: 1 / -1; }
 	.home-evidence { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.home-evidence > div { grid-column: 1 / -1; }
 }

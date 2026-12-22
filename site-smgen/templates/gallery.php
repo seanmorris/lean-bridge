@@ -57,17 +57,6 @@ $guide = static function (string $route) use ($site, $escape, $url) {
 <a href="<?= $url('/docs/verified-data/') ?>">Try a journal entry →</a></li>
 </ul>
 </section>
-<section class="home-evidence editor-example" aria-labelledby="editor-title">
-<div>
-<h2 id="editor-title">Lean documentation in your editor</h2>
-<p>What goes in the third argument? As you type a call to <code>prepare</code>, TypeScript highlights <code>weights</code> and shows the note the author wrote in Lean. The npm package includes this information. You don’t need a Lean plugin.</p>
-<p>Each weight is the cost of one leg of a trip. The direct route from 0 to 2 costs 5. Going through 1 costs less: <code>1 + 2 = 3</code>.</p>
-<p class="concept-links"><a href="<?= $url('/demos/lean-dijkstra/') ?>#use-it">See the Dijkstra example →</a><a href="<?= $url('/docs/consume/javascript-typescript/') ?>#read-the-constraints-in-your-editor">TypeScript editor help →</a></p>
-</div>
-<a class="editor-shot" href="<?= $url('assets/dijkstra-tooltip.png') ?>" target="_blank" rel="noopener noreferrer">
-<img src="<?= $url('assets/dijkstra-tooltip.png') ?>" alt="TypeScript highlights weights in prepare(offsets, targets, weights). The note from ShortestPath.lean says to prepare the graph once and reuse it for multiple queries." width="1080" height="904" loading="lazy" decoding="async">
-</a>
-</section>
 <section class="home-evidence interval-example" aria-labelledby="interval-title">
 <div>
 <h2 id="interval-title">Dependent types reject invalid input</h2>
@@ -123,6 +112,17 @@ theorem bounded (b c i : Nat) :
   Nat.min_le_left _ _
 
 <strong>-- Every base, cap, and attempt.</strong></code></pre></figure>
+</section>
+<section class="home-evidence editor-example" aria-labelledby="editor-title">
+<div>
+<h2 id="editor-title">Lean documentation in your editor</h2>
+<p>What goes in the third argument? As you type a call to <code>prepare</code>, TypeScript highlights <code>weights</code> and shows the note the author wrote in Lean. The npm package includes this information. You don’t need a Lean plugin.</p>
+<p>Each weight is the cost of one leg of a trip. The direct route from 0 to 2 costs 5. Going through 1 costs less: <code>1 + 2 = 3</code>.</p>
+<p class="concept-links"><a href="<?= $url('/demos/lean-dijkstra/') ?>#use-it">See the Dijkstra example →</a><a href="<?= $url('/docs/consume/javascript-typescript/') ?>#read-the-constraints-in-your-editor">TypeScript editor help →</a></p>
+</div>
+<a class="editor-shot" href="<?= $url('assets/dijkstra-tooltip.png') ?>" target="_blank" rel="noopener noreferrer">
+<img src="<?= $url('assets/dijkstra-tooltip.png') ?>" alt="TypeScript highlights weights in prepare(offsets, targets, weights). The note from ShortestPath.lean says to prepare the graph once and reuse it for multiple queries." width="1080" height="904" loading="lazy" decoding="async">
+</a>
 </section>
 <section class="audience-section" aria-labelledby="start-title"><div class="section-heading"><h2 id="start-title">Getting started</h2></div>
 <div class="start-paths">

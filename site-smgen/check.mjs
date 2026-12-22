@@ -82,7 +82,7 @@ try
 		await metadata();
 		assert.equal(await page.locator('.demo-card').count(), featuredDemos.length);
 		assert.equal(await page.locator('section.home-steps .value-steps > li').count(), 3);
-		const shot = page.locator('.editor-shot');
+		const shot = page.locator('.home-proofs + .editor-example .editor-shot');
 		assert.equal(await shot.getAttribute('target'), '_blank');
 		await shot.scrollIntoViewIfNeeded();
 		const dimensions = await shot.locator('img').evaluate(async image => {
