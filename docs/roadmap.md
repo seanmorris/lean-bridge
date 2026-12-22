@@ -279,6 +279,11 @@ shows why a repeated branch is fine, but a circular reference isn't.
 The [Perl worker example](consume/perl.md#keep-a-worker-inside-its-host-binding)
 shows how a callback updates a Perl object and when the host binding
 needs to stay open.
+The [Perl cursor example](consume/perl.md#tell-an-empty-item-from-the-end-of-a-stream)
+distinguishes a single `undef` from the end of a stream.
+The [Perl task example](consume/perl.md#tell-a-failed-task-from-an-error-it-returns)
+shows how to handle a failure to start separately from an error returned
+as data.
 
 ### Type conversions
 

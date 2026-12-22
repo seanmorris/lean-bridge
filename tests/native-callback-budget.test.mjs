@@ -117,6 +117,7 @@ for(const target of ["c","cpp","rust","ruby","dotnet","jvm","php","perl","wit"])
 		const prior=reconcileHostExports({metadata,selection,component}).api;
 		const plain=await emit(prior,selection,wire());
 		assert.doesNotMatch(plain.files.get("Component.xs"),/CallbackAlreadyInvoked/u);
+		assert.match(plain.files.get("lib/LeanBridge/Budget.pm"),/The Future can report a Lean IO error\./u);
 		for(const stale of [undefined,new Map([["Budget.probe",[1]]])])
 			await assert.rejects(emit(api,checked,wire(stale)),/Perl IO wire differs/u);
 		await assert.rejects(emit(prior,selection,wire(onceByDeclaration)),/Perl IO wire differs/u);

@@ -218,7 +218,8 @@ const methodPod = (name, api, m) => {
 	if(m.delivery?.endsWith("iterator")) lines.push("Call C<close> if you stop early.");
 	if(m.once) lines.push("A second callback invocation raises C<CallbackAlreadyInvoked>.");
 	if(m.effect === "EIO") lines.push("Read the declared error with C<payload>.");
-	if(m.taskIO || m.stepIO) lines.push("The Future can report a Lean IO error.");
+	if(d.source.extensions["lean-bridge.dev/task-failure"] === "IO.Error" || m.stepIO)
+		lines.push("The Future can report a Lean IO error.");
 	return lines.join("\n");
 };
 

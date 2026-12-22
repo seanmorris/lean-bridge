@@ -1078,6 +1078,33 @@ the host binding closes. Both packages include the parameter names
 `box` and `visit`. The reviewed package also includes the author's
 description of `relay`. Compare the [installed results](perl-workshop-evidence.json).
 
+## Read immediate and asynchronous results in Perl
+
+Use the four interpreters above. Counting works without an event loop.
+For Timers and Retained, keep the [worker dependencies](#call-a-perl-object-from-a-lean-worker)
+on `PERL5LIB` and set `LEAN_BRIDGE_PERL_TASK_DEPS` as above.
+
+```sh
+clients=integrations/guarantees/consumers
+for example in counting timers retained; do
+    out="build/perl-$example"
+    node "$clients/build.mjs" "$out" cpan "$example"
+    node "$clients/cpan.mjs" "$out" both "$example"
+done
+```
+
+The [Counting client](counting.pl) checks that a single `undef` is an
+item and that a failed pull throws instead of ending the stream.
+The [Timers client](timers.pl) receives the same error text in two ways:
+as an item and as a failed pull. It checks that only the latter closes
+the cursor. Compare the [Counting](perl-counting-evidence.json) and
+[Timers](perl-timers-evidence.json) results.
+
+The [Retained client](../../../tests/fixtures/perl-retained-tasks/installed.t)
+checks that the original Perl exception reaches the caller when Lean
+propagates it. It also checks that callbacks stop when the task loses
+its last owner. Compare the [Retained results](perl-retained-evidence.json).
+
 ## Check intervals in Rust
 
 Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the

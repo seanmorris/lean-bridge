@@ -1,6 +1,6 @@
 /** @file Install both CPAN archives offline and run a caller on each supported Perl. */
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, rename, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { sha256 } from "../../../src/capsule/node.mjs";
@@ -37,7 +37,51 @@ const examples = {
 			assert.ok(flat.includes("Returns a Future. Call get"));
 			assert.ok(flat.includes("an empty list means the stream has ended."));
 			assert.ok(flat.includes("Read the declared error with payload."));
+			assert.ok(flat.includes("The Future can report a Lean IO error."));
 			assert.equal(flat.includes("Pass the box to the Perl callback"), route === "reviewed");
+		}
+	}
+	, counting: {
+		title: "Tell an empty item from the end of a stream", tests: 11
+		, ordinary: ["at_error"], reviewed: ["at_error"]
+		, expected: () => ["item\nitem\nend"]
+		, check: (pod, [slot], route) => {
+			assert.ok(pod.includes("Counting::numbers($" + slot + ")"));
+			assert.ok(pod.includes("Counting::units($n)"));
+			const flat = pod.replace(/\s+/gu, " ");
+			assert.ok(flat.includes("One item can be undef."));
+			assert.equal(flat.includes("Count from zero, stopping before three."), route === "reviewed");
+		}
+	}
+	, timers: {
+		title: "Tell a failed task from an error it returns", async: true, tests: 18
+		, ordinary: ["n"], reviewed: ["n"]
+		, expected: () => ["Could not start: refused\nReturned: bad data"]
+		, check: (pod, [slot], route) => {
+			assert.ok(pod.includes("Timers::later($" + slot + ")"));
+			assert.ok(pod.includes("Timers::start_checked($reject_start, $reject_value, $v)"));
+			const flat = pod.replace(/\s+/gu, " ");
+			assert.ok(flat.includes("Returns a Future. Call get"));
+			assert.ok(flat.includes("Read the declared error with payload."));
+			assert.ok(flat.includes("an empty list means the stream has ended."));
+			assert.equal(flat.includes("Triple the input after a short delay."), route === "reviewed");
+		}
+	}
+	, retained: {
+		title: "Pass a callback to a Lean worker", async: true, tests: 66
+		, ordinary: ["s", "f"], reviewed: ["s", "f"]
+		, client: "../../../tests/fixtures/perl-retained-tasks/installed.t"
+		, expected: () => ["go!!"]
+		, check: (pod, [value, callback], route) => {
+			assert.ok(pod.includes("Retained::repeat_call($" + value + ", $" + callback + ")"));
+			assert.ok(pod.includes("Retained::recover($f, $n)"));
+			const flat = pod.replace(/\s+/gu, " ");
+			assert.ok(flat.includes("Returns a Future. Call get"));
+			const methods = pod.split(/^ +LeanBridge::Retained::/gmu);
+			const warning = "The Future can report a Lean IO error.";
+			assert.ok(methods.find(section => section.startsWith("repeat_call(")).replace(/\s+/gu, " ").includes(warning));
+			assert.ok(!methods.find(section => section.startsWith("recover(")).replace(/\s+/gu, " ").includes(warning));
+			assert.equal(flat.includes("Apply the same Perl function twice, passing its first reply into the second call."), route === "reviewed");
 		}
 	}
 	, intervals: {
@@ -177,14 +221,22 @@ for(const route of process.argv[3] && process.argv[3] !== "both" ? [process.argv
 				assert.equal(stderr, "");
 				return stdout.trim();
 			};
-			const pm = await run(["-MLeanBridge::" + moduleName, "-e", `print $INC{"LeanBridge/${moduleName}.pm"}`]);
+			// Resolve the installed module as data, before any caller loads its XS.
+			const locate = 'for (@INC) { next if ref; my $f = "$_/$ARGV[0]"; if (-f $f) { print $f; last } }';
+			const pm = await run(["-e", locate, "LeanBridge/" + moduleName + ".pm"]);
 			assert.ok(pm.startsWith(moved + "/"));
 			const pod = await run(["-CO", "-MPod::Simple::Text", "-e", "Pod::Simple::Text->new->parse_file(shift)", pm]);
 			spec.check(pod, slots, route);
-			const tap = await run(["-e", caller, ...slots]);
+			await writeFile(join(root, "consumer.pl"), caller);
+			const tap = await run(["consumer.pl", ...slots]);
 			assert.doesNotMatch(tap, /^not ok/mu);
 			if(spec.result) assert.equal(tap, spec.result);
-			else assert.equal(tap.split("\n").at(-1), "1.." + spec.tests);
+			else
+			{
+				assert.equal(tap.split("\n").at(-1), "1.." + spec.tests);
+				assert.equal(tap.match(/^ok \d+\b/gmu)?.length, spec.tests);
+				assert.doesNotMatch(tap, /^ok \d+.*#\s*(skip|todo)\b/gimu);
+			}
 			const output = [];
 			for(const example of guide) output.push(await run(["-e", example]));
 			assert.deepEqual(output, spec.expected(slots));

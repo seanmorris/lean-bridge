@@ -220,6 +220,29 @@ Exhaustion closes the cursor. Close it explicitly when you exit early
 and intend to keep its Perl object alive. If a pull yields or throws a
 Lean resource, that value has its own independently closeable lease.
 
+### Tell an empty item from the end of a stream
+
+Lean's `Unit` carries no data. In Perl, a cursor that yields `Unit`
+returns one `undef`. A cursor that has finished returns no items at all.
+Use list context so Perl can tell the difference.
+
+```perl
+use v5.36;
+use Math::BigInt;
+use LeanBridge::Counting;
+
+my $cursor = LeanBridge::Counting::units(Math::BigInt->new(8));
+while (my @items = $cursor->next) {
+    say "item" unless defined $items[0];
+}
+say "end";
+```
+
+This prints `item` twice and then `end`. The argument tells this
+example which pull should fail, counting from zero. With 8, the cursor
+finishes first. Try 1 to see a failure on the second pull. If you stop
+reading before the end, call `$cursor->close`.
+
 ### Wait for a task or read a stream
 
 A task export returns a `Future` attached to the default loop returned by `IO::Async::Loop->new`. If your application already uses that loop, its timers and I/O continue to run while `get` waits for a result. In event-driven code, register `on_done` and `on_fail` callbacks instead. The component declares its CPAN dependencies; synchronous-only packages do not require an event loop.
@@ -244,6 +267,32 @@ Run `perl pulse.pl`. It prints `42`, `first`, then `73`. The stream opens on fir
 Invalid task arguments throw at the call. A declared failure starting the task or pulling an item fails the future and `get` throws. A returned `Except` is still ordinary `Ok`/`Err` data. Call `cancel` to stop waiting and request Lean cancellation. A worker that ignores cancellation can finish, but its result is not delivered. Keep futures and cursors in the process and interpreter that created them.
 
 The [installed task and cursor checks](../evidence/perl-tasks-20261123.json) cover both package routes on four Perl ABIs, including what happens when an interpreter thread is created while a native pull is pending.
+
+### Tell a failed task from an error it returns
+
+In the Timers example, the first flag tells Lean to refuse to start
+the task. The second asks the task to return an error as its answer.
+The difference matters when you decide whether to retry a request or
+ask someone to correct the input.
+
+```perl
+use v5.36;
+use LeanBridge::Timers;
+
+my $task = LeanBridge::Timers::start_checked(!!1, !!0, 'refused');
+unless (eval { $task->get; 1 }) {
+    my $error = $@;
+    die $error unless ref($error) eq 'LeanBridge::Timers::Error::start_checked';
+    say "Could not start: ", $error->payload;
+}
+
+my $answer = LeanBridge::Timers::start_checked(!!0, !!1, 'bad data')->get;
+say "Returned: ", $answer->value if $answer->isa('LeanBridge::Timers::Err');
+```
+
+The first `get` throws. The second succeeds and gives you an `Err`
+object. Both messages come from Lean. Perl's `!!1` and `!!0` supply
+the Boolean values true and false.
 
 ### Keep a worker inside its host binding
 
@@ -1280,9 +1329,31 @@ representation, such as a string instead of a `Math::BigInt`, throws an
 exception even with `try_widths`.
 
 Run `perldoc LeanBridge::Intervals` to read the installed signatures and
-theorems. Three theorems describe which inputs `Intervals.make` accepts
-and what it preserves. `Intervals.distance` describes the calculation
-that runs afterward.
+the names of the theorems behind them.
+
+### Read the proof statements before installing
+
+If you have the Intervals 1.000 component archive, you can read the
+statements for `width` with `tar` and `jq`. This reads the publisher's
+metadata without loading Perl code or the native library.
+
+```sh
+tar -xOzf "$LEAN_BRIDGE_PERL_COMPONENT_ARCHIVE" \
+  LeanBridge-Intervals-1.000/binding-ir.json |
+  jq -er '.declarations[] | select(.name == "width")
+    | .source.extensions["lean-lang.org/checked-claims"][]
+    | [.theorem, .notation, (.axioms | join(", "))] | @tsv'
+```
+
+Each row lists a theorem, its statement, and any axioms it uses.
+`ordered` says a constructed interval has ordered endpoints. `accepts`
+says exactly which inputs succeed. `keeps` says those endpoints survive
+construction unchanged. Finally, `distance` says adding the width to
+the lower endpoint gives the upper endpoint.
+
+Reading these statements doesn't authenticate the archive. Check the
+publisher's signature or trusted checksum as described under
+[Install the release](#install-the-release).
 
 ### Checked records
 

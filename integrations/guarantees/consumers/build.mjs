@@ -193,9 +193,20 @@ for(const route of ["ordinary", "reviewed"])
 			else
 			{
 				const fixture = name === "timers" ? "python-lean-tasks" : "python-retained-tasks";
-				for(const file of ["lean-toolchain", "lakefile.toml", name === "timers" ? "Timers.lean" : "Retained.lean"])
+				for(const file of ["lean-toolchain", name === "timers" ? "Timers.lean" : "Retained.lean"])
 					await copyFile(join("tests/fixtures", fixture, file), join(projectRoot, file));
 				config = await read(join("tests/fixtures", fixture, configPath));
+				const lake = join("tests/fixtures", fixture, "lakefile.toml");
+				if(target === "cpan" && name === "retained")
+				{
+					// Match the shared Perl worker client, including failure before a task exists.
+					await copyFile("tests/fixtures/ruby-retained-tasks/Feedback.lean", join(projectRoot, "Feedback.lean"));
+					config.modules.push("Feedback");
+					for(const key of ["exports", "taskExports", "taskIOErrors"])
+						config[key].push("Feedback.once", "Feedback.early");
+					await saveLakeFile(projectRoot, "lakefile.toml", await readFile(lake, "utf8") + '\n[[lean_lib]]\nname = "Feedback"\n');
+				}
+				else await copyFile(lake, join(projectRoot, "lakefile.toml"));
 			}
 			if(reviewed)
 			{
