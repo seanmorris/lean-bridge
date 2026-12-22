@@ -42,7 +42,9 @@ The npm packages [check callback replies](javascript-typescript.md#what-if-the-f
 
 In Node.js, we [installed four examples](../integrations/guarantees/consumers/README.md) twice: once with the author’s export settings and once with a reviewed interface. Both versions rejected copied tokens, caught invalid callback replies, and accepted valid calls afterward.
 
-All eight installations passed strict TypeScript checks with NodeNext and Bundler. We also checked hover text and parameter names for 70 functions across 21 gallery packages. Next we’ll check browsers, React, and workers, then extend editor help to more languages.
+All eight installations passed strict TypeScript checks with NodeNext and Bundler. We also checked hover text and parameter names for 70 functions across 21 gallery packages.
+
+Chromium, Firefox, and WebKit each ran the eight installed examples. We checked that a rejected input leaves the component usable and that borrowed values expire when you dispose of their owner. Next we’ll check React and workers, then extend editor help to more languages.
 
 ### Type conversions
 

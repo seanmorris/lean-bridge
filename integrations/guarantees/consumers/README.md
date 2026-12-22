@@ -37,4 +37,16 @@ This checks and runs each client with both NodeNext and Bundler resolution. The 
 
 The output is `node-typescript.json`. It includes the JavaScript results, the TypeScript client hashes, and the gallery declaration hashes.
 
+## Run the same packages in a browser
+
+With the repository’s Playwright browsers and system dependencies installed, run:
+
+```sh
+node "$clients/browser.mjs" "$out"
+```
+
+Each case loads a new page in Chromium, Firefox, and WebKit. An import map points to the installed public entries. Playwright serves the client’s local files and rejects outside requests. The test checks that both Wasm modules load and that valid calls still work after a rejection. It also checks that a borrowed ticket stops working when its owner releases it.
+
+[Browser results](browser-evidence.json) record the engines, versions, component archives, rejection outcomes, and shared runtime. A number or a `TypeError` for an ownership conflict is distinct from an interval constructor’s named validation error.
+
 [Recorded results](node-evidence.json) identify the archives, receipts, declarations, checks, and Lean evidence used in this run. The components were built with pinned local Lean and Emscripten through the test transport. This run checks installed behavior, not isolation in Nix or Docker. Compare the identities from your own build; changing the toolchain or source can change the hashes.

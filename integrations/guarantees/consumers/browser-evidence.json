@@ -1,0 +1,168 @@
+{
+  "runtimeSha256": "09cc997531191e09b247295e4291a8186693131ed053510cc825ff256188eb5a",
+  "checksSha256": "cff50d4e618511965fd78df60099bd7d31662053cd8ef89762ff26273c551381",
+  "runs": [
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "clients": [
+        {
+          "route": "ordinary",
+          "coordinate": "intervals",
+          "componentSha256": "8b0d6f4ed7af4eaa3fb6b2b3cbdfe053c0174088524c4a2d1a831b867cef2a52",
+          "rejection": "interval.reversed"
+        },
+        {
+          "route": "ordinary",
+          "coordinate": "callbacksubtypes",
+          "componentSha256": "88cca364def190490a8110d8213746c85009f5686878105f5d8e9477858e69dc",
+          "rejection": "validation.callback.recovery"
+        },
+        {
+          "route": "ordinary",
+          "coordinate": "@owned/borrow",
+          "componentSha256": "ffb72dd97b5c402ae5b60e21dfde5f54738f86f366869fbd1994d963909bffba",
+          "rejection": 1
+        },
+        {
+          "route": "ordinary",
+          "coordinate": "@owned/transfer",
+          "componentSha256": "9450e4121a40cc71f764817db3dd4a1c4d42287409044c0bda2d477328d00c8b",
+          "rejection": "TypeError"
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "intervals",
+          "componentSha256": "fa215c4baa7877207c461b57c9cb5dc72984a4fc354f8ecf990d09371d26603f",
+          "rejection": "interval.reversed"
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "callbacksubtypes",
+          "componentSha256": "6ab03d01118b40b08f78ebc3b3c6293611a61012a5ab88c25ba4174919a000a6",
+          "rejection": "validation.callback.recovery"
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "@owned/borrow",
+          "componentSha256": "f79ee144309e7c854793cd8fd36504ff1c6e70615f5ef55b271760534d3f4e21",
+          "rejection": 1
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "@owned/transfer",
+          "componentSha256": "99dd81a6314c2ca04b9e2414bc2d2a43e5e078bf73cd5669f5708d2605035a18",
+          "rejection": "TypeError"
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "clients": [
+        {
+          "route": "ordinary",
+          "coordinate": "intervals",
+          "componentSha256": "8b0d6f4ed7af4eaa3fb6b2b3cbdfe053c0174088524c4a2d1a831b867cef2a52",
+          "rejection": "interval.reversed"
+        },
+        {
+          "route": "ordinary",
+          "coordinate": "callbacksubtypes",
+          "componentSha256": "88cca364def190490a8110d8213746c85009f5686878105f5d8e9477858e69dc",
+          "rejection": "validation.callback.recovery"
+        },
+        {
+          "route": "ordinary",
+          "coordinate": "@owned/borrow",
+          "componentSha256": "ffb72dd97b5c402ae5b60e21dfde5f54738f86f366869fbd1994d963909bffba",
+          "rejection": 1
+        },
+        {
+          "route": "ordinary",
+          "coordinate": "@owned/transfer",
+          "componentSha256": "9450e4121a40cc71f764817db3dd4a1c4d42287409044c0bda2d477328d00c8b",
+          "rejection": "TypeError"
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "intervals",
+          "componentSha256": "fa215c4baa7877207c461b57c9cb5dc72984a4fc354f8ecf990d09371d26603f",
+          "rejection": "interval.reversed"
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "callbacksubtypes",
+          "componentSha256": "6ab03d01118b40b08f78ebc3b3c6293611a61012a5ab88c25ba4174919a000a6",
+          "rejection": "validation.callback.recovery"
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "@owned/borrow",
+          "componentSha256": "f79ee144309e7c854793cd8fd36504ff1c6e70615f5ef55b271760534d3f4e21",
+          "rejection": 1
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "@owned/transfer",
+          "componentSha256": "99dd81a6314c2ca04b9e2414bc2d2a43e5e078bf73cd5669f5708d2605035a18",
+          "rejection": "TypeError"
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "clients": [
+        {
+          "route": "ordinary",
+          "coordinate": "intervals",
+          "componentSha256": "8b0d6f4ed7af4eaa3fb6b2b3cbdfe053c0174088524c4a2d1a831b867cef2a52",
+          "rejection": "interval.reversed"
+        },
+        {
+          "route": "ordinary",
+          "coordinate": "callbacksubtypes",
+          "componentSha256": "88cca364def190490a8110d8213746c85009f5686878105f5d8e9477858e69dc",
+          "rejection": "validation.callback.recovery"
+        },
+        {
+          "route": "ordinary",
+          "coordinate": "@owned/borrow",
+          "componentSha256": "ffb72dd97b5c402ae5b60e21dfde5f54738f86f366869fbd1994d963909bffba",
+          "rejection": 1
+        },
+        {
+          "route": "ordinary",
+          "coordinate": "@owned/transfer",
+          "componentSha256": "9450e4121a40cc71f764817db3dd4a1c4d42287409044c0bda2d477328d00c8b",
+          "rejection": "TypeError"
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "intervals",
+          "componentSha256": "fa215c4baa7877207c461b57c9cb5dc72984a4fc354f8ecf990d09371d26603f",
+          "rejection": "interval.reversed"
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "callbacksubtypes",
+          "componentSha256": "6ab03d01118b40b08f78ebc3b3c6293611a61012a5ab88c25ba4174919a000a6",
+          "rejection": "validation.callback.recovery"
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "@owned/borrow",
+          "componentSha256": "f79ee144309e7c854793cd8fd36504ff1c6e70615f5ef55b271760534d3f4e21",
+          "rejection": 1
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "@owned/transfer",
+          "componentSha256": "99dd81a6314c2ca04b9e2414bc2d2a43e5e078bf73cd5669f5708d2605035a18",
+          "rejection": "TypeError"
+        }
+      ]
+    }
+  ]
+}

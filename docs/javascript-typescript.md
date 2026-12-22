@@ -1409,6 +1409,8 @@ Invalid text throws `RangeError` before invoking Lean. The sum has no fixed-widt
 
 ## Use the package in a browser
 
+The browser uses the same imports as Node.js. If your package has a [checked entry](#check-inputs-before-calling-a-function), keep its tokens on the page that created them. For example, save the endpoints of an interval in browser storage and check them again after a reload. Saving the token itself won’t preserve the check.
+
 Create a separate application directory:
 
 ```sh

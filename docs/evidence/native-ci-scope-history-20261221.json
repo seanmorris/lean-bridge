@@ -729,7 +729,7 @@
       "previousSha256": "e077a6cb213ae1bc123949b7fe7f6046b1a7985f8b5bba6bb15bac8f7e457c55"
     },
     {
-      "currentSha256": "37a26689dc57a6e50da60fd4b3a74a45c6faade6af1240e550bab77fd4b1e1eb",
+      "currentSha256": "a13a322f82f73a2ab2009b885c9528412f0d844a06f1c573b1d0fa3c103d18c4",
       "edits": [
         {
           "current": "### Verify the handoff\n",
@@ -752,34 +752,39 @@
           "start": 23679
         },
         {
+          "current": "The browser uses the same imports as Node.js. If your package has a [checked entry](#check-inputs-before-calling-a-function), keep its tokens on the page that created them. For example, save the endpoints of an interval in browser storage and check them again after a reload. Saving the token itself won’t preserve the check.\n\n",
+          "previous": "",
+          "start": 110790
+        },
+        {
           "current": "### Build and serve browser assets\n",
           "previous": "#### Build and serve browser assets\n",
-          "start": 112912
+          "start": 113239
         },
         {
           "current": "If you know every Lean package the production app will load, including lazy imports, we strongly recommend [specializing the shared runtime](concepts/shared-runtime.md#specialize-a-browser-build). This optional Vite build step reduces the first download. Keep the default runtime if the app can discover new packages after deployment.\n\n",
           "previous": "",
-          "start": 113346
+          "start": 113673
         },
         {
           "current": "### Load from an effect\n",
           "previous": "#### Load from an effect\n",
-          "start": 114681
+          "start": 115008
         },
         {
           "current": "### Configure the React build\n",
           "previous": "#### Configure the React build\n",
-          "start": 116480
+          "start": 116807
         },
         {
           "current": "### Send inputs and return results\n",
           "previous": "#### Send inputs and return results\n",
-          "start": 117513
+          "start": 117840
         },
         {
           "current": "### Terminate the worker with its owner\n",
           "previous": "#### Terminate the worker with its owner\n",
-          "start": 119234
+          "start": 119561
         }
       ],
       "path": "docs/javascript-typescript.md",
