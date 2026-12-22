@@ -19,6 +19,31 @@ import { listReviewedIr } from "./helpers/list-fixture.mjs";
 import { callableReviewedIr } from "./helpers/callable-fixture.mjs";
 import { cVariantReviewedIr } from "./helpers/c-variant-fixture.mjs";
 
+test("checked JVM factories require a native validator and retain safe public names in both languages", async () => {
+	const ir = JSON.parse(await readFile("integrations/guarantees/consumers/intervals.binding-ir.json", "utf8"));
+	const java = "src/main/java/org/leanbridge/intervals/Api.java";
+	const kotlin = "src/main/kotlin/org/leanbridge/intervals/kotlin/Api.kt";
+	assert.doesNotMatch(generateCopiedJvmKotlinPackage(ir)[java], /class WidthInput/u);
+	for(const fn of ir.declarations)
+		fn.source.extensions["lean-lang.org/parameter-names"] = fn.parameters.map(site => site.name);
+	ir.declarations[0].documentation.summary = "Measure it. /* nested */ @hidden";
+	const files = generateCopiedJvmKotlinPackage(ir);
+	for(const api of [java, kotlin])
+	{
+		assert.match(files[api], /class WidthInput/u);
+		assert.match(files[api], /interval must be accepted by Intervals\.make/u);
+		assert.doesNotMatch(files[api], /\/\* nested|@hidden/u);
+	}
+	assert.match(files[java], /width\(Interval interval\)/u);
+	assert.match(files[kotlin], /fun create\(interval:/u);
+	const plain = collectionReviewedIr();
+	for(const fn of plain.declarations)
+		fn.source.extensions["lean-lang.org/parameter-names"] = fn.parameters.map(() => "class");
+	const api = generateCopiedJvmKotlinPackage(plain);
+	assert.match(api["src/main/java/org/leanbridge/collections/Api.java"], /class_/u);
+	assert.ok(Object.values(api).every(source => !source.includes("lb_checked_")));
+});
+
 test("Maven packaging rejects missing or altered Kotlin compiler metadata", () => {
 	const evidence = { namespace: "org.leanbridge.collections.kotlin"
 		, standardLibraryVersion: "2.2.0"

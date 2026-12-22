@@ -9,6 +9,8 @@ import {
 import { renderCopiedJvmRuntime } from "./copied-runtime.mjs";
 import { jvmValue, jvmResult, jvmCallablePublic } from "./callables.mjs";
 import { generateCopiedJvmPackage } from "./copied-values.mjs";
+import { jvmDocs } from "./editor.mjs";
+import { jvmCheckedSymbol } from "./checked.mjs";
 import { renderKotlinDefault } from "./kotlin-default-value.mjs";
 
 const quoted = name => name.split(".").map(part => `\`${part}\``).join(".");
@@ -114,7 +116,7 @@ const kotlinParameters = (model, fn, inputs) => {
 	const first = sites.findIndex(site => site.optional);
 	if(first >= 0 && sites.slice(first).some(site => !site.optional))
 		throw new TypeError(`${fn.declaration.id} has a default before a required positional parameter`);
-	return inputs.map((value, index) => `arg${index}: ${model.kotlinType(value)}${sites[index].optional
+	return inputs.map((value, index) => `${fn.parameterNames[index]}: ${model.kotlinType(value)}${sites[index].optional
 		? ` = ${renderKotlinDefault(sites[index].default, sites[index].type, model)}` : ""}`).join(", ");
 };
 
@@ -132,13 +134,33 @@ export const renderCopiedKotlinPackage = ir => {
 	const resultType = value => value.type?.callable ? `${quoted(value.publicName)}.LeanClosure`
 		: value.scalarName === "unit" ? "kotlin.Unit" : model.kotlinType(value);
 	add("Api", `class Api private constructor() {
-    companion object {
+${model.surface.functions.flatMap((fn, index) => {
+		if(!jvmCheckedSymbol(model, fn)) return [];
+		const name = fn.publicName[0].toUpperCase() + fn.publicName.slice(1) + "Input";
+		const inputs = fn.declaration.parameters.map(site => jvmValue(model, site.type));
+		const output = jvmValue(model, fn.declaration.result.type), type = resultType(output);
+		const bridge = quoted(model.namespace) + "." + model.helpers.calls;
+		return [`    /** A private copy of the inputs Lean accepted for ${fn.publicName}. */
+    class ${name} private constructor(private val saved: kotlin.Array<out kotlin.Any?>) {
+        companion object {
+            /** Check the inputs without running ${fn.publicName}. */
+            fun create(${kotlinParameters(model, fn, inputs)}): ${name} =
+                ${name}(${bridge}.probe${index}(${fn.parameterNames.join(", ")}))
+        }
+        /** Run ${fn.publicName} on the checked copy. */
+        @kotlin.Suppress("UNCHECKED_CAST")
+        fun run(): ${type} {
+            ${output.scalarName === "unit" ? "" : "return "}${bridge}.call${index}(${inputs.map((_, n) => "saved[" + n + "]").join(", ")})${output.scalarName === "unit" ? "" : " as " + type}
+        }
+    }
+`];
+}).join("")}    companion object {
 ${model.surface.functions.map((fn, index) => {
 		const output = jvmValue(model, fn.declaration.result.type), type = resultType(output);
 		const inputs = fn.declaration.parameters.map(site => jvmValue(model, site.type));
-		return `        @kotlin.jvm.JvmStatic @kotlin.Suppress("UNCHECKED_CAST")
+		return `${jvmDocs(ir, fn.declaration, fn.parameterNames, true)}        @kotlin.jvm.JvmStatic @kotlin.Suppress("UNCHECKED_CAST")
         fun ${quoted(fn.publicName)}(${kotlinParameters(model, fn, inputs)}): ${type} {
-            ${output.scalarName === "unit" ? "" : "return "}${quoted(model.namespace)}.${model.helpers.calls}.call${index}(${inputs.map((_, n) => `arg${n}`).join(", ")})${output.scalarName === "unit" ? "" : ` as ${type}`}
+            ${output.scalarName === "unit" ? "" : "return "}${quoted(model.namespace)}.${model.helpers.calls}.call${index}(${fn.parameterNames.join(", ")})${output.scalarName === "unit" ? "" : ` as ${type}`}
         }`;
 }).join("\n")}
     }
@@ -174,7 +196,11 @@ final class ${model.helpers.bridge} {
     private ${model.helpers.bridge}() { }
 ${model.surface.functions.map((fn, index) => {
 		const output = jvmValue(model, fn.declaration.result.type), inputs = fn.declaration.parameters.map(site => jvmValue(model, site.type));
-		return `    static Object call${index}(${inputs.map((_, n) => `Object arg${n}`).join(", ")}) {
+		const probe = !jvmCheckedSymbol(model, fn) ? "" : `    static Object[] probe${index}(${inputs.map((_, n) => `Object arg${n}`).join(", ")}) {
+        return ${model.helpers.runtime}.probe${index}(${inputs.map((value, n) => `(${model.publicType(value)})arg${n}`).join(", ")});
+    }
+`;
+		return `${probe}    static Object call${index}(${inputs.map((_, n) => `Object arg${n}`).join(", ")}) {
         ${jvmResult(model, output) === "void" ? "" : "return "}${model.helpers.runtime}.call${index}(${inputs.map((value, n) => `(${model.publicType(value)})arg${n}`).join(", ")});${output.scalarName === "unit" ? " return null;" : ""}
     }`;
 }).join("\n")}
@@ -182,7 +208,7 @@ ${model.surface.functions.map((fn, index) => {
 `;
 	files[callsPath] = `package ${quoted(model.namespace)}
 internal object ${model.helpers.calls} {
-${model.surface.functions.map((fn, index) => `    @kotlin.jvm.JvmSynthetic fun call${index}(${fn.declaration.parameters.map((_, n) => `arg${n}: kotlin.Any?`).join(", ")}): kotlin.Any? = ${model.helpers.bridge}.call${index}(${fn.declaration.parameters.map((_, n) => `arg${n}`).join(", ")})`).join("\n")}
+${model.surface.functions.map((fn, index) => (jvmCheckedSymbol(model, fn) ? `    @kotlin.jvm.JvmSynthetic fun probe${index}(${fn.declaration.parameters.map((_, n) => `arg${n}: kotlin.Any?`).join(", ")}) = ${model.helpers.bridge}.probe${index}(${fn.declaration.parameters.map((_, n) => `arg${n}`).join(", ")})\n` : "") + `    @kotlin.jvm.JvmSynthetic fun call${index}(${fn.declaration.parameters.map((_, n) => `arg${n}: kotlin.Any?`).join(", ")}): kotlin.Any? = ${model.helpers.bridge}.call${index}(${fn.declaration.parameters.map((_, n) => `arg${n}`).join(", ")})`).join("\n")}
 }
 `;
 	const runtimePath = `${java}/${model.helpers.runtime}.java`;

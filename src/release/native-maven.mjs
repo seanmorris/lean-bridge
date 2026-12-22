@@ -15,6 +15,7 @@ import { generateCopiedJvmKotlinPackage } from "../backends/jvm/copied-kotlin.mj
 import { generateCopiedJvmGraphPackage } from "../backends/jvm/copied-graph-package.mjs";
 import { validateOrdinaryMavenSettings } from "../backends/jvm/copied-model.mjs";
 import { createDeterministicZip } from "./deterministic-zip.mjs";
+import { attachMavenSources } from "./maven-sources.mjs";
 import { readVerifiedSourceNotices } from "./source-notices.mjs";
 import { compiledPackageMetadata, mavenPackageMetadata } from "../analyze/package-metadata.mjs";
 
@@ -74,6 +75,8 @@ export const packageOrdinaryMaven = async ({ working, jvmRoot, nativeRoot, runti
 	const pom = `<?xml version="1.0" encoding="UTF-8"?>\n<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion><groupId>${group}</groupId><artifactId>${artifact}</artifactId><version>${version}</version>${mavenPackageMetadata(compiledPackageMetadata(model.sourceIdentity))}<properties><maven.compiler.release>22</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding></properties><dependencies><dependency><groupId>org.jetbrains.kotlin</groupId><artifactId>kotlin-stdlib</artifactId><version>2.2.0</version></dependency></dependencies></project>\n`;
 	await save(`META-INF/maven/${group}/${artifact}/pom.xml`, pom);
 	await save("META-INF/MANIFEST.MF", "Manifest-Version: 1.0\n\n");
+	const sourceHash = await attachMavenSources(join(working, "packages/maven"), coordinateRoot, base, sources);
+	await save("META-INF/lean-bridge/sources.jar.sha256", sourceHash);
 	const inventory = {};
 	for(const path of await nativeArtifactPaths(root))
 	{ const bytes = await readFile(join(root, path)); inventory[path] = { bytes: bytes.length, sha256: sha256(bytes) }; }

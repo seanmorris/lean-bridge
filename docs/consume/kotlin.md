@@ -35,6 +35,38 @@ UInt8 and UInt16 use `Int`, UInt32 uses `Long`, and UInt64/Nat/Int use `java.mat
 
 Unit arguments use the generated Java enum. Import it with an alias, such as `import org.leanbridge.maple.Unit as LeanUnit`, then pass `LeanUnit.INSTANCE`. A Lean Unit result returns Kotlin `Unit`. The Kotlin API has non-nullable signatures; foreign JVM calls also encounter runtime null checks. Native loading, copying, limits, and cleanup follow the [Java rules](java.md#call-an-ordinary-lean-package).
 
+### Check an interval before calculating its width
+
+Install the [Intervals example](../../integrations/guarantees/consumers/README.md#check-intervals-in-java-and-kotlin).
+Use the Kotlin `Api` for named arguments. Both languages catch the same
+exception, so import `ValidationException` from the Java API.
+
+```kotlin
+import java.math.BigInteger
+import org.leanbridge.intervals.Api.ValidationException
+import org.leanbridge.intervals.kotlin.Api
+import org.leanbridge.intervals.kotlin.Interval
+
+fun main() {
+    val range = Interval(lo = BigInteger.valueOf(3), hi = BigInteger.TEN)
+    try {
+        val checked = Api.WidthInput.create(value = range)
+        println(checked.run()) // 7
+    } catch (error: ValidationException) {
+        println("${error.code()} ${error.path()}")
+    }
+}
+```
+
+Use `Api.width(value = range)` to check and calculate in one call. Both
+forms report `interval.reversed [hi]` if you swap the endpoints. Kotlin
+rejects `null` at compile time. Lean checks the endpoint order at runtime.
+
+The ordinary package calls the argument `value`. The reviewed example names
+it `interval`, so use `Api.width(interval = range)` there. Attach the matching
+[Maven sources](../publish/maven.md#attach-editor-sources) to see the KDoc
+for the version you installed.
+
 ### Bind an application-owned class
 
 The Kotlin API accepts a class reference. For the Workshop package, a Kotlin

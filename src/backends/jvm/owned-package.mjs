@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { jvmDocs, jvmParameterNames } from "./editor.mjs";
 import { canonicalJson, sha256 } from "../../capsule/node.mjs";
 import { generateOwnedJvmCalls } from "./owned-calls.mjs";
 import { ownedJvmThreadExit } from "./owned-thread-exit.mjs";
@@ -38,8 +39,10 @@ export const generateOwnedJvmPackage = (ir, evidence = null, { transferredInputs
 		throw new TypeError("Owned JVM loading evidence differs from the component or private GMP dependency");
 	const declarations = new Map(ir.declarations.map(fn => [fn.id, fn]));
 	const functions = model.exportCalls.map(fn => {
-		const names = declarations.get(fn.id).parameters.map(site => keywords.has(site.name) ? site.name + "_" : site.name);
-		if(fn.receiver === 0)
+		const declaration = declarations.get(fn.id);
+		const projected = jvmParameterNames(declaration);
+		const names = projected ?? declaration.parameters.map(site => keywords.has(site.name) ? site.name + "_" : site.name);
+		if(!projected && fn.receiver === 0)
 		{
 			let receiver = "receiver";
 			while(names.includes(receiver)) receiver += "_";
@@ -116,7 +119,7 @@ export const generateOwnedJvmPackage = (ir, evidence = null, { transferredInputs
 /** The functions selected by the Lean package author. */
 public final class Api {
     private Api() { }
-${functions.map(fn => `${fn.transfers?.length ? `    /** Consumes resource leases in ${fn.transfers.map(i => fn.parameterNames[i]).join(", ")} at the Lean call boundary. Shared aliases close; independent retains survive. Pre-handoff errors preserve ownership. */\n` : ""}    public static ${unit(fn.result) ? "void" : wholeOwners ? model.returnType(fn, false) : model.type(fn.result, false)} ${fn.publicName}(${fn.parameters.map((id, i) => `${javaType(fn, id, i)} ${fn.parameterNames[i]}`).join(", ")}) {
+${functions.map(fn => `${jvmDocs(ir, declarations.get(fn.id), fn.parameterNames, false, fn.transfers?.length ? `    /** Consumes resource leases in ${fn.transfers.map(i => fn.parameterNames[i]).join(", ")} at the Lean call boundary. Shared aliases close; independent retains survive. Pre-handoff errors preserve ownership. */\n` : "")}    public static ${unit(fn.result) ? "void" : wholeOwners ? model.returnType(fn, false) : model.type(fn.result, false)} ${fn.publicName}(${fn.parameters.map((id, i) => `${javaType(fn, id, i)} ${fn.parameterNames[i]}`).join(", ")}) {
         ${unit(fn.result) ? "" : "return "}_OwnedLoader.bindings().${model.methodName(fn, "Java")}(${fn.parameterNames.join(", ")});
     }`).join("\n")}${wholeOwners ? "\n" + model.wholeCopies.map(copy => `    public static ${receivers.length ? model.returnType(copy.call, false) : `Value<${model.type(copy.id, false)}>`} ${copy.publicName}(${model.type(copy.id, false)} value) {
         return _OwnedLoader.bindings().${model.methodName(copy.call, "Java")}(value);
@@ -136,7 +139,7 @@ ${functions.map((fn, index) => `    @kotlin.jvm.JvmSynthetic fun call${index}(${
 
 class Api private constructor() {
     companion object {
-${functions.map((fn, index) => `${fn.transfers?.length ? `        /** Consumes resource leases in ${fn.transfers.map(i => fn.parameterNames[i]).join(", ")} at the Lean call boundary. Shared aliases close; independent retains survive. Pre-handoff errors preserve ownership. */\n` : ""}        @kotlin.jvm.JvmStatic fun ${quoted(fn.publicName)}(${fn.parameters.map((id, i) => `${quoted(fn.parameterNames[i])}: ${kotlinType(fn, id, i)}`).join(", ")}): ${kotlinResult(fn)} =
+${functions.map((fn, index) => `${jvmDocs(ir, declarations.get(fn.id), fn.parameterNames, true, fn.transfers?.length ? `        /** Consumes resource leases in ${fn.transfers.map(i => fn.parameterNames[i]).join(", ")} at the Lean call boundary. Shared aliases close; independent retains survive. Pre-handoff errors preserve ownership. */\n` : "")}        @kotlin.jvm.JvmStatic fun ${quoted(fn.publicName)}(${fn.parameters.map((id, i) => `${quoted(fn.parameterNames[i])}: ${kotlinType(fn, id, i)}`).join(", ")}): ${kotlinResult(fn)} =
             ${quoted(model.namespace)}._KotlinOwnedApiCalls.call${index}(${fn.parameterNames.map(quoted).join(", ")})`).join("\n")}${wholeOwners ? "\n" + model.wholeCopies.map((copy, index) => `        @kotlin.jvm.JvmStatic fun ${quoted(copy.publicName)}(value: ${model.kotlin.publicTypes[copy.id]}): ${kotlinResult(copy.call)} =
             ${quoted(model.namespace)}._KotlinOwnedApiCalls.copy${index}(value)`).join("\n") : ""}
     }

@@ -181,6 +181,33 @@ The [callback results](php-wasm-callbacksubtypes-evidence.json) also show
 which argument Lean rejected inside a list passed to a returned function.
 The client corrects the input, calls the same function again, and closes it.
 
+## Check intervals in Java and Kotlin
+
+Use JDK 22, Kotlin 2.2.0, and Maven. Set `LEAN_BRIDGE_CONSUMER_MAVEN_FEED`
+to the pinned `maven-plugin-closure.tar.gz` used by the offline JVM tests.
+The first command builds both packages and needs the author toolchain.
+The clients only need the release, the Maven feed, and the JVM tools.
+
+```sh
+clients=integrations/guarantees/consumers
+out=build/jvm-examples
+node "$clients/build.mjs" "$out" maven intervals
+for route in ordinary reviewed; do
+  for language in java kotlin; do
+    node "$clients/jvm.mjs" "$out/$route/intervals/release" "$route" "$language"
+  done
+done
+```
+
+Each run installs the JAR, POM, and matching source attachment in a fresh
+Maven repository. The [Java client](Intervals.java) reads the argument name
+from the class file. The [Kotlin client](Intervals.kt) uses named calls.
+The ordinary package uses `value`, and the reviewed one uses `interval`.
+Both clients try a reversed interval, correct the input, and change the
+original array after checking it. The checked copy still gives a width of 7.
+The [recorded results](jvm-intervals-evidence.json) include archive hashes,
+the compiler errors for incorrect calls, and the nested rejection path.
+
 ## Run the npm packages in a browser
 
 With the repository’s Playwright browsers and system dependencies installed, run:

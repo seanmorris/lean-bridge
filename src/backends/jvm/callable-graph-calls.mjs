@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { jvmDocs } from "./editor.mjs";
 import { hashBindingIr } from '../../binding-ir/canonical.mjs';
 import { compileCallableJvmGraphPackageModel as compileModel } from './callable-graph-model.mjs';
 import { state } from './callable-graph-runtime.mjs';
@@ -182,7 +183,7 @@ final class _CallableGraphNative {
 	add(java + '/Api.java', `package ${ns};
 public final class Api {
     private Api() { }
-${model.functions.map(fn => `    public static ${result(fn.result, false)} ${fn.publicName}(${fn.parameters.map((value, i) => parameter(value, false) + ' ' + fn.parameterNames[i]).join(', ')}) {
+${model.functions.map(fn => `${jvmDocs(ir, fn.definition, fn.parameterNames)}    public static ${result(fn.result, false)} ${fn.publicName}(${fn.parameters.map((value, i) => parameter(value, false) + ' ' + fn.parameterNames[i]).join(', ')}) {
         ${!fn.result.callback && unit(fn.result.node) ? '' : 'return '}_CallableGraphRuntime.callJava${fn.index}(${fn.parameterNames.join(', ')});
     }`).join('\n')}
 }
@@ -196,7 +197,7 @@ ${model.functions.map(fn => `    @kotlin.jvm.JvmSynthetic fun call${fn.index}(${
 	add(kotlin + '/kotlin/Api.kt', `package ${quoted(ns + '.kotlin')}
 class Api private constructor() {
     companion object {
-${model.functions.map(fn => `        @kotlin.jvm.JvmStatic
+${model.functions.map(fn => `${jvmDocs(ir, fn.definition, fn.parameterNames, true)}        @kotlin.jvm.JvmStatic
 		fun ${quoted(fn.publicName)}(${fn.parameters.map((value, i) => quoted(fn.parameterNames[i]) + ': ' + kotlinApiParameter(value)).join(', ')})${fn.result.callback ? '' : ': ' + (unit(fn.result.node) ? 'kotlin.Unit' : model.kotlin.publicTypes[fn.result.node.id])} =
             ${quoted(ns)}._KotlinCallableGraphApiCalls.call${fn.index}(${fn.parameterNames.map(quoted).join(', ')})`).join('\n')}
     }

@@ -113,6 +113,6 @@ export const compileJvmSources = async ({ root, files, environment, signal }) =>
 		kotlin = { version, module, options, compilerFiles, namespace: metadata.kotlin.namespace, standardLibraryVersion: "2.2.0" };
 		validateKotlinCompilation(kotlin, metadata.namespace, { copiedGraph, ownedValues });
 	}
-	await run(javac, ["--release", "22", "-g:none", "-proc:none", "-encoding", "UTF-8", "-classpath", classpath, "-sourcepath", "src/main/java", "-d", "classes", ...javaSources]);
+	await run(javac, ["--release", "22", "-parameters", "-g:none", "-proc:none", "-encoding", "UTF-8", "-classpath", classpath, "-sourcepath", "src/main/java", "-d", "classes", ...javaSources]);
 	return { compiler, ...kotlin ? { kotlin } : {} };
 };

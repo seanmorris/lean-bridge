@@ -50,6 +50,44 @@ UInt8 and UInt16 use range-checked `int`; UInt32 uses range-checked `long`. UInt
 
 Calls copy nested inputs and outputs. Null, negative Nat, out-of-range unsigned values, and malformed UTF-16 throw. Native input and output conversions share a 16 MiB budget; the Java input scratch budget is also bounded. An oversized result throws after Lean returns. Scoped native memory and deep owned results are released on failure. The loader checks bundled native hashes, shares a compatible runtime, and removes its private extracted files at normal JVM shutdown.
 
+### Check an interval before calculating its width
+
+The [Intervals example](../../integrations/guarantees/consumers/README.md#check-intervals-in-java-and-kotlin)
+uses a different package from Maple. An `Interval` holds two endpoints. Creating
+the record doesn’t check their order. Call `Api.width(range)` to check and
+calculate in one step, or use a factory to check now and calculate later:
+
+```java
+import java.math.BigInteger;
+import org.leanbridge.intervals.Api;
+import org.leanbridge.intervals.Interval;
+
+class Measure {
+    public static void main(String[] args) {
+        var range = new Interval(BigInteger.valueOf(3), BigInteger.TEN);
+        try {
+            var checked = Api.WidthInput.create(range);
+            System.out.println(checked.run()); // 7
+        } catch (Api.ValidationException error) {
+            System.out.println(error.code() + " " + error.path());
+        }
+    }
+}
+```
+
+Swap the endpoints and the factory reports `interval.reversed [hi]`. The
+exception extends `IllegalArgumentException`. Its `argument()` is zero for
+the first argument. For a table, `Api.WidthsInput.create(rows)` can report
+`[1, 2, hi]`: the upper endpoint in the second row, third column. The factory
+keeps a private copy, so edits to the table don’t change the checked inputs.
+
+To see the Lean documentation in your editor, attach the matching
+`intervals-1.0.0-sources.jar`. With a local Maven installation, add
+`"-Dsources=/absolute/path/to/intervals-1.0.0-sources.jar"` to the
+`install-file` command. The [Maven guide](../publish/maven.md#attach-editor-sources)
+shows where to find the file. The Javadoc separates the theorems about
+building an interval from the one about measuring its width.
+
 ### Bind an application-owned class
 
 If a prepared package imports a JVM class, pass the matching public class to

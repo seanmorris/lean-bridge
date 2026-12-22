@@ -1,4 +1,4 @@
-/** @file Build fresh npm, native PHP, or PHP-Wasm components from both author routes. Run from the repository root. */
+/** @file Build fresh npm, PHP, or Maven components from both author routes. Run from the repository root. */
 import { copyFile, cp, mkdir, readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { buildCanonicalProject } from "../../../src/build/canonical-build.mjs";
@@ -24,7 +24,8 @@ const nativePins = {
 };
 const root = resolve(process.argv[2]);
 const target = process.argv[3] ?? "npm";
-if(!["npm", "php-native", "php-wasm"].includes(target)) throw new TypeError("Expected npm, php-native, or php-wasm");
+if(!["npm", "php-native", "php-wasm", "maven"].includes(target)) throw new TypeError("Expected npm, php-native, php-wasm, or maven");
+const native = target === "php-native" || target === "maven";
 await mkdir(root);
 const owned = {
 	borrow: [ownedRustBorrowSource, ownedRustBorrowConfiguration, ownedRustBorrowReviewedIr]
@@ -50,7 +51,7 @@ for(const route of ["ordinary", "reviewed"])
 				const { schemaVersion, modules, targets } = await read(join(projectRoot, configPath));
 				config = { schemaVersion, modules, targets };
 				const file = new URL("intervals.binding-ir.json", import.meta.url);
-				if(target !== "php-native") await copyFile(file, join(projectRoot, "api.binding-ir.json"));
+				if(!native) await copyFile(file, join(projectRoot, "api.binding-ir.json"));
 				else
 				{
 					review = await read(file);
@@ -84,10 +85,11 @@ for(const route of ["ordinary", "reviewed"])
 			config.targets = { npm: { name: "@owned/" + name, version: "1.0.1" } };
 			if(reviewed) review = contract();
 		}
-		if(target === "php-native")
+		if(native)
 		{
 			config ??= await read(join(projectRoot, configPath));
-			config.targets = { [target]: { name: "example/" + name, version: "1.0.0" } };
+			const prefix = target === "maven" ? "org.leanbridge:" : "example/";
+			config.targets = { [target]: { name: prefix + name, version: "1.0.0" } };
 		}
 		if(target === "php-wasm")
 		{

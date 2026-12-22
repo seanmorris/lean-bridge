@@ -58,6 +58,12 @@ For [PHP resource handles](php.md#consuming-inputs), editor hints identify the a
 
 The [native Alpha extension](php.md#native-php-ownership-and-errors) rejects numeric strings even when a caller disables strict typing. Tests cover constructors, callback inputs, and returned functions. PHP-Wasm has a separate set of checks.
 
+The [Java](consume/java.md#check-an-interval-before-calculating-its-width)
+and [Kotlin](consume/kotlin.md#check-an-interval-before-calculating-its-width)
+examples show how to check an interval before using it. Attach the matching
+Maven sources to see which theorems apply to construction and which apply
+to the calculation.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

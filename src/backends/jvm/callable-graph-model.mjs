@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { jvmParameterNames } from "./editor.mjs";
 import { basename } from 'node:path';
 import { canonicalJson, sha256 } from '../../capsule/node.mjs';
 import { componentStructuredCallbackDirection } from '../../abi/component-structured-callables.mjs';
@@ -74,7 +75,7 @@ export const compileCallableJvmGraphPackageModel = ir => {
 		const publicName = camel(cIdentifier(definition.name));
 		if(!/^[A-Za-z][A-Za-z0-9_]*$/.test(publicName) || names.has(publicName) || keywords.has(publicName)) throw new TypeError('Reserved or duplicate JVM callable function: ' + publicName);
 		names.add(publicName);
-		const parameterNames = definition.parameters.map(site => keywords.has(site.name) ? site.name + '_' : site.name);
+		const parameterNames = jvmParameterNames(definition) ?? definition.parameters.map(site => keywords.has(site.name) ? site.name + '_' : site.name);
 		if(parameterNames.some(name => !/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) || new Set(parameterNames).size !== parameterNames.length) throw new TypeError('JVM callable parameters collide after keyword escaping');
 		return { index, definition, publicName, parameterNames, parameters: definition.parameters.map(site => value(site.type)), result: value(definition.result.type), native: descriptor.exports.find(item => item.bindingId === definition.id).symbol + '_graph' };
 	});
