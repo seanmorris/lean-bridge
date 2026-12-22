@@ -346,6 +346,10 @@ export const componentStructuredCallableLeanSource = (abi, sourceExports, { finD
 				, `opaque reject_${key} (token : _root_.USize) (recovery : ${carrier(signature.result)}) : ${carrier(signature.result)} := recovery`, ""
 				, `@[export ${prefix}_wrap]`
 				, `def wrap_${key} (token : _root_.USize) : ${closure} := #[token]`, "");
+			// Only the component transport has a separate check-only frame.
+			if(!finDirections) lines.push(`@[export ${prefix}_check_recovery]`
+				, `def checkRecovery_${key} (token : _root_.USize) : _root_.Bool :=`
+				, `  (do let raw ← carrierValue (recovery_${key} token); ${componentRefinementConversion(refinements.result, "raw")}).isSome`, "");
 			continue;
 		}
 		if(direction === "closure")

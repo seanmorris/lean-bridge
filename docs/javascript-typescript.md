@@ -172,7 +172,24 @@ The package checks ownership again when you use the token. A second transfer fai
 
 #### What if the function takes a callback?
 
-In a package with resources, `create` checks that a callback can be passed to Lean. It doesn’t run the callback to find out what it returns. The package checks the reply when Lean asks for it. Use a synchronous function. A promise can’t serve as its reply.
+`create` checks that you can pass a callback to Lean. It doesn’t run the callback to find out what it returns. The package checks the reply when Lean asks for it. Use a synchronous function. A promise can’t serve as its reply.
+
+Here’s how that works in the `callables` example package. `twiceNat` calls your function twice, using the first reply as the input to the second call.
+
+```js
+import { twiceNat } from "callables/checked";
+
+let calls = 0;
+const pending = twiceNat.create(3n, value => {
+  calls++;
+  return value + 1n;
+});
+console.log(calls);             // 0
+console.log(twiceNat(pending)); // 5n
+console.log(calls);             // 2
+```
+
+If the first reply is negative, the package rejects it and skips the second call. Some callbacks require a fallback value so Lean can finish cleaning up after a failure. For example, in `callbacksubtypes`, pass `withRecovery(value => value, 1n)` to `callHost.create`. Lean checks that the fallback is positive before issuing a token. A missing or invalid fallback produces `validation.callback.recovery`.
 
 For example, suppose your callback is the second argument and returns a ticket record with a number where Lean expects a `bigint`. The error tells you where to look:
 
@@ -180,7 +197,9 @@ For example, suppose your callback is the second argument and returns a ticket r
 - `argument: 1` identifies the second argument, counting from zero.
 - `path: ["result", "payload", "count"]` points to the `count` field inside `payload`.
 
-If the callback throws, you get the original exception. If you call a function returned by Lean with the wrong field type, look for `validation.closure.argument` instead. A transfer that already happened before a callback failed still counts. Keep a separate copy with `retain()` if you need to retry.
+If the callback throws, you get the original exception. If you call a function returned by Lean with the wrong field type, look for `validation.closure.argument` instead. When Lean rejects a relationship between fields, the path may identify the whole record. If the check can’t identify a single argument, `argument` is `null`.
+
+Keep borrowed callbacks inside the call. A token doesn’t give Lean permission to run them later. A transfer that already happened before a callback failed still counts. Keep a separate copy with `retain()` if you need to retry.
 
 ### Synchronous Lean IO
 

@@ -99,7 +99,7 @@ export const compileComponentRecursiveCodec = descriptor => {
 		}
 		return true;
 	};
-	const write = (module, slot, input, allocate, budget = createComponentRecursiveBudget()) => {
+	const write = (module, slot, input, allocate, budget = createComponentRecursiveBudget(), path = null) => {
 		assertComponentRecursiveBudget(budget);
 		budget.reserve(1); budget.charge(scalarSlotBytes);
 		const active = new Set(), stack = [{ type: graph.root, slot, value: input, depth: 0 }];
@@ -161,6 +161,11 @@ export const compileComponentRecursiveCodec = descriptor => {
 			if(frame.index === frame.count)
 			{ if(!frame.direct) active.delete(frame.value); stack.pop(); continue; }
 			const index = frame.index++;
+			if(path)
+			{
+				path.length = frame.depth;
+				path.push(frame.children.key(index));
+			}
 			stack.push({
 				type: frame.children.type(index)
 				, slot: frame.pointer + index * scalarSlotBytes

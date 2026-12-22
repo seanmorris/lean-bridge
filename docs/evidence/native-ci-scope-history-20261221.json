@@ -729,7 +729,7 @@
       "previousSha256": "e077a6cb213ae1bc123949b7fe7f6046b1a7985f8b5bba6bb15bac8f7e457c55"
     },
     {
-      "currentSha256": "ec0a07d69fa4a39b8440279c87d80ab622792dd41778f4b13db1b5c1f306c3e5",
+      "currentSha256": "d725ef91b793e38b18bccc75700c7eb3319450283f3e851cad9b1173748c2a01",
       "edits": [
         {
           "current": "### Verify the handoff\n",
@@ -742,44 +742,44 @@
           "start": 2130
         },
         {
-          "current": "### Pass a record with a mathematical constraint\n\nIn the separate `checkedrecords` example, `width({ lo: 3n, hi: 10n })` returns `7n`. Swap the endpoints and the call throws. Both objects have the same TypeScript shape. The package calls a Lean constructor to check the relationship between their values.\n\n[See how dependent types enforce the rule](concepts/dependent-types.md).\n\n### Find the rejected field\n\nThe [intervals example](../integrations/guarantees/intervals/Intervals.lean) names the field that failed its check. After installing the example’s npm archives, try this in a JavaScript module:\n\n```js\nimport { width, widths } from \"intervals\";\n\nconst valid = { lo: 3n, hi: 10n };\nconst reversed = { lo: 10n, hi: 3n };\n\ntry {\n  widths([[], [valid, valid, reversed]]);\n} catch (error) {\n  if (error.kind !== \"validation\" || error.code !== \"interval.reversed\") {\n    throw error;\n  }\n  console.log(error.argument, error.path); // 0, [1, 2, \"hi\"]\n}\n\nconsole.log(width(valid)); // 7n\n```\n\nCount from zero. The error points into the first argument, then the second row, the third interval, and its upper endpoint. Calling `width(reversed)` directly gives the shorter path `[\"hi\"]`. The application chooses how to explain the problem to the user.\n\nThe package doesn’t include either endpoint in the error. Its `parameters` object is empty here. A fixed `Fin` limit can appear as a decimal string in `parameters.bound`.\n\nNew npm builds report `validation.rejected` when a checked record’s constructor returns `none` without a [specific label](lean/existing-package.md#name-a-rejected-input). Older packages may have only an error message. Don’t interpret the number 5 in that message as a failed input check. Missing fields, copy limits, and runtime failures need separate handling.\n\n### Check inputs before calling a function\n\nSuppose you want to enable a button only when the user enters a valid interval. Import `width` from the package’s `checked` entry. The regular `width` import still accepts ordinary objects.\n\n```js\nimport { width } from \"intervals/checked\";\n\nconst form = { lo: 3n, hi: 10n };\nconst result = width.tryCreate(form);\nif (result.ok) {\n  // The user changes the form after you checked it.\n  form.hi = 1n;\n  console.log(width(result.value)); // 7n, using the original endpoints\n} else {\n  console.error(result.error);\n}\n```\n\n`tryCreate` copies and checks the arguments without running `width`. A successful result contains a **token**: an object that lets you call this function with that copy. To use the new form values, check them again. If you prefer an exception on failure, use `width.create(form)`.\n\nThe token belongs to one function in one loaded package. You can reuse this interval token, but you can’t copy it, send it to a worker, or pass it to `widths`. Send the original data and check it in the worker instead.\n\nThe package checks all arguments together. For example, if the second argument is an index into a list of a given length, the token also keeps that length. When you use the token, Lean can check the original inputs again. A constructor that adjusts an input always starts from the original, never from its own previous result.\n\nFor packages that only copy data, look for synchronous functions with a constraint on an input. A constraint on the return value alone doesn’t create a checked input. If an older compiled component asks for a rebuild, ask the author for a fresh build of the component and its npm archives.\n\n#### Check a resource before transferring it\n\nSuppose a ticket belongs to a reservation. You can check whether you can transfer the ticket without giving it up. Here `api` is the reservation package and `checked` is its `/checked` entry.\n\n```js\nconst ticket = api.newTicket(42n, \"reservation\");\nconst transfer = checked.transferTicket.create(ticket);\nconsole.log(api.serial(ticket)); // 42n: the ticket is still yours.\nconst moved = checked.transferTicket(transfer);\ntry {\n  console.log(ticket.disposed); // true: the transfer used the original ticket.\n  console.log(api.serial(moved)); // 42n\n} finally {\n  moved.dispose();\n}\n```\n\nChecking copies ordinary fields, such as a list of prices, but keeps a reference to each resource. If two fields refer to the same ticket, they still do after the check. A rejected check leaves the ticket with you.\n\nThe package checks ownership again when you use the token. A second transfer fails, as does a read after you close the owner of a borrowed ticket. If you need an independent ticket, call `retain()` while the original is still valid, then check that copy.\n\n#### What if the function takes a callback?\n\nIn a package with resources, `create` checks that a callback can be passed to Lean. It doesn’t run the callback to find out what it returns. The package checks the reply when Lean asks for it. Use a synchronous function. A promise can’t serve as its reply.\n\nFor example, suppose your callback is the second argument and returns a ticket record with a number where Lean expects a `bigint`. The error tells you where to look:\n\n- `code: \"validation.callback.result\"` identifies the callback’s return value.\n- `argument: 1` identifies the second argument, counting from zero.\n- `path: [\"result\", \"payload\", \"count\"]` points to the `count` field inside `payload`.\n\nIf the callback throws, you get the original exception. If you call a function returned by Lean with the wrong field type, look for `validation.closure.argument` instead. A transfer that already happened before a callback failed still counts. Keep a separate copy with `retain()` if you need to retry.\n\n",
+          "current": "### Pass a record with a mathematical constraint\n\nIn the separate `checkedrecords` example, `width({ lo: 3n, hi: 10n })` returns `7n`. Swap the endpoints and the call throws. Both objects have the same TypeScript shape. The package calls a Lean constructor to check the relationship between their values.\n\n[See how dependent types enforce the rule](concepts/dependent-types.md).\n\n### Find the rejected field\n\nThe [intervals example](../integrations/guarantees/intervals/Intervals.lean) names the field that failed its check. After installing the example’s npm archives, try this in a JavaScript module:\n\n```js\nimport { width, widths } from \"intervals\";\n\nconst valid = { lo: 3n, hi: 10n };\nconst reversed = { lo: 10n, hi: 3n };\n\ntry {\n  widths([[], [valid, valid, reversed]]);\n} catch (error) {\n  if (error.kind !== \"validation\" || error.code !== \"interval.reversed\") {\n    throw error;\n  }\n  console.log(error.argument, error.path); // 0, [1, 2, \"hi\"]\n}\n\nconsole.log(width(valid)); // 7n\n```\n\nCount from zero. The error points into the first argument, then the second row, the third interval, and its upper endpoint. Calling `width(reversed)` directly gives the shorter path `[\"hi\"]`. The application chooses how to explain the problem to the user.\n\nThe package doesn’t include either endpoint in the error. Its `parameters` object is empty here. A fixed `Fin` limit can appear as a decimal string in `parameters.bound`.\n\nNew npm builds report `validation.rejected` when a checked record’s constructor returns `none` without a [specific label](lean/existing-package.md#name-a-rejected-input). Older packages may have only an error message. Don’t interpret the number 5 in that message as a failed input check. Missing fields, copy limits, and runtime failures need separate handling.\n\n### Check inputs before calling a function\n\nSuppose you want to enable a button only when the user enters a valid interval. Import `width` from the package’s `checked` entry. The regular `width` import still accepts ordinary objects.\n\n```js\nimport { width } from \"intervals/checked\";\n\nconst form = { lo: 3n, hi: 10n };\nconst result = width.tryCreate(form);\nif (result.ok) {\n  // The user changes the form after you checked it.\n  form.hi = 1n;\n  console.log(width(result.value)); // 7n, using the original endpoints\n} else {\n  console.error(result.error);\n}\n```\n\n`tryCreate` copies and checks the arguments without running `width`. A successful result contains a **token**: an object that lets you call this function with that copy. To use the new form values, check them again. If you prefer an exception on failure, use `width.create(form)`.\n\nThe token belongs to one function in one loaded package. You can reuse this interval token, but you can’t copy it, send it to a worker, or pass it to `widths`. Send the original data and check it in the worker instead.\n\nThe package checks all arguments together. For example, if the second argument is an index into a list of a given length, the token also keeps that length. When you use the token, Lean can check the original inputs again. A constructor that adjusts an input always starts from the original, never from its own previous result.\n\nFor packages that only copy data, look for synchronous functions with a constraint on an input. A constraint on the return value alone doesn’t create a checked input. If an older compiled component asks for a rebuild, ask the author for a fresh build of the component and its npm archives.\n\n#### Check a resource before transferring it\n\nSuppose a ticket belongs to a reservation. You can check whether you can transfer the ticket without giving it up. Here `api` is the reservation package and `checked` is its `/checked` entry.\n\n```js\nconst ticket = api.newTicket(42n, \"reservation\");\nconst transfer = checked.transferTicket.create(ticket);\nconsole.log(api.serial(ticket)); // 42n: the ticket is still yours.\nconst moved = checked.transferTicket(transfer);\ntry {\n  console.log(ticket.disposed); // true: the transfer used the original ticket.\n  console.log(api.serial(moved)); // 42n\n} finally {\n  moved.dispose();\n}\n```\n\nChecking copies ordinary fields, such as a list of prices, but keeps a reference to each resource. If two fields refer to the same ticket, they still do after the check. A rejected check leaves the ticket with you.\n\nThe package checks ownership again when you use the token. A second transfer fails, as does a read after you close the owner of a borrowed ticket. If you need an independent ticket, call `retain()` while the original is still valid, then check that copy.\n\n#### What if the function takes a callback?\n\n`create` checks that you can pass a callback to Lean. It doesn’t run the callback to find out what it returns. The package checks the reply when Lean asks for it. Use a synchronous function. A promise can’t serve as its reply.\n\nHere’s how that works in the `callables` example package. `twiceNat` calls your function twice, using the first reply as the input to the second call.\n\n```js\nimport { twiceNat } from \"callables/checked\";\n\nlet calls = 0;\nconst pending = twiceNat.create(3n, value => {\n  calls++;\n  return value + 1n;\n});\nconsole.log(calls);             // 0\nconsole.log(twiceNat(pending)); // 5n\nconsole.log(calls);             // 2\n```\n\nIf the first reply is negative, the package rejects it and skips the second call. Some callbacks require a fallback value so Lean can finish cleaning up after a failure. For example, in `callbacksubtypes`, pass `withRecovery(value => value, 1n)` to `callHost.create`. Lean checks that the fallback is positive before issuing a token. A missing or invalid fallback produces `validation.callback.recovery`.\n\nFor example, suppose your callback is the second argument and returns a ticket record with a number where Lean expects a `bigint`. The error tells you where to look:\n\n- `code: \"validation.callback.result\"` identifies the callback’s return value.\n- `argument: 1` identifies the second argument, counting from zero.\n- `path: [\"result\", \"payload\", \"count\"]` points to the `count` field inside `payload`.\n\nIf the callback throws, you get the original exception. If you call a function returned by Lean with the wrong field type, look for `validation.closure.argument` instead. When Lean rejects a relationship between fields, the path may identify the whole record. If the check can’t identify a single argument, `argument` is `null`.\n\nKeep borrowed callbacks inside the call. A token doesn’t give Lean permission to run them later. A transfer that already happened before a callback failed still counts. Keep a separate copy with `retain()` if you need to retry.\n\n",
           "previous": "",
           "start": 5180
         },
         {
           "current": "### Read the constraints in your editor\n\nIn the [dependent index example](lean/existing-package.md#export-a-direct-value-dependent-fin-parameter), `mirror` counts backward from the last index. With eight positions numbered 0 through 7, `mirror(8n, 2n)` returns `5n`.\n\nHover over `mirror` to see the [Lean author’s description](../integrations/guarantees/mirror/DependentFin.lean), the source location, and the rule for each argument. These screenshots show Monaco reading the installed `dependentfin` package’s TypeScript declarations. No Lean plugin is required.\n\n![Hovering over mirror shows two bigint arguments, the Lean source location, the return type, and when the call throws.](images/typescript-hover.png)\n\nMove the cursor to the second argument to see its constraint. Both arguments are `bigint` values, so TypeScript also accepts `mirror(8n, 8n)`. The package rejects that call at runtime because the index must be smaller than the bound.\n\n![Signature help highlights the second argument, value, and explains that it must be nonnegative and below bound.](images/typescript-signature.png)\n\n### Check rejected types\n",
           "previous": "#### Check rejected types\n",
-          "start": 22294
+          "start": 23346
         },
         {
           "current": "### Build and serve browser assets\n",
           "previous": "#### Build and serve browser assets\n",
-          "start": 110952
+          "start": 112004
         },
         {
           "current": "If you know every Lean package the production app will load, including lazy imports, we strongly recommend [specializing the shared runtime](concepts/shared-runtime.md#specialize-a-browser-build). This optional Vite build step reduces the first download. Keep the default runtime if the app can discover new packages after deployment.\n\n",
           "previous": "",
-          "start": 111386
+          "start": 112438
         },
         {
           "current": "### Load from an effect\n",
           "previous": "#### Load from an effect\n",
-          "start": 112721
+          "start": 113773
         },
         {
           "current": "### Configure the React build\n",
           "previous": "#### Configure the React build\n",
-          "start": 114520
+          "start": 115572
         },
         {
           "current": "### Send inputs and return results\n",
           "previous": "#### Send inputs and return results\n",
-          "start": 115553
+          "start": 116605
         },
         {
           "current": "### Terminate the worker with its owner\n",
           "previous": "#### Terminate the worker with its owner\n",
-          "start": 117274
+          "start": 118326
         }
       ],
       "path": "docs/javascript-typescript.md",
@@ -859,7 +859,7 @@
       "previousSha256": "33100fea6a4d2a86ed1147590e147a66fb43a88979c5da027cacb4fe5750067f"
     },
     {
-      "currentSha256": "ec048f564be2a33dca1248e3e7b1613e9308b766fec492b2a956b5eef5ceed3a",
+      "currentSha256": "fd1f25252078ec39b8d32a296b75018d13dd22065c945819e43025bdbf8700b9",
       "edits": [
         {
           "current": "          \"sha256\": \"cc41a87ff5367cdb5ddbe29ee4528b2336e39dd636cd94dbd8181cfb812d72a0\"\n",
@@ -1082,7 +1082,12 @@
           "start": 138040
         },
         {
-          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
+          "current": "          \"sha256\": \"b1301e98f29cee621d86552350d864e13f48c85a180c5bd77aea336d8fc8bc76\"\n",
+          "previous": "          \"sha256\": \"f7a694f3ed27601be11790e276ec230bf4bb7cc6b1fcd1b61b04944ce241ea9e\"\n",
+          "start": 138215
+        },
+        {
+          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 138381
         },
@@ -1090,6 +1095,11 @@
           "current": "          \"sha256\": \"8a812d1d6bb822f5ff86b6c4cb778c42f2336ee376047ec9ac366aab29c1abff\"\n",
           "previous": "          \"sha256\": \"46ac8db882f1590131f03984c20eb713553203c1a7f37a9a6451321fa5704263\"\n",
           "start": 138542
+        },
+        {
+          "current": "          \"sha256\": \"c3ecdeefbc389e8529a28685f9f6d91a817ec2ce30a8152dc0b1ecf1794a24f4\"\n",
+          "previous": "          \"sha256\": \"182d339a701d80bb3fe5e6813f19173123a62ba98f2b20d96699469086de4631\"\n",
+          "start": 138713
         },
         {
           "current": "          \"sha256\": \"f3b8be0ef5123d2005fc2fe2883df1d66b610f6bfb5411c337b0bafda0989021\"\n",
@@ -1102,7 +1112,7 @@
           "start": 139551
         },
         {
-          "current": "          \"sha256\": \"8d3220cfccdf596db55c75f6f42bdc3dd6bff665b71d132980fcfd544dd988b4\"\n",
+          "current": "          \"sha256\": \"8b2e79a44289e7f5148cca3e8a24ba71e87aefe4b9cfa20b809eec5ff97e8d8a\"\n",
           "previous": "          \"sha256\": \"18de9ad319e8b2dcbc0cbd5eb8227a785d53f7fd6e12a153c67e1677b7596d19\"\n",
           "start": 139889
         },
@@ -1657,7 +1667,7 @@
           "start": 467367
         },
         {
-          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
+          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 467533
         },
@@ -1665,6 +1675,11 @@
           "current": "          \"sha256\": \"8a812d1d6bb822f5ff86b6c4cb778c42f2336ee376047ec9ac366aab29c1abff\"\n",
           "previous": "          \"sha256\": \"46ac8db882f1590131f03984c20eb713553203c1a7f37a9a6451321fa5704263\"\n",
           "start": 467694
+        },
+        {
+          "current": "          \"sha256\": \"c3ecdeefbc389e8529a28685f9f6d91a817ec2ce30a8152dc0b1ecf1794a24f4\"\n",
+          "previous": "          \"sha256\": \"182d339a701d80bb3fe5e6813f19173123a62ba98f2b20d96699469086de4631\"\n",
+          "start": 467865
         },
         {
           "current": "          \"sha256\": \"ecc1a7844a42c0bd6f066b23e9c273c22022e102d38eec0ba5525875990eb97f\"\n",
@@ -1967,7 +1982,7 @@
           "start": 578149
         },
         {
-          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
+          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 578481
         },
@@ -2222,7 +2237,7 @@
           "start": 667264
         },
         {
-          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
+          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 667596
         },
@@ -2230,6 +2245,11 @@
           "current": "          \"sha256\": \"8a812d1d6bb822f5ff86b6c4cb778c42f2336ee376047ec9ac366aab29c1abff\"\n",
           "previous": "          \"sha256\": \"46ac8db882f1590131f03984c20eb713553203c1a7f37a9a6451321fa5704263\"\n",
           "start": 667757
+        },
+        {
+          "current": "          \"sha256\": \"c3ecdeefbc389e8529a28685f9f6d91a817ec2ce30a8152dc0b1ecf1794a24f4\"\n",
+          "previous": "          \"sha256\": \"182d339a701d80bb3fe5e6813f19173123a62ba98f2b20d96699469086de4631\"\n",
+          "start": 667928
         },
         {
           "current": "          \"sha256\": \"ecc1a7844a42c0bd6f066b23e9c273c22022e102d38eec0ba5525875990eb97f\"\n",
@@ -2272,7 +2292,7 @@
           "start": 675998
         },
         {
-          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
+          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 676164
         },
@@ -2280,6 +2300,11 @@
           "current": "          \"sha256\": \"8a812d1d6bb822f5ff86b6c4cb778c42f2336ee376047ec9ac366aab29c1abff\"\n",
           "previous": "          \"sha256\": \"46ac8db882f1590131f03984c20eb713553203c1a7f37a9a6451321fa5704263\"\n",
           "start": 676325
+        },
+        {
+          "current": "          \"sha256\": \"c3ecdeefbc389e8529a28685f9f6d91a817ec2ce30a8152dc0b1ecf1794a24f4\"\n",
+          "previous": "          \"sha256\": \"182d339a701d80bb3fe5e6813f19173123a62ba98f2b20d96699469086de4631\"\n",
+          "start": 676496
         },
         {
           "current": "          \"sha256\": \"ecc1a7844a42c0bd6f066b23e9c273c22022e102d38eec0ba5525875990eb97f\"\n",
@@ -2322,7 +2347,7 @@
           "start": 683683
         },
         {
-          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
+          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 683849
         },
@@ -2330,6 +2355,11 @@
           "current": "          \"sha256\": \"8a812d1d6bb822f5ff86b6c4cb778c42f2336ee376047ec9ac366aab29c1abff\"\n",
           "previous": "          \"sha256\": \"46ac8db882f1590131f03984c20eb713553203c1a7f37a9a6451321fa5704263\"\n",
           "start": 684010
+        },
+        {
+          "current": "          \"sha256\": \"c3ecdeefbc389e8529a28685f9f6d91a817ec2ce30a8152dc0b1ecf1794a24f4\"\n",
+          "previous": "          \"sha256\": \"182d339a701d80bb3fe5e6813f19173123a62ba98f2b20d96699469086de4631\"\n",
+          "start": 684181
         },
         {
           "current": "          \"sha256\": \"7d38a28f52455583d1f283ed5e1f1a594079a3477c4003be8ee7f02c781eec32\"\n",
@@ -2347,9 +2377,24 @@
           "start": 685346
         },
         {
+          "current": "          \"sha256\": \"0a5abeb352d6b0b46e8c967e35d40a488df16b88248e02e571114793e615332e\"\n",
+          "previous": "          \"sha256\": \"48b46f17c39cff52e6736b17d0187b13b3843a84fd8ec6c2ab9844fe2140433f\"\n",
+          "start": 690130
+        },
+        {
+          "current": "          \"sha256\": \"128e6be20e08e498c233749adf2774e790b72ef5272f99d0e6c44ff441631407\"\n",
+          "previous": "          \"sha256\": \"071edbb58bb5e2190cabc56c39819039b4b644c60e93738cdf80decac28abee0\"\n",
+          "start": 690473
+        },
+        {
           "current": "          \"sha256\": \"4903ac67e9a3d5790122caca0122d6e0d7f7673bf40303ee844b23b892145500\"\n",
           "previous": "          \"sha256\": \"bdfc475365a2551cae67aba1ccdfb7846bdcbe1c033f8d9d33f70dfed6d9b546\"\n",
           "start": 690801
+        },
+        {
+          "current": "          \"sha256\": \"c3ecdeefbc389e8529a28685f9f6d91a817ec2ce30a8152dc0b1ecf1794a24f4\"\n",
+          "previous": "          \"sha256\": \"182d339a701d80bb3fe5e6813f19173123a62ba98f2b20d96699469086de4631\"\n",
+          "start": 690972
         },
         {
           "current": "          \"sha256\": \"8a812d1d6bb822f5ff86b6c4cb778c42f2336ee376047ec9ac366aab29c1abff\"\n",
@@ -2370,6 +2415,11 @@
           "current": "          \"sha256\": \"8db58195a02b5aad52f7a22ed6d9137996f7ed2af9cb14210d49665e5e3cf7fd\"\n",
           "previous": "          \"sha256\": \"27c2696762d9d374b1299b8d1b15257fdafc9649ee68b5f7b0bcc40482140ab9\"\n",
           "start": 692116
+        },
+        {
+          "current": "          \"sha256\": \"74551c59a5b907f4d2b5e0c18f352ae7a8444e2819fb94efd09b76168702fc8e\"\n",
+          "previous": "          \"sha256\": \"298e3df36eefd0ddb241a2b7f2a8ddae9d595cc08fc369c7a000111e10c59289\"\n",
+          "start": 692288
         },
         {
           "current": "          \"sha256\": \"7668190472a26d2722d8178fc32f08297f59d6a8030ed56310df795fca30c2d0\"\n",
@@ -2497,7 +2547,7 @@
           "start": 826738
         },
         {
-          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
+          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 828064
         },
@@ -2552,7 +2602,7 @@
           "start": 857674
         },
         {
-          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
+          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 857840
         },
@@ -2667,7 +2717,7 @@
           "start": 978651
         },
         {
-          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
+          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 990428
         },
@@ -2682,7 +2732,7 @@
           "start": 990919
         },
         {
-          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
+          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 1001480
         },
@@ -2737,7 +2787,12 @@
           "start": 1018608
         },
         {
-          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
+          "current": "          \"sha256\": \"b1301e98f29cee621d86552350d864e13f48c85a180c5bd77aea336d8fc8bc76\"\n",
+          "previous": "          \"sha256\": \"f7a694f3ed27601be11790e276ec230bf4bb7cc6b1fcd1b61b04944ce241ea9e\"\n",
+          "start": 1024452
+        },
+        {
+          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 1024784
         },
@@ -2750,6 +2805,11 @@
           "current": "          \"sha256\": \"8a812d1d6bb822f5ff86b6c4cb778c42f2336ee376047ec9ac366aab29c1abff\"\n",
           "previous": "          \"sha256\": \"46ac8db882f1590131f03984c20eb713553203c1a7f37a9a6451321fa5704263\"\n",
           "start": 1044008
+        },
+        {
+          "current": "          \"sha256\": \"c3ecdeefbc389e8529a28685f9f6d91a817ec2ce30a8152dc0b1ecf1794a24f4\"\n",
+          "previous": "          \"sha256\": \"182d339a701d80bb3fe5e6813f19173123a62ba98f2b20d96699469086de4631\"\n",
+          "start": 1044179
         },
         {
           "current": "          \"sha256\": \"ecc1a7844a42c0bd6f066b23e9c273c22022e102d38eec0ba5525875990eb97f\"\n",
@@ -2767,7 +2827,7 @@
           "start": 1045185
         },
         {
-          "current": "          \"sha256\": \"8d3220cfccdf596db55c75f6f42bdc3dd6bff665b71d132980fcfd544dd988b4\"\n",
+          "current": "          \"sha256\": \"8b2e79a44289e7f5148cca3e8a24ba71e87aefe4b9cfa20b809eec5ff97e8d8a\"\n",
           "previous": "          \"sha256\": \"18de9ad319e8b2dcbc0cbd5eb8227a785d53f7fd6e12a153c67e1677b7596d19\"\n",
           "start": 1053519
         },
@@ -2977,14 +3037,49 @@
           "start": 1140917
         },
         {
+          "current": "          \"sha256\": \"c3ecdeefbc389e8529a28685f9f6d91a817ec2ce30a8152dc0b1ecf1794a24f4\"\n",
+          "previous": "          \"sha256\": \"182d339a701d80bb3fe5e6813f19173123a62ba98f2b20d96699469086de4631\"\n",
+          "start": 1141088
+        },
+        {
           "current": "          \"sha256\": \"f3b8be0ef5123d2005fc2fe2883df1d66b610f6bfb5411c337b0bafda0989021\"\n",
           "previous": "          \"sha256\": \"9763799b3d929bc35c2958163d32f5e86dafa80c7c35e388034ee6c2d93f0b5a\"\n",
           "start": 1141260
         },
         {
+          "current": "          \"sha256\": \"bbf43fee2c1be2367cb47dcc62ea537c8cf67104eae94d6956413e78771b77bf\"\n",
+          "previous": "          \"sha256\": \"8d8b1cd9a4959ca870cf45d474478cbfbca16023639bb815f96bdd82b9f8d4b7\"\n",
+          "start": 1141442
+        },
+        {
+          "current": "          \"sha256\": \"1a3ba5a3a946f0e2dd0902d0512446e7eefe334e19d867d2847009f596198c8b\"\n",
+          "previous": "          \"sha256\": \"0681026c3240fb726b1998fe5e1dd0716460ee243e66ff8d96a941e3193e2985\"\n",
+          "start": 1141802
+        },
+        {
+          "current": "          \"sha256\": \"74551c59a5b907f4d2b5e0c18f352ae7a8444e2819fb94efd09b76168702fc8e\"\n",
+          "previous": "          \"sha256\": \"298e3df36eefd0ddb241a2b7f2a8ddae9d595cc08fc369c7a000111e10c59289\"\n",
+          "start": 1142141
+        },
+        {
           "current": "          \"sha256\": \"8db58195a02b5aad52f7a22ed6d9137996f7ed2af9cb14210d49665e5e3cf7fd\"\n",
           "previous": "          \"sha256\": \"27c2696762d9d374b1299b8d1b15257fdafc9649ee68b5f7b0bcc40482140ab9\"\n",
           "start": 1142471
+        },
+        {
+          "current": "          \"sha256\": \"4f29f6fb6bf6c7a834a3301db86a8769b29153756ea1ec1e02fa8bd1d818e088\"\n",
+          "previous": "          \"sha256\": \"e16c6a143c0bf07b87ba5dad5af721f310b6eca4802440779e545a9ca9437585\"\n",
+          "start": 1142654
+        },
+        {
+          "current": "          \"sha256\": \"128e6be20e08e498c233749adf2774e790b72ef5272f99d0e6c44ff441631407\"\n",
+          "previous": "          \"sha256\": \"071edbb58bb5e2190cabc56c39819039b4b644c60e93738cdf80decac28abee0\"\n",
+          "start": 1142997
+        },
+        {
+          "current": "          \"sha256\": \"ff3c775bcc74fdb366f77527ef6c9ee8ab04f896ea4f724876a93a3a133ac182\"\n",
+          "previous": "          \"sha256\": \"ed76c2bb4bbbe923169283a2d1b03a31c4e1c1013f01e28bc4b11981b811910f\"\n",
+          "start": 1143698
         },
         {
           "current": "          \"sha256\": \"dab345f97257e9f03cabdbce51af7a6883903d62fd0f058a47428c57c8beecab\"\n",
@@ -3457,7 +3552,12 @@
           "start": 1434833
         },
         {
-          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
+          "current": "          \"sha256\": \"b1301e98f29cee621d86552350d864e13f48c85a180c5bd77aea336d8fc8bc76\"\n",
+          "previous": "          \"sha256\": \"f7a694f3ed27601be11790e276ec230bf4bb7cc6b1fcd1b61b04944ce241ea9e\"\n",
+          "start": 1435008
+        },
+        {
+          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 1435174
         },
@@ -3465,6 +3565,11 @@
           "current": "          \"sha256\": \"8a812d1d6bb822f5ff86b6c4cb778c42f2336ee376047ec9ac366aab29c1abff\"\n",
           "previous": "          \"sha256\": \"46ac8db882f1590131f03984c20eb713553203c1a7f37a9a6451321fa5704263\"\n",
           "start": 1435335
+        },
+        {
+          "current": "          \"sha256\": \"c3ecdeefbc389e8529a28685f9f6d91a817ec2ce30a8152dc0b1ecf1794a24f4\"\n",
+          "previous": "          \"sha256\": \"182d339a701d80bb3fe5e6813f19173123a62ba98f2b20d96699469086de4631\"\n",
+          "start": 1435506
         },
         {
           "current": "          \"sha256\": \"f3b8be0ef5123d2005fc2fe2883df1d66b610f6bfb5411c337b0bafda0989021\"\n",
@@ -3492,7 +3597,7 @@
           "start": 1438747
         },
         {
-          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
+          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 1438913
         },
@@ -3532,6 +3637,11 @@
           "start": 1440565
         },
         {
+          "current": "          \"sha256\": \"bbf43fee2c1be2367cb47dcc62ea537c8cf67104eae94d6956413e78771b77bf\"\n",
+          "previous": "          \"sha256\": \"8d8b1cd9a4959ca870cf45d474478cbfbca16023639bb815f96bdd82b9f8d4b7\"\n",
+          "start": 1440747
+        },
+        {
           "current": "          \"sha256\": \"7668190472a26d2722d8178fc32f08297f59d6a8030ed56310df795fca30c2d0\"\n",
           "previous": "          \"sha256\": \"df6ef2093c540f3e407e1b0b3886bcedcefa7eb85b2998a92f9a6634e9d5b606\"\n",
           "start": 1443908
@@ -3557,7 +3667,7 @@
           "start": 1444574
         },
         {
-          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
+          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 1444740
         },
@@ -3582,6 +3692,11 @@
           "start": 1445568
         },
         {
+          "current": "          \"sha256\": \"c3ecdeefbc389e8529a28685f9f6d91a817ec2ce30a8152dc0b1ecf1794a24f4\"\n",
+          "previous": "          \"sha256\": \"182d339a701d80bb3fe5e6813f19173123a62ba98f2b20d96699469086de4631\"\n",
+          "start": 1446412
+        },
+        {
           "current": "          \"sha256\": \"7d38a28f52455583d1f283ed5e1f1a594079a3477c4003be8ee7f02c781eec32\"\n",
           "previous": "          \"sha256\": \"7a5286c8d3b0fc6822b03ed4e92c585243a3a4791aa57f7683a851f0d1366e3e\"\n",
           "start": 1446581
@@ -3592,12 +3707,27 @@
           "start": 1446753
         },
         {
+          "current": "          \"sha256\": \"bbf43fee2c1be2367cb47dcc62ea537c8cf67104eae94d6956413e78771b77bf\"\n",
+          "previous": "          \"sha256\": \"8d8b1cd9a4959ca870cf45d474478cbfbca16023639bb815f96bdd82b9f8d4b7\"\n",
+          "start": 1447103
+        },
+        {
+          "current": "          \"sha256\": \"1a3ba5a3a946f0e2dd0902d0512446e7eefe334e19d867d2847009f596198c8b\"\n",
+          "previous": "          \"sha256\": \"0681026c3240fb726b1998fe5e1dd0716460ee243e66ff8d96a941e3193e2985\"\n",
+          "start": 1447281
+        },
+        {
+          "current": "          \"sha256\": \"ff3c775bcc74fdb366f77527ef6c9ee8ab04f896ea4f724876a93a3a133ac182\"\n",
+          "previous": "          \"sha256\": \"ed76c2bb4bbbe923169283a2d1b03a31c4e1c1013f01e28bc4b11981b811910f\"\n",
+          "start": 1448142
+        },
+        {
           "current": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "previous": "          \"sha256\": \"2766560ec69579852dd943797b5d2afce6739c3764f4142955b285b3525fd6d1\"\n",
           "start": 1451788
         },
         {
-          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
+          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 1452114
         },
@@ -3625,6 +3755,11 @@
           "current": "          \"sha256\": \"43c4cfa96d000c282ac64de6c7a6718096ddbdaa49d15567e427ae4c5bdc613e\"\n",
           "previous": "          \"sha256\": \"0b8de77d44907bf98ef1c2ebd77fc63e3fed9e6382cfb1fe7c4d5e140d3ef5e1\"\n",
           "start": 1457136
+        },
+        {
+          "current": "          \"sha256\": \"c3ecdeefbc389e8529a28685f9f6d91a817ec2ce30a8152dc0b1ecf1794a24f4\"\n",
+          "previous": "          \"sha256\": \"182d339a701d80bb3fe5e6813f19173123a62ba98f2b20d96699469086de4631\"\n",
+          "start": 1457307
         },
         {
           "current": "          \"sha256\": \"8db58195a02b5aad52f7a22ed6d9137996f7ed2af9cb14210d49665e5e3cf7fd\"\n",
@@ -3747,7 +3882,12 @@
           "start": 1490657
         },
         {
-          "current": "          \"sha256\": \"f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e\"\n",
+          "current": "          \"sha256\": \"b1301e98f29cee621d86552350d864e13f48c85a180c5bd77aea336d8fc8bc76\"\n",
+          "previous": "          \"sha256\": \"f7a694f3ed27601be11790e276ec230bf4bb7cc6b1fcd1b61b04944ce241ea9e\"\n",
+          "start": 1490832
+        },
+        {
+          "current": "          \"sha256\": \"162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2\"\n",
           "previous": "          \"sha256\": \"3452a4e55791465c21bcd1c15fe2b402c6858ceb19d5744d00088bddcf99b77a\"\n",
           "start": 1490998
         },
@@ -3757,14 +3897,34 @@
           "start": 1491159
         },
         {
+          "current": "          \"sha256\": \"c3ecdeefbc389e8529a28685f9f6d91a817ec2ce30a8152dc0b1ecf1794a24f4\"\n",
+          "previous": "          \"sha256\": \"182d339a701d80bb3fe5e6813f19173123a62ba98f2b20d96699469086de4631\"\n",
+          "start": 1491330
+        },
+        {
           "current": "          \"sha256\": \"f3b8be0ef5123d2005fc2fe2883df1d66b610f6bfb5411c337b0bafda0989021\"\n",
           "previous": "          \"sha256\": \"9763799b3d929bc35c2958163d32f5e86dafa80c7c35e388034ee6c2d93f0b5a\"\n",
           "start": 1491502
         },
         {
+          "current": "          \"sha256\": \"bbf43fee2c1be2367cb47dcc62ea537c8cf67104eae94d6956413e78771b77bf\"\n",
+          "previous": "          \"sha256\": \"8d8b1cd9a4959ca870cf45d474478cbfbca16023639bb815f96bdd82b9f8d4b7\"\n",
+          "start": 1491684
+        },
+        {
+          "current": "          \"sha256\": \"1a3ba5a3a946f0e2dd0902d0512446e7eefe334e19d867d2847009f596198c8b\"\n",
+          "previous": "          \"sha256\": \"0681026c3240fb726b1998fe5e1dd0716460ee243e66ff8d96a941e3193e2985\"\n",
+          "start": 1492044
+        },
+        {
           "current": "          \"sha256\": \"8db58195a02b5aad52f7a22ed6d9137996f7ed2af9cb14210d49665e5e3cf7fd\"\n",
           "previous": "          \"sha256\": \"27c2696762d9d374b1299b8d1b15257fdafc9649ee68b5f7b0bcc40482140ab9\"\n",
           "start": 1492374
+        },
+        {
+          "current": "          \"sha256\": \"ff3c775bcc74fdb366f77527ef6c9ee8ab04f896ea4f724876a93a3a133ac182\"\n",
+          "previous": "          \"sha256\": \"ed76c2bb4bbbe923169283a2d1b03a31c4e1c1013f01e28bc4b11981b811910f\"\n",
+          "start": 1492557
         },
         {
           "current": "          \"sha256\": \"08e013130c63fe6bdf105bca38fe8685fc3dbddf16f57fa7a122d1e125bb3f3c\"\n",
@@ -6098,7 +6258,44 @@
       "previousSha256": "32044430087ef0cbd157ac4dbdfd73c7d7e3b5ad69fda08e403ee55bc34c6383"
     },
     {
-      "currentSha256": "f85b47e49e4aa2e3e4e283541fdd03695f128cff2d61386ebc4763cad7356c9e",
+      "currentSha256": "b1301e98f29cee621d86552350d864e13f48c85a180c5bd77aea336d8fc8bc76",
+      "edits": [
+        {
+          "current": "\t\t\t`    index = ${index}; ${reference(parameter.type)}(args[${index}], path + \".arg${index}\");`\n",
+          "previous": "\t\t\t`    ${reference(parameter.type)}(args[${index}], path + \".arg${index}\");`\n",
+          "start": 3081
+        },
+        {
+          "current": "\t\treturn [`export const wrap${type.name} = (value, path, position) => new Proxy(value, {`\n",
+          "previous": "\t\treturn [`export const wrap${type.name} = (value, path) => new Proxy(value, {`\n",
+          "start": 3341
+        },
+        {
+          "current": "\t\t\t, \"    let index = null;\"\n\t\t\t, \"    try {\"\n",
+          "previous": "",
+          "start": 3472
+        },
+        {
+          "current": "\t\t\t, ...checks\n\t\t\t, '    } catch (error) { throw callbackFailure(error, path + \".arg\" + index, position, index, false); }'\n\t\t\t, \"    const result = Reflect.apply(target, receiver, args);\"\n\t\t\t, \"    try {\"\n",
+          "previous": "\t\t\t, ...checks, \"    const result = Reflect.apply(target, receiver, args);\"\n",
+          "start": 3652
+        },
+        {
+          "current": "\t\t\t, '    } catch (error) { throw callbackFailure(error, path + \".result\", position, null, true); }'\n",
+          "previous": "",
+          "start": 4049
+        },
+        {
+          "current": "${wrappers.length ? `const callbackFailure = (error, base, position, index, result) => {\n  if (!(error instanceof TypeError || error instanceof RangeError) || error.kind === \"validation\") return error;\n  const path = result ? [\"result\"] : [];\n  const location = invalidPaths.get(error);\n  if (location?.startsWith(base)) for (const part of location.slice(base.length).split(/[.\\\\[\\\\]]+/).filter(Boolean))\n    path.push(/^\\\\d+$/.test(part) ? Number(part) : part);\n  const boundary = position === null ? \"closure\" : \"callback\";\n  const code = \"validation.\" + boundary + (result ? \".result\" : \".argument\");\n  return Object.assign(error, { kind: \"validation\", code, argument: position ?? index, path: Object.freeze(path) });\n};\n` + wrappers.join(\"\\n\") + \"\\n\" : \"\"}\\\n",
+          "previous": "${wrappers.length ? wrappers.join(\"\\n\") + \"\\n\" : \"\"}\\\n",
+          "start": 9060
+        }
+      ],
+      "path": "src/backends/javascript/copied-validators.mjs",
+      "previousSha256": "f7a694f3ed27601be11790e276ec230bf4bb7cc6b1fcd1b61b04944ce241ea9e"
+    },
+    {
+      "currentSha256": "162dffe681a89b226b928542c3dd942633bb3d8a1e7edca1fc76c61ae07736f2",
       "edits": [
         {
           "current": "import { checkedInputFiles } from \"./checked-inputs.mjs\";\n",
@@ -6151,49 +6348,69 @@
           "start": 25402
         },
         {
+          "current": "\t\tconst callbackWrapper = (type, value, path, position = null) => {\n",
+          "previous": "\t\tconst callbackWrapper = (type, value, path) => {\n",
+          "start": 25607
+        },
+        {
+          "current": "\t\t\tconst wrapped = `validate.wrap${definition.name}(${value}, ${quote(path)}, ${position})`;\n",
+          "previous": "\t\t\tconst wrapped = `validate.wrap${definition.name}(${value}, ${quote(path)})`;\n",
+          "start": 25874
+        },
+        {
+          "current": "\t\t\t`${indent}const result = ${awaitPrefix}runtime.${operation}(${quote(declaration.id)}, [${declaration.parameters.map((parameter, index) => callbackWrapper(parameter.type, parameter.name, `${declaration.name}.${parameter.name}`, index)).join(\", \")}]${mappedErrors.length && immediate?.some(m=>m.cursor && m.id===declaration.id)?\", translateDeclaredError\":\"\"});`,\n",
+          "previous": "\t\t\t`${indent}const result = ${awaitPrefix}runtime.${operation}(${quote(declaration.id)}, [${declaration.parameters.map(parameter => callbackWrapper(parameter.type, parameter.name, `${declaration.name}.${parameter.name}`)).join(\", \")}]${mappedErrors.length && immediate?.some(m=>m.cursor && m.id===declaration.id)?\", translateDeclaredError\":\"\"});`,\n",
+          "start": 26336
+        },
+        {
+          "current": "\t\t, ...ir.types.some(type => type.kind === \"callback\") ? [\n\t\t\t\"const invalidPaths = new WeakMap();\"\n\t\t\t, \"const invalid = (path, expected) => { const error = new TypeError(`${path} must be ${expected}`); invalidPaths.set(error, path); throw error; };\"\n\t\t] : [\"const invalid = (path, expected) => { throw new TypeError(`${path} must be ${expected}`); };\"]\n",
+          "previous": "\t\t, \"const invalid = (path, expected) => { throw new TypeError(`${path} must be ${expected}`); };\"\n",
+          "start": 29896
+        },
+        {
           "current": "const emitTypeScript = (original, typeMap, threaded = false, immediate) => {\n\tconst ir = javascriptSignatures(original);\n",
           "previous": "const emitTypeScript = (ir, typeMap, threaded = false, immediate) => {\n",
-          "start": 35298
+          "start": 35600
         },
         {
           "current": "\t\t`// Generated from Binding IR SHA-256 ${hashBindingIr(original)}.`\n",
           "previous": "\t\t`// Generated from Binding IR SHA-256 ${hashBindingIr(ir)}.`\n",
-          "start": 35436
+          "start": 35738
         },
         {
           "current": "\t\tlines.push(editorComment(ir, declaration) ?? docComment(declaration.documentation));\n",
           "previous": "\t\tlines.push(docComment(declaration.documentation));\n",
-          "start": 38685
+          "start": 38987
         },
         {
           "current": "const emitInputChecks = (output, declaration, typeMap, refinements) => {\n\tconst expressions = declaration.parameters.map(parameter => parameter.name);\n\temitJavaScriptDefaults(output, declaration.parameters, typeMap, \"  \");\n\tdeclaration.parameters.forEach((parameter, index) => {\n\t\tconst path = `${declaration.name}.${parameter.name}`;\n\t\toutput.push(`  validate.${validatorName(parameter.type, typeMap)}(${parameter.name}, ${quote(path)});`);\n\t\temitFinCheck(output, refinements.parameters[index], parameter.name, path, \"  \", expressions);\n\t});\n};\n\n",
           "previous": "",
-          "start": 42267
+          "start": 42569
         },
         {
           "current": "\tconst checked = checkedInputFiles(javascriptSignatures(ir), (output, item) =>\n\t\temitInputChecks(output, item, typeMap, declarationRefinements(item, ir.types)));\n",
           "previous": "",
-          "start": 43237
+          "start": 43539
         },
         {
           "current": "\t\t\t, ...checked[\"checked.mjs\"] ? { \"./checked\": {\n\t\t\t\ttypes: \"./checked.d.ts\", import: \"./checked.mjs\", default: \"./checked.mjs\"\n\t\t\t} } : {}\n",
           "previous": "",
-          "start": 43639
+          "start": 43941
         },
         {
           "current": "\t\t\t, ...Object.keys(checked)\n",
           "previous": "",
-          "start": 43892
+          "start": 44194
         },
         {
           "current": "\t\t, ...Object.keys(checked)\n",
           "previous": "",
-          "start": 44079
+          "start": 44381
         },
         {
           "current": "\t\t, ...checked\n",
           "previous": "",
-          "start": 44764
+          "start": 45066
         }
       ],
       "path": "src/backends/javascript/generate.mjs",
@@ -6434,6 +6651,33 @@
       "previousSha256": "46ac8db882f1590131f03984c20eb713553203c1a7f37a9a6451321fa5704263"
     },
     {
+      "currentSha256": "c3ecdeefbc389e8529a28685f9f6d91a817ec2ce30a8152dc0b1ecf1794a24f4",
+      "edits": [
+        {
+          "current": "import { componentScalarAbi, componentScalarTypes, assertComponentSignature } from \"../abi/component-scalars.mjs\";\nimport { checkFrameStart, checkFrameFinish, generateComponentScalarAdapters } from \"./component-scalar-adapters.mjs\";\n",
+          "previous": "import { componentScalarTypes, assertComponentSignature } from \"../abi/component-scalars.mjs\";\nimport { generateComponentScalarAdapters } from \"./component-scalar-adapters.mjs\";\n",
+          "start": 234
+        },
+        {
+          "current": "\t\t{ lines.push(generateComponentScalarAdapters({ version: componentScalarAbi, exports: [item] }, source ? [source] : [])); continue; }\n",
+          "previous": "\t\t{ lines.push(generateComponentScalarAdapters({ exports: [item] }, source ? [source] : [])); continue; }\n",
+          "start": 13631
+        },
+        {
+          "current": "\t\t\t, ...checkFrameStart(componentScalarAbi)\n",
+          "previous": "",
+          "start": 14382
+        },
+        {
+          "current": "\t\tlines.push(checkFrameFinish(rejectionCleanup));\n",
+          "previous": "",
+          "start": 15517
+        }
+      ],
+      "path": "src/build/component-callable-adapters.mjs",
+      "previousSha256": "182d339a701d80bb3fe5e6813f19173123a62ba98f2b20d96699469086de4631"
+    },
+    {
       "currentSha256": "7d38a28f52455583d1f283ed5e1f1a594079a3477c4003be8ee7f02c781eec32",
       "edits": [
         {
@@ -6599,6 +6843,45 @@
       "previousSha256": "0b8de77d44907bf98ef1c2ebd77fc63e3fed9e6382cfb1fe7c4d5e140d3ef5e1"
     },
     {
+      "currentSha256": "bbf43fee2c1be2367cb47dcc62ea537c8cf67104eae94d6956413e78771b77bf",
+      "edits": [
+        {
+          "current": "import { checkFrameStart, checkFrameFinish } from \"./component-scalar-adapters.mjs\";\nimport { componentRecursiveAbi } from \"../abi/component-recursive-abi.mjs\";\n",
+          "previous": "",
+          "start": 902
+        },
+        {
+          "current": "\t\tif(direction === \"host\") lines.push(`extern uint8_t ${prefix(signature)}_check_recovery(size_t);`);\n",
+          "previous": "",
+          "start": 3321
+        },
+        {
+          "current": "\t\t, ...closure ? [] : checkFrameStart(componentRecursiveAbi)\n",
+          "previous": "",
+          "start": 4632
+        },
+        {
+          "current": "\t\tif(!closure)\n\t\t{\n\t\t\tfor(const [index, type] of signature.parameters.entries())\n\t\t\t\tif(identity(type) && callbackDirections.get(type.id) === \"host\")\n\t\t\t\t\tlines.push(`  if (validate_only && !${prefix(callbacks.get(type.id))}_check_recovery((size_t)frame->args[${index}].bits)) { ${cleanup} bridge_recursive_frame_clear(frame); frame->status = 5; return 5; }`);\n\t\t\tlines.push(checkFrameFinish(cleanup + \" bridge_recursive_frame_clear(frame);\"));\n\t\t}\n",
+          "previous": "",
+          "start": 6992
+        }
+      ],
+      "path": "src/build/component-structured-callable-adapters.mjs",
+      "previousSha256": "8d8b1cd9a4959ca870cf45d474478cbfbca16023639bb815f96bdd82b9f8d4b7"
+    },
+    {
+      "currentSha256": "1a3ba5a3a946f0e2dd0902d0512446e7eefe334e19d867d2847009f596198c8b",
+      "edits": [
+        {
+          "current": "\t\t\t// Only the component transport has a separate check-only frame.\n\t\t\tif(!finDirections) lines.push(`@[export ${prefix}_check_recovery]`\n\t\t\t\t, `def checkRecovery_${key} (token : _root_.USize) : _root_.Bool :=`\n\t\t\t\t, `  (do let raw ← carrierValue (recovery_${key} token); ${componentRefinementConversion(refinements.result, \"raw\")}).isSome`, \"\");\n",
+          "previous": "",
+          "start": 19905
+        }
+      ],
+      "path": "src/build/component-structured-callable-lean.mjs",
+      "previousSha256": "0681026c3240fb726b1998fe5e1dd0716460ee243e66ff8d96a941e3193e2985"
+    },
+    {
       "currentSha256": "95e0d041f35baf5a732e8e74d695a9cbafce19bf505191046e0bcbcdee1d992e",
       "edits": [
         {
@@ -6685,6 +6968,88 @@
       "previousSha256": "09d81b00651425314fd078976abafe4460294037f0de470931427db87ad07317"
     },
     {
+      "currentSha256": "74551c59a5b907f4d2b5e0c18f352ae7a8444e2819fb94efd09b76168702fc8e",
+      "edits": [
+        {
+          "current": "import {\n\tassertComponentCallableAbi, componentCallableCapacity, componentCallableDepth\n\t, assertSynchronousCallback, callbackValidationFailure\n} from \"../abi/component-callables.mjs\";\n",
+          "previous": "import { assertComponentCallableAbi, componentCallableCapacity, componentCallableDepth } from \"../abi/component-callables.mjs\";\n",
+          "start": 182
+        },
+        {
+          "current": "\tassertSynchronousCallback(operation);\n",
+          "previous": "\tif(typeof operation !== \"function\") throw new TypeError(\"Expected a synchronous callback\");\n",
+          "start": 1327
+        },
+        {
+          "current": "\tconst register = (value, signature, scope, argument, protocol = null) => {\n\t\ttry\n\t\t{ assertSynchronousCallback(value); }\n\t\tcatch(error)\n\t\t{ throw callbackValidationFailure(error, \"callback.input\", argument, []); }\n",
+          "previous": "\tconst register = (value, signature, scope, protocol = null) => {\n\t\tif(typeof value !== \"function\") throw new TypeError(\"Expected a synchronous callback\");\n",
+          "start": 6650
+        },
+        {
+          "current": "\t\tcallbacks.set(token, { value, signature, scope, protocol, argument\n",
+          "previous": "\t\tcallbacks.set(token, { value, signature, scope, protocol\n",
+          "start": 7041
+        },
+        {
+          "current": "\tconst checkedFrame = (frame, size, argc, version, status) => {\n\t\tconst data = new DataView(module.HEAP8.buffer);\n\t\tconst actual = data.getUint32(frame, true);\n\t\tif(status === 1 && actual === version + 0x80000000\n\t\t\t&& data.getUint32(frame + 4, true) === size && data.getUint32(frame + 12, true) === argc\n\t\t\t&& !data.getBigUint64(frame + 16, true) && !data.getBigUint64(frame + 24, true))\n\t\t\tthrow new Error(\"This component must be rebuilt to validate inputs separately\");\n\t\tconst malformed = actual !== version || data.getUint32(frame + 4, true) !== size\n\t\t\t|| data.getUint32(frame + 12, true) !== argc || data.getUint32(frame + 8, true) !== status\n\t\t\t|| data.getUint32(frame + 16, true) !== (status ? 0 : 0xfffffffd)\n\t\t\t|| data.getUint32(frame + 20, true) || data.getBigUint64(frame + 24, true);\n\t\tif(malformed)\n\t\t{\n\t\t\tpoisoned = true;\n\t\t\tthrow new TypeError(\"Invalid callable validation acknowledgment\");\n\t\t}\n\t};\n\tconst call = (operation, signature, args, types, validateOnly = false) => {\n",
+          "previous": "\tconst call = (operation, signature, args, types) => {\n",
+          "start": 7240
+        },
+        {
+          "current": "\t\tconst scope = { validateOnly, failed: false, error: undefined, budget: createComponentRecursiveBudget(), callbacks: [], allocations: [], spans: [] };\n",
+          "previous": "\t\tconst scope = { failed: false, error: undefined, budget: createComponentRecursiveBudget(), callbacks: [], allocations: [], spans: [] };\n",
+          "start": 8516
+        },
+        {
+          "current": "\t\t\tdata.setUint32(frame, validateOnly ? componentScalarAbi | 0x80000000 : componentScalarAbi, true);\n\t\t\tdata.setUint32(frame + 4, size, true); data.setUint32(frame + 12, args.length, true);\n",
+          "previous": "\t\t\tdata.setUint32(frame, componentScalarAbi, true); data.setUint32(frame + 4, size, true); data.setUint32(frame + 12, args.length, true);\n",
+          "start": 9141
+        },
+        {
+          "current": "\t\t\t\t\tvalue = register(value, types.get(type.id), scope, index);\n\t\t\t\t}\n\t\t\t\ttry\n\t\t\t\t{ writeComponentScalarSlot(module, frame + scalarFrameHeaderBytes + index * scalarSlotBytes, type.kind === \"named\" ? \"uint32\" : type.name, value, bytes => { charge(scope, bytes); return arena(bytes); }); }\n\t\t\t\tcatch(error)\n\t\t\t\t{\n\t\t\t\t\tif(poisoned || signature.bindingId) throw error;\n\t\t\t\t\tthrow callbackValidationFailure(error, \"closure.argument\", index, []);\n",
+          "previous": "\t\t\t\t\tvalue = register(value, types.get(type.id), scope);\n",
+          "start": 9463
+        },
+        {
+          "current": "",
+          "previous": "\t\t\t\twriteComponentScalarSlot(module, frame + scalarFrameHeaderBytes + index * scalarSlotBytes, type.kind === \"named\" ? \"uint32\" : type.name, value, bytes => { charge(scope, bytes); return arena(bytes); });\n",
+          "start": 9910
+        },
+        {
+          "current": "\t\t\tif(validateOnly)\n\t\t\t{\n\t\t\t\tif(status === 6) throw new Error(`Component callable call failed (${status})`);\n\t\t\t\tcheckedFrame(frame, size, args.length, componentScalarAbi, status);\n\t\t\t\tif(scope.failed) throw scope.error;\n\t\t\t\tif(status) throw new Error(`Component callable call failed (${status})`);\n\t\t\t\treturn;\n\t\t\t}\n",
+          "previous": "",
+          "start": 10087
+        },
+        {
+          "current": "\t\t\tif(current.validateOnly || callback.scope.validateOnly) throw new TypeError(\"Unexpected callback during input validation\");\n",
+          "previous": "",
+          "start": 12258
+        },
+        {
+          "current": "\t\t\ttry\n\t\t\t{\n\t\t\t\twriteComponentScalarSlot(module, frame + 16, callback.signature.result.name, result, bytes => {\n\t\t\t\t\tcharge(current, bytes); const pointer = allocate(bytes); allocations.push(pointer); return pointer;\n\t\t\t\t});\n\t\t\t}\n\t\t\tcatch(error)\n\t\t\t{\n\t\t\t\tif(poisoned) throw error;\n\t\t\t\tthrow callbackValidationFailure(error, \"callback.result\", callback.argument, [\"result\"]);\n\t\t\t}\n",
+          "previous": "\t\t\twriteComponentScalarSlot(module, frame + 16, callback.signature.result.name, result, bytes => {\n\t\t\t\tcharge(current, bytes); const pointer = allocate(bytes); allocations.push(pointer); return pointer;\n\t\t\t});\n",
+          "start": 12979
+        },
+        {
+          "current": "\t\t\t\tframes, callbacks, requireOpen, register, owned, checkedFrame\n",
+          "previous": "\t\t\t\tframes, callbacks, requireOpen, register, owned\n",
+          "start": 14447
+        },
+        {
+          "current": "\t\t\t\treturn [signature.bindingId, (args, check) => protocol\n\t\t\t\t\t? protocol.call(operation, signature, args, check)\n\t\t\t\t\t: call(operation, signature, args, types, check)];\n",
+          "previous": "\t\t\t\treturn [signature.bindingId, args => protocol ? protocol.call(operation, signature, args) : call(operation, signature, args, types)];\n",
+          "start": 15153
+        },
+        {
+          "current": "\t\t\t\t, check: (id, args) => {\n\t\t\t\t\tconst operation = exports.get(id);\n\t\t\t\t\tif(!operation) throw new TypeError(`Unknown Lean declaration ${id}`);\n\t\t\t\t\treturn operation(args, true);\n\t\t\t\t}\n",
+          "previous": "",
+          "start": 15397
+        }
+      ],
+      "path": "src/release/component-callable-runtime.mjs",
+      "previousSha256": "298e3df36eefd0ddb241a2b7f2a8ddae9d595cc08fc369c7a000111e10c59289"
+    },
+    {
       "currentSha256": "01b765362bb1f9dd4db6c736abd10c967d0bd0be4e616175b016d71cc1394753",
       "edits": [
         {
@@ -6742,17 +7107,22 @@
       "previousSha256": "8f2038ea549d064a02806a1142f8fd1c41f7ef52e112375fcfb39fcb7733d69a"
     },
     {
-      "currentSha256": "8d3220cfccdf596db55c75f6f42bdc3dd6bff665b71d132980fcfd544dd988b4",
+      "currentSha256": "8b2e79a44289e7f5148cca3e8a24ba71e87aefe4b9cfa20b809eec5ff97e8d8a",
       "edits": [
         {
-          "current": "\t// Check a rejection against the encoded argument, without reading host\n\t// properties twice. In particular, do not accept erased proof fields, absent\n\t// variant arms, or array positions beyond the end of this particular input.\n\tconst acceptsPath = (data, slot, path) => {\n\t\tif(path.length > componentRecursiveLimits.valueDepth) return false;\n\t\tlet type = graph.root;\n\t\tfor(const part of path)\n\t\t{\n\t\t\ttype = resolve(type);\n\t\t\tif(type.kind === \"primitive\") return false;\n\t\t\tconst kind = kindOf(type), flags = data.getUint32(slot + 4, true);\n\t\t\tconst branch = kind === \"variant\" ? flags >>> 2 : flags & 1;\n\t\t\tconst children = layout(type, kind, branch);\n\t\t\tconst count = data.getUint32(slot + 12, true);\n\t\t\tif(children.count !== null && count !== children.count) return false;\n\t\t\tlet index = part;\n\t\t\tif(sequence(kind))\n\t\t\t{\n\t\t\t\tif(!Number.isSafeInteger(index) || index < 0 || index >= count) return false;\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\tindex = 0;\n\t\t\t\twhile(index < count && children.key(index) !== part) ++index;\n\t\t\t\tif(index === count) return false;\n\t\t\t}\n\t\t\ttype = children.type(index);\n\t\t\tslot = data.getUint32(slot + 8, true) + index * scalarSlotBytes;\n\t\t}\n\t\treturn true;\n\t};\n",
-          "previous": "",
+          "current": "\t// Check a rejection against the encoded argument, without reading host\n\t// properties twice. In particular, do not accept erased proof fields, absent\n\t// variant arms, or array positions beyond the end of this particular input.\n\tconst acceptsPath = (data, slot, path) => {\n\t\tif(path.length > componentRecursiveLimits.valueDepth) return false;\n\t\tlet type = graph.root;\n\t\tfor(const part of path)\n\t\t{\n\t\t\ttype = resolve(type);\n\t\t\tif(type.kind === \"primitive\") return false;\n\t\t\tconst kind = kindOf(type), flags = data.getUint32(slot + 4, true);\n\t\t\tconst branch = kind === \"variant\" ? flags >>> 2 : flags & 1;\n\t\t\tconst children = layout(type, kind, branch);\n\t\t\tconst count = data.getUint32(slot + 12, true);\n\t\t\tif(children.count !== null && count !== children.count) return false;\n\t\t\tlet index = part;\n\t\t\tif(sequence(kind))\n\t\t\t{\n\t\t\t\tif(!Number.isSafeInteger(index) || index < 0 || index >= count) return false;\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\tindex = 0;\n\t\t\t\twhile(index < count && children.key(index) !== part) ++index;\n\t\t\t\tif(index === count) return false;\n\t\t\t}\n\t\t\ttype = children.type(index);\n\t\t\tslot = data.getUint32(slot + 8, true) + index * scalarSlotBytes;\n\t\t}\n\t\treturn true;\n\t};\n\tconst write = (module, slot, input, allocate, budget = createComponentRecursiveBudget(), path = null) => {\n",
+          "previous": "\tconst write = (module, slot, input, allocate, budget = createComponentRecursiveBudget()) => {\n",
           "start": 3760
+        },
+        {
+          "current": "\t\t\tif(path)\n\t\t\t{\n\t\t\t\tpath.length = frame.depth;\n\t\t\t\tpath.push(frame.children.key(index));\n\t\t\t}\n",
+          "previous": "",
+          "start": 8149
         },
         {
           "current": "\t\tgraph, write, acceptsPath\n\t\t, read: (module, slot, budget) => read(module, slot, budget)\n",
           "previous": "\t\tgraph, write, read: (module, slot, budget) => read(module, slot, budget)\n",
-          "start": 11570
+          "start": 11678
         }
       ],
       "path": "src/release/component-recursive-codec.mjs",
@@ -6789,6 +7159,78 @@
       ],
       "path": "src/release/component-runtime.mjs",
       "previousSha256": "27c2696762d9d374b1299b8d1b15257fdafc9649ee68b5f7b0bcc40482140ab9"
+    },
+    {
+      "currentSha256": "4f29f6fb6bf6c7a834a3301db86a8769b29153756ea1ec1e02fa8bd1d818e088",
+      "edits": [
+        {
+          "current": "import { componentCallableDepth, callbackValidationFailure } from \"../abi/component-callables.mjs\";\n",
+          "previous": "import { componentCallableDepth } from \"../abi/component-callables.mjs\";\n",
+          "start": 248
+        },
+        {
+          "current": "const rejected = (code, argument, path) => Object.assign(failure(5), {\n\tkind: \"validation\", code: \"validation.\" + code, argument\n\t, path: Object.freeze(path), status: 5\n});\n",
+          "previous": "",
+          "start": 1376
+        },
+        {
+          "current": "\tconst call = (operation, signature, args, validateOnly = false) => {\n",
+          "previous": "\tconst call = (operation, signature, args) => {\n",
+          "start": 3579
+        },
+        {
+          "current": "\t\tconst scope = { validateOnly, failed: false, error: undefined, budget: createComponentRecursiveBudget(), callbacks: [], allocations: [], spans: [] };\n",
+          "previous": "\t\tconst scope = { failed: false, error: undefined, budget: createComponentRecursiveBudget(), callbacks: [], allocations: [], spans: [] };\n",
+          "start": 3950
+        },
+        {
+          "current": "\t\t\tview().setUint32(frame, validateOnly ? componentRecursiveAbi | 0x80000000 : componentRecursiveAbi, true);\n\t\t\tview().setUint32(frame + 4, size, true); view().setUint32(frame + 12, args.length, true);\n",
+          "previous": "\t\t\tview().setUint32(frame, componentRecursiveAbi, true); view().setUint32(frame + 4, size, true); view().setUint32(frame + 12, args.length, true);\n",
+          "start": 5480
+        },
+        {
+          "current": "\t\t\t\tconst value = identity(type) ? controls.register(args[index], types.get(type.id), scope, index, protocol) : args[index];\n\t\t\t\tconst path = signature.bindingId ? null : [];\n\t\t\t\ttry\n\t\t\t\t{ payloads[index].write(module, frame + scalarFrameHeaderBytes + index * scalarSlotBytes, value, allocate, scope.budget, path); }\n\t\t\t\tcatch(error)\n\t\t\t\t{\n\t\t\t\t\tif(!path || controls.isPoisoned()) throw error;\n\t\t\t\t\tthrow callbackValidationFailure(error, \"closure.argument\", index, path);\n\t\t\t\t}\n",
+          "previous": "\t\t\t\tconst value = identity(type) ? controls.register(args[index], types.get(type.id), scope, protocol) : args[index];\n\t\t\t\tpayloads[index].write(module, frame + scalarFrameHeaderBytes + index * scalarSlotBytes, value, allocate, scope.budget);\n",
+          "start": 5749
+        },
+        {
+          "current": "\t\t\tif(validateOnly) controls.checkedFrame(frame, size, args.length, componentRecursiveAbi, status);\n",
+          "previous": "",
+          "start": 6396
+        },
+        {
+          "current": "\t\t\t\tif(status === 5 && !controls.isPoisoned())\n\t\t\t\t{\n\t\t\t\t\tif(scope.recoveryArgument !== undefined)\n\t\t\t\t\t\tthrow rejected(\"callback.recovery\", scope.recoveryArgument, [\"recovery\"]);\n\t\t\t\t\tif(!signature.bindingId)\n\t\t\t\t\t{\n\t\t\t\t\t\t// A single native status cannot distinguish multiple predicates.\n\t\t\t\t\t\tconst positions = signature.refinements?.parameters.flatMap((rule, i) => rule ? [i] : []) ?? [];\n\t\t\t\t\t\tthrow rejected(\"closure.argument\", positions.length === 1 ? positions[0] : null, []);\n\t\t\t\t\t}\n\t\t\t\t}\n",
+          "previous": "",
+          "start": 6807
+        },
+        {
+          "current": "\t\t\tif(validateOnly)\n\t\t\t{\n\t\t\t\tif(scope.failed) throw scope.error;\n\t\t\t\treturn;\n\t\t\t}\n",
+          "previous": "",
+          "start": 7336
+        },
+        {
+          "current": "\t\t\tcurrent.recoveryArgument = callback.argument;\n\t\t\tconst path = [];\n\t\t\ttry\n\t\t\t{\n\t\t\t\tif(!callback.hasRecovery) throw new TypeError(\"A checked callback result requires withRecovery(callback, value)\");\n\t\t\t\tpayloads.at(-1).write(module, frame + 16, callback.recovery, current.allocate, current.budget, path);\n\t\t\t}\n\t\t\tcatch(error)\n\t\t\t{\n\t\t\t\tif(controls.isPoisoned()) throw error;\n\t\t\t\tthrow callbackValidationFailure(error, \"callback.recovery\", callback.argument, [\"recovery\", ...path]);\n\t\t\t}\n",
+          "previous": "\t\t\tif(!callback.hasRecovery) throw new TypeError(\"A checked callback result requires withRecovery(callback, value)\");\n\t\t\tpayloads.at(-1).write(module, frame + 16, callback.recovery, current.allocate, current.budget);\n",
+          "start": 8703
+        },
+        {
+          "current": "\t\t\tif(status === 5) throw rejected(\"callback.result\", callback.argument, [\"result\"]);\n",
+          "previous": "",
+          "start": 9468
+        },
+        {
+          "current": "\t\tif(current.validateOnly || callback.scope.validateOnly) throw new TypeError(\"Unexpected callback during input validation\");\n\t\tcurrent.recoveryArgument = undefined;\n",
+          "previous": "",
+          "start": 9584
+        },
+        {
+          "current": "\t\tconst path = [];\n\t\ttry\n\t\t{ payloads.at(-1).write(module, frame + 16, result, current.allocate, current.budget, path); }\n\t\tcatch(error)\n\t\t{\n\t\t\tif(controls.isPoisoned()) throw error;\n\t\t\tthrow callbackValidationFailure(error, \"callback.result\", callback.argument, [\"result\", ...path]);\n\t\t}\n",
+          "previous": "\t\tpayloads.at(-1).write(module, frame + 16, result, current.allocate, current.budget);\n",
+          "start": 10566
+        }
+      ],
+      "path": "src/release/component-structured-callable-runtime.mjs",
+      "previousSha256": "e16c6a143c0bf07b87ba5dad5af721f310b6eca4802440779e545a9ca9437585"
     },
     {
       "currentSha256": "13c4b4966b9c347e7b3e094dcd21019abc85031e8d8931d2124f57ed184a80d5",
@@ -6941,6 +7383,40 @@
       "previousSha256": "12e10dbd344900de88beb96af2ab1c72a9be433e296b85fd6974f26a5397aebe"
     },
     {
+      "currentSha256": "ad078a5dcd413f9f868f231e04cc8d41dee5c2fb42d40ced7766330f874c413d",
+      "edits": [
+        {
+          "current": "\t\tawait saveLakeFile(consumer, \"checked.mjs\", `import assert from \"node:assert/strict\";\nimport * as api from \"callbackcheckedrecords\";\nimport * as checked from \"callbackcheckedrecords/checked\";\nconst interval = { lo: 1n, hi: 2n };\nconst reversed = { lo: 3n, hi: 1n };\nlet calls = 0;\nconst prepare = reply => checked.callHost.create(api.withRecovery(() => {\n  calls++;\n  return reply;\n}, interval));\nconst bad = prepare(reversed);\nassert.equal(calls, 0);\nassert.throws(() => checked.callHost(bad), {\n  code: \"validation.callback.result\", argument: 0, path: [\"result\"], status: 5\n});\nassert.equal(calls, 1);\nassert.throws(() => checked.callHost(prepare({ lo: 1, hi: 2n })), {\n  code: \"validation.callback.result\", argument: 0, path: [\"result\", \"lo\"]\n});\nassert.equal(checked.callHost(prepare(interval)), 1n);\nconst closure = checked.makeContainerClosure(checked.makeContainerClosure.create(1n));\nassert.throws(() => closure([{ tag: \"some\", value: { lo: 1n, hi: 2 } }]), {\n  code: \"validation.closure.argument\", argument: 0, path: [0, \"value\", \"hi\"]\n});\nassert.deepEqual(closure([{ tag: \"some\", value: interval }]), { tag: \"none\" });\nclosure.dispose();`);\n",
+          "previous": "",
+          "start": 11401
+        },
+        {
+          "current": "\t\t\tawait runCopied(process.execPath, [\"checked.mjs\"], root, clean(root));\n",
+          "previous": "",
+          "start": 13017
+        }
+      ],
+      "path": "tests/callback-checked-record-npm-browser.test.mjs",
+      "previousSha256": "c15f530a19fb297c8c6d7b6c4808590c900e481ea7db9865a44af279951c5a28"
+    },
+    {
+      "currentSha256": "d4fb7b54e26a7c563f8a93b898a29831bf19c6844aa1a2fb79b2ae1d4686d1ce",
+      "edits": [
+        {
+          "current": "\t\tawait saveLakeFile(consumer, \"checked.mjs\", `import assert from \"node:assert/strict\";\nimport * as api from \"callbacksubtypes\";\nimport * as checked from \"callbacksubtypes/checked\";\nlet calls = 0;\nconst invalid = () => { calls++; return 0n; };\nfor (const callback of [invalid, api.withRecovery(invalid, 0n)]) {\n  const failure = checked.callHost.tryCreate(callback);\n  assert.equal(failure.ok, false);\n  assert.equal(failure.error.code, \"validation.callback.recovery\");\n  assert.deepEqual(failure.error.path, [\"recovery\"]);\n}\nconst pending = checked.callHost.create(api.withRecovery(invalid, 1n));\nassert.equal(calls, 0);\nassert.throws(() => checked.callHost(pending), {\n  code: \"validation.callback.result\", argument: 0, path: [\"result\"]\n});\nassert.equal(calls, 1);\nconst thrown = new TypeError(\"application\");\nconst throws = checked.callHost.create(api.withRecovery(() => { throw thrown; }, 1n));\nassert.throws(() => checked.callHost(throws), error => error === thrown);\nconst closure = checked.makeMixedClosure(checked.makeMixedClosure.create(0n));\nassert.throws(() => closure(7n, 0n), {\n  code: \"validation.closure.argument\", argument: 1, path: []\n});\nconst good = checked.callHost.create(api.withRecovery(value => closure(3n, value), 1n));\nassert.equal(checked.callHost(good), 1n);\nclosure.dispose();\nassert.throws(() => checked.callHost(good), /disposed/);`);\n",
+          "previous": "",
+          "start": 11258
+        },
+        {
+          "current": "\t\t\tawait runCopied(process.execPath, [\"checked.mjs\"], root, clean(root));\n",
+          "previous": "",
+          "start": 13062
+        }
+      ],
+      "path": "tests/callback-subtype-npm-browser.test.mjs",
+      "previousSha256": "02ee48837a6a8bda7d5624a13d32bb66f807591ed74a51a9289578c824a3c874"
+    },
+    {
       "currentSha256": "04160c8d3c5436fac96ffe040080c8a8c79e76429e3123b4645c650810140a24",
       "edits": [
         {
@@ -6966,6 +7442,42 @@
       ],
       "path": "tests/cli-verification.test.mjs",
       "previousSha256": "6c24b04aae8306c129762e1352042a90c349951c8663db0d59c70664adc07293"
+    },
+    {
+      "currentSha256": "128e6be20e08e498c233749adf2774e790b72ef5272f99d0e6c44ff441631407",
+      "edits": [
+        {
+          "current": "test(\"callable preflight never invokes a host function and requires a native acknowledgment\", () => {\n\tlet calls = 0;\n\tconst args = [1, value => { calls++; return value; }];\n\tfor(const mode of [\"ok\", \"unexpected invocation\", \"old\", \"bad acknowledgment\"])\n\t{\n\t\tconst f = single((runtime, frame, signature) => {\n\t\t\tconst data = new DataView(runtime.module.HEAP8.buffer);\n\t\t\tassert.equal(data.getUint32(frame, true), 0x80000002);\n\t\t\tif(mode === \"old\") return 1;\n\t\t\tdata.setUint32(frame, 2, true);\n\t\t\tif(mode === \"unexpected invocation\")\n\t\t\t\tassert.equal(runtime.invokeHost(runtime.read(frame, 1, \"uint32\"), signature, [1]).status, 8);\n\t\t\tif(mode !== \"bad acknowledgment\") data.setUint32(frame + 16, 0xfffffffd, true);\n\t\t\treturn 0;\n\t\t});\n\t\tconst check = () => f.api.check(\"binding:0\", args);\n\t\tif(mode === \"ok\") assert.equal(check(), undefined);\n\t\telse if(mode === \"unexpected invocation\") assert.throws(check, /Unexpected callback/u);\n\t\telse if(mode === \"old\") assert.throws(check, /rebuilt/u);\n\t\telse\n\t\t{\n\t\t\tassert.throws(check, /acknowledgment/u);\n\t\t\tassert.throws(check, /poisoned/u);\n\t\t\tcontinue;\n\t\t}\n\t\tassert.equal(f.counts().allocations, 0);\n\t}\n\tassert.equal(calls, 0);\n});\n\n",
+          "previous": "",
+          "start": 8975
+        }
+      ],
+      "path": "tests/component-callable-runtime.test.mjs",
+      "previousSha256": "071edbb58bb5e2190cabc56c39819039b4b644c60e93738cdf80decac28abee0"
+    },
+    {
+      "currentSha256": "0a5abeb352d6b0b46e8c967e35d40a488df16b88248e02e571114793e615332e",
+      "edits": [
+        {
+          "current": "import * as checked from \"callables/checked\";\nlet calls = 0;\nconst pending = checked.twiceNat.create(2n, value => { calls++; return value + 1n; });\nif (calls || checked.twiceNat(pending) !== 4n || Number(calls) !== 2) throw new Error(\"Unexpected callback count\");\nconst saved = checked.makeNat(checked.makeNat.create(7n));\nif (saved(true, 1n) !== 7n) throw new Error(\"Checked closure lost its captured value\");\nsaved.dispose();\nif (false) {\n  // @ts-expect-error A callback used synchronously cannot return a Promise.\n  checked.callNat.create(1n, async value => value);\n  // @ts-expect-error A token belongs to one function, even with identical arguments.\n  checked.callNat(pending);\n}\n",
+          "previous": "",
+          "start": 3468
+        }
+      ],
+      "path": "tests/component-callables.test.mjs",
+      "previousSha256": "48b46f17c39cff52e6736b17d0187b13b3843a84fd8ec6c2ab9844fe2140433f"
+    },
+    {
+      "currentSha256": "ff3c775bcc74fdb366f77527ef6c9ee8ab04f896ea4f724876a93a3a133ac182",
+      "edits": [
+        {
+          "current": "\t\tconst start = `lean_inc(a0);\\n  if (!${item.symbol}_refinement_0(a0)) {`;\n\t\tconst cleanup = \"lean_dec(a0); lean_dec(a1); bridge_recursive_frame_clear(frame);\";\n\t\tconst reject = c.indexOf(start), check = c.indexOf(\"if (validate_only)\", reject);\n\t\tassert.ok(reject >= 0 && reject < check && check < c.indexOf(`${item.symbol}_lean(a0, a1)`));\n\t\tconst branch = c.slice(reject + start.length, check).trim();\n\t\tassert.ok(branch.includes(cleanup));\n\t\tassert.match(branch, /frame->status = 5; return 5;\\s*\\}$/u);\n\t\tif(version === 8)\n\t\t{\n\t\t\tassert.match(branch, /Structured\\.checkedText.*validation\\.rejected/u);\n\t\t\tassert.ok(branch.indexOf(cleanup) < branch.indexOf(\"frame->result.kind = UINT32_MAX - 1u\"));\n\t\t}\n\t\tassert.ok(c.slice(check).startsWith(`if (validate_only) { ${cleanup} frame->result.kind = UINT32_MAX - 2u; return 0; }`));\n",
+          "previous": "\t\tassert.match(c, new RegExp(`lean_inc\\\\(a0\\\\);\\\\n {2}if \\\\(!${item.symbol}_refinement_0\\\\(a0\\\\)\\\\) \\\\{ lean_dec\\\\(a0\\\\); lean_dec\\\\(a1\\\\); bridge_recursive_frame_clear\\\\(frame\\\\); frame->status = 5; return 5; \\\\}`));\n\t\tassert.ok(c.indexOf(`${item.symbol}_refinement_0(a0)`) < c.indexOf(`${item.symbol}_lean(a0, a1)`));\n",
+          "start": 15898
+        }
+      ],
+      "path": "tests/component-structured-callable-contract.test.mjs",
+      "previousSha256": "ed76c2bb4bbbe923169283a2d1b03a31c4e1c1013f01e28bc4b11981b811910f"
     },
     {
       "currentSha256": "094ca7ea8dbd37d25f8126818dbb48af366cbcbfb5c03b02463f7aea2ad267dd",

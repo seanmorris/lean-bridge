@@ -4,8 +4,8 @@
  * @file
  */
 import { assertComponentCallableAbi, assertComponentCallableBindings, componentCallableSignatureText } from "../abi/component-callables.mjs";
-import { componentScalarTypes, assertComponentSignature } from "../abi/component-scalars.mjs";
-import { generateComponentScalarAdapters } from "./component-scalar-adapters.mjs";
+import { componentScalarAbi, componentScalarTypes, assertComponentSignature } from "../abi/component-scalars.mjs";
+import { checkFrameStart, checkFrameFinish, generateComponentScalarAdapters } from "./component-scalar-adapters.mjs";
 import { assertComponentCopiedBindings, componentCopiedAbi, componentCopiedDispatch } from "../abi/component-copied.mjs";
 import { sha256 } from "../capsule/node.mjs";
 import { callbackDefinitionRefinement, declarationRefinements, nominalRefinementEntries } from "../abi/refinements.mjs";
@@ -192,7 +192,7 @@ export const generateComponentCallableAdapters = (abi, exports = []) => {
 		const source = exports.find(value => value.bindingId === item.bindingId);
 		const refinements = source?.refinements?.parameters ?? item.parameters.map(() => null);
 		if([...item.parameters, item.result].every(type => type.kind === "primitive"))
-		{ lines.push(generateComponentScalarAdapters({ exports: [item] }, source ? [source] : [])); continue; }
+		{ lines.push(generateComponentScalarAdapters({ version: componentScalarAbi, exports: [item] }, source ? [source] : [])); continue; }
 		const owned = type => type.kind === "named" || object(type);
 		const rejectionCleanup = item.parameters.flatMap((type, index) => owned(type) ? [`lean_dec(a${index});`] : []).join(" ");
 		lines.push(`extern ${cType(item.result)} ${item.symbol}_lean(${item.parameters.length ? item.parameters.map(cType).join(", ") : "lean_object *"});`
@@ -200,6 +200,7 @@ export const generateComponentCallableAdapters = (abi, exports = []) => {
 				&& refinement.kind !== "fin-parameter"
 				? [`extern uint8_t ${item.symbol}_refinement_${index}(${cType(item.parameters[index])});`] : [])
 			, `LEAN_EXPORT uint32_t ${item.symbol}(bridge_scalar_frame *frame) {`
+			, ...checkFrameStart(componentScalarAbi)
 			, `  uint32_t status = bridge_scalar_frame_validate(frame, ${item.parameters.length});`
 			, "  if (status) return status;", "  if (bridge_callable_abi() != 1) return 9;");
 		for(const [index, type] of item.parameters.entries()) lines.push(`  if ((status = bridge_scalar_slot_validate(&frame->args[${index}], ${type.kind === "named" ? 4 : tag(type)}))) return status;`);
@@ -217,6 +218,7 @@ export const generateComponentCallableAdapters = (abi, exports = []) => {
 				lines.push(`  if (!${item.symbol}_refinement_${index}(a${index})) { ${rejectionCleanup} return 6; }`);
 			}
 		}
+		lines.push(checkFrameFinish(rejectionCleanup));
 		lines.push(`  ${cType(item.result)} result = ${item.symbol}_lean(${item.parameters.length ? item.parameters.map((_, index) => `a${index}`).join(", ") : "lean_box(0)"});`);
 		if(item.result.kind === "named")
 		{

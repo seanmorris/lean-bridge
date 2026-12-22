@@ -14,13 +14,16 @@ import { editorComment } from "./editor-docs.mjs";
  * @param ir - A validated binding document with ordinary function exports.
  */
 export const copiedCheckSites = ir => {
-	if(ir.types.some(type => ["callback", "resource"].includes(type.kind))) return [];
+	if(ir.types.some(type => type.kind === "resource" || type.kind === "callback"
+		&& (type.callable.resultMode !== "value" || type.callable.invocation !== "many"
+			|| type.callable.reentry !== "same-agent" || type.callable.selfDisposal !== "defer"))) return [];
 	const definitions = new Map(ir.types.map(type => [type.id, type]));
 	const constrained = (type, seen) => {
 		if(type.kind === "apply") return type.arguments.some(child => constrained(child, seen));
 		if(type.kind !== "named" || seen.has(type.id)) return false;
 		seen.add(type.id);
 		const definition = definitions.get(type.id);
+		if(definition.kind === "callback") return true;
 		if(definition.source.extensions["lean-lang.org/nominal-refinements"]) return true;
 		if(definition.kind === "alias") return constrained(definition.target, seen);
 		const fields = definition.kind === "variant"
@@ -28,7 +31,8 @@ export const copiedCheckSites = ir => {
 		return fields.some(field => constrained(field.type, seen));
 	};
 	return ir.declarations.filter(item => item.kind === "function" && item.resultMode === "value"
-		&& (item.source.extensions["lean-lang.org/refinements"]?.parameters.some(Boolean)
+		&& (item.parameters.length && definitions.get(item.result.type.id)?.kind === "callback"
+			|| item.source.extensions["lean-lang.org/refinements"]?.parameters.some(Boolean)
 			|| item.parameters.some(parameter => constrained(parameter.type, new Set())))
 		&& !ir.declarations.some(other => other !== item && other.name === item.name));
 };

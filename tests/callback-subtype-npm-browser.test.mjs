@@ -241,6 +241,34 @@ test("callback Subtypes install from reproducible ordinary and reviewed npm buil
 		const relocated = join(directory, `${route}-relocated`);
 		await install(consumer, handoff, receipt);
 		await saveLakeFile(consumer, "javascript.mjs", javascript);
+		await saveLakeFile(consumer, "checked.mjs", `import assert from "node:assert/strict";
+import * as api from "callbacksubtypes";
+import * as checked from "callbacksubtypes/checked";
+let calls = 0;
+const invalid = () => { calls++; return 0n; };
+for (const callback of [invalid, api.withRecovery(invalid, 0n)]) {
+  const failure = checked.callHost.tryCreate(callback);
+  assert.equal(failure.ok, false);
+  assert.equal(failure.error.code, "validation.callback.recovery");
+  assert.deepEqual(failure.error.path, ["recovery"]);
+}
+const pending = checked.callHost.create(api.withRecovery(invalid, 1n));
+assert.equal(calls, 0);
+assert.throws(() => checked.callHost(pending), {
+  code: "validation.callback.result", argument: 0, path: ["result"]
+});
+assert.equal(calls, 1);
+const thrown = new TypeError("application");
+const throws = checked.callHost.create(api.withRecovery(() => { throw thrown; }, 1n));
+assert.throws(() => checked.callHost(throws), error => error === thrown);
+const closure = checked.makeMixedClosure(checked.makeMixedClosure.create(0n));
+assert.throws(() => closure(7n, 0n), {
+  code: "validation.closure.argument", argument: 1, path: []
+});
+const good = checked.callHost.create(api.withRecovery(value => closure(3n, value), 1n));
+assert.equal(checked.callHost(good), 1n);
+closure.dispose();
+assert.throws(() => checked.callHost(good), /disposed/);`);
 		await saveLakeFile(consumer, "index.mjs"
 			, `import * as api from ${JSON.stringify(callbackSubtypeName)};\nimport {checkCallbackSubtypes} from "./javascript.mjs";\nconsole.log(JSON.stringify(checkCallbackSubtypes(api)));\n`);
 		await cp("tests/fixtures/callback-subtype-consumers/types.mts"
@@ -248,6 +276,7 @@ test("callback Subtypes install from reproducible ordinary and reviewed npm buil
 		for(const root of [consumer, relocated])
 		{
 			if(root === relocated) await rename(consumer, relocated);
+			await runCopied(process.execPath, ["checked.mjs"], root, clean(root));
 			for(const [name, tree] of Object.entries(trees))
 				assert.deepEqual(await fileTree(join(
 					root, "node_modules", name

@@ -622,10 +622,10 @@ const emitDeclarations = (original, typeMap, threaded = false, immediate) => {
 		);
 		emitInputChecks(output, declaration, typeMap, refinements);
 		const operation = declaration.resultMode === "iterator" ? "iterate" : declaration.resultMode === "async-iterator" ? "iterateAsync" : "call";
-		const callbackWrapper = (type, value, path) => {
+		const callbackWrapper = (type, value, path, position = null) => {
 			const definition = typeMap.get(type.id);
 			if(definition?.kind !== "callback" || !(nominalRefinementEntries(ir.types).length || callbackDefinitionRefinement(definition, ir.types))) return value;
-			const wrapped = `validate.wrap${definition.name}(${value}, ${quote(path)})`;
+			const wrapped = `validate.wrap${definition.name}(${value}, ${quote(path)}, ${position})`;
 			return recoveryCallbacks.has(type.id) ? `runtime.prepareCallback(${value}, ${wrapped})` : wrapped;
 		};
 		const awaitPrefix = declaration.resultMode === "promise" ? "await " : "";
@@ -633,7 +633,7 @@ const emitDeclarations = (original, typeMap, threaded = false, immediate) => {
 		const indent = mappedErrors.length > 0 ? "    " : "  ";
 		if(mappedErrors.length > 0) output.push("  try {");
 		output.push(
-			`${indent}const result = ${awaitPrefix}runtime.${operation}(${quote(declaration.id)}, [${declaration.parameters.map(parameter => callbackWrapper(parameter.type, parameter.name, `${declaration.name}.${parameter.name}`)).join(", ")}]${mappedErrors.length && immediate?.some(m=>m.cursor && m.id===declaration.id)?", translateDeclaredError":""});`,
+			`${indent}const result = ${awaitPrefix}runtime.${operation}(${quote(declaration.id)}, [${declaration.parameters.map((parameter, index) => callbackWrapper(parameter.type, parameter.name, `${declaration.name}.${parameter.name}`, index)).join(", ")}]${mappedErrors.length && immediate?.some(m=>m.cursor && m.id===declaration.id)?", translateDeclaredError":""});`,
 		);
 		if(new Set(["value", "promise"]).has(declaration.resultMode))
 		{
@@ -703,7 +703,10 @@ const emitValidators = (ir, typeMap) => {
 	});
 	const lines = [
 		"// Generated copied-value validators. This file is package-internal."
-		, "const invalid = (path, expected) => { throw new TypeError(`${path} must be ${expected}`); };"
+		, ...ir.types.some(type => type.kind === "callback") ? [
+			"const invalidPaths = new WeakMap();"
+			, "const invalid = (path, expected) => { const error = new TypeError(`${path} must be ${expected}`); invalidPaths.set(error, path); throw error; };"
+		] : ["const invalid = (path, expected) => { throw new TypeError(`${path} must be ${expected}`); };"]
 		, "export const assertUnit = (value, path) => { if (value !== undefined) invalid(path, \"undefined\"); return value; };"
 		, "export const assertBool = (value, path) => { if (typeof value !== \"boolean\") invalid(path, \"boolean\"); return value; };"
 		, "export const assertUint8 = (value, path) => { if (!Number.isInteger(value) || value < 0 || value > 0xff) invalid(path, \"uint8\"); return value; };"

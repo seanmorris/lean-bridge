@@ -50,6 +50,19 @@ test("installed npm primitive callables work in Node, strict TypeScript, browser
 	}
 	, assertResult: result => { assert.equal(result.primitives, 19); assert.equal(result.wordBits, 32); assert.ok(result.checks > 8000); }
 	, typescript: `import * as api from "callables";
+import * as checked from "callables/checked";
+let calls = 0;
+const pending = checked.twiceNat.create(2n, value => { calls++; return value + 1n; });
+if (calls || checked.twiceNat(pending) !== 4n || Number(calls) !== 2) throw new Error("Unexpected callback count");
+const saved = checked.makeNat(checked.makeNat.create(7n));
+if (saved(true, 1n) !== 7n) throw new Error("Checked closure lost its captured value");
+saved.dispose();
+if (false) {
+  // @ts-expect-error A callback used synchronously cannot return a Promise.
+  checked.callNat.create(1n, async value => value);
+  // @ts-expect-error A token belongs to one function, even with identical arguments.
+  checked.callNat(pending);
+}
 ${typedCases}
 const result: bigint = api.callNat(1n << 100n, value => value + 1n);
 const closure = api.makeString("🌱");

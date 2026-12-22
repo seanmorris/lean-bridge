@@ -13,6 +13,8 @@ import {
 	, componentStructuredCopiedView, componentStructuredRuntimeRefinements
 } from "./component-structured-callable-lean.mjs";
 import { componentDependentFinGuard } from "./component-dependent-fin.mjs";
+import { checkFrameStart, checkFrameFinish } from "./component-scalar-adapters.mjs";
+import { componentRecursiveAbi } from "../abi/component-recursive-abi.mjs";
 
 const budget = `  recursive_budget budget = { .bytes = 16u * 1024u * 1024u, .nodes = ${componentRecursiveLimits.valueNodes}, .owner = NULL, .path = {0} };`;
 const parameters = count => Array(Math.max(1, count)).fill("lean_object *").join(", ");
@@ -51,6 +53,7 @@ export const generateComponentStructuredCallableAdapters = (abi, exports = []) =
 	{
 		const direction = callbackDirections.get(signature.id);
 		if(direction !== "closure") lines.push(`extern lean_object *${prefix(signature)}_wrap(size_t);`);
+		if(direction === "host") lines.push(`extern uint8_t ${prefix(signature)}_check_recovery(size_t);`);
 		if(direction !== "host") lines.push(`extern lean_object *${prefix(signature)}_apply(lean_object *, ${parameters(signature.parameters.length)});`
 			, `static uint32_t ${prefix(signature)}_frame(lean_object *, bridge_scalar_frame *);`);
 	}
@@ -64,6 +67,7 @@ export const generateComponentStructuredCallableAdapters = (abi, exports = []) =
 			lines.push(`extern uint8_t ${name}_refinement_${index}(lean_object *);`);
 		lines.push(closure ? `static uint32_t ${name}(lean_object *closure, bridge_scalar_frame *frame) {`
 			: `LEAN_EXPORT uint32_t ${name}(bridge_scalar_frame *frame) {`
+		, ...closure ? [] : checkFrameStart(componentRecursiveAbi)
 		, `  uint32_t status = bridge_recursive_frame_validate(frame, ${names.length});`
 		, `  if (status) { ${closure ? "lean_dec(closure); " : ""}return status; }`
 		, "  if (bridge_recursive_abi() != 1 || bridge_callable_abi() != 1) status = 6;", budget);
@@ -96,6 +100,13 @@ export const generateComponentStructuredCallableAdapters = (abi, exports = []) =
 		for(const [index, refinement] of refinements.entries()) if(refinement && refinement.kind !== "fin-parameter" && (constrained || refinement.kind !== "fin"))
 			lines.push(`  lean_inc(a${index});`
 				, `  if (!${name}_refinement_${index}(a${index})) { ${cleanup} bridge_recursive_frame_clear(frame); frame->status = 5; return 5; }`);
+		if(!closure)
+		{
+			for(const [index, type] of signature.parameters.entries())
+				if(identity(type) && callbackDirections.get(type.id) === "host")
+					lines.push(`  if (validate_only && !${prefix(callbacks.get(type.id))}_check_recovery((size_t)frame->args[${index}].bits)) { ${cleanup} bridge_recursive_frame_clear(frame); frame->status = 5; return 5; }`);
+			lines.push(checkFrameFinish(cleanup + " bridge_recursive_frame_clear(frame);"));
+		}
 		lines.push(`  lean_object *result = ${target}(${[...(closure ? ["closure"] : []), ...names].join(", ") || "lean_box(0)"});`);
 		if(identity(signature.result))
 		{
