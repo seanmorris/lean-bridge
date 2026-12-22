@@ -65,16 +65,24 @@ errors may also use nested `Except`. `USize` and `ISize` are 32-bit on this
 target. Filesystem access, host imports, tasks, and resource handles are not
 part of this profile.
 
-Use the [local author SDK](../contributing/author-toolchain.md#package-javascript-wasm-compiler-inputs)
-with Lean 4.32.2, Emscripten 6.0.6, and a prepared CLI containing the target
-headers and shared runtime. From the Lean project:
+Use a prepared CLI containing the shared runtime. By default the build runs in
+Docker or native Nix, where the npm effects engine supplies Lean 4.32.2 and
+Emscripten 6.0.6. From the Lean project:
 
 ```sh
-export LEAN_BRIDGE_BUILD_BACKEND=auto
+lean-bridge build --project . --target npm --output build/ledger-release
+lean-bridge verify --receipt build/ledger-release/package-set-receipt.json
+```
+
+To build with the [local author SDK](../contributing/author-toolchain.md#package-javascript-wasm-compiler-inputs)
+instead, use a prepared CLI that also contains the target headers, and select
+the host backend. A host build is for local work and cannot be published:
+
+```sh
+export LEAN_BRIDGE_BUILD_BACKEND=host
 export LEAN_BRIDGE_LEAN_PREFIX=/absolute/path/to/lean-4.32.2
 export LEAN_BRIDGE_JS_EMSDK=/absolute/path/to/emsdk-6.0.6
 lean-bridge build --project . --target npm --output build/ledger-release
-lean-bridge verify --receipt build/ledger-release/package-set-receipt.json
 ```
 
 The `packages/npm/` directory contains the component archive, its exact
@@ -136,8 +144,7 @@ def readBox (box : Box) : IO UInt32 := box.read
 
 Select the qualified Lean functions in `exports`, or supply a reviewed
 `.binding-ir.json` public interface. Lean Bridge checks either selection
-against the compiled source. With the pinned local author SDK and prepared
-shared runtime used for synchronous IO, run:
+against the compiled source. Build it the same way as synchronous IO:
 
 ```sh
 lean-bridge build --project . --target npm --output build/workshop-release
@@ -267,12 +274,13 @@ lean-bridge verify --receipt /path/to/new-release/package-set-receipt.json
 
 For a local SDK build, use a prepared CLI that also includes the
 [JavaScript-Wasm compiler headers](../contributing/author-toolchain.md#package-javascript-wasm-compiler-inputs).
-Set the author SDK paths and select `auto`:
+Set the author SDK paths and select the host backend. A host build is for
+local work and cannot be published:
 
 ```sh
 export LEAN_BRIDGE_LEAN_PREFIX=/absolute/path/to/lean-4.32.2
 export LEAN_BRIDGE_JS_EMSDK=/absolute/path/to/pinned-emsdk-6.0.6
-export LEAN_BRIDGE_BUILD_BACKEND=auto
+export LEAN_BRIDGE_BUILD_BACKEND=host
 lean-bridge build --project /path/to/library --target npm --output /path/to/new-release
 lean-bridge verify --receipt /path/to/new-release/package-set-receipt.json
 ```
