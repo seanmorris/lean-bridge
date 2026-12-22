@@ -76,6 +76,28 @@ node "$clients/node.mjs" "$out"
 
 The installer verifies the receipts, installs offline with lifecycle scripts disabled, moves each client, and compares installed files with the handoff. The last command checks all eight clients and writes `node-javascript.json` only if they all pass.
 
+### Install the archives from a release check
+
+If you already have the eight release directories, use `--prepared` to
+test those exact archives without rebuilding them. For example, the first
+pair of archives and its receipts belong in
+`$gates/ordinary/intervals/release/packages/npm/`. Use the same layout for
+`callbacksubtypes`, `borrow`, and `transfer`, then repeat under `reviewed/`.
+
+```sh
+clients=integrations/guarantees/consumers
+gates=/path/to/release-checks
+out=build/prepared-npm-consumers
+node "$clients/install.mjs" "$out" --prepared "$gates"
+node "$clients/node.mjs" "$out"
+```
+
+Choose an output directory that doesn't exist yet. The installer copies
+only the archives and receipts, checks both installed packages against
+them, and reports all failed installations together. It writes `install.json`
+only when all eight pass. These checks establish what was installed.
+You still need the two independent build reports to show reproducibility.
+
 ## Measure checks and cleanup
 
 The [installed-package benchmark](benchmark/README.md) compares an ordinary
