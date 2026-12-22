@@ -84,6 +84,10 @@ In Workshop, [Java](consume/java.md#bind-an-application-owned-class) and
 to Lean. The editor explains which values fit the meter’s range and why
 closing the binding leaves the meter usable.
 
+The [Rust interval example](consume/rust.md#check-an-interval-before-calculating-its-width)
+shows how to find a reversed pair of endpoints in a table. Rust keeps
+the original values from changing while you use the checked input.
+
 ### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.

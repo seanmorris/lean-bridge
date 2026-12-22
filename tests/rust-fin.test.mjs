@@ -52,6 +52,40 @@ test("Rust crates are checked Fin consumers beside C, C++ and Python", () => {
 	assert.equal(supportsNativeRefinementTargets(["cargo", "cpan"]), true);
 });
 
+test("Rust validation borrows the complete input and includes the private context slot", async () => {
+	const ir = JSON.parse(await readFile("integrations/guarantees/consumers/intervals.binding-ir.json", "utf8"));
+	const render = () => renderCopiedRustPackage(compileCopiedRustModel(ir));
+	assert.doesNotMatch(render()["src/lib.rs"], /pub mod checked/u);
+	for(const fn of ir.declarations)
+		fn.source.extensions["lean-lang.org/parameter-names"] = fn.parameters.map(p => p.name);
+	ir.declarations[0].documentation.summary = "Measure [it](javascript:bad). <b>hi</b>";
+	const files = render();
+	const api = files["src/lib.rs"], native = files["src/__runtime.rs"];
+	assert.match(api, /pub fn width\(interval: &Interval\)/u);
+	assert.match(api, /pub struct WidthsInput<'a>\(&'a \[Vec<Interval>\]\);/u);
+	assert.match(api, /pub fn try_new\(rows: &'a \[Vec<Interval>\]\)/u);
+	assert.doesNotMatch(api, /arg0|\[it\]\(|javascript:bad|<b>|lb_checked_/u);
+	assert.match(native, /validate0: unsafe extern "C" fn\(\*mut std::ffi::c_void, \*const T\d+, \*mut T\d+, \*mut NativeError, i32, \*mut \*const std::ffi::c_char\)/u);
+	assert.match(native, /\(native.validate0\)\(std::ptr::null_mut\(\), &input0, std::ptr::null_mut\(\), &mut error, 1, &mut issue\)/u);
+	assert.match(native, /\(native.call0\)\(&input0, &mut output.value, &mut error\)/u);
+});
+
+test("Rustdoc keeps result bounds without inventing a checked input", () => {
+	const ir = corpusReviewedIr({ id: "fins" }, [
+		{ name: "Fins.echo", parameters: ["nat", "nat"], result: "nat" }
+	]);
+	const extra = ir.declarations[0].source.extensions;
+	extra["lean-lang.org/parameter-names"] = ["type", "type_"];
+	extra["lean-lang.org/refinements"] = {
+		parameters: [null, null], result: { kind: "fin", bound: "9" }
+	};
+	const files = renderCopiedRustPackage(compileCopiedRustModel(ir));
+	assert.match(files["src/lib.rs"], /pub fn echo\(type_: &BigUint, type__2: &BigUint\)/u);
+	assert.match(files["src/lib.rs"], /result is below 9/u);
+	assert.doesNotMatch(files["src/lib.rs"], /pub mod checked/u);
+	assert.doesNotMatch(files["src/__runtime.rs"], /lb_checked_/u);
+});
+
 test("generated Rust bound docs come only from checked refinement metadata", () => {
 	const ir = corpusReviewedIr({ id: "fins" }, [
 		{ name: "Fins.label", parameters: ["nat", "nat", "string"], result: "string" }

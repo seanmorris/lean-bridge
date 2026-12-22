@@ -181,6 +181,28 @@ The [callback results](php-wasm-callbacksubtypes-evidence.json) also show
 which argument Lean rejected inside a list passed to a returned function.
 The client corrects the input, calls the same function again, and closes it.
 
+## Check intervals in Rust
+
+Use Rust 1.90 or newer on Linux x86-64 with glibc 2.38 or newer. Cache the
+crate dependencies in Cargo before going offline. From the repository root,
+choose a new build directory and run:
+
+```sh
+node integrations/guarantees/consumers/build.mjs build/rust-inputs cargo intervals
+node integrations/guarantees/consumers/rust.mjs build/rust-inputs
+```
+
+The first command builds two crates with the same name. The second checks
+each release receipt and extracts its archive into a separate Cargo project.
+It checks the Rustdoc link to the constructor and runs both versions of the
+[guide example](../../../docs/consume/rust.md#check-an-interval-before-calculating-its-width).
+
+The [client](intervals.rs) checks a table of intervals, corrects one endpoint,
+and calculates the widths again. Four more programs must fail to compile.
+They try to bypass the constructor, pass the wrong type, edit a borrowed
+interval, or move it before the last call. Compare the output with
+[the recorded results](rust-intervals-evidence.json).
+
 ## Check intervals in Java and Kotlin
 
 Use JDK 22, Kotlin 2.2.0, and Maven. Set `LEAN_BRIDGE_CONSUMER_MAVEN_FEED`

@@ -1,4 +1,4 @@
-/** @file Build fresh npm, PHP, or Maven components from both author routes. Run from the repository root. */
+/** @file Build fresh npm, PHP, Cargo, or Maven components from both author routes. Run from the repository root. */
 import { copyFile, cp, mkdir, readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { buildCanonicalProject } from "../../../src/build/canonical-build.mjs";
@@ -24,8 +24,8 @@ const nativePins = {
 };
 const root = resolve(process.argv[2]);
 const target = process.argv[3] ?? "npm";
-if(!["npm", "php-native", "php-wasm", "maven"].includes(target)) throw new TypeError("Expected npm, php-native, php-wasm, or maven");
-const native = target === "php-native" || target === "maven";
+if(!["npm", "php-native", "php-wasm", "cargo", "maven"].includes(target)) throw new TypeError("Expected npm, php-native, php-wasm, cargo, or maven");
+const native = target === "cargo" || target === "php-native" || target === "maven";
 await mkdir(root);
 const owned = {
 	borrow: [ownedRustBorrowSource, ownedRustBorrowConfiguration, ownedRustBorrowReviewedIr]
@@ -88,7 +88,7 @@ for(const route of ["ordinary", "reviewed"])
 		if(native)
 		{
 			config ??= await read(join(projectRoot, configPath));
-			const prefix = target === "maven" ? "org.leanbridge:" : "example/";
+			const prefix = target === "maven" ? "org.leanbridge:" : target === "cargo" ? "" : "example/";
 			config.targets = { [target]: { name: prefix + name, version: "1.0.0" } };
 		}
 		if(target === "php-wasm")

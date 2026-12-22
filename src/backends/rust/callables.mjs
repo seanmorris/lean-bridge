@@ -23,10 +23,11 @@ const args = callback => callback.parameters.map((_, i) => `arg${i}`).join(", ")
  *
  * @param model - Admitted Rust projection.
  * @param fn - Selected export.
+ * @param checked - The private validation entry takes a leading context, mode, and diagnostic pointer.
  */
-export const rustSignature = (model, fn) => `unsafe extern "C" fn(${fn.declaration.parameters.map(site => input(rustSite(model, site.type)))
+export const rustSignature = (model, fn, checked = false) => `unsafe extern "C" fn(${checked ? "*mut std::ffi::c_void, " : ""}${fn.declaration.parameters.map(site => input(rustSite(model, site.type)))
 	.concat(unit(rustSite(model, fn.declaration.result.type)) ? [] : [output(rustSite(model, fn.declaration.result.type))])
-	.concat("*mut NativeError").join(", ")}) -> i32`;
+	.concat("*mut NativeError", checked ? ["i32", "*mut *const std::ffi::c_char"] : []).join(", ")}) -> i32`;
 
 const invokeSignature = callback => `unsafe extern "C" fn(${["*mut std::ffi::c_void", ...callback.parameters.map(input), ...unit(callback.result) ? [] : [output(callback.result)], "*mut NativeError"].join(", ")}) -> i32`;
 const disposeSignature = 'unsafe extern "C" fn(*mut *mut std::ffi::c_void)';

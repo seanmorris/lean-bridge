@@ -55,6 +55,45 @@ Rust conversion and native copying each use a 16 MiB accounting budget. Non-recu
 
 Compiled libraries are embedded in your executable. The first call verifies their hashes and loads them through a private temporary directory; compatible crates share one runtime. You can move the executable without retaining the Cargo source tree. Each crate embeds its assets, so multi-crate executable size can grow even when loading is shared. Loading needs Linux `/proc` and writable `/tmp` that permits shared-library loading, not a `noexec` mount. Temporary library files are removed after loading, and a small process registry is removed at normal exit. The libraries stay loaded until process exit. Calls from multiple threads are supported; reuse after `fork` and composition with foreign runtime loaders are rejected. See the [installed-crate evidence](../evidence/native-rust-20260915.md).
 
+### Check an interval before calculating its width
+
+Suppose someone enters 10 as the lower endpoint and 3 as the upper one.
+Both numbers fit in a `BigUint`. The problem is their order. The
+`intervals` example crate lets you check the pair before you calculate
+anything:
+
+```rust
+use intervals::{Interval, checked::{CheckError, WidthInput}};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let range = Interval { lo: 3u32.into(), hi: 10u32.into() };
+    match WidthInput::try_new(&range) {
+        Ok(input) => println!("Width: {}", input.call()?),
+        Err(CheckError::Rejected { code, path, .. }) => println!("{code}: {path:?}"),
+        Err(CheckError::Bridge(error)) => return Err(error.into()),
+    }
+    Ok(())
+}
+```
+
+This prints `Width: 7`. Swap the endpoints and you get the code
+`interval.reversed` and the field `hi`. For a table of intervals,
+`WidthsInput::try_new(&rows)` can report `[Index(1), Index(2), Field("hi")]`:
+the upper endpoint in the second row, third column. Indexes start at zero.
+If the library fails to load, handle the bridge error separately. Changing
+the endpoints won’t fix it.
+
+`WidthInput` borrows the interval. Rust prevents edits or moves while you
+still need that borrow. Calling `input.call()` runs the ordinary function
+with the original endpoints and checks them again. If you don’t need a
+separate check, call `intervals::width(&range)` directly.
+
+Open `width` in Rustdoc. The list under **Building** describes what Lean
+proved about accepting and preserving the endpoints. The **Calling** entry
+describes the width calculation. See the [installed Rust example](../../integrations/guarantees/consumers/intervals.rs)
+for both failure and recovery. These input types are generated for copied
+arguments with a validation entry point, not for callbacks or live handles.
+
 ### Call synchronous IO
 
 Call a `native-rust-io-v1` export directly on the process main thread:
