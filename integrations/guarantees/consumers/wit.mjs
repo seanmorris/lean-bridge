@@ -72,8 +72,9 @@ function contracts(reviewed)
 }
 
 const rows = [];
-for(const route of ["ordinary", "reviewed"])
+for(const route of process.argv[4] ? [process.argv[4]] : ["ordinary", "reviewed"])
 {
+	assert.ok(["ordinary", "reviewed"].includes(route));
 	const root = await mkdtemp(join(tmpdir(), "wit-consumer-"));
 	try
 	{

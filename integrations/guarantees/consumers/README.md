@@ -76,6 +76,48 @@ a stale archive hash instead. The originals stay untouched. Allow room for
 one package set in the system temporary directory. Look under
 `checked.controls` for the completed checks and `issues` for failures.
 
+### Collect the results of an installed run
+
+Run one target at a time. Use the language sections below to set up each
+compiler and its offline dependencies. Each target needs both routes for
+`intervals`, `callbacksubtypes`, `borrow`, and `transfer`. For example, to
+check Java and Kotlin against the same eight Maven packages:
+
+```sh
+clients=integrations/guarantees/consumers
+mkdir -p build/observed
+node "$clients/collect.mjs" maven build/maven-packages build/observed/maven
+```
+
+Here `build/maven-packages/ordinary/borrow/release` contains the borrowing
+example's package receipt and archives. The other seven releases follow the
+same layout. The last directory must be new. The command runs one client
+per case, saves the successful observations, and lists failures in
+`checks.json`. A failed call doesn't prevent the remaining clients from
+running. Any failure gives a nonzero exit code.
+
+Repeat with `c`, `cpp`, `cargo`, `cpan`, `nuget`, `php-native`, `php-wasm`,
+`pypi`, `rubygems`, and `wit-wasi`. Put each target's reports in a directory
+named for that target. For npm, use `build/observed/npm` as the client
+directory for the [Node, TypeScript, and browser runs](#reproduce-the-checks).
+The inventory reads those five reports separately.
+
+After collecting the results, check them against the same archives you
+installed. Use the [handoff map](#inventory-the-installed-examples) above:
+
+```sh
+node "$clients/inventory.mjs" --collected build/observed \
+  --handoffs handoffs.json --controls --output build/installed-review
+```
+
+If all cases and controls pass, the new output directory contains one
+report per family and one per profile for the five npm clients, both PHP
+transports, and both JVM languages. `index.json` lists all 20 files and
+their SHA-256 hashes. It is written last. A missing index means the set is
+incomplete. You can also omit `--collected` to replay the repository's
+historical reports. The index distinguishes these two sources. Neither
+mode establishes that the packages came from two independent builds.
+
 ## Reproduce the checks
 
 From the repository root, use Node 22, npm, a configured component build backend, and the prepared JavaScript runtime containing `main.mjs` and `main.wasm`. Choose a new output directory. The build creates four ordinary packages from export settings and four from reviewed interfaces.

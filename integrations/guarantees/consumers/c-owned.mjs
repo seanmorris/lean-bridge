@@ -10,9 +10,10 @@ const client = await text(new URL("tickets.c", import.meta.url));
 const guide = await text(new URL("../../../docs/consume/c.md", import.meta.url));
 const example = label => guide.split(label + "\n")[1].split("```c\n")[1].split("```")[0];
 const reports = [];
-for(const route of ["ordinary", "reviewed"])
-for(const name of ["transfer", "borrow"])
+for(const route of process.argv[3] ? [process.argv[3]] : ["ordinary", "reviewed"])
+for(const name of process.argv[4] ? [process.argv[4]] : ["transfer", "borrow"])
 {
+	assert.ok(["ordinary", "reviewed"].includes(route) && ["transfer", "borrow"].includes(name));
 	const release = resolve(process.argv[2], route, name, "release");
 	const borrow = name === "borrow";
 	reports.push(await exerciseSdk(release, name, ["libowned_aggregates.so"], async ({ sdk, ir, manifest, pkg, result, build, reject }) => {

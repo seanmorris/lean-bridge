@@ -3,22 +3,33 @@ import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { checkClientSets } from "./check-client-sets.mjs";
+import { checkClientSets, targets } from "./check-client-sets.mjs";
 import { inventoryInstalled } from "./installed-inventory.mjs";
 
 const { values } = parseArgs({ options: {
 	reports: { type: "string" }
+	, collected: { type: "string" }
 	, handoffs: { type: "string" }
 	, controls: { type: "boolean" }
+	, output: { type: "string" }
 } });
+if(values.reports && values.collected) throw new Error("Choose either --reports or --collected");
+if(values.output && !values.controls) throw new Error("--output requires --controls");
 if(values.controls && !values.handoffs) throw new Error("--controls requires --handoffs");
-const root = values.reports ?? fileURLToPath(new URL(".", import.meta.url));
+const historical = values.reports === undefined && values.collected === undefined;
+const root = values.reports ?? values.collected ?? fileURLToPath(new URL(".", import.meta.url));
 const cache = new Map();
-const data = inventoryInstalled(name => {
-	if(!cache.has(name))
-		cache.set(name, JSON.parse(readFileSync(resolve(root, name + "-evidence.json"), "utf8")));
-	return cache.get(name);
-}, { historical: values.reports === undefined });
+const data = inventoryInstalled((name, profile, family) => {
+	let file = name + "-evidence.json";
+	if(values.collected)
+	{
+		const target = family === "php" ? profile : targets[family];
+		if(target === "npm") file = (name === "node" && profile !== "node-typescript" ? "node-javascript" : profile) + ".json";
+		file = target + "/" + file;
+	}
+	if(!cache.has(file)) cache.set(file, JSON.parse(readFileSync(resolve(root, file), "utf8")));
+	return cache.get(file);
+}, { historical });
 const { reports, dedicated, archiveOnly } = data;
 let issues = data.issues;
 let checked = null;
@@ -45,3 +56,8 @@ const report = {
 };
 console.log(JSON.stringify(report, null, 2));
 if(issues.length) process.exitCode = 1;
+else if(values.output)
+{
+	const { saveInventory } = await import("./save-inventory.mjs");
+	await saveInventory(resolve(values.output), report, historical);
+}

@@ -21,8 +21,9 @@ const source = client.replace("int main(void) {", application + extra + "\nint m
 	.replace("  callbacksubtypes_wasmtime_close(session);", "  checked_callbacks(session);\n  callbacksubtypes_wasmtime_close(session);");
 const expectedChecks = 26 + 37;
 const rows = [];
-for(const route of ["ordinary", "reviewed"])
+for(const route of process.argv[3] ? [process.argv[3]] : ["ordinary", "reviewed"])
 {
+	assert.ok(["ordinary", "reviewed"].includes(route));
 	const root = await mkdtemp(join(tmpdir(), "wit-callback-"));
 	try
 	{

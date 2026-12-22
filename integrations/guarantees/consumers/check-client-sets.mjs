@@ -6,7 +6,7 @@ import {
 	packageSetReceiptName, readVerifiedPackageSetReceipt
 } from "../../../src/release/package-set-receipt.mjs";
 
-const targets = {
+export const targets = {
 	npm: "npm", jvm: "maven", rust: "cargo", c: "c", cpp: "cpp"
 	, dotnet: "nuget", python: "pypi", ruby: "rubygems"
 	, perl: "cpan", wit: "wit-wasi"

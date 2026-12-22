@@ -33,8 +33,11 @@ for(const route of process.argv[3] ? [process.argv[3]] : ["ordinary", "reviewed"
 			, examples: [parties], expected: ["[1, 1]\n[[1], [3, 0]]"], theorems: []
 		}
 	};
+	const requested = process.argv[4];
+	if(requested) assert.ok(Object.hasOwn(specs, requested));
 	for(const [name, spec] of Object.entries(specs))
 	{
+		if(requested && requested !== name) continue;
 		const release = resolve(process.argv[2], route, name, "release");
 		rows.push(await exerciseGem(release, name, async ({ test, read, rbs, source }) => {
 			const ir = JSON.parse(await read("lean-bridge/component/binding-ir.json"));

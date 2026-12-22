@@ -44,7 +44,7 @@ const rejection = {
 };
 
 const npmClient = (read, profile, route, name) => {
-	const node = read("node", profile);
+	const node = read("node", profile, "npm");
 	const matches = row => row.route === route && row.coordinate === coordinates[name];
 	const row = select(node.evidence, matches);
 	for(const hash of [node.runtimeSha256, row.componentSha256, row.checkedSha256, row.bindingIrSha256, row.receiptSha256])
@@ -65,7 +65,7 @@ const npmClient = (read, profile, route, name) => {
 	}
 	else
 	{
-		const browser = read(browsers[profile]);
+		const browser = read(browsers[profile], profile, "npm");
 		assert.equal(browser.runtimeSha256, node.runtimeSha256, "Different runtime from Node");
 		assert.equal(browser.runs.length, engines.length);
 		for(const engine of engines)
@@ -112,7 +112,14 @@ const phpClient = (row, profile, name) => {
 	}
 };
 
-const sourceFor = (family, profile, name) => {
+/**
+ * Match a client to its report, including examples sharing one file.
+ *
+ * @param family - Generator family.
+ * @param profile - Installed language or runtime.
+ * @param name - Example under test.
+ */
+export const sourceFor = (family, profile, name) => {
 	if(family === "php") return (profile === "php-native" ? "php-" : "php-wasm-") + name;
 	if(["rust", "wit", "perl"].includes(family)) return family + "-" + name;
 	if(family === "ruby" && name === "intervals") return "ruby-copies";
@@ -164,7 +171,7 @@ const outputs = {
 const installed = (read, family, profile, route, name) => {
 	if(family === "npm") return npmClient(read, profile, route, name);
 	const source = sourceFor(family, profile, name);
-	const records = read(source);
+	const records = read(source, profile, family);
 	const combined = /-(?:owned|ownership|copies)$/u.test(source);
 	const selected = records.filter(row => row.route === route && (!combined || row.name === name)
 		&& (family !== "jvm" || row.language === profile));
@@ -234,6 +241,20 @@ export function inventoryNpm(read)
 }
 
 /**
+ * Check just the clients installed by a single non-npm package job.
+ *
+ * @param read - Read the current job's named observations.
+ * @param family - Generator family.
+ * @param target - Package target; PHP has separate native and Wasm jobs.
+ */
+export function inventoryTarget(read, family, target)
+{
+	const profiles = family === "php" ? [target] : families[family];
+	assert.ok(profiles?.length && profiles.every(profile => families[family].includes(profile)));
+	return collectInstalled(read, { [family]: profiles });
+}
+
+/**
  * Collect evidence for the requested reporting scope.
  *
  * @param read - Read a named client report.
@@ -274,7 +295,7 @@ function collectInstalled(read, groups, historical = false)
 					{ issues.push({ label, message: error.message }); }
 				}
 			}
-			if(profiles.length > 1) dedicated.push({ profile, checks });
+			if(families[family].length > 1) dedicated.push({ profile, checks });
 		}
 		reports.push({ family, rows });
 	}

@@ -21,8 +21,9 @@ const reports = [];
 for(const route of process.argv[3] ? [process.argv[3]] : ["ordinary", "reviewed"])
 {
 	assert.ok(["ordinary", "reviewed"].includes(route));
-	for(const name of ["borrow", "transfer"])
+	for(const name of process.argv[4] ? [process.argv[4]] : ["borrow", "transfer"])
 	{
+		assert.ok(["borrow", "transfer"].includes(name));
 		const release = resolve(process.argv[2], route, name, "release");
 		const borrow = name === "borrow";
 		reports.push(await exerciseSdk(release, name, ["libowned_aggregates.so"], async ({ sdk, ir, manifest, pkg, result, build, reject }) => {

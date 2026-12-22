@@ -17,8 +17,9 @@ const snippet = guide.split("### Check a ticket before handing it over")[1].spli
 const client = (await text(new URL("tickets.c", import.meta.url)))
 	.replaceAll("owned_aggregates", prefix).replaceAll("OWNED_AGGREGATES", prefix.toUpperCase());
 const reports = [];
-for(const route of ["ordinary", "reviewed"])
+for(const route of process.argv[4] ? [process.argv[4]] : ["ordinary", "reviewed"])
 {
+	assert.ok(["ordinary", "reviewed"].includes(route));
 	const release = resolve(process.argv[2], route, name, "release");
 	reports.push(await exerciseSdk(release, coordinate, ["lib" + prefix + ".so"], async ({ sdk, ir, manifest, pkg, result, build, reject }) => {
 		const parameter = route === "ordinary" ? "ticket" : borrow ? "owner0" : "arg0";

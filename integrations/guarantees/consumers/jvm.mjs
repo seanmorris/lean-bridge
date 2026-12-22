@@ -216,6 +216,7 @@ try
 				: "rejected=1 expired=4 retained=42");
 	const report = {
 		language, route, parameter, receiptSha256: await digest(receiptPath)
+		, ...["borrow", "transfer", "callbacksubtypes"].includes(name) && { name }
 		, archives: pkg.artifacts
 		, bindingIrSha256: receipt.profiles[0].bindingIrSha256
 		, sourcesSha256, apiSha256: sha256(docs)

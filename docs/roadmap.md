@@ -353,15 +353,19 @@ shows how to test a fallback without running your application code.
 When a call fails, you can tell whether Lean rejected the fallback,
 the callback's reply, or an argument to a returned function.
 
-### Type conversions
+### Trying and checking installed packages
 
 The [offline trial](../integrations/adoption/README.md) puts three examples in one Node.js project. Use the discount package for checkout, compare it with your own calculation in tests, or check an airport assignment from a separate solver.
 
 The [installed example inventory](../integrations/guarantees/consumers/README.md#inventory-the-installed-examples) covers four examples on both authoring routes across 17 profiles. All 136 recorded results matched 96 sets of archives. On copies of those sets, the inventory caught missing receipts, stale identities, and single-byte changes to every archive.
 
-Twelve early Perl and WIT results identify the archives alone. Fresh reports must also identify the receipt and the generated interface. The packages came from several stages of development. The release review still needs independent builds from the same revision.
+Twelve early Perl and WIT results identify the archives alone. Fresh reports must also identify the receipt and the generated interface. You can [collect results by target](../integrations/guarantees/consumers/README.md#collect-the-results-of-an-installed-run) and review Java and Kotlin separately, even though they use the same Maven packages.
+
+The packages came from several stages of development. The release review still needs independent builds from the same revision.
 
 For npm, you can [compare two clean builds](../integrations/guarantees/consumers/README.md#check-two-clean-builds-before-installing) and install the archives they produced. That lets you test the same files you reviewed without rebuilding them during installation.
+
+### Type conversions
 
 The goal is to answer a practical question before you write any code: which values can you pass to a function, and what comes back? For example, a missing argument, a null value, and Lean’s `Option.none` can mean different things.
 
