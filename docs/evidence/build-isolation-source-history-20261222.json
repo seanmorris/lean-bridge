@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "83ad97a37d395b6d6ea51dac7764367e03213f4c",
+  "release": "7d1aa64ae9aa5ba1a963ed5235c47a72ef7ee0b9",
   "schemaVersion": 1,
   "updates": [
     {
@@ -6844,6 +6844,28 @@
       ],
       "path": "tests/canonical-build.test.mjs",
       "previousSha256": "2491f96d1347991182c676876c2eb5d652fd3c2fbc3df8bce46402d6e41189e6"
+    },
+    {
+      "currentSha256": "9dc41b58d2aeeac60f6f2b3d76d2844f55259474845bd5f9b3c3eb15b84f727b",
+      "edits": [
+        {
+          "current": "\t// The C wrapper delegates to a checked entry. Follow that exact call in\n\t// execution mode and verify the checks precede its first Lean dispatch.\n",
+          "previous": "\t// The C wrapper pre-checks each checked parameter in order and names the reviewed parameter.\n",
+          "start": 42868
+        },
+        {
+          "current": "\tconst body = symbol => {\n\t\tconst start = c.indexOf(`checkedrecords_status ${symbol}(`);\n\t\tconst end = c.indexOf(\"\\n}\", start);\n\t\tassert.ok(start >= 0 && end > start, `Missing generated C function ${symbol}`);\n\t\treturn c.slice(c.indexOf(\"\\n\", start), end).trim();\n\t};\n",
+          "previous": "",
+          "start": 43390
+        },
+        {
+          "current": "\t\tconst wrapper = body(`lb_call_${name}`);\n\t\tconst target = wrapper.match(/^return (lb_checked_[a-f0-9]{24})\\([^;]+, error, 0, NULL\\);$/u);\n\t\tassert.ok(target, `${name} must delegate to the checked entry: ${wrapper}`);\n\t\tconst call = body(target[1]);\n\t\tlet previous = -1;\n\t\tfor(const message of messages)\n\t\t{\n\t\t\tconst position = call.indexOf(JSON.stringify(message));\n\t\t\tassert.ok(position > previous, `${name}: missing or out of order: ${message}`);\n\t\t\tprevious = position;\n\t\t}\n\t\tassert.ok(previous < call.indexOf(`${exportNamed(model, name).symbol}(`), `${name} checks before it dispatches`);\n",
+          "previous": "\t\tconst call = c.slice(c.indexOf(`lb_call_${name}(`), c.indexOf(\"\\n}\", c.indexOf(`lb_call_${name}(`)));\n\t\tconst positions = messages.map(message => call.indexOf(JSON.stringify(message)));\n\t\tassert.ok(positions.every(position => position > 0) && positions.every((position, i) => i === 0 || position > positions[i - 1]), name);\n\t\tassert.ok(positions.at(-1) < call.indexOf(`${exportNamed(model, name).symbol}(`, positions.at(-1)), `${name} checks before it dispatches`);\n",
+          "start": 43701
+        }
+      ],
+      "path": "tests/checked-records.test.mjs",
+      "previousSha256": "6fbc05b50d8a41e73d5d5d7767c9c38effbcdac67f234458b6800976b760f688"
     },
     {
       "currentSha256": "a95bd9bd6ff7adfd033fdcb5d98897a1ac8bee15c0a0d127d4c4fcaf8ce9edfa",
