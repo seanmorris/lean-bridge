@@ -73,9 +73,9 @@ export const compileOwnedJavaScriptWasmFixture = async (t, fixture = "owned-aggr
 	const sharedBroker = options.sharedRuntime ? generateOwnedWasmBroker() : null;
 	assert.equal(generated.carriers.leanSource, native.leanSource);
 	assert.equal(layout.native.header, generated.typesHeader);
-	const root = resolve(process.env.LEAN_BRIDGE_RUNTIME_ROOT ?? "build/lean-runtime/f3b06c705e6c85f5314019d5d3baab0fec5b580c-743765bf566f43ec2f7b4eb84a85686880b3797efe83bf244d6fc7281e4f85a3-browser");
+	const root = resolve(process.env.LEAN_BRIDGE_RUNTIME_ROOT ?? "build/lean-runtime/f3b06c705e6c85f5314019d5d3baab0fec5b580c-03d606ee619bf00a8c1e8dc9374f724cbfa95f6eaff90f3a9cfd6f5729fb9e98-browser");
 	assert.equal((await readFile(join(root, "source/.lean-wasm-patched"), "utf8")).trim()
-		, "f3b06c705e6c85f5314019d5d3baab0fec5b580c 743765bf566f43ec2f7b4eb84a85686880b3797efe83bf244d6fc7281e4f85a3 browser");
+		, "f3b06c705e6c85f5314019d5d3baab0fec5b580c 03d606ee619bf00a8c1e8dc9374f724cbfa95f6eaff90f3a9cfd6f5729fb9e98 browser");
 	const sdk = resolve(process.env.LEAN_WASM_EMSDK ?? ".toolchains/emsdk");
 	const run = (compiler, args) => processBuildRunner.capture({ command: join(sdk, "upstream/emscripten", compiler)
 		// The shared fixture links the full Init archive, not just one component.

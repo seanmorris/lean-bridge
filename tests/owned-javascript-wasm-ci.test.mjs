@@ -22,7 +22,7 @@ test("owned checked-record npm runtime defaults follow the checkout and honor ov
 		definitions + "\nJSON.stringify({target, prepared});", {
 			process: { env }, resolve: (...parts) => resolve(checkout, ...parts)
 		}, { timeout: 1000 }));
-	const runtime = "build/lean-runtime/f3b06c705e6c85f5314019d5d3baab0fec5b580c-743765bf566f43ec2f7b4eb84a85686880b3797efe83bf244d6fc7281e4f85a3-browser";
+	const runtime = "build/lean-runtime/f3b06c705e6c85f5314019d5d3baab0fec5b580c-03d606ee619bf00a8c1e8dc9374f724cbfa95f6eaff90f3a9cfd6f5729fb9e98-browser";
 	assert.deepEqual(evaluate({}), {
 		target: resolve(checkout, runtime)
 		, prepared: resolve(checkout, "build/lean-link-spike/lazy")

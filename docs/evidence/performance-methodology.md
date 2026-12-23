@@ -16,7 +16,7 @@ The policy binds each result to the source revision, methodology hash, Lean and 
 | `poc/performance/corpus.v1.json` | `687e331391e60ef0fb49f1fc84e73dbdb3b70438646adf67d7c797160d5145ea` |
 | `poc/performance/workloads.v1.json` | `2593995175c9ba0b81e5155b882b8ddf39f08f10cce4c1a189c2312d31fd2ff8` |
 
-The toolchain identity fixes Lean 4.32.2, Lean commit `f3b06c705e6c85f5314019d5d3baab0fec5b580c`, patch set `743765bf566f43ec2f7b4eb84a85686880b3797efe83bf244d6fc7281e4f85a3`, Emscripten 6.0.6, Emscripten commit `ce75e06884093bcefb86a6b8fd56a5d62a4cc245`, and libuv commit `e9f29cb984231524e3931aa0ae2c5dae1a32884e`.
+The toolchain identity fixes Lean 4.32.2, Lean commit `f3b06c705e6c85f5314019d5d3baab0fec5b580c`, patch set `03d606ee619bf00a8c1e8dc9374f724cbfa95f6eaff90f3a9cfd6f5729fb9e98`, Emscripten 6.0.6, Emscripten commit `ce75e06884093bcefb86a6b8fd56a5d62a4cc245`, and libuv commit `e9f29cb984231524e3931aa0ae2c5dae1a32884e`.
 
 ## Environment classes
 

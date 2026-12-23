@@ -20,7 +20,7 @@ export const phpWasmCopiedProfile = "php-wasm-copied-v1";
 export const phpWasmCopiedCompilerFiles = Object.freeze(["upstream/emscripten/emcc", "upstream/emscripten/em++.py", "upstream/emscripten/emcc.py", "upstream/emscripten/tools/link.py", "upstream/bin/clang", "upstream/bin/wasm-ld"]);
 export const phpWasmCopiedPins = Object.freeze({
 	leanCommit: "f3b06c705e6c85f5314019d5d3baab0fec5b580c"
-	, patchSetSha256: "743765bf566f43ec2f7b4eb84a85686880b3797efe83bf244d6fc7281e4f85a3"
+	, patchSetSha256: "03d606ee619bf00a8c1e8dc9374f724cbfa95f6eaff90f3a9cfd6f5729fb9e98"
 	, emscriptenVersion: "3.1.68"
 	, emscriptenCommit: "ceee49d2ecdab36a3feb85a684f8e5a453dde910"
 	, emsdkCommit: "54ef088329e5a329614b3659a579d2ccd31fd621"

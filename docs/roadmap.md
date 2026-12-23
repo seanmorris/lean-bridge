@@ -26,6 +26,8 @@ Five of seven additional examples exposed a problem with how L4YAML 0.6.0 writes
 
 [Try the parser in your browser](concepts/adoption.md#try-l4yaml) to see how a missing bracket, an alias, or a second document changes the result. The demo uses fixed examples because the separate resource-limited API still needs review.
 
+Testing more YAML inputs exposed two problems in the shared Wasm runtime. Converting a string to a list could add an extra character, and packages using `Float.pow` could fail to load. With both fixes, the installed npm package matched native Lean on 24 documents across three operations. Before changing Lean versions, repeat those checks without the [temporary string patch](architecture/patches.md).
+
 In the [role editor](../demos/lean-policy/), a denial on a parent role overrides a direct grant. The [installed npm and Python packages](../demos/lean-policy/README.md) agreed on 18 policies, including cycles, conflicting rules, and invalid role IDs. The host still authenticates the user and enforces the decision.
 
 ### Editor support

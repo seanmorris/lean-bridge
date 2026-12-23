@@ -97,6 +97,7 @@ const validateLinkManifest = ({ manifest, compilationPlan }) => {
 const allowedFunctionImport = name => name === "initialize_Init"
   || name === "malloc"
   || name === "free"
+  || name === "pow"
   || name === "abort"
   || name.startsWith("lean_")
   || name.startsWith("bridge_scalar_")

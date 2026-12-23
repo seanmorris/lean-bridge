@@ -4,12 +4,12 @@
   "runtime": {
     "abiVersion": 1,
     "leanCommit": "f3b06c705e6c85f5314019d5d3baab0fec5b580c",
-    "patchSetSha256": "743765bf566f43ec2f7b4eb84a85686880b3797efe83bf244d6fc7281e4f85a3"
+    "patchSetSha256": "03d606ee619bf00a8c1e8dc9374f724cbfa95f6eaff90f3a9cfd6f5729fb9e98"
   },
   "roots": [
     {
       "id": "poc/lean-gamma@0.0.0",
-      "sha256": "4f31cc3c9dbaca201959bcde80ca74cef3266e71df3159db28a803f35450528d"
+      "sha256": "d23724203baef13d8efee9da4980b681ed4826658cd87e4e6a14917b8118bc4b"
     }
   ],
   "libraries": [
@@ -18,7 +18,7 @@
       "module": "Alpha",
       "capsule": {
         "path": "capsules/alpha.json",
-        "sha256": "d290f5500df5736de58a470452e9a840a8f6ebe7cc85fc4d13465af4b3c1728e"
+        "sha256": "67b6f8584393849cf062da06d0599c9247b10e73bd62206421c43ea69613acd1"
       },
       "dependencies": [],
       "source": {
@@ -40,12 +40,12 @@
       "module": "Beta",
       "capsule": {
         "path": "capsules/beta.json",
-        "sha256": "f4f7b6465c95805499830f16c7c871a0ff5028ae6e17417be7d36182affcfb40"
+        "sha256": "8628452a7db06fa28de337ff056b928d4dbfb8db756ec3e20675ff6263cbe659"
       },
       "dependencies": [
         {
           "id": "poc/lean-alpha@0.0.0",
-          "sha256": "d290f5500df5736de58a470452e9a840a8f6ebe7cc85fc4d13465af4b3c1728e"
+          "sha256": "67b6f8584393849cf062da06d0599c9247b10e73bd62206421c43ea69613acd1"
         }
       ],
       "source": {
@@ -63,12 +63,12 @@
       "module": "Gamma",
       "capsule": {
         "path": "capsules/gamma.json",
-        "sha256": "4f31cc3c9dbaca201959bcde80ca74cef3266e71df3159db28a803f35450528d"
+        "sha256": "d23724203baef13d8efee9da4980b681ed4826658cd87e4e6a14917b8118bc4b"
       },
       "dependencies": [
         {
           "id": "poc/lean-beta@0.0.0",
-            "sha256": "f4f7b6465c95805499830f16c7c871a0ff5028ae6e17417be7d36182affcfb40"
+            "sha256": "8628452a7db06fa28de337ff056b928d4dbfb8db756ec3e20675ff6263cbe659"
         }
       ],
       "source": {

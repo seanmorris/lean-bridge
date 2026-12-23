@@ -280,7 +280,8 @@ done \
   | sort -u > "$SIDE_PROVIDED_SYMBOLS"
 
 {
-  printf '%s\n' "${BRIDGE_EXPORTS[@]}"
+  # Float.pow in later side modules needs libm even when the fixtures do not.
+  printf '%s\n' "${BRIDGE_EXPORTS[@]}" _pow
   sed -n '/^_/p' "$SIDE_IMPORTS"
   # Compiled Lean libraries import public Init data as well as functions, for
   # example the boxed default values used by Array.get!. Export both so a
