@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "319f4922d9901b5922d999b633bb512d4936724d",
+  "release": "0771ff7d11b826c740025679545539116a3a6595",
   "schemaVersion": 1,
   "updates": [
     {
@@ -1119,7 +1119,7 @@
       "previousSha256": "fda19ac0a6f3f1998ee4010fb4bf1dca114375392194a166b86aeae9cb1cb9cc"
     },
     {
-      "currentSha256": "2956e93ec74a2182cd31bc08c9ceb88451b04a1fa2d793ca8942b54a7c903739",
+      "currentSha256": "b1e3a6883dd8689241f1c928ae3ca2c3098bd646e0bbdc0e7a48b9d698395219",
       "edits": [
         {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
@@ -1477,6 +1477,16 @@
           "start": 188424
         },
         {
+          "current": "          \"sha256\": \"9759e537c9b106f23322e4f17f8bdbd294ad28c471828f04a502447c2a80db03\"\n",
+          "previous": "          \"sha256\": \"4264e392819012f84af4b013f57ab250596705205e5750f4a224472a79699a3a\"\n",
+          "start": 190628
+        },
+        {
+          "current": "          \"sha256\": \"acc8166752f49e33a2bf1d9bd6f2f6e60394cea4c5fa2a4ceee967269a4779d5\"\n",
+          "previous": "          \"sha256\": \"1818242f1aed9143edb7c223d1e99becc2a70a99aec6c4ca6dfe9c6516b8c8b3\"\n",
+          "start": 190791
+        },
+        {
           "current": "          \"sha256\": \"dae58d523ecf64714f33894e4bed86cabb26252324a8a9a0967d7529df5d4a74\"\n",
           "previous": "          \"sha256\": \"fa47928819f002203c8f49cd63a89ddfdfee7d13039aa53cf8252f6ea9a72146\"\n",
           "start": 192956
@@ -1507,9 +1517,19 @@
           "start": 202905
         },
         {
+          "current": "          \"sha256\": \"acc8166752f49e33a2bf1d9bd6f2f6e60394cea4c5fa2a4ceee967269a4779d5\"\n",
+          "previous": "          \"sha256\": \"1818242f1aed9143edb7c223d1e99becc2a70a99aec6c4ca6dfe9c6516b8c8b3\"\n",
+          "start": 204723
+        },
+        {
           "current": "          \"sha256\": \"66b50221c1a002a3d411d7e0aa9911c9ef96100659ffae630ca6513ceddec992\"\n",
           "previous": "          \"sha256\": \"b8ae940ea7c75b363ed7d35ef4a6f662bb9febadea90f330ea1821c9091102db\"\n",
           "start": 205049
+        },
+        {
+          "current": "          \"sha256\": \"3cbc9a2472f4292736cc4193205a4dd728bb59a3810d05a22ca5be990ebb6699\"\n",
+          "previous": "          \"sha256\": \"293a2fe012233211bca479365b8b43a08fced09d9ee2265a7884bb88f2b66df7\"\n",
+          "start": 205531
         },
         {
           "current": "          \"sha256\": \"18c78776f583d2b937318ea76b526562beb4f4b1424b38047d1fd1ddbf795c21\"\n",
@@ -1717,6 +1737,16 @@
           "start": 292529
         },
         {
+          "current": "          \"sha256\": \"9759e537c9b106f23322e4f17f8bdbd294ad28c471828f04a502447c2a80db03\"\n",
+          "previous": "          \"sha256\": \"4264e392819012f84af4b013f57ab250596705205e5750f4a224472a79699a3a\"\n",
+          "start": 294222
+        },
+        {
+          "current": "          \"sha256\": \"acc8166752f49e33a2bf1d9bd6f2f6e60394cea4c5fa2a4ceee967269a4779d5\"\n",
+          "previous": "          \"sha256\": \"1818242f1aed9143edb7c223d1e99becc2a70a99aec6c4ca6dfe9c6516b8c8b3\"\n",
+          "start": 294385
+        },
+        {
           "current": "          \"sha256\": \"18c78776f583d2b937318ea76b526562beb4f4b1424b38047d1fd1ddbf795c21\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 298165
@@ -1735,6 +1765,11 @@
           "current": "          \"sha256\": \"02660fdde20db5907c9907b3f3825993248c63f1af2e21ccb14298dfc092d7c9\"\n",
           "previous": "          \"sha256\": \"d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707\"\n",
           "start": 304050
+        },
+        {
+          "current": "          \"sha256\": \"acc8166752f49e33a2bf1d9bd6f2f6e60394cea4c5fa2a4ceee967269a4779d5\"\n",
+          "previous": "          \"sha256\": \"1818242f1aed9143edb7c223d1e99becc2a70a99aec6c4ca6dfe9c6516b8c8b3\"\n",
+          "start": 305205
         },
         {
           "current": "          \"sha256\": \"521d308072ff18e2f7fa5d9bbf33fe387482d419d9bcde260aa589e05e92bfa5\"\n",
@@ -1942,6 +1977,21 @@
           "start": 396193
         },
         {
+          "current": "          \"sha256\": \"c58783bd35924ef1963f0d572ae92fbc85de7ef3e04fa479d8c11df7dca6adf4\"\n",
+          "previous": "          \"sha256\": \"7fd3b35c86e82ce5e04381b71738937d2a277e194210d2d0c17f05dfcc954b64\"\n",
+          "start": 396863
+        },
+        {
+          "current": "          \"sha256\": \"9759e537c9b106f23322e4f17f8bdbd294ad28c471828f04a502447c2a80db03\"\n",
+          "previous": "          \"sha256\": \"4264e392819012f84af4b013f57ab250596705205e5750f4a224472a79699a3a\"\n",
+          "start": 397560
+        },
+        {
+          "current": "          \"sha256\": \"acc8166752f49e33a2bf1d9bd6f2f6e60394cea4c5fa2a4ceee967269a4779d5\"\n",
+          "previous": "          \"sha256\": \"1818242f1aed9143edb7c223d1e99becc2a70a99aec6c4ca6dfe9c6516b8c8b3\"\n",
+          "start": 397723
+        },
+        {
           "current": "          \"sha256\": \"18c78776f583d2b937318ea76b526562beb4f4b1424b38047d1fd1ddbf795c21\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 401229
@@ -1955,6 +2005,16 @@
           "current": "          \"sha256\": \"02660fdde20db5907c9907b3f3825993248c63f1af2e21ccb14298dfc092d7c9\"\n",
           "previous": "          \"sha256\": \"d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707\"\n",
           "start": 405429
+        },
+        {
+          "current": "          \"sha256\": \"fbd244b2612bd31a66d0a3f3708e0119bf469add525624d86509bc987dfc4d91\"\n",
+          "previous": "          \"sha256\": \"7e76a17ebd6563080d2f74be4fd1220d8f762a795d2677e9620d342830ac2109\"\n",
+          "start": 405762
+        },
+        {
+          "current": "          \"sha256\": \"acc8166752f49e33a2bf1d9bd6f2f6e60394cea4c5fa2a4ceee967269a4779d5\"\n",
+          "previous": "          \"sha256\": \"1818242f1aed9143edb7c223d1e99becc2a70a99aec6c4ca6dfe9c6516b8c8b3\"\n",
+          "start": 406088
         },
         {
           "current": "          \"sha256\": \"521d308072ff18e2f7fa5d9bbf33fe387482d419d9bcde260aa589e05e92bfa5\"\n",
@@ -2162,6 +2222,11 @@
           "start": 488920
         },
         {
+          "current": "          \"sha256\": \"9759e537c9b106f23322e4f17f8bdbd294ad28c471828f04a502447c2a80db03\"\n",
+          "previous": "          \"sha256\": \"4264e392819012f84af4b013f57ab250596705205e5750f4a224472a79699a3a\"\n",
+          "start": 490109
+        },
+        {
           "current": "          \"sha256\": \"18c78776f583d2b937318ea76b526562beb4f4b1424b38047d1fd1ddbf795c21\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 493743
@@ -2187,6 +2252,16 @@
           "start": 500210
         },
         {
+          "current": "          \"sha256\": \"acc8166752f49e33a2bf1d9bd6f2f6e60394cea4c5fa2a4ceee967269a4779d5\"\n",
+          "previous": "          \"sha256\": \"1818242f1aed9143edb7c223d1e99becc2a70a99aec6c4ca6dfe9c6516b8c8b3\"\n",
+          "start": 500859
+        },
+        {
+          "current": "          \"sha256\": \"38ce0e3acc9475926c2bc7e3c8dc98d5c0f4a4be52edd3c7705ca4cc0c15b8fd\"\n",
+          "previous": "          \"sha256\": \"c127e879a3e2b2c2d6901dc6cabfe0964882b42de2c38ea01b6aa3b4ebe89e30\"\n",
+          "start": 501183
+        },
+        {
           "current": "          \"sha256\": \"18c78776f583d2b937318ea76b526562beb4f4b1424b38047d1fd1ddbf795c21\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 503440
@@ -2210,6 +2285,16 @@
           "current": "          \"sha256\": \"02660fdde20db5907c9907b3f3825993248c63f1af2e21ccb14298dfc092d7c9\"\n",
           "previous": "          \"sha256\": \"d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707\"\n",
           "start": 509899
+        },
+        {
+          "current": "          \"sha256\": \"acc8166752f49e33a2bf1d9bd6f2f6e60394cea4c5fa2a4ceee967269a4779d5\"\n",
+          "previous": "          \"sha256\": \"1818242f1aed9143edb7c223d1e99becc2a70a99aec6c4ca6dfe9c6516b8c8b3\"\n",
+          "start": 510548
+        },
+        {
+          "current": "          \"sha256\": \"38ce0e3acc9475926c2bc7e3c8dc98d5c0f4a4be52edd3c7705ca4cc0c15b8fd\"\n",
+          "previous": "          \"sha256\": \"c127e879a3e2b2c2d6901dc6cabfe0964882b42de2c38ea01b6aa3b4ebe89e30\"\n",
+          "start": 510872
         },
         {
           "current": "          \"sha256\": \"521d308072ff18e2f7fa5d9bbf33fe387482d419d9bcde260aa589e05e92bfa5\"\n",
@@ -2367,6 +2452,11 @@
           "start": 588535
         },
         {
+          "current": "          \"sha256\": \"9759e537c9b106f23322e4f17f8bdbd294ad28c471828f04a502447c2a80db03\"\n",
+          "previous": "          \"sha256\": \"4264e392819012f84af4b013f57ab250596705205e5750f4a224472a79699a3a\"\n",
+          "start": 589572
+        },
+        {
           "current": "          \"sha256\": \"18c78776f583d2b937318ea76b526562beb4f4b1424b38047d1fd1ddbf795c21\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 592921
@@ -2390,6 +2480,16 @@
           "current": "          \"sha256\": \"02660fdde20db5907c9907b3f3825993248c63f1af2e21ccb14298dfc092d7c9\"\n",
           "previous": "          \"sha256\": \"d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707\"\n",
           "start": 599261
+        },
+        {
+          "current": "          \"sha256\": \"acc8166752f49e33a2bf1d9bd6f2f6e60394cea4c5fa2a4ceee967269a4779d5\"\n",
+          "previous": "          \"sha256\": \"1818242f1aed9143edb7c223d1e99becc2a70a99aec6c4ca6dfe9c6516b8c8b3\"\n",
+          "start": 599758
+        },
+        {
+          "current": "          \"sha256\": \"89bcfa2e41d1765bcd1ece88e47489ece3ce09965730b3b8f185c3d13f098224\"\n",
+          "previous": "          \"sha256\": \"2de3afacb6dd3debd9f361ba25444d94fef5deb56908a2ac279b5f65d16fd013\"\n",
+          "start": 600090
         },
         {
           "current": "          \"sha256\": \"521d308072ff18e2f7fa5d9bbf33fe387482d419d9bcde260aa589e05e92bfa5\"\n",
@@ -2610,6 +2710,11 @@
           "current": "          \"sha256\": \"02660fdde20db5907c9907b3f3825993248c63f1af2e21ccb14298dfc092d7c9\"\n",
           "previous": "          \"sha256\": \"d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707\"\n",
           "start": 721526
+        },
+        {
+          "current": "          \"sha256\": \"acc8166752f49e33a2bf1d9bd6f2f6e60394cea4c5fa2a4ceee967269a4779d5\"\n",
+          "previous": "          \"sha256\": \"1818242f1aed9143edb7c223d1e99becc2a70a99aec6c4ca6dfe9c6516b8c8b3\"\n",
+          "start": 721689
         },
         {
           "current": "          \"sha256\": \"66b50221c1a002a3d411d7e0aa9911c9ef96100659ffae630ca6513ceddec992\"\n",
@@ -9971,6 +10076,18 @@
       "previousSha256": "97865d44b27c8dfadf749294d13afe0b83751510808b1aee66fa01341b21818b"
     },
     {
+      "currentSha256": "fbd244b2612bd31a66d0a3f3708e0119bf469add525624d86509bc987dfc4d91",
+      "edits": [
+        {
+          "current": "\t\tfor(const [index, ref] of fn.parameters.entries())\n\t\t{\n\t\t\tconst name = path === \"reviewed-ir\" ? \"value\" + index : fn.name === \"Aliases.produce\" ? \"count\" : \"value\";\n\t\t\tassert.ok(site.includes(`@lean-bridge-param ${contractType(ref)} $${name}`), fn.name);\n\t\t}\n",
+          "previous": "\t\tfor(const [index, ref] of fn.parameters.entries()) assert.ok(site.includes(`@lean-bridge-param ${contractType(ref)} $${path === \"reviewed-ir\" ? \"value\" : \"arg\"}${index}`), fn.name);\n",
+          "start": 3083
+        }
+      ],
+      "path": "tests/helpers/php-alias-fixture.mjs",
+      "previousSha256": "7e76a17ebd6563080d2f74be4fd1220d8f762a795d2677e9620d342830ac2109"
+    },
+    {
       "currentSha256": "6fb3e4badb1540b6b2307fc7d087b7bea02cbe6fbff429d0ae4ac33c79c4fc10",
       "edits": [
         {
@@ -9986,6 +10103,18 @@
       ],
       "path": "tests/helpers/php-graph-packages.mjs",
       "previousSha256": "0c1eefc569a66bc9363482327d024c56eecab60da0b5cc56ed91bce2ba4c798f"
+    },
+    {
+      "currentSha256": "c58783bd35924ef1963f0d572ae92fbc85de7ef3e04fa479d8c11df7dca6adf4",
+      "edits": [
+        {
+          "current": "\t\tfor(const [index, ref] of fn.parameters.entries())\n\t\t{\n\t\t\tconst name = path === \"reviewed-ir\" ? \"value\" + index : fn.name === \"Aliases.produce\" ? \"count\" : \"value\";\n\t\t\tassert.ok(site.includes(`@lean-bridge-param ${contractType(ref)} $${name}`), fn.name);\n\t\t}\n",
+          "previous": "\t\tfor(const [index, ref] of fn.parameters.entries()) assert.ok(site.includes(`@lean-bridge-param ${contractType(ref)} $${path === \"reviewed-ir\" ? \"value\" : \"arg\"}${index}`), fn.name);\n",
+          "start": 4055
+        }
+      ],
+      "path": "tests/helpers/php-wasm-alias-fixture.mjs",
+      "previousSha256": "7fd3b35c86e82ce5e04381b71738937d2a277e194210d2d0c17f05dfcc954b64"
     },
     {
       "currentSha256": "73ad764b4a9c84792ca027ee21583fa8daf3050432b44c024fada1e8993176e5",
@@ -10336,6 +10465,23 @@
       "previousSha256": "9f3559b9c97fe403faba99ff48b234dd3ca8dfc4aca15b60bede58c44652493b"
     },
     {
+      "currentSha256": "9759e537c9b106f23322e4f17f8bdbd294ad28c471828f04a502447c2a80db03",
+      "edits": [
+        {
+          "current": "import { currentPhpConsumer } from \"./current-php-consumer.mjs\";\n",
+          "previous": "",
+          "start": 932
+        },
+        {
+          "current": "\tconst source = mode => fixture ? currentPhpConsumer(fixture.source(mode, sourcePath), library.id)\n\t\t: corpusPhpSource(mode, \"php-wasm\", sourcePath, \"named\");\n",
+          "previous": "\tconst source = mode => fixture ? fixture.source(mode, sourcePath) : corpusPhpSource(mode, \"php-wasm\", sourcePath, \"named\");\n",
+          "start": 11525
+        }
+      ],
+      "path": "tests/helpers/type-corpus-php-wasm-install.mjs",
+      "previousSha256": "4264e392819012f84af4b013f57ab250596705205e5750f4a224472a79699a3a"
+    },
+    {
       "currentSha256": "2fbbbad13d8cd1d351d8f62fe9fe2e57c500d3e9cfdb550dc74485f607838aeb",
       "edits": [
         {
@@ -10351,6 +10497,23 @@
       ],
       "path": "tests/helpers/type-corpus-php-wasm.mjs",
       "previousSha256": "1b3f80e1c4fd3aa06ef87abbdf919b53e005afc4e3b36cb0f0b81f489622f9ad"
+    },
+    {
+      "currentSha256": "acc8166752f49e33a2bf1d9bd6f2f6e60394cea4c5fa2a4ceee967269a4779d5",
+      "edits": [
+        {
+          "current": "import { currentPhpConsumer } from \"./current-php-consumer.mjs\";\n",
+          "previous": "",
+          "start": 738
+        },
+        {
+          "current": "\tconst source = mode => fixture ? currentPhpConsumer(fixture.source(mode, sourcePath), library.phpModule)\n\t\t: corpusPhpSource(mode, \"php-native\", sourcePath, \"named\");\n",
+          "previous": "\tconst source = mode => fixture ? fixture.source(mode, sourcePath) : corpusPhpSource(mode, \"php-native\", sourcePath, \"named\");\n",
+          "start": 3137
+        }
+      ],
+      "path": "tests/helpers/type-corpus-php.mjs",
+      "previousSha256": "1818242f1aed9143edb7c223d1e99becc2a70a99aec6c4ca6dfe9c6516b8c8b3"
     },
     {
       "currentSha256": "0ec995f05a99babc9f77dbe9736483be05232a370d4f6eb4c4c8f78802f07d8d",
@@ -11253,6 +11416,57 @@
       ],
       "path": "tests/perl-refinements.test.mjs",
       "previousSha256": "310ba81eef35d41d71ba484e4421d4499a08cd8b7dc1887d87fcc2e3873c1ec0"
+    },
+    {
+      "currentSha256": "3cbc9a2472f4292736cc4193205a4dd728bb59a3810d05a22ca5be990ebb6699",
+      "edits": [
+        {
+          "current": "import { checkPhpGraphSignatures } from \"./helpers/php-graph-signatures.mjs\";\n",
+          "previous": "",
+          "start": 1130
+        },
+        {
+          "current": "test(\"PHP graph signatures agree with all six installed consumers before loading Lean\",\n\t{ skip: !existsSync(php) }, () => checkPhpGraphSignatures(php));\n\n",
+          "previous": "",
+          "start": 5749
+        }
+      ],
+      "path": "tests/php-collection-contract.test.mjs",
+      "previousSha256": "293a2fe012233211bca479365b8b43a08fced09d9ee2265a7884bb88f2b66df7"
+    },
+    {
+      "currentSha256": "89bcfa2e41d1765bcd1ece88e47489ece3ce09965730b3b8f185c3d13f098224",
+      "edits": [
+        {
+          "current": "import { beforeInstalledReleaseSource } from \"./helpers/installed-release-source-history.mjs\";\n",
+          "previous": "",
+          "start": 455
+        },
+        {
+          "current": "\tfor(const [path, hash] of Object.entries(record.sourceHashes))\n\t\tassertCompoundSourceHash(path, beforeInstalledReleaseSource(path, await readFile(path), hash), hash);\n",
+          "previous": "\tfor(const [path, hash] of Object.entries(record.sourceHashes)) assertCompoundSourceHash(path, await readFile(path), hash);\n",
+          "start": 1147
+        }
+      ],
+      "path": "tests/php-compound-evidence.test.mjs",
+      "previousSha256": "2de3afacb6dd3debd9f361ba25444d94fef5deb56908a2ac279b5f65d16fd013"
+    },
+    {
+      "currentSha256": "38ce0e3acc9475926c2bc7e3c8dc98d5c0f4a4be52edd3c7705ca4cc0c15b8fd",
+      "edits": [
+        {
+          "current": "import { beforeInstalledReleaseSource } from \"./helpers/installed-release-source-history.mjs\";\n",
+          "previous": "",
+          "start": 506
+        },
+        {
+          "current": "\tfor(const [path, hash] of Object.entries(record.sourceHashes))\n\t\tassert.equal(sha256(beforeInstalledReleaseSource(path, await readFile(path), hash)), hash, path);\n",
+          "previous": "\tfor(const [path, hash] of Object.entries(record.sourceHashes)) assert.equal(sha256(await readFile(path)), hash, path);\n",
+          "start": 1027
+        }
+      ],
+      "path": "tests/php-list-evidence.test.mjs",
+      "previousSha256": "c127e879a3e2b2c2d6901dc6cabfe0964882b42de2c38ea01b6aa3b4ebe89e30"
     },
     {
       "currentSha256": "c7d1cccdb4ae8d9aa05e9f17f51948f5d0d528a66e1587117feb85587019bf4a",
