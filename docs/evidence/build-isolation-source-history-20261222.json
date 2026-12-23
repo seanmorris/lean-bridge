@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "305eca95b5a4bd7ab25a51bdd930b196041cd003",
+  "release": "ad67fb1661117070089a6cd8ca93aeffd93f6f54",
   "schemaVersion": 1,
   "updates": [
     {
@@ -1048,27 +1048,32 @@
       "previousSha256": "a3b1f105e9346b71ae31676643368d673ebd630694c4fd9a0354ca95ee7624b6"
     },
     {
-      "currentSha256": "107be814775bf47243036aa0ca80a70675dee1c33f65413ec8396f7c5769108e",
+      "currentSha256": "840f1f65155fb94ac6deb102215ca5ff96ce8fc0c07d7b697ac7d59ed89d5f8c",
       "edits": [
+        {
+          "current": "For packages built in Docker or Nix, the [Perl installer](consume/perl.md)\ncompiles only the adapter that connects Perl to the compiled Lean library.\nWe’re checking those installations on the same four Perl configurations,\nseparately from packages that include a precompiled adapter.\n\n",
+          "previous": "",
+          "start": 20344
+        },
         {
           "current": "The [local review](../integrations/guarantees/consumers/reviews/2026-12-22/README.md) combines packages from different stages of development. For the release review, we still need to build each of the 96 package sets twice from one revision and match all 136 client results to those builds.\n",
           "previous": "The [local review](../integrations/guarantees/consumers/reviews/2026-12-22/README.md) combines packages from different stages of development. Before release, we still need to compare two independent builds of every package from the same revision.\n",
-          "start": 24836
+          "start": 25121
         },
         {
           "current": "You can now [match installed packages to their build reports](../integrations/guarantees/consumers/README.md#match-all-17-clients-to-two-builds-of-each-package) across all 17 profiles. For example, the check catches a Java client and a Kotlin client using different builds of the same Maven package.\n",
           "previous": "For npm, you can [compare two clean builds](../integrations/guarantees/consumers/README.md#check-two-clean-builds-before-installing) and install the archives they produced. That lets you test the same files you reviewed without rebuilding them during installation.\n",
-          "start": 25128
+          "start": 25413
         },
         {
           "current": "### Faster builds in Docker or Nix\n\nBy default, Lean Bridge uses Docker when its daemon is running. Otherwise, it uses [native Nix on x86-64 Linux](lean/setup.md#select-the-build-backend). `lean-bridge publish` builds a package twice from clean checkouts, compares every file, and refuses packages built with locally installed tools.\n\nThe first build still compiles part of the toolchain. An npm package with tasks took about 18 minutes on two cores. We’re testing whether downloading prebuilt tools can shorten that wait. We also need to rebuild the demo gallery’s packages in Docker or Nix.\n\n",
           "previous": "",
-          "start": 25987
+          "start": 26272
         },
         {
           "current": "",
           "previous": "### Reproducible builds\n\nThe release work extends the locked Nix build to more package formats. The planned default will run the pinned build in Docker or use native Nix when Docker is unavailable. A local host build will require an explicit choice. The release check will require independent reproduction of the isolated build, not just a matching label on a receipt.\n\n",
-          "start": 27101
+          "start": 27386
         }
       ],
       "path": "docs/roadmap.md",
@@ -5617,7 +5622,7 @@
       "previousSha256": "135168c251c1b71ef21f9e5188c1f1183f4e5d54b40d3703afb89890740acab4"
     },
     {
-      "currentSha256": "894c3b38e45caf2dccf80b32d55636c12d932e7a56bd9a57bbd1077a77f175ea",
+      "currentSha256": "5719391c07f369f282dbb5c26de6ad167d0c7774506aea6afd47c830ad3a6677",
       "edits": [
         {
           "current": "The December 22 review checks the exact TypeScript clients and worker template.\nTheir [style pins](../../../config/installed-release-style.v1.json) apply only to\nthose bytes. `npm run lint` requires the four `if (false)` branches that keep\ninvalid calls out of the running programs. TypeScript still checks those calls.\nWhen changing an example, rerun its installed checks before replacing its evidence.\n\n",
@@ -5628,6 +5633,11 @@
           "current": "### Match all 17 clients to two builds of each package\n\nUse this check when you want to know whether the packages you tested\nare the ones you built twice. Start from one clean Git commit. Keep the\nbuild reports, input projects, and release directories together. Each\ntarget gets its own directory under `build/gates`. Use a new directory\nfor each run, and keep the system temporary directory outside the checkout.\n\nFor example, to check Java and Kotlin against the same Maven packages,\nset up the [JVM tools](#check-intervals-in-java-and-kotlin) and run:\n\n```sh\nexport LEAN_BRIDGE_BUILD_BACKEND=docker\nclients=integrations/guarantees/consumers\nmkdir -p build/gates build/observed\nnode \"$clients/build.mjs\" build/gates/maven maven --reproduce\nnode \"$clients/collect.mjs\" maven build/gates/maven build/observed/maven --from-gates\n```\n\nWith Docker, the script stages the packaged CLI in the target’s\n`engine/package` directory. It compares the engine identity with that\nof the checkout before building. Docker doesn’t need the checkout’s\nGit history. You can also use `nix` for the build backend.\n\nThe `build.mjs` script\nbuilds each example twice from separate checkouts. It does this\nfor both ordinary exports and reviewed interfaces. The collector checks\nthe build records before running the client. If one pair fails, the\ncollector skips that package, records the failure, and tries the rest.\nFor Maven, eight build pairs serve sixteen client checks.\n\nRepeat with `c`, `cpp`, `cargo`, `cpan`, `nuget`, `php-native`, `php-wasm`,\n`pypi`, `rubygems`, and `wit-wasi`, using each target's tools and directory\nname in place of `maven`. For npm, follow the [npm build and installation\nsteps](#check-two-clean-builds-before-installing) with `gates=build/gates/npm`\nand `out=build/observed/npm`. Include the TypeScript and browser runs.\n\nThen run the following command from the same commit. It finds the packages\nand their source projects under `build/gates` without a separate path map.\n\n```sh\nnode \"$clients/inventory.mjs\" --collected build/observed \\\n  --from-gates build/gates --controls --output build/two-build-review\n```\n\nThe inventory checks the build records again and compares them with\nthe installed results. A complete review has 96 distinct build reports,\n136 client results, and 20 files listed in `index.json`. Look for\n`scope: \"two-build-replay\"`, the bridge revision, and\n`twoBuildReportsMatched: 96`. Each observation names its release candidate\nand the hash of its build report. The inventory checks consistency with\nthose records. It does not run the builds again or authenticate the publisher.\n\n",
           "previous": "",
           "start": 13866
+        },
+        {
+          "current": "The runner verifies each receipt and checks both archives before installation.\nThe locked builder ships the Perl adapter (XS) as source. Install Make,\na C compiler, and the headers for each Perl to build the adapter. The Lean\nlibrary is already compiled. When both archives include prebuilt adapters,\nthe runner requires a compatible one and won’t compile a replacement.\nIt rejects a pair that mixes the two formats.\n\nThe runner moves each installation before running the [caller](intervals.pl)\nand the [guide examples](../../../docs/consume/perl.md#check-an-interval-before-using-it).\nEach new result records the installation mode in `xsInstallMode`.\n",
+          "previous": "The runner verifies both receipts, installs the runtime and component with\n`Makefile.PL` in prebuilt-only mode, and moves each installation before\nrunning the [caller](intervals.pl) and the [guide examples](../../../docs/consume/perl.md#check-an-interval-before-using-it).\n",
+          "start": 64363
         }
       ],
       "path": "integrations/guarantees/consumers/README.md",
@@ -5755,32 +5765,47 @@
       "previousSha256": "56aa0616eae8a1f72f8ad9ceabfa19911126c6c734e4de3de23e046bb0d944c9"
     },
     {
-      "currentSha256": "ce93d6fcf659f2461624d44042ceb1497b85ca841f10fc49dd51cbb094f1afe9",
+      "currentSha256": "a46d5675b253e45f1da031eb5fdd9a0a266b6be212992ec690ff6435812987d8",
       "edits": [
         {
-          "current": "import { sha256 } from \"../../../src/capsule/node.mjs\";\n",
+          "current": "import { mkdtemp, readFile, rm, writeFile } from \"node:fs/promises\";\n",
+          "previous": "import { mkdtemp, readFile, rm } from \"node:fs/promises\";\n",
+          "start": 171
+        },
+        {
+          "current": "import { createDeterministicTarGzFromFiles } from \"../../../src/release/deterministic-archive.mjs\";\nimport { sha256 } from \"../../../src/capsule/node.mjs\";\n",
           "previous": "",
-          "start": 415
+          "start": 426
+        },
+        {
+          "current": "import { cpanXsMode } from \"./cpan-xs.mjs\";\n",
+          "previous": "",
+          "start": 741
         },
         {
           "current": "import { families, inventoryInstalled, sourceFor } from \"./installed-inventory.mjs\";\n",
           "previous": "import { inventoryInstalled, sourceFor } from \"./installed-inventory.mjs\";\n",
-          "start": 703
+          "start": 858
+        },
+        {
+          "current": "test(\"CPAN clients compile source-only XS without letting prebuilt packages fall back\", async t => {\n\tconst root = await mkdtemp(join(tmpdir(), \"cpan-clients-\"));\n\tt.after(() => rm(root, { recursive: true, force: true }));\n\tconst pack = async (name, prebuilt, files = { \"Component.xs\": sha256(\"xs\") }) => {\n\t\tconst path = join(root, name + \".tar.gz\");\n\t\tconst bytes = Buffer.from(JSON.stringify({ schemaVersion: 1, ecosystem: \"cpan\", prebuilt, xs: \"Component.xs\", files }));\n\t\tawait writeFile(path, createDeterministicTarGzFromFiles({\n\t\t\tfiles: [{ path: name + \"/lean-bridge-package.json\", mode: 0o644, bytes }]\n\t\t\t, sourceDateEpoch: 1\n\t\t}));\n\t\treturn path;\n\t};\n\tconst source = await pack(\"source\", []);\n\tconst prepared = await pack(\"prepared\", [{ abiKey: \"different-perl\" }]);\n\tassert.equal(cpanXsMode([source, source]), \"build-xs\");\n\tassert.equal(cpanXsMode([prepared, prepared]), \"prebuilt-only\");\n\tassert.throws(() => cpanXsMode([prepared, source]), /disagree/u);\n\tconst noFiles = await pack(\"empty\", [], {});\n\tassert.throws(() => cpanXsMode([source, noFiles]), assert.AssertionError);\n\tconst unknown = await pack(\"unknown\", undefined);\n\tassert.throws(() => cpanXsMode([source, unknown]), assert.AssertionError);\n});\n\n",
+          "previous": "",
+          "start": 998
         },
         {
           "current": "\tconst report = await collectTarget(\"maven\", root, out, { run });\n",
           "previous": "\tconst report = await collectTarget(\"maven\", root, out, run);\n",
-          "start": 2413
+          "start": 3790
         },
         {
           "current": "\tawait assert.rejects(collectTarget(\"maven\", root, out, { run }), { code: \"EEXIST\" });\n",
           "previous": "\tawait assert.rejects(collectTarget(\"maven\", root, out, run), { code: \"EEXIST\" });\n",
-          "start": 3002
+          "start": 4379
         },
         {
           "current": "\ntest(\"a two-build index requires the same revision and candidate across every shared profile\", async t => {\n\tconst root = await mkdtemp(join(tmpdir(), \"gated-review-\"));\n\tt.after(() => rm(root, { recursive: true, force: true }));\n\tconst revision = \"a\".repeat(40), controls = new Map(), matches = [];\n\t// Synthetic identities exercise only the report writer. No build or installation is claimed.\n\tconst report = { issues: [], archiveOnly: [], reports: [], dedicated: [] };\n\tfor(const [family, profiles] of Object.entries(families))\n\t{\n\t\tconst rows = [];\n\t\tfor(const profile of profiles)\n\t\t{\n\t\t\tconst checks = [];\n\t\t\tfor(const route of [\"ordinary\", \"reviewed\"])\n\t\t\t\tfor(const name of [\"intervals\", \"callbacksubtypes\", \"borrow\", \"transfer\"])\n\t\t\t\t{\n\t\t\t\t\trows.push({ profile, route, name, identity: { receiptKind: \"set\" } });\n\t\t\t\t\tchecks.push([profile, route, name].join(\"/\"));\n\t\t\t\t}\n\t\t\tif(profiles.length > 1) report.dedicated.push({ profile, checks });\n\t\t}\n\t\treport.reports.push({ family, rows });\n\t}\n\tfor(const { family, rows } of report.reports)\n\t\tfor(const { profile, route, name } of rows)\n\t\t{\n\t\t\tconst target = family === \"php\" ? profile : targets[family];\n\t\t\tconst id = [target, route, name].join(\"/\");\n\t\t\tcontrols.set(id, { id, missingReceipt: true, stale: \"binding\", changedArchives: [\"fixture\"] });\n\t\t\tconst candidate = { revision, candidateId: sha256(id), reportSha256: sha256(\"report/\" + id) };\n\t\t\tmatches.push({ label: [profile, route, name].join(\"/\"), target, candidate });\n\t\t}\n\treport.checked = { matches, controls: [...controls.values()], revision, sourceProjectsMatched: 96 };\n\tconst out = join(root, \"results\");\n\tawait assert.rejects(saveInventory(out, report, true), /Historical results/u);\n\tconst changed = matches.find(item => item.label === \"kotlin/ordinary/borrow\");\n\tconst candidate = changed.candidate;\n\tdelete changed.candidate;\n\tawait assert.rejects(saveInventory(out, report, false), /Different bridge revision/u);\n\tchanged.candidate = { ...candidate, revision: \"d\".repeat(40) };\n\tawait assert.rejects(saveInventory(out, report, false), /Different bridge revision/u);\n\tchanged.candidate = { ...candidate, candidateId: \"e\".repeat(64) };\n\tawait assert.rejects(saveInventory(out, report, false), /Different candidates/u);\n\tchanged.candidate = candidate;\n\tawait saveInventory(out, report, false);\n\tconst index = JSON.parse(await readFile(join(out, \"index.json\")));\n\tassert.equal(index.scope, \"two-build-replay\");\n\tassert.equal(index.revision, revision);\n\tassert.equal(index.twoBuildReportsMatched, 96);\n\tassert.equal(index.observations, 136);\n\tassert.equal(index.files.length, 20);\n});\n",
           "previous": "",
-          "start": 6661
+          "start": 8038
         }
       ],
       "path": "integrations/guarantees/consumers/collect-target.test.mjs",
@@ -5807,6 +5832,33 @@
       ],
       "path": "integrations/guarantees/consumers/collect.mjs",
       "previousSha256": "8f2d285c12fa403682e994dd1695b6c0e5450950983f115bf17820843b3618c4"
+    },
+    {
+      "currentSha256": "e5a8cbf213e20c9d58cbf70cac7a22eb0decec8abf7ecaa99e04f8e65aa3f99d",
+      "edits": [
+        {
+          "current": "import { cpanXsMode } from \"./cpan-xs.mjs\";\n",
+          "previous": "",
+          "start": 743
+        },
+        {
+          "current": "\t// The historical rejection audit must still use its prebuilt copies.\n\tconst mode = audit ? \"prebuilt-only\" : cpanXsMode(archives.map(item => join(release, item.path)));\n",
+          "previous": "",
+          "start": 10135
+        },
+        {
+          "current": "\t\t\t\t, mode\n",
+          "previous": "\t\t\t\t, mode: \"prebuilt-only\"\n",
+          "start": 10964
+        },
+        {
+          "current": "\t\t\t\t\t: { receiptSha256: result.receiptSha256, bindingIrSha256, xsInstallMode: mode }\n",
+          "previous": "\t\t\t\t\t: { receiptSha256: result.receiptSha256, bindingIrSha256 }\n",
+          "start": 12724
+        }
+      ],
+      "path": "integrations/guarantees/consumers/cpan.mjs",
+      "previousSha256": "4fb5a9ac94243a0106e78bc33f136d8ce953de4ff249656f5f5e307a83d5c7a6"
     },
     {
       "currentSha256": "4385aae11f34556fbc57ba7eb1f2665a4458e2fb7cd739251d1844b96b1e2b9e",
