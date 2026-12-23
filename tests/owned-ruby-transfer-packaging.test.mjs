@@ -183,7 +183,7 @@ for(const mode of ["ordinary", "reviewed"]) test(`installed Ruby inputs preserve
 			, archive: join(handoff, wheel.artifacts[0].path)
 			, python: environment.LEAN_BRIDGE_PYTHON, typingVersion: "4.6.0" });
 		await saveLakeFile(root, "consumer.py", await readFile("tests/fixtures/structured-types/owned-installed-python-transfers.py", "utf8"));
-		const observed = await runCopied(command, ["-I", "-B", "consumer.py"], root);
+		const observed = await runCopied(command, ["-I", "-B", "consumer.py", mode], root);
 		assert.equal(observed.stderr, "");
 		const result = JSON.parse(observed.stdout); assert.equal(result.checks, 106); assert.equal(result.ordinaryImport, true);
 		companions.python = result.checks;

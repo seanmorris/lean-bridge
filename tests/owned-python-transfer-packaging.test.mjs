@@ -156,7 +156,7 @@ for(const mode of ["ordinary", "reviewed"]) test(`installed Python inputs preser
 		const root = join(consumer, name);
 		const { command, ...installation } = await installPythonWheel({ root, archive, python, typingVersion });
 		await saveLakeFile(root, "consumer.py", source);
-		const executed = await runCopied(command, ["-I", "-B", "consumer.py"], root);
+		const executed = await runCopied(command, ["-I", "-B", "consumer.py", mode], root);
 		assert.equal(executed.stderr, ""); const result = JSON.parse(executed.stdout);
 		assert.equal(result.ordinaryImport, true); assert.ok(result.checks > 100);
 		await saveLakeFile(root, "loader-probe.py", ownedPythonInstalledProbe);
@@ -188,7 +188,7 @@ for(const mode of ["ordinary", "reviewed"]) test(`installed Python inputs preser
 	{
 		const root = join(relocated, deployment.name); await rename(deployment.root, root);
 		await assert.rejects(access(deployment.root), { code: "ENOENT" });
-		const moved = await runCopied(join(root, "venv/bin/python"), ["-I", "-B", "consumer.py"], root);
+		const moved = await runCopied(join(root, "venv/bin/python"), ["-I", "-B", "consumer.py", mode], root);
 		assert.equal(moved.stderr, ""); assert.deepEqual(JSON.parse(moved.stdout), deployment.result);
 		observations.find(item => item.name === deployment.name).relocatedChecks = deployment.result.checks;
 	}
