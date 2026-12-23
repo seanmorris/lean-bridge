@@ -1,10 +1,10 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "148de9ff988c8012535de9543b81ea7bc0d23ec6",
+  "release": "23181700156c37b371e27bf00abeb614c1037b12",
   "schemaVersion": 1,
   "updates": [
     {
-      "currentSha256": "3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b",
+      "currentSha256": "3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341",
       "edits": [
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
@@ -25,6 +25,11 @@
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
           "start": 28294
+        },
+        {
+          "current": "          rg '^# tests 29$' build/owned-javascript-receivers.log\n          rg '^# pass 29$' build/owned-javascript-receivers.log\n",
+          "previous": "          rg '^# tests 28$' build/owned-javascript-receivers.log\n          rg '^# pass 28$' build/owned-javascript-receivers.log\n",
+          "start": 28574
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
@@ -919,7 +924,7 @@
       "previousSha256": "fda19ac0a6f3f1998ee4010fb4bf1dca114375392194a166b86aeae9cb1cb9cc"
     },
     {
-      "currentSha256": "9f9ecfdeddbedd1f04f6d78736ae953c473d080e54890961ef83b0d03fea25aa",
+      "currentSha256": "31d800b675a3d55bb06803adb452b5196e8ab7f5fe88ec53a684189f8b8592b3",
       "edits": [
         {
           "current": "          \"sha256\": \"10ac03b582a2e09a4d8a90528d921267d3f4f3f781b57e85d7fde7d522c51d42\"\n",
@@ -1017,7 +1022,12 @@
           "start": 71763
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"cc716a2e4091ada1034df2ea5fba74fe27c1d739f75145456050d7487895ad5b\"\n",
+          "previous": "          \"sha256\": \"9536866fe95e7066f76e730d981370675bc8288b1a72bfdce1a80f43db5d36b4\"\n",
+          "start": 73633
+        },
+        {
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 78134
         },
@@ -1062,7 +1072,7 @@
           "start": 91959
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 95329
         },
@@ -1107,7 +1117,7 @@
           "start": 108045
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 111630
         },
@@ -1152,7 +1162,7 @@
           "start": 122390
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 126398
         },
@@ -1172,7 +1182,7 @@
           "start": 131569
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 135680
         },
@@ -1182,7 +1192,7 @@
           "start": 135836
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 145305
         },
@@ -1212,7 +1222,7 @@
           "start": 164956
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 168689
         },
@@ -1237,7 +1247,7 @@
           "start": 176533
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 181658
         },
@@ -1267,7 +1277,7 @@
           "start": 192956
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 196553
         },
@@ -1297,7 +1307,7 @@
           "start": 205049
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 209337
         },
@@ -1327,7 +1337,7 @@
           "start": 215546
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 222557
         },
@@ -1347,7 +1357,7 @@
           "start": 227092
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 231090
         },
@@ -1367,7 +1377,7 @@
           "start": 235817
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 239520
         },
@@ -1387,7 +1397,7 @@
           "start": 245442
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 248537
         },
@@ -1407,7 +1417,7 @@
           "start": 253058
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 256911
         },
@@ -1462,7 +1472,7 @@
           "start": 270795
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 276191
         },
@@ -1482,7 +1492,7 @@
           "start": 281407
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 286030
         },
@@ -1502,7 +1512,7 @@
           "start": 292529
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 298165
         },
@@ -1552,7 +1562,7 @@
           "start": 312753
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 316763
         },
@@ -1572,7 +1582,7 @@
           "start": 322160
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 326059
         },
@@ -1592,7 +1602,7 @@
           "start": 331960
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 338742
         },
@@ -1612,7 +1622,7 @@
           "start": 344822
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 347997
         },
@@ -1632,7 +1642,7 @@
           "start": 353390
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 357280
         },
@@ -1652,7 +1662,7 @@
           "start": 363032
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 366413
         },
@@ -1672,7 +1682,7 @@
           "start": 372071
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 375272
         },
@@ -1692,7 +1702,7 @@
           "start": 379628
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 382659
         },
@@ -1707,7 +1717,7 @@
           "start": 387032
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 390583
         },
@@ -1727,7 +1737,7 @@
           "start": 396193
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 401229
         },
@@ -1762,7 +1772,7 @@
           "start": 412154
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 415335
         },
@@ -1777,7 +1787,7 @@
           "start": 419889
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 422433
         },
@@ -1792,7 +1802,7 @@
           "start": 427146
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 432662
         },
@@ -1822,7 +1832,7 @@
           "start": 438343
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 440406
         },
@@ -1837,7 +1847,7 @@
           "start": 444624
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 446780
         },
@@ -1852,7 +1862,7 @@
           "start": 451012
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 452943
         },
@@ -1867,7 +1877,7 @@
           "start": 456628
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 459040
         },
@@ -1882,7 +1892,7 @@
           "start": 460204
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 465561
         },
@@ -1897,7 +1907,7 @@
           "start": 468198
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 473227
         },
@@ -1917,7 +1927,7 @@
           "start": 478699
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 482521
         },
@@ -1937,7 +1947,7 @@
           "start": 488920
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 493743
         },
@@ -1962,7 +1972,7 @@
           "start": 500210
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 503440
         },
@@ -2022,7 +2032,7 @@
           "start": 518468
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 524575
         },
@@ -2042,7 +2052,7 @@
           "start": 530374
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 533140
         },
@@ -2062,7 +2072,7 @@
           "start": 539264
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 544148
         },
@@ -2112,7 +2122,7 @@
           "start": 573198
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 576033
         },
@@ -2122,7 +2132,7 @@
           "start": 577345
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 582662
         },
@@ -2142,7 +2152,7 @@
           "start": 588535
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 592921
         },
@@ -2202,7 +2212,7 @@
           "start": 607881
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 613794
         },
@@ -2222,7 +2232,7 @@
           "start": 619797
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 622317
         },
@@ -2242,7 +2252,7 @@
           "start": 628649
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 633267
         },
@@ -2292,17 +2302,17 @@
           "start": 662023
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 664785
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 674004
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 681344
         },
@@ -2332,7 +2342,7 @@
           "start": 693460
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 693627
         },
@@ -2347,7 +2357,7 @@
           "start": 700320
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 700487
         },
@@ -2372,7 +2382,7 @@
           "start": 708292
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 709515
         },
@@ -2397,7 +2407,7 @@
           "start": 722323
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 723541
         },
@@ -2422,7 +2432,7 @@
           "start": 733536
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 734583
         },
@@ -2447,7 +2457,7 @@
           "start": 747756
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 748631
         },
@@ -2482,7 +2492,7 @@
           "start": 759210
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 759377
         },
@@ -2517,7 +2527,7 @@
           "start": 771281
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 771448
         },
@@ -2537,7 +2547,7 @@
           "start": 782569
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 782736
         },
@@ -2557,7 +2567,7 @@
           "start": 791152
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 791319
         },
@@ -2577,7 +2587,7 @@
           "start": 797610
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 797777
         },
@@ -2597,7 +2607,7 @@
           "start": 805996
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 806163
         },
@@ -2622,7 +2632,7 @@
           "start": 814296
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 823753
         },
@@ -2657,7 +2667,7 @@
           "start": 836586
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 844749
         },
@@ -2737,7 +2747,7 @@
           "start": 897798
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 900090
         },
@@ -2912,7 +2922,7 @@
           "start": 973950
         },
         {
-          "current": "          \"sha256\": \"8772882cfc9832b3df4433d0247eb2fd5a61a9142a05422e69de108d410a6ae0\"\n",
+          "current": "          \"sha256\": \"36459af3296f9daf9dd0b3d781ab16f7dd5e02fde4a329cceb4bb0af4ae086b8\"\n",
           "previous": "          \"sha256\": \"51aa0e2bd65796c3e1676ff0d63bfacdbfcc8daf2724c0cd6bfcdafa4ae536a4\"\n",
           "start": 974109
         },
@@ -2942,7 +2952,7 @@
           "start": 981043
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1012152
         },
@@ -3022,7 +3032,7 @@
           "start": 1068744
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1072393
         },
@@ -3047,7 +3057,7 @@
           "start": 1074834
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1079787
         },
@@ -3072,7 +3082,7 @@
           "start": 1082086
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1086385
         },
@@ -3097,7 +3107,7 @@
           "start": 1088541
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1093487
         },
@@ -3122,7 +3132,7 @@
           "start": 1095644
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1100987
         },
@@ -3147,7 +3157,7 @@
           "start": 1102985
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1108037
         },
@@ -3172,7 +3182,7 @@
           "start": 1110042
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1115647
         },
@@ -3227,7 +3237,7 @@
           "start": 1127269
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1137621
         },
@@ -3262,7 +3272,7 @@
           "start": 1140431
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1149508
         },
@@ -3287,7 +3297,7 @@
           "start": 1151660
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1157379
         },
@@ -3317,7 +3327,7 @@
           "start": 1163415
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1167344
         },
@@ -3357,7 +3367,7 @@
           "start": 1170463
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1177458
         },
@@ -3392,7 +3402,7 @@
           "start": 1179572
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1189219
         },
@@ -3452,7 +3462,7 @@
           "start": 1211012
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1221780
         },
@@ -3512,7 +3522,7 @@
           "start": 1240403
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1252059
         },
@@ -3572,7 +3582,7 @@
           "start": 1274201
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1285045
         },
@@ -3652,7 +3662,17 @@
           "start": 1310384
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"cc716a2e4091ada1034df2ea5fba74fe27c1d739f75145456050d7487895ad5b\"\n",
+          "previous": "          \"sha256\": \"9536866fe95e7066f76e730d981370675bc8288b1a72bfdce1a80f43db5d36b4\"\n",
+          "start": 1313897
+        },
+        {
+          "current": "          \"sha256\": \"610a07903029033570efa655ec379aa09fd448c77f76c3ddb1166b5ef3fc5e76\"\n",
+          "previous": "          \"sha256\": \"97865d44b27c8dfadf749294d13afe0b83751510808b1aee66fa01341b21818b\"\n",
+          "start": 1315291
+        },
+        {
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1324846
         },
@@ -3717,7 +3737,7 @@
           "start": 1335232
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1351422
         },
@@ -3777,7 +3797,7 @@
           "start": 1370530
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1373959
         },
@@ -3842,7 +3862,7 @@
           "start": 1381085
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1393626
         },
@@ -3922,7 +3942,7 @@
           "start": 1410784
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1417014
         },
@@ -3967,7 +3987,7 @@
           "start": 1419430
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1428642
         },
@@ -4007,7 +4027,7 @@
           "start": 1445731
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1451788
         },
@@ -4212,9 +4232,169 @@
           "start": 1949837
         },
         {
-          "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
+          "current": "          \"sha256\": \"3bd96f229b3516d341e751fb82b1a7a22b423be39a8da33d953727b1b130c341\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1951925
+        },
+        {
+          "current": "          \"sha256\": \"a520aaf47b690f2ce537591cb703bb601fe18ff050ea51e5580be2fdf1095f22\"\n",
+          "previous": "          \"sha256\": \"4ca945c08e7420abe038d0a09c761b6e83c5554f83791784924af0e2111a69b2\"\n",
+          "start": 3855554
+        },
+        {
+          "current": "          \"sha256\": \"a520aaf47b690f2ce537591cb703bb601fe18ff050ea51e5580be2fdf1095f22\"\n",
+          "previous": "          \"sha256\": \"4ca945c08e7420abe038d0a09c761b6e83c5554f83791784924af0e2111a69b2\"\n",
+          "start": 3893807
+        },
+        {
+          "current": "          \"sha256\": \"a520aaf47b690f2ce537591cb703bb601fe18ff050ea51e5580be2fdf1095f22\"\n",
+          "previous": "          \"sha256\": \"4ca945c08e7420abe038d0a09c761b6e83c5554f83791784924af0e2111a69b2\"\n",
+          "start": 3932079
+        },
+        {
+          "current": "          \"sha256\": \"a520aaf47b690f2ce537591cb703bb601fe18ff050ea51e5580be2fdf1095f22\"\n",
+          "previous": "          \"sha256\": \"4ca945c08e7420abe038d0a09c761b6e83c5554f83791784924af0e2111a69b2\"\n",
+          "start": 3971751
+        },
+        {
+          "current": "          \"sha256\": \"b14fe34da3a1081f545fc5ec07b7ffcdf1504e8c406021f5cafe496c49653104\"\n",
+          "previous": "          \"sha256\": \"c20efbd3b4e0efa7cf2a4147915fa3cd77e7879cd0fbc3a50c31100ac8230b64\"\n",
+          "start": 4012113
+        },
+        {
+          "current": "          \"sha256\": \"b14fe34da3a1081f545fc5ec07b7ffcdf1504e8c406021f5cafe496c49653104\"\n",
+          "previous": "          \"sha256\": \"c20efbd3b4e0efa7cf2a4147915fa3cd77e7879cd0fbc3a50c31100ac8230b64\"\n",
+          "start": 4031132
+        },
+        {
+          "current": "          \"sha256\": \"b14fe34da3a1081f545fc5ec07b7ffcdf1504e8c406021f5cafe496c49653104\"\n",
+          "previous": "          \"sha256\": \"c20efbd3b4e0efa7cf2a4147915fa3cd77e7879cd0fbc3a50c31100ac8230b64\"\n",
+          "start": 4050318
+        },
+        {
+          "current": "          \"sha256\": \"b14fe34da3a1081f545fc5ec07b7ffcdf1504e8c406021f5cafe496c49653104\"\n",
+          "previous": "          \"sha256\": \"c20efbd3b4e0efa7cf2a4147915fa3cd77e7879cd0fbc3a50c31100ac8230b64\"\n",
+          "start": 4074358
+        },
+        {
+          "current": "          \"sha256\": \"b14fe34da3a1081f545fc5ec07b7ffcdf1504e8c406021f5cafe496c49653104\"\n",
+          "previous": "          \"sha256\": \"c20efbd3b4e0efa7cf2a4147915fa3cd77e7879cd0fbc3a50c31100ac8230b64\"\n",
+          "start": 4098398
+        },
+        {
+          "current": "          \"sha256\": \"b14fe34da3a1081f545fc5ec07b7ffcdf1504e8c406021f5cafe496c49653104\"\n",
+          "previous": "          \"sha256\": \"c20efbd3b4e0efa7cf2a4147915fa3cd77e7879cd0fbc3a50c31100ac8230b64\"\n",
+          "start": 4122438
+        },
+        {
+          "current": "          \"sha256\": \"b14fe34da3a1081f545fc5ec07b7ffcdf1504e8c406021f5cafe496c49653104\"\n",
+          "previous": "          \"sha256\": \"c20efbd3b4e0efa7cf2a4147915fa3cd77e7879cd0fbc3a50c31100ac8230b64\"\n",
+          "start": 4146329
+        },
+        {
+          "current": "          \"sha256\": \"b14fe34da3a1081f545fc5ec07b7ffcdf1504e8c406021f5cafe496c49653104\"\n",
+          "previous": "          \"sha256\": \"c20efbd3b4e0efa7cf2a4147915fa3cd77e7879cd0fbc3a50c31100ac8230b64\"\n",
+          "start": 4165045
+        },
+        {
+          "current": "          \"sha256\": \"b14fe34da3a1081f545fc5ec07b7ffcdf1504e8c406021f5cafe496c49653104\"\n",
+          "previous": "          \"sha256\": \"c20efbd3b4e0efa7cf2a4147915fa3cd77e7879cd0fbc3a50c31100ac8230b64\"\n",
+          "start": 4183761
+        },
+        {
+          "current": "          \"sha256\": \"b14fe34da3a1081f545fc5ec07b7ffcdf1504e8c406021f5cafe496c49653104\"\n",
+          "previous": "          \"sha256\": \"c20efbd3b4e0efa7cf2a4147915fa3cd77e7879cd0fbc3a50c31100ac8230b64\"\n",
+          "start": 4200856
+        },
+        {
+          "current": "          \"sha256\": \"b14fe34da3a1081f545fc5ec07b7ffcdf1504e8c406021f5cafe496c49653104\"\n",
+          "previous": "          \"sha256\": \"c20efbd3b4e0efa7cf2a4147915fa3cd77e7879cd0fbc3a50c31100ac8230b64\"\n",
+          "start": 4217963
+        },
+        {
+          "current": "          \"sha256\": \"b14fe34da3a1081f545fc5ec07b7ffcdf1504e8c406021f5cafe496c49653104\"\n",
+          "previous": "          \"sha256\": \"c20efbd3b4e0efa7cf2a4147915fa3cd77e7879cd0fbc3a50c31100ac8230b64\"\n",
+          "start": 4241749
+        },
+        {
+          "current": "          \"sha256\": \"b14fe34da3a1081f545fc5ec07b7ffcdf1504e8c406021f5cafe496c49653104\"\n",
+          "previous": "          \"sha256\": \"c20efbd3b4e0efa7cf2a4147915fa3cd77e7879cd0fbc3a50c31100ac8230b64\"\n",
+          "start": 4265517
+        },
+        {
+          "current": "          \"sha256\": \"b14fe34da3a1081f545fc5ec07b7ffcdf1504e8c406021f5cafe496c49653104\"\n",
+          "previous": "          \"sha256\": \"c20efbd3b4e0efa7cf2a4147915fa3cd77e7879cd0fbc3a50c31100ac8230b64\"\n",
+          "start": 4286003
+        },
+        {
+          "current": "          \"sha256\": \"b14fe34da3a1081f545fc5ec07b7ffcdf1504e8c406021f5cafe496c49653104\"\n",
+          "previous": "          \"sha256\": \"c20efbd3b4e0efa7cf2a4147915fa3cd77e7879cd0fbc3a50c31100ac8230b64\"\n",
+          "start": 4306496
+        },
+        {
+          "current": "          \"sha256\": \"b14fe34da3a1081f545fc5ec07b7ffcdf1504e8c406021f5cafe496c49653104\"\n",
+          "previous": "          \"sha256\": \"c20efbd3b4e0efa7cf2a4147915fa3cd77e7879cd0fbc3a50c31100ac8230b64\"\n",
+          "start": 4334736
+        },
+        {
+          "current": "          \"sha256\": \"b14fe34da3a1081f545fc5ec07b7ffcdf1504e8c406021f5cafe496c49653104\"\n",
+          "previous": "          \"sha256\": \"c20efbd3b4e0efa7cf2a4147915fa3cd77e7879cd0fbc3a50c31100ac8230b64\"\n",
+          "start": 4362974
+        },
+        {
+          "current": "          \"sha256\": \"b14fe34da3a1081f545fc5ec07b7ffcdf1504e8c406021f5cafe496c49653104\"\n",
+          "previous": "          \"sha256\": \"c20efbd3b4e0efa7cf2a4147915fa3cd77e7879cd0fbc3a50c31100ac8230b64\"\n",
+          "start": 4387814
+        },
+        {
+          "current": "          \"sha256\": \"b14fe34da3a1081f545fc5ec07b7ffcdf1504e8c406021f5cafe496c49653104\"\n",
+          "previous": "          \"sha256\": \"c20efbd3b4e0efa7cf2a4147915fa3cd77e7879cd0fbc3a50c31100ac8230b64\"\n",
+          "start": 4412760
+        },
+        {
+          "current": "          \"sha256\": \"b14fe34da3a1081f545fc5ec07b7ffcdf1504e8c406021f5cafe496c49653104\"\n",
+          "previous": "          \"sha256\": \"c20efbd3b4e0efa7cf2a4147915fa3cd77e7879cd0fbc3a50c31100ac8230b64\"\n",
+          "start": 4477824
+        },
+        {
+          "current": "          \"sha256\": \"b14fe34da3a1081f545fc5ec07b7ffcdf1504e8c406021f5cafe496c49653104\"\n",
+          "previous": "          \"sha256\": \"c20efbd3b4e0efa7cf2a4147915fa3cd77e7879cd0fbc3a50c31100ac8230b64\"\n",
+          "start": 4543203
+        },
+        {
+          "current": "          \"sha256\": \"b14fe34da3a1081f545fc5ec07b7ffcdf1504e8c406021f5cafe496c49653104\"\n",
+          "previous": "          \"sha256\": \"c20efbd3b4e0efa7cf2a4147915fa3cd77e7879cd0fbc3a50c31100ac8230b64\"\n",
+          "start": 4589684
+        },
+        {
+          "current": "          \"sha256\": \"b14fe34da3a1081f545fc5ec07b7ffcdf1504e8c406021f5cafe496c49653104\"\n",
+          "previous": "          \"sha256\": \"c20efbd3b4e0efa7cf2a4147915fa3cd77e7879cd0fbc3a50c31100ac8230b64\"\n",
+          "start": 4636211
+        },
+        {
+          "current": "          \"sha256\": \"b14fe34da3a1081f545fc5ec07b7ffcdf1504e8c406021f5cafe496c49653104\"\n",
+          "previous": "          \"sha256\": \"c20efbd3b4e0efa7cf2a4147915fa3cd77e7879cd0fbc3a50c31100ac8230b64\"\n",
+          "start": 4671272
+        },
+        {
+          "current": "          \"sha256\": \"cf9a39c2d6028cede9fa6d7fd9e19846a006283e6e37a97055083bce5447729c\"\n",
+          "previous": "          \"sha256\": \"de49d6d921f3f59cd59b5994b9faba1b41a46852fdf9b8d2a26cd1bb41e3aade\"\n",
+          "start": 12637106
+        },
+        {
+          "current": "          \"sha256\": \"cf9a39c2d6028cede9fa6d7fd9e19846a006283e6e37a97055083bce5447729c\"\n",
+          "previous": "          \"sha256\": \"de49d6d921f3f59cd59b5994b9faba1b41a46852fdf9b8d2a26cd1bb41e3aade\"\n",
+          "start": 12792467
+        },
+        {
+          "current": "          \"sha256\": \"cf9a39c2d6028cede9fa6d7fd9e19846a006283e6e37a97055083bce5447729c\"\n",
+          "previous": "          \"sha256\": \"de49d6d921f3f59cd59b5994b9faba1b41a46852fdf9b8d2a26cd1bb41e3aade\"\n",
+          "start": 12948717
+        },
+        {
+          "current": "          \"sha256\": \"cf9a39c2d6028cede9fa6d7fd9e19846a006283e6e37a97055083bce5447729c\"\n",
+          "previous": "          \"sha256\": \"de49d6d921f3f59cd59b5994b9faba1b41a46852fdf9b8d2a26cd1bb41e3aade\"\n",
+          "start": 13104536
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -4615,6 +4795,46 @@
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 35298719
+        },
+        {
+          "current": "          \"sha256\": \"fecf87c05f8fd8113fc60d48d3d3100ab43055df5e86111aea19d7589d62cbbc\"\n",
+          "previous": "          \"sha256\": \"2d95027ce3df9495dc840adb8bf75540164602888d57bfc39f6edddfa81c218b\"\n",
+          "start": 36688018
+        },
+        {
+          "current": "          \"sha256\": \"8f25e0034abbebd7fd43bf18f5832795e2cb5d2c44826c5cbb0461da5618c6a3\"\n",
+          "previous": "          \"sha256\": \"4ac0d736258b13a5333cd2b863eac2f84afec485d0e712d4d30ebfa35c111eaa\"\n",
+          "start": 36688782
+        },
+        {
+          "current": "          \"sha256\": \"fecf87c05f8fd8113fc60d48d3d3100ab43055df5e86111aea19d7589d62cbbc\"\n",
+          "previous": "          \"sha256\": \"2d95027ce3df9495dc840adb8bf75540164602888d57bfc39f6edddfa81c218b\"\n",
+          "start": 37124985
+        },
+        {
+          "current": "          \"sha256\": \"8f25e0034abbebd7fd43bf18f5832795e2cb5d2c44826c5cbb0461da5618c6a3\"\n",
+          "previous": "          \"sha256\": \"4ac0d736258b13a5333cd2b863eac2f84afec485d0e712d4d30ebfa35c111eaa\"\n",
+          "start": 37125749
+        },
+        {
+          "current": "          \"sha256\": \"fecf87c05f8fd8113fc60d48d3d3100ab43055df5e86111aea19d7589d62cbbc\"\n",
+          "previous": "          \"sha256\": \"2d95027ce3df9495dc840adb8bf75540164602888d57bfc39f6edddfa81c218b\"\n",
+          "start": 37561852
+        },
+        {
+          "current": "          \"sha256\": \"8f25e0034abbebd7fd43bf18f5832795e2cb5d2c44826c5cbb0461da5618c6a3\"\n",
+          "previous": "          \"sha256\": \"4ac0d736258b13a5333cd2b863eac2f84afec485d0e712d4d30ebfa35c111eaa\"\n",
+          "start": 37562616
+        },
+        {
+          "current": "          \"sha256\": \"fecf87c05f8fd8113fc60d48d3d3100ab43055df5e86111aea19d7589d62cbbc\"\n",
+          "previous": "          \"sha256\": \"2d95027ce3df9495dc840adb8bf75540164602888d57bfc39f6edddfa81c218b\"\n",
+          "start": 38000423
+        },
+        {
+          "current": "          \"sha256\": \"8f25e0034abbebd7fd43bf18f5832795e2cb5d2c44826c5cbb0461da5618c6a3\"\n",
+          "previous": "          \"sha256\": \"4ac0d736258b13a5333cd2b863eac2f84afec485d0e712d4d30ebfa35c111eaa\"\n",
+          "start": 38001187
         },
         {
           "current": "          \"sha256\": \"764ff4730081b62e3cc0dcdaf2af841e8eba2745a16e12e4b4fdd26fb92e601d\"\n",
@@ -6234,6 +6454,79 @@
       "previousSha256": "18f1e977184ce5b5e75993ba630f42f61381c427da676b3beefe9a189947b4c9"
     },
     {
+      "currentSha256": "04b03206c406aac9f960c5c1a254fe5dbed69b3c88ee293a942608aa63a9dd3e",
+      "edits": [
+        {
+          "current": "import { assertBuiltPerlModule } from \"./perl-module-identity.mjs\";\n",
+          "previous": "",
+          "start": 162
+        },
+        {
+          "current": "\t\tawait assertBuiltPerlModule(outputRoot, model, selection.configuration.targets.cpan.module);\n",
+          "previous": "\t\tassert.equal(model.moduleName, selection.configuration.targets.cpan.module);\n",
+          "start": 4249
+        }
+      ],
+      "path": "tests/helpers/checked-record-perl-installed-tests.mjs",
+      "previousSha256": "ec3edf10c35d1ee942046ad2201dfaf5d66daf566b29bde3fb897efa4a71d9f5"
+    },
+    {
+      "currentSha256": "a520aaf47b690f2ce537591cb703bb601fe18ff050ea51e5580be2fdf1095f22",
+      "edits": [
+        {
+          "current": "import { assertPerlReceiptModule } from \"./perl-module-identity.mjs\";\n",
+          "previous": "",
+          "start": 155
+        },
+        {
+          "current": "\t\tassertPerlReceiptModule(receipt, model, \"LeanBridge::CheckedRecords\");\n",
+          "previous": "\t\tassert.equal(model.moduleName, \"LeanBridge::CheckedRecords\");\n",
+          "start": 3564
+        }
+      ],
+      "path": "tests/helpers/checked-record-perl-records.mjs",
+      "previousSha256": "4ca945c08e7420abe038d0a09c761b6e83c5554f83791784924af0e2111a69b2"
+    },
+    {
+      "currentSha256": "8f25e0034abbebd7fd43bf18f5832795e2cb5d2c44826c5cbb0461da5618c6a3",
+      "edits": [
+        {
+          "current": "import { assertBuiltPerlModule } from \"./perl-module-identity.mjs\";\n",
+          "previous": "",
+          "start": 209
+        },
+        {
+          "current": "\t\t\tawait assertBuiltPerlModule(outputRoot, model, checkedRecordValueIndexPerlModule);\n",
+          "previous": "\t\t\tassert.equal(model.moduleName, checkedRecordValueIndexPerlModule);\n",
+          "start": 6542
+        }
+      ],
+      "path": "tests/helpers/checked-record-value-index-perl-installed-tests.mjs",
+      "previousSha256": "4ac0d736258b13a5333cd2b863eac2f84afec485d0e712d4d30ebfa35c111eaa"
+    },
+    {
+      "currentSha256": "fecf87c05f8fd8113fc60d48d3d3100ab43055df5e86111aea19d7589d62cbbc",
+      "edits": [
+        {
+          "current": "import { assertPerlReceiptModule } from \"./perl-module-identity.mjs\";\n",
+          "previous": "",
+          "start": 141
+        },
+        {
+          "current": "",
+          "previous": "\t\tassert.equal(model.moduleName, checkedRecordValueIndexPerlModule);\n",
+          "start": 7985
+        },
+        {
+          "current": "\t\tassertPerlReceiptModule(receipt, model, checkedRecordValueIndexPerlModule);\n",
+          "previous": "",
+          "start": 8359
+        }
+      ],
+      "path": "tests/helpers/checked-record-value-index-perl-records.mjs",
+      "previousSha256": "2d95027ce3df9495dc840adb8bf75540164602888d57bfc39f6edddfa81c218b"
+    },
+    {
       "currentSha256": "02660fdde20db5907c9907b3f3825993248c63f1af2e21ccb14298dfc092d7c9",
       "edits": [
         {
@@ -6244,6 +6537,45 @@
       ],
       "path": "tests/helpers/copied-fixture-install.mjs",
       "previousSha256": "d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707"
+    },
+    {
+      "currentSha256": "e7957425d57ed42ba8d702e269ee436471c449aa06494ba4fbc9eb608abaed1c",
+      "edits": [
+        {
+          "current": "import { assertBuiltPerlModule } from \"./perl-module-identity.mjs\";\n",
+          "previous": "",
+          "start": 205
+        },
+        {
+          "current": "\t\t\tawait assertBuiltPerlModule(outputRoot, model, dependentCheckedRecordPerlModule);\n",
+          "previous": "\t\t\tassert.equal(model.moduleName, dependentCheckedRecordPerlModule);\n",
+          "start": 6651
+        }
+      ],
+      "path": "tests/helpers/dependent-checked-record-perl-installed-tests.mjs",
+      "previousSha256": "30ea0b0e50306d21e812ccb3eb7b268c592b792e87a691db94532e13f7876afe"
+    },
+    {
+      "currentSha256": "b75b31b10b5b24f9a49096f89534cf573f9bc038bfca77dd44e0d5cd0afc6b57",
+      "edits": [
+        {
+          "current": "import { assertPerlReceiptModule } from \"./perl-module-identity.mjs\";\n",
+          "previous": "",
+          "start": 137
+        },
+        {
+          "current": "",
+          "previous": "\t\tassert.equal(model.moduleName, dependentCheckedRecordPerlModule);\n",
+          "start": 7918
+        },
+        {
+          "current": "\t\tassertPerlReceiptModule(receipt, model, dependentCheckedRecordPerlModule);\n",
+          "previous": "",
+          "start": 8292
+        }
+      ],
+      "path": "tests/helpers/dependent-checked-record-perl-records.mjs",
+      "previousSha256": "35793ae2c320d2fe38330305da1bfee385ee94bbaaef06ecb1b2569472ac82d9"
     },
     {
       "currentSha256": "3d89e6a0e6533d35121e3cfa161b0ecd7b12d3372725af83867e34f00cf72b74",
@@ -6271,6 +6603,176 @@
       ],
       "path": "tests/helpers/direct-proof-erasure-wit-report.mjs",
       "previousSha256": "09d7ea3d850b77dda4a5699d3f38c9c87b64cfb0f9a32acf3f18a7d0afb955b7"
+    },
+    {
+      "currentSha256": "aff7da093a072a734130b8263acac5eea5335fb4c8024ac541caa004e53d4a26",
+      "edits": [
+        {
+          "current": "import { assertBuiltPerlModule } from \"./perl-module-identity.mjs\";\n",
+          "previous": "",
+          "start": 207
+        },
+        {
+          "current": "\t\t\tawait assertBuiltPerlModule(outputRoot, model, inheritedCheckedRecordPerlTarget.module);\n",
+          "previous": "\t\t\tassert.equal(model.moduleName\n\t\t\t\t, inheritedCheckedRecordPerlTarget.module);\n",
+          "start": 6822
+        }
+      ],
+      "path": "tests/helpers/inherited-checked-record-perl-installed-tests.mjs",
+      "previousSha256": "dafefa51df7eeb385823f8d8e508ec18642eb7867fe795c05be4ef07916135d1"
+    },
+    {
+      "currentSha256": "ffa13c0acf2d03497d926a503de8165dd924d77be6ed2a448fe8cd984a415f02",
+      "edits": [
+        {
+          "current": "import { assertPerlReceiptModule } from \"./perl-module-identity.mjs\";\n",
+          "previous": "",
+          "start": 170
+        },
+        {
+          "current": "\t\tassertPerlReceiptModule(receipt, model, inheritedCheckedRecordPerlTarget.module);\n",
+          "previous": "\t\tassert.equal(model.moduleName, inheritedCheckedRecordPerlTarget.module);\n",
+          "start": 9609
+        }
+      ],
+      "path": "tests/helpers/inherited-checked-record-perl-records.mjs",
+      "previousSha256": "de8b909044fc0b90c81ace85ed75e282f2e6f4f96b1743e30a098d2804269ece"
+    },
+    {
+      "currentSha256": "a9ac7923f88acdd2cac3edd26cd3529ec84deb6278328aa803f00862798da228",
+      "edits": [
+        {
+          "current": "import { assertBuiltPerlModule } from \"./perl-module-identity.mjs\";\n",
+          "previous": "",
+          "start": 163
+        },
+        {
+          "current": "\t\tawait assertBuiltPerlModule(outputRoot, model, configuration.targets.cpan.module);\n",
+          "previous": "\t\tassert.equal(model.moduleName, configuration.targets.cpan.module);\n",
+          "start": 4979
+        }
+      ],
+      "path": "tests/helpers/nested-checked-record-perl-installed-tests.mjs",
+      "previousSha256": "ac2fa8797533f618560e3a629c90c7f81cebb65bd91b881bb764043261c3c96f"
+    },
+    {
+      "currentSha256": "cf9a39c2d6028cede9fa6d7fd9e19846a006283e6e37a97055083bce5447729c",
+      "edits": [
+        {
+          "current": "import { assertPerlReceiptModule } from \"./perl-module-identity.mjs\";\n",
+          "previous": "",
+          "start": 158
+        },
+        {
+          "current": "\t\tassertPerlReceiptModule(receipt, model, \"LeanBridge::NestedCheckedRecords\");\n",
+          "previous": "\t\tassert.equal(model.moduleName, \"LeanBridge::NestedCheckedRecords\");\n",
+          "start": 4345
+        }
+      ],
+      "path": "tests/helpers/nested-checked-record-perl-records.mjs",
+      "previousSha256": "de49d6d921f3f59cd59b5994b9faba1b41a46852fdf9b8d2a26cd1bb41e3aade"
+    },
+    {
+      "currentSha256": "982383db8680ab83efeed00e86e99bc64ef98a8c0a47b944606f13828be93ead",
+      "edits": [
+        {
+          "current": "import { assertBuiltPerlModule } from \"./perl-module-identity.mjs\";\n",
+          "previous": "",
+          "start": 238
+        },
+        {
+          "current": "\t\tawait assertBuiltPerlModule(outputRoot, model, configuration.targets.cpan.module);\n",
+          "previous": "\t\tassert.equal(model.moduleName, configuration.targets.cpan.module);\n",
+          "start": 6261
+        }
+      ],
+      "path": "tests/helpers/nominal-primitive-subtype-perl-installed-tests.mjs",
+      "previousSha256": "3898a6509bf9953c917551eae44ca7238e0ef66cabc0731e5c6498e99d57f728"
+    },
+    {
+      "currentSha256": "86a73f25e15a3042eadf6d85b72ef4bdf4d0be010ed4b99bca9e3b0fa121ab1f",
+      "edits": [
+        {
+          "current": "import { assertPerlReceiptModule } from \"./perl-module-identity.mjs\";\n",
+          "previous": "",
+          "start": 158
+        },
+        {
+          "current": "\t\tassertPerlReceiptModule(receipt, model, nominalPrimitiveSubtypePerlModule);\n",
+          "previous": "\t\tassert.equal(model.moduleName, nominalPrimitiveSubtypePerlModule);\n",
+          "start": 4060
+        }
+      ],
+      "path": "tests/helpers/nominal-primitive-subtype-perl-model-records.mjs",
+      "previousSha256": "46207f62d21c6dd9621b09ff6d71371472f23c0259ee7fc9b9552adc7001cac7"
+    },
+    {
+      "currentSha256": "44598ab9c0b9059e92fe54f0b9ea7127bd6d059743857a7a9e60edb43ad2067e",
+      "edits": [
+        {
+          "current": "import { perlModelView } from \"../../src/backends/perl/naming.mjs\";\n",
+          "previous": "",
+          "start": 162
+        },
+        {
+          "current": "\t\tconst files = generatePerlBindingPackage(perlModelView(model, manifest.module), { library\n",
+          "previous": "\t\tconst files = generatePerlBindingPackage(model, { library\n",
+          "start": 1519
+        }
+      ],
+      "path": "tests/helpers/nominal-primitive-subtype-perl-package-records.mjs",
+      "previousSha256": "25266135d8f76362a0f9982d9bcaed211443b8e1f80b0272d567d9b0d59ce716"
+    },
+    {
+      "currentSha256": "af07198482babfb4cea68104fab20ee20dfc23ef229cc2d9cd312db0acf219cc",
+      "edits": [
+        {
+          "current": "import { assertBuiltPerlModule } from \"./perl-module-identity.mjs\";\n",
+          "previous": "",
+          "start": 223
+        },
+        {
+          "current": "\t\tawait assertBuiltPerlModule(outputRoot, model, configuration.targets.cpan.module);\n",
+          "previous": "\t\tassert.equal(model.moduleName, configuration.targets.cpan.module);\n",
+          "start": 6169
+        }
+      ],
+      "path": "tests/helpers/nominal-subtype-perl-installed-tests.mjs",
+      "previousSha256": "37f88a4f59824045dd9399160648033bdfc005daceaaeecd93d704983c4bacf1"
+    },
+    {
+      "currentSha256": "7cbcb2964d609e77529514b8bfc4803994e25314568227f9fccb1d86458baf04",
+      "edits": [
+        {
+          "current": "import { assertPerlReceiptModule } from \"./perl-module-identity.mjs\";\n",
+          "previous": "",
+          "start": 143
+        },
+        {
+          "current": "\t\tassertPerlReceiptModule(receipt, model, nominalSubtypePerlModule);\n",
+          "previous": "\t\tassert.equal(model.moduleName, nominalSubtypePerlModule);\n",
+          "start": 3915
+        }
+      ],
+      "path": "tests/helpers/nominal-subtype-perl-model-records.mjs",
+      "previousSha256": "1f09bb2c5e0b13cc4951cf34b85a988b5c0941fdfcd25df591cb6fb141f7653a"
+    },
+    {
+      "currentSha256": "a2e4ed6353166193072f790892c042321b55e92f645dff41de0ae8bcbbe296bb",
+      "edits": [
+        {
+          "current": "import { perlModelView } from \"../../src/backends/perl/naming.mjs\";\n",
+          "previous": "",
+          "start": 147
+        },
+        {
+          "current": "\t\tconst files = generatePerlBindingPackage(perlModelView(model, manifest.module), { library\n",
+          "previous": "\t\tconst files = generatePerlBindingPackage(model, { library\n",
+          "start": 1388
+        }
+      ],
+      "path": "tests/helpers/nominal-subtype-perl-package-records.mjs",
+      "previousSha256": "d4bb760e23caedfa16d985a22cedb4c6047cad77af78f19798c393b37d1d3298"
     },
     {
       "currentSha256": "1af0c147ef855dca3a27eb8820a1375ef27c7f8c9e2d0a16af6bca9eb0fa3002",
@@ -6371,6 +6873,23 @@
       "previousSha256": "e020c4bbe0e3f032677eb03998e549f1f1c7777c84f4a91556d94a6daa661584"
     },
     {
+      "currentSha256": "80770f9f6baa2d5684fe577481972ecce2f4f5bab5ea7ef29e61abdf049fe080",
+      "edits": [
+        {
+          "current": "\t\t, ...[\"tests 29\", \"pass 29\", \"fail 0\", \"cancelled 0\", \"skipped 0\"].map(line => `rg '^# ${line}$' build/owned-javascript-receivers.log`)\n",
+          "previous": "\t\t, ...[\"tests 28\", \"pass 28\", \"fail 0\", \"cancelled 0\", \"skipped 0\"].map(line => `rg '^# ${line}$' build/owned-javascript-receivers.log`)\n",
+          "start": 2546
+        },
+        {
+          "current": "\treturn { tests: 29, testFiles: 9, reports: 23, failurePropagated: true };\n",
+          "previous": "\treturn { tests: 28, testFiles: 9, reports: 23, failurePropagated: true };\n",
+          "start": 3360
+        }
+      ],
+      "path": "tests/helpers/owned-javascript-receiver-ci.mjs",
+      "previousSha256": "a1a6d9e019555764138b5a05b436cb5f9f6a656e662308dda3e6c9e6348d9eb0"
+    },
+    {
       "currentSha256": "5a1056817c6c138de272879c039fdf3d67f06fb733c2090b34131a095a0996bd",
       "edits": [
         {
@@ -6408,6 +6927,45 @@
       ],
       "path": "tests/helpers/owned-jvm-callback-result-package-evidence.mjs",
       "previousSha256": "72d87307f72ced8101903d1b6a4e77542e8ea295053982e0f215758a2968c84a"
+    },
+    {
+      "currentSha256": "cc716a2e4091ada1034df2ea5fba74fe27c1d739f75145456050d7487895ad5b",
+      "edits": [
+        {
+          "current": "import { perlModelView } from \"../../src/backends/perl/naming.mjs\";\n",
+          "previous": "",
+          "start": 142
+        },
+        {
+          "current": "\t\tassert.equal(model.schemaVersion, reviewed ? 5 : 4);\n",
+          "previous": "\t\tassert.equal(model.schemaVersion, reviewed ? 5 : 4); assert.equal(model.moduleName, \"LeanBridge::Recursive\");\n",
+          "start": 6098
+        },
+        {
+          "current": "\t\tassert.equal(prepared.manifest.module, \"LeanBridge::Recursive\");\n\t\tconst view = perlModelView(model, prepared.manifest.module);\n\t\tconst generated = generateNativeBindingPackages(view, { ...receipt, runtimeIdentity: prepared.manifest.runtimeIdentity }).perl;\n",
+          "previous": "\t\tconst generated = generateNativeBindingPackages(model, { ...receipt, runtimeIdentity: prepared.manifest.runtimeIdentity }).perl;\n",
+          "start": 6388
+        }
+      ],
+      "path": "tests/helpers/perl-graph-packages.mjs",
+      "previousSha256": "9536866fe95e7066f76e730d981370675bc8288b1a72bfdce1a80f43db5d36b4"
+    },
+    {
+      "currentSha256": "610a07903029033570efa655ec379aa09fd448c77f76c3ddb1166b5ef3fc5e76",
+      "edits": [
+        {
+          "current": "\tassert.equal(prepared.manifest.module, \"LeanBridge::Recursive\");\n",
+          "previous": "\tassert.equal(model.moduleName, \"LeanBridge::Recursive\");\n",
+          "start": 2706
+        },
+        {
+          "current": "\tconst generated = generateCallablePerlGraphXs(model.bindingIr, prepared.manifest.module);\n",
+          "previous": "\tconst generated = generateCallablePerlGraphXs(model.bindingIr, model.moduleName);\n",
+          "start": 2837
+        }
+      ],
+      "path": "tests/helpers/perl-recursive-callable-faults.mjs",
+      "previousSha256": "97865d44b27c8dfadf749294d13afe0b83751510808b1aee66fa01341b21818b"
     },
     {
       "currentSha256": "6fb3e4badb1540b6b2307fc7d087b7bea02cbe6fbff429d0ae4ac33c79c4fc10",
@@ -6562,6 +7120,40 @@
       "previousSha256": "37489925f2a02ff7c1bb95f0aea9c6951d95b254f862196a01a75fcbf3f7ed0a"
     },
     {
+      "currentSha256": "111248c4767d0c9f5307f413b3c1c6bd90dc8250376e704ed0eb8c1429c269bb",
+      "edits": [
+        {
+          "current": "import { assertBuiltPerlModule } from \"./perl-module-identity.mjs\";\n",
+          "previous": "",
+          "start": 151
+        },
+        {
+          "current": "\t\t\tawait assertBuiltPerlModule(outputRoot, model, selected.module);\n",
+          "previous": "\t\t\tassert.equal(model.moduleName, selected.module);\n",
+          "start": 7392
+        }
+      ],
+      "path": "tests/helpers/recursive-checked-record-perl-installed-tests.mjs",
+      "previousSha256": "31e66ef250be119a3c0788f28b1af94aed13a86e2f10046da0bee2ef1ba7e29f"
+    },
+    {
+      "currentSha256": "928b4a428e63ced8e4255127f43b90e278f5ed8c5e4a9f3f9ca1ebde2fcd0b67",
+      "edits": [
+        {
+          "current": "import { assertPerlReceiptModule } from \"./perl-module-identity.mjs\";\n",
+          "previous": "",
+          "start": 155
+        },
+        {
+          "current": "\t\tassertPerlReceiptModule(receipt, model, selected.module); assert.equal(model.profile, \"native-library-v1\");\n",
+          "previous": "\t\tassert.equal(model.moduleName, selected.module); assert.equal(model.profile, \"native-library-v1\");\n",
+          "start": 5325
+        }
+      ],
+      "path": "tests/helpers/recursive-checked-record-perl-records.mjs",
+      "previousSha256": "be9d468ae777970b3cc12eb35ed68bf52aab975a87e0503642c87ac458b9d5a5"
+    },
+    {
       "currentSha256": "3cfd52367d597d94b17680810fa0172438c3bbcddfc2a5ee89d0c24e154070af",
       "edits": [
         {
@@ -6572,6 +7164,40 @@
       ],
       "path": "tests/helpers/resource-task-installed.mjs",
       "previousSha256": "b1b9f90339fb281ff8767f3711ec3a9c1fefdd770c9110d400fcc961d2a74b75"
+    },
+    {
+      "currentSha256": "4ffc3f614e04a7bf0ec0b71d745fcf833712a5fd6738cc2dd45e265093bce5b7",
+      "edits": [
+        {
+          "current": "import { assertBuiltPerlModule } from \"./perl-module-identity.mjs\";\n",
+          "previous": "",
+          "start": 170
+        },
+        {
+          "current": "\t\tawait assertBuiltPerlModule(outputRoot, model, selection.configuration.targets.cpan.module);\n",
+          "previous": "\t\tassert.equal(model.moduleName, selection.configuration.targets.cpan.module);\n",
+          "start": 4745
+        }
+      ],
+      "path": "tests/helpers/structural-subtype-perl-installed-tests.mjs",
+      "previousSha256": "1e790d11f16a56facc274af2a73ac167c9c7c0ed62a0b7f1ef97d0e30aa16195"
+    },
+    {
+      "currentSha256": "b14fe34da3a1081f545fc5ec07b7ffcdf1504e8c406021f5cafe496c49653104",
+      "edits": [
+        {
+          "current": "import { assertPerlReceiptModule } from \"./perl-module-identity.mjs\";\n",
+          "previous": "",
+          "start": 159
+        },
+        {
+          "current": "\t\tassertPerlReceiptModule(receipt, model, \"LeanBridge::StructuralSubtypes\");\n",
+          "previous": "\t\tassert.equal(model.moduleName, \"LeanBridge::StructuralSubtypes\");\n",
+          "start": 5119
+        }
+      ],
+      "path": "tests/helpers/structural-subtype-perl-report.mjs",
+      "previousSha256": "c20efbd3b4e0efa7cf2a4147915fa3cd77e7879cd0fbc3a50c31100ac8230b64"
     },
     {
       "currentSha256": "aa8e9bc3314fbb9d4c538043953e1757a766a81199d96026ba644bf4a6f3ec5c",
@@ -6633,6 +7259,45 @@
       ],
       "path": "tests/helpers/type-corpus.mjs",
       "previousSha256": "27f1a857215f3d93fb03a2ffe82daef1d4d13442d564b7e8d3192eb55498ef23"
+    },
+    {
+      "currentSha256": "24333c05fc39ad782b39a4ed2065843d15b9c1770f2db893c2c562c5c9ba0fa8",
+      "edits": [
+        {
+          "current": "import { assertBuiltPerlModule } from \"./perl-module-identity.mjs\";\n",
+          "previous": "",
+          "start": 208
+        },
+        {
+          "current": "\t\t\tawait assertBuiltPerlModule(outputRoot, model, zeroPayloadPerlModule);\n",
+          "previous": "\t\t\tassert.equal(model.moduleName, zeroPayloadPerlModule);\n",
+          "start": 6273
+        }
+      ],
+      "path": "tests/helpers/zero-payload-checked-record-perl-installed-tests.mjs",
+      "previousSha256": "0fa6992fb9aac7fbbecb74aa889af72187c64f2c995fcce8ecea33ef75114db2"
+    },
+    {
+      "currentSha256": "b871f051c9acd810418614cfd2fa877c6aadb6c85eb1fae6cefc420181a3f67e",
+      "edits": [
+        {
+          "current": "import { assertPerlReceiptModule } from \"./perl-module-identity.mjs\";\n",
+          "previous": "",
+          "start": 140
+        },
+        {
+          "current": "",
+          "previous": "\t\tassert.equal(model.moduleName, zeroPayloadPerlModule);\n",
+          "start": 7685
+        },
+        {
+          "current": "\t\tassertPerlReceiptModule(receipt, model, zeroPayloadPerlModule);\n",
+          "previous": "",
+          "start": 8059
+        }
+      ],
+      "path": "tests/helpers/zero-payload-checked-record-perl-records.mjs",
+      "previousSha256": "fdf22c789e52848674fd723552bb444edc8f310d2c4de95b2bb6847132044a84"
     },
     {
       "currentSha256": "ae95f3a48b09416644726c0d03ae6b403eaf9a2f7bccab4dde32057f13232502",
@@ -6903,6 +7568,23 @@
       "previousSha256": "53dc7f0fa756a097bc10c3f0bc17731938a3747c03ac0d6e206a2671ba900a2f"
     },
     {
+      "currentSha256": "59bd2b7906fdadd84e2f19df85e621dae30668351a4034c1c09beb601d5712e7",
+      "edits": [
+        {
+          "current": "\tassert.deepEqual(assertOwnedJavaScriptReceiverCi(workflow, manifest), { tests: 29, testFiles: 9, reports: 23, failurePropagated: true });\n",
+          "previous": "\tassert.deepEqual(assertOwnedJavaScriptReceiverCi(workflow, manifest), { tests: 28, testFiles: 9, reports: 23, failurePropagated: true });\n",
+          "start": 592
+        },
+        {
+          "current": "\t\t, ...[\"tests 29\", \"pass 29\", \"fail 0\", \"cancelled 0\", \"skipped 0\"].map(line => [`          rg '^# ${line}$' build/owned-javascript-receivers.log\\n`, \"\"])\n",
+          "previous": "\t\t, ...[\"tests 28\", \"pass 28\", \"fail 0\", \"cancelled 0\", \"skipped 0\"].map(line => [`          rg '^# ${line}$' build/owned-javascript-receivers.log\\n`, \"\"])\n",
+          "start": 1356
+        }
+      ],
+      "path": "tests/owned-javascript-receiver-ci.test.mjs",
+      "previousSha256": "7db596e03844147787e60a1af6861d58ac7c2865e080f989a6cb43bc253df8f4"
+    },
+    {
       "currentSha256": "318650ca7a7603f0317a0438d7ccde470ffe16a00c726314f3f735cee0f7db2c",
       "edits": [
         {
@@ -7051,17 +7733,17 @@
       "previousSha256": "fa47928819f002203c8f49cd63a89ddfdfee7d13039aa53cf8252f6ea9a72146"
     },
     {
-      "currentSha256": "8772882cfc9832b3df4433d0247eb2fd5a61a9142a05422e69de108d410a6ae0",
+      "currentSha256": "36459af3296f9daf9dd0b3d781ab16f7dd5e02fde4a329cceb4bb0af4ae086b8",
       "edits": [
         {
-          "current": "import { cpanModuleName, perlModelView, projectPerlNames } from \"../src/backends/perl/naming.mjs\";\n",
+          "current": "import { cpanModuleName, perlModelView, projectPerlNames } from \"../src/backends/perl/naming.mjs\";\nimport { assertPerlReceiptModule } from \"./helpers/perl-module-identity.mjs\";\n",
           "previous": "import { projectPerlNames } from \"../src/backends/perl/naming.mjs\";\n",
           "start": 547
         },
         {
-          "current": "test(\"the shared native model is language-neutral and CPAN adds Perl names in its own view\", () => {\n\tconst { moduleName, ...neutralInput } = native();\n\tconst shared = createNativeModel(neutralInput);\n\tassert.equal(shared.moduleName, undefined, \"no Perl namespace in the model other targets package from\");\n\tassert.ok(shared.exports.every(item => item.publicName === undefined), \"no Perl export names either\");\n\tconst before = JSON.stringify(shared);\n\tconst view = perlModelView(shared, moduleName);\n\tassert.equal(JSON.stringify(shared), before, \"the view leaves the shared model untouched\");\n\tassert.equal(view.moduleName, moduleName);\n\tassert.deepEqual(view.exports, projectPerlNames(moduleName, shared.exports));\n\t// The view of a neutral model equals the model CPAN builds used to carry, so generated Perl is unchanged.\n\tassert.deepEqual(view, createNativeModel(native()));\n\t// Models written before the change carry their names already; they are used as they are.\n\tconst legacy = createNativeModel(native());\n\tassert.equal(perlModelView(legacy, moduleName), legacy);\n\tassert.equal(perlModelView(legacy, undefined), legacy);\n\tassert.throws(() => perlModelView(legacy, \"LeanBridge::Other\"), /different Perl module/u);\n\tassert.throws(() => perlModelView(shared, undefined), /needs a module name/u);\n\tassert.equal(cpanModuleName(undefined, { name: \"onboarding-small\" }), \"LeanBridge::OnboardingSmall\");\n\tassert.equal(cpanModuleName({ module: \"LeanBridge::Chosen\" }, { name: \"onboarding-small\" }), \"LeanBridge::Chosen\");\n});\n\n",
+          "current": "test(\"the shared native model is language-neutral and CPAN adds Perl names in its own view\", () => {\n\tconst { moduleName, ...neutralInput } = native();\n\tconst shared = createNativeModel(neutralInput);\n\tassert.equal(shared.moduleName, undefined, \"no Perl namespace in the model other targets package from\");\n\tassert.ok(shared.exports.every(item => item.publicName === undefined), \"no Perl export names either\");\n\tconst before = JSON.stringify(shared);\n\tconst view = perlModelView(shared, moduleName);\n\tassert.equal(JSON.stringify(shared), before, \"the view leaves the shared model untouched\");\n\tassert.equal(view.moduleName, moduleName);\n\tassert.deepEqual(view.exports, projectPerlNames(moduleName, shared.exports));\n\t// The view of a neutral model equals the model CPAN builds used to carry, so generated Perl is unchanged.\n\tassert.deepEqual(view, createNativeModel(native()));\n\t// Models written before the change carry their names already; they are used as they are.\n\tconst legacy = createNativeModel(native());\n\tassert.equal(perlModelView(legacy, moduleName), legacy);\n\tassert.equal(perlModelView(legacy, undefined), legacy);\n\tassert.throws(() => perlModelView(legacy, \"LeanBridge::Other\"), /different Perl module/u);\n\tassert.throws(() => perlModelView(shared, undefined), /needs a module name/u);\n\tassert.equal(cpanModuleName(undefined, { name: \"onboarding-small\" }), \"LeanBridge::OnboardingSmall\");\n\tassert.equal(cpanModuleName({ module: \"LeanBridge::Chosen\" }, { name: \"onboarding-small\" }), \"LeanBridge::Chosen\");\n});\n\ntest(\"CPAN receipts identify the selected component independently of native model layout\", () => {\n\tconst { moduleName, ...neutral } = native();\n\tconst component = { target: \"cpan\", role: \"component\", name: moduleName.replaceAll(\"::\", \"-\") };\n\tconst shared = createNativeModel(neutral), legacy = createNativeModel(native());\n\tfor(const model of [shared, legacy])\n\t{\n\t\tconst check = (...packages) => assertPerlReceiptModule({ packages }, model, moduleName);\n\t\tcheck(component);\n\t\tassert.throws(() => check({ ...component, name: \"LeanBridge-Other\" }));\n\t\tassert.throws(() => check({ ...component, role: \"runtime\" }));\n\t\tassert.throws(() => check({ ...component, target: \"cargo\" }));\n\t\tassert.throws(() => check(component, component));\n\t}\n\tassert.throws(() => assertPerlReceiptModule({ packages: [component] }, { ...legacy, moduleName: \"LeanBridge::Wrong\" }, moduleName));\n});\n\n",
           "previous": "",
-          "start": 2501
+          "start": 2579
         }
       ],
       "path": "tests/semantic-model.test.mjs",
