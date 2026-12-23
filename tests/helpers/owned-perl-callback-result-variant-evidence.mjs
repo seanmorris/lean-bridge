@@ -15,7 +15,7 @@ import { ownedDotnetCallbackResultConfiguration, ownedDotnetCallbackResultReview
 	, ownedDotnetCallbackResultSource } from "./owned-dotnet-callback-result-fixture.mjs";
 import { ownedPerlReceiverVariant, ownedPerlReceiverVariants } from "./owned-perl-receiver-evidence.mjs";
 import { assertOwnedPerlCallbackPackageArtifacts, assertOwnedPerlCallbackPackageIdentity
-	, ownedPerlCallbackPackageAbi, ownedPerlCallbackCliResponse
+	, ownedPerlCallbackPackageAbi, ownedPerlCallbackCliResponse, callbackHostBuilder
 	, assertOwnedPerlCallbackCompileReceipt } from "./owned-perl-callback-result-package-evidence.mjs";
 
 const keys = (value, names) => assert.deepEqual(Object.keys(value).sort(), names.split(" ").sort());
@@ -101,7 +101,7 @@ const sources = async (mode, variant, item, readSource) => {
 };
 
 const producers = async (item, model, readSource) => {
-	const packages = await assertOwnedPerlCallbackPackageIdentity(item, model, readSource);
+	const { packages, recordsBuilder } = await assertOwnedPerlCallbackPackageIdentity(item, model, readSource);
 	const { glibcMinimumVersion } = item.manifest;
 	assert.equal(item.producerExecutions.length, 2);
 	const root = item.producerExecutions[0].cwd, node = item.producerExecutions[0].command;
@@ -127,6 +127,7 @@ const producers = async (item, model, readSource) => {
 				, runtimeIdentity: item.manifest.runtimeIdentity
 				, ...item.mode === "reviewed" ? { reviewedBindingIrSha256: model.sourceIdentity.reviewedBindingIr.semanticSha256 } : {}
 				, schemaVersion: 1, targets: ["cpan"] };
+			if(recordsBuilder) result.builder = callbackHostBuilder(item, item.producerExecutions[0].response.result.builder);
 			expected = ownedPerlCallbackCliResponse("build", project, result, perls);
 			args = [cli, "build", "--project", project, "--target", "cpan", "--output", output, "--json"];
 		} else
