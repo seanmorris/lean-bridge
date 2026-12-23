@@ -120,14 +120,19 @@ node demos/package-bundle.mjs --l4yaml "$work/web"
 
 The browser example imports `normalize` from `@lean-bridge/l4yaml`.
 The bundler installs that package and its runtime from local archives, so
-you don’t need a registry account. It checks
-the 12 Python observations and the ten [direct Lean observations](../../site-smgen/l4yaml/expected.json)
-before copying the browser files. The site uses the same runtime as the
-checked-input guide and distributes the original license with the parser.
+you don’t need a registry account. It checks the 12 Python observations,
+the ten [guide examples](../../site-smgen/l4yaml/expected.json), and
+the seven [mapping key examples](backport.json) before copying the browser
+files. For each key example, [the test](check-keys.mjs) checks the output
+against the native pilot and runs the output through the parser again.
+The site shares the checked-input guide’s runtime and distributes the
+original license with the parser.
 Rebuild the site with `npm run demos:site` and run `npm run site:check`.
 
-In the local run, all ten examples matched in Chromium, Firefox, and WebKit.
-The installed npm package also matched the 12 recorded Python results.
+The installed npm package and the browser bundle passed all 29 checks:
+12 original examples, ten guide examples, and seven mapping keys. We ran
+the bundle in Chromium 151, Firefox 153, and WebKit 26.5. Each browser
+returned the same text on a second pass through all seven key examples.
 The [bundle record](../../site-smgen/constraints/bundle/lean-yaml-pilot/runtime/package-info.json)
 includes the package receipt hash, generated TypeScript signature, source
 hashes, and hashes of both Wasm files. This run used the local test

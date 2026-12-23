@@ -81,7 +81,9 @@ else console.error(result.error);
 
 The [scanner proof](https://github.com/nasa-jpl/L4YAML/blob/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8/L4YAML/Proofs/Scanner/IndexedScalar.lean#L2331) covers the first case. When the scanner starts at a valid unquoted value and returns nonempty text, that text cannot contain [a space immediately followed by `#`](https://github.com/nasa-jpl/L4YAML/blob/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8/L4YAML/Spec/CharPredicates.lean#L1343). Quoted values follow a different rule.
 
-The [L4YAML pilot](../../integrations/l4yaml/README.md) compares packages with the original Lean functions on the same inputs, including errors. The demo offers fixed examples because this parser lacks the resource limits of the upstream safe API.
+In YAML, even a list can serve as a key. The [L4YAML pilot](../../integrations/l4yaml/README.md) includes two fixes for writing keys. For example, it writes a list key on one line as `[a, b]: pair` so the reader can tell where the key ends.
+
+Before returning the output, the wrapper parses it again. It reports an error if the output fails to parse or if a value’s text, the order of entries, or the structure changes. The check ignores tags, anchors, and formatting, so it can’t tell whether another YAML reader will assign the same types. The demo uses fixed examples because this parser lacks the resource limits of the upstream safe API.
 
 ## Define acceptance before replacing the call
 

@@ -95,6 +95,7 @@ async function copyYamlLab()
 			throw Error('L4YAML package is out of date: ' + file);
 	};
 	await check(join(root, 'lean-toolchain'), digests['lean-yaml-pilot/lean-toolchain']);
+	await check(join(root, 'integrations/l4yaml/Pilot.lean'), digests['lean-yaml-pilot/Pilot.lean']);
 	const wrapper = join(bundle, target, 'Pilot.lean');
 	await check(wrapper, digests['lean-yaml-pilot/Pilot.lean']);
 	await cp(wrapper, join(dest, 'Pilot.lean'));
