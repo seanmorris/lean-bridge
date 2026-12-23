@@ -4,7 +4,7 @@ This independent experiment uses [L4YAML 0.6.0](https://github.com/nasa-jpl/L4YA
 
 The pilot and web trees carry one patch to an upstream file, [dump-keys.patch](dump-keys.patch). The comparison tree does not. See [Carried dumper fixes](#carried-dumper-fixes).
 
-The [upstream FFI](https://github.com/nasa-jpl/L4YAML/blob/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8/L4YAML/FFI/FFI.lean) exports Lean functions for a C shim and language bindings. It keeps document and value handles for traversal. The [pilot](Pilot.lean) takes one string and returns a copied dump or an error string. Consumers do not own a parse tree or release any handles.
+The [upstream FFI](https://github.com/nasa-jpl/L4YAML/blob/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8/L4YAML/FFI/FFI.lean) exports Lean functions for a C shim and language bindings. It keeps document and value handles for traversal. The [pilot](Pilot.lean) takes one string and returns a copied dump or an error string. It reports an error when that text does not read back with the same scalar text, item order, and structure. Consumers do not own a parse tree or release any handles.
 
 ## What the wrapper changes
 
@@ -45,6 +45,16 @@ The [staging script](stage.mjs) applies the patch to the pilot and web trees onl
 
 In the recorded native run, 11 of the 14 results differ by design: five documents and six values. All 22 controls matched. Run against a pilot tree without the patch, the check fails on the first changed document.
 
+## Round-trip guard
+
+`Pilot.normalize` parses its own output before returning it. If the text fails to parse, or its scalar text, item order, or structure changes when it is read back, the caller gets an error string and no document.
+
+The comparison is upstream's [`Emit.contentEq`](https://github.com/nasa-jpl/L4YAML/blob/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8/L4YAML/Output/Emitter.lean#L163). It compares scalar text, the order of items and pairs, and alias names. It ignores scalar style, tags, and anchors, so a quoted `"true"` that comes back as plain `true` still passes. The guard checks raw content. It does not check resolved types.
+
+With the patched dumper the guard changes no recorded result. The seven documents and all 22 controls return what they returned without it. Run once against the unmodified dumper, it turned five of the seven documents into errors: four read back with different content and one failed to parse.
+
+The native metadata extractor reports no diagnostic for the guarded export. From the same probe, a wrapper whose body calls a `partial` definition gets `unreviewed-implementation`.
+
 ## Reproduce the experiment
 
 Start at the Lean Bridge repository root with the pinned Lean and Lake on PATH. Use a fresh directory for each run. The staging script reads Git objects at the exact revision, copies the upstream LICENSE unchanged, and selects the imported modules instead of building the documentation, proof census, or optional LeanCopilot tools.
@@ -65,7 +75,7 @@ node integrations/l4yaml/backport-check.mjs "$work/oracle" "$work/source"
 
 [Oracle.lean](Oracle.lean) runs both upstream APIs without importing the bridge wrapper. The [12 fixtures](cases.json) include anchors, a block scalar, Unicode, malformed escapes, an undefined alias, and a multi-document stream. Seven inputs succeeded and five were rejected. Both upstream functions produced identical results on those inputs. This does not establish that they agree on other documents.
 
-The [staging script](stage.mjs) copied 41 upstream modules (1,281,939 bytes with the patch) for the pilot and 47 (1,361,323 bytes) for the comparison. The pilot uses two imports and four lines of Lean for the conversion. It does not carry upstream’s C shim, Python extension, or Rust bindings. The largest source dependencies include scanner proofs. Building the selected modules checks those imports, not the complete upstream proof suite. No theorem here establishes correctness of the Python translation.
+The [staging script](stage.mjs) copied 42 upstream modules (1,289,656 bytes with the patch) for the pilot and 47 (1,361,323 bytes) for the comparison. The pilot uses three imports and ten lines of Lean for the conversion and its check. It does not carry upstream’s C shim, Python extension, or Rust bindings. The largest source dependencies include scanner proofs. Building the selected modules checks those imports, not the complete upstream proof suite. No theorem here establishes correctness of the Python translation.
 
 Keep the [upstream notice and conditions](https://github.com/nasa-jpl/L4YAML/blob/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8/LICENSE) with source and binary distributions. The upstream file includes its own terms and an Apache 2.0 reference. This local pilot does not authorize publication.
 
@@ -88,7 +98,7 @@ the Python build:
 - It omits the JSON encoders and decoders for optional dump settings.
   The wrapper always uses L4YAML's defaults.
 
-That leaves 38 upstream modules. No browser runtime imports were added.
+That leaves 39 upstream modules. No browser runtime imports were added.
 The reference run uses unmodified upstream sources, not this adapted tree.
 Agreement on these inputs is a compatibility check, not a proof of equivalence.
 
@@ -136,4 +146,4 @@ The [comparison](check.mjs) verifies the package-set receipt, installs the local
 
 The [recorded run](installed.json) used the local native builder on Linux x86-64 and Python 3.11 with glibc 2.39. All 12 Python results matched the upstream indexed parser byte for byte after JSON decoding. The wheel requires glibc 2.38 or newer. It compressed 161,154,404 bytes to 52,154,232 bytes. The shared Lean library accounted for 158,401,256 uncompressed bytes, compared with 2,430,696 for the component. No upstream Lean source tree or compiler was required at the call site.
 
-That recorded run predates the carried dumper fixes. In the native check they change none of the 12 results.
+That recorded run predates the carried dumper fixes and the round-trip guard. In the native check they change none of the 12 results.
