@@ -8,6 +8,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { legacyJvmModelCaller } from "./jvm-checked-caller-fixture.mjs";
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
@@ -138,7 +139,7 @@ test("dependent JVM callers preserve exact route and receipt counts", async () =
 		const source = await readFile(join(callerRoot, `${profile}.${extension}`), "utf8");
 		assert.match(source, /ONE\.shiftLeft\(130\)/u);
 		assert.match(source, / was rejected by DependentRecords\.mkDependent"/u);
-		assert.match(source, /IllegalArgumentException::class\.java|IllegalArgumentException\.class/u);
+		assert.match(source, /Api\.ValidationException(?:::class\.java|\.class)/u);
 		assert.match(source, /"equal fields"/u);
 		assert.match(source, /"zero bound"/u);
 		assert.match(source, /"dependentTotal export selection"/u);
@@ -242,7 +243,8 @@ test("dependent JVM callers measure exact totals against a stand-in oracle and r
 		return directory;
 	};
 	const compileCaller = async (directory, profile, route) => {
-		const caller = await dependentCheckedRecordJvmCaller(profile, route);
+		const caller = legacyJvmModelCaller(await dependentCheckedRecordJvmCaller(profile, route)
+			, !dependentCheckedRecordJvmSelection(route).resultOnly);
 		if(profile === "java")
 		{
 			await saveLakeFile(directory, "consumer.java", caller);

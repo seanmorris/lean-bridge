@@ -59,7 +59,7 @@ final class Consumer {
         byte[] before = snapshot(input); boolean accepted = true;
         try { call.run(); }
         catch (IllegalArgumentException error) {
-            check(error.getClass() == IllegalArgumentException.class && expected.equals(error.getMessage()), "exact refusal: " + expected + "; got " + error);
+            check(error.getClass() == org.leanbridge.structuralsubtypes.Api.ValidationException.class && expected.equals(error.getMessage()), "exact refusal: " + expected + "; got " + error);
             accepted = false;
         }
         if (accepted) throw new AssertionError("accepted: " + expected);

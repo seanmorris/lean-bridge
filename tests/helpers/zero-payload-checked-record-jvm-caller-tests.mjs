@@ -9,9 +9,7 @@ import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
-import {
-	generateCopiedJvmKotlinPackage
-} from "../../src/backends/jvm/copied-kotlin.mjs";
+import { checkedJvmFixtureFiles } from "./jvm-checked-caller-fixture.mjs";
 import { compileJvmSources } from "../../src/build/compile-jvm-sources.mjs";
 import {
 	zeroPayloadJvmCaller, zeroPayloadJvmProfiles, zeroPayloadJvmSelection
@@ -55,7 +53,7 @@ test("zero-payload JVM callers compile against both API modes", {
 		try
 		{
 			const selection = zeroPayloadJvmSelection(route);
-			const files = generateCopiedJvmKotlinPackage(selection.expected);
+			const files = checkedJvmFixtureFiles(selection.expected);
 			for(const [path, source] of Object.entries(files))
 				await saveLakeFile(root, path, source);
 			await compileJvmSources({ root, files, environment });

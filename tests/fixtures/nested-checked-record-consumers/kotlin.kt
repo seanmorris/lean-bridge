@@ -33,7 +33,7 @@ private fun refused(invoke: () -> kotlin.Unit, expected: String, snapshot: () ->
         invoke()
         throw IllegalStateException("accepted invalid checked record")
     } catch (error: IllegalArgumentException) {
-        check(error::class.java == IllegalArgumentException::class.java && error.message == expected,
+        check(error::class.java == org.leanbridge.nestedcheckedrecords.Api.ValidationException::class.java && error.message == expected,
             "exact checked-record rejection: $error")
     }
     same(before, snapshot(), "refused input snapshot")

@@ -163,7 +163,7 @@ final class Consumer {
         byte[] before = snapshot(input);
         try { action.apply(input); throw new AssertionError("accepted: " + expected); }
         catch (IllegalArgumentException error) {
-            check(error.getClass() == IllegalArgumentException.class && expected.equals(error.getMessage()),
+            check(error.getClass() == org.leanbridge.nominalprimitivesubtypes.Api.ValidationException.class && expected.equals(error.getMessage()),
                 "refusal: " + expected + "; got " + error);
         }
         check(Arrays.equals(snapshot(input), before), "complete rejected input unchanged");

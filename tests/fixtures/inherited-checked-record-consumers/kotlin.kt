@@ -60,7 +60,7 @@ private fun <I> refuse(input: I, invoke: (I) -> Any?,
         invoke(input)
         throw IllegalStateException("accepted invalid checked record: $expected")
     } catch (error: IllegalArgumentException) {
-        check(error::class.java == IllegalArgumentException::class.java
+        check(error::class.java == org.leanbridge.inheritedcheckedrecords.Api.ValidationException::class.java
             && error.message == expected, "exact checked-record rejection: $error")
     }
     unchanged(before, snapshot(input))

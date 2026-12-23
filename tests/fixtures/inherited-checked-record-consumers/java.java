@@ -73,7 +73,7 @@ final class Consumer {
             invoke.apply(input);
             throw new IllegalStateException("accepted invalid checked record: " + expected);
         } catch (IllegalArgumentException error) {
-            check(error.getClass() == IllegalArgumentException.class
+            check(error.getClass() == org.leanbridge.inheritedcheckedrecords.Api.ValidationException.class
                 && error.getMessage().equals(expected),
                 "exact checked-record rejection: " + error);
         }
