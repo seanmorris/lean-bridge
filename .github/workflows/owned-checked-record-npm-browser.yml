@@ -80,6 +80,9 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: npm
+      - uses: ./.github/actions/consumer-toolchains
+        with:
+          component: 'true'
       - name: Bound apt network waits
         uses: ./.github/actions/bounded-apt
         timeout-minutes: 1

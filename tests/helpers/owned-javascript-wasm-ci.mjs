@@ -61,6 +61,22 @@ const script = step => {
 };
 
 /**
+ * Mutate only the intended job; other producers share build and setup commands.
+ *
+ * @param workflow - Complete current consumer workflow.
+ * @param before - Required text to change.
+ * @param after - Replacement that must fail the contract.
+ * @param id - Job containing the requirement.
+ */
+export const assertOwnedMutationRejected = (workflow, before, after, id = "owned-javascript-wasm") => {
+	const job = workflow.split(/^(?= {2}[\w-]+:$)/mu).find(block => block.startsWith("  " + id + ":\n"));
+	assert.ok(job, id);
+	const changed = job.replace(before, after);
+	assert.notEqual(changed, job, before);
+	assert.throws(() => assertOwnedJavaScriptWasmCi(workflow.replace(job, () => changed)), before);
+};
+
+/**
  * Reject skipped compilers, disabled suites, missing logs or swallowed errors.
  *
  * @param workflow - Complete current consumer workflow.
@@ -91,6 +107,7 @@ export const assertOwnedJavaScriptWasmCi = workflow => {
 		, "          sparse-checkout-cone-mode: false"
 	].join("\n"));
 	const cleanupName = "Free hosted runner disk before history-aware sparse checkout";
+	requiredStep(job, cleanupName);
 	assert.ok(job.indexOf(cleanupName) < job.indexOf("Check out the exact revision"));
 	const historyName = "Require source history before owned JavaScript builds";
 	assert.equal(script(requiredStep(job, historyName)), [
