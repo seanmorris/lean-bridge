@@ -68,7 +68,8 @@ foreach(['Api.php','Internal/GraphTypes.php','Internal/Values.php','Internal/Gra
             'if ($this->ffi!==null) $this->ffi->{$this->catalog[\'prefix\'].\'_graph_retire\'}();',
             '/* Deliberate missing-retirement mutation, isolated probe only. */');
         $source=replace($source,'public function __construct(public readonly GraphScope $scope) {}','public function __construct(public readonly GraphScope $scope) { Faults::frame($this); }');
-        $source=replace($source,'$frame->ids[]=$id; $this->contexts[$id]=[$signature,$callback,$frame];','$frame->ids[]=$id; $this->contexts[$id]=[$signature,$callback,$frame]; Faults::tick();');
+        $registered='$frame->ids[]=$id; $this->contexts[$id]=[$signature,$callback,$frame,$argument];';
+        $source=replace($source,$registered,$registered.' Faults::tick();');
         $source=replace($source,'$lease->adopt($identity); $scope->schema->ffi->cast(\'uint64_t *\',$output)[0]=0;','Faults::tick(); $lease->adopt($identity); $scope->schema->ffi->cast(\'uint64_t *\',$output)[0]=0; Faults::tick();');
         $source=replace($source,'$this->ffi->{$this->catalog[\'prefix\'].\'_php_graph_clear\'}($output);','$this->ffi->{$this->catalog[\'prefix\'].\'_php_graph_clear\'}($output); Faults::cleared($scope,$output,$result[\'size\']);');
         $source=replace($source,'if ($token !== 0) ($this->dispose)($token);','if ($token !== 0) { ($this->dispose)($token); ++Faults::$drops; }');

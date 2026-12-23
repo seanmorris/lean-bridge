@@ -59,6 +59,15 @@ const exact = {
  */
 export function currentPhpConsumer(source, library)
 {
+	// php-recursive.php shares the namespace, but checks types and passing
+	// mode instead of positional names. Require its own check exactly once.
+	if(library === "LeanStructured" && source.includes("LeanStructured\\call_recursive("))
+	{
+		const predicate = "check((string)$parameter->getType()==='mixed'&&!$parameter->isPassedByReference());";
+		assert.equal(source.split(predicate).length, 2, "php-recursive");
+		assert.ok(!source.includes("PARAMETER_PREFIX"));
+		return source;
+	}
 	const family = modules.get(library) ?? library;
 	if(!Object.hasOwn(names, family)) return source;
 	const host = family === "host-null";

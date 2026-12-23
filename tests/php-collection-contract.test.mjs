@@ -20,6 +20,7 @@ import { corpusLibraries } from "./fixtures/type-corpus/cases.mjs";
 import { corpusReviewedIr } from "./helpers/type-corpus-reviewed-ir.mjs";
 import { corpusPhpRequest, corpusPhpSource } from "./helpers/type-corpus-php-source.mjs";
 import { checkPhpGraphSignatures } from "./helpers/php-graph-signatures.mjs";
+import { currentPhpConsumer } from "./helpers/current-php-consumer.mjs";
 import { runCopied } from "./helpers/copied-fixture-install.mjs";
 import { saveLakeFile } from "./helpers/lake-workspace.mjs";
 
@@ -108,6 +109,23 @@ test("PHP and C select the same checked inputs for bounds stored on nominal fiel
 });
 
 const php = process.env.LEAN_BRIDGE_PHP ?? "/usr/bin/php";
+
+test("LeanStructured keeps the recursive caller intact and requires the ordinary name check", async () => {
+	const root = "tests/fixtures/structured-callable-consumers";
+	const recursive = await readFile(join(root, "php-recursive.php"), "utf8");
+	const ordinary = await readFile(join(root, "php.php"), "utf8");
+	const adapt = source => currentPhpConsumer(source, "LeanStructured");
+	const strict = recursive.replace("strict_types=0", "strict_types=1");
+	assert.notEqual(strict, recursive);
+	assert.equal(adapt(recursive), recursive);
+	assert.equal(adapt(strict), strict);
+	assert.match(adapt(ordinary), /check\(matchesParameter\(\$parameter\)/u);
+	assert.throws(() => adapt(recursive.replaceAll("call_recursive", "unknown")), /structured/u);
+	assert.throws(() => adapt(ordinary + "LeanStructured\\call_recursive("), /php-recursive/u);
+	assert.throws(() => adapt(ordinary.replace("getName()", "missing()")), /structured/u);
+	assert.throws(() => adapt(recursive.replace("isPassedByReference()", "missing()")), /php-recursive/u);
+	assert.throws(() => adapt(recursive + recursive), /php-recursive/u);
+});
 
 test("PHP graph signatures agree with all eight installed consumers before loading Lean",
 	{ skip: !existsSync(php) }, () => checkPhpGraphSignatures(php));
