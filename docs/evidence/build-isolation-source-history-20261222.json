@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "19ecccc8f7947c307a511c538355fade2c784bc2",
+  "release": "a90d6bca993d07bb280b104dcfaaf1b83f06469a",
   "schemaVersion": 1,
   "updates": [
     {
@@ -1119,7 +1119,7 @@
       "previousSha256": "fda19ac0a6f3f1998ee4010fb4bf1dca114375392194a166b86aeae9cb1cb9cc"
     },
     {
-      "currentSha256": "eb38952f6a7d85e2f461f075ce8dd6e24e84ebb1dbc1475ba45ec07bd0429d52",
+      "currentSha256": "a78151f0e39cc59ba7cef7f7cce27e52ddf9c65ded3fa876904979c890983795",
       "edits": [
         {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
@@ -2542,12 +2542,12 @@
           "start": 683358
         },
         {
-          "current": "          \"sha256\": \"7cccac4cc854ff6144cdf7557c506b5eac2b06eeb9480252a37583e512dda90d\"\n",
+          "current": "          \"sha256\": \"0ec995f05a99babc9f77dbe9736483be05232a370d4f6eb4c4c8f78802f07d8d\"\n",
           "previous": "          \"sha256\": \"27f1a857215f3d93fb03a2ffe82daef1d4d13442d564b7e8d3192eb55498ef23\"\n",
           "start": 686845
         },
         {
-          "current": "          \"sha256\": \"a668db5ad21f9e51756b1843ee29f6e9b98f141542f31f22df95ebf2344efaa5\"\n",
+          "current": "          \"sha256\": \"0c94e079e50e837d15b56bfb2cd51e36b623cd1c583e359a855c93de9b91ccf5\"\n",
           "previous": "          \"sha256\": \"9643c28e8be16ef0016dcdaf1954e290d53f5a8f3e802756b2217fc68260a6eb\"\n",
           "start": 687164
         },
@@ -2697,7 +2697,7 @@
           "start": 757874
         },
         {
-          "current": "          \"sha256\": \"7cccac4cc854ff6144cdf7557c506b5eac2b06eeb9480252a37583e512dda90d\"\n",
+          "current": "          \"sha256\": \"0ec995f05a99babc9f77dbe9736483be05232a370d4f6eb4c4c8f78802f07d8d\"\n",
           "previous": "          \"sha256\": \"27f1a857215f3d93fb03a2ffe82daef1d4d13442d564b7e8d3192eb55498ef23\"\n",
           "start": 758369
         },
@@ -2877,7 +2877,7 @@
           "start": 835775
         },
         {
-          "current": "          \"sha256\": \"a668db5ad21f9e51756b1843ee29f6e9b98f141542f31f22df95ebf2344efaa5\"\n",
+          "current": "          \"sha256\": \"0c94e079e50e837d15b56bfb2cd51e36b623cd1c583e359a855c93de9b91ccf5\"\n",
           "previous": "          \"sha256\": \"9643c28e8be16ef0016dcdaf1954e290d53f5a8f3e802756b2217fc68260a6eb\"\n",
           "start": 836586
         },
@@ -7583,12 +7583,32 @@
       "previousSha256": "cc020ca4297154eaf43c5b7eb34dfc8c71ed31cdc2d3794ff3c3c241cba7579b"
     },
     {
-      "currentSha256": "498de8e653128aa54f13938da3752ac1031f5918e03c8d4ad28b59a127993e78",
+      "currentSha256": "d002d41c85cc9a91bc084239371c43cef2422dfa84598b84594724e6f4262098",
       "edits": [
         {
-          "current": "\t\tconst witSignature = /keep: func\\(value: u32\\) -> u32;/gu;\n",
+          "current": "import { assertProofErasedWit } from \"./helpers/direct-proof-erasure-wit-report.mjs\";\n",
+          "previous": "",
+          "start": 1315
+        },
+        {
+          "current": "",
           "previous": "\t\tconst parameter = route === \"ordinary\" ? \"arg0\" : \"value\";\n\t\tconst witSignature = new RegExp(\n\t\t\t`keep: func\\\\(${parameter}: u32\\\\) -> u32;`, \"gu\"\n\t\t);\n",
-          "start": 6169
+          "start": 6255
+        },
+        {
+          "current": "\t\t\t\t, wit: [/keep: func\\(value: u32\\) -> u32;/u]\n",
+          "previous": "\t\t\t\t, wit: [new RegExp(witSignature.source, \"u\")]\n",
+          "start": 6588
+        },
+        {
+          "current": "\t\tassert.doesNotMatch(header.toString(), /(?:\\bTrue\\b|\\bproof\\b|_before|_after)/iu);\n\t\tassertProofErasedWit(wit.toString());\n",
+          "previous": "\t\tfor(const bytes of [header, wit])\n\t\t\tassert.doesNotMatch(bytes.toString()\n\t\t\t\t, /(?:\\bTrue\\b|\\bproof\\b|_before|_after)/iu);\n\t\tassert.equal((wit.toString().match(witSignature)\n\t\t\t?? []).length, 2);\n",
+          "start": 7748
+        },
+        {
+          "current": "\t\tassertProofErasedWit(componentWit, \"value\", true);\n",
+          "previous": "\t\tassert.match(componentWit, new RegExp(witSignature.source, \"u\"));\n\t\tassert.doesNotMatch(componentWit\n\t\t\t, /(?:\\bTrue\\b|\\bproof\\b|_before|_after)/iu);\n",
+          "start": 8049
         }
       ],
       "path": "tests/direct-proof-erasure-wit-installed.test.mjs",
@@ -8695,31 +8715,53 @@
       "previousSha256": "8364ca06d71b72321f4f0316d63bad5e71078c945738baec2495356b595f65be"
     },
     {
-      "currentSha256": "3d89e6a0e6533d35121e3cfa161b0ecd7b12d3372725af83867e34f00cf72b74",
+      "currentSha256": "f564e5069e1e3b382f43ac4adc1f8a105f7e715db8331d150978985147c700e7",
       "edits": [
         {
-          "current": "",
+          "current": "\n/**\n * Check WIT declarations, not generated documentation about the erased proofs.\n *\n * @param text - Packaged WIT or the interface printed by wasm-tools.\n * @param parameter - Earlier ordinary builds named the parameter arg0.\n * @param component - The compiled component need only expose the public interface.\n */\nexport function assertProofErasedWit(text, parameter = \"value\", component = false)\n{\n\tconst declarations = text.replace(/^[ \\t]*\\/\\/\\/[^\\r\\n]*/gmu, \"\");\n\tassert.doesNotMatch(declarations, proofPattern);\n\tconst functions = declarations.match(/^[ \\t]*keep:\\s*func\\([^;]*;/gmu) ?? [];\n\tif(component) assert.ok(functions.length > 0, \"Missing keep export\");\n\telse assert.equal(functions.length, 2, \"Expected native and API declarations\");\n\tfor(const declaration of functions) assert.equal(declaration.trimStart(), \"keep: func(\" + parameter + \": u32) -> u32;\");\n}\n",
           "previous": "const witSignature = route => new RegExp(\n\t`keep: func\\\\(${route === \"ordinary\" ? \"arg0\" : \"value\"}: u32\\\\) -> u32;`\n\t, \"gu\"\n);\n",
           "start": 922
         },
         {
-          "current": "\t// Historical ordinary packages predate public Lean binder names.\n\tconst { declarations } = await json(\"build-0/binding-ir.json\");\n\tconst names = declarations[0].source.extensions[\"lean-lang.org/parameter-names\"];\n\tif(names !== undefined) assert.deepEqual(names, [\"value\"]);\n\tconst signature = names === undefined && options.route === \"ordinary\"\n\t\t? /keep: func\\(arg0: u32\\) -> u32;/gu : /keep: func\\(value: u32\\) -> u32;/gu;\n",
+          "current": "\t// Historical ordinary packages predate public Lean binder names.\n\tconst { declarations } = await json(\"build-0/binding-ir.json\");\n\tconst names = declarations[0].source.extensions[\"lean-lang.org/parameter-names\"];\n\tif(names !== undefined) assert.deepEqual(names, [\"value\"]);\n\tconst parameter = names === undefined && options.route === \"ordinary\" ? \"arg0\" : \"value\";\n",
           "previous": "",
-          "start": 5893
+          "start": 6769
         },
         {
-          "current": "\tassert.equal((wit.toString().match(signature) ?? []).length, 2);\n",
-          "previous": "\tassert.equal((wit.toString().match(witSignature(options.route)) ?? []).length, 2);\n",
-          "start": 6964
+          "current": "\tassertProofErasedWit(wit.toString(), parameter);\n",
+          "previous": "\tassert.equal((wit.toString().match(witSignature(options.route)) ?? []).length, 2);\n\tassert.doesNotMatch(wit.toString(), proofPattern);\n",
+          "start": 7780
         },
         {
-          "current": "\t\t, new RegExp(signature.source, \"u\"));\n",
-          "previous": "\t\t, new RegExp(witSignature(options.route).source, \"u\"));\n",
-          "start": 7238
+          "current": "\tassertProofErasedWit(componentWit.toString(), parameter, true);\n",
+          "previous": "\tassert.match(componentWit.toString()\n\t\t, new RegExp(witSignature(options.route).source, \"u\"));\n\tassert.doesNotMatch(componentWit.toString(), proofPattern);\n",
+          "start": 7948
         }
       ],
       "path": "tests/helpers/direct-proof-erasure-wit-report.mjs",
       "previousSha256": "09d7ea3d850b77dda4a5699d3f38c9c87b64cfb0f9a32acf3f18a7d0afb955b7"
+    },
+    {
+      "currentSha256": "25ddc20a1b9d9042b29ececcb669b562d566d518ff715ddd46686a0cda14c124",
+      "edits": [
+        {
+          "current": "import { assertProofErasedWit } from \"./direct-proof-erasure-wit-report.mjs\";\n",
+          "previous": "",
+          "start": 454
+        },
+        {
+          "current": "\tassertProofErasedWit(model.wit);\n",
+          "previous": "\tassert.equal((model.wit.match(/keep: func\\(value: u32\\) -> u32;/gu)\n\t\t?? []).length, 2);\n\tassert.doesNotMatch(model.wit, forbidden);\n",
+          "start": 819
+        },
+        {
+          "current": "test(\"WIT documentation cannot supply a signature or hide an extra parameter\", () => {\n\tconst keep = \"keep: func(value: u32) -> u32;\";\n\tconst doc = \"  /// Return one runtime word while two closed proof arguments remain compiler-owned.\\n\";\n\tassertProofErasedWit(keep + \"\\n\" + doc + keep);\n\tassertProofErasedWit(doc + keep, \"value\", true);\n\tassert.throws(() => assertProofErasedWit(keep + \"\\n  /// \" + keep));\n\tassert.throws(() => assertProofErasedWit(\"/// \" + keep, \"value\", true));\n\tconst legacy = keep.replace(\"value\", \"arg0\");\n\tassertProofErasedWit(legacy + \"\\n\" + legacy, \"arg0\");\n\tassert.throws(() => assertProofErasedWit(legacy + \"\\n\" + legacy));\n\tfor(const argument of [\"proof: u32\", \"_before: u32\", \"_after: u32\", \"extra: u32\"])\n\t{\n\t\tconst leaked = keep + \"\\n\" + doc + keep.replace(\"value:\", argument + \", value:\");\n\t\tassert.throws(() => assertProofErasedWit(leaked));\n\t\tassert.throws(() => assertProofErasedWit(leaked, \"value\", true));\n\t}\n});\n\n",
+          "previous": "",
+          "start": 1612
+        }
+      ],
+      "path": "tests/helpers/direct-proof-erasure-wit-tests.mjs",
+      "previousSha256": "820113d9ce35bd3b4fd4b5a8a7204343a0697d6f4245eec12a33e7e4bd6e8bd9"
     },
     {
       "currentSha256": "a5fa345d5a02f64e6a377a95a8b200da5defa345794630c52c71f6ad8fe8323d",
@@ -10211,7 +10253,7 @@
       "previousSha256": "1b3f80e1c4fd3aa06ef87abbdf919b53e005afc4e3b36cb0f0b81f489622f9ad"
     },
     {
-      "currentSha256": "7cccac4cc854ff6144cdf7557c506b5eac2b06eeb9480252a37583e512dda90d",
+      "currentSha256": "0ec995f05a99babc9f77dbe9736483be05232a370d4f6eb4c4c8f78802f07d8d",
       "edits": [
         {
           "current": " * @param namedPhpRoute - Author route for PHP-Wasm packages with typed, named parameters.\n",
@@ -10224,19 +10266,19 @@
           "start": 11253
         },
         {
-          "current": "\t\t\t// On 32-bit PHP, UInt32 has a BigInteger parameter type. PHP rejects\n\t\t\t// the boolean before the generated conversion body can run.\n\t\t\tif(actual.profile === \"php-wasm\" && namedPhpRoute && entry.id.endsWith(\"/bool-as-number\"))\n\t\t\t{\n\t\t\t\tassert.ok([\"ordinary-source\", \"reviewed-ir\"].includes(namedPhpRoute));\n\t\t\t\tconst parameter = namedPhpRoute === \"reviewed-ir\" ? \"value0\" : library.id === \"shop\" ? \"units\" : \"tick\";\n\t\t\t\tconst name = library.snakeOperations[library.operations.indexOf(entry.operation)];\n\t\t\t\tconst expected = `${library.phpModule}\\\\${name}(): Argument #1 ($${parameter}) must be of type Brick\\\\Math\\\\BigInteger, bool given`;\n\t\t\t\tassert.equal(observed.message.split(\", called in \")[0], expected, entry.id);\n\t\t\t}\n\t\t\telse if(entry.rejectionMessage) assert.ok(observed.message.startsWith([\"php-native\", \"php-wasm\", \"dotnet\", \"java\", \"kotlin\", \"wit-wasi\", \"c\", \"cpp\"].includes(actual.profile) ? entry.rejectionMessage : `${entry.rejectionMessage} at `), entry.id);\n",
+          "current": "\t\t\t// On 32-bit PHP, UInt32 has a BigInteger parameter type. PHP rejects\n\t\t\t// the literal true before the generated conversion body can run.\n\t\t\tif(actual.profile === \"php-wasm\" && namedPhpRoute && entry.id.endsWith(\"/bool-as-number\"))\n\t\t\t{\n\t\t\t\tassert.ok([\"ordinary-source\", \"reviewed-ir\"].includes(namedPhpRoute));\n\t\t\t\tconst parameter = namedPhpRoute === \"reviewed-ir\" ? \"value0\" : library.id === \"shop\" ? \"units\" : \"tick\";\n\t\t\t\tconst name = library.snakeOperations[library.operations.indexOf(entry.operation)];\n\t\t\t\tconst expected = `${library.phpModule}\\\\${name}(): Argument #1 ($${parameter}) must be of type Brick\\\\Math\\\\BigInteger, true given`;\n\t\t\t\tassert.equal(observed.message.split(\", called in \")[0], expected, entry.id);\n\t\t\t}\n\t\t\telse if(entry.rejectionMessage) assert.ok(observed.message.startsWith([\"php-native\", \"php-wasm\", \"dotnet\", \"java\", \"kotlin\", \"wit-wasi\", \"c\", \"cpp\"].includes(actual.profile) ? entry.rejectionMessage : `${entry.rejectionMessage} at `), entry.id);\n",
           "previous": "\t\t\tif(entry.rejectionMessage) assert.ok(observed.message.startsWith([\"php-native\", \"php-wasm\", \"dotnet\", \"java\", \"kotlin\", \"wit-wasi\", \"c\", \"cpp\"].includes(actual.profile) ? entry.rejectionMessage : `${entry.rejectionMessage} at `), entry.id);\n",
           "start": 15499
         },
         {
           "current": "\t\tconst namedPhpRoute = run.phpWasm?.signature === \"named\" ? run.path : undefined;\n\t\tvalidateCorpusObservation(library, cases, run.oracle, run.observation, namedPhpRoute);\n",
           "previous": "\t\tvalidateCorpusObservation(library, cases, run.oracle, run.observation);\n",
-          "start": 41436
+          "start": 41441
         },
         {
           "current": "\t\tif(run.profile === \"php-wasm\") validatePhpWasmEvidence(run, library, observation => validateCorpusObservation(library, cases, run.oracle, observation, namedPhpRoute));\n",
           "previous": "\t\tif(run.profile === \"php-wasm\") validatePhpWasmEvidence(run, library, observation => validateCorpusObservation(library, cases, run.oracle, observation));\n",
-          "start": 42063
+          "start": 42068
         }
       ],
       "path": "tests/helpers/type-corpus.mjs",
@@ -11201,10 +11243,10 @@
       "previousSha256": "9a11d6f67d20bcec32595560574d05081e0ce1c37a48149a5474f05162b134d5"
     },
     {
-      "currentSha256": "a668db5ad21f9e51756b1843ee29f6e9b98f141542f31f22df95ebf2344efaa5",
+      "currentSha256": "0c94e079e50e837d15b56bfb2cd51e36b623cd1c583e359a855c93de9b91ccf5",
       "edits": [
         {
-          "current": "test(\"PHP-Wasm corpus distinguishes typed UInt32 rejections from converter errors\", () => {\n\tfor(const library of catalog.libraries)\n\t{\n\t\tconst run = validationFixture(\"php-wasm\", library.id);\n\t\tconst cases = catalog.cases.filter(entry => entry.library === library.id);\n\t\tconst check = path => validateCorpusObservation(library, cases, run.oracle, run.observation, path);\n\t\tconst failure = run.observation.results.find(entry => entry.id === library.id + \"/bool-as-number\");\n\t\tconst [method, parameter] = library.id === \"shop\" ? [\"LeanShop\\\\quote_units\", \"units\"] : [\"LeanTelemetry\\\\measure_tick\", \"tick\"];\n\t\tcheck();\n\t\tassert.throws(() => check(\"ordinary-source\"), /bool-as-number/u);\n\t\tfor(const route of [\"ordinary-source\", \"reviewed-ir\"])\n\t\t{\n\t\t\tconst name = route === \"ordinary-source\" ? parameter : \"value0\";\n\t\t\tfailure.message = `${method}(): Argument #1 ($${name}) must be of type Brick\\\\Math\\\\BigInteger, bool given, called in consumer.php on line 1`;\n\t\t\tcheck(route);\n\t\t\tassert.throws(() => check(), /bool-as-number/u);\n\t\t\tassert.throws(() => check(route === \"ordinary-source\" ? \"reviewed-ir\" : \"ordinary-source\"), /bool-as-number/u);\n\t\t\tfailure.message = failure.message.replace(\"bool given\", \"int given\");\n\t\t\tassert.throws(() => check(route), /bool-as-number/u);\n\t\t}\n\t}\n});\n\n",
+          "current": "test(\"PHP-Wasm corpus distinguishes typed UInt32 rejections from converter errors\", () => {\n\tfor(const library of catalog.libraries)\n\t{\n\t\tconst run = validationFixture(\"php-wasm\", library.id);\n\t\tconst cases = catalog.cases.filter(entry => entry.library === library.id);\n\t\tconst check = path => validateCorpusObservation(library, cases, run.oracle, run.observation, path);\n\t\tconst failure = run.observation.results.find(entry => entry.id === library.id + \"/bool-as-number\");\n\t\tconst [method, parameter] = library.id === \"shop\" ? [\"LeanShop\\\\quote_units\", \"units\"] : [\"LeanTelemetry\\\\measure_tick\", \"tick\"];\n\t\tcheck();\n\t\tassert.throws(() => check(\"ordinary-source\"), /bool-as-number/u);\n\t\tfor(const route of [\"ordinary-source\", \"reviewed-ir\"])\n\t\t{\n\t\t\tconst name = route === \"ordinary-source\" ? parameter : \"value0\";\n\t\t\tconst message = `${method}(): Argument #1 ($${name}) must be of type Brick\\\\Math\\\\BigInteger, true given, called in consumer.php on line 1`;\n\t\t\tfailure.message = message;\n\t\t\tcheck(route);\n\t\t\tassert.throws(() => check(), /bool-as-number/u);\n\t\t\tassert.throws(() => check(route === \"ordinary-source\" ? \"reviewed-ir\" : \"ordinary-source\"), /bool-as-number/u);\n\t\t\tfor(const wrong of [\"bool\", \"false\", \"int\"])\n\t\t\t{\n\t\t\t\tfailure.message = message.replace(\"true given\", wrong + \" given\");\n\t\t\t\tassert.throws(() => check(route), /bool-as-number/u);\n\t\t\t}\n\t\t}\n\t}\n});\n\n",
           "previous": "",
           "start": 72669
         }
