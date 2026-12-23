@@ -168,11 +168,12 @@ test("relocated SDK consumers preserve the earlier compiler invocations only for
 	assert.equal(callers.length, 16);
 	for(const { path, currentSha256, previousSha256 } of callers)
 	{
-		const source = await readFile(path, "utf8");
+		const checkout = await readFile(path, "utf8");
+		const source = beforeInstalledReleaseSource(path, checkout, currentSha256);
 		assert.equal(sha256(source), currentSha256, path);
-		assert.equal(sha256(beforeFinRefinementSource(path, source, previousSha256)), previousSha256, path);
-		const drift = source.replace("join(sdkBin,", "join(wrongBin,");
-		assert.notEqual(drift, source, path);
+		assert.equal(sha256(beforeFinRefinementSource(path, checkout, previousSha256)), previousSha256, path);
+		const drift = checkout.replace("join(sdkBin,", "join(wrongBin,");
+		assert.notEqual(drift, checkout, path);
 		assert.equal(beforeFinRefinementSource(path, drift, previousSha256), drift, path);
 	}
 });
