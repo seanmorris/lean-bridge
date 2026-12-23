@@ -417,7 +417,7 @@ export const readReviewedOwnedSource = async (projectRoot, inventory, signal) =>
  */
 export const readNativeReviewedSource = async (projectRoot, inventory, signal, ownedGraphs = false) => {
 	if(inventory.configurationRecord?.configuration?.hostImports)
-		fail("invalid-host-project", "A host import contract describes application members, not the application's reviewed exports; build it with the single package target that supplies those members (pypi, rubygems, maven, nuget, or cpan)");
+		fail("invalid-host-project", "Host imports describe application members, not the application's reviewed exports. Build with a single package target that supplies those members.");
 	try
 	{ return await readReviewedSource(projectRoot, inventory, signal); }
 	catch(error)

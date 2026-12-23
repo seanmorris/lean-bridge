@@ -50,8 +50,11 @@ import { cpanXsPerls } from "./cpan-projection.mjs";
 import { readNativeReviewedSource } from "../analyze/reviewed-owned-source.mjs";
 import { processBuildRunner } from "./process-runner.mjs";
 import { buildNativeProject, preflightNativeProject, usesNativeEffects } from "./native-project.mjs";
+import { assertHostToolchain } from "./host-project-source.mjs";
 import { buildMultiProfileProject } from "./multi-profile-project.mjs";
 import { buildPhpWasmProject } from "./php-wasm-project.mjs";
+import { assertPhpWasmIOConfiguration } from "./php-wasm-io-project.mjs";
+import { assertPhpWasmSyncHostConfiguration, assertPhpWasmTaskConfiguration } from "../release/php-wasm-task-packages.mjs";
 import { readVerifiedPhpWasmCompilerInputs } from "../release/php-wasm-compiler-inputs.mjs";
 import { buildOwnedJavaScriptProject, usesOwnedJavaScript } from "./javascript-wasm-owned-project.mjs";
 import { readExportConfiguration } from "../analyze/export-configuration.mjs";
@@ -557,8 +560,10 @@ const preflightReview = async (root, signal, { ownedGraphs = false, singleHostTa
 		const inventory = await inspectLeanProject(root, { signal });
 		// Single native and PHP-Wasm effect builds check the public review in
 		// their own reader. The pure reader rejects IO resources and capabilities.
-		if(singleHostTarget && usesNativeEffects(inventory.configurationRecord.configuration)) return;
-		await readNativeReviewedSource(root, inventory, signal, ownedGraphs);
+		if(singleHostTarget && usesNativeEffects(inventory.configurationRecord.configuration))
+			assertHostToolchain(inventory);
+		else await readNativeReviewedSource(root, inventory, signal, ownedGraphs);
+		return inventory.configurationRecord;
 	}
 	catch(error)
 	{ fail(error.code ?? "invalid-reviewed-source", error.message, { details: error.details }); }
@@ -1654,11 +1659,17 @@ export const buildCanonicalProject = async ({
 			, ...((normalized.includes("npm") || phpWasm) && normalized.length > 1 ? ["combined"] : [])];
 	// Tool-free input checks come before the backend decision: a request that cannot build anywhere,
 	// such as reviewed inputs its targets do not accept, says so instead of naming a backend.
-	if(mixed)
-		await preflightReview(root, signal, {
+	const reviewedRecord = mixed
+		? await preflightReview(root, signal, {
 			ownedGraphs: normalized.every(target => ["c", "cpp", "cargo", "pypi", "rubygems", "nuget", "maven", "cpan", "php-native", "php-wasm", "wit-wasi", ...(ownedNpm ? ["npm"] : [])].includes(target))
 			, singleHostTarget: normalized.length === 1
-		});
+		}) : null;
+	// Reject unsupported effects before inspecting compiler inputs, even for isolated builds.
+	const phpRecord = normalized.length === 1 && phpWasm ? reviewedRecord : null;
+	const phpTasks = phpRecord?.configuration.taskExports?.length || phpRecord?.configuration.asyncIterators?.length;
+	if(phpTasks) assertPhpWasmTaskConfiguration(phpRecord.configuration);
+	else if(phpRecord?.configuration.hostImports) assertPhpWasmSyncHostConfiguration(phpRecord.configuration);
+	else if(phpRecord?.configuration.nativeEffects !== undefined) assertPhpWasmIOConfiguration(phpRecord.configuration);
 	const policy = resolveBuildPolicy({ environment, routes, targets: normalized });
 	const prepared = await prepareBuilderRecord({ policy, targets: normalized, environment, runner, project: root, engine, signal });
 	const recordedRoutes = policy.routes.filter(route => route !== "combined");
@@ -1668,10 +1679,10 @@ export const buildCanonicalProject = async ({
 	{
 		// Both PHP-Wasm frontends check the review against their own source
 		// contract. A synchronous effectful review is not a pure copied API.
-		if(normalized.length === 1 && phpWasm)
+		if(phpRecord)
 		{
-			const record=await readExportConfiguration(root,{signal});
-			const effects = record.configuration.taskExports?.length || record.configuration.asyncIterators?.length || record.configuration.hostImports;
+			const record = phpRecord;
+			const effects = phpTasks || record.configuration.hostImports;
 			// Tasks and host imports make PHP class bindings over the JavaScript-Wasm runtime, so they
 			// build with the npm effects engine's toolchain and threaded SDK.
 			// The builder record names the route the build took: the npm effects engine.
@@ -1683,7 +1694,7 @@ export const buildCanonicalProject = async ({
 			}
 			if(policy.mode === "isolated")
 				return finish(buildPhpWasmInEngine({ root, engine, outputRoot, environment, runner, signal, onProgress }));
-			if(record.configuration.taskExports?.length || record.configuration.asyncIterators?.length)
+			if(phpTasks)
 				return finish(buildJavaScriptIOProject({projectRoot: root,engineRoot: engine,outputRoot,environment,runner,cache,signal,onProgress,lakeSnapshot,record,threaded: true,phpWasm: true,policy}));
 			if(record.configuration.hostImports)
 				return finish(buildJavaScriptIOProject({projectRoot: root,engineRoot: engine,outputRoot,environment,runner,cache,signal,onProgress,lakeSnapshot,record,threaded: false,phpWasm: true,policy}));

@@ -64,6 +64,15 @@ const captureContracts = async (project, inventory, target) => {
 };
 
 /**
+ * Reject a mismatched project before starting a builder or opening a workspace.
+ *
+ * @param inventory - The inspected Lean project.
+ */
+export const assertHostToolchain = inventory => {
+	if(inventory.project.toolchain !== "leanprover/lean4:v4.32.2") fail("Host source and runtime require the same pinned Lean toolchain");
+};
+
+/**
  * The caller owns the returned workspace until dispose. Recheck its snapshot
  * and original source tree before publishing anything derived from it.
  *
@@ -73,7 +82,7 @@ export const openHostProjectSource = async options => {
 	const { project, inventory, component, environment = process.env, signal } = options;
 	const record = inventory.configurationRecord, config = record.configuration;
 	const contract = await captureContracts(project, inventory, options.targets?.[0]);
-	if(inventory.project.toolchain !== "leanprover/lean4:v4.32.2") fail("Host source and runtime require the same pinned Lean toolchain");
+	assertHostToolchain(inventory);
 	if(!inventory.project.lakefile) fail("Host imports require a Lake package so each module has a checked owner");
 	const leanPrefix = resolve(options.leanPrefix ?? environment.LEAN_BRIDGE_LEAN_PREFIX ?? (await processBuildRunner.capture({
 		command: "lean", args: ["--print-prefix"], cwd: project

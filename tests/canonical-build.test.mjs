@@ -177,20 +177,27 @@ test("missing build tools stop before creating the requested output", async () =
 }
 });
 
-test("single-target host contracts reach their own reader rather than the reviewed-export reader", async () => {
+test("single-target host contracts reach their own reader rather than the reviewed-export reader", async t => {
   // Stop at policy selection, after input preflight and before any build tools run.
   const environment = { LEAN_BRIDGE_BUILD_BACKEND: "stop-after-preflight" };
+  // The PHP sample is an overlay. Supply the toolchain from its host project.
+  const php = await mkdtemp(join(tmpdir(), "lean-bridge-php-host-"));
+  t.after(() => rm(php, { recursive: true, force: true }));
+  await cp("tests/fixtures/php-host-tasks", php, { recursive: true });
+  await cp("tests/fixtures/resource-tasks/lean-toolchain", join(php, "lean-toolchain"));
   const build = (fixture, ...targets) => buildCanonicalProject({
     projectRoot: resolve("tests/fixtures", fixture), targets, environment
   });
   for(const [fixture, target] of [
     ["ruby-host-meter", "rubygems"], ["python-host-meter", "pypi"]
     , ["perl-host-project", "cpan"], ["cpp-host-workshop", "cpp"]
-    , ["php-host-tasks", "php-native"], ["javascript-host-meter", "php-wasm"]
+    , [php, "php-native"], ["javascript-host-meter", "php-wasm"]
   ])
     await assert.rejects(build(fixture, target), { code: "invalid-build-backend" }, target);
-  await assert.rejects(build("ruby-host-meter", "rubygems", "maven"), { code: "invalid-host-project" });
-  await assert.rejects(build("php-host-tasks", "php-native", "php-wasm"), { code: "invalid-host-project" });
+  await assert.rejects(build("ruby-host-meter", "rubygems", "maven"), {
+    code: "invalid-host-project", message: /host imports.*single.*target/iu
+  });
+  await assert.rejects(build(php, "php-native", "php-wasm"), { code: "invalid-host-project" });
 });
 
 test("reviewed synchronous IO keeps its resource configuration and rejects conflicting reviews", async t => {
