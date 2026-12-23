@@ -15,7 +15,7 @@ import {
 	, optionalParameterPythonPatterns, optionalParameterRubyPatterns
 	, optionalParameterTypescriptPatterns
 	, optionalParameterWitPatterns
-	, legacyOptionalParameterWitPatterns
+	, legacyOptionalParameterCppPattern, legacyOptionalParameterWitPatterns
 } from "./helpers/optional-parameter-installed-contract.mjs";
 import {
 	validateOptionalParameterLanguageClosure
@@ -92,9 +92,16 @@ test("optional language contracts normalize Ruby positions and preserve C++ bind
 		assert.doesNotMatch(ruby.replaceAll("arg0", "value0"), pattern);
 	const cpp = "inline std::optional<uint32_t> present("
 		+ "std::optional<uint32_t> const& arg0 = std::nullopt)";
-	assert.match(cpp, optionalParameterCppPattern("ordinary"));
-	assert.match(cpp.replace("arg0", "value0")
-		, optionalParameterCppPattern("reviewed"));
+	const named = cpp.replace("arg0", "value0");
+	for(const route of ["ordinary", "reviewed"])
+	{
+		assert.match(named, optionalParameterCppPattern(route));
+		assert.doesNotMatch(cpp, optionalParameterCppPattern(route));
+	}
+	assert.match(cpp, legacyOptionalParameterCppPattern("ordinary"));
+	assert.doesNotMatch(named, legacyOptionalParameterCppPattern("ordinary"));
+	assert.match(named, legacyOptionalParameterCppPattern("reviewed"));
+	assert.doesNotMatch(cpp, legacyOptionalParameterCppPattern("reviewed"));
 	assert.throws(() => optionalParameterPythonPatterns("foreign"), /unknown/u);
 	assert.throws(() => optionalParameterRubyPatterns("foreign"), /unknown/u);
 	assert.throws(() => optionalParameterCppPattern("foreign"), /unknown/u);

@@ -48,7 +48,7 @@ const witPatterns = argument => {
 
 /**
  * Both the Lean fixture and the independent review call the input value0.
- * The ordinary IR slot arg0 is not the public WIT, PHP or TypeScript name.
+ * The ordinary IR slot arg0 is not the public WIT, PHP, C++, or TypeScript name.
  *
  * @param route - Authoring route to validate.
  */
@@ -145,15 +145,24 @@ export const optionalParameterRubyPatterns = route => {
 	]);
 };
 
+const cppPattern = argument => new RegExp(
+	`inline std::optional<uint32_t> present\\(std::optional<uint32_t> const& ${argument} =`
+	, "u"
+);
+
 /**
  * Return the exact C++ optional signature for one authoring route.
  *
  * @param route - Ordinary or independently reviewed authoring route.
  */
-export const optionalParameterCppPattern = route => new RegExp(
-	`inline std::optional<uint32_t> present\\(std::optional<uint32_t> const& ${routeBinder(route)} =`
-	, "u"
-);
+export const optionalParameterCppPattern = route => cppPattern(publicBinder(route));
+
+/**
+ * Match C++ headers produced before Lean parameter names were recorded.
+ *
+ * @param route - Producer's authoring route.
+ */
+export const legacyOptionalParameterCppPattern = route => cppPattern(routeBinder(route));
 
 /**
  * Preserve compiler diagnostics regardless of which captured stream a tool
