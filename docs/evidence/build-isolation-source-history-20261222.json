@@ -10724,7 +10724,7 @@
       "previousSha256": "f7102c627139a79f8e5efb1a35c306ace2c4808607bfd3976ab9418845143375"
     },
     {
-      "currentSha256": "b302c3ee72d26d349b3a55524575d241df435c75b98b99bead85487135051ecd",
+      "currentSha256": "1ff014ab95313266a9820ab4e1aa7c9ad9032c7711ce0ac7003530451497f76f",
       "edits": [
         {
           "current": "import { perlModelView } from \"../src/backends/perl/naming.mjs\";\n",
@@ -10735,6 +10735,21 @@
           "current": "\tconst view = perlModelView(model, context.config.targets.cpan.module);\n\tconst adder = view.exports.find(item => item.publicName === \"make_word_adder\");\n\tassert.ok(adder, \"CPAN projects Sample.makeWordAdder as make_word_adder\");\n\tassert.equal(adder.result.kind, \"callback\");\n\tassert.equal(adder.parameters.length, 1);\n",
           "previous": "\tassert.equal(model.exports.find(item => item.publicName === \"make_word_adder\").result.kind, \"callback\");\n\tassert.equal(model.exports.find(item => item.publicName === \"make_word_adder\").parameters.length, 1);\n",
           "start": 12124
+        },
+        {
+          "current": "// The four drift cases each extract twice, and the five invalid exports once.\n// Bound each case so one stuck compiler can't spend the whole group's budget.\ntest(\"native specializations reject changed applications and unsupported ownership before linking\", { skip: !enabled, timeout: 600_000 }, async t => {\n",
+          "previous": "test(\"native specializations reject changed applications and unsupported ownership before linking\", { skip: !enabled, timeout: 300_000 }, async t => {\n",
+          "start": 21032
+        },
+        {
+          "current": "\t\tawait t.test(mode, { timeout: 120_000 }, async check => {\n",
+          "previous": "\t\tawait t.test(mode, async () => {\n",
+          "start": 21610
+        },
+        {
+          "current": "\t\t\tawait assert.rejects(() => buildNativeComponent({ ...context, outputRoot: join(context.working, mode), runner, signal: check.signal }), error => {\n",
+          "previous": "\t\t\tawait assert.rejects(() => buildNativeComponent({ ...context, outputRoot: join(context.working, mode), runner }), error => {\n",
+          "start": 23477
         }
       ],
       "path": "tests/perl-native.test.mjs",

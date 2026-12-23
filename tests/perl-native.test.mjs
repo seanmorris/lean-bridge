@@ -359,11 +359,13 @@ test("native export contracts reject unsupported decisions before linking", { sk
 	});
 });
 
-test("native specializations reject changed applications and unsupported ownership before linking", { skip: !enabled, timeout: 300_000 }, async t => {
+// The four drift cases each extract twice, and the five invalid exports once.
+// Bound each case so one stuck compiler can't spend the whole group's budget.
+test("native specializations reject changed applications and unsupported ownership before linking", { skip: !enabled, timeout: 600_000 }, async t => {
 	const context = await specializationProject(t);
 	await buildNativeSharedRuntime({ outputRoot: context.runtimeRoot, leanPrefix });
 	for(const mode of ["application", "types", "late-json", "source", "resource-array", "callback-array", "instance", "effect", "admitted"])
-		await t.test(mode, async () => {
+		await t.test(mode, { timeout: 120_000 }, async check => {
 			const invalid = { "resource-array": ["echo", "Sample.Counters"]
 				, "callback-array": ["echo", "Sample.Callbacks"]
 				, instance: ["choose", "Sample.Point"]
@@ -396,7 +398,7 @@ test("native specializations reject changed applications and unsupported ownersh
 				return result;
 			} };
 			const code = invalid ? "native-elaboration-unsupported" : mode === "late-json" ? "lean-metadata-extractor-failed" : "native-elaboration-drift";
-			await assert.rejects(() => buildNativeComponent({ ...context, outputRoot: join(context.working, mode), runner }), error => {
+			await assert.rejects(() => buildNativeComponent({ ...context, outputRoot: join(context.working, mode), runner, signal: check.signal }), error => {
 				assert.equal(error.code, code, errorText(error));
 				if(mode === "resource-array") assert.match(errorText(error), /ownership policy/);
 				if(mode === "callback-array") assert.match(errorText(error), /retention policy/);
