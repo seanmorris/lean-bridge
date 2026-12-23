@@ -1,0 +1,69 @@
+{
+  "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+  "records": [
+    {
+      "label": "perl/ordinary/intervals",
+      "receiptSha256": "00d725e6ae97a5a039e0af8150d9557d0bb987263877e0c8295b5d3c8bb30c33",
+      "configuration": "5.36.3-threaded",
+      "step": "Makefile.PL",
+      "exitCode": 255,
+      "message": "No compatible prebuilt XS for this Perl; use auto or build-xs with matching headers and a C compiler"
+    },
+    {
+      "label": "perl/ordinary/callbacksubtypes",
+      "receiptSha256": "4f733197d204ae9c555c6b0a7707f35d6a817001e132219d5201e22cab07f2db",
+      "configuration": "5.36.3-threaded",
+      "step": "Makefile.PL",
+      "exitCode": 255,
+      "message": "No compatible prebuilt XS for this Perl; use auto or build-xs with matching headers and a C compiler"
+    },
+    {
+      "label": "perl/ordinary/borrow",
+      "receiptSha256": "71dad6d0499c6408545234f3125ec32fb142eac5a8a18ab300df6e4f58e0e4e3",
+      "configuration": "5.36.3-threaded",
+      "step": "Makefile.PL",
+      "exitCode": 255,
+      "message": "No compatible prebuilt XS for this Perl; use auto or build-xs with matching headers and a C compiler"
+    },
+    {
+      "label": "perl/ordinary/transfer",
+      "receiptSha256": "8ffbfc3571bb3c7fd07a14b695c09ae3910c089cb7bfa3ddce17e3be5e61710f",
+      "configuration": "5.36.3-threaded",
+      "step": "Makefile.PL",
+      "exitCode": 255,
+      "message": "No compatible prebuilt XS for this Perl; use auto or build-xs with matching headers and a C compiler"
+    },
+    {
+      "label": "perl/reviewed/intervals",
+      "receiptSha256": "9a7387437440b9b7a7555f6dcbb023f1c86ddfa9b1cc88ac7af4b121dee376ba",
+      "configuration": "5.36.3-threaded",
+      "step": "Makefile.PL",
+      "exitCode": 255,
+      "message": "No compatible prebuilt XS for this Perl; use auto or build-xs with matching headers and a C compiler"
+    },
+    {
+      "label": "perl/reviewed/callbacksubtypes",
+      "receiptSha256": "2904a63e5f938783a6ed535fceeb75833e28eeaf853167a8649cd416b524462e",
+      "configuration": "5.36.3-threaded",
+      "step": "Makefile.PL",
+      "exitCode": 255,
+      "message": "No compatible prebuilt XS for this Perl; use auto or build-xs with matching headers and a C compiler"
+    },
+    {
+      "label": "perl/reviewed/borrow",
+      "receiptSha256": "bb84ac88c72b900f859727ab574041f4c9b7a7462f6a992274970082537df7ff",
+      "configuration": "5.36.3-threaded",
+      "step": "Makefile.PL",
+      "exitCode": 255,
+      "message": "No compatible prebuilt XS for this Perl; use auto or build-xs with matching headers and a C compiler"
+    },
+    {
+      "label": "perl/reviewed/transfer",
+      "receiptSha256": "daa04120568f0a1ed40d32e3447a162b46ffdda54a3eb3fc7de80c66d918a444",
+      "configuration": "5.36.3-threaded",
+      "step": "Makefile.PL",
+      "exitCode": 255,
+      "message": "No compatible prebuilt XS for this Perl; use auto or build-xs with matching headers and a C compiler"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+[
+  {
+    "route": "ordinary",
+    "name": "borrow",
+    "parameter": "ticket",
+    "count": 26,
+    "receiptSha256": "b2573de6a0500be17c3343825dedf8e9445a4ce76ec001e198277fde6f5b89e8",
+    "archives": [
+      {
+        "bytes": 52868486,
+        "path": "archives/borrow.1.0.0.nupkg",
+        "sha256": "08928d2847f76650e0e68ebbb720d055605ebd5d9bfef1645762abf9ecd955c9"
+      }
+    ],
+    "bindingIrSha256": "8a4f6a90e49c29a572de7508f2473d9da3511d0eac367e23b88c760ffedb0445",
+    "xmlSha256": "3c1a22b27577d5a4668dd346e973d264f7564d37578acd6492c17fabfa4f42eb",
+    "guideExampleSha256": "c938f72f524abce2d97a36d0e59137c900ab8edad444a0a8436088cfdfa46692",
+    "clientSha256": "8b5a853b6ec17e89e4a5a6cfa8de62e4417d24d6855ecaf82a43772893145843",
+    "output": "A borrowed ticket can't be transferred.\n42"
+  },
+  {
+    "route": "ordinary",
+    "name": "transfer",
+    "parameter": "ticket",
+    "count": 25,
+    "receiptSha256": "dbd8156f464f73bcef9d04cd9db1d5b03ca87799fe61b98e9b6140fcf3ee84db",
+    "archives": [
+      {
+        "bytes": 52906798,
+        "path": "archives/transfer.1.0.0.nupkg",
+        "sha256": "af24e1dbf2253dcd7a5f3ff48dc62ee3e94b7f838a4fb0df698d318e3879092f"
+      }
+    ],
+    "bindingIrSha256": "ac2c55c2f6d95b8dd34c1b8e3660e90d1db57a075e904b1bc2801f1ce1236ed0",
+    "xmlSha256": "7fe92b6427e98c9e073cb582de05324852d14c96d1c39eae2925480a7f955a4f",
+    "guideExampleSha256": "c0a3098318a8dbbca609e8ab7edd96cbf48693ca2427c37754d8d07298742dd3",
+    "clientSha256": "38a523e7b7802359f9e8f6cfb961a835a170fd6a81221ca811a9ae4345714d1f",
+    "output": "transferred"
+  },
+  {
+    "route": "reviewed",
+    "name": "borrow",
+    "parameter": "owner0",
+    "count": 26,
+    "receiptSha256": "f012e7ab4ae98b83fe3fe06f31f1f665a34fffe5bac7b00648bf425abf8e43e4",
+    "archives": [
+      {
+        "bytes": 52875922,
+        "path": "archives/borrow.1.0.0.nupkg",
+        "sha256": "1d53825abea9362e39110f4a2348cc76fcc705739672cb882a3b576ae7f2d97d"
+      }
+    ],
+    "bindingIrSha256": "03653cd1c8dfdf19404b63b64bc86744b339475d459ecba847926ae6432d4c33",
+    "xmlSha256": "c7094bb4dd3ba0b0f97c829ca95f478d43526e61faf666def2626ba41d2b12a5",
+    "guideExampleSha256": "c938f72f524abce2d97a36d0e59137c900ab8edad444a0a8436088cfdfa46692",
+    "clientSha256": "47d2f4b99e16a88634e2e8184292bcb39ecc0617a7a0264b0458994c3e51ac82",
+    "output": "A borrowed ticket can't be transferred.\n42"
+  },
+  {
+    "route": "reviewed",
+    "name": "transfer",
+    "parameter": "arg0",
+    "count": 25,
+    "receiptSha256": "9ec1aef8090d374054c7230cbf0ef76dc269b352afdc586beb0dacfab0b01d8a",
+    "archives": [
+      {
+        "bytes": 52915108,
+        "path": "archives/transfer.1.0.0.nupkg",
+        "sha256": "c64119c3b25f233791d22bbf329df1c89f3831ffb721834e24dc4e2b0d407adf"
+      }
+    ],
+    "bindingIrSha256": "57820903e1629f3dd8f5da6d26d5ce0023cd5b09640d097b40a0141de5f29738",
+    "xmlSha256": "ae2dc4e513ca61693c33b1e20329d66c59b41644ebf6ab4a887bdcca21c54710",
+    "guideExampleSha256": "c0a3098318a8dbbca609e8ab7edd96cbf48693ca2427c37754d8d07298742dd3",
+    "clientSha256": "cd3fa1eb55adaed0b529257238ad495d70a42a5c5668fdd9495d26677d3813fe",
+    "output": "transferred"
+  }
+]

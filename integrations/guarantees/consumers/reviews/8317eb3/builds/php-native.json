@@ -1,0 +1,4854 @@
+{
+  "gates": {
+    "ordinary/borrow": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine-managed"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "eb6e6ee64185056190f8530cedad12a27c44ea81dfb163bf8afbbd19d570d316"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "1acc9cba3a7327ed1b67bbb4cd8b0d477870ecdec84d008dcf9e6a23a9b4cd07"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "7e3c382d7a3cdd55aedf5905c2968e0670648685da50d8cba69bb330762837fd"
+        },
+        "targets": [
+          "php-native"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "owned-aggregates@1.0.0",
+          "name": "owned-aggregates",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 52823261,
+                "path": "archives/example-borrow-1.0.0-linux-x86_64.zip",
+                "sha256": "e6731f9a683fee9d6de8e4a96e7a9beb298464c951d7ca449364a5a7610cc3bb"
+              }
+            ],
+            "ecosystem": "composer",
+            "name": "example/borrow",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "php-native",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "ff2b9b5a17502f50418f718ed1b4e7a90bef694af72cc058cf869824a73362c8",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "7e3c382d7a3cdd55aedf5905c2968e0670648685da50d8cba69bb330762837fd"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 52823261,
+            "mode": 420,
+            "path": "archives/example-borrow-1.0.0-linux-x86_64.zip",
+            "sha256": "e6731f9a683fee9d6de8e4a96e7a9beb298464c951d7ca449364a5a7610cc3bb"
+          },
+          {
+            "bytes": 776,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "8e23b788c12db0208c897af85959c9cde514d1cca037a0c72fb665e825776489"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1668,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "770e76befbc4881b6e466f657dfd97efc4034655af667acad8710d815b6e5cb2"
+          },
+          {
+            "bytes": 79241,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "2f26c075a8a71c2ff9f1d7190a9cc3a9596363153dd8cad2770b7e1984b42dd1"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "native/component/callbacks.c",
+            "sha256": "779ec65e971274daa3cdf4f8267070935b5dc4632e03f496f1b0316d1645cfbe"
+          },
+          {
+            "bytes": 10974,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "6cd2c0499eca703b024c56289b2ea69247afe368264db537fc7e8d1145981df2"
+          },
+          {
+            "bytes": 36431,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "b24ba734f368c4a79c3cba37a06bb45851f248cac9796b320c5fe226f44b3a74"
+          },
+          {
+            "bytes": 159000,
+            "mode": 493,
+            "path": "native/component/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "4e9f7cd0277713684f923a287dd55e0731faaed1b4108e8c23888ef74a00fb8c"
+          },
+          {
+            "bytes": 298080,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "a372e7829d7790f20d49fccee6c9f7f55c261812c512e9469d8d67e1178f70ef"
+          },
+          {
+            "bytes": 345235,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "d593af22fccc85104f06bb06d1945286aa26e66d44be3b264a05b278af8961c9"
+          },
+          {
+            "bytes": 22534,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "883112c48da51f00c917629b8496fd5f4ae94d408eeef120add4b26525a4f0d2"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 5423,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "80f27e58bc290277413302e05f27056090d9514866a7aaeffe96721454e7d36d"
+          },
+          {
+            "bytes": 84343,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/include/gmp.h",
+            "sha256": "e2077aa325d47013d92ea21613beb0e2fb3800ff2f2a2ec2af4cd772afdc094b"
+          },
+          {
+            "bytes": 700128,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/lib/libgmp-lean-bridge.so.10",
+            "sha256": "21b3dd6d43649598389b1b18f2054877da5a4f5dc422cecab80825f66d149a03"
+          },
+          {
+            "bytes": 1741,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/share/lean-bridge/gmp.json",
+            "sha256": "9a387b4cc446c63648e83fed5afb4d4bf4329a79e9c5d29315aaa8a1009ed319"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 43021,
+            "mode": 420,
+            "path": "native/owned-php-binding/include/owned_aggregates.h",
+            "sha256": "71250a9b14f94952ce8cfb2f7df89dbe3e3d75098c51a50dce528b0d0da14594"
+          },
+          {
+            "bytes": 10974,
+            "mode": 420,
+            "path": "native/owned-php-binding/internal/carriers.h",
+            "sha256": "6cd2c0499eca703b024c56289b2ea69247afe368264db537fc7e8d1145981df2"
+          },
+          {
+            "bytes": 20733,
+            "mode": 420,
+            "path": "native/owned-php-binding/internal/owned-leases.h",
+            "sha256": "4522c9ea3b9e3777e4d660c8f8cc0317ad02092b4a5ad1e9ef7ba0ffe34bbc79"
+          },
+          {
+            "bytes": 6732,
+            "mode": 420,
+            "path": "native/owned-php-binding/internal/owned-values.h",
+            "sha256": "1e2bf4e411cdd9a709e360e5aa2507d97628bfb99aa71240969b46b14aa913fc"
+          },
+          {
+            "bytes": 246472,
+            "mode": 493,
+            "path": "native/owned-php-binding/lib/libowned_aggregates_php.so",
+            "sha256": "e566d830513837cd7b4cf98ef2f42079b9b2c8fb5724a4a141563a5a50fbee15"
+          },
+          {
+            "bytes": 9682,
+            "mode": 420,
+            "path": "native/owned-php-binding/native-php-adapter.json",
+            "sha256": "3165515f9d2e458ddc1a425a75d73e436faa8d0794465145b594784d0de432a6"
+          },
+          {
+            "bytes": 401138,
+            "mode": 420,
+            "path": "native/owned-php-binding/src/owned_aggregates-php.c",
+            "sha256": "b88404871675cfb903a8a8a2f49c7ce01d29ac9aff652600cc11dba9f738d5d3"
+          },
+          {
+            "bytes": 393014,
+            "mode": 420,
+            "path": "native/owned-php-binding/src/owned_aggregates.c",
+            "sha256": "551c05988630555aeee266178580a01704398958783f11e73e51ce9fc6b123dd"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 994,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "56adc0eb63eca4010a058bd0ca63b0d83aafd16b85f6bb3cf3d2424ccb084dce"
+          },
+          {
+            "bytes": 1140,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "1acc9cba3a7327ed1b67bbb4cd8b0d477870ecdec84d008dcf9e6a23a9b4cd07"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "0bd786531e3acc18976a8bc71f327f62631a1e51fe2deae9cc6dff5a846b49f7"
+          },
+          {
+            "bytes": 11578,
+            "mode": 420,
+            "path": "packages/php-native/composer/binding-manifest.json",
+            "sha256": "6a6fd357af932fae2b2d95f79bca563baff8ae87f792326d1b4d6fe4604fea24"
+          },
+          {
+            "bytes": 553,
+            "mode": 420,
+            "path": "packages/php-native/composer/composer.json",
+            "sha256": "47b79a2b2b972fcab4a228c9c5c53264e27f308144fed3f5c854b37cd9898512"
+          },
+          {
+            "bytes": 84343,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/gmp/include/gmp.h",
+            "sha256": "e2077aa325d47013d92ea21613beb0e2fb3800ff2f2a2ec2af4cd772afdc094b"
+          },
+          {
+            "bytes": 1741,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/gmp/share/lean-bridge/gmp.json",
+            "sha256": "9a387b4cc446c63648e83fed5afb4d4bf4329a79e9c5d29315aaa8a1009ed319"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/gmp/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 43021,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/include/owned_aggregates.h",
+            "sha256": "71250a9b14f94952ce8cfb2f7df89dbe3e3d75098c51a50dce528b0d0da14594"
+          },
+          {
+            "bytes": 10974,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/internal/carriers.h",
+            "sha256": "6cd2c0499eca703b024c56289b2ea69247afe368264db537fc7e8d1145981df2"
+          },
+          {
+            "bytes": 20733,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/internal/owned-leases.h",
+            "sha256": "4522c9ea3b9e3777e4d660c8f8cc0317ad02092b4a5ad1e9ef7ba0ffe34bbc79"
+          },
+          {
+            "bytes": 6732,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/internal/owned-values.h",
+            "sha256": "1e2bf4e411cdd9a709e360e5aa2507d97628bfb99aa71240969b46b14aa913fc"
+          },
+          {
+            "bytes": 401138,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/src/owned_aggregates-php.c",
+            "sha256": "b88404871675cfb903a8a8a2f49c7ce01d29ac9aff652600cc11dba9f738d5d3"
+          },
+          {
+            "bytes": 393014,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/src/owned_aggregates.c",
+            "sha256": "551c05988630555aeee266178580a01704398958783f11e73e51ce9fc6b123dd"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1668,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/artifacts.json",
+            "sha256": "770e76befbc4881b6e466f657dfd97efc4034655af667acad8710d815b6e5cb2"
+          },
+          {
+            "bytes": 79241,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/binding-ir.json",
+            "sha256": "2f26c075a8a71c2ff9f1d7190a9cc3a9596363153dd8cad2770b7e1984b42dd1"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/callbacks.c",
+            "sha256": "779ec65e971274daa3cdf4f8267070935b5dc4632e03f496f1b0316d1645cfbe"
+          },
+          {
+            "bytes": 10974,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/component.h",
+            "sha256": "6cd2c0499eca703b024c56289b2ea69247afe368264db537fc7e8d1145981df2"
+          },
+          {
+            "bytes": 36431,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/generated.lean",
+            "sha256": "b24ba734f368c4a79c3cba37a06bb45851f248cac9796b320c5fe226f44b3a74"
+          },
+          {
+            "bytes": 298080,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/metadata.json",
+            "sha256": "a372e7829d7790f20d49fccee6c9f7f55c261812c512e9469d8d67e1178f70ef"
+          },
+          {
+            "bytes": 345235,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/model.json",
+            "sha256": "d593af22fccc85104f06bb06d1945286aa26e66d44be3b264a05b278af8961c9"
+          },
+          {
+            "bytes": 22534,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/native-component.json",
+            "sha256": "883112c48da51f00c917629b8496fd5f4ae94d408eeef120add4b26525a4f0d2"
+          },
+          {
+            "bytes": 9682,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/native-php-adapter.json",
+            "sha256": "3165515f9d2e458ddc1a425a75d73e436faa8d0794465145b594784d0de432a6"
+          },
+          {
+            "bytes": 25982,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/package-receipt.json",
+            "sha256": "c34d92a8fac79ba9be8557455072e661e5ef3be7dd25bdf6731c33eb8e30c690"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 9160,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 5423,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/source-notices.json",
+            "sha256": "80f27e58bc290277413302e05f27056090d9514866a7aaeffe96721454e7d36d"
+          },
+          {
+            "bytes": 159000,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "4e9f7cd0277713684f923a287dd55e0731faaed1b4108e8c23888ef74a00fb8c"
+          },
+          {
+            "bytes": 700128,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/libgmp-lean-bridge.so.10",
+            "sha256": "21b3dd6d43649598389b1b18f2054877da5a4f5dc422cecab80825f66d149a03"
+          },
+          {
+            "bytes": 22024,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 246472,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/libowned_aggregates_php.so",
+            "sha256": "e566d830513837cd7b4cf98ef2f42079b9b2c8fb5724a4a141563a5a50fbee15"
+          },
+          {
+            "bytes": 3977,
+            "mode": 420,
+            "path": "packages/php-native/composer/README.md",
+            "sha256": "602d108ab5b6a8f34f5d1360839186b8112636a312d8153ad1728e161e740a09"
+          },
+          {
+            "bytes": 25274,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Api.php",
+            "sha256": "dc6b8f44d87e4a9bd50bddfa2b33ac0821e134e0c5c61aa048c27a63741b5527"
+          },
+          {
+            "bytes": 3819,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/GraphTypes.php",
+            "sha256": "9182a2dbbf2734028148dfddcd7bba472ff2e3f7d237c9cc69c9c10f6a718cbb"
+          },
+          {
+            "bytes": 3668,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/OwnedAssets.php",
+            "sha256": "e6974d3de49f085510405fca4a888732e238debd4b9e6a46ebde4ec39b61ca35"
+          },
+          {
+            "bytes": 4198,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/OwnedBootstrap.php",
+            "sha256": "f56874274734e419d679b8db60ca58c29ccc15b5e965faa00f32155a3f86610b"
+          },
+          {
+            "bytes": 18343,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/OwnedCalls.php",
+            "sha256": "420039ade0090c2aeaabc558aa659d6a6a2c8b2583b02fcdc517d6194844acea"
+          },
+          {
+            "bytes": 59582,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/OwnedCallTypes.php",
+            "sha256": "fe91aea26a30f77803394fa55946dda98fd87c03d852d70cfe10a44f58e5da8c"
+          },
+          {
+            "bytes": 20119,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/OwnedConversions.php",
+            "sha256": "dc70a75c408270d3cf42f050cc8d1b910f653e23a0552361c011b74508821975"
+          },
+          {
+            "bytes": 51883,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/OwnedNativeTypes.php",
+            "sha256": "7606174620b5960a0a1a4b89a23533a6a57ba257b900d2d4295cc48635224085"
+          },
+          {
+            "bytes": 14102,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/OwnedRuntime.php",
+            "sha256": "1231819c9aba123fbebc2d5290c9b5465705b4ff5ff3bc5f8f34e95316d57f0e"
+          },
+          {
+            "bytes": 4336,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/Runtime.php",
+            "sha256": "057d6f64a05c18766d6b10663de7aeb70714818ce06f96c74d3f3894644dfc14"
+          },
+          {
+            "bytes": 14790,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/Values.php",
+            "sha256": "3803419b12da5c8fe623b3d25bde774bd16fefef308967d027761311b71ced60"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 92,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 128459,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "1acc9cba3a7327ed1b67bbb4cd8b0d477870ecdec84d008dcf9e6a23a9b4cd07",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 92,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 127731,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "1acc9cba3a7327ed1b67bbb4cd8b0d477870ecdec84d008dcf9e6a23a9b4cd07",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "549fffad603eff2c3526c421efcfa668eb7e710d6d1edd60cb36ce56f98e8f0d",
+          "inventorySha256": "91c18b79a6260249705708521a54450a9567d579127af2318751a7ce8363f654"
+        },
+        "createdAt": "2026-12-23T18:05:40.799Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "fd4d17c4989afcd67f34c09b8cbe68b3aa2775bb",
+          "tree": "b85ffa768af367c6d2a696e742c5d4650aefd93d"
+        },
+        "targets": [
+          "php-native"
+        ]
+      }
+    },
+    "ordinary/callbacksubtypes": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine-managed"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "003af1ee74e8f26a76404c137caeab5ed252b24abb2c30bfa84819f35d943dd4"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "c860aa82625e75edf83cafa06646e04d8180e0b692d22196f84fe3de8d8192b4"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "990ab79408dbefefb55a2b99d7026bd030ca2b3bbfb07462e41125dd50ce6470"
+        },
+        "targets": [
+          "php-native"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "callbacksubtypes@1.0.0",
+          "name": "callbacksubtypes",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 50169002,
+                "path": "archives/example-callbacksubtypes-1.0.0-linux-x86_64.zip",
+                "sha256": "f817d22a92376fc688befb2d22c07764383a632573234b6df6589b7fcc1499e4"
+              }
+            ],
+            "ecosystem": "composer",
+            "name": "example/callbacksubtypes",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "php-native",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "562e296aafbc05ef7bf8703eb6b8b00848b7089236956cb6ed1ac19f478f0a8c",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "990ab79408dbefefb55a2b99d7026bd030ca2b3bbfb07462e41125dd50ce6470"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 50169002,
+            "mode": 420,
+            "path": "archives/example-callbacksubtypes-1.0.0-linux-x86_64.zip",
+            "sha256": "f817d22a92376fc688befb2d22c07764383a632573234b6df6589b7fcc1499e4"
+          },
+          {
+            "bytes": 776,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "cd0b126c8414ad30777dd531cfb98be418006c88ae1277f3157e7160702dba6c"
+          },
+          {
+            "bytes": 2036,
+            "mode": 420,
+            "path": "native/c-binding/include/detail/callbacksubtypes-callable-borrows.h",
+            "sha256": "ed66961aa16475aad2ab4fb17ddea089bca013855a4349475de277c405752891"
+          },
+          {
+            "bytes": 4093,
+            "mode": 420,
+            "path": "native/c-binding/include/detail/callbacksubtypes-graph-types.h",
+            "sha256": "559dbdfd57b5fe968e40a77d9210ee495ce02f7ccb5f584bb21c9b16e5c9f492"
+          },
+          {
+            "bytes": 2663,
+            "mode": 420,
+            "path": "native/c-binding/include/detail/callbacksubtypes-graph.h",
+            "sha256": "6dd8995c05dd1aa81e4c84e593fdc50099987b1a07bd6352d252c6c5ee005a11"
+          },
+          {
+            "bytes": 61024,
+            "mode": 493,
+            "path": "native/c-binding/lib/libcallbacksubtypes.so",
+            "sha256": "0780cf5a37ffed2a7c26de32ac1cedfe38d289942da581af8b9a738468e77d79"
+          },
+          {
+            "bytes": 1444,
+            "mode": 420,
+            "path": "native/c-binding/native-c-adapter.json",
+            "sha256": "1dc11a9cfab3b2e7813bc791dfb92443165e249da96f0a56743ad880731036cc"
+          },
+          {
+            "bytes": 70999,
+            "mode": 420,
+            "path": "native/c-binding/src/native.c",
+            "sha256": "7da4ae8a767de9c8509efe9196d91182c974fadfdc0019f2debc1661056150ed"
+          },
+          {
+            "bytes": 473,
+            "mode": 420,
+            "path": "native/c-binding/src/php-graph-clear.c",
+            "sha256": "42d43685aa7402a3abc98b89c4ed11fcbd8f3a8178d4c66378ac081716f42a6c"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1533,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "adfbc9fab7e775b813daeafd4bf0aa58e7341a500cb67877e0c17a864cb74e73"
+          },
+          {
+            "bytes": 32368,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "700379484bd2df6801cc4bd44b2b160e30a4292392ca7b291918b04d8663972d"
+          },
+          {
+            "bytes": 4400,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "72c97ea1b5ce9b7bb905000ee829a67bceed440b6e2fe7adb69273de85d6be7e"
+          },
+          {
+            "bytes": 18238,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "7cac02ede2441d41f0976b1e9bc44a901f52c368388604a0e5dc68c1d8349990"
+          },
+          {
+            "bytes": 114480,
+            "mode": 493,
+            "path": "native/component/libcomponent_730462696d8af341b48a.so",
+            "sha256": "e6ae929813b881e5f237ac0a06fed9e17d957b409a2c48d7287e37e2c3f26c29"
+          },
+          {
+            "bytes": 31286,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "1c0cfee03f681bf04e6c25879be9680c8813cbc93474b8d9f29509b697f332b6"
+          },
+          {
+            "bytes": 77863,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "0945853c3fb788c6698cab95fcc49ceff568d2a9b6f0ad33b7b614c17ff8e54b"
+          },
+          {
+            "bytes": 15579,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "9b8518a8290d53ea7dea64a4ab0cf18ba285c6c4716290197062b01821818f78"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 4638,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "ed7ec28109528f3efc1b0994da44cc38bb8fe0d1e8b51414aee3293f3181bca1"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 1018,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "c992815b5817425b87a166e09bbde0b80649d36aec27a68076a7a5db652462a9"
+          },
+          {
+            "bytes": 1160,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "c860aa82625e75edf83cafa06646e04d8180e0b692d22196f84fe3de8d8192b4"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "e23cad309d57834a5aa3133e4ce2461ff4f0dc894e9aa08f92ab5e610a09c223"
+          },
+          {
+            "bytes": 3994,
+            "mode": 420,
+            "path": "packages/php-native/composer/binding-manifest.json",
+            "sha256": "9ee8cc7d2e33cc224c10b3b39ed96ed1d58f4c889178dd7d101911c8347e0a57"
+          },
+          {
+            "bytes": 550,
+            "mode": 420,
+            "path": "packages/php-native/composer/composer.json",
+            "sha256": "548be234cea622a8643c39fa58d8440bb78e6947a57d008325d364e1e13fecc1"
+          },
+          {
+            "bytes": 2036,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/include/detail/callbacksubtypes-callable-borrows.h",
+            "sha256": "ed66961aa16475aad2ab4fb17ddea089bca013855a4349475de277c405752891"
+          },
+          {
+            "bytes": 4093,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/include/detail/callbacksubtypes-graph-types.h",
+            "sha256": "559dbdfd57b5fe968e40a77d9210ee495ce02f7ccb5f584bb21c9b16e5c9f492"
+          },
+          {
+            "bytes": 2663,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/include/detail/callbacksubtypes-graph.h",
+            "sha256": "6dd8995c05dd1aa81e4c84e593fdc50099987b1a07bd6352d252c6c5ee005a11"
+          },
+          {
+            "bytes": 70999,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/src/native.c",
+            "sha256": "7da4ae8a767de9c8509efe9196d91182c974fadfdc0019f2debc1661056150ed"
+          },
+          {
+            "bytes": 473,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/src/php-graph-clear.c",
+            "sha256": "42d43685aa7402a3abc98b89c4ed11fcbd8f3a8178d4c66378ac081716f42a6c"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1533,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/artifacts.json",
+            "sha256": "adfbc9fab7e775b813daeafd4bf0aa58e7341a500cb67877e0c17a864cb74e73"
+          },
+          {
+            "bytes": 32368,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/binding-ir.json",
+            "sha256": "700379484bd2df6801cc4bd44b2b160e30a4292392ca7b291918b04d8663972d"
+          },
+          {
+            "bytes": 4400,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/component.h",
+            "sha256": "72c97ea1b5ce9b7bb905000ee829a67bceed440b6e2fe7adb69273de85d6be7e"
+          },
+          {
+            "bytes": 18238,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/generated.lean",
+            "sha256": "7cac02ede2441d41f0976b1e9bc44a901f52c368388604a0e5dc68c1d8349990"
+          },
+          {
+            "bytes": 31286,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/metadata.json",
+            "sha256": "1c0cfee03f681bf04e6c25879be9680c8813cbc93474b8d9f29509b697f332b6"
+          },
+          {
+            "bytes": 77863,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/model.json",
+            "sha256": "0945853c3fb788c6698cab95fcc49ceff568d2a9b6f0ad33b7b614c17ff8e54b"
+          },
+          {
+            "bytes": 15579,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/native-component.json",
+            "sha256": "9b8518a8290d53ea7dea64a4ab0cf18ba285c6c4716290197062b01821818f78"
+          },
+          {
+            "bytes": 1444,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/native-c-adapter.json",
+            "sha256": "1dc11a9cfab3b2e7813bc791dfb92443165e249da96f0a56743ad880731036cc"
+          },
+          {
+            "bytes": 19984,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/package-receipt.json",
+            "sha256": "dda03282f7578927632c5cc89cf4238fce9bda70750d5fabea0b11dfe96f3de3"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 9160,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 4638,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/source-notices.json",
+            "sha256": "ed7ec28109528f3efc1b0994da44cc38bb8fe0d1e8b51414aee3293f3181bca1"
+          },
+          {
+            "bytes": 61024,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/libcallbacksubtypes.so",
+            "sha256": "0780cf5a37ffed2a7c26de32ac1cedfe38d289942da581af8b9a738468e77d79"
+          },
+          {
+            "bytes": 114480,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/libcomponent_730462696d8af341b48a.so",
+            "sha256": "e6ae929813b881e5f237ac0a06fed9e17d957b409a2c48d7287e37e2c3f26c29"
+          },
+          {
+            "bytes": 22024,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1924,
+            "mode": 420,
+            "path": "packages/php-native/composer/README.md",
+            "sha256": "e305aa5bb1a9811b057e1aef07061b8ec1773625371e3edafb580c78d39345a3"
+          },
+          {
+            "bytes": 21259,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Api.php",
+            "sha256": "2dbfdaa2aa9c87c3c7c974a33902601608640f48cf9897765cab36ef8e4bab51"
+          },
+          {
+            "bytes": 18096,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/CallableRuntime.php",
+            "sha256": "a7ea78b90a3cc31f6ed586b964b3e7de64021eeef1de4414bcdad8dca15b8009"
+          },
+          {
+            "bytes": 3248,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/CallableTypes.php",
+            "sha256": "0a7d128d93b402b8656bd592dfb5ca55f9bd65c6cbd38b11cffa3c17174eef83"
+          },
+          {
+            "bytes": 21454,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/GraphNative.php",
+            "sha256": "b31312328b51bd8c4946db7b8ebfbf776f0db34aa81c007f215cd92744cb29ef"
+          },
+          {
+            "bytes": 3360,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/GraphNativeTypes.php",
+            "sha256": "e7e004f2d7dee00dbd9fce2f17b3839379352f60b3698a0fb63ca1f0e9eeba4e"
+          },
+          {
+            "bytes": 949,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/GraphTypes.php",
+            "sha256": "24a19ab890438c8ab78e7c79874f276098cbe8920a4edb0925db670896436dc7"
+          },
+          {
+            "bytes": 4820,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/Native.php",
+            "sha256": "774fbf09bfba3c4086815375bfb941485227773f8aec1ede652166043a89bfb6"
+          },
+          {
+            "bytes": 4336,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/Runtime.php",
+            "sha256": "057d6f64a05c18766d6b10663de7aeb70714818ce06f96c74d3f3894644dfc14"
+          },
+          {
+            "bytes": 10547,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/Values.php",
+            "sha256": "331a0b45526c9beeb8e2928c084181efc2d71087f15f997d150332d78d85de98"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 70,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 61191,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "c860aa82625e75edf83cafa06646e04d8180e0b692d22196f84fe3de8d8192b4",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 70,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 60390,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "c860aa82625e75edf83cafa06646e04d8180e0b692d22196f84fe3de8d8192b4",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "6020ef3190c9d1e99287f240e1f2690d3abc4fa8543d858e6dfc8d7419a27ba1",
+          "inventorySha256": "5f84b1e236fe9b2b2898eca8aa7e4a5a077e189f242a6402e168fce7166d3ce3"
+        },
+        "createdAt": "2026-12-23T18:03:35.028Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "b208ff04b927113dbd704d3efcf723c2e3f2a0fd",
+          "tree": "a75a9774974abeb6eaf0a0cb110975924eec86ad"
+        },
+        "targets": [
+          "php-native"
+        ]
+      }
+    },
+    "ordinary/intervals": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine-managed"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "f78eee3082f6dad6cc9e18845b70298a1daa997a259804ac779fddf2284b365c"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "c1926931f797f16a4c38113fbab4150e956078fa8bea28ce49db89bae05f3e45"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "3aabe9bdd8b606f0df720fe5269166e9e1c453834ef31aab370377433035a202"
+        },
+        "targets": [
+          "php-native"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "intervals@1.0.0",
+          "name": "intervals",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 50106764,
+                "path": "archives/example-intervals-1.0.0-linux-x86_64.zip",
+                "sha256": "1ffaeb9d50968e1922f1d2207bec8c9850a724ebdeba85f2318cc2d9a4a70ca4"
+              }
+            ],
+            "ecosystem": "composer",
+            "name": "example/intervals",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "php-native",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "499073567118e5d0501e254fa69359cc0b2576c3c9c45538e4419a4e1839ef45",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "3aabe9bdd8b606f0df720fe5269166e9e1c453834ef31aab370377433035a202"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 50106764,
+            "mode": 420,
+            "path": "archives/example-intervals-1.0.0-linux-x86_64.zip",
+            "sha256": "1ffaeb9d50968e1922f1d2207bec8c9850a724ebdeba85f2318cc2d9a4a70ca4"
+          },
+          {
+            "bytes": 776,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "650626622c91d6011fab62f1ff518252ccb52c7607ad471c663ae7772b1ef6ec"
+          },
+          {
+            "bytes": 559,
+            "mode": 420,
+            "path": "native/c-binding/binding-manifest.json",
+            "sha256": "2f96ce4abe60694bdb4ebeda36a0972605f7c094f06676d0f656a4a7c1fa2a33"
+          },
+          {
+            "bytes": 3243,
+            "mode": 420,
+            "path": "native/c-binding/include/intervals.h",
+            "sha256": "19bfb26e06939bd1547187d2d91fd60f4595deebd708cc7bec1305c8521b9912"
+          },
+          {
+            "bytes": 759,
+            "mode": 420,
+            "path": "native/c-binding/internal/intervals_runtime.h",
+            "sha256": "5f0a864a5a53f73659e16768ca619d4418f041fc7d4e5e9e44774f616e3b2623"
+          },
+          {
+            "bytes": 30632,
+            "mode": 493,
+            "path": "native/c-binding/lib/libintervals.so",
+            "sha256": "fb4ef5d56e469537927004b42592e803a58c694b4e86f23aa8d7547d29096148"
+          },
+          {
+            "bytes": 1351,
+            "mode": 420,
+            "path": "native/c-binding/native-c-adapter.json",
+            "sha256": "54fc3cd72e0cb41fcc983831ed2db0c3f2aafadc20eb9b49d9c40e99a60bb01d"
+          },
+          {
+            "bytes": 911,
+            "mode": 420,
+            "path": "native/c-binding/README.md",
+            "sha256": "5678a868b2a907163eba9d0de3768464adaa2750a274bd2e5509b92253641049"
+          },
+          {
+            "bytes": 5132,
+            "mode": 420,
+            "path": "native/c-binding/src/intervals.c",
+            "sha256": "33fd4237bf11350f960856ab435c111df0ae00fd2ec200d4be7589b2fd0961a7"
+          },
+          {
+            "bytes": 19603,
+            "mode": 420,
+            "path": "native/c-binding/src/native.c",
+            "sha256": "56388aa273e042c1301118d296fbc536ef50eef5720b49ef90511e27607bf744"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1529,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "e485b63a01c7b4119e6cb7561d72e1d9fa4c484ce749d1229664238ce5e8c883"
+          },
+          {
+            "bytes": 15307,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "0dbb415feaf3cdfd282ee371ae18c46e852355e7287fb97d00f846af059f1f64"
+          },
+          {
+            "bytes": 730,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "7955bdb44373b80a271b8ce76f4a8a7f6e8e96569e862d603779c7de120068ca"
+          },
+          {
+            "bytes": 3010,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "49c04255d4f08ef6edfa31552e82a6a82c320bfa629eb439a6b3397c8f36a099"
+          },
+          {
+            "bytes": 36200,
+            "mode": 493,
+            "path": "native/component/libcomponent_125ea9647be354c45560.so",
+            "sha256": "e6a36b65fd9e72851341db863a38d1076ab29ea6d40bf0bebb8233744232f628"
+          },
+          {
+            "bytes": 33715,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "7d74e274a40f56c8b94a846bcbe73d7847d8a7eed51cee011163cde9e46d4aa6"
+          },
+          {
+            "bytes": 36645,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "e21782263b379afd856a2a133787c8de0640140235c1df7aae24dd2a5a359a38"
+          },
+          {
+            "bytes": 8925,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "23242e69b7c1bbc856649078cb23deaaebc9530805b6126e37862092da8b9597"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 2639,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "f0ef4f83fdc5e1d6db0cd1e73a3dddf793147afbb0d0ddf577882c9fefad6ed5"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 983,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "90e269039324ffde6343c90697de770aeed61e5774a9c56e51acbb018606958a"
+          },
+          {
+            "bytes": 1132,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "c1926931f797f16a4c38113fbab4150e956078fa8bea28ce49db89bae05f3e45"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "c993a912a40733ebd5b56bd268d05d39b273634932ce8d4db293e628e6442f9d"
+          },
+          {
+            "bytes": 1092,
+            "mode": 420,
+            "path": "packages/php-native/composer/binding-manifest.json",
+            "sha256": "2dd6c3f4edbf2ec62ab85eb541637f996733d5396cfb5b31e5ec07e941e54f50"
+          },
+          {
+            "bytes": 556,
+            "mode": 420,
+            "path": "packages/php-native/composer/composer.json",
+            "sha256": "6e28a77f52c320f9af1f309cc9c83231e205a6800e97a69b194f15b1261d7095"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1529,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/artifacts.json",
+            "sha256": "e485b63a01c7b4119e6cb7561d72e1d9fa4c484ce749d1229664238ce5e8c883"
+          },
+          {
+            "bytes": 15307,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/binding-ir.json",
+            "sha256": "0dbb415feaf3cdfd282ee371ae18c46e852355e7287fb97d00f846af059f1f64"
+          },
+          {
+            "bytes": 730,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/component.h",
+            "sha256": "7955bdb44373b80a271b8ce76f4a8a7f6e8e96569e862d603779c7de120068ca"
+          },
+          {
+            "bytes": 3010,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/generated.lean",
+            "sha256": "49c04255d4f08ef6edfa31552e82a6a82c320bfa629eb439a6b3397c8f36a099"
+          },
+          {
+            "bytes": 33715,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/metadata.json",
+            "sha256": "7d74e274a40f56c8b94a846bcbe73d7847d8a7eed51cee011163cde9e46d4aa6"
+          },
+          {
+            "bytes": 36645,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/model.json",
+            "sha256": "e21782263b379afd856a2a133787c8de0640140235c1df7aae24dd2a5a359a38"
+          },
+          {
+            "bytes": 8925,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/native-component.json",
+            "sha256": "23242e69b7c1bbc856649078cb23deaaebc9530805b6126e37862092da8b9597"
+          },
+          {
+            "bytes": 3243,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/include/intervals.h",
+            "sha256": "19bfb26e06939bd1547187d2d91fd60f4595deebd708cc7bec1305c8521b9912"
+          },
+          {
+            "bytes": 1351,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/native-c-adapter.json",
+            "sha256": "54fc3cd72e0cb41fcc983831ed2db0c3f2aafadc20eb9b49d9c40e99a60bb01d"
+          },
+          {
+            "bytes": 12247,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/package-receipt.json",
+            "sha256": "092931517da73be967dc8c27af1baece81452c15dbf43a65df2cad75930358c1"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 9160,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 2639,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/source-notices.json",
+            "sha256": "f0ef4f83fdc5e1d6db0cd1e73a3dddf793147afbb0d0ddf577882c9fefad6ed5"
+          },
+          {
+            "bytes": 36200,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/libcomponent_125ea9647be354c45560.so",
+            "sha256": "e6a36b65fd9e72851341db863a38d1076ab29ea6d40bf0bebb8233744232f628"
+          },
+          {
+            "bytes": 30632,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/libintervals.so",
+            "sha256": "fb4ef5d56e469537927004b42592e803a58c694b4e86f23aa8d7547d29096148"
+          },
+          {
+            "bytes": 22024,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 4407,
+            "mode": 420,
+            "path": "packages/php-native/composer/README.md",
+            "sha256": "b73e37d1cddc72037b776be155d791419ffb212862b6542ed7a90e8abd30789a"
+          },
+          {
+            "bytes": 6492,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Api.php",
+            "sha256": "0d603e49cd6e7f7250a1e6c0bfd91dfa361ac193c57ee5e9c36bf83ea981da79"
+          },
+          {
+            "bytes": 28082,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/Native.php",
+            "sha256": "6be1b76aab0d782069aadc677b5959d8ae57b8abe5c4a014fa167ee8bd496fe7"
+          },
+          {
+            "bytes": 4336,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/Runtime.php",
+            "sha256": "057d6f64a05c18766d6b10663de7aeb70714818ce06f96c74d3f3894644dfc14"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 61,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 222640,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "c1926931f797f16a4c38113fbab4150e956078fa8bea28ce49db89bae05f3e45",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 61,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 61349,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "c1926931f797f16a4c38113fbab4150e956078fa8bea28ce49db89bae05f3e45",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "9d6c9f2db1b7b2c3e9ec33a84717f2a2d1dd80a08f947cea9da1994941013773",
+          "inventorySha256": "106c0f6bc08ae3ca78ce5531caa16d2fe65da2b7023e0566846eb43b5e180542"
+        },
+        "createdAt": "2026-12-23T17:58:46.597Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "cd6045879a0bc3c256c36d1ef2d3ea698b809767",
+          "tree": "11c0d63a4a184d560959ce1199c859e1075849c7"
+        },
+        "targets": [
+          "php-native"
+        ]
+      }
+    },
+    "ordinary/transfer": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine-managed"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "f08866374de4058fd6854d90c01d426a93168e35df83a0777aac282ff172803d"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "29f3c13dbccb71208e7ea0172e9af24f9a922999cd52410d20dd1da7b15eaf1d"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "1a66be4550daf5fd36abc406dbc5f26a8f46296bb674cc5d187ddae0e2ef920d"
+        },
+        "targets": [
+          "php-native"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "owned-aggregates@1.0.0",
+          "name": "owned-aggregates",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 52865505,
+                "path": "archives/example-transfer-1.0.0-linux-x86_64.zip",
+                "sha256": "4252c1edbb02deb19db00a631957d5898b1e567146f9921b2e718ca05adcbabe"
+              }
+            ],
+            "ecosystem": "composer",
+            "name": "example/transfer",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "php-native",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "c12494bc3c67f83aecb0d56af418489d492b236bcf32d9b8941bd87f8a22a221",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "1a66be4550daf5fd36abc406dbc5f26a8f46296bb674cc5d187ddae0e2ef920d"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 52865505,
+            "mode": 420,
+            "path": "archives/example-transfer-1.0.0-linux-x86_64.zip",
+            "sha256": "4252c1edbb02deb19db00a631957d5898b1e567146f9921b2e718ca05adcbabe"
+          },
+          {
+            "bytes": 776,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "42100238269c1d3739bf30c854cd497137ac1268146d5e88aa50166bf1f9d680"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1668,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "a6fb11fad4d20f02e5f7ecbc2fe8961196d4c8466e59aad763c4761a1b1269f1"
+          },
+          {
+            "bytes": 86491,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "e5634fc9decaf23cccb143085e41429eae9f6e375a351e225d33d843f75f52ea"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "native/component/callbacks.c",
+            "sha256": "e5096c1905f84a227ddfff41e2721bd49bd44f5db936bb5008356152966de56b"
+          },
+          {
+            "bytes": 15331,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "039389fd1da6f01cd59c83fa753375192b44ba5b63c375b0f5158b54547578e0"
+          },
+          {
+            "bytes": 49531,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "f0145aa302b141bb6a099c718121de901c05a67a642e7f2bb96b26da2b9f58ba"
+          },
+          {
+            "bytes": 181408,
+            "mode": 493,
+            "path": "native/component/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "48512d3fcfe29c788e40ff247a186652f4778ea7592a74dfb26a6a681ba7ffaa"
+          },
+          {
+            "bytes": 364485,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "e1b95f2948e93b116cfcd4236b1fc036dbf663e2b453e893ca791b900b8467d7"
+          },
+          {
+            "bytes": 411967,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "8a8952d2d16081d0c6c9085023a356ce0b1e843e8f64126752e78e154173f11d"
+          },
+          {
+            "bytes": 22873,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "b55f05e856aa488d7e5fa34bad376d04c7526e6088883da8422986a623ac02c3"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 5376,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "8749884f315a3fd38042c7bbadee8238fc95d7331f6e037fe7dd804ce0673f6a"
+          },
+          {
+            "bytes": 84343,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/include/gmp.h",
+            "sha256": "e2077aa325d47013d92ea21613beb0e2fb3800ff2f2a2ec2af4cd772afdc094b"
+          },
+          {
+            "bytes": 700128,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/lib/libgmp-lean-bridge.so.10",
+            "sha256": "21b3dd6d43649598389b1b18f2054877da5a4f5dc422cecab80825f66d149a03"
+          },
+          {
+            "bytes": 1741,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/share/lean-bridge/gmp.json",
+            "sha256": "9a387b4cc446c63648e83fed5afb4d4bf4329a79e9c5d29315aaa8a1009ed319"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 47824,
+            "mode": 420,
+            "path": "native/owned-php-binding/include/owned_aggregates.h",
+            "sha256": "4ba341fbec761beeb06a33f3be1aa10b134a000a02cd59a1828f6f2c9f89f27c"
+          },
+          {
+            "bytes": 15331,
+            "mode": 420,
+            "path": "native/owned-php-binding/internal/carriers.h",
+            "sha256": "039389fd1da6f01cd59c83fa753375192b44ba5b63c375b0f5158b54547578e0"
+          },
+          {
+            "bytes": 13950,
+            "mode": 420,
+            "path": "native/owned-php-binding/internal/owned-leases.h",
+            "sha256": "90b6923b6bd196e8ca552c33dd40498bdad0a501197d6ba927b87ce6a5196e58"
+          },
+          {
+            "bytes": 9291,
+            "mode": 420,
+            "path": "native/owned-php-binding/internal/owned-values.h",
+            "sha256": "dc87d09bcba191c49d6b8de2de49a9889d7d1352ae0e16667bf3cd51e5847a76"
+          },
+          {
+            "bytes": 301960,
+            "mode": 493,
+            "path": "native/owned-php-binding/lib/libowned_aggregates_php.so",
+            "sha256": "8c042443f9528b3d4a16db41f522da8b24541b3c5ad01210c767ca11a82799d4"
+          },
+          {
+            "bytes": 8939,
+            "mode": 420,
+            "path": "native/owned-php-binding/native-php-adapter.json",
+            "sha256": "7d3a5c632469c8d576fcd822a6474674b93104aa79caf9e5bedaa5c035822a98"
+          },
+          {
+            "bytes": 487196,
+            "mode": 420,
+            "path": "native/owned-php-binding/src/owned_aggregates-php.c",
+            "sha256": "0ecd63a38dfdd2ea4533262156d990c1cab849376dcfa057b0f3866d24e85078"
+          },
+          {
+            "bytes": 479713,
+            "mode": 420,
+            "path": "native/owned-php-binding/src/owned_aggregates.c",
+            "sha256": "efb0a553bb7db1a9f27a868fb350e8bfa7a7373de7e95d149bb2fd03e1db89ff"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 998,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "fb58fe331a4b9fac8bedbe1dbd85952561d87003d8ba35583aa138e7812baa8a"
+          },
+          {
+            "bytes": 1144,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "29f3c13dbccb71208e7ea0172e9af24f9a922999cd52410d20dd1da7b15eaf1d"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "5abe6206a1c0fbb845abce00af3570bfc7a18ec86a1a5e2de1083cfb66bbc9f4"
+          },
+          {
+            "bytes": 10610,
+            "mode": 420,
+            "path": "packages/php-native/composer/binding-manifest.json",
+            "sha256": "933f47673ca02ca1cae41107dca3ab08d7e9bd926698f1aab4f9539c2b24474d"
+          },
+          {
+            "bytes": 555,
+            "mode": 420,
+            "path": "packages/php-native/composer/composer.json",
+            "sha256": "72f920c2e4be0d7808d592e5c4221145b39e6493dc0a36e2e2de13ef91462456"
+          },
+          {
+            "bytes": 84343,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/gmp/include/gmp.h",
+            "sha256": "e2077aa325d47013d92ea21613beb0e2fb3800ff2f2a2ec2af4cd772afdc094b"
+          },
+          {
+            "bytes": 1741,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/gmp/share/lean-bridge/gmp.json",
+            "sha256": "9a387b4cc446c63648e83fed5afb4d4bf4329a79e9c5d29315aaa8a1009ed319"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/gmp/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 47824,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/include/owned_aggregates.h",
+            "sha256": "4ba341fbec761beeb06a33f3be1aa10b134a000a02cd59a1828f6f2c9f89f27c"
+          },
+          {
+            "bytes": 15331,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/internal/carriers.h",
+            "sha256": "039389fd1da6f01cd59c83fa753375192b44ba5b63c375b0f5158b54547578e0"
+          },
+          {
+            "bytes": 13950,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/internal/owned-leases.h",
+            "sha256": "90b6923b6bd196e8ca552c33dd40498bdad0a501197d6ba927b87ce6a5196e58"
+          },
+          {
+            "bytes": 9291,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/internal/owned-values.h",
+            "sha256": "dc87d09bcba191c49d6b8de2de49a9889d7d1352ae0e16667bf3cd51e5847a76"
+          },
+          {
+            "bytes": 487196,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/src/owned_aggregates-php.c",
+            "sha256": "0ecd63a38dfdd2ea4533262156d990c1cab849376dcfa057b0f3866d24e85078"
+          },
+          {
+            "bytes": 479713,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/src/owned_aggregates.c",
+            "sha256": "efb0a553bb7db1a9f27a868fb350e8bfa7a7373de7e95d149bb2fd03e1db89ff"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1668,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/artifacts.json",
+            "sha256": "a6fb11fad4d20f02e5f7ecbc2fe8961196d4c8466e59aad763c4761a1b1269f1"
+          },
+          {
+            "bytes": 86491,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/binding-ir.json",
+            "sha256": "e5634fc9decaf23cccb143085e41429eae9f6e375a351e225d33d843f75f52ea"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/callbacks.c",
+            "sha256": "e5096c1905f84a227ddfff41e2721bd49bd44f5db936bb5008356152966de56b"
+          },
+          {
+            "bytes": 15331,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/component.h",
+            "sha256": "039389fd1da6f01cd59c83fa753375192b44ba5b63c375b0f5158b54547578e0"
+          },
+          {
+            "bytes": 49531,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/generated.lean",
+            "sha256": "f0145aa302b141bb6a099c718121de901c05a67a642e7f2bb96b26da2b9f58ba"
+          },
+          {
+            "bytes": 364485,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/metadata.json",
+            "sha256": "e1b95f2948e93b116cfcd4236b1fc036dbf663e2b453e893ca791b900b8467d7"
+          },
+          {
+            "bytes": 411967,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/model.json",
+            "sha256": "8a8952d2d16081d0c6c9085023a356ce0b1e843e8f64126752e78e154173f11d"
+          },
+          {
+            "bytes": 22873,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/native-component.json",
+            "sha256": "b55f05e856aa488d7e5fa34bad376d04c7526e6088883da8422986a623ac02c3"
+          },
+          {
+            "bytes": 8939,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/native-php-adapter.json",
+            "sha256": "7d3a5c632469c8d576fcd822a6474674b93104aa79caf9e5bedaa5c035822a98"
+          },
+          {
+            "bytes": 26055,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/package-receipt.json",
+            "sha256": "404d67218dda5dd4e6a0fdafffe70464dd479a288c1cd814374f1da8300faf64"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 9160,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 5376,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/source-notices.json",
+            "sha256": "8749884f315a3fd38042c7bbadee8238fc95d7331f6e037fe7dd804ce0673f6a"
+          },
+          {
+            "bytes": 181408,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "48512d3fcfe29c788e40ff247a186652f4778ea7592a74dfb26a6a681ba7ffaa"
+          },
+          {
+            "bytes": 700128,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/libgmp-lean-bridge.so.10",
+            "sha256": "21b3dd6d43649598389b1b18f2054877da5a4f5dc422cecab80825f66d149a03"
+          },
+          {
+            "bytes": 22024,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 301960,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/libowned_aggregates_php.so",
+            "sha256": "8c042443f9528b3d4a16db41f522da8b24541b3c5ad01210c767ca11a82799d4"
+          },
+          {
+            "bytes": 3419,
+            "mode": 420,
+            "path": "packages/php-native/composer/README.md",
+            "sha256": "ee848192c25822193d7fe0df2b33e4598041bbe85448cf3a90425815eb5ede6e"
+          },
+          {
+            "bytes": 26639,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Api.php",
+            "sha256": "1975c81321adbca83cb37a80c19da0be7b2e2a297114c529667ae7db3d05b07e"
+          },
+          {
+            "bytes": 5532,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/GraphTypes.php",
+            "sha256": "89ca71e4b1a3b26ebe8332d4f22b4de925c5c744b595530bd83045d0151224e9"
+          },
+          {
+            "bytes": 3668,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/OwnedAssets.php",
+            "sha256": "e6974d3de49f085510405fca4a888732e238debd4b9e6a46ebde4ec39b61ca35"
+          },
+          {
+            "bytes": 3688,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/OwnedBootstrap.php",
+            "sha256": "80a84bf1333af8c1c888128b6400fbca8da17273f181b7c349bf727858f70238"
+          },
+          {
+            "bytes": 15070,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/OwnedCalls.php",
+            "sha256": "63870217f2d0180b6b44c57ce0691c894ead58151a1f7fcb48d4d105cf33df5b"
+          },
+          {
+            "bytes": 61381,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/OwnedCallTypes.php",
+            "sha256": "8f143b0fb319bcea08d88e6517026d6edcd53211355512acd1a9589760c16151"
+          },
+          {
+            "bytes": 20164,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/OwnedConversions.php",
+            "sha256": "f54b49392e3ce85a21727d69670501aab5c8fbb5af1c256a8cd6d6a29f0e7563"
+          },
+          {
+            "bytes": 61733,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/OwnedNativeTypes.php",
+            "sha256": "06f610d2742ecf7f0c3cb93f107674903b2b80aa45547c73f2fbf9a0154a7fa7"
+          },
+          {
+            "bytes": 13795,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/OwnedRuntime.php",
+            "sha256": "ca5f7bd16e0c9805e9b91e6d0eca66a9a3c41e7c4be8acd5e91ff76633150062"
+          },
+          {
+            "bytes": 4336,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/Runtime.php",
+            "sha256": "057d6f64a05c18766d6b10663de7aeb70714818ce06f96c74d3f3894644dfc14"
+          },
+          {
+            "bytes": 13895,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/Values.php",
+            "sha256": "e56832cc063594367383a39792e7987c0c6515b560a84882ae5a66bc81832e87"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 92,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 129964,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "29f3c13dbccb71208e7ea0172e9af24f9a922999cd52410d20dd1da7b15eaf1d",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 92,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 128873,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "29f3c13dbccb71208e7ea0172e9af24f9a922999cd52410d20dd1da7b15eaf1d",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "cd973ca028a7bab2d120fe6ea86e8a5ff211350f065478bca0320bc25e5aa315",
+          "inventorySha256": "3241434d0fc0dcbf906331e403cd0016a91cb87a6632aeda259923a9c665eacc"
+        },
+        "createdAt": "2026-12-23T18:10:01.041Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "43e2d04beef3a2e79a6bd335e7e353646738d1eb",
+          "tree": "d0aa028f0ccaf8f363b73cc49818baffddda43ea"
+        },
+        "targets": [
+          "php-native"
+        ]
+      }
+    },
+    "reviewed/borrow": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine-managed"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "5068b9791c2830e9ea7eb133cf63a24319408652d22727ab401a9d69b9429fb7"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "f9c8c0d1201f2fd5eca957d1908eeccef34acd087b8dfcf1d8d71f2c8bf62e6b"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "a125987cd022900abaebcd9df7358360bce23d386a4f0d59fd7345be3b39ae1e"
+        },
+        "targets": [
+          "php-native"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "owned-aggregates@1.0.0",
+          "name": "owned-aggregates",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 52830531,
+                "path": "archives/example-borrow-1.0.0-linux-x86_64.zip",
+                "sha256": "dfa281760df0a04c8f82b62e0f7d073203c74704adb2a52249e86bdcfa36f822"
+              }
+            ],
+            "ecosystem": "composer",
+            "name": "example/borrow",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "php-native",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "b52f9566567b44259c233535b59a56019a7c8ffcf62c80cfeb8c85bf0f593cfb",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "a125987cd022900abaebcd9df7358360bce23d386a4f0d59fd7345be3b39ae1e"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 52830531,
+            "mode": 420,
+            "path": "archives/example-borrow-1.0.0-linux-x86_64.zip",
+            "sha256": "dfa281760df0a04c8f82b62e0f7d073203c74704adb2a52249e86bdcfa36f822"
+          },
+          {
+            "bytes": 776,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "a045d987e899922decf4bc1384dac9da7fe57cc838b4e94876941ea7a40e9191"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1668,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "19f7e3f81455ddaa809dd9a608e69dcf4fc74af658e63f1306376e579ba52578"
+          },
+          {
+            "bytes": 80177,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "ca87415b173710b6de76b32e0f17393abc09c4d4a73bb49cd193db6faf224652"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "native/component/callbacks.c",
+            "sha256": "1aaa5689267e6e279fff2e3b0ffbb90cb5315dc2131a3c226b47a660d5146ccd"
+          },
+          {
+            "bytes": 10974,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "1f282ba11d6aa3cd58caceff8aa17505bd4b2b51691fb282c3792a7104c88973"
+          },
+          {
+            "bytes": 36431,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "3766b4673233f3ce3d619df49d6cbce62e5449fa8978ea3a65516d33ad4f0d9f"
+          },
+          {
+            "bytes": 159000,
+            "mode": 493,
+            "path": "native/component/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "5a8ddad792d5ea65f45a1c9fdcb2f3feca16dc17fab88357b9095637d259fab8"
+          },
+          {
+            "bytes": 298080,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "ed64b80a956177e6f8bd726132ef02f8ca0d7f0ab17d7aef803f93d3e5040d25"
+          },
+          {
+            "bytes": 416136,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "4624d73a5743cff4e41bba3a63d67c7dcb59c05e69fd96405e03bea0238ba13d"
+          },
+          {
+            "bytes": 92499,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "a79cf92fb4c98c3cd748a337bafd0c320e1647d743d2522649ce7f32892d4630"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1875,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "62da28c2a0852b3df23cd6b17e3bce071f4a38253e27c99d84aa501a32dc669a"
+          },
+          {
+            "bytes": 84343,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/include/gmp.h",
+            "sha256": "e2077aa325d47013d92ea21613beb0e2fb3800ff2f2a2ec2af4cd772afdc094b"
+          },
+          {
+            "bytes": 700128,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/lib/libgmp-lean-bridge.so.10",
+            "sha256": "21b3dd6d43649598389b1b18f2054877da5a4f5dc422cecab80825f66d149a03"
+          },
+          {
+            "bytes": 1741,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/share/lean-bridge/gmp.json",
+            "sha256": "9a387b4cc446c63648e83fed5afb4d4bf4329a79e9c5d29315aaa8a1009ed319"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 43204,
+            "mode": 420,
+            "path": "native/owned-php-binding/include/owned_aggregates.h",
+            "sha256": "76b5304d64cf4eac0dd978ece75f0e632f31d204eedb2b6b1d008aa670add236"
+          },
+          {
+            "bytes": 10974,
+            "mode": 420,
+            "path": "native/owned-php-binding/internal/carriers.h",
+            "sha256": "1f282ba11d6aa3cd58caceff8aa17505bd4b2b51691fb282c3792a7104c88973"
+          },
+          {
+            "bytes": 20733,
+            "mode": 420,
+            "path": "native/owned-php-binding/internal/owned-leases.h",
+            "sha256": "4522c9ea3b9e3777e4d660c8f8cc0317ad02092b4a5ad1e9ef7ba0ffe34bbc79"
+          },
+          {
+            "bytes": 6732,
+            "mode": 420,
+            "path": "native/owned-php-binding/internal/owned-values.h",
+            "sha256": "2f7267faee9ae13b4f02c6b24f81a4f20e96cc44278e48ae90d87450b13e3818"
+          },
+          {
+            "bytes": 246472,
+            "mode": 493,
+            "path": "native/owned-php-binding/lib/libowned_aggregates_php.so",
+            "sha256": "6d43a30bae8c9bfdb7d2ef677ec48799a810cfc4b8270d2377bc1c51765fabc3"
+          },
+          {
+            "bytes": 9682,
+            "mode": 420,
+            "path": "native/owned-php-binding/native-php-adapter.json",
+            "sha256": "57177cc05c80751e0e2bf866325639439ad432f001220025dc200543315fe51c"
+          },
+          {
+            "bytes": 401138,
+            "mode": 420,
+            "path": "native/owned-php-binding/src/owned_aggregates-php.c",
+            "sha256": "46c072ea47a8e2808145d6ac81f9a8f012e1158cca8f46b13d63131a4080bfdf"
+          },
+          {
+            "bytes": 393014,
+            "mode": 420,
+            "path": "native/owned-php-binding/src/owned_aggregates.c",
+            "sha256": "79d9bc1e073fa16e3ff86facd6e22d44fa66bb9a4f340baa8987bed70a7a3a3c"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 1091,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "bf7f1845a79e9bef31d4724750890e03bbbd1762c28a30c58ace727e4016e3cf"
+          },
+          {
+            "bytes": 1140,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "f9c8c0d1201f2fd5eca957d1908eeccef34acd087b8dfcf1d8d71f2c8bf62e6b"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "f47f90bff74f97f24f26ecde79b3a6dc81fd355854e6af9e4630e4580f5644c9"
+          },
+          {
+            "bytes": 11578,
+            "mode": 420,
+            "path": "packages/php-native/composer/binding-manifest.json",
+            "sha256": "a58daa084202d7cefcedccbe0d401464cde9ed3e0fb6f893e8bf6530ec441e92"
+          },
+          {
+            "bytes": 553,
+            "mode": 420,
+            "path": "packages/php-native/composer/composer.json",
+            "sha256": "47b79a2b2b972fcab4a228c9c5c53264e27f308144fed3f5c854b37cd9898512"
+          },
+          {
+            "bytes": 84343,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/gmp/include/gmp.h",
+            "sha256": "e2077aa325d47013d92ea21613beb0e2fb3800ff2f2a2ec2af4cd772afdc094b"
+          },
+          {
+            "bytes": 1741,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/gmp/share/lean-bridge/gmp.json",
+            "sha256": "9a387b4cc446c63648e83fed5afb4d4bf4329a79e9c5d29315aaa8a1009ed319"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/gmp/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 43204,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/include/owned_aggregates.h",
+            "sha256": "76b5304d64cf4eac0dd978ece75f0e632f31d204eedb2b6b1d008aa670add236"
+          },
+          {
+            "bytes": 10974,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/internal/carriers.h",
+            "sha256": "1f282ba11d6aa3cd58caceff8aa17505bd4b2b51691fb282c3792a7104c88973"
+          },
+          {
+            "bytes": 20733,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/internal/owned-leases.h",
+            "sha256": "4522c9ea3b9e3777e4d660c8f8cc0317ad02092b4a5ad1e9ef7ba0ffe34bbc79"
+          },
+          {
+            "bytes": 6732,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/internal/owned-values.h",
+            "sha256": "2f7267faee9ae13b4f02c6b24f81a4f20e96cc44278e48ae90d87450b13e3818"
+          },
+          {
+            "bytes": 401138,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/src/owned_aggregates-php.c",
+            "sha256": "46c072ea47a8e2808145d6ac81f9a8f012e1158cca8f46b13d63131a4080bfdf"
+          },
+          {
+            "bytes": 393014,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/src/owned_aggregates.c",
+            "sha256": "79d9bc1e073fa16e3ff86facd6e22d44fa66bb9a4f340baa8987bed70a7a3a3c"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1668,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/artifacts.json",
+            "sha256": "19f7e3f81455ddaa809dd9a608e69dcf4fc74af658e63f1306376e579ba52578"
+          },
+          {
+            "bytes": 80177,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/binding-ir.json",
+            "sha256": "ca87415b173710b6de76b32e0f17393abc09c4d4a73bb49cd193db6faf224652"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/callbacks.c",
+            "sha256": "1aaa5689267e6e279fff2e3b0ffbb90cb5315dc2131a3c226b47a660d5146ccd"
+          },
+          {
+            "bytes": 10974,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/component.h",
+            "sha256": "1f282ba11d6aa3cd58caceff8aa17505bd4b2b51691fb282c3792a7104c88973"
+          },
+          {
+            "bytes": 36431,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/generated.lean",
+            "sha256": "3766b4673233f3ce3d619df49d6cbce62e5449fa8978ea3a65516d33ad4f0d9f"
+          },
+          {
+            "bytes": 298080,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/metadata.json",
+            "sha256": "ed64b80a956177e6f8bd726132ef02f8ca0d7f0ab17d7aef803f93d3e5040d25"
+          },
+          {
+            "bytes": 416136,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/model.json",
+            "sha256": "4624d73a5743cff4e41bba3a63d67c7dcb59c05e69fd96405e03bea0238ba13d"
+          },
+          {
+            "bytes": 92499,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/native-component.json",
+            "sha256": "a79cf92fb4c98c3cd748a337bafd0c320e1647d743d2522649ce7f32892d4630"
+          },
+          {
+            "bytes": 9682,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/native-php-adapter.json",
+            "sha256": "57177cc05c80751e0e2bf866325639439ad432f001220025dc200543315fe51c"
+          },
+          {
+            "bytes": 95947,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/package-receipt.json",
+            "sha256": "499394d5f3e12c7440b7d61650ed698d4223f0ab5735f0f6e2f594617a9e6e73"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 9160,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1875,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/source-notices.json",
+            "sha256": "62da28c2a0852b3df23cd6b17e3bce071f4a38253e27c99d84aa501a32dc669a"
+          },
+          {
+            "bytes": 159000,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "5a8ddad792d5ea65f45a1c9fdcb2f3feca16dc17fab88357b9095637d259fab8"
+          },
+          {
+            "bytes": 700128,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/libgmp-lean-bridge.so.10",
+            "sha256": "21b3dd6d43649598389b1b18f2054877da5a4f5dc422cecab80825f66d149a03"
+          },
+          {
+            "bytes": 22024,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 246472,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/libowned_aggregates_php.so",
+            "sha256": "6d43a30bae8c9bfdb7d2ef677ec48799a810cfc4b8270d2377bc1c51765fabc3"
+          },
+          {
+            "bytes": 3977,
+            "mode": 420,
+            "path": "packages/php-native/composer/README.md",
+            "sha256": "602d108ab5b6a8f34f5d1360839186b8112636a312d8153ad1728e161e740a09"
+          },
+          {
+            "bytes": 25469,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Api.php",
+            "sha256": "cd05335e3f40ec0c38122b5800c38fff4691ad7e6c5fa195966761a616e54dfd"
+          },
+          {
+            "bytes": 3819,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/GraphTypes.php",
+            "sha256": "9182a2dbbf2734028148dfddcd7bba472ff2e3f7d237c9cc69c9c10f6a718cbb"
+          },
+          {
+            "bytes": 3668,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/OwnedAssets.php",
+            "sha256": "e6974d3de49f085510405fca4a888732e238debd4b9e6a46ebde4ec39b61ca35"
+          },
+          {
+            "bytes": 4198,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/OwnedBootstrap.php",
+            "sha256": "a8e7a2a9003ee5ef835562ea235387fdd2c644f50eb616b61cb509f510771ab3"
+          },
+          {
+            "bytes": 18343,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/OwnedCalls.php",
+            "sha256": "420039ade0090c2aeaabc558aa659d6a6a2c8b2583b02fcdc517d6194844acea"
+          },
+          {
+            "bytes": 59772,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/OwnedCallTypes.php",
+            "sha256": "3513f8bb7bc1ddbb721a41a355951b7cf8525a4104ed97c682945867174de340"
+          },
+          {
+            "bytes": 20119,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/OwnedConversions.php",
+            "sha256": "dc70a75c408270d3cf42f050cc8d1b910f653e23a0552361c011b74508821975"
+          },
+          {
+            "bytes": 52066,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/OwnedNativeTypes.php",
+            "sha256": "24043ffbed5a8548b1d31db172bb6c33b53476c689d1fb0c77ac686976eee273"
+          },
+          {
+            "bytes": 14102,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/OwnedRuntime.php",
+            "sha256": "1231819c9aba123fbebc2d5290c9b5465705b4ff5ff3bc5f8f34e95316d57f0e"
+          },
+          {
+            "bytes": 4336,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/Runtime.php",
+            "sha256": "057d6f64a05c18766d6b10663de7aeb70714818ce06f96c74d3f3894644dfc14"
+          },
+          {
+            "bytes": 14790,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/Values.php",
+            "sha256": "3803419b12da5c8fe623b3d25bde774bd16fefef308967d027761311b71ced60"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 92,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 128818,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "f9c8c0d1201f2fd5eca957d1908eeccef34acd087b8dfcf1d8d71f2c8bf62e6b",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 92,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 127021,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "f9c8c0d1201f2fd5eca957d1908eeccef34acd087b8dfcf1d8d71f2c8bf62e6b",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "4bbf62c7f44c8776497fe705ebc7156383352d09296e64fa92ff9a6eff4d4388",
+          "inventorySha256": "609bb48197fd0c4975875ed052e2b14e45040651801d3f1782b2b29225c6e560"
+        },
+        "createdAt": "2026-12-23T18:18:37.085Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "a6e1b0db07157301f58173a8d04460d6f791551a",
+          "tree": "0b436586b9cc87d2f2cd29fc56fdcb726d183020"
+        },
+        "targets": [
+          "php-native"
+        ]
+      }
+    },
+    "reviewed/callbacksubtypes": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine-managed"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "20ccaac38664dfed7aa50bf0754b8c1b1ea7f4982206e102111cb1d05417c8b1"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "506d23f8f2efd7f88709fb16370daf250e9613cbbd84d972527175b63c55edf2"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "a87ab38eadbfc37125ec16a03b6a2cb7c278a2e295328d8b15f2beaa657eb677"
+        },
+        "targets": [
+          "php-native"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "callbacksubtypes@1.0.0",
+          "name": "callbacksubtypes",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 50174064,
+                "path": "archives/example-callbacksubtypes-1.0.0-linux-x86_64.zip",
+                "sha256": "fc68cf0081d28d097c69701e11e9e46b0faf18e178c0e15652ba2777147c97d0"
+              }
+            ],
+            "ecosystem": "composer",
+            "name": "example/callbacksubtypes",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "php-native",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "0979a3dee9d5fd93698f5ee81157e5ea438f40b88364ed5161e02a5e4f86c946",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "a87ab38eadbfc37125ec16a03b6a2cb7c278a2e295328d8b15f2beaa657eb677"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 50174064,
+            "mode": 420,
+            "path": "archives/example-callbacksubtypes-1.0.0-linux-x86_64.zip",
+            "sha256": "fc68cf0081d28d097c69701e11e9e46b0faf18e178c0e15652ba2777147c97d0"
+          },
+          {
+            "bytes": 776,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "4176407fd03aecb74084a8031c14188dc8c1b2ba243590a3e8b6e031b7a0ee1d"
+          },
+          {
+            "bytes": 2036,
+            "mode": 420,
+            "path": "native/c-binding/include/detail/callbacksubtypes-callable-borrows.h",
+            "sha256": "ed66961aa16475aad2ab4fb17ddea089bca013855a4349475de277c405752891"
+          },
+          {
+            "bytes": 4093,
+            "mode": 420,
+            "path": "native/c-binding/include/detail/callbacksubtypes-graph-types.h",
+            "sha256": "559dbdfd57b5fe968e40a77d9210ee495ce02f7ccb5f584bb21c9b16e5c9f492"
+          },
+          {
+            "bytes": 2663,
+            "mode": 420,
+            "path": "native/c-binding/include/detail/callbacksubtypes-graph.h",
+            "sha256": "6dd8995c05dd1aa81e4c84e593fdc50099987b1a07bd6352d252c6c5ee005a11"
+          },
+          {
+            "bytes": 61024,
+            "mode": 493,
+            "path": "native/c-binding/lib/libcallbacksubtypes.so",
+            "sha256": "0780cf5a37ffed2a7c26de32ac1cedfe38d289942da581af8b9a738468e77d79"
+          },
+          {
+            "bytes": 1444,
+            "mode": 420,
+            "path": "native/c-binding/native-c-adapter.json",
+            "sha256": "d7efb8383445b6dfb9d9fa39bc94d12b7c05c869e9a7c16e071f23b14873818a"
+          },
+          {
+            "bytes": 70999,
+            "mode": 420,
+            "path": "native/c-binding/src/native.c",
+            "sha256": "7da4ae8a767de9c8509efe9196d91182c974fadfdc0019f2debc1661056150ed"
+          },
+          {
+            "bytes": 473,
+            "mode": 420,
+            "path": "native/c-binding/src/php-graph-clear.c",
+            "sha256": "42d43685aa7402a3abc98b89c4ed11fcbd8f3a8178d4c66378ac081716f42a6c"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1534,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "036b109147d41e017cbd7c8720e4184b3c9bd6a4ce9c9024fda2b5362020ad32"
+          },
+          {
+            "bytes": 32686,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "02ce2c7d5b660bfe3a6eea471df831ad695bb69342d933c1a206303c24d44854"
+          },
+          {
+            "bytes": 4400,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "72c97ea1b5ce9b7bb905000ee829a67bceed440b6e2fe7adb69273de85d6be7e"
+          },
+          {
+            "bytes": 18238,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "7cac02ede2441d41f0976b1e9bc44a901f52c368388604a0e5dc68c1d8349990"
+          },
+          {
+            "bytes": 114480,
+            "mode": 493,
+            "path": "native/component/libcomponent_730462696d8af341b48a.so",
+            "sha256": "e6ae929813b881e5f237ac0a06fed9e17d957b409a2c48d7287e37e2c3f26c29"
+          },
+          {
+            "bytes": 31286,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "137216699c407c2c0d6768d31eda06e61616a56cd4fd3d9a639976900067a30e"
+          },
+          {
+            "bytes": 103546,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "2748ff9637da68ae99c9eaf039bae31a041f3308e17778bd1835e445070b8d80"
+          },
+          {
+            "bytes": 40920,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "17d8f111becba060161e648e442ec6934cc5b170eb8c017153795f5781845560"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 2042,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "650b13eb198223b8de32d97b6c5b467207c0b638358a68f91635973ccc0f05ac"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 1115,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "d6afb2f0deb1de62ca3bc1af54fa5b293bc92dc88859edc94d132f5e97a66250"
+          },
+          {
+            "bytes": 1160,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "506d23f8f2efd7f88709fb16370daf250e9613cbbd84d972527175b63c55edf2"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "5f7a8bdc384cf675d14c6c486ea2daa2080cd348e3d5dbbdf9ac26a605b330a4"
+          },
+          {
+            "bytes": 3994,
+            "mode": 420,
+            "path": "packages/php-native/composer/binding-manifest.json",
+            "sha256": "9a82e3d83456bb0788938967c9694952051d081929fb38f5b8685f0b5f67c1b7"
+          },
+          {
+            "bytes": 550,
+            "mode": 420,
+            "path": "packages/php-native/composer/composer.json",
+            "sha256": "548be234cea622a8643c39fa58d8440bb78e6947a57d008325d364e1e13fecc1"
+          },
+          {
+            "bytes": 2036,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/include/detail/callbacksubtypes-callable-borrows.h",
+            "sha256": "ed66961aa16475aad2ab4fb17ddea089bca013855a4349475de277c405752891"
+          },
+          {
+            "bytes": 4093,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/include/detail/callbacksubtypes-graph-types.h",
+            "sha256": "559dbdfd57b5fe968e40a77d9210ee495ce02f7ccb5f584bb21c9b16e5c9f492"
+          },
+          {
+            "bytes": 2663,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/include/detail/callbacksubtypes-graph.h",
+            "sha256": "6dd8995c05dd1aa81e4c84e593fdc50099987b1a07bd6352d252c6c5ee005a11"
+          },
+          {
+            "bytes": 70999,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/src/native.c",
+            "sha256": "7da4ae8a767de9c8509efe9196d91182c974fadfdc0019f2debc1661056150ed"
+          },
+          {
+            "bytes": 473,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/src/php-graph-clear.c",
+            "sha256": "42d43685aa7402a3abc98b89c4ed11fcbd8f3a8178d4c66378ac081716f42a6c"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1534,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/artifacts.json",
+            "sha256": "036b109147d41e017cbd7c8720e4184b3c9bd6a4ce9c9024fda2b5362020ad32"
+          },
+          {
+            "bytes": 32686,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/binding-ir.json",
+            "sha256": "02ce2c7d5b660bfe3a6eea471df831ad695bb69342d933c1a206303c24d44854"
+          },
+          {
+            "bytes": 4400,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/component.h",
+            "sha256": "72c97ea1b5ce9b7bb905000ee829a67bceed440b6e2fe7adb69273de85d6be7e"
+          },
+          {
+            "bytes": 18238,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/generated.lean",
+            "sha256": "7cac02ede2441d41f0976b1e9bc44a901f52c368388604a0e5dc68c1d8349990"
+          },
+          {
+            "bytes": 31286,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/metadata.json",
+            "sha256": "137216699c407c2c0d6768d31eda06e61616a56cd4fd3d9a639976900067a30e"
+          },
+          {
+            "bytes": 103546,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/model.json",
+            "sha256": "2748ff9637da68ae99c9eaf039bae31a041f3308e17778bd1835e445070b8d80"
+          },
+          {
+            "bytes": 40920,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/native-component.json",
+            "sha256": "17d8f111becba060161e648e442ec6934cc5b170eb8c017153795f5781845560"
+          },
+          {
+            "bytes": 1444,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/native-c-adapter.json",
+            "sha256": "d7efb8383445b6dfb9d9fa39bc94d12b7c05c869e9a7c16e071f23b14873818a"
+          },
+          {
+            "bytes": 45326,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/package-receipt.json",
+            "sha256": "94b434d24676433461d5d3431de89c69d7e1fbd82e2ac92ff585c22a87c43f43"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 9160,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 2042,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/source-notices.json",
+            "sha256": "650b13eb198223b8de32d97b6c5b467207c0b638358a68f91635973ccc0f05ac"
+          },
+          {
+            "bytes": 61024,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/libcallbacksubtypes.so",
+            "sha256": "0780cf5a37ffed2a7c26de32ac1cedfe38d289942da581af8b9a738468e77d79"
+          },
+          {
+            "bytes": 114480,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/libcomponent_730462696d8af341b48a.so",
+            "sha256": "e6ae929813b881e5f237ac0a06fed9e17d957b409a2c48d7287e37e2c3f26c29"
+          },
+          {
+            "bytes": 22024,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1924,
+            "mode": 420,
+            "path": "packages/php-native/composer/README.md",
+            "sha256": "e305aa5bb1a9811b057e1aef07061b8ec1773625371e3edafb580c78d39345a3"
+          },
+          {
+            "bytes": 21202,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Api.php",
+            "sha256": "ecc7e874ff5e02258eecbace7dd9d23d15bb0bc1aa262ddb50fc9bf70ca2c47d"
+          },
+          {
+            "bytes": 18096,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/CallableRuntime.php",
+            "sha256": "a7ea78b90a3cc31f6ed586b964b3e7de64021eeef1de4414bcdad8dca15b8009"
+          },
+          {
+            "bytes": 3248,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/CallableTypes.php",
+            "sha256": "0a7d128d93b402b8656bd592dfb5ca55f9bd65c6cbd38b11cffa3c17174eef83"
+          },
+          {
+            "bytes": 21454,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/GraphNative.php",
+            "sha256": "b31312328b51bd8c4946db7b8ebfbf776f0db34aa81c007f215cd92744cb29ef"
+          },
+          {
+            "bytes": 3360,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/GraphNativeTypes.php",
+            "sha256": "e7e004f2d7dee00dbd9fce2f17b3839379352f60b3698a0fb63ca1f0e9eeba4e"
+          },
+          {
+            "bytes": 949,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/GraphTypes.php",
+            "sha256": "24a19ab890438c8ab78e7c79874f276098cbe8920a4edb0925db670896436dc7"
+          },
+          {
+            "bytes": 4820,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/Native.php",
+            "sha256": "63a6e6d2fff09af3a8a96bae249704ee2cfdacc555abbdd20b003137c020adef"
+          },
+          {
+            "bytes": 4336,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/Runtime.php",
+            "sha256": "057d6f64a05c18766d6b10663de7aeb70714818ce06f96c74d3f3894644dfc14"
+          },
+          {
+            "bytes": 10547,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/Values.php",
+            "sha256": "331a0b45526c9beeb8e2928c084181efc2d71087f15f997d150332d78d85de98"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 70,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 61330,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "506d23f8f2efd7f88709fb16370daf250e9613cbbd84d972527175b63c55edf2",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 70,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 60967,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "506d23f8f2efd7f88709fb16370daf250e9613cbbd84d972527175b63c55edf2",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "8fadc89b9aa323b5bf9854fcc54f8fc6ab52c4dc23a165246863084400497f47",
+          "inventorySha256": "625248f30332987a23dd4f7cdabfe9a794c14309bcd04e3b9b2f640e84b24cda"
+        },
+        "createdAt": "2026-12-23T18:16:28.987Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "018861179e30c35c17943a3b284c8d5425ea10f7",
+          "tree": "18c740a0f7ee86ac7ea728c877451beb02e8d421"
+        },
+        "targets": [
+          "php-native"
+        ]
+      }
+    },
+    "reviewed/intervals": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine-managed"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "11b7c11e87be129edec05cc6be801bcaad3ff69d7e550b5d5ba17cbd69211f23"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "ff3cd2619ee5c90cbe5e2e614fa40c11bb5152c167ec23adf414e070a4332e4f"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "0897100e9beb48279da747e8471e630effa995007ff5dec7ad79ce3b9c54c863"
+        },
+        "targets": [
+          "php-native"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "intervals@1.0.0",
+          "name": "intervals",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 50110088,
+                "path": "archives/example-intervals-1.0.0-linux-x86_64.zip",
+                "sha256": "169fd9a3007443486064ef8b6618545553aef3f1f4f87ac7d6fa78e299652f61"
+              }
+            ],
+            "ecosystem": "composer",
+            "name": "example/intervals",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "php-native",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "7cf80193688057969cf77c378d13f9af8cc16787e2c6df61c3040caa21540ead",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "0897100e9beb48279da747e8471e630effa995007ff5dec7ad79ce3b9c54c863"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 50110088,
+            "mode": 420,
+            "path": "archives/example-intervals-1.0.0-linux-x86_64.zip",
+            "sha256": "169fd9a3007443486064ef8b6618545553aef3f1f4f87ac7d6fa78e299652f61"
+          },
+          {
+            "bytes": 776,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "175e8ab0657bfccd14dd529519077224f3ee1b2af69c24116c4e8c350934eceb"
+          },
+          {
+            "bytes": 559,
+            "mode": 420,
+            "path": "native/c-binding/binding-manifest.json",
+            "sha256": "97f2ab24e1910b3992beb6ab2bd503055da1ebe11eeddc6751cf863e79473bc8"
+          },
+          {
+            "bytes": 3247,
+            "mode": 420,
+            "path": "native/c-binding/include/intervals.h",
+            "sha256": "b85fc57abae5abeee1fd8f825a87ef5476d4478849f3593123e30769dae62d0a"
+          },
+          {
+            "bytes": 763,
+            "mode": 420,
+            "path": "native/c-binding/internal/intervals_runtime.h",
+            "sha256": "900c43a4f694414886b0d92f80afb85b101ae1de6a8f36ff0fc5f1458e1f38a6"
+          },
+          {
+            "bytes": 30632,
+            "mode": 493,
+            "path": "native/c-binding/lib/libintervals.so",
+            "sha256": "ad8950d229c235e91e0c3321723a69d273aaa630bcd83ef4bff261dc8dd0e528"
+          },
+          {
+            "bytes": 1351,
+            "mode": 420,
+            "path": "native/c-binding/native-c-adapter.json",
+            "sha256": "46a966b4e6f9a457b800d45c1aa089439f452d54c30f46f0d61ffeac0704a4d1"
+          },
+          {
+            "bytes": 911,
+            "mode": 420,
+            "path": "native/c-binding/README.md",
+            "sha256": "425ac1c06ca010c78f664200427f8542c2ae2bb6a6fe477437c9d0e7c9d41ac9"
+          },
+          {
+            "bytes": 5144,
+            "mode": 420,
+            "path": "native/c-binding/src/intervals.c",
+            "sha256": "fdf78c3547a05945c64efd0507a3ea175cbccfa4dd500ce70712f87df2b944b0"
+          },
+          {
+            "bytes": 19635,
+            "mode": 420,
+            "path": "native/c-binding/src/native.c",
+            "sha256": "207f12dcf0be48d44336ee1ef62856ad6a49f507ef466cdf5db389a745c97809"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1530,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "bbbe43430dd518a010508da0e8aff1a517852e8dd75d61d80d50e7cbe93d09eb"
+          },
+          {
+            "bytes": 15930,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "60fe793580ffca43b5e38c37e770cc8d30a2c52266796c4849c89725ea0f0402"
+          },
+          {
+            "bytes": 730,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "7955bdb44373b80a271b8ce76f4a8a7f6e8e96569e862d603779c7de120068ca"
+          },
+          {
+            "bytes": 3010,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "49c04255d4f08ef6edfa31552e82a6a82c320bfa629eb439a6b3397c8f36a099"
+          },
+          {
+            "bytes": 36200,
+            "mode": 493,
+            "path": "native/component/libcomponent_125ea9647be354c45560.so",
+            "sha256": "e6a36b65fd9e72851341db863a38d1076ab29ea6d40bf0bebb8233744232f628"
+          },
+          {
+            "bytes": 33715,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "27439d1ed0d35d10e831ef843930e6f275a3ac059f23e56aca43f0509c059e55"
+          },
+          {
+            "bytes": 45422,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "656de9a6e133a0159ec321c98102ec9cc681981350642f10f85a4fca33ac36d9"
+          },
+          {
+            "bytes": 17055,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "8ddd4057c457fd8f1cce49a184f78f1884c308fdcf239874e9f4dc9cb20a3457"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1873,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "9182fe547319c3b376e1e5dfbce9a4961cce9c83b992ca9a1d2207254e8be946"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 1080,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "ec5c4d03efdafe0ec63e59f36842342de176a09cf06113d968691ef5e6b014ef"
+          },
+          {
+            "bytes": 1132,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "ff3cd2619ee5c90cbe5e2e614fa40c11bb5152c167ec23adf414e070a4332e4f"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "e80b0ec0f29ea2ace16e337ee2a0fba77d91d08e32f8d83ff38224b05abdd392"
+          },
+          {
+            "bytes": 1092,
+            "mode": 420,
+            "path": "packages/php-native/composer/binding-manifest.json",
+            "sha256": "b9ad5caeb359533521aad271718912b5b0920385d0b29df3668dd126cf0f69bc"
+          },
+          {
+            "bytes": 556,
+            "mode": 420,
+            "path": "packages/php-native/composer/composer.json",
+            "sha256": "6e28a77f52c320f9af1f309cc9c83231e205a6800e97a69b194f15b1261d7095"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1530,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/artifacts.json",
+            "sha256": "bbbe43430dd518a010508da0e8aff1a517852e8dd75d61d80d50e7cbe93d09eb"
+          },
+          {
+            "bytes": 15930,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/binding-ir.json",
+            "sha256": "60fe793580ffca43b5e38c37e770cc8d30a2c52266796c4849c89725ea0f0402"
+          },
+          {
+            "bytes": 730,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/component.h",
+            "sha256": "7955bdb44373b80a271b8ce76f4a8a7f6e8e96569e862d603779c7de120068ca"
+          },
+          {
+            "bytes": 3010,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/generated.lean",
+            "sha256": "49c04255d4f08ef6edfa31552e82a6a82c320bfa629eb439a6b3397c8f36a099"
+          },
+          {
+            "bytes": 33715,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/metadata.json",
+            "sha256": "27439d1ed0d35d10e831ef843930e6f275a3ac059f23e56aca43f0509c059e55"
+          },
+          {
+            "bytes": 45422,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/model.json",
+            "sha256": "656de9a6e133a0159ec321c98102ec9cc681981350642f10f85a4fca33ac36d9"
+          },
+          {
+            "bytes": 17055,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/native-component.json",
+            "sha256": "8ddd4057c457fd8f1cce49a184f78f1884c308fdcf239874e9f4dc9cb20a3457"
+          },
+          {
+            "bytes": 3247,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/include/intervals.h",
+            "sha256": "b85fc57abae5abeee1fd8f825a87ef5476d4478849f3593123e30769dae62d0a"
+          },
+          {
+            "bytes": 1351,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/native-c-adapter.json",
+            "sha256": "46a966b4e6f9a457b800d45c1aa089439f452d54c30f46f0d61ffeac0704a4d1"
+          },
+          {
+            "bytes": 20378,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/package-receipt.json",
+            "sha256": "40fd110db4f7605ee77166ef90394231fad44332a7ae9e89a6b086c906318ddb"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 9160,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1873,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/source-notices.json",
+            "sha256": "9182fe547319c3b376e1e5dfbce9a4961cce9c83b992ca9a1d2207254e8be946"
+          },
+          {
+            "bytes": 36200,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/libcomponent_125ea9647be354c45560.so",
+            "sha256": "e6a36b65fd9e72851341db863a38d1076ab29ea6d40bf0bebb8233744232f628"
+          },
+          {
+            "bytes": 30632,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/libintervals.so",
+            "sha256": "ad8950d229c235e91e0c3321723a69d273aaa630bcd83ef4bff261dc8dd0e528"
+          },
+          {
+            "bytes": 22024,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 4410,
+            "mode": 420,
+            "path": "packages/php-native/composer/README.md",
+            "sha256": "9085b760eb8e925b700356e4514e5e9cbdc080ecf10714e129a623f92691c2e4"
+          },
+          {
+            "bytes": 6531,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Api.php",
+            "sha256": "0a3472d4316b0551c56a980630fb03cb857f10676fa3fd3f6ca8e0ead0613c47"
+          },
+          {
+            "bytes": 28082,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/Native.php",
+            "sha256": "52f9cdbb07cf5774fc77fc39ad75b20e154d82c1d882e35eda5e1629ac354393"
+          },
+          {
+            "bytes": 4336,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/Runtime.php",
+            "sha256": "057d6f64a05c18766d6b10663de7aeb70714818ce06f96c74d3f3894644dfc14"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 61,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 60401,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "ff3cd2619ee5c90cbe5e2e614fa40c11bb5152c167ec23adf414e070a4332e4f",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 61,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 59545,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "ff3cd2619ee5c90cbe5e2e614fa40c11bb5152c167ec23adf414e070a4332e4f",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "1d89e1aa0b66d3efbbc87571230cd51d76cd95c9e27c77dedd351556f1616542",
+          "inventorySha256": "76f47d352f19facb346f6153f2c5d2a810807cad7d61c08bfb7db51a0f351c17"
+        },
+        "createdAt": "2026-12-23T18:14:23.761Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "ecf37a5641fc55ef9a7814c808b504c24a46102e",
+          "tree": "61d9d65e9fda8bea5c4f8a5cd3fbf12b63e6eca0"
+        },
+        "targets": [
+          "php-native"
+        ]
+      }
+    },
+    "reviewed/transfer": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine-managed"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "cdae1add4a148f04345a0daef4edcd68533cc83c4390b56ff0cd3687869aac81"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "672190a751b341ed26d6767e1c5f7f06f4268c7f79f9a8f2192a7b61a2f4d692"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "500bbaff4858135d6900096993ad89e3c67523fcf15aa03db9269bd8e2ea7f1f"
+        },
+        "targets": [
+          "php-native"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "owned-aggregates@1.0.0",
+          "name": "owned-aggregates",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 52873613,
+                "path": "archives/example-transfer-1.0.0-linux-x86_64.zip",
+                "sha256": "1baf845c9c526d1ecaef6183bfa4ae87ba4cf12fb85c0b32c1d77f4d0db79d2c"
+              }
+            ],
+            "ecosystem": "composer",
+            "name": "example/transfer",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "php-native",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "512ea43d8fa1aa415530ffca072f995331a843e034def4e7e8646744bc8e9560",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "500bbaff4858135d6900096993ad89e3c67523fcf15aa03db9269bd8e2ea7f1f"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 52873613,
+            "mode": 420,
+            "path": "archives/example-transfer-1.0.0-linux-x86_64.zip",
+            "sha256": "1baf845c9c526d1ecaef6183bfa4ae87ba4cf12fb85c0b32c1d77f4d0db79d2c"
+          },
+          {
+            "bytes": 776,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "5965be90c3f74280bfe540fc10811dfc6a461f0e07624685187b8a4f2c2a4946"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1669,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "677f7927c1a229942725ddbea1ced47f319870193ac3e91d1348a87aeb8960b5"
+          },
+          {
+            "bytes": 87800,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "1f354fc71af1534eaa6289bb835980f6ece6a96dcb6a31798365aeed71a72ab2"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "native/component/callbacks.c",
+            "sha256": "2d9dd7cef29f3a91190560d06fad14288a2265e280855963f797f5488e0148c5"
+          },
+          {
+            "bytes": 15331,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "357ad4b2821d1703e7d65c3d7bf9446789d51296713d6b44c5e16e162b132d94"
+          },
+          {
+            "bytes": 49531,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "c6bdaf6d6dcd9133a986b3dc7b32ef5c9d721ca48c163be6d23ff19bee65819f"
+          },
+          {
+            "bytes": 181408,
+            "mode": 493,
+            "path": "native/component/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "b8e994d18802b9ce69a316248ee63c7a75dd3ab0b6c0b3465acc1fade24c8eef"
+          },
+          {
+            "bytes": 364485,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "6354b228f8727e5d47e11b92db7ddd47b1bea541d4cb2441e885f5c12de6a7bc"
+          },
+          {
+            "bytes": 491433,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "ba49131d462c4adc8dbe8a03b28b13a0040dbd843c72ce2467fc17edc4cb6c75"
+          },
+          {
+            "bytes": 101030,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "9df1ea55635c18fc3071b262e4239e33cc28ae1b6b3e30e930f974e33a9203bc"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1877,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "6b0fa38cac16401cba8cb16d968183b0787fd706dc924aa2d5457668d778b6fc"
+          },
+          {
+            "bytes": 84343,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/include/gmp.h",
+            "sha256": "e2077aa325d47013d92ea21613beb0e2fb3800ff2f2a2ec2af4cd772afdc094b"
+          },
+          {
+            "bytes": 700128,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/lib/libgmp-lean-bridge.so.10",
+            "sha256": "21b3dd6d43649598389b1b18f2054877da5a4f5dc422cecab80825f66d149a03"
+          },
+          {
+            "bytes": 1741,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/share/lean-bridge/gmp.json",
+            "sha256": "9a387b4cc446c63648e83fed5afb4d4bf4329a79e9c5d29315aaa8a1009ed319"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "native/owned-php-binding/gmp/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 47765,
+            "mode": 420,
+            "path": "native/owned-php-binding/include/owned_aggregates.h",
+            "sha256": "9a045be4c6aba76687e33a45b783ca90bf3469ea341c007fcdf4d3a1cbd2685a"
+          },
+          {
+            "bytes": 15331,
+            "mode": 420,
+            "path": "native/owned-php-binding/internal/carriers.h",
+            "sha256": "357ad4b2821d1703e7d65c3d7bf9446789d51296713d6b44c5e16e162b132d94"
+          },
+          {
+            "bytes": 13950,
+            "mode": 420,
+            "path": "native/owned-php-binding/internal/owned-leases.h",
+            "sha256": "90b6923b6bd196e8ca552c33dd40498bdad0a501197d6ba927b87ce6a5196e58"
+          },
+          {
+            "bytes": 9291,
+            "mode": 420,
+            "path": "native/owned-php-binding/internal/owned-values.h",
+            "sha256": "0f294c140ac34cee4f9bf22ce43fff22071e7ffad4de64a75fb09f8329fb3eb4"
+          },
+          {
+            "bytes": 301960,
+            "mode": 493,
+            "path": "native/owned-php-binding/lib/libowned_aggregates_php.so",
+            "sha256": "82a6d0e5d8982529b714dce0c8f0f55aec3a861a3cf07051ca278c0d85a93294"
+          },
+          {
+            "bytes": 8939,
+            "mode": 420,
+            "path": "native/owned-php-binding/native-php-adapter.json",
+            "sha256": "082856340627f2e179402314af9975a1b35fe3259fac23faddb46f5c0fbcd599"
+          },
+          {
+            "bytes": 487196,
+            "mode": 420,
+            "path": "native/owned-php-binding/src/owned_aggregates-php.c",
+            "sha256": "80bc3782c6b137311bf0c9ddeedd26d0f7e13ded730f0408adae7b460d1373ac"
+          },
+          {
+            "bytes": 479713,
+            "mode": 420,
+            "path": "native/owned-php-binding/src/owned_aggregates.c",
+            "sha256": "5dac187b04112dbcb77aae5f613495fc2138e7acc005f531380a1f93f4831385"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 1095,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "06d7c4732100eea67cd5c9ff359312a8699e40b8f744eb15562223e90f19a775"
+          },
+          {
+            "bytes": 1144,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "672190a751b341ed26d6767e1c5f7f06f4268c7f79f9a8f2192a7b61a2f4d692"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "2834a31ab2806903fe488346c6f22c55f620a6e232eb8615ca3285e78b1a89f0"
+          },
+          {
+            "bytes": 10610,
+            "mode": 420,
+            "path": "packages/php-native/composer/binding-manifest.json",
+            "sha256": "1c812cd22ff9a1c9f9629cc7e0d8d3d79f23629eb80b992122a666f107ae4538"
+          },
+          {
+            "bytes": 555,
+            "mode": 420,
+            "path": "packages/php-native/composer/composer.json",
+            "sha256": "72f920c2e4be0d7808d592e5c4221145b39e6493dc0a36e2e2de13ef91462456"
+          },
+          {
+            "bytes": 84343,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/gmp/include/gmp.h",
+            "sha256": "e2077aa325d47013d92ea21613beb0e2fb3800ff2f2a2ec2af4cd772afdc094b"
+          },
+          {
+            "bytes": 1741,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/gmp/share/lean-bridge/gmp.json",
+            "sha256": "9a387b4cc446c63648e83fed5afb4d4bf4329a79e9c5d29315aaa8a1009ed319"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/gmp/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/gmp/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 47765,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/include/owned_aggregates.h",
+            "sha256": "9a045be4c6aba76687e33a45b783ca90bf3469ea341c007fcdf4d3a1cbd2685a"
+          },
+          {
+            "bytes": 15331,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/internal/carriers.h",
+            "sha256": "357ad4b2821d1703e7d65c3d7bf9446789d51296713d6b44c5e16e162b132d94"
+          },
+          {
+            "bytes": 13950,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/internal/owned-leases.h",
+            "sha256": "90b6923b6bd196e8ca552c33dd40498bdad0a501197d6ba927b87ce6a5196e58"
+          },
+          {
+            "bytes": 9291,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/internal/owned-values.h",
+            "sha256": "0f294c140ac34cee4f9bf22ce43fff22071e7ffad4de64a75fb09f8329fb3eb4"
+          },
+          {
+            "bytes": 487196,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/src/owned_aggregates-php.c",
+            "sha256": "80bc3782c6b137311bf0c9ddeedd26d0f7e13ded730f0408adae7b460d1373ac"
+          },
+          {
+            "bytes": 479713,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/adapter/src/owned_aggregates.c",
+            "sha256": "5dac187b04112dbcb77aae5f613495fc2138e7acc005f531380a1f93f4831385"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1669,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/artifacts.json",
+            "sha256": "677f7927c1a229942725ddbea1ced47f319870193ac3e91d1348a87aeb8960b5"
+          },
+          {
+            "bytes": 87800,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/binding-ir.json",
+            "sha256": "1f354fc71af1534eaa6289bb835980f6ece6a96dcb6a31798365aeed71a72ab2"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/callbacks.c",
+            "sha256": "2d9dd7cef29f3a91190560d06fad14288a2265e280855963f797f5488e0148c5"
+          },
+          {
+            "bytes": 15331,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/component.h",
+            "sha256": "357ad4b2821d1703e7d65c3d7bf9446789d51296713d6b44c5e16e162b132d94"
+          },
+          {
+            "bytes": 49531,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/generated.lean",
+            "sha256": "c6bdaf6d6dcd9133a986b3dc7b32ef5c9d721ca48c163be6d23ff19bee65819f"
+          },
+          {
+            "bytes": 364485,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/metadata.json",
+            "sha256": "6354b228f8727e5d47e11b92db7ddd47b1bea541d4cb2441e885f5c12de6a7bc"
+          },
+          {
+            "bytes": 491433,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/model.json",
+            "sha256": "ba49131d462c4adc8dbe8a03b28b13a0040dbd843c72ce2467fc17edc4cb6c75"
+          },
+          {
+            "bytes": 101030,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/component/native-component.json",
+            "sha256": "9df1ea55635c18fc3071b262e4239e33cc28ae1b6b3e30e930f974e33a9203bc"
+          },
+          {
+            "bytes": 8939,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/native-php-adapter.json",
+            "sha256": "082856340627f2e179402314af9975a1b35fe3259fac23faddb46f5c0fbcd599"
+          },
+          {
+            "bytes": 104213,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/package-receipt.json",
+            "sha256": "b7c023dae579554ed9d0a5172ec0dbae742ecc2128134db8d87c8e088506bf6a"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/php-native/composer/lean-bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 9160,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1877,
+            "mode": 420,
+            "path": "packages/php-native/composer/licenses/source-notices.json",
+            "sha256": "6b0fa38cac16401cba8cb16d968183b0787fd706dc924aa2d5457668d778b6fc"
+          },
+          {
+            "bytes": 181408,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "b8e994d18802b9ce69a316248ee63c7a75dd3ab0b6c0b3465acc1fade24c8eef"
+          },
+          {
+            "bytes": 700128,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/libgmp-lean-bridge.so.10",
+            "sha256": "21b3dd6d43649598389b1b18f2054877da5a4f5dc422cecab80825f66d149a03"
+          },
+          {
+            "bytes": 22024,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 301960,
+            "mode": 420,
+            "path": "packages/php-native/composer/native/linux-x64/libowned_aggregates_php.so",
+            "sha256": "82a6d0e5d8982529b714dce0c8f0f55aec3a861a3cf07051ca278c0d85a93294"
+          },
+          {
+            "bytes": 3419,
+            "mode": 420,
+            "path": "packages/php-native/composer/README.md",
+            "sha256": "ee848192c25822193d7fe0df2b33e4598041bbe85448cf3a90425815eb5ede6e"
+          },
+          {
+            "bytes": 26554,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Api.php",
+            "sha256": "5c2d3dc79e48fbcb0725121c1c26bfdc98c7f8bbe7a49d40b9e2c5e597884ec3"
+          },
+          {
+            "bytes": 5532,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/GraphTypes.php",
+            "sha256": "89ca71e4b1a3b26ebe8332d4f22b4de925c5c744b595530bd83045d0151224e9"
+          },
+          {
+            "bytes": 3668,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/OwnedAssets.php",
+            "sha256": "e6974d3de49f085510405fca4a888732e238debd4b9e6a46ebde4ec39b61ca35"
+          },
+          {
+            "bytes": 3688,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/OwnedBootstrap.php",
+            "sha256": "a0106a589fe36006e234a645b105e5a4946f6655d981097652dd6d59a67ef11d"
+          },
+          {
+            "bytes": 15070,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/OwnedCalls.php",
+            "sha256": "63870217f2d0180b6b44c57ce0691c894ead58151a1f7fcb48d4d105cf33df5b"
+          },
+          {
+            "bytes": 61322,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/OwnedCallTypes.php",
+            "sha256": "0e25fe3815bef876532f7e8bfb0cd11390a9ea37cf1b10eb4cc7bff9f88727de"
+          },
+          {
+            "bytes": 20164,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/OwnedConversions.php",
+            "sha256": "f54b49392e3ce85a21727d69670501aab5c8fbb5af1c256a8cd6d6a29f0e7563"
+          },
+          {
+            "bytes": 61674,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/OwnedNativeTypes.php",
+            "sha256": "302e18a97d4dfaa2b18d84898d1611350c4df347353f6b9a07abb8f1972633ee"
+          },
+          {
+            "bytes": 13795,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/OwnedRuntime.php",
+            "sha256": "ca5f7bd16e0c9805e9b91e6d0eca66a9a3c41e7c4be8acd5e91ff76633150062"
+          },
+          {
+            "bytes": 4336,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/Runtime.php",
+            "sha256": "057d6f64a05c18766d6b10663de7aeb70714818ce06f96c74d3f3894644dfc14"
+          },
+          {
+            "bytes": 13895,
+            "mode": 420,
+            "path": "packages/php-native/composer/src/Internal/Values.php",
+            "sha256": "e56832cc063594367383a39792e7987c0c6515b560a84882ae5a66bc81832e87"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 92,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 129877,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "672190a751b341ed26d6767e1c5f7f06f4268c7f79f9a8f2192a7b61a2f4d692",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 92,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine-managed"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 131311,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "672190a751b341ed26d6767e1c5f7f06f4268c7f79f9a8f2192a7b61a2f4d692",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "9fa1b4c94a88ceb6303cdfaf252272cb913c5888b2a10fbb5727828883a36df6",
+          "inventorySha256": "ca9da0a226f8a90c93a1cb42c49a337b85ff98537218c9ff82b0c9d3a21402e9"
+        },
+        "createdAt": "2026-12-23T18:22:56.768Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "4c550ef97c7bd03464f26753fe77232a3b5a12a3",
+          "tree": "8b5591c1f9a61f5e2a5f11fdd6077bc8fee432de"
+        },
+        "targets": [
+          "php-native"
+        ]
+      }
+    }
+  },
+  "origin": {
+    "archiveBytes": 550258856,
+    "artifact": 17692223975,
+    "bytes": 778730068,
+    "digest": "sha256:6e815c726d70775b853b2119f3fd534de023e0499728f8835469a16667c372be",
+    "entries": 1000,
+    "job": "https://github.com/seanmorris/lean-bridge/actions/runs/51400692010/job/158819065705",
+    "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+    "run": "https://github.com/seanmorris/lean-bridge/actions/runs/51400692010",
+    "target": "php-native",
+    "workflow": "707572ff14172edbd1d42118f055a8f61a6ee9c7"
+  },
+  "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+  "target": "php-native"
+}

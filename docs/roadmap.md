@@ -273,18 +273,21 @@ shows how to save a checked copy and locate a rejected field. Compare the
 reviewed gems: parameter names can change without changing call order.
 The [seat index example](consume/ruby.md#check-a-seat-index) shows how to
 read a rejection when another argument sets the limit.
+
 Compare [transferring a ticket](consume/ruby.md#check-before-transferring-a-ticket)
 with [borrowing one](consume/ruby.md#can-i-transfer-a-borrowed-ticket).
 Both gems let you check the inputs while you still own the ticket.
 The [Ruby audit](../integrations/guarantees/consumers/README.md#audit-ruby-signatures-and-errors)
 compares the signatures with the installed methods and tests which
 copies still work after a transfer.
+
 The [Ruby callback example](consume/ruby.md#find-out-why-a-callback-failed)
 shows how to tell whether Lean rejected a recovery value, a callback's
 reply, or an argument passed to a function that Lean returned.
 The [tree](consume/ruby.md#find-a-cycle-in-a-tree) and
 [nested record](consume/ruby.md#check-a-rule-inside-a-nested-record)
 examples show how Ruby reports a cycle or a field that breaks a Lean rule.
+
 The [Ruby callback signatures](consume/ruby.md#read-a-callback-signature)
 show when you can pass a block and how long Lean can use it.
 The [cursor and task examples](consume/ruby.md#read-a-cursor-or-task-signature)
@@ -312,11 +315,13 @@ identify the argument that sets a limit.
 In the [group booking example](consume/perl.md#save-a-group-size-before-adding-a-guide),
 run the same calculation twice to see why the checked copy keeps the
 original number of visitors.
+
 The [Perl ticket example](consume/perl.md#check-a-ticket-before-handing-it-off)
 shows when a transfer closes the original ticket and how to check the
 inputs without giving up ownership.
 Compare [borrowing a ticket](consume/perl.md#can-i-transfer-a-borrowed-ticket)
 with keeping an independent handle.
+
 The [Perl callback example](consume/perl.md#find-out-why-a-callback-failed)
 shows how to distinguish a bad recovery value from a rejected reply and
 locate a rejected argument inside an array.
@@ -325,6 +330,7 @@ traces a failed check through several records and shows what a checked
 copy preserves.
 The [Perl tree example](consume/perl.md#check-a-tree-before-saving-it)
 shows why a repeated branch is fine, but a circular reference isn't.
+
 The [Perl worker example](consume/perl.md#keep-a-worker-inside-its-host-binding)
 shows how a callback updates a Perl object and when the host binding
 needs to stay open.
@@ -372,7 +378,11 @@ Some clients share the same files. Java and Kotlin, for example, installed the s
 
 The [source check](../integrations/guarantees/consumers/README.md#inventory-the-installed-examples) caught four Maven packages whose export settings named PHP. We rebuilt them with the Maven settings and ran the Java and Kotlin examples again. All eight checks passed.
 
-The [local review](../integrations/guarantees/consumers/reviews/2026-12-22/README.md) combines packages from different stages of development. For the release review, we still need to build each of the 96 package sets twice from one revision and match all 136 client results to those builds.
+The [December 22 review](../integrations/guarantees/consumers/reviews/2026-12-22/README.md) combined packages from different stages of development. For the [December 23 review](../integrations/guarantees/consumers/reviews/8317eb3/README.md), we built all 96 package sets twice from one revision. Each pair produced identical files. All 136 client results matched those builds.
+
+You can [replay the review](../integrations/guarantees/consumers/reviews/8317eb3/README.md#replay-the-records) with Node.js. For example, the replay checks that the browser worker used the same components as the Node.js client and rejected the same invalid intervals.
+
+The Perl client initially expected a compiled adapter. The packages included its source instead. After we corrected the installer, all eight packages worked on four Perl configurations without rebuilding the packages.
 
 You can now [match installed packages to their build reports](../integrations/guarantees/consumers/README.md#match-all-17-clients-to-two-builds-of-each-package) across all 17 profiles. For example, the check catches a Java client and a Kotlin client using different builds of the same Maven package.
 

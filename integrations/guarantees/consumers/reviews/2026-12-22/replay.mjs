@@ -8,6 +8,16 @@ import { families, inventoryInstalled } from "../../installed-inventory.mjs";
 
 const read = path => readFileSync(new URL(path, import.meta.url));
 const index = JSON.parse(read("index.json"));
+// The original family summary predates these two npm fields. Compare them
+// with the unmodified Node capture from 5b739c3, including for browser clients.
+const nodeBytes = read("observed/node-evidence.json");
+assert.equal(sha256(nodeBytes), "dfe609248386aa5d55a6919ada5f7cb843366c721db13d80c61b4447971cf998");
+const npmIdentity = (saved, route, name) => {
+	const coordinate = ["borrow", "transfer"].includes(name) ? "@owned/" + name : name;
+	const { gate, checkedSha256 } = JSON.parse(nodeBytes).evidence.find(row =>
+		row.route === route && row.coordinate === coordinate);
+	return { ...saved, gate, checkedSha256 };
+};
 const observed = new Set([
 	"node", "typescript", "browser", "react", "worker", "ruby-copies", "c-owned"
 	, "jvm-intervals", "jvm-ownership", "jvm-callbacks"
@@ -60,7 +70,7 @@ for(const { family, rows } of results.reports)
 			const { label, match, control, identity: saved } = observations[i];
 			const target = family === "php" ? profile : targets[family];
 			assert.equal(label, [profile, route, name].join("/"));
-			assert.deepEqual(saved, identity, label);
+			assert.deepEqual(family === "npm" ? npmIdentity(saved, route, name) : saved, identity, label);
 			assert.equal(match.label, label);
 			assert.equal(match.target, target);
 			assert.equal(match.bindingIrSha256, identity.binding);

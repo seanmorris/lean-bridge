@@ -1,0 +1,90 @@
+[
+  {
+    "python": "3.12.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "847ab137fe9f0ff96abd36ca4b2d54cde48c16044e752138157aa10772e37e1b",
+    "archives": [
+      {
+        "bytes": 52756596,
+        "path": "archives/borrow-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "sha256": "d9b7b791021ef9a0857046e1484ce0f90f50fe02ec2399db34459f047bc243fe"
+      }
+    ],
+    "bindingIrSha256": "05e7432e78301ef71a095dae61e549873210d68352f0b26d51d7cdf417666056",
+    "sourceSha256": "89146022e1dadcf3d6eefb405954b403a8479ae7dc8ce488fcdbf514aa887e4b",
+    "stubSha256": "a00228c3b10de2ca393d270fa8b2e77955e90eaba933baf30ad2936c6964edde",
+    "route": "ordinary",
+    "name": "borrow",
+    "parameter": "ticket",
+    "count": 26,
+    "guideSha256": "b13a2c48f3dd29cc9f2130eef060f86a7d9632ea8da590fed8dc1f2c8a7755c8",
+    "clientSha256": "753bfa6b165b5276793c0f61a7891c2cc9665fca7daef8d1a8359155541bbf1b",
+    "output": "A borrowed ticket cannot be transferred.\n42"
+  },
+  {
+    "python": "3.12.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "df28786b687242d9b712f4745dc3b5161f56001ae7ae38ceca32b53f3d360d96",
+    "archives": [
+      {
+        "bytes": 52789215,
+        "path": "archives/transfer-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "sha256": "62f12b756f881fdea0a7d93f516cdbf372351cd1024458601bc7eb4ff2feadd0"
+      }
+    ],
+    "bindingIrSha256": "2b446a18b5ad253d3d2910e3c5001e3646edb9e584f783680b5e67760aa925b7",
+    "sourceSha256": "170522a3acba2f6b235d4385adf4c29d3bb5842914938bef571701746d3d2de4",
+    "stubSha256": "8c80b751df88b5a57b79eb3553e4c5e12fe495886451ad087684dccc42187af2",
+    "route": "ordinary",
+    "name": "transfer",
+    "parameter": "ticket",
+    "count": 25,
+    "guideSha256": "968ee69bb02d62270dfb83db39f565401cf0b5933d474d188909f9f8dbf842b0",
+    "clientSha256": "147b9440f5d4375024cc298ded1cb06dea4f1631d15b9764c90a4f94a3cf957c",
+    "output": "42\ntransferred"
+  },
+  {
+    "python": "3.12.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "6520eeadeec5c447f2f6731278c65859ede3717ab7b16e97556163090eb59d2a",
+    "archives": [
+      {
+        "bytes": 52764100,
+        "path": "archives/borrow-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "sha256": "1967a8ee77c1d28b9f7904d088eeaf697773e4e4d381ecd15385c1bd5f380d3b"
+      }
+    ],
+    "bindingIrSha256": "9fe989561cda51f5a36ddfb39f1d27d31e44372c8d85d91848021a3fe0d560d0",
+    "sourceSha256": "ae62feaa5cca066093d9f4a59d1b27efc308a5feb5306f0d83da7bd5e09f0adf",
+    "stubSha256": "679887a42c68ca20035c7a03c9ccfef1abef6838f17dd8caa32d22b8759cd48f",
+    "route": "reviewed",
+    "name": "borrow",
+    "parameter": "owner0",
+    "count": 26,
+    "guideSha256": "b13a2c48f3dd29cc9f2130eef060f86a7d9632ea8da590fed8dc1f2c8a7755c8",
+    "clientSha256": "4964709554b346da8a06c9121c8ebb6f7b6dab9a8bdb5b1420fc19e02e543852",
+    "output": "A borrowed ticket cannot be transferred.\n42"
+  },
+  {
+    "python": "3.12.16",
+    "mypy": "mypy 2.3.1 (compiled: yes)",
+    "receiptSha256": "e12df8025a1c9f0a4f445a20a8fec596a8b04d0af51eb18b10bfb4929924a10e",
+    "archives": [
+      {
+        "bytes": 52797709,
+        "path": "archives/transfer-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+        "sha256": "b435de1bc794b2ec28513b28640f75f2ffa8cfad88c3ca59d712b9d03a4fe284"
+      }
+    ],
+    "bindingIrSha256": "2ecfdb94af1e7fd95a40e8420f0c0111fa9c13631dca4976e9d877fadfb15605",
+    "sourceSha256": "a7ff95c61a3d427bafb67f9e8ad25568d011564b320902642037c4dd540e6a6a",
+    "stubSha256": "e6bfd29e69133a66faa64bbdc629b9d6a25842765721369ef102ef02e349a6b7",
+    "route": "reviewed",
+    "name": "transfer",
+    "parameter": "arg0",
+    "count": 25,
+    "guideSha256": "968ee69bb02d62270dfb83db39f565401cf0b5933d474d188909f9f8dbf842b0",
+    "clientSha256": "897b04e93428cd17ba548d293f55338650928050a0801adecb6f193325c394a7",
+    "output": "42\ntransferred"
+  }
+]

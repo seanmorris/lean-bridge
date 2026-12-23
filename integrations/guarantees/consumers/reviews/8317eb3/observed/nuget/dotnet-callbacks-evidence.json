@@ -1,0 +1,40 @@
+[
+  {
+    "route": "ordinary",
+    "param": "callback",
+    "receiptSha256": "556e78a72c8bb9c962fb974af5271f74ecfeb79acee361cc60e6f38f59a08a3a",
+    "archives": [
+      {
+        "bytes": 50183895,
+        "path": "archives/callbacksubtypes.1.0.0.nupkg",
+        "sha256": "14ac675d992d59c759ae01d15d7bb887c3ec9be8cdcb79c399154009f2219356"
+      }
+    ],
+    "bindingIrSha256": "14e49f97e10a294ee7f5023d384a99bf1ba43b00b5b9636b6d59ae527cdd757e",
+    "xmlSha256": "f6f8e953b62a4daba8a2e90cbf65bbf60d570c6824b99d3d8240918e54f1d2ba",
+    "guideExampleSha256": "48968c8829b89e62f0798465f898acb98a67f3134d0145d8ccae332f7549318e",
+    "originalSha256": "15fd49e24f07b8ebfb90521659409d88d30175eccf6be87542665d3eaa54df1b",
+    "baseline": "callback-subtype-remaining-ok:14",
+    "clientSha256": "1e4867447001bf7666edbbb99e2884b5925c32bb6892ee69ade91177a55b5771",
+    "output": "validation.callback.result\nvalidation.closure.argument\n3"
+  },
+  {
+    "route": "reviewed",
+    "param": "handler",
+    "receiptSha256": "7a83ea086d5f463230dff502ffba57f1dea587adcfc8129bb09c453138101fb9",
+    "archives": [
+      {
+        "bytes": 50188946,
+        "path": "archives/callbacksubtypes.1.0.0.nupkg",
+        "sha256": "114f7d081930ceb3eef7e76c9127f35cf60e2a7be8c543315b83e985ef436828"
+      }
+    ],
+    "bindingIrSha256": "b574ed3a40cb062b801bce90d89a68ac1f578e3fd4889e824f1bab14269d9dcd",
+    "xmlSha256": "1b3e36f6e51f77933e174144e56fb375adaef9257e62e30b19371a39189ca322",
+    "guideExampleSha256": "48968c8829b89e62f0798465f898acb98a67f3134d0145d8ccae332f7549318e",
+    "originalSha256": "15fd49e24f07b8ebfb90521659409d88d30175eccf6be87542665d3eaa54df1b",
+    "baseline": "callback-subtype-remaining-ok:14",
+    "clientSha256": "caafa91dedb32d09f57ae075d8dd2680cc7acf65f5747ebab17d346b74065a57",
+    "output": "validation.callback.result\nvalidation.closure.argument\n3"
+  }
+]

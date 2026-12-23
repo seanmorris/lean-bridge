@@ -1,0 +1,56 @@
+[
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "1eb10ddec543f9c0aa2770992270277f4a1cd3bc6226edfdf63bce1d270e5593",
+    "archive": {
+      "bytes": 50140672,
+      "path": "archives/callbacksubtypes-1.0.0-x86_64-linux.gem",
+      "sha256": "84e780b8582ff4066769a0b35ba1eca898d54e7d7b078ef584abbb9e577cd7fa"
+    },
+    "bindingIrSha256": "d946c2548ebaf88105249c99bdcc246ff38ae7698897436ecbd36abe708bbcaf",
+    "sourceSha256": "db20fc9d199d37f6c8a72366fad1a896d553ca2c382987ab94cf3e24fe86e6de",
+    "rbsSha256": "59705a320183ae6ed21eae38190abad705d592fec848ac1db5e4e360bf8b9e56",
+    "name": "callbacksubtypes",
+    "route": "ordinary",
+    "parameter": "callback",
+    "output": [
+      "[\"validation.callback.recovery\", [\"recovery\"]]\n2",
+      "[\"validation.closure.argument\", [1, \"value\"]]\nnil"
+    ],
+    "ordinary": "callback-subtype-language-ok:15",
+    "guideSha256": [
+      "1386bf2b70478978ae05f66fa6dcd38e92a1803955dfa3803522eef24c1d7943",
+      "7b55bf5ea1c37f83c1782a5ba5eb3ed7a288acbd29c451c0dc4b05ec9ae972e3"
+    ],
+    "clientSha256": "80470107319c67273624c052c8727ddfed5d9764f6dca0f1e70cb907dab26727",
+    "baselineSha256": "5d2b7f3c40eed552641fce43e9a4dd74ffeaedf5cec13c730071301c0fc4c173"
+  },
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "6c7f6509c9e7440ac5cad65680b3d63bb9ffbf660fe2387b4a287bfea7fee25b",
+    "archive": {
+      "bytes": 50149376,
+      "path": "archives/callbacksubtypes-1.0.0-x86_64-linux.gem",
+      "sha256": "e74e955fb39713348c51dce87cfa4c5797ad7090d39706e1c9256d7e553793c1"
+    },
+    "bindingIrSha256": "b0f19dd135332bd91f75c081945106d9b76cdad68925cb477385c86b25f945cd",
+    "sourceSha256": "14462353e93e920a96b1f91a8e40cb7b70a306c5973c3a79e43c1fb474eb11d8",
+    "rbsSha256": "7d8828278e4b1a778da1beb5698b465572a4335eff9fc60d091e9b85b38c7038",
+    "name": "callbacksubtypes",
+    "route": "reviewed",
+    "parameter": "handler",
+    "output": [
+      "[\"validation.callback.recovery\", [\"recovery\"]]\n2",
+      "[\"validation.closure.argument\", [1, \"value\"]]\nnil"
+    ],
+    "ordinary": "callback-subtype-language-ok:15",
+    "guideSha256": [
+      "1386bf2b70478978ae05f66fa6dcd38e92a1803955dfa3803522eef24c1d7943",
+      "7b55bf5ea1c37f83c1782a5ba5eb3ed7a288acbd29c451c0dc4b05ec9ae972e3"
+    ],
+    "clientSha256": "80470107319c67273624c052c8727ddfed5d9764f6dca0f1e70cb907dab26727",
+    "baselineSha256": "5d2b7f3c40eed552641fce43e9a4dd74ffeaedf5cec13c730071301c0fc4c173"
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "route": "ordinary",
+    "parameter": "value",
+    "receiptSha256": "81a1c7fd85fc7be0d5ac11fa6ca5020a11d02fe4822ec20336e69a01009b0f27",
+    "archives": [
+      {
+        "bytes": 52562454,
+        "path": "archives/intervals-1.0.0-c.tar.gz",
+        "sha256": "1265e9d996aef2df33c6281035ff2d89045213fe5f5ad5c0cc2275007a21c83c"
+      }
+    ],
+    "bindingIrSha256": "d2fcdb823ae005e6510fe2a63e62d6663c214c0f340a50a465efc23ce71fe125",
+    "headerSha256": "53c96ed1f2f78470b2c4ed13fcc57fdb2a82da4e9231071d4dc507cb34d0aa53",
+    "clientSha256": "5f56780cfbfba64f984fbcff6dad7a4fdd35e4a8d0e2cd6fb9c74d33f969647e",
+    "guideExampleSha256": "677a30bdb7de09185b20e8c6ac83388998af54846bd99d6a2e26a740a5341b19",
+    "rejected": [
+      "intervals_width_call(table, NULL, NULL)",
+      "intervals_width_try_new(NULL, &table, NULL, NULL)",
+      "intervals_width_drop(&table)"
+    ],
+    "output": "interval.reversed [1,2,\"hi\"] widths=7,0,2"
+  },
+  {
+    "route": "reviewed",
+    "parameter": "interval",
+    "receiptSha256": "0130733a9c75d65e1c9b1e0822d70a02c3f6defb1bd14f386b49045ad86250d8",
+    "archives": [
+      {
+        "bytes": 52563365,
+        "path": "archives/intervals-1.0.0-c.tar.gz",
+        "sha256": "416893c15a8b85d74ff67216dfced60865f16d6516a498fee88229ab83c2dbc6"
+      }
+    ],
+    "bindingIrSha256": "231ce5cebb97b96dc4da1dab005bdd44fc2907b2e4a39f7add93198fa70fe2b5",
+    "headerSha256": "4af30c2a7a4ccad250fdf1dce87ea76b39204bb4c1a298021add2552650987e6",
+    "clientSha256": "5f56780cfbfba64f984fbcff6dad7a4fdd35e4a8d0e2cd6fb9c74d33f969647e",
+    "guideExampleSha256": "677a30bdb7de09185b20e8c6ac83388998af54846bd99d6a2e26a740a5341b19",
+    "rejected": [
+      "intervals_width_call(table, NULL, NULL)",
+      "intervals_width_try_new(NULL, &table, NULL, NULL)",
+      "intervals_width_drop(&table)"
+    ],
+    "output": "interval.reversed [1,2,\"hi\"] widths=7,0,2"
+  }
+]

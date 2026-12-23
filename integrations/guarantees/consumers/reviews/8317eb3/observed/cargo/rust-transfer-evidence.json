@@ -1,0 +1,48 @@
+[
+  {
+    "route": "ordinary",
+    "parameter": "ticket",
+    "receiptSha256": "babfb2b5855a0a40107c39d81c11000e4fa4c949f8c1827afc23f49528214da4",
+    "archives": [
+      {
+        "bytes": 52745994,
+        "path": "archives/transfer-1.0.0.crate",
+        "sha256": "fded490473e497e0135fe8f16fe8b875b9c76cda7563ff269cd5285bac2404f3"
+      }
+    ],
+    "bindingIrSha256": "bb6ae7ee1abf38556bd057a8da301c69a5b2b3a8707e8ae5db55951a29b76bad",
+    "apiSha256": "6ae9955e62d338a1c97d4530a7d251da2e6110db5fe6a0a2db3c185e38905240",
+    "clientSha256": "ccabf00eb5ccdc342481a58444bf5c877e7dd9f7d2be227057536677513229c0",
+    "name": "transfer",
+    "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+    "rejected": [
+      "E0382",
+      "E0308",
+      "E0277"
+    ],
+    "output": "rejected=duplicate expired=true retained=42 callbacks=1"
+  },
+  {
+    "route": "reviewed",
+    "parameter": "arg0",
+    "receiptSha256": "e63110eeec82c5f6a11690a426b28fea41a4bebac8fb2f8c1cf56eb0d229d5fa",
+    "archives": [
+      {
+        "bytes": 52755340,
+        "path": "archives/transfer-1.0.0.crate",
+        "sha256": "8ee09e3873cbd2e61902fabde4ea8fb2cf8fa28d6d83c91e84c5168fd8e199a3"
+      }
+    ],
+    "bindingIrSha256": "cd9b1c45066481c7e533a1b7a04c77c4c7b12a03a21aa3fbb5cc0a0776e1e3da",
+    "apiSha256": "78f27237dcf59768191fdccd8f831a68b64be708f128d94c6d27be11c74e7822",
+    "clientSha256": "ccabf00eb5ccdc342481a58444bf5c877e7dd9f7d2be227057536677513229c0",
+    "name": "transfer",
+    "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+    "rejected": [
+      "E0382",
+      "E0308",
+      "E0277"
+    ],
+    "output": "rejected=duplicate expired=true retained=42 callbacks=1"
+  }
+]

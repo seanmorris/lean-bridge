@@ -1,0 +1,189 @@
+{
+  "target": "wit-wasi",
+  "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+  "result": {
+    "matches": [
+      {
+        "label": "wit-wasi/ordinary/intervals",
+        "target": "wit-wasi",
+        "receiptSha256": "0f554fad1b5429ffaed7a5149103f6084c8586970c0b9092b6a70c8cfbabb64c",
+        "candidate": {
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+          "candidateId": "9e942530be9d7440b0c9ecbdcf33c6e9608404a18e5ccae30979b88c9929bfd2",
+          "reportSha256": "23da6806255d6f2f4efcb5adc589a7f8e8f45e4e4e3f96d1e8b00e716589188c"
+        },
+        "bindingIrSha256": "46d2ced8d7f207a81de3839ae35dee50c93a401cbc9c4f7eff5adf6f75b426c3",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "6d9904be49be225f10e257e3dacfc4c18fc9a782c60b9b394cf7d3d4beb6d834",
+        "receiptKind": "set"
+      },
+      {
+        "label": "wit-wasi/ordinary/callbacksubtypes",
+        "target": "wit-wasi",
+        "receiptSha256": "6b02637c86d07ee010847e9e1cbcfa54dd87e7064d6f11d1195344e429fc337a",
+        "candidate": {
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+          "candidateId": "ec61fcc3f7939719b8f885747a835723fb928cad3b2fb70937bfe2f466e222d1",
+          "reportSha256": "7d3f618618f787a54510a49686e1f727c4a8807ebc48df88c8b4a1528801878a"
+        },
+        "bindingIrSha256": "6864068a527d8f2c3b4efc3cf4b6dd6452db32435c010b56b1810066e4caebf9",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "b31b9387628f35b82c0a9744b56485ecee0172e577872b14bb3096216c7e60fe",
+        "receiptKind": "set"
+      },
+      {
+        "label": "wit-wasi/ordinary/borrow",
+        "target": "wit-wasi",
+        "receiptSha256": "c15ac9c3b0263dc21c3249d9071f133a1e5cf88957a7562058a5af95d430f967",
+        "candidate": {
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+          "candidateId": "f40b02146004c967577a8288c4ed652c2b9c8b92096b84a652905342b87bb130",
+          "reportSha256": "a916db0222971a8aa604d2ba517d3679257e3ce43cbefcbf3c3c96f1102cc78a"
+        },
+        "bindingIrSha256": "ed1e891e258688e7fc1010dd92e0f065b0e2c2df5e3a6e3f2a296e6ead55d562",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "80c359b52bdb998987fe628439bf7b01cbe6b00f54b3028f15e40f96f7eeaae8",
+        "receiptKind": "set"
+      },
+      {
+        "label": "wit-wasi/ordinary/transfer",
+        "target": "wit-wasi",
+        "receiptSha256": "28aab44b9a685e892d0dc8f2318f31bbd62736605716f35a72295bd5ce588529",
+        "candidate": {
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+          "candidateId": "821a53b6f7c4366a8acc71c7f1a5a531b855ee943c22a43efc1e6b59bc19a93b",
+          "reportSha256": "dc6af480b60268235490703377d6e136585f010f5b128bf271951ad94462971e"
+        },
+        "bindingIrSha256": "b0b93bad328f7e0ff4be8c2bb65527cad7043c5d69393a1eb089950399d67501",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "b35f2303bbf122307790904d8004c56a7ca5771670b24b2bef44949d987dedb2",
+        "receiptKind": "set"
+      },
+      {
+        "label": "wit-wasi/reviewed/intervals",
+        "target": "wit-wasi",
+        "receiptSha256": "3f6d7cf109476618271bf41cadf6fe9f365ce27fb14fc5ce896acfad93aa13e6",
+        "candidate": {
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+          "candidateId": "1b4daa7bab04abe8f4b98849602e3cad3d2b33f58b5d9f7ad83d4e1dbc911e99",
+          "reportSha256": "9623632e2082f1d72fe55604a259bbf4531ac6a686176996f88f144e8cb9e50d"
+        },
+        "bindingIrSha256": "778138bc89be3c24e26d52cab5056763232379be9e39f7980af040622cef611e",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "05aa97765c7f88414d4aa74c47a6ae490258e5dcb2a529d2b36b24abf6cfe684",
+        "receiptKind": "set"
+      },
+      {
+        "label": "wit-wasi/reviewed/callbacksubtypes",
+        "target": "wit-wasi",
+        "receiptSha256": "18de977ab8e008e8496dcf4c66984476101585f153be6585c3d45328139cd53b",
+        "candidate": {
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+          "candidateId": "12eff05924d27380c711624e4b0fef5e8494fe82381bdeaad2acb0b9f72bf77b",
+          "reportSha256": "cb244dcb0202996bb2305d1603a6fa07605d7da84a0de254d1cd2288881f0294"
+        },
+        "bindingIrSha256": "85a805962cfb42c8350dc55d8f3734b9f3f26dd6121e811fd2c6e37f7f6bd8ee",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "81536efb43cb85b0cfcf5a732c756bc92a06fb1a80932df28c6c2dde492c3032",
+        "receiptKind": "set"
+      },
+      {
+        "label": "wit-wasi/reviewed/borrow",
+        "target": "wit-wasi",
+        "receiptSha256": "3319c28c0e7ef58122f53dfecb76db2d26b649ef1332acd15fef915ec88f26a3",
+        "candidate": {
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+          "candidateId": "c2bc780213623c412b377817b7a7a06c1af5a876b3ae6340a80ed3c779bdf9cd",
+          "reportSha256": "aa4b82472a567d993dde62313a61fede120d6fb895972b4533c3d5da8f5cab23"
+        },
+        "bindingIrSha256": "ae31845a7f1f704a6c8bf8636abe0cfc3fd95a171d88e20b31ff1790df31c66a",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "e0faac68dbc1ff3b56961cca32709d750613272622cf412a2cac0d555ce2f2ad",
+        "receiptKind": "set"
+      },
+      {
+        "label": "wit-wasi/reviewed/transfer",
+        "target": "wit-wasi",
+        "receiptSha256": "0c5e2ce64f79f308feed7480a04fe08ea4f4c8137a4aefac120d3686660bebdc",
+        "candidate": {
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+          "candidateId": "1a935d0d45b74292b1b92a4405f4d332a16bb80674d9f9a7245e3f35f4c18855",
+          "reportSha256": "d1aec4d07cb8e694be2a87e671828890ad3fb23098d608e0c9661663ccaa6629"
+        },
+        "bindingIrSha256": "0659e41f851e60015fafd842f783c66a5324508ffe84e240332fe39343f0ebed",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "41cd3f5adab446e12a88ef99713e6eb298169d1c8c659fa1ccc858d57496dfad",
+        "receiptKind": "set"
+      }
+    ],
+    "issues": [],
+    "handoffs": 8,
+    "sourceProjectsMatched": 8
+  },
+  "controls": [
+    {
+      "id": "wit-wasi/ordinary/intervals",
+      "missingReceipt": true,
+      "stale": "binding",
+      "changedArchives": [
+        "archives/intervals-1.0.0-wit-wasi.tar.gz"
+      ]
+    },
+    {
+      "id": "wit-wasi/ordinary/callbacksubtypes",
+      "missingReceipt": true,
+      "stale": "binding",
+      "changedArchives": [
+        "archives/callbacksubtypes-1.0.0-wit-wasi.tar.gz"
+      ]
+    },
+    {
+      "id": "wit-wasi/ordinary/borrow",
+      "missingReceipt": true,
+      "stale": "binding",
+      "changedArchives": [
+        "archives/ticket-borrow-1.0.0-wit-wasi.tar.gz"
+      ]
+    },
+    {
+      "id": "wit-wasi/ordinary/transfer",
+      "missingReceipt": true,
+      "stale": "binding",
+      "changedArchives": [
+        "archives/transfer-1.0.0-wit-wasi.tar.gz"
+      ]
+    },
+    {
+      "id": "wit-wasi/reviewed/intervals",
+      "missingReceipt": true,
+      "stale": "binding",
+      "changedArchives": [
+        "archives/intervals-1.0.0-wit-wasi.tar.gz"
+      ]
+    },
+    {
+      "id": "wit-wasi/reviewed/callbacksubtypes",
+      "missingReceipt": true,
+      "stale": "binding",
+      "changedArchives": [
+        "archives/callbacksubtypes-1.0.0-wit-wasi.tar.gz"
+      ]
+    },
+    {
+      "id": "wit-wasi/reviewed/borrow",
+      "missingReceipt": true,
+      "stale": "binding",
+      "changedArchives": [
+        "archives/ticket-borrow-1.0.0-wit-wasi.tar.gz"
+      ]
+    },
+    {
+      "id": "wit-wasi/reviewed/transfer",
+      "missingReceipt": true,
+      "stale": "binding",
+      "changedArchives": [
+        "archives/transfer-1.0.0-wit-wasi.tar.gz"
+      ]
+    }
+  ]
+}

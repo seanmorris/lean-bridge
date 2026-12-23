@@ -1,0 +1,80 @@
+[
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "279c7bf702b5ad435e102b8c7eebcae1f939fff77be958828ff8298b7e2a5c29",
+    "archive": {
+      "bytes": 50095616,
+      "path": "archives/intervals-1.0.0-x86_64-linux.gem",
+      "sha256": "85297bc1067b376ac95250fe2f7f61e1ef24dcfb6ef4e0e682e6722cdceab29f"
+    },
+    "bindingIrSha256": "f2b1a9b47fe6c18dd426b817a5fa1fdd814c8366f212a24e70487d7a1571d691",
+    "sourceSha256": "5e4e62a3c8ac8c8f4223265a9ef2899c45deb5ea07b5bfa41d83e9c9ff87bd3b",
+    "rbsSha256": "c40203a109f0a44b4a56ec54c56cb3be42ff56ab0895dbe9370121fa98818569",
+    "name": "intervals",
+    "route": "ordinary",
+    "args": {
+      "width": [
+        "value"
+      ],
+      "widths": [
+        "rows"
+      ]
+    },
+    "theorems": [
+      "Intervals.ordered",
+      "Intervals.accepts",
+      "Intervals.keeps",
+      "Intervals.distance"
+    ],
+    "output": [
+      "[[7]]\n[[17]]",
+      "[\"interval.reversed\", [1, 0, \"hi\"]]"
+    ],
+    "guideSha256": [
+      "c5a24142ea5361d73ebe03e1b287ade96a50d17246f6bcf435f8e3bfbd080fb6",
+      "6260d8af0a4b58245c6abba46d7f189acd06be9f62aa2854cc6ee68ea2362e07"
+    ],
+    "clientSha256": "e9a7a4913d1df4e5434869de0dc881b3b8118a71d85b5781eba01526e8522546",
+    "inspectSha256": "69f7e0cf6a08db3fadfeedaf93c6bfb9524efce46106d505b823c8998403f81b"
+  },
+  {
+    "ruby": "3.3.12",
+    "rbs": "3.4.0",
+    "receiptSha256": "d19a2a5549dc3199f87c395665f08948cd3cb93c9acc716c06c057b9a87fa6e8",
+    "archive": {
+      "bytes": 50098176,
+      "path": "archives/intervals-1.0.0-x86_64-linux.gem",
+      "sha256": "afb99f5223e10796a00af26d2ac97f84b0bcb8075f3eb8f05c1b38cb96b1ea4b"
+    },
+    "bindingIrSha256": "e80d6ae708853c7a437e0d33ac63e337a05ed69608960afd956b2649d07e2a36",
+    "sourceSha256": "b6f2ca55a09bf451c89454f9125883bb2a1e2da8896f32841821084cd89cc62e",
+    "rbsSha256": "05dd2c430d7ecf558bf6aa3caadf9c1205dbd6048de43b29c6c87dc954bf7c23",
+    "name": "intervals",
+    "route": "reviewed",
+    "args": {
+      "width": [
+        "interval"
+      ],
+      "widths": [
+        "rows"
+      ]
+    },
+    "theorems": [
+      "Intervals.ordered",
+      "Intervals.accepts",
+      "Intervals.keeps",
+      "Intervals.distance"
+    ],
+    "output": [
+      "[[7]]\n[[17]]",
+      "[\"interval.reversed\", [1, 0, \"hi\"]]"
+    ],
+    "guideSha256": [
+      "c5a24142ea5361d73ebe03e1b287ade96a50d17246f6bcf435f8e3bfbd080fb6",
+      "6260d8af0a4b58245c6abba46d7f189acd06be9f62aa2854cc6ee68ea2362e07"
+    ],
+    "clientSha256": "e9a7a4913d1df4e5434869de0dc881b3b8118a71d85b5781eba01526e8522546",
+    "inspectSha256": "69f7e0cf6a08db3fadfeedaf93c6bfb9524efce46106d505b823c8998403f81b"
+  }
+]

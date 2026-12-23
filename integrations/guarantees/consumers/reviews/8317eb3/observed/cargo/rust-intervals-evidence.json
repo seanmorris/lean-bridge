@@ -1,0 +1,50 @@
+[
+  {
+    "route": "ordinary",
+    "parameter": "value",
+    "receiptSha256": "808a028f063609bf125f0741b3d34432b76fe40ab1976363239884db49ecb624",
+    "archives": [
+      {
+        "bytes": 50092179,
+        "path": "archives/intervals-1.0.0.crate",
+        "sha256": "e395c0c5c295b0d77d81a9385d3382382049e7c91d2cb706edef82ab85d1fa7b"
+      }
+    ],
+    "bindingIrSha256": "12f23f1e042c03b18e697157a346593e4c3c9e5876b3475d8c79508b5ee1aff6",
+    "apiSha256": "a4cfe27bbe7d9a19201d63fdb8d0d45fcadb424ff9170bb11e70cae052751db0",
+    "clientSha256": "73c5bdcad23e21c01d2f104cb0049bd54819856220a38540789afba9ce293ac0",
+    "guideExampleSha256": "f3e8d06f9f2b83644b3419f58d5ba9713119ab6e2b2b9de0cd02aa8607f143de",
+    "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+    "rejected": [
+      "E0423",
+      "E0308",
+      "E0506",
+      "E0505"
+    ],
+    "output": "interval.reversed [1, 2, hi] recovered=7,0,2"
+  },
+  {
+    "route": "reviewed",
+    "parameter": "interval",
+    "receiptSha256": "06b40d2025d3b52087ad3b66e6413e18467e2a72d10ba7966b05a80e54e7acec",
+    "archives": [
+      {
+        "bytes": 50096552,
+        "path": "archives/intervals-1.0.0.crate",
+        "sha256": "8bf3b154f207039734d1ff090b6747d4d2afd0036fe34749f0a614957c421643"
+      }
+    ],
+    "bindingIrSha256": "8d615051473c527a839bd3d8cf2c1f393a4478df9438f0d0d4aa268151038d9b",
+    "apiSha256": "5f322c03d9e386a903d539e75d8a6cbb45001f636f67ffee4636bd257c6c2e50",
+    "clientSha256": "73c5bdcad23e21c01d2f104cb0049bd54819856220a38540789afba9ce293ac0",
+    "guideExampleSha256": "f3e8d06f9f2b83644b3419f58d5ba9713119ab6e2b2b9de0cd02aa8607f143de",
+    "rustc": "rustc 1.90.0 (1159e78c4 2025-09-14)",
+    "rejected": [
+      "E0423",
+      "E0308",
+      "E0506",
+      "E0505"
+    ],
+    "output": "interval.reversed [1, 2, hi] recovered=7,0,2"
+  }
+]

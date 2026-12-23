@@ -1,0 +1,78 @@
+[
+  {
+    "route": "ordinary",
+    "name": "borrow",
+    "parameter": "ticket",
+    "checks": 26,
+    "receiptSha256": "49142815b776adaac268c9d6705ab8532af5f0e140764a321e6b131d552fb51d",
+    "archives": [
+      {
+        "bytes": 53148654,
+        "path": "archives/borrow-1.0.0-cpp.tar.gz",
+        "sha256": "e1d7c654d9f169223d40cfbc7d0af3fc002ac240b766af92136cd8af42a63410"
+      }
+    ],
+    "bindingIrSha256": "4c5be0e4313921235b73a9707eca02220ed7370759a4ca1d1944ae01c8df25af",
+    "headerSha256": "9060d2299960ef23241cd7c5f8ec55d8475909702b7e14a917ddde39b05d99e6",
+    "guideExampleSha256": "0c8ab8af99c309bee6e3b13fc0c92ea06bfae9760db34cc0f722357b2669a0e7",
+    "clientSha256": "5c4c6b9d27db3fb3b6601e5ef929bb493a84ec51220e40414642792824a47dcc",
+    "output": "42"
+  },
+  {
+    "route": "ordinary",
+    "name": "transfer",
+    "parameter": "ticket",
+    "checks": 25,
+    "receiptSha256": "f0565aa0725df5ae81512aa3f5492879da126b6e0a9fd5c784bffdb2625a1332",
+    "archives": [
+      {
+        "bytes": 53184322,
+        "path": "archives/transfer-1.0.0-cpp.tar.gz",
+        "sha256": "92d8f9ea07080f019b1e5eb3ce6be675ff4836d77896787c4e9faaad5a3fe4b6"
+      }
+    ],
+    "bindingIrSha256": "f47b84668fed57a49aef3180fbbaed36d11aaf91f7f55860a4fe394af60a2534",
+    "headerSha256": "fe6adb8a7d9c65bd17e18b380d811dab3f5f8d690c2a41c8d208efa9186a3a38",
+    "guideExampleSha256": "37ace6d03cee48dd59e3e8a7a287a2826d00ba6a8b13e4a54aa16f00cc88c9b3",
+    "clientSha256": "5c4c6b9d27db3fb3b6601e5ef929bb493a84ec51220e40414642792824a47dcc",
+    "output": "transferred"
+  },
+  {
+    "route": "reviewed",
+    "name": "borrow",
+    "parameter": "owner0",
+    "checks": 26,
+    "receiptSha256": "7da1d6a73b5a37992c8fc9ec50aa5b589b24c5996ff243d1b2848779d36d4818",
+    "archives": [
+      {
+        "bytes": 53155480,
+        "path": "archives/borrow-1.0.0-cpp.tar.gz",
+        "sha256": "29458c753043483188ba407a439f6235593512e0049068d9f0835c10c9796b7f"
+      }
+    ],
+    "bindingIrSha256": "77afd434a266f6d91c1b66691b2260d02022bb1986f9bc18c7e0c01740cf522c",
+    "headerSha256": "c600145189d76d9b68ef8f725545601882989490a1736653fd25c69f50fbd4ba",
+    "guideExampleSha256": "0c8ab8af99c309bee6e3b13fc0c92ea06bfae9760db34cc0f722357b2669a0e7",
+    "clientSha256": "5c4c6b9d27db3fb3b6601e5ef929bb493a84ec51220e40414642792824a47dcc",
+    "output": "42"
+  },
+  {
+    "route": "reviewed",
+    "name": "transfer",
+    "parameter": "arg0",
+    "checks": 25,
+    "receiptSha256": "f1c5ddf41dee80320398e2ab00c572cfae89be4e6c49e90e12f1e69c845aab8f",
+    "archives": [
+      {
+        "bytes": 53191748,
+        "path": "archives/transfer-1.0.0-cpp.tar.gz",
+        "sha256": "d936f004e75c8cc5129dbffc0cc03863206cdfc7411c98095e31f8af240938e5"
+      }
+    ],
+    "bindingIrSha256": "4af736ba6ccb4956fafebd58176a5f458eacc364b9ecd77c6ce8af323337109a",
+    "headerSha256": "ee5d424e30a8307c9945ba934cd5cb2c862e91ed98c6c9308e173fc32228d26c",
+    "guideExampleSha256": "37ace6d03cee48dd59e3e8a7a287a2826d00ba6a8b13e4a54aa16f00cc88c9b3",
+    "clientSha256": "5c4c6b9d27db3fb3b6601e5ef929bb493a84ec51220e40414642792824a47dcc",
+    "output": "transferred"
+  }
+]

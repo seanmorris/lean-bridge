@@ -1,0 +1,4977 @@
+{
+  "gates": {
+    "ordinary/borrow": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "2c702af76c504406027779bcbff55cb3e318dba252f0204ce5c67ef708007ef1"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "40f2c306758aa5153dc0f6e695b4445f2aef929d1a75284cf0d080f8ba0f4351"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "097ad10b0325e5aceb7e38be12a1770cb644c35ef5231afbaff7f26402b5efc7"
+        },
+        "targets": [
+          "c"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "owned-aggregates@1.0.0",
+          "name": "owned-aggregates",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 52703356,
+                "path": "archives/borrow-1.0.0-c.tar.gz",
+                "sha256": "711bc7959ce39be2b8e085c8a46b7bf931526162d5a2aa756eb6e49a03e89b12"
+              }
+            ],
+            "ecosystem": "c",
+            "name": "borrow",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "c",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "7e34c6ed2656b03a6982333414adfdcfb2095b0641681bee34fea15b9ee8867f",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "097ad10b0325e5aceb7e38be12a1770cb644c35ef5231afbaff7f26402b5efc7"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 52703356,
+            "mode": 420,
+            "path": "archives/borrow-1.0.0-c.tar.gz",
+            "sha256": "711bc7959ce39be2b8e085c8a46b7bf931526162d5a2aa756eb6e49a03e89b12"
+          },
+          {
+            "bytes": 759,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "9a09619cf455d2dba2bac69b5921f831b912fe15e6e4430139b95a522114ae77"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1668,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "4aa924be6f0a440e04ab275001012cbcb9f47b1a9022477451be48f8a1b07f5a"
+          },
+          {
+            "bytes": 79241,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "879f45edbb9dde49e0014037ca3eb7511dc7fc2ec1853f22515fce5a01afd533"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "native/component/callbacks.c",
+            "sha256": "93fa00c8514e70787d3f46fb9b3c67ec32112b039aca5faa051e6e28098328c8"
+          },
+          {
+            "bytes": 10974,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "bc68dcb578be4e932b35939a82e0c468d2c3251b799999388e0e8891629226a5"
+          },
+          {
+            "bytes": 36431,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "8c842bfb8b8712cff04fbb3479dce42e65495a44296a8193d23d9d4f6284c978"
+          },
+          {
+            "bytes": 159000,
+            "mode": 493,
+            "path": "native/component/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "b1dc0b3f20da34f38b07f00601170a174f7426b5f8649a55bff3e1eb461e4678"
+          },
+          {
+            "bytes": 298080,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "a372e7829d7790f20d49fccee6c9f7f55c261812c512e9469d8d67e1178f70ef"
+          },
+          {
+            "bytes": 345218,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "8918f9a5ae90fbf5f80b80d825b9f59bf90fd6fa1e23d32d40b39ea0f754b23e"
+          },
+          {
+            "bytes": 22517,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "ec1114f2d8a85df263a236484756f0c9251114e0ed0ce85a870b3e32adb392db"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 5406,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "d54f1de65231db653cc1b0df31ae0393ccbad3e25f631b9a6cd7e7eec3b2b33b"
+          },
+          {
+            "bytes": 84337,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/include/gmp.h",
+            "sha256": "855212f29a6a159f63a90925f445e5d89a6775fd8aa09fd275a4f92b921fcbde"
+          },
+          {
+            "bytes": 718816,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/lib/libgmp.so.10",
+            "sha256": "1a39635cbbca5359054e3f944e6282b1577dd2edc9daf8d9cd77a064d6f71de8"
+          },
+          {
+            "bytes": 1595,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/gmp.json",
+            "sha256": "93c4b1417b0ba03e17497688edea00761e1cc0fe7705954136dcf6deb5c3b289"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 43021,
+            "mode": 420,
+            "path": "native/owned-c-binding/include/owned_aggregates.h",
+            "sha256": "71250a9b14f94952ce8cfb2f7df89dbe3e3d75098c51a50dce528b0d0da14594"
+          },
+          {
+            "bytes": 10974,
+            "mode": 420,
+            "path": "native/owned-c-binding/internal/carriers.h",
+            "sha256": "bc68dcb578be4e932b35939a82e0c468d2c3251b799999388e0e8891629226a5"
+          },
+          {
+            "bytes": 20733,
+            "mode": 420,
+            "path": "native/owned-c-binding/internal/owned-leases.h",
+            "sha256": "4522c9ea3b9e3777e4d660c8f8cc0317ad02092b4a5ad1e9ef7ba0ffe34bbc79"
+          },
+          {
+            "bytes": 6732,
+            "mode": 420,
+            "path": "native/owned-c-binding/internal/owned-values.h",
+            "sha256": "a6d269638442acb37fdc15b1d3c2a8383e23208300222fb78af30853b6999584"
+          },
+          {
+            "bytes": 241600,
+            "mode": 493,
+            "path": "native/owned-c-binding/lib/libowned_aggregates.so",
+            "sha256": "e4009b2030abda359a47ac0995b105fcee1f158d67d36a8027dfe8d66325a691"
+          },
+          {
+            "bytes": 6809,
+            "mode": 420,
+            "path": "native/owned-c-binding/native-c-adapter.json",
+            "sha256": "6600e444bbb49a2cb5b5d3fcd3a1e4dfe1ecd6efc292f8b5f3a61d6f0366a1e4"
+          },
+          {
+            "bytes": 393014,
+            "mode": 420,
+            "path": "native/owned-c-binding/src/owned_aggregates.c",
+            "sha256": "64bad303dfd0b932375f137eaa5a5f549c8da5784f937aeb34b02d8f04679dfb"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 1010,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "dd8699b7993b85a4972f2c7f65272316f9eb6e86c63797110991a42eb842b84e"
+          },
+          {
+            "bytes": 1100,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "40f2c306758aa5153dc0f6e695b4445f2aef929d1a75284cf0d080f8ba0f4351"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "ec0f2e2faf3905e2eb9aacbee0fca1954ad9660dd7028ffd20ad3b6c1b4cab11"
+          },
+          {
+            "bytes": 84337,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/include/gmp.h",
+            "sha256": "855212f29a6a159f63a90925f445e5d89a6775fd8aa09fd275a4f92b921fcbde"
+          },
+          {
+            "bytes": 43021,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/include/owned_aggregates.h",
+            "sha256": "71250a9b14f94952ce8cfb2f7df89dbe3e3d75098c51a50dce528b0d0da14594"
+          },
+          {
+            "bytes": 10708,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/lean-bridge-package.json",
+            "sha256": "d9997d5feda8f3532e28fe4ee8e611930f52232fa93088ec9470cb396564e1fc"
+          },
+          {
+            "bytes": 581,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/lib/cmake/LeanBridgeOwnedAggregates/LeanBridgeOwnedAggregatesConfig.cmake",
+            "sha256": "4a6c52c953c5b4ee1a83d556b83ccaabbdae26894c7c2b2b12fcc6a79d85a836"
+          },
+          {
+            "bytes": 212,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/lib/cmake/LeanBridgeOwnedAggregates/LeanBridgeOwnedAggregatesConfigVersion.cmake",
+            "sha256": "08b61a3f510f333a5bbc6a15c8942bf58af57d7f43044fbc2201de061ad97584"
+          },
+          {
+            "bytes": 26,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/lib/lean-bridge-bin-layout.rsp",
+            "sha256": "163301d8e9d3bc719f9a50ca391fefd9a51be01ae145eb4b1b55e3211f94ab91"
+          },
+          {
+            "bytes": 159000,
+            "mode": 493,
+            "path": "packages/c/borrow-1.0.0-c/lib/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "b1dc0b3f20da34f38b07f00601170a174f7426b5f8649a55bff3e1eb461e4678"
+          },
+          {
+            "bytes": 718816,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/lib/libgmp.so.10",
+            "sha256": "1a39635cbbca5359054e3f944e6282b1577dd2edc9daf8d9cd77a064d6f71de8"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "packages/c/borrow-1.0.0-c/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "packages/c/borrow-1.0.0-c/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 241600,
+            "mode": 493,
+            "path": "packages/c/borrow-1.0.0-c/lib/libowned_aggregates.so",
+            "sha256": "e4009b2030abda359a47ac0995b105fcee1f158d67d36a8027dfe8d66325a691"
+          },
+          {
+            "bytes": 288,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/lib/pkgconfig/borrow.pc",
+            "sha256": "e89d6df23371a7aae83beddcb13cc892f9b4d44ec8192aac095043866af19a69"
+          },
+          {
+            "bytes": 23,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/package-metadata.json",
+            "sha256": "5be4677ceb81c204673adec19eea9c96842d211ef954cda1b5b8f1fa0162d9f9"
+          },
+          {
+            "bytes": 5549,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/README.md",
+            "sha256": "a58d638298f884e25defbaed11416fab4e0c94bc9b8f8203cda025f65fe6e581"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1668,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/component/artifacts.json",
+            "sha256": "4aa924be6f0a440e04ab275001012cbcb9f47b1a9022477451be48f8a1b07f5a"
+          },
+          {
+            "bytes": 79241,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/component/binding-ir.json",
+            "sha256": "879f45edbb9dde49e0014037ca3eb7511dc7fc2ec1853f22515fce5a01afd533"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/component/callbacks.c",
+            "sha256": "93fa00c8514e70787d3f46fb9b3c67ec32112b039aca5faa051e6e28098328c8"
+          },
+          {
+            "bytes": 10974,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/component/component.h",
+            "sha256": "bc68dcb578be4e932b35939a82e0c468d2c3251b799999388e0e8891629226a5"
+          },
+          {
+            "bytes": 36431,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/component/generated.lean",
+            "sha256": "8c842bfb8b8712cff04fbb3479dce42e65495a44296a8193d23d9d4f6284c978"
+          },
+          {
+            "bytes": 298080,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/component/metadata.json",
+            "sha256": "a372e7829d7790f20d49fccee6c9f7f55c261812c512e9469d8d67e1178f70ef"
+          },
+          {
+            "bytes": 345218,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/component/model.json",
+            "sha256": "8918f9a5ae90fbf5f80b80d825b9f59bf90fd6fa1e23d32d40b39ea0f754b23e"
+          },
+          {
+            "bytes": 22517,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/component/native-component.json",
+            "sha256": "ec1114f2d8a85df263a236484756f0c9251114e0ed0ce85a870b3e32adb392db"
+          },
+          {
+            "bytes": 1595,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/gmp.json",
+            "sha256": "93c4b1417b0ba03e17497688edea00761e1cc0fe7705954136dcf6deb5c3b289"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 9160,
+            "mode": 292,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 292,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 292,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 5406,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/licenses/source-notices.json",
+            "sha256": "d54f1de65231db653cc1b0df31ae0393ccbad3e25f631b9a6cd7e7eec3b2b33b"
+          },
+          {
+            "bytes": 6809,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/native-c-adapter.json",
+            "sha256": "6600e444bbb49a2cb5b5d3fcd3a1e4dfe1ecd6efc292f8b5f3a61d6f0366a1e4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 78,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 180045,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "40f2c306758aa5153dc0f6e695b4445f2aef929d1a75284cf0d080f8ba0f4351",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 78,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 191135,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "40f2c306758aa5153dc0f6e695b4445f2aef929d1a75284cf0d080f8ba0f4351",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "49d09c8c9f3ae86cef204ff4d118e4d1c7993fb4cca8d0ec0ee6170bbb023aed",
+          "inventorySha256": "1e1191cb39afae851b117b37a2656877a8efe6cf0afb64629e8b6efca0e0a0df"
+        },
+        "createdAt": "2026-12-23T15:26:09.396Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "c0e90187f52e717c3204c925a4ae827da77855d0",
+          "tree": "4a7559992159d48a9c619ad281c34de42cf6d10a"
+        },
+        "targets": [
+          "c"
+        ]
+      }
+    },
+    "ordinary/callbacksubtypes": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "ded504a590972b169898f63db876ce06c0a0c1613dd8cecbc0e973f6a4c8da25"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "193e6218c3f97015182ab1c8afc9d900b626d3ba8f9332831c8561785cd3cccc"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "13cfe4d65825302b2dbf1a97a28915edc9ee69492fb8e5d94fe89195e23dfa9a"
+        },
+        "targets": [
+          "c"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "callbacksubtypes@1.0.0",
+          "name": "callbacksubtypes",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 52633882,
+                "path": "archives/callbacksubtypes-1.0.0-c.tar.gz",
+                "sha256": "3692bf05b0c076c73ae05379b696e5d0df2e0ded76d580330082043abe2d1b60"
+              }
+            ],
+            "ecosystem": "c",
+            "name": "callbacksubtypes",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "c",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "adc581d7162d4f48a297b9d19ebd091099e8098558ae9edee32344a46feb5c7c",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "13cfe4d65825302b2dbf1a97a28915edc9ee69492fb8e5d94fe89195e23dfa9a"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 52633882,
+            "mode": 420,
+            "path": "archives/callbacksubtypes-1.0.0-c.tar.gz",
+            "sha256": "3692bf05b0c076c73ae05379b696e5d0df2e0ded76d580330082043abe2d1b60"
+          },
+          {
+            "bytes": 759,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "33e9f8f9d0195bd0cf59ef9beb609ba441777e2017c821e9e4e2a84c25c37900"
+          },
+          {
+            "bytes": 27372,
+            "mode": 420,
+            "path": "native/c-binding/gmp/include/callbacksubtypes.h",
+            "sha256": "2f433cf8f698ed441ef98f9b7859592927032e0f874db7a2b8dae82cc56266f4"
+          },
+          {
+            "bytes": 9497,
+            "mode": 420,
+            "path": "native/c-binding/gmp/include/detail/callbacksubtypes-gmp-api.h",
+            "sha256": "ee986c6abac6a7b64331d60091144b14e306cc129254ef31d616b283014f306e"
+          },
+          {
+            "bytes": 6267,
+            "mode": 420,
+            "path": "native/c-binding/gmp/include/detail/callbacksubtypes-gmp-graph-values.h",
+            "sha256": "449dd813a119b80e1f4f62f914ccbfb9a8850bcb16c34dd4fc8a12618d3068bd"
+          },
+          {
+            "bytes": 1749,
+            "mode": 420,
+            "path": "native/c-binding/gmp/include/detail/callbacksubtypes-status.h",
+            "sha256": "fa6ff3eea26fc371d3ed52134efccbfb60458078797db2aab8731b5326ad6d14"
+          },
+          {
+            "bytes": 84337,
+            "mode": 420,
+            "path": "native/c-binding/gmp/include/gmp.h",
+            "sha256": "855212f29a6a159f63a90925f445e5d89a6775fd8aa09fd275a4f92b921fcbde"
+          },
+          {
+            "bytes": 22816,
+            "mode": 420,
+            "path": "native/c-binding/gmp/internal/callbacksubtypes-gmp-conversions.h",
+            "sha256": "351515845da9d71f2279a1a38bfb31dd18a821760e7cec603bc5a928592e782d"
+          },
+          {
+            "bytes": 90488,
+            "mode": 493,
+            "path": "native/c-binding/gmp/lib/libcallbacksubtypes_gmp.so",
+            "sha256": "c1ee19b43324bcbae0069e2b14148a88c749a369f6538f6564cfa53bb33c005c"
+          },
+          {
+            "bytes": 718816,
+            "mode": 420,
+            "path": "native/c-binding/gmp/lib/libgmp.so.10",
+            "sha256": "1a39635cbbca5359054e3f944e6282b1577dd2edc9daf8d9cd77a064d6f71de8"
+          },
+          {
+            "bytes": 1595,
+            "mode": 420,
+            "path": "native/c-binding/gmp/share/lean-bridge/gmp.json",
+            "sha256": "93c4b1417b0ba03e17497688edea00761e1cc0fe7705954136dcf6deb5c3b289"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "native/c-binding/gmp/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "native/c-binding/gmp/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "native/c-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "native/c-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "native/c-binding/gmp/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 50363,
+            "mode": 420,
+            "path": "native/c-binding/gmp/src/callbacksubtypes_gmp.c",
+            "sha256": "f4da1c31045404ec399849ab2f62a0292328cd4f7e8f22f9df2dddbc21472332"
+          },
+          {
+            "bytes": 2036,
+            "mode": 420,
+            "path": "native/c-binding/include/detail/callbacksubtypes-callable-borrows.h",
+            "sha256": "ed66961aa16475aad2ab4fb17ddea089bca013855a4349475de277c405752891"
+          },
+          {
+            "bytes": 4093,
+            "mode": 420,
+            "path": "native/c-binding/include/detail/callbacksubtypes-graph-types.h",
+            "sha256": "559dbdfd57b5fe968e40a77d9210ee495ce02f7ccb5f584bb21c9b16e5c9f492"
+          },
+          {
+            "bytes": 2663,
+            "mode": 420,
+            "path": "native/c-binding/include/detail/callbacksubtypes-graph.h",
+            "sha256": "6dd8995c05dd1aa81e4c84e593fdc50099987b1a07bd6352d252c6c5ee005a11"
+          },
+          {
+            "bytes": 1749,
+            "mode": 420,
+            "path": "native/c-binding/include/detail/callbacksubtypes-status.h",
+            "sha256": "fa6ff3eea26fc371d3ed52134efccbfb60458078797db2aab8731b5326ad6d14"
+          },
+          {
+            "bytes": 52728,
+            "mode": 493,
+            "path": "native/c-binding/lib/libcallbacksubtypes.so",
+            "sha256": "da87da1e64f25b43fda4348f877b18e8dbb1281a6f163abedcc0c073aa2d3bcc"
+          },
+          {
+            "bytes": 3954,
+            "mode": 420,
+            "path": "native/c-binding/native-c-adapter.json",
+            "sha256": "382cb62557f58f764869ee46abf09498f844c94f2e1c9baf560afb13a539215d"
+          },
+          {
+            "bytes": 70999,
+            "mode": 420,
+            "path": "native/c-binding/src/native.c",
+            "sha256": "7da4ae8a767de9c8509efe9196d91182c974fadfdc0019f2debc1661056150ed"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1533,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "3bb12ed4ad8f0d4739cbd64ca69c027b132ea9e179938c459bb49684303a84fb"
+          },
+          {
+            "bytes": 32368,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "8cae2522f14f984a9cadc1a2b441eab72b381b42b0af1180c935bce2db167f22"
+          },
+          {
+            "bytes": 4400,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "72c97ea1b5ce9b7bb905000ee829a67bceed440b6e2fe7adb69273de85d6be7e"
+          },
+          {
+            "bytes": 18238,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "7cac02ede2441d41f0976b1e9bc44a901f52c368388604a0e5dc68c1d8349990"
+          },
+          {
+            "bytes": 114480,
+            "mode": 493,
+            "path": "native/component/libcomponent_730462696d8af341b48a.so",
+            "sha256": "e6ae929813b881e5f237ac0a06fed9e17d957b409a2c48d7287e37e2c3f26c29"
+          },
+          {
+            "bytes": 31286,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "1c0cfee03f681bf04e6c25879be9680c8813cbc93474b8d9f29509b697f332b6"
+          },
+          {
+            "bytes": 77846,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "683395da7212dfd2fd40f3b14bf585b908bdd0297fd007465daa1c0a677b639e"
+          },
+          {
+            "bytes": 15562,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "331062e8be601ebd53106a6adc7a8ab606ba99bcde35bac27ecefec4a7650f53"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 4621,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "0d9441ea82cf4b1a0a38e2d98ba38d59f0576377bfb074814c1b6adcf55067a1"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 1042,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "f55383aab0e429cf5a78a55c04f67d8ca3c4ae2f578140817a9dbdfd0ab7ffbf"
+          },
+          {
+            "bytes": 1120,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "193e6218c3f97015182ab1c8afc9d900b626d3ba8f9332831c8561785cd3cccc"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "4b1438bf4268d1c4f16c2e8177e9e65a25379e3c6205cc1666e2f35e250f8036"
+          },
+          {
+            "bytes": 27372,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/include/callbacksubtypes.h",
+            "sha256": "2f433cf8f698ed441ef98f9b7859592927032e0f874db7a2b8dae82cc56266f4"
+          },
+          {
+            "bytes": 9497,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/include/detail/callbacksubtypes-gmp-api.h",
+            "sha256": "ee986c6abac6a7b64331d60091144b14e306cc129254ef31d616b283014f306e"
+          },
+          {
+            "bytes": 6267,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/include/detail/callbacksubtypes-gmp-graph-values.h",
+            "sha256": "449dd813a119b80e1f4f62f914ccbfb9a8850bcb16c34dd4fc8a12618d3068bd"
+          },
+          {
+            "bytes": 1749,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/include/detail/callbacksubtypes-status.h",
+            "sha256": "fa6ff3eea26fc371d3ed52134efccbfb60458078797db2aab8731b5326ad6d14"
+          },
+          {
+            "bytes": 84337,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/include/gmp.h",
+            "sha256": "855212f29a6a159f63a90925f445e5d89a6775fd8aa09fd275a4f92b921fcbde"
+          },
+          {
+            "bytes": 7121,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/lean-bridge-package.json",
+            "sha256": "e802cf544b5c2a4c5f8b38fb51ba9da6e952355d0aa0f84cffee3cf1c47341b2"
+          },
+          {
+            "bytes": 585,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/lib/cmake/LeanBridgeCallbacksubtypes/LeanBridgeCallbacksubtypesConfig.cmake",
+            "sha256": "2404e9a05baf31913836c2d212fd593c34f6d7169d1b9a43acb073d09c1be831"
+          },
+          {
+            "bytes": 212,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/lib/cmake/LeanBridgeCallbacksubtypes/LeanBridgeCallbacksubtypesConfigVersion.cmake",
+            "sha256": "08b61a3f510f333a5bbc6a15c8942bf58af57d7f43044fbc2201de061ad97584"
+          },
+          {
+            "bytes": 26,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/lib/lean-bridge-bin-layout.rsp",
+            "sha256": "163301d8e9d3bc719f9a50ca391fefd9a51be01ae145eb4b1b55e3211f94ab91"
+          },
+          {
+            "bytes": 90488,
+            "mode": 493,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/lib/libcallbacksubtypes_gmp.so",
+            "sha256": "c1ee19b43324bcbae0069e2b14148a88c749a369f6538f6564cfa53bb33c005c"
+          },
+          {
+            "bytes": 52728,
+            "mode": 493,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/lib/libcallbacksubtypes.so",
+            "sha256": "da87da1e64f25b43fda4348f877b18e8dbb1281a6f163abedcc0c073aa2d3bcc"
+          },
+          {
+            "bytes": 114480,
+            "mode": 493,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/lib/libcomponent_730462696d8af341b48a.so",
+            "sha256": "e6ae929813b881e5f237ac0a06fed9e17d957b409a2c48d7287e37e2c3f26c29"
+          },
+          {
+            "bytes": 718816,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/lib/libgmp.so.10",
+            "sha256": "1a39635cbbca5359054e3f944e6282b1577dd2edc9daf8d9cd77a064d6f71de8"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 286,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/lib/pkgconfig/callbacksubtypes.pc",
+            "sha256": "6dfd89048e551c07fbcfac390cc42030d8855389140e717dfe928ff8374214e5"
+          },
+          {
+            "bytes": 3,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/package-metadata.json",
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+          },
+          {
+            "bytes": 5736,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/README.md",
+            "sha256": "2720bd625362e91cd9f9e9a43d383f3a68b99d5bc3a9dc7beadc3d1fb9b678e9"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1533,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/component/artifacts.json",
+            "sha256": "3bb12ed4ad8f0d4739cbd64ca69c027b132ea9e179938c459bb49684303a84fb"
+          },
+          {
+            "bytes": 32368,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/component/binding-ir.json",
+            "sha256": "8cae2522f14f984a9cadc1a2b441eab72b381b42b0af1180c935bce2db167f22"
+          },
+          {
+            "bytes": 4400,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/component/component.h",
+            "sha256": "72c97ea1b5ce9b7bb905000ee829a67bceed440b6e2fe7adb69273de85d6be7e"
+          },
+          {
+            "bytes": 18238,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/component/generated.lean",
+            "sha256": "7cac02ede2441d41f0976b1e9bc44a901f52c368388604a0e5dc68c1d8349990"
+          },
+          {
+            "bytes": 31286,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/component/metadata.json",
+            "sha256": "1c0cfee03f681bf04e6c25879be9680c8813cbc93474b8d9f29509b697f332b6"
+          },
+          {
+            "bytes": 77846,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/component/model.json",
+            "sha256": "683395da7212dfd2fd40f3b14bf585b908bdd0297fd007465daa1c0a677b639e"
+          },
+          {
+            "bytes": 15562,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/component/native-component.json",
+            "sha256": "331062e8be601ebd53106a6adc7a8ab606ba99bcde35bac27ecefec4a7650f53"
+          },
+          {
+            "bytes": 1595,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/gmp.json",
+            "sha256": "93c4b1417b0ba03e17497688edea00761e1cc0fe7705954136dcf6deb5c3b289"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 9160,
+            "mode": 292,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 292,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 292,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 4621,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/licenses/source-notices.json",
+            "sha256": "0d9441ea82cf4b1a0a38e2d98ba38d59f0576377bfb074814c1b6adcf55067a1"
+          },
+          {
+            "bytes": 3954,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/native-c-adapter.json",
+            "sha256": "382cb62557f58f764869ee46abf09498f844c94f2e1c9baf560afb13a539215d"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 87,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 206684,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "193e6218c3f97015182ab1c8afc9d900b626d3ba8f9332831c8561785cd3cccc",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 87,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 188563,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "193e6218c3f97015182ab1c8afc9d900b626d3ba8f9332831c8561785cd3cccc",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "7b0ecbbc3a0a15142f2bb6cc1c27d22110f0cd9b2f309f98386fe12c46fdea09",
+          "inventorySha256": "d8f8d810f94e3d4fb513de9fcbcb2210342e771febee6bc4207abefeb53cefc2"
+        },
+        "createdAt": "2026-12-23T15:19:27.111Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "cc919dee492af4d55b63363cb9af9793478e0d35",
+          "tree": "fdec26fbe654dd30a7a071f2419ffa394eeadd07"
+        },
+        "targets": [
+          "c"
+        ]
+      }
+    },
+    "ordinary/intervals": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "abf534a7020e7cbab8bded411eb55d5651bdfd690d7da2c444cc1c12ec65b13b"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "81a1c7fd85fc7be0d5ac11fa6ca5020a11d02fe4822ec20336e69a01009b0f27"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "511529a5277588dd36405ea8950d7d4877ac2ba395abe3b105e0c1e72932ebaf"
+        },
+        "targets": [
+          "c"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "intervals@1.0.0",
+          "name": "intervals",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 52562454,
+                "path": "archives/intervals-1.0.0-c.tar.gz",
+                "sha256": "1265e9d996aef2df33c6281035ff2d89045213fe5f5ad5c0cc2275007a21c83c"
+              }
+            ],
+            "ecosystem": "c",
+            "name": "intervals",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "c",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "d2fcdb823ae005e6510fe2a63e62d6663c214c0f340a50a465efc23ce71fe125",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "511529a5277588dd36405ea8950d7d4877ac2ba395abe3b105e0c1e72932ebaf"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 52562454,
+            "mode": 420,
+            "path": "archives/intervals-1.0.0-c.tar.gz",
+            "sha256": "1265e9d996aef2df33c6281035ff2d89045213fe5f5ad5c0cc2275007a21c83c"
+          },
+          {
+            "bytes": 759,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "5b65b2cfe4f2363f1d12982312813f8b2cf1e687ba587ecf65febd02bb9f280a"
+          },
+          {
+            "bytes": 559,
+            "mode": 420,
+            "path": "native/c-binding/binding-manifest.json",
+            "sha256": "49bae02246de465f5ca08d96a62f310b542ff26dc40c48b7ff916d923a218284"
+          },
+          {
+            "bytes": 4389,
+            "mode": 420,
+            "path": "native/c-binding/gmp/include/detail/intervals_gmp.h",
+            "sha256": "6ce37ed93fc052546165d9a5615c6a35862d3bde1c4dfbe24eb75aff048af3f1"
+          },
+          {
+            "bytes": 84337,
+            "mode": 420,
+            "path": "native/c-binding/gmp/include/gmp.h",
+            "sha256": "855212f29a6a159f63a90925f445e5d89a6775fd8aa09fd275a4f92b921fcbde"
+          },
+          {
+            "bytes": 6454,
+            "mode": 420,
+            "path": "native/c-binding/gmp/include/intervals.h",
+            "sha256": "53c96ed1f2f78470b2c4ed13fcc57fdb2a82da4e9231071d4dc507cb34d0aa53"
+          },
+          {
+            "bytes": 718816,
+            "mode": 420,
+            "path": "native/c-binding/gmp/lib/libgmp.so.10",
+            "sha256": "1a39635cbbca5359054e3f944e6282b1577dd2edc9daf8d9cd77a064d6f71de8"
+          },
+          {
+            "bytes": 30936,
+            "mode": 493,
+            "path": "native/c-binding/gmp/lib/libintervals_gmp.so",
+            "sha256": "042153ef3b41db4d7c465875c9e759831cca72a490376dd68cdd09fd46b12f5b"
+          },
+          {
+            "bytes": 1595,
+            "mode": 420,
+            "path": "native/c-binding/gmp/share/lean-bridge/gmp.json",
+            "sha256": "93c4b1417b0ba03e17497688edea00761e1cc0fe7705954136dcf6deb5c3b289"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "native/c-binding/gmp/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "native/c-binding/gmp/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "native/c-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "native/c-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "native/c-binding/gmp/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 28956,
+            "mode": 420,
+            "path": "native/c-binding/gmp/src/intervals_gmp.c",
+            "sha256": "7b4e953304c5f52830a7de7456cf7afc08991aecb605f8420f7d829315e9f7d8"
+          },
+          {
+            "bytes": 3243,
+            "mode": 420,
+            "path": "native/c-binding/include/intervals.h",
+            "sha256": "46913c80ad1b7abf2c83431ad39a2d8979cc6ef9a5cab32276d8c154bcd31abf"
+          },
+          {
+            "bytes": 759,
+            "mode": 420,
+            "path": "native/c-binding/internal/intervals_runtime.h",
+            "sha256": "5f0a864a5a53f73659e16768ca619d4418f041fc7d4e5e9e44774f616e3b2623"
+          },
+          {
+            "bytes": 30632,
+            "mode": 493,
+            "path": "native/c-binding/lib/libintervals.so",
+            "sha256": "fb4ef5d56e469537927004b42592e803a58c694b4e86f23aa8d7547d29096148"
+          },
+          {
+            "bytes": 3292,
+            "mode": 420,
+            "path": "native/c-binding/native-c-adapter.json",
+            "sha256": "d0206809d86e80c003419bfcfa9d552ea9d31741bef00eab3e42810efd89b4e6"
+          },
+          {
+            "bytes": 911,
+            "mode": 420,
+            "path": "native/c-binding/README.md",
+            "sha256": "caafeeca018440a96a76fadc07ea276ac3f74d20a7cc72220be80f00b2c4c859"
+          },
+          {
+            "bytes": 5132,
+            "mode": 420,
+            "path": "native/c-binding/src/intervals.c",
+            "sha256": "33fd4237bf11350f960856ab435c111df0ae00fd2ec200d4be7589b2fd0961a7"
+          },
+          {
+            "bytes": 19603,
+            "mode": 420,
+            "path": "native/c-binding/src/native.c",
+            "sha256": "56388aa273e042c1301118d296fbc536ef50eef5720b49ef90511e27607bf744"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1529,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "53f06a79df99204dcbdad0775c26b6975380b018ba5551898d7bb686bbe22619"
+          },
+          {
+            "bytes": 15307,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "8d9cedd351f2c4754f4515f976f90775f9d448ec78a207d6f3b3eddf06caeb5d"
+          },
+          {
+            "bytes": 730,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "7955bdb44373b80a271b8ce76f4a8a7f6e8e96569e862d603779c7de120068ca"
+          },
+          {
+            "bytes": 3010,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "49c04255d4f08ef6edfa31552e82a6a82c320bfa629eb439a6b3397c8f36a099"
+          },
+          {
+            "bytes": 36200,
+            "mode": 493,
+            "path": "native/component/libcomponent_125ea9647be354c45560.so",
+            "sha256": "e6a36b65fd9e72851341db863a38d1076ab29ea6d40bf0bebb8233744232f628"
+          },
+          {
+            "bytes": 33715,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "7d74e274a40f56c8b94a846bcbe73d7847d8a7eed51cee011163cde9e46d4aa6"
+          },
+          {
+            "bytes": 36628,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "c4eb00ca4a159a73075d8094a4a4084eb03dd5759d7af2c66d31bee3ee98e37c"
+          },
+          {
+            "bytes": 8908,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "e1c4bb9d8f13905c4da3f2b5542ff5b0198468140695b2bc05705242eb0390b6"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 2622,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "fd0488614036c035615f4d681d5444d1a0c827706100eeb01667b8e55a53d8e0"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 997,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "32efed58d89bad8f9630d5a07f34a55d17d7655988d6f70f56c07205a4ef282e"
+          },
+          {
+            "bytes": 1092,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "81a1c7fd85fc7be0d5ac11fa6ca5020a11d02fe4822ec20336e69a01009b0f27"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "85d0cb3cbfd3f72a3eee30d02b8c65dfd56f0909cee3d1928ec4c36235ff3949"
+          },
+          {
+            "bytes": 4389,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/include/detail/intervals_gmp.h",
+            "sha256": "6ce37ed93fc052546165d9a5615c6a35862d3bde1c4dfbe24eb75aff048af3f1"
+          },
+          {
+            "bytes": 84337,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/include/gmp.h",
+            "sha256": "855212f29a6a159f63a90925f445e5d89a6775fd8aa09fd275a4f92b921fcbde"
+          },
+          {
+            "bytes": 6454,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/include/intervals.h",
+            "sha256": "53c96ed1f2f78470b2c4ed13fcc57fdb2a82da4e9231071d4dc507cb34d0aa53"
+          },
+          {
+            "bytes": 6541,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/lean-bridge-package.json",
+            "sha256": "434c23f6d06e40622b523377e63a04475a4e84e5058815ac2088f8293ee03d5a"
+          },
+          {
+            "bytes": 557,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/lib/cmake/LeanBridgeIntervals/LeanBridgeIntervalsConfig.cmake",
+            "sha256": "ccbe31559f289ed1f4a908050d1f4d3fcef4e305c97ec7ae892697451d50087c"
+          },
+          {
+            "bytes": 212,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/lib/cmake/LeanBridgeIntervals/LeanBridgeIntervalsConfigVersion.cmake",
+            "sha256": "08b61a3f510f333a5bbc6a15c8942bf58af57d7f43044fbc2201de061ad97584"
+          },
+          {
+            "bytes": 26,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/lib/lean-bridge-bin-layout.rsp",
+            "sha256": "163301d8e9d3bc719f9a50ca391fefd9a51be01ae145eb4b1b55e3211f94ab91"
+          },
+          {
+            "bytes": 36200,
+            "mode": 493,
+            "path": "packages/c/intervals-1.0.0-c/lib/libcomponent_125ea9647be354c45560.so",
+            "sha256": "e6a36b65fd9e72851341db863a38d1076ab29ea6d40bf0bebb8233744232f628"
+          },
+          {
+            "bytes": 718816,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/lib/libgmp.so.10",
+            "sha256": "1a39635cbbca5359054e3f944e6282b1577dd2edc9daf8d9cd77a064d6f71de8"
+          },
+          {
+            "bytes": 30936,
+            "mode": 493,
+            "path": "packages/c/intervals-1.0.0-c/lib/libintervals_gmp.so",
+            "sha256": "042153ef3b41db4d7c465875c9e759831cca72a490376dd68cdd09fd46b12f5b"
+          },
+          {
+            "bytes": 30632,
+            "mode": 493,
+            "path": "packages/c/intervals-1.0.0-c/lib/libintervals.so",
+            "sha256": "fb4ef5d56e469537927004b42592e803a58c694b4e86f23aa8d7547d29096148"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "packages/c/intervals-1.0.0-c/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "packages/c/intervals-1.0.0-c/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 265,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/lib/pkgconfig/intervals.pc",
+            "sha256": "78a3656367157d8e614617bce6f8f2c803187c524083e1ab294ead6e7d54adc3"
+          },
+          {
+            "bytes": 23,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/package-metadata.json",
+            "sha256": "5be4677ceb81c204673adec19eea9c96842d211ef954cda1b5b8f1fa0162d9f9"
+          },
+          {
+            "bytes": 2589,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/README.md",
+            "sha256": "12818a76dedab9a559a70d6260db5f6b688ec03d9d97904731a7fd5a566d4f99"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1529,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/component/artifacts.json",
+            "sha256": "53f06a79df99204dcbdad0775c26b6975380b018ba5551898d7bb686bbe22619"
+          },
+          {
+            "bytes": 15307,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/component/binding-ir.json",
+            "sha256": "8d9cedd351f2c4754f4515f976f90775f9d448ec78a207d6f3b3eddf06caeb5d"
+          },
+          {
+            "bytes": 730,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/component/component.h",
+            "sha256": "7955bdb44373b80a271b8ce76f4a8a7f6e8e96569e862d603779c7de120068ca"
+          },
+          {
+            "bytes": 3010,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/component/generated.lean",
+            "sha256": "49c04255d4f08ef6edfa31552e82a6a82c320bfa629eb439a6b3397c8f36a099"
+          },
+          {
+            "bytes": 33715,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/component/metadata.json",
+            "sha256": "7d74e274a40f56c8b94a846bcbe73d7847d8a7eed51cee011163cde9e46d4aa6"
+          },
+          {
+            "bytes": 36628,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/component/model.json",
+            "sha256": "c4eb00ca4a159a73075d8094a4a4084eb03dd5759d7af2c66d31bee3ee98e37c"
+          },
+          {
+            "bytes": 8908,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/component/native-component.json",
+            "sha256": "e1c4bb9d8f13905c4da3f2b5542ff5b0198468140695b2bc05705242eb0390b6"
+          },
+          {
+            "bytes": 1595,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/gmp.json",
+            "sha256": "93c4b1417b0ba03e17497688edea00761e1cc0fe7705954136dcf6deb5c3b289"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 9160,
+            "mode": 292,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 292,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 292,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 2622,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/licenses/source-notices.json",
+            "sha256": "fd0488614036c035615f4d681d5444d1a0c827706100eeb01667b8e55a53d8e0"
+          },
+          {
+            "bytes": 3292,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/native-c-adapter.json",
+            "sha256": "d0206809d86e80c003419bfcfa9d552ea9d31741bef00eab3e42810efd89b4e6"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 83,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 320621,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "81a1c7fd85fc7be0d5ac11fa6ca5020a11d02fe4822ec20336e69a01009b0f27",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 83,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 192439,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "81a1c7fd85fc7be0d5ac11fa6ca5020a11d02fe4822ec20336e69a01009b0f27",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "c7f4fb6cde347ebc52784cf45cd67a39a1507f2518f8365d4a9c5ea841e5d681",
+          "inventorySha256": "31580abb9b927bfcd993c078b4ebde044df89cea66cc025f3b69aa46f8946bc4"
+        },
+        "createdAt": "2026-12-23T15:10:47.859Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "21044d8286d1794154c864cce364b5ec89e7b665",
+          "tree": "2d834ac9a2fdd47423a70f4f50712f3bd51c0761"
+        },
+        "targets": [
+          "c"
+        ]
+      }
+    },
+    "ordinary/transfer": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "53c1b4e9929493168cff27d7fa6b1b60954d8a69ec49f82e28f2be4cf9d35e5d"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "c9d64af5ec4f126e4c9c0c5942a0ab81be0680b4241c5905305aa4cc12c7cdf9"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "f18a359e0950bdc24989ad7e9352f394155a416488835eb873c520b310477870"
+        },
+        "targets": [
+          "c"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "owned-aggregates@1.0.0",
+          "name": "owned-aggregates",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 52736938,
+                "path": "archives/transfer-1.0.0-c.tar.gz",
+                "sha256": "cc98b20ce3b11fbe0d73739225b565e226b39ecb00c8472ab7ebf29259ed51aa"
+              }
+            ],
+            "ecosystem": "c",
+            "name": "transfer",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "c",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "00c1d882d11e9d959da80eade5507a09e3afb65718876a48cbf365381ac116fa",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "f18a359e0950bdc24989ad7e9352f394155a416488835eb873c520b310477870"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 52736938,
+            "mode": 420,
+            "path": "archives/transfer-1.0.0-c.tar.gz",
+            "sha256": "cc98b20ce3b11fbe0d73739225b565e226b39ecb00c8472ab7ebf29259ed51aa"
+          },
+          {
+            "bytes": 759,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "2d12e5e7c5ac8207e12a6f52fb198b659454d223a8b78e789f5577481dcb0153"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1668,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "3a85ef790755ced95c4fdfb2b870931070a5456b1c3bcce28355c8a8b6c3a88e"
+          },
+          {
+            "bytes": 86491,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "ae4591bd0d092061640afc3ed35e55ded96b6575a0f1d2f5469c58d327f66491"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "native/component/callbacks.c",
+            "sha256": "b8314e814cbaa7be765eb5270642e9d4a7bc6b92a42c6fed2d39adb917816cf6"
+          },
+          {
+            "bytes": 15331,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "ff1eb2f7b73b3af58a328199b7e255c623e8184d18ce7a23172c782b73fd084d"
+          },
+          {
+            "bytes": 49531,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "db6a490fbdbb34cd606aa77ac2fa8f253428ada9fd638057d4b6a6bdce3ecc7f"
+          },
+          {
+            "bytes": 181408,
+            "mode": 493,
+            "path": "native/component/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "07fa0d0c515a1124846213f8de84c88b09178aae299cfa36bb501a4c43ee01f4"
+          },
+          {
+            "bytes": 364485,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "e1b95f2948e93b116cfcd4236b1fc036dbf663e2b453e893ca791b900b8467d7"
+          },
+          {
+            "bytes": 411950,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "b642e7fd9201e74a376ea6062c609f3fcfde7eb19789c8e86e11e8a29f624536"
+          },
+          {
+            "bytes": 22856,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "f9460a483551dc13fd41d71ac34c68d4e405b6853fff841fa417def5365de61b"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 5359,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "3711f5c56839fae91697da9f49106a79cbf344cc8a6d8e1984f136cb3a507961"
+          },
+          {
+            "bytes": 84337,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/include/gmp.h",
+            "sha256": "855212f29a6a159f63a90925f445e5d89a6775fd8aa09fd275a4f92b921fcbde"
+          },
+          {
+            "bytes": 718816,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/lib/libgmp.so.10",
+            "sha256": "1a39635cbbca5359054e3f944e6282b1577dd2edc9daf8d9cd77a064d6f71de8"
+          },
+          {
+            "bytes": 1595,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/gmp.json",
+            "sha256": "93c4b1417b0ba03e17497688edea00761e1cc0fe7705954136dcf6deb5c3b289"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 47824,
+            "mode": 420,
+            "path": "native/owned-c-binding/include/owned_aggregates.h",
+            "sha256": "4ba341fbec761beeb06a33f3be1aa10b134a000a02cd59a1828f6f2c9f89f27c"
+          },
+          {
+            "bytes": 15331,
+            "mode": 420,
+            "path": "native/owned-c-binding/internal/carriers.h",
+            "sha256": "ff1eb2f7b73b3af58a328199b7e255c623e8184d18ce7a23172c782b73fd084d"
+          },
+          {
+            "bytes": 13950,
+            "mode": 420,
+            "path": "native/owned-c-binding/internal/owned-leases.h",
+            "sha256": "90b6923b6bd196e8ca552c33dd40498bdad0a501197d6ba927b87ce6a5196e58"
+          },
+          {
+            "bytes": 9291,
+            "mode": 420,
+            "path": "native/owned-c-binding/internal/owned-values.h",
+            "sha256": "d4628e327cb806632d1567e67df834d5d392c1e8801c593bdaec37d787ca3427"
+          },
+          {
+            "bytes": 301248,
+            "mode": 493,
+            "path": "native/owned-c-binding/lib/libowned_aggregates.so",
+            "sha256": "bb4cf40dd63c541504c2c333444a78d210ffc8879568278ab432ac2790ceec23"
+          },
+          {
+            "bytes": 6576,
+            "mode": 420,
+            "path": "native/owned-c-binding/native-c-adapter.json",
+            "sha256": "d7bb8f46b387a34f3a122d03ff2d50940e1f62cb1e5f85d41ea3c7ba70d75632"
+          },
+          {
+            "bytes": 479713,
+            "mode": 420,
+            "path": "native/owned-c-binding/src/owned_aggregates.c",
+            "sha256": "e2870ad922023c59451383d12ddcac8ab58cd3d7cc548a487d3d6de665d828c2"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 1016,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "1e4803639b3cdbd6b6f97583aa81b54dedecf8448a37fe3a0f0d94827ab5f703"
+          },
+          {
+            "bytes": 1104,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "c9d64af5ec4f126e4c9c0c5942a0ab81be0680b4241c5905305aa4cc12c7cdf9"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "80a33c4d5ab1913f94ecc15883c016a74d33055f53ae4c19657f3ce7014ed7b2"
+          },
+          {
+            "bytes": 84337,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/include/gmp.h",
+            "sha256": "855212f29a6a159f63a90925f445e5d89a6775fd8aa09fd275a4f92b921fcbde"
+          },
+          {
+            "bytes": 47824,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/include/owned_aggregates.h",
+            "sha256": "4ba341fbec761beeb06a33f3be1aa10b134a000a02cd59a1828f6f2c9f89f27c"
+          },
+          {
+            "bytes": 10481,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/lean-bridge-package.json",
+            "sha256": "8ee253a026daac0ffc0600a1258314172d1c87a6a6eea184cfea6cf717191f37"
+          },
+          {
+            "bytes": 581,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/lib/cmake/LeanBridgeOwnedAggregates/LeanBridgeOwnedAggregatesConfig.cmake",
+            "sha256": "4a6c52c953c5b4ee1a83d556b83ccaabbdae26894c7c2b2b12fcc6a79d85a836"
+          },
+          {
+            "bytes": 212,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/lib/cmake/LeanBridgeOwnedAggregates/LeanBridgeOwnedAggregatesConfigVersion.cmake",
+            "sha256": "08b61a3f510f333a5bbc6a15c8942bf58af57d7f43044fbc2201de061ad97584"
+          },
+          {
+            "bytes": 26,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/lib/lean-bridge-bin-layout.rsp",
+            "sha256": "163301d8e9d3bc719f9a50ca391fefd9a51be01ae145eb4b1b55e3211f94ab91"
+          },
+          {
+            "bytes": 181408,
+            "mode": 493,
+            "path": "packages/c/transfer-1.0.0-c/lib/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "07fa0d0c515a1124846213f8de84c88b09178aae299cfa36bb501a4c43ee01f4"
+          },
+          {
+            "bytes": 718816,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/lib/libgmp.so.10",
+            "sha256": "1a39635cbbca5359054e3f944e6282b1577dd2edc9daf8d9cd77a064d6f71de8"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "packages/c/transfer-1.0.0-c/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "packages/c/transfer-1.0.0-c/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 301248,
+            "mode": 493,
+            "path": "packages/c/transfer-1.0.0-c/lib/libowned_aggregates.so",
+            "sha256": "bb4cf40dd63c541504c2c333444a78d210ffc8879568278ab432ac2790ceec23"
+          },
+          {
+            "bytes": 290,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/lib/pkgconfig/transfer.pc",
+            "sha256": "76c29aae31b1adfb1279ab85d7c6974abb6ddc30647bdc6d72232f8775da8d0a"
+          },
+          {
+            "bytes": 23,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/package-metadata.json",
+            "sha256": "5be4677ceb81c204673adec19eea9c96842d211ef954cda1b5b8f1fa0162d9f9"
+          },
+          {
+            "bytes": 4805,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/README.md",
+            "sha256": "f7d2012419d613afef2752b36a565a2b93cdacb960fdcb1aeea3e88e918e14f8"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1668,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/component/artifacts.json",
+            "sha256": "3a85ef790755ced95c4fdfb2b870931070a5456b1c3bcce28355c8a8b6c3a88e"
+          },
+          {
+            "bytes": 86491,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/component/binding-ir.json",
+            "sha256": "ae4591bd0d092061640afc3ed35e55ded96b6575a0f1d2f5469c58d327f66491"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/component/callbacks.c",
+            "sha256": "b8314e814cbaa7be765eb5270642e9d4a7bc6b92a42c6fed2d39adb917816cf6"
+          },
+          {
+            "bytes": 15331,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/component/component.h",
+            "sha256": "ff1eb2f7b73b3af58a328199b7e255c623e8184d18ce7a23172c782b73fd084d"
+          },
+          {
+            "bytes": 49531,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/component/generated.lean",
+            "sha256": "db6a490fbdbb34cd606aa77ac2fa8f253428ada9fd638057d4b6a6bdce3ecc7f"
+          },
+          {
+            "bytes": 364485,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/component/metadata.json",
+            "sha256": "e1b95f2948e93b116cfcd4236b1fc036dbf663e2b453e893ca791b900b8467d7"
+          },
+          {
+            "bytes": 411950,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/component/model.json",
+            "sha256": "b642e7fd9201e74a376ea6062c609f3fcfde7eb19789c8e86e11e8a29f624536"
+          },
+          {
+            "bytes": 22856,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/component/native-component.json",
+            "sha256": "f9460a483551dc13fd41d71ac34c68d4e405b6853fff841fa417def5365de61b"
+          },
+          {
+            "bytes": 1595,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/gmp.json",
+            "sha256": "93c4b1417b0ba03e17497688edea00761e1cc0fe7705954136dcf6deb5c3b289"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 9160,
+            "mode": 292,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 292,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 292,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 5359,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/licenses/source-notices.json",
+            "sha256": "3711f5c56839fae91697da9f49106a79cbf344cc8a6d8e1984f136cb3a507961"
+          },
+          {
+            "bytes": 6576,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/native-c-adapter.json",
+            "sha256": "d7bb8f46b387a34f3a122d03ff2d50940e1f62cb1e5f85d41ea3c7ba70d75632"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 78,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 175938,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "c9d64af5ec4f126e4c9c0c5942a0ab81be0680b4241c5905305aa4cc12c7cdf9",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 78,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 174390,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "c9d64af5ec4f126e4c9c0c5942a0ab81be0680b4241c5905305aa4cc12c7cdf9",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "e2ca4c9cab4a010666b1868696c468bd8ecc05f4237cf7df7a0981b424017e3a",
+          "inventorySha256": "21a81c39400f8ee2bb71af2df53305826e51b7d40dc1768f4ef1a03ab4cf88f6"
+        },
+        "createdAt": "2026-12-23T15:32:26.945Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "8b7b3f9b82f99efb0de2404fbe245f590aacdcf9",
+          "tree": "c2a5e32dd06b0f5c74a8f73e2bd6e5b8d40513de"
+        },
+        "targets": [
+          "c"
+        ]
+      }
+    },
+    "reviewed/borrow": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "3d880b4f33fb5ab7fa640139f95ebd8f83815b651ec68e94794317d63cfb1c3f"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "bdcf16a55815e359a4b8922af26d4b8926579dddf4e85297ce2b42fa3b060e29"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "7a617e31d3de84adcc024722c801b266a54b52550bd3d9ab24be639ee770e9df"
+        },
+        "targets": [
+          "c"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "owned-aggregates@1.0.0",
+          "name": "owned-aggregates",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 52711740,
+                "path": "archives/borrow-1.0.0-c.tar.gz",
+                "sha256": "8081381f15e42de42df2e93bc546600eca41f37c16de4fdc865d94c6b705d353"
+              }
+            ],
+            "ecosystem": "c",
+            "name": "borrow",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "c",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "07f31032304ee1d931273965a1911314b6c5ee42c9a3e0cf20170f6826e98048",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "7a617e31d3de84adcc024722c801b266a54b52550bd3d9ab24be639ee770e9df"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 52711740,
+            "mode": 420,
+            "path": "archives/borrow-1.0.0-c.tar.gz",
+            "sha256": "8081381f15e42de42df2e93bc546600eca41f37c16de4fdc865d94c6b705d353"
+          },
+          {
+            "bytes": 759,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "df183ffa48fd801c44642ad7360e3a7fdd418e2b8a4ed34bed9036002df781e6"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1668,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "94199842b1f8acd766f8e2ba8bce15158a14d574b1f49c0f8a9b22fb7f5259e4"
+          },
+          {
+            "bytes": 80177,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "0e9e4b3c7aa3ad045aa7651873823e95caea3848dd18d18c19dc06bdefe5b950"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "native/component/callbacks.c",
+            "sha256": "b4276c93e8879c76748f0014403b3f6bfe7d19d9303fba0a6a98d8666fda88db"
+          },
+          {
+            "bytes": 10974,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "aed346473bb4d9121060006157a1e3b45a98251b548797409f499f3727e2fcd7"
+          },
+          {
+            "bytes": 36431,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "818837d9a808de6be907af0b9607aef3ba2175aaa87d0641c9ff053bace40b31"
+          },
+          {
+            "bytes": 159000,
+            "mode": 493,
+            "path": "native/component/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "829041dec88ff79dfcdf8d84641c167c81af64aca293488dfe8b7bd6394e7e76"
+          },
+          {
+            "bytes": 298080,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "ed64b80a956177e6f8bd726132ef02f8ca0d7f0ab17d7aef803f93d3e5040d25"
+          },
+          {
+            "bytes": 416119,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "e365ac984ef17ebe032ea9eee2b9ec3e5924e5a87569ade878962833c3c4457e"
+          },
+          {
+            "bytes": 92482,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "867e40c6bfd41cc6533fd6be0f39e9f3bd349df5be5bcbab7c97d1fe458b79fc"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1858,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "0ba449bcc0c953ee413d3df3b40794c37f626390c451152f275813baf688cc4b"
+          },
+          {
+            "bytes": 84337,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/include/gmp.h",
+            "sha256": "855212f29a6a159f63a90925f445e5d89a6775fd8aa09fd275a4f92b921fcbde"
+          },
+          {
+            "bytes": 718816,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/lib/libgmp.so.10",
+            "sha256": "1a39635cbbca5359054e3f944e6282b1577dd2edc9daf8d9cd77a064d6f71de8"
+          },
+          {
+            "bytes": 1595,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/gmp.json",
+            "sha256": "93c4b1417b0ba03e17497688edea00761e1cc0fe7705954136dcf6deb5c3b289"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 43204,
+            "mode": 420,
+            "path": "native/owned-c-binding/include/owned_aggregates.h",
+            "sha256": "76b5304d64cf4eac0dd978ece75f0e632f31d204eedb2b6b1d008aa670add236"
+          },
+          {
+            "bytes": 10974,
+            "mode": 420,
+            "path": "native/owned-c-binding/internal/carriers.h",
+            "sha256": "aed346473bb4d9121060006157a1e3b45a98251b548797409f499f3727e2fcd7"
+          },
+          {
+            "bytes": 20733,
+            "mode": 420,
+            "path": "native/owned-c-binding/internal/owned-leases.h",
+            "sha256": "4522c9ea3b9e3777e4d660c8f8cc0317ad02092b4a5ad1e9ef7ba0ffe34bbc79"
+          },
+          {
+            "bytes": 6732,
+            "mode": 420,
+            "path": "native/owned-c-binding/internal/owned-values.h",
+            "sha256": "f0a46b29832129f0b51bd8ae8c3925be7037ac86c76e770e664a434312402a7e"
+          },
+          {
+            "bytes": 241600,
+            "mode": 493,
+            "path": "native/owned-c-binding/lib/libowned_aggregates.so",
+            "sha256": "8bb9325d75dd567c3b28e0358eb6b823d5fafdedfd6c6942c3aa4f40d26e32d3"
+          },
+          {
+            "bytes": 6809,
+            "mode": 420,
+            "path": "native/owned-c-binding/native-c-adapter.json",
+            "sha256": "deaf22f4b07c5e562e7eadb28baebb1a1253b26be479957383835727448ded05"
+          },
+          {
+            "bytes": 393014,
+            "mode": 420,
+            "path": "native/owned-c-binding/src/owned_aggregates.c",
+            "sha256": "efdd4d3e6dd6cb716c40146fab09d09785ebc70870f1efd3180739807de66e88"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 1107,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "d17e967e51964cc4a55c3ea0f55eb5f012da3860fb6996adc174cad58268a2bd"
+          },
+          {
+            "bytes": 1100,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "bdcf16a55815e359a4b8922af26d4b8926579dddf4e85297ce2b42fa3b060e29"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "37ca081aab4b3a0440e3ac42ab47a87f90f2521b1bf404c01ed7faccac60595a"
+          },
+          {
+            "bytes": 84337,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/include/gmp.h",
+            "sha256": "855212f29a6a159f63a90925f445e5d89a6775fd8aa09fd275a4f92b921fcbde"
+          },
+          {
+            "bytes": 43204,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/include/owned_aggregates.h",
+            "sha256": "76b5304d64cf4eac0dd978ece75f0e632f31d204eedb2b6b1d008aa670add236"
+          },
+          {
+            "bytes": 10708,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/lean-bridge-package.json",
+            "sha256": "188ea2fb9aa88b6543e5a711f80d3f845aca60b92eb7af417e01c3240a1cebfd"
+          },
+          {
+            "bytes": 581,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/lib/cmake/LeanBridgeOwnedAggregates/LeanBridgeOwnedAggregatesConfig.cmake",
+            "sha256": "4a6c52c953c5b4ee1a83d556b83ccaabbdae26894c7c2b2b12fcc6a79d85a836"
+          },
+          {
+            "bytes": 212,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/lib/cmake/LeanBridgeOwnedAggregates/LeanBridgeOwnedAggregatesConfigVersion.cmake",
+            "sha256": "08b61a3f510f333a5bbc6a15c8942bf58af57d7f43044fbc2201de061ad97584"
+          },
+          {
+            "bytes": 26,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/lib/lean-bridge-bin-layout.rsp",
+            "sha256": "163301d8e9d3bc719f9a50ca391fefd9a51be01ae145eb4b1b55e3211f94ab91"
+          },
+          {
+            "bytes": 159000,
+            "mode": 493,
+            "path": "packages/c/borrow-1.0.0-c/lib/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "829041dec88ff79dfcdf8d84641c167c81af64aca293488dfe8b7bd6394e7e76"
+          },
+          {
+            "bytes": 718816,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/lib/libgmp.so.10",
+            "sha256": "1a39635cbbca5359054e3f944e6282b1577dd2edc9daf8d9cd77a064d6f71de8"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "packages/c/borrow-1.0.0-c/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "packages/c/borrow-1.0.0-c/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 241600,
+            "mode": 493,
+            "path": "packages/c/borrow-1.0.0-c/lib/libowned_aggregates.so",
+            "sha256": "8bb9325d75dd567c3b28e0358eb6b823d5fafdedfd6c6942c3aa4f40d26e32d3"
+          },
+          {
+            "bytes": 288,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/lib/pkgconfig/borrow.pc",
+            "sha256": "e89d6df23371a7aae83beddcb13cc892f9b4d44ec8192aac095043866af19a69"
+          },
+          {
+            "bytes": 23,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/package-metadata.json",
+            "sha256": "5be4677ceb81c204673adec19eea9c96842d211ef954cda1b5b8f1fa0162d9f9"
+          },
+          {
+            "bytes": 5549,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/README.md",
+            "sha256": "a58d638298f884e25defbaed11416fab4e0c94bc9b8f8203cda025f65fe6e581"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1668,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/component/artifacts.json",
+            "sha256": "94199842b1f8acd766f8e2ba8bce15158a14d574b1f49c0f8a9b22fb7f5259e4"
+          },
+          {
+            "bytes": 80177,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/component/binding-ir.json",
+            "sha256": "0e9e4b3c7aa3ad045aa7651873823e95caea3848dd18d18c19dc06bdefe5b950"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/component/callbacks.c",
+            "sha256": "b4276c93e8879c76748f0014403b3f6bfe7d19d9303fba0a6a98d8666fda88db"
+          },
+          {
+            "bytes": 10974,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/component/component.h",
+            "sha256": "aed346473bb4d9121060006157a1e3b45a98251b548797409f499f3727e2fcd7"
+          },
+          {
+            "bytes": 36431,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/component/generated.lean",
+            "sha256": "818837d9a808de6be907af0b9607aef3ba2175aaa87d0641c9ff053bace40b31"
+          },
+          {
+            "bytes": 298080,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/component/metadata.json",
+            "sha256": "ed64b80a956177e6f8bd726132ef02f8ca0d7f0ab17d7aef803f93d3e5040d25"
+          },
+          {
+            "bytes": 416119,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/component/model.json",
+            "sha256": "e365ac984ef17ebe032ea9eee2b9ec3e5924e5a87569ade878962833c3c4457e"
+          },
+          {
+            "bytes": 92482,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/component/native-component.json",
+            "sha256": "867e40c6bfd41cc6533fd6be0f39e9f3bd349df5be5bcbab7c97d1fe458b79fc"
+          },
+          {
+            "bytes": 1595,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/gmp.json",
+            "sha256": "93c4b1417b0ba03e17497688edea00761e1cc0fe7705954136dcf6deb5c3b289"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 9160,
+            "mode": 292,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 292,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 292,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1858,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/licenses/source-notices.json",
+            "sha256": "0ba449bcc0c953ee413d3df3b40794c37f626390c451152f275813baf688cc4b"
+          },
+          {
+            "bytes": 6809,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/native-c-adapter.json",
+            "sha256": "deaf22f4b07c5e562e7eadb28baebb1a1253b26be479957383835727448ded05"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "packages/c/borrow-1.0.0-c/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 78,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 184064,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "bdcf16a55815e359a4b8922af26d4b8926579dddf4e85297ce2b42fa3b060e29",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 78,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 175218,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "bdcf16a55815e359a4b8922af26d4b8926579dddf4e85297ce2b42fa3b060e29",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "a0e69d1e95913649c3c3ed09f13130cb4bd0056f1c9d9a4ea0366d8e48feaae4",
+          "inventorySha256": "c6e29d4dc1e8b72f375805f569460a765044ddb2dc8e08ec4f2e8a25e57925f5"
+        },
+        "createdAt": "2026-12-23T15:51:06.770Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "4e9d48b82d28c59361a5c93b51199afe2049d7d7",
+          "tree": "16087b9dd8539efba816f8c933e5a558b9b30678"
+        },
+        "targets": [
+          "c"
+        ]
+      }
+    },
+    "reviewed/callbacksubtypes": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "6234b5f7e6f1b1517dd8cd050c90c2b70d4383bbfe66d157ae50c04ab04ba2e0"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "7c120e4632995bedc120b585d80480dffb104e8cf9e2c8b580b4c3f1deb3d5b6"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "9cb9da1ca603e0823ab6248d0a957a951d3fcb89d97ae2c6c71a84b975759c50"
+        },
+        "targets": [
+          "c"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "callbacksubtypes@1.0.0",
+          "name": "callbacksubtypes",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 52638548,
+                "path": "archives/callbacksubtypes-1.0.0-c.tar.gz",
+                "sha256": "8d16027be73e92a75984a88d9809a60256b613870473fe5a03a328dcd5ede9c6"
+              }
+            ],
+            "ecosystem": "c",
+            "name": "callbacksubtypes",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "c",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "ca7fd1c81754e10aa80cf1bab0483c0a23eae485708498f94b550bec692fb81c",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "9cb9da1ca603e0823ab6248d0a957a951d3fcb89d97ae2c6c71a84b975759c50"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 52638548,
+            "mode": 420,
+            "path": "archives/callbacksubtypes-1.0.0-c.tar.gz",
+            "sha256": "8d16027be73e92a75984a88d9809a60256b613870473fe5a03a328dcd5ede9c6"
+          },
+          {
+            "bytes": 759,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "3ed4b1d0bc27629bcbfb227c3ef96058d449b1d7e413366e104709f2fd44bf96"
+          },
+          {
+            "bytes": 27354,
+            "mode": 420,
+            "path": "native/c-binding/gmp/include/callbacksubtypes.h",
+            "sha256": "27da5aed6065933181ea24ca309711cc4fe0125cd33e8bc59cca7999de24afa8"
+          },
+          {
+            "bytes": 9497,
+            "mode": 420,
+            "path": "native/c-binding/gmp/include/detail/callbacksubtypes-gmp-api.h",
+            "sha256": "ee986c6abac6a7b64331d60091144b14e306cc129254ef31d616b283014f306e"
+          },
+          {
+            "bytes": 6267,
+            "mode": 420,
+            "path": "native/c-binding/gmp/include/detail/callbacksubtypes-gmp-graph-values.h",
+            "sha256": "449dd813a119b80e1f4f62f914ccbfb9a8850bcb16c34dd4fc8a12618d3068bd"
+          },
+          {
+            "bytes": 1749,
+            "mode": 420,
+            "path": "native/c-binding/gmp/include/detail/callbacksubtypes-status.h",
+            "sha256": "fa6ff3eea26fc371d3ed52134efccbfb60458078797db2aab8731b5326ad6d14"
+          },
+          {
+            "bytes": 84337,
+            "mode": 420,
+            "path": "native/c-binding/gmp/include/gmp.h",
+            "sha256": "855212f29a6a159f63a90925f445e5d89a6775fd8aa09fd275a4f92b921fcbde"
+          },
+          {
+            "bytes": 22816,
+            "mode": 420,
+            "path": "native/c-binding/gmp/internal/callbacksubtypes-gmp-conversions.h",
+            "sha256": "351515845da9d71f2279a1a38bfb31dd18a821760e7cec603bc5a928592e782d"
+          },
+          {
+            "bytes": 90488,
+            "mode": 493,
+            "path": "native/c-binding/gmp/lib/libcallbacksubtypes_gmp.so",
+            "sha256": "c1ee19b43324bcbae0069e2b14148a88c749a369f6538f6564cfa53bb33c005c"
+          },
+          {
+            "bytes": 718816,
+            "mode": 420,
+            "path": "native/c-binding/gmp/lib/libgmp.so.10",
+            "sha256": "1a39635cbbca5359054e3f944e6282b1577dd2edc9daf8d9cd77a064d6f71de8"
+          },
+          {
+            "bytes": 1595,
+            "mode": 420,
+            "path": "native/c-binding/gmp/share/lean-bridge/gmp.json",
+            "sha256": "93c4b1417b0ba03e17497688edea00761e1cc0fe7705954136dcf6deb5c3b289"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "native/c-binding/gmp/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "native/c-binding/gmp/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "native/c-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "native/c-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "native/c-binding/gmp/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 50363,
+            "mode": 420,
+            "path": "native/c-binding/gmp/src/callbacksubtypes_gmp.c",
+            "sha256": "f4da1c31045404ec399849ab2f62a0292328cd4f7e8f22f9df2dddbc21472332"
+          },
+          {
+            "bytes": 2036,
+            "mode": 420,
+            "path": "native/c-binding/include/detail/callbacksubtypes-callable-borrows.h",
+            "sha256": "ed66961aa16475aad2ab4fb17ddea089bca013855a4349475de277c405752891"
+          },
+          {
+            "bytes": 4093,
+            "mode": 420,
+            "path": "native/c-binding/include/detail/callbacksubtypes-graph-types.h",
+            "sha256": "559dbdfd57b5fe968e40a77d9210ee495ce02f7ccb5f584bb21c9b16e5c9f492"
+          },
+          {
+            "bytes": 2663,
+            "mode": 420,
+            "path": "native/c-binding/include/detail/callbacksubtypes-graph.h",
+            "sha256": "6dd8995c05dd1aa81e4c84e593fdc50099987b1a07bd6352d252c6c5ee005a11"
+          },
+          {
+            "bytes": 1749,
+            "mode": 420,
+            "path": "native/c-binding/include/detail/callbacksubtypes-status.h",
+            "sha256": "fa6ff3eea26fc371d3ed52134efccbfb60458078797db2aab8731b5326ad6d14"
+          },
+          {
+            "bytes": 52728,
+            "mode": 493,
+            "path": "native/c-binding/lib/libcallbacksubtypes.so",
+            "sha256": "da87da1e64f25b43fda4348f877b18e8dbb1281a6f163abedcc0c073aa2d3bcc"
+          },
+          {
+            "bytes": 3954,
+            "mode": 420,
+            "path": "native/c-binding/native-c-adapter.json",
+            "sha256": "aa7e54c3d6a1c66dc340c1e49b45ab319bbdb512240ca481fd0aa3b35bb77443"
+          },
+          {
+            "bytes": 70999,
+            "mode": 420,
+            "path": "native/c-binding/src/native.c",
+            "sha256": "7da4ae8a767de9c8509efe9196d91182c974fadfdc0019f2debc1661056150ed"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1534,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "795663f947a3e61daa81590b5f3d449d1fa3d638323d6c17fd4f189093770196"
+          },
+          {
+            "bytes": 32686,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "3e3be6c497f7db334f2f5c8509ee4765600a620e8e0d7320ee20c879600c057a"
+          },
+          {
+            "bytes": 4400,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "72c97ea1b5ce9b7bb905000ee829a67bceed440b6e2fe7adb69273de85d6be7e"
+          },
+          {
+            "bytes": 18238,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "7cac02ede2441d41f0976b1e9bc44a901f52c368388604a0e5dc68c1d8349990"
+          },
+          {
+            "bytes": 114480,
+            "mode": 493,
+            "path": "native/component/libcomponent_730462696d8af341b48a.so",
+            "sha256": "e6ae929813b881e5f237ac0a06fed9e17d957b409a2c48d7287e37e2c3f26c29"
+          },
+          {
+            "bytes": 31286,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "137216699c407c2c0d6768d31eda06e61616a56cd4fd3d9a639976900067a30e"
+          },
+          {
+            "bytes": 103529,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "cfcdb8cea5509d1492408b8551315bb9282c4afc7780fe0b90af9becf182e463"
+          },
+          {
+            "bytes": 40903,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "199fb27cdb75573a34d1b0a46921546250d451b3ac971f801af9492a455ba04c"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 2025,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "d96b4a844cd168fa53c6b9d61cba47abe113bf6c1546f696eba4a7690da37935"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 1139,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "9e4fe541696e959980da5b327d4738d41268bb50ec83ce964fba0fb2cadaeaa9"
+          },
+          {
+            "bytes": 1120,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "7c120e4632995bedc120b585d80480dffb104e8cf9e2c8b580b4c3f1deb3d5b6"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "e41ec28cae867bcf4cb2fde1b831937e792f49afccabb92aaf0353d2caad00e5"
+          },
+          {
+            "bytes": 27354,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/include/callbacksubtypes.h",
+            "sha256": "27da5aed6065933181ea24ca309711cc4fe0125cd33e8bc59cca7999de24afa8"
+          },
+          {
+            "bytes": 9497,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/include/detail/callbacksubtypes-gmp-api.h",
+            "sha256": "ee986c6abac6a7b64331d60091144b14e306cc129254ef31d616b283014f306e"
+          },
+          {
+            "bytes": 6267,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/include/detail/callbacksubtypes-gmp-graph-values.h",
+            "sha256": "449dd813a119b80e1f4f62f914ccbfb9a8850bcb16c34dd4fc8a12618d3068bd"
+          },
+          {
+            "bytes": 1749,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/include/detail/callbacksubtypes-status.h",
+            "sha256": "fa6ff3eea26fc371d3ed52134efccbfb60458078797db2aab8731b5326ad6d14"
+          },
+          {
+            "bytes": 84337,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/include/gmp.h",
+            "sha256": "855212f29a6a159f63a90925f445e5d89a6775fd8aa09fd275a4f92b921fcbde"
+          },
+          {
+            "bytes": 7122,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/lean-bridge-package.json",
+            "sha256": "49660b2b60c31b94473aab1bed181ae12d86772e3999947c6ffa51420fdad5e5"
+          },
+          {
+            "bytes": 585,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/lib/cmake/LeanBridgeCallbacksubtypes/LeanBridgeCallbacksubtypesConfig.cmake",
+            "sha256": "2404e9a05baf31913836c2d212fd593c34f6d7169d1b9a43acb073d09c1be831"
+          },
+          {
+            "bytes": 212,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/lib/cmake/LeanBridgeCallbacksubtypes/LeanBridgeCallbacksubtypesConfigVersion.cmake",
+            "sha256": "08b61a3f510f333a5bbc6a15c8942bf58af57d7f43044fbc2201de061ad97584"
+          },
+          {
+            "bytes": 26,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/lib/lean-bridge-bin-layout.rsp",
+            "sha256": "163301d8e9d3bc719f9a50ca391fefd9a51be01ae145eb4b1b55e3211f94ab91"
+          },
+          {
+            "bytes": 90488,
+            "mode": 493,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/lib/libcallbacksubtypes_gmp.so",
+            "sha256": "c1ee19b43324bcbae0069e2b14148a88c749a369f6538f6564cfa53bb33c005c"
+          },
+          {
+            "bytes": 52728,
+            "mode": 493,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/lib/libcallbacksubtypes.so",
+            "sha256": "da87da1e64f25b43fda4348f877b18e8dbb1281a6f163abedcc0c073aa2d3bcc"
+          },
+          {
+            "bytes": 114480,
+            "mode": 493,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/lib/libcomponent_730462696d8af341b48a.so",
+            "sha256": "e6ae929813b881e5f237ac0a06fed9e17d957b409a2c48d7287e37e2c3f26c29"
+          },
+          {
+            "bytes": 718816,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/lib/libgmp.so.10",
+            "sha256": "1a39635cbbca5359054e3f944e6282b1577dd2edc9daf8d9cd77a064d6f71de8"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 286,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/lib/pkgconfig/callbacksubtypes.pc",
+            "sha256": "6dfd89048e551c07fbcfac390cc42030d8855389140e717dfe928ff8374214e5"
+          },
+          {
+            "bytes": 3,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/package-metadata.json",
+            "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+          },
+          {
+            "bytes": 5736,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/README.md",
+            "sha256": "2720bd625362e91cd9f9e9a43d383f3a68b99d5bc3a9dc7beadc3d1fb9b678e9"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1534,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/component/artifacts.json",
+            "sha256": "795663f947a3e61daa81590b5f3d449d1fa3d638323d6c17fd4f189093770196"
+          },
+          {
+            "bytes": 32686,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/component/binding-ir.json",
+            "sha256": "3e3be6c497f7db334f2f5c8509ee4765600a620e8e0d7320ee20c879600c057a"
+          },
+          {
+            "bytes": 4400,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/component/component.h",
+            "sha256": "72c97ea1b5ce9b7bb905000ee829a67bceed440b6e2fe7adb69273de85d6be7e"
+          },
+          {
+            "bytes": 18238,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/component/generated.lean",
+            "sha256": "7cac02ede2441d41f0976b1e9bc44a901f52c368388604a0e5dc68c1d8349990"
+          },
+          {
+            "bytes": 31286,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/component/metadata.json",
+            "sha256": "137216699c407c2c0d6768d31eda06e61616a56cd4fd3d9a639976900067a30e"
+          },
+          {
+            "bytes": 103529,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/component/model.json",
+            "sha256": "cfcdb8cea5509d1492408b8551315bb9282c4afc7780fe0b90af9becf182e463"
+          },
+          {
+            "bytes": 40903,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/component/native-component.json",
+            "sha256": "199fb27cdb75573a34d1b0a46921546250d451b3ac971f801af9492a455ba04c"
+          },
+          {
+            "bytes": 1595,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/gmp.json",
+            "sha256": "93c4b1417b0ba03e17497688edea00761e1cc0fe7705954136dcf6deb5c3b289"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 9160,
+            "mode": 292,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 292,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 292,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 2025,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/licenses/source-notices.json",
+            "sha256": "d96b4a844cd168fa53c6b9d61cba47abe113bf6c1546f696eba4a7690da37935"
+          },
+          {
+            "bytes": 3954,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/native-c-adapter.json",
+            "sha256": "aa7e54c3d6a1c66dc340c1e49b45ab319bbdb512240ca481fd0aa3b35bb77443"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "packages/c/callbacksubtypes-1.0.0-c/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 87,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 182850,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "7c120e4632995bedc120b585d80480dffb104e8cf9e2c8b580b4c3f1deb3d5b6",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 87,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 182324,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "7c120e4632995bedc120b585d80480dffb104e8cf9e2c8b580b4c3f1deb3d5b6",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "121b69c4545cab026a3252ecf04ce558504f42fc0c16c5a246a4ef05e9af98e5",
+          "inventorySha256": "4928b1608b008e6ff24bb7651b7275574a97cfcebadbe31781624fbac91c7ce2"
+        },
+        "createdAt": "2026-12-23T15:44:55.215Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "80f1031b5567c3d654c994f818b8795b8442912d",
+          "tree": "c0e03feeb88dd90d20e5aa7ff0ef1844fe92ab6b"
+        },
+        "targets": [
+          "c"
+        ]
+      }
+    },
+    "reviewed/intervals": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "2255568c3168c866d46a7d800cea9ffe5c6d5ac9da67a5812cb36d939f9bdeee"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "0130733a9c75d65e1c9b1e0822d70a02c3f6defb1bd14f386b49045ad86250d8"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "55a13434f3f647a4972bf3e10658946695de38aedcfe620e2b08e9e7950c7e77"
+        },
+        "targets": [
+          "c"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "intervals@1.0.0",
+          "name": "intervals",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 52563365,
+                "path": "archives/intervals-1.0.0-c.tar.gz",
+                "sha256": "416893c15a8b85d74ff67216dfced60865f16d6516a498fee88229ab83c2dbc6"
+              }
+            ],
+            "ecosystem": "c",
+            "name": "intervals",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "c",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "231ce5cebb97b96dc4da1dab005bdd44fc2907b2e4a39f7add93198fa70fe2b5",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "55a13434f3f647a4972bf3e10658946695de38aedcfe620e2b08e9e7950c7e77"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 52563365,
+            "mode": 420,
+            "path": "archives/intervals-1.0.0-c.tar.gz",
+            "sha256": "416893c15a8b85d74ff67216dfced60865f16d6516a498fee88229ab83c2dbc6"
+          },
+          {
+            "bytes": 759,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "a3861c4e875151a71879eb755b097f7175476bdb5c5139b05167714e166f9f55"
+          },
+          {
+            "bytes": 559,
+            "mode": 420,
+            "path": "native/c-binding/binding-manifest.json",
+            "sha256": "04b63775cb99ed93ca8dc0395172a31aec13b02c02db041a7ae3519f8db94321"
+          },
+          {
+            "bytes": 4389,
+            "mode": 420,
+            "path": "native/c-binding/gmp/include/detail/intervals_gmp.h",
+            "sha256": "6ce37ed93fc052546165d9a5615c6a35862d3bde1c4dfbe24eb75aff048af3f1"
+          },
+          {
+            "bytes": 84337,
+            "mode": 420,
+            "path": "native/c-binding/gmp/include/gmp.h",
+            "sha256": "855212f29a6a159f63a90925f445e5d89a6775fd8aa09fd275a4f92b921fcbde"
+          },
+          {
+            "bytes": 6475,
+            "mode": 420,
+            "path": "native/c-binding/gmp/include/intervals.h",
+            "sha256": "4af30c2a7a4ccad250fdf1dce87ea76b39204bb4c1a298021add2552650987e6"
+          },
+          {
+            "bytes": 718816,
+            "mode": 420,
+            "path": "native/c-binding/gmp/lib/libgmp.so.10",
+            "sha256": "1a39635cbbca5359054e3f944e6282b1577dd2edc9daf8d9cd77a064d6f71de8"
+          },
+          {
+            "bytes": 30936,
+            "mode": 493,
+            "path": "native/c-binding/gmp/lib/libintervals_gmp.so",
+            "sha256": "042153ef3b41db4d7c465875c9e759831cca72a490376dd68cdd09fd46b12f5b"
+          },
+          {
+            "bytes": 1595,
+            "mode": 420,
+            "path": "native/c-binding/gmp/share/lean-bridge/gmp.json",
+            "sha256": "93c4b1417b0ba03e17497688edea00761e1cc0fe7705954136dcf6deb5c3b289"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "native/c-binding/gmp/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "native/c-binding/gmp/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "native/c-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "native/c-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "native/c-binding/gmp/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 28960,
+            "mode": 420,
+            "path": "native/c-binding/gmp/src/intervals_gmp.c",
+            "sha256": "4fdef7f7b3e41086546ce785874f0ab94345b9d3084b71cdb90c06e9785e3bb9"
+          },
+          {
+            "bytes": 3247,
+            "mode": 420,
+            "path": "native/c-binding/include/intervals.h",
+            "sha256": "f5a1a32b161404561275c81fd98a0c2d3693ec1514d3f6af99fa94fd35f1da15"
+          },
+          {
+            "bytes": 763,
+            "mode": 420,
+            "path": "native/c-binding/internal/intervals_runtime.h",
+            "sha256": "900c43a4f694414886b0d92f80afb85b101ae1de6a8f36ff0fc5f1458e1f38a6"
+          },
+          {
+            "bytes": 30632,
+            "mode": 493,
+            "path": "native/c-binding/lib/libintervals.so",
+            "sha256": "ad8950d229c235e91e0c3321723a69d273aaa630bcd83ef4bff261dc8dd0e528"
+          },
+          {
+            "bytes": 3292,
+            "mode": 420,
+            "path": "native/c-binding/native-c-adapter.json",
+            "sha256": "8ccf44c2ade0723e9215881abd7e552f859ddd1ec2a4745830ba77bb2f1eba6c"
+          },
+          {
+            "bytes": 911,
+            "mode": 420,
+            "path": "native/c-binding/README.md",
+            "sha256": "a07bd9534b8ca3c0811e3782e5e7e31644c2ba889c49b1ea132fe2e7203ecddd"
+          },
+          {
+            "bytes": 5144,
+            "mode": 420,
+            "path": "native/c-binding/src/intervals.c",
+            "sha256": "fdf78c3547a05945c64efd0507a3ea175cbccfa4dd500ce70712f87df2b944b0"
+          },
+          {
+            "bytes": 19635,
+            "mode": 420,
+            "path": "native/c-binding/src/native.c",
+            "sha256": "207f12dcf0be48d44336ee1ef62856ad6a49f507ef466cdf5db389a745c97809"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1530,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "bca62b1b6bfe1ed278c1b5c94a05ccd7a67a3dd5c50104cfc0ea386b9e3b0575"
+          },
+          {
+            "bytes": 15930,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "ef73d1c9a065fe99a1c0db1b6576786c569ea2bdaf971a1bc71d46567c800408"
+          },
+          {
+            "bytes": 730,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "7955bdb44373b80a271b8ce76f4a8a7f6e8e96569e862d603779c7de120068ca"
+          },
+          {
+            "bytes": 3010,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "49c04255d4f08ef6edfa31552e82a6a82c320bfa629eb439a6b3397c8f36a099"
+          },
+          {
+            "bytes": 36200,
+            "mode": 493,
+            "path": "native/component/libcomponent_125ea9647be354c45560.so",
+            "sha256": "e6a36b65fd9e72851341db863a38d1076ab29ea6d40bf0bebb8233744232f628"
+          },
+          {
+            "bytes": 33715,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "27439d1ed0d35d10e831ef843930e6f275a3ac059f23e56aca43f0509c059e55"
+          },
+          {
+            "bytes": 45405,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "2f493cabd5e28b68ac1d93a544bc98e42f68749b2f56b4733cef7e741c274cd5"
+          },
+          {
+            "bytes": 17038,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "e1684ea513ddb6e3b5c0c3b7bf8680347fc3840df22a3d304ff905853042d8af"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1856,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "2e9c2b0afbf0118fe5954a5aa04cbedeb40a9d84d50a94f58be0e129c52d272d"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 1094,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "233d1ca5eb691e986a06920445bf03cd57d1e867fb12e1a66e7891e76a1f141f"
+          },
+          {
+            "bytes": 1092,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "0130733a9c75d65e1c9b1e0822d70a02c3f6defb1bd14f386b49045ad86250d8"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "fac56cf13e7954bcd53dc6d5abd73d350d8a85a18c7506add6d9fa23aba0b711"
+          },
+          {
+            "bytes": 4389,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/include/detail/intervals_gmp.h",
+            "sha256": "6ce37ed93fc052546165d9a5615c6a35862d3bde1c4dfbe24eb75aff048af3f1"
+          },
+          {
+            "bytes": 84337,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/include/gmp.h",
+            "sha256": "855212f29a6a159f63a90925f445e5d89a6775fd8aa09fd275a4f92b921fcbde"
+          },
+          {
+            "bytes": 6475,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/include/intervals.h",
+            "sha256": "4af30c2a7a4ccad250fdf1dce87ea76b39204bb4c1a298021add2552650987e6"
+          },
+          {
+            "bytes": 6542,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/lean-bridge-package.json",
+            "sha256": "bdbca90f2650761379e64255f6afe281b024653bc7ed889fc9ec153a0a97bbe4"
+          },
+          {
+            "bytes": 557,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/lib/cmake/LeanBridgeIntervals/LeanBridgeIntervalsConfig.cmake",
+            "sha256": "ccbe31559f289ed1f4a908050d1f4d3fcef4e305c97ec7ae892697451d50087c"
+          },
+          {
+            "bytes": 212,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/lib/cmake/LeanBridgeIntervals/LeanBridgeIntervalsConfigVersion.cmake",
+            "sha256": "08b61a3f510f333a5bbc6a15c8942bf58af57d7f43044fbc2201de061ad97584"
+          },
+          {
+            "bytes": 26,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/lib/lean-bridge-bin-layout.rsp",
+            "sha256": "163301d8e9d3bc719f9a50ca391fefd9a51be01ae145eb4b1b55e3211f94ab91"
+          },
+          {
+            "bytes": 36200,
+            "mode": 493,
+            "path": "packages/c/intervals-1.0.0-c/lib/libcomponent_125ea9647be354c45560.so",
+            "sha256": "e6a36b65fd9e72851341db863a38d1076ab29ea6d40bf0bebb8233744232f628"
+          },
+          {
+            "bytes": 718816,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/lib/libgmp.so.10",
+            "sha256": "1a39635cbbca5359054e3f944e6282b1577dd2edc9daf8d9cd77a064d6f71de8"
+          },
+          {
+            "bytes": 30936,
+            "mode": 493,
+            "path": "packages/c/intervals-1.0.0-c/lib/libintervals_gmp.so",
+            "sha256": "042153ef3b41db4d7c465875c9e759831cca72a490376dd68cdd09fd46b12f5b"
+          },
+          {
+            "bytes": 30632,
+            "mode": 493,
+            "path": "packages/c/intervals-1.0.0-c/lib/libintervals.so",
+            "sha256": "ad8950d229c235e91e0c3321723a69d273aaa630bcd83ef4bff261dc8dd0e528"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "packages/c/intervals-1.0.0-c/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "packages/c/intervals-1.0.0-c/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 265,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/lib/pkgconfig/intervals.pc",
+            "sha256": "78a3656367157d8e614617bce6f8f2c803187c524083e1ab294ead6e7d54adc3"
+          },
+          {
+            "bytes": 23,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/package-metadata.json",
+            "sha256": "5be4677ceb81c204673adec19eea9c96842d211ef954cda1b5b8f1fa0162d9f9"
+          },
+          {
+            "bytes": 2589,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/README.md",
+            "sha256": "12818a76dedab9a559a70d6260db5f6b688ec03d9d97904731a7fd5a566d4f99"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1530,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/component/artifacts.json",
+            "sha256": "bca62b1b6bfe1ed278c1b5c94a05ccd7a67a3dd5c50104cfc0ea386b9e3b0575"
+          },
+          {
+            "bytes": 15930,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/component/binding-ir.json",
+            "sha256": "ef73d1c9a065fe99a1c0db1b6576786c569ea2bdaf971a1bc71d46567c800408"
+          },
+          {
+            "bytes": 730,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/component/component.h",
+            "sha256": "7955bdb44373b80a271b8ce76f4a8a7f6e8e96569e862d603779c7de120068ca"
+          },
+          {
+            "bytes": 3010,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/component/generated.lean",
+            "sha256": "49c04255d4f08ef6edfa31552e82a6a82c320bfa629eb439a6b3397c8f36a099"
+          },
+          {
+            "bytes": 33715,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/component/metadata.json",
+            "sha256": "27439d1ed0d35d10e831ef843930e6f275a3ac059f23e56aca43f0509c059e55"
+          },
+          {
+            "bytes": 45405,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/component/model.json",
+            "sha256": "2f493cabd5e28b68ac1d93a544bc98e42f68749b2f56b4733cef7e741c274cd5"
+          },
+          {
+            "bytes": 17038,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/component/native-component.json",
+            "sha256": "e1684ea513ddb6e3b5c0c3b7bf8680347fc3840df22a3d304ff905853042d8af"
+          },
+          {
+            "bytes": 1595,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/gmp.json",
+            "sha256": "93c4b1417b0ba03e17497688edea00761e1cc0fe7705954136dcf6deb5c3b289"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 9160,
+            "mode": 292,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 292,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 292,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1856,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/licenses/source-notices.json",
+            "sha256": "2e9c2b0afbf0118fe5954a5aa04cbedeb40a9d84d50a94f58be0e129c52d272d"
+          },
+          {
+            "bytes": 3292,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/native-c-adapter.json",
+            "sha256": "8ccf44c2ade0723e9215881abd7e552f859ddd1ec2a4745830ba77bb2f1eba6c"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "packages/c/intervals-1.0.0-c/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 83,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 183508,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "0130733a9c75d65e1c9b1e0822d70a02c3f6defb1bd14f386b49045ad86250d8",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 83,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 200833,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "0130733a9c75d65e1c9b1e0822d70a02c3f6defb1bd14f386b49045ad86250d8",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "dc4d065f6f2ee672e3ec8db4cb351d8645c3dee5a46b255899c3845c175f17a5",
+          "inventorySha256": "6efc64479f280b2f6a372d43919c08348db45fa2e19504ef339d84868f5eabdd"
+        },
+        "createdAt": "2026-12-23T15:38:21.932Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "0f8b74b486cb781caf88439fd62d332e0e3c790c",
+          "tree": "3f340209323d7bbbf60c1ff87ee73f6a8ea21fa4"
+        },
+        "targets": [
+          "c"
+        ]
+      }
+    },
+    "reviewed/transfer": {
+      "builder": {
+        "definition": {
+          "engineIdentitySha256": "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b",
+          "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+          "outputs": [
+            "native-build-engine"
+          ]
+        },
+        "kind": "lean-bridge-builder-identity",
+        "lakeSnapshot": {
+          "sha256": "310272e9323dedbffe8f4ec72f8a2d73ca589424cc6a966127aee8de7564c046"
+        },
+        "mode": "isolated",
+        "packageSetReceipt": {
+          "sha256": "039ef77ebf98f1ee24eeecc7ff13c02e55f36c14dbcb262fabd3936d09349472"
+        },
+        "routes": [
+          "native-engine"
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "63ce4ade08f1aa5f36c9ce3acc558b2d732dffa4341fb176c00f8a4786a40280"
+        },
+        "targets": [
+          "c"
+        ],
+        "toolchain": null
+      },
+      "receipt": {
+        "component": {
+          "id": "owned-aggregates@1.0.0",
+          "name": "owned-aggregates",
+          "version": "1.0.0"
+        },
+        "kind": "lean-bridge-package-set-receipt",
+        "packages": [
+          {
+            "artifacts": [
+              {
+                "bytes": 52744573,
+                "path": "archives/transfer-1.0.0-c.tar.gz",
+                "sha256": "5b70240b17de0e109459e4d7144d92cc19eb989d4abf26ebeac95fa30510ca27"
+              }
+            ],
+            "ecosystem": "c",
+            "name": "transfer",
+            "profile": "native-library-v1",
+            "requires": [],
+            "role": "component",
+            "runtimeDelivery": "embedded",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+            "target": "c",
+            "version": "1.0.0"
+          }
+        ],
+        "profiles": [
+          {
+            "bindingIrSha256": "252009e268d7a91a47e23e835b7cb31cb32244a5f9d4c32c409bc2a461b4ff37",
+            "id": "native-library-v1",
+            "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          }
+        ],
+        "schemaVersion": 1,
+        "source": {
+          "treeSha256": "63ce4ade08f1aa5f36c9ce3acc558b2d732dffa4341fb176c00f8a4786a40280"
+        }
+      },
+      "report": {
+        "artifacts": [
+          {
+            "bytes": 52744573,
+            "mode": 420,
+            "path": "archives/transfer-1.0.0-c.tar.gz",
+            "sha256": "5b70240b17de0e109459e4d7144d92cc19eb989d4abf26ebeac95fa30510ca27"
+          },
+          {
+            "bytes": 759,
+            "mode": 420,
+            "path": "builder-identity.json",
+            "sha256": "655870a527392a61084aa004a154d78cc55a0c9a2006ae0f52de6d81704dc1eb"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "native/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1669,
+            "mode": 420,
+            "path": "native/component/artifacts.json",
+            "sha256": "4441af5869b217c8d90a218308c40e807ad1df6ae37c7bda7494616c2d19bcde"
+          },
+          {
+            "bytes": 87800,
+            "mode": 420,
+            "path": "native/component/binding-ir.json",
+            "sha256": "8316c696800634da44c80f0f3426026ba897158c49fa16b07d4441de1296d4d9"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "native/component/callbacks.c",
+            "sha256": "c8fe92766f5d24d01a442f0f978e8f0d9d4bff92607d9582b021d2011cb9aefe"
+          },
+          {
+            "bytes": 15331,
+            "mode": 420,
+            "path": "native/component/component.h",
+            "sha256": "80d341012bc9410b2688ca3f95a5cf56eeb1e153cc9ad7dfa74259401b7461d2"
+          },
+          {
+            "bytes": 49531,
+            "mode": 420,
+            "path": "native/component/generated.lean",
+            "sha256": "d0af30f174f7380d77d530459c0c8f1e47caf2810ddc207a7f52ff64b3be2aa7"
+          },
+          {
+            "bytes": 181408,
+            "mode": 493,
+            "path": "native/component/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "6f66b4519d3e5a5fce40291f5331bbae0dcfa7044d8018e40f45b0f8c9c8f3fd"
+          },
+          {
+            "bytes": 364485,
+            "mode": 420,
+            "path": "native/component/metadata.json",
+            "sha256": "6354b228f8727e5d47e11b92db7ddd47b1bea541d4cb2441e885f5c12de6a7bc"
+          },
+          {
+            "bytes": 491416,
+            "mode": 420,
+            "path": "native/component/model.json",
+            "sha256": "68140d16e8b9d9093c4d462aa37e78617a5c1d49d27489cbf7735fd116567add"
+          },
+          {
+            "bytes": 101013,
+            "mode": 420,
+            "path": "native/component/native-component.json",
+            "sha256": "994b8359ad80b65285b186ea679d45f7a8bc026d94246cc32a9923e0cb4d9a06"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "native/component/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1860,
+            "mode": 420,
+            "path": "native/component/source-notices.json",
+            "sha256": "7cd6f0e945dc13d3a56335ff74d97cd57defe930312e930043deec9f1696be63"
+          },
+          {
+            "bytes": 84337,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/include/gmp.h",
+            "sha256": "855212f29a6a159f63a90925f445e5d89a6775fd8aa09fd275a4f92b921fcbde"
+          },
+          {
+            "bytes": 718816,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/lib/libgmp.so.10",
+            "sha256": "1a39635cbbca5359054e3f944e6282b1577dd2edc9daf8d9cd77a064d6f71de8"
+          },
+          {
+            "bytes": 1595,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/gmp.json",
+            "sha256": "93c4b1417b0ba03e17497688edea00761e1cc0fe7705954136dcf6deb5c3b289"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "native/owned-c-binding/gmp/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          },
+          {
+            "bytes": 47765,
+            "mode": 420,
+            "path": "native/owned-c-binding/include/owned_aggregates.h",
+            "sha256": "9a045be4c6aba76687e33a45b783ca90bf3469ea341c007fcdf4d3a1cbd2685a"
+          },
+          {
+            "bytes": 15331,
+            "mode": 420,
+            "path": "native/owned-c-binding/internal/carriers.h",
+            "sha256": "80d341012bc9410b2688ca3f95a5cf56eeb1e153cc9ad7dfa74259401b7461d2"
+          },
+          {
+            "bytes": 13950,
+            "mode": 420,
+            "path": "native/owned-c-binding/internal/owned-leases.h",
+            "sha256": "90b6923b6bd196e8ca552c33dd40498bdad0a501197d6ba927b87ce6a5196e58"
+          },
+          {
+            "bytes": 9291,
+            "mode": 420,
+            "path": "native/owned-c-binding/internal/owned-values.h",
+            "sha256": "cb57612966605912ac79c9805cbf639068cb43f28159d0f7017a51381d41c7ee"
+          },
+          {
+            "bytes": 301248,
+            "mode": 493,
+            "path": "native/owned-c-binding/lib/libowned_aggregates.so",
+            "sha256": "da714c917e6f24fa35f3164d9b8953ce072f514edf5169a21ed9d1928fbb86e9"
+          },
+          {
+            "bytes": 6576,
+            "mode": 420,
+            "path": "native/owned-c-binding/native-c-adapter.json",
+            "sha256": "8a59902fb01da73472755b213967338296d466fdba52e46e9645e56d5141c7d4"
+          },
+          {
+            "bytes": 479713,
+            "mode": 420,
+            "path": "native/owned-c-binding/src/owned_aggregates.c",
+            "sha256": "2f06077df19685a5f7ffadffb93ee41f49174be86b5924e73498bc326a735bbc"
+          },
+          {
+            "bytes": 253,
+            "mode": 292,
+            "path": "native/runtime/include/lean/config.h",
+            "sha256": "9db920de13a0936da07bf8c32cb5103774323a6570b63adcfd4d0aa4d99436c9"
+          },
+          {
+            "bytes": 578,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_gmp.h",
+            "sha256": "f4dd6a073992fa8b9d776e9ff44b70133afdfd68f72823b19d1bfe63b247939d"
+          },
+          {
+            "bytes": 0,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean_libuv.h",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "bytes": 131189,
+            "mode": 292,
+            "path": "native/runtime/include/lean/lean.h",
+            "sha256": "22eed50aa703c4403010fabc12a7231ffa34dc979bd59ca1bfbac13c29a1dad2"
+          },
+          {
+            "bytes": 39953,
+            "mode": 292,
+            "path": "native/runtime/include/lean/mimalloc.h",
+            "sha256": "55c84879fd326e866ba8e61e245343d3b09bf3c9defcced1a6667b5beb51ab97"
+          },
+          {
+            "bytes": 400,
+            "mode": 292,
+            "path": "native/runtime/include/lean/version.h",
+            "sha256": "06311f7bc1d9e908d10e2b1eab50e26bfc1c2d5b4e9c3d934152f2bf3a7caaa5"
+          },
+          {
+            "bytes": 2627,
+            "mode": 420,
+            "path": "native/runtime/include/lean_bridge_native_runtime.h",
+            "sha256": "848a540c16dbd6e2572be521cfbc027177f7f6c62635a0fa41217ca83a98f376"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "native/runtime/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "native/runtime/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "native/runtime/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 1113,
+            "mode": 420,
+            "path": "native-release.json",
+            "sha256": "7309c0b5708be97483cc38c887f1103cde6a994d2186b9176548d1d296cdf05d"
+          },
+          {
+            "bytes": 1104,
+            "mode": 420,
+            "path": "package-set-receipt.json",
+            "sha256": "039ef77ebf98f1ee24eeecc7ff13c02e55f36c14dbcb262fabd3936d09349472"
+          },
+          {
+            "bytes": 91,
+            "mode": 420,
+            "path": "package-set-receipt.json.sha256",
+            "sha256": "0972bcb3ac4ae2ec5f48bcafaab070d71501cb3cc17e64a0ece156518bbee471"
+          },
+          {
+            "bytes": 84337,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/include/gmp.h",
+            "sha256": "855212f29a6a159f63a90925f445e5d89a6775fd8aa09fd275a4f92b921fcbde"
+          },
+          {
+            "bytes": 47765,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/include/owned_aggregates.h",
+            "sha256": "9a045be4c6aba76687e33a45b783ca90bf3469ea341c007fcdf4d3a1cbd2685a"
+          },
+          {
+            "bytes": 10482,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/lean-bridge-package.json",
+            "sha256": "564f52172b42ecb71bc25fc476f69836903acc10b4e14bd658d2377e9d9fd89a"
+          },
+          {
+            "bytes": 581,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/lib/cmake/LeanBridgeOwnedAggregates/LeanBridgeOwnedAggregatesConfig.cmake",
+            "sha256": "4a6c52c953c5b4ee1a83d556b83ccaabbdae26894c7c2b2b12fcc6a79d85a836"
+          },
+          {
+            "bytes": 212,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/lib/cmake/LeanBridgeOwnedAggregates/LeanBridgeOwnedAggregatesConfigVersion.cmake",
+            "sha256": "08b61a3f510f333a5bbc6a15c8942bf58af57d7f43044fbc2201de061ad97584"
+          },
+          {
+            "bytes": 26,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/lib/lean-bridge-bin-layout.rsp",
+            "sha256": "163301d8e9d3bc719f9a50ca391fefd9a51be01ae145eb4b1b55e3211f94ab91"
+          },
+          {
+            "bytes": 181408,
+            "mode": 493,
+            "path": "packages/c/transfer-1.0.0-c/lib/libcomponent_8b5d17079d6d0e8d13d5.so",
+            "sha256": "6f66b4519d3e5a5fce40291f5331bbae0dcfa7044d8018e40f45b0f8c9c8f3fd"
+          },
+          {
+            "bytes": 718816,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/lib/libgmp.so.10",
+            "sha256": "1a39635cbbca5359054e3f944e6282b1577dd2edc9daf8d9cd77a064d6f71de8"
+          },
+          {
+            "bytes": 22024,
+            "mode": 493,
+            "path": "packages/c/transfer-1.0.0-c/lib/liblean_bridge_native.so",
+            "sha256": "e84541fc14a69c0d4f90482b05fd92c4aa1dcdcc5b6045f2c0287aba5739d516"
+          },
+          {
+            "bytes": 158401256,
+            "mode": 292,
+            "path": "packages/c/transfer-1.0.0-c/lib/libleanshared.so",
+            "sha256": "d7768b88d8162736da4305777cd6f147676038fd885bd8a265c958b0ecea00b4"
+          },
+          {
+            "bytes": 301248,
+            "mode": 493,
+            "path": "packages/c/transfer-1.0.0-c/lib/libowned_aggregates.so",
+            "sha256": "da714c917e6f24fa35f3164d9b8953ce072f514edf5169a21ed9d1928fbb86e9"
+          },
+          {
+            "bytes": 290,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/lib/pkgconfig/transfer.pc",
+            "sha256": "76c29aae31b1adfb1279ab85d7c6974abb6ddc30647bdc6d72232f8775da8d0a"
+          },
+          {
+            "bytes": 23,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/package-metadata.json",
+            "sha256": "5be4677ceb81c204673adec19eea9c96842d211ef954cda1b5b8f1fa0162d9f9"
+          },
+          {
+            "bytes": 4805,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/README.md",
+            "sha256": "f7d2012419d613afef2752b36a565a2b93cdacb960fdcb1aeea3e88e918e14f8"
+          },
+          {
+            "bytes": 1309,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/component/allocation-guard.h",
+            "sha256": "f4b3c1074ef39c7450a19f4228b2ada093113d9d9338d988d5c63aeed8fdff83"
+          },
+          {
+            "bytes": 1669,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/component/artifacts.json",
+            "sha256": "4441af5869b217c8d90a218308c40e807ad1df6ae37c7bda7494616c2d19bcde"
+          },
+          {
+            "bytes": 87800,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/component/binding-ir.json",
+            "sha256": "8316c696800634da44c80f0f3426026ba897158c49fa16b07d4441de1296d4d9"
+          },
+          {
+            "bytes": 1927,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/component/callbacks.c",
+            "sha256": "c8fe92766f5d24d01a442f0f978e8f0d9d4bff92607d9582b021d2011cb9aefe"
+          },
+          {
+            "bytes": 15331,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/component/component.h",
+            "sha256": "80d341012bc9410b2688ca3f95a5cf56eeb1e153cc9ad7dfa74259401b7461d2"
+          },
+          {
+            "bytes": 49531,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/component/generated.lean",
+            "sha256": "d0af30f174f7380d77d530459c0c8f1e47caf2810ddc207a7f52ff64b3be2aa7"
+          },
+          {
+            "bytes": 364485,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/component/metadata.json",
+            "sha256": "6354b228f8727e5d47e11b92db7ddd47b1bea541d4cb2441e885f5c12de6a7bc"
+          },
+          {
+            "bytes": 491416,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/component/model.json",
+            "sha256": "68140d16e8b9d9093c4d462aa37e78617a5c1d49d27489cbf7735fd116567add"
+          },
+          {
+            "bytes": 101013,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/component/native-component.json",
+            "sha256": "994b8359ad80b65285b186ea679d45f7a8bc026d94246cc32a9923e0cb4d9a06"
+          },
+          {
+            "bytes": 1595,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/gmp.json",
+            "sha256": "93c4b1417b0ba03e17497688edea00761e1cc0fe7705954136dcf6deb5c3b289"
+          },
+          {
+            "bytes": 35147,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/licenses/GMP-COPYING",
+            "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+          },
+          {
+            "bytes": 7639,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/licenses/GMP-COPYING.LESSERv3",
+            "sha256": "a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c"
+          },
+          {
+            "bytes": 18092,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/licenses/GMP-COPYINGv2",
+            "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+          },
+          {
+            "bytes": 35150,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/licenses/GMP-COPYINGv3",
+            "sha256": "e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195"
+          },
+          {
+            "bytes": 9160,
+            "mode": 292,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/licenses/Lean-LICENSE",
+            "sha256": "8b28515ffffc5c0fe2807d8ae3735b00b324d9b7ce807dd63ff6ac8922fbce7e"
+          },
+          {
+            "bytes": 81854,
+            "mode": 292,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/licenses/Lean-LICENSES",
+            "sha256": "00cce2ac071f63d470a287438a7c6bbc4334706be244384e9af4fc9ead11cdce"
+          },
+          {
+            "bytes": 1093,
+            "mode": 292,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/licenses/LeanBridge-LICENSE",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1093,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/licenses/source-notices/0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996.txt",
+            "sha256": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+          },
+          {
+            "bytes": 1860,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/licenses/source-notices.json",
+            "sha256": "7cd6f0e945dc13d3a56335ff74d97cd57defe930312e930043deec9f1696be63"
+          },
+          {
+            "bytes": 6576,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/native-c-adapter.json",
+            "sha256": "8a59902fb01da73472755b213967338296d466fdba52e46e9645e56d5141c7d4"
+          },
+          {
+            "bytes": 1466,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/runtime.json",
+            "sha256": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810"
+          },
+          {
+            "bytes": 2094196,
+            "mode": 420,
+            "path": "packages/c/transfer-1.0.0-c/share/lean-bridge/sources/gmp-6.3.0.tar.xz",
+            "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+          }
+        ],
+        "builds": [
+          {
+            "artifacts": 78,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 202766,
+            "name": "A",
+            "phpWasmInputs": null,
+            "receiptSha256": "039ef77ebf98f1ee24eeecc7ff13c02e55f36c14dbcb262fabd3936d09349472",
+            "sharedRuntime": null
+          },
+          {
+            "artifacts": 78,
+            "builder": {
+              "mode": "isolated",
+              "outputs": [
+                "native-build-engine"
+              ],
+              "transport": "docker"
+            },
+            "durationMs": 176083,
+            "name": "B",
+            "phpWasmInputs": null,
+            "receiptSha256": "039ef77ebf98f1ee24eeecc7ff13c02e55f36c14dbcb262fabd3936d09349472",
+            "sharedRuntime": null
+          }
+        ],
+        "candidate": {
+          "id": "2bf966dd43a49ac12922227d6543a9f2dbd81b25b44bd9eadb8814b5f7d37f9d",
+          "inventorySha256": "06c6291b0fab48d1e89d7c963736bb678e9303b7a4855fd9bf00b0aac51a9063"
+        },
+        "createdAt": "2026-12-23T15:57:12.567Z",
+        "differences": [],
+        "failure": null,
+        "kind": "lean-bridge-package-set-reproducibility-report",
+        "policy": {
+          "byteIdenticalArtifactsRequired": true,
+          "cleanCommittedSource": true,
+          "externalRegistryWrites": false,
+          "independentBuildOutputs": true,
+          "independentSourceCheckouts": true,
+          "isolatedBuildsRequired": true
+        },
+        "result": "passed",
+        "schemaVersion": 1,
+        "source": {
+          "projectPath": ".",
+          "repository": "local",
+          "revision": "c9d193626189a54d6af261fffb62055c461f1d92",
+          "tree": "52f33f9d17a16cca3cb76ca133c66cbc4ef2d9af"
+        },
+        "targets": [
+          "c"
+        ]
+      }
+    }
+  },
+  "origin": {
+    "transport": "local"
+  },
+  "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+  "target": "c"
+}

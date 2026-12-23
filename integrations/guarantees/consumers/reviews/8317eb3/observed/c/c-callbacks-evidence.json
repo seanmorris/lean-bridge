@@ -1,0 +1,44 @@
+[
+  {
+    "route": "ordinary",
+    "parameter": "callback",
+    "receiptSha256": "193e6218c3f97015182ab1c8afc9d900b626d3ba8f9332831c8561785cd3cccc",
+    "archives": [
+      {
+        "bytes": 52633882,
+        "path": "archives/callbacksubtypes-1.0.0-c.tar.gz",
+        "sha256": "3692bf05b0c076c73ae05379b696e5d0df2e0ded76d580330082043abe2d1b60"
+      }
+    ],
+    "bindingIrSha256": "adc581d7162d4f48a297b9d19ebd091099e8098558ae9edee32344a46feb5c7c",
+    "headerSha256": "2f433cf8f698ed441ef98f9b7859592927032e0f874db7a2b8dae82cc56266f4",
+    "clientSha256": "11a51afbd2321a6d5f99a0f69d9f078d2f3941c0db5cb2e657faca4739bb812f",
+    "guideExampleSha256": "389ccecbea1fcc952a252c90bef42e1c8e506c6b4e1fe22c07a777080ba1fb61",
+    "rejected": [
+      "callbacksubtypes_call_host_check(&host, &error, &issue)",
+      "callbacksubtypes_make_closure_result_dispose(&mixed)"
+    ],
+    "output": "Callback checks passed"
+  },
+  {
+    "route": "reviewed",
+    "parameter": "handler",
+    "receiptSha256": "7c120e4632995bedc120b585d80480dffb104e8cf9e2c8b580b4c3f1deb3d5b6",
+    "archives": [
+      {
+        "bytes": 52638548,
+        "path": "archives/callbacksubtypes-1.0.0-c.tar.gz",
+        "sha256": "8d16027be73e92a75984a88d9809a60256b613870473fe5a03a328dcd5ede9c6"
+      }
+    ],
+    "bindingIrSha256": "ca7fd1c81754e10aa80cf1bab0483c0a23eae485708498f94b550bec692fb81c",
+    "headerSha256": "27da5aed6065933181ea24ca309711cc4fe0125cd33e8bc59cca7999de24afa8",
+    "clientSha256": "11a51afbd2321a6d5f99a0f69d9f078d2f3941c0db5cb2e657faca4739bb812f",
+    "guideExampleSha256": "389ccecbea1fcc952a252c90bef42e1c8e506c6b4e1fe22c07a777080ba1fb61",
+    "rejected": [
+      "callbacksubtypes_call_host_check(&host, &error, &issue)",
+      "callbacksubtypes_make_closure_result_dispose(&mixed)"
+    ],
+    "output": "Callback checks passed"
+  }
+]
