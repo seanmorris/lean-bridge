@@ -26,6 +26,17 @@ const observations = {
 	, cargo: "8d0ea2d299d2fc1166795cd3775e648506af050a85d2bfc984110e706753315a"
 };
 
+// Use the same ordered file list as inspectLeanProject. These generated
+// projects store the export settings as compact JSON in declaration order.
+const sourceTree = files => sha256(Object.keys(files).sort((a, b) => a.localeCompare(b))
+	.map(path => files[path] + "  " + path + "\n").join(""));
+const checkInputs = ({ settings, files }, tree, target, route) => {
+	assert.equal(sourceTree(files), tree);
+	assert.equal(files["lean-bridge.exports.json"], sha256(JSON.stringify(settings)));
+	assert.deepEqual(Object.keys(settings.targets), [target], "Wrong export target");
+	assert.equal(Object.keys(files).some(file => file.endsWith(".binding-ir.json")), route === "reviewed");
+};
+
 const checkPair = ({ report, receipt, builder }, match, identity, control) => {
 	const { target, candidate } = match;
 	assert.equal(report.result, "passed");
@@ -91,6 +102,7 @@ const checkPair = ({ report, receipt, builder }, match, identity, control) => {
 for(const [target, digest] of Object.entries(targets))
 {
 	const record = read("builds/" + target + ".json");
+	const inputs = read("inputs/" + target + ".json");
 	const load = name => read("observed/" + target + "/" + name + ".json");
 	const { result, controls, ...header } = load("review");
 	const family = families.php.includes(target) ? "php" : Object.keys(packageTargets).find(key => packageTargets[key] === target);
@@ -109,6 +121,7 @@ for(const [target, digest] of Object.entries(targets))
 		assert.equal(result.sourceProjectsMatched, 8);
 		assert.equal(result.handoffs, 8);
 		assert.equal(Object.keys(record.gates).length, 8);
+		assert.deepEqual(Object.keys(inputs).sort(), Object.keys(record.gates).sort());
 		assert.equal(result.matches.length, rows.length);
 		assert.equal(new Set(result.matches.map(m => m.candidate.candidateId)).size, 8);
 		assert.equal(controls.length, 8);
@@ -134,6 +147,14 @@ for(const [target, digest] of Object.entries(targets))
 		else row.output = "wrong width";
 		const changed = inventoryTarget(name => name === key ? altered : load(name + "-evidence"), family, target);
 		assert.deepEqual(changed.issues.map(issue => issue.label), [profile + "/ordinary/intervals"]);
+	});
+
+	test(target + ": reject a consistent source tree for the wrong target", () => {
+		const other = target === "php-native" ? "maven" : "php-native";
+		const { files, settings } = structuredClone(inputs["ordinary/intervals"]);
+		settings.targets = { [other]: { name: other === "maven" ? "org.leanbridge:intervals" : "example/intervals", version: "1.0.0" } };
+		files["lean-bridge.exports.json"] = sha256(JSON.stringify(settings));
+		assert.throws(() => checkInputs({ files, settings }, sourceTree(files), target, "ordinary"), /Wrong export target/u);
 	});
 
 	test(target + ": preserve every recorded observation", () => {
@@ -175,6 +196,7 @@ for(const [target, digest] of Object.entries(targets))
 			const match = result.matches.find(m => m.label === label);
 			const control = controls.find(c => c.id === target + "/" + key);
 			assert.equal(match.target, target);
+			checkInputs(inputs[key], match.sourceTree, target, route);
 			checkPair(record.gates[key], match, identity, control);
 		});
 	}

@@ -48,6 +48,20 @@ produced the records. To rebuild the packages and run the clients, follow
 [the full comparison instructions](../../README.md#match-all-17-clients-to-two-builds-of-each-package)
 at the reviewed revision.
 
+### Check which package the author requested
+
+Open the [Rust inputs](inputs/cargo.json) and find `ordinary/intervals`.
+The `settings.targets` field names Cargo. Each entry in `files` gives
+the SHA-256 hash of one source file, including the export settings. The
+reviewed examples also include a file ending in `.binding-ir.json` that
+describes the reviewed interface.
+
+Replay checks the settings against their file hash and the list of file
+hashes against the package receipt. It then checks the target itself.
+This last step catches a project that consistently names the wrong
+package format. The inventory doesn't contain the full Lean sources.
+To check those bytes as well, use the original build’s `inputs` directory.
+
 ## Recheck the Perl client
 
 The locked builder shipped the Perl adapter (XS) as source. The client at
