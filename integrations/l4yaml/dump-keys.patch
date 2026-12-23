@@ -1,0 +1,87 @@
+Two dumper fixes for the pinned L4YAML 0.6.0 source
+(122064d0c853be8d6c2f4cd255c6fcd67acc4ae8), applied by stage.mjs to the
+pilot and web trees. The reference tree built for Oracle.lean stays unmodified.
+
+Both fixes were sent upstream against a later rewrite of this file, so they
+are ported here by hand to the 0.6.0 functions:
+
+  https://github.com/nasa-jpl/L4YAML/pull/750
+    A block mapping key is an implicit key: a flow node on one line. A
+    collection key now takes flow style, and a scalar key with line breaks is
+    quoted. Before, `? [a]` style keys were written as text that fails to
+    parse or parses as a different document.
+
+  https://github.com/nasa-jpl/L4YAML/pull/753
+    `:` is an anchor-name character, so an alias key written as `*k: v` names
+    the anchor `k:`. An alias key is now separated from the value indicator.
+    The pilot's export cannot reach this path, because its parser resolves
+    aliases before the dumper runs; the fix is carried so the patched file
+    matches what was sent upstream.
+
+Remove this patch when the pilot moves to an upstream release that contains
+both changes.
+
+--- a/L4YAML/Output/Dump.lean
++++ b/L4YAML/Output/Dump.lean
+@@ -427,6 +427,23 @@
+ 
+ /-! ## Main Dump Function -/
+ 
++/-- Dump context for a block mapping key. A block mapping key is an implicit key:
++    a flow node on one line (§8.2.2, `ns-s-block-map-implicit-key` [193]). A
++    collection key takes flow style, and a scalar key with line breaks is quoted
++    where block context would make it a block scalar. Any other scalar key keeps
++    the block context, so its output does not change. -/
++def blockKeyContext : YamlValue → DumpContext
++  | .scalar s => if hasNewlines s.content then .flowKey else .block
++  | .alias _ => .block
++  | _ => .flowKey
++
++/-- Text between a mapping key and its value indicator. `:` is an
++    `ns-anchor-char` [102], so `*a: v` names the anchor `a:`. An alias key is
++    separated from the indicator: `*a : v` (§7.1, [104]). -/
++def keyGap : YamlValue → String
++  | .alias _ => " "
++  | _ => ""
++
+ /--
+ Dump a `YamlValue` as human-readable YAML.
+ 
+@@ -510,9 +527,9 @@
+   dumpFlowPairs : List (YamlValue × YamlValue) → DumpConfig → Nat → String
+     | [], _, _ => ""
+     | [(k, v)], cfg, depth =>
+-      dumpValue k cfg depth .flowKey ++ ": " ++ dumpValue v cfg depth .flowIn
++      dumpValue k cfg depth .flowKey ++ keyGap k ++ ": " ++ dumpValue v cfg depth .flowIn
+     | (k, v) :: rest, cfg, depth =>
+-      dumpValue k cfg depth .flowKey ++ ": " ++ dumpValue v cfg depth .flowIn ++ ", " ++
++      dumpValue k cfg depth .flowKey ++ keyGap k ++ ": " ++ dumpValue v cfg depth .flowIn ++ ", " ++
+         dumpFlowPairs rest cfg depth
+   /-- Block sequence items. `first = true` suppresses indent on first line.
+       When `cfg.compactSequenceMap` is true, non-empty block mapping items
+@@ -547,9 +564,10 @@
+       else
+         let ind := if first then "" else makeIndent depth cfg.indent
+         if isInlineValue v then
+-          ind ++ dumpValue k cfg depth .block ++ ": " ++ dumpValue v cfg (depth + 1) .block
++          ind ++ dumpValue k cfg depth (blockKeyContext k) ++ keyGap k ++ ": " ++
++            dumpValue v cfg (depth + 1) .block
+         else
+-          ind ++ dumpValue k cfg depth .block ++ ":\n" ++
++          ind ++ dumpValue k cfg depth (blockKeyContext k) ++ keyGap k ++ ":\n" ++
+             makeIndent (depth + 1) cfg.indent ++ dumpValue v cfg (depth + 1) .block
+     | (k, v) :: rest, cfg, depth, first =>
+       if cfg.omitEmpty && isEmptyCollection v then
+@@ -558,9 +576,10 @@
+         let ind := if first then "" else makeIndent depth cfg.indent
+         let pair :=
+           if isInlineValue v then
+-            ind ++ dumpValue k cfg depth .block ++ ": " ++ dumpValue v cfg (depth + 1) .block
++            ind ++ dumpValue k cfg depth (blockKeyContext k) ++ keyGap k ++ ": " ++
++              dumpValue v cfg (depth + 1) .block
+           else
+-            ind ++ dumpValue k cfg depth .block ++ ":\n" ++
++            ind ++ dumpValue k cfg depth (blockKeyContext k) ++ keyGap k ++ ":\n" ++
+               makeIndent (depth + 1) cfg.indent ++ dumpValue v cfg (depth + 1) .block
+         let tail := dumpBlockPairs rest cfg depth false
+         if tail.isEmpty then pair
