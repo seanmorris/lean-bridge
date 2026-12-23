@@ -88,8 +88,9 @@ width({ lo: 10n, hi: 3n })
 <figure><figcaption>File hashes for the <a href="<?= $url($site['record']['page']) ?>">backoff demo</a></figcaption><pre><code><?php foreach ($site['record']['rows'] as [$name, $hash]): ?><?= $escape(str_pad($name, 19)) ?><?= $escape(substr($hash, 0, 12)) ?>…
 <?php endforeach ?>
 
-<strong># SHA-256 of each file. The demo
-# page checks them in your browser.</strong></code></pre></figure>
+<strong># First 12 digits of each SHA-256.
+# The site build checks the source
+# files and browser bundles.</strong></code></pre></figure>
 </section>
 <section class="home-evidence home-proofs" aria-labelledby="proofs-title">
 <div>

@@ -10,6 +10,7 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
+import { galleryName } from '../demos/package-record.mjs';
 import { inspectLeanProject } from '../src/analyze/lean-project.mjs';
 import { validateBindingIr } from '../src/binding-ir/contract.mjs';
 import { generateJavaScriptPackage } from '../src/backends/javascript/generate.mjs';
@@ -65,7 +66,7 @@ const packageExports = async (root, demo, source) => {
 	const file = `runtime/${demo.slug}.mjs`;
 	const folder = path.join(root, 'demos', demo.slug);
 	const info = JSON.parse(await readFile(path.join(folder, 'runtime/package-info.json'), 'utf8'));
-	assert.equal(info.name, '@lean-gallery/' + demo.slug.slice(5));
+	assert.equal(info.name, galleryName(demo.slug, JSON.parse(await readFile(path.join(folder, 'lean-bridge.exports.json'), 'utf8'))));
 	const entry = ts.createSourceFile('runtime.mjs', source, ts.ScriptTarget.Latest, true);
 	assert.equal(entry.parseDiagnostics.length, 0);
 	if(demo.packageAdapter)

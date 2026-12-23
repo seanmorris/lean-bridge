@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { cp, lstat, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
+import { verifyGalleryFiles } from '../demos/package-record.mjs';
 import { allowedDemoPath, demoRedirect } from '../scripts/build-demos-site.mjs';
 import { verifyPagesInventory } from '../scripts/package-pages-artifact.mjs';
 import { demos, docPages, prerenderPaths } from '../site/registry.mjs';
@@ -55,29 +56,19 @@ export async function assemble({ output, root, base, context, tracked, render })
 		assert(html.includes('<!--workbench-->'), slug);
 		await writeFile(join(output, slug, 'index.html'), demoRedirect(base, slug));
 		const audit = JSON.parse(await readFile(join(output, slug, 'runtime/proof-audit.json')));
-		const facts = JSON.parse(await readFile(join(output, slug, 'runtime/package-info.json')));
-		if(runtimeKind === 'package')
+		assert.equal(runtimeKind, 'package', slug);
+		const { config, info: facts } = await verifyGalleryFiles(source, output, slug);
+		assert(config.modules.includes(module), slug);
+		if(slug === 'lean-backoff')
 		{
-			assert.match(facts.receipt, /^[a-f0-9]{64}$/);
-			const config = JSON.parse(await readFile(join(source, slug, 'lean-bridge.exports.json')));
-			assert(config.modules.includes(module), slug);
-			const inputs = ['lakefile.toml', 'lean-toolchain', 'lean-bridge.exports.json'];
-			for(const name of config.modules)
+			const home = await readFile(join(output, 'index.html'), 'utf8');
+			const lines = home.replaceAll(/<[^>]+>/gu, '\n').split('\n').map(line => line.trim().replaceAll(/\s+/gu, ' '));
+			for(const path of ['Backoff.lean', 'lean-toolchain', 'runtime/lean-backoff.mjs', 'runtime/lean-backoff.wasm', 'package receipt'])
 			{
-				assert.match(name, /^[A-Za-z][A-Za-z0-9_]*$/u);
-				inputs.push(name + '.lean');
+				const digest = path === 'package receipt' ? facts.receipt : facts.digests[slug + '/' + path];
+				const label = path.split('/').at(-1);
+				assert(lines.includes(label + ' ' + digest.slice(0, 12) + '…'), 'Homepage digest for ' + label);
 			}
-			for(const file of inputs)
-				assert.equal((await hash(join(source, slug, file))).sha256, facts.digests[slug + '/' + file], file);
-			const runtime = slug + '/runtime/' + slug;
-			const published = [
-				runtime + '.wasm'
-				, runtime + '.mjs'
-				, 'shared/gallery-DonJjU9Y.wasm'
-				, 'shared/gallery-r0oKQeDh.mjs'
-			];
-			for(const path of published)
-				assert.equal((await hash(join(output, path))).sha256, facts.digests[path], path);
 		}
 		const files = {};
 		for(const [file, expected] of Object.entries(audit.sourceFiles))

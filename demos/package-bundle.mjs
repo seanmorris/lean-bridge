@@ -5,6 +5,7 @@ import { execFileSync } from "node:child_process";
 import { readFile, readdir, mkdtemp, mkdir, copyFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { readVerifiedPackageSetReceipt } from "../src/release/package-set-receipt.mjs";
+import { checkGalleryRecord, galleryName, galleryProvenance } from "./package-record.mjs";
 
 /**
  * Add the fallback before Vite hashes the shared chunk.
@@ -36,9 +37,16 @@ for(const dir of roots)
 	const { receipt, result } = await readVerifiedPackageSetReceipt({ receiptPath: feed + "/package-set-receipt.json" });
 	const slug = receipt.component.name;
 	const target = "lean-" + slug;
-	const name = yaml ? "@lean-bridge/l4yaml" : "@lean-gallery/" + slug;
 	if((guide ? slug !== (yaml ? "yaml-pilot" : "constraints") : !demos.some(d => d.slug === target)) || inputs.some(item => item.slug === slug))
 		throw Error("Unknown or repeated demo: " + target);
+	const config = guide ? null : JSON.parse(await readFile(input + "/source/lean-bridge.exports.json"));
+	const name = guide ? (yaml ? "@lean-bridge/l4yaml" : "@lean-gallery/constraints") : galleryName(target, config);
+	const record = { name, receipt: result.receiptSha256 };
+	if(!guide)
+	{
+		Object.assign(record, await galleryProvenance(input + "/release", receipt));
+		checkGalleryRecord(target, config, record, closed && process.env.LEAN_BRIDGE_BUILD_BACKEND !== "host");
+	}
 	for(const pkg of receipt.packages)
 	{
 		if(![name, "@lean-bridge/runtime"].includes(pkg.name)
@@ -48,7 +56,7 @@ for(const dir of roots)
 			throw Error("Different archives for " + pkg.name);
 		archives.set(pkg.name, { path: feed + "/" + artifact.path, sha256: artifact.sha256 });
 	}
-	inputs.push({ input, slug, target, name, result });
+	inputs.push({ input, slug, target, name, record });
 }
 await mkdir("build/gallery", { recursive: true });
 const work = closed ? await mkdtemp(resolve("build/gallery/bundle-")) : inputs[0].input;
@@ -68,7 +76,7 @@ if(closed)
 }
 let shared;
 const files = new Set();
-for(const { input, name, target, result } of inputs)
+for(const { input, name, target, record } of inputs)
 {
 	const example = yaml ? "integrations/l4yaml" : guide ? "site-smgen/constraints" : "demos/" + target;
 	await copyFile(example + "/example.mjs", work + "/example.mjs");
@@ -148,7 +156,7 @@ for(const { input, name, target, result } of inputs)
 	await writeFile(
 		staged + "/" + out + "package-info.json",
 		JSON.stringify(
-			{ name, digests, receipt: result.receiptSha256, types: await readFile(component + "/index.d.ts", "utf8") },
+			{ ...record, digests, types: await readFile(component + "/index.d.ts", "utf8") },
 			null,
 			2,
 		) + "\n",

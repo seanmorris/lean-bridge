@@ -8,6 +8,7 @@ import { createHash } from 'node:crypto';
 import { cp, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { build } from 'vite';
+import { verifyGalleryFiles } from '../demos/package-record.mjs';
 import { docPages, demos, demoGroups, documentationImages } from '../site/registry.mjs';
 import { featuredDemos } from '../site/demo-presentation.mjs';
 import { normalizeBase } from '../site/paths.mjs';
@@ -233,7 +234,8 @@ async function provedExample()
 async function packageRecord()
 {
 	const slug = 'lean-backoff';
-	const { digests, receipt } = JSON.parse(await readFile(join(root, 'demos', slug, 'runtime/package-info.json'), 'utf8'));
+	const source = join(root, 'demos');
+	const { info: { digests, receipt } } = await verifyGalleryFiles(source, source, slug);
 	const rows = [
 		['Backoff.lean', digests[slug + '/Backoff.lean']]
 		, ['lean-toolchain', digests[slug + '/lean-toolchain']]

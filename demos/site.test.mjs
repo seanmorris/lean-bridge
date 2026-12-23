@@ -7,7 +7,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { gzipSync } from "node:zlib";
-import { access, readFile } from "node:fs/promises";
+import { access, copyFile, mkdir, readFile } from "node:fs/promises";
 import test from "node:test";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,6 +16,11 @@ import {
 } from "./shared/browser-benchmark.mjs";
 import { renderGalleryCard } from "./shared/gallery-card.mjs";
 import { checkCorpus } from "../site-smgen/check-search.mjs";
+import { checkGalleryRecord, galleryName, galleryProvenance, sharedRuntimeFiles } from "./package-record.mjs";
+import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
+import { writeBuilderIdentity, writePackageSetReceipt } from "../src/release/package-set-receipt.mjs";
+import { writeCombinedPackageSet } from "../src/release/package-set-assembly.mjs";
+import { createPackageSetHandoff } from "../tests/helpers/package-set.mjs";
 import { demos, docPages, prerenderPaths } from "../site/registry.mjs";
 import { normalizeBase, withBase } from "../site/paths.mjs";
 
@@ -239,6 +244,50 @@ test("benchmark reruns share preparation and pagehide invalidates the old lifeti
 	assert.equal(browser.elements.get("[data-benchmark-summary]").textContent, "completed");
 });
 
+test("gallery checks both receipt levels, the builder, and the package scope", async t => {
+	const { root, receipt } = await createPackageSetHandoff(t);
+	const release = resolve(root, "gallery");
+	const feed = resolve(release, "packages/npm");
+	const packages = receipt.packages.filter(p => p.target === "npm");
+	const name = "@lean-bridge/willow";
+	const config = { nativeEffects: [], targets: { npm: { name, version: "1.0.0" } } };
+	packages.find(pkg => pkg.role === "component").name = name;
+	for(const pkg of packages) for(const file of pkg.artifacts)
+	{
+		await mkdir(dirname(resolve(feed, file.path)), { recursive: true });
+		await copyFile(resolve(root, file.path), resolve(feed, file.path));
+	}
+	const { component, source } = receipt;
+	const profiles = receipt.profiles.filter(p => p.id === packages[0].profile);
+	const npm = await writePackageSetReceipt({ root: feed, component, source, packages, profiles });
+	await writeCombinedPackageSet({ root: release, roots: ["packages/npm"], component, source });
+	await assert.rejects(galleryProvenance(release, npm), /absent/);
+	const definition = {
+		engineIdentitySha256: "a".repeat(64)
+		, flakeLockSha256: "b".repeat(64)
+		, outputs: ["npm-effects-build-engine"]
+	};
+	await writeBuilderIdentity({
+		root: release, source, mode: "isolated", definition
+		, routes: ["npm-effects"], targets: ["npm"]
+	});
+	const record = { name, receipt: sha256(canonicalJson(npm)), ...await galleryProvenance(release, npm) };
+	const check = info => checkGalleryRecord("lean-willow", config, info, true);
+	check(record);
+	for(const mutate of [
+		info => info.receipt = "0".repeat(64)
+		, info => info.builderIdentity.packageSetReceipt.sha256 = "1".repeat(64)
+		, info => info.builderIdentity.routes = ["owned-npm"]
+		, info => info.name = "@other/willow"
+		, info => delete info.builderIdentity
+	]){
+		const bad = structuredClone(record);
+		mutate(bad);
+		assert.throws(() => check(bad));
+	}
+	assert.throws(() => sharedRuntimeFiles({ digests: { "shared/../bad.mjs": "", "shared/gallery-ok.wasm": "" } }));
+});
+
 test("gallery manifest preserves every published demo artifact directory", async () => {
 	const manifest = JSON.parse(await readFile(resolve(sourceRoot, "manifest.json"), "utf8"));
 	assert.deepEqual(manifest.demos.map(demo => demo.slug), ["lean-tutte", "lean-dijkstra", "lean-flood-fill", "lean-union-find", "lean-topological-sort", "lean-aho-corasick", "lean-lru-cache", "lean-a-star", "lean-tarjan", "lean-token-bucket", "lean-dinic", "lean-myers", "lean-sweep-and-prune", "lean-rendezvous", "lean-ring", "lean-matching", "lean-voxel", "lean-backoff", "lean-life", "lean-discount", "lean-policy"]);
@@ -273,7 +322,8 @@ test("every workbench loads its installed package and publishes a matching examp
 		assert.equal(runtimeKind, "package", slug);
 		const read = file => readFile(resolve(siteRoot, slug, file), "utf8");
 		const info = JSON.parse(await read("runtime/package-info.json"));
-		assert.equal(info.name, "@lean-gallery/" + slug.slice(5));
+		const config = JSON.parse(await readFile(resolve(sourceRoot, slug, "lean-bridge.exports.json"), "utf8"));
+		assert.equal(info.name, galleryName(slug, config));
 		assert.ok((await read("example.mjs")).includes(info.name), slug);
 		assert.ok((await read(module + ".lean")).includes("namespace " + module), slug);
 		const facade = await read("runtime.mjs");

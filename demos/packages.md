@@ -4,6 +4,19 @@ All workbenches share a content-addressed JavaScript loader and Wasm runtime. Th
 
 For HTTP previews on a LAN, browsers may omit Web Crypto. The gallery bundler supplies a portable SHA-256 fallback for the generated loader, and the proof viewer uses the same implementation. Both still compare the actual bytes to their expected digests. Use HTTPS for deployment: a checksum served over HTTP cannot authenticate its own origin.
 
+## Check the gallery without rebuilding
+
+Run these commands from the repository root. Neither command installs a package or starts a compiler.
+
+```sh
+node demos/package-build.mjs --plan
+node demos/package-build.mjs --check
+```
+
+The plan lists the current npm name, the build engine, and the proposed `@lean-bridge` name. It also identifies the packages with other consumers. The check compares the example imports, source files, browser bundles, and shared runtime against the package records. Both commands report problems across the whole gallery.
+
+The gallery now contains 21 packages. Discount and Policy also have installed-client records. When changing names, update each export file and example together. Check the dependency graph package, discount comparison, and offline trial imports too. Rerun the installed checks for Discount (npm, Composer, and PyPI) and Policy (npm and PyPI) with the new handoffs. Keep the original receipts until the new results pass.
+
 ## Rebuild
 
 Use Node 22 and the repository's pinned toolchains from the checkout root. With a prepared browser runtime, skip the first two commands.
@@ -31,7 +44,13 @@ The gallery links its own single-agent runtime in `build/gallery/runtime`. It us
 
 The gallery build prints one private scratch directory per npm handoff under `build/gallery` and a final bundle directory. It verifies every package-set receipt, installs the archives together offline, runs each example, and specializes a single shared runtime for all components. No registry credentials or uploads are involved. To repeat just the bundle step, run `node demos/package-bundle.mjs --specialize` followed by all the absolute handoff directory paths. A single demo's `build.sh --package` uses the universal runtime for development. Rebuild the whole gallery before publishing. See [browser specialization](../docs/concepts/shared-runtime.md#specialize-a-browser-build) for the consumer configuration and limitations.
 
-When the shared runtime changes, rebuild all demos together, review the changed hashes, and update the two shared filenames in the publication allowlist and inventory, plus the generated-loader entry in ESLint. Pages checks proofs, input and artifact digests, differential workloads, and browser behavior without reinstalling the author SDK for each module.
+When the shared runtime changes, rebuild all demos together, review the changed hashes, and update the generated-loader entry in ESLint. Pages reads the shared filenames from the Backoff record and checks the published bytes against every demo’s digests.
+
+## Check an isolated rebuild
+
+Use `LEAN_BRIDGE_BUILD_BACKEND=auto` instead of `host` in the rebuild instructions to select Docker or native Nix. Use the Node version in `config/npm-packing.node-version` when comparing npm builds. After rebuilding, run `node demos/package-build.mjs --check-isolated` before the browser tests. The current gallery predates builder records, so this stricter check reports every missing record.
+
+New bundles retain the npm receipt and builder identity in `runtime/package-info.json`. The builder identifies the whole build, whose archive paths start with `packages/npm/`. The browser shows the digest of the npm receipt, whose paths are relative to that directory. The check verifies both digests, the source identity, and the selected engine. This checks consistency, not who ran the build.
 
 ## Prepare an offline trial
 

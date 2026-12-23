@@ -12,6 +12,8 @@ import { fileURLToPath } from 'node:url';
 import { demos, docPages, documentationImages, prerenderPaths } from '../site/registry.mjs';
 import { normalizeBase, withBase } from '../site/paths.mjs';
 import { readBuildContext } from '../site/build-context.mjs';
+import { sharedRuntimeFiles } from '../demos/package-record.mjs';
+import backoff from '../demos/lean-backoff/runtime/package-info.json' with { type: 'json' };
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const demoSlugs = new Set(demos.map(demo => demo.slug));
@@ -19,8 +21,7 @@ const rootFiles = new Set(['manifest.json']);
 const sharedFiles = new Set([
 	'packed-words.mjs'
 	, 'package-loader.mjs'
-	, 'gallery-DonJjU9Y.wasm'
-	, 'gallery-r0oKQeDh.mjs'
+	, ...sharedRuntimeFiles(backoff).map(file => file.slice('shared/'.length))
 	, 'package-bench.mjs'
 	, 'sha256.mjs'
 	, 'browser-benchmark.mjs'

@@ -398,7 +398,9 @@ Each [language guide](consume.md) now links its conversion table to an interval 
 
 By default, Lean Bridge uses Docker when its daemon is running. Otherwise, it uses [native Nix on x86-64 Linux](lean/setup.md#select-the-build-backend). `lean-bridge publish` builds a package twice from clean checkouts, compares every file, and refuses packages built with locally installed tools.
 
-The first build still compiles part of the toolchain. An npm package with tasks took about 18 minutes on two cores. We’re testing whether downloading prebuilt tools can shorten that wait. We also need to rebuild the demo gallery’s packages in Docker or Nix.
+The first build still compiles part of the toolchain. An npm package with tasks took about 18 minutes on two cores. We’re testing whether downloading prebuilt tools can shorten that wait.
+
+The [gallery checks](../demos/packages.md#check-the-gallery-without-rebuilding) compare all 21 demos with their source files and browser bundles. The current packages were built on the host. After the package names are settled, we’ll rebuild them in Docker or Nix and check the builder identity against each package receipt.
 
 ### Performance and cleanup
 
