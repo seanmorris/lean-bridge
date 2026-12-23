@@ -26,7 +26,7 @@ final class Consumer {
         String expected = "arg0.value was rejected by NominalSubtypes." + constructor;
         try { action.apply(input); throw new AssertionError("accepted: " + expected); }
         catch (IllegalArgumentException error) {
-            check(error.getClass() == IllegalArgumentException.class && expected.equals(error.getMessage()), name + " exact refusal");
+            check(error.getClass() == org.leanbridge.nominalsubtypes.Api.ValidationException.class && expected.equals(error.getMessage()), name + " exact refusal");
         }
         check(snapshot(input).equals(before), name + " rejected input unchanged"); rejections++;
     }

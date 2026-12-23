@@ -87,7 +87,12 @@ test("nominal JVM callers compile against genuine APIs and reject every independ
 				await runCopied(environment.LEAN_BRIDGE_JAVAC, ["--release", "22", "-Werror", "-proc:none", "-cp", `classes:${stdlib}`, "-d", modelClasses, modelPath], root);
 				for(const route of ["ordinary", "reviewed"])
 				{
-					const source = await nominalSubtypeJvmCaller(profile, route, mode), extension = profile === "java" ? "java" : "kt";
+					// The independent, unnamed model has no checked ABI. Compile
+					// against its original refusal type only in this synthetic test.
+					const caller = await nominalSubtypeJvmCaller(profile, route, mode);
+					const source = caller.replace("org.leanbridge.nominalsubtypes.Api.ValidationException", "IllegalArgumentException");
+					assert.equal(source !== caller, mode === "full");
+					const extension = profile === "java" ? "java" : "kt";
 					await saveLakeFile(root, `consumer.${extension}`, source);
 					await compileCaller(root, profile, "classes", `genuine-${profile}-${route}`, environment);
 					const classpath = `${modelClasses}:classes`, target = `model-${profile}-${route}`;
