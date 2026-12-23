@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "715bb76e84dd8ed0f14eb9025ae584a7c471b3a2",
+  "release": "a95cab2d27046f67e96268bb13d228e5a03182fc",
   "schemaVersion": 1,
   "updates": [
     {
@@ -1281,7 +1281,7 @@
       "previousSha256": "fda19ac0a6f3f1998ee4010fb4bf1dca114375392194a166b86aeae9cb1cb9cc"
     },
     {
-      "currentSha256": "7363f47101178bf348ec3a0f37734f19ba0f86cfba4540f3958c4b2872bf30b6",
+      "currentSha256": "3d670a2784f09b6bfa42bfe087d48c14486cce13c2fffb43c8811b4fe1d963fd",
       "edits": [
         {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
@@ -1724,7 +1724,7 @@
           "start": 205049
         },
         {
-          "current": "          \"sha256\": \"a9d9ddd3bae9567d0f998f8bd0b9c4889c9e9a55db33a7af03338a64d3594e6c\"\n",
+          "current": "          \"sha256\": \"f3ff5b5731c0f0035152ecde02fd76218c7307d95ee2b3c89fbfee9023b54356\"\n",
           "previous": "          \"sha256\": \"293a2fe012233211bca479365b8b43a08fced09d9ee2265a7884bb88f2b66df7\"\n",
           "start": 205531
         },
@@ -4557,6 +4557,16 @@
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
           "previous": "          \"sha256\": \"a4bf82b63bd139038ea9c222fe2316aeebcc37dd947d62f2cb537921f647ca15\"\n",
           "start": 1381085
+        },
+        {
+          "current": "          \"sha256\": \"e573cccceadcfba9fe459f02b4c774f9b26935d16a78778c7f1f847f78035016\"\n",
+          "previous": "          \"sha256\": \"a1b8bb5eb9eadd30e689fbc89ef127be1ec9c666f2b6b85fd73d0838a0e46387\"\n",
+          "start": 1382722
+        },
+        {
+          "current": "          \"sha256\": \"3fcf82f0f39a00ed853dca7ff18039cbe63b7d5f41e4895fe922dd65864112f2\"\n",
+          "previous": "          \"sha256\": \"c7a158eb45b3ee8c5f9b33c92c4c5e639e94bae6982f146eddc8a600906f0bf4\"\n",
+          "start": 1383332
         },
         {
           "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
@@ -9798,6 +9808,35 @@
       "previousSha256": "9d7aa11c5bd5ee6e6cbde812678f0f4bef93397813c6b921fa5fc7caa12c4855"
     },
     {
+      "currentSha256": "e573cccceadcfba9fe459f02b4c774f9b26935d16a78778c7f1f847f78035016",
+      "edits": [
+        {
+          "current": "        $registered='$frame->ids[]=$id; $this->contexts[$id]=[$signature,$callback,$frame,$argument];';\n        $source=replace($source,$registered,$registered.' Faults::tick();');\n",
+          "previous": "        $source=replace($source,'$frame->ids[]=$id; $this->contexts[$id]=[$signature,$callback,$frame];','$frame->ids[]=$id; $this->contexts[$id]=[$signature,$callback,$frame]; Faults::tick();');\n",
+          "start": 5018
+        }
+      ],
+      "path": "tests/fixtures/structured-callable-consumers/php-recursive-host-faults.php",
+      "previousSha256": "a1b8bb5eb9eadd30e689fbc89ef127be1ec9c666f2b6b85fd73d0838a0e46387"
+    },
+    {
+      "currentSha256": "3fcf82f0f39a00ed853dca7ff18039cbe63b7d5f41e4895fe922dd65864112f2",
+      "edits": [
+        {
+          "current": "    // The callback is parameter 1, after the input. Its valid result needs no recovery value.\n    $descriptor=$borrow->invoke($runtime,$signature,$callback,$frame,null,1);\n",
+          "previous": "    // This probe exercises a valid callback result, so it has no recovery value.\n    $descriptor=$borrow->invoke($runtime,$signature,$callback,$frame,null);\n",
+          "start": 3226
+        },
+        {
+          "current": "        ensure($frame->failure===null && $invoked===1 && $frame->replyArgument===1);\n",
+          "previous": "        ensure($frame->failure===null && $invoked===1);\n",
+          "start": 3505
+        }
+      ],
+      "path": "tests/fixtures/structured-callable-consumers/php-recursive-ownership.php",
+      "previousSha256": "c7a158eb45b3ee8c5f9b33c92c4c5e639e94bae6982f146eddc8a600906f0bf4"
+    },
+    {
       "currentSha256": "60b6298c1e9624f7416459a664e884091169daca2d813b978c2d90810a767ca2",
       "edits": [
         {
@@ -13402,17 +13441,17 @@
       "previousSha256": "310ba81eef35d41d71ba484e4421d4499a08cd8b7dc1887d87fcc2e3873c1ec0"
     },
     {
-      "currentSha256": "a9d9ddd3bae9567d0f998f8bd0b9c4889c9e9a55db33a7af03338a64d3594e6c",
+      "currentSha256": "f3ff5b5731c0f0035152ecde02fd76218c7307d95ee2b3c89fbfee9023b54356",
       "edits": [
         {
-          "current": "import { checkPhpGraphSignatures } from \"./helpers/php-graph-signatures.mjs\";\n",
+          "current": "import { checkPhpGraphSignatures } from \"./helpers/php-graph-signatures.mjs\";\nimport { currentPhpConsumer } from \"./helpers/current-php-consumer.mjs\";\n",
           "previous": "",
           "start": 1130
         },
         {
-          "current": "test(\"PHP graph signatures agree with all eight installed consumers before loading Lean\",\n\t{ skip: !existsSync(php) }, () => checkPhpGraphSignatures(php));\n\n",
+          "current": "test(\"LeanStructured keeps the recursive caller intact and requires the ordinary name check\", async () => {\n\tconst root = \"tests/fixtures/structured-callable-consumers\";\n\tconst recursive = await readFile(join(root, \"php-recursive.php\"), \"utf8\");\n\tconst ordinary = await readFile(join(root, \"php.php\"), \"utf8\");\n\tconst adapt = source => currentPhpConsumer(source, \"LeanStructured\");\n\tconst strict = recursive.replace(\"strict_types=0\", \"strict_types=1\");\n\tassert.notEqual(strict, recursive);\n\tassert.equal(adapt(recursive), recursive);\n\tassert.equal(adapt(strict), strict);\n\tassert.match(adapt(ordinary), /check\\(matchesParameter\\(\\$parameter\\)/u);\n\tassert.throws(() => adapt(recursive.replaceAll(\"call_recursive\", \"unknown\")), /structured/u);\n\tassert.throws(() => adapt(ordinary + \"LeanStructured\\\\call_recursive(\"), /php-recursive/u);\n\tassert.throws(() => adapt(ordinary.replace(\"getName()\", \"missing()\")), /structured/u);\n\tassert.throws(() => adapt(recursive.replace(\"isPassedByReference()\", \"missing()\")), /php-recursive/u);\n\tassert.throws(() => adapt(recursive + recursive), /php-recursive/u);\n});\n\ntest(\"PHP graph signatures agree with all eight installed consumers before loading Lean\",\n\t{ skip: !existsSync(php) }, () => checkPhpGraphSignatures(php));\n\n",
           "previous": "",
-          "start": 5749
+          "start": 5822
         }
       ],
       "path": "tests/php-collection-contract.test.mjs",
