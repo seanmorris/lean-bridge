@@ -16,6 +16,19 @@ import {
 } from "./direct-proof-erasure-packages.mjs";
 
 export const directProofErasureNativeProfiles = Object.freeze(["c", "cpp"]);
+
+/**
+ * Lean documentation may describe proof erasure. Check only declarations,
+ * including any code on the same line as a closing comment delimiter.
+ *
+ * @param header - Installed C or C++ header text.
+ * @param signature - The single runtime argument expected for this build.
+ */
+export const assertProofErasedHeader = (header, signature) => {
+	const declarations = header.replace(/^[ \t]*\/\*\*\n[\s\S]*?\*\//gmu, "");
+	assert.doesNotMatch(declarations, /(?:\bTrue\b|\bproof\b|_before|_after)/iu);
+	assert.match(declarations, signature);
+};
 const factKeys = [
 	"archives", ...directProofErasureNativeComponentFactKeys.slice(0, -1)
 	, "packageSetReceiptSha256", "runtimeParameters"
@@ -165,9 +178,7 @@ export const checkDirectProofErasureNativeRecords = async (read, options) => {
 		assert.deepEqual(source, fixture(selected.source));
 		assert.equal(item.consumerSha256, sha256(source));
 		const header = await read(`${item.profile}/directprooferasure.h${item.profile === "cpp" ? "pp" : ""}`);
-		assert.match(header.toString(), selected.header);
-		assert.doesNotMatch(header.toString()
-			, /(?:\bTrue\b|\bproof\b|_before|_after)/iu);
+		assertProofErasedHeader(header.toString(), selected.header);
 		assert.equal(item.headerSha256, sha256(header));
 		assert.match((await read(`${item.profile}/proof-argument-negative.${item.profile}`)).toString()
 			, item.profile === "c" ? /directprooferasure_keep\(true, 0,/u : /api::keep\(true, 0\)/u);
