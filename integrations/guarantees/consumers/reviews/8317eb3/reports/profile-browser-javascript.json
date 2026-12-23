@@ -1,0 +1,319 @@
+{
+  "observations": [
+    {
+      "control": {
+        "changedArchives": [
+          "lean-bridge-runtime-0.0.0-abi2.484f6b2e4837657d90ed7f818ca7f2909f017745c4d605f046a4c8f8e6f22610.tgz",
+          "intervals-1.0.0.tgz"
+        ],
+        "id": "npm/ordinary/intervals",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "binding": "12b1eaf4edb25e61ddffb569d82650491466d94c22497c235ac02f006ad39e56",
+        "checkedSha256": "0f87ef6f2b4050538e4ab806d2e18ab8248c2ff2d187cb55d8aac3861abcaf86",
+        "component": "fd6c51cd3fff8586d7ca33a250e7de0df79d2c4a7124eea4bb02f344e55d3650",
+        "gate": {
+          "candidateId": "0e8638aa4804605f97c8ae38bb9640b5c9eb0283d88b42959bd067e312917133",
+          "reportSha256": "0203ef1ee6cb9461c1624671a1b4f6bd5aaba64e2ad817536a8a8a4652224efa",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "receipt": "199efddd4c8f59415afcb9724fbd4e960037d54c4d79270b55ffe30e708a7e5e",
+        "receiptKind": "component",
+        "runtime": "a81cf6f3b66af7bb2067394f82d377fde4e02dd8ae9da7a6f7707b72a181ff95"
+      },
+      "label": "browser-javascript/ordinary/intervals",
+      "match": {
+        "bindingIrSha256": "12b1eaf4edb25e61ddffb569d82650491466d94c22497c235ac02f006ad39e56",
+        "candidate": {
+          "candidateId": "0e8638aa4804605f97c8ae38bb9640b5c9eb0283d88b42959bd067e312917133",
+          "reportSha256": "0203ef1ee6cb9461c1624671a1b4f6bd5aaba64e2ad817536a8a8a4652224efa",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "label": "browser-javascript/ordinary/intervals",
+        "receiptKind": "component",
+        "receiptSha256": "12e110ae155957aa069869123b0515b3e217f6c9ac9e72fcd81df6f6ab6d7ba9",
+        "runtimeIdentity": "484f6b2e4837657d90ed7f818ca7f2909f017745c4d605f046a4c8f8e6f22610",
+        "sourceTree": "2f526f2038e317e4c9209e297525887ba47d8b3c3ad75f60cd87a98b1c67f4c4",
+        "target": "npm"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "lean-bridge-runtime-0.0.0-abi2.484f6b2e4837657d90ed7f818ca7f2909f017745c4d605f046a4c8f8e6f22610.tgz",
+          "callbacksubtypes-1.0.0.tgz"
+        ],
+        "id": "npm/ordinary/callbacksubtypes",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "binding": "810ffd3ce949486fdb2e54cf3a058a2d9ead7fc5e92066b08c26dd55ff9ba67f",
+        "checkedSha256": "998e5be8ac3219320dc2b58c1624583ccf969fe32f1a85696b3c2ca4d6c622e1",
+        "component": "bda32198dfe0840868100f54424e901bde12a82ac0a58a16c90c2bd9f98096d8",
+        "gate": {
+          "candidateId": "c76de0572fcbad203299cf5f5679aa596bc59c161997e8cdf6f8b5993507e1d5",
+          "reportSha256": "c1c11c2b27096387901afe37b3cea26b4464f2261b835df28d28775fe4c6c090",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "receipt": "4aa495e2e77274b61efdf9ae7a256bc4250a8df3793ad8f0c8ca43596f366ccd",
+        "receiptKind": "component",
+        "runtime": "a81cf6f3b66af7bb2067394f82d377fde4e02dd8ae9da7a6f7707b72a181ff95"
+      },
+      "label": "browser-javascript/ordinary/callbacksubtypes",
+      "match": {
+        "bindingIrSha256": "810ffd3ce949486fdb2e54cf3a058a2d9ead7fc5e92066b08c26dd55ff9ba67f",
+        "candidate": {
+          "candidateId": "c76de0572fcbad203299cf5f5679aa596bc59c161997e8cdf6f8b5993507e1d5",
+          "reportSha256": "c1c11c2b27096387901afe37b3cea26b4464f2261b835df28d28775fe4c6c090",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "label": "browser-javascript/ordinary/callbacksubtypes",
+        "receiptKind": "component",
+        "receiptSha256": "d261f9a0e6bfb858a2029b556b5c4bbd125af91751d3503266b0694e59577cb3",
+        "runtimeIdentity": "484f6b2e4837657d90ed7f818ca7f2909f017745c4d605f046a4c8f8e6f22610",
+        "sourceTree": "d01f3ec69629d82fab61d07866bba0def6539b178f7805b98aa8e7aeb50137bf",
+        "target": "npm"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "lean-bridge-runtime-0.0.0-abi2.484f6b2e4837657d90ed7f818ca7f2909f017745c4d605f046a4c8f8e6f22610.tgz",
+          "@owned-borrow-1.0.1.tgz"
+        ],
+        "id": "npm/ordinary/borrow",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "binding": "411b18fbb1e37a298a9dd9cc30dba0d6c7fae3ef0a507e49ff0bc3ed3002ba24",
+        "checkedSha256": "ba4047db5280cffad92753e5e3284fd94310f1c73a9d3b18a920ad19ee53df72",
+        "component": "9343515b1e3fdf09386928f796964c6e27f47ce7befc84b3bd96b0a6284eb8ed",
+        "gate": {
+          "candidateId": "cb5ccf3bb6b0162f0a67fe18eadc13d25e4f3afed92f275f5b29be9c834427df",
+          "reportSha256": "65ac95ad9f18c48d8986a62957ba2679bb348f6e877ea9ea4fc0e7ebbfac5528",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "receipt": "12399dffb7b458f21baf473e3ebabf0ab5144aa0d820a4bafb2bc21a7cf4ac4c",
+        "receiptKind": "set",
+        "runtime": "a81cf6f3b66af7bb2067394f82d377fde4e02dd8ae9da7a6f7707b72a181ff95"
+      },
+      "label": "browser-javascript/ordinary/borrow",
+      "match": {
+        "bindingIrSha256": "411b18fbb1e37a298a9dd9cc30dba0d6c7fae3ef0a507e49ff0bc3ed3002ba24",
+        "candidate": {
+          "candidateId": "cb5ccf3bb6b0162f0a67fe18eadc13d25e4f3afed92f275f5b29be9c834427df",
+          "reportSha256": "65ac95ad9f18c48d8986a62957ba2679bb348f6e877ea9ea4fc0e7ebbfac5528",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "label": "browser-javascript/ordinary/borrow",
+        "receiptKind": "set",
+        "receiptSha256": "12399dffb7b458f21baf473e3ebabf0ab5144aa0d820a4bafb2bc21a7cf4ac4c",
+        "runtimeIdentity": "484f6b2e4837657d90ed7f818ca7f2909f017745c4d605f046a4c8f8e6f22610",
+        "sourceTree": "8b984bb62baba2b28376bfc5e555d50a00a91a43ec31ace77b8dc504f2ba5890",
+        "target": "npm"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "lean-bridge-runtime-0.0.0-abi2.484f6b2e4837657d90ed7f818ca7f2909f017745c4d605f046a4c8f8e6f22610.tgz",
+          "@owned-transfer-1.0.1.tgz"
+        ],
+        "id": "npm/ordinary/transfer",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "binding": "d53e1fcdaea6e55d2b01db923950835cc11e6f67aa464ecb82800239d186a73f",
+        "checkedSha256": "a8e4e349bd88e316fa8e9d59c18fdec6ab4b3fc7c944d84b1b43d17b801de792",
+        "component": "71c3f27035f37a6b5b6c98ee779e4fd939330f86f1f0eb3889f50fbf05753df7",
+        "gate": {
+          "candidateId": "b2dead98585dd0a842b2db38da00a9203d0b97a1fbd362c321b928ca7b3ce0af",
+          "reportSha256": "f4e9ddc9cfbe8fe6d1729105ed7b31873e0c963dcd96cc8cb37b94fa62c04b87",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "receipt": "bfb2cbd289b6c202a51466bbc42b7e0d72efc8bc2d3689f5f8509eb980b89a96",
+        "receiptKind": "set",
+        "runtime": "a81cf6f3b66af7bb2067394f82d377fde4e02dd8ae9da7a6f7707b72a181ff95"
+      },
+      "label": "browser-javascript/ordinary/transfer",
+      "match": {
+        "bindingIrSha256": "d53e1fcdaea6e55d2b01db923950835cc11e6f67aa464ecb82800239d186a73f",
+        "candidate": {
+          "candidateId": "b2dead98585dd0a842b2db38da00a9203d0b97a1fbd362c321b928ca7b3ce0af",
+          "reportSha256": "f4e9ddc9cfbe8fe6d1729105ed7b31873e0c963dcd96cc8cb37b94fa62c04b87",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "label": "browser-javascript/ordinary/transfer",
+        "receiptKind": "set",
+        "receiptSha256": "bfb2cbd289b6c202a51466bbc42b7e0d72efc8bc2d3689f5f8509eb980b89a96",
+        "runtimeIdentity": "484f6b2e4837657d90ed7f818ca7f2909f017745c4d605f046a4c8f8e6f22610",
+        "sourceTree": "f35c9705f307717bfc762a650f7e980179052ffedcf6f1cdee1fc7fdfce44106",
+        "target": "npm"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "lean-bridge-runtime-0.0.0-abi2.484f6b2e4837657d90ed7f818ca7f2909f017745c4d605f046a4c8f8e6f22610.tgz",
+          "intervals-1.0.0.tgz"
+        ],
+        "id": "npm/reviewed/intervals",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "binding": "84ae07da73e8ebfac42662c6195d838ab45f22abe237729ecf2de64d4d36af2e",
+        "checkedSha256": "4e8bf7412f95f44a48de2fe84cf14b207294cca4fb8773e2afaad336fac466a7",
+        "component": "187a4c70afebf655349d8eb2774491e2cd660dcf479f0c6fb863146addf875e6",
+        "gate": {
+          "candidateId": "235f62ac94823f744cb945e06d36a0104c6893706eeb8749df77bc0b8d499bab",
+          "reportSha256": "9dd9b912ae2e65406e779a00632ba8ffd08606bc706c842e9bdd196d133a8e95",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "receipt": "4ae0428700f05fb9400643a509bb7809ddb5c6bcff36debe06c0aa201744f3f0",
+        "receiptKind": "component",
+        "runtime": "a81cf6f3b66af7bb2067394f82d377fde4e02dd8ae9da7a6f7707b72a181ff95"
+      },
+      "label": "browser-javascript/reviewed/intervals",
+      "match": {
+        "bindingIrSha256": "84ae07da73e8ebfac42662c6195d838ab45f22abe237729ecf2de64d4d36af2e",
+        "candidate": {
+          "candidateId": "235f62ac94823f744cb945e06d36a0104c6893706eeb8749df77bc0b8d499bab",
+          "reportSha256": "9dd9b912ae2e65406e779a00632ba8ffd08606bc706c842e9bdd196d133a8e95",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "label": "browser-javascript/reviewed/intervals",
+        "receiptKind": "component",
+        "receiptSha256": "8dd94bfe242c6df61e9499911c77919a822885e898696608bc2181b446330836",
+        "runtimeIdentity": "484f6b2e4837657d90ed7f818ca7f2909f017745c4d605f046a4c8f8e6f22610",
+        "sourceTree": "16566100a7e3a7747691c55c8dc3f2e43ef2d0e18172609fe9827606255ba4c4",
+        "target": "npm"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "lean-bridge-runtime-0.0.0-abi2.484f6b2e4837657d90ed7f818ca7f2909f017745c4d605f046a4c8f8e6f22610.tgz",
+          "callbacksubtypes-1.0.0.tgz"
+        ],
+        "id": "npm/reviewed/callbacksubtypes",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "binding": "312116018f079df4384a2bae8b9b8e79a6a95e219651896e6b505e709047ba76",
+        "checkedSha256": "aa19f44e29894c4f24c772677c4a9dd31ef03d363fe33eda5d12f7d2a180f168",
+        "component": "839ddc91c03c76bfe8aa814985e18d44b98c1d575ed6044393505c5f4620e448",
+        "gate": {
+          "candidateId": "b46ef55abd2ff1f8909d0ede7a6cadf0d18d84c7a5a36bec44c433c14ffae599",
+          "reportSha256": "e614a11d755a4f83ad3b1f504ef3b9de8cf2283d0fe7410cf15ed5fbe01a8db8",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "receipt": "c90e7821a5b6ced83ea53a9542ef554f19a8ccd1d4fd0047cf57979ef798fc51",
+        "receiptKind": "component",
+        "runtime": "a81cf6f3b66af7bb2067394f82d377fde4e02dd8ae9da7a6f7707b72a181ff95"
+      },
+      "label": "browser-javascript/reviewed/callbacksubtypes",
+      "match": {
+        "bindingIrSha256": "312116018f079df4384a2bae8b9b8e79a6a95e219651896e6b505e709047ba76",
+        "candidate": {
+          "candidateId": "b46ef55abd2ff1f8909d0ede7a6cadf0d18d84c7a5a36bec44c433c14ffae599",
+          "reportSha256": "e614a11d755a4f83ad3b1f504ef3b9de8cf2283d0fe7410cf15ed5fbe01a8db8",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "label": "browser-javascript/reviewed/callbacksubtypes",
+        "receiptKind": "component",
+        "receiptSha256": "119d056751ecbd4874e41462109ce25b0fc604c8a010c70ade70a90a72d69744",
+        "runtimeIdentity": "484f6b2e4837657d90ed7f818ca7f2909f017745c4d605f046a4c8f8e6f22610",
+        "sourceTree": "f8a50f827b288b7027083f8f522299d7bce2d9b6c2345ce2ce30904980b6a439",
+        "target": "npm"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "lean-bridge-runtime-0.0.0-abi2.484f6b2e4837657d90ed7f818ca7f2909f017745c4d605f046a4c8f8e6f22610.tgz",
+          "@owned-borrow-1.0.1.tgz"
+        ],
+        "id": "npm/reviewed/borrow",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "binding": "5f49ba8e7244a0a0cc25b849d01b619c1876419477e7e3b349f3216be432b61b",
+        "checkedSha256": "7490f89c7d78d02372e7658d4a56e4074a81b37d68cf8db46c5a245070078c6f",
+        "component": "3ff59cb0c27c65175f623bfe4bbba624d85cdfb791f9230f28cc52a9e225b9d3",
+        "gate": {
+          "candidateId": "16f39e065f3809760276ae743726b20942728696a412e605bc02f59f21d59fb1",
+          "reportSha256": "db2d4633e8f304c7f73a2c61154575b0e459ecfffabda4bb699c31424ffb9b75",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "receipt": "118a65bd9c18c04a32ff113b6b362c78555874d74e9af68a3ee1a476620af622",
+        "receiptKind": "set",
+        "runtime": "a81cf6f3b66af7bb2067394f82d377fde4e02dd8ae9da7a6f7707b72a181ff95"
+      },
+      "label": "browser-javascript/reviewed/borrow",
+      "match": {
+        "bindingIrSha256": "5f49ba8e7244a0a0cc25b849d01b619c1876419477e7e3b349f3216be432b61b",
+        "candidate": {
+          "candidateId": "16f39e065f3809760276ae743726b20942728696a412e605bc02f59f21d59fb1",
+          "reportSha256": "db2d4633e8f304c7f73a2c61154575b0e459ecfffabda4bb699c31424ffb9b75",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "label": "browser-javascript/reviewed/borrow",
+        "receiptKind": "set",
+        "receiptSha256": "118a65bd9c18c04a32ff113b6b362c78555874d74e9af68a3ee1a476620af622",
+        "runtimeIdentity": "484f6b2e4837657d90ed7f818ca7f2909f017745c4d605f046a4c8f8e6f22610",
+        "sourceTree": "65806ba9c1a28740ce77242b324dd6cd8683c366111665ca65989c38ca4db653",
+        "target": "npm"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "lean-bridge-runtime-0.0.0-abi2.484f6b2e4837657d90ed7f818ca7f2909f017745c4d605f046a4c8f8e6f22610.tgz",
+          "@owned-transfer-1.0.1.tgz"
+        ],
+        "id": "npm/reviewed/transfer",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "binding": "122fab4018ec18356166110e46d5fa2360ed4579b5d1d0703f3c04c28ae47247",
+        "checkedSha256": "7b52e3f626b564011f6e33772425145636c7a79b08f97a2fd8a1c5a9b31c3a68",
+        "component": "3c13ce3b8e1b0fc9b12524a7b672a98ec11a7d5793b826ff20bf6bb25ddb2a0c",
+        "gate": {
+          "candidateId": "ceb943565ee28fd06e18ebcc906d01041878da29082d7baa1a74d2c4aa727e06",
+          "reportSha256": "88f63805c244a0af160aa5e72391e12d89ad03f3ad34efa75233e5d57c399c1e",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "receipt": "740ea1671c2459c1819a19ee3ac15aac5936371a7b230790c60ff6cd017b7832",
+        "receiptKind": "set",
+        "runtime": "a81cf6f3b66af7bb2067394f82d377fde4e02dd8ae9da7a6f7707b72a181ff95"
+      },
+      "label": "browser-javascript/reviewed/transfer",
+      "match": {
+        "bindingIrSha256": "122fab4018ec18356166110e46d5fa2360ed4579b5d1d0703f3c04c28ae47247",
+        "candidate": {
+          "candidateId": "ceb943565ee28fd06e18ebcc906d01041878da29082d7baa1a74d2c4aa727e06",
+          "reportSha256": "88f63805c244a0af160aa5e72391e12d89ad03f3ad34efa75233e5d57c399c1e",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "label": "browser-javascript/reviewed/transfer",
+        "receiptKind": "set",
+        "receiptSha256": "740ea1671c2459c1819a19ee3ac15aac5936371a7b230790c60ff6cd017b7832",
+        "runtimeIdentity": "484f6b2e4837657d90ed7f818ca7f2909f017745c4d605f046a4c8f8e6f22610",
+        "sourceTree": "34851e6e60f66beecac9c5c1d918f6c3c8592af42e297b4a8694784c284d2343",
+        "target": "npm"
+      }
+    }
+  ],
+  "profile": "browser-javascript",
+  "schemaVersion": 1,
+  "scope": "two-build-replay"
+}

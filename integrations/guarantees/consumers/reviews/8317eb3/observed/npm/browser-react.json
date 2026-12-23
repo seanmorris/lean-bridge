@@ -1,0 +1,384 @@
+{
+  "runtimeSha256": "a81cf6f3b66af7bb2067394f82d377fde4e02dd8ae9da7a6f7707b72a181ff95",
+  "checksSha256": "269e274f2996b9ca9963a5592fc4bb9320ed3cb95cd33f51cd38988e93cfbf07",
+  "runs": [
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "clients": [
+        {
+          "route": "ordinary",
+          "coordinate": "intervals",
+          "componentSha256": "fd6c51cd3fff8586d7ca33a250e7de0df79d2c4a7124eea4bb02f344e55d3650",
+          "gate": {
+            "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+            "candidateId": "0e8638aa4804605f97c8ae38bb9640b5c9eb0283d88b42959bd067e312917133",
+            "reportSha256": "0203ef1ee6cb9461c1624671a1b4f6bd5aaba64e2ad817536a8a8a4652224efa"
+          },
+          "react": "19.2.8",
+          "rejection": "interval.reversed",
+          "cleanups": 6,
+          "canceled": 2,
+          "released": 0
+        },
+        {
+          "route": "ordinary",
+          "coordinate": "callbacksubtypes",
+          "componentSha256": "bda32198dfe0840868100f54424e901bde12a82ac0a58a16c90c2bd9f98096d8",
+          "gate": {
+            "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+            "candidateId": "c76de0572fcbad203299cf5f5679aa596bc59c161997e8cdf6f8b5993507e1d5",
+            "reportSha256": "c1c11c2b27096387901afe37b3cea26b4464f2261b835df28d28775fe4c6c090"
+          },
+          "react": "19.2.8",
+          "rejection": "validation.callback.recovery",
+          "cleanups": 6,
+          "canceled": 2,
+          "released": 0
+        },
+        {
+          "route": "ordinary",
+          "coordinate": "@owned/borrow",
+          "componentSha256": "9343515b1e3fdf09386928f796964c6e27f47ce7befc84b3bd96b0a6284eb8ed",
+          "gate": {
+            "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+            "candidateId": "cb5ccf3bb6b0162f0a67fe18eadc13d25e4f3afed92f275f5b29be9c834427df",
+            "reportSha256": "65ac95ad9f18c48d8986a62957ba2679bb348f6e877ea9ea4fc0e7ebbfac5528"
+          },
+          "react": "19.2.8",
+          "rejection": "1",
+          "cleanups": 6,
+          "canceled": 2,
+          "released": 6
+        },
+        {
+          "route": "ordinary",
+          "coordinate": "@owned/transfer",
+          "componentSha256": "71c3f27035f37a6b5b6c98ee779e4fd939330f86f1f0eb3889f50fbf05753df7",
+          "gate": {
+            "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+            "candidateId": "b2dead98585dd0a842b2db38da00a9203d0b97a1fbd362c321b928ca7b3ce0af",
+            "reportSha256": "f4e9ddc9cfbe8fe6d1729105ed7b31873e0c963dcd96cc8cb37b94fa62c04b87"
+          },
+          "react": "19.2.8",
+          "rejection": "TypeError",
+          "cleanups": 6,
+          "canceled": 2,
+          "released": 6
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "intervals",
+          "componentSha256": "187a4c70afebf655349d8eb2774491e2cd660dcf479f0c6fb863146addf875e6",
+          "gate": {
+            "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+            "candidateId": "235f62ac94823f744cb945e06d36a0104c6893706eeb8749df77bc0b8d499bab",
+            "reportSha256": "9dd9b912ae2e65406e779a00632ba8ffd08606bc706c842e9bdd196d133a8e95"
+          },
+          "react": "19.2.8",
+          "rejection": "interval.reversed",
+          "cleanups": 6,
+          "canceled": 2,
+          "released": 0
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "callbacksubtypes",
+          "componentSha256": "839ddc91c03c76bfe8aa814985e18d44b98c1d575ed6044393505c5f4620e448",
+          "gate": {
+            "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+            "candidateId": "b46ef55abd2ff1f8909d0ede7a6cadf0d18d84c7a5a36bec44c433c14ffae599",
+            "reportSha256": "e614a11d755a4f83ad3b1f504ef3b9de8cf2283d0fe7410cf15ed5fbe01a8db8"
+          },
+          "react": "19.2.8",
+          "rejection": "validation.callback.recovery",
+          "cleanups": 6,
+          "canceled": 2,
+          "released": 0
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "@owned/borrow",
+          "componentSha256": "3ff59cb0c27c65175f623bfe4bbba624d85cdfb791f9230f28cc52a9e225b9d3",
+          "gate": {
+            "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+            "candidateId": "16f39e065f3809760276ae743726b20942728696a412e605bc02f59f21d59fb1",
+            "reportSha256": "db2d4633e8f304c7f73a2c61154575b0e459ecfffabda4bb699c31424ffb9b75"
+          },
+          "react": "19.2.8",
+          "rejection": "1",
+          "cleanups": 6,
+          "canceled": 2,
+          "released": 6
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "@owned/transfer",
+          "componentSha256": "3c13ce3b8e1b0fc9b12524a7b672a98ec11a7d5793b826ff20bf6bb25ddb2a0c",
+          "gate": {
+            "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+            "candidateId": "ceb943565ee28fd06e18ebcc906d01041878da29082d7baa1a74d2c4aa727e06",
+            "reportSha256": "88f63805c244a0af160aa5e72391e12d89ad03f3ad34efa75233e5d57c399c1e"
+          },
+          "react": "19.2.8",
+          "rejection": "TypeError",
+          "cleanups": 6,
+          "canceled": 2,
+          "released": 6
+        }
+      ]
+    },
+    {
+      "engine": "firefox",
+      "version": "153.0",
+      "clients": [
+        {
+          "route": "ordinary",
+          "coordinate": "intervals",
+          "componentSha256": "fd6c51cd3fff8586d7ca33a250e7de0df79d2c4a7124eea4bb02f344e55d3650",
+          "gate": {
+            "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+            "candidateId": "0e8638aa4804605f97c8ae38bb9640b5c9eb0283d88b42959bd067e312917133",
+            "reportSha256": "0203ef1ee6cb9461c1624671a1b4f6bd5aaba64e2ad817536a8a8a4652224efa"
+          },
+          "react": "19.2.8",
+          "rejection": "interval.reversed",
+          "cleanups": 6,
+          "canceled": 2,
+          "released": 0
+        },
+        {
+          "route": "ordinary",
+          "coordinate": "callbacksubtypes",
+          "componentSha256": "bda32198dfe0840868100f54424e901bde12a82ac0a58a16c90c2bd9f98096d8",
+          "gate": {
+            "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+            "candidateId": "c76de0572fcbad203299cf5f5679aa596bc59c161997e8cdf6f8b5993507e1d5",
+            "reportSha256": "c1c11c2b27096387901afe37b3cea26b4464f2261b835df28d28775fe4c6c090"
+          },
+          "react": "19.2.8",
+          "rejection": "validation.callback.recovery",
+          "cleanups": 6,
+          "canceled": 2,
+          "released": 0
+        },
+        {
+          "route": "ordinary",
+          "coordinate": "@owned/borrow",
+          "componentSha256": "9343515b1e3fdf09386928f796964c6e27f47ce7befc84b3bd96b0a6284eb8ed",
+          "gate": {
+            "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+            "candidateId": "cb5ccf3bb6b0162f0a67fe18eadc13d25e4f3afed92f275f5b29be9c834427df",
+            "reportSha256": "65ac95ad9f18c48d8986a62957ba2679bb348f6e877ea9ea4fc0e7ebbfac5528"
+          },
+          "react": "19.2.8",
+          "rejection": "1",
+          "cleanups": 6,
+          "canceled": 2,
+          "released": 6
+        },
+        {
+          "route": "ordinary",
+          "coordinate": "@owned/transfer",
+          "componentSha256": "71c3f27035f37a6b5b6c98ee779e4fd939330f86f1f0eb3889f50fbf05753df7",
+          "gate": {
+            "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+            "candidateId": "b2dead98585dd0a842b2db38da00a9203d0b97a1fbd362c321b928ca7b3ce0af",
+            "reportSha256": "f4e9ddc9cfbe8fe6d1729105ed7b31873e0c963dcd96cc8cb37b94fa62c04b87"
+          },
+          "react": "19.2.8",
+          "rejection": "TypeError",
+          "cleanups": 6,
+          "canceled": 2,
+          "released": 6
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "intervals",
+          "componentSha256": "187a4c70afebf655349d8eb2774491e2cd660dcf479f0c6fb863146addf875e6",
+          "gate": {
+            "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+            "candidateId": "235f62ac94823f744cb945e06d36a0104c6893706eeb8749df77bc0b8d499bab",
+            "reportSha256": "9dd9b912ae2e65406e779a00632ba8ffd08606bc706c842e9bdd196d133a8e95"
+          },
+          "react": "19.2.8",
+          "rejection": "interval.reversed",
+          "cleanups": 6,
+          "canceled": 2,
+          "released": 0
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "callbacksubtypes",
+          "componentSha256": "839ddc91c03c76bfe8aa814985e18d44b98c1d575ed6044393505c5f4620e448",
+          "gate": {
+            "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+            "candidateId": "b46ef55abd2ff1f8909d0ede7a6cadf0d18d84c7a5a36bec44c433c14ffae599",
+            "reportSha256": "e614a11d755a4f83ad3b1f504ef3b9de8cf2283d0fe7410cf15ed5fbe01a8db8"
+          },
+          "react": "19.2.8",
+          "rejection": "validation.callback.recovery",
+          "cleanups": 6,
+          "canceled": 2,
+          "released": 0
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "@owned/borrow",
+          "componentSha256": "3ff59cb0c27c65175f623bfe4bbba624d85cdfb791f9230f28cc52a9e225b9d3",
+          "gate": {
+            "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+            "candidateId": "16f39e065f3809760276ae743726b20942728696a412e605bc02f59f21d59fb1",
+            "reportSha256": "db2d4633e8f304c7f73a2c61154575b0e459ecfffabda4bb699c31424ffb9b75"
+          },
+          "react": "19.2.8",
+          "rejection": "1",
+          "cleanups": 6,
+          "canceled": 2,
+          "released": 6
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "@owned/transfer",
+          "componentSha256": "3c13ce3b8e1b0fc9b12524a7b672a98ec11a7d5793b826ff20bf6bb25ddb2a0c",
+          "gate": {
+            "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+            "candidateId": "ceb943565ee28fd06e18ebcc906d01041878da29082d7baa1a74d2c4aa727e06",
+            "reportSha256": "88f63805c244a0af160aa5e72391e12d89ad03f3ad34efa75233e5d57c399c1e"
+          },
+          "react": "19.2.8",
+          "rejection": "TypeError",
+          "cleanups": 6,
+          "canceled": 2,
+          "released": 6
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "clients": [
+        {
+          "route": "ordinary",
+          "coordinate": "intervals",
+          "componentSha256": "fd6c51cd3fff8586d7ca33a250e7de0df79d2c4a7124eea4bb02f344e55d3650",
+          "gate": {
+            "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+            "candidateId": "0e8638aa4804605f97c8ae38bb9640b5c9eb0283d88b42959bd067e312917133",
+            "reportSha256": "0203ef1ee6cb9461c1624671a1b4f6bd5aaba64e2ad817536a8a8a4652224efa"
+          },
+          "react": "19.2.8",
+          "rejection": "interval.reversed",
+          "cleanups": 6,
+          "canceled": 2,
+          "released": 0
+        },
+        {
+          "route": "ordinary",
+          "coordinate": "callbacksubtypes",
+          "componentSha256": "bda32198dfe0840868100f54424e901bde12a82ac0a58a16c90c2bd9f98096d8",
+          "gate": {
+            "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+            "candidateId": "c76de0572fcbad203299cf5f5679aa596bc59c161997e8cdf6f8b5993507e1d5",
+            "reportSha256": "c1c11c2b27096387901afe37b3cea26b4464f2261b835df28d28775fe4c6c090"
+          },
+          "react": "19.2.8",
+          "rejection": "validation.callback.recovery",
+          "cleanups": 6,
+          "canceled": 2,
+          "released": 0
+        },
+        {
+          "route": "ordinary",
+          "coordinate": "@owned/borrow",
+          "componentSha256": "9343515b1e3fdf09386928f796964c6e27f47ce7befc84b3bd96b0a6284eb8ed",
+          "gate": {
+            "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+            "candidateId": "cb5ccf3bb6b0162f0a67fe18eadc13d25e4f3afed92f275f5b29be9c834427df",
+            "reportSha256": "65ac95ad9f18c48d8986a62957ba2679bb348f6e877ea9ea4fc0e7ebbfac5528"
+          },
+          "react": "19.2.8",
+          "rejection": "1",
+          "cleanups": 6,
+          "canceled": 2,
+          "released": 6
+        },
+        {
+          "route": "ordinary",
+          "coordinate": "@owned/transfer",
+          "componentSha256": "71c3f27035f37a6b5b6c98ee779e4fd939330f86f1f0eb3889f50fbf05753df7",
+          "gate": {
+            "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+            "candidateId": "b2dead98585dd0a842b2db38da00a9203d0b97a1fbd362c321b928ca7b3ce0af",
+            "reportSha256": "f4e9ddc9cfbe8fe6d1729105ed7b31873e0c963dcd96cc8cb37b94fa62c04b87"
+          },
+          "react": "19.2.8",
+          "rejection": "TypeError",
+          "cleanups": 6,
+          "canceled": 2,
+          "released": 6
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "intervals",
+          "componentSha256": "187a4c70afebf655349d8eb2774491e2cd660dcf479f0c6fb863146addf875e6",
+          "gate": {
+            "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+            "candidateId": "235f62ac94823f744cb945e06d36a0104c6893706eeb8749df77bc0b8d499bab",
+            "reportSha256": "9dd9b912ae2e65406e779a00632ba8ffd08606bc706c842e9bdd196d133a8e95"
+          },
+          "react": "19.2.8",
+          "rejection": "interval.reversed",
+          "cleanups": 6,
+          "canceled": 2,
+          "released": 0
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "callbacksubtypes",
+          "componentSha256": "839ddc91c03c76bfe8aa814985e18d44b98c1d575ed6044393505c5f4620e448",
+          "gate": {
+            "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+            "candidateId": "b46ef55abd2ff1f8909d0ede7a6cadf0d18d84c7a5a36bec44c433c14ffae599",
+            "reportSha256": "e614a11d755a4f83ad3b1f504ef3b9de8cf2283d0fe7410cf15ed5fbe01a8db8"
+          },
+          "react": "19.2.8",
+          "rejection": "validation.callback.recovery",
+          "cleanups": 6,
+          "canceled": 2,
+          "released": 0
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "@owned/borrow",
+          "componentSha256": "3ff59cb0c27c65175f623bfe4bbba624d85cdfb791f9230f28cc52a9e225b9d3",
+          "gate": {
+            "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+            "candidateId": "16f39e065f3809760276ae743726b20942728696a412e605bc02f59f21d59fb1",
+            "reportSha256": "db2d4633e8f304c7f73a2c61154575b0e459ecfffabda4bb699c31424ffb9b75"
+          },
+          "react": "19.2.8",
+          "rejection": "1",
+          "cleanups": 6,
+          "canceled": 2,
+          "released": 6
+        },
+        {
+          "route": "reviewed",
+          "coordinate": "@owned/transfer",
+          "componentSha256": "3c13ce3b8e1b0fc9b12524a7b672a98ec11a7d5793b826ff20bf6bb25ddb2a0c",
+          "gate": {
+            "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+            "candidateId": "ceb943565ee28fd06e18ebcc906d01041878da29082d7baa1a74d2c4aa727e06",
+            "reportSha256": "88f63805c244a0af160aa5e72391e12d89ad03f3ad34efa75233e5d57c399c1e"
+          },
+          "react": "19.2.8",
+          "rejection": "TypeError",
+          "cleanups": 6,
+          "canceled": 2,
+          "released": 6
+        }
+      ]
+    }
+  ]
+}

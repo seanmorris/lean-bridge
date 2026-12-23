@@ -1,8 +1,11 @@
 # Installed example checks for 8317eb3
 
-This is a partial review of [8317eb3](https://github.com/seanmorris/lean-bridge/commit/8317eb30c2c191a180b4953e1c9198fc55fd2543).
-It covers 64 of 96 build pairs and 72 of 136 client results. It doesn't
-authorize publication.
+We checked [8317eb3](https://github.com/seanmorris/lean-bridge/commit/8317eb30c2c191a180b4953e1c9198fc55fd2543)
+on 17 language and runtime profiles. All 96 package sets matched their
+source projects and both builds. All 136 installed client results matched
+those packages. The [review index](reports/index.json) lists 11 family
+reports and nine separate checks for profiles that share a family.
+No profiles were skipped. This review doesn't authorize publication.
 
 Each target has four examples: interval checks, callbacks, borrowing a
 ticket, and transferring a ticket. Each example has two ways to select
@@ -20,11 +23,22 @@ environment in Docker. The two builds had to produce identical files.
 | Java and Kotlin ([hosted build](https://github.com/seanmorris/lean-bridge/actions/runs/51386179220/job/158774702610)) | [Eight pairs](builds/maven.json) | [Maven review](observed/maven/review.json) |
 | .NET ([hosted build](https://github.com/seanmorris/lean-bridge/actions/runs/51386179220/job/158774702819)) | [Eight pairs](builds/nuget.json) | [NuGet review](observed/nuget/review.json) |
 | Ruby ([hosted build](https://github.com/seanmorris/lean-bridge/actions/runs/51391123701/job/158791424553)) | [Eight pairs](builds/rubygems.json) | [Ruby review](observed/rubygems/review.json) |
+| Native PHP ([hosted build](https://github.com/seanmorris/lean-bridge/actions/runs/51400692010/job/158819065705)) | [Eight pairs](builds/php-native.json) | [Native PHP review](observed/php-native/review.json) |
+| PHP-Wasm ([hosted build](https://github.com/seanmorris/lean-bridge/actions/runs/51397006727/job/158807040069)) | [Eight pairs](builds/php-wasm.json) | [PHP-Wasm review](observed/php-wasm/review.json) |
+| WIT/WASI ([hosted build](https://github.com/seanmorris/lean-bridge/actions/runs/51403775210/job/158829835719)) | [Eight pairs](builds/wit-wasi.json) | [WIT/WASI review](observed/wit-wasi/review.json) |
+| JavaScript and TypeScript ([hosted build](https://github.com/seanmorris/lean-bridge/actions/runs/51398348916/job/158810881801)) | [Eight pairs](builds/npm.json) | [npm review](observed/npm/review.json) |
 
-We ran the clients in fresh Debian trixie containers with Node 22.24.0,
-no Lean or Nix installation, and networking disabled. For each pair we
-also tested copies with a missing receipt, a stale binding identifier,
-and an altered archive. The checks rejected all three changes.
+We ran the native and WIT/WASI clients in fresh Debian trixie containers
+without Lean, Nix, or network access. We tested the npm and PHP-Wasm
+packages on the host. For every package set, we removed a receipt,
+substituted a stale binding identifier, and changed each archive in turn.
+The checks rejected each altered copy.
+
+The [npm report](reports/family-npm.json) covers five clients: JavaScript
+and TypeScript in Node, browser JavaScript, React, and a browser worker.
+The three browser clients each ran in Chromium, Firefox, and WebKit.
+The [PHP report](reports/family-php.json) distinguishes native PHP from
+PHP-Wasm. Each uses its own set of eight packages.
 
 For example, the [C client](observed/c/c-intervals-evidence.json) reported
 `interval.reversed` at `[1, 2, "hi"]`, identifying the field that failed
@@ -58,10 +72,18 @@ client reports a wrong interval result even though the package is correct.
 It also rejects a changed receipt, a missing second build, and a stale
 binding. A separate checksum covers the full set of JSON observations,
 including tool versions and example identifiers. The replay doesn't
-reinstall packages or authenticate who
-produced the records. To rebuild the packages and run the clients, follow
+reinstall packages or authenticate who produced the records. It compares
+the combined reports with each installed result, including its receipt
+and the checks on altered copies. To rebuild and run the clients, follow
 [the full comparison instructions](../../README.md#match-all-17-clients-to-two-builds-of-each-package)
 at the reviewed revision.
+
+For a byte-for-byte recheck of the original npm archives, use the
+producer's Node version, **22.23.5**. With Node 22.24.0, the publication
+check rejected all four borrowing and transfer packages when recreating
+their compressed archives. The original archives passed unchanged with
+22.23.5. This version requirement applies to reproducing these archives,
+not to calling the installed library or replaying the JSON records.
 
 ### Check which package the author requested
 

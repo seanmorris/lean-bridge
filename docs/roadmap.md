@@ -369,9 +369,9 @@ Some clients share the same files. Java and Kotlin, for example, installed the s
 
 The [source check](../integrations/guarantees/consumers/README.md#inventory-the-installed-examples) caught four Maven packages whose export settings named PHP. We rebuilt them with the Maven settings and ran the Java and Kotlin examples again. All eight checks passed.
 
-The [December 22 review](../integrations/guarantees/consumers/reviews/2026-12-22/README.md) combined packages from different stages of development. We’re now building each of the 96 package sets twice from one revision and matching the 136 client results to those builds.
+The [December 22 review](../integrations/guarantees/consumers/reviews/2026-12-22/README.md) combined packages from different stages of development. For the [December 23 review](../integrations/guarantees/consumers/reviews/8317eb3/README.md), we built all 96 package sets twice from one revision. Each pair produced identical files. All 136 client results matched those builds.
 
-The [first 64 pairs](../integrations/guarantees/consumers/reviews/8317eb3/README.md) produced identical files for C, C++, Python, Perl, Rust, Java, Kotlin, .NET, and Ruby. Java and Kotlin installed the same Maven packages. Both clients passed independently, bringing the total to 72 client results.
+You can [replay the review](../integrations/guarantees/consumers/reviews/8317eb3/README.md#replay-the-records) with Node.js. For example, the replay checks that the browser worker used the same components as the Node.js client and rejected the same invalid intervals.
 
 The Perl client initially expected a compiled adapter. The packages included its source instead. After we corrected the installer, all eight packages worked on four Perl configurations without rebuilding the packages.
 

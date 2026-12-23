@@ -1,0 +1,189 @@
+{
+  "target": "php-native",
+  "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+  "result": {
+    "matches": [
+      {
+        "label": "php-native/ordinary/intervals",
+        "target": "php-native",
+        "receiptSha256": "c1926931f797f16a4c38113fbab4150e956078fa8bea28ce49db89bae05f3e45",
+        "candidate": {
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+          "candidateId": "9d6c9f2db1b7b2c3e9ec33a84717f2a2d1dd80a08f947cea9da1994941013773",
+          "reportSha256": "70b5f15512e66f293352268d3e9ce208fd9f26c473a1eda626abd0755892f6f9"
+        },
+        "bindingIrSha256": "499073567118e5d0501e254fa69359cc0b2576c3c9c45538e4419a4e1839ef45",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "3aabe9bdd8b606f0df720fe5269166e9e1c453834ef31aab370377433035a202",
+        "receiptKind": "set"
+      },
+      {
+        "label": "php-native/ordinary/callbacksubtypes",
+        "target": "php-native",
+        "receiptSha256": "c860aa82625e75edf83cafa06646e04d8180e0b692d22196f84fe3de8d8192b4",
+        "candidate": {
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+          "candidateId": "6020ef3190c9d1e99287f240e1f2690d3abc4fa8543d858e6dfc8d7419a27ba1",
+          "reportSha256": "d7c67e8d718d9b65f9304906e37afaf19aa1346aa4fc944886a8cc88455028b6"
+        },
+        "bindingIrSha256": "562e296aafbc05ef7bf8703eb6b8b00848b7089236956cb6ed1ac19f478f0a8c",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "990ab79408dbefefb55a2b99d7026bd030ca2b3bbfb07462e41125dd50ce6470",
+        "receiptKind": "set"
+      },
+      {
+        "label": "php-native/ordinary/borrow",
+        "target": "php-native",
+        "receiptSha256": "1acc9cba3a7327ed1b67bbb4cd8b0d477870ecdec84d008dcf9e6a23a9b4cd07",
+        "candidate": {
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+          "candidateId": "549fffad603eff2c3526c421efcfa668eb7e710d6d1edd60cb36ce56f98e8f0d",
+          "reportSha256": "81ed1885063b2d6d29ab56fc0103b60867f71bd727146fef629f6b729c3db0ee"
+        },
+        "bindingIrSha256": "ff2b9b5a17502f50418f718ed1b4e7a90bef694af72cc058cf869824a73362c8",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "7e3c382d7a3cdd55aedf5905c2968e0670648685da50d8cba69bb330762837fd",
+        "receiptKind": "set"
+      },
+      {
+        "label": "php-native/ordinary/transfer",
+        "target": "php-native",
+        "receiptSha256": "29f3c13dbccb71208e7ea0172e9af24f9a922999cd52410d20dd1da7b15eaf1d",
+        "candidate": {
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+          "candidateId": "cd973ca028a7bab2d120fe6ea86e8a5ff211350f065478bca0320bc25e5aa315",
+          "reportSha256": "824a4660320cb1a79242db77021121bfb0c8febdd645799fd166602119bb1896"
+        },
+        "bindingIrSha256": "c12494bc3c67f83aecb0d56af418489d492b236bcf32d9b8941bd87f8a22a221",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "1a66be4550daf5fd36abc406dbc5f26a8f46296bb674cc5d187ddae0e2ef920d",
+        "receiptKind": "set"
+      },
+      {
+        "label": "php-native/reviewed/intervals",
+        "target": "php-native",
+        "receiptSha256": "ff3cd2619ee5c90cbe5e2e614fa40c11bb5152c167ec23adf414e070a4332e4f",
+        "candidate": {
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+          "candidateId": "1d89e1aa0b66d3efbbc87571230cd51d76cd95c9e27c77dedd351556f1616542",
+          "reportSha256": "8118a3c4515a9a547716d9908669d944027207913802bb9a3f336010ffd74433"
+        },
+        "bindingIrSha256": "7cf80193688057969cf77c378d13f9af8cc16787e2c6df61c3040caa21540ead",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "0897100e9beb48279da747e8471e630effa995007ff5dec7ad79ce3b9c54c863",
+        "receiptKind": "set"
+      },
+      {
+        "label": "php-native/reviewed/callbacksubtypes",
+        "target": "php-native",
+        "receiptSha256": "506d23f8f2efd7f88709fb16370daf250e9613cbbd84d972527175b63c55edf2",
+        "candidate": {
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+          "candidateId": "8fadc89b9aa323b5bf9854fcc54f8fc6ab52c4dc23a165246863084400497f47",
+          "reportSha256": "89f8cab5f5bd54deb4d65e7c301d0efc57a5d1bf2fcdc037d78e1a0ffdca2082"
+        },
+        "bindingIrSha256": "0979a3dee9d5fd93698f5ee81157e5ea438f40b88364ed5161e02a5e4f86c946",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "a87ab38eadbfc37125ec16a03b6a2cb7c278a2e295328d8b15f2beaa657eb677",
+        "receiptKind": "set"
+      },
+      {
+        "label": "php-native/reviewed/borrow",
+        "target": "php-native",
+        "receiptSha256": "f9c8c0d1201f2fd5eca957d1908eeccef34acd087b8dfcf1d8d71f2c8bf62e6b",
+        "candidate": {
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+          "candidateId": "4bbf62c7f44c8776497fe705ebc7156383352d09296e64fa92ff9a6eff4d4388",
+          "reportSha256": "77da5ea389c4251f3a1f0cc83624b472e8a9f488f6bdf9b07926b4418bb65863"
+        },
+        "bindingIrSha256": "b52f9566567b44259c233535b59a56019a7c8ffcf62c80cfeb8c85bf0f593cfb",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "a125987cd022900abaebcd9df7358360bce23d386a4f0d59fd7345be3b39ae1e",
+        "receiptKind": "set"
+      },
+      {
+        "label": "php-native/reviewed/transfer",
+        "target": "php-native",
+        "receiptSha256": "672190a751b341ed26d6767e1c5f7f06f4268c7f79f9a8f2192a7b61a2f4d692",
+        "candidate": {
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543",
+          "candidateId": "9fa1b4c94a88ceb6303cdfaf252272cb913c5888b2a10fbb5727828883a36df6",
+          "reportSha256": "fa23177f2ea06b20e523574f769884741b731d043a2d0eee36b277876f6c3203"
+        },
+        "bindingIrSha256": "512ea43d8fa1aa415530ffca072f995331a843e034def4e7e8646744bc8e9560",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "500bbaff4858135d6900096993ad89e3c67523fcf15aa03db9269bd8e2ea7f1f",
+        "receiptKind": "set"
+      }
+    ],
+    "issues": [],
+    "handoffs": 8,
+    "sourceProjectsMatched": 8
+  },
+  "controls": [
+    {
+      "id": "php-native/ordinary/intervals",
+      "missingReceipt": true,
+      "stale": "binding",
+      "changedArchives": [
+        "archives/example-intervals-1.0.0-linux-x86_64.zip"
+      ]
+    },
+    {
+      "id": "php-native/ordinary/callbacksubtypes",
+      "missingReceipt": true,
+      "stale": "binding",
+      "changedArchives": [
+        "archives/example-callbacksubtypes-1.0.0-linux-x86_64.zip"
+      ]
+    },
+    {
+      "id": "php-native/ordinary/borrow",
+      "missingReceipt": true,
+      "stale": "binding",
+      "changedArchives": [
+        "archives/example-borrow-1.0.0-linux-x86_64.zip"
+      ]
+    },
+    {
+      "id": "php-native/ordinary/transfer",
+      "missingReceipt": true,
+      "stale": "binding",
+      "changedArchives": [
+        "archives/example-transfer-1.0.0-linux-x86_64.zip"
+      ]
+    },
+    {
+      "id": "php-native/reviewed/intervals",
+      "missingReceipt": true,
+      "stale": "binding",
+      "changedArchives": [
+        "archives/example-intervals-1.0.0-linux-x86_64.zip"
+      ]
+    },
+    {
+      "id": "php-native/reviewed/callbacksubtypes",
+      "missingReceipt": true,
+      "stale": "binding",
+      "changedArchives": [
+        "archives/example-callbacksubtypes-1.0.0-linux-x86_64.zip"
+      ]
+    },
+    {
+      "id": "php-native/reviewed/borrow",
+      "missingReceipt": true,
+      "stale": "binding",
+      "changedArchives": [
+        "archives/example-borrow-1.0.0-linux-x86_64.zip"
+      ]
+    },
+    {
+      "id": "php-native/reviewed/transfer",
+      "missingReceipt": true,
+      "stale": "binding",
+      "changedArchives": [
+        "archives/example-transfer-1.0.0-linux-x86_64.zip"
+      ]
+    }
+  ]
+}

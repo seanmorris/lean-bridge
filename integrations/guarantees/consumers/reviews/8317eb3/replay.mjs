@@ -20,6 +20,10 @@ const targets = {
 	, maven: "3582007b62afcfcb100395ffb050e6d09ce695e4fc9e0d88d8279482b9de1434"
 	, nuget: "cc188967cf0660f353297c64e1b7461a0addf0f09444f55ee70c7459ad51fb25"
 	, rubygems: "4c56f50ce55cbf38badf02911f76f6a8d8038ff51562156bf2cb96b8ab4c30f1"
+	, "php-native": "bcacb2d2847ab51cd222a350044c5a4eb384ee9866befa67d88a570659ce1ce5"
+	, "php-wasm": "eb6054a3faf045fe46dee4c9efc5b457f874bd364008f2f29a25b8f3d2f61690"
+	, "wit-wasi": "8bf184a5a3080618103db2a14df33a51f992eaab01dc61c2c747482a54571ab9"
+	, npm: "46dbb2668e514793baab7f029b7404ab538ae0b7c81c2618685771439a07aea4"
 };
 // Computed from the original offline runs, including tool and example identifiers.
 const observations = {
@@ -31,6 +35,10 @@ const observations = {
 	, maven: "686a87f0f6c5fe7c6590ac1c367e128050d586541b9eb5231ddb4f2ea2a09df3"
 	, nuget: "75f873b47f5b1827444b6b35d060ade387e6bf90888ded710c9bb87917c96212"
 	, rubygems: "4548b591f31640e954eb3d7b068e4a2c91eefd9f2f12dfdde7f642e2077f9832"
+	, "php-native": "65ffd312f5efa958b08d20b13279fb499f14987a48aab5e2b156a9bec1a2d949"
+	, "php-wasm": "69714cff6f85da99e2962949217fe7b76d0fb1bb1aee3066f7744144074c768d"
+	, "wit-wasi": "17c7b58a64e938d761f473773a092b52c64dcbfa494373b32c0a7533982cf8ba"
+	, npm: "719cfc80d5defb9f1bd89577f53954a18c22fcf98f79a6a4b0bd22ba8f7e5d4d"
 };
 
 // Use the same ordered file list as inspectLeanProject. These generated
@@ -46,48 +54,73 @@ const checkInputs = ({ settings, files }, tree, target, route) => {
 
 const checkPair = ({ report, receipt, builder }, match, identity, control) => {
 	const { target, candidate } = match;
+	const npm = target === "npm";
 	assert.equal(report.result, "passed");
 	assert.equal(report.failure, null);
 	assert.deepEqual(report.differences, []);
-	assert.deepEqual(report.targets, [target]);
 	assert.equal(report.policy.cleanCommittedSource, true);
 	assert.equal(report.policy.externalRegistryWrites, false);
 	assert.equal(report.policy.independentSourceCheckouts, true);
 	assert.equal(report.policy.independentBuildOutputs, true);
-	assert.equal(report.policy.isolatedBuildsRequired, true);
 	assert.equal(report.policy.byteIdenticalArtifactsRequired, true);
 	assert.equal(candidate.revision, revision);
 	assert.equal(candidate.reportSha256, hash(report));
 	const inventorySha256 = hash(report.artifacts);
-	const id = hash({ source: report.source, targets: [target], inventorySha256 });
+	const selection = npm ? { component: report.component } : { targets: [target] };
+	const id = hash({ source: report.source, ...selection, inventorySha256 });
 	assert.deepEqual(report.candidate, { id, inventorySha256 });
 	assert.equal(id, candidate.candidateId);
 
 	const files = new Map(report.artifacts.map(file => [file.path, file]));
 	assert.equal(files.size, report.artifacts.length);
-	assert.equal(files.get("package-set-receipt.json").sha256, hash(receipt));
-	assert.equal(files.get("builder-identity.json").sha256, hash(builder));
+	const file = path => files.get(npm ? "packages/npm/" + path : path);
+	assert.equal(file("package-set-receipt.json").sha256, hash(receipt));
 	assert.equal(hash(receipt), match.receiptSha256);
 	assert.equal(receipt.source.treeSha256, match.sourceTree);
-	assert.equal(builder.mode, "isolated");
-	assert.deepEqual(builder.targets, [target]);
-	assert.equal(builder.definition.engineIdentitySha256, engine);
-	assert.equal(builder.definition.flakeLockSha256, flakeLock);
-	assert.deepEqual(builder.routes, [target === "php-wasm" ? "php-wasm" : "native-engine"]);
-	assert.equal(builder.packageSetReceipt.sha256, match.receiptSha256);
-	assert.deepEqual(builder.source, receipt.source);
+	if(npm)
+	{
+		assert.deepEqual(identity.gate, candidate);
+		assert.equal(identity.checkedSha256, file("component/package/checked.d.ts").sha256);
+		assert.ok(["component", "set"].includes(identity.receiptKind));
+		const installed = identity.receiptKind === "component" ? "component-package-receipt.json" : "package-set-receipt.json";
+		assert.equal(file(installed).sha256, identity.receipt);
+	}
+	else
+	{
+		assert.deepEqual(report.targets, [target]);
+		assert.equal(report.policy.isolatedBuildsRequired, true);
+		assert.equal(file("builder-identity.json").sha256, hash(builder));
+		assert.equal(identity.receipt, match.receiptSha256);
+		assert.equal(identity.receiptKind, "set");
+		assert.equal(builder.mode, "isolated");
+		assert.deepEqual(builder.targets, [target]);
+		assert.equal(builder.definition.engineIdentitySha256, engine);
+		assert.equal(builder.definition.flakeLockSha256, flakeLock);
+		assert.deepEqual(builder.routes, [target === "php-wasm" ? "php-wasm" : "native-engine"]);
+		assert.equal(builder.packageSetReceipt.sha256, match.receiptSha256);
+		assert.deepEqual(builder.source, receipt.source);
+	}
 	assert.deepEqual(report.builds.map(build => build.name), ["A", "B"]);
 	assert.deepEqual(report.builds[0].phpWasmInputs, report.builds[1].phpWasmInputs);
 	for(const build of report.builds)
 	{
+		assert.equal(build.builder.mode, "isolated");
+		assert.equal(build.builder.transport, "docker");
+		assert.equal(build.artifacts, files.size);
+		if(npm)
+		{
+			assert.equal(build.backend, identity.receiptKind === "component" ? "docker" : "docker-nix");
+			assert.equal(build.engineIdentitySha256, engine);
+			assert.match(build.componentIdentitySha256, /^[a-f0-9]{64}$/u);
+			assert.equal(build.componentIdentitySha256, report.builds[0].componentIdentitySha256);
+			assert.equal(build.receiptSha256, identity.receipt);
+			continue;
+		}
 		assert.equal(build.sharedRuntime, null);
 		if(target === "php-wasm") assert.match(build.phpWasmInputs.identity, /^[a-f0-9]{64}$/u);
 		else assert.equal(build.phpWasmInputs, null);
-		assert.equal(build.builder.mode, "isolated");
-		assert.equal(build.builder.transport, "docker");
 		assert.deepEqual(build.builder.outputs, builder.definition.outputs);
 		assert.equal(build.receiptSha256, match.receiptSha256);
-		assert.equal(build.artifacts, files.size);
 	}
 
 	const packages = receipt.packages.filter(pkg => pkg.target === target);
@@ -97,20 +130,29 @@ const checkPair = ({ report, receipt, builder }, match, identity, control) => {
 	assert.equal(profile.runtimeIdentity, match.runtimeIdentity);
 	assert.equal(profile.bindingIrSha256, match.bindingIrSha256);
 	assert.equal(identity.binding, match.bindingIrSha256);
-	assert.equal(identity.receipt, match.receiptSha256);
-	assert.equal(identity.receiptKind, "set");
 	assert.equal(match.receiptKind, identity.receiptKind);
 	const byPath = (a, b) => a.path.localeCompare(b.path);
 	const archives = packages.flatMap(pkg => pkg.artifacts);
-	assert.deepEqual(archives.toSorted(byPath), identity.archives.toSorted(byPath));
+	if(npm)
+	{
+		assert.deepEqual(component.artifacts.map(a => a.sha256), [identity.component]);
+		assert.deepEqual(packages.find(p => p.role === "runtime").artifacts.map(a => a.sha256), [identity.runtime]);
+	}
+	else assert.deepEqual(archives.toSorted(byPath), identity.archives.toSorted(byPath));
 	for(const archive of archives)
 	{
-		assert.equal(files.get(archive.path).sha256, archive.sha256);
-		assert.equal(files.get(archive.path).bytes, archive.bytes);
+		assert.equal(file(archive.path).sha256, archive.sha256);
+		assert.equal(file(archive.path).bytes, archive.bytes);
 	}
 	assert.deepEqual(control.changedArchives.toSorted(), archives.map(a => a.path).sort());
 	assert.equal(control.missingReceipt, true);
 	assert.equal(control.stale, "binding");
+};
+
+const reports = new Map();
+const append = (file, observation) => {
+	if(!reports.has(file)) reports.set(file, []);
+	reports.get(file).push(observation);
 };
 
 for(const [target, digest] of Object.entries(targets))
@@ -120,7 +162,10 @@ for(const [target, digest] of Object.entries(targets))
 	const load = name => read("observed/" + target + "/" + name + ".json");
 	const { result, controls, ...header } = load("review");
 	const family = families.php.includes(target) ? "php" : Object.keys(packageTargets).find(key => packageTargets[key] === target);
-	const observed = inventoryTarget(key => load(key + "-evidence"), family, target);
+	const readClient = (key, profile) => target === "npm"
+		? load(key === "node" && profile !== "node-typescript" ? "node-javascript" : profile)
+		: load(key + "-evidence");
+	const observed = inventoryTarget(readClient, family, target);
 	const profiles = family === "php" ? [target] : families[family];
 	const { rows } = observed.reports[0];
 
@@ -168,6 +213,15 @@ for(const [target, digest] of Object.entries(targets))
 	});
 
 	test(target + ": reject an incorrect interval result from the right package", () => {
+		if(target === "npm")
+		{
+			const altered = load("browser-javascript");
+			altered.runs[0].clients.find(row => row.route === "ordinary" && row.coordinate === "intervals").rejection = "wrong";
+			const changed = inventoryTarget((name, profile) => profile === "browser-javascript" && name !== "node"
+				? altered : readClient(name, profile), family, target);
+			assert.deepEqual(changed.issues.map(issue => issue.label), ["browser-javascript/ordinary/intervals"]);
+			return;
+		}
 		const profile = profiles[0];
 		const key = sourceFor(family, profile, "intervals");
 		const altered = load(key + "-evidence");
@@ -225,12 +279,35 @@ for(const [target, digest] of Object.entries(targets))
 	{
 		const key = route + "/" + name;
 		const label = profile + "/" + key;
+		const match = result.matches.find(m => m.label === label);
+		const control = controls.find(c => c.id === target + "/" + key);
+		const observation = { label, identity, match, control };
+		append("family-" + family + ".json", observation);
+		if(families[family].length > 1) append("profile-" + profile + ".json", observation);
 		test(label, () => {
-			const match = result.matches.find(m => m.label === label);
-			const control = controls.find(c => c.id === target + "/" + key);
 			assert.equal(match.target, target);
 			checkInputs(inputs[key], match.sourceTree, target, route);
 			checkPair(record.gates[key], match, identity, control);
 		});
 	}
 }
+
+test("the combined review accounts for every build, source project, and installed client", () => {
+	const index = read("reports/index.json");
+	assert.equal(hash(index), "c8d2b7cb0cebe6b8dffc5124abc9a00d4bf46ac0be86f42b710da225cc1ecc3e");
+	assert.equal(index.revision, revision);
+	assert.deepEqual(index.archiveOnly, []);
+	assert.equal(index.observations, 136);
+	assert.equal(index.sourceProjectsMatched, 96);
+	assert.equal(index.twoBuildReportsMatched, 96);
+	assert.equal(index.packageSets, 96);
+	assert.equal(reports.size, 20);
+	assert.deepEqual(index.files.map(f => f.path).sort(), [...reports.keys()].sort());
+	const byLabel = (a, b) => a.label.localeCompare(b.label);
+	for(const { path, sha256: digest } of index.files)
+	{
+		const report = read("reports/" + path);
+		assert.equal(hash(report), digest, path);
+		assert.deepEqual(report.observations.toSorted(byLabel), reports.get(path).toSorted(byLabel), path);
+	}
+});

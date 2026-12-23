@@ -1,0 +1,50 @@
+[
+  {
+    "route": "ordinary",
+    "name": "transfer",
+    "parameter": "ticket",
+    "archive": {
+      "bytes": 60626153,
+      "path": "archives/transfer-1.0.0-wit-wasi.tar.gz",
+      "sha256": "40d3d931241f7711de91e1b1893b89033594c1602ca2e0264d0bc6e129a0f2b4"
+    },
+    "receiptSha256": "28aab44b9a685e892d0dc8f2318f31bbd62736605716f35a72295bd5ce588529",
+    "componentSha256": "3b23d0cfdcd1a785d1950155c2d360a4b0b0b5952862e41f1fbbaf5802116ad5",
+    "bindingIrSha256": "b0b93bad328f7e0ff4be8c2bb65527cad7043c5d69393a1eb089950399d67501",
+    "headerSha256": "98ee77af4bfcf39a89c11dbe4fb9a4013d56a35b7076ded0614d93a0c56d66d5",
+    "witSha256": "4c499853689dade3b2c287fe5cd4607265e6fd214b6605f982673a0461f15a47",
+    "clientSha256": "00996965e26c3cb2c317e1216000b8f095ff5097dcdbd911e9c2e53a93aa59b0",
+    "guideExampleSha256": "b842ea7332bdcba0f68957b3ef72af938b746889c130d6440dce9bb75cdc583d",
+    "checks": 25,
+    "rejected": [
+      "owned_aggregates_wasmtime_retain_ticket_check(s, t, &a)",
+      "owned_aggregates_wasmtime_retain_ticket_check(s, t, s)",
+      "owned_aggregates_wasmtime_retain_ticket(s, t, a, &t, &b)"
+    ],
+    "output": "Owner checks passed"
+  },
+  {
+    "route": "reviewed",
+    "name": "transfer",
+    "parameter": "arg0",
+    "archive": {
+      "bytes": 60634180,
+      "path": "archives/transfer-1.0.0-wit-wasi.tar.gz",
+      "sha256": "c7ee44e2b20557f85a12230fe22381d2cf46ae3b0455e90e8ea546821405720a"
+    },
+    "receiptSha256": "0c5e2ce64f79f308feed7480a04fe08ea4f4c8137a4aefac120d3686660bebdc",
+    "componentSha256": "735b0f5ad3e947d0dae69ba462ef09c19c3aa61f817e0e8e31d4c365d264d441",
+    "bindingIrSha256": "0659e41f851e60015fafd842f783c66a5324508ffe84e240332fe39343f0ebed",
+    "headerSha256": "727b5fa49a1ebc6b626e8fad1de9c85b8b756485f172ae57e7ac2d0397869217",
+    "witSha256": "e2421f0d63262b2038cb8ad12b5cf6cd444583044704d333589689dc5da36a56",
+    "clientSha256": "00996965e26c3cb2c317e1216000b8f095ff5097dcdbd911e9c2e53a93aa59b0",
+    "guideExampleSha256": "b842ea7332bdcba0f68957b3ef72af938b746889c130d6440dce9bb75cdc583d",
+    "checks": 25,
+    "rejected": [
+      "owned_aggregates_wasmtime_retain_ticket_check(s, t, &a)",
+      "owned_aggregates_wasmtime_retain_ticket_check(s, t, s)",
+      "owned_aggregates_wasmtime_retain_ticket(s, t, a, &t, &b)"
+    ],
+    "output": "Owner checks passed"
+  }
+]

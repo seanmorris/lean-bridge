@@ -1,0 +1,303 @@
+{
+  "family": "cpp",
+  "observations": [
+    {
+      "control": {
+        "changedArchives": [
+          "archives/intervals-1.0.0-cpp.tar.gz"
+        ],
+        "id": "cpp/ordinary/intervals",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 50509565,
+            "path": "archives/intervals-1.0.0-cpp.tar.gz",
+            "sha256": "cdc29522bee877e6582bafd7de0460054fa2d0acb23d36c63aec9d6996dd014e"
+          }
+        ],
+        "binding": "8fa6625db66bca8c5acc4276e6ade6694df557af7806372ec6402ff231a99397",
+        "receipt": "260a38c06544db883e9a7aa5216c086731d5a67400fa49b8928fc5a8f09b428a",
+        "receiptKind": "set"
+      },
+      "label": "cpp/ordinary/intervals",
+      "match": {
+        "bindingIrSha256": "8fa6625db66bca8c5acc4276e6ade6694df557af7806372ec6402ff231a99397",
+        "candidate": {
+          "candidateId": "bdeb99e5d5b36166edde207fc8c7a3694f41928ae077c0910c00cf0fc3ca12d4",
+          "reportSha256": "9063b9846baa99cf3cfc3225d5d1497090d0bb389db8fc09476ba68f2194c840",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "label": "cpp/ordinary/intervals",
+        "receiptKind": "set",
+        "receiptSha256": "260a38c06544db883e9a7aa5216c086731d5a67400fa49b8928fc5a8f09b428a",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "1daa34dd865b535385876b67d1709d67f99b397d485e6742943f50fac09cdd3e",
+        "target": "cpp"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/callbacksubtypes-1.0.0-cpp.tar.gz"
+        ],
+        "id": "cpp/ordinary/callbacksubtypes",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 50557818,
+            "path": "archives/callbacksubtypes-1.0.0-cpp.tar.gz",
+            "sha256": "47d49db23c17728ddd5e117f8b0e0d89268429fab58fc720f8d2e0d777a8a45f"
+          }
+        ],
+        "binding": "37f15f77ca2159ce83eb122fdd94f024939df5a560b20df04daa9a5490ebd7b4",
+        "receipt": "45b13cc0f05f3bbd13d1448c59e678eeeaaa2d024845fb030b62cac12ba96d5d",
+        "receiptKind": "set"
+      },
+      "label": "cpp/ordinary/callbacksubtypes",
+      "match": {
+        "bindingIrSha256": "37f15f77ca2159ce83eb122fdd94f024939df5a560b20df04daa9a5490ebd7b4",
+        "candidate": {
+          "candidateId": "1c50297d1ef3e2508b3f28c65d84e61550b66845db3d4da91c368115ba462ef8",
+          "reportSha256": "cfd64059ef4275edba3441c79de917816e970f81a0d06661491667c739e44913",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "label": "cpp/ordinary/callbacksubtypes",
+        "receiptKind": "set",
+        "receiptSha256": "45b13cc0f05f3bbd13d1448c59e678eeeaaa2d024845fb030b62cac12ba96d5d",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "5863a6c838e3edf31b4e886e4447fad49b53db61863c7270529498e94db0d35b",
+        "target": "cpp"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/borrow-1.0.0-cpp.tar.gz"
+        ],
+        "id": "cpp/ordinary/borrow",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 53148654,
+            "path": "archives/borrow-1.0.0-cpp.tar.gz",
+            "sha256": "e1d7c654d9f169223d40cfbc7d0af3fc002ac240b766af92136cd8af42a63410"
+          }
+        ],
+        "binding": "4c5be0e4313921235b73a9707eca02220ed7370759a4ca1d1944ae01c8df25af",
+        "receipt": "49142815b776adaac268c9d6705ab8532af5f0e140764a321e6b131d552fb51d",
+        "receiptKind": "set"
+      },
+      "label": "cpp/ordinary/borrow",
+      "match": {
+        "bindingIrSha256": "4c5be0e4313921235b73a9707eca02220ed7370759a4ca1d1944ae01c8df25af",
+        "candidate": {
+          "candidateId": "8dcfeebf8d768ca83544e755d987a8bdc5493e65ad957a694fd0ad1fa8324c15",
+          "reportSha256": "c18291ec7ca42f44ed4e42f72b2aa4d264dd3b3cfed6dd79ebe7c8ad617f0e0c",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "label": "cpp/ordinary/borrow",
+        "receiptKind": "set",
+        "receiptSha256": "49142815b776adaac268c9d6705ab8532af5f0e140764a321e6b131d552fb51d",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "35be1b1d3305673c08ab64bbcbeb12a3c34a97cd720c22ccd93cc5a7231c6ac0",
+        "target": "cpp"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/transfer-1.0.0-cpp.tar.gz"
+        ],
+        "id": "cpp/ordinary/transfer",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 53184322,
+            "path": "archives/transfer-1.0.0-cpp.tar.gz",
+            "sha256": "92d8f9ea07080f019b1e5eb3ce6be675ff4836d77896787c4e9faaad5a3fe4b6"
+          }
+        ],
+        "binding": "f47b84668fed57a49aef3180fbbaed36d11aaf91f7f55860a4fe394af60a2534",
+        "receipt": "f0565aa0725df5ae81512aa3f5492879da126b6e0a9fd5c784bffdb2625a1332",
+        "receiptKind": "set"
+      },
+      "label": "cpp/ordinary/transfer",
+      "match": {
+        "bindingIrSha256": "f47b84668fed57a49aef3180fbbaed36d11aaf91f7f55860a4fe394af60a2534",
+        "candidate": {
+          "candidateId": "a367ce731b32577581f21a269870546f0b405f8c7285f760cddcfcea1e8266de",
+          "reportSha256": "984cc8ea27ae4f717b4c2ce8e0a0b7b8a3ac38c06163dcbda4339bf41a39c1bd",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "label": "cpp/ordinary/transfer",
+        "receiptKind": "set",
+        "receiptSha256": "f0565aa0725df5ae81512aa3f5492879da126b6e0a9fd5c784bffdb2625a1332",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "9a9cd4482f788080446b0b77dbce3a0850b5a2859c726726463f3553980f788e",
+        "target": "cpp"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/intervals-1.0.0-cpp.tar.gz"
+        ],
+        "id": "cpp/reviewed/intervals",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 50510558,
+            "path": "archives/intervals-1.0.0-cpp.tar.gz",
+            "sha256": "d000d02a6cf2ec864d93ad4465022123e42e000ad11467bfe5e8631b9ec449e6"
+          }
+        ],
+        "binding": "60737cbd9bd55c4c28b00592b200a780c09dc6429858f96ee1c314a87a9a513c",
+        "receipt": "22eceb300515e6f37bd14b0f856736fba34a61a0ab561af7f3cd426202c9d754",
+        "receiptKind": "set"
+      },
+      "label": "cpp/reviewed/intervals",
+      "match": {
+        "bindingIrSha256": "60737cbd9bd55c4c28b00592b200a780c09dc6429858f96ee1c314a87a9a513c",
+        "candidate": {
+          "candidateId": "80464843fe14aaaa132e66625a26acf085a79028fec88792bdd4b3bf756d354f",
+          "reportSha256": "04e501c630033db23c8ad1cd8d80bbb9101d7cb9fea1f10122f07ffa2b685d11",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "label": "cpp/reviewed/intervals",
+        "receiptKind": "set",
+        "receiptSha256": "22eceb300515e6f37bd14b0f856736fba34a61a0ab561af7f3cd426202c9d754",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "1422f20baaee51be22107af9b1fb4308a78337da1e9e810ae2d7b0455cd5703d",
+        "target": "cpp"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/callbacksubtypes-1.0.0-cpp.tar.gz"
+        ],
+        "id": "cpp/reviewed/callbacksubtypes",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 50562317,
+            "path": "archives/callbacksubtypes-1.0.0-cpp.tar.gz",
+            "sha256": "a1f8ea2c9518bce95ab3079e8512b4a8e72ecd23b4393018f9d0519f055122d2"
+          }
+        ],
+        "binding": "994ff42b1a5e905ba501a2c50ad4fce4e76391ccb5cac135ca8fb5c2f3e37465",
+        "receipt": "d935e86444e75a3608ccd59bb4433a01450b3951a2038eadbb125798df616453",
+        "receiptKind": "set"
+      },
+      "label": "cpp/reviewed/callbacksubtypes",
+      "match": {
+        "bindingIrSha256": "994ff42b1a5e905ba501a2c50ad4fce4e76391ccb5cac135ca8fb5c2f3e37465",
+        "candidate": {
+          "candidateId": "ee4987a1416649478393476e8aab2fbe60f6602308d6debca0ba3c2c9f033730",
+          "reportSha256": "83ab0815c9d8f0311fd1ce33134b05eed25fa4020dceee4d1a4448e9d97a4406",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "label": "cpp/reviewed/callbacksubtypes",
+        "receiptKind": "set",
+        "receiptSha256": "d935e86444e75a3608ccd59bb4433a01450b3951a2038eadbb125798df616453",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "f1c575b79b8b7d1c86960827991ea7758711c9bb6c6522e4dd21eca3977cb00c",
+        "target": "cpp"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/borrow-1.0.0-cpp.tar.gz"
+        ],
+        "id": "cpp/reviewed/borrow",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 53155480,
+            "path": "archives/borrow-1.0.0-cpp.tar.gz",
+            "sha256": "29458c753043483188ba407a439f6235593512e0049068d9f0835c10c9796b7f"
+          }
+        ],
+        "binding": "77afd434a266f6d91c1b66691b2260d02022bb1986f9bc18c7e0c01740cf522c",
+        "receipt": "7da1d6a73b5a37992c8fc9ec50aa5b589b24c5996ff243d1b2848779d36d4818",
+        "receiptKind": "set"
+      },
+      "label": "cpp/reviewed/borrow",
+      "match": {
+        "bindingIrSha256": "77afd434a266f6d91c1b66691b2260d02022bb1986f9bc18c7e0c01740cf522c",
+        "candidate": {
+          "candidateId": "20c9c283d2c3d0916656ccfc508a1b3f02d17f23821a4bc5c5f0d420d6035363",
+          "reportSha256": "475e94ad8d5c722985e17b0622c1ac708527a113708ba935b366269b976c775b",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "label": "cpp/reviewed/borrow",
+        "receiptKind": "set",
+        "receiptSha256": "7da1d6a73b5a37992c8fc9ec50aa5b589b24c5996ff243d1b2848779d36d4818",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "2b924a98f7345e66bf778f68a35b5673385a5c76a4f34be62e7eac1e5424e298",
+        "target": "cpp"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/transfer-1.0.0-cpp.tar.gz"
+        ],
+        "id": "cpp/reviewed/transfer",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 53191748,
+            "path": "archives/transfer-1.0.0-cpp.tar.gz",
+            "sha256": "d936f004e75c8cc5129dbffc0cc03863206cdfc7411c98095e31f8af240938e5"
+          }
+        ],
+        "binding": "4af736ba6ccb4956fafebd58176a5f458eacc364b9ecd77c6ce8af323337109a",
+        "receipt": "f1c5ddf41dee80320398e2ab00c572cfae89be4e6c49e90e12f1e69c845aab8f",
+        "receiptKind": "set"
+      },
+      "label": "cpp/reviewed/transfer",
+      "match": {
+        "bindingIrSha256": "4af736ba6ccb4956fafebd58176a5f458eacc364b9ecd77c6ce8af323337109a",
+        "candidate": {
+          "candidateId": "deca9c33297cacc98c8ae9fc2a17899c78e967e5fc7be741abddceceb6aadf29",
+          "reportSha256": "ae347c5390f5c863e50e57d20a2c6d32f802b728c1155239b8d95f6c347e45b3",
+          "revision": "8317eb30c2c191a180b4953e1c9198fc55fd2543"
+        },
+        "label": "cpp/reviewed/transfer",
+        "receiptKind": "set",
+        "receiptSha256": "f1c5ddf41dee80320398e2ab00c572cfae89be4e6c49e90e12f1e69c845aab8f",
+        "runtimeIdentity": "54591aa1a028d154c3481f65cae3bd31225cca8c6c7c4dfa008de3900c8c1810",
+        "sourceTree": "daa308b817b127f1ef386aec476bc904451affb14d5b8625adf5b88dd140bd70",
+        "target": "cpp"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "two-build-replay"
+}
