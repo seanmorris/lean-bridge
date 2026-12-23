@@ -49,10 +49,9 @@ export function pythonEditorDocs(model, fn)
  * Snapshots live outside the instances so uninitialized copies cannot call Lean.
  *
  * @param model - Compiled Python package.
- * @param parameter - Public signature formatter.
  * @param result - Result type formatter.
  */
-export function pythonChecks(model, parameter, result)
+export function pythonChecks(model, result)
 {
 	const factories = [], adapters = [], seen = new Set(["Issue", "ValidationError"]);
 	for(const [index, fn] of model.surface.functions.entries())
@@ -66,9 +65,8 @@ export function pythonChecks(model, parameter, result)
 		seen.add(type);
 		const inputs = d.parameters.map(p => model.surface.copy(p.type));
 		const labels = (d.source.extensions["lean-lang.org/rejections"] ?? []).map(r => [r.code, r.field]);
-		const signature = fn.parameters.map((p, i) => parameter(model, fn, p, i)).join(", ");
 		const args = fn.parameters.map(p => p.name).join(", ");
-		factories.push(pythonFactory({ type, field: fn.field, index, signature, args, output: result(model, d.result.type) }));
+		factories.push(pythonFactory({ type, field: fn.field, index, ...model.signatures[index], args, output: result(model, d.result.type) }));
 		const unit = fn.resultType === "void";
 		const nativeArgs = inputs.map((v, i) => v.aggregate ? `_c.byref(input${i})` : `input${i}`);
 		adapters.push(`
@@ -152,11 +150,19 @@ ${factories.map(make => make(stub)).join("")}`;
  * @param options.field - Public operation.
  * @param options.index - Native dispatch slot.
  * @param options.signature - Typed parameters.
+ * @param options.rowOverload - Optional compact signature for mixed array literals.
  * @param options.args - Positional forwarding list.
  * @param options.output - Return annotation.
  * @param options.callback - Whether the snapshot retains a host function.
  */
-export const pythonFactory = ({ type, field, index, signature, args, output, callback = false }) => stub => `
+export const pythonFactory = ({ type, field, index, signature, rowOverload = null, args, output, callback = false }) => stub => {
+	const method = (name, result, description) => {
+		const render = (params, overload) => `${overload ? "        @_overload\n" : ""}        @staticmethod
+        def ${name}(${params}) -> ${result}:
+            """${description}"""`;
+		return stub && rowOverload ? `${render(rowOverload, true)}\n            ...\n\n${render(signature, true)}` : render(signature, false);
+	};
+	return `
     @_final
     class ${type}:
         """${callback ? "Keep the callable and copy its fallback without calling it." : `A checked copy of the inputs to ${field}.`} Use create or try_create."""
@@ -165,20 +171,17 @@ export const pythonFactory = ({ type, field, index, signature, args, output, cal
         def __new__(cls, _private: _Never) -> checked.${type}:
             ${stub ? "..." : 'raise TypeError("Use create or try_create")'}
 
-        @staticmethod
-        def try_create(${signature}) -> checked.${type} | checked.Issue:
-            """Return a snapshot or a description of the rejected input."""
+${method("try_create", `checked.${type} | checked.Issue`, "Return a snapshot or a description of the rejected input.")}
             ${stub ? "..." : `return _native._prepare${index}(False, ${args})`}
 
-        @staticmethod
-        def create(${signature}) -> checked.${type}:
-            """Save a copy or raise checked.ValidationError."""
+${method("create", `checked.${type}`, "Save a copy or raise checked.ValidationError.")}
             ${stub ? "..." : `return _native._prepare${index}(True, ${args})`}
 
         def call(self) -> ${output}:
             """Run ${field} on the saved inputs, checking them again."""
             ${stub ? "..." : `return _native._saved_call${index}(self)`}
 `;
+};
 
 const diagnostics = `
 from . import checked

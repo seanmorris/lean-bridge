@@ -22,7 +22,12 @@ const enabled = process.env.LEAN_BRIDGE_PYTHON_WHEEL_INSTALL_TEST === "1";
 test("offline pip resolves a conditional dependency and preserves precise installed Python types", { skip: !enabled, timeout: 120_000 }, async t => {
 	const working = await mkdtemp(join(tmpdir(), "lean-bridge-python-wheel-metadata-"));
 	t.after(() => rm(working, { recursive: true, force: true }));
-	const generated = generateCopiedPythonPackage(collectionReviewedIr());
+	// Include source names like the compiled wheel: these expose keyword
+	// arguments and the extra list overloads that positional fixtures miss.
+	const ir = collectionReviewedIr();
+	for(const fn of ir.declarations)
+		if(fn.parameters.length) fn.source.extensions["lean-lang.org/parameter-names"] = fn.parameters.map((_, i) => "value" + i);
+	const generated = generateCopiedPythonPackage(ir);
 	const source = generated["lean_collections/__init__.py"].replace("from . import _native\n", "");
 	const wheelRoot = join(working, "metadata-only"), info = "typing_fixture-1.0.0.dist-info";
 	await saveLakeFile(wheelRoot, "lean_collections/__init__.py", source);
@@ -51,8 +56,9 @@ test("offline pip resolves a conditional dependency and preserves precise instal
 		const observed = JSON.parse(result.stdout);
 		assert.equal(observed.depth, 24); assert.equal(observed.shallow_primitives, 19);
 		assert.ok(observed.type_hints_ms < 2000);
-		for(const name of ["python-typed.py", "python-invalid.py"])
-			await saveLakeFile(root, name, await readFile(`tests/fixtures/collection-consumers/${name}`, "utf8"));
+		const positive = await readFile("tests/fixtures/collection-consumers/python-typed.py", "utf8");
+		await saveLakeFile(root, "python-typed.py", positive + "\nrows = [[1, 2]]\napi.array_reverse_int(value0=rows)\n");
+		await saveLakeFile(root, "python-invalid.py", await readFile("tests/fixtures/collection-consumers/python-invalid.py", "utf8"));
 		const checked = await checkPythonCollectionTypes({ checker, command: installed.command, root });
 		assert.equal(checked.rejectedCalls, 13);
 		assert.equal(sha256(await readFile(archive)), originalHash);

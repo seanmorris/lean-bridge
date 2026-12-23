@@ -242,6 +242,8 @@ from the NuGet archive.
 The [Python interval example](consume/python.md#check-an-interval-before-using-it)
 shows how to find a reversed interval in a list of rows. It also shows how to
 save a checked copy so an edit to the original list won't change the answer.
+The [array examples](consume/python.md#arrays-and-records) explain how the
+generated annotations handle mixed rows and deeply nested inputs.
 The [Python rejection audit](../integrations/guarantees/consumers/README.md#audit-the-python-stubs)
 shows why a type check alone isn't enough. Python treats `True` as an
 integer, but the package rejects it as an interval endpoint.

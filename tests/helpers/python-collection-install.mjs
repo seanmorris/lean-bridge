@@ -43,16 +43,21 @@ export const checkPythonCollectionTypes = async ({ checker, command, root }) => 
 		, env: copiedCleanEnvironment
 		, timeoutMs: 30_000
 		, args: [
-			"-I", "-c"
+			"-I", "-X", "faulthandler", "-c"
 			, 'import resource, runpy, sys; resource.setrlimit(resource.RLIMIT_AS, (1024**3, 1024**3)); sys.argv = ["mypy", *sys.argv[1:]]; runpy.run_module("mypy", run_name="__main__")'
 			, "--strict", "--no-incremental", "--cache-dir=/dev/null"
 			, "--python-executable", command, file
 		]
+	}).catch(error => {
+		const { stderr, stdout } = error.details ?? {};
+		error.message += ` (mypy: ${file}, target: ${command})\n${stderr ?? ""}${stdout ?? ""}`;
+		throw error;
 	});
 	const checked = await check("python-typed.py");
 	assert.equal(checked.stderr, ""); assert.equal(checked.stdout.trim(), "Success: no issues found in 1 source file");
 	let rejectedCalls;
 	await assert.rejects(() => check("python-invalid.py"), error => {
+		assert.equal(error.details?.exitCode, 1, error.message);
 		assert.equal(error.details.stderr, "");
 		rejectedCalls = error.details.stdout.split("\n").filter(line => /^python-invalid\.py:\d+: error:/.test(line)).length;
 		assert.equal(rejectedCalls, 13);

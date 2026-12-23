@@ -72,6 +72,13 @@ test("Python checked copies keep the native context private and escape public na
 		assert.match(api, /class_ must be accepted by Intervals.make/u);
 		assert.doesNotMatch(api, /lb_checked_|javascript:unsafe|<em>|\/home\/author|\bAny\b/u);
 	}
+	const stub = files["lean_intervals/__init__.pyi"];
+	for(const method of ["create", "try_create"])
+	{
+		const prefix = "        @_overload\n        @staticmethod\n        def " + method + "(input_rows: ";
+		assert.ok(stub.includes(prefix + "_Array"));
+		assert.ok(stub.includes(prefix + "list[list[Interval]]"));
+	}
 	const native = files["lean_intervals/_native.py"];
 	assert.match(native, /_validate0\(None, _c.byref\(input0\), None, _c.byref\(error\), 1, _c.byref\(detail\)\)/u);
 	assert.match(native, /_fn0\(_c.byref\(input0\), _c.byref\(output\), _c.byref\(error\)\)/u);

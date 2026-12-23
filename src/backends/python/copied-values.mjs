@@ -31,21 +31,38 @@ const finDocstring = (fn, types) => {
 	const bounds = finBounds(fn, types);
 	return bounds ? `    """Checked Lean Fin bounds: ${bounds}."""\n` : "";
 };
-const publicParameter = (model, fn, parameter, index) => {
+const publicParameter = (model, fn, parameter, index, expandRows) => {
 	const declaration = fn.declaration.parameters[index];
 	const input = pythonValue(model, declaration.type);
 	let type = publicType(model, declaration.type, true);
 	// list is invariant: list[list[T]] does not match list[list[T] | tuple[T, ...]].
-	// Expand the row once at the call site, never recursively inside shared aliases.
-	if(fn.keywords && input.element?.element && !input.inputTypeAlias && !input.element.inputTypeAlias)
+	// Only spell out two-dimensional rows. Alias costs reset at each lazy
+	// boundary, so testing the two outer alias flags alone misses deep arrays.
+	const cell = input.element?.element;
+	if(expandRows && fn.keywords && cell && !cell.element && !input.inputTypeAlias && !input.element.inputTypeAlias)
 	{
-		const cell = input.element.element.inputType;
-		type = `list[list[${cell}]] | list[tuple[${cell}, ...]] | ${type}`;
+		type = `list[list[${cell.inputType}]] | list[tuple[${cell.inputType}, ...]] | ${type}`;
 	}
 	return `${parameter.name}: ${type}${declaration.optional ? ` = ${renderPythonDefault(declaration.default)}` : ""}`;
 };
+const publicSignatures = (model, fn) => {
+	// Give mixed row literals a single contextual list type before offering
+	// the extra alternatives for previously typed lists. Never cross-product
+	// overloads for functions with several array parameters.
+	const format = expand => fn.parameters.map((p, i) => publicParameter(model, fn, p, i, expand)).join(", ");
+	const signature = format(true), compact = format(false);
+	return { signature, rowOverload: compact === signature ? null : compact };
+};
+const publicFunction = (model, fn, index, stub) => {
+	const { signature, rowOverload } = model.signatures[index];
+	const render = parameters => `def ${fn.field}(${parameters}) -> ${publicType(model, fn.declaration.result.type)}:
+${pythonEditorDocs(model, fn) || finDocstring(fn, model.ir.types)}    ${stub ? "..." : `return _native._call${index}(${fn.parameters.map(parameter => parameter.name).join(", ")})`}
+`;
+	return stub && rowOverload ? `@_overload\n${render(rowOverload)}@_overload\n${render(signature)}` : render(signature);
+};
 const publicSource = (model, stub = false) => `from __future__ import annotations
 from dataclasses import dataclass as _dataclass
+${stub && model.signatures.some(item => item.rowOverload) ? "from typing import overload as _overload\n" : ""}\
 ${model.requiresTypeAliases && !stub ? `\ntry:
     from typing import TypeAliasType as _TypeAliasType
 except ImportError:
@@ -71,9 +88,7 @@ ${copy.publicName}: _TypeAlias = ${copy.cases.map(branch => branch.publicName).j
 class ${copy.publicName}:
 ${copy.fields.length ? copy.fields.map((field, index) => `    ${field.publicName}: ${publicType(model, copy.record.fields[index].type, true)}`).join("\n") : "    pass"}
 ` : ""}`).join("\n")}${publicAliases(model)}
-${model.surface.functions.map((fn, index) => `def ${fn.field}(${fn.parameters.map((parameter, i) => publicParameter(model, fn, parameter, i)).join(", ")}) -> ${publicType(model, fn.declaration.result.type)}:
-${pythonEditorDocs(model, fn) || finDocstring(fn, model.ir.types)}    ${stub ? "..." : `return _native._call${index}(${fn.parameters.map(parameter => parameter.name).join(", ")})`}
-`).join("\n")}
+${model.surface.functions.map((fn, index) => publicFunction(model, fn, index, stub)).join("\n")}
 ${model.checks?.source(stub) ?? ""}\
 ${stub ? "" : "from . import _native\n"}`;
 
@@ -102,7 +117,8 @@ ${model.surface.functions.map((fn, index) => pythonNativeCall(model, { ...fn.dec
  * @param evidence - Optional verified native library inventory.
  */
 export const renderCopiedPythonPackage = (model, evidence = null) => {
-	const checks = pythonChecks(model, publicParameter, publicType);
+	model = { ...model, signatures: model.surface.functions.map(fn => publicSignatures(model, fn)) };
+	const checks = pythonChecks(model, publicType);
 	if(checks)
 	{
 		if(names(model).includes("checked")) throw new TypeError("Python export collides with the checked namespace");

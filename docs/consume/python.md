@@ -554,6 +554,17 @@ Run `./.venv/bin/python arrays-records.py`. It prints `Seeds: 7, 2`.
 `reverse` returns a new record with tuple-valued counts. It leaves the input
 record and its list unchanged. Records use their declared field names and types;
 dicts and record subclasses are not interchangeable with the generated class.
+
+For a two-dimensional array of integers, you can pass mixed rows such as
+`[[1, 2], (3,)]` or a variable declared as `rows: list[list[int]]`. Python
+type checkers distinguish the two because adding a tuple to `rows` would
+break its declared type. The generated stubs for named parameters describe
+both cases with overloads. The function reads your rows without changing them.
+
+For deeper arrays, the stubs give each layer a short name instead of spelling
+out every combination of lists and tuples. The checker still inspects the
+innermost values.
+
 The [installed collection checks](../evidence/python-collections-20260922.md)
 cover all nineteen primitives, seven record types, and 24 nested array levels on
 both source paths, including offline dependency resolution and strict typing.

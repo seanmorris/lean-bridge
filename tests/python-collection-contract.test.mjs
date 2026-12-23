@@ -34,6 +34,27 @@ test("Python collections retain all independent fields with escaped host names",
 	assert.match(files["lean_collections/_native.py"], /bytes_=_from\d+\(value\.bytes_, scope\)/);
 });
 
+test("Named Python parameters retain one deep alias and give mixed rows their own overload", () => {
+	const ir = collectionReviewedIr();
+	for(const name of ["deep", "arrayReverseInt"])
+	{
+		const fn = ir.declarations.find(item => item.id === "lean:Collections." + name);
+		fn.source.extensions["lean-lang.org/parameter-names"] = ["values"];
+	}
+	const files = generateCopiedPythonPackage(ir);
+	for(const path of ["lean_collections/__init__.py", "lean_collections/__init__.pyi"])
+	{
+		const source = files[path];
+		assert.equal(source.match(/^def deep\(/gm).length, 1);
+		assert.match(source, /^def deep\(values: _Array\d+\)/m);
+		assert.match(source, /^def array_reverse_int\(values: list\[list\[int\]\] \| list\[tuple\[int, \.\.\.\]\] \| _Array\d+\)/m);
+	}
+	assert.doesNotMatch(files["lean_collections/__init__.py"], /@_overload/);
+	const stub = files["lean_collections/__init__.pyi"];
+	assert.match(stub, /@_overload\ndef array_reverse_int\(values: _Array\d+\)/);
+	assert.equal(stub.match(/@_overload/g).length, 2);
+});
+
 test("Python runtime type aliases bound repeated expansion without widening static types", () => {
 	const ir = collectionReviewedIr(), model = compileCopiedPythonModel(ir), files = generateCopiedPythonPackage(ir);
 	assert.equal(model.requiresTypeAliases, true);
