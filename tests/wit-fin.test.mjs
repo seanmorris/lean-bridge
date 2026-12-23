@@ -40,7 +40,10 @@ const expectedBounds = {
 const bounds = refinements => refinements ? [refinements.parameters.map(item => item?.bound ?? null), refinements.result?.bound ?? null] : null;
 const sharedLibraries = files => Object.fromEntries(Object.entries(files)
 	.filter(([path]) => /\.so(?:\.|$)/.test(path)).map(([path, file]) => [basename(path), file.sha256 ?? file]));
-const exportsInOrder = ["impossible", "label", "mirror", "only", "succ-huge", "twice", "wrap"];
+// Only wrap has no Fin input. Every other operation also exposes a checked
+// constructor and a call that borrows its result, on both sides of the component.
+const checkedInputs = ["impossible", "label", "mirror", "only", "succ-huge", "twice"];
+const exportsInOrder = ["wrap", ...checkedInputs.flatMap(name => [name, "try-" + name, "call-" + name])].sort();
 
 /** Public Wasmtime values cross the real component; Nat and Fin are canonical u32 limb lists. */
 const witFinConsumer = () => `#define _GNU_SOURCE
