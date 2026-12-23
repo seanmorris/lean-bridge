@@ -16,6 +16,8 @@ import { phpVariantReviewedIr } from "./php-variant-fixture.mjs";
 import { collectionReviewedIr } from "./collection-fixture.mjs";
 import { hostNullReviewedIr } from "./host-null-fixture.mjs";
 import { currentPhpConsumer } from "./current-php-consumer.mjs";
+import { callableReviewedIr } from "./callable-fixture.mjs";
+import { structuredCallableReviewedIr } from "./structured-callable-fixture.mjs";
 
 const variants = ["onboarding/native-variants/Variants"
 	, "variant-consumers/PhpVariants", "variant-consumers/Extra"];
@@ -28,6 +30,8 @@ const fixtures = [
 	, ["host-null", "host-null", hostNullReviewedIr, ["onboarding/host-null/HostNullDemo"]]
 	, ["variants", "variant", phpVariantReviewedIr, variants]
 	, ["collections", "collection", collectionReviewedIr, collections]
+	, ["callables", "callable", callableReviewedIr, ["onboarding/callables/Callables"]]
+	, ["structured", "structured-callable", structuredCallableReviewedIr, ["onboarding/structured-callables/Structured"]]
 ];
 
 /**
@@ -73,7 +77,7 @@ export async function checkPhpGraphSignatures(php)
 					const files = wasm ? generateCopiedPhpZendAdapter(ir, { integerBits: 32 }) : generateCopiedPhpPackage(ir);
 					const api = files["src/Api.php"].replace("require_once __DIR__ . '/Internal/Native.php';", "");
 					const namespace = api.match(/^namespace (\w+);/mu)[1];
-					const file = wasm && family !== "host-null" ? "php-wasm.php" : "php.php";
+					const file = wasm && !["host-null", "structured"].includes(family) ? "php-wasm.php" : "php.php";
 					const template = await readFile("tests/fixtures/" + directory + "-consumers/" + file, "utf8");
 					const caller = currentPhpConsumer(template, wasm ? family : namespace);
 					assert.match(caller, /check\(matchesParameter\(\$parameter\)/u);

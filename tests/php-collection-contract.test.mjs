@@ -109,7 +109,7 @@ test("PHP and C select the same checked inputs for bounds stored on nominal fiel
 
 const php = process.env.LEAN_BRIDGE_PHP ?? "/usr/bin/php";
 
-test("PHP graph signatures agree with all six installed consumers before loading Lean",
+test("PHP graph signatures agree with all eight installed consumers before loading Lean",
 	{ skip: !existsSync(php) }, () => checkPhpGraphSignatures(php));
 
 test("checked calls expose only constrained inputs and reject malformed diagnostics",

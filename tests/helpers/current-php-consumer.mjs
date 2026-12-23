@@ -13,6 +13,10 @@ const modules = new Map([
 	, ["LeanHostNullDemo", "host-null"]
 	, ["LeanAliases", "aliases"]
 	, ["LeanVariants", "variants"]
+	, ["LeanCallables", "callables"]
+	, ["LeanStructured", "structured"]
+	, ["lean-bridge-callables/wasm", "callables"]
+	, ["lean-bridge-structured/wasm", "structured"]
 ]);
 
 // Match the binders in the fixture libraries, including the functions that
@@ -22,6 +26,8 @@ const names = {
 	, lists: "str_starts_with($fn, 'reverse_') || in_array($fn, ['join', 'mix'], true) ? 'xs' : ($fn === 'generate' ? 'n' : 'value')"
 	, aliases: "$fn === 'produce' ? 'count' : 'value'"
 	, variants: "$fn === 'produce' ? 'size' : 'value'"
+	, callables: "str_starts_with($fn, 'make_') ? 'captured' : 'value callback'"
+	, structured: "$fn === 'retain_record' ? 'callback' : (str_starts_with($fn, 'make_') ? 'captured' : 'value callback')"
 	, "host-null": "match ($fn) { 'call_host' => 'value callback', 'make_closure' => 'captured', default => 'value' }"
 	, collections: `match ($fn) {
         'array_add' => 'offset xs',
@@ -40,6 +46,8 @@ const exact = {
 	, aliases: "in_array($fn, ['echo_nat', 'echo_int', 'echo_uint64', 'echo_usize', 'produce'], true)"
 		+ " || (PHP_INT_SIZE === 4 && in_array($fn, ['echo_uint32', 'echo_int64', 'increment'], true))"
 	, variants: "$fn === 'produce' || (PHP_INT_SIZE === 4 && $fn === 'make')"
+	, callables: "$index === 0 && in_array(substr($fn, strpos($fn, '_') + 1), "
+		+ "PHP_INT_SIZE === 4 ? ['uint32', 'uint64', 'int64', 'nat', 'int', 'usize'] : ['uint64', 'nat', 'int', 'usize'], true)"
 };
 
 /**

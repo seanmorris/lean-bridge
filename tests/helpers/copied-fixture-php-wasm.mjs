@@ -16,6 +16,7 @@ import { saveLakeFile } from "./lake-workspace.mjs";
 import { brickMathRepository } from "./brick-math.mjs";
 import { createDeterministicTarGz } from "../../src/release/deterministic-archive.mjs";
 import { copiedCleanEnvironment as clean, runCopied as run } from "./copied-fixture-install.mjs";
+import { currentPhpConsumer } from "./current-php-consumer.mjs";
 
 const deploymentInventory = async (root, paths) => {
 	const files = await Promise.all(paths.map(async prefix => {
@@ -66,7 +67,8 @@ export const installCopiedPhpWasm = async ({ consumer, handoff, packages, enviro
 	await run(environment.LEAN_BRIDGE_PHP ?? "/usr/bin/php", [environment.LEAN_BRIDGE_COMPOSER ?? "/usr/bin/composer", "--no-plugins", "--no-scripts", "--no-interaction", "install", "--prefer-dist"], original
 		, { ...clean, PATH: "/usr/bin:/bin", COMPOSER_ALLOW_SUPERUSER: "1", COMPOSER_DISABLE_NETWORK: "1", COMPOSER_HOME: join(original, "composer-home"), COMPOSER_CACHE_DIR: join(original, "composer-cache") });
 	await rename(original, root);
-	const source = (await fixture.source("php-native", "php", 32)).replace("require 'vendor/autoload.php';", "");
+	const source = currentPhpConsumer(await fixture.source("php-native", "php", 32), pkg.name)
+		.replace("require 'vendor/autoload.php';", "");
 	for(const mode of ["weak", "strict"]) await saveLakeFile(root, `${mode}.php`, source.replace("declare(strict_types=0);", `declare(strict_types=${mode === "strict" ? 1 : 0});`));
 	const name = npmPackages.find(pkg => pkg.role === "component").name;
 	await saveLakeFile(root, "entry.mjs", `export { default as api } from ${JSON.stringify(name)};\n`);
