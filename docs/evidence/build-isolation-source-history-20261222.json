@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "c83c6a1bd9a5a5a25adb80fdfdc4e56fe9c71b0f",
+  "release": "8c11ccd31afb00a2b9410903a0e4544725dae52c",
   "schemaVersion": 1,
   "updates": [
     {
@@ -690,6 +690,18 @@
       "previousSha256": "70aaac838e804d046fd8afcfc39ef5206df1b777a5e599a2e2c44972d234a4bb"
     },
     {
+      "currentSha256": "1443ceeebca1a972f23aec577c6bf933e4f5645fc8d2ac797a6be298f468950e",
+      "edits": [
+        {
+          "current": "\nFor a two-dimensional array of integers, you can pass mixed rows such as\n`[[1, 2], (3,)]` or a variable declared as `rows: list[list[int]]`. Python\ntype checkers distinguish the two because adding a tuple to `rows` would\nbreak its declared type. The generated stubs for named parameters describe\nboth cases with overloads. The function reads your rows without changing them.\n\nFor deeper arrays, the stubs give each layer a short name instead of spelling\nout every combination of lists and tuples. The checker still inspects the\ninnermost values.\n\n",
+          "previous": "",
+          "start": 25552
+        }
+      ],
+      "path": "docs/consume/python.md",
+      "previousSha256": "5ed29490993de42dd3ce1ba41708c3a0d1449e36fc75fd2b89065d5798fd591f"
+    },
+    {
       "currentSha256": "4fdfd45a9f286fd12e3742d4feb03013e8dc72935343f12b76769b9ceec7a82b",
       "edits": [
         {
@@ -1138,7 +1150,7 @@
       "previousSha256": "a3b1f105e9346b71ae31676643368d673ebd630694c4fd9a0354ca95ee7624b6"
     },
     {
-      "currentSha256": "260f1819f77866e963025d8f7b221222b679e7074a9f6764ebad5cc07d4e9b54",
+      "currentSha256": "3c156226f78a5db4d88e7f3298bb912ce92d4370aefe4479ae216038047e0b8c",
       "edits": [
         {
           "current": "Five of seven additional examples exposed a problem with how L4YAML 0.6.0 writes complex keys. A list used as a key could come back as a different data structure. The pilot includes two fixes submitted upstream and checks the output by reading it back. The installed Python and npm packages and the browser bundle passed all seven examples, including a second pass over each result.\n\n",
@@ -1146,64 +1158,69 @@
           "start": 1851
         },
         {
-          "current": "\n",
+          "current": "The [array examples](consume/python.md#arrays-and-records) explain how the\ngenerated annotations handle mixed rows and deeply nested inputs.\n",
           "previous": "",
-          "start": 19055
+          "start": 17206
         },
         {
           "current": "\n",
           "previous": "",
-          "start": 19480
+          "start": 19196
         },
         {
           "current": "\n",
           "previous": "",
-          "start": 19890
+          "start": 19621
+        },
+        {
+          "current": "\n",
+          "previous": "",
+          "start": 20031
         },
         {
           "current": "For packages built in Docker or Nix, the [Perl installer](consume/perl.md)\ncompiles only the adapter that connects Perl to the compiled Lean library.\nWe’re checking those installations on the same four Perl configurations,\nseparately from packages that include a precompiled adapter.\n\n",
           "previous": "",
-          "start": 20731
+          "start": 20872
         },
         {
           "current": "\n",
           "previous": "",
-          "start": 21511
+          "start": 21652
         },
         {
           "current": "\n",
           "previous": "",
-          "start": 21813
+          "start": 21954
         },
         {
           "current": "\n",
           "previous": "",
-          "start": 22316
+          "start": 22457
         },
         {
           "current": "You can [read the proofs](../integrations/adoption/README.md#read-a-guarantee) alongside the code that runs in each package. The trial checks that the package receipt and the proof record identify the same implementation.\n\n",
           "previous": "",
-          "start": 24504
+          "start": 24645
         },
         {
           "current": "The [December 22 review](../integrations/guarantees/consumers/reviews/2026-12-22/README.md) combined packages from different stages of development. For the [December 23 review](../integrations/guarantees/consumers/reviews/8317eb3/README.md), we built all 96 package sets twice from one revision. Each pair produced identical files. All 136 client results matched those builds.\n",
           "previous": "The [local review](../integrations/guarantees/consumers/reviews/2026-12-22/README.md) combines packages from different stages of development. Before release, we still need to compare two independent builds of every package from the same revision.\n",
-          "start": 25734
+          "start": 25875
         },
         {
           "current": "Rechecking the borrowing and transfer examples exposed a difference between building and using an npm package. Changing the Node patch version changed the runtime identity. CI now pins Node for those publication checks, and the examples report which tools differ. Consumers can still use the installed packages without matching the builder’s Node patch version.\n\nYou can [replay the review](../integrations/guarantees/consumers/reviews/8317eb3/README.md#replay-the-records) with Node.js. For example, the replay checks that the browser worker used the same components as the Node.js client and rejected the same invalid intervals.\n\nThe Perl client initially expected a compiled adapter. The packages included its source instead. After we corrected the installer, all eight packages worked on four Perl configurations without rebuilding the packages.\n\nYou can now [match installed packages to their build reports](../integrations/guarantees/consumers/README.md#match-all-17-clients-to-two-builds-of-each-package) across all 17 profiles. For example, the check catches a Java client and a Kotlin client using different builds of the same Maven package.\n",
           "previous": "For npm, you can [compare two clean builds](../integrations/guarantees/consumers/README.md#check-two-clean-builds-before-installing) and install the archives they produced. That lets you test the same files you reviewed without rebuilding them during installation.\n",
-          "start": 26112
+          "start": 26253
         },
         {
           "current": "### Faster builds in Docker or Nix\n\nBy default, Lean Bridge uses Docker when its daemon is running. Otherwise, it uses [native Nix on x86-64 Linux](lean/setup.md#select-the-build-backend). `lean-bridge publish` builds a package twice from clean checkouts, compares every file, and refuses packages built with locally installed tools.\n\nThe first build still compiles part of the toolchain. An npm package with tasks took about 18 minutes on two cores. We’re testing whether downloading prebuilt tools can shorten that wait. We also need to rebuild the demo gallery’s packages in Docker or Nix.\n\n",
           "previous": "",
-          "start": 27822
+          "start": 27963
         },
         {
           "current": "",
           "previous": "### Reproducible builds\n\nThe release work extends the locked Nix build to more package formats. The planned default will run the pinned build in Docker or use native Nix when Docker is unavailable. A local host build will require an explicit choice. The release check will require independent reproduction of the isolated build, not just a matching label on a receipt.\n\n",
-          "start": 28936
+          "start": 29077
         }
       ],
       "path": "docs/roadmap.md",
@@ -1227,7 +1244,7 @@
       "previousSha256": "fda19ac0a6f3f1998ee4010fb4bf1dca114375392194a166b86aeae9cb1cb9cc"
     },
     {
-      "currentSha256": "9586c4bd4653223f652343c6630b962f71d6efccaa3b6c5cb7569db69a4c0b29",
+      "currentSha256": "99401459649f927bf8305d9a0e4ac7ff1264f45367659e108c19e4f6b8e76eb5",
       "edits": [
         {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
@@ -1235,9 +1252,29 @@
           "start": 32124
         },
         {
+          "current": "          \"sha256\": \"e1f243ebe762fb842764bd144fedbe157b9b8f51d25b45c4eefe13e09c3813ad\"\n",
+          "previous": "          \"sha256\": \"75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836\"\n",
+          "start": 33140
+        },
+        {
+          "current": "          \"sha256\": \"58bf019570a470ac400d31149ef6ad36658f2b6bbd4ae9878a4f527d7c708d1f\"\n",
+          "previous": "          \"sha256\": \"774dd91089811d1aeac8fce1c3e1c9484279586229197a0380232156c38f0a48\"\n",
+          "start": 33295
+        },
+        {
+          "current": "          \"sha256\": \"e1f243ebe762fb842764bd144fedbe157b9b8f51d25b45c4eefe13e09c3813ad\"\n",
+          "previous": "          \"sha256\": \"75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836\"\n",
+          "start": 37053
+        },
+        {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
           "previous": "          \"sha256\": \"a4bf82b63bd139038ea9c222fe2316aeebcc37dd947d62f2cb537921f647ca15\"\n",
           "start": 39567
+        },
+        {
+          "current": "          \"sha256\": \"e1f243ebe762fb842764bd144fedbe157b9b8f51d25b45c4eefe13e09c3813ad\"\n",
+          "previous": "          \"sha256\": \"75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836\"\n",
+          "start": 41111
         },
         {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
@@ -1248,6 +1285,11 @@
           "current": "          \"sha256\": \"62e8b7bdd5e5f22aff9f3de5a459f8673bb2d4c0ffb5e843953ea3771fa54a46\"\n",
           "previous": "          \"sha256\": \"1303ff514f6f00976e6805f10cb593b56d97f615043525a13e13dafbb0a7df77\"\n",
           "start": 43742
+        },
+        {
+          "current": "          \"sha256\": \"e1f243ebe762fb842764bd144fedbe157b9b8f51d25b45c4eefe13e09c3813ad\"\n",
+          "previous": "          \"sha256\": \"75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836\"\n",
+          "start": 45262
         },
         {
           "current": "          \"sha256\": \"7959a015300d75ad2866808fb7d79dbfb02581d3f42f66dfd6f9cd3d2c248478\"\n",
@@ -1695,7 +1737,7 @@
           "start": 231090
         },
         {
-          "current": "          \"sha256\": \"5ed29490993de42dd3ce1ba41708c3a0d1449e36fc75fd2b89065d5798fd591f\"\n",
+          "current": "          \"sha256\": \"1443ceeebca1a972f23aec577c6bf933e4f5645fc8d2ac797a6be298f468950e\"\n",
           "previous": "          \"sha256\": \"19a054e9aa31c319313b81fb26d513ac983a0b678b0fdf043bcea12200999c1f\"\n",
           "start": 231242
         },
@@ -1705,9 +1747,29 @@
           "start": 231902
         },
         {
+          "current": "          \"sha256\": \"e1f243ebe762fb842764bd144fedbe157b9b8f51d25b45c4eefe13e09c3813ad\"\n",
+          "previous": "          \"sha256\": \"75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836\"\n",
+          "start": 232886
+        },
+        {
           "current": "          \"sha256\": \"02660fdde20db5907c9907b3f3825993248c63f1af2e21ccb14298dfc092d7c9\"\n",
           "previous": "          \"sha256\": \"d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707\"\n",
           "start": 235817
+        },
+        {
+          "current": "          \"sha256\": \"671652b381ce01e9fad827a33e6bbc3eb8b5e8ab333f3a2eb41b7a175be29e39\"\n",
+          "previous": "          \"sha256\": \"73817c10670888f4b925025671ca7ac6cad1db9287bce683d40784aec357b7f5\"\n",
+          "start": 236311
+        },
+        {
+          "current": "          \"sha256\": \"bf7083b6e1b0044d4c431c2ec289d84fbd394251a8bd60f68a754647eaf95888\"\n",
+          "previous": "          \"sha256\": \"71fc55ae8f795ff8958e8590c1483c0cc5055602eb57a80babb85e9302adc8aa\"\n",
+          "start": 236983
+        },
+        {
+          "current": "          \"sha256\": \"105dbaf236afe97700ce683a1f1aaf7065353d2f7122d3535115857a85b61708\"\n",
+          "previous": "          \"sha256\": \"b9924f45dc33e8d2fdbdf77d0c55a61abdbaeae4a100024ed248e5605be0169d\"\n",
+          "start": 237482
         },
         {
           "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
@@ -2000,6 +2062,11 @@
           "start": 357784
         },
         {
+          "current": "          \"sha256\": \"e1f243ebe762fb842764bd144fedbe157b9b8f51d25b45c4eefe13e09c3813ad\"\n",
+          "previous": "          \"sha256\": \"75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836\"\n",
+          "start": 359919
+        },
+        {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
           "previous": "          \"sha256\": \"a4bf82b63bd139038ea9c222fe2316aeebcc37dd947d62f2cb537921f647ca15\"\n",
           "start": 360396
@@ -2238,6 +2305,11 @@
           "current": "          \"sha256\": \"aff17f9c000a2f91727ec5861cf71622d655934de58d0f92058c7b48279d47fe\"\n",
           "previous": "          \"sha256\": \"6b1a4637754dbb79bf06210a22e1f58b7df392966787aa539322f17bf6d9945b\"\n",
           "start": 447282
+        },
+        {
+          "current": "          \"sha256\": \"e1f243ebe762fb842764bd144fedbe157b9b8f51d25b45c4eefe13e09c3813ad\"\n",
+          "previous": "          \"sha256\": \"75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836\"\n",
+          "start": 448601
         },
         {
           "current": "          \"sha256\": \"02660fdde20db5907c9907b3f3825993248c63f1af2e21ccb14298dfc092d7c9\"\n",
@@ -2510,6 +2582,11 @@
           "start": 557787
         },
         {
+          "current": "          \"sha256\": \"e1f243ebe762fb842764bd144fedbe157b9b8f51d25b45c4eefe13e09c3813ad\"\n",
+          "previous": "          \"sha256\": \"75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836\"\n",
+          "start": 563498
+        },
+        {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
           "previous": "          \"sha256\": \"a4bf82b63bd139038ea9c222fe2316aeebcc37dd947d62f2cb537921f647ca15\"\n",
           "start": 564302
@@ -2703,6 +2780,11 @@
           "current": "          \"sha256\": \"02660fdde20db5907c9907b3f3825993248c63f1af2e21ccb14298dfc092d7c9\"\n",
           "previous": "          \"sha256\": \"d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707\"\n",
           "start": 647027
+        },
+        {
+          "current": "          \"sha256\": \"e1f243ebe762fb842764bd144fedbe157b9b8f51d25b45c4eefe13e09c3813ad\"\n",
+          "previous": "          \"sha256\": \"75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836\"\n",
+          "start": 652276
         },
         {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
@@ -3005,6 +3087,11 @@
           "start": 791319
         },
         {
+          "current": "          \"sha256\": \"e1f243ebe762fb842764bd144fedbe157b9b8f51d25b45c4eefe13e09c3813ad\"\n",
+          "previous": "          \"sha256\": \"75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836\"\n",
+          "start": 793945
+        },
+        {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
           "previous": "          \"sha256\": \"a4bf82b63bd139038ea9c222fe2316aeebcc37dd947d62f2cb537921f647ca15\"\n",
           "start": 794935
@@ -3173,6 +3260,11 @@
           "current": "          \"sha256\": \"2cd81348a68dea026c93caaf04b4861817c10c543c9a72d92268debe01c273e3\"\n",
           "previous": "          \"sha256\": \"cce167f215c81de7a83af89a5d50619be34e19ee5456f2768abddfecb3f838c2\"\n",
           "start": 888945
+        },
+        {
+          "current": "          \"sha256\": \"e1f243ebe762fb842764bd144fedbe157b9b8f51d25b45c4eefe13e09c3813ad\"\n",
+          "previous": "          \"sha256\": \"75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836\"\n",
+          "start": 896507
         },
         {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
@@ -3430,6 +3522,11 @@
           "start": 1029822
         },
         {
+          "current": "          \"sha256\": \"e1f243ebe762fb842764bd144fedbe157b9b8f51d25b45c4eefe13e09c3813ad\"\n",
+          "previous": "          \"sha256\": \"75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836\"\n",
+          "start": 1036692
+        },
+        {
           "current": "          \"sha256\": \"87d6ce798986f0f0850bc42f3e93dad2fda62b6e3ae6971df4ce95e2061ce4f1\"\n",
           "previous": "          \"sha256\": \"a596e293727a6cd9e868679b15166223bd69d4d33de9ab04e82db0506f08af4b\"\n",
           "start": 1043684
@@ -3578,6 +3675,11 @@
           "current": "          \"sha256\": \"aff17f9c000a2f91727ec5861cf71622d655934de58d0f92058c7b48279d47fe\"\n",
           "previous": "          \"sha256\": \"6b1a4637754dbb79bf06210a22e1f58b7df392966787aa539322f17bf6d9945b\"\n",
           "start": 1094990
+        },
+        {
+          "current": "          \"sha256\": \"e1f243ebe762fb842764bd144fedbe157b9b8f51d25b45c4eefe13e09c3813ad\"\n",
+          "previous": "          \"sha256\": \"75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836\"\n",
+          "start": 1095323
         },
         {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
@@ -3898,6 +4000,11 @@
           "current": "          \"sha256\": \"aff17f9c000a2f91727ec5861cf71622d655934de58d0f92058c7b48279d47fe\"\n",
           "previous": "          \"sha256\": \"6b1a4637754dbb79bf06210a22e1f58b7df392966787aa539322f17bf6d9945b\"\n",
           "start": 1193991
+        },
+        {
+          "current": "          \"sha256\": \"e1f243ebe762fb842764bd144fedbe157b9b8f51d25b45c4eefe13e09c3813ad\"\n",
+          "previous": "          \"sha256\": \"75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836\"\n",
+          "start": 1200541
         },
         {
           "current": "          \"sha256\": \"87d6ce798986f0f0850bc42f3e93dad2fda62b6e3ae6971df4ce95e2061ce4f1\"\n",
@@ -7610,6 +7717,100 @@
       "previousSha256": "e576c80e4d1942fd1e6789bc6234832029d1359402deaa9f3316b98b26032724"
     },
     {
+      "currentSha256": "1b1ef65ffd77ee54632f3da656e1e0e4ebeb9e36c8bc69fdfcf64d462524d79a",
+      "edits": [
+        {
+          "current": "",
+          "previous": " * @param parameter - Public signature formatter.\n",
+          "start": 2335
+        },
+        {
+          "current": "export function pythonChecks(model, result)\n",
+          "previous": "export function pythonChecks(model, parameter, result)\n",
+          "start": 2381
+        },
+        {
+          "current": "",
+          "previous": "\t\tconst signature = fn.parameters.map((p, i) => parameter(model, fn, p, i)).join(\", \");\n",
+          "start": 3201
+        },
+        {
+          "current": "\t\tfactories.push(pythonFactory({ type, field: fn.field, index, ...model.signatures[index], args, output: result(model, d.result.type) }));\n",
+          "previous": "\t\tfactories.push(pythonFactory({ type, field: fn.field, index, signature, args, output: result(model, d.result.type) }));\n",
+          "start": 3259
+        },
+        {
+          "current": " * @param options.rowOverload - Optional compact signature for mixed array literals.\n",
+          "previous": "",
+          "start": 6783
+        },
+        {
+          "current": "export const pythonFactory = ({ type, field, index, signature, rowOverload = null, args, output, callback = false }) => stub => {\n\tconst method = (name, result, description) => {\n\t\tconst render = (params, overload) => `${overload ? \"        @_overload\\n\" : \"\"}        @staticmethod\n        def ${name}(${params}) -> ${result}:\n            \"\"\"${description}\"\"\"`;\n\t\treturn stub && rowOverload ? `${render(rowOverload, true)}\\n            ...\\n\\n${render(signature, true)}` : render(signature, false);\n\t};\n\treturn `\n",
+          "previous": "export const pythonFactory = ({ type, field, index, signature, args, output, callback = false }) => stub => `\n",
+          "start": 7046
+        },
+        {
+          "current": "${method(\"try_create\", `checked.${type} | checked.Issue`, \"Return a snapshot or a description of the rejected input.\")}\n",
+          "previous": "        @staticmethod\n        def try_create(${signature}) -> checked.${type} | checked.Issue:\n            \"\"\"Return a snapshot or a description of the rejected input.\"\"\"\n",
+          "start": 7930
+        },
+        {
+          "current": "${method(\"create\", `checked.${type}`, \"Save a copy or raise checked.ValidationError.\")}\n",
+          "previous": "        @staticmethod\n        def create(${signature}) -> checked.${type}:\n            \"\"\"Save a copy or raise checked.ValidationError.\"\"\"\n",
+          "start": 8131
+        },
+        {
+          "current": "};\n",
+          "previous": "",
+          "start": 8485
+        }
+      ],
+      "path": "src/backends/python/checked.mjs",
+      "previousSha256": "ea2f406fa7773e25686b1dc4f594b7eba616307fd54cd96327ecd37558e4cc01"
+    },
+    {
+      "currentSha256": "e1f243ebe762fb842764bd144fedbe157b9b8f51d25b45c4eefe13e09c3813ad",
+      "edits": [
+        {
+          "current": "const publicParameter = (model, fn, parameter, index, expandRows) => {\n",
+          "previous": "const publicParameter = (model, fn, parameter, index) => {\n",
+          "start": 2518
+        },
+        {
+          "current": "\t// Only spell out two-dimensional rows. Alias costs reset at each lazy\n\t// boundary, so testing the two outer alias flags alone misses deep arrays.\n\tconst cell = input.element?.element;\n\tif(expandRows && fn.keywords && cell && !cell.element && !input.inputTypeAlias && !input.element.inputTypeAlias)\n",
+          "previous": "\t// Expand the row once at the call site, never recursively inside shared aliases.\n\tif(fn.keywords && input.element?.element && !input.inputTypeAlias && !input.element.inputTypeAlias)\n",
+          "start": 2835
+        },
+        {
+          "current": "\t\ttype = `list[list[${cell.inputType}]] | list[tuple[${cell.inputType}, ...]] | ${type}`;\n",
+          "previous": "\t\tconst cell = input.element.element.inputType;\n\t\ttype = `list[list[${cell}]] | list[tuple[${cell}, ...]] | ${type}`;\n",
+          "start": 3139
+        },
+        {
+          "current": "const publicSignatures = (model, fn) => {\n\t// Give mixed row literals a single contextual list type before offering\n\t// the extra alternatives for previously typed lists. Never cross-product\n\t// overloads for functions with several array parameters.\n\tconst format = expand => fn.parameters.map((p, i) => publicParameter(model, fn, p, i, expand)).join(\", \");\n\tconst signature = format(true), compact = format(false);\n\treturn { signature, rowOverload: compact === signature ? null : compact };\n};\nconst publicFunction = (model, fn, index, stub) => {\n\tconst { signature, rowOverload } = model.signatures[index];\n\tconst render = parameters => `def ${fn.field}(${parameters}) -> ${publicType(model, fn.declaration.result.type)}:\n${pythonEditorDocs(model, fn) || finDocstring(fn, model.ir.types)}    ${stub ? \"...\" : `return _native._call${index}(${fn.parameters.map(parameter => parameter.name).join(\", \")})`}\n`;\n\treturn stub && rowOverload ? `@_overload\\n${render(rowOverload)}@_overload\\n${render(signature)}` : render(signature);\n};\n",
+          "previous": "",
+          "start": 3352
+        },
+        {
+          "current": "${stub && model.signatures.some(item => item.rowOverload) ? \"from typing import overload as _overload\\n\" : \"\"}\\\n",
+          "previous": "",
+          "start": 4513
+        },
+        {
+          "current": "${model.surface.functions.map((fn, index) => publicFunction(model, fn, index, stub)).join(\"\\n\")}\n",
+          "previous": "${model.surface.functions.map((fn, index) => `def ${fn.field}(${fn.parameters.map((parameter, i) => publicParameter(model, fn, parameter, i)).join(\", \")}) -> ${publicType(model, fn.declaration.result.type)}:\n${pythonEditorDocs(model, fn) || finDocstring(fn, model.ir.types)}    ${stub ? \"...\" : `return _native._call${index}(${fn.parameters.map(parameter => parameter.name).join(\", \")})`}\n`).join(\"\\n\")}\n",
+          "start": 6248
+        },
+        {
+          "current": "\tmodel = { ...model, signatures: model.surface.functions.map(fn => publicSignatures(model, fn)) };\n\tconst checks = pythonChecks(model, publicType);\n",
+          "previous": "\tconst checks = pythonChecks(model, publicParameter, publicType);\n",
+          "start": 8051
+        }
+      ],
+      "path": "src/backends/python/copied-values.mjs",
+      "previousSha256": "75107bd2fe4780601fe34d97e2eae2dc362eeeaf3548687a2cf3df2311c5e836"
+    },
+    {
       "currentSha256": "87d6ce798986f0f0850bc42f3e93dad2fda62b6e3ae6971df4ce95e2061ce4f1",
       "edits": [
         {
@@ -11312,6 +11513,28 @@
       "previousSha256": "1cc6c50e2ebf0a36d495ca319ed9140685bb270e742084d01a9f1512a0b4e31a"
     },
     {
+      "currentSha256": "671652b381ce01e9fad827a33e6bbc3eb8b5e8ab333f3a2eb41b7a175be29e39",
+      "edits": [
+        {
+          "current": "\t\t\t\"-I\", \"-X\", \"faulthandler\", \"-c\"\n",
+          "previous": "\t\t\t\"-I\", \"-c\"\n",
+          "start": 2014
+        },
+        {
+          "current": "\t}).catch(error => {\n\t\tconst { stderr, stdout } = error.details ?? {};\n\t\terror.message += ` (mypy: ${file}, target: ${command})\\n${stderr ?? \"\"}${stdout ?? \"\"}`;\n\t\tthrow error;\n",
+          "previous": "",
+          "start": 2335
+        },
+        {
+          "current": "\t\tassert.equal(error.details?.exitCode, 1, error.message);\n",
+          "previous": "",
+          "start": 2770
+        }
+      ],
+      "path": "tests/helpers/python-collection-install.mjs",
+      "previousSha256": "73817c10670888f4b925025671ca7ac6cad1db9287bce683d40784aec357b7f5"
+    },
+    {
       "currentSha256": "111248c4767d0c9f5307f413b3c1c6bd90dc8250376e704ed0eb8c1429c269bb",
       "edits": [
         {
@@ -12757,6 +12980,47 @@
       ],
       "path": "tests/php-wasm-ordinary.test.mjs",
       "previousSha256": "fa47928819f002203c8f49cd63a89ddfdfee7d13039aa53cf8252f6ea9a72146"
+    },
+    {
+      "currentSha256": "bf7083b6e1b0044d4c431c2ec289d84fbd394251a8bd60f68a754647eaf95888",
+      "edits": [
+        {
+          "current": "test(\"Named Python parameters retain one deep alias and give mixed rows their own overload\", () => {\n\tconst ir = collectionReviewedIr();\n\tfor(const name of [\"deep\", \"arrayReverseInt\"])\n\t{\n\t\tconst fn = ir.declarations.find(item => item.id === \"lean:Collections.\" + name);\n\t\tfn.source.extensions[\"lean-lang.org/parameter-names\"] = [\"values\"];\n\t}\n\tconst files = generateCopiedPythonPackage(ir);\n\tfor(const path of [\"lean_collections/__init__.py\", \"lean_collections/__init__.pyi\"])\n\t{\n\t\tconst source = files[path];\n\t\tassert.equal(source.match(/^def deep\\(/gm).length, 1);\n\t\tassert.match(source, /^def deep\\(values: _Array\\d+\\)/m);\n\t\tassert.match(source, /^def array_reverse_int\\(values: list\\[list\\[int\\]\\] \\| list\\[tuple\\[int, \\.\\.\\.\\]\\] \\| _Array\\d+\\)/m);\n\t}\n\tassert.doesNotMatch(files[\"lean_collections/__init__.py\"], /@_overload/);\n\tconst stub = files[\"lean_collections/__init__.pyi\"];\n\tassert.match(stub, /@_overload\\ndef array_reverse_int\\(values: _Array\\d+\\)/);\n\tassert.equal(stub.match(/@_overload/g).length, 2);\n});\n\n",
+          "previous": "",
+          "start": 2020
+        }
+      ],
+      "path": "tests/python-collection-contract.test.mjs",
+      "previousSha256": "71fc55ae8f795ff8958e8590c1483c0cc5055602eb57a80babb85e9302adc8aa"
+    },
+    {
+      "currentSha256": "58bf019570a470ac400d31149ef6ad36658f2b6bbd4ae9878a4f527d7c708d1f",
+      "edits": [
+        {
+          "current": "\tconst stub = files[\"lean_intervals/__init__.pyi\"];\n\tfor(const method of [\"create\", \"try_create\"])\n\t{\n\t\tconst prefix = \"        @_overload\\n        @staticmethod\\n        def \" + method + \"(input_rows: \";\n\t\tassert.ok(stub.includes(prefix + \"_Array\"));\n\t\tassert.ok(stub.includes(prefix + \"list[list[Interval]]\"));\n\t}\n",
+          "previous": "",
+          "start": 4367
+        }
+      ],
+      "path": "tests/python-fin.test.mjs",
+      "previousSha256": "774dd91089811d1aeac8fce1c3e1c9484279586229197a0380232156c38f0a48"
+    },
+    {
+      "currentSha256": "105dbaf236afe97700ce683a1f1aaf7065353d2f7122d3535115857a85b61708",
+      "edits": [
+        {
+          "current": "\t// Include source names like the compiled wheel: these expose keyword\n\t// arguments and the extra list overloads that positional fixtures miss.\n\tconst ir = collectionReviewedIr();\n\tfor(const fn of ir.declarations)\n\t\tif(fn.parameters.length) fn.source.extensions[\"lean-lang.org/parameter-names\"] = fn.parameters.map((_, i) => \"value\" + i);\n\tconst generated = generateCopiedPythonPackage(ir);\n",
+          "previous": "\tconst generated = generateCopiedPythonPackage(collectionReviewedIr());\n",
+          "start": 1276
+        },
+        {
+          "current": "\t\tconst positive = await readFile(\"tests/fixtures/collection-consumers/python-typed.py\", \"utf8\");\n\t\tawait saveLakeFile(root, \"python-typed.py\", positive + \"\\nrows = [[1, 2]]\\napi.array_reverse_int(value0=rows)\\n\");\n\t\tawait saveLakeFile(root, \"python-invalid.py\", await readFile(\"tests/fixtures/collection-consumers/python-invalid.py\", \"utf8\"));\n",
+          "previous": "\t\tfor(const name of [\"python-typed.py\", \"python-invalid.py\"])\n\t\t\tawait saveLakeFile(root, name, await readFile(`tests/fixtures/collection-consumers/${name}`, \"utf8\"));\n",
+          "start": 4280
+        }
+      ],
+      "path": "tests/python-wheel-install.test.mjs",
+      "previousSha256": "b9924f45dc33e8d2fdbdf77d0c55a61abdbaeae4a100024ed248e5605be0169d"
     },
     {
       "currentSha256": "78db8157b5976ce5eff35b3f3e08d42f325a42ffa47b27cd7ccb5befbaa1fbce",
