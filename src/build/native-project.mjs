@@ -67,6 +67,14 @@ export const supportsNativeCallbackRefinementTargets = targets => targets.every(
 	["c", "cpp", "pypi", "cargo", "rubygems", "nuget", "maven", "php-native", "wit-wasi", "cpan"].includes(target));
 
 /**
+ * Host and effect projects validate their public reviews against their own export contract.
+ *
+ * @param config - The inspected export configuration.
+ */
+export const usesNativeEffects = config => Boolean(config.hostImports || config.taskExports
+	|| config.asyncIterators || config.iterators || config.nativeEffects !== undefined);
+
+/**
  * Check a native build request without running any tool: the targets, the project inventory,
  * reviewed inputs, and each target's settings. The locked engine's caller runs this before it
  * dispatches, so a request that cannot build stops with the same code the build would give.
@@ -85,7 +93,7 @@ export const preflightNativeProject = async ({ projectRoot, targets, signal }) =
 	{
 		inventory = await inspectLeanProject(projectRoot, { signal });
 		const config = inventory.configurationRecord.configuration;
-		if(config.hostImports || config.taskExports || config.asyncIterators || config.iterators || config.nativeEffects !== undefined)
+		if(usesNativeEffects(config))
 			return { inventory, ownedGraphs, effects: true };
 		await readNativeReviewedSource(projectRoot, inventory, signal, ownedGraphs);
 	}

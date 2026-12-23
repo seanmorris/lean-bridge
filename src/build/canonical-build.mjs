@@ -49,7 +49,7 @@ import { decodeComponentEngineFailure } from "./component-engine-failure.mjs";
 import { cpanXsPerls } from "./cpan-projection.mjs";
 import { readNativeReviewedSource } from "../analyze/reviewed-owned-source.mjs";
 import { processBuildRunner } from "./process-runner.mjs";
-import { buildNativeProject, preflightNativeProject } from "./native-project.mjs";
+import { buildNativeProject, preflightNativeProject, usesNativeEffects } from "./native-project.mjs";
 import { buildMultiProfileProject } from "./multi-profile-project.mjs";
 import { buildPhpWasmProject } from "./php-wasm-project.mjs";
 import { readVerifiedPhpWasmCompilerInputs } from "../release/php-wasm-compiler-inputs.mjs";
@@ -555,9 +555,9 @@ const preflightReview = async (root, signal, { ownedGraphs = false, singleHostTa
 	try
 	{
 		const inventory = await inspectLeanProject(root, { signal });
-		// Host imports describe application members, not reviewed Lean exports.
-		// Only a single native or PHP-Wasm target has its own host contract reader.
-		if(singleHostTarget && inventory.configurationRecord?.configuration?.hostImports) return;
+		// Single native and PHP-Wasm effect builds check the public review in
+		// their own reader. The pure reader rejects IO resources and capabilities.
+		if(singleHostTarget && usesNativeEffects(inventory.configurationRecord.configuration)) return;
 		await readNativeReviewedSource(root, inventory, signal, ownedGraphs);
 	}
 	catch(error)

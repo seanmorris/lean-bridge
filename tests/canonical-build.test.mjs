@@ -28,6 +28,7 @@ import {
 	selectsNpmEffects,
 } from "../src/build/canonical-build.mjs";
 import { executeComponentEngineRequest } from "../src/build/component-engine.mjs";
+import { buildNativeProject } from "../src/build/native-project.mjs";
 import { phpWasmToolchain } from "../src/build/php-wasm-copied-component.mjs";
 import { verifyLeanInitArchive } from "../src/build/lean-init-sources.mjs";
 import { decodeComponentEngineFailure } from "../src/build/component-engine-failure.mjs";
@@ -190,6 +191,30 @@ test("single-target host contracts reach their own reader rather than the review
     await assert.rejects(build(fixture, target), { code: "invalid-build-backend" }, target);
   await assert.rejects(build("ruby-host-meter", "rubygems", "maven"), { code: "invalid-host-project" });
   await assert.rejects(build("php-host-tasks", "php-native", "php-wasm"), { code: "invalid-host-project" });
+});
+
+test("reviewed synchronous IO keeps its resource configuration and rejects conflicting reviews", async t => {
+  const projectRoot = await mkdtemp(join(tmpdir(), "lean-bridge-reviewed-io-"));
+  t.after(() => rm(projectRoot, { recursive: true, force: true }));
+  const copy = (from, to) => cp(resolve("tests/fixtures", from), join(projectRoot, to));
+  await copy("resource-tasks/lean-toolchain", "lean-toolchain");
+  await copy("resource-tasks/Shared.lean", "Shared.lean");
+  await copy("jvm-sync-resources/Counter.lean", "Counter.lean");
+  const review = "php-io-resources/evidence/binding-ir.json";
+  await copy(review, "public.binding-ir.json");
+  await writeFile(join(projectRoot, "lakefile.toml"), 'name="counter"\nversion="1.0.0"\n[[lean_lib]]\nname="Shared"\n[[lean_lib]]\nname="Counter"\n');
+  await writeFile(join(projectRoot, "lean-bridge.exports.json"), canonicalJson({
+    schemaVersion: 1
+    , modules: ["Counter"]
+    , resources: ["Shared.Badge", "Shared.Ticket"]
+    , nativeEffects: ["filesystem"]
+    , targets: { "php-native": { name: "lean-bridge/counter", version: "1.0.0" } }
+  }));
+  const request = { projectRoot, targets: ["php-native"], outputRoot: join(projectRoot, "out") };
+  await assert.rejects(buildCanonicalProject({ ...request, environment: { LEAN_BRIDGE_BUILD_BACKEND: "stop-after-preflight" } }),
+    { code: "invalid-build-backend" });
+  await copy(review, "another.binding-ir.json");
+  await assert.rejects(buildNativeProject(request), /Expected at most one reviewed public/u);
 });
 
 test("the build policy decides every route before anything runs and never falls back", () => {
