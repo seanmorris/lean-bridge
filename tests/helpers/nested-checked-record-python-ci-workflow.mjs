@@ -7,6 +7,27 @@ import assert from "node:assert/strict";
 import { assertWorkflowRunBudget, workflowRunScalars } from "./native-observation-split.mjs";
 
 /**
+ * Keep the original commit history and only this job's full Python evidence.
+ *
+ * @param lane - Record family in the scheduled workflow name.
+ */
+export const pythonRecordCheckout = lane => `        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/*
+            /docs/evidence/*.json
+            /docs/evidence/*.md
+            /docs/evidence/*.xml
+            /docs/evidence/*/index.json
+            /docs/evidence/${lane}-python-*/
+`;
+
+/**
  * Check the dedicated workflow without weakening the existing consumer matrix.
  *
  * @param source - Complete nested-checked-record-python.yml source.
@@ -35,7 +56,7 @@ export const assertNestedCheckedRecordPythonWorkflow = source => {
 		, "Enforce installed nested checked-record Python acceptance"
 	]);
 	const step = name => source.split("      - name: " + name + "\n")[1].split("      - name: ")[0];
-	assert.equal(step(names[0]), "        uses: actions/checkout@v6\n        with:\n          fetch-depth: 0\n          persist-credentials: false\n");
+	assert.equal(step(names[0]), pythonRecordCheckout("nested-checked-record"));
 	assert.equal(step(names[1]), '        uses: actions/setup-node@v6\n        with:\n          node-version: "22"\n          cache: npm\n');
 	assert.equal(step(names[2]), "        uses: cachix/install-nix-action@v31\n");
 	for(const minor of ["3.11", "3.12"])

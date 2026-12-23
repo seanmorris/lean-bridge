@@ -6,7 +6,19 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { assertNestedCheckedRecordPythonWorkflow } from "./nested-checked-record-python-ci-workflow.mjs";
+import { assertNestedCheckedRecordPythonWorkflow, pythonRecordCheckout } from "./nested-checked-record-python-ci-workflow.mjs";
+
+for(const lane of [
+	"nested-checked-record", "recursive-checked-record"
+	, "checked-record-value-index", "zero-payload-checked-record"
+])
+	test(lane + " Python workflow limits its checkout to the required evidence", async () => {
+		const source = await readFile(".github/workflows/" + lane + "-python.yml", "utf8");
+		const steps = source.split("      - name: ");
+		const checkouts = steps.filter(step => step.includes("uses: actions/checkout@"));
+		assert.equal(checkouts.length, 1);
+		assert.equal(checkouts[0].slice(checkouts[0].indexOf("\n") + 1), pythonRecordCheckout(lane));
+	});
 
 test("nested checked-record Python workflow requires four source/API selections on both floors", async () => {
 	const source = await readFile(".github/workflows/nested-checked-record-python.yml", "utf8");

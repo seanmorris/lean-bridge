@@ -27,6 +27,16 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/docs/evidence/*
+            /docs/evidence/*.json
+            /docs/evidence/*.md
+            /docs/evidence/*.xml
+            /docs/evidence/*/index.json
+            /docs/evidence/nested-checked-record-python-*/
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
