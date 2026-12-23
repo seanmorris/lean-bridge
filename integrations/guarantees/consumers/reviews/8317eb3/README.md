@@ -38,9 +38,12 @@ node --test integrations/guarantees/consumers/reviews/8317eb3/replay.mjs
 ```
 
 The replay compares the recorded build inventories, receipts, builder
-identities, and installed client results. It also checks that changing a
-receipt, removing the second build, or substituting a stale binding makes
-the comparison fail. It doesn't reinstall packages or authenticate who
+identities, and installed client results. It tests what happens when a
+client reports a wrong interval result even though the package is correct.
+It also rejects a changed receipt, a missing second build, and a stale
+binding. A separate checksum covers the full set of JSON observations,
+including tool versions and example identifiers. The replay doesn't
+reinstall packages or authenticate who
 produced the records. To rebuild the packages and run the clients, follow
 [the full comparison instructions](../../README.md#match-all-17-clients-to-two-builds-of-each-package)
 at the reviewed revision.

@@ -1,10 +1,10 @@
 /** @file Check the recorded builds against their receipts and client results, without installing anything. */
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { canonicalJson, sha256 } from "../../../../../src/capsule/node.mjs";
 import { targets as packageTargets } from "../../check-client-sets.mjs";
-import { families, inventoryTarget } from "../../installed-inventory.mjs";
+import { families, inventoryTarget, sourceFor } from "../../installed-inventory.mjs";
 
 const revision = "8317eb30c2c191a180b4953e1c9198fc55fd2543";
 const engine = "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b";
@@ -16,6 +16,14 @@ const targets = {
 	, pypi: "be654668011bcea33f38b2c21066f79bfb6817b99b018d81e8f766ab3784b0e5"
 	, cpan: "a3387df26d7f6a9f1b4237becc4a9656bc9a613a779bca2164a8d9d507f4989a"
 	, cargo: "f806b115e7654243348ff39d052fc627a428b26d23f402ff7ec65ce20e646ad4"
+};
+// Computed from the original offline runs, including tool and example identifiers.
+const observations = {
+	c: "e4afaca581d25c7d99d00eba201c1b5934b0b2594df6feb4e7fc274cee7a4bd2"
+	, cpp: "f27c5152f71bfdd6cff4e81afa90aaf5ada4c7a1697cbc0f694b6bbb10694d39"
+	, pypi: "a7da41300227312554fa5e8841d99a830961862eaf1175bf28551b8972cc8567"
+	, cpan: "4509c4f332ae73686c602ec6ab16a2fb289d2d17257489622e44b08f45c0db79"
+	, cargo: "8d0ea2d299d2fc1166795cd3775e648506af050a85d2bfc984110e706753315a"
 };
 
 const checkPair = ({ report, receipt, builder }, match, identity, control) => {
@@ -111,6 +119,28 @@ for(const [target, digest] of Object.entries(targets))
 				assert.equal(installed.length, 8);
 				for(const row of installed) assert.equal(row.xsInstallMode, "build-xs");
 			}
+	});
+
+	test(target + ": reject an incorrect interval result from the right package", () => {
+		const profile = profiles[0];
+		const key = sourceFor(family, profile, "intervals");
+		const altered = load(key + "-evidence");
+		const row = altered.find(r => r.route === "ordinary"
+			&& (family !== "jvm" || r.language === profile)
+			&& (family !== "ruby" || r.name === "intervals"));
+		if(target === "php-native") row.calls[0].width = "8";
+		else if(target === "php-wasm") row.observation.width = "8";
+		else if(family === "wit") row.checks--;
+		else row.output = "wrong width";
+		const changed = inventoryTarget(name => name === key ? altered : load(name + "-evidence"), family, target);
+		assert.deepEqual(changed.issues.map(issue => issue.label), [profile + "/ordinary/intervals"]);
+	});
+
+	test(target + ": preserve every recorded observation", () => {
+		const dir = "observed/" + target + "/";
+		const files = readdirSync(new URL(dir, import.meta.url));
+		const saved = Object.fromEntries(files.map(file => [file, read(dir + file)]));
+		assert.equal(hash(saved), observations[target]);
 	});
 
 	test(target + ": reject a changed receipt, missing build, or stale client", () => {
