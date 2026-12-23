@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "4088372f2f1d937068745bdc923f172af7c1e4b3",
+  "release": "64b7120ee78e9ca07ab20b5c024c4faef026997d",
   "schemaVersion": 1,
   "updates": [
     {
@@ -624,7 +624,7 @@
       "previousSha256": "85a613a68afbae49108a0064134749245ab8306f6579e904aab9a039b412464a"
     },
     {
-      "currentSha256": "d1efbb8a42563b1c9085bfcab7270d1ba07f985199097c086509f4be86a6e51f",
+      "currentSha256": "324c172600c5d3631a627aa5c9fcb2f77cb189d8b5a14ea43006cc80c9c68df9",
       "edits": [
         {
           "current": "The published gallery packages were built on the host with the local author SDK, so this rebuild selects `LEAN_BRIDGE_BUILD_BACKEND=host` to reproduce them. They are demonstration builds, not release builds, and have not yet been rebuilt in Docker or Nix.\n\n",
@@ -635,23 +635,33 @@
           "current": "export LEAN_BRIDGE_BUILD_BACKEND=host\n",
           "previous": "export LEAN_BRIDGE_BUILD_BACKEND=auto\n",
           "start": 1285
+        },
+        {
+          "current": "against the recorded demos and includes one copy of the shared runtime.\nIt checks that each package and its proof record refer to the same\nLean source. Give the developer the entire folder, including the\n",
+          "previous": "against the recorded demos and includes just one copy of the shared\nruntime. Give the developer the entire folder, including the\n",
+          "start": 3497
         }
       ],
       "path": "demos/packages.md",
       "previousSha256": "66e3201afea3d028d1b6a04a7e82ae2ef5b2ae4fca7a21e0ef45f538deaf5ffe"
     },
     {
-      "currentSha256": "598a1dd27d07547e1fe3459fb841c95b57f667b50ed81d9e7b7c4d54e8827cd3",
+      "currentSha256": "175901ecec40e57eba5eff3668df1321ff5a0bf484a829a780bd1b8e1227d909",
       "edits": [
+        {
+          "current": "The trial also includes the Lean source and proofs. To [read a guarantee](../../integrations/adoption/README.md#read-a-guarantee), start with the question you need answered. For example, `validate_iff` explains why a receipt can balance to the penny and still fail validation.\n\n",
+          "previous": "",
+          "start": 1208
+        },
         {
           "current": "What if the prices differ? The package processes lines in ascending item ID order. After each line, it rounds the remaining coupon down. The [café example](../../integrations/adoption/README.md#try-a-partial-return) shows why that gives a different answer from assigning the extra cent to the largest fractional share.\n\nFor an accepted allocation, the discounts sum to the coupon and each line stays within its eligible price. Store the number of units already returned for each line. A request for two units means two in total, even if one came back yesterday. Retrying an earlier count gives no new credit. Keep payment authorization and storage on the server.\n",
           "previous": "For an accepted allocation, the discounts sum to the coupon and each line stays within its eligible price. The refund bound depends on the application carrying the previous count forward. Keep payment authorization and storage on the server.\n",
-          "start": 1521
+          "start": 1799
         },
         {
           "current": "In YAML, even a list can serve as a key. The [L4YAML pilot](../../integrations/l4yaml/README.md) includes two fixes for writing keys. For example, it writes a list key on one line as `[a, b]: pair` so the reader can tell where the key ends.\n\nBefore returning the output, the wrapper parses it again. It reports an error if the output fails to parse or if a value’s text, the order of entries, or the structure changes. The check ignores tags, anchors, and formatting, so it can’t tell whether another YAML reader will assign the same types. The demo uses fixed examples because this parser lacks the resource limits of the upstream safe API.\n",
           "previous": "The [L4YAML pilot](../../integrations/l4yaml/README.md) compares packages with the original Lean functions on the same inputs, including errors. The demo offers fixed examples because this parser lacks the resource limits of the upstream safe API.\n",
-          "start": 8203
+          "start": 8481
         }
       ],
       "path": "docs/concepts/adoption.md",
@@ -1113,7 +1123,7 @@
       "previousSha256": "a3b1f105e9346b71ae31676643368d673ebd630694c4fd9a0354ca95ee7624b6"
     },
     {
-      "currentSha256": "14816448393dd23abc657bab9959aa05fcb428da4d81ad55afa4b335dfdeb5ff",
+      "currentSha256": "90613511b61b816aa803723987991f6a8739a99436241335637de1527414c664",
       "edits": [
         {
           "current": "Five of seven additional examples exposed a problem with how L4YAML 0.6.0 writes complex keys. A list used as a key could come back as a different data structure. The pilot includes two fixes submitted upstream and checks the output by reading it back. The installed Python and npm packages and the browser bundle passed all seven examples, including a second pass over each result.\n\n",
@@ -1121,29 +1131,64 @@
           "start": 1851
         },
         {
+          "current": "\n",
+          "previous": "",
+          "start": 19055
+        },
+        {
+          "current": "\n",
+          "previous": "",
+          "start": 19480
+        },
+        {
+          "current": "\n",
+          "previous": "",
+          "start": 19890
+        },
+        {
           "current": "For packages built in Docker or Nix, the [Perl installer](consume/perl.md)\ncompiles only the adapter that connects Perl to the compiled Lean library.\nWe’re checking those installations on the same four Perl configurations,\nseparately from packages that include a precompiled adapter.\n\n",
           "previous": "",
-          "start": 20728
+          "start": 20731
         },
         {
-          "current": "The [local review](../integrations/guarantees/consumers/reviews/2026-12-22/README.md) combines packages from different stages of development. For the release review, we still need to build each of the 96 package sets twice from one revision and match all 136 client results to those builds.\n",
+          "current": "\n",
+          "previous": "",
+          "start": 21511
+        },
+        {
+          "current": "\n",
+          "previous": "",
+          "start": 21813
+        },
+        {
+          "current": "\n",
+          "previous": "",
+          "start": 22316
+        },
+        {
+          "current": "You can [read the proofs](../integrations/adoption/README.md#read-a-guarantee) alongside the code that runs in each package. The trial checks that the package receipt and the proof record identify the same implementation.\n\n",
+          "previous": "",
+          "start": 24504
+        },
+        {
+          "current": "The [December 22 review](../integrations/guarantees/consumers/reviews/2026-12-22/README.md) combined packages from different stages of development. For the [December 23 review](../integrations/guarantees/consumers/reviews/8317eb3/README.md), we built all 96 package sets twice from one revision. Each pair produced identical files. All 136 client results matched those builds.\n\nYou can [replay the review](../integrations/guarantees/consumers/reviews/8317eb3/README.md#replay-the-records) with Node.js. For example, the replay checks that the browser worker used the same components as the Node.js client and rejected the same invalid intervals.\n",
           "previous": "The [local review](../integrations/guarantees/consumers/reviews/2026-12-22/README.md) combines packages from different stages of development. Before release, we still need to compare two independent builds of every package from the same revision.\n",
-          "start": 25505
+          "start": 25734
         },
         {
-          "current": "You can now [match installed packages to their build reports](../integrations/guarantees/consumers/README.md#match-all-17-clients-to-two-builds-of-each-package) across all 17 profiles. For example, the check catches a Java client and a Kotlin client using different builds of the same Maven package.\n",
+          "current": "The Perl client initially expected a compiled adapter. The packages included its source instead. After we corrected the installer, all eight packages worked on four Perl configurations without rebuilding the packages.\n\nYou can now [match installed packages to their build reports](../integrations/guarantees/consumers/README.md#match-all-17-clients-to-two-builds-of-each-package) across all 17 profiles. For example, the check catches a Java client and a Kotlin client using different builds of the same Maven package.\n",
           "previous": "For npm, you can [compare two clean builds](../integrations/guarantees/consumers/README.md#check-two-clean-builds-before-installing) and install the archives they produced. That lets you test the same files you reviewed without rebuilding them during installation.\n",
-          "start": 25797
+          "start": 26381
         },
         {
           "current": "### Faster builds in Docker or Nix\n\nBy default, Lean Bridge uses Docker when its daemon is running. Otherwise, it uses [native Nix on x86-64 Linux](lean/setup.md#select-the-build-backend). `lean-bridge publish` builds a package twice from clean checkouts, compares every file, and refuses packages built with locally installed tools.\n\nThe first build still compiles part of the toolchain. An npm package with tasks took about 18 minutes on two cores. We’re testing whether downloading prebuilt tools can shorten that wait. We also need to rebuild the demo gallery’s packages in Docker or Nix.\n\n",
           "previous": "",
-          "start": 26656
+          "start": 27459
         },
         {
           "current": "",
           "previous": "### Reproducible builds\n\nThe release work extends the locked Nix build to more package formats. The planned default will run the pinned build in Docker or use native Nix when Docker is unavailable. A local host build will require an explicit choice. The release check will require independent reproduction of the isolated build, not just a matching label on a receipt.\n\n",
-          "start": 27770
+          "start": 28573
         }
       ],
       "path": "docs/roadmap.md",
@@ -6283,38 +6328,100 @@
       "previousSha256": "474248695a2c62b1ef91576ef94ddb908e4749aa531f185789ccf23ecad7ce87"
     },
     {
-      "currentSha256": "6a4d9baa20a22f8fa0e14d129bc26deeb9a96b28da3320910d23be6ec5fc34c9",
+      "currentSha256": "db7e32cde5de1a40cd7a28b1b2e793993a8ef868681dd84ca9053c4d7962f7ab",
       "edits": [
+        {
+          "current": "## Read a guarantee\n\n`node verify.mjs` prints the claims for each package and lists the\ntheorems by name. To see what a claim means, open the indicated\n`Proof.lean` file in a text editor. Find the theorem name and read the\nstatement before `:= by`. The proof follows it.\n\n| Question | File and theorem | What to look for |\n| --- | --- | --- |\n| Does the entire coupon get used? | `audit/discount/Proof.lean`, `allocation_exact` | If allocation succeeds, the line discounts add up to the coupon. |\n| Is a balanced receipt enough? | Same file, `validate_iff` | The validator accepts exactly the allocation the package computes, including which item gets each cent. |\n| Can a refund exceed the paid amount? | Same file, `refunds_bounded` | The bound assumes a history of accepted returns that carries each updated count forward. Your application has to save it. |\n| Could another assignment use more gates? | `audit/matching/Proof.lean`, `checked_optimal` | If the checker accepts, no valid assignment on the supplied graph is larger. It doesn't check whether you included every available gate. |\n\nFor example, look for `(ok : allocateDiscount o = .ok a)` in\n`allocation_exact`. That's the assumption that order `o` produced\nallocation `a`. The conclusion includes `sum = o.discount`.\nOpen `Discount.lean` alongside the proof to see how the function\ncalculates each line's share.\n\nThe verifier checks the package archives and build inputs against the\nreceipts. It also checks that the implementation and proof files match\nthe recorded Lean check. Changing a file breaks the comparison. This\ndoesn't rerun Lean or authenticate the sender.\n",
+          "previous": "The check compares the archives with the receipts in this project.\nIt detects changed files. It doesn't authenticate the sender.\n",
+          "start": 313
+        },
         {
           "current": "### Try a partial return\n\nTwo lattes cost 450 cents each. Three croissants cost 325 cents each.\nA gift card doesn't qualify for the coupon. Replace the order in\n`discount.mjs` with this one:\n\n```js\nconst order = {\n  currency: \"USD\",\n  discount: 701n,\n  items: [\n    { id: 1, price: 450n, quantity: 2n, eligible: true },\n    { id: 2, price: 325n, quantity: 3n, eligible: true },\n    { id: 3, price: 2500n, quantity: 1n, eligible: false },\n  ],\n};\n```\n\nThe discounts are `[337n, 364n, 0n]`. The calculation visits lines in\nascending ID order and rounds the **remaining coupon** down. After the\nlattes, 975 of the 1,875 eligible cents remain. The croissants get\n`701 × 975 ÷ 1875` rounded down to 364 cents. The lattes get the other\n337 cents, even though the croissants have the larger fractional share.\n\nChange the loop's targets to `[1n, 2n, 2n, 1n]`. The lattes cost 563 cents\nafter the discount. You should see credits of 281, 282, 0, and 0 cents.\n\n- `previous` is the number of units already returned for this line.\n- `target` is the total number you want to have returned, not the number\n  to add. Repeating an old target never undoes a return.\n- Save `returned` as the next `previous`. Credit only `amount`.\n  The `cumulative` field includes earlier credits for this line.\n\nKeep the count with your payment record. The package doesn't save it.\nIf you use JSON, convert bigints to decimal strings before saving and\nuse `BigInt` to read them back.\n\n### Use the package in another project\n\nRun the verification step above first. From your own Node project, set\n`trial` to the absolute path of the unpacked trial folder. Install both\nfiles together so npm can find the runtime without a registry:\n\n```sh\ntrial=/absolute/path/to/pilot\nnpm install --prefix . --offline --ignore-scripts --no-audit --no-fund \\\n  \"$trial\"/packages/lean-bridge-runtime-*.tgz \\\n  \"$trial\"/packages/@lean-gallery-discount-1.0.0.tgz\ncp -n \"$trial/discount.mjs\" ./discount.mjs\nnode discount.mjs\n```\n\n`--prefix .` keeps the install in the current folder, even inside another\nNode project. The runtime loads automatically when you import the library.\n\nUse exactly the fields shown above. Keep names and other store data in\nyour application. The adapter throws a `TypeError` for a missing or extra\nfield, the wrong numeric type, or a negative price or discount. IDs are\nunsigned 32-bit numbers. Use bigints for quantities and money.\n\n| Error result | What to check |\n| --- | --- |\n| `order.invalid` | Use three uppercase currency letters and 1–1,024 lines in strictly increasing ID order. Quantities must be 1–10¹² and prices at most 10³⁰. |\n| `discount.exceeds_eligible_total` | The coupon exceeds the eligible subtotal. The package rejects it instead of reducing it. |\n| `allocation.mismatch` | Check the allocation against the original order, including the currency and every line. |\n| `return.unknown_item` | Use an ID from the allocation. |\n| `return.exceeds_quantity` | Neither return count can exceed the quantity purchased. |\n\n`validateAllocation` returns a boolean instead of an error code. Treat\nresults as read-only. TypeScript's `Readonly` doesn't freeze JavaScript\nobjects at runtime.\n\n### Check a split from your own checkout\n\nKeep your existing calculation. Give `validateAllocation` the original\norder and the split your checkout produced. For example, save this as\n`validate.mjs` and run `node validate.mjs`:\n\n```js\nimport { validateAllocation } from \"@lean-gallery/discount\";\n\nconst order = {\n  currency: \"USD\",\n  discount: 1n,\n  items: [1, 2].map(id => ({ id, price: 1n, quantity: 1n, eligible: true })),\n};\nconst receipt = {\n  currency: \"USD\",\n  lines: [\n    { id: 1, quantity: 1n, discount: 0n, paid: 1n },\n    { id: 2, quantity: 1n, discount: 1n, paid: 0n },\n  ],\n};\nconsole.log(validateAllocation(order, receipt)); // false\n```\n\nBoth items cost one cent. The total is right, but this receipt gives the\ncoupon to item 2. Swap the two lines’ `discount` and `paid` amounts,\nkeeping the IDs in place, and run it again. The result is `true`.\nThe validator recomputes the package’s split and compares every field.\nA disagreement may mean your checkout uses a different rounding rule.\n\n",
           "previous": "",
-          "start": 883
+          "start": 2389
         },
         {
           "current": "### Measure the cost of the comparison\n\nRun `node run.mjs bench` in a fresh Node process. The script uses one\ngenerated order for both implementations and checks that their complete\nresults agree. It reports:\n\n- `importMs`: milliseconds to load the installed reference package.\n- `firstCallMs`: milliseconds for its first allocation after import.\n- `hostUs` and `referenceUs`: microseconds per call for JavaScript and\n  the installed reference, respectively. Each is the median of 31 batches\n  of 100 calls after one warm-up batch.\n\nThe order is already in memory. The reference time includes copying data\nthrough the adapter. Neither time includes reading an order from storage\nor comparing the returned results.\n\n",
           "previous": "",
-          "start": 5564
+          "start": 7070
         },
         {
           "current": "## Do the two packages share memory?\n\nRun `node shared-memory.mjs`. The script starts a fresh Node process for\neach import order. It checks the discount and the gate assignment, then\ncloses the first library and checks that the other still works.\n\nEach snapshot shows the size of the same WebAssembly memory in bytes.\nThe script checks that both libraries use the same memory object. Two\nseparate memories of the same size would fail that check.\n\nOn Node 22.24.0 we saw 17,760,256 bytes (16.94 MiB) after the first\nimport, after both imports, and after 1,000 pairs of calls. That’s the\nsize of the Wasm buffer, not the total memory Node uses. It can grow\nwith a different workload. The script observes the loaders in these\ntwo packages; you don’t need to add it to your application.\n\n",
           "previous": "",
-          "start": 6726
+          "start": 8232
         }
       ],
       "path": "integrations/adoption/README.md",
       "previousSha256": "f126c6b5e20ce043b13b7a1eacb35e6a5e9344b293a435265c03b5f364bd08cd"
     },
     {
-      "currentSha256": "88081bbd9d18608a508d4c1835971496c37fd1d4d1068139af5c9fdd306865a8",
+      "currentSha256": "969194f255e4529e8c1f15d5f538fd648b5ab5533cd03ff9fc0373815f94387f",
       "edits": [
+        {
+          "current": "import { execFileSync } from \"node:child_process\";\nimport { createHash } from \"node:crypto\";\n",
+          "previous": "",
+          "start": 122
+        },
+        {
+          "current": "const audits = {};\nconst { demos } = JSON.parse(await readFile(\"demos/manifest.json\", \"utf8\"));\n",
+          "previous": "",
+          "start": 764
+        },
+        {
+          "current": "\t\tconst auditDir = join(root, \"audit\", name);\n\t\tawait mkdir(auditDir, { recursive: true });\n\t\tconst auditBytes = await readFile(join(demo, \"runtime/proof-audit.json\"));\n\t\tconst audit = JSON.parse(auditBytes);\n\t\tconst entry = demos.find(d => d.slug === \"lean-\" + name);\n\t\tassert.equal(audit.assurance, entry.guarantee);\n\t\tassert.deepEqual(audit.theorems, entry.theorems);\n\t\taudits[name] = createHash(\"sha256\").update(auditBytes).digest(\"hex\");\n\t\tawait writeFile(join(auditDir, \"proof-audit.json\"), auditBytes);\n\t\tconst moduleFile = entry.module + \".lean\";\n\t\tfor(const file of [moduleFile, \"lakefile.toml\", \"lean-toolchain\", \"lean-bridge.exports.json\", \"Proof.lean\"])\n\t\t\tawait copyFile(join(demo, file), join(auditDir, file));\n",
+          "previous": "",
+          "start": 2054
+        },
         {
           "current": "\tfor(const file of [\"README.md\", \"verify.mjs\", \"shared-memory.mjs\"])\n",
           "previous": "\tfor(const file of [\"README.md\", \"verify.mjs\"])\n",
-          "start": 2149
+          "start": 3063
+        },
+        {
+          "current": "\tconst project = { name: \"lean-bridge-adoption-trial\", private: true, type: \"module\", dependencies, receipts, audits };\n",
+          "previous": "\tconst project = { name: \"lean-bridge-adoption-trial\", private: true, type: \"module\", dependencies, receipts };\n",
+          "start": 3251
+        },
+        {
+          "current": "\texecFileSync(process.execPath, [\"verify.mjs\"], { cwd: root, stdio: \"inherit\" });\n",
+          "previous": "",
+          "start": 3458
         }
       ],
       "path": "integrations/adoption/pack.mjs",
       "previousSha256": "a9c35233a0adeaa48e28f25f83ecd8590b6de1f2d8ac3f440d37f9d66e3dd135"
+    },
+    {
+      "currentSha256": "ddae8f5c4c06552ce4a40f14d8e0805451599f44cdbd057a15d32538d321fced",
+      "edits": [
+        {
+          "current": "/** @file Match each package and proof record to the same Lean implementation. */\n",
+          "previous": "/** @file Check the two demo receipts and three local archives before installing. */\n",
+          "start": 0
+        },
+        {
+          "current": "const summaries = [];\n",
+          "previous": "",
+          "start": 365
+        },
+        {
+          "current": "\tconst dir = \"audit/\" + name + \"/\";\n\tconst record = readFileSync(dir + \"proof-audit.json\");\n\tassert.equal(sha256(record), project.audits[name], name + \" proof record changed\");\n\tconst audit = JSON.parse(record);\n\tconst moduleFile = name === \"discount\" ? \"Discount.lean\" : \"Matching.lean\";\n\tconst implementation = readFileSync(dir + moduleFile);\n\tconst proof = readFileSync(dir + \"Proof.lean\");\n\tassert.deepEqual(audit.sourceFiles, {\n\t\t[moduleFile]: { bytes: implementation.length, sha256: sha256(implementation) }\n\t\t, \"Proof.lean\": { bytes: proof.length, sha256: sha256(proof) }\n\t}, name + \" sources differ from the proof record\");\n\n\t// Mirror inspectLeanProject's ordered file hashes. Proof.lean is checked\n\t// separately by Lean and is not an input to the shipped implementation.\n\tconst inputs = [moduleFile, \"lakefile.toml\", \"lean-bridge.exports.json\", \"lean-toolchain\"];\n\tconst tree = inputs.sort((a, b) => a.localeCompare(b, \"en\"))\n\t\t.map(file => sha256(file === moduleFile ? implementation : readFileSync(dir + file)) + \"  \" + file + \"\\n\").join(\"\");\n\tassert.equal(sha256(tree), receipt.source.treeSha256, name + \" build inputs differ from the package receipt\");\n",
+          "previous": "",
+          "start": 654
+        },
+        {
+          "current": "\tsummaries.push(name + \" (\" + audit.checker + \"): \" + audit.assurance,\n\t\t\"  \" + dir + \"Proof.lean: \" + audit.theorems.join(\", \"));\n",
+          "previous": "",
+          "start": 2213
+        },
+        {
+          "current": "console.log(summaries.join(\"\\n\"));\n",
+          "previous": "",
+          "start": 2520
+        }
+      ],
+      "path": "integrations/adoption/verify.mjs",
+      "previousSha256": "2fad74a3af2391124066099d384217d2c6619d32b409130225e27284e57317a1"
     },
     {
       "currentSha256": "f08dd96c0eb0f50b960e52efb98c85a0b6abfe988406d25c1934013d35b2161c",
@@ -6703,6 +6810,23 @@
       ],
       "path": "integrations/guarantees/consumers/npm-gate.mjs",
       "previousSha256": "747b9c00a32c9665926f72074f27beaa513152bde55f338aa66f474a87506832"
+    },
+    {
+      "currentSha256": "dcb644f63f9defded9b40e626086cea5ffdd5349e2a007faaf416554bc31f9a9",
+      "edits": [
+        {
+          "current": "// The original family summary predates these two npm fields. Compare them\n// with the unmodified Node capture from 5b739c3, including for browser clients.\nconst nodeBytes = read(\"observed/node-evidence.json\");\nassert.equal(sha256(nodeBytes), \"dfe609248386aa5d55a6919ada5f7cb843366c721db13d80c61b4447971cf998\");\nconst npmIdentity = (saved, route, name) => {\n\tconst coordinate = [\"borrow\", \"transfer\"].includes(name) ? \"@owned/\" + name : name;\n\tconst { gate, checkedSha256 } = JSON.parse(nodeBytes).evidence.find(row =>\n\t\trow.route === route && row.coordinate === coordinate);\n\treturn { ...saved, gate, checkedSha256 };\n};\n",
+          "previous": "",
+          "start": 519
+        },
+        {
+          "current": "\t\t\tassert.deepEqual(family === \"npm\" ? npmIdentity(saved, route, name) : saved, identity, label);\n",
+          "previous": "\t\t\tassert.deepEqual(saved, identity, label);\n",
+          "start": 3298
+        }
+      ],
+      "path": "integrations/guarantees/consumers/reviews/2026-12-22/replay.mjs",
+      "previousSha256": "5ff15d5b9aa05c2273ab9af5ea8281d09709b211c8f84d79cab067435b197fb2"
     },
     {
       "currentSha256": "6667ba91b1eda9aeab5d17ec70fd8f8e12c891d38f0c88c47e3e656a68d446a5",
