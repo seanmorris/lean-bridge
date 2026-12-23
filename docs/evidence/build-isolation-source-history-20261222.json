@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "a90d6bca993d07bb280b104dcfaaf1b83f06469a",
+  "release": "0c72f62faeb2e74e8426e1ed3c086e07b0801b20",
   "schemaVersion": 1,
   "updates": [
     {
@@ -11114,6 +11114,28 @@
       ],
       "path": "tests/perl-native.test.mjs",
       "previousSha256": "3ea86470511212e9d489657ec13a396d656f168fafbf4e690812abf8271c382c"
+    },
+    {
+      "currentSha256": "b5066eccba8d3b3e42b093084f6853e173f44761f9cc8634927e6014422740d4",
+      "edits": [
+        {
+          "current": "# The checked API reports the named input and nesting as data instead of throwing.\nfor my $case (\n  [\\\\&LeanBridge::PerlRefinements::Checked::try_count_absent, [undef, some(n(0))], 'values/1/some'],\n  [\\\\&LeanBridge::PerlRefinements::Checked::try_empty_rows, some([n(0)]), 'value/some/0'],\n  [\\\\&LeanBridge::PerlRefinements::Checked::try_nested_empty, $rows, 'rows/1/0']\n) {\n  my ($try, $input, $path) = @$case;\n  my ($token, $error) = $try->($input);\n  check(!defined($token) && ref($error) eq 'LeanBridge::PerlRefinements::Checked::Error'\n    && $error->code eq 'validation.fin' && join('/', @{$error->path}) eq $path\n    && defined($error->parameters->{bound}) && $error->parameters->{bound} eq '0', \"checked Fin 0 at $path\");\n}\n",
+          "previous": "",
+          "start": 6777
+        },
+        {
+          "current": "\t\tconst source = await readArchivedSubtypeXs(join(handoff, archive), consumerRoot);\n\t\t// The ordinary API throws. The separate checked API returns structured errors.\n\t\tconst sections = source.split(/^MODULE = LeanBridge::PerlRefinements\\s+PACKAGE = LeanBridge::PerlRefinements::Checked$/mu);\n\t\tassert.equal(sections.length, 2);\n\t\tconst [xs, checkedXs] = sections;\n",
+          "previous": "\t\tconst xs = await readArchivedSubtypeXs(join(handoff, archive), consumerRoot);\n",
+          "start": 13123
+        },
+        {
+          "current": "\t\tfor(const section of [xs, checkedXs])\n\t\t\tassert.equal((section.match(/lean_cstr_to_nat\\(\"0\"\\)/g) ?? []).length, 3);\n",
+          "previous": "\t\tassert.equal((xs.match(/lean_cstr_to_nat\\(\"0\"\\)/g) ?? []).length, 3);\n",
+          "start": 13719
+        }
+      ],
+      "path": "tests/perl-refinements.test.mjs",
+      "previousSha256": "310ba81eef35d41d71ba484e4421d4499a08cd8b7dc1887d87fcc2e3873c1ec0"
     },
     {
       "currentSha256": "c7d1cccdb4ae8d9aa05e9f17f51948f5d0d528a66e1587117feb85587019bf4a",
