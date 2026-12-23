@@ -219,7 +219,9 @@ export const nominalPrimitiveSubtypePerlModelMutations = mode => {
 		, ["changed extractor", model => { model.sourceIdentity.extractorSha256 = "0".repeat(64); }]
 		, ["wrong native word width", model => { assert.equal(model.pointerBits, 64); model.pointerBits = 32; }]
 		, ["changed Perl module", model => {
-			assert.equal(model.moduleName, "LeanBridge::NominalPrimitiveSubtypes"); model.moduleName = "LeanBridge::NominalSubtypes";
+			// Replace a retained module or inject a conflicting one into a shared model.
+			if(Object.hasOwn(model, "moduleName")) assert.equal(model.moduleName, "LeanBridge::NominalPrimitiveSubtypes");
+			model.moduleName = "LeanBridge::NominalSubtypes";
 		}]
 		, ["changed output Fin bound", model => {
 			const tree = output(model); assert.equal(tree.fields.at(-1), "digit");

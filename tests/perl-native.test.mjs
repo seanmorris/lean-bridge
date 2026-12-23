@@ -14,6 +14,7 @@ import { readExportConfiguration } from "../src/analyze/export-configuration.mjs
 import { createMetadataRequest } from "../src/analyze/elaborated-metadata.mjs";
 import { stageCpanPackage, archiveCpanPackage, readVerifiedCpanPackage } from "../src/release/cpan-package.mjs";
 import { compileCpanXsVariant } from "../src/build/perl-xs.mjs";
+import { perlModelView } from "../src/backends/perl/naming.mjs";
 import { installCpanArchive } from "../scripts/test-perl-package-consumer.mjs";
 import { processBuildRunner } from "../src/build/process-runner.mjs";
 import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
@@ -210,8 +211,11 @@ test("native finite specializations reproduce and install concrete Perl APIs", {
 	assert.match(echo.documentation.summary, /🙂 Return the concrete value/);
 	assert.deepEqual(echo.typeParameters, []);
 	assert.deepEqual(echo.assurance, []);
-	assert.equal(model.exports.find(item => item.publicName === "make_word_adder").result.kind, "callback");
-	assert.equal(model.exports.find(item => item.publicName === "make_word_adder").parameters.length, 1);
+	const view = perlModelView(model, context.config.targets.cpan.module);
+	const adder = view.exports.find(item => item.publicName === "make_word_adder");
+	assert.ok(adder, "CPAN projects Sample.makeWordAdder as make_word_adder");
+	assert.equal(adder.result.kind, "callback");
+	assert.equal(adder.parameters.length, 1);
 	const unary = metadata.modules[0].declarations.find(item => item.identity === "Sample.echoUnary").projection;
 	for(const type of [unary.parameters[0].type, unary.result])
 	{
