@@ -149,6 +149,15 @@ node integrations/l4yaml/check.mjs "$work/oracle" "$work/release"
 
 The [comparison](check.mjs) verifies the package-set receipt, installs the local wheel without downloading dependencies, compares the included notice with the pinned LICENSE, and runs [consumer.py](consumer.py) with Python site packages disabled. A separate application only needs the wheel and Python. Use `import lean_yaml_pilot` and call `lean_yaml_pilot.normalize(text)`. The result is an `Ok` or `Err` with a string in `.value`.
 
-The [recorded run](installed.json) used the local native builder on Linux x86-64 and Python 3.11 with glibc 2.39. All 12 Python results matched the upstream indexed parser byte for byte after JSON decoding. The wheel requires glibc 2.38 or newer. It compressed 161,154,404 bytes to 52,154,232 bytes. The shared Lean library accounted for 158,401,256 uncompressed bytes, compared with 2,430,696 for the component. No upstream Lean source tree or compiler was required at the call site.
+We built the [recorded wheel](installed.json) with the locked Nix build in Docker
+and installed it offline on Linux x86-64 with Python 3.11 and glibc 2.41.
+The client needed neither Lean nor the upstream source tree.
 
-That recorded run predates the carried dumper fixes and the round-trip guard. In the native check they change none of the 12 results.
+All 12 original results and ten guide examples matched the upstream indexed
+parser after JSON decoding. For the seven complex keys, the test compares
+the output with the corrected examples in [backport.json](backport.json),
+then parses the output again. All seven results stayed the same on that second pass.
+
+The wheel requires glibc 2.38 or newer. It compressed 161,335,008 bytes to
+50,916,304 bytes. The shared Lean library accounted for 158,401,256
+uncompressed bytes, compared with 2,488,088 for the component.

@@ -48,13 +48,25 @@ const notice = readFileSync(join(oracle, "LICENSE"));
 const licenseSha256 = createHash("sha256").update(notice).digest("hex");
 const notices = join(work, "yaml_pilot-0.1.0.dist-info/licenses/source-notices");
 assert.deepEqual(readFileSync(join(notices, licenseSha256 + ".txt")), notice);
-const actual = JSON.parse(execFileSync("python3", ["-E", "-S", "consumer.py"], {
-	cwd: work, input: JSON.stringify(cases.map(row => row[2])), encoding: "utf8"
+const run = documents => JSON.parse(execFileSync("python3", ["-E", "-S", "consumer.py"], {
+	cwd: work, input: JSON.stringify(documents), encoding: "utf8"
 	, env: { PATH: process.env.PATH }
 }));
+const actual = run(cases.map(row => row[2]));
 assert.deepEqual(actual, expected);
+assert.deepEqual(run(examples), browser.map(([indexed]) => indexed));
+
+// These outputs intentionally differ from the unpatched reference for some keys.
+const { documents } = JSON.parse(readFileSync(new URL("backport.json", import.meta.url)));
+assert.ok(documents.length > 0);
+const keys = run(documents.map(document => document.input));
+assert.deepEqual(keys, documents.map(document => document.pilot));
+const accepted = keys.filter(([tag]) => tag === "ok");
+assert.deepEqual(run(accepted.map(([, text]) => text)), accepted);
 console.log(JSON.stringify({
 	receipt: result.receiptSha256, archive, licenseSha256
 	, cases: cases.length
+	, guideExamples: examples.length
+	, mappingKeys: keys.length
 	, safeDifferences, actual
 }, null, 2));
