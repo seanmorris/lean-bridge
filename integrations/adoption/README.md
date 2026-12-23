@@ -161,6 +161,22 @@ In `matching.mjs`, remove the gate from the proposal's `right` array.
 The assignment still fits, but the checker can no longer certify it as
 optimal. The script stops at the rejected proposal.
 
+## Do the two packages share memory?
+
+Run `node shared-memory.mjs`. The script starts a fresh Node process for
+each import order. It checks the discount and the gate assignment, then
+closes the first library and checks that the other still works.
+
+Each snapshot shows the size of the same WebAssembly memory in bytes.
+The script checks that both libraries use the same memory object. Two
+separate memories of the same size would fail that check.
+
+On Node 22.24.0 we saw 17,760,256 bytes (16.94 MiB) after the first
+import, after both imports, and after 1,000 pairs of calls. That’s the
+size of the Wasm buffer, not the total memory Node uses. It can grow
+with a different workload. The script observes the loaders in these
+two packages; you don’t need to add it to your application.
+
 ## What happened in your project?
 
 Which operation did you try? What did you keep in your own code? Share

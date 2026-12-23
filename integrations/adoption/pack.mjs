@@ -42,7 +42,7 @@ try
 	assert.equal(Object.keys(dependencies).length, 3);
 	for(const file of ["host.mjs", "compare.mjs", "run.mjs", "penny.json"])
 		await copyFile(join("demos/lean-discount/differential", file), join(root, file));
-	for(const file of ["README.md", "verify.mjs"])
+	for(const file of ["README.md", "verify.mjs", "shared-memory.mjs"])
 		await copyFile(new URL(file, import.meta.url), join(root, file));
 	await copyFile("LICENSE", join(root, "LICENSE"));
 	const project = { name: "lean-bridge-adoption-trial", private: true, type: "module", dependencies, receipts };
