@@ -1,5 +1,7 @@
 /** @file Prepare a private, offline Node project from the two demo handoffs. */
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { packageSetReceiptName, readVerifiedPackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
@@ -10,6 +12,8 @@ const root = resolve(destination);
 const packages = join(root, "packages");
 const dependencies = {};
 const receipts = {};
+const audits = {};
+const { demos } = JSON.parse(await readFile("demos/manifest.json", "utf8"));
 await mkdir(root);
 try
 {
@@ -37,6 +41,18 @@ try
 			dependencies[pkg.name] = spec;
 		}
 		await copyFile(receiptPath, join(packages, name + ".json"));
+		const auditDir = join(root, "audit", name);
+		await mkdir(auditDir, { recursive: true });
+		const auditBytes = await readFile(join(demo, "runtime/proof-audit.json"));
+		const audit = JSON.parse(auditBytes);
+		const entry = demos.find(d => d.slug === "lean-" + name);
+		assert.equal(audit.assurance, entry.guarantee);
+		assert.deepEqual(audit.theorems, entry.theorems);
+		audits[name] = createHash("sha256").update(auditBytes).digest("hex");
+		await writeFile(join(auditDir, "proof-audit.json"), auditBytes);
+		const moduleFile = entry.module + ".lean";
+		for(const file of [moduleFile, "lakefile.toml", "lean-toolchain", "lean-bridge.exports.json", "Proof.lean"])
+			await copyFile(join(demo, file), join(auditDir, file));
 		await copyFile(join(demo, "example.mjs"), join(root, name + ".mjs"));
 	}
 	assert.equal(Object.keys(dependencies).length, 3);
@@ -45,8 +61,9 @@ try
 	for(const file of ["README.md", "verify.mjs", "shared-memory.mjs"])
 		await copyFile(new URL(file, import.meta.url), join(root, file));
 	await copyFile("LICENSE", join(root, "LICENSE"));
-	const project = { name: "lean-bridge-adoption-trial", private: true, type: "module", dependencies, receipts };
+	const project = { name: "lean-bridge-adoption-trial", private: true, type: "module", dependencies, receipts, audits };
 	await writeFile(join(root, "package.json"), JSON.stringify(project, null, 2) + "\n");
+	execFileSync(process.execPath, ["verify.mjs"], { cwd: root, stdio: "inherit" });
 }
 catch(error)
 {

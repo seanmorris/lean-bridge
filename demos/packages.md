@@ -45,8 +45,9 @@ node integrations/adoption/pack.mjs build/pilot "$discount" "$matching"
 ```
 
 The output directory must be new. The command verifies both receipts
-against the recorded demos and includes just one copy of the shared
-runtime. Give the developer the entire folder, including the
+against the recorded demos and includes one copy of the shared runtime.
+It checks that each package and its proof record refer to the same
+Lean source. Give the developer the entire folder, including the
 [trial instructions](../integrations/adoption/README.md). They can check
 the files, install offline, and try all three examples with Node.js 22
 and npm. Nothing goes to a registry.

@@ -9,8 +9,30 @@ node verify.mjs
 npm install --offline --ignore-scripts --no-audit --no-fund
 ```
 
-The check compares the archives with the receipts in this project.
-It detects changed files. It doesn't authenticate the sender.
+## Read a guarantee
+
+`node verify.mjs` prints the claims for each package and lists the
+theorems by name. To see what a claim means, open the indicated
+`Proof.lean` file in a text editor. Find the theorem name and read the
+statement before `:= by`. The proof follows it.
+
+| Question | File and theorem | What to look for |
+| --- | --- | --- |
+| Does the entire coupon get used? | `audit/discount/Proof.lean`, `allocation_exact` | If allocation succeeds, the line discounts add up to the coupon. |
+| Is a balanced receipt enough? | Same file, `validate_iff` | The validator accepts exactly the allocation the package computes, including which item gets each cent. |
+| Can a refund exceed the paid amount? | Same file, `refunds_bounded` | The bound assumes a history of accepted returns that carries each updated count forward. Your application has to save it. |
+| Could another assignment use more gates? | `audit/matching/Proof.lean`, `checked_optimal` | If the checker accepts, no valid assignment on the supplied graph is larger. It doesn't check whether you included every available gate. |
+
+For example, look for `(ok : allocateDiscount o = .ok a)` in
+`allocation_exact`. That's the assumption that order `o` produced
+allocation `a`. The conclusion includes `sum = o.discount`.
+Open `Discount.lean` alongside the proof to see how the function
+calculates each line's share.
+
+The verifier checks the package archives and build inputs against the
+receipts. It also checks that the implementation and proof files match
+the recorded Lean check. Changing a file breaks the comparison. This
+doesn't rerun Lean or authenticate the sender.
 
 ## Replace a calculation
 
