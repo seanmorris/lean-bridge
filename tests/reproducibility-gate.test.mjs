@@ -570,6 +570,40 @@ test("manual handoffs select only distinct supported targets at one full revisio
   }
 });
 
+test("manual Wasm handoffs export the prepared runtime or compiler inputs before both builds", async () => {
+  const workflow = await readFile(".github/workflows/reproducible-release.yml", "utf8");
+  const setup = workflow.split("\n  example-handoffs:\n")[1].split("\n        id: pairs\n")[0];
+  const scratch = await mkdtemp(join(tmpdir(), "bridge-example-inputs-"));
+  try
+  {
+    for(const [target, variable, dir, names] of [
+      ["npm", "LEAN_BRIDGE_RUNTIME_ROOT", "build/lean-link-spike/lazy", ["main.mjs", "main.wasm"]]
+      , ["php-wasm", "LEAN_BRIDGE_PHP_INPUTS", "build/example-compiler/php-wasm-compiler-inputs", ["php-wasm-compiler-inputs.json"]]
+    ]) {
+      const step = setup.split("\n      - ").find(part => part.includes(variable + "="));
+      assert.ok(step.includes("if: matrix.target == '" + target + "'"));
+      const check = step.slice(step.indexOf(target === "npm" ? "test -s" : "inputs="));
+      const output = join(scratch, target + "-env");
+      const run = () => execute("bash", ["-eo", "pipefail", "-c", check], {
+        cwd: scratch, env: { GITHUB_ENV: output }
+      });
+      await mkdir(join(scratch, dir), { recursive: true });
+      for(const name of names)
+      {
+        await assert.rejects(run());
+        await assert.rejects(access(output), { code: "ENOENT" });
+        await writeFile(join(scratch, dir, name), "prepared");
+      }
+      await run();
+      assert.equal(await readFile(output, "utf8"), variable + "=" + join(scratch, dir) + "\n");
+    }
+  }
+  finally
+  {
+    await rm(scratch, { recursive: true, force: true });
+  }
+});
+
 test("example archive requires all eight handoffs and restores exact modes and bytes", async () => {
   const workflow = await readFile(".github/workflows/reproducible-release.yml", "utf8");
   const pack = workflow.split("Preserve modes and store duplicate runtimes once\n        run: |\n")[1]

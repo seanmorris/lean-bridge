@@ -174,8 +174,41 @@ jobs:
         run: |
           bash scripts/bootstrap-toolchains.sh
           bash scripts/build-lean-link-spike.sh
+          test -s build/lean-link-spike/lazy/main.mjs
           test -s build/lean-link-spike/lazy/main.wasm
           echo "LEAN_BRIDGE_RUNTIME_ROOT=$PWD/build/lean-link-spike/lazy" >> "$GITHUB_ENV"
+      - name: Bound apt network waits
+        if: matrix.target == 'php-wasm'
+        uses: ./.github/actions/bounded-apt
+        timeout-minutes: 1
+      - name: Install PHP-Wasm build prerequisites
+        if: matrix.target == 'php-wasm'
+        timeout-minutes: 20
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential autoconf automake bison flex gperf libtool re2c cmake pkg-config zstd ripgrep
+          bash scripts/bootstrap-php-wasm-ci.sh --check-prerequisites
+      - name: Prepare the PHP-Wasm runtime and configured headers
+        if: matrix.target == 'php-wasm'
+        timeout-minutes: 100
+        env:
+          LEAN_WASM_RUNTIME_PROFILE: browser
+          LEAN_WASM_RUNTIME_VARIANT: php-wasm-3.1.68
+          LEAN_WASM_ARTIFACT_TARGET: php-wasm-emscripten-3.1.68
+        run: |
+          bash scripts/bootstrap-php-wasm-ci.sh
+          bash scripts/bootstrap-toolchains.sh
+          export LEAN_WASM_EMSDK="$GITHUB_WORKSPACE/.toolchains/emsdk-php-wasm"
+          bash scripts/build-lean-runtime.sh
+          source scripts/env.sh
+          node --input-type=module -e 'import {prepareOwnedPhpWasmRuntime} from "./tests/helpers/owned-php-wasm-runtime.mjs"; await prepareOwnedPhpWasmRuntime("build/example-php");'
+          node scripts/build-php-wasm-compiler-inputs.mjs \
+            --runtime build/example-php/php-wasm-runtime \
+            --php-source build/php-wasm-sdk/php8.4-src \
+            --output build/example-compiler
+          inputs="$PWD/build/example-compiler/php-wasm-compiler-inputs"
+          test -s "$inputs/php-wasm-compiler-inputs.json"
+          echo "LEAN_BRIDGE_PHP_INPUTS=$inputs" >> "$GITHUB_ENV"
       - name: Compare independent builds of all eight handoffs
         id: pairs
         run: |

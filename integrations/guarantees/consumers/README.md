@@ -341,6 +341,11 @@ You can also request a comma-separated list, such as `cpp,cargo`, or
 If you leave both inputs blank, it runs the usual release authorization
 check instead. Pull requests never start the example builds.
 
+The npm job prepares the shared JavaScript runtime. The PHP-Wasm job
+prepares a different runtime and the configured PHP headers. It gives
+both builds the same compiler inputs and records their identity in each
+build report. Neither step runs for native packages.
+
 For each successful target, download the archive within seven days.
 From the candidate checkout, compare its SHA-256 with the build log
 and extract it into a new directory on Linux:
