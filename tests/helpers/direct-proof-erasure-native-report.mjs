@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { validatePackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
-import { directProofErasureModule } from "./direct-proof-erasure-fixture.mjs";
+import { directProofErasureModule, directProofErasurePublicParameter } from "./direct-proof-erasure-fixture.mjs";
 import {
 	checkDirectProofErasureNativeComponentRecords
 	, directProofErasureNativeComponentFactKeys
@@ -147,13 +147,14 @@ export const checkDirectProofErasureNativeRecords = async (read, options) => {
 		, "DirectProofErasure.lean"
 	]) assert.deepEqual(await read(`build-0/${name}`)
 		, await read(`build-1/${name}`), name);
+	const parameter = directProofErasurePublicParameter(await json("build-0/binding-ir.json"), options.route);
 	const patterns = {
 		c: {
-			header: new RegExp(`directprooferasure_status directprooferasure_keep\\(uint32_t ${options.route === "ordinary" ? "arg0" : "value"}, uint32_t \\*out, directprooferasure_error \\*error\\);`, "u")
+			header: new RegExp(`directprooferasure_status directprooferasure_keep\\(uint32_t ${parameter}, uint32_t \\*out, directprooferasure_error \\*error\\);`, "u")
 			, source: "tests/fixtures/direct-proof-erasure-consumers/c.c"
 		}
 		, cpp: {
-			header: new RegExp(`inline uint32_t keep\\(uint32_t ${options.route === "ordinary" ? "arg0" : "value"}\\)`, "u")
+			header: new RegExp(`inline uint32_t keep\\(uint32_t ${parameter}\\)`, "u")
 			, source: "tests/fixtures/direct-proof-erasure-consumers/cpp.cpp"
 		}
 	};

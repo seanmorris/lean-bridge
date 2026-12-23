@@ -18,6 +18,7 @@ import {
 	, directProofErasureKey
 	, directProofErasureModule
 	, directProofErasureProfiles
+	, directProofErasurePublicParameter
 	, directProofErasureReview
 	, directProofErasureTargets
 } from "./helpers/direct-proof-erasure-fixture.mjs";
@@ -81,6 +82,25 @@ test("the independent review exposes one runtime word and two exact erased proof
 	assert.equal(new Set(directProofErasureProfiles).size, 17);
 	assert.deepEqual(Object.keys(directProofErasureTargets).sort()
 		, directProofErasureProfiles);
+});
+
+test("public proof-erasure names do not replace internal adapter slots", () => {
+	for(const route of ["ordinary", "reviewed"])
+	{
+		const document = directProofErasureReview();
+		const declaration = document.declarations[0];
+		const slot = route === "ordinary" ? "arg0" : "value";
+		declaration.parameters[0].name = slot;
+		assert.equal(directProofErasurePublicParameter(document, route), slot);
+		const key = "lean-lang.org/parameter-names";
+		declaration.source.extensions[key] = ["value"];
+		assert.equal(directProofErasurePublicParameter(document, route), "value");
+		for(const invalid of [["arg0"], ["_before", "value", "_after"], [null], []])
+		{
+			declaration.source.extensions[key] = invalid;
+			assert.throws(() => directProofErasurePublicParameter(document, route));
+		}
+	}
 });
 
 test("seventeen consumer profiles collapse to twelve exact package targets", () => {

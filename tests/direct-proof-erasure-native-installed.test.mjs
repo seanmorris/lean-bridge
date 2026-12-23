@@ -156,7 +156,7 @@ for(const route of routes) test(
 			const header = await readFile(join(installed, "include", headerName));
 			assert.doesNotMatch(header.toString()
 				, /(?:\bTrue\b|\bproof\b|_before|_after)/iu);
-			const parameter = route === "ordinary" ? "arg0" : "value";
+			const parameter = "value";
 			const expectedHeader = profile === "c"
 				? new RegExp(`directprooferasure_status directprooferasure_keep\\(uint32_t ${parameter}, uint32_t \\*out, directprooferasure_error \\*error\\);`, "u")
 				: new RegExp(`inline uint32_t keep\\(uint32_t ${parameter}\\)`, "u");
