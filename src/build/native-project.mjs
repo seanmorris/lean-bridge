@@ -39,6 +39,7 @@ import { compileCopiedPythonModel, validateOrdinaryPythonSettings } from "../bac
 import { compileCopiedRustModel, validateOrdinaryCargoSettings } from "../backends/rust/copied-model.mjs";
 import { compileCopiedPhpModel, validateOrdinaryPhpSettings } from "../backends/php/copied-model.mjs";
 import { validatePerlModel } from "../backends/perl/generate.mjs";
+import { cpanModuleName, perlModelView } from "../backends/perl/naming.mjs";
 import { writeNativePackageSet } from "../release/package-set-assembly.mjs";
 
 /**
@@ -66,29 +67,26 @@ export const supportsNativeCallbackRefinementTargets = targets => targets.every(
 	["c", "cpp", "pypi", "cargo", "rubygems", "nuget", "maven", "php-native", "wit-wasi", "cpan"].includes(target));
 
 /**
- * Build Lean once, compile XS per Perl ABI, then archive the checked inputs.
+ * Check a native build request without running any tool: the targets, the project inventory,
+ * reviewed inputs, and each target's settings. The locked engine's caller runs this before it
+ * dispatches, so a request that cannot build stops with the same code the build would give.
  *
- * @param root0 - Named inputs for this native build or packaging operation.
- * @param root0.projectRoot - Ordinary Lean project root to compile without modifying source.
- * @param root0.outputRoot - New output directory; existing output must not be overwritten.
- * @param root0.environment - Explicit environment passed to build subprocesses.
- * @param root0.targets - Native package targets supported by the installed projections.
- * @param root0.signal - Optional cancellation signal for child build processes.
- * @param root0.onProgress - Optional callback receiving build progress messages.
- * @param root0.lakeSnapshot - Shared immutable capture for a multi-profile build.
+ * @param root0 - The project and targets to check.
+ * @param root0.projectRoot - Lean project to inspect.
+ * @param root0.targets - Targets the build would produce, from the ten native ones.
+ * @param root0.signal - Optional abort signal.
  */
-export async function buildNativeProject({ projectRoot, outputRoot, environment = process.env, targets = ["cpan"], signal, onProgress, lakeSnapshot })
-{
+export const preflightNativeProject = async ({ projectRoot, targets, signal }) => {
 	if(!Array.isArray(targets) || !targets.length || new Set(targets).size !== targets.length || targets.some(target => !["cpan", "c", "cpp", "nuget", "maven", "rubygems", "wit-wasi", "pypi", "cargo", "php-native"].includes(target)))
 		throw new CanonicalBuildError("unsupported-native-targets", "Ordinary native builds support c, cpp, nuget, maven, rubygems, wit-wasi, pypi, cargo, php-native, and cpan targets");
 	const ownedGraphs = targets.every(target => ["c", "cpp", "cargo", "pypi", "rubygems", "nuget", "maven", "cpan", "php-native", "wit-wasi"].includes(target));
+	let inventory;
 	try
 	{
-		const inventory = await inspectLeanProject(projectRoot, { signal });
+		inventory = await inspectLeanProject(projectRoot, { signal });
 		const config = inventory.configurationRecord.configuration;
 		if(config.hostImports || config.taskExports || config.asyncIterators || config.iterators || config.nativeEffects !== undefined)
-			return await buildHostProject({ projectRoot, outputRoot, targets
-				, environment, signal, onProgress, lakeSnapshot, inventory });
+			return { inventory, ownedGraphs, effects: true };
 		await readNativeReviewedSource(projectRoot, inventory, signal, ownedGraphs);
 	}
 	catch(error)
@@ -113,12 +111,45 @@ export async function buildNativeProject({ projectRoot, outputRoot, environment 
 		else if(target === "php-native") validateOrdinaryPhpSettings(config.targets?.[target]);
 		else if(target !== "cpan") validateNativeCSettings(config.targets?.[target]);
 	}
-	const cTargets = targets.filter(target => target !== "cpan");
 	const withoutHostCallbacks = targets.includes("wit-wasi")
 		&& config.targets?.["wit-wasi"]?.hostCallbacks === false;
 	if(withoutHostCallbacks && targets.length !== 1)
 		throw new CanonicalBuildError("incompatible-native-targets"
 			, "A WIT/WASI release with hostCallbacks disabled must be built as its own target");
+	return { inventory, record, ownedGraphs, effects: false, withoutHostCallbacks };
+};
+
+/**
+ * Build Lean once, compile XS per Perl ABI, then archive the checked inputs.
+ *
+ * @param root0 - Named inputs for this native build or packaging operation.
+ * @param root0.projectRoot - Ordinary Lean project root to compile without modifying source.
+ * @param root0.outputRoot - New output directory; existing output must not be overwritten.
+ * @param root0.environment - Explicit environment passed to build subprocesses.
+ * @param root0.targets - Native package targets supported by the installed projections.
+ * @param root0.signal - Optional cancellation signal for child build processes.
+ * @param root0.onProgress - Optional callback receiving build progress messages.
+ * @param root0.lakeSnapshot - Shared immutable capture for a multi-profile build.
+ */
+export async function buildNativeProject({ projectRoot, outputRoot, environment = process.env, targets = ["cpan"], signal, onProgress, lakeSnapshot })
+{
+	const checked = await preflightNativeProject({ projectRoot, targets, signal });
+	if(checked.effects)
+	{
+		return await buildHostProject({
+			projectRoot
+			, outputRoot
+			, targets
+			, environment
+			, signal
+			, onProgress
+			, lakeSnapshot
+			, inventory: checked.inventory
+		});
+	}
+	const { record, ownedGraphs, withoutHostCallbacks } = checked;
+	const config = record.configuration;
+	const cTargets = targets.filter(target => target !== "cpan");
 	const project = resolve(projectRoot), output = resolve(outputRoot ?? join(project, targets.length === 1 && targets[0] === "cpan" ? "build/lean-bridge-perl" : "build/lean-bridge-native"));
 	if(output === project || project.startsWith(`${output}/`)) throw new CanonicalBuildError("invalid-output-root", "Native output cannot replace the source project");
 	try
@@ -169,8 +200,8 @@ export async function buildNativeProject({ projectRoot, outputRoot, environment 
 					return;
 				}
 				if(model.copiedGraph)
-				{ compileNativeGraphProjection(model.bindingIr, targets, model.moduleName); return; }
-				if(targets.includes("cpan")) validatePerlModel(model);
+				{ compileNativeGraphProjection(model.bindingIr, targets, model.moduleName ?? (targets.includes("cpan") ? cpanModuleName(config.targets?.cpan, model.component) : undefined)); return; }
+				if(targets.includes("cpan")) validatePerlModel(perlModelView(model, cpanModuleName(config.targets?.cpan, model.component)));
 				if(!cTargets.length) return;
 				const cSurface = compilePrimitiveCSurface(model.bindingIr, { structuredCallables: cTargets.every(target => ["c", "cpp", "cargo", "pypi", "rubygems", "nuget", "maven", "php-native", "wit-wasi"].includes(target)), variants: cTargets.every(target => ["c", "cpp", "pypi", "cargo", "nuget", "maven", "rubygems", "php-native", "wit-wasi"].includes(target)), lists: cTargets.every(target => ["c", "cpp", "pypi", "cargo", "nuget", "maven", "rubygems", "php-native", "wit-wasi"].includes(target)), compounds: cTargets.every(target => ["c", "cpp", "pypi", "cargo", "nuget", "maven", "rubygems", "php-native", "wit-wasi"].includes(target)), callables: cTargets.every(target => ["c", "cpp", "pypi", "rubygems", "cargo", "nuget", "maven", "php-native", "wit-wasi"].includes(target)) });
 				if(targets.includes("c")) validateGmpSurface(cSurface);

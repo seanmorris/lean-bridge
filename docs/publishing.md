@@ -117,7 +117,9 @@ Check the library's proofs and application API, build into a new output director
 
 Choose package coordinates and destinations you control before creating the candidate. Alpha and Workshop names identify examples, not namespaces you may publish as your own. Do not rename or edit an approved archive to change its identity.
 
-The npm [local handoff](publish/local-handoff.md) reproduces the source build and writes archives plus a receipt. The [Perl guide](publish/cpan.md) documents its native build, two-build comparison, ABI matrix, and CPAN archives. Repository fixture builds and the universal reproducibility gate belong to [Contributing](contributing/testing.md).
+The npm [local handoff](publish/local-handoff.md) reproduces the source build and writes archives plus a receipt. The [Perl guide](publish/cpan.md) documents its native build, two-build comparison, ABI matrix, and CPAN archives.
+
+For targets other than npm, and for npm packages with [synchronous IO, host imports](publish/npm.md#export-synchronous-lean-io), [threaded tasks, or async iterators](publish/npm.md#build-a-threaded-npm-handoff), `lean-bridge publish --project . --target pypi --dry-run --output <new directory>` (name each target with its own `--target`) builds the package set twice from clean checkouts in Docker or Nix, verifies each package-set receipt, and compares every output file. When they match, it writes the archives under `release/`, the comparison under `evidence/reproducibility.json`, and `release-authorization.json`, which binds the archive hashes to both builds and records how each one ran. For npm packages with effects, it also records the SHA-256 of the shared JavaScript runtime each build embedded; the two must match. Lean Bridge uploads nothing for these ecosystems: publish the authorized archives with each ecosystem's own tool. A host build, or any byte difference, stops the dry run without an authorization. Repository fixture builds and the universal reproducibility gate belong to [Contributing](contributing/testing.md).
 
 ### Reuse checked GMP in native resource packages
 

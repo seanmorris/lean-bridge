@@ -12,12 +12,14 @@ import { verificationHandler } from "./verify.mjs";
 import { analyzeCompilerProject } from "../analyze/compiler-analysis.mjs";
 import { AnalysisOutputError, writeAnalysisOutput } from "../analyze/output.mjs";
 import { evaluateAnalysisPolicy } from "../analyze/policy.mjs";
-import { buildCanonicalProject, CanonicalBuildError } from "../build/canonical-build.mjs";
+import { buildCanonicalProject, CanonicalBuildError, selectsNpmEffects } from "../build/canonical-build.mjs";
+import { firstCompilerReason } from "../build/component-engine-failure.mjs";
 import {
 	ReproducibilityGateError,
 	runReproducibilityGate,
 } from "../release/reproducibility-gate.mjs";
 import { runComponentReproducibilityGate } from "../release/component-reproducibility-gate.mjs";
+import { runPackageSetReproducibilityGate } from "../release/package-set-reproducibility-gate.mjs";
 import {
 	PublishManifestError,
 	verifyPublishManifest,
@@ -60,10 +62,16 @@ const deferred = (command, node) => ({
 });
 
 const installedEngineRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const runSelectedReproducibilityGate = options =>
-	resolve(options.projectRoot) === installedEngineRoot
-		? runReproducibilityGate(options)
-		: runComponentReproducibilityGate({ ...options, engineRoot: installedEngineRoot });
+// The reference release, npm components (published through its adapter), or any other package
+// set, npm packages with effects included (a checked handoff: Lean Bridge authorizes the bytes
+// and the author uploads them).
+const runSelectedReproducibilityGate = async options => {
+	const project = resolve(options.projectRoot ?? process.cwd());
+	if(project === installedEngineRoot) return runReproducibilityGate(options);
+	if((options.targets ?? []).some(target => target !== "npm") || await selectsNpmEffects({ projectRoot: project, signal: options.signal }))
+		return runPackageSetReproducibilityGate(options);
+	return runComponentReproducibilityGate({ ...options, engineRoot: installedEngineRoot });
+};
 
 const portablePolicyPath = (project, path) => path === null
 	? null
@@ -95,6 +103,8 @@ const policyDiagnostics = report => {
 
 const blockedBuildCodes = new Set([
 	"build-tools-unavailable", "docker-unavailable", "nix-unavailable"
+	, "host-build-unsupported", "isolated-build-unavailable"
+	, "nix-system-unsupported", "host-tool-unavailable"
 	, "cache-directory-unsupported"
 	, "php-wasm-toolchain-unavailable"
 	, "reviewed-ir-build-unsupported"
@@ -119,10 +129,20 @@ const internalBuildCodes = new Set([
 const dependencyDownloadFailure = error => /(?:cannot|could not|failed to|unable to) (?:download|fetch)|could not resolve host|connection (?:reset|timed out)|http server.*cannot resume/i
 	.test(JSON.stringify(error.details ?? {}));
 
+// A compiler failure built on this machine still carries the compiler's output; name its first
+// error, as an engine's decoded message already does.
+const compilerReason = error => {
+	const context = error.details?.compilerDetails;
+	const text = [context?.stderr, context?.stdout].filter(item => typeof item === "string" && item.trim()).join("\n");
+	const reason = firstCompilerReason(text);
+	return reason && !error.message.includes(reason) ? reason : null;
+};
+
 const publicBuildDiagnostic = error => {
 	if(!internalBuildCodes.has(error.code))
 	{
-		return diagnostic({ code: error.code, message: error.message, hint: error.hint });
+		const reason = compilerReason(error);
+		return diagnostic({ code: error.code, message: reason ? `${error.message}: ${reason}` : error.message, hint: error.hint });
 	}
 	if(error.code === "build-timeout")
 	{
@@ -582,7 +602,7 @@ export const createCliHandlers = ({
 			});
 			signal?.throwIfAborted();
 			emitProgress?.({ phase: "reproducibility", state: "completed", message: "Release candidate is reproducible and authorized" });
-			if(result.kind === "lean-bridge-component-reproducibility-gate")
+			if(["lean-bridge-component-reproducibility-gate", "lean-bridge-package-set-reproducibility-gate"].includes(result.kind))
 			{
 				return {
 					status: "ok"
@@ -628,6 +648,11 @@ export const createCliHandlers = ({
 				, "build-tools-unavailable"
 				, "docker-unavailable"
 				, "nix-unavailable"
+				, "host-build-unsupported"
+				, "isolated-build-unavailable"
+				, "nix-system-unsupported"
+				, "host-tool-unavailable"
+				, "host-build-not-publishable"
 				, "reproducibility-cache-directory-unsupported"
 				, "cache-directory-unsupported"
 				, "unknown-package-target", "package-target-ineligible"

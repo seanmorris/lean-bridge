@@ -203,6 +203,33 @@ const initialReport = createdAt => ({
 	, failure: null
 });
 
+const hostPublicationHint = "Unset LEAN_BRIDGE_BUILD_BACKEND, or set it to auto, docker, or nix, and run the dry run again. Host builds stay available for local work.";
+
+/**
+ * Publication accepts only packages built in Docker or Nix. The build decides its mode before it
+ * compiles anything; a recorded identity, when the build writes one, must agree. A host build, or
+ * one that reports no mode, stops before anything is compared or authorized.
+ *
+ * @param result - One clean build's result, with its builder record.
+ * @param name - The build's name in the report, A or B.
+ */
+export const assertPublishableBuild = (result, name) => {
+	const builder = result?.builder;
+	if(builder?.mode !== "isolated" || (builder.identity && builder.identity.mode !== "isolated"))
+		fail("host-build-not-publishable", `Clean build ${name} was not built in Docker or Nix, so it cannot be published`, { hint: hostPublicationHint });
+};
+
+/**
+ * An explicit host backend is refused before any checkout, build, or output exists, so a dry run
+ * never spends a host build it would refuse to publish.
+ *
+ * @param environment - The environment the clean builds would read.
+ */
+export const refuseHostPublication = environment => {
+	if(environment?.LEAN_BRIDGE_BUILD_BACKEND === "host")
+		fail("host-build-not-publishable", "LEAN_BRIDGE_BUILD_BACKEND=host builds for local work only, so it cannot be published", { hint: hostPublicationHint });
+};
+
 /**
  * Runs component reproducibility gate and returns a structured result suitable for the deterministic release and independent-verification pipeline.
  *
@@ -250,6 +277,7 @@ export const runComponentReproducibilityGate = async ({
 			hint: "Remove --cache-directory and run the dry run again."
 		});
 	}
+	refuseHostPublication(environment);
 	const output = await outputAbsent({
 		projectRoot: project
 		, outputRoot: outputRoot ?? join(project, "build", "lean-bridge-dry-run")
@@ -285,6 +313,7 @@ export const runComponentReproducibilityGate = async ({
 				, signal
 				, ...(prepared.lakeSnapshot ? { lakeSnapshot: prepared.lakeSnapshot } : {})
 			});
+			assertPublishableBuild(result, name);
 			const owned = result.profile === javascriptWasmOwnedProfile;
 			let packages, receipt, inventory;
 			if(owned)
@@ -314,6 +343,8 @@ export const runComponentReproducibilityGate = async ({
 			name: item.name
 			, backend: item.result.backend
 			, engineIdentitySha256: item.result.engineIdentitySha256
+			// How the build ran: decided before it compiled, and bound into the authorization.
+			, builder: { mode: item.result.builder.mode, transport: item.result.builder.run?.transport ?? null }
 			, componentIdentitySha256: item.packages.report.componentIdentitySha256
 			, receiptSha256: item.receipt.receiptSha256
 			, artifacts: item.inventory.size

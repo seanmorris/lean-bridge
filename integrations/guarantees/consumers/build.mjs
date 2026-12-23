@@ -5,6 +5,8 @@ import { join, resolve } from "node:path";
 import { buildCanonicalProject } from "../../../src/build/canonical-build.mjs";
 import { canonicalJson } from "../../../src/capsule/node.mjs";
 import { runComponentReproducibilityGate } from "../../../src/release/component-reproducibility-gate.mjs";
+import { runPackageSetReproducibilityGate } from "../../../src/release/package-set-reproducibility-gate.mjs";
+import { verifyPackageGate } from "./package-gate.mjs";
 import { bridgeRevision, withFixtureSource } from "./fixture-source.mjs";
 import { verifyNpmGate } from "./npm-gate.mjs";
 import { saveLakeFile } from "../../../tests/helpers/lake-workspace.mjs";
@@ -50,10 +52,13 @@ const read = async path => JSON.parse(await readFile(path, "utf8"));
 const examples = ["cpp", "nuget"].includes(target) ? ["intervals", "capacity", "parties"] : ["intervals", "callbacksubtypes", ...Object.keys(owned)];
 const handoff = process.argv[4] === "--handoff-only";
 const reproduce = process.argv[4] === "--reproduce";
-if(reproduce && (target !== "npm" || !["docker", "nix"].includes(process.env.LEAN_BRIDGE_BUILD_BACKEND)))
-	throw new TypeError("Use --reproduce with npm and an explicit docker or nix build backend");
+if(reproduce && !["docker", "nix"].includes(process.env.LEAN_BRIDGE_BUILD_BACKEND))
+	throw new TypeError("Use --reproduce with an explicit docker or nix build backend");
+const primary = ["intervals", "callbacksubtypes", ...Object.keys(owned)];
 const names = process.argv.slice(handoff || reproduce ? 5 : 4);
-const selected = names.length || handoff ? names : examples;
+const selected = names.length || handoff ? names : reproduce ? primary : examples;
+if(reproduce && selected.some(name => !primary.includes(name)))
+	throw new TypeError("Choose a reproducibility example: " + primary.join(", "));
 if(handoff && (!["cargo", "c"].includes(target) || !selected.length))
 	throw new TypeError("Use --handoff-only with cargo or c and explicit examples");
 const supported = [...examples];
@@ -460,9 +465,11 @@ for(const route of ["ordinary", "reviewed"])
 		console.log("Building", route, name);
 		if(reproduce)
 		{
+			const run = target === "npm" ? runComponentReproducibilityGate : runPackageSetReproducibilityGate;
+			const verify = target === "npm" ? verifyNpmGate : verifyPackageGate;
 			await withFixtureSource({ projectRoot, revision, route, name, target }, source =>
-				runComponentReproducibilityGate({ projectRoot: source, outputRoot: base, targets: [target] }));
-			await verifyNpmGate({ root, revision, route, name });
+				run({ projectRoot: source, outputRoot: base, targets: [target] }));
+			await verify({ root, revision, route, name, target });
 		}
 		else if(!handoff) await buildCanonicalProject({ projectRoot, outputRoot, targets: [target] });
 		else

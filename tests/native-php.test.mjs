@@ -23,7 +23,7 @@ import { brickMathRepository } from "./helpers/brick-math.mjs";
 const enabled = process.env.LEAN_BRIDGE_NATIVE_PHP_TEST === "1";
 const leanPrefix = process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(process.cwd(), ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
 const php = process.env.LEAN_BRIDGE_PHP ?? "php", composer = process.env.LEAN_BRIDGE_COMPOSER ?? "composer";
-const environment = { ...process.env, LEAN_BRIDGE_LEAN_PREFIX: leanPrefix, LEAN_BRIDGE_PERLS: '["/must/not/invoke/perl"]' };
+const environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: process.env.LEAN_BRIDGE_BUILD_BACKEND ?? "host", LEAN_BRIDGE_LEAN_PREFIX: leanPrefix, LEAN_BRIDGE_PERLS: '["/must/not/invoke/perl"]' };
 const run = (command, args, cwd, env = environment) => processBuildRunner.capture({ command, args, cwd, env });
 const phpArgs = ["-n", "-d", "extension=ffi", "-d", "ffi.enable=1", "-d", "memory_limit=512M"];
 const synthetic = () => createNativeModel({ ...nativeMetadataFixture(), component: { id: "example@1.0.0", name: "example", version: "1.0.0" } }).bindingIr;

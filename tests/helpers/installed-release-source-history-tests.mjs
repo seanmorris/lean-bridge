@@ -12,13 +12,34 @@ import test from "node:test";
 import { installedReleaseStyle } from "../../scripts/lib/installed-release-style.mjs";
 import { resolveDotnetHost, runNativeTool } from "./native-effect-consumers.mjs";
 import { beforeFinRefinementSource, finRefinementNormalizationPaths } from "./fin-refinement-source-history.mjs";
-import { beforeInstalledReleaseSource, installedReleaseHistoryPath, nativeCiHistoryPath, replayHistoryPath } from "./installed-release-source-history.mjs";
+import { beforeInstalledReleaseSource, buildIsolationHistoryPath, installedReleaseHistoryPath, nativeCiHistoryPath, replayHistoryPath } from "./installed-release-source-history.mjs";
 import { sha256, withInventoryDigest } from "./source-history-digest.mjs";
 
 const history = JSON.parse(await readFile(installedReleaseHistoryPath, "utf8"));
-// Rewind only recognized later edits before checking an intermediate revision.
+// A file as an older layer left it: newer recorded edits, such as #2511's, are rewound first.
 const asRecorded = async (path, digest) => beforeInstalledReleaseSource(path, await readFile(path, "utf8"), digest);
 
+test("the build isolation ledger rewinds exactly its recorded edits and the base edit it found unrecorded", async () => {
+	const { baseline, release, updates } = JSON.parse(await readFile(buildIsolationHistoryPath, "utf8"));
+	assert.match(baseline, /^[a-f0-9]{40}$/u);
+	assert.match(release, /^[a-f0-9]{40}$/u);
+	const newest = new Map();
+	for(const update of updates) if(!newest.has(update.path)) newest.set(update.path, update);
+	assert.ok(newest.size > 0);
+	for(const [path, { currentSha256, previousSha256 }] of newest)
+	{
+		const live = await readFile(path, "utf8");
+		assert.equal(sha256(live), currentSha256, path);
+		assert.equal(sha256(beforeInstalledReleaseSource(path, live, previousSha256)), previousSha256, path);
+		const drift = live + "\n";
+		assert.equal(beforeInstalledReleaseSource(path, drift, previousSha256), drift, path);
+		assert.ok(finRefinementNormalizationPaths.includes(path), path);
+	}
+	// The setup guide changed on the base without a ledger; both transitions join the older chain.
+	const setup = updates.filter(update => update.path === "docs/lean/setup.md");
+	assert.equal(setup.length, 2);
+	assert.equal(setup[0].previousSha256, setup[1].currentSha256);
+});
 test("CI scope, timeout, and shared input replay accepts only the recorded changes", async () => {
 	const { updates } = JSON.parse(await readFile(nativeCiHistoryPath, "utf8"));
 	const failures = [];
@@ -200,7 +221,7 @@ test("pre-Fin graph readers can reverse release-only changes before applying the
 		, "tests/helpers/python-wheel-install.mjs"
 	]) {
 		const chain = history.updates.filter(row => row.path === path);
-		const source = await readFile(path, "utf8");
+		const source = await asRecorded(path, chain[0].currentSha256);
 		assert.equal(sha256(source), chain[0].currentSha256, path);
 		assert.equal(sha256(beforeFinRefinementSource(path, source)), chain.at(-1).previousSha256, path);
 		assert.equal(beforeFinRefinementSource(path, source, sha256(source)), source, path);

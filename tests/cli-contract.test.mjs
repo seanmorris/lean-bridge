@@ -397,6 +397,26 @@ test("build failures stay package-oriented at the public CLI boundary", async ()
   assert.doesNotMatch(outcome.stdout, /docker|nix|flake|image|stderr/i);
 });
 
+test("a Lean source error names the module and the compiler's first error", async () => {
+  const stdout = "Meter.lean:2:8: warning: unused variable `b`\n"
+    + "Meter.lean:4:38: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  HAppend String Nat ?m.3\n";
+  const hint = "Fix the Lean error, then build again. `lake build` in the project shows the full compiler output.";
+  const details = { module: "Meter", cause: "lean exited with status 1", compilerDetails: { stderr: "", stdout } };
+  const compiled = new CanonicalBuildError("lean-component-compile-failed", "Lean failed to compile Meter", { hint, details });
+  const decoded = new CanonicalBuildError("lean-component-compile-failed", `Lean failed to compile Meter: ${stdout.split("\n")[1]}`, { details: { engine: {} } });
+  for(const error of [compiled, decoded])
+  {
+    const handlers = createCliHandlers({ build: async () => { throw error; } });
+    const outcome = await runCli({ argv: ["build", "--json"], cwd: "/workspace", environment: {}, handlers });
+    const [found] = outcome.response.diagnostics;
+    assert.equal(outcome.response.status, "failed");
+    assert.equal(found.code, "lean-component-compile-failed");
+    // The same message whether the host compiled the module or an engine's decoded line said so.
+    assert.equal(found.message, "Lean failed to compile Meter: Meter.lean:4:38: error(lean.synthInstanceFailed): failed to synthesize instance of type class");
+    if(error === compiled) assert.match(found.hint, /lake build/);
+  }
+});
+
 test("dependency download failures provide a safe and actionable package diagnostic", async () => {
   const handlers = createCliHandlers({
     build: async () => {

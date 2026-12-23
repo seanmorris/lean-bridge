@@ -10,6 +10,7 @@ import { javaScriptIOProfile, javaScriptHostProfile, assertJavaScriptIOConfigura
 import { compileJavaScriptHostComponent } from "./javascript-wasm-host-component.mjs";
 import { writeCombinedPackageSet } from "../release/package-set-assembly.mjs";
 import { CanonicalBuildError } from "./build-error.mjs";
+import { resolveBuildPolicy } from "./canonical-build.mjs";
 import { openHostProjectSource } from "./host-project-source.mjs";
 import { compileJavaScriptIOComponent } from "./javascript-wasm-io-component.mjs";
 import { prepareHostJavaScriptCompiler } from "./javascript-wasm-owned-project.mjs";
@@ -26,7 +27,8 @@ const absent = async path => {
 /**
  * Compile fresh Lean modules with the selected author SDK, then verify the source again before promoting the handoff.
  *
- * @param options - Canonical build options and observed export configuration.
+ * @param options - Canonical build options and observed export configuration. `options.policy` is the
+ * request's build decision; without it the environment decides, and only `host` is accepted.
  */
 export const buildJavaScriptIOProject = async options => {
 	const {engineRoot, environment, runner, cache, signal, lakeSnapshot, onProgress, record, threaded=false, phpWasm=false} = options;
@@ -37,8 +39,10 @@ export const buildJavaScriptIOProject = async options => {
 	try
 	{
 		(phpWasm?(threaded?assertPhpWasmTaskConfiguration:assertPhpWasmSyncHostConfiguration):threaded ? assertJavaScriptTaskConfiguration : assertJavaScriptIOConfiguration)(record.configuration);
-		if(environment.LEAN_BRIDGE_BUILD_BACKEND !== undefined && environment.LEAN_BRIDGE_BUILD_BACKEND !== "auto")
-			throw new CanonicalBuildError("unsupported-build-backend", "In-memory npm exports require the pinned local author SDK; an explicit isolated backend cannot fall back to it");
+		// No Docker or Nix build exists for this route yet, so only an explicit host request reaches the author SDK.
+		const policy = options.policy ?? resolveBuildPolicy({ environment, routes: [phpWasm ? "php-wasm" : "npm-effects"] });
+		if(policy.mode !== "host")
+			throw new CanonicalBuildError("isolated-build-unavailable", "In-memory npm exports cannot be built in Docker or Nix yet");
 		if(!cache || !["use", "refresh", "off"].includes(cache.policy)) throw new CanonicalBuildError("invalid-cache-policy", "Expected use, refresh or off");
 		if(cache.directory !== null && cache.directory !== undefined) throw new CanonicalBuildError("cache-directory-unsupported", "In-memory npm builds compile fresh; a custom cache is not supported");
 		if(output === project || project.startsWith(output + "/")) throw new CanonicalBuildError("invalid-output-root", "Output cannot replace the source project");

@@ -7,17 +7,33 @@ import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import test from "node:test";
 import {
-	assertPhpWasmRefinementCiWorkflow
+	assertPhpWasmCandidateReplay
+	, assertPhpWasmRefinementCiWorkflow
+	, phpWasmCandidateReplays
 	, phpWasmRefinementCiBudget
 	, phpWasmRefinementCiMatrix
 } from "./php-wasm-refinement-ci-matrix.mjs";
 
+const replaceLast = (source, expression, replacement) => {
+	const match = [...source.matchAll(expression)].at(-1);
+	assert.ok(match);
+	return source.slice(0, match.index) + replacement
+		+ source.slice(match.index + match[0].length);
+};
+
 test("the PHP-Wasm refinement CI matrix names every dedicated admitted lane", async () => {
 	const expected = phpWasmRefinementCiMatrix.map(lane => lane.path).toSorted();
-	const actual = (await readdir(".github/workflows"))
+	const discovered = (await readdir(".github/workflows"))
 		.filter(path => path.includes("php-wasm") && path.endsWith(".yml"))
 		.filter(path => path !== "php-wasm-refinement-entry-promotion.yml")
-		.map(path => `.github/workflows/${path}`).toSorted();
+		.map(path => `.github/workflows/${path}`);
+	// Candidate replays are closed too, and each runs only for its exact tags.
+	const replays = discovered
+		.filter(path => path.startsWith(".github/workflows/candidate-"));
+	assert.deepEqual(replays.toSorted(), [...phpWasmCandidateReplays].toSorted());
+	for(const path of replays)
+		assertPhpWasmCandidateReplay(await readFile(path, "utf8"));
+	const actual = discovered.filter(path => !replays.includes(path)).toSorted();
 	assert.deepEqual(actual, expected);
 	assert.equal(new Set(phpWasmRefinementCiMatrix.map(lane => lane.id)).size
 		, phpWasmRefinementCiMatrix.length);
@@ -64,7 +80,7 @@ test("the PHP-Wasm refinement CI audit rejects policy suppression", async t => {
 			, source.replace(`    timeout-minutes: ${lane.timeoutMinutes}\n`
 				, `    timeout-minutes: ${lane.timeoutMinutes + 1}\n`)
 			, source.replace("      EMCC_CORES: \"2\"\n", "      EMCC_CORES: \"4\"\n")
-			, source.replace("          fetch-depth: 0\n", "          fetch-depth: 1\n")
+			, replaceLast(source, /^ {10}fetch-depth: .*$/gmu, "          fetch-depth: 1")
 			, source.replace("          persist-credentials: false\n"
 				, "          persist-credentials: true\n")
 			, source.replace("        uses: actions/setup-node@v6\n"
@@ -78,7 +94,7 @@ test("the PHP-Wasm refinement CI audit rejects policy suppression", async t => {
 				, "          if-no-files-found: ignore\n")
 			, source.replace("          retention-days: 30\n"
 				, "          retention-days: 1\n")
-			, source.replace("        if: always()\n", "        if: success()\n")
+			, source.replace(/^( {8}if: (?:\$\{\{ )?)always\(\)/mu, "$1success()")
 			, source.replace("steps.acceptance.outcome != 'success'"
 				, "steps.acceptance.outcome == 'failure'")
 			, source.replace("        run: exit 1\n", "        run: exit 0\n")
@@ -109,6 +125,25 @@ test("the PHP-Wasm refinement CI audit rejects policy suppression", async t => {
 			mutations.push(source.replace(
 				`          LEAN_BRIDGE_PHP_WASM_FAILED_DEPLOYMENTS: build/${lane.id}-failed-deployments\n`, ""));
 		}
+		if(lane.focus !== null)
+		{
+			// Every recorded caller input and focus edit is exact.
+			mutations.push(source.replace(lane.focus.call, ""));
+			mutations.push(source.replace("        default: false\n"
+				, "        default: true\n"));
+			for(const [focused] of lane.focus.edits)
+				mutations.push(source.replace(focused, () => focused.replace("${{ "
+					, "${{ github.event_name == 'schedule' || ")));
+		}
+		if(/^ {8}continue-on-error: true$/mu.test(source))
+		{
+			// A focused stage must stay gated, and its failure must stay fatal.
+			mutations.push(source.replace(/^ {8}if: inputs\.[a-z_]+\n/mu, ""));
+			mutations.push(source.replace(/( && steps\.[a-z_]+\.outcome )!= 'success'/u
+				, "$1== 'failure'"));
+			mutations.push(source.replace(/^( {8}if: always\(\) && inputs\.[a-z_]+ && steps\.[a-z_]+\.outcome != 'success'\n {8}run: exit )1$/mu
+				, "$10"));
+		}
 		for(const [index, changed] of mutations.entries())
 		{
 			assert.notEqual(changed, source, `${lane.id} mutation ${index}`);
@@ -117,6 +152,32 @@ test("the PHP-Wasm refinement CI audit rejects policy suppression", async t => {
 			controls++;
 		}
 	}
-	assert.equal(controls, 478);
+	for(const path of phpWasmCandidateReplays)
+	{
+		const source = await readFile(path, "utf8");
+		const mutations = [
+			source.replace("on: create\n", "on: [create, push]\n")
+			, source.replace("on: create\n"
+				, "on:\n  create:\n  schedule:\n    - cron: \"17 21 * * 1\"\n")
+			, source.replace("  contents: read\n", "  contents: write\n")
+			, source.replace("      github.event.ref_type == 'tag' && (\n"
+				, "      github.event.ref_type != 'branch' && (\n")
+			, source.replace(", github.sha)", ", 'main')")
+			, source.replace("github.sha))\n"
+				, "github.sha) ||\n      github.event_name == 'push')\n")
+			, source.replace("    steps:\n"
+				, "    continue-on-error: true\n    steps:\n")
+			, source.replace("          persist-credentials: false\n"
+				, "          persist-credentials: true\n")
+		];
+		for(const [index, changed] of mutations.entries())
+		{
+			assert.notEqual(changed, source, `${path} mutation ${index}`);
+			assert.throws(() => assertPhpWasmCandidateReplay(changed)
+				, undefined, `${path} mutation ${index}`);
+			controls++;
+		}
+	}
+	assert.equal(controls, 498);
 	t.diagnostic(`${controls} workflow suppression controls`);
 });

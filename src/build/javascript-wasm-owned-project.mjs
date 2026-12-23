@@ -24,6 +24,7 @@ import { readVerifiedSourceNotices } from "../release/source-notices.mjs";
 import { resolveComponentRuntimeRoot } from "../release/component-runtime-root.mjs";
 import { processBuildRunner } from "./process-runner.mjs";
 import { CanonicalBuildError } from "./build-error.mjs";
+import { resolveBuildPolicy } from "./canonical-build.mjs";
 import { prepareLakeEntryIntent } from "./lake-entry-intent.mjs";
 import { verifyLakeSnapshotSourceTree } from "./lake-dependency-snapshot.mjs";
 
@@ -63,10 +64,11 @@ export const usesOwnedJavaScript = async (projectRoot, signal) => {
 };
 
 /**
- * Compile with the pinned author SDK and publish one complete local handoff.
- * Explicit Nix/Docker requests cannot silently fall back to a host compiler.
+ * Compile in Docker or Nix, or with the pinned author SDK when the author asks for a
+ * host build, and publish one complete local handoff. Neither mode falls back to the other.
  *
- * @param options - Canonical source, SDK, package and output settings.
+ * @param options - Canonical source, SDK, package and output settings. `options.policy` is the
+ * request's build decision; without it the environment decides through the same policy.
  */
 export const buildOwnedJavaScriptProject = async options => {
 	const { projectRoot, outputRoot, engineRoot = installedEngine
@@ -83,7 +85,7 @@ export const buildOwnedJavaScriptProject = async options => {
 		throw new CanonicalBuildError("invalid-cache-directory", "Build cache directory must be a path or null");
 	if(cache.policy === "off" && cache.directory !== null && cache.directory !== undefined)
 		throw new CanonicalBuildError("invalid-cache-policy", "Build cache directory must be null when caching is off");
-	const isolated = environment.LEAN_BRIDGE_BUILD_BACKEND !== undefined && environment.LEAN_BRIDGE_BUILD_BACKEND !== "auto";
+	const isolated = (options.policy ?? resolveBuildPolicy({ environment, routes: ["owned-npm"] })).mode === "isolated";
 	if(!isolated && cache.directory !== null && cache.directory !== undefined)
 		throw new CanonicalBuildError("cache-directory-unsupported", "Owned JavaScript builds compile fresh and do not implement --cache-directory");
 	const record = await readExportConfiguration(project, { signal });

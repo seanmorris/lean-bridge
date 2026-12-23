@@ -23,7 +23,7 @@ import { corpusReviewedIr } from "./helpers/type-corpus-reviewed-ir.mjs";
 const enabled = process.env.LEAN_BRIDGE_NATIVE_RUBY_TEST === "1";
 const leanPrefix = process.env.LEAN_BRIDGE_LEAN_PREFIX ?? join(process.cwd(), ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2");
 const ruby = process.env.LEAN_BRIDGE_RUBY ?? "ruby", gem = process.env.LEAN_BRIDGE_GEM ?? "gem";
-const environment = { ...process.env, LEAN_BRIDGE_LEAN_PREFIX: leanPrefix, LEAN_BRIDGE_PERLS: '["/must/not/invoke/perl"]' };
+const environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: process.env.LEAN_BRIDGE_BUILD_BACKEND ?? "host", LEAN_BRIDGE_LEAN_PREFIX: leanPrefix, LEAN_BRIDGE_PERLS: '["/must/not/invoke/perl"]' };
 const run = (command, args, cwd, env = environment) => processBuildRunner.capture({ command, args, cwd, env });
 const synthetic = () => createNativeModel({ ...nativeMetadataFixture(), component: { id: "example@1.0.0", name: "example", version: "1.0.0" } }).bindingIr;
 const scalars = [

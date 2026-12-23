@@ -34,6 +34,30 @@ const compileFromRuntimeView = async ({working,runtimePackage,componentPackage,p
 };
 
 /**
+ * Choose the Perl interpreters to compile prebuilt XS for. By default that is each Perl in
+ * LEAN_BRIDGE_PERLS, or `perl` on PATH, and the build also checks that the component's XS
+ * compiles against each. `LEAN_BRIDGE_PERL_XS=source-only` asks for none: the runtime and
+ * component ship their XS as source, compiled at install as CPAN distributions usually are,
+ * and prebuilt-only installs then fail. Only an explicit setting selects source-only.
+ *
+ * @param environment - Build environment.
+ */
+export const cpanXsPerls = environment => {
+	const profile = environment.LEAN_BRIDGE_PERL_XS ?? "prebuilt";
+	if(!["prebuilt", "source-only"].includes(profile)) throw new TypeError("LEAN_BRIDGE_PERL_XS must be prebuilt or source-only");
+	if(profile === "source-only")
+	{
+		if(environment.LEAN_BRIDGE_PERLS !== undefined)
+			throw new TypeError("LEAN_BRIDGE_PERLS selects prebuilt XS and cannot be combined with LEAN_BRIDGE_PERL_XS=source-only");
+		return [];
+	}
+	const perls = environment.LEAN_BRIDGE_PERLS ? JSON.parse(environment.LEAN_BRIDGE_PERLS) : ["perl"];
+	if(!Array.isArray(perls) || !perls.length || perls.some(perl => typeof perl !== "string" || !perl))
+		throw new TypeError("LEAN_BRIDGE_PERLS must be a JSON array of interpreter paths");
+	return perls;
+};
+
+/**
  * Project checked native inputs into the selected Perl ABIs without rebuilding Lean.
  *
  * @param options - Compiled native inputs and host-tool settings.
@@ -58,9 +82,7 @@ export const projectCpanPackages = async ({
 	, syncIO = null
 	, hostImports = null
 }) => {
-	const perls = environment.LEAN_BRIDGE_PERLS ? JSON.parse(environment.LEAN_BRIDGE_PERLS) : ["perl"];
-	if(!Array.isArray(perls) || !perls.length || perls.some(perl => typeof perl !== "string" || !perl))
-		throw new TypeError("LEAN_BRIDGE_PERLS must be a JSON array of interpreter paths");
+	const perls = cpanXsPerls(environment);
 	const version = settings.version ?? "0.001", floor = environment.LEAN_BRIDGE_PERL_TEST_GLIBC_FLOOR ?? "2.38";
 	const runtimePackage = join(working, "packages/runtime"), componentPackage = join(working, "packages/component");
 	await stageCpanPackage({ outputRoot: runtimePackage, runtimeRoot, leanPrefix, glibcMinimumVersion: floor });
@@ -78,6 +100,7 @@ export const projectCpanPackages = async ({
 		, glibcMinimumVersion: floor
 		, ownedGmpRoot
 		, ownedModuleName
+		, componentModuleName: ownedModuleName ? null : settings?.module ?? null
 		, syncIO
 		, hostImports });
 	const useView = Boolean(ownedModuleName || hostImports || syncIO?.wire?.methods.some(m => m.delivery === "iterator"));

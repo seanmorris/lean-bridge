@@ -8,6 +8,8 @@ For HTTP previews on a LAN, browsers may omit Web Crypto. The gallery bundler su
 
 Use Node 22 and the repository's pinned toolchains from the checkout root. With a prepared browser runtime, skip the first two commands.
 
+The published gallery packages were built on the host with the local author SDK, so this rebuild selects `LEAN_BRIDGE_BUILD_BACKEND=host` to reproduce them. They are demonstration builds, not release builds, and have not yet been rebuilt in Docker or Nix.
+
 ```sh
 npm run bootstrap
 bash scripts/build-lean-runtime.sh
@@ -15,7 +17,7 @@ bash demos/prepare-runtime.sh
 source scripts/env.sh
 export LEAN_BRIDGE_LEAN_PREFIX="$(lean --print-prefix)"
 export LEAN_BRIDGE_JS_EMSDK="$LEAN_WASM_EMSDK"
-export LEAN_BRIDGE_BUILD_BACKEND=auto
+export LEAN_BRIDGE_BUILD_BACKEND=host
 npm ci --prefix integrations/vite
 node demos/package-build.mjs --gallery
 for lab in $(node -p 'require("./demos/manifest.json").demos.map(d => d.slug.slice(5)).join(" ")'); do

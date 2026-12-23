@@ -409,6 +409,9 @@ jobs:
       - name: Exercise application-owned record fields in five installed npm clients
         shell: bash
         timeout-minutes: 20
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
         run: |
           set -euo pipefail
           source scripts/env.sh
@@ -443,6 +446,9 @@ jobs:
           rg '^# skipped 0$' build/owned-javascript-wasm/execution.log
       - name: Build and install owned npm packages through the standalone CLI
         shell: bash
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
         run: |
           set -euo pipefail
           source scripts/env.sh
@@ -495,6 +501,9 @@ jobs:
           test -s build/owned-javascript-transfer-packaging/report.json
       - name: Verify owner-anchored JavaScript results
         shell: bash
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
         run: |
           set -euo pipefail
           source scripts/env.sh
@@ -649,6 +658,9 @@ jobs:
           test -s build/lean-link-spike/lazy/main.wasm
       - name: Verify JavaScript receiver packages
         shell: bash
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
         run: |
           set -euo pipefail
           source scripts/env.sh
@@ -768,6 +780,8 @@ jobs:
       - name: Verify .NET callback-result lifetimes
         shell: bash
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_PYTHON: ${{ steps.callback_python311.outputs.python-path }}
           LEAN_BRIDGE_COLLECTION_PYTHONS: '["${{ steps.callback_python311.outputs.python-path }}", "${{ steps.callback_python312.outputs.python-path }}"]'
         run: |
@@ -935,6 +949,8 @@ jobs:
       - name: Verify Perl callback-result lifetimes and installed consumers
         shell: bash
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_PYTHON: ${{ steps.perl_callback_python311.outputs.python-path }}
           LEAN_BRIDGE_COLLECTION_PYTHONS: '["${{ steps.perl_callback_python311.outputs.python-path }}", "${{ steps.perl_callback_python312.outputs.python-path }}"]'
         run: |
@@ -992,6 +1008,9 @@ jobs:
       - name: Exercise application-owned record fields in four installed Perl ABIs
         timeout-minutes: 30
         shell: bash
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
         run: |
           set -euo pipefail
           source scripts/env.sh
@@ -1106,6 +1125,8 @@ jobs:
       - name: Verify JVM callback-result lifetimes and installed consumers
         shell: bash
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_PYTHON: ${{ steps.jvm_callback_python311.outputs.python-path }}
           LEAN_BRIDGE_COLLECTION_PYTHONS: '["${{ steps.jvm_callback_python311.outputs.python-path }}", "${{ steps.jvm_callback_python312.outputs.python-path }}"]'
         run: |
@@ -1247,6 +1268,8 @@ jobs:
       - name: Verify Ruby callback-result lifetimes
         shell: bash
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_PYTHON: ${{ steps.callback_python311.outputs.python-path }}
           LEAN_BRIDGE_COLLECTION_PYTHONS: '["${{ steps.callback_python311.outputs.python-path }}", "${{ steps.callback_python312.outputs.python-path }}"]'
         run: |
@@ -1352,6 +1375,8 @@ jobs:
       - name: Verify Python callback-result lifetimes
         shell: bash
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_PYTHON: ${{ steps.callback_python311.outputs.python-path }}
           LEAN_BRIDGE_COLLECTION_PYTHONS: '["${{ steps.callback_python311.outputs.python-path }}", "${{ steps.callback_python312.outputs.python-path }}"]'
         run: |
@@ -1443,6 +1468,9 @@ jobs:
           sha256: ${{ needs.callback-runtime.outputs.sha256 }}
       - name: Verify Rust callback-result lifetimes
         shell: bash
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
         run: |
           set -euo pipefail
           source scripts/env.sh
@@ -1525,6 +1553,9 @@ jobs:
           sha256: ${{ needs.callback-runtime.outputs.sha256 }}
       - name: Verify C++ callback-result lifetimes
         shell: bash
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
         run: |
           set -euo pipefail
           source scripts/env.sh
@@ -1607,6 +1638,9 @@ jobs:
           sha256: ${{ needs.callback-runtime.outputs.sha256 }}
       - name: Verify callback-result lifetimes
         shell: bash
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
         run: |
           set -euo pipefail
           source scripts/env.sh
@@ -2324,6 +2358,9 @@ jobs:
           done
       - name: Build and install all six native Composer package configurations
         shell: bash
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
         run: |
           set -euo pipefail
           LEAN_BRIDGE_PHP="$(command -v php)"
@@ -2522,6 +2559,8 @@ jobs:
           node --input-type=module -e 'import {prepareOwnedPhpWasmRuntime} from "./tests/helpers/owned-php-wasm-runtime.mjs"; await prepareOwnedPhpWasmRuntime("build/php-wasm-receiver-input");'
       - name: Verify PHP-Wasm receivers and installed npm and Composer packages
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_TEST_PHP_COPIED_RUNTIME: build/php-wasm-receiver-input/php-wasm-runtime
         run: |
           source scripts/env.sh
@@ -2643,6 +2682,8 @@ jobs:
           node --input-type=module -e 'import {prepareOwnedPhpWasmRuntime} from "./tests/helpers/owned-php-wasm-runtime.mjs"; await prepareOwnedPhpWasmRuntime("build/php-wasm-callback-result-input");'
       - name: Verify callback-result owners and installed packages
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_TEST_PHP_COPIED_RUNTIME: build/php-wasm-callback-result-input/php-wasm-runtime
         run: |
           source scripts/env.sh
@@ -2739,6 +2780,8 @@ jobs:
         id: ordinary_php
         continue-on-error: true
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_NATIVE_PHP_TEST: "1"
         run: |
           bash scripts/bootstrap-toolchains.sh --lean-only
@@ -2750,6 +2793,8 @@ jobs:
       - name: Compare weak and strict installed Composer callers with fresh Lean
         id: type_corpus_php_native
         continue-on-error: true
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
         run: |
           LEAN_BRIDGE_PHP="$(command -v php)"
           export LEAN_BRIDGE_PHP
@@ -3082,6 +3127,7 @@ jobs:
         id: ordinary_php_wasm
         continue-on-error: true
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
           LEAN_BRIDGE_PHP_WASM_ORDINARY_TEST: "1"
           LEAN_BRIDGE_PHP_WASM_BROWSER_TEST: "1"
           LEAN_WASM_RUNTIME_PROFILE: browser
@@ -3121,6 +3167,9 @@ jobs:
       - name: Execute owned PHP-Wasm values and installed CLI releases
         id: owned_php_wasm
         continue-on-error: true
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
         run: |
           source scripts/env.sh
           LEAN_BRIDGE_OWNED_PHP_WASM_VALUES_TEST=1 node --test --test-name-pattern='32-bit PHP-Wasm' tests/owned-php-values.test.mjs
@@ -3993,6 +4042,8 @@ jobs:
         continue-on-error: true
         timeout-minutes: 12
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_C_TASK_TEST: "1"
           LEAN_BRIDGE_C_TASK_EVIDENCE_DIR: build/consumer-ci/c-tasks
           LEAN_NUM_THREADS: "1"
@@ -4014,6 +4065,8 @@ jobs:
         continue-on-error: true
         timeout-minutes: 15
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_CPP_TASK_TEST: "1"
           LEAN_BRIDGE_CPP_TASK_EVIDENCE_DIR: build/consumer-ci/cpp-tasks
           LEAN_NUM_THREADS: "1"
@@ -4035,6 +4088,8 @@ jobs:
         continue-on-error: true
         timeout-minutes: 35
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_TASK_INTEGER_TEST: "1"
           LEAN_BRIDGE_TASK_INTEGER_EVIDENCE: build/consumer-ci/task-integers
           LEAN_NUM_THREADS: "1"
@@ -4056,6 +4111,8 @@ jobs:
         continue-on-error: true
         timeout-minutes: 35
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_TASK_RESOURCE_TEST: "1"
           LEAN_BRIDGE_TASK_RESOURCE_EVIDENCE: build/consumer-ci/task-resources
           LEAN_BRIDGE_C_ERROR_OWNER_OUTPUT: build/consumer-ci/task-resources/c11-sync-error
@@ -4269,6 +4326,7 @@ jobs:
         if: matrix.profile == 'python'
         continue-on-error: true
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
           LEAN_BRIDGE_PYTHON: ${{ steps.collection_python311.outputs.python-path }}
           LEAN_BRIDGE_COLLECTION_PYTHONS: '["${{ steps.collection_python311.outputs.python-path }}", "${{ steps.collection_python312.outputs.python-path }}"]'
         run: |
@@ -4532,6 +4590,8 @@ jobs:
         continue-on-error: true
         timeout-minutes: 35
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_RUST_TASK_TEST: "1"
           LEAN_BRIDGE_RUST_TASK_EVIDENCE: build/consumer-ci/rust-tasks
           LEAN_BRIDGE_RUST_HOST_RECORD_OUTPUT: build/consumer-ci/rust-tasks/host-record
@@ -4558,6 +4618,8 @@ jobs:
         id: type_corpus_rust
         if: matrix.profile == 'rust'
         continue-on-error: true
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
         run: |
           bash scripts/bootstrap-rust-ci.sh
           export LEAN_BRIDGE_RUSTC="$PWD/.toolchains/rust-1.90.0/bin/rustc"
@@ -4935,6 +4997,8 @@ jobs:
         if: ${{ !cancelled() && matrix.profile == 'python' && steps.collection_python311.outcome == 'success' && steps.collection_python312.outcome == 'success' }}
         timeout-minutes: 20
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           HOST_PYTHON_311: ${{ steps.collection_python311.outputs.python-path }}
           HOST_PYTHON_312: ${{ steps.collection_python312.outputs.python-path }}
         run: |
@@ -5052,6 +5116,8 @@ jobs:
         id: ordinary_dotnet
         continue-on-error: true
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_NATIVE_DOTNET_TEST: "1"
         run: |
           source scripts/env.sh
@@ -5072,6 +5138,8 @@ jobs:
         if: matrix.profile == 'dotnet'
         id: type_corpus_dotnet
         continue-on-error: true
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
         run: |
           bash scripts/bootstrap-rust-ci.sh
           export LEAN_BRIDGE_RUSTC="$PWD/.toolchains/rust-1.90.0/bin/rustc"
@@ -5322,6 +5390,8 @@ jobs:
         id: ordinary_jvm
         continue-on-error: true
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_NATIVE_JVM_TEST: "1"
         run: |
           mkdir -p build
@@ -5351,6 +5421,8 @@ jobs:
         if: matrix.profile == 'jvm'
         id: type_corpus_jvm
         continue-on-error: true
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
         run: |
           bash scripts/bootstrap-rust-ci.sh
           export LEAN_BRIDGE_RUSTC="$PWD/.toolchains/rust-1.90.0/bin/rustc"
@@ -5543,6 +5615,9 @@ jobs:
       - name: Verify installed Ruby worker bindings and host-object record fields
         if: ${{ !cancelled() && matrix.profile == 'ruby' && steps.ordinary_ruby.outcome == 'success' }}
         timeout-minutes: 25
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
         run: |
           LEAN_BRIDGE_RUBY="$(command -v ruby)"
           export LEAN_BRIDGE_RUBY
@@ -5566,6 +5641,8 @@ jobs:
         if: matrix.profile == 'ruby'
         id: type_corpus_ruby
         continue-on-error: true
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
         run: |
           bash scripts/bootstrap-rust-ci.sh
           export LEAN_BRIDGE_RUSTC="$PWD/.toolchains/rust-1.90.0/bin/rustc"
@@ -6451,6 +6528,8 @@ jobs:
         id: ordinary_wit
         continue-on-error: true
         env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
           LEAN_BRIDGE_NATIVE_WIT_TEST: "1"
         run: |
           bash scripts/bootstrap-toolchains.sh --lean-only
@@ -6562,6 +6641,9 @@ jobs:
       - name: Execute recursive WIT callbacks and owned closures
         id: recursive_wit
         continue-on-error: true
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
+          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"
         run: |
           export LEAN_BRIDGE_WASMTIME_C_API="$PWD/build/wasmtime-c-api"
           source scripts/env.sh
@@ -6744,6 +6826,8 @@ jobs:
       - name: Record WIT and WASI observations
         if: always()
         shell: bash
+        env:
+          LEAN_BRIDGE_BUILD_BACKEND: host
         run: |
           test_result="${{ steps.consumer.outcome == 'success' && steps.ordinary_wit.outcome == 'success' && steps.structured_wit.outcome == 'success' && steps.recursive_wit.outcome == 'success' && steps.type_corpus_wit.outcome == 'success' && steps.owned_wit_projection.outcome == 'success' && steps.owned_wit_native.outcome == 'success' && steps.owned_wit_session.outcome == 'success' && steps.owned_wit_package.outcome == 'success' && steps.owned_wit_callback_packages.outcome == 'success' && steps.owned_wit_transfers.outcome == 'success' && steps.owned_wit_borrows.outcome == 'success' && 'passed' || 'failed' }}"
           executed="${{ steps.consumer.outcome == 'success' && steps.ordinary_wit.outcome == 'success' && steps.structured_wit.outcome == 'success' && steps.recursive_wit.outcome == 'success' && steps.type_corpus_wit.outcome == 'success' && steps.owned_wit_projection.outcome == 'success' && steps.owned_wit_native.outcome == 'success' && steps.owned_wit_session.outcome == 'success' && steps.owned_wit_package.outcome == 'success' && steps.owned_wit_callback_packages.outcome == 'success' && steps.owned_wit_transfers.outcome == 'success' && steps.owned_wit_borrows.outcome == 'success' && 'true' || 'false' }}"

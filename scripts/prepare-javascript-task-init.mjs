@@ -6,6 +6,7 @@ import { dirname,join, resolve } from "node:path";
 import {isDeepStrictEqual,promisify} from "node:util";
 import { javascriptWasmOwnedPins } from "../src/build/javascript-wasm-toolchain.mjs";
 import { taskInitIdentity } from "../src/build/javascript-wasm-task-init-identity.mjs";
+import { pinnedLeanInitTree } from "../src/build/lean-init-sources.mjs";
 
 const run = promisify(execFile);
 const [source, runtime, sdk, out] = process.argv.slice(2).map(p => resolve(p));
@@ -13,8 +14,9 @@ if(!out || process.argv.length !== 6) throw new Error("usage: node scripts/prepa
 const commit = javascriptWasmOwnedPins.leanCommit;
 // Use the official bootstrap C from this commit, compiled against the same
 // current threaded headers as leanrt. Never relink a single-thread Init.a.
-const {stdout} = await run("git", ["-C", source, "ls-tree", "-r", commit, "--", "stage0/stdlib/Init"], {maxBuffer: 4 << 20});
-const tree = new Map(stdout.trimEnd().split("\n").map(row => { const [mode, path] = row.split("\t"); return [path, mode.split(" ")[2]]; }));
+// A Git checkout answers through git ls-tree; the locked build's hash-fixed archive is checked
+// whole against the reviewed manifest (src/build/lean-init-sources.mjs).
+const tree = await pinnedLeanInitTree({ source, commit, run });
 const selected = new Map();
 const pinnedSource=async (name,path)=>{
 	const bytes = await readFile(join(source, path));

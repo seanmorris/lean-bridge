@@ -373,6 +373,10 @@ The goal is to answer a practical question before you write any code: which valu
 
 Each [language guide](consume.md) now links its conversion table to an interval example. You can [compare a direct call with a separate input check](concepts/auditable-claims.md#try-both-calls) and [look up the argument names](lean/existing-package.md#migrate-named-arguments) before changing packages.
 
+### Faster builds in Docker or Nix
+
+Every package now builds in Docker or native Nix by default. `lean-bridge publish` builds a package twice from clean checkouts, compares every file, and refuses packages built with locally installed tools. The first build in Docker or Nix still compiles part of the toolchain: about 18 minutes for an npm package with tasks, on two cores. We’re testing prebuilt toolchains, so that a first build downloads them instead. The demo gallery's packages were built with locally installed tools and will be rebuilt in Docker or Nix.
+
 ### Performance and cleanup
 
 We’re measuring startup separately from repeated calls, including calls that copy large integers, pass nested records, or invoke callbacks. The [benchmark guide](concepts/benchmarks.md) explains how to read the timings.
