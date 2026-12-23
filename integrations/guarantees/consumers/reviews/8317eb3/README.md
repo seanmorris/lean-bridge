@@ -1,7 +1,7 @@
 # Installed example checks for 8317eb3
 
 This is a partial review of [8317eb3](https://github.com/seanmorris/lean-bridge/commit/8317eb30c2c191a180b4953e1c9198fc55fd2543).
-It covers 16 of 96 build pairs and 16 of 136 client results. It doesn't
+It covers 24 of 96 build pairs and 24 of 136 client results. It doesn't
 authorize publication.
 
 Each target has four examples: interval checks, callbacks, borrowing a
@@ -14,6 +14,7 @@ environment in Docker. The two builds had to produce identical files.
 | --- | --- | --- |
 | C (local build) | [Eight pairs](builds/c.json) | [C review](observed/c/review.json) |
 | C++ ([hosted build](https://github.com/seanmorris/lean-bridge/actions/runs/51367854162/job/158705288956)) | [Eight pairs](builds/cpp.json) | [C++ review](observed/cpp/review.json) |
+| Python ([hosted build](https://github.com/seanmorris/lean-bridge/actions/runs/51376521628/job/158738915357)) | [Eight pairs](builds/pypi.json) | [Python review](observed/pypi/review.json) |
 
 We ran the clients in fresh Debian trixie containers with Node 22.24.0,
 no Lean or Nix installation, and networking disabled. For each pair we

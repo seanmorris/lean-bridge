@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { canonicalJson, sha256 } from "../../../../../src/capsule/node.mjs";
-import { inventoryTarget } from "../../installed-inventory.mjs";
+import { targets as packageTargets } from "../../check-client-sets.mjs";
+import { families, inventoryTarget } from "../../installed-inventory.mjs";
 
 const revision = "8317eb30c2c191a180b4953e1c9198fc55fd2543";
 const engine = "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b";
@@ -12,6 +13,7 @@ const hash = value => sha256(canonicalJson(value));
 const targets = {
 	c: "69a46372abae75ca67ea0b7006ccb074de688fdb6929ebb8458c98be7a340f76"
 	, cpp: "0902156cb1c74c02cbaa94334a8e56bd2a67dff4065a11b806d1ec27e7941ce6"
+	, pypi: "be654668011bcea33f38b2c21066f79bfb6817b99b018d81e8f766ab3784b0e5"
 };
 
 const checkPair = ({ report, receipt, builder }, match, identity, control) => {
@@ -81,7 +83,9 @@ for(const [target, digest] of Object.entries(targets))
 	const record = read("builds/" + target + ".json");
 	const load = name => read("observed/" + target + "/" + name + ".json");
 	const { result, controls, ...header } = load("review");
-	const observed = inventoryTarget(key => load(key + "-evidence"), target, target);
+	const family = families.php.includes(target) ? "php" : Object.keys(packageTargets).find(key => packageTargets[key] === target);
+	const observed = inventoryTarget(key => load(key + "-evidence"), family, target);
+	const profiles = family === "php" ? [target] : families[family];
 	const { rows } = observed.reports[0];
 
 	test(target + ": complete build and client records", () => {
@@ -91,22 +95,22 @@ for(const [target, digest] of Object.entries(targets))
 		assert.deepEqual(header, { revision, target });
 		assert.deepEqual(observed.issues, []);
 		assert.deepEqual(result.issues, []);
-		assert.equal(rows.length, 8);
+		assert.equal(rows.length, 8 * profiles.length);
 		assert.equal(result.sourceProjectsMatched, 8);
 		assert.equal(result.handoffs, 8);
 		assert.equal(Object.keys(record.gates).length, 8);
-		assert.equal(result.matches.length, 8);
+		assert.equal(result.matches.length, rows.length);
 		assert.equal(new Set(result.matches.map(m => m.candidate.candidateId)).size, 8);
 		assert.equal(controls.length, 8);
 	});
 
 	test(target + ": reject a changed receipt, missing build, or stale client", () => {
 		const key = "ordinary/intervals";
-		const label = target + "/" + key;
+		const label = profiles[0] + "/" + key;
 		const pair = record.gates[key];
 		const match = result.matches.find(m => m.label === label);
-		const control = controls.find(c => c.id === label);
-		const { identity } = rows.find(row => row.route === "ordinary" && row.name === "intervals");
+		const control = controls.find(c => c.id === target + "/" + key);
+		const { identity } = rows.find(row => row.profile === profiles[0] && row.route === "ordinary" && row.name === "intervals");
 		checkPair(pair, match, identity, control);
 
 		const changed = structuredClone(pair);
