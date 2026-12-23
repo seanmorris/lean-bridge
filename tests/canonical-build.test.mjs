@@ -176,6 +176,22 @@ test("missing build tools stop before creating the requested output", async () =
 }
 });
 
+test("single-target host contracts reach their own reader rather than the reviewed-export reader", async () => {
+  // Stop at policy selection, after input preflight and before any build tools run.
+  const environment = { LEAN_BRIDGE_BUILD_BACKEND: "stop-after-preflight" };
+  const build = (fixture, ...targets) => buildCanonicalProject({
+    projectRoot: resolve("tests/fixtures", fixture), targets, environment
+  });
+  for(const [fixture, target] of [
+    ["ruby-host-meter", "rubygems"], ["python-host-meter", "pypi"]
+    , ["perl-host-project", "cpan"], ["cpp-host-workshop", "cpp"]
+    , ["php-host-tasks", "php-native"], ["javascript-host-meter", "php-wasm"]
+  ])
+    await assert.rejects(build(fixture, target), { code: "invalid-build-backend" }, target);
+  await assert.rejects(build("ruby-host-meter", "rubygems", "maven"), { code: "invalid-host-project" });
+  await assert.rejects(build("php-host-tasks", "php-native", "php-wasm"), { code: "invalid-host-project" });
+});
+
 test("the build policy decides every route before anything runs and never falls back", () => {
   const expect = (routes, requested, outcome) => {
     const environment = requested === undefined ? {} : { LEAN_BRIDGE_BUILD_BACKEND: requested };

@@ -551,9 +551,15 @@ export const resolveDockerGitMounts = async root => {
 		Object.freeze({ source: source_, target })));
 };
 
-const preflightReview = async (root, signal, ownedGraphs = false) => {
+const preflightReview = async (root, signal, { ownedGraphs = false, singleHostTarget = false } = {}) => {
 	try
-	{ await readNativeReviewedSource(root, await inspectLeanProject(root, { signal }), signal, ownedGraphs); }
+	{
+		const inventory = await inspectLeanProject(root, { signal });
+		// Host imports describe application members, not reviewed Lean exports.
+		// Only a single native or PHP-Wasm target has its own host contract reader.
+		if(singleHostTarget && inventory.configurationRecord?.configuration?.hostImports) return;
+		await readNativeReviewedSource(root, inventory, signal, ownedGraphs);
+	}
 	catch(error)
 	{ fail(error.code ?? "invalid-reviewed-source", error.message, { details: error.details }); }
 };
@@ -1649,7 +1655,10 @@ export const buildCanonicalProject = async ({
 	// Tool-free input checks come before the backend decision: a request that cannot build anywhere,
 	// such as reviewed inputs its targets do not accept, says so instead of naming a backend.
 	if(mixed)
-		await preflightReview(root, signal, normalized.every(target => ["c", "cpp", "cargo", "pypi", "rubygems", "nuget", "maven", "cpan", "php-native", "php-wasm", "wit-wasi", ...(ownedNpm ? ["npm"] : [])].includes(target)));
+		await preflightReview(root, signal, {
+			ownedGraphs: normalized.every(target => ["c", "cpp", "cargo", "pypi", "rubygems", "nuget", "maven", "cpan", "php-native", "php-wasm", "wit-wasi", ...(ownedNpm ? ["npm"] : [])].includes(target))
+			, singleHostTarget: normalized.length === 1
+		});
 	const policy = resolveBuildPolicy({ environment, routes, targets: normalized });
 	const prepared = await prepareBuilderRecord({ policy, targets: normalized, environment, runner, project: root, engine, signal });
 	const recordedRoutes = policy.routes.filter(route => route !== "combined");
