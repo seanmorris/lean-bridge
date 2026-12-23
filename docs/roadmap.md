@@ -363,7 +363,7 @@ Some clients share the same files. Java and Kotlin, for example, installed the s
 
 The [source check](../integrations/guarantees/consumers/README.md#inventory-the-installed-examples) caught four Maven packages whose export settings named PHP. We rebuilt them with the Maven settings and ran the Java and Kotlin examples again. All eight checks passed.
 
-The [local review](../integrations/guarantees/consumers/reviews/2026-12-22/README.md) combines packages from different stages of development. Before release, we still need to compare two independent builds of every package from the same revision.
+The [local review](../integrations/guarantees/consumers/reviews/2026-12-22/README.md) combines packages from different stages of development. For the release review, we still need to build each of the 96 package sets twice from one revision and match all 136 client results to those builds.
 
 You can now [match installed packages to their build reports](../integrations/guarantees/consumers/README.md#match-all-17-clients-to-two-builds-of-each-package) across all 17 profiles. For example, the check catches a Java client and a Kotlin client using different builds of the same Maven package.
 
@@ -375,17 +375,15 @@ Each [language guide](consume.md) now links its conversion table to an interval 
 
 ### Faster builds in Docker or Nix
 
-Every package now builds in Docker or native Nix by default. `lean-bridge publish` builds a package twice from clean checkouts, compares every file, and refuses packages built with locally installed tools. The first build in Docker or Nix still compiles part of the toolchain: about 18 minutes for an npm package with tasks, on two cores. We’re testing prebuilt toolchains, so that a first build downloads them instead. The demo gallery's packages were built with locally installed tools and will be rebuilt in Docker or Nix.
+By default, Lean Bridge uses Docker when its daemon is running. Otherwise, it uses [native Nix on x86-64 Linux](lean/setup.md#select-the-build-backend). `lean-bridge publish` builds a package twice from clean checkouts, compares every file, and refuses packages built with locally installed tools.
+
+The first build still compiles part of the toolchain. An npm package with tasks took about 18 minutes on two cores. We’re testing whether downloading prebuilt tools can shorten that wait. We also need to rebuild the demo gallery’s packages in Docker or Nix.
 
 ### Performance and cleanup
 
 We’re measuring startup separately from repeated calls, including calls that copy large integers, pass nested records, or invoke callbacks. The [benchmark guide](concepts/benchmarks.md) explains how to read the timings.
 
 When two packages [share a runtime](concepts/shared-runtime.md), canceling a task in one package should leave the other usable. We’re checking that both packages release the resources they own, even when a callback fails or an application stops reading a stream early.
-
-### Reproducible builds
-
-The release work extends the locked Nix build to more package formats. The planned default will run the pinned build in Docker or use native Nix when Docker is unavailable. A local host build will require an explicit choice. The release check will require independent reproduction of the isolated build, not just a matching label on a receipt.
 
 ## Next: release review
 
