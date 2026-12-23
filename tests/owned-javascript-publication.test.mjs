@@ -104,6 +104,9 @@ for(const { reviewed, licensed } of [{ reviewed: false, licensed: true }, { revi
 	const report = JSON.parse(reportBytes);
 	assert.equal(report.builds.length, 2); assert.deepEqual(report.differences, []);
 	assert.equal(engineInvocations, 2);
+	const builderPath = join(gateRoot, "release/builder-identity.json"), builderBytes = await readFile(builderPath);
+	const builder = JSON.parse(builderBytes);
+	assert.equal(builder.mode, "isolated"); assert.deepEqual(builder.routes, ["owned-npm"]);
 	assert.equal(verified.manifest.targets[0].backendPlan.path, "release/packages/npm/package-set-receipt.json");
 	const componentPackage = join(gateRoot, "release/packages/npm/component/package/package.json");
 	const originalPackage = await readFile(componentPackage);
@@ -119,6 +122,11 @@ for(const { reviewed, licensed } of [{ reviewed: false, licensed: true }, { revi
 	await assert.rejects(verifyEvidence(), /missing or unauthorized files/);
 	rejectedMutations++;
 	await rm(extra); await writeFile(reportPath, reportBytes);
+	await writeFile(builderPath, `${JSON.stringify({ ...builder, packageSetReceipt: { sha256: "0".repeat(64) } }, null, 2)}\n`);
+	await reseal(gateRoot);
+	await assert.rejects(verifyEvidence(), /builder identity is conflicting: Builder identity is bound to a different package-set receipt/);
+	rejectedMutations++;
+	await writeFile(builderPath, builderBytes); await writeFile(reportPath, reportBytes);
 	for(const [path, mutate] of [
 		["javascript-wasm/sbom.json", value => { value.libraries = []; }]
 		, ["javascript-wasm/provenance.json", value => { value.source.leanVersion = "0.0.0"; }]

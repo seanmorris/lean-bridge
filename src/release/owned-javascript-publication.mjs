@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { canonicalJson, sha256 } from "../capsule/node.mjs";
 import { validateEngineExecutionRequest } from "../build/engine-execution-request.mjs";
@@ -10,7 +11,7 @@ import { nativeArtifactPaths } from "../build/native-artifacts.mjs";
 import { javascriptWasmOwnedProfile as profile } from "../build/javascript-wasm-owned-model.mjs";
 import { compiledPackageMetadata } from "../analyze/package-metadata.mjs";
 import { assembleOwnedJavaScriptNpmPackages } from "./owned-javascript-npm-package.mjs";
-import { readVerifiedPackageSetReceipt } from "./package-set-receipt.mjs";
+import { builderIdentityName, readBuilderIdentityClaim, readVerifiedPackageSetReceipt } from "./package-set-receipt.mjs";
 import { isSourceLicense, readVerifiedSourceNotices } from "./source-notices.mjs";
 import { collectReleaseInventory } from "./reproducibility.mjs";
 import { ownedJavaScriptReleaseEvidence } from "./owned-javascript-release-evidence.mjs";
@@ -72,6 +73,21 @@ export const readVerifiedOwnedJavaScriptRelease = async ({ root, inventory = nul
 		, packageSet: "packages/npm/package-set-receipt.json"
 		, packages: sortedPackages
 	}, "Owned release manifest differs from its compiled source or packages");
+	// A build records its builder beside the root receipt. The record is a claim, not proof of
+	// isolation, so it is authorized only when it is bound to that receipt and agrees with the
+	// compiler backend above. Releases built before the record existed have none.
+	const builderBytes = actual.get(builderIdentityName)?.bytes;
+	if(builderBytes)
+	{
+		const identityPath = join(root, builderIdentityName);
+		const receiptBytes = actual.get("package-set-receipt.json").bytes;
+		const claim = await readBuilderIdentityClaim({ identityPath, receiptBytes, receipt: combined.receipt, signal });
+		if(claim.status !== "valid") fail(`Owned release builder identity is ${claim.status}: ${claim.diagnostics.join("; ")}`);
+		if(!(await readFile(identityPath)).equals(builderBytes)) fail("Owned release builder identity changed while verifying");
+		if(claim.identity.mode !== (isolated ? "isolated" : "host") || canonicalJson(claim.identity.routes) !== canonicalJson(["owned-npm"]))
+			fail("Owned release builder identity differs from its compiler backend");
+		expected.set(builderIdentityName, builderBytes);
+	}
 	if(isolated)
 	{
 		const request = json(manifest.engineRequest);
