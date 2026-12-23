@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "1b67f7461cf4b1a44617f4f83d75b90157df2c45",
+  "release": "148de9ff988c8012535de9543b81ea7bc0d23ec6",
   "schemaVersion": 1,
   "updates": [
     {
@@ -919,7 +919,7 @@
       "previousSha256": "fda19ac0a6f3f1998ee4010fb4bf1dca114375392194a166b86aeae9cb1cb9cc"
     },
     {
-      "currentSha256": "42c9ddafcf9c52f420b9da5f5879764c78c691acddb0c728dcc88842f4458fbe",
+      "currentSha256": "9f9ecfdeddbedd1f04f6d78736ae953c473d080e54890961ef83b0d03fea25aa",
       "edits": [
         {
           "current": "          \"sha256\": \"10ac03b582a2e09a4d8a90528d921267d3f4f3f781b57e85d7fde7d522c51d42\"\n",
@@ -3907,7 +3907,7 @@
           "start": 1401001
         },
         {
-          "current": "          \"sha256\": \"75b5f733122cbf2802d09e7d323e86d3f90675dcc14f39faa35f03ecd373040d\"\n",
+          "current": "          \"sha256\": \"98aeb4d42cd5246369901ea50d0eaafbda805b57bfec0865cf1ecfc8de7c3fa5\"\n",
           "previous": "          \"sha256\": \"8e06d1b69492bc8809e9b4c2b9e7b0ac103988979b88f968806f4ea1293952ea\"\n",
           "start": 1404900
         },
@@ -6410,6 +6410,23 @@
       "previousSha256": "72d87307f72ced8101903d1b6a4e77542e8ea295053982e0f215758a2968c84a"
     },
     {
+      "currentSha256": "6fb3e4badb1540b6b2307fc7d087b7bea02cbe6fbff429d0ae4ac33c79c4fc10",
+      "edits": [
+        {
+          "current": "import { namedPhpGraphConsumer } from \"./named-php-graph-consumer.mjs\";\n",
+          "previous": "",
+          "start": 143
+        },
+        {
+          "current": "\tconst original = namedPhpGraphConsumer(await readFile(\"tests/fixtures/structured-types/recursive-php-installed.php\", \"utf8\"));\n",
+          "previous": "\tconst original = await readFile(\"tests/fixtures/structured-types/recursive-php-installed.php\", \"utf8\");\n",
+          "start": 7794
+        }
+      ],
+      "path": "tests/helpers/php-graph-packages.mjs",
+      "previousSha256": "0c1eefc569a66bc9363482327d024c56eecab60da0b5cc56ed91bce2ba4c798f"
+    },
+    {
       "currentSha256": "73ad764b4a9c84792ca027ee21583fa8daf3050432b44c024fada1e8993176e5",
       "edits": [
         {
@@ -6422,12 +6439,22 @@
       "previousSha256": "837f547206afee473cc35de0c0ae15614420b56d77db0efcbcbc3f6d8a15b082"
     },
     {
-      "currentSha256": "75b5f733122cbf2802d09e7d323e86d3f90675dcc14f39faa35f03ecd373040d",
+      "currentSha256": "98aeb4d42cd5246369901ea50d0eaafbda805b57bfec0865cf1ecfc8de7c3fa5",
       "edits": [
+        {
+          "current": "import { namedPhpGraphConsumer } from \"./named-php-graph-consumer.mjs\";\n",
+          "previous": "",
+          "start": 141
+        },
         {
           "current": "\t\t, LEAN_BRIDGE_BUILD_BACKEND: process.env.LEAN_BRIDGE_BUILD_BACKEND ?? \"host\"\n\t\t, LEAN_BRIDGE_LEAN_PREFIX: leanPrefix\n\t\t, LEAN_BRIDGE_PHP_EMSDK: emsdkRoot\n",
           "previous": "\t\t, LEAN_BRIDGE_LEAN_PREFIX: leanPrefix, LEAN_BRIDGE_PHP_EMSDK: emsdkRoot\n",
-          "start": 19798
+          "start": 19870
+        },
+        {
+          "current": "\tconst fixture = namedPhpGraphConsumer(await readFile(\"tests/fixtures/structured-types/recursive-php-wasm-installed.php\", \"utf8\"));\n\tconst observations = [];\n",
+          "previous": "\tconst fixture = await readFile(\"tests/fixtures/structured-types/recursive-php-wasm-installed.php\", \"utf8\"), observations = [];\n",
+          "start": 20409
         }
       ],
       "path": "tests/helpers/php-wasm-graph-packages.mjs",
