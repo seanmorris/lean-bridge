@@ -21,7 +21,7 @@ import { supportsNativeRefinementTargets } from "../src/build/native-project.mjs
 import { verifyPackageSetReceipt } from "../src/release/package-set-receipt.mjs";
 import { copyPackageSetHandoff } from "./helpers/package-set.mjs";
 import { saveLakeFile } from "./helpers/lake-workspace.mjs";
-import { reviewedScalarHostIr } from "./helpers/reviewed-scalar-host-fixture.mjs";
+import { reviewedScalarHostIr, scalarFinEditorIr } from "./helpers/reviewed-scalar-host-fixture.mjs";
 import { corpusReviewedIr } from "./helpers/type-corpus-reviewed-ir.mjs";
 import { nativeFinAdapterSymbol, nativeFinDispatchExpected, nativeFinDispatchSteps, nativeFinDispatchSymbols, readNativeFinDispatch } from "./helpers/native-fin-dispatch.mjs";
 import { nativeFinDefiners, nativeFinGdbExit, nativeFinGdbIdentity, nativeFinGdbRecord, nativeFinGdbScript, readNativeFinGdbRecord } from "./helpers/native-fin-dispatch-gdb.mjs";
@@ -321,7 +321,22 @@ test("Ruby gems are checked Fin consumers beside C, C++, Python and Rust", () =>
 	assert.equal(supportsNativeRefinementTargets(["rubygems", "cpan"]), true);
 });
 
+const checkInstalledFinDocs = (docs, reviewed) => {
+	const [value, offset, name] = reviewed ? ["arg0", "arg1", "arg2"] : ["value", "offset", "name"];
+	const base = reviewed ? "arg0" : "base";
+	assert.ok(docs.includes(`    # Checked Lean Fin bounds: ${value} < 10; result < 10.\n    def mirror(${value})`));
+	assert.ok(docs.includes(`    # Checked Lean Fin bounds: ${offset} < 4.\n    def label(${base}, ${offset}, ${name})`));
+};
+
 test("generated Ruby bound docs come only from checked refinement metadata", () => {
+	for(const reviewed of [false, true])
+	{
+		const files = renderCopiedRubyPackage(compileCopiedRubyModel(scalarFinEditorIr(reviewed)));
+		const docs = Object.entries(files).filter(([path]) => path.endsWith("native_fin.rb"))
+			.map(([, body]) => body).join("\n");
+		checkInstalledFinDocs(docs, reviewed);
+		assert.throws(() => checkInstalledFinDocs(docs, !reviewed), assert.AssertionError);
+	}
 	const ir = corpusReviewedIr({ id: "fins" }, [
 		{ name: "Fins.label", parameters: ["nat", "nat", "string"], result: "string" }
 		, { name: "Fins.plain", parameters: ["nat"], result: "nat" }]);
@@ -507,8 +522,7 @@ const checkInstalledRubyFin = async (t, reviewed = false) => {
 		assert.ok(shared.includes("libnative_fin.so"), JSON.stringify({ gem: gemLibraries, c: cLibraries }));
 		for(const name of shared) assert.equal(gemLibraries[name], cLibraries[name], name);
 		const docs = await readFile(join(installed, "lib/lean_bridge/native_fin.rb"), "utf8");
-		assert.match(docs, / {4}# Checked Lean Fin bounds: arg0 < 10; result < 10\.\n {4}def mirror\(arg0\)/);
-		assert.match(docs, / {4}# Checked Lean Fin bounds: arg1 < 4\.\n {4}def label\(arg0, arg1, arg2\)/);
+		checkInstalledFinDocs(docs, reviewed);
 		const relocated = join(consumer, "ruby-relocated");
 		await rename(root, relocated);
 		const movedGems = join(relocated, "gems");

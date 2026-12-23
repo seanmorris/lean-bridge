@@ -18,7 +18,7 @@ import { supportsNativeRefinementTargets } from "../src/build/native-project.mjs
 import { verifyPackageSetReceipt } from "../src/release/package-set-receipt.mjs";
 import { copyPackageSetHandoff } from "./helpers/package-set.mjs";
 import { saveLakeFile } from "./helpers/lake-workspace.mjs";
-import { reviewedScalarHostIr } from "./helpers/reviewed-scalar-host-fixture.mjs";
+import { checkMirrorComment, reviewedScalarHostIr, scalarFinEditorIr } from "./helpers/reviewed-scalar-host-fixture.mjs";
 import { corpusReviewedIr } from "./helpers/type-corpus-reviewed-ir.mjs";
 import { nativeFinDispatchColumns } from "./helpers/native-fin-consumers.mjs";
 import { nativeFinCountInterposer } from "./helpers/native-fin-count-interposer.mjs";
@@ -233,7 +233,21 @@ test("native PHP packages are checked Fin consumers beside the other C-adapter h
 	assert.equal(supportsNativeRefinementTargets(["php-native", "cpan"]), true);
 });
 
+const checkInstalledFinDocs = (docs, reviewed) => {
+	const value = reviewed ? "$arg0" : "$value";
+	const signature = "function mirror(\\Brick\\Math\\BigInteger " + value + "): \\Brick\\Math\\BigInteger";
+	checkMirrorComment(docs, signature, value);
+};
+
 test("generated PHP bound docs come only from checked refinement metadata", () => {
+	for(const reviewed of [false, true])
+	{
+		const files = renderCopiedPhpPackage(compileCopiedPhpModel(scalarFinEditorIr(reviewed)));
+		const docs = Object.entries(files).filter(([path]) => path.endsWith(".php"))
+			.map(([, body]) => body).join("\n");
+		checkInstalledFinDocs(docs, reviewed);
+		assert.throws(() => checkInstalledFinDocs(docs, !reviewed), assert.AssertionError);
+	}
 	const ir = corpusReviewedIr({ id: "fins" }, [
 		{ name: "Fins.label", parameters: ["nat", "nat", "string"], result: "string" }
 		, { name: "Fins.plain", parameters: ["nat"], result: "nat" }]);
@@ -402,7 +416,7 @@ const checkInstalledPhpFin = async (t, reviewed = false) => {
 		assert.ok(shared.includes("libnative_fin.so"), JSON.stringify({ php: packageLibraries, c: cLibraries }));
 		for(const name of shared) assert.equal(packageLibraries[name], cLibraries[name], name);
 		const docs = (await Promise.all(entries.filter(path => path.endsWith(".php")).map(path => readFile(join(unpacked, path), "utf8")))).join("\n");
-		assert.match(docs, /Checked Lean Fin bounds: \$arg0 < 10; result < 10\./);
+		checkInstalledFinDocs(docs, reviewed);
 		t.diagnostic("offline Composer installation without producer files or Lean/C compilers");
 		const fixture = { source: phpFinConsumer, success: "php-fin-ok" };
 		const { command, ...observation } = await installCopiedConsumer({ profile: "php-native", consumer, handoff, packages, environment, fixture });

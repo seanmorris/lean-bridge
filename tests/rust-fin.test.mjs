@@ -18,7 +18,7 @@ import { verifyPackageSetReceipt } from "../src/release/package-set-receipt.mjs"
 import { copyPackageSetHandoff } from "./helpers/package-set.mjs";
 import { saveLakeFile } from "./helpers/lake-workspace.mjs";
 import { corpusReviewedIr } from "./helpers/type-corpus-reviewed-ir.mjs";
-import { reviewedScalarHostIr } from "./helpers/reviewed-scalar-host-fixture.mjs";
+import { reviewedScalarHostIr, scalarFinEditorIr } from "./helpers/reviewed-scalar-host-fixture.mjs";
 import { captureRustCompiler, prepareRustCorpusDependencies } from "./helpers/type-corpus-rust.mjs";
 import { nativeFinDispatchColumns, nativeFinSymbol } from "./helpers/native-fin-consumers.mjs";
 import { nativeFinCountInterposer } from "./helpers/native-fin-count-interposer.mjs";
@@ -86,7 +86,30 @@ test("Rustdoc keeps result bounds without inventing a checked input", () => {
 	assert.doesNotMatch(files["src/__runtime.rs"], /lb_checked_/u);
 });
 
+const checkInstalledFinDocs = (lib, reviewed) => {
+	const [value, offset, name] = reviewed ? ["arg0", "arg1", "arg2"] : ["value", "offset", "name"];
+	const base = reviewed ? "arg0" : "base";
+	const check = (signature, facts) => {
+		const method = lib.indexOf("pub fn " + signature);
+		assert.ok(method >= 0, signature);
+		const comment = lib.slice(0, method).trimEnd().split("\n").reverse();
+		const end = comment.findIndex(line => !line.startsWith("///"));
+		const lines = end < 0 ? comment : comment.slice(0, end);
+		for(const fact of facts) assert.ok(lines.includes("/// " + fact + "."), signature + ": " + fact);
+	};
+	check(`mirror(${value}: &BigUint) -> Result<BigUint, Error>`, [value + " is below 10", "result is below 10"]);
+	check(`label(${base}: &BigUint, ${offset}: &BigUint, ${name}: &str) -> Result<String, Error>`, [offset + " is below 4"]);
+};
+
 test("generated Rust bound docs come only from checked refinement metadata", () => {
+	for(const reviewed of [false, true])
+	{
+		const files = renderCopiedRustPackage(compileCopiedRustModel(scalarFinEditorIr(reviewed)));
+		const docs = Object.entries(files).filter(([path]) => path.endsWith("src/lib.rs"))
+			.map(([, body]) => body).join("\n");
+		checkInstalledFinDocs(docs, reviewed);
+		assert.throws(() => checkInstalledFinDocs(docs, !reviewed), assert.AssertionError);
+	}
 	const ir = corpusReviewedIr({ id: "fins" }, [
 		{ name: "Fins.label", parameters: ["nat", "nat", "string"], result: "string" }
 		, { name: "Fins.mirror", parameters: ["nat"], result: "nat" }
@@ -126,8 +149,9 @@ test("generated Rust bound docs come only from checked refinement metadata", () 
  * @param options.packages - Receipt entries for the Cargo target.
  * @param options.dependencies - Independently checksummed vendored dependencies.
  * @param options.environment - Absolute Cargo and Rust compiler paths.
+ * @param options.reviewed - Check the names declared by the independent review.
  */
-const installRustFin = async ({ consumer, handoff, packages, dependencies, environment }) => {
+const installRustFin = async ({ consumer, handoff, packages, dependencies, environment, reviewed }) => {
 	const root = join(consumer, "rust"), tools = join(root, "tools"), pkg = packages.find(item => item.role === "component");
 	await mkdir(tools, { recursive: true });
 	await symlink("/usr/bin/ld", join(tools, "ld"));
@@ -146,8 +170,7 @@ const installRustFin = async ({ consumer, handoff, packages, dependencies, envir
 	const receipt = JSON.parse(await readFile(join(installed, "lean-bridge/package-receipt.json"), "utf8"));
 	await verifyNativeFiles(installed, receipt.files);
 	const lib = await readFile(join(installed, "src/lib.rs"), "utf8");
-	assert.match(lib, /\/\/\/ Checked Lean Fin bounds: arg0 < 10; result < 10\.\npub fn mirror\(arg0: &BigUint\) -> Result<BigUint, Error>/);
-	assert.match(lib, /\/\/\/ Checked Lean Fin bounds: arg1 < 4\.\npub fn label\(arg0: &BigUint, arg1: &BigUint, arg2: &str\) -> Result<String, Error>/);
+	checkInstalledFinDocs(lib, reviewed);
 	await saveLakeFile(root, ".cargo/config.toml", '[source.crates-io]\nreplace-with = "prepared"\n[source.prepared]\ndirectory = "dependencies"\n');
 	await saveLakeFile(root, "Cargo.toml", `[package]\nname="fin-consumer"\nversion="0.0.0"\nedition="2021"\n[dependencies]\n${pkg.name}={path="${pkg.name}-${pkg.version}"}\n[[bin]]\nname="consumer"\npath="src/main.rs"\n[profile.dev]\ndebug=0\nincremental=false\n`);
 	await saveLakeFile(root, "src/main.rs", rustFinConsumer());
@@ -258,7 +281,7 @@ const checkInstalledRustFin = async (t, reviewed = false) => {
 		const cLibraries = sharedLibraries(cReceipt.files);
 		t.diagnostic("offline crate installation without producer files or Lean/C compilers");
 		const packages = receipt.packages.filter(pkg => pkg.target === "cargo");
-		const observation = await installRustFin({ consumer, handoff, packages, dependencies, environment });
+		const observation = await installRustFin({ consumer, handoff, packages, dependencies, environment, reviewed });
 		const shared = Object.keys(observation.nativeLibraries).filter(name => Object.hasOwn(cLibraries, name)).sort();
 		assert.ok(shared.includes("libnative_fin.so"), JSON.stringify({ crate: observation.nativeLibraries, c: cLibraries }));
 		for(const name of shared) assert.equal(observation.nativeLibraries[name], cLibraries[name], name);
