@@ -94,6 +94,18 @@ check(bound(sub { LeanBridge::PerlRefinements::empty_rows(some([n(0)])) }, 'arg0
 check(LeanBridge::PerlRefinements::nested_empty([[], []])->bstr eq '2' && LeanBridge::PerlRefinements::nested_empty([])->bstr eq '0', 'nested empty arrays');
 my $rows = [[], [n(0)]];
 check(bound(sub { LeanBridge::PerlRefinements::nested_empty($rows) }, 'arg0[1][0]', '0') && $rows->[1][0]->bstr eq '0', 'nested present leaf, caller data unchanged');
+# The checked API reports the named input and nesting as data instead of throwing.
+for my $case (
+  [\\&LeanBridge::PerlRefinements::Checked::try_count_absent, [undef, some(n(0))], 'values/1/some'],
+  [\\&LeanBridge::PerlRefinements::Checked::try_empty_rows, some([n(0)]), 'value/some/0'],
+  [\\&LeanBridge::PerlRefinements::Checked::try_nested_empty, $rows, 'rows/1/0']
+) {
+  my ($try, $input, $path) = @$case;
+  my ($token, $error) = $try->($input);
+  check(!defined($token) && ref($error) eq 'LeanBridge::PerlRefinements::Checked::Error'
+    && $error->code eq 'validation.fin' && join('/', @{$error->path}) eq $path
+    && defined($error->parameters->{bound}) && $error->parameters->{bound} eq '0', "checked Fin 0 at $path");
+}
 check(LeanBridge::PerlRefinements::nested_digits([some(n(1)), undef, some(n(2))])->bstr eq '3', 'nested present digits');
 check(bound(sub { LeanBridge::PerlRefinements::nested_digits([some(n(1)), some(n(3))]) }, 'arg0[1]?', '3'), 'nested present invalid leaf');
 for my $i (0 .. 499) {
@@ -162,10 +174,15 @@ test("relocated source-free CPAN packages check an unboxed word subtype and nest
 		archives.push(Object.fromEntries(receipt.packages.flatMap(pkg => pkg.artifacts.map(artifact => [artifact.path, artifact.sha256]))));
 		// The archived XS passes the word by value to its validator and walks every nested shape.
 		const archive = receipt.packages.find(pkg => pkg.target === "cpan" && pkg.role === "component").artifacts[0].path;
-		const xs = await readArchivedSubtypeXs(join(handoff, archive), consumerRoot);
+		const source = await readArchivedSubtypeXs(join(handoff, archive), consumerRoot);
+		// The ordinary API throws. The separate checked API returns structured errors.
+		const sections = source.split(/^MODULE = LeanBridge::PerlRefinements\s+PACKAGE = LeanBridge::PerlRefinements::Checked$/mu);
+		assert.equal(sections.length, 2);
+		const [xs, checkedXs] = sections;
 		assert.equal((xs.match(/was rejected by PerlRefinements\.checkedDigit32"/g) ?? []).length, 2);
 		assert.doesNotMatch(xs.slice(xs.indexOf("\ntwice(...)"), xs.indexOf("XSRETURN(1);", xs.indexOf("\ntwice(...)"))), /lean_inc\(a0\)/);
-		assert.equal((xs.match(/lean_cstr_to_nat\("0"\)/g) ?? []).length, 3);
+		for(const section of [xs, checkedXs])
+			assert.equal((section.match(/lean_cstr_to_nat\("0"\)/g) ?? []).length, 3);
 		for(const message of ['"%s[%zu]? is not below its Fin 0 bound", "arg0", (size_t)k0', '"%s?[%zu] is not below its Fin 0 bound", "arg0", (size_t)k1', '"%s[%zu][%zu] is not below its Fin 0 bound", "arg0", (size_t)k0, (size_t)k1'])
 			assert.ok(xs.includes(`croak(${message})`), message);
 		await rm(author, { recursive: true, force: true });
