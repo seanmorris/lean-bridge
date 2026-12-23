@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "64b7120ee78e9ca07ab20b5c024c4faef026997d",
+  "release": "2e15f579e5cc25b74cde93b0cd8ea900363555f0",
   "schemaVersion": 1,
   "updates": [
     {
@@ -10605,27 +10605,32 @@
       "previousSha256": "63110d07ac3f64656e45fa3e269ea114a2df7c4912511fe81626ea3fd9c60e9f"
     },
     {
-      "currentSha256": "e3b434062b016e4af9b6ccb77efdcf64a2aee79a9f4e7e412abf7648943ebac4",
+      "currentSha256": "8b7dc5eb4b1769add3926dcf44f5d02d6955c53a9dc8e8dd5a71f8dab4ea97e5",
       "edits": [
         {
-          "current": " * The ordinary IR slot arg0 is not the public WIT, PHP, C++, or TypeScript name.\n",
+          "current": " * The ordinary IR slot arg0 is not the name exposed to callers.\n",
           "previous": " * The ordinary IR slot arg0 is not the public WIT, PHP or TypeScript name.\n",
           "start": 1778
         },
         {
           "current": "\tconst argument = publicBinder(route);\n",
           "previous": "\tconst argument = routeBinder(route);\n",
-          "start": 4385
+          "start": 4368
+        },
+        {
+          "current": "\tconst argument = publicBinder(route);\n",
+          "previous": "\t// Ruby exposes positional arguments under stable generated names.  The\n\t// reviewed route retains its source binder in the IR, but the generated gem\n\t// deliberately normalizes both routes to arg0.\n\trouteBinder(route);\n\tconst argument = \"arg0\";\n",
+          "start": 4785
         },
         {
           "current": "const cppPattern = argument => new RegExp(\n\t`inline std::optional<uint32_t> present\\\\(std::optional<uint32_t> const& ${argument} =`\n\t, \"u\"\n);\n\n",
           "previous": "",
-          "start": 5267
+          "start": 5042
         },
         {
           "current": "export const optionalParameterCppPattern = route => cppPattern(publicBinder(route));\n\n/**\n * Match C++ headers produced before Lean parameter names were recorded.\n *\n * @param route - Producer's authoring route.\n */\nexport const legacyOptionalParameterCppPattern = route => cppPattern(routeBinder(route));\n",
           "previous": "export const optionalParameterCppPattern = route => new RegExp(\n\t`inline std::optional<uint32_t> present\\\\(std::optional<uint32_t> const& ${routeBinder(route)} =`\n\t, \"u\"\n);\n",
-          "start": 5559
+          "start": 5334
         }
       ],
       "path": "tests/helpers/optional-parameter-installed-contract.mjs",
@@ -11848,47 +11853,47 @@
       "previousSha256": "26cea9156eb3b933cb337e9286fbffcd5de165bc5389e877c5d9d2bbbc699024"
     },
     {
-      "currentSha256": "f55fa3b796a572d14f4ce1ee3e4a170e1175b832e696a598a0e1edf662a96db4",
+      "currentSha256": "ef5cedd1ccec68e289cd7c987dd30d1e8073cd70a2b1759706a0c6b6cf07dd08",
       "edits": [
         {
-          "current": "import { compileCopiedPythonModel } from \"../src/backends/python/copied-model.mjs\";\nimport { renderCopiedPythonPackage } from \"../src/backends/python/copied-values.mjs\";\n",
+          "current": "import { compileCopiedPythonModel } from \"../src/backends/python/copied-model.mjs\";\nimport { renderCopiedPythonPackage } from \"../src/backends/python/copied-values.mjs\";\nimport { generateCopiedRubyPackage } from \"../src/backends/ruby/copied-values.mjs\";\n",
           "previous": "",
           "start": 380
         },
         {
           "current": "\t, legacyOptionalParameterCppPattern, legacyOptionalParameterWitPatterns\n",
           "previous": "\t, legacyOptionalParameterWitPatterns\n",
-          "start": 960
+          "start": 1044
         },
         {
-          "current": "test(\"optional PHP, Python, and TypeScript calls expose value0 even when the ABI slot is arg0\", () => {\n",
+          "current": "test(\"optional PHP, Python, Ruby, and TypeScript calls expose value0 even when the ABI slot is arg0\", () => {\n",
           "previous": "test(\"optional PHP and TypeScript calls expose value0 even when the ABI slot is arg0\", () => {\n",
-          "start": 2501
+          "start": 2585
         },
         {
           "current": "\t\tconst python = renderCopiedPythonPackage(compileCopiedPythonModel(ir));\n",
           "previous": "",
-          "start": 2868
+          "start": 2958
         },
         {
-          "current": "\t\t\t, [python[\"lean_defaults/__init__.py\"], optionalParameterPythonPatterns(route)]\n\t\t\t, [python[\"lean_defaults/__init__.pyi\"], optionalParameterPythonPatterns(route)]\n",
+          "current": "\t\t\t, [python[\"lean_defaults/__init__.py\"], optionalParameterPythonPatterns(route)]\n\t\t\t, [python[\"lean_defaults/__init__.pyi\"], optionalParameterPythonPatterns(route)]\n\t\t\t, [generateCopiedRubyPackage(ir)[\"lib/lean_bridge/defaults.rb\"], optionalParameterRubyPatterns(route)]\n",
           "previous": "",
-          "start": 3064
+          "start": 3154
         },
         {
-          "current": "test(\"optional language contracts normalize Ruby positions and preserve C++ binders\", () => {\n",
-          "previous": "test(\"optional language contracts preserve Python binders and normalize Ruby positions\", () => {\n\tconst python = \"def word(arg0: int = 7) -> int:\\n\"\n\t\t+ \"def present(arg0: Option[int] = Some(9)):\\n\";\n",
-          "start": 3859
+          "current": "\t\t\tfor(const pattern of patterns)\n\t\t\t{\n\t\t\t\tassert.match(source, pattern);\n\t\t\t\tif(pattern.source.includes(\"value0\"))\n\t\t\t\t\tassert.doesNotMatch(source.replaceAll(\"value0\", \"arg0\"), pattern);\n\t\t\t}\n",
+          "previous": "\t\t\tfor(const pattern of patterns) assert.match(source, pattern);\n\t\t\tassert.doesNotMatch(source.replaceAll(\"value0\", \"arg0\"), patterns[0]);\n",
+          "start": 3650
         },
         {
-          "current": "",
-          "previous": "\tfor(const pattern of optionalParameterPythonPatterns(\"ordinary\"))\n\t\tassert.match(python, pattern);\n\tfor(const pattern of optionalParameterPythonPatterns(\"reviewed\"))\n\t\tassert.match(python.replaceAll(\"arg0\", \"value0\"), pattern);\n",
-          "start": 4067
+          "current": "test(\"optional C++ signatures preserve public binders and archived declarations\", () => {\n",
+          "previous": "test(\"optional language contracts preserve Python binders and normalize Ruby positions\", () => {\n\tconst python = \"def word(arg0: int = 7) -> int:\\n\"\n\t\t+ \"def present(arg0: Option[int] = Some(9)):\\n\";\n\tconst ruby = \"def word(arg0 = 7)\\n\"\n\t\t+ \"def present(arg0 = Some.new(9))\\n\"\n\t\t+ \"def unit_value(arg0 = UNIT)\\n\";\n\tfor(const pattern of optionalParameterPythonPatterns(\"ordinary\"))\n\t\tassert.match(python, pattern);\n\tfor(const pattern of optionalParameterPythonPatterns(\"reviewed\"))\n\t\tassert.match(python.replaceAll(\"arg0\", \"value0\"), pattern);\n\tfor(const route of [\"ordinary\", \"reviewed\"])\n\t\tfor(const pattern of optionalParameterRubyPatterns(route))\n\t\t\tassert.match(ruby, pattern);\n\tfor(const pattern of optionalParameterRubyPatterns(\"reviewed\"))\n\t\tassert.doesNotMatch(ruby.replaceAll(\"arg0\", \"value0\"), pattern);\n",
+          "start": 4109
         },
         {
           "current": "\tconst named = cpp.replace(\"arg0\", \"value0\");\n\tfor(const route of [\"ordinary\", \"reviewed\"])\n\t{\n\t\tassert.match(named, optionalParameterCppPattern(route));\n\t\tassert.doesNotMatch(cpp, optionalParameterCppPattern(route));\n\t}\n\tassert.match(cpp, legacyOptionalParameterCppPattern(\"ordinary\"));\n\tassert.doesNotMatch(named, legacyOptionalParameterCppPattern(\"ordinary\"));\n\tassert.match(named, legacyOptionalParameterCppPattern(\"reviewed\"));\n\tassert.doesNotMatch(cpp, legacyOptionalParameterCppPattern(\"reviewed\"));\n",
           "previous": "\tassert.match(cpp, optionalParameterCppPattern(\"ordinary\"));\n\tassert.match(cpp.replace(\"arg0\", \"value0\")\n\t\t, optionalParameterCppPattern(\"reviewed\"));\n",
-          "start": 4452
+          "start": 4313
         }
       ],
       "path": "tests/optional-parameter-installed-contract.test.mjs",
@@ -12247,6 +12252,23 @@
       "previousSha256": "cd0987cf54ffec1f50cf12c3df3fe08a56d38a4e564e1bee7bc1393a1011f466"
     },
     {
+      "currentSha256": "ce4452cbd9a40017cb5b5054e1a23a96d82a61cf610189e4d82327b7308cc8a8",
+      "edits": [
+        {
+          "current": "\tconst owner = mode === \"ordinary\" ? \"source\" : \"owner1\";\n",
+          "previous": "",
+          "start": 8810
+        },
+        {
+          "current": "\t\t\t, before: `return _call${choose}(self.get(), ${owner})`\n",
+          "previous": "\t\t\t, before: `return _call${choose}(self.get(), arg1)`\n",
+          "start": 8990
+        }
+      ],
+      "path": "tests/owned-python-receivers.test.mjs",
+      "previousSha256": "510da10ecf820c17b6e41a3862bb9b6848c09a6f08af2630440502ab3191eca9"
+    },
+    {
       "currentSha256": "98d2d0caea6a5bdf8194e4b691ec6837c00bcea019aaa758c95ff271cb35e48c",
       "edits": [
         {
@@ -12262,6 +12284,23 @@
       ],
       "path": "tests/owned-python-transfer-packaging.test.mjs",
       "previousSha256": "be08475d7f5fc6362bdcf9d6e9f1649bd67c283cd76cbd4045a49733ba859697"
+    },
+    {
+      "currentSha256": "b4f27552b692c08b3bbaff6a18c8d99195573b968fea5cc91f2c94fe8486a690",
+      "edits": [
+        {
+          "current": "\t// The ordinary Lean name and the independent review both designate the second owner.\n\tconst owner = mode === \"ordinary\" ? \"source\" : \"owner1\";\n\tassert.ok(generated.valuesSource.includes(`def choose_ticket(${owner})`));\n",
+          "previous": "",
+          "start": 6897
+        },
+        {
+          "current": "\t\t[\"receiver-used-as-other-argument-anchor\", \"values.rb\", generated.valuesSource, `Native.call${choose}(_receiver, ${owner})`, `Native.call${choose}(_receiver, self)`]\n",
+          "previous": "\t\t[\"receiver-used-as-other-argument-anchor\", \"values.rb\", generated.valuesSource, `Native.call${choose}(receiver, arg1)`, `Native.call${choose}(receiver, self)`]\n",
+          "start": 7139
+        }
+      ],
+      "path": "tests/owned-ruby-receivers.test.mjs",
+      "previousSha256": "1fca71cf00627abfad5e0468e049fc1d47b514970862eb07674f7cce094c8233"
     },
     {
       "currentSha256": "321d8bc86157ee928a828b0028380543ea61c77a879476f8c8e8bd7ee2e47b1d",
@@ -12315,6 +12354,23 @@
       ],
       "path": "tests/owned-rust-receiver-contract.test.mjs",
       "previousSha256": "6f6bf15a296e642e99bb8a296058b0eafb01b69c1e5a6ea5af86aa7d238e1f73"
+    },
+    {
+      "currentSha256": "b4edfd611187e9508ea45ff1aa2c8b5bc38a0d6c9fc799e41cbb52b26d40bd58",
+      "edits": [
+        {
+          "current": "\tconst owner = mode === \"ordinary\" ? \"source\" : \"owner1\";\n",
+          "previous": "",
+          "start": 9366
+        },
+        {
+          "current": "\t\t\t, before: `owned_values::owned_invoke${index}(self.get()?, ${owner})`\n\t\t\t, after: `{ let _ = ${owner}; owned_values::owned_invoke${index}(self.get()?, self) }` }\n",
+          "previous": "\t\t\t, before: `owned_values::owned_invoke${index}(self.get()?, a1)`\n\t\t\t, after: `{ let _ = a1; owned_values::owned_invoke${index}(self.get()?, self) }` }\n",
+          "start": 9516
+        }
+      ],
+      "path": "tests/owned-rust-receivers.test.mjs",
+      "previousSha256": "cc05382edbf7b15647c5ed0fca469142574b8a86aa4fd2b7810c6b728582299d"
     },
     {
       "currentSha256": "18b488b34d85f3aa1b9cbe6b93f3861f90927eed7d770bb4fee3846daa10bb4a",
