@@ -10,6 +10,7 @@ import { runComponentReproducibilityGate } from "../../../src/release/component-
 import { runPackageSetReproducibilityGate } from "../../../src/release/package-set-reproducibility-gate.mjs";
 import { verifyPackageGate } from "./package-gate.mjs";
 import { bridgeRevision, withFixtureSource } from "./fixture-source.mjs";
+import { intervalReview } from "./interval-review.mjs";
 import { verifyNpmGate } from "./npm-gate.mjs";
 import { saveLakeFile } from "../../../tests/helpers/lake-workspace.mjs";
 import { retainPackageSetEvidence } from "../../../tests/helpers/package-set.mjs";
@@ -33,14 +34,6 @@ import {
 	ownedRustTransferConfiguration, ownedRustTransferReviewedIr, ownedRustTransferSource
 } from "../../../tests/helpers/owned-rust-transfer-fixture.mjs";
 
-// Source paths are part of the claim. Native packages capture Intervals.lean,
-// whereas npm and PHP-Wasm capture root/Intervals.lean. Never derive pins from the build under test.
-const nativePins = {
-	"Intervals.ordered": "583c307f1cf0fabccecac041d070beebfac72238188dd2712a590978ba99066c"
-	, "Intervals.accepts": "edc41ef1252492997e625d41d785dec232001a80436a2c857b777b56d9ecbbec"
-	, "Intervals.keeps": "c3274e5a44fcfa76240a12ba78e147b771af85929099acd6b33fe5acb0073dfa"
-	, "Intervals.distance": "3a67d1120c76dc738aabf96623ff9c10c2271aa35ed940fe7bc978c1bc948dd6"
-};
 const root = resolve(process.argv[2]);
 const target = process.argv[3] ?? "npm";
 const native = ["cargo", "c", "cpp", "php-native", "maven", "nuget", "pypi", "rubygems", "cpan", "wit-wasi"].includes(target);
@@ -407,14 +400,8 @@ for(const route of ["ordinary", "reviewed"])
 			{
 				const { schemaVersion, modules, targets } = await read(join(projectRoot, configPath));
 				config = { schemaVersion, modules, targets };
-				const file = new URL("intervals.binding-ir.json", import.meta.url);
-				if(!native) await copyFile(file, join(projectRoot, "api.binding-ir.json"));
-				else
-				{
-					review = await read(file);
-					for(const claim of review.declarations[0].source.extensions["lean-lang.org/claim-selection"])
-						claim.evidenceSha256 = nativePins[claim.theorem];
-				}
+				const bytes = await intervalReview(native, process.env.LEAN_BRIDGE_BUILD_BACKEND);
+				await saveLakeFile(projectRoot, "api.binding-ir.json", bytes);
 			}
 		}
 		else if(name === "structured")
