@@ -67,12 +67,15 @@ files together so npm can find the runtime without a registry:
 
 ```sh
 trial=/absolute/path/to/pilot
-npm install --offline --ignore-scripts --no-audit --no-fund \
+npm install --prefix . --offline --ignore-scripts --no-audit --no-fund \
   "$trial"/packages/lean-bridge-runtime-*.tgz \
   "$trial"/packages/@lean-gallery-discount-1.0.0.tgz
 cp -n "$trial/discount.mjs" ./discount.mjs
 node discount.mjs
 ```
+
+`--prefix .` keeps the install in the current folder, even inside another
+Node project. The runtime loads automatically when you import the library.
 
 Use exactly the fields shown above. Keep names and other store data in
 your application. The adapter throws a `TypeError` for a missing or extra
