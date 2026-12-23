@@ -1,0 +1,263 @@
+{
+  "family": "cpp",
+  "observations": [
+    {
+      "control": {
+        "changedArchives": [
+          "archives/intervals-1.0.0-cpp.tar.gz"
+        ],
+        "id": "cpp/ordinary/intervals",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51762978,
+            "path": "archives/intervals-1.0.0-cpp.tar.gz",
+            "sha256": "4ee0d4454040b5cff53a2e7dea3a9128b0bdbe64a7b2a93413cf5bd538172f7e"
+          }
+        ],
+        "binding": "ee4b9f86128f7aabe7dd2b6c04ba720f2ee70f5a2abdb97d3fb0710432909206",
+        "receipt": "49632c711aecf99aed96c7e751b577b04c4fb6b9e59f0a72d215d7ccd6df5f22",
+        "receiptKind": "set"
+      },
+      "label": "cpp/ordinary/intervals",
+      "match": {
+        "bindingIrSha256": "ee4b9f86128f7aabe7dd2b6c04ba720f2ee70f5a2abdb97d3fb0710432909206",
+        "label": "cpp/ordinary/intervals",
+        "receiptKind": "set",
+        "receiptSha256": "49632c711aecf99aed96c7e751b577b04c4fb6b9e59f0a72d215d7ccd6df5f22",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "e98f505d77c4d5a03db01500d27915c8af879001e1fe26ef0bc3eddd49e28eea",
+        "target": "cpp"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/callbacksubtypes-1.0.0-cpp.tar.gz"
+        ],
+        "id": "cpp/ordinary/callbacksubtypes",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51810551,
+            "path": "archives/callbacksubtypes-1.0.0-cpp.tar.gz",
+            "sha256": "2f9ee6dc2732ca94f863278959c422f4eb929a54959cab26b655f4ef3e6e63a3"
+          }
+        ],
+        "binding": "c52bbc9404344c46c13be78297d40eda7bb52750584110936cd4305c4374620c",
+        "receipt": "7b465bed88ba9535894e1807e683ac71b9a44a6c9d558a56f842f926e600daa7",
+        "receiptKind": "set"
+      },
+      "label": "cpp/ordinary/callbacksubtypes",
+      "match": {
+        "bindingIrSha256": "c52bbc9404344c46c13be78297d40eda7bb52750584110936cd4305c4374620c",
+        "label": "cpp/ordinary/callbacksubtypes",
+        "receiptKind": "set",
+        "receiptSha256": "7b465bed88ba9535894e1807e683ac71b9a44a6c9d558a56f842f926e600daa7",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "5863a6c838e3edf31b4e886e4447fad49b53db61863c7270529498e94db0d35b",
+        "target": "cpp"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/borrow-1.0.0-cpp.tar.gz"
+        ],
+        "id": "cpp/ordinary/borrow",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 54405243,
+            "path": "archives/borrow-1.0.0-cpp.tar.gz",
+            "sha256": "0db2b0cf898df865673f7fdd5260669420a6336585827863e96837824160a1ba"
+          }
+        ],
+        "binding": "b554a1a0764c58c7010c9e5b87a03197b882fee5c4f11c43e4fb61f675604a92",
+        "receipt": "234fd24204095089359ae06a7eadf6a0f76a703f1fa45b8a0609d51ddcc32359",
+        "receiptKind": "set"
+      },
+      "label": "cpp/ordinary/borrow",
+      "match": {
+        "bindingIrSha256": "b554a1a0764c58c7010c9e5b87a03197b882fee5c4f11c43e4fb61f675604a92",
+        "label": "cpp/ordinary/borrow",
+        "receiptKind": "set",
+        "receiptSha256": "234fd24204095089359ae06a7eadf6a0f76a703f1fa45b8a0609d51ddcc32359",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "81fb24d8ae4447a58564920ffb91226d04a1449e1513cf76b33e9e64e5856151",
+        "target": "cpp"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/transfer-1.0.0-cpp.tar.gz"
+        ],
+        "id": "cpp/ordinary/transfer",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 54440199,
+            "path": "archives/transfer-1.0.0-cpp.tar.gz",
+            "sha256": "2f43bb63e99724e1477bbd11136090ac1106c0b885f804c0aba12653ee8ccee7"
+          }
+        ],
+        "binding": "c93301595fb8893fe9386adfa28383bcecc8ed3a28491b2ad60a5119f35f1e7b",
+        "receipt": "fc0a286b166c825f5747f332a145ebf900e77d00c152fbdc62a8c0905c252121",
+        "receiptKind": "set"
+      },
+      "label": "cpp/ordinary/transfer",
+      "match": {
+        "bindingIrSha256": "c93301595fb8893fe9386adfa28383bcecc8ed3a28491b2ad60a5119f35f1e7b",
+        "label": "cpp/ordinary/transfer",
+        "receiptKind": "set",
+        "receiptSha256": "fc0a286b166c825f5747f332a145ebf900e77d00c152fbdc62a8c0905c252121",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "b80b9dd4996e578b7f8b357f6862d15a4c651658101e3be92f6d05a1360b1a00",
+        "target": "cpp"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/intervals-1.0.0-cpp.tar.gz"
+        ],
+        "id": "cpp/reviewed/intervals",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51763879,
+            "path": "archives/intervals-1.0.0-cpp.tar.gz",
+            "sha256": "b60696609919a0c5d8a3230e2b9a6381eb94314799bc50a977ea8cf485774719"
+          }
+        ],
+        "binding": "b7cfa0ff46473e50ab861d6db329ed5e71223fffd7c8873b407e111dac912b6b",
+        "receipt": "c1380e499b4d6897322b2ccbb30ab22d7feb516d5e2bc7812fb1859f53912b87",
+        "receiptKind": "set"
+      },
+      "label": "cpp/reviewed/intervals",
+      "match": {
+        "bindingIrSha256": "b7cfa0ff46473e50ab861d6db329ed5e71223fffd7c8873b407e111dac912b6b",
+        "label": "cpp/reviewed/intervals",
+        "receiptKind": "set",
+        "receiptSha256": "c1380e499b4d6897322b2ccbb30ab22d7feb516d5e2bc7812fb1859f53912b87",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "92a11fa9ef2a017039b92b4ff1ece4ed613bf812adfd0cffc59028e44df958ea",
+        "target": "cpp"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/callbacksubtypes-1.0.0-cpp.tar.gz"
+        ],
+        "id": "cpp/reviewed/callbacksubtypes",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51814097,
+            "path": "archives/callbacksubtypes-1.0.0-cpp.tar.gz",
+            "sha256": "3776c3436f985d68bb8822764ab83af1dc9415f0a82a042c5d15aaccaf09b1a8"
+          }
+        ],
+        "binding": "3b09e1a6bb6c7374cfd87748f91821a1f75f2990e318fcedf1b2aadc4065567f",
+        "receipt": "24f89f3535a9b49cefd02c7d95f212304352953c26f651781ef08c401b086290",
+        "receiptKind": "set"
+      },
+      "label": "cpp/reviewed/callbacksubtypes",
+      "match": {
+        "bindingIrSha256": "3b09e1a6bb6c7374cfd87748f91821a1f75f2990e318fcedf1b2aadc4065567f",
+        "label": "cpp/reviewed/callbacksubtypes",
+        "receiptKind": "set",
+        "receiptSha256": "24f89f3535a9b49cefd02c7d95f212304352953c26f651781ef08c401b086290",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "f1c575b79b8b7d1c86960827991ea7758711c9bb6c6522e4dd21eca3977cb00c",
+        "target": "cpp"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/borrow-1.0.0-cpp.tar.gz"
+        ],
+        "id": "cpp/reviewed/borrow",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 54410652,
+            "path": "archives/borrow-1.0.0-cpp.tar.gz",
+            "sha256": "2d33583e3a2de7c10ae4676c49eed561a52135780c15284926324a001c5f761c"
+          }
+        ],
+        "binding": "0cf8d0f73630ebc4e9dfab5132e66785cf927179c9b446ae14c98ffaa7ed3803",
+        "receipt": "1617063d610f825d0f1bafd92e979297497d55a39e2231027523b8b41aa3e3ca",
+        "receiptKind": "set"
+      },
+      "label": "cpp/reviewed/borrow",
+      "match": {
+        "bindingIrSha256": "0cf8d0f73630ebc4e9dfab5132e66785cf927179c9b446ae14c98ffaa7ed3803",
+        "label": "cpp/reviewed/borrow",
+        "receiptKind": "set",
+        "receiptSha256": "1617063d610f825d0f1bafd92e979297497d55a39e2231027523b8b41aa3e3ca",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "990d67cb096c23f88105282df64860a6bea389923badc7a1c474aa5e4a6631ef",
+        "target": "cpp"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/transfer-1.0.0-cpp.tar.gz"
+        ],
+        "id": "cpp/reviewed/transfer",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 54447550,
+            "path": "archives/transfer-1.0.0-cpp.tar.gz",
+            "sha256": "b2708cf6bd431036ff3105801ac102561e0aed6f771625b064675c644d4f8548"
+          }
+        ],
+        "binding": "e908560265cf77c2cef12065ef5e44feecd1cbc91c7d348fd310de6b5ade26c0",
+        "receipt": "6d1d025b051cab0750c872ad0baab33a9c0dd7678994b83d9bae22d51d519f97",
+        "receiptKind": "set"
+      },
+      "label": "cpp/reviewed/transfer",
+      "match": {
+        "bindingIrSha256": "e908560265cf77c2cef12065ef5e44feecd1cbc91c7d348fd310de6b5ade26c0",
+        "label": "cpp/reviewed/transfer",
+        "receiptKind": "set",
+        "receiptSha256": "6d1d025b051cab0750c872ad0baab33a9c0dd7678994b83d9bae22d51d519f97",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "08a820b84eeab84b5547f40110a90390a52d9a3b20f835c42666ca21c23aa25c",
+        "target": "cpp"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "supplied-reports"
+}

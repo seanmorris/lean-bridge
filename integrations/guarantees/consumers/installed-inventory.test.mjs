@@ -86,6 +86,18 @@ test("the npm inventory distinguishes stale browser and TypeScript reports from 
 	assert.equal(result.reports[0].rows.length, 38);
 });
 
+test("TypeScript must use the same installation as JavaScript, including candidate and checked declarations", () => {
+	const js = read("node"), ts = structuredClone(js);
+	const collect = (name, profile) => name !== "node" ? read(name) : profile === "node-typescript" ? ts : js;
+	ts.evidence[0].checkedSha256 = "e".repeat(64);
+	ts.evidence[1].gate = { candidateId: "f".repeat(64) };
+	ts.evidence[2].receiptSha256 = "a".repeat(64);
+	const result = inventoryNpm(collect);
+	const labels = ts.evidence.slice(0, 3).map(row => "node-typescript/" + row.route + "/" + row.coordinate.split("/").at(-1));
+	assert.deepEqual(result.issues.map(issue => issue.label).sort(), labels.sort());
+	assert.equal(result.reports[0].rows.length, 37);
+});
+
 test("the common inventory detects mismatched browser and JavaScript sources", () => {
 	const { issues } = inventory({
 		node: report => { report.evidence[0].checkSha256 = "e".repeat(64); }

@@ -1,0 +1,202 @@
+[
+  {
+    "language": "java",
+    "route": "ordinary",
+    "parameter": "value",
+    "receiptSha256": "82ebe81b3f761cbc29c5f190be3aa1a50c628970f7f85d3f16dbaa6719780187",
+    "name": "borrow",
+    "archives": [
+      {
+        "bytes": 54386309,
+        "path": "archives/borrow-1.0.0.jar",
+        "sha256": "60a5d40ad7d030b9653bae4c6b09145b29627a5e9acc659261aa9c6a2b278757"
+      },
+      {
+        "bytes": 616,
+        "path": "archives/borrow-1.0.0.pom",
+        "sha256": "e61777e8b2626a709d1ff588fa597e34fc6ff00bb6d2560823e64b841ad5f99b"
+      }
+    ],
+    "bindingIrSha256": "d14f3514bbf20ee36783cccbfb92e1755b896fb363f62a6482fbc87bb5000654",
+    "sourcesSha256": "d63f1e3b88d501508212f7ea625ee554b2c8d838e64746689d11ac7ef5c8bf54",
+    "apiSha256": "ba24285c164e0aa7882a3a9a6cc1dd678b2f3348db833e59e96e24ee8450b632",
+    "clientSha256": "2e8e9f98a1c1c165930cb9c56708ffb3c092c1d723afc250cff0fe9f0bf0dff2",
+    "rejected": [],
+    "output": "rejected=1 expired=4 retained=42"
+  },
+  {
+    "language": "java",
+    "route": "ordinary",
+    "parameter": "ticket",
+    "receiptSha256": "5ff9a9696ad5f6c30f4870394136e03344744e0e0cfd172f5a4dfa6fe286d637",
+    "name": "transfer",
+    "archives": [
+      {
+        "bytes": 54434397,
+        "path": "archives/transfer-1.0.0.jar",
+        "sha256": "1aabbf39fdfa738c8d8fd9325a0cfa8c50cb3dabb96da321f0a23b79864369d9"
+      },
+      {
+        "bytes": 618,
+        "path": "archives/transfer-1.0.0.pom",
+        "sha256": "12142b95bfcdb0a32c510e2609f6d57ec1bec71abae4fca3bfa095d35ddec736"
+      }
+    ],
+    "bindingIrSha256": "29f06f0a4cece60156fc8f941b747a5ef01a29cd11e926528c20873a411e825e",
+    "sourcesSha256": "2759a52c1886c1e1b0012d6e1db77617fefeb62fdf67ae2c38c161c7791655e0",
+    "apiSha256": "05b3802b55cae72afcdced18e48716ad92390b1798cc243fd004679908fd8aa3",
+    "clientSha256": "bf53648022bd9ec7ebe6461f0c868fd3966c7259fce30ba399f8c713c055b321",
+    "rejected": [],
+    "output": "rejected=1 expired=4 retained=42"
+  },
+  {
+    "language": "java",
+    "route": "reviewed",
+    "parameter": "owner0",
+    "receiptSha256": "eccb9ab764dcf14f65e5173dc2f39710f2b22a4dec855b9fe03b86942525f2f9",
+    "name": "borrow",
+    "archives": [
+      {
+        "bytes": 54393205,
+        "path": "archives/borrow-1.0.0.jar",
+        "sha256": "0b253b497e8e33941ed19cbfce90f1268cb82f3a6fcb3b10094771a775b2d278"
+      },
+      {
+        "bytes": 616,
+        "path": "archives/borrow-1.0.0.pom",
+        "sha256": "e61777e8b2626a709d1ff588fa597e34fc6ff00bb6d2560823e64b841ad5f99b"
+      }
+    ],
+    "bindingIrSha256": "c89ba7b6eaad8f7ba57e10627fd56ec102daaafbf329e2a749d6bcf867f72a1d",
+    "sourcesSha256": "f65adf0cbba90b363287c92afe687af039b3fbfb4b35bf5c96a3f6a1d63a738a",
+    "apiSha256": "edc14e51026acb406428f3b217d6d0eb3cc12653eb250e7068d6dc3ce9e8a196",
+    "clientSha256": "2e8e9f98a1c1c165930cb9c56708ffb3c092c1d723afc250cff0fe9f0bf0dff2",
+    "rejected": [],
+    "output": "rejected=1 expired=4 retained=42"
+  },
+  {
+    "language": "java",
+    "route": "reviewed",
+    "parameter": "arg0",
+    "receiptSha256": "385a5ba2155b7c4bd0437927bc1191c86edd84e4dfbec10126eb2e2832229f90",
+    "name": "transfer",
+    "archives": [
+      {
+        "bytes": 54442367,
+        "path": "archives/transfer-1.0.0.jar",
+        "sha256": "9eb6dd02ac9c4c496b03f8bdbb8e04f3ed7b81164eb27763f693c18373a8f413"
+      },
+      {
+        "bytes": 618,
+        "path": "archives/transfer-1.0.0.pom",
+        "sha256": "12142b95bfcdb0a32c510e2609f6d57ec1bec71abae4fca3bfa095d35ddec736"
+      }
+    ],
+    "bindingIrSha256": "585686e89ed1e3a960875857ddc260a3d564bf54fde743d8d407b1453a4f4692",
+    "sourcesSha256": "36d396b7050c75433c0b45c7a00f4638ab5444f453476186dd596d72ffd13279",
+    "apiSha256": "b99dd0000b3ca1e119496230694a89c6350403fc48f24d81a0185931c9fcfb65",
+    "clientSha256": "bf53648022bd9ec7ebe6461f0c868fd3966c7259fce30ba399f8c713c055b321",
+    "rejected": [],
+    "output": "rejected=1 expired=4 retained=42"
+  },
+  {
+    "language": "kotlin",
+    "route": "ordinary",
+    "parameter": "value",
+    "receiptSha256": "82ebe81b3f761cbc29c5f190be3aa1a50c628970f7f85d3f16dbaa6719780187",
+    "name": "borrow",
+    "archives": [
+      {
+        "bytes": 54386309,
+        "path": "archives/borrow-1.0.0.jar",
+        "sha256": "60a5d40ad7d030b9653bae4c6b09145b29627a5e9acc659261aa9c6a2b278757"
+      },
+      {
+        "bytes": 616,
+        "path": "archives/borrow-1.0.0.pom",
+        "sha256": "e61777e8b2626a709d1ff588fa597e34fc6ff00bb6d2560823e64b841ad5f99b"
+      }
+    ],
+    "bindingIrSha256": "d14f3514bbf20ee36783cccbfb92e1755b896fb363f62a6482fbc87bb5000654",
+    "sourcesSha256": "d63f1e3b88d501508212f7ea625ee554b2c8d838e64746689d11ac7ef5c8bf54",
+    "apiSha256": "b4ed1a216a59fc9311daf27608159447faa728e43f44f2e939fa45972a20da58",
+    "clientSha256": "8ad75cb966776f66b9c597df74cf231a2e8286ea1ef3e48e131a6db023319415",
+    "rejected": [],
+    "output": "rejected=1 expired=4 retained=42"
+  },
+  {
+    "language": "kotlin",
+    "route": "ordinary",
+    "parameter": "ticket",
+    "receiptSha256": "5ff9a9696ad5f6c30f4870394136e03344744e0e0cfd172f5a4dfa6fe286d637",
+    "name": "transfer",
+    "archives": [
+      {
+        "bytes": 54434397,
+        "path": "archives/transfer-1.0.0.jar",
+        "sha256": "1aabbf39fdfa738c8d8fd9325a0cfa8c50cb3dabb96da321f0a23b79864369d9"
+      },
+      {
+        "bytes": 618,
+        "path": "archives/transfer-1.0.0.pom",
+        "sha256": "12142b95bfcdb0a32c510e2609f6d57ec1bec71abae4fca3bfa095d35ddec736"
+      }
+    ],
+    "bindingIrSha256": "29f06f0a4cece60156fc8f941b747a5ef01a29cd11e926528c20873a411e825e",
+    "sourcesSha256": "2759a52c1886c1e1b0012d6e1db77617fefeb62fdf67ae2c38c161c7791655e0",
+    "apiSha256": "18d637f1f3a8f53e23e3c6e6b06e12c5054c83ac41287fb8efca3de45ed23f7d",
+    "clientSha256": "fa57e00fd56d32217d0d4f7d331598eeb60a94165ba070eea6bfd4f807171f52",
+    "rejected": [],
+    "output": "rejected=1 expired=4 retained=42"
+  },
+  {
+    "language": "kotlin",
+    "route": "reviewed",
+    "parameter": "owner0",
+    "receiptSha256": "eccb9ab764dcf14f65e5173dc2f39710f2b22a4dec855b9fe03b86942525f2f9",
+    "name": "borrow",
+    "archives": [
+      {
+        "bytes": 54393205,
+        "path": "archives/borrow-1.0.0.jar",
+        "sha256": "0b253b497e8e33941ed19cbfce90f1268cb82f3a6fcb3b10094771a775b2d278"
+      },
+      {
+        "bytes": 616,
+        "path": "archives/borrow-1.0.0.pom",
+        "sha256": "e61777e8b2626a709d1ff588fa597e34fc6ff00bb6d2560823e64b841ad5f99b"
+      }
+    ],
+    "bindingIrSha256": "c89ba7b6eaad8f7ba57e10627fd56ec102daaafbf329e2a749d6bcf867f72a1d",
+    "sourcesSha256": "f65adf0cbba90b363287c92afe687af039b3fbfb4b35bf5c96a3f6a1d63a738a",
+    "apiSha256": "509bdef870a1b04451705e4ed555b9dbb8a3fc743dfd3058a582d66103fb2d71",
+    "clientSha256": "c5c9cfe1571d7a6948940b6c13292a74f73f817e708a8baff6d321ccc15732e9",
+    "rejected": [],
+    "output": "rejected=1 expired=4 retained=42"
+  },
+  {
+    "language": "kotlin",
+    "route": "reviewed",
+    "parameter": "arg0",
+    "receiptSha256": "385a5ba2155b7c4bd0437927bc1191c86edd84e4dfbec10126eb2e2832229f90",
+    "name": "transfer",
+    "archives": [
+      {
+        "bytes": 54442367,
+        "path": "archives/transfer-1.0.0.jar",
+        "sha256": "9eb6dd02ac9c4c496b03f8bdbb8e04f3ed7b81164eb27763f693c18373a8f413"
+      },
+      {
+        "bytes": 618,
+        "path": "archives/transfer-1.0.0.pom",
+        "sha256": "12142b95bfcdb0a32c510e2609f6d57ec1bec71abae4fca3bfa095d35ddec736"
+      }
+    ],
+    "bindingIrSha256": "585686e89ed1e3a960875857ddc260a3d564bf54fde743d8d407b1453a4f4692",
+    "sourcesSha256": "36d396b7050c75433c0b45c7a00f4638ab5444f453476186dd596d72ffd13279",
+    "apiSha256": "3674e216b384eda19ab3e7436aba0c8fd20fdf2837ad2d502f3d882ee17c9e45",
+    "clientSha256": "8eabbd2c49d345008fa5cd5c9d715ba656f7460f551f9bb1f9dfe50fed706121",
+    "rejected": [],
+    "output": "rejected=1 expired=4 retained=42"
+  }
+]

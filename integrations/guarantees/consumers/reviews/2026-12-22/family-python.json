@@ -1,0 +1,263 @@
+{
+  "family": "python",
+  "observations": [
+    {
+      "control": {
+        "changedArchives": [
+          "archives/intervals-1.0.0-py3-none-manylinux_2_38_x86_64.whl"
+        ],
+        "id": "pypi/ordinary/intervals",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51361716,
+            "path": "archives/intervals-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "sha256": "7a9605311307ed35eafa991ece789c891531d46a4f10f38f1756b32382c8b104"
+          }
+        ],
+        "binding": "f31f083ddecb4fe67a9d9fa986a2762dccd4ab5e4e1728ae771bff6a74479b78",
+        "receipt": "e3a81cbce65fc08afed870c6bb8d97cfa85c5fb1e824c210ec0d37eb66a0b19c",
+        "receiptKind": "set"
+      },
+      "label": "python/ordinary/intervals",
+      "match": {
+        "bindingIrSha256": "f31f083ddecb4fe67a9d9fa986a2762dccd4ab5e4e1728ae771bff6a74479b78",
+        "label": "python/ordinary/intervals",
+        "receiptKind": "set",
+        "receiptSha256": "e3a81cbce65fc08afed870c6bb8d97cfa85c5fb1e824c210ec0d37eb66a0b19c",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "f6e244a9360fa183de88d420ba9036a2bd44521d5462f37feaddaa75a4a8cd88",
+        "target": "pypi"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/callbacksubtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl"
+        ],
+        "id": "pypi/ordinary/callbacksubtypes",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51410436,
+            "path": "archives/callbacksubtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "sha256": "80b6c535e172be4eea0e3721b9de147997d2ad0d47657c32fa900857f8c6e580"
+          }
+        ],
+        "binding": "d08c5c9a5894262f8e1f4b91bd9beaf91587e34edad9b614cb65dd8b7bcb3cb7",
+        "receipt": "60f2cdc23a84b66b1870cb6b9f954675488693524f1fead4c834d85ebca1ece6",
+        "receiptKind": "set"
+      },
+      "label": "python/ordinary/callbacksubtypes",
+      "match": {
+        "bindingIrSha256": "d08c5c9a5894262f8e1f4b91bd9beaf91587e34edad9b614cb65dd8b7bcb3cb7",
+        "label": "python/ordinary/callbacksubtypes",
+        "receiptKind": "set",
+        "receiptSha256": "60f2cdc23a84b66b1870cb6b9f954675488693524f1fead4c834d85ebca1ece6",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "2f389fece12a009a195f396dbd44e61f21522dd31b185fa563ae22446f426cda",
+        "target": "pypi"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/borrow-1.0.0-py3-none-manylinux_2_38_x86_64.whl"
+        ],
+        "id": "pypi/ordinary/borrow",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 54011521,
+            "path": "archives/borrow-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "sha256": "b99ea426505639c9734925e3fd6be3e8bcd40706e04473056b0429fa2db94417"
+          }
+        ],
+        "binding": "d9ce1b317298c54b3e31a9ff29abb4e5f403bdfe185681eeda2173383c5c8003",
+        "receipt": "2a528305da37d1e4d459d9e52a3e80537f5724429f428d72ce251d03678578c1",
+        "receiptKind": "set"
+      },
+      "label": "python/ordinary/borrow",
+      "match": {
+        "bindingIrSha256": "d9ce1b317298c54b3e31a9ff29abb4e5f403bdfe185681eeda2173383c5c8003",
+        "label": "python/ordinary/borrow",
+        "receiptKind": "set",
+        "receiptSha256": "2a528305da37d1e4d459d9e52a3e80537f5724429f428d72ce251d03678578c1",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "b9660b80abff9a945f766470fa30e804d27531ce2f01a9599a29b525ad778b7c",
+        "target": "pypi"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/transfer-1.0.0-py3-none-manylinux_2_38_x86_64.whl"
+        ],
+        "id": "pypi/ordinary/transfer",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 54042594,
+            "path": "archives/transfer-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "sha256": "0cd134f6795e9eb05820df09f265438972a746bdf1215812673b19d3fab5c39e"
+          }
+        ],
+        "binding": "80d099cb649f912a0ab4df4f5dad51128bb85a73d084b95f5b2475884da8ae2e",
+        "receipt": "ae977cfe59187e09b9145a48061a30c803610ff135d04f293e365e5ca2188636",
+        "receiptKind": "set"
+      },
+      "label": "python/ordinary/transfer",
+      "match": {
+        "bindingIrSha256": "80d099cb649f912a0ab4df4f5dad51128bb85a73d084b95f5b2475884da8ae2e",
+        "label": "python/ordinary/transfer",
+        "receiptKind": "set",
+        "receiptSha256": "ae977cfe59187e09b9145a48061a30c803610ff135d04f293e365e5ca2188636",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "3fc7126de0d49775cd3eaf3a806c6f8485aa96ca028fb6d7f493658bdd709fe1",
+        "target": "pypi"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/intervals-1.0.0-py3-none-manylinux_2_38_x86_64.whl"
+        ],
+        "id": "pypi/reviewed/intervals",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51364994,
+            "path": "archives/intervals-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "sha256": "e52b4a48c4462a1047f58986a9688cced8a1ccc80a9f8d6038bb61dd45df2425"
+          }
+        ],
+        "binding": "f58d61d033db715b65d3ce302bf9c343bfb7d1989b4425c0d33c8a1aa46302dd",
+        "receipt": "60d73b6c497a2474a95804415a16fbf3defc9c2ab94a16c4d983b20adc17eae1",
+        "receiptKind": "set"
+      },
+      "label": "python/reviewed/intervals",
+      "match": {
+        "bindingIrSha256": "f58d61d033db715b65d3ce302bf9c343bfb7d1989b4425c0d33c8a1aa46302dd",
+        "label": "python/reviewed/intervals",
+        "receiptKind": "set",
+        "receiptSha256": "60d73b6c497a2474a95804415a16fbf3defc9c2ab94a16c4d983b20adc17eae1",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "32d5a508987665dae10da1c53e9766edbc1638639cb25d264a6d18c02b077945",
+        "target": "pypi"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/callbacksubtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl"
+        ],
+        "id": "pypi/reviewed/callbacksubtypes",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51415344,
+            "path": "archives/callbacksubtypes-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "sha256": "92e3a61afa4c8a73831ebde67ecca7262de404c6e077d224142abf5612788470"
+          }
+        ],
+        "binding": "c9ed415ef6c05363a4f548f1108673e7a8b18e7a784cafec26fb08b389c7c26a",
+        "receipt": "1e0800217107840ae67c6d87f226fa950f62ad3b6740b76230d963a3f0642a47",
+        "receiptKind": "set"
+      },
+      "label": "python/reviewed/callbacksubtypes",
+      "match": {
+        "bindingIrSha256": "c9ed415ef6c05363a4f548f1108673e7a8b18e7a784cafec26fb08b389c7c26a",
+        "label": "python/reviewed/callbacksubtypes",
+        "receiptKind": "set",
+        "receiptSha256": "1e0800217107840ae67c6d87f226fa950f62ad3b6740b76230d963a3f0642a47",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "d3d4aad04d6b5aa008702bbb80ada79bb669548bb5f9a7b710f9a49e2c6d0e3a",
+        "target": "pypi"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/borrow-1.0.0-py3-none-manylinux_2_38_x86_64.whl"
+        ],
+        "id": "pypi/reviewed/borrow",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 54018792,
+            "path": "archives/borrow-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "sha256": "e82be7ca9782073ac5ed39ecebbd0d6f6b85502e3963aeed8e6e6ad9f2e16181"
+          }
+        ],
+        "binding": "a1cf7fa54297997fe4de17e2cc38deef646da715c74d0152b7e8b14a03c486e2",
+        "receipt": "97b948bc9ddac64eb50c33e7a4c49e7a122c764cbdead32b036aa1c15cf00b89",
+        "receiptKind": "set"
+      },
+      "label": "python/reviewed/borrow",
+      "match": {
+        "bindingIrSha256": "a1cf7fa54297997fe4de17e2cc38deef646da715c74d0152b7e8b14a03c486e2",
+        "label": "python/reviewed/borrow",
+        "receiptKind": "set",
+        "receiptSha256": "97b948bc9ddac64eb50c33e7a4c49e7a122c764cbdead32b036aa1c15cf00b89",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "635beea7ffc9b4d807e37ab98483fc7008d66a1c7fd826e4bace012de8a81355",
+        "target": "pypi"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/transfer-1.0.0-py3-none-manylinux_2_38_x86_64.whl"
+        ],
+        "id": "pypi/reviewed/transfer",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 54050881,
+            "path": "archives/transfer-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+            "sha256": "16c9a60ae3a3d0ca3ea11b608bcd6bf4a29aa4f02dab1d84b5a7843599196c1b"
+          }
+        ],
+        "binding": "ce9bf76399cca142cd18eb1728988a80295c935ae076cfe544e055cd5db39aad",
+        "receipt": "b9e7fd48bb7d0c90fefbf9a012372c64ebecc8dfb8c01293232ca5ae0098c89b",
+        "receiptKind": "set"
+      },
+      "label": "python/reviewed/transfer",
+      "match": {
+        "bindingIrSha256": "ce9bf76399cca142cd18eb1728988a80295c935ae076cfe544e055cd5db39aad",
+        "label": "python/reviewed/transfer",
+        "receiptKind": "set",
+        "receiptSha256": "b9e7fd48bb7d0c90fefbf9a012372c64ebecc8dfb8c01293232ca5ae0098c89b",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "7bfcec8925ae85fd84eb1fb5eaf00c5c19ef59f7ec3cbc922674effee09dc782",
+        "target": "pypi"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "supplied-reports"
+}

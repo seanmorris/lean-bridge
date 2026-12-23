@@ -87,6 +87,10 @@ const npmClient = (read, profile, route, name) => {
 	else if(profile === "node-typescript")
 	{
 		assert.equal(row.typescriptSha256, sourceHash(name + ".mts"), "Stale TypeScript example");
+		const js = read("node", "node-javascript", "npm");
+		assert.equal(node.runtimeSha256, js.runtimeSha256, "Different runtime from Node");
+		const original = select(js.evidence, matches);
+		same(row, { ...original, typescriptSha256: row.typescriptSha256 }, "TypeScript used a different Node installation");
 		same(node.compiler, { modes: ["NodeNext", "Bundler"], strict: true, skipLibCheck: false, types: [] }, "Unexpected TypeScript options");
 	}
 	else

@@ -1,0 +1,98 @@
+[
+  {
+    "route": "ordinary",
+    "name": "borrow",
+    "parameter": "ticket",
+    "receiptSha256": "b29cd650a13cbde9fbdcda6a90ba054568d55f5bf482d08802b5bfc23c7bccf8",
+    "archives": [
+      {
+        "bytes": 53962968,
+        "path": "archives/borrow-1.0.0-c.tar.gz",
+        "sha256": "e3b9b59ccce5b9ced2cb517ad8b7fa7dcf3bf679cfdbbb250dcb5b56b3d6be32"
+      }
+    ],
+    "bindingIrSha256": "1e8b604b96d8e8b1e6ddc26fa338a3598fd89bcd01414ce99eea83d4740d93ba",
+    "headerSha256": "71250a9b14f94952ce8cfb2f7df89dbe3e3d75098c51a50dce528b0d0da14594",
+    "checks": 26,
+    "clientSha256": "1f935798b436807c8ba081986de5febc2c64450c5ae3772328e94bd6080f7b25",
+    "guideExampleSha256": "d3b9bc4fe74444507f4cb0e872a7966881012f415e1c26d00103469918e61113",
+    "rejected": [
+      "owned_aggregates_retain_ticket_check(s, t, &a)",
+      "owned_aggregates_retain_ticket_check(s, t, s)",
+      "owned_aggregates_retain_ticket(s, t, &a, &t, &b)"
+    ],
+    "output": "Owner checks passed"
+  },
+  {
+    "route": "ordinary",
+    "name": "transfer",
+    "parameter": "ticket",
+    "receiptSha256": "d4f895de691f4f0cdad55e7f537b77530ae64cd774d4dc0827723ac9180da647",
+    "archives": [
+      {
+        "bytes": 53995482,
+        "path": "archives/transfer-1.0.0-c.tar.gz",
+        "sha256": "e1e06617a53ca6e0ead3a0bdb1784c13629e905398ba4c4fe4559a867a57de43"
+      }
+    ],
+    "bindingIrSha256": "836cf5447a656dec9b53bb138feb6646f65fa38bf34d6d499849ee9a143d3f6c",
+    "headerSha256": "4ba341fbec761beeb06a33f3be1aa10b134a000a02cd59a1828f6f2c9f89f27c",
+    "checks": 25,
+    "clientSha256": "1f935798b436807c8ba081986de5febc2c64450c5ae3772328e94bd6080f7b25",
+    "guideExampleSha256": "e55993dfb5f71c959143281194e4ef1cd0ea01e59bad488553d79b331f4fd426",
+    "rejected": [
+      "owned_aggregates_retain_ticket_check(s, t, &a)",
+      "owned_aggregates_retain_ticket_check(s, t, s)",
+      "owned_aggregates_retain_ticket(s, t, a, &t, &b)"
+    ],
+    "output": "Owner checks passed"
+  },
+  {
+    "route": "reviewed",
+    "name": "borrow",
+    "parameter": "owner0",
+    "receiptSha256": "420a195d4fc8dd893d3224f9d39e8fadde91c938975c65b82d967d08e06ffd09",
+    "archives": [
+      {
+        "bytes": 53967899,
+        "path": "archives/borrow-1.0.0-c.tar.gz",
+        "sha256": "08c76e5a0e87e8e6b6f38f1a5da2639ecfa7aee91edc4e763283ca059b97eb88"
+      }
+    ],
+    "bindingIrSha256": "8bc6774efc9acc43184759586bb07caf633fb926a96837217b26b9731f2af8ae",
+    "headerSha256": "76b5304d64cf4eac0dd978ece75f0e632f31d204eedb2b6b1d008aa670add236",
+    "checks": 26,
+    "clientSha256": "1f935798b436807c8ba081986de5febc2c64450c5ae3772328e94bd6080f7b25",
+    "guideExampleSha256": "d3b9bc4fe74444507f4cb0e872a7966881012f415e1c26d00103469918e61113",
+    "rejected": [
+      "owned_aggregates_retain_ticket_check(s, t, &a)",
+      "owned_aggregates_retain_ticket_check(s, t, s)",
+      "owned_aggregates_retain_ticket(s, t, &a, &t, &b)"
+    ],
+    "output": "Owner checks passed"
+  },
+  {
+    "route": "reviewed",
+    "name": "transfer",
+    "parameter": "arg0",
+    "receiptSha256": "dae21a61e1d482d5736839dd988efde8e89921424db3c4954b6554ac9c3ab4fb",
+    "archives": [
+      {
+        "bytes": 54003367,
+        "path": "archives/transfer-1.0.0-c.tar.gz",
+        "sha256": "0ebe93ed3008a7c2e5cbeee6eb1c2e741c2c34ae00e9a9dcae501d1fdf06bdd2"
+      }
+    ],
+    "bindingIrSha256": "3a4b0071b0b1510212b321fd7dcd1f8ad1b8ac8740a9dda06d3777a323edf6fb",
+    "headerSha256": "9a045be4c6aba76687e33a45b783ca90bf3469ea341c007fcdf4d3a1cbd2685a",
+    "checks": 25,
+    "clientSha256": "1f935798b436807c8ba081986de5febc2c64450c5ae3772328e94bd6080f7b25",
+    "guideExampleSha256": "e55993dfb5f71c959143281194e4ef1cd0ea01e59bad488553d79b331f4fd426",
+    "rejected": [
+      "owned_aggregates_retain_ticket_check(s, t, &a)",
+      "owned_aggregates_retain_ticket_check(s, t, s)",
+      "owned_aggregates_retain_ticket(s, t, a, &t, &b)"
+    ],
+    "output": "Owner checks passed"
+  }
+]

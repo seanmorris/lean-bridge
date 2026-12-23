@@ -1,0 +1,263 @@
+{
+  "family": "rust",
+  "observations": [
+    {
+      "control": {
+        "changedArchives": [
+          "archives/intervals-1.0.0.crate"
+        ],
+        "id": "cargo/ordinary/intervals",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51346608,
+            "path": "archives/intervals-1.0.0.crate",
+            "sha256": "2e80f2799934d641d14f558744117e62e0af799d50614f74423db5d136246d0f"
+          }
+        ],
+        "binding": "61ac0c1c6eed6aa5a04d68eabbb4548716731a2c2681b4d115103154e2ac04da",
+        "receipt": "ac245e51108db676ce6331532c46810e6231afc4fd918a126953a7c3a3a703c5",
+        "receiptKind": "set"
+      },
+      "label": "rust/ordinary/intervals",
+      "match": {
+        "bindingIrSha256": "61ac0c1c6eed6aa5a04d68eabbb4548716731a2c2681b4d115103154e2ac04da",
+        "label": "rust/ordinary/intervals",
+        "receiptKind": "set",
+        "receiptSha256": "ac245e51108db676ce6331532c46810e6231afc4fd918a126953a7c3a3a703c5",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "6094ec51fabfea995633b357e336b4bb6f8eeb4028ad16898c08b885e5ebb0d0",
+        "target": "cargo"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/callbacksubtypes-1.0.0.crate"
+        ],
+        "id": "cargo/ordinary/callbacksubtypes",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51393465,
+            "path": "archives/callbacksubtypes-1.0.0.crate",
+            "sha256": "b98e67c48556d39916002361e4fd5d4ec879b3dbfdc7cb4a50a83f164975f149"
+          }
+        ],
+        "binding": "cfb95da61a3a08edf24f1aaaa945271f89d3256ccf08160237d7440b2c4497c5",
+        "receipt": "b046d6dde7325e3d3551561d8ba069739acd907a9a1841234f718eebb53bbc24",
+        "receiptKind": "set"
+      },
+      "label": "rust/ordinary/callbacksubtypes",
+      "match": {
+        "bindingIrSha256": "cfb95da61a3a08edf24f1aaaa945271f89d3256ccf08160237d7440b2c4497c5",
+        "label": "rust/ordinary/callbacksubtypes",
+        "receiptKind": "set",
+        "receiptSha256": "b046d6dde7325e3d3551561d8ba069739acd907a9a1841234f718eebb53bbc24",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "edb90a4ae5f8a2c0bee6d6a39c33fb3348dc525fd8631413fa464cedb90be755",
+        "target": "cargo"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/borrow-1.0.0.crate"
+        ],
+        "id": "cargo/ordinary/borrow",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 53960461,
+            "path": "archives/borrow-1.0.0.crate",
+            "sha256": "625795486efa61fa4f57ecb9e5d91651f7052dd1709b6a90b26c6196794bb6f1"
+          }
+        ],
+        "binding": "b14b4dcc6027bd950bb8c30d012e521f354c6a9c2b98fe15b4207ae809806ee6",
+        "receipt": "35ed0b2c0d2c1c920405de12487731b4860d4bdf3380af10b865be96aa0bdaa8",
+        "receiptKind": "set"
+      },
+      "label": "rust/ordinary/borrow",
+      "match": {
+        "bindingIrSha256": "b14b4dcc6027bd950bb8c30d012e521f354c6a9c2b98fe15b4207ae809806ee6",
+        "label": "rust/ordinary/borrow",
+        "receiptKind": "set",
+        "receiptSha256": "35ed0b2c0d2c1c920405de12487731b4860d4bdf3380af10b865be96aa0bdaa8",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "2d5dbd320ef27f32f02cf7c2664edb9e4fa96c9725ab758159824460517a58ce",
+        "target": "cargo"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/transfer-1.0.0.crate"
+        ],
+        "id": "cargo/ordinary/transfer",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 53990529,
+            "path": "archives/transfer-1.0.0.crate",
+            "sha256": "c76e47c815cd97c30cbde8022d91832ead366bcfc9752975d98254c2e7f6481f"
+          }
+        ],
+        "binding": "cbdbe748d7fee2cb7d314c367d7077a1658f2a090ee2c30affeefe06cad2a9c0",
+        "receipt": "82c958325dfef9e0e00b84b0fbf7d40565275e86dba6f986bd6c68017d375208",
+        "receiptKind": "set"
+      },
+      "label": "rust/ordinary/transfer",
+      "match": {
+        "bindingIrSha256": "cbdbe748d7fee2cb7d314c367d7077a1658f2a090ee2c30affeefe06cad2a9c0",
+        "label": "rust/ordinary/transfer",
+        "receiptKind": "set",
+        "receiptSha256": "82c958325dfef9e0e00b84b0fbf7d40565275e86dba6f986bd6c68017d375208",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "5e5c5ef087935eae0ce28e50fa83879f23de279baedfb760089fac5f945f5f12",
+        "target": "cargo"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/intervals-1.0.0.crate"
+        ],
+        "id": "cargo/reviewed/intervals",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51349465,
+            "path": "archives/intervals-1.0.0.crate",
+            "sha256": "5e34822011d8ee864a72116db8df889e942d4caca2a86c6af4a00393524c99b4"
+          }
+        ],
+        "binding": "af0d8f60eb52cd97f4f8d9c0ad567ff5ab5228cfd3d06e864860cffab77ed115",
+        "receipt": "2a5c178445d44f3d8c22177fecf2e177f2034f68b4faf8cf547d2eb31efb9a12",
+        "receiptKind": "set"
+      },
+      "label": "rust/reviewed/intervals",
+      "match": {
+        "bindingIrSha256": "af0d8f60eb52cd97f4f8d9c0ad567ff5ab5228cfd3d06e864860cffab77ed115",
+        "label": "rust/reviewed/intervals",
+        "receiptKind": "set",
+        "receiptSha256": "2a5c178445d44f3d8c22177fecf2e177f2034f68b4faf8cf547d2eb31efb9a12",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "ecea01a6491e466aed5059bbcaa536c0af05a6ed0b9b727138d4c3ba8e03ba63",
+        "target": "cargo"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/callbacksubtypes-1.0.0.crate"
+        ],
+        "id": "cargo/reviewed/callbacksubtypes",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51398754,
+            "path": "archives/callbacksubtypes-1.0.0.crate",
+            "sha256": "f0f5e56ce7fb8239704a67ae0da9256957c3f8a758eedcdebec9b3cca91ec4b1"
+          }
+        ],
+        "binding": "3a642c97776879a509c0c5646d7325abdeef2b923aa29b717708e1cb81d2bfca",
+        "receipt": "e3bccbe07bfaaf39960c207e44477c8cb024432d2a20b9a6666b109a6389f0f3",
+        "receiptKind": "set"
+      },
+      "label": "rust/reviewed/callbacksubtypes",
+      "match": {
+        "bindingIrSha256": "3a642c97776879a509c0c5646d7325abdeef2b923aa29b717708e1cb81d2bfca",
+        "label": "rust/reviewed/callbacksubtypes",
+        "receiptKind": "set",
+        "receiptSha256": "e3bccbe07bfaaf39960c207e44477c8cb024432d2a20b9a6666b109a6389f0f3",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "c9e62b9f686f6761fa16ba2ae955dc9e9f965223f146271a5299a450b81cc846",
+        "target": "cargo"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/borrow-1.0.0.crate"
+        ],
+        "id": "cargo/reviewed/borrow",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 53968583,
+            "path": "archives/borrow-1.0.0.crate",
+            "sha256": "32f3c69aa9d06ae071ccc9118964a79bad8e4687b01940a80bcef5854f66486e"
+          }
+        ],
+        "binding": "64ca9f89f6b37d18721404802751715b70ad57a44d8f8f8f1d4521c55c4a06ba",
+        "receipt": "d4c2c264d630e099b4a7e2df368ecebd395ed1e4e3c8b4a9034c29e3f788f9c0",
+        "receiptKind": "set"
+      },
+      "label": "rust/reviewed/borrow",
+      "match": {
+        "bindingIrSha256": "64ca9f89f6b37d18721404802751715b70ad57a44d8f8f8f1d4521c55c4a06ba",
+        "label": "rust/reviewed/borrow",
+        "receiptKind": "set",
+        "receiptSha256": "d4c2c264d630e099b4a7e2df368ecebd395ed1e4e3c8b4a9034c29e3f788f9c0",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "a7ef599459b2b0a01b6a2507c28de324b381fc27d22c460fc86e3418964ea6f8",
+        "target": "cargo"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/transfer-1.0.0.crate"
+        ],
+        "id": "cargo/reviewed/transfer",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 54004310,
+            "path": "archives/transfer-1.0.0.crate",
+            "sha256": "a9f273fe4d97b421d17b8c59113c56f89c0bbecb1d5665090132385e1fe9fbff"
+          }
+        ],
+        "binding": "fa8e309dca5f10a4b1e310414aa29b3a98d8d5e1f6944e04f58cdef76f4cd2cc",
+        "receipt": "dac41ba329c8356349de42ea14310317bdb9ff7146d1932d63f0bde4dc912272",
+        "receiptKind": "set"
+      },
+      "label": "rust/reviewed/transfer",
+      "match": {
+        "bindingIrSha256": "fa8e309dca5f10a4b1e310414aa29b3a98d8d5e1f6944e04f58cdef76f4cd2cc",
+        "label": "rust/reviewed/transfer",
+        "receiptKind": "set",
+        "receiptSha256": "dac41ba329c8356349de42ea14310317bdb9ff7146d1932d63f0bde4dc912272",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "87d0eab41d109ab5c815a949ce34501e1aa297f9fc6cee389ed71f21214db58d",
+        "target": "cargo"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "supplied-reports"
+}

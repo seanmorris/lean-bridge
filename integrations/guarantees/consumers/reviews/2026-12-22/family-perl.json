@@ -1,0 +1,311 @@
+{
+  "family": "perl",
+  "observations": [
+    {
+      "control": {
+        "changedArchives": [
+          "archives/LeanBridge-Intervals-1.000.tar.gz",
+          "archives/LeanBridge-Runtime-0.0020681148756502285705472225365597562549560661114505621853901659985218511149068811.tar.gz"
+        ],
+        "id": "cpan/ordinary/intervals",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51422277,
+            "path": "archives/LeanBridge-Runtime-0.0020681148756502285705472225365597562549560661114505621853901659985218511149068811.tar.gz",
+            "sha256": "12b7a14b07cb8a7f498c405b5fe4ac4e7091585a29d54d3e7adbf9f9f0c66fc9"
+          },
+          {
+            "bytes": 106120,
+            "path": "archives/LeanBridge-Intervals-1.000.tar.gz",
+            "sha256": "4c9fa2d1419485ce640affff3a19b1120f14bae59765607f33c6b279b9274641"
+          }
+        ],
+        "binding": "4cf18b5bc96cbfa95b6c586f80c25ce0d8b813597753256421a5480524a8ea7c",
+        "receipt": "f671d76b90db34dd4123f4ba2358ee07837338958ff1a10f1cfc14c5bf58bc9e",
+        "receiptKind": "set"
+      },
+      "label": "perl/ordinary/intervals",
+      "match": {
+        "bindingIrSha256": "4cf18b5bc96cbfa95b6c586f80c25ce0d8b813597753256421a5480524a8ea7c",
+        "label": "perl/ordinary/intervals",
+        "receiptKind": "set",
+        "receiptSha256": "f671d76b90db34dd4123f4ba2358ee07837338958ff1a10f1cfc14c5bf58bc9e",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "2a118b06bda36cbfbe412714be8d8396788750910e6db48dc7f6db394797d647",
+        "target": "cpan"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/LeanBridge-Callbacksubtypes-1.000.tar.gz",
+          "archives/LeanBridge-Runtime-0.0020681148756502285705472225365597562549560661114505621853901659985218511149068811.tar.gz"
+        ],
+        "id": "cpan/ordinary/callbacksubtypes",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51422277,
+            "path": "archives/LeanBridge-Runtime-0.0020681148756502285705472225365597562549560661114505621853901659985218511149068811.tar.gz",
+            "sha256": "12b7a14b07cb8a7f498c405b5fe4ac4e7091585a29d54d3e7adbf9f9f0c66fc9"
+          },
+          {
+            "bytes": 266023,
+            "path": "archives/LeanBridge-Callbacksubtypes-1.000.tar.gz",
+            "sha256": "965ba638678f73edbbc09973aa5b6321cfca61310e3baa63ca202b21fa51f976"
+          }
+        ],
+        "binding": "8a00584817f9ff981e1349053feea3b41142818faae23fd7f32a2cf1c8599018",
+        "receipt": "90441027faa0bf4cbf95729850c695b502e362d718f0fff4ccaa7a505000a681",
+        "receiptKind": "set"
+      },
+      "label": "perl/ordinary/callbacksubtypes",
+      "match": {
+        "bindingIrSha256": "8a00584817f9ff981e1349053feea3b41142818faae23fd7f32a2cf1c8599018",
+        "label": "perl/ordinary/callbacksubtypes",
+        "receiptKind": "set",
+        "receiptSha256": "90441027faa0bf4cbf95729850c695b502e362d718f0fff4ccaa7a505000a681",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "71342a57d915851a1849fa39f4c700f3400be581e4e3f47019279e82932e2e33",
+        "target": "cpan"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/LeanBridge-Borrow-1.000.tar.gz",
+          "archives/LeanBridge-Runtime-0.0020681148756502285705472225365597562549560661114505621853901659985218511149068811.tar.gz"
+        ],
+        "id": "cpan/ordinary/borrow",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51422277,
+            "path": "archives/LeanBridge-Runtime-0.0020681148756502285705472225365597562549560661114505621853901659985218511149068811.tar.gz",
+            "sha256": "12b7a14b07cb8a7f498c405b5fe4ac4e7091585a29d54d3e7adbf9f9f0c66fc9"
+          },
+          {
+            "bytes": 3567972,
+            "path": "archives/LeanBridge-Borrow-1.000.tar.gz",
+            "sha256": "7f81ddebfccefd10d6e1915652145789e03bd38907b39b566f7d5795ec90308a"
+          }
+        ],
+        "binding": "27d4808f7a6e9373404fdeb276a22d8f86c01e8c1c83b6a6c13ffa508e41e05c",
+        "receipt": "8fbcd6b0d8422bbb0bd9e0bcd6976f62b0b8d274a3eab02032339da375740d0a",
+        "receiptKind": "set"
+      },
+      "label": "perl/ordinary/borrow",
+      "match": {
+        "bindingIrSha256": "27d4808f7a6e9373404fdeb276a22d8f86c01e8c1c83b6a6c13ffa508e41e05c",
+        "label": "perl/ordinary/borrow",
+        "receiptKind": "set",
+        "receiptSha256": "8fbcd6b0d8422bbb0bd9e0bcd6976f62b0b8d274a3eab02032339da375740d0a",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "20a2590ab3beb23f7d47fe5a102e835529e90ccce206adfffb2dee2fbad93f10",
+        "target": "cpan"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/LeanBridge-Runtime-0.0020681148756502285705472225365597562549560661114505621853901659985218511149068811.tar.gz",
+          "archives/LeanBridge-Transfer-1.000.tar.gz"
+        ],
+        "id": "cpan/ordinary/transfer",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51422277,
+            "path": "archives/LeanBridge-Runtime-0.0020681148756502285705472225365597562549560661114505621853901659985218511149068811.tar.gz",
+            "sha256": "12b7a14b07cb8a7f498c405b5fe4ac4e7091585a29d54d3e7adbf9f9f0c66fc9"
+          },
+          {
+            "bytes": 3667484,
+            "path": "archives/LeanBridge-Transfer-1.000.tar.gz",
+            "sha256": "e66e2607f58608c68450957e5ae4fb1fd5b269ceafc534eec33f4ee0e4f97ed2"
+          }
+        ],
+        "binding": "68d6724ee867aba571fbfdbd209a13ef8ed671a1ae7e07cd2d865e3891ef97e6",
+        "receipt": "4cccbc460a0c7b4858d9409bd750513f3b6e62d0c0171cefdad32fe6091f3afa",
+        "receiptKind": "set"
+      },
+      "label": "perl/ordinary/transfer",
+      "match": {
+        "bindingIrSha256": "68d6724ee867aba571fbfdbd209a13ef8ed671a1ae7e07cd2d865e3891ef97e6",
+        "label": "perl/ordinary/transfer",
+        "receiptKind": "set",
+        "receiptSha256": "4cccbc460a0c7b4858d9409bd750513f3b6e62d0c0171cefdad32fe6091f3afa",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "edf496bf0505a585b31f430da8add7ec1bee3113cac33924f963b0899eef8749",
+        "target": "cpan"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/LeanBridge-Intervals-1.000.tar.gz",
+          "archives/LeanBridge-Runtime-0.0020681148756502285705472225365597562549560661114505621853901659985218511149068811.tar.gz"
+        ],
+        "id": "cpan/reviewed/intervals",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51422277,
+            "path": "archives/LeanBridge-Runtime-0.0020681148756502285705472225365597562549560661114505621853901659985218511149068811.tar.gz",
+            "sha256": "12b7a14b07cb8a7f498c405b5fe4ac4e7091585a29d54d3e7adbf9f9f0c66fc9"
+          },
+          {
+            "bytes": 107026,
+            "path": "archives/LeanBridge-Intervals-1.000.tar.gz",
+            "sha256": "ca4ec8516b95692d892fd02aecfc04125197219d85fdd55d28dc7c14add8e1a7"
+          }
+        ],
+        "binding": "42b8ee7058cc3177d42c530f80277619094a97d14caaecac9f730078cdbe8ad7",
+        "receipt": "ad63aea44659c0d3fce958f597eb9ada748b0a04e71eb4cc45f3111d3f885f99",
+        "receiptKind": "set"
+      },
+      "label": "perl/reviewed/intervals",
+      "match": {
+        "bindingIrSha256": "42b8ee7058cc3177d42c530f80277619094a97d14caaecac9f730078cdbe8ad7",
+        "label": "perl/reviewed/intervals",
+        "receiptKind": "set",
+        "receiptSha256": "ad63aea44659c0d3fce958f597eb9ada748b0a04e71eb4cc45f3111d3f885f99",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "c06134e1463e68ac23fa40808d1dc666b06cf209affbb5ce9ca0790520324936",
+        "target": "cpan"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/LeanBridge-Callbacksubtypes-1.000.tar.gz",
+          "archives/LeanBridge-Runtime-0.0020681148756502285705472225365597562549560661114505621853901659985218511149068811.tar.gz"
+        ],
+        "id": "cpan/reviewed/callbacksubtypes",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51422277,
+            "path": "archives/LeanBridge-Runtime-0.0020681148756502285705472225365597562549560661114505621853901659985218511149068811.tar.gz",
+            "sha256": "12b7a14b07cb8a7f498c405b5fe4ac4e7091585a29d54d3e7adbf9f9f0c66fc9"
+          },
+          {
+            "bytes": 270009,
+            "path": "archives/LeanBridge-Callbacksubtypes-1.000.tar.gz",
+            "sha256": "d6568fd20020072d0795183d44731996d8385a0122177d6e8b3a964ad3ff8ec6"
+          }
+        ],
+        "binding": "ea7ae6fcd137213b223aa43f117a71ef2297a5522cd7cb02df2a1da0ddc5fd63",
+        "receipt": "44393c313cc9decacf74d367a4d28b02b37c0337718fd6f415e03a4881537a09",
+        "receiptKind": "set"
+      },
+      "label": "perl/reviewed/callbacksubtypes",
+      "match": {
+        "bindingIrSha256": "ea7ae6fcd137213b223aa43f117a71ef2297a5522cd7cb02df2a1da0ddc5fd63",
+        "label": "perl/reviewed/callbacksubtypes",
+        "receiptKind": "set",
+        "receiptSha256": "44393c313cc9decacf74d367a4d28b02b37c0337718fd6f415e03a4881537a09",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "d791ff3f4cec2db9e840acb0a43dab730b4cf461c583defd8b2356770cc29ad9",
+        "target": "cpan"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/LeanBridge-Borrow-1.000.tar.gz",
+          "archives/LeanBridge-Runtime-0.0020681148756502285705472225365597562549560661114505621853901659985218511149068811.tar.gz"
+        ],
+        "id": "cpan/reviewed/borrow",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51422277,
+            "path": "archives/LeanBridge-Runtime-0.0020681148756502285705472225365597562549560661114505621853901659985218511149068811.tar.gz",
+            "sha256": "12b7a14b07cb8a7f498c405b5fe4ac4e7091585a29d54d3e7adbf9f9f0c66fc9"
+          },
+          {
+            "bytes": 3574229,
+            "path": "archives/LeanBridge-Borrow-1.000.tar.gz",
+            "sha256": "e653ad5f405b8ef1a7dc92031cdf89d10c7ba55f5df199849cc5e294a2f6085b"
+          }
+        ],
+        "binding": "3cb229c635e5b9b3603d2bbe995bc5b09ded5bd17368ee927cf189e0eff48fc5",
+        "receipt": "7de04734c2825a11141aa2e220a03c8caae93bd38b02d4bde1b01ac2236ae342",
+        "receiptKind": "set"
+      },
+      "label": "perl/reviewed/borrow",
+      "match": {
+        "bindingIrSha256": "3cb229c635e5b9b3603d2bbe995bc5b09ded5bd17368ee927cf189e0eff48fc5",
+        "label": "perl/reviewed/borrow",
+        "receiptKind": "set",
+        "receiptSha256": "7de04734c2825a11141aa2e220a03c8caae93bd38b02d4bde1b01ac2236ae342",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "6638ae4ee34958e033398a83f6a0b7314c956763bb5edb0fcb3be5de2c98d847",
+        "target": "cpan"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/LeanBridge-Runtime-0.0020681148756502285705472225365597562549560661114505621853901659985218511149068811.tar.gz",
+          "archives/LeanBridge-Transfer-1.000.tar.gz"
+        ],
+        "id": "cpan/reviewed/transfer",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51422277,
+            "path": "archives/LeanBridge-Runtime-0.0020681148756502285705472225365597562549560661114505621853901659985218511149068811.tar.gz",
+            "sha256": "12b7a14b07cb8a7f498c405b5fe4ac4e7091585a29d54d3e7adbf9f9f0c66fc9"
+          },
+          {
+            "bytes": 3673620,
+            "path": "archives/LeanBridge-Transfer-1.000.tar.gz",
+            "sha256": "b3f6e8b266985f4e28a68ffa14e6847f72473e5b6e6c5d9d5ccdf4e74c7024f5"
+          }
+        ],
+        "binding": "d150879284829f6f9650367b9a3286d839909a52dbfa90df5f9c4ab6016d563f",
+        "receipt": "1d17c4ec33a57096412d97297b8e900a73fffc5c22d4cf59a16bf09e42b5b723",
+        "receiptKind": "set"
+      },
+      "label": "perl/reviewed/transfer",
+      "match": {
+        "bindingIrSha256": "d150879284829f6f9650367b9a3286d839909a52dbfa90df5f9c4ab6016d563f",
+        "label": "perl/reviewed/transfer",
+        "receiptKind": "set",
+        "receiptSha256": "1d17c4ec33a57096412d97297b8e900a73fffc5c22d4cf59a16bf09e42b5b723",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "7f88d5b2d07e64989253cdb564a6e30d34effd09d443ef85c35259d32bae8611",
+        "target": "cpan"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "supplied-reports"
+}

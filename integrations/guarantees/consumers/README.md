@@ -37,6 +37,11 @@ arguments when the program runs.
 
 ### Inventory the installed examples
 
+The [December 22 local review](reviews/2026-12-22/README.md) includes the
+11 family reports, nine profile reports, and a command to replay the
+recorded observations. It explains why the earlier Maven packages passed
+the client tests but failed the source check.
+
 Run `node integrations/guarantees/consumers/inventory.mjs` to see the results
 for intervals, callback checks, borrowing, and transfers. Each example has
 an ordinary and a reviewed package. The eleven generator families cover 17

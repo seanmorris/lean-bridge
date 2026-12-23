@@ -1,0 +1,314 @@
+[
+  {
+    "route": "ordinary",
+    "archives": [
+      {
+        "bytes": 51422277,
+        "path": "archives/LeanBridge-Runtime-0.0020681148756502285705472225365597562549560661114505621853901659985218511149068811.tar.gz",
+        "sha256": "12b7a14b07cb8a7f498c405b5fe4ac4e7091585a29d54d3e7adbf9f9f0c66fc9"
+      },
+      {
+        "bytes": 106120,
+        "path": "archives/LeanBridge-Intervals-1.000.tar.gz",
+        "sha256": "4c9fa2d1419485ce640affff3a19b1120f14bae59765607f33c6b279b9274641"
+      }
+    ],
+    "configuration": "5.36.3-threaded",
+    "identity": {
+      "archname": "x86_64-linux-thread-multi",
+      "ivsize": "8",
+      "ptrsize": "8",
+      "useithreads": "define",
+      "usemultiplicity": "define",
+      "version": "5.36.3"
+    },
+    "executableSha256": "c42996ff51604c680e750f3f445765436a04292575f8b15095930af02faba4c8",
+    "slot": "value",
+    "podSha256": "7c5365ccaabfdacac6d2c01d560b56572373b29ba8fa7a319df6ec759c23a881",
+    "callerSha256": "cff7e49349cd794660d70487c2f89897bc5ca5e919e919a1eb7b6e3d3c782cde",
+    "receiptSha256": "f671d76b90db34dd4123f4ba2358ee07837338958ff1a10f1cfc14c5bf58bc9e",
+    "bindingIrSha256": "4cf18b5bc96cbfa95b6c586f80c25ce0d8b813597753256421a5480524a8ea7c",
+    "tapSha256": "785e4b9575870908f95547669786c6c78ca75e960e73e9cf986c3c33d9a5dbb7",
+    "guideSha256": [
+      "5efcf71038e4f4d908985166307b1e34a95214472b027225273284db3355a240",
+      "01a4abd044eba9bee2b795a038e85dc7087ced51dd7733fab1ca5150875098f6"
+    ],
+    "output": [
+      "7\n17",
+      "interval.reversed: rows.1.0.hi"
+    ]
+  },
+  {
+    "route": "ordinary",
+    "archives": [
+      {
+        "bytes": 51422277,
+        "path": "archives/LeanBridge-Runtime-0.0020681148756502285705472225365597562549560661114505621853901659985218511149068811.tar.gz",
+        "sha256": "12b7a14b07cb8a7f498c405b5fe4ac4e7091585a29d54d3e7adbf9f9f0c66fc9"
+      },
+      {
+        "bytes": 106120,
+        "path": "archives/LeanBridge-Intervals-1.000.tar.gz",
+        "sha256": "4c9fa2d1419485ce640affff3a19b1120f14bae59765607f33c6b279b9274641"
+      }
+    ],
+    "configuration": "5.36.3-unthreaded",
+    "identity": {
+      "archname": "x86_64-linux",
+      "ivsize": "8",
+      "ptrsize": "8",
+      "useithreads": null,
+      "usemultiplicity": null,
+      "version": "5.36.3"
+    },
+    "executableSha256": "5526d24ded88c1c02c6166a45fe34b064c2f9f6d3e3cfae82525049572d77a3d",
+    "slot": "value",
+    "podSha256": "7c5365ccaabfdacac6d2c01d560b56572373b29ba8fa7a319df6ec759c23a881",
+    "callerSha256": "cff7e49349cd794660d70487c2f89897bc5ca5e919e919a1eb7b6e3d3c782cde",
+    "receiptSha256": "f671d76b90db34dd4123f4ba2358ee07837338958ff1a10f1cfc14c5bf58bc9e",
+    "bindingIrSha256": "4cf18b5bc96cbfa95b6c586f80c25ce0d8b813597753256421a5480524a8ea7c",
+    "tapSha256": "785e4b9575870908f95547669786c6c78ca75e960e73e9cf986c3c33d9a5dbb7",
+    "guideSha256": [
+      "5efcf71038e4f4d908985166307b1e34a95214472b027225273284db3355a240",
+      "01a4abd044eba9bee2b795a038e85dc7087ced51dd7733fab1ca5150875098f6"
+    ],
+    "output": [
+      "7\n17",
+      "interval.reversed: rows.1.0.hi"
+    ]
+  },
+  {
+    "route": "ordinary",
+    "archives": [
+      {
+        "bytes": 51422277,
+        "path": "archives/LeanBridge-Runtime-0.0020681148756502285705472225365597562549560661114505621853901659985218511149068811.tar.gz",
+        "sha256": "12b7a14b07cb8a7f498c405b5fe4ac4e7091585a29d54d3e7adbf9f9f0c66fc9"
+      },
+      {
+        "bytes": 106120,
+        "path": "archives/LeanBridge-Intervals-1.000.tar.gz",
+        "sha256": "4c9fa2d1419485ce640affff3a19b1120f14bae59765607f33c6b279b9274641"
+      }
+    ],
+    "configuration": "5.38.2-threaded",
+    "identity": {
+      "archname": "x86_64-linux-thread-multi",
+      "ivsize": "8",
+      "ptrsize": "8",
+      "useithreads": "define",
+      "usemultiplicity": "define",
+      "version": "5.38.2"
+    },
+    "executableSha256": "03f8e3368d9f5ee75c77b2c139a99b09a2326967e448639c1584f5fc725e04fc",
+    "slot": "value",
+    "podSha256": "7c5365ccaabfdacac6d2c01d560b56572373b29ba8fa7a319df6ec759c23a881",
+    "callerSha256": "cff7e49349cd794660d70487c2f89897bc5ca5e919e919a1eb7b6e3d3c782cde",
+    "receiptSha256": "f671d76b90db34dd4123f4ba2358ee07837338958ff1a10f1cfc14c5bf58bc9e",
+    "bindingIrSha256": "4cf18b5bc96cbfa95b6c586f80c25ce0d8b813597753256421a5480524a8ea7c",
+    "tapSha256": "785e4b9575870908f95547669786c6c78ca75e960e73e9cf986c3c33d9a5dbb7",
+    "guideSha256": [
+      "5efcf71038e4f4d908985166307b1e34a95214472b027225273284db3355a240",
+      "01a4abd044eba9bee2b795a038e85dc7087ced51dd7733fab1ca5150875098f6"
+    ],
+    "output": [
+      "7\n17",
+      "interval.reversed: rows.1.0.hi"
+    ]
+  },
+  {
+    "route": "ordinary",
+    "archives": [
+      {
+        "bytes": 51422277,
+        "path": "archives/LeanBridge-Runtime-0.0020681148756502285705472225365597562549560661114505621853901659985218511149068811.tar.gz",
+        "sha256": "12b7a14b07cb8a7f498c405b5fe4ac4e7091585a29d54d3e7adbf9f9f0c66fc9"
+      },
+      {
+        "bytes": 106120,
+        "path": "archives/LeanBridge-Intervals-1.000.tar.gz",
+        "sha256": "4c9fa2d1419485ce640affff3a19b1120f14bae59765607f33c6b279b9274641"
+      }
+    ],
+    "configuration": "5.38.2-unthreaded",
+    "identity": {
+      "archname": "x86_64-linux",
+      "ivsize": "8",
+      "ptrsize": "8",
+      "useithreads": null,
+      "usemultiplicity": null,
+      "version": "5.38.2"
+    },
+    "executableSha256": "4379d8d286f8795c9033af2d66d333571fe234d45889cd6778a57aec9344130c",
+    "slot": "value",
+    "podSha256": "7c5365ccaabfdacac6d2c01d560b56572373b29ba8fa7a319df6ec759c23a881",
+    "callerSha256": "cff7e49349cd794660d70487c2f89897bc5ca5e919e919a1eb7b6e3d3c782cde",
+    "receiptSha256": "f671d76b90db34dd4123f4ba2358ee07837338958ff1a10f1cfc14c5bf58bc9e",
+    "bindingIrSha256": "4cf18b5bc96cbfa95b6c586f80c25ce0d8b813597753256421a5480524a8ea7c",
+    "tapSha256": "785e4b9575870908f95547669786c6c78ca75e960e73e9cf986c3c33d9a5dbb7",
+    "guideSha256": [
+      "5efcf71038e4f4d908985166307b1e34a95214472b027225273284db3355a240",
+      "01a4abd044eba9bee2b795a038e85dc7087ced51dd7733fab1ca5150875098f6"
+    ],
+    "output": [
+      "7\n17",
+      "interval.reversed: rows.1.0.hi"
+    ]
+  },
+  {
+    "route": "reviewed",
+    "archives": [
+      {
+        "bytes": 51422277,
+        "path": "archives/LeanBridge-Runtime-0.0020681148756502285705472225365597562549560661114505621853901659985218511149068811.tar.gz",
+        "sha256": "12b7a14b07cb8a7f498c405b5fe4ac4e7091585a29d54d3e7adbf9f9f0c66fc9"
+      },
+      {
+        "bytes": 107026,
+        "path": "archives/LeanBridge-Intervals-1.000.tar.gz",
+        "sha256": "ca4ec8516b95692d892fd02aecfc04125197219d85fdd55d28dc7c14add8e1a7"
+      }
+    ],
+    "configuration": "5.36.3-threaded",
+    "identity": {
+      "archname": "x86_64-linux-thread-multi",
+      "ivsize": "8",
+      "ptrsize": "8",
+      "useithreads": "define",
+      "usemultiplicity": "define",
+      "version": "5.36.3"
+    },
+    "executableSha256": "c42996ff51604c680e750f3f445765436a04292575f8b15095930af02faba4c8",
+    "slot": "interval",
+    "podSha256": "9fd3126c07876f34b2831e50ad3cc4051cc35583aa5df7df6f7bf39ff3526106",
+    "callerSha256": "cff7e49349cd794660d70487c2f89897bc5ca5e919e919a1eb7b6e3d3c782cde",
+    "receiptSha256": "ad63aea44659c0d3fce958f597eb9ada748b0a04e71eb4cc45f3111d3f885f99",
+    "bindingIrSha256": "42b8ee7058cc3177d42c530f80277619094a97d14caaecac9f730078cdbe8ad7",
+    "tapSha256": "785e4b9575870908f95547669786c6c78ca75e960e73e9cf986c3c33d9a5dbb7",
+    "guideSha256": [
+      "5efcf71038e4f4d908985166307b1e34a95214472b027225273284db3355a240",
+      "01a4abd044eba9bee2b795a038e85dc7087ced51dd7733fab1ca5150875098f6"
+    ],
+    "output": [
+      "7\n17",
+      "interval.reversed: rows.1.0.hi"
+    ]
+  },
+  {
+    "route": "reviewed",
+    "archives": [
+      {
+        "bytes": 51422277,
+        "path": "archives/LeanBridge-Runtime-0.0020681148756502285705472225365597562549560661114505621853901659985218511149068811.tar.gz",
+        "sha256": "12b7a14b07cb8a7f498c405b5fe4ac4e7091585a29d54d3e7adbf9f9f0c66fc9"
+      },
+      {
+        "bytes": 107026,
+        "path": "archives/LeanBridge-Intervals-1.000.tar.gz",
+        "sha256": "ca4ec8516b95692d892fd02aecfc04125197219d85fdd55d28dc7c14add8e1a7"
+      }
+    ],
+    "configuration": "5.36.3-unthreaded",
+    "identity": {
+      "archname": "x86_64-linux",
+      "ivsize": "8",
+      "ptrsize": "8",
+      "useithreads": null,
+      "usemultiplicity": null,
+      "version": "5.36.3"
+    },
+    "executableSha256": "5526d24ded88c1c02c6166a45fe34b064c2f9f6d3e3cfae82525049572d77a3d",
+    "slot": "interval",
+    "podSha256": "9fd3126c07876f34b2831e50ad3cc4051cc35583aa5df7df6f7bf39ff3526106",
+    "callerSha256": "cff7e49349cd794660d70487c2f89897bc5ca5e919e919a1eb7b6e3d3c782cde",
+    "receiptSha256": "ad63aea44659c0d3fce958f597eb9ada748b0a04e71eb4cc45f3111d3f885f99",
+    "bindingIrSha256": "42b8ee7058cc3177d42c530f80277619094a97d14caaecac9f730078cdbe8ad7",
+    "tapSha256": "785e4b9575870908f95547669786c6c78ca75e960e73e9cf986c3c33d9a5dbb7",
+    "guideSha256": [
+      "5efcf71038e4f4d908985166307b1e34a95214472b027225273284db3355a240",
+      "01a4abd044eba9bee2b795a038e85dc7087ced51dd7733fab1ca5150875098f6"
+    ],
+    "output": [
+      "7\n17",
+      "interval.reversed: rows.1.0.hi"
+    ]
+  },
+  {
+    "route": "reviewed",
+    "archives": [
+      {
+        "bytes": 51422277,
+        "path": "archives/LeanBridge-Runtime-0.0020681148756502285705472225365597562549560661114505621853901659985218511149068811.tar.gz",
+        "sha256": "12b7a14b07cb8a7f498c405b5fe4ac4e7091585a29d54d3e7adbf9f9f0c66fc9"
+      },
+      {
+        "bytes": 107026,
+        "path": "archives/LeanBridge-Intervals-1.000.tar.gz",
+        "sha256": "ca4ec8516b95692d892fd02aecfc04125197219d85fdd55d28dc7c14add8e1a7"
+      }
+    ],
+    "configuration": "5.38.2-threaded",
+    "identity": {
+      "archname": "x86_64-linux-thread-multi",
+      "ivsize": "8",
+      "ptrsize": "8",
+      "useithreads": "define",
+      "usemultiplicity": "define",
+      "version": "5.38.2"
+    },
+    "executableSha256": "03f8e3368d9f5ee75c77b2c139a99b09a2326967e448639c1584f5fc725e04fc",
+    "slot": "interval",
+    "podSha256": "9fd3126c07876f34b2831e50ad3cc4051cc35583aa5df7df6f7bf39ff3526106",
+    "callerSha256": "cff7e49349cd794660d70487c2f89897bc5ca5e919e919a1eb7b6e3d3c782cde",
+    "receiptSha256": "ad63aea44659c0d3fce958f597eb9ada748b0a04e71eb4cc45f3111d3f885f99",
+    "bindingIrSha256": "42b8ee7058cc3177d42c530f80277619094a97d14caaecac9f730078cdbe8ad7",
+    "tapSha256": "785e4b9575870908f95547669786c6c78ca75e960e73e9cf986c3c33d9a5dbb7",
+    "guideSha256": [
+      "5efcf71038e4f4d908985166307b1e34a95214472b027225273284db3355a240",
+      "01a4abd044eba9bee2b795a038e85dc7087ced51dd7733fab1ca5150875098f6"
+    ],
+    "output": [
+      "7\n17",
+      "interval.reversed: rows.1.0.hi"
+    ]
+  },
+  {
+    "route": "reviewed",
+    "archives": [
+      {
+        "bytes": 51422277,
+        "path": "archives/LeanBridge-Runtime-0.0020681148756502285705472225365597562549560661114505621853901659985218511149068811.tar.gz",
+        "sha256": "12b7a14b07cb8a7f498c405b5fe4ac4e7091585a29d54d3e7adbf9f9f0c66fc9"
+      },
+      {
+        "bytes": 107026,
+        "path": "archives/LeanBridge-Intervals-1.000.tar.gz",
+        "sha256": "ca4ec8516b95692d892fd02aecfc04125197219d85fdd55d28dc7c14add8e1a7"
+      }
+    ],
+    "configuration": "5.38.2-unthreaded",
+    "identity": {
+      "archname": "x86_64-linux",
+      "ivsize": "8",
+      "ptrsize": "8",
+      "useithreads": null,
+      "usemultiplicity": null,
+      "version": "5.38.2"
+    },
+    "executableSha256": "4379d8d286f8795c9033af2d66d333571fe234d45889cd6778a57aec9344130c",
+    "slot": "interval",
+    "podSha256": "9fd3126c07876f34b2831e50ad3cc4051cc35583aa5df7df6f7bf39ff3526106",
+    "callerSha256": "cff7e49349cd794660d70487c2f89897bc5ca5e919e919a1eb7b6e3d3c782cde",
+    "receiptSha256": "ad63aea44659c0d3fce958f597eb9ada748b0a04e71eb4cc45f3111d3f885f99",
+    "bindingIrSha256": "42b8ee7058cc3177d42c530f80277619094a97d14caaecac9f730078cdbe8ad7",
+    "tapSha256": "785e4b9575870908f95547669786c6c78ca75e960e73e9cf986c3c33d9a5dbb7",
+    "guideSha256": [
+      "5efcf71038e4f4d908985166307b1e34a95214472b027225273284db3355a240",
+      "01a4abd044eba9bee2b795a038e85dc7087ced51dd7733fab1ca5150875098f6"
+    ],
+    "output": [
+      "7\n17",
+      "interval.reversed: rows.1.0.hi"
+    ]
+  }
+]

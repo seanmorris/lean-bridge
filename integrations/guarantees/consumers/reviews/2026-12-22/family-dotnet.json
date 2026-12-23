@@ -1,0 +1,263 @@
+{
+  "family": "dotnet",
+  "observations": [
+    {
+      "control": {
+        "changedArchives": [
+          "archives/intervals.1.0.0.nupkg"
+        ],
+        "id": "nuget/ordinary/intervals",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51375783,
+            "path": "archives/intervals.1.0.0.nupkg",
+            "sha256": "ec300a9159b4751ca94442eb6624d43cf918a8c0731946f394c35ee3d52ec608"
+          }
+        ],
+        "binding": "99caff85de61a89a315cf917b553ba7e48897694c432b0304deb2e9370524419",
+        "receipt": "f6e5dcef1ef064c5da135a090a4b92b87179572519fdd75818e69e54f4993c98",
+        "receiptKind": "set"
+      },
+      "label": "dotnet/ordinary/intervals",
+      "match": {
+        "bindingIrSha256": "99caff85de61a89a315cf917b553ba7e48897694c432b0304deb2e9370524419",
+        "label": "dotnet/ordinary/intervals",
+        "receiptKind": "set",
+        "receiptSha256": "f6e5dcef1ef064c5da135a090a4b92b87179572519fdd75818e69e54f4993c98",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "c36dd83129aa87f6b3181552c1bfec29065089b329b7f2e20338f8cfbbe97357",
+        "target": "nuget"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/callbacksubtypes.1.0.0.nupkg"
+        ],
+        "id": "nuget/ordinary/callbacksubtypes",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51437925,
+            "path": "archives/callbacksubtypes.1.0.0.nupkg",
+            "sha256": "d86825d932b91cfac007ef2fe40f4339172f42bea6a1fd19177900c499a9d0d1"
+          }
+        ],
+        "binding": "a26211b5fdbb51b06833e5aaa37a24e25532a022e13666a6ae78c34f83248549",
+        "receipt": "f71fb4cb16e3772ea747a3a5cbdacc6dc5c81eb6e95a7394708bca5778ad7f30",
+        "receiptKind": "set"
+      },
+      "label": "dotnet/ordinary/callbacksubtypes",
+      "match": {
+        "bindingIrSha256": "a26211b5fdbb51b06833e5aaa37a24e25532a022e13666a6ae78c34f83248549",
+        "label": "dotnet/ordinary/callbacksubtypes",
+        "receiptKind": "set",
+        "receiptSha256": "f71fb4cb16e3772ea747a3a5cbdacc6dc5c81eb6e95a7394708bca5778ad7f30",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "84eaf176d152645fd6c77cbe54a1455807ca4c4680377aecd88ec0ffda0d514a",
+        "target": "nuget"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/borrow.1.0.0.nupkg"
+        ],
+        "id": "nuget/ordinary/borrow",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 54123189,
+            "path": "archives/borrow.1.0.0.nupkg",
+            "sha256": "c6d1a2a378a82c25109ad5ed1c0fef5fcbced6e69d25cbfba619018396aef780"
+          }
+        ],
+        "binding": "d7c470ebc5234684cb682e28882b22f386046d3e3c0ae5879c10903171a4b87b",
+        "receipt": "e4fd2d6399b51763a92605f24b757555e8301fe5e6ffed26b8d502c247307a1e",
+        "receiptKind": "set"
+      },
+      "label": "dotnet/ordinary/borrow",
+      "match": {
+        "bindingIrSha256": "d7c470ebc5234684cb682e28882b22f386046d3e3c0ae5879c10903171a4b87b",
+        "label": "dotnet/ordinary/borrow",
+        "receiptKind": "set",
+        "receiptSha256": "e4fd2d6399b51763a92605f24b757555e8301fe5e6ffed26b8d502c247307a1e",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "e85967971705113cb450346ae6c4b41a0caaf7c2b324ebccdd6f15f871ce1ffc",
+        "target": "nuget"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/transfer.1.0.0.nupkg"
+        ],
+        "id": "nuget/ordinary/transfer",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 54159918,
+            "path": "archives/transfer.1.0.0.nupkg",
+            "sha256": "a6ba2d92c10bc8882446f630d52c7471b34cb6f024bf5775400d44e9ffb26f26"
+          }
+        ],
+        "binding": "f78eeb237988f1348101dc0a4e15f2eb9ae319f38f451f9553653c45cea006e0",
+        "receipt": "ed97dc60e6927f51490e840fa63ef23b5b89622fc9f822444c63e0328cc42e30",
+        "receiptKind": "set"
+      },
+      "label": "dotnet/ordinary/transfer",
+      "match": {
+        "bindingIrSha256": "f78eeb237988f1348101dc0a4e15f2eb9ae319f38f451f9553653c45cea006e0",
+        "label": "dotnet/ordinary/transfer",
+        "receiptKind": "set",
+        "receiptSha256": "ed97dc60e6927f51490e840fa63ef23b5b89622fc9f822444c63e0328cc42e30",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "f79b30e9ce0a685250d22485c38af0398da3d95673a40dae90f66a256b40afc4",
+        "target": "nuget"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/intervals.1.0.0.nupkg"
+        ],
+        "id": "nuget/reviewed/intervals",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51379055,
+            "path": "archives/intervals.1.0.0.nupkg",
+            "sha256": "6d7b8518aba334aaea589850beede131998856ef665fe3e670ab3406d494a18a"
+          }
+        ],
+        "binding": "b63cd4a8ccbbf9df33105c4960e2b982ef59f6ccea59253d9c29477c1dadd139",
+        "receipt": "7ffb56a6e4845e0c67d0c6ee67a082d605e7f808b4c3736bd1b7a8fc210b23e4",
+        "receiptKind": "set"
+      },
+      "label": "dotnet/reviewed/intervals",
+      "match": {
+        "bindingIrSha256": "b63cd4a8ccbbf9df33105c4960e2b982ef59f6ccea59253d9c29477c1dadd139",
+        "label": "dotnet/reviewed/intervals",
+        "receiptKind": "set",
+        "receiptSha256": "7ffb56a6e4845e0c67d0c6ee67a082d605e7f808b4c3736bd1b7a8fc210b23e4",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "ca830de9ccb36efd985de461ec559dfa64133d76323628c2e88a3abdb886e9cd",
+        "target": "nuget"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/callbacksubtypes.1.0.0.nupkg"
+        ],
+        "id": "nuget/reviewed/callbacksubtypes",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 51442834,
+            "path": "archives/callbacksubtypes.1.0.0.nupkg",
+            "sha256": "7a8101d2acc4a3ad01747d3b2ca70c45015e3ab8bca4e577f73fcbfe4b46c3eb"
+          }
+        ],
+        "binding": "a2872562e9b917fa4ec384b33d6ed4c835d2c81f89e2537c81f8eca86480a87a",
+        "receipt": "711b7413345493b16a0a2e211ace0cea258c8d0dd36dc7327bfc44b5a3474835",
+        "receiptKind": "set"
+      },
+      "label": "dotnet/reviewed/callbacksubtypes",
+      "match": {
+        "bindingIrSha256": "a2872562e9b917fa4ec384b33d6ed4c835d2c81f89e2537c81f8eca86480a87a",
+        "label": "dotnet/reviewed/callbacksubtypes",
+        "receiptKind": "set",
+        "receiptSha256": "711b7413345493b16a0a2e211ace0cea258c8d0dd36dc7327bfc44b5a3474835",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "db28541ad6c407ce2fc287d6b04ab75a0be3f635908c8a37a61928fdb7b826bb",
+        "target": "nuget"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/borrow.1.0.0.nupkg"
+        ],
+        "id": "nuget/reviewed/borrow",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 54130389,
+            "path": "archives/borrow.1.0.0.nupkg",
+            "sha256": "d6970c2d1dd7179bdd09b068de24a7656111975122f87f71b3c3babdeb89db20"
+          }
+        ],
+        "binding": "c94be566946580301bdc0c0476a2b321655b91a24d8c46856120acfde00f0c3c",
+        "receipt": "c50cd57c2d7978a8a8cc79bcb421c1c1521bae5de424259cc41cf8285b5dc1a4",
+        "receiptKind": "set"
+      },
+      "label": "dotnet/reviewed/borrow",
+      "match": {
+        "bindingIrSha256": "c94be566946580301bdc0c0476a2b321655b91a24d8c46856120acfde00f0c3c",
+        "label": "dotnet/reviewed/borrow",
+        "receiptKind": "set",
+        "receiptSha256": "c50cd57c2d7978a8a8cc79bcb421c1c1521bae5de424259cc41cf8285b5dc1a4",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "683b51426cad65516b0d3c87cc3f1e12f3224418e480a9c11bd4fc15b276c696",
+        "target": "nuget"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/transfer.1.0.0.nupkg"
+        ],
+        "id": "nuget/reviewed/transfer",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 54167990,
+            "path": "archives/transfer.1.0.0.nupkg",
+            "sha256": "e498a62949aca3c3f8e19fdf8a50199ab6c18133bb7522ee308fcaa6e225da8c"
+          }
+        ],
+        "binding": "b64635a03b8d89ab6d921c825a5a580582ec66b4bbd95fdc505f4e3e72d320bd",
+        "receipt": "85322788de38a8ee656683c7153e5b2ab38b61e0745e79dbec908fb62cfa6f88",
+        "receiptKind": "set"
+      },
+      "label": "dotnet/reviewed/transfer",
+      "match": {
+        "bindingIrSha256": "b64635a03b8d89ab6d921c825a5a580582ec66b4bbd95fdc505f4e3e72d320bd",
+        "label": "dotnet/reviewed/transfer",
+        "receiptKind": "set",
+        "receiptSha256": "85322788de38a8ee656683c7153e5b2ab38b61e0745e79dbec908fb62cfa6f88",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "391cebbd5cecf99a7e10b94b317ae5f42bb705f7d6fceb6a2b890fa290f213db",
+        "target": "nuget"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "supplied-reports"
+}

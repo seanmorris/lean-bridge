@@ -1,0 +1,263 @@
+{
+  "family": "c",
+  "observations": [
+    {
+      "control": {
+        "changedArchives": [
+          "archives/intervals-1.0.0-c.tar.gz"
+        ],
+        "id": "c/ordinary/intervals",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 53819610,
+            "path": "archives/intervals-1.0.0-c.tar.gz",
+            "sha256": "49d414de886ee31294bd7c058b83c59c31c87381fb38261e4e33985bc0b241e1"
+          }
+        ],
+        "binding": "c164a7293af7f16e59a51183848b88519a38279734923fcfa797ed890c3a10df",
+        "receipt": "17153137c522a19c6744656a1960e0ed65928a1d75150e167180cdd5cf9bf989",
+        "receiptKind": "set"
+      },
+      "label": "c/ordinary/intervals",
+      "match": {
+        "bindingIrSha256": "c164a7293af7f16e59a51183848b88519a38279734923fcfa797ed890c3a10df",
+        "label": "c/ordinary/intervals",
+        "receiptKind": "set",
+        "receiptSha256": "17153137c522a19c6744656a1960e0ed65928a1d75150e167180cdd5cf9bf989",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "e5b854ee769da91cf1492677efb2146d9e5db67591fc895ce7521c449175f53a",
+        "target": "c"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/callbacksubtypes-1.0.0-c.tar.gz"
+        ],
+        "id": "c/ordinary/callbacksubtypes",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 53889594,
+            "path": "archives/callbacksubtypes-1.0.0-c.tar.gz",
+            "sha256": "ebbb1a451e7766f6d80ec8d560a301e5542f84c916a92dd19e4279f134bb5e36"
+          }
+        ],
+        "binding": "d49d3ccb403c118fc2cf4487a709b8fcb77da7a7debf34330511bb61a827f6cc",
+        "receipt": "6a423957d3a0ddbf34cc4e43d36f30c361777527da718125c5f9b7f6f28a6e11",
+        "receiptKind": "set"
+      },
+      "label": "c/ordinary/callbacksubtypes",
+      "match": {
+        "bindingIrSha256": "d49d3ccb403c118fc2cf4487a709b8fcb77da7a7debf34330511bb61a827f6cc",
+        "label": "c/ordinary/callbacksubtypes",
+        "receiptKind": "set",
+        "receiptSha256": "6a423957d3a0ddbf34cc4e43d36f30c361777527da718125c5f9b7f6f28a6e11",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "13cfe4d65825302b2dbf1a97a28915edc9ee69492fb8e5d94fe89195e23dfa9a",
+        "target": "c"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/borrow-1.0.0-c.tar.gz"
+        ],
+        "id": "c/ordinary/borrow",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 53962968,
+            "path": "archives/borrow-1.0.0-c.tar.gz",
+            "sha256": "e3b9b59ccce5b9ced2cb517ad8b7fa7dcf3bf679cfdbbb250dcb5b56b3d6be32"
+          }
+        ],
+        "binding": "1e8b604b96d8e8b1e6ddc26fa338a3598fd89bcd01414ce99eea83d4740d93ba",
+        "receipt": "b29cd650a13cbde9fbdcda6a90ba054568d55f5bf482d08802b5bfc23c7bccf8",
+        "receiptKind": "set"
+      },
+      "label": "c/ordinary/borrow",
+      "match": {
+        "bindingIrSha256": "1e8b604b96d8e8b1e6ddc26fa338a3598fd89bcd01414ce99eea83d4740d93ba",
+        "label": "c/ordinary/borrow",
+        "receiptKind": "set",
+        "receiptSha256": "b29cd650a13cbde9fbdcda6a90ba054568d55f5bf482d08802b5bfc23c7bccf8",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "26b0cb31d3374e98efbac5b286431de52e4b328f7f04d32514e81971db0e9f5e",
+        "target": "c"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/transfer-1.0.0-c.tar.gz"
+        ],
+        "id": "c/ordinary/transfer",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 53995482,
+            "path": "archives/transfer-1.0.0-c.tar.gz",
+            "sha256": "e1e06617a53ca6e0ead3a0bdb1784c13629e905398ba4c4fe4559a867a57de43"
+          }
+        ],
+        "binding": "836cf5447a656dec9b53bb138feb6646f65fa38bf34d6d499849ee9a143d3f6c",
+        "receipt": "d4f895de691f4f0cdad55e7f537b77530ae64cd774d4dc0827723ac9180da647",
+        "receiptKind": "set"
+      },
+      "label": "c/ordinary/transfer",
+      "match": {
+        "bindingIrSha256": "836cf5447a656dec9b53bb138feb6646f65fa38bf34d6d499849ee9a143d3f6c",
+        "label": "c/ordinary/transfer",
+        "receiptKind": "set",
+        "receiptSha256": "d4f895de691f4f0cdad55e7f537b77530ae64cd774d4dc0827723ac9180da647",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "507db617f0f665ce9be3c7f367b0ba6faf6e4301bdb9d774797d409bc53802ac",
+        "target": "c"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/intervals-1.0.0-c.tar.gz"
+        ],
+        "id": "c/reviewed/intervals",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 53820280,
+            "path": "archives/intervals-1.0.0-c.tar.gz",
+            "sha256": "8d62585d9a5af5994676df414c45e04514ba0032c55303c3ae4dbc41d237a06c"
+          }
+        ],
+        "binding": "c2d21a7df8db943f325e430aaf65fc213d0a678fced3615a80c87c11f56df160",
+        "receipt": "5e529d0b649bde7af6cd43392f7c6a03af3e78f3b8f632689c34310f3b7bfab0",
+        "receiptKind": "set"
+      },
+      "label": "c/reviewed/intervals",
+      "match": {
+        "bindingIrSha256": "c2d21a7df8db943f325e430aaf65fc213d0a678fced3615a80c87c11f56df160",
+        "label": "c/reviewed/intervals",
+        "receiptKind": "set",
+        "receiptSha256": "5e529d0b649bde7af6cd43392f7c6a03af3e78f3b8f632689c34310f3b7bfab0",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "2d429677601c581f7379501db977d9a2c2aee078416cd9ecb04a777b49d286fe",
+        "target": "c"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/callbacksubtypes-1.0.0-c.tar.gz"
+        ],
+        "id": "c/reviewed/callbacksubtypes",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 53892631,
+            "path": "archives/callbacksubtypes-1.0.0-c.tar.gz",
+            "sha256": "697c98b3b67a17e89d006ac0e2db0e70c6d84f81e1fb3b4a6cf36e74c3694c23"
+          }
+        ],
+        "binding": "4463e7bc8fa3a083635cbc4dd2095588af93cd01f185dd29466a47ffcd91d6c4",
+        "receipt": "7afbff64a24c98671f3b5403356c63f41dd9e37f25755d085be807a2640c4656",
+        "receiptKind": "set"
+      },
+      "label": "c/reviewed/callbacksubtypes",
+      "match": {
+        "bindingIrSha256": "4463e7bc8fa3a083635cbc4dd2095588af93cd01f185dd29466a47ffcd91d6c4",
+        "label": "c/reviewed/callbacksubtypes",
+        "receiptKind": "set",
+        "receiptSha256": "7afbff64a24c98671f3b5403356c63f41dd9e37f25755d085be807a2640c4656",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "9cb9da1ca603e0823ab6248d0a957a951d3fcb89d97ae2c6c71a84b975759c50",
+        "target": "c"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/borrow-1.0.0-c.tar.gz"
+        ],
+        "id": "c/reviewed/borrow",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 53967899,
+            "path": "archives/borrow-1.0.0-c.tar.gz",
+            "sha256": "08c76e5a0e87e8e6b6f38f1a5da2639ecfa7aee91edc4e763283ca059b97eb88"
+          }
+        ],
+        "binding": "8bc6774efc9acc43184759586bb07caf633fb926a96837217b26b9731f2af8ae",
+        "receipt": "420a195d4fc8dd893d3224f9d39e8fadde91c938975c65b82d967d08e06ffd09",
+        "receiptKind": "set"
+      },
+      "label": "c/reviewed/borrow",
+      "match": {
+        "bindingIrSha256": "8bc6774efc9acc43184759586bb07caf633fb926a96837217b26b9731f2af8ae",
+        "label": "c/reviewed/borrow",
+        "receiptKind": "set",
+        "receiptSha256": "420a195d4fc8dd893d3224f9d39e8fadde91c938975c65b82d967d08e06ffd09",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "7a11b814b58ca8e945dc42897a1b5f4353060d17254c49f33667d2496dfced8f",
+        "target": "c"
+      }
+    },
+    {
+      "control": {
+        "changedArchives": [
+          "archives/transfer-1.0.0-c.tar.gz"
+        ],
+        "id": "c/reviewed/transfer",
+        "missingReceipt": true,
+        "stale": "binding"
+      },
+      "identity": {
+        "archives": [
+          {
+            "bytes": 54003367,
+            "path": "archives/transfer-1.0.0-c.tar.gz",
+            "sha256": "0ebe93ed3008a7c2e5cbeee6eb1c2e741c2c34ae00e9a9dcae501d1fdf06bdd2"
+          }
+        ],
+        "binding": "3a4b0071b0b1510212b321fd7dcd1f8ad1b8ac8740a9dda06d3777a323edf6fb",
+        "receipt": "dae21a61e1d482d5736839dd988efde8e89921424db3c4954b6554ac9c3ab4fb",
+        "receiptKind": "set"
+      },
+      "label": "c/reviewed/transfer",
+      "match": {
+        "bindingIrSha256": "3a4b0071b0b1510212b321fd7dcd1f8ad1b8ac8740a9dda06d3777a323edf6fb",
+        "label": "c/reviewed/transfer",
+        "receiptKind": "set",
+        "receiptSha256": "dae21a61e1d482d5736839dd988efde8e89921424db3c4954b6554ac9c3ab4fb",
+        "runtimeIdentity": "435df3ba25c15f046436350294d649cec8014446ac00b9610150ec6b173b03d0",
+        "sourceTree": "4372c4c5573adfe8f2611dce4b0b4c556a8bc1fcc453c7ec4a666d3081936af9",
+        "target": "c"
+      }
+    }
+  ],
+  "schemaVersion": 1,
+  "scope": "supplied-reports"
+}
