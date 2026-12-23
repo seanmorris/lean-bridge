@@ -3,6 +3,8 @@ import { copyFile, cp, mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { buildCanonicalProject } from "../../../src/build/canonical-build.mjs";
+import { buildCliNpmPackage } from "../../../src/release/cli-npm-package.mjs";
+import { identifyBuildEngine } from "../../../src/build/engine-execution-request.mjs";
 import { canonicalJson } from "../../../src/capsule/node.mjs";
 import { runComponentReproducibilityGate } from "../../../src/release/component-reproducibility-gate.mjs";
 import { runPackageSetReproducibilityGate } from "../../../src/release/package-set-reproducibility-gate.mjs";
@@ -80,6 +82,20 @@ if(target === "nuget") supported.push("workshop", "workers", "gauge", "dials", "
 if(selected.some(name => !supported.includes(name))) throw new TypeError("Choose from: " + supported.join(", "));
 const revision = reproduce ? bridgeRevision() : null;
 await mkdir(root);
+// A linked worktree's .git file points outside the Docker mount. Use the
+// installed CLI boundary instead of exposing the host's Git object store.
+const engine = {};
+if(reproduce && process.env.LEAN_BRIDGE_BUILD_BACKEND === "docker")
+{
+	const outputRoot = join(root, "engine");
+	await buildCliNpmPackage({ outputRoot });
+	const engineRoot = join(outputRoot, "package");
+	const original = await identifyBuildEngine(".");
+	if((await identifyBuildEngine(engineRoot)).identitySha256 !== original.identitySha256)
+		throw new Error("Packaged build engine differs from the bridge checkout");
+	engine.engineRoot = engineRoot;
+	engine.build = options => buildCanonicalProject({ ...options, engineRoot });
+}
 const failures = [];
 let callbackIr;
 for(const route of ["ordinary", "reviewed"])
@@ -468,7 +484,7 @@ for(const route of ["ordinary", "reviewed"])
 			const run = target === "npm" ? runComponentReproducibilityGate : runPackageSetReproducibilityGate;
 			const verify = target === "npm" ? verifyNpmGate : verifyPackageGate;
 			await withFixtureSource({ projectRoot, revision, route, name, target }, source =>
-				run({ projectRoot: source, outputRoot: base, targets: [target] }));
+				run({ projectRoot: source, outputRoot: base, targets: [target], ...engine }));
 			await verify({ root, revision, route, name, target });
 		}
 		else if(!handoff) await buildCanonicalProject({ projectRoot, outputRoot, targets: [target] });

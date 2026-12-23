@@ -282,7 +282,12 @@ node "$clients/build.mjs" build/gates/maven maven --reproduce
 node "$clients/collect.mjs" maven build/gates/maven build/observed/maven --from-gates
 ```
 
-You can also use `nix` for the build backend. The `build.mjs` script
+With Docker, the script stages the packaged CLI in the target’s
+`engine/package` directory. It compares the engine identity with that
+of the checkout before building. Docker doesn’t need the checkout’s
+Git history. You can also use `nix` for the build backend.
+
+The `build.mjs` script
 builds each example twice from separate checkouts. It does this
 for both ordinary exports and reviewed interfaces. The collector checks
 the build records before running the client. If one pair fails, the
