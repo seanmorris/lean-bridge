@@ -218,6 +218,29 @@ const runSdkConsumer = async (install, root, moduleName, source, cpp = false) =>
 	return run(join(deployed, "bin/consumer"), [], install, { PATH: "/no-tools" });
 };
 
+// Check the selected flake output independently of the request. The injected
+// transport uses this job's tools, so it must supply the same native profile.
+const combinedProfile = (output, kind) => {
+	if(output === "component-build-engine")
+	{
+		assert.equal(kind, "lean-bridge-engine-execution");
+		return null;
+	}
+	assert.equal(kind, "lean-bridge-native-build-request");
+	assert.ok(["native-build-engine", "native-build-engine-full"].includes(output), `Unexpected engine output ${output}`);
+	return output === "native-build-engine" ? "base" : "full";
+};
+
+test("combined builds keep component and native requests on their own engines", () => {
+	const wasm = "lean-bridge-engine-execution", native = "lean-bridge-native-build-request";
+	assert.equal(combinedProfile("component-build-engine", wasm), null);
+	assert.equal(combinedProfile("native-build-engine", native), "base");
+	assert.equal(combinedProfile("native-build-engine-full", native), "full");
+	assert.throws(() => combinedProfile("component-build-engine", native), assert.AssertionError);
+	assert.throws(() => combinedProfile("native-build-engine-full", wasm), assert.AssertionError);
+	assert.throws(() => combinedProfile("unknown", native), /Unexpected engine output/u);
+});
+
 for(const variant of ["shop", "telemetry"]) test(`combined ${variant} packages agree after relocation and run without their source trees`, { skip: !enabled, timeout: 900000 }, async t => {
 	const context = await lakeWorkspaceFixture(t, variant);
 	const path = await customLakeRoot(context);
@@ -238,13 +261,23 @@ for(const variant of ["shop", "telemetry"]) test(`combined ${variant} packages a
 	const builds = [], before = await lakeInputState(context.workspace), movedBefore = await lakeInputState(moved);
 	for(const [index, projectRoot] of [context.root, join(moved, "project")].entries())
 	{
-		let wasmCalls = 0, nativeCalls = 0;
+		const engineCalls = [];
 		const runner = { capture: async command => {
 			if(command.command === "docker") throw new Error("Docker is absent in the injected transport");
 			if(command.args[0] === "--version") return { stdout: "nix (Nix) 2.24.11", stderr: "", code: 0 };
 			assert.ok(command.args.includes("--request"));
 			const arg = flag => command.args[command.args.indexOf(flag) + 1];
-			wasmCalls++;
+			const output = command.args[command.args.indexOf("--") - 1].split("#").at(-1);
+			const profile = combinedProfile(output, (await json(arg("--request"))).kind);
+			engineCalls.push(output);
+			if(profile !== null)
+				return processBuildRunner.capture({
+					command: process.execPath
+					, args: [join(engineRoot, "scripts/run-perl-engine.mjs"), ...command.args.slice(command.args.indexOf("--") + 1)]
+					, cwd: engineRoot
+					, env: { ...environment, LEAN_BRIDGE_NATIVE_ENGINE_PROFILE: profile }
+					, timeoutMs: command.timeoutMs
+				});
 			const options = { requestPath: arg("--request"), inputRoot: arg("--component"), outputRoot: arg("--output"), engineRoot: arg("--engine"), backend: "native-nix" };
 			if(process.env.LEAN_BRIDGE_LAKE_ENGINE)
 				await processBuildRunner.capture({ command: resolve(process.env.LEAN_BRIDGE_LAKE_ENGINE), args: ["--request", options.requestPath, "--component", options.inputRoot, "--output", options.outputRoot, "--backend", "native-nix"], timeoutMs: 240000 });
@@ -255,9 +288,9 @@ for(const variant of ["shop", "telemetry"]) test(`combined ${variant} packages a
 			projectRoot, engineRoot, environment, runner
 			, outputRoot: join(context.directory, `release-${index}`)
 			, targets: [...(index ? ["cpan", "npm"] : ["npm", "perl"]), ...nativeTargets.slice(1)]
-			, onProgress: event => { if(event.message === "Compiling checked native Lean exports") nativeCalls++; } })
+		})
 			.catch(error => { throw new Error(`${error.message}\n${JSON.stringify(error.details ?? {})}`, { cause: error }); });
-		assert.equal(wasmCalls, 1); assert.equal(nativeCalls, 1);
+		assert.deepEqual(engineCalls.sort(), ["component-build-engine", variant === "shop" ? "native-build-engine-full" : "native-build-engine"]);
 		assert.deepEqual(result.targets, ["npm", ...nativeTargets]);
 		builds.push(result);
 	}
