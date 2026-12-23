@@ -454,7 +454,7 @@ test("verify reports the builder claim beside the archives without trusting it",
 		};
 	};
 	const absent = await run();
-	assert.deepEqual([absent.builder.status, absent.builder.claim, absent.builder.trusted], ["absent", "unknown", false]);
+	assert.equal(absent.builder, undefined, "a handoff without a record reports no claim, exactly as before records existed");
 	assert.equal(absent.line, "builder: unknown (this handoff has no builder-identity.json)");
 
 	await writeBuilderIdentity({ root: handoff.root, mode: "host", routes: handoffRoutes(targets), targets, source: handoff.receipt.source, toolchain: hostTools });

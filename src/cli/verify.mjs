@@ -40,7 +40,10 @@ const verifyUnsigned = async inputs => {
 	if(receipt.kind === packageSetReceiptKind)
 	{
 		const verified = await verifyPackageSetReceipt(inputs);
-		return { ...verified, verificationType: "local-package-set", builder: await builderClaim(inputs, verified) };
+		// A handoff without a builder record reports no claim, so its result is exactly what it was
+		// before builder records existed. The human summary still says the builder is unknown.
+		const builder = await builderClaim(inputs, verified);
+		return { ...verified, verificationType: "local-package-set", ...builder.status === "absent" ? {} : { builder } };
 	}
 	return verifyComponentPackageReceipt(inputs);
 };
