@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "ad67fb1661117070089a6cd8ca93aeffd93f6f54",
+  "release": "19ecccc8f7947c307a511c538355fade2c784bc2",
   "schemaVersion": 1,
   "updates": [
     {
@@ -564,6 +564,18 @@
       "previousSha256": "8176712db1d8ba2e067b830dfbf93b8dec92b0103548375d531840af2ca13e61"
     },
     {
+      "currentSha256": "9dd9e69779a63c6a82e94e86b30aa91dd63b5de75933a8654bb5ef5767bd78c7",
+      "edits": [
+        {
+          "current": "\t\tfor(const file of [\"cases.json\", \"installed.json\", \"backport.json\", \"check-keys.mjs\"])\n",
+          "previous": "\t\tfor(const file of [\"cases.json\", \"installed.json\"])\n",
+          "start": 3533
+        }
+      ],
+      "path": "demos/package-bundle.mjs",
+      "previousSha256": "85a613a68afbae49108a0064134749245ab8306f6579e904aab9a039b412464a"
+    },
+    {
       "currentSha256": "d1efbb8a42563b1c9085bfcab7270d1ba07f985199097c086509f4be86a6e51f",
       "edits": [
         {
@@ -581,12 +593,17 @@
       "previousSha256": "66e3201afea3d028d1b6a04a7e82ae2ef5b2ae4fca7a21e0ef45f538deaf5ffe"
     },
     {
-      "currentSha256": "3d7f0c588757b69f3e628336762d04444d347bdb413ab819af2b56ea6aa003c9",
+      "currentSha256": "598a1dd27d07547e1fe3459fb841c95b57f667b50ed81d9e7b7c4d54e8827cd3",
       "edits": [
         {
           "current": "What if the prices differ? The package processes lines in ascending item ID order. After each line, it rounds the remaining coupon down. The [café example](../../integrations/adoption/README.md#try-a-partial-return) shows why that gives a different answer from assigning the extra cent to the largest fractional share.\n\nFor an accepted allocation, the discounts sum to the coupon and each line stays within its eligible price. Store the number of units already returned for each line. A request for two units means two in total, even if one came back yesterday. Retrying an earlier count gives no new credit. Keep payment authorization and storage on the server.\n",
           "previous": "For an accepted allocation, the discounts sum to the coupon and each line stays within its eligible price. The refund bound depends on the application carrying the previous count forward. Keep payment authorization and storage on the server.\n",
           "start": 1521
+        },
+        {
+          "current": "In YAML, even a list can serve as a key. The [L4YAML pilot](../../integrations/l4yaml/README.md) includes two fixes for writing keys. For example, it writes a list key on one line as `[a, b]: pair` so the reader can tell where the key ends.\n\nBefore returning the output, the wrapper parses it again. It reports an error if the output fails to parse or if a value’s text, the order of entries, or the structure changes. The check ignores tags, anchors, and formatting, so it can’t tell whether another YAML reader will assign the same types. The demo uses fixed examples because this parser lacks the resource limits of the upstream safe API.\n",
+          "previous": "The [L4YAML pilot](../../integrations/l4yaml/README.md) compares packages with the original Lean functions on the same inputs, including errors. The demo offers fixed examples because this parser lacks the resource limits of the upstream safe API.\n",
+          "start": 8203
         }
       ],
       "path": "docs/concepts/adoption.md",
@@ -1048,32 +1065,37 @@
       "previousSha256": "a3b1f105e9346b71ae31676643368d673ebd630694c4fd9a0354ca95ee7624b6"
     },
     {
-      "currentSha256": "840f1f65155fb94ac6deb102215ca5ff96ce8fc0c07d7b697ac7d59ed89d5f8c",
+      "currentSha256": "14816448393dd23abc657bab9959aa05fcb428da4d81ad55afa4b335dfdeb5ff",
       "edits": [
+        {
+          "current": "Five of seven additional examples exposed a problem with how L4YAML 0.6.0 writes complex keys. A list used as a key could come back as a different data structure. The pilot includes two fixes submitted upstream and checks the output by reading it back. The installed Python and npm packages and the browser bundle passed all seven examples, including a second pass over each result.\n\n",
+          "previous": "",
+          "start": 1851
+        },
         {
           "current": "For packages built in Docker or Nix, the [Perl installer](consume/perl.md)\ncompiles only the adapter that connects Perl to the compiled Lean library.\nWe’re checking those installations on the same four Perl configurations,\nseparately from packages that include a precompiled adapter.\n\n",
           "previous": "",
-          "start": 20344
+          "start": 20728
         },
         {
           "current": "The [local review](../integrations/guarantees/consumers/reviews/2026-12-22/README.md) combines packages from different stages of development. For the release review, we still need to build each of the 96 package sets twice from one revision and match all 136 client results to those builds.\n",
           "previous": "The [local review](../integrations/guarantees/consumers/reviews/2026-12-22/README.md) combines packages from different stages of development. Before release, we still need to compare two independent builds of every package from the same revision.\n",
-          "start": 25121
+          "start": 25505
         },
         {
           "current": "You can now [match installed packages to their build reports](../integrations/guarantees/consumers/README.md#match-all-17-clients-to-two-builds-of-each-package) across all 17 profiles. For example, the check catches a Java client and a Kotlin client using different builds of the same Maven package.\n",
           "previous": "For npm, you can [compare two clean builds](../integrations/guarantees/consumers/README.md#check-two-clean-builds-before-installing) and install the archives they produced. That lets you test the same files you reviewed without rebuilding them during installation.\n",
-          "start": 25413
+          "start": 25797
         },
         {
           "current": "### Faster builds in Docker or Nix\n\nBy default, Lean Bridge uses Docker when its daemon is running. Otherwise, it uses [native Nix on x86-64 Linux](lean/setup.md#select-the-build-backend). `lean-bridge publish` builds a package twice from clean checkouts, compares every file, and refuses packages built with locally installed tools.\n\nThe first build still compiles part of the toolchain. An npm package with tasks took about 18 minutes on two cores. We’re testing whether downloading prebuilt tools can shorten that wait. We also need to rebuild the demo gallery’s packages in Docker or Nix.\n\n",
           "previous": "",
-          "start": 26272
+          "start": 26656
         },
         {
           "current": "",
           "previous": "### Reproducible builds\n\nThe release work extends the locked Nix build to more package formats. The planned default will run the pinned build in Docker or use native Nix when Docker is unavailable. A local host build will require an explicit choice. The release check will require independent reproduction of the isolated build, not just a matching label on a receipt.\n\n",
-          "start": 27386
+          "start": 27770
         }
       ],
       "path": "docs/roadmap.md",
@@ -1097,7 +1119,7 @@
       "previousSha256": "fda19ac0a6f3f1998ee4010fb4bf1dca114375392194a166b86aeae9cb1cb9cc"
     },
     {
-      "currentSha256": "b97579285d96d8f9cc4c3fc100693203e78382a092c055ff1c48852a00700d38",
+      "currentSha256": "eb38952f6a7d85e2f461f075ce8dd6e24e84ebb1dbc1475ba45ec07bd0429d52",
       "edits": [
         {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
@@ -3145,7 +3167,7 @@
           "start": 981043
         },
         {
-          "current": "          \"sha256\": \"b302c3ee72d26d349b3a55524575d241df435c75b98b99bead85487135051ecd\"\n",
+          "current": "          \"sha256\": \"1ff014ab95313266a9820ab4e1aa7c9ad9032c7711ce0ac7003530451497f76f\"\n",
           "previous": "          \"sha256\": \"3ea86470511212e9d489657ec13a396d656f168fafbf4e690812abf8271c382c\"\n",
           "start": 981363
         },
@@ -4240,7 +4262,7 @@
           "start": 1451948
         },
         {
-          "current": "          \"sha256\": \"b302c3ee72d26d349b3a55524575d241df435c75b98b99bead85487135051ecd\"\n",
+          "current": "          \"sha256\": \"1ff014ab95313266a9820ab4e1aa7c9ad9032c7711ce0ac7003530451497f76f\"\n",
           "previous": "          \"sha256\": \"3ea86470511212e9d489657ec13a396d656f168fafbf4e690812abf8271c382c\"\n",
           "start": 1460928
         },
@@ -5578,16 +5600,38 @@
       "previousSha256": "474248695a2c62b1ef91576ef94ddb908e4749aa531f185789ccf23ecad7ce87"
     },
     {
-      "currentSha256": "e60cacf79156a928249c3b953b54b91a7d6409ca3c3f3192676489d9dd0b7863",
+      "currentSha256": "6a4d9baa20a22f8fa0e14d129bc26deeb9a96b28da3320910d23be6ec5fc34c9",
       "edits": [
         {
-          "current": "### Try a partial return\n\nTwo lattes cost 450 cents each. Three croissants cost 325 cents each.\nA gift card doesn't qualify for the coupon. Replace the order in\n`discount.mjs` with this one:\n\n```js\nconst order = {\n  currency: \"USD\",\n  discount: 701n,\n  items: [\n    { id: 1, price: 450n, quantity: 2n, eligible: true },\n    { id: 2, price: 325n, quantity: 3n, eligible: true },\n    { id: 3, price: 2500n, quantity: 1n, eligible: false },\n  ],\n};\n```\n\nThe discounts are `[337n, 364n, 0n]`. The calculation visits lines in\nascending ID order and rounds the **remaining coupon** down. After the\nlattes, 975 of the 1,875 eligible cents remain. The croissants get\n`701 × 975 ÷ 1875` rounded down to 364 cents. The lattes get the other\n337 cents, even though the croissants have the larger fractional share.\n\nChange the loop's targets to `[1n, 2n, 2n, 1n]`. The lattes cost 563 cents\nafter the discount. You should see credits of 281, 282, 0, and 0 cents.\n\n- `previous` is the number of units already returned for this line.\n- `target` is the total number you want to have returned, not the number\n  to add. Repeating an old target never undoes a return.\n- Save `returned` as the next `previous`. Credit only `amount`.\n  The `cumulative` field includes earlier credits for this line.\n\nKeep the count with your payment record. The package doesn't save it.\nIf you use JSON, convert bigints to decimal strings before saving and\nuse `BigInt` to read them back.\n\n### Use the package in another project\n\nRun the verification step above first. From your own Node project, set\n`trial` to the absolute path of the unpacked trial folder. Install both\nfiles together so npm can find the runtime without a registry:\n\n```sh\ntrial=/absolute/path/to/pilot\nnpm install --prefix . --offline --ignore-scripts --no-audit --no-fund \\\n  \"$trial\"/packages/lean-bridge-runtime-*.tgz \\\n  \"$trial\"/packages/@lean-gallery-discount-1.0.0.tgz\ncp -n \"$trial/discount.mjs\" ./discount.mjs\nnode discount.mjs\n```\n\n`--prefix .` keeps the install in the current folder, even inside another\nNode project. The runtime loads automatically when you import the library.\n\nUse exactly the fields shown above. Keep names and other store data in\nyour application. The adapter throws a `TypeError` for a missing or extra\nfield, the wrong numeric type, or a negative price or discount. IDs are\nunsigned 32-bit numbers. Use bigints for quantities and money.\n\n| Error result | What to check |\n| --- | --- |\n| `order.invalid` | Use three uppercase currency letters and 1–1,024 lines in strictly increasing ID order. Quantities must be 1–10¹² and prices at most 10³⁰. |\n| `discount.exceeds_eligible_total` | The coupon exceeds the eligible subtotal. The package rejects it instead of reducing it. |\n| `allocation.mismatch` | Check the allocation against the original order, including the currency and every line. |\n| `return.unknown_item` | Use an ID from the allocation. |\n| `return.exceeds_quantity` | Neither return count can exceed the quantity purchased. |\n\n`validateAllocation` returns a boolean instead of an error code. Treat\nresults as read-only. TypeScript's `Readonly` doesn't freeze JavaScript\nobjects at runtime.\n\n",
+          "current": "### Try a partial return\n\nTwo lattes cost 450 cents each. Three croissants cost 325 cents each.\nA gift card doesn't qualify for the coupon. Replace the order in\n`discount.mjs` with this one:\n\n```js\nconst order = {\n  currency: \"USD\",\n  discount: 701n,\n  items: [\n    { id: 1, price: 450n, quantity: 2n, eligible: true },\n    { id: 2, price: 325n, quantity: 3n, eligible: true },\n    { id: 3, price: 2500n, quantity: 1n, eligible: false },\n  ],\n};\n```\n\nThe discounts are `[337n, 364n, 0n]`. The calculation visits lines in\nascending ID order and rounds the **remaining coupon** down. After the\nlattes, 975 of the 1,875 eligible cents remain. The croissants get\n`701 × 975 ÷ 1875` rounded down to 364 cents. The lattes get the other\n337 cents, even though the croissants have the larger fractional share.\n\nChange the loop's targets to `[1n, 2n, 2n, 1n]`. The lattes cost 563 cents\nafter the discount. You should see credits of 281, 282, 0, and 0 cents.\n\n- `previous` is the number of units already returned for this line.\n- `target` is the total number you want to have returned, not the number\n  to add. Repeating an old target never undoes a return.\n- Save `returned` as the next `previous`. Credit only `amount`.\n  The `cumulative` field includes earlier credits for this line.\n\nKeep the count with your payment record. The package doesn't save it.\nIf you use JSON, convert bigints to decimal strings before saving and\nuse `BigInt` to read them back.\n\n### Use the package in another project\n\nRun the verification step above first. From your own Node project, set\n`trial` to the absolute path of the unpacked trial folder. Install both\nfiles together so npm can find the runtime without a registry:\n\n```sh\ntrial=/absolute/path/to/pilot\nnpm install --prefix . --offline --ignore-scripts --no-audit --no-fund \\\n  \"$trial\"/packages/lean-bridge-runtime-*.tgz \\\n  \"$trial\"/packages/@lean-gallery-discount-1.0.0.tgz\ncp -n \"$trial/discount.mjs\" ./discount.mjs\nnode discount.mjs\n```\n\n`--prefix .` keeps the install in the current folder, even inside another\nNode project. The runtime loads automatically when you import the library.\n\nUse exactly the fields shown above. Keep names and other store data in\nyour application. The adapter throws a `TypeError` for a missing or extra\nfield, the wrong numeric type, or a negative price or discount. IDs are\nunsigned 32-bit numbers. Use bigints for quantities and money.\n\n| Error result | What to check |\n| --- | --- |\n| `order.invalid` | Use three uppercase currency letters and 1–1,024 lines in strictly increasing ID order. Quantities must be 1–10¹² and prices at most 10³⁰. |\n| `discount.exceeds_eligible_total` | The coupon exceeds the eligible subtotal. The package rejects it instead of reducing it. |\n| `allocation.mismatch` | Check the allocation against the original order, including the currency and every line. |\n| `return.unknown_item` | Use an ID from the allocation. |\n| `return.exceeds_quantity` | Neither return count can exceed the quantity purchased. |\n\n`validateAllocation` returns a boolean instead of an error code. Treat\nresults as read-only. TypeScript's `Readonly` doesn't freeze JavaScript\nobjects at runtime.\n\n### Check a split from your own checkout\n\nKeep your existing calculation. Give `validateAllocation` the original\norder and the split your checkout produced. For example, save this as\n`validate.mjs` and run `node validate.mjs`:\n\n```js\nimport { validateAllocation } from \"@lean-gallery/discount\";\n\nconst order = {\n  currency: \"USD\",\n  discount: 1n,\n  items: [1, 2].map(id => ({ id, price: 1n, quantity: 1n, eligible: true })),\n};\nconst receipt = {\n  currency: \"USD\",\n  lines: [\n    { id: 1, quantity: 1n, discount: 0n, paid: 1n },\n    { id: 2, quantity: 1n, discount: 1n, paid: 0n },\n  ],\n};\nconsole.log(validateAllocation(order, receipt)); // false\n```\n\nBoth items cost one cent. The total is right, but this receipt gives the\ncoupon to item 2. Swap the two lines’ `discount` and `paid` amounts,\nkeeping the IDs in place, and run it again. The result is `true`.\nThe validator recomputes the package’s split and compares every field.\nA disagreement may mean your checkout uses a different rounding rule.\n\n",
           "previous": "",
           "start": 883
+        },
+        {
+          "current": "### Measure the cost of the comparison\n\nRun `node run.mjs bench` in a fresh Node process. The script uses one\ngenerated order for both implementations and checks that their complete\nresults agree. It reports:\n\n- `importMs`: milliseconds to load the installed reference package.\n- `firstCallMs`: milliseconds for its first allocation after import.\n- `hostUs` and `referenceUs`: microseconds per call for JavaScript and\n  the installed reference, respectively. Each is the median of 31 batches\n  of 100 calls after one warm-up batch.\n\nThe order is already in memory. The reference time includes copying data\nthrough the adapter. Neither time includes reading an order from storage\nor comparing the returned results.\n\n",
+          "previous": "",
+          "start": 5564
+        },
+        {
+          "current": "## Do the two packages share memory?\n\nRun `node shared-memory.mjs`. The script starts a fresh Node process for\neach import order. It checks the discount and the gate assignment, then\ncloses the first library and checks that the other still works.\n\nEach snapshot shows the size of the same WebAssembly memory in bytes.\nThe script checks that both libraries use the same memory object. Two\nseparate memories of the same size would fail that check.\n\nOn Node 22.24.0 we saw 17,760,256 bytes (16.94 MiB) after the first\nimport, after both imports, and after 1,000 pairs of calls. That’s the\nsize of the Wasm buffer, not the total memory Node uses. It can grow\nwith a different workload. The script observes the loaders in these\ntwo packages; you don’t need to add it to your application.\n\n",
+          "previous": "",
+          "start": 6726
         }
       ],
       "path": "integrations/adoption/README.md",
       "previousSha256": "f126c6b5e20ce043b13b7a1eacb35e6a5e9344b293a435265c03b5f364bd08cd"
+    },
+    {
+      "currentSha256": "88081bbd9d18608a508d4c1835971496c37fd1d4d1068139af5c9fdd306865a8",
+      "edits": [
+        {
+          "current": "\tfor(const file of [\"README.md\", \"verify.mjs\", \"shared-memory.mjs\"])\n",
+          "previous": "\tfor(const file of [\"README.md\", \"verify.mjs\"])\n",
+          "start": 2149
+        }
+      ],
+      "path": "integrations/adoption/pack.mjs",
+      "previousSha256": "a9c35233a0adeaa48e28f25f83ecd8590b6de1f2d8ac3f440d37f9d66e3dd135"
     },
     {
       "currentSha256": "f08dd96c0eb0f50b960e52efb98c85a0b6abfe988406d25c1934013d35b2161c",
@@ -6005,6 +6049,173 @@
       "previousSha256": "45579fc6ad5abc33e50b83e1cfb427ed32b0a5e4b5ab7c0c2da63a4150dadd1d"
     },
     {
+      "currentSha256": "104f73f56f02d5afcd7e66ffe34adb8e8f4d9c8f95c46f40d7b0a666c61f53fc",
+      "edits": [
+        {
+          "current": "import L4YAML.Output.Emitter\n",
+          "previous": "",
+          "start": 66
+        },
+        {
+          "current": "/-- Parse one document and write it back. Report an error if the written text\ndoes not parse, or if its scalar text, item order, or structure changes when\nit is read back. Tags, anchors, and formatting are not compared. -/\n",
+          "previous": "",
+          "start": 96
+        },
+        {
+          "current": "",
+          "previous": "  | .ok value => .ok (L4YAML.Dump.dump value)\n",
+          "start": 446
+        },
+        {
+          "current": "  | .ok value =>\n    let text := L4YAML.Dump.dump value\n    match L4YAML.TokenParser.Indexed.parseYamlSingleIx text with\n    | .error err => .error (\"normalized text does not parse: \" ++ toString err)\n    | .ok again =>\n      if L4YAML.Emit.contentEq value again then .ok text\n      else .error \"normalized text reads back with different content\"\n",
+          "previous": "",
+          "start": 486
+        }
+      ],
+      "path": "integrations/l4yaml/Pilot.lean",
+      "previousSha256": "fa225e488d50a709faef7a8ab2afb04dba9ca9b16702d0eb6a3a9661b1e101b6"
+    },
+    {
+      "currentSha256": "098362933648c963303043e0711ee41edfebfd888cc2ed22267a8b0d61e77e1c",
+      "edits": [
+        {
+          "current": "The pilot and web trees carry one patch to an upstream file, [dump-keys.patch](dump-keys.patch). The comparison tree does not. See [Carried dumper fixes](#carried-dumper-fixes).\n\nThe [upstream FFI](https://github.com/nasa-jpl/L4YAML/blob/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8/L4YAML/FFI/FFI.lean) exports Lean functions for a C shim and language bindings. It keeps document and value handles for traversal. The [pilot](Pilot.lean) takes one string and returns a copied dump or an error string. It reports an error when that text does not read back with the same scalar text, item order, and structure. Consumers do not own a parse tree or release any handles.\n",
+          "previous": "The [upstream FFI](https://github.com/nasa-jpl/L4YAML/blob/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8/L4YAML/FFI/FFI.lean) exports Lean functions for a C shim and language bindings. It keeps document and value handles for traversal. The [pilot](Pilot.lean) takes one string and returns a copied dump or an error string. Consumers do not own a parse tree or release any handles.\n",
+          "start": 450
+        },
+        {
+          "current": "## Carried dumper fixes\n\nAt the pinned revision, `Dump.dump` writes every block mapping key in block context. A key that is a block sequence, a block mapping, or a scalar with a line break comes out as text that fails to parse or that parses as a different document. Each string below is shown as JSON:\n\n```text\ninput     \"? - a\\n  - b\\n: pair\\n\"\nupstream  \"- a\\n- b: pair\"                  a two-item sequence\npilot     \"[a, b]: pair\"\n\ninput     \"? |\\n  line1\\n  line2\\n: v\\n\"\nupstream  \"|\\n  line1\\n  line2\\n: v\"        rejected: invalid implicit key\npilot     \"\\\"line1\\\\nline2\\\\n\\\": v\"\n```\n\n[dump-keys.patch](dump-keys.patch) changes `L4YAML/Output/Dump.lean` in two ways, with two helper definitions and six call sites:\n\n- A block mapping key is an implicit key, a flow node on one line. A collection key takes flow style, and a scalar key with a line break is quoted.\n- An alias key is separated from its value indicator. `:` is an anchor-name character, so `*k: v` names the anchor `k:`. The pilot's export cannot reach this case, because its parser resolves aliases before the dumper runs.\n\nBoth changes were sent upstream as [#750](https://github.com/nasa-jpl/L4YAML/pull/750) and [#753](https://github.com/nasa-jpl/L4YAML/pull/753). Upstream rewrote this file after 0.6.0, so the patch here is a hand port to the older functions. Remove it when the pilot moves to a release that contains both changes.\n\nThe [staging script](stage.mjs) applies the patch to the pilot and web trees only. It checks the SHA-256 of the file before and after, and it requires every context line at its stated position. The tree built for Oracle.lean keeps the upstream file.\n\n[backport.json](backport.json) records seven documents and seven hand-built values, each with the upstream result and the pilot result. [backport-check.mjs](backport-check.mjs) keeps them apart from the existing controls:\n\n- The reference tree must still return each recorded upstream result. A different result means the pin moved and the patch needs review.\n- The pilot tree must return each recorded pilot result. A second `normalize` of an accepted text must return the same text.\n- On the 12 fixtures and the guide's ten documents, the pilot must return exactly what upstream returns.\n\nIn the recorded native run, 11 of the 14 results differ by design: five documents and six values. All 22 controls matched. Run against a pilot tree without the patch, the check fails on the first changed document.\n\n## Round-trip guard\n\n`Pilot.normalize` parses its own output before returning it. If the text fails to parse, or its scalar text, item order, or structure changes when it is read back, the caller gets an error string and no document.\n\nThe comparison is upstream's [`Emit.contentEq`](https://github.com/nasa-jpl/L4YAML/blob/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8/L4YAML/Output/Emitter.lean#L163). It compares scalar text, the order of items and pairs, and alias names. It ignores scalar style, tags, and anchors, so a quoted `\"true\"` that comes back as plain `true` still passes. The guard checks raw content. It does not check resolved types.\n\nWith the patched dumper the guard changes no recorded result. The seven documents and all 22 controls return what they returned without it. Run once against the unmodified dumper, it turned five of the seven documents into errors: four read back with different content and one failed to parse.\n\nThe native metadata extractor reports no diagnostic for the guarded export. From the same probe, a wrapper whose body calls a `partial` definition gets `unreviewed-implementation`.\n\n",
+          "previous": "",
+          "start": 2133
+        },
+        {
+          "current": "lake -d \"$work/source\" build Pilot\nnode integrations/l4yaml/backport-check.mjs \"$work/oracle\" \"$work/source\"\n",
+          "previous": "",
+          "start": 6600
+        },
+        {
+          "current": "The [staging script](stage.mjs) copied 42 upstream modules (1,289,656 bytes with the patch) for the pilot and 47 (1,361,323 bytes) for the comparison. The pilot uses three imports and ten lines of Lean for the conversion and its check. It does not carry upstream’s C shim, Python extension, or Rust bindings. The largest source dependencies include scanner proofs. Building the selected modules checks those imports, not the complete upstream proof suite. No theorem here establishes correctness of the Python translation.\n",
+          "previous": "The [staging script](stage.mjs) copied 41 upstream modules (1,280,979 bytes) for the pilot and 47 (1,361,323 bytes) for the comparison. The pilot uses two imports and four lines of Lean for the conversion. It does not carry upstream’s C shim, Python extension, or Rust bindings. The largest source dependencies include scanner proofs. Building the selected modules checks those imports, not the complete upstream proof suite. No theorem here establishes correctness of the Python translation.\n",
+          "start": 7119
+        },
+        {
+          "current": "That leaves 39 upstream modules. No browser runtime imports were added.\n",
+          "previous": "That leaves 38 upstream modules. No browser runtime imports were added.\n",
+          "start": 8876
+        },
+        {
+          "current": "you don’t need a registry account. It checks the 12 Python observations,\nthe ten [guide examples](../../site-smgen/l4yaml/expected.json), and\nthe seven [mapping key examples](backport.json) before copying the browser\nfiles. For each key example, [the test](check-keys.mjs) checks the output\nagainst the native pilot and runs the output through the parser again.\nThe site shares the checked-input guide’s runtime and distributes the\noriginal license with the parser.\n",
+          "previous": "you don’t need a registry account. It checks\nthe 12 Python observations and the ten [direct Lean observations](../../site-smgen/l4yaml/expected.json)\nbefore copying the browser files. The site uses the same runtime as the\nchecked-input guide and distributes the original license with the parser.\n",
+          "start": 9958
+        },
+        {
+          "current": "The installed npm package and the browser bundle passed all 29 checks:\n12 original examples, ten guide examples, and seven mapping keys. We ran\nthe bundle in Chromium 151, Firefox 153, and WebKit 26.5. Each browser\nreturned the same text on a second pass through all seven key examples.\n",
+          "previous": "In the local run, all ten examples matched in Chromium, Firefox, and WebKit.\nThe installed npm package also matched the 12 recorded Python results.\n",
+          "start": 10498
+        },
+        {
+          "current": "We built the [recorded wheel](installed.json) with the locked Nix build in Docker\nand installed it offline on Linux x86-64 with Python 3.11 and glibc 2.41.\nThe client needed neither Lean nor the upstream source tree.\n\nAll 12 original results and ten guide examples matched the upstream indexed\nparser after JSON decoding. For the seven complex keys, the test compares\nthe output with the corrected examples in [backport.json](backport.json),\nthen parses the output again. All seven results stayed the same on that second pass.\n\nThe wheel requires glibc 2.38 or newer. It compressed 161,335,008 bytes to\n50,916,304 bytes. The shared Lean library accounted for 158,401,256\nuncompressed bytes, compared with 2,488,088 for the component.\n",
+          "previous": "The [recorded run](installed.json) used the local native builder on Linux x86-64 and Python 3.11 with glibc 2.39. All 12 Python results matched the upstream indexed parser byte for byte after JSON decoding. The wheel requires glibc 2.38 or newer. It compressed 161,154,404 bytes to 52,154,232 bytes. The shared Lean library accounted for 158,401,256 uncompressed bytes, compared with 2,430,696 for the component. No upstream Lean source tree or compiler was required at the call site.\n",
+          "start": 11809
+        }
+      ],
+      "path": "integrations/l4yaml/README.md",
+      "previousSha256": "06594940e4a73554483dd0559f4b911b16853bfc43909c88f085d5a0d1468b5b"
+    },
+    {
+      "currentSha256": "7baee94a9de8aae4467f2c8ff7e84e959df0339759e8370c9c4641214ed1e2a9",
+      "edits": [
+        {
+          "current": "const run = documents => JSON.parse(execFileSync(\"python3\", [\"-E\", \"-S\", \"consumer.py\"], {\n\tcwd: work, input: JSON.stringify(documents), encoding: \"utf8\"\n",
+          "previous": "const actual = JSON.parse(execFileSync(\"python3\", [\"-E\", \"-S\", \"consumer.py\"], {\n\tcwd: work, input: JSON.stringify(cases.map(row => row[2])), encoding: \"utf8\"\n",
+          "start": 2681
+        },
+        {
+          "current": "const actual = run(cases.map(row => row[2]));\n",
+          "previous": "",
+          "start": 2875
+        },
+        {
+          "current": "assert.deepEqual(run(examples), browser.map(([indexed]) => indexed));\n\n// These outputs intentionally differ from the unpatched reference for some keys.\nconst { documents } = JSON.parse(readFileSync(new URL(\"backport.json\", import.meta.url)));\nassert.ok(documents.length > 0);\nconst keys = run(documents.map(document => document.input));\nassert.deepEqual(keys, documents.map(document => document.pilot));\nconst accepted = keys.filter(([tag]) => tag === \"ok\");\nassert.deepEqual(run(accepted.map(([, text]) => text)), accepted);\n",
+          "previous": "",
+          "start": 2957
+        },
+        {
+          "current": "\t, guideExamples: examples.length\n\t, mappingKeys: keys.length\n",
+          "previous": "",
+          "start": 3591
+        }
+      ],
+      "path": "integrations/l4yaml/check.mjs",
+      "previousSha256": "f5411bab1f796a9952739bd80c1641a4de115fe2e2b40c9c78300c16a79fb52e"
+    },
+    {
+      "currentSha256": "a78aa73cb5ba3314764b34cc121c6e5a7c158ddba1a678a8de782d43bf27da11",
+      "edits": [
+        {
+          "current": "import { checkKeys } from \"./check-keys.mjs\";\n",
+          "previous": "",
+          "start": 214
+        },
+        {
+          "current": "await checkKeys(normalize);\n",
+          "previous": "",
+          "start": 808
+        }
+      ],
+      "path": "integrations/l4yaml/example.mjs",
+      "previousSha256": "a80a69f09fff5f7396c03d049853824f25b1320405514596251491faccb46950"
+    },
+    {
+      "currentSha256": "47b5128d68a3aaa14135f1735a3b261419bc3e41dbc97a1e38cab3cc69909fc7",
+      "edits": [
+        {
+          "current": "  \"receipt\": \"e991890ad0c61503fee839287ac6de24ec3f5e9ed707875d11f1bf76617251d0\",\n",
+          "previous": "  \"receipt\": \"2d0cbf894050b6becbf378be8c96a9a3c0328fd66751729b1098f28b2238da03\",\n",
+          "start": 2
+        },
+        {
+          "current": "    \"bytes\": 50916304,\n",
+          "previous": "    \"bytes\": 52154232,\n",
+          "start": 98
+        },
+        {
+          "current": "    \"sha256\": \"0b5b268c70eebe7f19bded127838109784a7be2b7da0eddcc551e18477550e04\"\n",
+          "previous": "    \"sha256\": \"cf8c6c300bfecaa90073bf6fabe91a446b8aafa099e816fe8e256cbae37d2231\"\n",
+          "start": 197
+        },
+        {
+          "current": "  \"guideExamples\": 10,\n  \"mappingKeys\": 7,\n",
+          "previous": "",
+          "start": 385
+        }
+      ],
+      "path": "integrations/l4yaml/installed.json",
+      "previousSha256": "f9a21a00c8b2e184441d06370f51fe50c0ed5025c5bffdbc106623c653f99982"
+    },
+    {
+      "currentSha256": "8d281f80bb24645f4ce33bf7dea4122868bca5f05054aa61edf0aee085b29545",
+      "edits": [
+        {
+          "current": "import { createHash } from \"node:crypto\";\n",
+          "previous": "",
+          "start": 158
+        },
+        {
+          "current": "// The pilot carries two dumper fixes that the pinned release predates.\n// The reference tree for Oracle.lean keeps the upstream file unchanged.\nconst backport = {\n\tpath: \"L4YAML/Output/Dump.lean\"\n\t, patch: \"dump-keys.patch\"\n\t, before: \"08d2b787049e2a52d8a2b880651db728b6f8788c8abed8aeac67deb293fbfc12\"\n\t, after: \"1695d268299bb77b9e3e88b720cac81c83ed5d9215d390d6cdbc72689b8d343b\"\n};\nconst sha256 = bytes => createHash(\"sha256\").update(bytes).digest(\"hex\");\n\n/**\n * Apply the reviewed unified diff exactly and return the patched bytes.\n * Every context and removed line must match at its stated position. There\n * is no fuzz and no offset search, and both digests are checked.\n *\n * @param original - Source bytes at the pinned revision.\n */\nfunction applyBackport(original)\n{\n\tif(sha256(original) !== backport.before) throw new Error(\"Unexpected upstream \" + backport.path);\n\tconst lines = original.toString(\"utf8\").split(\"\\n\");\n\tconst patch = readFileSync(join(import.meta.dirname, backport.patch), \"utf8\").split(\"\\n\");\n\tif(patch.at(-1) === \"\") patch.pop();\n\tconst output = [];\n\tlet next = 0;\n\tlet index = patch.findIndex(line => line.startsWith(\"@@ \"));\n\tif(index < 0) throw new Error(\"No hunk in \" + backport.patch);\n\twhile(index < patch.length)\n\t{\n\t\tconst header = /^@@ -(\\d+),(\\d+) \\+\\d+,\\d+ @@/u.exec(patch[index++]);\n\t\tif(!header) throw new Error(\"Malformed hunk in \" + backport.patch);\n\t\tconst start = Number(header[1]) - 1;\n\t\tif(start < next) throw new Error(\"Overlapping hunk in \" + backport.patch);\n\t\toutput.push(...lines.slice(next, start));\n\t\tnext = start;\n\t\tfor(; index < patch.length && !patch[index].startsWith(\"@@ \"); index++)\n\t\t{\n\t\t\tconst kind = patch[index][0] ?? \" \";\n\t\t\tconst text = patch[index].slice(1);\n\t\t\tif(kind === \"+\")\n\t\t\t{\n\t\t\t\toutput.push(text);\n\t\t\t\tcontinue;\n\t\t\t}\n\t\t\tif(kind !== \" \" && kind !== \"-\") throw new Error(\"Malformed line in \" + backport.patch);\n\t\t\tif(lines[next] !== text) throw new Error(\"Hunk does not match line \" + (next + 1));\n\t\t\tif(kind === \" \") output.push(text);\n\t\t\tnext++;\n\t\t}\n\t\tif(next - start !== Number(header[2])) throw new Error(\"Hunk length differs at line \" + (start + 1));\n\t}\n\toutput.push(...lines.slice(next));\n\tconst patched = Buffer.from(output.join(\"\\n\"));\n\tif(sha256(patched) !== backport.after) throw new Error(\"Unexpected patched \" + backport.path);\n\treturn patched;\n}\n\n",
+          "previous": "",
+          "start": 1366
+        },
+        {
+          "current": "\t\tconst upstream = source(path);\n\t\tconst original = !oracle && path === backport.path ? applyBackport(upstream) : upstream;\n",
+          "previous": "\t\tconst original = source(path);\n",
+          "start": 4973
+        }
+      ],
+      "path": "integrations/l4yaml/stage.mjs",
+      "previousSha256": "4b6e1b3166ede8678fb7996f7baa980a2e66ed8557c7039f957090a7c59081d8"
+    },
+    {
       "currentSha256": "b3c5bd54bfcca41cd52b8a49b9ff4e2a63f7cc111813d813065b321b95c18efd",
       "edits": [
         {
@@ -6272,6 +6483,113 @@
       ],
       "path": "site-smgen/.smgen.yaml",
       "previousSha256": "06a4e21cc10ba47811df6fcef56108204be0c3b399a68716853fa4484aff5fe2"
+    },
+    {
+      "currentSha256": "c4ecf4c0b8918593504e1877865629b13b47df9b728f76e41beb909cf4c210fe",
+      "edits": [
+        {
+          "current": "\tawait check(join(root, 'integrations/l4yaml/Pilot.lean'), digests['lean-yaml-pilot/Pilot.lean']);\n",
+          "previous": "",
+          "start": 4995
+        }
+      ],
+      "path": "site-smgen/build.mjs",
+      "previousSha256": "c716d6c19ceb224ed3e9cca92863b0d4cb98ff0d974b844424e18b367cb91d3c"
+    },
+    {
+      "currentSha256": "7c5e7a5ddaf1d5859e21f1f318009922dae09fb6ce38461e23e9ff60f162213e",
+      "edits": [
+        {
+          "current": "import { checkKeys } from '../integrations/l4yaml/check-keys.mjs';\n",
+          "previous": "",
+          "start": 394
+        },
+        {
+          "current": "\t\t\tconst moduleUrl = url('/assets/constraints/lean-yaml-pilot/runtime/lean-yaml-pilot.mjs');\n\t\t\tawait checkKeys(input => lab.evaluate(async ({ path, text }) => {\n\t\t\t\tconst { normalize } = await import(path);\n\t\t\t\treturn normalize(text);\n\t\t\t}, { path: moduleUrl, text: input }));\n",
+          "previous": "",
+          "start": 15790
+        }
+      ],
+      "path": "site-smgen/check.mjs",
+      "previousSha256": "95214c50c32b432268d7f830c8801251a2e850ac84980ff14695dc8a94ca1363"
+    },
+    {
+      "currentSha256": "104f73f56f02d5afcd7e66ffe34adb8e8f4d9c8f95c46f40d7b0a666c61f53fc",
+      "edits": [
+        {
+          "current": "import L4YAML.Output.Emitter\n",
+          "previous": "",
+          "start": 66
+        },
+        {
+          "current": "/-- Parse one document and write it back. Report an error if the written text\ndoes not parse, or if its scalar text, item order, or structure changes when\nit is read back. Tags, anchors, and formatting are not compared. -/\n",
+          "previous": "",
+          "start": 96
+        },
+        {
+          "current": "",
+          "previous": "  | .ok value => .ok (L4YAML.Dump.dump value)\n",
+          "start": 446
+        },
+        {
+          "current": "  | .ok value =>\n    let text := L4YAML.Dump.dump value\n    match L4YAML.TokenParser.Indexed.parseYamlSingleIx text with\n    | .error err => .error (\"normalized text does not parse: \" ++ toString err)\n    | .ok again =>\n      if L4YAML.Emit.contentEq value again then .ok text\n      else .error \"normalized text reads back with different content\"\n",
+          "previous": "",
+          "start": 486
+        }
+      ],
+      "path": "site-smgen/constraints/bundle/lean-yaml-pilot/runtime/Pilot.lean",
+      "previousSha256": "fa225e488d50a709faef7a8ab2afb04dba9ca9b16702d0eb6a3a9661b1e101b6"
+    },
+    {
+      "currentSha256": "57f8b8a8b00202a098aab2eb6632948202efbde7696c1f2530319c684d3fd553",
+      "edits": [
+        {
+          "current": "import{t as e}from\"../../shared/gallery-B04ozLhe.mjs\";var t=new URL(``+new URL(`lean-yaml-pilot.wasm`,import.meta.url).href,``+import.meta.url),n=Object.freeze({schemaVersion:1,id:`yaml-pilot@0.1.0`,buildHash:`8ee6f319689f16736ba939147260a0740856c365f1ad924736cd1b76b63d4263`,integrity:`d9ac7be8634e05cd3d0818353f762bc35b8d1ef2b49d6396512182f2763688d9`,initializer:`lean_bridge_internal_initialize_21f8d964d837756b`,sideModule:t,bindingIr:Object.freeze({assurance:[],capabilities:[],component:{id:`yaml-pilot@0.1.0`,name:`yaml-pilot`,version:`0.1.0`},declarations:[{assurance:[],capabilities:[],documentation:{details:``,summary:`Parse one document and write it back. Report an error if the written text\ndoes not parse, or if its scalar text, item order, or structure changes when\nit is read back. Tags, anchors, and formatting are not compared. `},effects:[],failure:{errors:[],mode:`none`,unexpected:`poison-runtime`},id:`lean:Pilot.normalize`,kind:`function`,mutability:`immutable`,name:`normalize`,overloadKey:`Pilot.normalize`,owner:null,parameters:[{default:null,lifetime:null,mutability:`immutable`,name:`arg0`,optional:!1,ownership:`copy`,type:{kind:`primitive`,name:`string`}}],receiver:null,result:{lifetime:null,ownership:`copy`,type:{arguments:[{kind:`primitive`,name:`string`},{kind:`primitive`,name:`string`}],constructor:`result`,kind:`apply`}},resultMode:`value`,source:{declaration:`Pilot.normalize`,extensions:{\"lean-lang.org/parameter-names\":[`input`],\"lean-lang.org/source-position\":{endColumn:69,endLine:17,path:`root/Pilot.lean`,startColumn:0,startLine:5},\"lean-lang.org/theorem-references\":[]},producer:`lean`},typeParameters:[]}],documentation:{details:``,summary:`Compiler-checked exports for yaml-pilot.`},errors:[],producers:[{adapter:`lean-bridge-elaborator`,adapterVersion:2,extensions:{\"lean-lang.org/elaboration-sha256\":`ec157585059158dd9788a022040a84f16f2a6c9d84e9a8e9707ff57bcc0a27a3`,\"lean-lang.org/toolchain\":`leanprover/lean4:v4.32.2`},id:`lean`,tool:`Lean`,toolVersion:`4.32.2`}],schemaVersion:3,types:[]}),privateAbi:Object.freeze({dispatch:`copied-compound-frame-v1`,exports:[{bindingId:`lean:Pilot.normalize`,parameters:[{kind:`primitive`,name:`string`}],result:{arguments:[{kind:`primitive`,name:`string`},{kind:`primitive`,name:`string`}],constructor:`result`,kind:`apply`},resultMode:`value`,symbol:`lean_bridge_dc56ed153a787ab1bf4be399`}],records:[],version:6})}),r=await e(n),i=(e,t)=>{throw TypeError(`${e} must be ${t}`)},a=(e,t)=>(e!==void 0&&i(t,`undefined`),e),o=(e,t)=>(typeof e!=`boolean`&&i(t,`boolean`),e),s=(e,t)=>((!Number.isInteger(e)||e<0||e>255)&&i(t,`uint8`),e),c=(e,t)=>((!Number.isInteger(e)||e<0||e>65535)&&i(t,`uint16`),e),l=(e,t)=>((!Number.isInteger(e)||e<0||e>4294967295)&&i(t,`uint32`),e),u=(e,t)=>((!Number.isInteger(e)||e<-128||e>127)&&i(t,`int8`),e),d=(e,t)=>((!Number.isInteger(e)||e<-32768||e>32767)&&i(t,`int16`),e),f=(e,t)=>((!Number.isInteger(e)||e<-2147483648||e>2147483647)&&i(t,`int32`),e),p=l,m=f,h=(e,t)=>(typeof e!=`bigint`&&i(t,`bigint`),e),g=(e,t)=>(h(e,t),(e<0n||e>18446744073709551615n)&&i(t,`uint64`),e),_=(e,t)=>(h(e,t),(e<-9223372036854775808n||e>9223372036854775807n)&&i(t,`int64`),e),v=h,y=(e,t)=>(h(e,t),e<0n&&i(t,`non-negative bigint`),e),b=(e,t)=>(typeof e!=`number`&&i(t,`number`),e),x=b,S=b,C=(e,t)=>(typeof e!=`string`&&i(t,`string`),e),w=(e,t)=>{(typeof e!=`string`||e.length===0||e.length>2)&&i(t,`one Unicode scalar`);let n=e.codePointAt(0);return(n>=55296&&n<=57343||e.length!==(n>65535?2:1))&&i(t,`one Unicode scalar`),e},T=(e,t)=>(e instanceof Uint8Array||i(t,`Uint8Array`),e),E={assertApplied$0e717caea00484e88e38:{kind:`result`,arguments:[`assertString`,`assertString`]}},D={assertUnit:a,assertBool:o,assertUint8:s,assertUint16:c,assertUint32:l,assertUint64:g,assertInt8:u,assertInt16:d,assertInt32:f,assertInt64:_,assertNat:y,assertInt:v,assertFloat32:x,assertFloat64:S,assertString:C,assertBytes:T,assertChar:w,assertUsize:p,assertIsize:m},O=(e,t,n,r=`own data fields`)=>{let a=Object.getOwnPropertyDescriptor(e,t);return(!a||!Object.hasOwn(a,`value`))&&i(n,r),a.value},k=(e,t,n)=>{let r=Reflect.ownKeys(e);if(r.length!==t.length||r.some(e=>!t.includes(e)))throw TypeError(n+` does not match the declared copied fields`)},A=(e,t,n)=>{let r=new Set,a=[{type:e,value:t,path:n,depth:0}],o=0;for(;a.length;){let e=a.at(-1);if(e.children){if(e.index===e.count){r.delete(e.value),a.pop();continue}let t=e.index++,n=e.sequence?[t,e.element??e.children[t]]:e.children[t];a.push({type:n[1],value:O(e.value,n[0],e.path,e.sequence?`dense data array`:`own data fields`),path:e.path+`.`+n[0],depth:e.depth+1});continue}if(e.depth>128)throw RangeError(`Component recursive value depth exceeded`);if(++o>262144)throw RangeError(`Component recursive value node budget exceeded`);let t=E[e.type];for(;t?.kind===`alias`;)e.type=t.target,t=E[e.type];if(Object.hasOwn(D,e.type)){D[e.type](e.value,e.path),a.pop();continue}if(t||i(e.path,`a declared copied type`),t.kind===`host-null`){if(e.value===null){a.pop();continue}e.type=t.arguments[0];continue}let n=e.value,s=[`array`,`list`,`tuple`].includes(t.kind);if((!n||typeof n!=`object`)&&i(e.path,`plain `+t.kind),r.has(n))throw TypeError(`Cyclic copied value`);let c,l,u;if(s){if(!Array.isArray(n)&&!(t.kind===`array`&&n instanceof Uint32Array)&&i(e.path,`array`),u=n.length,c=t.arguments,u>262144-o)throw RangeError(`Component recursive value node budget exceeded (bounded array)`);t.kind===`tuple`&&u!==c.length&&i(e.path,`exact data tuple`),t.kind!==`tuple`&&(l=c[0]),Array.isArray(n)&&Reflect.ownKeys(n).length!==u+1&&i(e.path,`dense data array`)}else{[Object.prototype,null].includes(Object.getPrototypeOf(n))||i(e.path,`plain `+t.kind);let r=[];if(t.kind===`record`)c=t.fields;else if(t.kind===`variant`){let a=O(n,`kind`,e.path);(typeof a!=`string`||!Object.hasOwn(t.cases,a))&&i(e.path,`declared variant constructor`),c=t.cases[a],r=[`kind`]}else if(t.kind===`option`){let a=O(n,`tag`,e.path);a!==`none`&&a!==`some`&&i(e.path,`Option tag`),c=a===`none`?[]:[[`value`,t.arguments[0]]],r=[`tag`]}else{let e=Object.hasOwn(n,`error`);c=[[e?`error`:`ok`,t.arguments[+!!e]]]}k(n,[...r,...c.map(e=>e[0])],e.path),u=c.length}if(u>262144-o)throw RangeError(`Component recursive value node budget exceeded`);Object.assign(e,{children:c,sequence:s,element:l,count:u,index:0}),r.add(n)}return t},j=(e,t)=>A(`assertApplied$0e717caea00484e88e38`,e,t);function M(e){C(e,`normalize.input`);let t=r.call(`lean:Pilot.normalize`,[e]);return j(t,`normalize.result`),t}Object.freeze({normalize:M});export{M as normalize};",
+          "previous": "import{t as e}from\"../../shared/gallery-B04ozLhe.mjs\";var t=new URL(``+new URL(`lean-yaml-pilot.wasm`,import.meta.url).href,``+import.meta.url),n=Object.freeze({schemaVersion:1,id:`yaml-pilot@0.1.0`,buildHash:`8570dd17437a0407d5860914f2035d81d3de57af22d6eafdcd0fb7284e592391`,integrity:`59d915c8825e92b0005974badf7eb30c500afd27265bd163915b3051d534745b`,initializer:`lean_bridge_internal_initialize_21f8d964d837756b`,sideModule:t,bindingIr:Object.freeze({assurance:[],capabilities:[],component:{id:`yaml-pilot@0.1.0`,name:`yaml-pilot`,version:`0.1.0`},declarations:[{assurance:[],capabilities:[],documentation:{details:``,summary:`Call Pilot.normalize.`},effects:[],failure:{errors:[],mode:`none`,unexpected:`poison-runtime`},id:`lean:Pilot.normalize`,kind:`function`,mutability:`immutable`,name:`normalize`,overloadKey:`Pilot.normalize`,owner:null,parameters:[{default:null,lifetime:null,mutability:`immutable`,name:`arg0`,optional:!1,ownership:`copy`,type:{kind:`primitive`,name:`string`}}],receiver:null,result:{lifetime:null,ownership:`copy`,type:{arguments:[{kind:`primitive`,name:`string`},{kind:`primitive`,name:`string`}],constructor:`result`,kind:`apply`}},resultMode:`value`,source:{declaration:`Pilot.normalize`,extensions:{\"lean-lang.org/parameter-names\":[`input`],\"lean-lang.org/source-position\":{endColumn:39,endLine:7,path:`root/Pilot.lean`,startColumn:0,startLine:4},\"lean-lang.org/theorem-references\":[]},producer:`lean`},typeParameters:[]}],documentation:{details:``,summary:`Compiler-checked exports for yaml-pilot.`},errors:[],producers:[{adapter:`lean-bridge-elaborator`,adapterVersion:2,extensions:{\"lean-lang.org/elaboration-sha256\":`9521fbd01ff7a08a6564407f51565c8c29f1c06a5741d3d6fa6ea2fb305b828d`,\"lean-lang.org/toolchain\":`leanprover/lean4:v4.32.2`},id:`lean`,tool:`Lean`,toolVersion:`4.32.2`}],schemaVersion:3,types:[]}),privateAbi:Object.freeze({dispatch:`copied-compound-frame-v1`,exports:[{bindingId:`lean:Pilot.normalize`,parameters:[{kind:`primitive`,name:`string`}],result:{arguments:[{kind:`primitive`,name:`string`},{kind:`primitive`,name:`string`}],constructor:`result`,kind:`apply`},resultMode:`value`,symbol:`lean_bridge_dc56ed153a787ab1bf4be399`}],records:[],version:6})}),r=await e(n),i=(e,t)=>{throw TypeError(`${e} must be ${t}`)},a=(e,t)=>(e!==void 0&&i(t,`undefined`),e),o=(e,t)=>(typeof e!=`boolean`&&i(t,`boolean`),e),s=(e,t)=>((!Number.isInteger(e)||e<0||e>255)&&i(t,`uint8`),e),c=(e,t)=>((!Number.isInteger(e)||e<0||e>65535)&&i(t,`uint16`),e),l=(e,t)=>((!Number.isInteger(e)||e<0||e>4294967295)&&i(t,`uint32`),e),u=(e,t)=>((!Number.isInteger(e)||e<-128||e>127)&&i(t,`int8`),e),d=(e,t)=>((!Number.isInteger(e)||e<-32768||e>32767)&&i(t,`int16`),e),f=(e,t)=>((!Number.isInteger(e)||e<-2147483648||e>2147483647)&&i(t,`int32`),e),p=l,m=f,h=(e,t)=>(typeof e!=`bigint`&&i(t,`bigint`),e),g=(e,t)=>(h(e,t),(e<0n||e>18446744073709551615n)&&i(t,`uint64`),e),_=(e,t)=>(h(e,t),(e<-9223372036854775808n||e>9223372036854775807n)&&i(t,`int64`),e),v=h,y=(e,t)=>(h(e,t),e<0n&&i(t,`non-negative bigint`),e),b=(e,t)=>(typeof e!=`number`&&i(t,`number`),e),x=b,S=b,C=(e,t)=>(typeof e!=`string`&&i(t,`string`),e),w=(e,t)=>{(typeof e!=`string`||e.length===0||e.length>2)&&i(t,`one Unicode scalar`);let n=e.codePointAt(0);return(n>=55296&&n<=57343||e.length!==(n>65535?2:1))&&i(t,`one Unicode scalar`),e},T=(e,t)=>(e instanceof Uint8Array||i(t,`Uint8Array`),e),E={assertApplied$0e717caea00484e88e38:{kind:`result`,arguments:[`assertString`,`assertString`]}},D={assertUnit:a,assertBool:o,assertUint8:s,assertUint16:c,assertUint32:l,assertUint64:g,assertInt8:u,assertInt16:d,assertInt32:f,assertInt64:_,assertNat:y,assertInt:v,assertFloat32:x,assertFloat64:S,assertString:C,assertBytes:T,assertChar:w,assertUsize:p,assertIsize:m},O=(e,t,n,r=`own data fields`)=>{let a=Object.getOwnPropertyDescriptor(e,t);return(!a||!Object.hasOwn(a,`value`))&&i(n,r),a.value},k=(e,t,n)=>{let r=Reflect.ownKeys(e);if(r.length!==t.length||r.some(e=>!t.includes(e)))throw TypeError(n+` does not match the declared copied fields`)},A=(e,t,n)=>{let r=new Set,a=[{type:e,value:t,path:n,depth:0}],o=0;for(;a.length;){let e=a.at(-1);if(e.children){if(e.index===e.count){r.delete(e.value),a.pop();continue}let t=e.index++,n=e.sequence?[t,e.element??e.children[t]]:e.children[t];a.push({type:n[1],value:O(e.value,n[0],e.path,e.sequence?`dense data array`:`own data fields`),path:e.path+`.`+n[0],depth:e.depth+1});continue}if(e.depth>128)throw RangeError(`Component recursive value depth exceeded`);if(++o>262144)throw RangeError(`Component recursive value node budget exceeded`);let t=E[e.type];for(;t?.kind===`alias`;)e.type=t.target,t=E[e.type];if(Object.hasOwn(D,e.type)){D[e.type](e.value,e.path),a.pop();continue}if(t||i(e.path,`a declared copied type`),t.kind===`host-null`){if(e.value===null){a.pop();continue}e.type=t.arguments[0];continue}let n=e.value,s=[`array`,`list`,`tuple`].includes(t.kind);if((!n||typeof n!=`object`)&&i(e.path,`plain `+t.kind),r.has(n))throw TypeError(`Cyclic copied value`);let c,l,u;if(s){if(!Array.isArray(n)&&!(t.kind===`array`&&n instanceof Uint32Array)&&i(e.path,`array`),u=n.length,c=t.arguments,u>262144-o)throw RangeError(`Component recursive value node budget exceeded (bounded array)`);t.kind===`tuple`&&u!==c.length&&i(e.path,`exact data tuple`),t.kind!==`tuple`&&(l=c[0]),Array.isArray(n)&&Reflect.ownKeys(n).length!==u+1&&i(e.path,`dense data array`)}else{[Object.prototype,null].includes(Object.getPrototypeOf(n))||i(e.path,`plain `+t.kind);let r=[];if(t.kind===`record`)c=t.fields;else if(t.kind===`variant`){let a=O(n,`kind`,e.path);(typeof a!=`string`||!Object.hasOwn(t.cases,a))&&i(e.path,`declared variant constructor`),c=t.cases[a],r=[`kind`]}else if(t.kind===`option`){let a=O(n,`tag`,e.path);a!==`none`&&a!==`some`&&i(e.path,`Option tag`),c=a===`none`?[]:[[`value`,t.arguments[0]]],r=[`tag`]}else{let e=Object.hasOwn(n,`error`);c=[[e?`error`:`ok`,t.arguments[+!!e]]]}k(n,[...r,...c.map(e=>e[0])],e.path),u=c.length}if(u>262144-o)throw RangeError(`Component recursive value node budget exceeded`);Object.assign(e,{children:c,sequence:s,element:l,count:u,index:0}),r.add(n)}return t},j=(e,t)=>A(`assertApplied$0e717caea00484e88e38`,e,t);function M(e){C(e,`normalize.input`);let t=r.call(`lean:Pilot.normalize`,[e]);return j(t,`normalize.result`),t}Object.freeze({normalize:M});export{M as normalize};",
+          "start": 0
+        }
+      ],
+      "path": "site-smgen/constraints/bundle/lean-yaml-pilot/runtime/lean-yaml-pilot.mjs",
+      "previousSha256": "196f55a79c50cc36cd53de6504729f5653cc8ca2aedfe2ad04cd712f5bc75062"
+    },
+    {
+      "currentSha256": "5b21db2b1b5b89f1d34d99cd801310e430713bc69b7b79eefa5c17af8d83d83c",
+      "edits": [
+        {
+          "current": "    \"lean-yaml-pilot/L4YAML/Output/Dump.lean\": \"92ca44a6ae1c4145e7f0edb39986bd0cf9c2799fd2143ef43f0777e699bf9982\",\n    \"lean-yaml-pilot/L4YAML/Output/Emitter.lean\": \"17079c4fb561885961133627d7a966b7eceb10ecbfce215575ebd3f7a127c844\",\n",
+          "previous": "    \"lean-yaml-pilot/L4YAML/Output/Dump.lean\": \"0250b9c160397b171e3fea5c1ac288abaf02bdb1bc51fb606d95920f4e9e4e87\",\n",
+          "start": 534
+        },
+        {
+          "current": "    \"lean-yaml-pilot/Pilot.lean\": \"104f73f56f02d5afcd7e66ffe34adb8e8f4d9c8f95c46f40d7b0a666c61f53fc\",\n",
+          "previous": "    \"lean-yaml-pilot/Pilot.lean\": \"fa225e488d50a709faef7a8ab2afb04dba9ca9b16702d0eb6a3a9661b1e101b6\",\n",
+          "start": 5054
+        },
+        {
+          "current": "    \"lean-yaml-pilot/runtime/lean-yaml-pilot.mjs\": \"57f8b8a8b00202a098aab2eb6632948202efbde7696c1f2530319c684d3fd553\",\n    \"lean-yaml-pilot/runtime/lean-yaml-pilot.wasm\": \"d9ac7be8634e05cd3d0818353f762bc35b8d1ef2b49d6396512182f2763688d9\",\n",
+          "previous": "    \"lean-yaml-pilot/runtime/lean-yaml-pilot.mjs\": \"196f55a79c50cc36cd53de6504729f5653cc8ca2aedfe2ad04cd712f5bc75062\",\n    \"lean-yaml-pilot/runtime/lean-yaml-pilot.wasm\": \"59d915c8825e92b0005974badf7eb30c500afd27265bd163915b3051d534745b\",\n",
+          "start": 5483
+        },
+        {
+          "current": "  \"receipt\": \"30a9f1cbd01d26e1d2ca092220771613180d77eef5d7a1fc14a324c765fff217\",\n  \"types\": \"// Generated from Binding IR SHA-256 9bd7a7d63803c886fc1aeccb8fe267e27929672d4222189e20d0974a8c0e0f06.\\n/**\\n * Parse one document and write it back. Report an error if the written text does not parse, or if its scalar text, item order, or structure changes when it is read back. Tags, anchors, and formatting are not compared.\\n *\\n * Lean: Pilot.normalize (Pilot.lean:5). [Source metadata](./metadata/binding-ir.json)\\n * @param input string.\\n * @returns An ok value (string) or an error (string).\\n * @throws If an argument fails a boundary check.\\n */\\nexport declare function normalize(input: string): Readonly<{ ok: string }> | Readonly<{ error: string }>;\\n\\ndeclare const bindings: Readonly<{\\n  readonly normalize: typeof normalize;\\n}>;\\nexport default bindings;\\n\"\n",
+          "previous": "  \"receipt\": \"37d61efab74c637e74119ba17758f5032fbff5afc2931257a0dc6ef336a6bc43\",\n  \"types\": \"// Generated from Binding IR SHA-256 6d3d403e91b4fd67ef40e86aa1adf0de2d12f769bffafd0892e5779eb218bbe0.\\n/**\\n * Call Pilot.normalize.\\n *\\n * Lean: Pilot.normalize (Pilot.lean:4). [Source metadata](./metadata/binding-ir.json)\\n * @param input string.\\n * @returns An ok value (string) or an error (string).\\n * @throws If an argument fails a boundary check.\\n */\\nexport declare function normalize(input: string): Readonly<{ ok: string }> | Readonly<{ error: string }>;\\n\\ndeclare const bindings: Readonly<{\\n  readonly normalize: typeof normalize;\\n}>;\\nexport default bindings;\\n\"\n",
+          "start": 5933
+        }
+      ],
+      "path": "site-smgen/constraints/bundle/lean-yaml-pilot/runtime/package-info.json",
+      "previousSha256": "e9a1b8a74288bab610168b19bd935f65e9c483daef53ab122b82383a17ec8436"
+    },
+    {
+      "currentSha256": "848508ebbee576ab244cfcfa3c2b973402861d7ca7f21d67eb252b7456b0fb59",
+      "edits": [
+        {
+          "current": "<div class=\"yaml-footer\"><span>L4YAML 0.6.0 with key fixes · Lean 4.32.2</span>\n",
+          "previous": "<div class=\"yaml-footer\"><span>L4YAML 0.6.0 · Lean 4.32.2</span>\n",
+          "start": 737
+        }
+      ],
+      "path": "site-smgen/l4yaml/lab.html",
+      "previousSha256": "b9ad3d970ff737b4f07a6896b281470cd289db6c1062e65f217c6107147bc78d"
     },
     {
       "currentSha256": "f81378a5adbfa70d6e83d5a73183a5db778ed92d1410eed06dbe05e2b2a0cce7",
