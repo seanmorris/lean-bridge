@@ -19,6 +19,8 @@ const legacyCallers = new Set([
 	, "b3cb460391e0b65f23a6b59b73beacd9643e33821345ffd730d82d7050c9c632" // 6080ad6
 ]);
 /**
+ * Identify archived callers that did not receive a source route.
+ *
  * @param original - Read a fixture from the authenticated producer commit.
  */
 export const usesLegacyStructuralCaller = original =>
