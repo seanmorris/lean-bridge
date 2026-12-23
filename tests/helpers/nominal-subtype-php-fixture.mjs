@@ -95,8 +95,18 @@ export const nominalSubtypePhpCaller = async (route, mode) => {
 	let source = await readFile("tests/fixtures/nominal-subtype-consumers/php-native.php", "utf8");
 	assert.equal((source.match(/const NOMINAL_RESULT_ONLY = false;/gu) ?? []).length, 1);
 	if(mode === "result-only") source = source.replace("const NOMINAL_RESULT_ONLY = false;", "const NOMINAL_RESULT_ONLY = true;");
-	return route === "ordinary" ? source : source.replaceAll(/arg([01])/gu, "value$1");
+	assert.equal(source.split("const NOMINAL_SCALAR_PARAMETER = 'value';").length, 2);
+	return route === "ordinary" ? source : reviewedNominalPhpCaller(source);
 };
+
+/**
+ * Use the contract's argument names. Historical callers without a scalar
+ * type hint only need the positional diagnostic paths rewritten.
+ *
+ * @param source - Original caller from the build under test.
+ */
+export const reviewedNominalPhpCaller = source => source.replaceAll(/arg([01])/gu, "value$1")
+	.replace("const NOMINAL_SCALAR_PARAMETER = 'value';", "const NOMINAL_SCALAR_PARAMETER = 'value0';");
 
 /**
  * Require exact complete totals for the selected original public caller.

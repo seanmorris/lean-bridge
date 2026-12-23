@@ -13,7 +13,7 @@ import { reviewedSourceSelection } from "../../src/analyze/reviewed-source.mjs";
 import { validatePackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
 import { validateBrickMathInstall } from "./brick-math.mjs";
 import { nominalSubtypeFixture, nominalSubtypeModule } from "./nominal-subtype-installed-fixture.mjs";
-import { nominalSubtypePhpReview } from "./nominal-subtype-php-fixture.mjs";
+import { nominalSubtypePhpReview, reviewedNominalPhpCaller } from "./nominal-subtype-php-fixture.mjs";
 import { nominalSubtypePhpWasmConfiguration, nominalSubtypePhpWasmSettings, nominalSubtypePhpWasmExpected, adaptNominalSubtypePhpWasm, nominalSubtypePhpWasmRequest, checkNominalSubtypePhpWasmExecutions, checkNominalSubtypePhpWasmModel } from "./nominal-subtype-php-wasm-fixture.mjs";
 import { assertNominalSubtypePhpResources } from "./nominal-subtype-php-provenance.mjs";
 import { assertPhpWasmRefinementPackage } from "./php-wasm-fin-direct-report.mjs";
@@ -181,7 +181,7 @@ export const checkNominalSubtypePhpWasmReport = async (read, { route, mode, prod
 	let native = original("tests/fixtures/nominal-subtype-consumers/php-native.php").toString();
 	assert.equal((native.match(/const NOMINAL_RESULT_ONLY = false;/gu) ?? []).length, 1);
 	if(mode === "result-only") native = native.replace("const NOMINAL_RESULT_ONLY = false;", "const NOMINAL_RESULT_ONLY = true;");
-	if(route === "reviewed") native = native.replaceAll(/arg([01])/gu, "value$1");
+	if(route === "reviewed") native = reviewedNominalPhpCaller(native);
 	for(const strictness of ["weak", "strict"])
 	{
 		const caller = adaptNominalSubtypePhpWasm(native, strictness);

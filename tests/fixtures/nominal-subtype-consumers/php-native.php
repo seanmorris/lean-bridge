@@ -5,6 +5,7 @@ use Brick\Math\BigInteger;
 use LeanNominalsubtypes\{Some, Ok, Err, Envelope, Pair, AliasPair, EventEmpty, EventBox, EventChoices, LeanBridgeError};
 
 const NOMINAL_RESULT_ONLY = false;
+const NOMINAL_SCALAR_PARAMETER = 'value';
 
 // Snapshot actual classes, keys and payloads without generated equality/serialization.
 function nominal_snapshot(mixed $value): array {
@@ -19,6 +20,30 @@ function nominal_snapshot(mixed $value): array {
     if (is_string($value)) return ['string', bin2hex($value)];
     if (is_int($value) || is_float($value) || is_bool($value) || $value === null) return [gettype($value), $value];
     throw new RuntimeException('Unsupported snapshot input: ' . get_debug_type($value));
+}
+
+// PHP checks the installed function's class hint before the adapter runs.
+// The untyped synthetic closure exercises the adapter's own check instead.
+function nominal_scalar_refusals(callable $scalar, callable $check): int {
+    $count = 0;
+    foreach ([null, 0, '0', 0.0, false, [], new stdClass()] as $value) {
+        $before = nominal_snapshot($value);
+        try { $scalar($value); }
+        catch (TypeError $error) {
+            $actual = $error->getMessage();
+            $expected = 'Expected Brick Math BigInteger';
+            if ($scalar === 'LeanNominalsubtypes\\scalar') {
+                $expected = 'LeanNominalsubtypes\scalar(): Argument #1 ($' . NOMINAL_SCALAR_PARAMETER
+                    . ') must be of type Brick\Math\BigInteger, ' . get_debug_type($value) . ' given';
+                $actual = explode(', called in ', $actual, 2)[0];
+            }
+            $check(get_class($error) === TypeError::class && $actual === $expected, 'exact host refusal: ' . $error->getMessage());
+            $check(nominal_snapshot($value) === $before, 'host refusal preserves input');
+            ++$count; continue;
+        }
+        throw new RuntimeException('accepted invalid scalar');
+    }
+    return $count;
 }
 
 function check_nominal_subtypes(array $api, bool $resultOnly): array {
@@ -71,7 +96,7 @@ function check_nominal_subtypes(array $api, bool $resultOnly): array {
         new EventChoices([null, new Some(new Ok($huge)), null]), new EventBox($wrap($huge)), new EventEmpty()];
     foreach ($mutations as $changed) { $check(nominal_snapshot($changed) !== nominal_snapshot($original), 'snapshot mutation control'); ++$snapshotControls; }
     $check(nominal_snapshot($wrap($huge, 1)) !== nominal_snapshot($wrap($huge, 2)), 'record field snapshot control'); ++$snapshotControls;
-    foreach ([null, 0, '0', 0.0, false, [], new stdClass()] as $value) $hostRefused($api['scalar'], [$value], TypeError::class, 'Expected Brick Math BigInteger');
+    $hostRejections += nominal_scalar_refusals($api['scalar'], $check);
     $hostRefused($api['scalar'], [$n(-1)], ValueError::class, 'Expected an unsigned integer');
     $make = fn($payload, $digit) => new Envelope($payload, $digit);
     $hostRefused($make, [null, $n(2)], TypeError::class, 'Expected Brick Math BigInteger');
