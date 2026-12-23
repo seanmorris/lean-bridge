@@ -118,6 +118,25 @@ for(const [target, digest] of Object.entries(targets))
 	const profiles = family === "php" ? [target] : families[family];
 	const { rows } = observed.reports[0];
 
+	if(target === "cpan")
+		test("Perl: the corrected client used the exact packages the original client rejected", () => {
+			const original = read("cpan-original.json");
+			assert.equal(original.revision, revision);
+			assert.deepEqual(original.records.map(r => r.label).sort(), result.matches.map(m => m.label).sort());
+			for(const failure of original.records)
+			{
+				const [, route, name] = failure.label.split("/");
+				const current = load("perl-" + name + "-evidence").find(row =>
+					row.route === route && row.configuration === failure.configuration);
+				assert.equal(failure.configuration, "5.36.3-threaded");
+				assert.equal(failure.step, "Makefile.PL");
+				assert.equal(failure.exitCode, 255);
+				assert.match(failure.message, /^No compatible prebuilt XS for this Perl;/u);
+				assert.equal(failure.receiptSha256, current.receiptSha256);
+				assert.equal(current.xsInstallMode, "build-xs");
+			}
+		});
+
 	test(target + ": complete build and client records", () => {
 		assert.equal(hash(record), digest);
 		assert.equal(record.target, target);

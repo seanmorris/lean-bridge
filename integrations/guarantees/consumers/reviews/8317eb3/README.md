@@ -66,7 +66,13 @@ To check those bytes as well, use the original build’s `inputs` directory.
 
 The locked builder shipped the Perl adapter (XS) as source. The client at
 `8317eb3` requested a precompiled adapter and stopped at `Makefile.PL` on
-all eight packages. The [corrected client](https://github.com/seanmorris/lean-bridge/commit/337c4f58f9f94326255593c2811bc9b1e89827c2)
+all eight packages. We [repeated the failures](cpan-original.json) with
+that client and recorded the first configuration it tried, threaded
+Perl 5.36.3. Each call exited with status 255 because the requested
+adapter wasn't in the package. Replay matches each failed attempt's
+receipt to the later successful installation.
+
+The [corrected client](https://github.com/seanmorris/lean-bridge/commit/337c4f58f9f94326255593c2811bc9b1e89827c2)
 reads the manifests in the verified archives before choosing how to install
 them. It compiles the adapter for source-only pairs. If the packages include
 precompiled adapters, it still requires a compatible one.
