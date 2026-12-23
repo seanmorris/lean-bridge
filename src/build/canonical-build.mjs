@@ -46,6 +46,7 @@ import { parsePublicationIndex } from "../release/release-rehearsal.mjs";
 import { resolveComponentRuntimeRoot } from "../release/component-runtime-root.mjs";
 import { CanonicalBuildError } from "./build-error.mjs";
 import { decodeComponentEngineFailure } from "./component-engine-failure.mjs";
+import { selectEngineImage } from "./engine-images.mjs";
 import { cpanXsPerls } from "./cpan-projection.mjs";
 import { readNativeReviewedSource } from "../analyze/reviewed-owned-source.mjs";
 import { processBuildRunner } from "./process-runner.mjs";
@@ -897,6 +898,47 @@ export const runDockerComponentEngine = async ({
 		});
 	}
 	const builder = await readBuilderManifest(engineRoot);
+	const mounts = [
+		"--mount"
+		, `type=bind,source=${resolve(engineRoot)},target=/workspace/engine,readonly`
+		, "--mount"
+		, `type=bind,source=${resolve(inputRoot)},target=/workspace/component,readonly`
+		, "--mount"
+		, `type=bind,source=${resolve(dirname(requestPath))},target=/workspace/request,readonly`
+		, "--mount"
+		, `type=bind,source=${resolve(dirname(outputRoot))},target=/workspace/output`
+	];
+	const requestEnvironment = [
+		"--env", `LEAN_BRIDGE_REQUEST=/workspace/request/${basename(requestPath)}`
+		, "--env", `LEAN_BRIDGE_OUTPUT=/workspace/output/${basename(outputRoot)}`
+	];
+	const ownerEnvironment = [
+		"--env"
+		, `LEAN_BRIDGE_OUTPUT_UID=${typeof process.getuid === "function" ? process.getuid() : 0}`
+		, "--env"
+		, `LEAN_BRIDGE_OUTPUT_GID=${typeof process.getgid === "function" ? process.getgid() : 0}`
+	];
+	// A pinned image of this exact engine holds the built engine, so the run needs neither the
+	// builder image, a Nix closure, nor the network. The digest makes Docker verify every byte.
+	const prebuilt = await selectEngineImage({ engineRoot, engineOutput, environment });
+	if(prebuilt !== null)
+	{
+		const paths = [engineRoot, inputRoot, dirname(requestPath), dirname(outputRoot)];
+		if(paths.some(path => path.includes(","))) fail("unsupported-docker-mount-path", "Docker build paths cannot contain commas");
+		await mkdir(dirname(outputRoot), { recursive: true });
+		await captureComponentEngine(runner, {
+			command: selection.command
+			, args: [
+				"run", "--rm", "--pull", "missing"
+				, "--platform", builder.manifest.platform, "--network", "none"
+				, ...mounts, ...requestEnvironment, ...ownerEnvironment
+				, prebuilt.reference, "component"
+			]
+			, cwd: resolve(engineRoot)
+			, timeoutMs: 60 * 60 * 1000
+		});
+		return;
+	}
 	const imageOverride = environment.LEAN_BRIDGE_BUILDER_IMAGE ?? null;
 	let image;
 	if(imageOverride !== null)
@@ -924,24 +966,13 @@ export const runDockerComponentEngine = async ({
 		command: selection.command
 		, args: [
 			"run", "--rm", "--platform", builder.manifest.platform, "--network", "bridge"
-			, "--mount"
-			, `type=bind,source=${resolve(engineRoot)},target=/workspace/engine,readonly`
-			, "--mount"
-			, `type=bind,source=${resolve(inputRoot)},target=/workspace/component,readonly`
-			, "--mount"
-			, `type=bind,source=${resolve(dirname(requestPath))},target=/workspace/request,readonly`
-			, "--mount"
-			, `type=bind,source=${resolve(dirname(outputRoot))},target=/workspace/output`
+			, ...mounts
 			, ...(closureCache === null ? [] : ["--mount", `type=bind,source=${closureCache.physicalStore},target=/nix/store,readonly`])
-			, "--env", `LEAN_BRIDGE_REQUEST=/workspace/request/${basename(requestPath)}`
-			, "--env", `LEAN_BRIDGE_OUTPUT=/workspace/output/${basename(outputRoot)}`
+			, ...requestEnvironment
 			, ...(closureCache === null ? [] : ["--env", `LEAN_BRIDGE_ENGINE_PROGRAM=${closureCache.program}`])
 			// Only a non-default engine is named, so component engine runs keep their exact arguments.
 			, ...(engineOutput === "component-build-engine" ? [] : ["--env", `LEAN_BRIDGE_ENGINE_OUTPUT=${engineOutput}`])
-			, "--env"
-			, `LEAN_BRIDGE_OUTPUT_UID=${typeof process.getuid === "function" ? process.getuid() : 0}`
-			, "--env"
-			, `LEAN_BRIDGE_OUTPUT_GID=${typeof process.getgid === "function" ? process.getgid() : 0}`
+			, ...ownerEnvironment
 			, image, "component"
 		]
 		, cwd: resolve(engineRoot)

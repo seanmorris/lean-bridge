@@ -126,11 +126,14 @@ jobs:
           rm "$RUNNER_TEMP/image.tar.gz"
           digest="sha256:$(sha256sum "$RUNNER_TEMP/image/manifest.json" | cut -c1-64)"
           compressed=$(jq '[.layers[].size] | add' "$RUNNER_TEMP/image/manifest.json")
+          # The CLI uses a pin only when this hash of its own engine files matches.
+          definition=$(node --input-type=module -e 'const { engineDefinitionSha256 } = await import("./src/build/engine-images.mjs"); process.stdout.write(await engineDefinitionSha256("."));')
           echo "digest=$digest" >> "$GITHUB_OUTPUT"
           mkdir -p build/engine-images
           jq -n --arg engine "$ENGINE" --arg enginePath "$ENGINE_PATH" --arg tag "$TAG" \
             --arg digest "$digest" --arg stream "sha256:$first" --argjson compressedBytes "$compressed" \
-            '{schemaVersion: 1, engine: $engine, enginePath: $enginePath, tag: $tag, digest: $digest, streamSha256: $stream, compressedBytes: $compressedBytes, published: false}' \
+            --arg definition "$definition" \
+            '{schemaVersion: 1, engine: $engine, enginePath: $enginePath, engineDefinitionSha256: $definition, tag: $tag, digest: $digest, streamSha256: $stream, compressedBytes: $compressedBytes, published: false}' \
             > "build/engine-images/$ENGINE.json"
           {
             echo "| Engine | Tag | Digest | Compressed |"

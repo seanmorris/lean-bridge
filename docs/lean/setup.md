@@ -71,6 +71,8 @@ Native Nix builds run on x86-64 Linux. On other machines, use Docker. CPAN packa
 
 A host build is for local use. The build writes `builder-identity.json` beside its package-set receipt, recording that it was built on the host and with which tools, and `lean-bridge verify` reports that record. `lean-bridge publish --dry-run` with `LEAN_BRIDGE_BUILD_BACKEND=host` stops with `host-build-not-publishable` before it checks out or builds anything. It also checks each finished build and refuses any that was not built in Docker or Nix, before comparing or authorizing anything.
 
+When this CLI pins a published image for its exact engine sources, a Docker build runs that image with no network access instead of building the engine first. Set `LEAN_BRIDGE_ENGINE_IMAGES=off` to build every engine from source; the packages are the same bytes either way.
+
 For Docker, start the daemon and select it:
 
 ```sh

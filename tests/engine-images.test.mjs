@@ -6,8 +6,12 @@
  * @file
  */
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
 import test from "node:test";
+import { runDockerComponentEngine } from "../src/build/canonical-build.mjs";
+import { engineDefinitionFiles, engineDefinitionSha256, engineImagePinsPath, selectEngineImage } from "../src/build/engine-images.mjs";
 
 const read = path => readFile(path, "utf8");
 
@@ -133,5 +137,163 @@ test("the Wasm engine launchers carry no Lean or libuv source tree", async () =>
 	{
 		assert.match(launcher, /LEAN_WASM_HOST_LEAN_PREFIX=/u);
 		assert.doesNotMatch(launcher, /LEAN_WASM_LEAN_SOURCE|LEAN_WASM_LIBUV_SOURCE|leanSource|libuvSource/u);
+	}
+});
+
+const pinsFor = (definition, images = {}) => ({
+	schemaVersion: 1
+	, kind: "lean-bridge-engine-images"
+	, repository: "ghcr.io/seanmorris/lean-bridge-engine"
+	, images: Object.entries(images).map(([engine, digit]) => ({
+		engine
+		, engineDefinitionSha256: definition
+		, enginePath: `/nix/store/${"a".repeat(32)}-lean-bridge-${engine}`
+		, digest: `sha256:${digit.repeat(64)}`
+	}))
+});
+
+const withPins = async (pins, use) => {
+	const root = await mkdtemp(join(tmpdir(), "lean-bridge-engine-pins-"));
+	try
+	{
+		const path = join(root, "engine-images.json");
+		await writeFile(path, typeof pins === "string" ? pins : JSON.stringify(pins));
+		return await use(path, root);
+	} finally
+	{
+		await rm(root, { recursive: true, force: true });
+	}
+};
+
+test("the engine definition covers every engine input, ships in the CLI package, and excludes the pins", async () => {
+	const files = await engineDefinitionFiles(".");
+	const packaged = new Set(JSON.parse(await read("config/cli-package.v1.json")).files);
+	const required = [
+		"flake.nix", "flake.lock", "containers/builder/entrypoint.sh"
+		, "nix/engine-images.nix", "nix/wasm-toolchain.nix"
+		, "nix/php-wasm-toolchain.nix", "src/backends/rust/dependencies.lock"
+	];
+	for(const path of required) assert.ok(files.includes(path), path);
+	for(const boundary of files.filter(path => /^nix\/.+-source-boundary\.json$/u.test(path)))
+		for(const path of JSON.parse(await read(boundary)).includedFiles) assert.ok(files.includes(path), `${boundary}: ${path}`);
+	// An installed CLI hashes its own files, so every definition file must ship with it.
+	assert.deepEqual(files.filter(path => !packaged.has(path)), []);
+	assert.ok(packaged.has(engineImagePinsPath));
+	// Pinning an image must never change the engine it pins.
+	assert.ok(!files.includes(engineImagePinsPath));
+	// Two engines load the policy module, so they carry its engine image helper too.
+	for(const boundary of ["nix/npm-effects-engine-source-boundary.json", "nix/php-wasm-engine-source-boundary.json"])
+	{
+		const included = JSON.parse(await read(boundary)).includedFiles;
+		assert.ok(included.includes("src/build/canonical-build.mjs") && included.includes("src/build/engine-images.mjs"), boundary);
+	}
+});
+
+test("the engine definition hash moves with any engine input and not with the pins", async () => {
+	const root = await mkdtemp(join(tmpdir(), "lean-bridge-engine-definition-"));
+	try
+	{
+		const base = join(root, "base");
+		for(const path of [...await engineDefinitionFiles("."), engineImagePinsPath])
+		{
+			await mkdir(join(base, dirname(path)), { recursive: true });
+			await cp(path, join(base, path));
+		}
+		assert.equal(await engineDefinitionSha256(base), await engineDefinitionSha256("."));
+		const pinned = join(root, "pinned");
+		await cp(base, pinned, { recursive: true });
+		await writeFile(join(pinned, engineImagePinsPath), JSON.stringify(pinsFor("0".repeat(64), { "php-wasm-build-engine": "1" })));
+		assert.equal(await engineDefinitionSha256(pinned), await engineDefinitionSha256(base));
+		const edited = join(root, "edited");
+		await cp(base, edited, { recursive: true });
+		await writeFile(join(edited, "src/build/engine-images.mjs"), `${await read("src/build/engine-images.mjs")}\n`);
+		assert.notEqual(await engineDefinitionSha256(edited), await engineDefinitionSha256(base));
+	} finally
+	{
+		await rm(root, { recursive: true, force: true });
+	}
+});
+
+test("a pinned engine image is chosen only for this engine definition and engine", async () => {
+	const definition = await engineDefinitionSha256(".");
+	const select = (environment, engineOutput = "npm-effects-build-engine") =>
+		selectEngineImage({ engineRoot: ".", engineOutput, environment });
+	// The shipped pins name no image yet, so every engine builds.
+	assert.equal(await select({}), null);
+	await withPins(pinsFor(definition, { "npm-effects-build-engine": "2" }), async path => {
+		assert.deepEqual({ ...await select({ LEAN_BRIDGE_ENGINE_IMAGE_PINS: path }) }, {
+			engine: "npm-effects-build-engine"
+			, enginePath: `/nix/store/${"a".repeat(32)}-lean-bridge-npm-effects-build-engine`
+			, digest: `sha256:${"2".repeat(64)}`
+			, reference: `ghcr.io/seanmorris/lean-bridge-engine@sha256:${"2".repeat(64)}`
+		});
+		assert.equal(await select({ LEAN_BRIDGE_ENGINE_IMAGE_PINS: path }, "php-wasm-build-engine"), null);
+		assert.equal(await select({ LEAN_BRIDGE_ENGINE_IMAGE_PINS: path, LEAN_BRIDGE_ENGINE_IMAGES: "off" }), null);
+		await assert.rejects(select({ LEAN_BRIDGE_ENGINE_IMAGE_PINS: path, LEAN_BRIDGE_ENGINE_IMAGES: "always" })
+			, { code: "invalid-engine-images-setting" });
+	});
+	await withPins(pinsFor("f".repeat(64), { "npm-effects-build-engine": "2" }), async path => {
+		assert.equal(await select({ LEAN_BRIDGE_ENGINE_IMAGE_PINS: path }), null);
+	});
+	const malformed = [
+		"not json"
+		, { ...pinsFor(definition), extra: true }
+		, { ...pinsFor(definition), repository: "ghcr.io/seanmorris/lean-bridge-engine:latest" }
+		, pinsFor(definition, { "npm-effects-build-engine": "x" })
+		, { ...pinsFor(definition), images: [...pinsFor(definition, { "npm-effects-build-engine": "2" }).images
+			, ...pinsFor(definition, { "npm-effects-build-engine": "3" }).images] }
+	];
+	for(const [index, pins] of malformed.entries())
+		await withPins(pins, path => assert.rejects(select({ LEAN_BRIDGE_ENGINE_IMAGE_PINS: path })
+			, { code: "invalid-engine-image-pins" }, `malformed pins ${index}`));
+});
+
+test("the Docker transport runs a matching pinned image offline and otherwise builds the engine", async () => {
+	const definition = await engineDefinitionSha256(".");
+	const root = await mkdtemp(join(tmpdir(), "lean-bridge-engine-transport-"));
+	try
+	{
+		await mkdir(join(root, "component"));
+		await mkdir(join(root, "request"));
+		await writeFile(join(root, "request/request.json"), "{}");
+		const run = async environment => {
+			const calls = [];
+			await runDockerComponentEngine({
+				engineRoot: "."
+				, inputRoot: join(root, "component")
+				, requestPath: join(root, "request/request.json")
+				, outputRoot: join(root, "output/execution")
+				, selection: { command: "docker", available: { nix: { available: false } } }
+				, runner: { capture: async command => {
+					calls.push(command);
+					return { stdout: "", stderr: "" };
+				} }
+				, environment
+				, cache: { policy: "auto", directory: null }
+				, engineOutput: "npm-effects-build-engine"
+			});
+			return calls;
+		};
+		await withPins(pinsFor(definition, { "npm-effects-build-engine": "4" }), async path => {
+			const calls = await run({ LEAN_BRIDGE_ENGINE_IMAGE_PINS: path });
+			assert.equal(calls.length, 1);
+			const { command, args } = calls[0];
+			assert.equal(command, "docker");
+			assert.deepEqual(args.slice(0, 9), ["run", "--rm", "--pull", "missing", "--platform", "linux/amd64", "--network", "none", "--mount"]);
+			assert.deepEqual(args.slice(-2), [`ghcr.io/seanmorris/lean-bridge-engine@sha256:${"4".repeat(64)}`, "component"]);
+			// The image names its own engine program and output; no host closure is mounted.
+			assert.ok(!args.some(arg => /LEAN_BRIDGE_ENGINE_(?:PROGRAM|OUTPUT)=|target=\/nix\/store/u.test(arg)));
+			assert.equal(args.filter(arg => arg === "--mount").length, 4);
+			assert.ok(args.includes(`LEAN_BRIDGE_REQUEST=/workspace/request/request.json`));
+		});
+		const builder = `lean-bridge-builder@sha256:${"5".repeat(64)}`;
+		const built = await run({ LEAN_BRIDGE_ENGINE_IMAGES: "off", LEAN_BRIDGE_BUILDER_IMAGE: builder });
+		assert.equal(built.length, 1);
+		assert.deepEqual(built[0].args.slice(0, 6), ["run", "--rm", "--platform", "linux/amd64", "--network", "bridge"]);
+		assert.ok(built[0].args.includes("LEAN_BRIDGE_ENGINE_OUTPUT=npm-effects-build-engine"));
+		assert.deepEqual(built[0].args.slice(-2), [builder, "component"]);
+	} finally
+	{
+		await rm(root, { recursive: true, force: true });
 	}
 });

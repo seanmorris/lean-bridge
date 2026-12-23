@@ -53,6 +53,8 @@ Before invoking Nix on a Git checkout, the entrypoint adds an exact source-path 
 
 The [engine images workflow](../.github/workflows/engine-images.yml) runs only when a maintainer starts it. For each engine it rebuilds every derivation the runner built and requires identical bytes, streams the image twice, compresses its layers once with the flake's pinned skopeo, and records the resulting registry digest. With `publish` set, it pushes to `ghcr.io/<owner>/lean-bridge-engine` with `--preserve-digests` and reads the manifest back by that digest. A new package starts private, so make it public once in its package settings.
 
-The CLI does not use these images yet. Until it pins them by digest, a Docker build without host Nix still builds its engine inside a disposable container.
+[`engine-images.json`](engine-images.json) pins published images by digest. Each pin records the hash of every file that decides the engine, so the CLI uses a pin only when that hash matches the engine files it ships; an image of other engine sources is never run in their place. With a matching pin, the Docker backend runs `repository@digest` with no network access, and skips both the builder image and the in-container engine build. `LEAN_BRIDGE_ENGINE_IMAGES=off` builds every engine from source instead, and `LEAN_BRIDGE_ENGINE_IMAGE_PINS` names another pin file for trials. After a publishing run, `node scripts/pin-engine-images.mjs` with the workflow's image records writes the pins.
+
+No image is pinned yet, so until the first publication a Docker build without host Nix still builds its engine inside a disposable container.
 
 See the [Docker engine evidence](../docs/evidence/docker-component-engine.md), [native component engine evidence](../docs/evidence/native-component-engine.md), and [toolchain inventory](../docs/evidence/toolchain-inventory.md) for executed paths and pinned identities.
