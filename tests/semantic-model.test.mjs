@@ -12,6 +12,7 @@ import {
 } from "../src/analyze/semantic-model.mjs";
 import { createNativeModel } from "../src/build/native-model.mjs";
 import { cpanModuleName, perlModelView, projectPerlNames } from "../src/backends/perl/naming.mjs";
+import { assertPerlReceiptModule } from "./helpers/perl-module-identity.mjs";
 
 const component = elaboratedComponent({ name: "Sample", version: "1.0.0" });
 const native = () => ({ ...nativeMetadataFixture(), component, moduleName: "LeanBridge::Sample" });
@@ -69,6 +70,22 @@ test("the shared native model is language-neutral and CPAN adds Perl names in it
 	assert.throws(() => perlModelView(shared, undefined), /needs a module name/u);
 	assert.equal(cpanModuleName(undefined, { name: "onboarding-small" }), "LeanBridge::OnboardingSmall");
 	assert.equal(cpanModuleName({ module: "LeanBridge::Chosen" }, { name: "onboarding-small" }), "LeanBridge::Chosen");
+});
+
+test("CPAN receipts identify the selected component independently of native model layout", () => {
+	const { moduleName, ...neutral } = native();
+	const component = { target: "cpan", role: "component", name: moduleName.replaceAll("::", "-") };
+	const shared = createNativeModel(neutral), legacy = createNativeModel(native());
+	for(const model of [shared, legacy])
+	{
+		const check = (...packages) => assertPerlReceiptModule({ packages }, model, moduleName);
+		check(component);
+		assert.throws(() => check({ ...component, name: "LeanBridge-Other" }));
+		assert.throws(() => check({ ...component, role: "runtime" }));
+		assert.throws(() => check({ ...component, target: "cargo" }));
+		assert.throws(() => check(component, component));
+	}
+	assert.throws(() => assertPerlReceiptModule({ packages: [component] }, { ...legacy, moduleName: "LeanBridge::Wrong" }, moduleName));
 });
 
 test("Perl names and module choices cannot change source semantics", () => {

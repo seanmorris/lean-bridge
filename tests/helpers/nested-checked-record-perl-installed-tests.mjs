@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { assertBuiltPerlModule } from "./perl-module-identity.mjs";
 import { access, cp, mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -106,7 +107,7 @@ for(const name of cases) test(`installed nested checked-record Perl packages rep
 			error.message += `: ${JSON.stringify(error.details)}`; throw error;
 		});
 		const model = JSON.parse(await readFile(join(outputRoot, "native/component/model.json")));
-		assert.equal(model.moduleName, configuration.targets.cpan.module);
+		await assertBuiltPerlModule(outputRoot, model, configuration.targets.cpan.module);
 		assert.equal(reviewedContractDifference(expected, model.bindingIr), null);
 		if(authorRoute === "reviewed")
 			assert.equal(model.sourceIdentity.reviewedBindingIr.source, canonicalJson(expected));

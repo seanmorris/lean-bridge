@@ -5,6 +5,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { assertPerlReceiptModule } from "./perl-module-identity.mjs";
 import { isAbsolute } from "node:path";
 import {
 	reviewedContractDifference, reviewedSourceSelection
@@ -234,7 +235,7 @@ export const assertInheritedCheckedRecordPerlRecords = async ({
 		assert.deepEqual(Buffer.from(await read(
 			prefix + `${inheritedCheckedRecordModule}.lean`
 		)), inputs[`${inheritedCheckedRecordModule}.lean`]);
-		assert.equal(model.moduleName, inheritedCheckedRecordPerlTarget.module);
+		assertPerlReceiptModule(receipt, model, inheritedCheckedRecordPerlTarget.module);
 		assert.equal(model.profile, "native-library-v1");
 		assert.equal(model.pointerBits, 64);
 		assert.equal(model.schemaVersion, route === "reviewed" ? 3 : 2);

@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { perlModelView } from "../../src/backends/perl/naming.mjs";
 import { mkdir, readFile, rename, rm, symlink } from "node:fs/promises";
 import { join } from "node:path";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
@@ -92,11 +93,13 @@ export const checkPerlGraphPackages = async (directory, diagnostic = () => {}) =
 		await verifyPackageSetReceipt({ receiptPath: join(handoff, "package-set-receipt.json") });
 		assert.equal(packages.packages.length, 2); assert.ok(packages.packages.every(pkg => pkg.target === "cpan"));
 		const model = JSON.parse(await readFile(join(output, "native/component/model.json")));
-		assert.equal(model.schemaVersion, reviewed ? 5 : 4); assert.equal(model.moduleName, "LeanBridge::Recursive");
+		assert.equal(model.schemaVersion, reviewed ? 5 : 4);
 		const receipt = JSON.parse(await readFile(join(output, "native/component/native-component.json")));
 		const binary = receipt.nativeLibrary.sha256;
 		const prepared = await readVerifiedCpanPackage(join(output, "packages/component"));
-		const generated = generateNativeBindingPackages(model, { ...receipt, runtimeIdentity: prepared.manifest.runtimeIdentity }).perl;
+		assert.equal(prepared.manifest.module, "LeanBridge::Recursive");
+		const view = perlModelView(model, prepared.manifest.module);
+		const generated = generateNativeBindingPackages(view, { ...receipt, runtimeIdentity: prepared.manifest.runtimeIdentity }).perl;
 		for(const [path, bytes] of Object.entries(generated))
 			if(!path.endsWith(".pm")) assert.equal(prepared.files.get(path)?.toString(), bytes, path);
 		const verification = await checkPerlGraphPackageDrift(output, built.packages);

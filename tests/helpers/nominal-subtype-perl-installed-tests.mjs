@@ -5,6 +5,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { assertBuiltPerlModule } from "./perl-module-identity.mjs";
 import { execFileSync } from "node:child_process";
 import { access, cp, mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -83,7 +84,7 @@ for(const route of routes) for(const mode of modes) test(`installed ${genericCom
 		});
 		assert.deepEqual(await lakeInputState(projectRoot), sourceBefore, "Author inputs remain unchanged");
 		const modelBytes = await readFile(join(outputRoot, "native/component/model.json")), model = JSON.parse(modelBytes);
-		assert.equal(model.moduleName, configuration.targets.cpan.module);
+		await assertBuiltPerlModule(outputRoot, model, configuration.targets.cpan.module);
 		assert.equal(reviewedContractDifference(expected, model.bindingIr), null);
 		if(route === "reviewed") assert.equal(model.sourceIdentity.reviewedBindingIr.source, canonicalJson(expected));
 		else assert.equal(model.sourceIdentity.reviewedBindingIr, undefined);

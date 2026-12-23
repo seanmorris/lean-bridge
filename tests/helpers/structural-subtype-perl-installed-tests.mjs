@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { assertBuiltPerlModule } from "./perl-module-identity.mjs";
 import { execFileSync } from "node:child_process";
 import { access, cp, mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -63,7 +64,7 @@ for(const route of routes) test(`installed structural-subtype Perl packages repr
 			error.message += `: ${JSON.stringify(error.details)}`; throw error;
 		});
 		const model = JSON.parse(await readFile(join(outputRoot, "native/component/model.json")));
-		assert.equal(model.moduleName, selection.configuration.targets.cpan.module);
+		await assertBuiltPerlModule(outputRoot, model, selection.configuration.targets.cpan.module);
 		assert.equal(reviewedContractDifference(selection.expected, model.bindingIr), null);
 		if(selection.reviewed) assert.equal(model.sourceIdentity.reviewedBindingIr.source, canonicalJson(selection.expected));
 		else assert.equal(model.sourceIdentity.reviewedBindingIr, undefined);

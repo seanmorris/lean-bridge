@@ -5,6 +5,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { assertBuiltPerlModule } from "./perl-module-identity.mjs";
 import { execFileSync } from "node:child_process";
 import { access, cp, mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -167,8 +168,7 @@ for(const route of routes) for(const apiMode of modes)
 				outputRoot, "native/component/model.json"
 			));
 			const model = JSON.parse(modelBytes);
-			assert.equal(model.moduleName
-				, inheritedCheckedRecordPerlTarget.module);
+			await assertBuiltPerlModule(outputRoot, model, inheritedCheckedRecordPerlTarget.module);
 			assert.equal(reviewedContractDifference(expected, model.bindingIr)
 				, null);
 			if(route === "reviewed")

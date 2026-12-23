@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { assertPerlReceiptModule } from "./perl-module-identity.mjs";
 import { execFileSync } from "node:child_process";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { hashBindingIr } from "../../src/binding-ir/canonical.mjs";
@@ -164,13 +165,13 @@ export const assertDependentCheckedRecordPerlRecords = async ({
 				, `${prefix} reviewed IR`), selection.expected);
 		const modelBytes = await read(`${prefix}/model.json`);
 		const model = json(modelBytes, `${prefix} model`);
-		assert.equal(model.moduleName, dependentCheckedRecordPerlModule);
 		assert.equal(model.profile, "native-library-v1");
 		assert.equal(reviewedContractDifference(selection.expected, model.bindingIr), null);
 		assert.equal(model.bindingIrSha256, hashBindingIr(model.bindingIr));
 		const receiptBytes = await read(`${prefix}/package-set-receipt.json`);
 		receipt = json(receiptBytes, `${prefix} receipt`);
 		validatePackageSetReceipt(receipt);
+		assertPerlReceiptModule(receipt, model, dependentCheckedRecordPerlModule);
 		assert.deepEqual(receipt.packages.map(item => [item.target, item.role]).sort()
 			, [["cpan", "component"], ["cpan", "runtime"]]);
 		assert.deepEqual(report.builds[attempt], {

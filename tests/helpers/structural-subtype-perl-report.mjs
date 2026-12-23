@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { assertPerlReceiptModule } from "./perl-module-identity.mjs";
 import { execFileSync } from "node:child_process";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { validatePackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
@@ -78,7 +79,7 @@ export const assertStructuralSubtypePerlRecords = async ({ route, read, producer
 		assert.deepEqual(await json(prefix + "lean-bridge.exports.json"), selection.configuration);
 		const source = original("tests/fixtures/onboarding/structural-subtypes/StructuralSubtypes.lean").toString();
 		assert.equal(Buffer.from(await read(prefix + "StructuralSubtypes.lean")).toString(), source);
-		assert.equal(model.moduleName, "LeanBridge::StructuralSubtypes");
+		assertPerlReceiptModule(receipt, model, "LeanBridge::StructuralSubtypes");
 		assert.equal(model.profile, "native-library-v1"); assert.equal(model.pointerBits, 64);
 		assert.equal(reviewedContractDifference(selection.expected, model.bindingIr), null);
 		assert.equal(model.bindingIrSha256, hashBindingIr(model.bindingIr));

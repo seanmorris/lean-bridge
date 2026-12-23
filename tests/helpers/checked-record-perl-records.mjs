@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { assertPerlReceiptModule } from "./perl-module-identity.mjs";
 import { readFile } from "node:fs/promises";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { hashBindingIr } from "../../src/binding-ir/canonical.mjs";
@@ -51,7 +52,7 @@ export const assertCheckedRecordPerlRecords = async ({ route, read }) => {
 		assert.deepEqual(await json(prefix + "lean-bridge.exports.json"), selection.configuration);
 		const source = await readFile("tests/fixtures/onboarding/checked-records/CheckedRecords.lean", "utf8");
 		assert.equal(Buffer.from(await read(prefix + "CheckedRecords.lean")).toString(), source);
-		assert.equal(model.moduleName, "LeanBridge::CheckedRecords");
+		assertPerlReceiptModule(receipt, model, "LeanBridge::CheckedRecords");
 		assert.equal(model.profile, "native-library-v1"); assert.equal(model.pointerBits, 64);
 		assert.equal(reviewedContractDifference(selection.expected, model.bindingIr), null);
 		assert.equal(model.bindingIrSha256, hashBindingIr(model.bindingIr));

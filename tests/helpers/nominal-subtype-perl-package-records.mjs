@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { perlModelView } from "../../src/backends/perl/naming.mjs";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { assertNominalSubtypePerlPackageIdentity } from "./nominal-subtype-perl-install.mjs";
 import { nominalSubtypePerlOriginal, nominalSubtypePerlGenerator } from "./nominal-subtype-perl-generators.mjs";
@@ -24,7 +25,7 @@ const expectedApi = async (revision, model, manifest) => {
 		const library = `libcomponent_${sha256(model.component.id).slice(0, 20)}.so`;
 		const relative = manifest.module.replaceAll("::", "/");
 		const librarySha256 = manifest.files[`lib/${relative}/native/${library}`]; hash(librarySha256);
-		const files = generatePerlBindingPackage(model, { library
+		const files = generatePerlBindingPackage(perlModelView(model, manifest.module), { library
 			, initializer: `initialize_LeanBridgeNative${sha256(model.component.id).slice(0, 16)}`
 			, nativeLibrary: { sha256: librarySha256 }
 			, runtimeIdentity: manifest.runtimeIdentity });

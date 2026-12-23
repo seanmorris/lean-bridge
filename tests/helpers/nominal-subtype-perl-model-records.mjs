@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { assertPerlReceiptModule } from "./perl-module-identity.mjs";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { hashBindingIr } from "../../src/binding-ir/canonical.mjs";
 import { validateBindingIr } from "../../src/binding-ir/contract.mjs";
@@ -59,7 +60,7 @@ export const checkNominalSubtypePerlModels = async ({ report, read, json, route,
 		assert.equal(model.bindingIrSha256, hashBindingIr(model.bindingIr));
 		assert.equal(model.profile, "native-library-v1"); assert.equal(model.pointerBits, 64);
 		assert.equal(model.schemaVersion, route === "reviewed" ? 3 : 2); assert.equal(model.byteOrder, "little");
-		assert.equal(model.moduleName, nominalSubtypePerlModule);
+		assertPerlReceiptModule(receipt, model, nominalSubtypePerlModule);
 		assert.deepEqual(model.exports.map(item => item.name).sort(), expected.declarations.map(item => item.id.slice(5)).sort());
 		for(const declaration of expected.declarations)
 		{
