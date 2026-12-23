@@ -4,19 +4,36 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { validateExportConfiguration } from "../../src/analyze/export-configuration.mjs";
-import { structuralSubtypeConfiguration } from "./structural-subtype-installed-fixture.mjs";
+import { parameterNamesKey } from "../../src/binding-ir/public-parameters.mjs";
+import { generateCopiedPhpZendAdapter } from "../../src/backends/php/copied-zend.mjs";
+import { structuralSubtypeConfiguration, structuralSubtypeReview } from "./structural-subtype-installed-fixture.mjs";
+import { phpWasmPublicApi } from "./structural-subtype-php-generators.mjs";
 import { structuralSubtypePhpCaller } from "./structural-subtype-php-fixture.mjs";
 import { adaptStructuralSubtypePhpWasm, structuralSubtypePhpWasmCaller, structuralSubtypePhpWasmConfiguration, structuralSubtypePhpWasmExpected, structuralSubtypePhpWasmRequest, checkStructuralSubtypePhpWasmExecutions } from "./structural-subtype-php-wasm-fixture.mjs";
 import { phpWasmExecutionTuples } from "./php-wasm-fin-fixtures.mjs";
 import { runCopied } from "./copied-fixture-install.mjs";
 import { saveLakeFile } from "./lake-workspace.mjs";
 import "./structural-subtype-php-wasm-evidence-tests.mjs";
+
+test("PHP-Wasm report replay includes checked constructors only for named inputs", async () => {
+	const revision = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+	const ir = structuralSubtypeReview();
+	const positional = await phpWasmPublicApi(revision, ir);
+	assert.doesNotMatch(positional, /final class ScalarInput\b/u);
+	for(const declaration of ir.declarations)
+		declaration.source.extensions[parameterNamesKey] = declaration.parameters.map((_, index) => "value" + index);
+	const named = await phpWasmPublicApi(revision, ir);
+	assert.match(named, /final class ScalarInput\b/u);
+	assert.equal(named, generateCopiedPhpZendAdapter(ir)["src/Api.php"]);
+	assert.notEqual(named, positional);
+});
 
 test("structural PHP-Wasm preserves every native assertion and both independent author routes", async () => {
 	for(const route of ["ordinary", "reviewed"])

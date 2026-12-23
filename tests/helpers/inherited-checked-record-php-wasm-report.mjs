@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { phpWasmPublicApi } from "./structural-subtype-php-generators.mjs";
 import { basename } from "node:path";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { hashBindingIr } from "../../src/binding-ir/canonical.mjs";
@@ -207,10 +208,10 @@ export const checkInheritedCheckedRecordPhpWasmReport = async (read, { route, mo
 		assert.equal(evidence.requests[arrangement], sha256(request));
 	}
 	validateBrickMathInstall(evidence.composer, deployment);
-	const { copiedPhpPublicSource, compileCopiedPhpModel, bundledBrickMath } = await inheritedCheckedRecordPhpWasmGenerators(producerCommit);
+	const { bundledBrickMath } = await inheritedCheckedRecordPhpWasmGenerators(producerCommit);
 	const embedded = `node_modules/${fixture.settings.npm.name}/php/`;
 	for(const [path, content] of Object.entries(bundledBrickMath())) assert.deepEqual(deployment[embedded + path], identity(content));
-	const generated = copiedPhpPublicSource(compileCopiedPhpModel(model.bindingIr, { integerBits: 32, structuredCallables: true, lists: true, variants: true }));
+	const generated = await phpWasmPublicApi(producerCommit, model.bindingIr);
 	assert.equal(unpacked.get("component").get("compiled/src/Api.php").toString(), generated);
 	assert.equal(unpacked.get("api").get("src/Api.php").toString(), generated);
 	assert.deepEqual(deployment[componentRoot + "src/Api.php"], identity(generated));

@@ -19,11 +19,13 @@ const generators = new Map();
  * Import exact Git blobs for the original PHP generator and every relative import.
  *
  * @param producerCommit - Full immutable Git revision authenticated by the archive.
+ * @param entry - Generator module used by the original package builder.
  */
-export const structuralSubtypePhpGenerators = producerCommit => {
+const loadGenerators = (producerCommit, entry) => {
 	assert.match(producerCommit, /^[a-f0-9]{40}$/u);
-	if(!generators.has(producerCommit)) generators.set(producerCommit, (async () => {
-		const entry = "src/backends/php/copied-values.mjs", sources = new Map();
+	const key = producerCommit + ":" + entry;
+	if(!generators.has(key)) generators.set(key, (async () => {
+		const sources = new Map();
 		const visit = path => {
 			assert.ok(path.startsWith("src/") && path.endsWith(".mjs") && posix.normalize(path) === path);
 			if(sources.has(path)) return;
@@ -40,11 +42,33 @@ export const structuralSubtypePhpGenerators = producerCommit => {
 		{
 			for(const [path, source] of sources) await saveLakeFile(directory, path, source);
 			const values = await import(pathToFileURL(join(directory, entry)).href);
+			if(entry === "src/backends/php/copied-zend.mjs") return values;
 			const model = await import(pathToFileURL(join(directory, "src/backends/php/copied-model.mjs")).href);
 			return Object.freeze({ ...values, ...model });
 		}
 		finally
 		{ await rm(directory, { recursive: true, force: true }); }
 	})());
-	return generators.get(producerCommit);
+	return generators.get(key);
+};
+
+/**
+ * Load the original native PHP generators for structural subtypes.
+ *
+ * @param producerCommit - Authenticated Git revision.
+ */
+export const structuralSubtypePhpGenerators = producerCommit => loadGenerators(producerCommit, "src/backends/php/copied-values.mjs");
+
+/**
+ * Rebuild the entire installed PHP-Wasm API, including any checked constructors.
+ * Only the producer's Zend adapter knows which helpers it emitted for this IR.
+ *
+ * @param producerCommit - Authenticated Git revision.
+ * @param ir - Binding IR from the checked package.
+ */
+export const phpWasmPublicApi = async (producerCommit, ir) => {
+	const { generateCopiedPhpZendAdapter } = await loadGenerators(producerCommit, "src/backends/php/copied-zend.mjs");
+	const api = generateCopiedPhpZendAdapter(ir, { integerBits: 32 })["src/Api.php"];
+	assert.equal(typeof api, "string");
+	return api;
 };

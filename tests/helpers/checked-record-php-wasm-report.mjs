@@ -11,8 +11,7 @@ import { hashBindingIr } from "../../src/binding-ir/canonical.mjs";
 import { compilerExportSelection } from "../../src/analyze/export-configuration.mjs";
 import { reviewedSourceSelection } from "../../src/analyze/reviewed-source.mjs";
 import { validatePackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
-import { copiedPhpPublicSource } from "../../src/backends/php/copied-values.mjs";
-import { compileCopiedPhpModel } from "../../src/backends/php/copied-model.mjs";
+import { phpWasmPublicApi } from "./structural-subtype-php-generators.mjs";
 import { bundledBrickMath } from "../../src/backends/php/brick-math.mjs";
 import { validateBrickMathInstall } from "./brick-math.mjs";
 import { checkedRecordHostDiagnostics, checkedRecordResultOnlySource } from "./checked-record-native-fixture.mjs";
@@ -173,7 +172,7 @@ export const checkCheckedRecordPhpWasmReport = async (read, { route, producerCom
 	validateBrickMathInstall(evidence.composer, deployment);
 	const embedded = `node_modules/${fixture.settings.npm.name}/php/`;
 	for(const [path, source] of Object.entries(bundledBrickMath())) assert.deepEqual(deployment[embedded + path], identity(source));
-	const generated = copiedPhpPublicSource(compileCopiedPhpModel(model.bindingIr, { integerBits: 32, structuredCallables: true, lists: true, variants: true }));
+	const generated = await phpWasmPublicApi(producerCommit, model.bindingIr);
 	assert.deepEqual(deployment[componentRoot + "src/Api.php"], identity(generated));
 	assert.deepEqual(deployment[`vendor/${fixture.settings.composer.name}/src/Api.php`], deployment[componentRoot + "src/Api.php"]);
 	checkCheckedRecordPhpWasmExecutions(evidence, route);

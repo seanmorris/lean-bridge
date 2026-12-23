@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { basename } from "node:path";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
+import { beforeInstalledReleaseSource } from "./installed-release-source-history.mjs";
 import { checkNominalPrimitiveSubtypePhpWasmControls } from "./nominal-primitive-subtype-php-wasm-controls.mjs";
 import { checkNominalPrimitiveSubtypePhpWasmReport } from "./nominal-primitive-subtype-php-wasm-report.mjs";
 import {
@@ -89,7 +90,8 @@ export const checkNominalPrimitiveSubtypePhpWasmEvidence = async (
 		for(const path of checkerPaths)
 		{
 			const retained = "checkers/" + basename(path); expectedPaths.push(retained);
-			assert.deepEqual(get(retained), await readFile(path), path);
+			const original = get(retained);
+			assert.deepEqual(original, Buffer.from(beforeInstalledReleaseSource(path, await readFile(path), sha256(original))), path);
 		}
 		assert.deepEqual(index.runs.map(run => [run.route, run.mode]), nominalPrimitiveSubtypePhpWasmSelections);
 		const checked = [];
