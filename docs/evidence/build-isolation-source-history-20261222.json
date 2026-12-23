@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "accb3bba66268c5d6c2d1f78f173540e0f9e1b24",
+  "release": "d5a5fed4d3163317d77a11ec5eaafeec4ae38923",
   "schemaVersion": 1,
   "updates": [
     {
@@ -355,6 +355,53 @@
       ],
       "path": ".github/workflows/perl-consumer.yml",
       "previousSha256": "faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0"
+    },
+    {
+      "currentSha256": "290eb9258236869585f3fc7b88708ffb21089415994327ede7a54b97c14f42eb",
+      "edits": [
+        {
+          "current": "            integrations\n",
+          "previous": "",
+          "start": 1368
+        },
+        {
+          "current": "            site-smgen\n",
+          "previous": "",
+          "start": 1521
+        },
+        {
+          "current": "            /integrations/guarantees/\n",
+          "previous": "",
+          "start": 3259
+        },
+        {
+          "current": "            /site-smgen/.smgen.yaml\n",
+          "previous": "",
+          "start": 3439
+        },
+        {
+          "current": "            /site-smgen/templates/gallery.php\n",
+          "previous": "",
+          "start": 3509
+        },
+        {
+          "current": "            /integrations/guarantees/\n",
+          "previous": "",
+          "start": 6510
+        },
+        {
+          "current": "            /site-smgen/.smgen.yaml\n",
+          "previous": "",
+          "start": 6690
+        },
+        {
+          "current": "            /site-smgen/templates/gallery.php\n",
+          "previous": "",
+          "start": 6760
+        }
+      ],
+      "path": ".github/workflows/quality.yml",
+      "previousSha256": "4dcaa74d722095c696e0f61859c15210f8591e161316c7455ae14d1e04766033"
     },
     {
       "currentSha256": "57d6041517c0bc3308bdf25e106b25fe4a5fb4069a1ed0e86015a5491981982a",
@@ -1033,7 +1080,7 @@
       "previousSha256": "fda19ac0a6f3f1998ee4010fb4bf1dca114375392194a166b86aeae9cb1cb9cc"
     },
     {
-      "currentSha256": "29d47058c403052af2b5c3f5da12d66886fbef832b704398b294589a2c4317ed",
+      "currentSha256": "ec036416b5a8c8a629f3a289e53997d2091c2ad5708bed2ec2e29a2822dcee4a",
       "edits": [
         {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
@@ -3874,6 +3921,11 @@
           "current": "          \"sha256\": \"18c78776f583d2b937318ea76b526562beb4f4b1424b38047d1fd1ddbf795c21\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1351422
+        },
+        {
+          "current": "          \"sha256\": \"290eb9258236869585f3fc7b88708ffb21089415994327ede7a54b97c14f42eb\"\n",
+          "previous": "          \"sha256\": \"4dcaa74d722095c696e0f61859c15210f8591e161316c7455ae14d1e04766033\"\n",
+          "start": 1351581
         },
         {
           "current": "          \"sha256\": \"57d6041517c0bc3308bdf25e106b25fe4a5fb4069a1ed0e86015a5491981982a\"\n",
@@ -8027,6 +8079,28 @@
       ],
       "path": "tests/helpers/copied-fixture-install.mjs",
       "previousSha256": "d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707"
+    },
+    {
+      "currentSha256": "2981c559d54512f7c2bfd21a12262aad75a19c197c9d67a36b047057005b0c5e",
+      "edits": [
+        {
+          "current": "\t\t\".github\"\n\t\t, \"acceptance\"\n\t\t, \"config\"\n\t\t, \"containers\"\n\t\t, \"demos\"\n\t\t, \"integrations\"\n\t\t, \"nix\"\n\t\t, \"notices\"\n\t\t, \"patches\"\n\t\t, \"poc\"\n\t\t, \"schema\"\n\t\t, \"scripts\"\n\t\t, \"site\"\n\t\t, \"site-smgen\"\n\t\t, \"src\"\n",
+          "previous": "\t\t\".github\", \"acceptance\", \"config\", \"containers\", \"demos\", \"nix\"\n\t\t, \"notices\", \"patches\", \"poc\", \"schema\", \"scripts\", \"site\", \"src\"\n",
+          "start": 3935
+        },
+        {
+          "current": "\t\t, \"/containers/\"\n\t\t, \"/demos/\"\n\t\t, \"/integrations/guarantees/\"\n\t\t, \"/nix/\"\n\t\t, \"/notices/\"\n\t\t, \"/patches/\"\n\t\t, \"/poc/\", \"/schema/\", \"/scripts/\", \"/site/\"\n\t\t, \"/site-smgen/.smgen.yaml\"\n\t\t, \"/site-smgen/README.md\"\n\t\t, \"/site-smgen/templates/gallery.php\"\n",
+          "previous": "\t\t, \"/containers/\", \"/demos/\", \"/nix/\", \"/notices/\", \"/patches/\"\n\t\t, \"/poc/\", \"/schema/\", \"/scripts/\", \"/site/\", \"/site-smgen/README.md\"\n",
+          "start": 5141
+        },
+        {
+          "current": "\t\t, source.replace(\"            integrations\\n\", \"\")\n\t\t, source.replace(\"            site-smgen\\n\", \"\")\n\t\t, source.replaceAll(\"            /integrations/guarantees/\\n\", \"\")\n\t\t, source.replaceAll(\"            /site-smgen/templates/gallery.php\\n\", \"\")\n",
+          "previous": "",
+          "start": 21717
+        }
+      ],
+      "path": "tests/helpers/core-quality-budget-tests.mjs",
+      "previousSha256": "012309c32f9100072744b693f6275431e933535b6c5fadc79a431f7c22222045"
     },
     {
       "currentSha256": "b277f191246e9534562e13ac417ca2cb0b3fd6ee2692ff6a72da7868b43cbd52",
