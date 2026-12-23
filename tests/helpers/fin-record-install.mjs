@@ -48,6 +48,11 @@ export const finRecordWitPatterns = Object.freeze([/type (bridge-value-\d+) = li
 	, /record shape-circle-fields \{\s*radius: (bridge-value-\d+),?\s*\}[^]*variant shape \{\s*circle\(shape-circle-fields\),\s*label\(shape-label-fields\),\s*empty,?\s*\}[^]*shape-size: func\(arg0: shape\) -> \1;/u
 	, /variant gate \{\s*closed,\s*never\(gate-never-fields\),?\s*\}/u]);
 
+// The review explicitly names the argument arg0, as do positional models.
+// Ordinary source uses the Lean binder in both nestSum and shapeSize.
+export const ordinaryFinRecordWitPatterns = Object.freeze(finRecordWitPatterns.map(pattern =>
+	new RegExp(pattern.source.replace("arg0:", "value:"), pattern.flags)));
+
 /**
  * Install and exercise the record exports through public host APIs.
  *
@@ -55,6 +60,6 @@ export const finRecordWitPatterns = Object.freeze([/type (bridge-value-\d+) = li
  */
 export const installFinRecordConsumer = options => installCopiedConsumer({ ...options, fixture: {
 	source: (profile, extension) => readFile(`tests/fixtures/fin-record-consumers/${profile}.${extension}`, "utf8")
-	, wit: finRecordWitPatterns
+	, wit: options.reviewed ? finRecordWitPatterns : ordinaryFinRecordWitPatterns
 	, success: "fin-record-ok"
 } });
