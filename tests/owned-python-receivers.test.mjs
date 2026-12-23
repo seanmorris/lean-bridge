@@ -139,10 +139,11 @@ for(const mode of ["ordinary", "reviewed"]) test(`Python receiver members preser
 	, compiled.directory, { PATH: "/usr/bin:/bin" });
 	const runtime = generated.files[`${generated.packageDir}/_owned.py`], probe = await ownedPythonReceiverProbe();
 	const choose = generated.functions.findIndex(fn => fn.name === "chooseTicket");
+	const owner = mode === "ordinary" ? "source" : "owner1";
 	const mutations = [
 		{ name: "receiver-used-as-other-argument-anchor", path: "_native.py"
 			, source: generated.source
-			, before: `return _call${choose}(self.get(), arg1)`
+			, before: `return _call${choose}(self.get(), ${owner})`
 			, after: `return _call${choose}(self.get(), self)` }
 		, { name: "unchecked-whole-value", path: "_owned.py", source: runtime
 			, before: "            storage.lease.require()\n            return storage.value"

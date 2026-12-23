@@ -133,10 +133,11 @@ for(const mode of ["ordinary", "reviewed"]) test(`Rust receiver members preserve
 		rejected.push(name);
 	}
 	const index = generated.c.functions.findIndex(item => item.name === "chooseTicket");
+	const owner = mode === "ordinary" ? "source" : "owner1";
 	const mutations = [
 		{ name: "receiver-used-as-other-argument-anchor", file: "src/lib.rs"
-			, before: `owned_values::owned_invoke${index}(self.get()?, a1)`
-			, after: `{ let _ = a1; owned_values::owned_invoke${index}(self.get()?, self) }` }
+			, before: `owned_values::owned_invoke${index}(self.get()?, ${owner})`
+			, after: `{ let _ = ${owner}; owned_values::owned_invoke${index}(self.get()?, self) }` }
 		, { name: "missing-whole-value-validation", file: "src/lib.rs"
 			, before: "storage.lease.require()?; Ok(&storage.value)"
 			, after: "Ok(&storage.value)" }

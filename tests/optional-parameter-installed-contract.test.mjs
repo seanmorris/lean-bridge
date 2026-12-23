@@ -7,6 +7,7 @@ import { generateCopiedPhpPackage } from "../src/backends/php/copied-values.mjs"
 import { generateCopiedPhpZendAdapter } from "../src/backends/php/copied-zend.mjs";
 import { compileCopiedPythonModel } from "../src/backends/python/copied-model.mjs";
 import { renderCopiedPythonPackage } from "../src/backends/python/copied-values.mjs";
+import { generateCopiedRubyPackage } from "../src/backends/ruby/copied-values.mjs";
 import { optionalParameterReview } from "./helpers/optional-parameter-fixture.mjs";
 import {
 	managedCompilationDiagnostic, managedDiagnosticCount, managedDiagnosticPattern
@@ -52,7 +53,7 @@ test("current WIT calls expose value0 on both routes and archived calls retain t
 	assert.throws(() => optionalParameterWitPatterns("foreign"), /unknown/u);
 });
 
-test("optional PHP, Python, and TypeScript calls expose value0 even when the ABI slot is arg0", () => {
+test("optional PHP, Python, Ruby, and TypeScript calls expose value0 even when the ABI slot is arg0", () => {
 	for(const route of ["ordinary", "reviewed"])
 	{
 		const ir = optionalParameterReview();
@@ -66,13 +67,18 @@ test("optional PHP, Python, and TypeScript calls expose value0 even when the ABI
 			[generateCopiedPhpPackage(ir)["src/Api.php"], optionalParameterPhpPatterns(route)]
 			, [python["lean_defaults/__init__.py"], optionalParameterPythonPatterns(route)]
 			, [python["lean_defaults/__init__.pyi"], optionalParameterPythonPatterns(route)]
+			, [generateCopiedRubyPackage(ir)["lib/lean_bridge/defaults.rb"], optionalParameterRubyPatterns(route)]
 			, [generateCopiedPhpZendAdapter(ir)["src/Api.php"]
 				, optionalParameterPhpProfilePatterns(route, "php-wasm")]
 			, [generateJavaScriptPackage(ir)["index.d.ts"]
 				, optionalParameterTypescriptPatterns(route)]
 		]) {
-			for(const pattern of patterns) assert.match(source, pattern);
-			assert.doesNotMatch(source.replaceAll("value0", "arg0"), patterns[0]);
+			for(const pattern of patterns)
+			{
+				assert.match(source, pattern);
+				if(pattern.source.includes("value0"))
+					assert.doesNotMatch(source.replaceAll("value0", "arg0"), pattern);
+			}
 		}
 	}
 	assert.throws(() => optionalParameterPhpPatterns("foreign"), /unknown/u);
@@ -81,15 +87,7 @@ test("optional PHP, Python, and TypeScript calls expose value0 even when the ABI
 	assert.throws(() => optionalParameterTypescriptPatterns("foreign"), /unknown/u);
 });
 
-test("optional language contracts normalize Ruby positions and preserve C++ binders", () => {
-	const ruby = "def word(arg0 = 7)\n"
-		+ "def present(arg0 = Some.new(9))\n"
-		+ "def unit_value(arg0 = UNIT)\n";
-	for(const route of ["ordinary", "reviewed"])
-		for(const pattern of optionalParameterRubyPatterns(route))
-			assert.match(ruby, pattern);
-	for(const pattern of optionalParameterRubyPatterns("reviewed"))
-		assert.doesNotMatch(ruby.replaceAll("arg0", "value0"), pattern);
+test("optional C++ signatures preserve public binders and archived declarations", () => {
 	const cpp = "inline std::optional<uint32_t> present("
 		+ "std::optional<uint32_t> const& arg0 = std::nullopt)";
 	const named = cpp.replace("arg0", "value0");

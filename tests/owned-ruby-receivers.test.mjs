@@ -95,8 +95,11 @@ for(const mode of ["ordinary", "reviewed"]) test(`Ruby receiver members preserve
 	assert.deepEqual(observed.foreignCloseSchedules, ["array", "option", "nested"].flatMap(shape => ["get", "retain", "dup", "clone"].map(operation => `${shape}/${operation}`)));
 	for(const key of ["rubyBefore", "rubyAfter", "nativeBefore", "nativeAfter"]) assert.ok(observed[key] > 0);
 	const choose = generated.functions.findIndex(fn => fn.name === "chooseTicket");
+	// The ordinary Lean name and the independent review both designate the second owner.
+	const owner = mode === "ordinary" ? "source" : "owner1";
+	assert.ok(generated.valuesSource.includes(`def choose_ticket(${owner})`));
 	const mutations = [
-		["receiver-used-as-other-argument-anchor", "values.rb", generated.valuesSource, `Native.call${choose}(receiver, arg1)`, `Native.call${choose}(receiver, self)`]
+		["receiver-used-as-other-argument-anchor", "values.rb", generated.valuesSource, `Native.call${choose}(_receiver, ${owner})`, `Native.call${choose}(_receiver, self)`]
 		, ["unchecked-whole-value", "runtime.rb", runtime, "      guard.lease.require_open\n      payload", "      payload"]
 		, ["escaped-callback-frame", "runtime.rb", runtime, "    def close; @scope.active = false; end", "    def close; @scope.active = true; end"]
 	];

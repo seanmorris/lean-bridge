@@ -48,7 +48,7 @@ const witPatterns = argument => {
 
 /**
  * Both the Lean fixture and the independent review call the input value0.
- * The ordinary IR slot arg0 is not the public WIT, PHP, C++, or TypeScript name.
+ * The ordinary IR slot arg0 is not the name exposed to callers.
  *
  * @param route - Authoring route to validate.
  */
@@ -133,11 +133,7 @@ export const optionalParameterPythonPatterns = route => {
  * @param route - Ordinary or independently reviewed authoring route.
  */
 export const optionalParameterRubyPatterns = route => {
-	// Ruby exposes positional arguments under stable generated names.  The
-	// reviewed route retains its source binder in the IR, but the generated gem
-	// deliberately normalizes both routes to arg0.
-	routeBinder(route);
-	const argument = "arg0";
+	const argument = publicBinder(route);
 	return Object.freeze([
 		new RegExp(`def word\\(${argument} = 7\\)`, "u")
 		, new RegExp(`def present\\(${argument} = Some\\.new\\(9\\)\\)`, "u")
