@@ -6,6 +6,25 @@ import { join } from "node:path";
 import test from "node:test";
 import { prepareCleanComponentSources } from "../../../src/release/component-reproducibility-gate.mjs";
 import { withFixtureSource } from "./fixture-source.mjs";
+import { intervalReview } from "./interval-review.mjs";
+
+test("isolated native and Wasm builds use the same four reviewed snapshot claims", async () => {
+	const snapshot = await readFile(new URL("intervals.binding-ir.json", import.meta.url), "utf8");
+	for(const backend of [undefined, "auto", "docker", "nix"])
+		for(const native of [false, true]) assert.equal(await intervalReview(native, backend), snapshot);
+	const host = JSON.parse(await intervalReview(true, "host"));
+	const claims = ir => ir.declarations[0].source.extensions["lean-lang.org/claim-selection"];
+	const expected = JSON.parse(snapshot);
+	assert.equal(claims(host).length, 4);
+	for(const [index, claim] of claims(host).entries())
+	{
+		const pin = claims(expected)[index].evidenceSha256;
+		assert.match(claim.evidenceSha256, /^[a-f0-9]{64}$/u);
+		assert.notEqual(claim.evidenceSha256, pin);
+		claim.evidenceSha256 = pin;
+	}
+	assert.deepEqual(host, expected);
+});
 
 const setup = async t => {
 	const root = await mkdtemp(join(tmpdir(), "fixture-check-"));

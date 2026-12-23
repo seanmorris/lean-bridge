@@ -7,11 +7,14 @@ import test from "node:test";
 import { inspectLeanProject } from "../../../src/analyze/lean-project.mjs";
 import { identifyBuildEngine } from "../../../src/build/engine-execution-request.mjs";
 import { canonicalJson, sha256 } from "../../../src/capsule/node.mjs";
-import { writeBuilderIdentity, writePackageSetReceipt } from "../../../src/release/package-set-receipt.mjs";
+import {
+	packageSetReceiptName, readVerifiedPackageSetReceipt, writeBuilderIdentity, writePackageSetReceipt
+} from "../../../src/release/package-set-receipt.mjs";
 import { runPackageSetReproducibilityGate } from "../../../src/release/package-set-reproducibility-gate.mjs";
 import { createPackageSetHandoff } from "../../../tests/helpers/package-set.mjs";
 import { withFixtureSource } from "./fixture-source.mjs";
 import { verifyPackageGate } from "./package-gate.mjs";
+import { collectTarget } from "./collect-target.mjs";
 
 const setup = async (t, target, mismatch) => {
 	const root = await mkdtemp(join(tmpdir(), "replay-client-"));
@@ -25,6 +28,15 @@ const setup = async (t, target, mismatch) => {
 	const packages = fixture.receipt.packages.filter(pkg => pkg.target === target);
 	const profiles = fixture.receipt.profiles.filter(p => p.id === packages[0].profile);
 	const php = target === "php-wasm";
+	const settings = join(projectRoot, "lean-bridge.exports.json");
+	const config = JSON.parse(await readFile(settings));
+	const namePrefix = target === "maven" ? "org.leanbridge:" : target === "php-native" ? "example/" : "";
+	const version = "1.0.0";
+	if(mismatch !== "target")
+		config.targets = { [target]: php
+			? { npm: { name: "@example/intervals", version }, composer: { name: "example/intervals", version } }
+			: target === "cpan" ? { module: "LeanBridge::Intervals", version: "1.000" } : { name: namePrefix + name, version } };
+	await writeFile(settings, canonicalJson(config));
 	const suffix = { maven: "-jvm", cargo: "-rust", "wit-wasi": "-wit", nuget: "-managed", rubygems: "-managed", "php-native": "-managed" };
 	const output = php ? "php-wasm-build-engine" : "native-build-engine" + (suffix[target] ?? "");
 	const definition = {
@@ -51,7 +63,9 @@ const setup = async (t, target, mismatch) => {
 		}
 		const { sourceTreeSha256 } = await inspectLeanProject(mismatch === "source" ? stale : source);
 		const receipt = await writePackageSetReceipt({
-			...fixture.receipt, root: release, profiles, packages, source: { treeSha256: sourceTreeSha256 }
+			...fixture.receipt
+			, root: release, profiles, packages
+			, source: { treeSha256: sourceTreeSha256 }
 		});
 		const identity = await writeBuilderIdentity({
 			root: release, mode: "isolated", routes: [php ? "php-wasm" : "native-engine"]
@@ -83,13 +97,41 @@ for(const [change, reason] of [
 	["engine", /Different build engine/u]
 	, ["output", /Wrong engine output/u]
 	, ["source", /Different packaged source/u]
-])
-{
+	, ["target", /Missing export target: maven/u]
+]){
 	test("maven: rejects matching builds with the wrong " + change, async t => {
 		const { options } = await setup(t, "maven", change);
 		await assert.rejects(verifyPackageGate(options), reason);
 	});
 }
+
+test("only run clients for verified candidates and bind both JVM languages to the same release", async t => {
+	const { options: { target, root, revision }, gate } = await setup(t, "maven");
+	const { receipt, result } = await readVerifiedPackageSetReceipt({ receiptPath: join(gate.release, packageSetReceiptName) });
+	const records = JSON.parse(await readFile(new URL("jvm-intervals-evidence.json", import.meta.url)));
+	const calls = [];
+	const run = (script, path, route, language, name) => {
+		calls.push([script, path, route, language, name]);
+		const row = records.find(r => r.language === language && r.route === route);
+		return {
+			...row
+			, receiptSha256: result.receiptSha256
+			, archives: receipt.packages[0].artifacts
+			, bindingIrSha256: receipt.profiles[0].bindingIrSha256
+		};
+	};
+	const summary = await collectTarget(target, root, join(root, "checked"), { run, revision });
+	assert.deepEqual(calls, ["java", "kotlin"].map(language => ["jvm", gate.release, "ordinary", language, "intervals"]));
+	assert.equal(summary.issues.length, 14);
+	assert.equal(summary.matches.length, 2);
+	for(const item of summary.matches) assert.deepEqual(item.candidate, {
+		revision, candidateId: gate.candidate.id, reportSha256: gate.reportSha256
+	});
+	const stale = await collectTarget(target, root, join(root, "stale"), { run, revision: "b".repeat(40) });
+	assert.equal(stale.issues.length, 16);
+	assert.equal(stale.issues.filter(issue => /Wrong source/u.test(issue.message)).length, 2);
+	assert.equal(calls.length, 2, "A different revision must stop execution");
+});
 
 test("evidence from another source, a host build, or an altered release cannot stand in", async t => {
 	const { options, gate } = await setup(t, "php-wasm");

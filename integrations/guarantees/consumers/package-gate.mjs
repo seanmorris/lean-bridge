@@ -71,7 +71,9 @@ export const verifyPackageGate = async options => {
 	const projectRoot = join(root, "inputs", route, name);
 	const sourceTree = await withFixtureSource({ projectRoot, revision, route, name, target }, async (source, expected) => {
 		assert.deepEqual(report.source, expected, "Wrong source, route, or bridge revision");
-		return (await inspectLeanProject(source)).sourceTreeSha256;
+		const project = await inspectLeanProject(source);
+		assert.ok(Object.hasOwn(project.configurationRecord.configuration.targets ?? {}, target), "Missing export target: " + target);
+		return project.sourceTreeSha256;
 	});
 	const receiptPath = join(release, packageSetReceiptName);
 	const { receipt, result } = await readVerifiedPackageSetReceipt({ receiptPath });

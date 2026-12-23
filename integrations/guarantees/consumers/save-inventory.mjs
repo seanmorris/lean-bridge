@@ -20,14 +20,22 @@ export async function saveInventory(out, report, historical)
 {
 	assert.deepEqual(report.issues, []);
 	if(!historical) assert.deepEqual(report.archiveOnly, []);
-	const { matches, controls } = report.checked;
+	const { matches, controls, revision } = report.checked;
+	const gated = revision !== undefined;
+	if(gated)
+	{
+		assert.equal(historical, false, "Historical results cannot establish a release build");
+		assert.match(revision, /^[a-f0-9]{40}$/u);
+		assert.equal(report.checked.sourceProjectsMatched, 96, "Incomplete gate source checks");
+	}
 	const clients = new Map(matches.map(m => [m.label, m]));
 	const checks = new Map(controls.map(item => [item.id, item]));
 	assert.deepEqual(matches.map(m => m.label).sort(), Object.values(families).flat().flatMap(cases).sort());
 	assert.equal(controls.length, 96);
 	assert.equal(checks.size, controls.length);
 	const files = new Map();
-	const scope = historical ? "historical-replay" : "supplied-reports";
+	const scope = gated ? "two-build-replay" : historical ? "historical-replay" : "supplied-reports";
+	const candidates = new Map();
 	const details = new Map();
 	const used = new Set();
 	for(const { family, rows } of report.reports)
@@ -36,6 +44,14 @@ export async function saveInventory(out, report, historical)
 			const label = [row.profile, row.route, row.name].join("/");
 			const match = clients.get(label);
 			const key = [match.target, row.route, row.name].join("/");
+			if(gated)
+			{
+				assert.equal(match.candidate?.revision, revision, "Different bridge revision: " + label);
+				assert.match(match.candidate.candidateId, /^[a-f0-9]{64}$/u);
+				assert.match(match.candidate.reportSha256, /^[a-f0-9]{64}$/u);
+				if(candidates.has(key)) assert.deepEqual(match.candidate, candidates.get(key), "Different candidates: " + key);
+				candidates.set(key, match.candidate);
+			}
 			const control = checks.get(key);
 			assert.ok(control?.missingReceipt && control.changedArchives.length, "Incomplete controls for " + key);
 			assert.equal(control.stale, row.identity.receiptKind === "archives-only" ? "archive" : "binding");
@@ -49,6 +65,11 @@ export async function saveInventory(out, report, historical)
 		files.set("family-" + family, { family, observations });
 	}
 	assert.equal(used.size, checks.size);
+	if(gated)
+	{
+		assert.equal(new Set([...candidates.values()].map(c => c.candidateId)).size, used.size, "Reused release candidate");
+		assert.equal(new Set([...candidates.values()].map(c => c.reportSha256)).size, used.size, "Reused build report");
+	}
 	if(report.checked.sourceProjectsMatched !== undefined)
 		assert.equal(report.checked.sourceProjectsMatched, used.size, "Incomplete source checks");
 	const dedicated = Object.values(families).filter(group => group.length > 1).flat();
@@ -62,7 +83,8 @@ export async function saveInventory(out, report, historical)
 	await mkdir(out);
 	const index = {
 		kind: "installed-client-review", schemaVersion: 1, scope
-		, independentBuildsVerified: false, archiveOnly: report.archiveOnly
+		, ...gated ? { revision, twoBuildReportsMatched: candidates.size } : { independentBuildsVerified: false }
+		, archiveOnly: report.archiveOnly
 		, sourceProjectsMatched: report.checked.sourceProjectsMatched ?? null
 		, observations: details.size, packageSets: used.size, files: []
 	};

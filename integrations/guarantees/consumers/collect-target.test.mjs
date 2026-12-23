@@ -6,10 +6,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { verifyPackageSetReceipt } from "../../../src/release/package-set-receipt.mjs";
+import { sha256 } from "../../../src/capsule/node.mjs";
 import { copyPackageSetHandoff, createPackageSetHandoff } from "../../../tests/helpers/package-set.mjs";
 import { collectTarget } from "./collect-target.mjs";
 import { reconcileCollections, targets } from "./check-client-sets.mjs";
-import { inventoryInstalled, sourceFor } from "./installed-inventory.mjs";
+import { families, inventoryInstalled, sourceFor } from "./installed-inventory.mjs";
 import { saveInventory } from "./save-inventory.mjs";
 
 test("collect both JVM clients, isolate errors, and never overwrite another job", async t => {
@@ -40,7 +41,7 @@ test("collect both JVM clients, isolate errors, and never overwrite another job"
 			, archives: archive.artifacts, bindingIrSha256: binding.bindingIrSha256
 		};
 	};
-	const report = await collectTarget("maven", root, out, run);
+	const report = await collectTarget("maven", root, out, { run });
 	assert.equal(new Set(calls).size, 16);
 	assert.deepEqual(report.issues, [
 		{ label: "java/ordinary/intervals", message: "Java compilation failed" }
@@ -50,7 +51,7 @@ test("collect both JVM clients, isolate errors, and never overwrite another job"
 	assert.deepEqual(report.dedicated.map(item => item.checks.length), [7, 7]);
 	assert.deepEqual(JSON.parse(await readFile(join(out, "checks.json"))), report);
 	assert.equal(JSON.parse(await readFile(join(out, "jvm-ownership-evidence.json"))).length, 7);
-	await assert.rejects(collectTarget("maven", root, out, run), { code: "EEXIST" });
+	await assert.rejects(collectTarget("maven", root, out, { run }), { code: "EEXIST" });
 	assert.equal(calls.length, 16);
 });
 
@@ -129,4 +130,56 @@ test("the review index requires all families, shared profiles, and handoff contr
 	assert.equal(index.independentBuildsVerified, false);
 	assert.equal(index.sourceProjectsMatched, 96);
 	assert.equal(index.scope, "historical-replay");
+});
+
+test("a two-build index requires the same revision and candidate across every shared profile", async t => {
+	const root = await mkdtemp(join(tmpdir(), "gated-review-"));
+	t.after(() => rm(root, { recursive: true, force: true }));
+	const revision = "a".repeat(40), controls = new Map(), matches = [];
+	// Synthetic identities exercise only the report writer. No build or installation is claimed.
+	const report = { issues: [], archiveOnly: [], reports: [], dedicated: [] };
+	for(const [family, profiles] of Object.entries(families))
+	{
+		const rows = [];
+		for(const profile of profiles)
+		{
+			const checks = [];
+			for(const route of ["ordinary", "reviewed"])
+				for(const name of ["intervals", "callbacksubtypes", "borrow", "transfer"])
+				{
+					rows.push({ profile, route, name, identity: { receiptKind: "set" } });
+					checks.push([profile, route, name].join("/"));
+				}
+			if(profiles.length > 1) report.dedicated.push({ profile, checks });
+		}
+		report.reports.push({ family, rows });
+	}
+	for(const { family, rows } of report.reports)
+		for(const { profile, route, name } of rows)
+		{
+			const target = family === "php" ? profile : targets[family];
+			const id = [target, route, name].join("/");
+			controls.set(id, { id, missingReceipt: true, stale: "binding", changedArchives: ["fixture"] });
+			const candidate = { revision, candidateId: sha256(id), reportSha256: sha256("report/" + id) };
+			matches.push({ label: [profile, route, name].join("/"), target, candidate });
+		}
+	report.checked = { matches, controls: [...controls.values()], revision, sourceProjectsMatched: 96 };
+	const out = join(root, "results");
+	await assert.rejects(saveInventory(out, report, true), /Historical results/u);
+	const changed = matches.find(item => item.label === "kotlin/ordinary/borrow");
+	const candidate = changed.candidate;
+	delete changed.candidate;
+	await assert.rejects(saveInventory(out, report, false), /Different bridge revision/u);
+	changed.candidate = { ...candidate, revision: "d".repeat(40) };
+	await assert.rejects(saveInventory(out, report, false), /Different bridge revision/u);
+	changed.candidate = { ...candidate, candidateId: "e".repeat(64) };
+	await assert.rejects(saveInventory(out, report, false), /Different candidates/u);
+	changed.candidate = candidate;
+	await saveInventory(out, report, false);
+	const index = JSON.parse(await readFile(join(out, "index.json")));
+	assert.equal(index.scope, "two-build-replay");
+	assert.equal(index.revision, revision);
+	assert.equal(index.twoBuildReportsMatched, 96);
+	assert.equal(index.observations, 136);
+	assert.equal(index.files.length, 20);
 });
