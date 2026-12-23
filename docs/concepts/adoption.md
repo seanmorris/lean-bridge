@@ -17,7 +17,9 @@ If your team has the [offline trial](../../integrations/adoption/README.md), run
 
 Try the [checkout](../../demos/lean-discount/). The [installed example](../../demos/lean-discount/example.mjs) splits a $10 coupon between three $10 items. The split is $3.34, $3.33, and $3.33. Returning the first item credits $6.66. Retrying with the updated count credits nothing.
 
-For an accepted allocation, the discounts sum to the coupon and each line stays within its eligible price. The refund bound depends on the application carrying the previous count forward. Keep payment authorization and storage on the server.
+What if the prices differ? The package processes lines in ascending item ID order. After each line, it rounds the remaining coupon down. The [café example](../../integrations/adoption/README.md#try-a-partial-return) shows why that gives a different answer from assigning the extra cent to the largest fractional share.
+
+For an accepted allocation, the discounts sum to the coupon and each line stays within its eligible price. Store the number of units already returned for each line. A request for two units means two in total, even if one came back yesterday. Retrying an earlier count gives no new credit. Keep payment authorization and storage on the server.
 
 For build systems, the [dependency package](../../demos/lean-topological-sort/dependencies/README.md) takes resolved IDs and prerequisite edges. It returns a complete install order or one cycle. Its groups identify mutually reachable tasks, including any other cycles. Try adding and removing an edge in the [build editor](../../demos/lean-topological-sort/). The package does not choose versions.
 

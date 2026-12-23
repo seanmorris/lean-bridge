@@ -96,6 +96,7 @@ const assertCoreQualityBudget = source => {
 		"/*", "!/*/", "/.github/", "/acceptance/", "/config/"
 		, "/containers/"
 		, "/demos/"
+		, "/integrations/adoption/"
 		, "/integrations/guarantees/"
 		, "/nix/"
 		, "/notices/"

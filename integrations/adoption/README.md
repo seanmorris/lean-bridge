@@ -22,6 +22,75 @@ JavaScript `bigint`. Your application stores the return count.
 
 Try changing the coupon to `999n`. How does that affect the first refund?
 
+### Try a partial return
+
+Two lattes cost 450 cents each. Three croissants cost 325 cents each.
+A gift card doesn't qualify for the coupon. Replace the order in
+`discount.mjs` with this one:
+
+```js
+const order = {
+  currency: "USD",
+  discount: 701n,
+  items: [
+    { id: 1, price: 450n, quantity: 2n, eligible: true },
+    { id: 2, price: 325n, quantity: 3n, eligible: true },
+    { id: 3, price: 2500n, quantity: 1n, eligible: false },
+  ],
+};
+```
+
+The discounts are `[337n, 364n, 0n]`. The calculation visits lines in
+ascending ID order and rounds the **remaining coupon** down. After the
+lattes, 975 of the 1,875 eligible cents remain. The croissants get
+`701 × 975 ÷ 1875` rounded down to 364 cents. The lattes get the other
+337 cents, even though the croissants have the larger fractional share.
+
+Change the loop's targets to `[1n, 2n, 2n, 1n]`. The lattes cost 563 cents
+after the discount. You should see credits of 281, 282, 0, and 0 cents.
+
+- `previous` is the number of units already returned for this line.
+- `target` is the total number you want to have returned, not the number
+  to add. Repeating an old target never undoes a return.
+- Save `returned` as the next `previous`. Credit only `amount`.
+  The `cumulative` field includes earlier credits for this line.
+
+Keep the count with your payment record. The package doesn't save it.
+If you use JSON, convert bigints to decimal strings before saving and
+use `BigInt` to read them back.
+
+### Use the package in another project
+
+Run the verification step above first. From your own Node project, set
+`trial` to the absolute path of the unpacked trial folder. Install both
+files together so npm can find the runtime without a registry:
+
+```sh
+trial=/absolute/path/to/pilot
+npm install --offline --ignore-scripts --no-audit --no-fund \
+  "$trial"/packages/lean-bridge-runtime-*.tgz \
+  "$trial"/packages/@lean-gallery-discount-1.0.0.tgz
+cp -n "$trial/discount.mjs" ./discount.mjs
+node discount.mjs
+```
+
+Use exactly the fields shown above. Keep names and other store data in
+your application. The adapter throws a `TypeError` for a missing or extra
+field, the wrong numeric type, or a negative price or discount. IDs are
+unsigned 32-bit numbers. Use bigints for quantities and money.
+
+| Error result | What to check |
+| --- | --- |
+| `order.invalid` | Use three uppercase currency letters and 1–1,024 lines in strictly increasing ID order. Quantities must be 1–10¹² and prices at most 10³⁰. |
+| `discount.exceeds_eligible_total` | The coupon exceeds the eligible subtotal. The package rejects it instead of reducing it. |
+| `allocation.mismatch` | Check the allocation against the original order, including the currency and every line. |
+| `return.unknown_item` | Use an ID from the allocation. |
+| `return.exceeds_quantity` | Neither return count can exceed the quantity purchased. |
+
+`validateAllocation` returns a boolean instead of an error code. Treat
+results as read-only. TypeScript's `Readonly` doesn't freeze JavaScript
+objects at runtime.
+
 ## Keep your calculation and compare results in tests
 
 Run `node run.mjs check` to compare the JavaScript in `host.mjs` with
