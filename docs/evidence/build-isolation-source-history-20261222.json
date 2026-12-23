@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "c2f2b5c39ef9bcf9ba350895c2ab29510d79c996",
+  "release": "89fe878cc8f4ea53bff5fbfe95771bfaff38489a",
   "schemaVersion": 1,
   "updates": [
     {
@@ -5821,7 +5821,7 @@
       "previousSha256": "135168c251c1b71ef21f9e5188c1f1183f4e5d54b40d3703afb89890740acab4"
     },
     {
-      "currentSha256": "5719391c07f369f282dbb5c26de6ad167d0c7774506aea6afd47c830ad3a6677",
+      "currentSha256": "3ae078e157e154503e00e7de3cc0cab87894449ef3a69b59bc3e13f8a70db3e2",
       "edits": [
         {
           "current": "The December 22 review checks the exact TypeScript clients and worker template.\nTheir [style pins](../../../config/installed-release-style.v1.json) apply only to\nthose bytes. `npm run lint` requires the four `if (false)` branches that keep\ninvalid calls out of the running programs. TypeScript still checks those calls.\nWhen changing an example, rerun its installed checks before replacing its evidence.\n\n",
@@ -5829,14 +5829,19 @@
           "start": 28
         },
         {
+          "current": "If an owned package fails this check with “Component publication evidence\nis invalid,” compare the build environment with yours before rebuilding.\nThe verifier reconstructs the runtime archive. Even a Node patch update\ncan change its identity. For example, inspect the borrowing package:\n\n```sh\nruntime=\"$gates/ordinary/borrow/release/packages/npm/runtime/package\"\nnode --input-type=module -e '\n  import { readFileSync } from \"node:fs\";\n  import { tarGzipPackingIdentity } from \"./src/release/deterministic-archive.mjs\";\n  const { packing } = JSON.parse(readFileSync(process.argv[1], \"utf8\"));\n  for (const [key, local] of Object.entries(await tarGzipPackingIdentity()))\n    if (packing[key] !== local) console.log(key, \"built:\", packing[key], \"local:\", local);\n' \"$runtime/runtime-identity.json\"\n```\n\nUse the producer’s Node version, platform, and locale to replay the gate.\nIf the check still fails, investigate the mismatch. Don't edit the receipt.\nInstalling a prepared package doesn't require matching the producer's\ncompression tools.\n\n",
+          "previous": "",
+          "start": 12824
+        },
+        {
           "current": "### Match all 17 clients to two builds of each package\n\nUse this check when you want to know whether the packages you tested\nare the ones you built twice. Start from one clean Git commit. Keep the\nbuild reports, input projects, and release directories together. Each\ntarget gets its own directory under `build/gates`. Use a new directory\nfor each run, and keep the system temporary directory outside the checkout.\n\nFor example, to check Java and Kotlin against the same Maven packages,\nset up the [JVM tools](#check-intervals-in-java-and-kotlin) and run:\n\n```sh\nexport LEAN_BRIDGE_BUILD_BACKEND=docker\nclients=integrations/guarantees/consumers\nmkdir -p build/gates build/observed\nnode \"$clients/build.mjs\" build/gates/maven maven --reproduce\nnode \"$clients/collect.mjs\" maven build/gates/maven build/observed/maven --from-gates\n```\n\nWith Docker, the script stages the packaged CLI in the target’s\n`engine/package` directory. It compares the engine identity with that\nof the checkout before building. Docker doesn’t need the checkout’s\nGit history. You can also use `nix` for the build backend.\n\nThe `build.mjs` script\nbuilds each example twice from separate checkouts. It does this\nfor both ordinary exports and reviewed interfaces. The collector checks\nthe build records before running the client. If one pair fails, the\ncollector skips that package, records the failure, and tries the rest.\nFor Maven, eight build pairs serve sixteen client checks.\n\nRepeat with `c`, `cpp`, `cargo`, `cpan`, `nuget`, `php-native`, `php-wasm`,\n`pypi`, `rubygems`, and `wit-wasi`, using each target's tools and directory\nname in place of `maven`. For npm, follow the [npm build and installation\nsteps](#check-two-clean-builds-before-installing) with `gates=build/gates/npm`\nand `out=build/observed/npm`. Include the TypeScript and browser runs.\n\nThen run the following command from the same commit. It finds the packages\nand their source projects under `build/gates` without a separate path map.\n\n```sh\nnode \"$clients/inventory.mjs\" --collected build/observed \\\n  --from-gates build/gates --controls --output build/two-build-review\n```\n\nThe inventory checks the build records again and compares them with\nthe installed results. A complete review has 96 distinct build reports,\n136 client results, and 20 files listed in `index.json`. Look for\n`scope: \"two-build-replay\"`, the bridge revision, and\n`twoBuildReportsMatched: 96`. Each observation names its release candidate\nand the hash of its build report. The inventory checks consistency with\nthose records. It does not run the builds again or authenticate the publisher.\n\n",
           "previous": "",
-          "start": 13866
+          "start": 14908
         },
         {
           "current": "The runner verifies each receipt and checks both archives before installation.\nThe locked builder ships the Perl adapter (XS) as source. Install Make,\na C compiler, and the headers for each Perl to build the adapter. The Lean\nlibrary is already compiled. When both archives include prebuilt adapters,\nthe runner requires a compatible one and won’t compile a replacement.\nIt rejects a pair that mixes the two formats.\n\nThe runner moves each installation before running the [caller](intervals.pl)\nand the [guide examples](../../../docs/consume/perl.md#check-an-interval-before-using-it).\nEach new result records the installation mode in `xsInstallMode`.\n",
           "previous": "The runner verifies both receipts, installs the runtime and component with\n`Makefile.PL` in prebuilt-only mode, and moves each installation before\nrunning the [caller](intervals.pl) and the [guide examples](../../../docs/consume/perl.md#check-an-interval-before-using-it).\n",
-          "start": 64363
+          "start": 65405
         }
       ],
       "path": "integrations/guarantees/consumers/README.md",
@@ -8324,7 +8329,7 @@
       "previousSha256": "0acba506c3349cf7e951dc0eed83b36fac5d45c47a398a4613376277032efbbd"
     },
     {
-      "currentSha256": "24097f1b2da578fce0d75a42f48541865e648daf0914fc57250bd2cfd2ea77c1",
+      "currentSha256": "29778082c58aa8be95fda938915012226720a306b29d1e78d79c1b03b5425d9f",
       "edits": [
         {
           "current": "const NOMINAL_SCALAR_PARAMETER = 'value';\n",
@@ -8332,14 +8337,14 @@
           "start": 216
         },
         {
-          "current": "// PHP checks the installed function's class hint before the adapter runs.\n// The untyped synthetic closure exercises the adapter's own check instead.\nfunction nominal_scalar_refusals(callable $scalar, callable $check): int {\n    $count = 0;\n    foreach ([null, 0, '0', 0.0, false, [], new stdClass()] as $value) {\n        $before = nominal_snapshot($value);\n        try { $scalar($value); }\n        catch (TypeError $error) {\n            $actual = $error->getMessage();\n            $expected = 'Expected Brick Math BigInteger';\n            if ($scalar === 'LeanNominalsubtypes\\\\scalar') {\n                $expected = 'LeanNominalsubtypes\\scalar(): Argument #1 ($' . NOMINAL_SCALAR_PARAMETER\n                    . ') must be of type Brick\\Math\\BigInteger, ' . get_debug_type($value) . ' given';\n                $actual = explode(', called in ', $actual, 2)[0];\n            }\n            $check(get_class($error) === TypeError::class && $actual === $expected, 'exact host refusal: ' . $error->getMessage());\n            $check(nominal_snapshot($value) === $before, 'host refusal preserves input');\n            ++$count; continue;\n        }\n        throw new RuntimeException('accepted invalid scalar');\n    }\n    return $count;\n}\n\n",
+          "current": "// PHP checks the installed function's class hint before the adapter runs.\n// The untyped synthetic closure exercises the adapter's own check instead.\nfunction nominal_scalar_refusals(callable $scalar, callable $check): int {\n    $count = 0;\n    foreach ([null, 0, '0', 0.0, false, [], new stdClass()] as $value) {\n        $before = nominal_snapshot($value);\n        try { $scalar($value); }\n        catch (TypeError $error) {\n            $actual = $error->getMessage();\n            $expected = 'Expected Brick Math BigInteger';\n            if ($scalar === 'LeanNominalsubtypes\\\\scalar') {\n                // PHP 8.3 reports the boolean literal; get_debug_type still returns \"bool\".\n                $given = is_bool($value) && PHP_VERSION_ID >= 80300 ? var_export($value, true) : get_debug_type($value);\n                $expected = 'LeanNominalsubtypes\\scalar(): Argument #1 ($' . NOMINAL_SCALAR_PARAMETER\n                    . ') must be of type Brick\\Math\\BigInteger, ' . $given . ' given';\n                $actual = explode(', called in ', $actual, 2)[0];\n            }\n            $check(get_class($error) === TypeError::class && $actual === $expected, 'exact host refusal: ' . $error->getMessage());\n            $check(nominal_snapshot($value) === $before, 'host refusal preserves input');\n            ++$count; continue;\n        }\n        throw new RuntimeException('accepted invalid scalar');\n    }\n    return $count;\n}\n\n",
           "previous": "",
           "start": 1063
         },
         {
           "current": "    $hostRejections += nominal_scalar_refusals($api['scalar'], $check);\n",
           "previous": "    foreach ([null, 0, '0', 0.0, false, [], new stdClass()] as $value) $hostRefused($api['scalar'], [$value], TypeError::class, 'Expected Brick Math BigInteger');\n",
-          "start": 5705
+          "start": 5903
         }
       ],
       "path": "tests/fixtures/nominal-subtype-consumers/php-native.php",
