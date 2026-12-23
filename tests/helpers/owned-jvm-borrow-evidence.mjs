@@ -356,7 +356,7 @@ export const assertOwnedJvmBorrowExecution = async record => {
 };
 
 /**
- * Require eight enabled tests and retained observations from both author paths.
+ * Require nine enabled tests and retained observations from both author paths.
  *
  * @param workflow - Complete downstream workflow source.
  * @param manifest - Package scripts.
@@ -365,7 +365,7 @@ export const assertOwnedJvmBorrowCi = (workflow, manifest) => {
 	assert.equal(manifest.scripts["test:owned-jvm-borrows"], ownedJvmBorrowScript);
 	const step = ownedJvmStep(workflow);
 	assert.ok(step?.includes("          npm run test:owned-jvm-borrows > build/owned-jvm-borrows.log 2>&1\n"));
-	for(const summary of ["pass 8", "fail 0", "skipped 0"]) assert.ok(step.includes(`          rg '^# ${summary}$' build/owned-jvm-borrows.log\n`));
+	for(const summary of ["pass 9", "fail 0", "skipped 0"]) assert.ok(step.includes(`          rg '^# ${summary}$' build/owned-jvm-borrows.log\n`));
 	for(const name of ["ordinary", "reviewed", "borrow-only", "ordinary-installed", "reviewed-installed"])
 		assert.ok(step.includes(`          test -s build/owned-jvm-borrows/${name}.json\n`));
 	for(const path of ["build/owned-jvm-borrows/", "build/owned-jvm-borrows.log"])

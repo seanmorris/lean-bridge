@@ -26,6 +26,8 @@ test("WIT borrow CI requires every enabled runtime and installed report", async 
 	const manifest = JSON.parse(await readFile("package.json", "utf8"));
 	assertOwnedWitBorrowCi(workflow, manifest);
 	for(const removed of ["          npm run test:owned-wit-borrows 2>&1 | tee build/wit-owned-borrows.log\n"
+		, "          rg '^# tests 9$' build/wit-owned-borrows.log\n"
+		, "          rg '^# pass 9$' build/wit-owned-borrows.log\n"
 		, "          rg '^# skipped 0$' build/wit-owned-borrows.log\n"
 		, ...ownedWitBorrowReports.map(path => "          test -s " + path + "\n")])
 		assert.throws(() => assertOwnedWitBorrowCi(workflow.replace(removed, ""), manifest));

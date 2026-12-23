@@ -117,6 +117,7 @@ test("C result-anchor CI requires both enabled gates and retained reports", asyn
 	assertOwnedBorrowCi(workflow, manifest);
 	for(const command of [
 		"          npm run test:owned-borrows > build/owned-borrows-runtime.log 2>&1"
+		, "          rg '^# pass 9$' build/owned-borrows-runtime.log"
 		, "          rg '^# skipped 0$' build/owned-borrows-runtime.log"
 		, "          rg '^# pass 2$' build/owned-borrows-installed.log"
 		, "          test -s build/owned-borrows/installed-reviewed.json"

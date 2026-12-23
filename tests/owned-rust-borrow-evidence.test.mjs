@@ -121,13 +121,13 @@ test("Rust borrow evidence rejects missing observations, altered lifetime contra
 	}
 });
 
-test("Rust borrow CI requires six enabled tests and retains both installed source paths", async () => {
+test("Rust borrow CI requires seven enabled tests and retains both installed source paths", async () => {
 	const workflow = await readFile(".github/workflows/consumer-matrix.yml", "utf8");
 	const manifest = JSON.parse(await readFile("package.json", "utf8"));
 	assertOwnedRustBorrowCi(workflow, manifest);
 	for(const line of [
 		"          npm run test:owned-rust-borrows > build/owned-rust-borrows.log 2>&1"
-		, "          rg '^# pass 6$' build/owned-rust-borrows.log"
+		, "          rg '^# pass 7$' build/owned-rust-borrows.log"
 		, "          rg '^# fail 0$' build/owned-rust-borrows.log"
 		, "          rg '^# skipped 0$' build/owned-rust-borrows.log"
 		, "          test -s build/owned-rust-borrows/ordinary.json"

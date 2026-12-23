@@ -309,7 +309,7 @@ export const assertOwnedPythonBorrowExecution = async record => {
 };
 
 /**
- * Require all eight enabled tests and both installed source paths in CI.
+ * Require all nine enabled tests and both installed source paths in CI.
  *
  * @param workflow - Complete downstream workflow.
  * @param manifest - Package scripts.
@@ -318,7 +318,7 @@ export const assertOwnedPythonBorrowCi = (workflow, manifest) => {
 	assert.equal(manifest.scripts["test:owned-python-borrows"], ownedPythonBorrowScript);
 	const step = workflow.split("id: type_corpus_python\n")[1]?.split("      - name:")[0];
 	assert.ok(step?.includes("          npm run test:owned-python-borrows > build/owned-python-borrows.log 2>&1\n"));
-	for(const summary of ["pass 8", "fail 0", "skipped 0"]) assert.ok(step.includes(`          rg '^# ${summary}$' build/owned-python-borrows.log\n`));
+	for(const summary of ["pass 9", "fail 0", "skipped 0"]) assert.ok(step.includes(`          rg '^# ${summary}$' build/owned-python-borrows.log\n`));
 	for(const directory of ["owned-python-borrows", "owned-python-borrow-packaging"])
 	{
 		for(const mode of ["ordinary", "reviewed"]) assert.ok(step.includes(`          test -s build/${directory}/${mode}.json\n`));

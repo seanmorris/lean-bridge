@@ -141,13 +141,13 @@ test("JVM borrow evidence rejects missing observations, forged ownership and fal
 	}
 });
 
-test("JVM borrow CI requires eight enabled tests and every runtime and package report", async () => {
+test("JVM borrow CI requires nine enabled tests and every runtime and package report", async () => {
 	const workflow = await readFile(".github/workflows/consumer-matrix.yml", "utf8");
 	const manifest = JSON.parse(await readFile("package.json", "utf8"));
 	assertOwnedJvmBorrowCi(workflow, manifest);
 	for(const line of [
 		"          npm run test:owned-jvm-borrows > build/owned-jvm-borrows.log 2>&1"
-		, "          rg '^# pass 8$' build/owned-jvm-borrows.log"
+		, "          rg '^# pass 9$' build/owned-jvm-borrows.log"
 		, "          rg '^# fail 0$' build/owned-jvm-borrows.log"
 		, "          rg '^# skipped 0$' build/owned-jvm-borrows.log"
 		, ...["ordinary", "reviewed", "borrow-only", "ordinary-installed", "reviewed-installed"].map(name => `          test -s build/owned-jvm-borrows/${name}.json`)

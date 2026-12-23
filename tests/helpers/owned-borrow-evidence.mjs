@@ -158,7 +158,7 @@ export const assertOwnedBorrowCi = (workflow, manifest) => {
 	assert.equal(manifest.scripts["test:owned-borrows"], ownedBorrowRuntimeScript);
 	assert.equal(manifest.scripts["test:owned-borrow-packages"], ownedBorrowPackageScript);
 	const { step, upload } = nativeConsumerValueGate(workflow);
-	for(const [gate, log, count] of [["borrows", "runtime", 8], ["borrow-packages", "installed", 2]])
+	for(const [gate, log, count] of [["borrows", "runtime", 9], ["borrow-packages", "installed", 2]])
 	{
 		assert.ok(step.split("\n").includes(`          npm run test:owned-${gate} > build/owned-borrows-${log}.log 2>&1`));
 		for(const expectation of [`pass ${count}`, "fail 0", "skipped 0"])

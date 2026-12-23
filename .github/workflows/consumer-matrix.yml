@@ -3809,7 +3809,7 @@ jobs:
           test -s build/owned-transfer-packaging/ordinary.json
           test -s build/owned-transfer-packaging/reviewed.json
           npm run test:owned-borrows > build/owned-borrows-runtime.log 2>&1
-          rg '^# pass 8$' build/owned-borrows-runtime.log
+          rg '^# pass 9$' build/owned-borrows-runtime.log
           rg '^# fail 0$' build/owned-borrows-runtime.log
           rg '^# skipped 0$' build/owned-borrows-runtime.log
           npm run test:owned-borrow-packages > build/owned-borrows-installed.log 2>&1
@@ -4446,7 +4446,7 @@ jobs:
           test -s build/owned-python-transfer-packaging/reviewed.json
           npm run test:owned-python-borrows > build/owned-python-borrows.log 2>&1
           cat build/owned-python-borrows.log
-          rg '^# pass 8$' build/owned-python-borrows.log
+          rg '^# pass 9$' build/owned-python-borrows.log
           rg '^# fail 0$' build/owned-python-borrows.log
           rg '^# skipped 0$' build/owned-python-borrows.log
           test -s build/owned-python-borrows/ordinary.json
@@ -4651,7 +4651,7 @@ jobs:
           test -s build/owned-rust-transfer-packaging/reviewed.json
           npm run test:owned-rust-borrows > build/owned-rust-borrows.log 2>&1
           cat build/owned-rust-borrows.log
-          rg '^# pass 6$' build/owned-rust-borrows.log
+          rg '^# pass 7$' build/owned-rust-borrows.log
           rg '^# fail 0$' build/owned-rust-borrows.log
           rg '^# skipped 0$' build/owned-rust-borrows.log
           test -s build/owned-rust-borrows/ordinary.json
@@ -4660,8 +4660,8 @@ jobs:
           test -s build/owned-rust-borrow-packaging/reviewed.json
           npm run test:owned-rust-receivers > build/owned-rust-receivers.log 2>&1
           cat build/owned-rust-receivers.log
-          rg '^# tests 10$' build/owned-rust-receivers.log
-          rg '^# pass 10$' build/owned-rust-receivers.log
+          rg '^# tests 11$' build/owned-rust-receivers.log
+          rg '^# pass 11$' build/owned-rust-receivers.log
           rg '^# fail 0$' build/owned-rust-receivers.log
           rg '^# cancelled 0$' build/owned-rust-receivers.log
           rg '^# skipped 0$' build/owned-rust-receivers.log
@@ -6166,7 +6166,7 @@ jobs:
           test -s build/owned-jvm-transfer-packaging/reviewed.json
           npm run test:owned-jvm-borrows > build/owned-jvm-borrows.log 2>&1
           cat build/owned-jvm-borrows.log
-          rg '^# pass 8$' build/owned-jvm-borrows.log
+          rg '^# pass 9$' build/owned-jvm-borrows.log
           rg '^# fail 0$' build/owned-jvm-borrows.log
           rg '^# skipped 0$' build/owned-jvm-borrows.log
           test -s build/owned-jvm-borrows/ordinary.json
@@ -6787,8 +6787,8 @@ jobs:
           export LEAN_BRIDGE_WASMTIME_C_API="$PWD/build/wasmtime-c-api"
           source scripts/env.sh
           npm run test:owned-wit-borrows 2>&1 | tee build/wit-owned-borrows.log
-          rg '^# tests 8$' build/wit-owned-borrows.log
-          rg '^# pass 8$' build/wit-owned-borrows.log
+          rg '^# tests 9$' build/wit-owned-borrows.log
+          rg '^# pass 9$' build/wit-owned-borrows.log
           rg '^# fail 0$' build/wit-owned-borrows.log
           rg '^# cancelled 0$' build/wit-owned-borrows.log
           rg '^# skipped 0$' build/wit-owned-borrows.log

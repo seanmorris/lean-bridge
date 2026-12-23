@@ -14,7 +14,7 @@ test("Rust receiver CI requires all runtime, package and capability cases", asyn
 	assertOwnedRustReceiverCi(workflow, manifest);
 	for(const line of [
 		"          npm run test:owned-rust-receivers > build/owned-rust-receivers.log 2>&1"
-		, ...["tests 10", "pass 10", "fail 0", "cancelled 0", "skipped 0"].map(value => `          rg '^# ${value}$' build/owned-rust-receivers.log`)
+		, ...["tests 11", "pass 11", "fail 0", "cancelled 0", "skipped 0"].map(value => `          rg '^# ${value}$' build/owned-rust-receivers.log`)
 		, ...ownedRustReceiverReports.map(path => "          test -s " + path)
 		, "            build/owned-rust-receivers/"
 		, "            build/owned-rust-receivers.log"
