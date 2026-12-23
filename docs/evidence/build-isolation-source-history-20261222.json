@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "81dc1c7c54d0af0aafc54353cab0363c76111b54",
+  "release": "1b67f7461cf4b1a44617f4f83d75b90157df2c45",
   "schemaVersion": 1,
   "updates": [
     {
@@ -919,7 +919,7 @@
       "previousSha256": "fda19ac0a6f3f1998ee4010fb4bf1dca114375392194a166b86aeae9cb1cb9cc"
     },
     {
-      "currentSha256": "a67ea153292f201bb4bd2cd0b72600394629805bb11aa902413c18d6c5ad6233",
+      "currentSha256": "42c9ddafcf9c52f420b9da5f5879764c78c691acddb0c728dcc88842f4458fbe",
       "edits": [
         {
           "current": "          \"sha256\": \"10ac03b582a2e09a4d8a90528d921267d3f4f3f781b57e85d7fde7d522c51d42\"\n",
@@ -2317,6 +2317,16 @@
           "start": 683358
         },
         {
+          "current": "          \"sha256\": \"7cccac4cc854ff6144cdf7557c506b5eac2b06eeb9480252a37583e512dda90d\"\n",
+          "previous": "          \"sha256\": \"27f1a857215f3d93fb03a2ffe82daef1d4d13442d564b7e8d3192eb55498ef23\"\n",
+          "start": 686845
+        },
+        {
+          "current": "          \"sha256\": \"a668db5ad21f9e51756b1843ee29f6e9b98f141542f31f22df95ebf2344efaa5\"\n",
+          "previous": "          \"sha256\": \"9643c28e8be16ef0016dcdaf1954e290d53f5a8f3e802756b2217fc68260a6eb\"\n",
+          "start": 687164
+        },
+        {
           "current": "          \"sha256\": \"aff17f9c000a2f91727ec5861cf71622d655934de58d0f92058c7b48279d47fe\"\n",
           "previous": "          \"sha256\": \"6b1a4637754dbb79bf06210a22e1f58b7df392966787aa539322f17bf6d9945b\"\n",
           "start": 693460
@@ -2460,6 +2470,11 @@
           "current": "          \"sha256\": \"d71f9b0038632d27db2e3e3e6273984d72e8bc287383f1e1382c8ccb7669c0f9\"\n",
           "previous": "          \"sha256\": \"e8ee3227cb3d17278b6072494cee035f23acce0f3bd7aff4061b2a7d72d49a31\"\n",
           "start": 757874
+        },
+        {
+          "current": "          \"sha256\": \"7cccac4cc854ff6144cdf7557c506b5eac2b06eeb9480252a37583e512dda90d\"\n",
+          "previous": "          \"sha256\": \"27f1a857215f3d93fb03a2ffe82daef1d4d13442d564b7e8d3192eb55498ef23\"\n",
+          "start": 758369
         },
         {
           "current": "          \"sha256\": \"aff17f9c000a2f91727ec5861cf71622d655934de58d0f92058c7b48279d47fe\"\n",
@@ -2635,6 +2650,11 @@
           "current": "          \"sha256\": \"02660fdde20db5907c9907b3f3825993248c63f1af2e21ccb14298dfc092d7c9\"\n",
           "previous": "          \"sha256\": \"d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707\"\n",
           "start": 835775
+        },
+        {
+          "current": "          \"sha256\": \"a668db5ad21f9e51756b1843ee29f6e9b98f141542f31f22df95ebf2344efaa5\"\n",
+          "previous": "          \"sha256\": \"9643c28e8be16ef0016dcdaf1954e290d53f5a8f3e802756b2217fc68260a6eb\"\n",
+          "start": 836586
         },
         {
           "current": "          \"sha256\": \"3e3f1dd526a2094cf92840affa9eceb7d6da1c0093be24bd4c1dc994ac96645b\"\n",
@@ -5040,6 +5060,28 @@
       "previousSha256": "6b9dbdcbf5ae7628d97b3f8d06bcfa7d08d772a76c9fd4f61021efb3cfb759d0"
     },
     {
+      "currentSha256": "81d1093cb9a6c2a36e3d53477948cafed1082c4f30c3133d62d8d7081a3addbb",
+      "edits": [
+        {
+          "current": "\t// Replay the receipt verifier that was shipped with this worker candidate.\n\tconst receipt=\"src/release/package-set-receipt.mjs\";\n\tconst receiptPin=\"5f99e4c4d5a1f3f50425bad1165c61d06cfc8e727744815a9226a47024ff662e\";\n",
+          "previous": "",
+          "start": 1687
+        },
+        {
+          "current": "\t\tif(path===receipt)return beforeInstalledReleaseSource(path,bytes,receiptPin);\n",
+          "previous": "",
+          "start": 2094
+        },
+        {
+          "current": "\tassert.equal(sources[receipt],receiptPin);\n",
+          "previous": "",
+          "start": 2305
+        }
+      ],
+      "path": "scripts/lib/candidate-php-worker-cells.mjs",
+      "previousSha256": "5a9bf92de53e6591f6a6fa1abd4ccf7ba02fcc0758ca6f7f615b0f6b5a5181ee"
+    },
+    {
       "currentSha256": "34920ce6cd669501f77a3f5a93d277906540e4847a79af243e78b961a6829bd6",
       "edits": [
         {
@@ -5116,6 +5158,18 @@
       ],
       "path": "site-smgen/templates/gallery.php",
       "previousSha256": "cd3e941d36e95f67385459f598fd68af374d9dada02133454b34dcefdbbf2dd8"
+    },
+    {
+      "currentSha256": "e0d0afd04a99f3c1fb92fd5461b37ec54a4d07005aee7ccb04baa816bffe448f",
+      "edits": [
+        {
+          "current": "With a package-set receipt, `inspect` checks the binding metadata against the npm component’s compiled profile. It also checks the shared runtime’s identity file and package metadata against that profile. A matching receipt checksum alone can’t catch a profile copied from a different build.\n\n",
+          "previous": "",
+          "start": 3680
+        }
+      ],
+      "path": "site/reference/cli.md",
+      "previousSha256": "5821d0fbfc846a1d4fccda6a284fd649972b356f486537dbf6d85403f8a3acf4"
     },
     {
       "currentSha256": "aff17f9c000a2f91727ec5861cf71622d655934de58d0f92058c7b48279d47fe",
@@ -5990,6 +6044,18 @@
       "previousSha256": "106db64dc4f51226e239f15205af02444f8909f1c6e8ee64b5302c658cbb0f56"
     },
     {
+      "currentSha256": "498de8e653128aa54f13938da3752ac1031f5918e03c8d4ad28b59a127993e78",
+      "edits": [
+        {
+          "current": "\t\tconst witSignature = /keep: func\\(value: u32\\) -> u32;/gu;\n",
+          "previous": "\t\tconst parameter = route === \"ordinary\" ? \"arg0\" : \"value\";\n\t\tconst witSignature = new RegExp(\n\t\t\t`keep: func\\\\(${parameter}: u32\\\\) -> u32;`, \"gu\"\n\t\t);\n",
+          "start": 6169
+        }
+      ],
+      "path": "tests/direct-proof-erasure-wit-installed.test.mjs",
+      "previousSha256": "37fef780769276f4f84d9405cc710bb41ca83efc651eb70fa5aaa73c8c279ffe"
+    },
+    {
       "currentSha256": "dd908f338ac1231f1413b55589006e325f5c6d4035e911584ade440a16dce3d5",
       "edits": [
         {
@@ -6178,6 +6244,97 @@
       ],
       "path": "tests/helpers/copied-fixture-install.mjs",
       "previousSha256": "d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707"
+    },
+    {
+      "currentSha256": "3d89e6a0e6533d35121e3cfa161b0ecd7b12d3372725af83867e34f00cf72b74",
+      "edits": [
+        {
+          "current": "",
+          "previous": "const witSignature = route => new RegExp(\n\t`keep: func\\\\(${route === \"ordinary\" ? \"arg0\" : \"value\"}: u32\\\\) -> u32;`\n\t, \"gu\"\n);\n",
+          "start": 922
+        },
+        {
+          "current": "\t// Historical ordinary packages predate public Lean binder names.\n\tconst { declarations } = await json(\"build-0/binding-ir.json\");\n\tconst names = declarations[0].source.extensions[\"lean-lang.org/parameter-names\"];\n\tif(names !== undefined) assert.deepEqual(names, [\"value\"]);\n\tconst signature = names === undefined && options.route === \"ordinary\"\n\t\t? /keep: func\\(arg0: u32\\) -> u32;/gu : /keep: func\\(value: u32\\) -> u32;/gu;\n",
+          "previous": "",
+          "start": 5893
+        },
+        {
+          "current": "\tassert.equal((wit.toString().match(signature) ?? []).length, 2);\n",
+          "previous": "\tassert.equal((wit.toString().match(witSignature(options.route)) ?? []).length, 2);\n",
+          "start": 6964
+        },
+        {
+          "current": "\t\t, new RegExp(signature.source, \"u\"));\n",
+          "previous": "\t\t, new RegExp(witSignature(options.route).source, \"u\"));\n",
+          "start": 7238
+        }
+      ],
+      "path": "tests/helpers/direct-proof-erasure-wit-report.mjs",
+      "previousSha256": "09d7ea3d850b77dda4a5699d3f38c9c87b64cfb0f9a32acf3f18a7d0afb955b7"
+    },
+    {
+      "currentSha256": "1af0c147ef855dca3a27eb8820a1375ef27c7f8c9e2d0a16af6bca9eb0fa3002",
+      "edits": [
+        {
+          "current": "\tconst world = document.worlds[0], checks = projection.checked?.checks ?? [];\n\tconst expected = [...projection.surface.functions, ...checks.flatMap(c => [c.factory, c.call])];\n\tconst native = document.interfaces.find(item => item.name === \"native\");\n",
+          "previous": "\tconst world = document.worlds[0], expected = projection.surface.functions;\n",
+          "start": 648
+        },
+        {
+          "current": "\t\tconst type = document.types[reference];\n\t\tassert.equal(typeof type.name, \"string\");\n\t\treturn type.name;\n",
+          "previous": "\t\tconst type = document.types[reference]; assert.ok(type && typeof type.name === \"string\"); return type.name;\n",
+          "start": 1049
+        },
+        {
+          "current": "\t\tconst resourceType = label => {\n\t\t\tconst id = item.types[label], type = document.types[id];\n\t\t\tassert.equal(type.name, label);\n\t\t\tassert.deepEqual(type.owner, { interface: index });\n\t\t\tif(name === \"api\") assert.deepEqual(type.kind, { type: native.types[label] });\n\t\t\treturn id;\n\t\t};\n\t\tif(checks.length)\n\t\t{\n\t\t\tconst issue = resourceType(projection.checked.issue.witName);\n\t\t\tif(name === \"native\") assert.deepEqual(document.types[issue].kind, { record: {\n\t\t\t\tfields: projection.checked.issue.fields.map(field => ({ name: field.witName, type: field.type.wit }))\n\t\t\t} });\n\t\t\tfor(const { witName, factory, call } of checks)\n\t\t\t{\n\t\t\t\tconst id = resourceType(witName);\n\t\t\t\tif(name === \"native\") assert.equal(document.types[id].kind, \"resource\");\n\t\t\t\tconst result = document.types[item.functions[factory.witName].result].kind.result;\n\t\t\t\tassert.equal(result.err, issue);\n\t\t\t\tassert.deepEqual(document.types[result.ok].kind, { handle: { own: id } });\n\t\t\t\tconst input = item.functions[call.witName].params;\n\t\t\t\tassert.equal(input.length, 1);\n\t\t\t\tassert.equal(input[0].name, \"input\");\n\t\t\t\tassert.deepEqual(document.types[input[0].type].kind, { handle: { borrow: id } });\n\t\t\t}\n\t\t}\n",
+          "previous": "",
+          "start": 1715
+        },
+        {
+          "current": "\t\t\tif(!checks.some(check => check.call === fn))\n\t\t\t\tassert.deepEqual(actual.params.map(site => ({ name: site.name, type: typeName(site.type) })), fn.parameters.map(site => ({ name: site.witName, type: site.copy.wit })));\n\t\t\tif(!checks.some(check => check.factory === fn))\n\t\t\t\tassert.equal(typeName(actual.result), fn.resultCopy.wit);\n",
+          "previous": "\t\t\tassert.deepEqual(actual.params.map(site => ({ name: site.name, type: typeName(site.type) })), fn.parameters.map(site => ({ name: site.witName, type: site.copy.wit })));\n\t\t\tassert.equal(typeName(actual.result), fn.resultCopy.wit);\n",
+          "start": 3047
+        }
+      ],
+      "path": "tests/helpers/nominal-subtype-wit-interface.mjs",
+      "previousSha256": "62e0d9fc83693d9d7570ad32e9be8a5899031725dbc0c8047d22c5cf44b1be25"
+    },
+    {
+      "currentSha256": "62b5a6c9214f554c0490b7a1e9366298d0bcd49d99f3c1c47e0a69dca2ae4655",
+      "edits": [
+        {
+          "current": "\tlet controls = 0;\n\tfor(const mode of nominalSubtypeWitModes) for(const route of nominalSubtypeWitRoutes) for(const named of [false, true])\n",
+          "previous": "\tfor(const mode of nominalSubtypeWitModes) for(const route of nominalSubtypeWitRoutes)\n",
+          "start": 14476
+        },
+        {
+          "current": "\t\tfor(const declaration of ir.declarations)\n\t\t{\n\t\t\tif(named) declaration.source.extensions[\"lean-lang.org/parameter-names\"] = declaration.parameters.map(p => p.name);\n\t\t\tif(route === \"ordinary\") for(const [index, site] of declaration.parameters.entries()) site.name = `arg${index}`;\n\t\t}\n",
+          "previous": "\t\tif(route === \"ordinary\") for(const declaration of ir.declarations)\n\t\t\tfor(const [index, site] of declaration.parameters.entries()) site.name = `arg${index}`;\n",
+          "start": 14663
+        },
+        {
+          "current": "\t\tconst name = `${route}-${mode}-${named ? \"named\" : \"legacy\"}`;\n",
+          "previous": "\t\tconst name = `${route}-${mode}`;\n",
+          "start": 15066
+        },
+        {
+          "current": "\t\tif(named && mode === \"full\")\n\t\t{\n\t\t\tassert.equal(projection.checked.checks.length, 13);\n\t\t\tconst factory = document.interfaces[api].functions[\"try-echo\"];\n\t\t\tconst result = document.types[factory.result].kind.result;\n\t\t\tconst input = document.interfaces[api].functions[\"call-echo\"].params[0];\n\t\t\tmutations.push(\n\t\t\t\titem => { delete item.interfaces[native].functions[\"try-echo\"]; }\n\t\t\t\t, item => { item.types[factory.result].kind.result.err = result.ok; }\n\t\t\t\t, item => { item.types[factory.result].kind.result.ok = input.type; }\n\t\t\t\t, item => { item.interfaces[api].functions[\"call-echo\"].params[0].type = result.ok; }\n\t\t\t\t, item => { item.types[input.type].kind.handle.borrow = item.interfaces[api].types[\"combine-input\"]; }\n\t\t\t);\n\t\t}\n",
+          "previous": "",
+          "start": 16508
+        },
+        {
+          "current": "\t\t\tcontrols++;\n",
+          "previous": "",
+          "start": 17424
+        },
+        {
+          "current": "\tt.diagnostic(`Eight compiled components and ${controls} changed-interface controls; no Lean execution claim`); complete = true;\n",
+          "previous": "\tt.diagnostic(\"Four compiled components and 48 changed-interface controls; no Lean execution claim\"); complete = true;\n",
+          "start": 17446
+        }
+      ],
+      "path": "tests/helpers/nominal-subtype-wit-tests.mjs",
+      "previousSha256": "63110d07ac3f64656e45fa3e269ea114a2df7c4912511fe81626ea3fd9c60e9f"
     },
     {
       "currentSha256": "73fd46ce97d0393424dd4bfbd71a8f51661e7db1a3a77448fe8d7c89db9af530",
@@ -6402,16 +6559,53 @@
       "previousSha256": "9f3559b9c97fe403faba99ff48b234dd3ca8dfc4aca15b60bede58c44652493b"
     },
     {
-      "currentSha256": "e00d4bd02ce63e485167c8b213b5409a93a0bd003b7b96c62f4006a63af686e8",
+      "currentSha256": "2fbbbad13d8cd1d351d8f62fe9fe2e57c500d3e9cfdb550dc74485f607838aeb",
       "edits": [
         {
           "current": "\tconst environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: process.env.LEAN_BRIDGE_BUILD_BACKEND ?? \"host\", LEAN_BRIDGE_LEAN_PREFIX: leanPrefix };\n",
           "previous": "\tconst environment = { ...process.env, LEAN_BRIDGE_LEAN_PREFIX: leanPrefix };\n",
           "start": 2042
+        },
+        {
+          "current": "\tvalidateCorpusObservation(library, corpusCases(library), oracle.result, observed.observation, path);\n",
+          "previous": "\tvalidateCorpusObservation(library, corpusCases(library), oracle.result, observed.observation);\n",
+          "start": 8241
         }
       ],
       "path": "tests/helpers/type-corpus-php-wasm.mjs",
       "previousSha256": "1b3f80e1c4fd3aa06ef87abbdf919b53e005afc4e3b36cb0f0b81f489622f9ad"
+    },
+    {
+      "currentSha256": "7cccac4cc854ff6144cdf7557c506b5eac2b06eeb9480252a37583e512dda90d",
+      "edits": [
+        {
+          "current": " * @param namedPhpRoute - Author route for PHP-Wasm packages with typed, named parameters.\n",
+          "previous": "",
+          "start": 11158
+        },
+        {
+          "current": "export const validateCorpusObservation = (library, cases, oracle, actual, namedPhpRoute) => {\n",
+          "previous": "export const validateCorpusObservation = (library, cases, oracle, actual) => {\n",
+          "start": 11253
+        },
+        {
+          "current": "\t\t\t// On 32-bit PHP, UInt32 has a BigInteger parameter type. PHP rejects\n\t\t\t// the boolean before the generated conversion body can run.\n\t\t\tif(actual.profile === \"php-wasm\" && namedPhpRoute && entry.id.endsWith(\"/bool-as-number\"))\n\t\t\t{\n\t\t\t\tassert.ok([\"ordinary-source\", \"reviewed-ir\"].includes(namedPhpRoute));\n\t\t\t\tconst parameter = namedPhpRoute === \"reviewed-ir\" ? \"value0\" : library.id === \"shop\" ? \"units\" : \"tick\";\n\t\t\t\tconst name = library.snakeOperations[library.operations.indexOf(entry.operation)];\n\t\t\t\tconst expected = `${library.phpModule}\\\\${name}(): Argument #1 ($${parameter}) must be of type Brick\\\\Math\\\\BigInteger, bool given`;\n\t\t\t\tassert.equal(observed.message.split(\", called in \")[0], expected, entry.id);\n\t\t\t}\n\t\t\telse if(entry.rejectionMessage) assert.ok(observed.message.startsWith([\"php-native\", \"php-wasm\", \"dotnet\", \"java\", \"kotlin\", \"wit-wasi\", \"c\", \"cpp\"].includes(actual.profile) ? entry.rejectionMessage : `${entry.rejectionMessage} at `), entry.id);\n",
+          "previous": "\t\t\tif(entry.rejectionMessage) assert.ok(observed.message.startsWith([\"php-native\", \"php-wasm\", \"dotnet\", \"java\", \"kotlin\", \"wit-wasi\", \"c\", \"cpp\"].includes(actual.profile) ? entry.rejectionMessage : `${entry.rejectionMessage} at `), entry.id);\n",
+          "start": 15499
+        },
+        {
+          "current": "\t\tconst namedPhpRoute = run.phpWasm?.signature === \"named\" ? run.path : undefined;\n\t\tvalidateCorpusObservation(library, cases, run.oracle, run.observation, namedPhpRoute);\n",
+          "previous": "\t\tvalidateCorpusObservation(library, cases, run.oracle, run.observation);\n",
+          "start": 41436
+        },
+        {
+          "current": "\t\tif(run.profile === \"php-wasm\") validatePhpWasmEvidence(run, library, observation => validateCorpusObservation(library, cases, run.oracle, observation, namedPhpRoute));\n",
+          "previous": "\t\tif(run.profile === \"php-wasm\") validatePhpWasmEvidence(run, library, observation => validateCorpusObservation(library, cases, run.oracle, observation));\n",
+          "start": 42063
+        }
+      ],
+      "path": "tests/helpers/type-corpus.mjs",
+      "previousSha256": "27f1a857215f3d93fb03a2ffe82daef1d4d13442d564b7e8d3192eb55498ef23"
     },
     {
       "currentSha256": "ae95f3a48b09416644726c0d03ae6b403eaf9a2f7bccab4dde32057f13232502",
@@ -6857,6 +7051,18 @@
       ],
       "path": "tests/toolchain-preflight.test.mjs",
       "previousSha256": "9a11d6f67d20bcec32595560574d05081e0ce1c37a48149a5474f05162b134d5"
+    },
+    {
+      "currentSha256": "a668db5ad21f9e51756b1843ee29f6e9b98f141542f31f22df95ebf2344efaa5",
+      "edits": [
+        {
+          "current": "test(\"PHP-Wasm corpus distinguishes typed UInt32 rejections from converter errors\", () => {\n\tfor(const library of catalog.libraries)\n\t{\n\t\tconst run = validationFixture(\"php-wasm\", library.id);\n\t\tconst cases = catalog.cases.filter(entry => entry.library === library.id);\n\t\tconst check = path => validateCorpusObservation(library, cases, run.oracle, run.observation, path);\n\t\tconst failure = run.observation.results.find(entry => entry.id === library.id + \"/bool-as-number\");\n\t\tconst [method, parameter] = library.id === \"shop\" ? [\"LeanShop\\\\quote_units\", \"units\"] : [\"LeanTelemetry\\\\measure_tick\", \"tick\"];\n\t\tcheck();\n\t\tassert.throws(() => check(\"ordinary-source\"), /bool-as-number/u);\n\t\tfor(const route of [\"ordinary-source\", \"reviewed-ir\"])\n\t\t{\n\t\t\tconst name = route === \"ordinary-source\" ? parameter : \"value0\";\n\t\t\tfailure.message = `${method}(): Argument #1 ($${name}) must be of type Brick\\\\Math\\\\BigInteger, bool given, called in consumer.php on line 1`;\n\t\t\tcheck(route);\n\t\t\tassert.throws(() => check(), /bool-as-number/u);\n\t\t\tassert.throws(() => check(route === \"ordinary-source\" ? \"reviewed-ir\" : \"ordinary-source\"), /bool-as-number/u);\n\t\t\tfailure.message = failure.message.replace(\"bool given\", \"int given\");\n\t\t\tassert.throws(() => check(route), /bool-as-number/u);\n\t\t}\n\t}\n});\n\n",
+          "previous": "",
+          "start": 72669
+        }
+      ],
+      "path": "tests/type-corpus.test.mjs",
+      "previousSha256": "9643c28e8be16ef0016dcdaf1954e290d53f5a8f3e802756b2217fc68260a6eb"
     },
     {
       "currentSha256": "14b06a3ce2dd44796589f9093ac78481ee8d94ddef49610f3fb5328677d8ff3d",
