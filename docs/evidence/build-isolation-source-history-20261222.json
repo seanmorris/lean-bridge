@@ -1,6 +1,6 @@
 {
   "baseline": "28cb74030df393d07bd3684759538bc86ee5ce13",
-  "release": "af266ec794af86738adea2b8cca9a41ad49dbea0",
+  "release": "d15c89aa20a8390fc01e4df4bcdff70183a82ce5",
   "schemaVersion": 1,
   "updates": [
     {
@@ -307,7 +307,7 @@
       "previousSha256": "faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0"
     },
     {
-      "currentSha256": "f5d331690ba1ae06d9f6fee3d7ead913b6154a0a606896b592a10dea99b065e1",
+      "currentSha256": "80982b2ed9bf14e6324c1a1b6e5894dc06f905951b3166ff897d018b5fe8e205",
       "edits": [
         {
           "current": "    \"config/lean-init-sources.v1.json\",\n",
@@ -315,69 +315,79 @@
           "start": 250
         },
         {
-          "current": "    \"nix/npm-effects-engine-source-boundary.json\",\n",
+          "current": "    \"containers/engine-images.json\",\n",
           "previous": "",
-          "start": 677
+          "start": 534
+        },
+        {
+          "current": "    \"nix/engine-images.nix\",\n    \"nix/npm-effects-engine-source-boundary.json\",\n",
+          "previous": "",
+          "start": 714
         },
         {
           "current": "    \"nix/php-wasm-engine-source-boundary.json\",\n    \"nix/php-wasm-toolchain.nix\",\n    \"nix/task-sdk-source-boundary.json\",\n",
           "previous": "",
-          "start": 772
+          "start": 838
         },
         {
           "current": "    \"scripts/prepare-javascript-task-init.mjs\",\n    \"scripts/prepare-javascript-task-sdk.mjs\",\n",
           "previous": "",
-          "start": 6181
+          "start": 6247
         },
         {
           "current": "    \"scripts/run-npm-effects-engine.mjs\",\n",
           "previous": "",
-          "start": 6354
+          "start": 6420
         },
         {
           "current": "    \"scripts/run-php-wasm-engine.mjs\",\n",
           "previous": "",
-          "start": 6431
+          "start": 6497
         },
         {
           "current": "    \"src/backends/javascript/task-notification.c\",\n",
           "previous": "",
-          "start": 16485
+          "start": 16551
         },
         {
           "current": "    \"src/backends/javascript/threaded-host-calls.c\",\n    \"src/backends/javascript/threaded-host-identity.c\",\n    \"src/backends/javascript/threaded-host-scalars.cpp\",\n    \"src/backends/javascript/threaded-task-runtime.c\",\n",
           "previous": "",
-          "start": 16587
+          "start": 16653
+        },
+        {
+          "current": "    \"src/build/engine-images.mjs\",\n",
+          "previous": "",
+          "start": 42984
         },
         {
           "current": "    \"src/build/javascript-wasm-task-init-identity.mjs\",\n",
           "previous": "",
-          "start": 43642
+          "start": 43743
         },
         {
           "current": "    \"src/build/javascript-wasm-task-sdk.mjs\",\n",
           "previous": "",
-          "start": 43747
+          "start": 43848
         },
         {
           "current": "    \"src/build/lean-init-sources.mjs\",\n",
           "previous": "",
-          "start": 44462
+          "start": 44563
         },
         {
           "current": "    \"src/release/package-set-reproducibility-gate.mjs\",\n",
           "previous": "",
-          "start": 50797
+          "start": 50898
         }
       ],
       "path": "config/cli-package.v1.json",
       "previousSha256": "087cc0e240cc47ff61e0525a29f8e048dadc6c1d5e22c8ac5d267f6cf8e1e5d5"
     },
     {
-      "currentSha256": "68c783e39a4795dd470dca00027b1c01d7b75bb67c00bfa4c08b186a53211e04",
+      "currentSha256": "722df910d7027bcaabee0f00003490e5d537c34b5f46d90285ce5b3636eb8e25",
       "edits": [
         {
-          "current": "## Prebuilt engine images\n\n[`nix/engine-images.nix`](../nix/engine-images.nix) defines one layered image per engine output the entrypoint accepts, as the flake outputs `<engine>-image`. An image holds the engine's runtime closure, busybox for the entrypoint's shell, and the entrypoint, with `LEAN_BRIDGE_ENGINE_PROGRAM` naming the engine program, so it builds without Nix and without network access. Nix writes it with fixed timestamps, so every build streams the same bytes.\n\nThe [engine images workflow](../.github/workflows/engine-images.yml) runs only when a maintainer starts it. For each engine it rebuilds every derivation the runner built and requires identical bytes, streams the image twice, compresses its layers once with the flake's pinned skopeo, and records the resulting registry digest. With `publish` set, it pushes to `ghcr.io/<owner>/lean-bridge-engine` with `--preserve-digests` and reads the manifest back by that digest. A new package starts private, so make it public once in its package settings.\n\nThe CLI does not use these images yet. Until it pins them by digest, a Docker build without host Nix still builds its engine inside a disposable container.\n\n",
+          "current": "## Prebuilt engine images\n\n[`nix/engine-images.nix`](../nix/engine-images.nix) defines one layered image per engine output the entrypoint accepts, as the flake outputs `<engine>-image`. An image holds the engine's runtime closure, busybox for the entrypoint's shell, and the entrypoint, with `LEAN_BRIDGE_ENGINE_PROGRAM` naming the engine program, so it builds without Nix and without network access. Nix writes it with fixed timestamps, so every build streams the same bytes.\n\nThe [engine images workflow](../.github/workflows/engine-images.yml) runs only when a maintainer starts it. For each engine it rebuilds every derivation the runner built and requires identical bytes, streams the image twice, compresses its layers once with the flake's pinned skopeo, and records the resulting registry digest. With `publish` set, it pushes to `ghcr.io/<owner>/lean-bridge-engine` with `--preserve-digests` and reads the manifest back by that digest. A new package starts private, so make it public once in its package settings.\n\n[`engine-images.json`](engine-images.json) pins published images by digest. Each pin records the hash of every file that decides the engine, so the CLI uses a pin only when that hash matches the engine files it ships; an image of other engine sources is never run in their place. With a matching pin, the Docker backend runs `repository@digest` with no network access, and skips both the builder image and the in-container engine build. `LEAN_BRIDGE_ENGINE_IMAGES=off` builds every engine from source instead, and `LEAN_BRIDGE_ENGINE_IMAGE_PINS` names another pin file for trials. After a publishing run, `node scripts/pin-engine-images.mjs` with the workflow's image records writes the pins.\n\nNo image is pinned yet, so until the first publication a Docker build without host Nix still builds its engine inside a disposable container.\n\n",
           "previous": "",
           "start": 3810
         }
@@ -483,7 +493,7 @@
       "previousSha256": "447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8"
     },
     {
-      "currentSha256": "783f00218d782e435d71f3cad48d9fda7670399c0afc83b098850d6255229e3d",
+      "currentSha256": "7faccd004f4f730ffe6ea8fdcfcb8957de8039eac408c79b97ed51080b2ce681",
       "edits": [
         {
           "current": "By default every target builds in Docker or native Nix, which supply Lean 4.32.2 and every compiler a package needs. Install Node 22, Git, and either Docker or, on x86-64 Linux, Nix. [Select the build backend](#select-the-build-backend) explains the choice. The table lists the tools a build needs only with `LEAN_BRIDGE_BUILD_BACKEND=host`, which builds with this machine's tools for local work and cannot be published.\n",
@@ -511,7 +521,7 @@
           "start": 2706
         },
         {
-          "current": "`LEAN_BRIDGE_BUILD_BACKEND` chooses where a build runs. Leave it unset, or set it to `auto`, to build in Docker when its daemon is running and in native Nix otherwise. Set it to `docker` or `nix` to require one of them; the build stops if that one is unavailable. Set it to `host` to build with the Lean and compilers installed on this machine. A build never switches to the host on its own.\n\nEvery package builds in Docker or native Nix. The table shows the engine each kind of package uses, and what `host` uses instead:\n\n| Packages | `auto`, `docker`, or `nix` | `host` |\n| --- | --- | --- |\n| npm, primitive values | Docker or native Nix | Not available |\n| npm, owned values | Docker or native Nix | Local author SDK |\n| npm with IO or host imports | Docker or native Nix | Local author SDK |\n| npm with threaded tasks or async iterators | Docker or native Nix | Local author SDK |\n| C, C++, Python, CPAN, Ruby, native PHP, .NET, Java, Kotlin, Rust, and WIT/WASI | Docker or native Nix | Installed tools |\n| PHP-Wasm | Docker or native Nix | Installed tools |\n| PHP-Wasm with tasks or host imports | Docker or native Nix, in the npm engine | Local author SDK |\n| Native packages combined with npm | Docker or native Nix, each member in its own engine | Installed tools, except for npm packages of primitive values |\n| Sets that include PHP-Wasm | Docker or native Nix, each member in its own engine | Installed tools, except for npm packages of primitive values |\n\nA native build downloads only the toolchains its targets use. C, C++, Python, and CPAN packages need the base engine: Lean, a C compiler, Python, and Perl. Each other family adds its own toolchains to that base: Ruby 3.3, PHP 8.2, and the .NET 8 SDK for Ruby, native PHP, and .NET; JDK 22 and Kotlin 2.2.0 for Java and Kotlin; Rust 1.90.0 for Rust; and wasm-tools 1.245.1 with the Wasmtime 42.0.1 C API for WIT/WASI. A build whose targets span more than one family uses an engine with all of them. `builder-identity.json` names the engine a build used. Rust packages check against their pinned crates.io dependencies, which Nix fetches by checksum, so the build itself makes no network requests. PHP-Wasm packages build with Emscripten 3.1.68, the version PHP-Wasm itself is built with, from the release archive emsdk installs. Its compiler runs unmodified, because a PHP-Wasm package must come from the same compiler bytes as the PHP-Wasm runtime it links against, so it uses the system's glibc loader: the Docker builder has one, and a native Nix build needs a Linux host that does (most distributions; on NixOS, use Docker). The prebuilt PHP-Wasm runtime and configured PHP headers are the compiler inputs that ship with the Lean Bridge CLI, or the bundle `LEAN_BRIDGE_PHP_INPUTS` names; the build passes them to the engine pinned by identity, so the engine reproduces the package given those inputs and does not rebuild PHP or its runtime. npm packages with tasks or async iterators compile against a threaded SDK that the engine builds itself, the first time it is needed, with the same Emscripten it compiles packages with; the SDK records that compiler, and a package build refuses any other. npm packages with IO or host imports embed the shared JavaScript runtime that ships with the Lean Bridge CLI. The build passes it to the engine pinned by hash, so the engine reproduces the package given that runtime; it does not rebuild the runtime from source.\n\nNative Nix builds run on x86-64 Linux. On other machines, use Docker. CPAN packages built in Docker or Nix ship their XS as source, as CPAN distributions usually do: the Lean core is still built in Nix, installing the package compiles the XS with a C compiler and the headers for the installing Perl, and `LEAN_BRIDGE_PERL_INSTALL_MODE=prebuilt-only` fails for them. Host builds still compile prebuilt XS for each Perl in `LEAN_BRIDGE_PERLS`. Compiler-backed `analyze` runs in Docker or native Nix and needs no shared Wasm runtime; it does not accept `host`.\n\nA host build is for local use. The build writes `builder-identity.json` beside its package-set receipt, recording that it was built on the host and with which tools, and `lean-bridge verify` reports that record. `lean-bridge publish --dry-run` with `LEAN_BRIDGE_BUILD_BACKEND=host` stops with `host-build-not-publishable` before it checks out or builds anything. It also checks each finished build and refuses any that was not built in Docker or Nix, before comparing or authorizing anything.\n",
+          "current": "`LEAN_BRIDGE_BUILD_BACKEND` chooses where a build runs. Leave it unset, or set it to `auto`, to build in Docker when its daemon is running and in native Nix otherwise. Set it to `docker` or `nix` to require one of them; the build stops if that one is unavailable. Set it to `host` to build with the Lean and compilers installed on this machine. A build never switches to the host on its own.\n\nEvery package builds in Docker or native Nix. The table shows the engine each kind of package uses, and what `host` uses instead:\n\n| Packages | `auto`, `docker`, or `nix` | `host` |\n| --- | --- | --- |\n| npm, primitive values | Docker or native Nix | Not available |\n| npm, owned values | Docker or native Nix | Local author SDK |\n| npm with IO or host imports | Docker or native Nix | Local author SDK |\n| npm with threaded tasks or async iterators | Docker or native Nix | Local author SDK |\n| C, C++, Python, CPAN, Ruby, native PHP, .NET, Java, Kotlin, Rust, and WIT/WASI | Docker or native Nix | Installed tools |\n| PHP-Wasm | Docker or native Nix | Installed tools |\n| PHP-Wasm with tasks or host imports | Docker or native Nix, in the npm engine | Local author SDK |\n| Native packages combined with npm | Docker or native Nix, each member in its own engine | Installed tools, except for npm packages of primitive values |\n| Sets that include PHP-Wasm | Docker or native Nix, each member in its own engine | Installed tools, except for npm packages of primitive values |\n\nA native build downloads only the toolchains its targets use. C, C++, Python, and CPAN packages need the base engine: Lean, a C compiler, Python, and Perl. Each other family adds its own toolchains to that base: Ruby 3.3, PHP 8.2, and the .NET 8 SDK for Ruby, native PHP, and .NET; JDK 22 and Kotlin 2.2.0 for Java and Kotlin; Rust 1.90.0 for Rust; and wasm-tools 1.245.1 with the Wasmtime 42.0.1 C API for WIT/WASI. A build whose targets span more than one family uses an engine with all of them. `builder-identity.json` names the engine a build used. Rust packages check against their pinned crates.io dependencies, which Nix fetches by checksum, so the build itself makes no network requests. PHP-Wasm packages build with Emscripten 3.1.68, the version PHP-Wasm itself is built with, from the release archive emsdk installs. Its compiler runs unmodified, because a PHP-Wasm package must come from the same compiler bytes as the PHP-Wasm runtime it links against, so it uses the system's glibc loader: the Docker builder has one, and a native Nix build needs a Linux host that does (most distributions; on NixOS, use Docker). The prebuilt PHP-Wasm runtime and configured PHP headers are the compiler inputs that ship with the Lean Bridge CLI, or the bundle `LEAN_BRIDGE_PHP_INPUTS` names; the build passes them to the engine pinned by identity, so the engine reproduces the package given those inputs and does not rebuild PHP or its runtime. npm packages with tasks or async iterators compile against a threaded SDK that the engine builds itself, the first time it is needed, with the same Emscripten it compiles packages with; the SDK records that compiler, and a package build refuses any other. npm packages with IO or host imports embed the shared JavaScript runtime that ships with the Lean Bridge CLI. The build passes it to the engine pinned by hash, so the engine reproduces the package given that runtime; it does not rebuild the runtime from source.\n\nNative Nix builds run on x86-64 Linux. On other machines, use Docker. CPAN packages built in Docker or Nix ship their XS as source, as CPAN distributions usually do: the Lean core is still built in Nix, installing the package compiles the XS with a C compiler and the headers for the installing Perl, and `LEAN_BRIDGE_PERL_INSTALL_MODE=prebuilt-only` fails for them. Host builds still compile prebuilt XS for each Perl in `LEAN_BRIDGE_PERLS`. Compiler-backed `analyze` runs in Docker or native Nix and needs no shared Wasm runtime; it does not accept `host`.\n\nA host build is for local use. The build writes `builder-identity.json` beside its package-set receipt, recording that it was built on the host and with which tools, and `lean-bridge verify` reports that record. `lean-bridge publish --dry-run` with `LEAN_BRIDGE_BUILD_BACKEND=host` stops with `host-build-not-publishable` before it checks out or builds anything. It also checks each finished build and refuses any that was not built in Docker or Nix, before comparing or authorizing anything.\n\nWhen this CLI pins a published image for its exact engine sources, a Docker build runs that image with no network access instead of building the engine first. Set `LEAN_BRIDGE_ENGINE_IMAGES=off` to build every engine from source; the packages are the same bytes either way.\n",
           "previous": "Compiler-backed `analyze` and npm builds for copied values try Docker first, then native Nix. Analysis needs no shared Wasm runtime. For owned npm values, select either backend explicitly to use it instead of the local SDK. These settings do not switch native packages or PHP-Wasm to an isolated builder. The separate [Nix builder for Perl](../publish/cpan.md#build-an-ordinary-lean-project) runs from a Lean Bridge checkout.\n",
           "start": 5078
         }
@@ -770,7 +780,7 @@
       "previousSha256": "f0f69d2a86f1b9748343e8ff917aeb685f863dbcd081100c88cf2cbec496b9d9"
     },
     {
-      "currentSha256": "563b03b91147b96fb90e8bf03fb83aabf0385363ae3702d78d407e2efb8f75c2",
+      "currentSha256": "6d50ad6b763fee1682e09a589a543307ddc9eb1f0182a9605fd53140bec9c3b9",
       "edits": [
         {
           "current": "    \"config/lean-init-sources.v1.json\",\n",
@@ -778,59 +788,69 @@
           "start": 129
         },
         {
-          "current": "    \"nix/npm-effects-engine-source-boundary.json\",\n",
+          "current": "    \"containers/engine-images.json\",\n",
           "previous": "",
-          "start": 556
+          "start": 413
+        },
+        {
+          "current": "    \"nix/engine-images.nix\",\n    \"nix/npm-effects-engine-source-boundary.json\",\n",
+          "previous": "",
+          "start": 593
         },
         {
           "current": "    \"nix/php-wasm-engine-source-boundary.json\",\n    \"nix/php-wasm-toolchain.nix\",\n    \"nix/task-sdk-source-boundary.json\",\n",
           "previous": "",
-          "start": 651
+          "start": 717
         },
         {
           "current": "    \"scripts/prepare-javascript-task-init.mjs\",\n    \"scripts/prepare-javascript-task-sdk.mjs\",\n",
           "previous": "",
-          "start": 6060
+          "start": 6126
         },
         {
           "current": "    \"scripts/run-npm-effects-engine.mjs\",\n",
           "previous": "",
-          "start": 6233
+          "start": 6299
         },
         {
           "current": "    \"scripts/run-php-wasm-engine.mjs\",\n",
           "previous": "",
-          "start": 6310
+          "start": 6376
         },
         {
           "current": "    \"src/backends/javascript/task-notification.c\",\n",
           "previous": "",
-          "start": 16364
+          "start": 16430
         },
         {
           "current": "    \"src/backends/javascript/threaded-host-calls.c\",\n    \"src/backends/javascript/threaded-host-identity.c\",\n    \"src/backends/javascript/threaded-host-scalars.cpp\",\n    \"src/backends/javascript/threaded-task-runtime.c\",\n",
           "previous": "",
-          "start": 16466
+          "start": 16532
+        },
+        {
+          "current": "    \"src/build/engine-images.mjs\",\n",
+          "previous": "",
+          "start": 42863
         },
         {
           "current": "    \"src/build/javascript-wasm-task-init-identity.mjs\",\n",
           "previous": "",
-          "start": 43521
+          "start": 43622
         },
         {
           "current": "    \"src/build/javascript-wasm-task-sdk.mjs\",\n",
           "previous": "",
-          "start": 43626
+          "start": 43727
         },
         {
           "current": "    \"src/build/lean-init-sources.mjs\",\n",
           "previous": "",
-          "start": 44341
+          "start": 44442
         },
         {
           "current": "    \"src/release/package-set-reproducibility-gate.mjs\",\n",
           "previous": "",
-          "start": 50676
+          "start": 50777
         }
       ],
       "path": "package.json",
@@ -995,7 +1015,7 @@
       "previousSha256": "052c47c48e5528fab5de26790dbf96d71be72516487d9e977700754ed5f6ae0d"
     },
     {
-      "currentSha256": "c57c64ecfa205b96ca283e9e5a21e7425c20da77c650907ad90ace8a897859f1",
+      "currentSha256": "c5290cda90503aa3da227b38fcb1d6e3d814aee541428b60332efbacbf066792",
       "edits": [
         {
           "current": "import { createReadStream } from \"node:fs\";\n",
@@ -1018,244 +1038,259 @@
           "start": 1612
         },
         {
-          "current": "import { cpanXsPerls } from \"./cpan-projection.mjs\";\n",
+          "current": "import { selectEngineImage } from \"./engine-images.mjs\";\nimport { cpanXsPerls } from \"./cpan-projection.mjs\";\n",
           "previous": "",
           "start": 1833
         },
         {
           "current": "import { buildNativeProject, preflightNativeProject } from \"./native-project.mjs\";\n",
           "previous": "import { buildNativeProject } from \"./native-project.mjs\";\n",
-          "start": 2026
+          "start": 2083
         },
         {
           "current": "import { readVerifiedPhpWasmCompilerInputs } from \"../release/php-wasm-compiler-inputs.mjs\";\n",
           "previous": "",
-          "start": 2243
+          "start": 2300
         },
         {
           "current": "const buildBackendNames = new Set([...backendNames, \"host\"]);\n// The flake defines the component engine and release outputs for x86-64 Linux only.\n// Elsewhere Docker runs the same build as linux/amd64.\nconst nixBuildPlatforms = new Set([\"linux/x64\"]);\nconst nativeBuildTargets = [\"c\", \"cpp\", \"nuget\", \"maven\", \"rubygems\", \"wit-wasi\", \"pypi\", \"cargo\", \"php-native\", \"cpan\"];\n\n/**\n * What each build route can run on. `isolated` means the route has a Docker or Nix\n * build; `host` means it can build with the Lean and compilers installed on the machine.\n * A route gains `isolated` when its locked engine lands; until then `auto` refuses it.\n */\nexport const buildRouteCapabilities = Object.freeze({\n\t\"universal-fixture\": Object.freeze({ label: \"The reference release\", isolated: true, host: false })\n\t, \"primitive-npm\": Object.freeze({ label: \"An npm package of primitive values\", isolated: true, host: false })\n\t, \"owned-npm\": Object.freeze({ label: \"An owned npm package\", isolated: true, host: true })\n\t// Synchronous IO, host imports, threaded tasks and async iterators build in the npm effects\n\t// engine, which builds its own threaded SDK with its own Emscripten.\n\t, \"npm-effects\": Object.freeze({ label: \"An npm package with IO, tasks, or host imports\", isolated: true, host: true })\n\t// Ordinary and owned PHP-Wasm build in the PHP-Wasm engine; tasks and host imports build in\n\t// the npm effects engine, whose toolchain they use.\n\t, \"php-wasm\": Object.freeze({ label: \"A PHP-Wasm package\", isolated: true, host: true })\n\t, native: Object.freeze({ label: \"A native package\", isolated: false, host: true })\n\t, \"native-engine\": Object.freeze({ label: \"A package for a native language\", isolated: true, host: true })\n\t// A combined set builds each member in its own route, so it is isolated when every member\n\t// is: native packages in the native engine, PHP-Wasm in the PHP-Wasm engine, and npm in the\n\t// component or npm effects engine.\n\t, combined: Object.freeze({ label: \"A combined package set\", isolated: true, host: true })\n});\n// Native targets each locked native engine output builds, smallest first. The base output has\n// C, C++, Python and CPAN (whose XS ships as source, LEAN_BRIDGE_PERL_XS=source-only). Each\n// family output adds one toolchain family, so an author downloads only the tools their targets\n// need; a set that spans families takes the full output.\nconst baseEngineTargets = Object.freeze([\"pypi\", \"cpan\", \"c\", \"cpp\"]);\nconst nativeEngineProfiles = Object.freeze({\n\t\"native-build-engine\": baseEngineTargets\n\t, \"native-build-engine-managed\": Object.freeze([...baseEngineTargets, \"rubygems\", \"php-native\", \"nuget\"])\n\t, \"native-build-engine-jvm\": Object.freeze([...baseEngineTargets, \"maven\"])\n\t, \"native-build-engine-rust\": Object.freeze([...baseEngineTargets, \"cargo\"])\n\t, \"native-build-engine-wit\": Object.freeze([...baseEngineTargets, \"wit-wasi\"])\n\t, \"native-build-engine-full\": Object.freeze([...baseEngineTargets, \"rubygems\", \"php-native\", \"nuget\", \"maven\", \"cargo\", \"wit-wasi\"])\n});\nconst nativeEngineTargets = nativeEngineProfiles[\"native-build-engine-full\"];\n// The smallest engine output whose tools cover every requested native target. A target no\n// output covers has no engine, and the request stops.\nconst nativeEngineOutputFor = targets => Object.keys(nativeEngineProfiles)\n\t.find(output => targets.every(target => nativeEngineProfiles[output].includes(target === \"perl\" ? \"cpan\" : target)))\n\t?? fail(\"isolated-build-unavailable\", `No native engine builds ${targets.join(\", \")}`);\n// The flake outputs a build ran, recorded in its identity. Routes without an engine output\n// record none.\nconst routeOutputs = Object.freeze({\n\t\"primitive-npm\": \"component-build-engine\"\n\t, \"owned-npm\": \"component-build-engine\"\n\t, \"npm-effects\": \"npm-effects-build-engine\"\n\t, \"php-wasm\": \"php-wasm-build-engine\"\n\t, \"universal-fixture\": \"universal-release-bundle\"\n});\nconst lockedOutputsFor = (routes, targets) => [...new Set(routes.flatMap(route =>\n\troute === \"native-engine\" ? [nativeEngineOutputFor(targets.filter(target => nativeBuildTargets.includes(target)))]\n\t\t: Object.hasOwn(routeOutputs, route) ? [routeOutputs[route]] : []))].sort();\n\n/**\n * Decide, before anything is compiled, whether a request builds in an isolated\n * engine or with the host's tools. It runs no command. `auto`, `docker`, and `nix`\n * need a route with an isolated build; `host` needs a route with a host build.\n * Nothing ever falls back from one to the other.\n *\n * @param root0 - Request to classify.\n * @param root0.environment - Environment carrying `LEAN_BRIDGE_BUILD_BACKEND`.\n * @param root0.routes - Routes the request needs; a combined set lists one per member.\n * @param root0.targets - Requested targets, reported in failures.\n */\nexport const resolveBuildPolicy = ({ environment = process.env, routes, targets = [] }) => {\n\t// Test suites set LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND=1 so that a real build which never said\n\t// where it should run fails here, instead of silently taking the default. Authors never set it.\n\t// It is read from the build's environment and from this process, so a build whose environment\n\t// was assembled from scratch is still checked.\n\tconst declarationRequired = [environment, process.env].some(source => source.LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND === \"1\");\n\tif(declarationRequired && environment.LEAN_BRIDGE_BUILD_BACKEND === undefined)\n\t\tfail(\"undeclared-build-backend\", \"This build does not declare LEAN_BRIDGE_BUILD_BACKEND, which this test run requires\", {\n\t\t\thint: \"Set LEAN_BRIDGE_BUILD_BACKEND to auto, docker, nix, or host in the test's build environment.\"\n\t\t});\n\tconst requested = environment.LEAN_BRIDGE_BUILD_BACKEND ?? \"auto\";\n\tif(!buildBackendNames.has(requested))\n\t\tfail(\"invalid-build-backend\", `LEAN_BRIDGE_BUILD_BACKEND must be auto, docker, nix, or host; received ${requested}`);\n\tif(!Array.isArray(routes) || !routes.length || routes.some(route => !Object.hasOwn(buildRouteCapabilities, route)))\n\t\tfail(\"invalid-build-route\", \"A build request must name known routes\");\n\tconst members = [...new Set(routes)];\n\tconst label = members.length === 1 ? buildRouteCapabilities[members[0]].label : \"A combined package set\";\n\tconst details = { requested, routes: members, targets };\n\tif(requested === \"host\")\n\t{\n\t\tconst missing = members.filter(route => !buildRouteCapabilities[route].host);\n\t\tif(missing.length)\n\t\t\tfail(\"host-build-unsupported\", `${label} has no host build`, {\n\t\t\t\thint: members.length === 1 ? \"Unset LEAN_BRIDGE_BUILD_BACKEND, or set it to docker or nix.\"\n\t\t\t\t\t: \"Build the npm package separately; it builds only in Docker or Nix.\"\n\t\t\t\t, details: { ...details, missing }\n\t\t\t});\n\t\treturn Object.freeze({ requested, mode: \"host\", routes: members });\n\t}\n\tconst missing = members.filter(route => !buildRouteCapabilities[route].isolated);\n\tif(missing.length)\n\t{\n\t\tconst hostable = members.every(route => buildRouteCapabilities[route].host);\n\t\tfail(\"isolated-build-unavailable\", `${label} cannot be built in Docker or Nix yet`, {\n\t\t\thint: hostable ? \"Set LEAN_BRIDGE_BUILD_BACKEND=host to build with the Lean and compilers installed on this machine. Host-built packages are for local use.\"\n\t\t\t\t: \"Build the npm package and the other targets separately until every target builds in Docker or Nix.\"\n\t\t\t, details: { ...details, missing }\n\t\t});\n\t}\n\treturn Object.freeze({ requested, mode: \"isolated\", routes: members });\n};\n\nconst fileSha256 = async path => {\n\tconst hash = createHash(\"sha256\");\n\tfor await(const chunk of createReadStream(path)) hash.update(chunk);\n\treturn hash.digest(\"hex\");\n};\n\nconst executableOnPath = async (command, environment) => {\n\tif(command.includes(\"/\")) return resolve(command);\n\tfor(const directory of (environment.PATH ?? \"\").split(\":\").filter(Boolean))\n\t{\n\t\tconst candidate = join(directory, command);\n\t\tconst found = await stat(candidate).catch(error => {\n\t\t\tif([\"ENOENT\", \"ENOTDIR\"].includes(error.code)) return null;\n\t\t\tthrow error;\n\t\t});\n\t\tif(found?.isFile()) return candidate;\n\t}\n\treturn fail(\"host-tool-unavailable\", `The host build needs ${command}, which is not on PATH`);\n};\n\n// Target tools a host build uses, resolved by the same rules the routes use. A tool is\n// recorded only when one of its targets is built and the author configured its path;\n// a packager that finds its tool on PATH by itself is not recorded.\n// Each target's packager runs its tool from the setting, or else the same default it names.\nconst configuredHostTools = [\n\t[\"python\", \"LEAN_BRIDGE_PYTHON\", \"pypi\", \"python3\"]\n\t, [\"ruby\", \"LEAN_BRIDGE_RUBY\", \"rubygems\", \"ruby\"]\n\t, [\"rustc\", \"LEAN_BRIDGE_RUSTC\", \"cargo\", \"rustc\"]\n\t, [\"cargo\", \"LEAN_BRIDGE_CARGO\", \"cargo\", \"cargo\"]\n\t, [\"dotnet\", \"LEAN_BRIDGE_DOTNET\", \"nuget\", \"dotnet\"]\n\t, [\"javac\", \"LEAN_BRIDGE_JAVAC\", \"maven\", \"javac\"]\n\t, [\"php\", \"LEAN_BRIDGE_PHP\", \"php-native\", \"php\"]\n\t, [\"wasm-tools\", \"LEAN_BRIDGE_WASM_TOOLS\", \"wit-wasi\", \"wasm-tools\"]\n];\n\nconst describeLockedDefinition = async (engine, { routes, targets }) => Object.freeze({\n\tengineIdentitySha256: (await identifyBuildEngine(engine)).identitySha256\n\t, flakeLockSha256: await fileSha256(join(engine, \"flake.lock\"))\n\t, outputs: lockedOutputsFor(routes, targets)\n});\n\n// The executable's hash identifies a tool; the version line describes it. Emscripten's\n// launcher needs its own environment, so its version comes from the file it ships.\nconst toolVersion = async ({ tool, executable, runner, environment, signal }) => {\n\tif(tool.startsWith(\"emcc\"))\n\t{\n\t\tconst shipped = await readFile(join(dirname(executable), \"emscripten-version.txt\"), \"utf8\").catch(() => null);\n\t\tif(shipped !== null) return `emcc ${shipped.trim().replaceAll('\"', \"\")}`.slice(0, 256);\n\t}\n\ttry\n\t{\n\t\tconst { stdout, stderr } = await runner.capture({ command: executable, args: [\"--version\"], env: environment, signal, timeoutMs: 15_000 });\n\t\treturn (`${stdout || stderr}`.split(\"\\n\").map(line => line.trim()).find(Boolean) ?? \"unknown\").slice(0, 256);\n\t}\n\tcatch\n\t{\n\t\tsignal?.throwIfAborted();\n\t\treturn \"unknown\";\n\t}\n};\n\n/**\n * Name and hash each tool a host build will use, before it compiles anything, so the build\n * stops early when a tool is missing. A target's tool comes from its setting or else the\n * packager's default on PATH. Versions come from each tool's `--version`; no path is recorded.\n *\n * @param options - Host build to describe.\n * @param options.routes - Routes the build takes.\n * @param options.targets - Requested targets.\n * @param options.environment - Environment the routes read their tools from.\n * @param options.runner - Process runner for `lean --print-prefix` and `--version`.\n * @param options.project - Source project root.\n * @param options.engine - Engine root holding the default Emscripten SDK.\n * @param options.signal - Abort signal.\n */\nconst describeHostToolchain = async ({ routes, targets, environment, runner, project, engine, signal }) => {\n\tconst leanPrefix = environment.LEAN_BRIDGE_LEAN_PREFIX\n\t\t?? (await runner.capture({ command: \"lean\", args: [\"--print-prefix\"], cwd: project, env: environment, signal })).stdout.trim();\n\tconst wanted = new Map([[\"lean\", join(leanPrefix, \"bin\", \"lean\")]]);\n\t// Both native routes compile with the C compiler when they build on the host.\n\tif(routes.includes(\"native\") || routes.includes(\"native-engine\")) wanted.set(\"cc\", environment.CC ?? \"cc\");\n\tif(targets.includes(\"cpp\")) wanted.set(\"c++\", environment.CXX ?? \"c++\");\n\tif(routes.some(route => route.endsWith(\"npm\")))\n\t\twanted.set(\"emcc\", join(environment.LEAN_BRIDGE_JS_EMSDK ?? join(engine, \".toolchains/emsdk\"), \"upstream/emscripten/emcc\"));\n\tif(routes.includes(\"php-wasm\") && environment.LEAN_BRIDGE_PHP_EMSDK)\n\t\twanted.set(\"emcc-php\", join(environment.LEAN_BRIDGE_PHP_EMSDK, \"upstream/emscripten/emcc\"));\n\tfor(const [tool, variable, target, fallback] of configuredHostTools)\n\t\tif(targets.includes(target)) wanted.set(tool, environment[variable] ?? fallback);\n\t// CPAN compiles prebuilt XS with each Perl its packager selects: the listed ones, or the one\n\t// on PATH. Source-only XS needs none.\n\tif(targets.includes(\"cpan\"))\n\t{\n\t\tlet perls;\n\t\ttry\n\t\t{ perls = cpanXsPerls(environment); }\n\t\tcatch(error)\n\t\t{ fail(\"invalid-perl-selection\", error.message); }\n\t\tperls.forEach((perl, index) => wanted.set(index ? `perl-${index + 1}` : \"perl\", perl));\n\t}\n\tconst tools = [];\n\tfor(const [tool, command] of wanted)\n\t{\n\t\tsignal?.throwIfAborted();\n\t\tconst executable = await realpath(await executableOnPath(command, environment)).catch(error => {\n\t\t\tif(![\"ENOENT\", \"ENOTDIR\"].includes(error.code)) throw error;\n\t\t\treturn fail(\"host-tool-unavailable\", `The host build needs ${command}, which does not exist`);\n\t\t});\n\t\ttools.push({ tool, version: await toolVersion({ tool, executable, runner, environment, signal }), sha256: await fileSha256(executable) });\n\t}\n\treturn tools;\n};\n\n/**\n * Write the builder identity beside the route's package-set receipt and attach what only\n * this run knows (the requested setting, the transport and the platform) to the result.\n * Routes without a package-set receipt, such as primitive npm, return their result unchanged\n * apart from the run details.\n *\n * @param options - Finished build to record.\n * @param options.result - The route's result, with its `output` directory.\n * @param options.policy - The request's build decision.\n * @param options.routes - Routes the build took.\n * @param options.prepared - Engine root and host tools from `prepareBuilderRecord`.\n * @param options.lakeSnapshot - The caller's Lake snapshot, if any.\n * @param options.environment - Environment carrying the requested setting.\n * @param options.signal - Abort signal.\n */\n/**\n * Prepare what the builder record needs before anything compiles: for a host build, the\n * identities of its tools, so a missing tool stops the build before any output exists.\n *\n * @param options - Build to prepare for.\n * @param options.policy - The request's build decision.\n * @param options.targets - Requested targets.\n * @param options.environment - Environment the routes read their tools from.\n * @param options.runner - Process runner for the tool queries.\n * @param options.project - Source project root.\n * @param options.engine - Engine root.\n * @param options.signal - Abort signal.\n */\nconst prepareBuilderRecord = async ({ policy, targets, environment, runner, project, engine, signal }) => Object.freeze({\n\tengine\n\t, toolchain: policy.mode === \"host\"\n\t\t? await describeHostToolchain({ routes: policy.routes, targets, environment, runner, project, engine, signal })\n\t\t: null\n});\n\nconst recordBuilder = async ({ result, policy, routes, prepared, lakeSnapshot, environment, signal }) => {\n\tconst output = result?.output;\n\tconst receipt = output && await stat(join(output, packageSetReceiptName)).catch(error => {\n\t\tif(error.code === \"ENOENT\") return null;\n\t\tthrow error;\n\t});\n\tconst transport = policy.mode === \"host\" ? \"host\" : result?.backend === \"docker-nix\" || result?.backend === \"docker\" ? \"docker\"\n\t\t: result?.backend === \"native-nix\" || result?.backend === \"nix\" ? \"nix\" : \"isolated\";\n\tconst run = Object.freeze({\n\t\trequested: environment.LEAN_BRIDGE_BUILD_BACKEND ?? \"auto\"\n\t\t, transport\n\t\t, reason: environment.LEAN_BRIDGE_BUILD_BACKEND === undefined || environment.LEAN_BRIDGE_BUILD_BACKEND === \"auto\" ? \"auto\" : \"requested\"\n\t\t, platform: `${process.platform}/${process.arch}`\n\t});\n\tif(!receipt?.isFile()) return Object.freeze({ ...result, builder: Object.freeze({ mode: policy.mode, routes, identity: null, run }) });\n\tconst snapshotSha256 = lakeSnapshot?.sha256 ?? result.source?.lakeSnapshotSha256 ?? result.lakeSnapshotSha256 ?? null;\n\t// The receipt is the authority on the source and targets the packages were built from.\n\tconst receiptDocument = JSON.parse(await readFile(join(output, packageSetReceiptName), \"utf8\"));\n\tconst identity = await writeBuilderIdentity({\n\t\troot: output\n\t\t, mode: policy.mode\n\t\t, routes\n\t\t, targets: receiptDocument.packages.map(pkg => pkg.target)\n\t\t, source: receiptDocument.source\n\t\t, lakeSnapshot: snapshotSha256 === null ? null : { sha256: snapshotSha256 }\n\t\t, definition: policy.mode === \"isolated\"\n\t\t\t? await describeLockedDefinition(prepared.engine, { routes, targets: receiptDocument.packages.map(pkg => pkg.target) })\n\t\t\t: null\n\t\t, toolchain: prepared.toolchain\n\t\t, signal\n\t});\n\treturn Object.freeze({ ...result, builder: Object.freeze({ mode: policy.mode, routes, identity, run }) });\n};\n",
           "previous": "",
-          "start": 2869
+          "start": 2926
         },
         {
           "current": "// Flake outputs the build may run as an engine, with their program names. Nothing else is accepted.\nconst engineOutputs = Object.freeze({\n\t\"component-build-engine\": \"lean-bridge-component-engine\"\n\t, \"native-build-engine\": \"lean-bridge-native-engine\"\n\t, \"native-build-engine-managed\": \"lean-bridge-native-engine-managed\"\n\t, \"native-build-engine-jvm\": \"lean-bridge-native-engine-jvm\"\n\t, \"native-build-engine-rust\": \"lean-bridge-native-engine-rust\"\n\t, \"native-build-engine-wit\": \"lean-bridge-native-engine-wit\"\n\t, \"native-build-engine-full\": \"lean-bridge-native-engine-full\"\n\t, \"npm-effects-build-engine\": \"lean-bridge-npm-effects-engine\"\n\t, \"php-wasm-build-engine\": \"lean-bridge-php-wasm-engine\"\n});\n\nconst componentEngineInstallable = async (engineRoot, output = \"component-build-engine\") => {\n\tif(!Object.hasOwn(engineOutputs, output)) fail(\"invalid-engine-output\", `Unknown engine output ${output}`);\n",
           "previous": "const componentEngineInstallable = async engineRoot => {\n",
-          "start": 19320
+          "start": 19377
         },
         {
           "current": "\treturn `${flake}#${output}`;\n",
           "previous": "\treturn `${flake}#component-build-engine`;\n",
-          "start": 20535
+          "start": 20592
         },
         {
           "current": " * @param root0.platform - Host operating system and CPU as `os/arch`; native Nix builds need `linux/x64`.\n",
           "previous": "",
-          "start": 27024
+          "start": 27081
         },
         {
           "current": "\t, platform = `${process.platform}/${process.arch}`\n",
           "previous": "",
-          "start": 27236
+          "start": 27293
         },
         {
           "current": "\tif(requested === \"host\")\n\t{\n\t\tfail(\"host-build-unsupported\", \"This step runs only in Docker or native Nix\", {\n\t\t\thint: \"Unset LEAN_BRIDGE_BUILD_BACKEND, or set it to docker or nix.\"\n\t\t});\n\t}\n",
           "previous": "",
-          "start": 27369
+          "start": 27426
         },
         {
           "current": "\t\tfail(\"invalid-build-backend\", `LEAN_BRIDGE_BUILD_BACKEND must be auto, docker, nix, or host; received ${requested}`);\n\t}\n\tif(requested === \"nix\" && !nixBuildPlatforms.has(platform))\n\t{\n\t\tfail(\"nix-system-unsupported\", \"Native Nix builds run only on x86-64 Linux\", {\n\t\t\thint: \"Use Docker, which runs the same locked build as linux/amd64: set LEAN_BRIDGE_BUILD_BACKEND=docker.\"\n\t\t\t, details: { platform }\n\t\t});\n",
           "previous": "\t\tfail(\"invalid-build-backend\", `LEAN_BRIDGE_BUILD_BACKEND must be auto, docker, or nix; received ${requested}`);\n",
-          "start": 27598
+          "start": 27655
         },
         {
           "current": "\tif(requested === \"nix\" || (requested === \"auto\" && nix.available && nixBuildPlatforms.has(platform)))\n",
           "previous": "\tif(requested === \"nix\" || (requested === \"auto\" && nix.available))\n",
-          "start": 29050
+          "start": 29107
         },
         {
           "current": "\t\thint: nixBuildPlatforms.has(platform) ? \"Install and start Docker, or install Nix and run with LEAN_BRIDGE_BUILD_BACKEND=nix.\"\n\t\t\t: \"Install and start Docker. Native Nix builds run only on x86-64 Linux.\"\n\t\t, details: { ...available, platform }\n",
           "previous": "\t\thint: \"Install and start Docker, or install Nix and run with LEAN_BRIDGE_BUILD_BACKEND=nix.\"\n\t\t, details: available\n",
-          "start": 29364
+          "start": 29421
         },
         {
           "current": "\tif(JSON.stringify(manifest.flakeOutputs) !== JSON.stringify([\"universal-release-bundle\", \"release-rehearsal\", ...Object.keys(engineOutputs)]))\n",
           "previous": "\tif(JSON.stringify(manifest.flakeOutputs) !== JSON.stringify([\"universal-release-bundle\", \"release-rehearsal\", \"component-build-engine\"]))\n",
-          "start": 32541
+          "start": 32598
         },
         {
           "current": "\t\tfail(\"builder-output-drift\", \"The builder must expose the canonical bundle, release rehearsal, component engine, and native engine flake outputs\");\n",
           "previous": "\t\tfail(\"builder-output-drift\", \"The builder must expose the canonical bundle, release rehearsal, and component engine flake outputs\");\n",
-          "start": 32688
+          "start": 32745
         },
         {
           "current": " * @param root0.engineOutput - Flake output to run, from the closed set of engine outputs.\n",
           "previous": "",
-          "start": 36765
+          "start": 36822
         },
         {
           "current": "\t, engineOutput = \"component-build-engine\"\n",
           "previous": "",
-          "start": 37001
+          "start": 37058
         },
         {
           "current": "\tconst installable = await componentEngineInstallable(engineRoot, engineOutput);\n",
           "previous": "\tconst installable = await componentEngineInstallable(engineRoot);\n",
-          "start": 37052
+          "start": 37109
         },
         {
           "current": "const prepareDockerNixClosureCache = async ({ engineRoot, selection, runner, environment, cache, engineOutput = \"component-build-engine\" }) => {\n",
           "previous": "const prepareDockerNixClosureCache = async ({ engineRoot, selection, runner, environment, cache }) => {\n",
-          "start": 37866
+          "start": 37923
         },
         {
           "current": "\tconst installable = await componentEngineInstallable(engineRoot, engineOutput);\n\tconst program = engineOutputs[engineOutput];\n",
           "previous": "\tconst installable = await componentEngineInstallable(engineRoot);\n",
-          "start": 38636
+          "start": 38693
         },
         {
           "current": "\tif(!new RegExp(`^/nix/store/[0-9a-z]{32}-${program}$`).test(storePath))\n",
           "previous": "\tif(!/^\\/nix\\/store\\/[0-9a-z]{32}-lean-bridge-component-engine$/.test(storePath))\n",
-          "start": 39055
+          "start": 39112
         },
         {
           "current": "\tconst programPath = `${storePath}/bin/${program}`;\n",
           "previous": "\tconst program = `${storePath}/bin/lean-bridge-component-engine`;\n",
-          "start": 39522
+          "start": 39579
         },
         {
           "current": "\t\tawait stat(join(root, programPath.replace(/^\\/+/, \"\")));\n",
           "previous": "\t\tawait stat(join(root, program.replace(/^\\/+/, \"\")));\n",
-          "start": 39582
+          "start": 39639
         },
         {
           "current": "\t\tfail(\"component-engine-cache-incomplete\", \"Docker Nix closure cache does not contain the engine program\", { details: { root, program: programPath, cause: error.message } });\n",
           "previous": "\t\tfail(\"component-engine-cache-incomplete\", \"Docker Nix closure cache does not contain the component engine program\", { details: { root, program, cause: error.message } });\n",
-          "start": 39660
+          "start": 39717
         },
         {
           "current": "\treturn Object.freeze({ physicalStore, program: programPath, storePath });\n",
           "previous": "\treturn Object.freeze({ physicalStore, program, storePath });\n",
-          "start": 39839
+          "start": 39896
         },
         {
           "current": " * @param root0.engineOutput - Flake output to run, from the closed set of engine outputs.\n",
           "previous": "",
-          "start": 40792
+          "start": 40849
         },
         {
           "current": "\t, engineOutput = \"component-build-engine\"\n",
           "previous": "",
-          "start": 41037
+          "start": 41094
         },
         {
           "current": "\tif(!Object.hasOwn(engineOutputs, engineOutput)) fail(\"invalid-engine-output\", `Unknown engine output ${engineOutput}`);\n",
           "previous": "",
-          "start": 41088
+          "start": 41145
+        },
+        {
+          "current": "\tconst mounts = [\n\t\t\"--mount\"\n\t\t, `type=bind,source=${resolve(engineRoot)},target=/workspace/engine,readonly`\n\t\t, \"--mount\"\n\t\t, `type=bind,source=${resolve(inputRoot)},target=/workspace/component,readonly`\n\t\t, \"--mount\"\n\t\t, `type=bind,source=${resolve(dirname(requestPath))},target=/workspace/request,readonly`\n\t\t, \"--mount\"\n\t\t, `type=bind,source=${resolve(dirname(outputRoot))},target=/workspace/output`\n\t];\n\tconst requestEnvironment = [\n\t\t\"--env\", `LEAN_BRIDGE_REQUEST=/workspace/request/${basename(requestPath)}`\n\t\t, \"--env\", `LEAN_BRIDGE_OUTPUT=/workspace/output/${basename(outputRoot)}`\n\t];\n\tconst ownerEnvironment = [\n\t\t\"--env\"\n\t\t, `LEAN_BRIDGE_OUTPUT_UID=${typeof process.getuid === \"function\" ? process.getuid() : 0}`\n\t\t, \"--env\"\n\t\t, `LEAN_BRIDGE_OUTPUT_GID=${typeof process.getgid === \"function\" ? process.getgid() : 0}`\n\t];\n\t// A pinned image of this exact engine holds the built engine, so the run needs neither the\n\t// builder image, a Nix closure, nor the network. The digest makes Docker verify every byte.\n\tconst prebuilt = await selectEngineImage({ engineRoot, engineOutput, environment });\n\tif(prebuilt !== null)\n\t{\n\t\tconst paths = [engineRoot, inputRoot, dirname(requestPath), dirname(outputRoot)];\n\t\tif(paths.some(path => path.includes(\",\"))) fail(\"unsupported-docker-mount-path\", \"Docker build paths cannot contain commas\");\n\t\tawait mkdir(dirname(outputRoot), { recursive: true });\n\t\tawait captureComponentEngine(runner, {\n\t\t\tcommand: selection.command\n\t\t\t, args: [\n\t\t\t\t\"run\", \"--rm\", \"--pull\", \"missing\"\n\t\t\t\t, \"--platform\", builder.manifest.platform, \"--network\", \"none\"\n\t\t\t\t, ...mounts, ...requestEnvironment, ...ownerEnvironment\n\t\t\t\t, prebuilt.reference, \"component\"\n\t\t\t]\n\t\t\t, cwd: resolve(engineRoot)\n\t\t\t, timeoutMs: 60 * 60 * 1000\n\t\t});\n\t\treturn;\n\t}\n",
+          "previous": "",
+          "start": 41545
         },
         {
           "current": "\tconst closureCache = await prepareDockerNixClosureCache({ engineRoot, selection, runner, environment, cache, engineOutput });\n",
           "previous": "\tconst closureCache = await prepareDockerNixClosureCache({ engineRoot, selection, runner, environment, cache });\n",
-          "start": 41976
+          "start": 43808
         },
         {
-          "current": "\t\t\t// Only a non-default engine is named, so component engine runs keep their exact arguments.\n\t\t\t, ...(engineOutput === \"component-build-engine\" ? [] : [\"--env\", `LEAN_BRIDGE_ENGINE_OUTPUT=${engineOutput}`])\n",
-          "previous": "",
-          "start": 43380
+          "current": "\t\t\t, ...mounts\n",
+          "previous": "\t\t\t, \"--mount\"\n\t\t\t, `type=bind,source=${resolve(engineRoot)},target=/workspace/engine,readonly`\n\t\t\t, \"--mount\"\n\t\t\t, `type=bind,source=${resolve(inputRoot)},target=/workspace/component,readonly`\n\t\t\t, \"--mount\"\n\t\t\t, `type=bind,source=${resolve(dirname(requestPath))},target=/workspace/request,readonly`\n\t\t\t, \"--mount\"\n\t\t\t, `type=bind,source=${resolve(dirname(outputRoot))},target=/workspace/output`\n",
+          "start": 44427
+        },
+        {
+          "current": "\t\t\t, ...requestEnvironment\n",
+          "previous": "\t\t\t, \"--env\", `LEAN_BRIDGE_REQUEST=/workspace/request/${basename(requestPath)}`\n\t\t\t, \"--env\", `LEAN_BRIDGE_OUTPUT=/workspace/output/${basename(outputRoot)}`\n",
+          "start": 44570
+        },
+        {
+          "current": "\t\t\t// Only a non-default engine is named, so component engine runs keep their exact arguments.\n\t\t\t, ...(engineOutput === \"component-build-engine\" ? [] : [\"--env\", `LEAN_BRIDGE_ENGINE_OUTPUT=${engineOutput}`])\n\t\t\t, ...ownerEnvironment\n",
+          "previous": "\t\t\t, \"--env\"\n\t\t\t, `LEAN_BRIDGE_OUTPUT_UID=${typeof process.getuid === \"function\" ? process.getuid() : 0}`\n\t\t\t, \"--env\"\n\t\t\t, `LEAN_BRIDGE_OUTPUT_GID=${typeof process.getgid === \"function\" ? process.getgid() : 0}`\n",
+          "start": 44700
         },
         {
           "current": "/**\n * Run one closed request through a locked engine output and move its result into place. The\n * request pins the configuration, the source tree and the Lake snapshot (the project with the\n * dependency sources its lock pins) by hash, and the engine refuses a source that hashes\n * differently. Docker runs the engine through the builder image's closed set of outputs; native\n * Nix runs it directly. Nothing runs on the host.\n *\n * @param root0 - The request, its source, and where the engine writes.\n * @param root0.root - Source project root, mounted read-only.\n * @param root0.engine - Engine root holding the flake.\n * @param root0.output - Absent output directory.\n * @param root0.environment - Environment carrying the backend selection.\n * @param root0.runner - Process runner for the engine.\n * @param root0.signal - Abort signal.\n * @param root0.onProgress - Progress observer.\n * @param root0.kind - Request kind the engine accepts.\n * @param root0.fields - Request fields beyond the source identity, such as targets.\n * @param root0.engineOutput - Flake output to run, from the closed set.\n * @param root0.message - Progress message while the engine builds.\n * @param root0.stage - Writes inputs the request pins into the request directory, which the\n * engine reads read-only.\n */\nconst runLockedEngine = async ({ root, engine, output, environment, runner, signal, onProgress, kind, fields = {}, engineOutput, message, stage = null }) => {\n\tconst inventory = await inspectLeanProject(root, { signal });\n\tconst lakeSnapshot = await prepareLakeDependencySnapshot({ projectRoot: root, includeProject: true, allowMissingLock: true, signal });\n\tconst selectedRunner = signal === undefined ? runner : Object.freeze({ capture: request => runner.capture({ ...request, signal }) });\n\tonProgress?.({ phase: \"backend\", state: \"started\", message: \"Preparing the isolated build environment\" });\n\tconst selection = await detectBuildBackend({ environment, runner: selectedRunner });\n\tonProgress?.({ phase: \"backend\", state: \"completed\", message: \"Isolated build environment ready\" });\n\tawait mkdir(dirname(output), { recursive: true });\n\tconst work = await mkdtemp(join(dirname(output), \".lean-bridge-locked-engine-\"));\n\ttry\n\t{\n\t\tconst requestPath = join(work, \"request\", `${kind.replace(/^lean-bridge-/u, \"\")}.json`);\n\t\tawait mkdir(dirname(requestPath));\n\t\tif(stage) await stage(dirname(requestPath));\n\t\tawait writeFile(requestPath, canonicalJson({\n\t\t\tschemaVersion: 1\n\t\t\t, kind\n\t\t\t, ...fields\n\t\t\t, configurationSha256: inventory.configurationRecord.sha256\n\t\t\t, sourceTreeSha256: inventory.sourceTreeSha256\n\t\t\t, lakeSnapshotSha256: lakeSnapshot.sha256\n\t\t}), { flag: \"wx\" });\n\t\tconst engineResult = join(work, \"output\");\n\t\tonProgress?.({ phase: \"compile\", state: \"started\", message });\n\t\tconst engineRun = {\n\t\t\tengineRoot: engine\n\t\t\t, inputRoot: root\n\t\t\t, requestPath\n\t\t\t, outputRoot: engineResult\n\t\t\t, selection\n\t\t\t, runner: selectedRunner\n\t\t\t, environment\n\t\t\t, engineOutput\n\t\t};\n\t\tif(selection.backend === \"docker\") await runDockerComponentEngine({ ...engineRun, cache: { policy: \"use\", directory: null } });\n\t\telse await runNativeComponentEngine(engineRun);\n\t\tsignal?.throwIfAborted();\n\t\tonProgress?.({ phase: \"compile\", state: \"completed\", message: \"Locked engine build finished\" });\n\t\tawait rename(engineResult, output);\n\t\t// The builder record names the Lake snapshot the request pinned, dependencies included.\n\t\treturn Object.freeze({ backend: selection.backend === \"docker\" ? \"docker-nix\" : \"native-nix\", lakeSnapshotSha256: lakeSnapshot.sha256 });\n\t}\n\tfinally\n\t{ await rm(work, { recursive: true, force: true }); }\n};\n\n/**\n * Build native packages in the smallest native engine output that covers the targets.\n *\n * @param root0 - Build request.\n * @param root0.root - Source project root.\n * @param root0.engine - Engine root holding the flake.\n * @param root0.outputRoot - Absent output directory, or null for the default.\n * @param root0.environment - Environment carrying the backend selection.\n * @param root0.runner - Process runner for the engine.\n * @param root0.targets - Native targets, each one the engine builds.\n * @param root0.signal - Abort signal.\n * @param root0.onProgress - Progress observer.\n */\nconst buildNativeProjectInEngine = async ({ root, engine, outputRoot, environment, runner, targets, signal, onProgress }) => {\n\tif(targets.some(target => !nativeEngineTargets.includes(target)))\n\t\tfail(\"isolated-build-unavailable\", `The native engine does not build ${targets.filter(target => !nativeEngineTargets.includes(target)).join(\", \")}`);\n\t// A request the engine would refuse, such as reviewed inputs or invalid settings, stops here\n\t// with the same code, before any Docker or Nix probe.\n\tawait preflightNativeProject({ projectRoot: root, targets, signal });\n\tconst output = await assertOutputIsAbsent({\n\t\tprojectRoot: root\n\t\t, outputRoot: outputRoot ?? join(root, targets.length === 1 && targets[0] === \"cpan\" ? \"build/lean-bridge-perl\" : \"build/lean-bridge-native\")\n\t});\n\tconst { backend, lakeSnapshotSha256 } = await runLockedEngine({\n\t\troot\n\t\t, engine\n\t\t, output\n\t\t, environment\n\t\t, runner\n\t\t, signal\n\t\t, onProgress\n\t\t, kind: \"lean-bridge-native-build-request\"\n\t\t, fields: { targets }\n\t\t, engineOutput: nativeEngineOutputFor(targets)\n\t\t, message: \"Building native packages in the locked engine\"\n\t});\n\tconst manifest = JSON.parse(await readFile(join(output, \"native-release.json\"), \"utf8\"));\n\treturn Object.freeze({ schemaVersion: 1, project: root, output, targets, ...manifest, backend, lakeSnapshotSha256 });\n};\n\n// Release manifests the npm effects build writes, one per profile.\nconst npmEffectsManifests = [\n\t\"javascript-wasm-io-release.json\"\n\t, \"javascript-wasm-host-release.json\"\n\t, \"javascript-wasm-task-release.json\"\n\t, \"php-wasm-host-release.json\"\n\t, \"php-wasm-task-release.json\"\n];\n\n// npm packages with synchronous IO, host imports, tasks, or async iterators build on the effects\n// route and embed the shared JavaScript runtime; everything else is a component package.\nconst npmEffectsConfiguration = configuration => Boolean(configuration.taskExports?.length || configuration.asyncIterators?.length\n\t|| configuration.hostImports || Object.hasOwn(configuration, \"nativeEffects\"));\n\n/**\n * Whether an npm build of this project takes the effects route. A configuration that cannot be\n * read answers false, so the build itself reports the problem.\n *\n * @param root0 - Project to inspect.\n * @param root0.projectRoot - Lean project root.\n * @param root0.signal - Abort signal.\n */\nexport const selectsNpmEffects = async ({ projectRoot, signal = undefined }) => {\n\tconst record = await readExportConfiguration(projectRoot, { signal }).catch(() => {\n\t\tsignal?.throwIfAborted();\n\t\treturn null;\n\t});\n\treturn record !== null && npmEffectsConfiguration(record.configuration);\n};\n\n/**\n * Build a package with synchronous IO, host imports, tasks or async iterators in the locked npm\n * effects engine: an npm package, or a PHP-Wasm package of class bindings over the same\n * JavaScript-Wasm runtime. The engine builds both with one toolchain and threaded SDK.\n *\n * @param root0 - Build request.\n * @param root0.target - The package target: \"npm\", or \"php-wasm\" for PHP class bindings.\n * @param root0.root - Source project root.\n * @param root0.engine - Engine root holding the flake.\n * @param root0.outputRoot - Absent output directory, or null for the default.\n * @param root0.environment - Environment carrying the backend selection.\n * @param root0.runner - Process runner for the engine.\n * @param root0.signal - Abort signal.\n * @param root0.onProgress - Progress observer.\n */\nconst buildNpmEffectsInEngine = async ({ root, engine, outputRoot, environment, runner, signal, onProgress, target = \"npm\" }) => {\n\tconst output = await assertOutputIsAbsent({ projectRoot: root, outputRoot: outputRoot ?? join(root, \"build/lean-bridge-release\") });\n\t// The shared runtime the package embeds is the installed CLI's prepared runtime, not something\n\t// the engine compiles. It goes in beside the request, pinned by hash.\n\tconst runtimeRoot = await resolveComponentRuntimeRoot({ engineRoot: engine, environment });\n\tconst runtime = {\n\t\tmainModuleSha256: await fileSha256(join(runtimeRoot, \"main.mjs\"))\n\t\t, mainWasmSha256: await fileSha256(join(runtimeRoot, \"main.wasm\"))\n\t};\n\tconst { backend, lakeSnapshotSha256 } = await runLockedEngine({\n\t\troot\n\t\t, engine\n\t\t, output\n\t\t, environment\n\t\t, runner\n\t\t, signal\n\t\t, onProgress\n\t\t, kind: \"lean-bridge-npm-effects-build-request\"\n\t\t, fields: { runtime, target }\n\t\t, engineOutput: \"npm-effects-build-engine\"\n\t\t, message: `Building the ${target === \"npm\" ? \"npm\" : \"PHP-Wasm\"} package in the locked engine`\n\t\t, stage: async directory => {\n\t\t\tawait mkdir(join(directory, \"runtime\"));\n\t\t\tfor(const name of [\"main.mjs\", \"main.wasm\"]) await copyFile(join(runtimeRoot, name), join(directory, \"runtime\", name));\n\t\t}\n\t});\n\tconst present = [];\n\tfor(const name of npmEffectsManifests)\n\t\tif(await stat(join(output, name)).catch(error => { if(error.code === \"ENOENT\") return null; throw error; })) present.push(name);\n\tif(present.length !== 1) fail(\"invalid-engine-output\", \"The npm effects engine must write exactly one release manifest\");\n\tconst manifest = JSON.parse(await readFile(join(output, present[0]), \"utf8\"));\n\t// The runtime is an input the engine did not build; the gate records it for both builds.\n\treturn Object.freeze({ ...manifest, output, targets: [target], backend, lakeSnapshotSha256, sharedRuntime: Object.freeze(runtime) });\n};\n\n/**\n * Build an ordinary or owned PHP-Wasm package in the locked PHP-Wasm engine. The compiler inputs\n * (the prebuilt runtime and configured PHP headers) are the ones the installed CLI ships, or\n * LEAN_BRIDGE_PHP_INPUTS; they go in beside the request, pinned by identity.\n *\n * @param root0 - Build request.\n * @param root0.root - Source project root.\n * @param root0.engine - Engine root holding the flake.\n * @param root0.outputRoot - Absent output directory, or null for the default.\n * @param root0.environment - Environment carrying the backend selection.\n * @param root0.runner - Process runner for the engine.\n * @param root0.signal - Abort signal.\n * @param root0.onProgress - Progress observer.\n */\nconst buildPhpWasmInEngine = async ({ root, engine, outputRoot, environment, runner, signal, onProgress }) => {\n\tconst raw = [\"LEAN_BRIDGE_PHP_SOURCE\", \"LEAN_BRIDGE_PHP_COPIED_RUNTIME\", \"LEAN_BRIDGE_PHP_LEAN_RUNTIME\"].filter(name => environment[name] !== undefined);\n\tif(raw.length)\n\t\tfail(\"isolated-build-unavailable\", `An isolated PHP-Wasm build uses prepared compiler inputs, not ${raw.join(\", \")}`, {\n\t\t\thint: \"Unset them, or set LEAN_BRIDGE_PHP_INPUTS to prepared PHP-Wasm compiler inputs.\"\n\t\t});\n\tconst inputsRoot = environment.LEAN_BRIDGE_PHP_INPUTS ?? join(engine, \"runtime/php-wasm\");\n\tconst inputs = await readVerifiedPhpWasmCompilerInputs(inputsRoot, { signal }).catch(error => {\n\t\tsignal?.throwIfAborted();\n\t\tfail(\"php-wasm-toolchain-unavailable\", `The PHP-Wasm compiler inputs are unavailable: ${error.message}`, {\n\t\t\thint: \"Use a Lean Bridge CLI that includes PHP-Wasm compiler inputs, or set LEAN_BRIDGE_PHP_INPUTS to them.\"\n\t\t});\n\t});\n\tconst output = await assertOutputIsAbsent({ projectRoot: root, outputRoot: outputRoot ?? join(root, \"build/lean-bridge-php-wasm\") });\n\tconst { backend, lakeSnapshotSha256 } = await runLockedEngine({\n\t\troot\n\t\t, engine\n\t\t, output\n\t\t, environment\n\t\t, runner\n\t\t, signal\n\t\t, onProgress\n\t\t, kind: \"lean-bridge-php-wasm-build-request\"\n\t\t, fields: { phpWasmInputs: { identity: inputs.identity } }\n\t\t, engineOutput: \"php-wasm-build-engine\"\n\t\t, message: \"Building the PHP-Wasm package in the locked engine\"\n\t\t, stage: async directory => {\n\t\t\tfor(const [path, bytes] of inputs.files)\n\t\t\t{\n\t\t\t\tawait mkdir(dirname(join(directory, \"php-wasm-inputs\", path)), { recursive: true });\n\t\t\t\tawait writeFile(join(directory, \"php-wasm-inputs\", path), bytes, { flag: \"wx\" });\n\t\t\t}\n\t\t}\n\t});\n\tconst manifest = JSON.parse(await readFile(join(output, \"php-wasm-release.json\"), \"utf8\"));\n\t// The compiler inputs are an input the engine did not build; the gate records them.\n\treturn Object.freeze({ ...manifest, output, targets: [\"php-wasm\"], backend, lakeSnapshotSha256, phpWasmInputs: Object.freeze({ identity: inputs.identity }) });\n};\n\n",
           "previous": "",
-          "start": 59572
+          "start": 60705
         },
         {
           "current": " * @param root0.recordIdentity - Whether to write the builder identity beside the receipt. A combined\n * build turns it off for its inner npm build, whose output it absorbs.\n",
           "previous": "",
-          "start": 72930
+          "start": 74063
         },
         {
           "current": "\t, recordIdentity = true\n",
           "previous": "",
-          "start": 73422
+          "start": 74555
         },
         {
           "current": "\t// An unknown name stops here, before it can fall through to a route meant for other targets.\n\tconst unknownTargets = normalized.filter(target => ![\"npm\", \"php-wasm\", ...nativeBuildTargets].includes(target));\n\tif(unknownTargets.length) fail(\"invalid-package-targets\", `Unknown build targets: ${unknownTargets.join(\", \")}`);\n",
           "previous": "",
-          "start": 74071
+          "start": 75204
         },
         {
           "current": "\tconst sourceC = root !== engine && targets.some(target => nativeBuildTargets.filter(native => native !== \"cpan\").includes(target));\n",
           "previous": "\tconst sourceC = root !== engine && targets.some(target => [\"c\", \"cpp\", \"nuget\", \"maven\", \"rubygems\", \"wit-wasi\", \"pypi\", \"cargo\", \"php-native\"].includes(target));\n",
-          "start": 75308
+          "start": 76441
         },
         {
           "current": "\t\tif(npmEffectsConfiguration(record.configuration))\n",
           "previous": "\t\tif(threaded || record.configuration.hostImports || Object.hasOwn(record.configuration, \"nativeEffects\"))\n",
-          "start": 76311
+          "start": 77444
         },
         {
           "current": "\t\t\tconst policy = resolveBuildPolicy({ environment, routes: [\"npm-effects\"], targets: normalized });\n\t\t\tconst prepared = await prepareBuilderRecord({ policy, targets: normalized, environment, runner, project: root, engine, signal });\n\t\t\tconst result = policy.mode === \"isolated\"\n\t\t\t\t? await buildNpmEffectsInEngine({ root, engine, outputRoot, environment, runner, signal, onProgress })\n\t\t\t\t: await buildJavaScriptIOProject({projectRoot: root, engineRoot: engine, outputRoot, environment, runner, cache, signal, onProgress, lakeSnapshot, record,threaded, policy});\n\t\t\treturn recordIdentity ? recordBuilder({ result, policy, routes: policy.routes, prepared, lakeSnapshot, environment, signal }) : result;\n",
           "previous": "\t\t\treturn buildJavaScriptIOProject({projectRoot: root, engineRoot: engine, outputRoot, environment, runner, cache, signal, onProgress, lakeSnapshot, record,threaded});\n",
-          "start": 76514
+          "start": 77647
         },
         {
           "current": "\t// One decision for the whole request, before anything compiles. A combined set\n\t// builds in one mode: every member must support it.\n\tconst nativeSelected = normalized.filter(target => nativeBuildTargets.includes(target));\n\tconst nativeRoute = nativeSelected.every(target => nativeEngineTargets.includes(target)) ? \"native-engine\" : \"native\";\n\tconst routes = !mixed ? [ownedNpm ? \"owned-npm\" : root === engine ? \"universal-fixture\" : \"primitive-npm\"]\n\t\t: [...(nativeSelected.length ? [nativeRoute] : [])\n\t\t\t, ...(phpWasm ? [\"php-wasm\"] : [])\n\t\t\t, ...(normalized.includes(\"npm\") ? [ownedNpm ? \"owned-npm\" : \"primitive-npm\"] : [])\n\t\t\t, ...((normalized.includes(\"npm\") || phpWasm) && normalized.length > 1 ? [\"combined\"] : [])];\n\t// Tool-free input checks come before the backend decision: a request that cannot build anywhere,\n\t// such as reviewed inputs its targets do not accept, says so instead of naming a backend.\n\tif(mixed)\n\t\tawait preflightReview(root, signal, normalized.every(target => [\"c\", \"cpp\", \"cargo\", \"pypi\", \"rubygems\", \"nuget\", \"maven\", \"cpan\", \"php-native\", \"php-wasm\", \"wit-wasi\", ...(ownedNpm ? [\"npm\"] : [])].includes(target)));\n\tconst policy = resolveBuildPolicy({ environment, routes, targets: normalized });\n\tconst prepared = await prepareBuilderRecord({ policy, targets: normalized, environment, runner, project: root, engine, signal });\n\tconst recordedRoutes = policy.routes.filter(route => route !== \"combined\");\n\tconst finish = async pending => recordIdentity\n\t\t? recordBuilder({ result: await pending, policy, routes: recordedRoutes, prepared, lakeSnapshot, environment, signal }) : pending;\n",
           "previous": "",
-          "start": 77297
+          "start": 78430
         },
         {
           "current": "\t\t\tconst effects = record.configuration.taskExports?.length || record.configuration.asyncIterators?.length || record.configuration.hostImports;\n\t\t\t// Tasks and host imports make PHP class bindings over the JavaScript-Wasm runtime, so they\n\t\t\t// build with the npm effects engine's toolchain and threaded SDK.\n\t\t\t// The builder record names the route the build took: the npm effects engine.\n\t\t\tif(policy.mode === \"isolated\" && effects)\n\t\t\t{\n\t\t\t\tconst built = buildNpmEffectsInEngine({ root, engine, outputRoot, environment, runner, signal, onProgress, target: \"php-wasm\" });\n\t\t\t\tif(!recordIdentity) return built;\n\t\t\t\treturn recordBuilder({ result: await built, policy, routes: [\"npm-effects\"], prepared, lakeSnapshot, environment, signal });\n\t\t\t}\n\t\t\tif(policy.mode === \"isolated\")\n\t\t\t\treturn finish(buildPhpWasmInEngine({ root, engine, outputRoot, environment, runner, signal, onProgress }));\n",
           "previous": "",
-          "start": 79183
+          "start": 80316
         },
         {
           "current": "\t\t\t\treturn finish(buildJavaScriptIOProject({projectRoot: root,engineRoot: engine,outputRoot,environment,runner,cache,signal,onProgress,lakeSnapshot,record,threaded: true,phpWasm: true,policy}));\n",
           "previous": "\t\t\t\treturn buildJavaScriptIOProject({projectRoot: root,engineRoot: engine,outputRoot,environment,runner,cache,signal,onProgress,lakeSnapshot,record,threaded: true,phpWasm: true});\n",
-          "start": 80170
+          "start": 81303
         },
         {
           "current": "\t\t\t\treturn finish(buildJavaScriptIOProject({projectRoot: root,engineRoot: engine,outputRoot,environment,runner,cache,signal,onProgress,lakeSnapshot,record,threaded: false,phpWasm: true,policy}));\n\t\t\treturn finish(buildPhpWasmProject({ projectRoot: root, engineRoot: engine, outputRoot, environment, signal, onProgress, lakeSnapshot }));\n",
           "previous": "\t\t\t\treturn buildJavaScriptIOProject({projectRoot: root,engineRoot: engine,outputRoot,environment,runner,cache,signal,onProgress,lakeSnapshot,record,threaded: false,phpWasm: true});\n\t\t\treturn buildPhpWasmProject({ projectRoot: root, engineRoot: engine, outputRoot, environment, signal, onProgress, lakeSnapshot });\n",
-          "start": 80405
+          "start": 81538
         },
         {
           "current": "",
           "previous": "\t\tif(normalized.includes(\"npm\") || phpWasm)\n\t\t\tawait preflightReview(root, signal, normalized.every(target => [\"c\", \"cpp\", \"cargo\", \"pypi\", \"rubygems\", \"nuget\", \"maven\", \"cpan\", \"php-native\", \"php-wasm\", \"wit-wasi\", ...(ownedNpm ? [\"npm\"] : [])].includes(target)));\n",
-          "start": 80746
+          "start": 81879
         },
         {
           "current": "\t\t\treturn finish(policy.mode === \"isolated\"\n\t\t\t\t? buildNativeProjectInEngine({ root, engine, outputRoot, environment, runner, cache, targets: normalized, signal, onProgress })\n\t\t\t\t: buildNativeProject({ projectRoot: root, outputRoot, environment, targets: normalized, signal, onProgress, lakeSnapshot }));\n\t\t// An isolated combined set builds its native members in the locked native engine.\n\t\tconst isolatedNative = options => buildNativeProjectInEngine({\n\t\t\troot\n\t\t\t, engine\n\t\t\t, outputRoot: options.outputRoot\n\t\t\t, environment\n\t\t\t, runner\n\t\t\t, cache\n\t\t\t, targets: options.targets\n\t\t\t, signal\n\t\t\t, onProgress\n\t\t});\n\t\treturn finish(buildMultiProfileProject({ projectRoot: root, engineRoot: engine\n",
           "previous": "\t\t\treturn buildNativeProject({ projectRoot: root, outputRoot, environment, targets: normalized, signal, onProgress, lakeSnapshot });\n\t\treturn buildMultiProfileProject({ projectRoot: root, engineRoot: engine\n",
-          "start": 80792
+          "start": 81925
         },
         {
           "current": "\t\t\t, buildWasm: options => buildCanonicalProject({ ...options, recordIdentity: false })\n\t\t\t, ...(policy.mode === \"isolated\" ? {\n\t\t\t\tbuildNative: isolatedNative\n\t\t\t\t, buildPhpWasm: options => buildPhpWasmInEngine({ root, engine, outputRoot: options.outputRoot, environment, runner, signal, onProgress })\n\t\t\t} : {}) }));\n",
           "previous": "\t\t\t, buildWasm: buildCanonicalProject });\n",
-          "start": 81738
+          "start": 82871
         },
         {
           "current": "\t\treturn finish(buildOwnedJavaScriptProject({ projectRoot: root, engineRoot: engine, outputRoot, environment, runner, cache, signal, onProgress, lakeSnapshot, policy }));\n",
           "previous": "\t\treturn buildOwnedJavaScriptProject({ projectRoot: root, engineRoot: engine, outputRoot, environment, runner, cache, signal, onProgress, lakeSnapshot });\n",
-          "start": 82216
+          "start": 83349
         },
         {
           "current": "\t\treturn finish(buildPlainComponentProject({\n",
           "previous": "\t\treturn buildPlainComponentProject({\n",
-          "start": 84232
+          "start": 85365
         },
         {
           "current": "\t\t}));\n",
           "previous": "\t\t});\n",
-          "start": 84452
+          "start": 85585
         },
         {
           "current": "\t\treturn finish(Object.freeze({\n",
           "previous": "\t\treturn Object.freeze({\n",
-          "start": 86087
+          "start": 87220
         },
         {
           "current": "\t\t}));\n",
           "previous": "\t\t});\n",
-          "start": 86817
+          "start": 87950
         }
       ],
       "path": "src/build/canonical-build.mjs",
