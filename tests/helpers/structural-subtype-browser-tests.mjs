@@ -67,7 +67,8 @@ test("the copied browser wrapper delegates to the structural corpus instead of m
 	await saveLakeFile(directory, "check.mjs", await readFile("tests/fixtures/structural-subtype-consumers/javascript.mjs"));
 	const { executeCorpus } = await import(pathToFileURL(join(directory, "javascript.mjs")).href);
 	assert.throws(() => executeCorpus({ module: "other" }, {}), /Wrong structural Subtype package/u);
-	assert.throws(() => executeCorpus({ module: "structuralsubtypes" }, new Proxy({}, { get: () => () => { throw new Error("actual public call"); } })), /actual public call/u);
+	assert.throws(() => executeCorpus({ module: "structuralsubtypes" }, {}), /Unknown structural Subtype route/u);
+	assert.throws(() => executeCorpus({ module: "structuralsubtypes", route: "ordinary" }, new Proxy({}, { get: () => () => { throw new Error("actual public call"); } })), /actual public call/u);
 	assert.ok(structuralSubtypeBrowserPackage.includes('import("structuralsubtypes")'));
 	assert.doesNotMatch(structuralSubtypeBrowserPackage, /runtime\.call|raw:/u);
 });

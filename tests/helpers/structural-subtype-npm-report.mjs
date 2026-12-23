@@ -11,6 +11,18 @@ import { validateComponentPackageReceipt } from "../../src/release/component-pac
 import { moduleAtProducer } from "./producer-module.mjs";
 
 const digest = value => assert.match(value, /^[a-f0-9]{64}$/u);
+// These three archived callers predate route-specific parameter checks. Select
+// the format from Git, never from the report or the supplied request.
+const legacyCallers = new Set([
+	"06f9491f7380506507fccd045611c28344a3f77037c21f6c2aa81662b2e4f139" // ec5902f
+	, "533f53ed0d489c48b2fe5ac67dbb59ef4873f1e44252c5c7918982cd3d3832a3" // 8a114ef
+	, "b3cb460391e0b65f23a6b59b73beacd9643e33821345ffd730d82d7050c9c632" // 6080ad6
+]);
+/**
+ * @param original - Read a fixture from the authenticated producer commit.
+ */
+export const usesLegacyStructuralCaller = original =>
+	legacyCallers.has(sha256(original("tests/fixtures/structural-subtype-consumers/javascript.mjs")));
 const buildPaths = ["binding/binding-ir.json", "locks/compiler-adapters.json", "locks/component-build-plan.json", "metadata/provenance.json", "component-package-receipt.json", "StructuralSubtypes.lean"];
 export const structuralSubtypeNpmRecordPaths = Object.freeze([
 	"report.json", "configuration.json", "expected.binding-ir.json", "install.json"
@@ -99,7 +111,8 @@ export const checkStructuralSubtypeNpmReport = async (read, { route, producerCom
 		for(const key of ["compilationPlanSha256", "componentArtifactManifestSha256", "linkManifestSha256", "targetCManifestSha256"]) digest(provenance[key]);
 	}
 	for(const path of buildPaths) assert.deepEqual(await read(`build-0/${path}`), await read(`build-1/${path}`));
-	const caller = 'import * as api from "structuralsubtypes";\nimport {checkStructuralSubtypes} from "./check.mjs";\nconsole.log(JSON.stringify(checkStructuralSubtypes(api)));\n';
+	const args = usesLegacyStructuralCaller(original) ? "api" : `api, "${route}"`;
+	const caller = `import * as api from "structuralsubtypes";\nimport {checkStructuralSubtypes} from "./check.mjs";\nconsole.log(JSON.stringify(checkStructuralSubtypes(${args})));\n`;
 	assert.equal((await read("index.mjs")).toString(), caller); assert.equal(report.consumerSha256, sha256(caller));
 	for(const [record, source] of [["check.mjs", "javascript.mjs"], ["index.mts", "index.mts"]])
 		assert.deepEqual(await read(record), original(`tests/fixtures/structural-subtype-consumers/${source}`));

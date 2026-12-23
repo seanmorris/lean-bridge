@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { hashBindingIr } from "../../src/binding-ir/canonical.mjs";
-import { checkStructuralSubtypeNpmReport, structuralSubtypeNpmRecordPaths } from "./structural-subtype-npm-report.mjs";
+import { checkStructuralSubtypeNpmReport, structuralSubtypeNpmRecordPaths, usesLegacyStructuralCaller } from "./structural-subtype-npm-report.mjs";
 import { structuralSubtypeBrowserPackage, structuralSubtypeBrowserProfiles, validateStructuralSubtypeBrowserPhases } from "./structural-subtype-browser-fixture.mjs";
 
 const exactKeys = (value, keys) => assert.deepEqual(Object.keys(value).sort(), [...keys].sort());
@@ -45,7 +45,9 @@ const inputs = async (item, npm, read, json, original) => {
 		assert.deepEqual(item.inputs[name], { bytes: bytes.length, sha256: sha256(bytes) });
 	}
 	assert.equal((await read(prefix + "package.mjs")).toString(), structuralSubtypeBrowserPackage);
-	assert.deepEqual(await json(prefix + "request.json"), { module: "structuralsubtypes", profile });
+	const request = { module: "structuralsubtypes", profile };
+	if(!usesLegacyStructuralCaller(original)) request.route = item.route;
+	assert.deepEqual(await json(prefix + "request.json"), request);
 	assert.equal((await read(prefix + "index.html")).toString(), `<!doctype html><meta charset="utf-8"><title>Installed corpus</title><div id="root"><button id="rerun">Run again</button><button id="stop">Stop worker</button><pre id="result" data-status="loading"></pre></div><script type="module" src="./${entry}.mjs"></script>\n`);
 	const originalBytes = original;
 	const originals = [

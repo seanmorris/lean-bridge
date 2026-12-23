@@ -13,5 +13,5 @@ import { checkStructuralSubtypes } from "./check.mjs";
  */
 export const executeCorpus = (request, api) => {
 	if(request.module !== "structuralsubtypes") throw new Error("Wrong structural Subtype package");
-	return { module: request.module, ...checkStructuralSubtypes(api) };
+	return { module: request.module, ...checkStructuralSubtypes(api, request.route) };
 };

@@ -65,7 +65,7 @@ export const checkStructuralSubtypeBrowsers = async ({ directory, handoff, recei
 			}
 		};
 		await verifyInstalled();
-		await saveLakeFile(root, "request.json", canonicalJson({ module: "structuralsubtypes", profile }));
+		await saveLakeFile(root, "request.json", canonicalJson({ module: "structuralsubtypes", profile, route }));
 		await saveLakeFile(root, "javascript.mjs", await readFile(join(fixture, "browser.mjs")));
 		await saveLakeFile(root, "check.mjs", await readFile(join(fixture, "javascript.mjs")));
 		const observations = [], inputs = {};

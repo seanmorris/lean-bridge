@@ -108,7 +108,7 @@ for(const route of routes) test(`installed npm structural Subtypes reproduce and
 		, join(handoff, receipt.package.archive)];
 	const install = await runCopied(process.execPath, installArgs, consumer, clean(consumer));
 	await saveLakeFile(output, "install.json", canonicalJson(install));
-	const script = `import * as api from "${structuralSubtypeName}";\nimport {checkStructuralSubtypes} from "./check.mjs";\nconsole.log(JSON.stringify(checkStructuralSubtypes(api)));\n`;
+	const script = `import * as api from "${structuralSubtypeName}";\nimport {checkStructuralSubtypes} from "./check.mjs";\nconsole.log(JSON.stringify(checkStructuralSubtypes(api, ${JSON.stringify(route)})));\n`;
 	const corpus = await readFile("tests/fixtures/structural-subtype-consumers/javascript.mjs");
 	const typescript = await readFile("tests/fixtures/structural-subtype-consumers/index.mts");
 	for(const [path, source] of [["index.mjs", script], ["check.mjs", corpus], ["index.mts", typescript]])
