@@ -32,9 +32,9 @@ const configurationSources = Object.freeze({
 
 // One line saying what the builder record claims and how far it can be believed.
 const builderLine = builder => {
-	if(!builder) return "unknown (not reported)";
+	// verify reports no claim for a handoff without a record.
+	if(!builder || builder.status === "absent") return "unknown (this handoff has no builder-identity.json)";
 	if(builder.status === "valid") return `${builder.claim}, as claimed by builder-identity.json (a claim, not proof)`;
-	if(builder.status === "absent") return "unknown (this handoff has no builder-identity.json)";
 	return `unknown (builder-identity.json is ${builder.status}: ${builder.diagnostics.join("; ")})`;
 };
 

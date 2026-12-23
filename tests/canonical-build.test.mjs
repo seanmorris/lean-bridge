@@ -643,6 +643,13 @@ test("a host build names its tools before compiling and stops when one is missin
       , error => error.code === "host-tool-unavailable" && /absent-perl/.test(error.message));
     assert.ok(calls.includes(`${await realpath(tool)} --version`), "each listed Perl is queried in turn");
     await assert.rejects(cpan("perl"), error => error.code === "invalid-perl-selection");
+    // Without a Lean prefix the build looks for lean on its PATH, and names it when it is missing.
+    calls.length = 0;
+    const withoutPrefix = { ...withCc };
+    delete withoutPrefix.LEAN_BRIDGE_LEAN_PREFIX;
+    await assert.rejects(buildCanonicalProject({ projectRoot: project, outputRoot: output, runner, environment: withoutPrefix, targets: ["c"] }),
+      error => error.code === "host-tool-unavailable" && /needs lean,/.test(error.message));
+    assert.deepEqual(calls, [], "nothing ran before lean was found");
 } finally
 {
     await rm(scratch, { recursive: true, force: true });

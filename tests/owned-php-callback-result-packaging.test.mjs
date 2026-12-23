@@ -46,8 +46,11 @@ const observedJson = execution => {
  *
  * @param source - Selected process environment.
  */
+// The installed CLI and the in-process reassembly must both build on this host, so the
+// producer environment selects the host backend explicitly; auto would use the locked engine.
 export const ownedPhpCallbackPackageEnvironment = (source = process.env) => ({
-	PATH: "/usr/bin:/bin", LC_ALL: "C", TZ: "UTC"
+	LEAN_BRIDGE_BUILD_BACKEND: "host"
+	, PATH: "/usr/bin:/bin", LC_ALL: "C", TZ: "UTC"
 	, CC: "/usr/bin/cc", CXX: "/usr/bin/c++"
 	, LEAN_BRIDGE_LEAN_PREFIX: resolve(source.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2")
 	, LEAN_BRIDGE_PHP: source.LEAN_BRIDGE_PHP ?? "/usr/bin/php"
