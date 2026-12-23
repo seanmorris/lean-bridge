@@ -35,11 +35,15 @@ export const mutualCheckedRecordNpmSelection = route => {
  * Exact result emitted by the immutable Node and browser caller.
  *
  * @param route - Ordinary or reviewed author route.
+ * @param producerCommit - Pinned archive revision, if replaying original observations.
  */
-export const mutualCheckedRecordNpmExpected = route => {
+export const mutualCheckedRecordNpmExpected = (route, producerCommit) => {
 	assert.ok(mutualCheckedRecordNpmRoutes.includes(route));
 	const parameter = name => `${name}.${route === "reviewed" ? "value0" : "arg0"}`;
 	const argument = parameter("first");
+	// Only host validation names a public binder. Wasm constructor errors use adapter slots.
+	const archived = producerCommit === "c3e8099992d277bdb68e8696de31f4ae8e070ee7";
+	const host = archived || route === "reviewed" ? argument : "first.value";
 	const error = (name, message) => ({ name, message });
 	return {
 		checks: 1358, rejections: 271, calls: 678, snapshots: 678, recoveries: 143
@@ -54,20 +58,20 @@ export const mutualCheckedRecordNpmExpected = route => {
 				, `${parameter("groups")}[0].value.next.value.packet.value was rejected by MutualCheckedRecords.plusOne`)
 			, "echo-group-late-subtype": error("Error"
 				, `${parameter("echoGroups")}[0].value.next.value.packet.value was rejected by MutualCheckedRecords.plusTwo`)
-			, "outer-fin": error("TypeError", `${argument}.mode must be bigint below 3`)
+			, "outer-fin": error("TypeError", `${host}.mode must be bigint below 3`)
 			, "nested-fin": error("TypeError"
-				, `${argument}.next.value.packet.mode must be bigint below 3`)
+				, `${host}.next.value.packet.mode must be bigint below 3`)
 			, "erased-proof": error("TypeError"
-				, `${argument} does not match the declared copied fields`)
+				, `${host} does not match the declared copied fields`)
 			, "missing-field": error("TypeError"
-				, `${argument} does not match the declared copied fields`)
-			, "option-tag": error("TypeError", `${argument}.next must be Option tag`)
+				, `${host} does not match the declared copied fields`)
+			, "option-tag": error("TypeError", `${host}.next must be Option tag`)
 			, "variant-tag": error("TypeError"
-				, `${argument}.next.value must be declared variant constructor`)
+				, `${host}.next.value must be declared variant constructor`)
 			, "missing-active-field": error("TypeError"
-				, `${argument}.next.value does not match the declared copied fields`)
+				, `${host}.next.value does not match the declared copied fields`)
 			, "inactive-field": error("TypeError"
-				, `${argument}.next.value does not match the declared copied fields`)
+				, `${host}.next.value does not match the declared copied fields`)
 			, cycle: error("TypeError", "Cyclic copied value")
 			, depth: error("RangeError", "Component recursive value depth exceeded")
 		}

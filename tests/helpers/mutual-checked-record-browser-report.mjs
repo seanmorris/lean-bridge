@@ -71,7 +71,7 @@ export const checkMutualCheckedRecordBrowserReport = async (
 	assert.equal(npm.independentBuilds, 2);
 	assert.deepEqual(npm.consumerProfiles, ["node-javascript", "node-typescript"]);
 	assert.deepEqual(npm.positions, mutualCheckedRecordNpmPositions);
-	assert.deepEqual(npm.expected, mutualCheckedRecordNpmExpected(route));
+	assert.deepEqual(npm.expected, mutualCheckedRecordNpmExpected(route, producerCommit));
 	assert.deepEqual(npm.configuration, json(await read("configuration.json")));
 	const expectedBinding = json(await read("expected.binding-ir.json"));
 	assert.equal(hashBindingIr(expectedBinding), npm.expectedBindingIrSha256);
@@ -167,10 +167,10 @@ export const checkMutualCheckedRecordBrowserReport = async (
 		assert.deepEqual(report.observations
 			, json(await read(`${prefix}/observations.json`)));
 		validateMutualCheckedRecordBrowserPhases(
-			report.observations, report.profile, mutualCheckedRecordBrowserEngines, route
+			report.observations, report.profile, mutualCheckedRecordBrowserEngines, route, producerCommit
 		);
 		validateMutualCheckedRecordBrowserObservation(
-			report.observation, report.profile, route
+			report.observation, report.profile, route, producerCommit
 		);
 		assert.deepEqual(report.browser.requestedEngines
 			, mutualCheckedRecordBrowserEngines);
@@ -182,7 +182,7 @@ export const checkMutualCheckedRecordBrowserReport = async (
 		{
 			assert.ok(mutualCheckedRecordBrowserEngines.includes(execution.engine));
 			validateMutualCheckedRecordBrowserObservation(
-				execution.observation, report.profile, route
+				execution.observation, report.profile, route, producerCommit
 			);
 			browserVersions[execution.engine] ??= execution.observation.hostVersion;
 			assert.equal(browserVersions[execution.engine]

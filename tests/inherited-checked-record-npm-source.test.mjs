@@ -59,13 +59,13 @@ const checkedTicket = (value, path, choices) => {
 	if(toSpan.hi > word) rejected(path, "mkTicket");
 	return { toSpan, word };
 };
-const checkedStamped = (value, path) => {
+const checkedStamped = (value, path, reviewed) => {
 	const source = exact(value, ["toTicket", "mark"]);
 	const toTicket = checkedTicket(source.toTicket, `${path}.toTicket`, {
 		span: false, word: false, ticket: false
 	});
 	const mark = nat(source.mark);
-	if(mark >= 8n) throw new TypeError(`${path}.mark must be bigint below 8`);
+	if(mark >= 8n) throw new TypeError(reviewed ? "nested.value0.mark must be bigint below 8" : "nested.value.mark must be bigint below 8");
 	if(mark > toTicket.word) rejected(path, "mkStamped");
 	return { toTicket, mark };
 };
@@ -76,7 +76,7 @@ const resultApi = {
 		, mark: 0n
 	})
 };
-const fullApi = {
+const fullApi = reviewed => ({
 	...resultApi
 	, first: value => {
 		const ticket = checkedTicket(value, "first.arg0", {
@@ -99,13 +99,13 @@ const fullApi = {
 		span: true, word: true, ticket: false
 	}).word
 	, nested: value => {
-		const stamped = checkedStamped(value, "nested.arg0");
+		const stamped = checkedStamped(value, "nested.arg0", reviewed);
 		return stamped.toTicket.word + stamped.mark;
 	}
 	, echo: value => checkedTicket(value, "echo.arg0", {
 		span: false, word: true, ticket: true
 	})
-};
+});
 
 test("inherited checked-record npm selections retain both author routes and API modes"
 	, async () => {
@@ -139,9 +139,12 @@ test("the independent npm caller fixes full and result-only behavior and counts"
 	{
 		const selection = inheritedCheckedRecordNpmSelection(route);
 		assert.deepEqual(checkInheritedCheckedRecords(
-			selection.resultOnly ? resultApi : fullApi
-			, { resultOnly: selection.resultOnly }
+			selection.resultOnly ? resultApi : fullApi(selection.reviewed)
+			, { resultOnly: selection.resultOnly, reviewed: selection.reviewed }
 		), inheritedCheckedRecordNpmExpected(route));
+		if(!selection.resultOnly)
+			assert.throws(() => checkInheritedCheckedRecords(fullApi(!selection.reviewed), { reviewed: selection.reviewed })
+				, /nested wrong refusal/u);
 	}
 });
 

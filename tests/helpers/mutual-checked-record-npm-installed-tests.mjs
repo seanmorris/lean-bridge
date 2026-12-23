@@ -188,7 +188,7 @@ for(const route of routes) test(
 			"tests/fixtures/mutual-checked-record-consumers/typescript.mts");
 		const script = "import * as api from \"mutualcheckedrecords\";\n"
 			+ "import {checkMutualCheckedRecords} from \"./check.mjs\";\n"
-			+ "console.log(JSON.stringify(checkMutualCheckedRecords(api)));\n";
+			+ `console.log(JSON.stringify(checkMutualCheckedRecords(api, "${route}")));\n`;
 		for(const [path, source] of [
 			["index.mjs", script], ["check.mjs", corpus], ["index.mts", typescript]
 		]) {

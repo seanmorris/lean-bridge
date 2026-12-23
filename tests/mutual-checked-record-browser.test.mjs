@@ -48,6 +48,15 @@ test("mutual checked-record browser observations close every route and lifecycle
 		{
 			const value = expectedObservation(profile, route);
 			validateMutualCheckedRecordBrowserObservation(value, profile, route);
+			const slot = route === "ordinary" ? "arg0" : "value0";
+			const binder = route === "ordinary" ? "value" : "value0";
+			assert.equal(value.results.failures["outer-subtype"].message
+				, `first.${slot}.value was rejected by MutualCheckedRecords.plusOne`);
+			assert.equal(value.results.failures["outer-fin"].message
+				, `first.${binder}.mode must be bigint below 3`);
+			const wrong = structuredClone(value);
+			wrong.results.failures["outer-fin"].message = "first.arg0.mode must be bigint below 3";
+			assert.throws(() => validateMutualCheckedRecordBrowserObservation(wrong, profile, route));
 			const variants = profile === "browser-react" ? ["production", "strict"] : ["production"];
 			const observations = mutualCheckedRecordBrowserEngines.flatMap(engine =>
 				variants.flatMap(variant => mutualCheckedRecordBrowserPhases(profile)

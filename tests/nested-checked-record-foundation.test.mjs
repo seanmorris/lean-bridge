@@ -106,10 +106,14 @@ test("the installed caller oracle fixes full and result-only behavior and counts
 			|| JSON.stringify(Object.keys(value).sort()) !== JSON.stringify([...fields].sort())) shape();
 		return value;
 	};
+	let reviewed = false;
 	const packet = (value, path, outer, inner, finPath = path) => {
 		const source = exact(value, ["digit", "word"]);
 		if(typeof source.digit !== "bigint" || typeof source.word !== "bigint") shape();
-		if(source.digit < 0n || source.digit >= 10n) throw new TypeError(`${finPath}.digit must be bigint below 10`);
+		const publicPath = reviewed ? finPath.replace(".arg", ".value")
+			: finPath.replace(/^inArray\.arg0/u, "inArray.values")
+				.replace(/^pair\.arg1/u, "pair.right").replace(".arg0", ".value");
+		if(source.digit < 0n || source.digit >= 10n) throw new TypeError(`${publicPath}.digit must be bigint below 10`);
 		const word = inner === "normalize" ? source.word + 1n : source.word > 0n ? source.word
 			: failed(`${path}.word was rejected by NestedCheckedRecords.mkWord`);
 		if(outer === "normalize") return { digit: source.digit, word: source.digit + 1n };
@@ -160,8 +164,12 @@ test("the installed caller oracle fixes full and result-only behavior and counts
 	};
 	assert.deepEqual(checkNestedCheckedRecords(output, { resultOnly: true })
 		, { checks: 4023, rejections: 0, calls: 2006, snapshots: 2006, recoveries: 0 });
-	assert.deepEqual(checkNestedCheckedRecords(full)
-		, { checks: 10077, rejections: 2017, calls: 5037, snapshots: 5037, recoveries: 1000 });
+	for(reviewed of [false, true])
+	{
+		assert.deepEqual(checkNestedCheckedRecords(full, { reviewed })
+			, { checks: 10077, rejections: 2017, calls: 5037, snapshots: 5037, recoveries: 1000 });
+		assert.throws(() => checkNestedCheckedRecords(full, { reviewed: !reviewed }), /first wrong refusal/u);
+	}
 });
 
 test("the installed caller requires exact ordinary and reviewed constructor diagnostics", () => {

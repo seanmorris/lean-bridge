@@ -25,8 +25,9 @@ export const loadApi = () => import("mutualcheckedrecords");
  * @param result - Original browser observation.
  * @param profile - Required browser context.
  * @param route - Ordinary or reviewed author route.
+ * @param producerCommit - Pinned archive producer for historical diagnostics.
  */
-export const validateMutualCheckedRecordBrowserObservation = (result, profile, route) => {
+export const validateMutualCheckedRecordBrowserObservation = (result, profile, route, producerCommit) => {
 	assert.ok(mutualCheckedRecordBrowserProfiles.includes(profile));
 	assert.ok(mutualCheckedRecordNpmRoutes.includes(route));
 	assert.equal(typeof result.hostVersion, "string"); assert.ok(result.hostVersion.length > 0);
@@ -35,7 +36,7 @@ export const validateMutualCheckedRecordBrowserObservation = (result, profile, r
 		, realm: profile === "browser-worker" ? "dedicated-worker" : "window"
 		, results: {
 			module: "mutualcheckedrecords", route
-			, ...mutualCheckedRecordNpmExpected(route)
+			, ...mutualCheckedRecordNpmExpected(route, producerCommit)
 		}
 		, hostVersion: result.hostVersion
 	});
@@ -62,9 +63,10 @@ export const mutualCheckedRecordBrowserPhases = profile => {
  * @param profile - Required browser context.
  * @param engines - Complete ordered browser-engine selection.
  * @param route - Ordinary or reviewed author route.
+ * @param producerCommit - Pinned archive producer for historical diagnostics.
  */
 export const validateMutualCheckedRecordBrowserPhases = (
-	observations, profile, engines, route
+	observations, profile, engines, route, producerCommit
 ) => {
 	assert.deepEqual(engines, mutualCheckedRecordBrowserEngines);
 	const variants = profile === "browser-react" ? ["production", "strict"] : ["production"];
@@ -77,6 +79,6 @@ export const validateMutualCheckedRecordBrowserPhases = (
 	{
 		assert.deepEqual(Object.keys(result).sort()
 			, ["engine", "observation", "phase", "variant"]);
-		validateMutualCheckedRecordBrowserObservation(result.observation, profile, route);
+		validateMutualCheckedRecordBrowserObservation(result.observation, profile, route, producerCommit);
 	}
 };

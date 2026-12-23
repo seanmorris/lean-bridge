@@ -45,8 +45,13 @@ const snapshot = value => {
  * Exercise recursion, aliases, active cases, exact host failures and recovery.
  *
  * @param api - Installed package exports.
+ * @param route - Origin of the public JavaScript argument names.
  */
-export const checkMutualCheckedRecords = api => {
+export const checkMutualCheckedRecords = (api, route) => {
+	if(!["ordinary", "reviewed"].includes(route)) throw new TypeError("Unknown mutual checked-record route");
+	const parameterName = route === "ordinary" ? "value" : "value0";
+	const hostError = suffix => error => error instanceof TypeError
+		&& error.message === `first.${parameterName}${suffix}`;
 	let checks = 0, rejections = 0, calls = 0, snapshots = 0, recoveries = 0;
 	const failures = {};
 	const check = (condition, label) => {
@@ -127,42 +132,28 @@ export const checkMutualCheckedRecords = api => {
 		, constructorFailure("echoGroups", "[0].value.next.value.packet.value"
 			, "MutualCheckedRecords.plusTwo"), "echo-group-late-subtype");
 	rejectAndRecover("first", [nested(40n, 3n, 80n, 1n)]
-		, error => error instanceof TypeError
-			&& /^first\.(?:arg0|value0)\.mode must be bigint below 3$/u.test(error.message)
+		, hostError(".mode must be bigint below 3")
 		, "outer-fin");
 	rejectAndRecover("first", [nested(40n, 2n, 80n, 3n)]
-		, error => error instanceof TypeError
-			&& /^first\.(?:arg0|value0)\.next\.value\.packet\.mode must be bigint below 3$/u
-				.test(error.message)
+		, hostError(".next.value.packet.mode must be bigint below 3")
 		, "nested-fin");
 	rejectAndRecover("first", [{ ...original, linked: true }]
-		, error => error instanceof TypeError
-			&& /^first\.(?:arg0|value0) does not match the declared copied fields$/u
-				.test(error.message)
+		, hostError(" does not match the declared copied fields")
 		, "erased-proof");
 	rejectAndRecover("first", [{ value: 40n, mode: 2n }]
-		, error => error instanceof TypeError
-			&& /^first\.(?:arg0|value0) does not match the declared copied fields$/u
-				.test(error.message)
+		, hostError(" does not match the declared copied fields")
 		, "missing-field");
 	rejectAndRecover("first", [envelope(40n, 2n, { tag: "invalid" })]
-		, error => error instanceof TypeError
-			&& /^first\.(?:arg0|value0)\.next must be Option tag$/u.test(error.message)
+		, hostError(".next must be Option tag")
 		, "option-tag");
 	rejectAndRecover("first", [envelope(40n, 2n, some({ kind: "invalid" }))]
-		, error => error instanceof TypeError
-			&& /^first\.(?:arg0|value0)\.next\.value must be declared variant constructor$/u
-				.test(error.message)
+		, hostError(".next.value must be declared variant constructor")
 		, "variant-tag");
 	rejectAndRecover("first", [envelope(40n, 2n, some({ kind: "more" }))]
-		, error => error instanceof TypeError
-			&& /^first\.(?:arg0|value0)\.next\.value does not match the declared copied fields$/u
-				.test(error.message)
+		, hostError(".next.value does not match the declared copied fields")
 		, "missing-active-field");
 	rejectAndRecover("first", [envelope(40n, 2n, some({ kind: "stop", packet: original }))]
-		, error => error instanceof TypeError
-			&& /^first\.(?:arg0|value0)\.next\.value does not match the declared copied fields$/u
-				.test(error.message)
+		, hostError(".next.value does not match the declared copied fields")
 		, "inactive-field");
 
 	const cyclic = envelope(40n, 2n);
