@@ -36,7 +36,8 @@ for(const reviewed of [false, true]) test(`${reviewed ? "reviewed" : "ordinary"}
 	assert.equal(await usesOwnedJavaScript(project), true);
 	const options = { projectRoot: project, outputRoot: join(root, "output")
 		, targets: ["npm"]
-		, environment: { LEAN_BRIDGE_JS_EMSDK: join(root, "missing-sdk") } };
+		// The local SDK is a host-build tool, so these checks select the host backend explicitly.
+		, environment: { LEAN_BRIDGE_BUILD_BACKEND: "host", LEAN_BRIDGE_JS_EMSDK: join(root, "missing-sdk") } };
 	await assert.rejects(buildCanonicalProject(options), { code: "javascript-wasm-toolchain-unavailable" });
 	const unavailable = { capture: async () => { throw Object.assign(new Error("Unavailable test backend"), { code: "ENOENT" }); } };
 	for(const backend of ["docker", "nix"])
@@ -72,7 +73,8 @@ test("installed CLI builds ordinary and reviewed owned npm packages from bundled
 	await saveLakeFile(author, "package.json", '{"name":"isolated-author","private":true,"version":"1.0.0"}\n');
 	await saveLakeFile(author, "cli.tgz", await readFile(candidate.archive));
 	await rm(candidate.output, { recursive: true }); await rm(inputs.output, { recursive: true });
-	const environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: "auto"
+	// Bundled headers serve host builds; auto would build the locked engine instead.
+	const environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: "host"
 		, LEAN_BRIDGE_LEAN_PREFIX: resolve(process.env.LEAN_BRIDGE_LEAN_PREFIX ?? ".toolchains/elan/toolchains/leanprover--lean4---v4.32.2")
 		, LEAN_BRIDGE_JS_EMSDK: resolve(process.env.LEAN_BRIDGE_JS_EMSDK ?? ".toolchains/emsdk") };
 	for(const key of ["LEAN_BRIDGE_RUNTIME_ROOT", "LEAN_BRIDGE_JS_INPUTS", "LEAN_BRIDGE_JS_TARGET_RUNTIME", "NODE_PATH", "NODE_OPTIONS"]) delete environment[key];

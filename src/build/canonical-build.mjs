@@ -251,8 +251,16 @@ const toolVersion = async ({ tool, executable, runner, environment, signal }) =>
  * @param options.signal - Abort signal.
  */
 const describeHostToolchain = async ({ routes, targets, environment, runner, project, engine, signal }) => {
-	const leanPrefix = environment.LEAN_BRIDGE_LEAN_PREFIX
-		?? (await runner.capture({ command: "lean", args: ["--print-prefix"], cwd: project, env: environment, signal })).stdout.trim();
+	// Find lean on the build's PATH before running it, so a missing compiler is named, not a spawn error.
+	const leanPrefix = environment.LEAN_BRIDGE_LEAN_PREFIX ?? await (async () => {
+		const lean = await executableOnPath("lean", environment).catch(error => {
+			if(!["ENOENT", "ENOTDIR"].includes(error.code)) throw error;
+			return fail("host-tool-unavailable", "The host build needs lean, which does not exist", {
+				hint: "Install Lean 4.32.2, set LEAN_BRIDGE_LEAN_PREFIX, or build in Docker or Nix."
+			});
+		});
+		return (await runner.capture({ command: lean, args: ["--print-prefix"], cwd: project, env: environment, signal })).stdout.trim();
+	})();
 	const wanted = new Map([["lean", join(leanPrefix, "bin", "lean")]]);
 	// Both native routes compile with the C compiler when they build on the host.
 	if(routes.includes("native") || routes.includes("native-engine")) wanted.set("cc", environment.CC ?? "cc");
@@ -315,12 +323,16 @@ const describeHostToolchain = async ({ routes, targets, environment, runner, pro
  * @param options.engine - Engine root.
  * @param options.signal - Abort signal.
  */
-const prepareBuilderRecord = async ({ policy, targets, environment, runner, project, engine, signal }) => Object.freeze({
-	engine
-	, toolchain: policy.mode === "host"
-		? await describeHostToolchain({ routes: policy.routes, targets, environment, runner, project, engine, signal })
-		: null
-});
+// Host routes that check their own toolchains and cache settings before they compile, with their
+// own diagnostics and hints. Their tools are named after the build, once it has used them.
+const selfCheckingHostRoutes = new Set(["owned-npm", "npm-effects", "php-wasm"]);
+const prepareBuilderRecord = async ({ policy, targets, environment, runner, project, engine, signal }) => {
+	if(policy.mode !== "host") return Object.freeze({ engine, toolchain: null });
+	const describe = () => describeHostToolchain({ routes: policy.routes, targets, environment, runner, project, engine, signal });
+	if(policy.routes.some(route => selfCheckingHostRoutes.has(route)))
+		return Object.freeze({ engine, toolchain: undefined, describe });
+	return Object.freeze({ engine, toolchain: await describe() });
+};
 
 const recordBuilder = async ({ result, policy, routes, prepared, lakeSnapshot, environment, signal }) => {
 	const output = result?.output;
@@ -350,7 +362,7 @@ const recordBuilder = async ({ result, policy, routes, prepared, lakeSnapshot, e
 		, definition: policy.mode === "isolated"
 			? await describeLockedDefinition(prepared.engine, { routes, targets: receiptDocument.packages.map(pkg => pkg.target) })
 			: null
-		, toolchain: prepared.toolchain
+		, toolchain: prepared.toolchain === undefined ? await prepared.describe() : prepared.toolchain
 		, signal
 	});
 	return Object.freeze({ ...result, builder: Object.freeze({ mode: policy.mode, routes, identity, run }) });
