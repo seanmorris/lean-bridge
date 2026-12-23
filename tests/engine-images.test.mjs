@@ -65,7 +65,8 @@ const auditEngineImageWorkflow = (workflow, engines) => {
 	assert.match(digest, /--dest-compress --dest-compress-format gzip/u);
 	// skopeo's trust policy rejects every source except the two local ones this job copies from.
 	assert.ok(digest.includes("'{\"default\":[{\"type\":\"reject\"}],\"transports\":{\"docker-archive\":{\"\":[{\"type\":\"insecureAcceptAnything\"}]},\"dir\":{\"\":[{\"type\":\"insecureAcceptAnything\"}]}}}'"));
-	assert.equal(workflow.split("\"$SKOPEO\" copy --policy \"$RUNNER_TEMP/policy.json\" ").length - 1, 2);
+	// Every copy names the policy: the digest step, the loopback push, and the ghcr push.
+	assert.equal(workflow.split("\"$SKOPEO\" copy --policy \"$RUNNER_TEMP/policy.json\" ").length - 1, 3);
 
 	// Only the two publish steps run on request, and only the login step sees the token.
 	const login = stepOf(workflow, "Log in to ghcr.io");
@@ -73,7 +74,17 @@ const auditEngineImageWorkflow = (workflow, engines) => {
 	for(const step of [login, push]) assert.match(step, /^ {8}if: inputs\.publish$/mu);
 	assert.equal(workflow.split("secrets.GITHUB_TOKEN").length, 2);
 	assert.ok(login.includes("secrets.GITHUB_TOKEN"));
-	assert.equal(workflow.split("docker://").length - 1, 2);
+	// The CLI check runs on every start, before any publish step, against a loopback registry.
+	const check = stepOf(workflow, "Build through the CLI with the verified image and compare with native Nix");
+	assert.doesNotMatch(check, /^ {8}if:/mu);
+	assert.ok(workflow.indexOf(check) < workflow.indexOf(login));
+	assert.match(check, /--preserve-digests \\\n {12}--digestfile "\$RUNNER_TEMP\/local\.digest" "dir:\$RUNNER_TEMP\/image" "docker:\/\/127\.0\.0\.1:5000\/lean-bridge-engine:\$TAG"\n/u);
+	assert.match(check, /test "\$\(cat "\$RUNNER_TEMP\/local\.digest"\)" = "\$DIGEST"/u);
+	assert.match(check, /^ {10}node scripts\/check-engine-image\.mjs --engine "\$ENGINE" --pins "\$RUNNER_TEMP\/local-pins\.json" --output "\$RUNNER_TEMP\/cli-check"$/mu);
+	// Only the push step names the published repository.
+	assert.equal(workflow.split("docker://$repository").length - 1, 2);
+	assert.equal(push.split("docker://$repository").length - 1, 2);
+	assert.equal(workflow.split("docker://").length - 1, 3);
 	assert.match(push, /"\$SKOPEO" copy --policy "\$RUNNER_TEMP\/policy\.json" --authfile "\$RUNNER_TEMP\/auth\.json" --preserve-digests --digestfile /u);
 	assert.match(push, /test "\$\(cat "\$RUNNER_TEMP\/pushed\.digest"\)" = "\$DIGEST"/u);
 	return true;
@@ -100,6 +111,9 @@ test("the engine image workflow builds the entrypoint's engines and publishes on
 		, workflow.replace("\"php-wasm-build-engine\"]'", "\"php-wasm-build-engine\", \"perl-build-engine\"]'")
 		, workflow.replace("          set -euo pipefail\n", "          set -euo pipefail\n          false || true\n")
 		, workflow.replace("nixpkgs#skopeo.out", "nixpkgs#skopeo")
+		, workflow.replace("      - name: Build through the CLI with the verified image and compare with native Nix\n"
+			, "      - name: Build through the CLI with the verified image and compare with native Nix\n        if: inputs.publish == false\n")
+		, workflow.replace(/^ {10}node scripts\/check-engine-image\.mjs .*\n/mu, "")
 		, workflow.replace("{\"default\":[{\"type\":\"reject\"}]", "{\"default\":[{\"type\":\"insecureAcceptAnything\"}]")
 	];
 	for(const [index, changed] of mutations.entries())

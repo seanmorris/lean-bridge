@@ -140,6 +140,42 @@ jobs:
             echo "| --- | --- | --- | --- |"
             echo "| \`$ENGINE\` | \`$TAG\` | \`$digest\` | $compressed bytes |"
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Set up Node for the CLI check
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install the CLI's dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      # Runs on every start, before any publish step, so nothing unchecked is ever pushed.
+      - name: Build through the CLI with the verified image and compare with native Nix
+        env:
+          SKOPEO: ${{ steps.build.outputs.skopeo }}
+          TAG: ${{ steps.build.outputs.tag }}
+          DIGEST: ${{ steps.digest.outputs.digest }}
+          ENGINE_PATH: ${{ steps.build.outputs.engine }}
+        run: |
+          set -euo pipefail
+          # A loopback registry from the flake's nixpkgs, so the CLI pulls exactly the verified bytes.
+          registry=$(nix build --no-link --print-out-paths --inputs-from . nixpkgs#docker-distribution.out)
+          printf 'version: 0.1\nstorage:\n  filesystem:\n    rootdirectory: %s\nhttp:\n  addr: 127.0.0.1:5000\n' \
+            "$RUNNER_TEMP/registry" > "$RUNNER_TEMP/registry.yml"
+          "$registry/bin/registry" serve "$RUNNER_TEMP/registry.yml" > "$RUNNER_TEMP/registry.log" 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -sf http://127.0.0.1:5000/v2/ > /dev/null; then break; fi
+            sleep 1
+          done
+          curl -sf http://127.0.0.1:5000/v2/ > /dev/null
+          "$SKOPEO" copy --policy "$RUNNER_TEMP/policy.json" --dest-tls-verify=false --preserve-digests \
+            --digestfile "$RUNNER_TEMP/local.digest" "dir:$RUNNER_TEMP/image" "docker://127.0.0.1:5000/lean-bridge-engine:$TAG"
+          test "$(cat "$RUNNER_TEMP/local.digest")" = "$DIGEST"
+          jq -n --arg engine "$ENGINE" --arg enginePath "$ENGINE_PATH" --arg digest "$DIGEST" \
+            --arg definition "$(jq -r .engineDefinitionSha256 "build/engine-images/$ENGINE.json")" \
+            '{schemaVersion: 1, kind: "lean-bridge-engine-images", repository: "127.0.0.1:5000/lean-bridge-engine", images: [{engine: $engine, engineDefinitionSha256: $definition, enginePath: $enginePath, digest: $digest}]}' \
+            > "$RUNNER_TEMP/local-pins.json"
+          node scripts/check-engine-image.mjs --engine "$ENGINE" --pins "$RUNNER_TEMP/local-pins.json" --output "$RUNNER_TEMP/cli-check"
+          jq -r '"CLI check: \(.status)\(if .reason then " (" + .reason + ")" else "" end)"' \
+            "$RUNNER_TEMP/cli-check/report.json" >> "$GITHUB_STEP_SUMMARY"
       - name: Log in to ghcr.io
         if: inputs.publish
         env:
