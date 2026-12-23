@@ -33,8 +33,10 @@ function nominal_scalar_refusals(callable $scalar, callable $check): int {
             $actual = $error->getMessage();
             $expected = 'Expected Brick Math BigInteger';
             if ($scalar === 'LeanNominalsubtypes\\scalar') {
+                // PHP 8.3 reports the boolean literal; get_debug_type still returns "bool".
+                $given = is_bool($value) && PHP_VERSION_ID >= 80300 ? var_export($value, true) : get_debug_type($value);
                 $expected = 'LeanNominalsubtypes\scalar(): Argument #1 ($' . NOMINAL_SCALAR_PARAMETER
-                    . ') must be of type Brick\Math\BigInteger, ' . get_debug_type($value) . ' given';
+                    . ') must be of type Brick\Math\BigInteger, ' . $given . ' given';
                 $actual = explode(', called in ', $actual, 2)[0];
             }
             $check(get_class($error) === TypeError::class && $actual === $expected, 'exact host refusal: ' . $error->getMessage());

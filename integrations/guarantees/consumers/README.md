@@ -247,6 +247,27 @@ and records the bridge revision, candidate ID, and report digest in
 `install.json`. Use `--prepared` only when you have archives and receipts without
 the build evidence. Neither option establishes who made the files.
 
+If an owned package fails this check with “Component publication evidence
+is invalid,” compare the build environment with yours before rebuilding.
+The verifier reconstructs the runtime archive. Even a Node patch update
+can change its identity. For example, inspect the borrowing package:
+
+```sh
+runtime="$gates/ordinary/borrow/release/packages/npm/runtime/package"
+node --input-type=module -e '
+  import { readFileSync } from "node:fs";
+  import { tarGzipPackingIdentity } from "./src/release/deterministic-archive.mjs";
+  const { packing } = JSON.parse(readFileSync(process.argv[1], "utf8"));
+  for (const [key, local] of Object.entries(await tarGzipPackingIdentity()))
+    if (packing[key] !== local) console.log(key, "built:", packing[key], "local:", local);
+' "$runtime/runtime-identity.json"
+```
+
+Use the producer’s Node version, platform, and locale to replay the gate.
+If the check still fails, investigate the mismatch. Don't edit the receipt.
+Installing a prepared package doesn't require matching the producer's
+compression tools.
+
 The [gate checks](check-npm-gates.mjs) compare each candidate’s receipt
 with the Lean project files and both builds with the local engine identity.
 They change the expected revision, a source file, the authorization, and
