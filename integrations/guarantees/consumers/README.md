@@ -322,6 +322,49 @@ the installed results. A complete review has 96 distinct build reports,
 and the hash of its build report. The inventory checks consistency with
 those records. It does not run the builds again or authenticate the publisher.
 
+### Build the example packages on GitHub Actions
+
+The manual [reproducibility workflow](../../../.github/workflows/reproducible-release.yml)
+can build the packages for the review above. Use a workflow branch that
+contains the manual inputs. Pick one candidate commit for the whole review.
+Start with one target to check the environment:
+
+```sh
+workflow_branch=$(git branch --show-current)
+revision=$(git rev-parse HEAD)
+gh workflow run reproducible-release.yml --ref "$workflow_branch" \
+  -f example_targets=cpp -f example_revision="$revision"
+```
+
+You can also request a comma-separated list, such as `cpp,cargo`, or
+`all` for all 12 targets. The workflow runs up to three targets at once.
+If you leave both inputs blank, it runs the usual release authorization
+check instead. Pull requests never start the example builds.
+
+For each successful target, download the archive within seven days.
+From the candidate checkout, compare its SHA-256 with the build log
+and extract it into a new directory on Linux:
+
+```sh
+archive="examples-cpp-$revision.tar.gz"
+sha256sum "$archive"
+mkdir -p build/gates build/observed
+mkdir build/gates/cpp
+tar -xpf "$archive" -C build/gates/cpp --strip-components=1
+node integrations/guarantees/consumers/collect.mjs cpp \
+  build/gates/cpp build/observed/cpp --from-gates
+```
+
+The archive stores identical copies of `libleanshared.so` as hard links
+after comparison. Keep the extracted files read-only. The inventory runs
+its rejection checks on private copies. If a build fails, inspect the
+uploaded failure reports and the job log. Keep results for the other
+targets only if the revision stays the same.
+
+This workflow builds packages. It does not run the installed clients,
+authorize publication, or publish anything. Finish the client checks
+and the full inventory above before drawing conclusions about the release.
+
 ## Measure checks and cleanup
 
 The [installed-package benchmark](benchmark/README.md) compares an ordinary

@@ -363,7 +363,7 @@ Some clients share the same files. Java and Kotlin, for example, installed the s
 
 The [source check](../integrations/guarantees/consumers/README.md#inventory-the-installed-examples) caught four Maven packages whose export settings named PHP. We rebuilt them with the Maven settings and ran the Java and Kotlin examples again. All eight checks passed.
 
-The [local review](../integrations/guarantees/consumers/reviews/2026-12-22/README.md) combines packages from different stages of development. For the release review, we still need to build each of the 96 package sets twice from one revision and match all 136 client results to those builds.
+The [local review](../integrations/guarantees/consumers/reviews/2026-12-22/README.md) combines packages from different stages of development. The release review requires two independent builds of each of the 96 package sets from one revision. We can [run the builds by package target](../integrations/guarantees/consumers/README.md#build-the-example-packages-on-github-actions) and then match all 136 installed client results to the exact archives. That review is still in progress.
 
 You can now [match installed packages to their build reports](../integrations/guarantees/consumers/README.md#match-all-17-clients-to-two-builds-of-each-package) across all 17 profiles. For example, the check catches a Java client and a Kotlin client using different builds of the same Maven package.
 

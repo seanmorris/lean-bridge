@@ -1,4 +1,5 @@
 name: Reproducible release authorization
+run-name: ${{ inputs.example_targets && format('Example handoffs only ({0})', inputs.example_targets) || github.event.pull_request.title || 'Reproducible release authorization' }}
 
 on:
   pull_request:
@@ -12,12 +13,22 @@ on:
       - '!docs/**/*.md'
       - 'docs/evidence/**'
   workflow_dispatch:
+    inputs:
+      example_targets:
+        description: "Build example handoffs only: comma-separated package targets or all. Leave empty for release authorization."
+        type: string
+        default: ''
+      example_revision:
+        description: "Optional full commit SHA for the example handoffs (defaults to the selected ref)"
+        type: string
+        default: ''
 
 permissions:
   contents: read
 
 jobs:
   reproducibility-gate:
+    if: github.event_name != 'workflow_dispatch' || (!inputs.example_targets && !inputs.example_revision)
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -92,3 +103,114 @@ jobs:
         run: |
           tar -xf build/reproducibility-gate.tar -C build
           npm run verify:release-authorization -- --authorization build/reproducibility-gate --candidate build/reproducibility-gate/release
+
+  select-examples:
+    if: github.event_name == 'workflow_dispatch' && (inputs.example_targets || inputs.example_revision)
+    runs-on: ubuntu-24.04
+    outputs:
+      targets: ${{ steps.select.outputs.targets }}
+      revision: ${{ steps.select.outputs.revision }}
+    steps:
+      - id: select
+        env:
+          REQUESTED: ${{ inputs.example_targets }}
+          REVISION: ${{ inputs.example_revision || github.sha }}
+        shell: bash
+        run: |
+          node --input-type=module <<'JS'
+          import assert from "node:assert/strict";
+          import { appendFileSync } from "node:fs";
+          const { REQUESTED, REVISION, GITHUB_OUTPUT } = process.env;
+          const known = ["npm", "php-wasm", "c", "cpp", "cargo", "pypi", "maven", "nuget", "rubygems", "php-native", "cpan", "wit-wasi"];
+          const targets = REQUESTED === "all" ? known : REQUESTED.split(",").map(s => s.trim());
+          assert.match(REVISION, /^[a-f0-9]{40}$/u, "Expected a full candidate commit");
+          assert(targets.every(t => known.includes(t)), "Choose package targets from " + known.join(", "));
+          assert.equal(new Set(targets).size, targets.length, "Duplicate target");
+          appendFileSync(GITHUB_OUTPUT, "revision=" + REVISION + "\ntargets=" + JSON.stringify(targets) + "\n");
+          JS
+
+  example-handoffs:
+    name: Two-build example handoffs / ${{ matrix.target }}
+    needs: select-examples
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        target: ${{ fromJSON(needs.select-examples.outputs.targets) }}
+    env:
+      TARGET: ${{ matrix.target }}
+      REVISION: ${{ needs.select-examples.outputs.revision }}
+      LEAN_BRIDGE_BUILD_BACKEND: docker
+      EMCC_CORES: '2'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.REVISION }}
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            /*
+            !/docs/evidence/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - name: Check the candidate and prepare build dependencies
+        run: |
+          test "$(git rev-parse HEAD)" = "$REVISION"
+          test ! -e docs/evidence
+          npm ci --ignore-scripts --no-audit --no-fund
+          docker info
+          df -h /
+      - uses: cachix/install-nix-action@v31
+      - name: Prepare the shared runtime for npm
+        if: matrix.target == 'npm'
+        run: |
+          bash scripts/bootstrap-toolchains.sh
+          bash scripts/build-lean-link-spike.sh
+          test -s build/lean-link-spike/lazy/main.wasm
+          echo "LEAN_BRIDGE_RUNTIME_ROOT=$PWD/build/lean-link-spike/lazy" >> "$GITHUB_ENV"
+      - name: Compare independent builds of all eight handoffs
+        id: pairs
+        run: |
+          mkdir -p build/gates
+          node integrations/guarantees/consumers/build.mjs "build/gates/$TARGET" "$TARGET" --reproduce
+          df -h /
+      - name: Keep failure reports for all attempted examples
+        if: failure() && steps.pairs.outcome == 'failure'
+        uses: actions/upload-artifact@v7
+        with:
+          name: example-failures-${{ env.TARGET }}-${{ env.REVISION }}-${{ github.run_attempt }}
+          path: build/gates/*/*/*/evidence/reproducibility.json
+          if-no-files-found: warn
+          retention-days: 7
+      - name: Preserve modes and store duplicate runtimes once
+        run: |
+          root="build/gates/$TARGET"
+          for route in ordinary reviewed; do
+            for example in intervals callbacksubtypes borrow transfer; do
+              test -s "$root/$route/$example/evidence/reproducibility.json"
+              test -d "$root/$route/$example/release"
+              test -d "$root/inputs/$route/$example"
+            done
+          done
+          # Operate only on a staging tree after both builds and all eight
+          # verifications. Do not archive the compiler or any build scratch.
+          mkdir -p "build/export/$TARGET"
+          cp -a --reflink=auto "$root"/{inputs,ordinary,reviewed} "build/export/$TARGET/"
+          hardlink --method memcmp --ignore-time --include '(^|/)libleanshared[.]so$' "build/export/$TARGET"
+          tar -C build/export -cf - "$TARGET" | gzip -1 > "build/examples-$TARGET-$REVISION.tar.gz"
+          sha256sum "build/examples-$TARGET-$REVISION.tar.gz"
+      - name: Attach complete example handoffs for offline review
+        uses: actions/upload-artifact@v7
+        with:
+          path: build/examples-${{ env.TARGET }}-${{ env.REVISION }}.tar.gz
+          archive: false
+          if-no-files-found: error
+          retention-days: 7

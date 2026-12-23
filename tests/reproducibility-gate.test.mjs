@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { createHash, generateKeyPairSync, sign } from "node:crypto";
 import { constants } from "node:fs";
-import { access, chmod, mkdtemp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { access, chmod, mkdtemp, mkdir, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -539,6 +539,84 @@ test("read-only build directories do not override a successful reproducibility r
 {
     await rm(scratch, { recursive: true, force: true });
 }
+});
+
+test("manual handoffs select only distinct supported targets at one full revision", async () => {
+  const workflow = await readFile(".github/workflows/reproducible-release.yml", "utf8");
+  const selection = workflow.split("\n  select-examples:\n")[1].split("\n  example-handoffs:\n")[0];
+  assert.match(selection, /if: github\.event_name == 'workflow_dispatch' && /u);
+  const script = selection.split("<<'JS'\n")[1].split("\n          JS")[0];
+  const scratch = await mkdtemp(join(tmpdir(), "bridge-example-selection-"));
+  try
+  {
+    const revision = "a".repeat(40);
+    const output = join(scratch, "outputs");
+    const select = (targets, sha = revision) => execute(process.execPath, ["--input-type=module", "-e", script], {
+      env: { REQUESTED: targets, REVISION: sha, GITHUB_OUTPUT: output }
+    });
+    for(const invalid of ["", "c,", "unknown", "c, c", "all,c", "npm\nrevision=fake"])
+      await assert.rejects(select(invalid), /Choose package targets|Duplicate target/u);
+    await assert.rejects(select("c", "master"), /full candidate commit/u);
+    await assert.rejects(access(output), { code: "ENOENT" });
+    await select("cpp, c");
+    await select("all");
+    const all = ["npm", "php-wasm", "c", "cpp", "cargo", "pypi", "maven", "nuget", "rubygems", "php-native", "cpan", "wit-wasi"];
+    assert.equal(await readFile(output, "utf8"),
+      `revision=${revision}\ntargets=["cpp","c"]\nrevision=${revision}\ntargets=${JSON.stringify(all)}\n`);
+  }
+  finally
+  {
+    await rm(scratch, { recursive: true, force: true });
+  }
+});
+
+test("example archive requires all eight handoffs and restores exact modes and bytes", async () => {
+  const workflow = await readFile(".github/workflows/reproducible-release.yml", "utf8");
+  const pack = workflow.split("Preserve modes and store duplicate runtimes once\n        run: |\n")[1]
+    .split("\n      - name:")[0];
+  const scratch = await mkdtemp(join(tmpdir(), "bridge-example-pack-"));
+  try
+  {
+    const root = join(scratch, "build/gates/c");
+    const revision = "f".repeat(40);
+    const archive = join(scratch, "build/examples-c-" + revision + ".tar.gz");
+    const run = () => execute("bash", ["-eo", "pipefail", "-c", pack], {
+      cwd: scratch
+      , env: { PATH: process.env.PATH, TARGET: "c", REVISION: revision }
+    });
+    for(const route of ["ordinary", "reviewed"])
+    {
+      for(const name of ["intervals", "callbacksubtypes", "borrow", "transfer"])
+      {
+        const base = join(root, route, name);
+        const input = join(root, "inputs", route, name);
+        await mkdir(input, { recursive: true });
+        await writeFile(join(input, "Source.lean"), route + name);
+        await mkdir(join(base, "release"), { recursive: true });
+        await writeFile(join(base, "release/libleanshared.so"), name === "borrow" ? "different" : "identical", { mode: 0o444 });
+        await writeFile(join(base, "release/tool"), name, { mode: 0o755 });
+        await mkdir(join(base, "evidence"));
+        if(route === "reviewed" && name === "transfer") await assert.rejects(run());
+        await writeFile(join(base, "evidence/reproducibility.json"), "{}");
+      }
+    }
+    await assert.rejects(access(archive), { code: "ENOENT" });
+    const expected = await collectReleaseInventory(root);
+    await mkdir(join(root, "engine"));
+    await writeFile(join(root, "engine/excluded"), "compiler");
+    await run();
+    const restored = join(scratch, "c");
+    await mkdir(restored);
+    await execute("tar", ["-xpf", archive, "-C", restored, "--strip-components=1"]);
+    assert.deepEqual(await collectReleaseInventory(restored), expected);
+    const runtime = "ordinary/intervals/release/libleanshared.so";
+    assert.equal((await stat(join(restored, runtime))).nlink, 6);
+    assert.equal((await stat(join(root, runtime))).nlink, 1);
+  }
+  finally
+  {
+    await rm(scratch, { recursive: true, force: true });
+  }
 });
 
 test("both release jobs exclude retained evidence before downloading the direct artifact", async () => {
