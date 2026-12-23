@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "49253283a0d12475b3b4cc83968e98afa1d71fb7",
+  "release": "f7c1e87283991da6dd6d6c279c56898810722dab",
   "schemaVersion": 1,
   "updates": [
     {
@@ -9337,17 +9337,17 @@
       "previousSha256": "5507277adbf1c3fb6f5c87ec988766a421030ce49195223d39d6a646a52e61db"
     },
     {
-      "currentSha256": "32b0501714187e6596c4ff3fa7158399e659f4c28ca84f32fc1365aade7bdf5c",
+      "currentSha256": "1001840bbf1f385d649579aec3469833105fa4124627cce81afa1acfb3b009cb",
       "edits": [
         {
-          "current": "// These three archived callers predate route-specific parameter checks. Select\n// the format from Git, never from the report or the supplied request.\nconst legacyCallers = new Set([\n\t\"06f9491f7380506507fccd045611c28344a3f77037c21f6c2aa81662b2e4f139\" // ec5902f\n\t, \"533f53ed0d489c48b2fe5ac67dbb59ef4873f1e44252c5c7918982cd3d3832a3\" // 8a114ef\n\t, \"b3cb460391e0b65f23a6b59b73beacd9643e33821345ffd730d82d7050c9c632\" // 6080ad6\n]);\n/**\n * @param original - Read a fixture from the authenticated producer commit.\n */\nexport const usesLegacyStructuralCaller = original =>\n\tlegacyCallers.has(sha256(original(\"tests/fixtures/structural-subtype-consumers/javascript.mjs\")));\n",
+          "current": "// These three archived callers predate route-specific parameter checks. Select\n// the format from Git, never from the report or the supplied request.\nconst legacyCallers = new Set([\n\t\"06f9491f7380506507fccd045611c28344a3f77037c21f6c2aa81662b2e4f139\" // ec5902f\n\t, \"533f53ed0d489c48b2fe5ac67dbb59ef4873f1e44252c5c7918982cd3d3832a3\" // 8a114ef\n\t, \"b3cb460391e0b65f23a6b59b73beacd9643e33821345ffd730d82d7050c9c632\" // 6080ad6\n]);\n/**\n * Identify archived callers that did not receive a source route.\n *\n * @param original - Read a fixture from the authenticated producer commit.\n */\nexport const usesLegacyStructuralCaller = original =>\n\tlegacyCallers.has(sha256(original(\"tests/fixtures/structural-subtype-consumers/javascript.mjs\")));\n",
           "previous": "",
           "start": 572
         },
         {
           "current": "\tconst args = usesLegacyStructuralCaller(original) ? \"api\" : `api, \"${route}\"`;\n\tconst caller = `import * as api from \"structuralsubtypes\";\\nimport {checkStructuralSubtypes} from \"./check.mjs\";\\nconsole.log(JSON.stringify(checkStructuralSubtypes(${args})));\\n`;\n",
           "previous": "\tconst caller = 'import * as api from \"structuralsubtypes\";\\nimport {checkStructuralSubtypes} from \"./check.mjs\";\\nconsole.log(JSON.stringify(checkStructuralSubtypes(api)));\\n';\n",
-          "start": 8177
+          "start": 8246
         }
       ],
       "path": "tests/helpers/structural-subtype-npm-report.mjs",
