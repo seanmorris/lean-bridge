@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "9bcad84eeb9a6fa0fe913938e9e3fc8da2af98cf",
+  "release": "83ad97a37d395b6d6ea51dac7764367e03213f4c",
   "schemaVersion": 1,
   "updates": [
     {
@@ -5911,6 +5911,23 @@
       "previousSha256": "5a9bf92de53e6591f6a6fa1abd4ccf7ba02fcc0758ca6f7f615b0f6b5a5181ee"
     },
     {
+      "currentSha256": "2806dcda3313d3aac04b16d32ae392096b5a1b4f6a938aa6553eb97424b5f5df",
+      "edits": [
+        {
+          "current": "import {beforeInstalledReleaseSource} from \"../../tests/helpers/installed-release-source-history.mjs\";\n",
+          "previous": "",
+          "start": 264
+        },
+        {
+          "current": "\t\t\t// The archived Java and Kotlin callers predate ValidationException.\n\t\t\t// The group's authenticated source map pins the exact caller to replay.\n\t\t\tconst {caller,boundary}=scalarHosts[h],o=observations[h];\n\t\t\tconst name=\"structural-subtype-consumers/\"+caller,path=\"tests/fixtures/\"+name;\n\t\t\tconst raw=[beforeInstalledReleaseSource(path,fixture(name),g.sources[path]),fixture(\"candidate-direct-subtype/\"+boundary)];\n\t\t\tassert.deepEqual(raw.map(b=>sha256(b)),[g.sources[path],g.sources[\"verifier:\"+boundary]]);\n",
+          "previous": "\t\t\tconst {caller,boundary}=scalarHosts[h],raw=[fixture(\"structural-subtype-consumers/\"+caller),fixture(\"candidate-direct-subtype/\"+boundary)],o=observations[h];\n\t\t\tassert.deepEqual(raw.map(b=>sha256(b)),[g.sources[\"tests/fixtures/structural-subtype-consumers/\"+caller],g.sources[\"verifier:\"+boundary]]);\n",
+          "start": 4143
+        }
+      ],
+      "path": "scripts/lib/stock-jvm-direct-subtype-keys.mjs",
+      "previousSha256": "65dab62a37c6d8137cfb6a3c8fe60aaf17d1b5d7163a719d7aed4d86e11570bf"
+    },
+    {
       "currentSha256": "34920ce6cd669501f77a3f5a93d277906540e4847a79af243e78b961a6829bd6",
       "edits": [
         {
@@ -6912,12 +6929,22 @@
       "previousSha256": "106db64dc4f51226e239f15205af02444f8909f1c6e8ee64b5302c658cbb0f56"
     },
     {
-      "currentSha256": "11bc24c07aaa0c5cfcac86d5bf0b52d45e815887179c33ade28a28eb4580c364",
+      "currentSha256": "8532a106625e64cabbbc97ea9150f46640d08e32a041b0348f5b65ffd66bb869",
       "edits": [
         {
+          "current": "import { assertProofErasedHeader, directProofErasureNativeProfiles } from \"./helpers/direct-proof-erasure-native-report.mjs\";\n",
+          "previous": "import { directProofErasureNativeProfiles } from \"./helpers/direct-proof-erasure-native-report.mjs\";\n",
+          "start": 1167
+        },
+        {
           "current": "\t\t\tconst parameter = \"value\";\n",
-          "previous": "\t\t\tconst parameter = route === \"ordinary\" ? \"arg0\" : \"value\";\n",
-          "start": 7095
+          "previous": "\t\t\tassert.doesNotMatch(header.toString()\n\t\t\t\t, /(?:\\bTrue\\b|\\bproof\\b|_before|_after)/iu);\n\t\t\tconst parameter = route === \"ordinary\" ? \"arg0\" : \"value\";\n",
+          "start": 7029
+        },
+        {
+          "current": "\t\t\tassertProofErasedHeader(header.toString(), expectedHeader);\n",
+          "previous": "\t\t\tassert.match(header.toString(), expectedHeader);\n",
+          "start": 7330
         }
       ],
       "path": "tests/direct-proof-erasure-native-installed.test.mjs",
@@ -7933,7 +7960,7 @@
       "previousSha256": "09d9c7574c38fb94ac8fc8e38522a3f0c8ff82ab195d2b4be25ef2e477b86a31"
     },
     {
-      "currentSha256": "dec19da2d3fcbadb24915fe11f4af77e3022f5dd26d6fcb1e31cdfb476ddf614",
+      "currentSha256": "719295b904d29b9487caf85eafd95b5d1481d4e244596bbace621dc78ee80974",
       "edits": [
         {
           "current": "import { directProofErasureModule, directProofErasurePublicParameter } from \"./direct-proof-erasure-fixture.mjs\";\n",
@@ -7941,23 +7968,55 @@
           "start": 341
         },
         {
+          "current": "\n/**\n * Lean documentation may describe proof erasure. Check only declarations,\n * including any code on the same line as a closing comment delimiter.\n *\n * @param header - Installed C or C++ header text.\n * @param signature - The single runtime argument expected for this build.\n */\nexport const assertProofErasedHeader = (header, signature) => {\n\tconst declarations = header.replace(/^[ \\t]*\\/\\*\\*\\n[\\s\\S]*?\\*\\//gmu, \"\");\n\tassert.doesNotMatch(declarations, /(?:\\bTrue\\b|\\bproof\\b|_before|_after)/iu);\n\tassert.match(declarations, signature);\n};\n",
+          "previous": "",
+          "start": 760
+        },
+        {
           "current": "\tconst parameter = directProofErasurePublicParameter(await json(\"build-0/binding-ir.json\"), options.route);\n",
           "previous": "",
-          "start": 6032
+          "start": 6578
         },
         {
           "current": "\t\t\theader: new RegExp(`directprooferasure_status directprooferasure_keep\\\\(uint32_t ${parameter}, uint32_t \\\\*out, directprooferasure_error \\\\*error\\\\);`, \"u\")\n",
           "previous": "\t\t\theader: new RegExp(`directprooferasure_status directprooferasure_keep\\\\(uint32_t ${options.route === \"ordinary\" ? \"arg0\" : \"value\"}, uint32_t \\\\*out, directprooferasure_error \\\\*error\\\\);`, \"u\")\n",
-          "start": 6167
+          "start": 6713
         },
         {
           "current": "\t\t\theader: new RegExp(`inline uint32_t keep\\\\(uint32_t ${parameter}\\\\)`, \"u\")\n",
           "previous": "\t\t\theader: new RegExp(`inline uint32_t keep\\\\(uint32_t ${options.route === \"ordinary\" ? \"arg0\" : \"value\"}\\\\)`, \"u\")\n",
-          "start": 6407
+          "start": 6953
+        },
+        {
+          "current": "\t\tassertProofErasedHeader(header.toString(), selected.header);\n",
+          "previous": "\t\tassert.match(header.toString(), selected.header);\n\t\tassert.doesNotMatch(header.toString()\n\t\t\t, /(?:\\bTrue\\b|\\bproof\\b|_before|_after)/iu);\n",
+          "start": 7480
         }
       ],
       "path": "tests/helpers/direct-proof-erasure-native-report.mjs",
       "previousSha256": "78a7336e2b0de463a33774ec6a1277280f2d008e7331ecb2e9d993ba60f9f1a9"
+    },
+    {
+      "currentSha256": "bca89fb48965f0ad23928857bac429dee78fe5e746d642c6f392a9ba06099892",
+      "edits": [
+        {
+          "current": "import { assertProofErasedHeader } from \"./direct-proof-erasure-native-report.mjs\";\n",
+          "previous": "",
+          "start": 860
+        },
+        {
+          "current": "test(\"native proof checks distinguish documentation from callable signatures\", () => {\n\tconst signature = /keep\\(uint32_t value\\)/u;\n\tconst header = \"/**\\n * Return one word while the proof stays in Lean.\\n */\";\n\tassertProofErasedHeader(header + \"\\nuint32_t keep(uint32_t value);\", signature);\n\tassert.throws(() => assertProofErasedHeader(\"/**\\n * keep(uint32_t value)\\n */\", signature));\n\tfor(const token of [\"proof\", \"True\", \"_before\", \"_after\"])\n\t\tassert.throws(() => assertProofErasedHeader(header + \" int \" + token + \";\\nuint32_t keep(uint32_t value);\", signature));\n});\n\n",
+          "previous": "",
+          "start": 1410
+        },
+        {
+          "current": "\t\tassertProofErasedHeader(header, /keep\\(uint32_t value[,)]/u);\n",
+          "previous": "\t\tassert.doesNotMatch(header, /(?:\\bTrue\\b|\\bproof\\b|_before|_after)/iu);\n",
+          "start": 3450
+        }
+      ],
+      "path": "tests/helpers/direct-proof-erasure-native-tests.mjs",
+      "previousSha256": "6c9b5ea45a6c2e2ba1c869eb493d3c46e6098a71d3a6cba3f6b92e4ea18664db"
     },
     {
       "currentSha256": "d6676f83f2ebb977a94b072d2bb839428b8a2573fe6d31a798ec7c7c042221df",
@@ -8758,16 +8817,53 @@
       "previousSha256": "63110d07ac3f64656e45fa3e269ea114a2df7c4912511fe81626ea3fd9c60e9f"
     },
     {
-      "currentSha256": "906ccb6e74a8cf0fd68d85cb204d0c3c2e50006c7684ad428d9204423bf42ddb",
+      "currentSha256": "e3b434062b016e4af9b6ccb77efdcf64a2aee79a9f4e7e412abf7648943ebac4",
       "edits": [
+        {
+          "current": " * The ordinary IR slot arg0 is not the public WIT, PHP, C++, or TypeScript name.\n",
+          "previous": " * The ordinary IR slot arg0 is not the public WIT, PHP or TypeScript name.\n",
+          "start": 1778
+        },
         {
           "current": "\tconst argument = publicBinder(route);\n",
           "previous": "\tconst argument = routeBinder(route);\n",
-          "start": 4379
+          "start": 4385
+        },
+        {
+          "current": "const cppPattern = argument => new RegExp(\n\t`inline std::optional<uint32_t> present\\\\(std::optional<uint32_t> const& ${argument} =`\n\t, \"u\"\n);\n\n",
+          "previous": "",
+          "start": 5267
+        },
+        {
+          "current": "export const optionalParameterCppPattern = route => cppPattern(publicBinder(route));\n\n/**\n * Match C++ headers produced before Lean parameter names were recorded.\n *\n * @param route - Producer's authoring route.\n */\nexport const legacyOptionalParameterCppPattern = route => cppPattern(routeBinder(route));\n",
+          "previous": "export const optionalParameterCppPattern = route => new RegExp(\n\t`inline std::optional<uint32_t> present\\\\(std::optional<uint32_t> const& ${routeBinder(route)} =`\n\t, \"u\"\n);\n",
+          "start": 5559
         }
       ],
       "path": "tests/helpers/optional-parameter-installed-contract.mjs",
       "previousSha256": "61d2138d6eb4557ea3c0b5bcbfb907975f1881ad7e45e0adc2baaebec0a77de5"
+    },
+    {
+      "currentSha256": "93424598749f284ec1ac01bcf1fd3839b268acb794be5fd1ae0a8da45e8f5f4b",
+      "edits": [
+        {
+          "current": "\tlegacyOptionalParameterCppPattern, optionalParameterCppPattern\n",
+          "previous": "\toptionalParameterCppPattern\n",
+          "start": 745
+        },
+        {
+          "current": "\tconst { declarations } = await json(\"build-0/binding-ir.json\");\n\tconst names = declarations.map(d => d.source.extensions[\"lean-lang.org/parameter-names\"]);\n\tconst legacy = names.every(value => value === undefined);\n\tif(!legacy) for(const slots of names) assert.deepEqual(slots, [\"value0\"]);\n",
+          "previous": "",
+          "start": 6313
+        },
+        {
+          "current": "\t\t\theader: legacy ? legacyOptionalParameterCppPattern(options.route) : optionalParameterCppPattern(options.route)\n",
+          "previous": "\t\t\theader: optionalParameterCppPattern(options.route)\n",
+          "start": 6787
+        }
+      ],
+      "path": "tests/helpers/optional-parameter-native-report.mjs",
+      "previousSha256": "4e78eec8d8557e7e34cf26ca7d4f687e3f11f077953498646894f5a586ddcaa6"
     },
     {
       "currentSha256": "b2cc5f31dccac4182535798f02d8ad3df928ea43b812d80f02c5757123966a8f",
@@ -9772,7 +9868,7 @@
       "previousSha256": "26cea9156eb3b933cb337e9286fbffcd5de165bc5389e877c5d9d2bbbc699024"
     },
     {
-      "currentSha256": "5c59f5a08536c8ac0e87e39d273a4904098de58c13b496725dd5b589d5726696",
+      "currentSha256": "f55fa3b796a572d14f4ce1ee3e4a170e1175b832e696a598a0e1edf662a96db4",
       "edits": [
         {
           "current": "import { compileCopiedPythonModel } from \"../src/backends/python/copied-model.mjs\";\nimport { renderCopiedPythonPackage } from \"../src/backends/python/copied-values.mjs\";\n",
@@ -9780,29 +9876,39 @@
           "start": 380
         },
         {
+          "current": "\t, legacyOptionalParameterCppPattern, legacyOptionalParameterWitPatterns\n",
+          "previous": "\t, legacyOptionalParameterWitPatterns\n",
+          "start": 960
+        },
+        {
           "current": "test(\"optional PHP, Python, and TypeScript calls expose value0 even when the ABI slot is arg0\", () => {\n",
           "previous": "test(\"optional PHP and TypeScript calls expose value0 even when the ABI slot is arg0\", () => {\n",
-          "start": 2466
+          "start": 2501
         },
         {
           "current": "\t\tconst python = renderCopiedPythonPackage(compileCopiedPythonModel(ir));\n",
           "previous": "",
-          "start": 2833
+          "start": 2868
         },
         {
           "current": "\t\t\t, [python[\"lean_defaults/__init__.py\"], optionalParameterPythonPatterns(route)]\n\t\t\t, [python[\"lean_defaults/__init__.pyi\"], optionalParameterPythonPatterns(route)]\n",
           "previous": "",
-          "start": 3029
+          "start": 3064
         },
         {
           "current": "test(\"optional language contracts normalize Ruby positions and preserve C++ binders\", () => {\n",
           "previous": "test(\"optional language contracts preserve Python binders and normalize Ruby positions\", () => {\n\tconst python = \"def word(arg0: int = 7) -> int:\\n\"\n\t\t+ \"def present(arg0: Option[int] = Some(9)):\\n\";\n",
-          "start": 3824
+          "start": 3859
         },
         {
           "current": "",
           "previous": "\tfor(const pattern of optionalParameterPythonPatterns(\"ordinary\"))\n\t\tassert.match(python, pattern);\n\tfor(const pattern of optionalParameterPythonPatterns(\"reviewed\"))\n\t\tassert.match(python.replaceAll(\"arg0\", \"value0\"), pattern);\n",
-          "start": 4032
+          "start": 4067
+        },
+        {
+          "current": "\tconst named = cpp.replace(\"arg0\", \"value0\");\n\tfor(const route of [\"ordinary\", \"reviewed\"])\n\t{\n\t\tassert.match(named, optionalParameterCppPattern(route));\n\t\tassert.doesNotMatch(cpp, optionalParameterCppPattern(route));\n\t}\n\tassert.match(cpp, legacyOptionalParameterCppPattern(\"ordinary\"));\n\tassert.doesNotMatch(named, legacyOptionalParameterCppPattern(\"ordinary\"));\n\tassert.match(named, legacyOptionalParameterCppPattern(\"reviewed\"));\n\tassert.doesNotMatch(cpp, legacyOptionalParameterCppPattern(\"reviewed\"));\n",
+          "previous": "\tassert.match(cpp, optionalParameterCppPattern(\"ordinary\"));\n\tassert.match(cpp.replace(\"arg0\", \"value0\")\n\t\t, optionalParameterCppPattern(\"reviewed\"));\n",
+          "start": 4452
         }
       ],
       "path": "tests/optional-parameter-installed-contract.test.mjs",
