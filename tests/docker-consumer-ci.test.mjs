@@ -192,7 +192,9 @@ const workflowJobs = source => {
 
 const metadataSparsePatterns = [
 	"/*", "!/*/", "/.github/", "/acceptance/", "/config/"
-	, "/containers/", "/demos/", "/nix/", "/notices/", "/patches/"
+	, "/containers/", "/demos/"
+	, "/integrations/guarantees/consumers/intervals.binding-ir.json"
+	, "/nix/", "/notices/", "/patches/"
 	, "/poc/", "/schema/", "/scripts/", "/site/", "/src/", "/tests/"
 	, "/docs/", "!/docs/evidence/*", "/docs/evidence/*.json"
 	, "/docs/evidence/*.md", "/docs/evidence/*.xml"
@@ -272,6 +274,14 @@ test("every downstream Nix job has one bounded metadata-only source closure"
 		const source = await readFile(workflowPath, "utf8");
 		assertNixSourceClosures(source);
 		const jobs = workflowJobs(source);
+		// Each wheel must use the selected interpreter. An isolated engine would
+		// use its own Python for both runs and overwrite the first ABI's evidence.
+		const python = jobs.get("native-consumers")
+			.split("        id: python_host_imports\n")[1].split("\n      - name:")[0];
+		assert.match(python, /^ {10}LEAN_BRIDGE_BUILD_BACKEND: host$/mu);
+		assert.match(python, /^ {10}LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: "1"$/mu);
+		assert.ok(python.includes('for interpreter in "$HOST_PYTHON_311" "$HOST_PYTHON_312"'));
+		assert.ok(python.includes('LEAN_BRIDGE_HOST_PYTHON="$interpreter"'));
 		for(const name of ["browser-consumer", "node-consumers"
 			, "native-consumers"]) {
 			const job = jobs.get(name);

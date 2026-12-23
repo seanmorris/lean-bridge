@@ -119,7 +119,7 @@ export const optionalParameterTypescriptPatterns = route => {
  * @param route - Ordinary or independently reviewed authoring route.
  */
 export const optionalParameterPythonPatterns = route => {
-	const argument = routeBinder(route);
+	const argument = publicBinder(route);
 	return Object.freeze([
 		new RegExp(`def word\\(${argument}: int = 7\\) -> int:`, "u")
 		, new RegExp(
