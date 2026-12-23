@@ -21,10 +21,6 @@ const factKeys = [
 ];
 const digest = value => assert.match(value, /^[a-f0-9]{64}$/u);
 const proofPattern = /(?:\bTrue\b|\bproof\b|_before|_after)/iu;
-const witSignature = route => new RegExp(
-	`keep: func\\(${route === "ordinary" ? "arg0" : "value"}: u32\\) -> u32;`
-	, "gu"
-);
 
 /**
  * Validate one complete ordinary or reviewed WIT report.
@@ -149,6 +145,12 @@ export const checkDirectProofErasureWitRecords = async (read, options) => {
 		, "DirectProofErasure.lean"
 	]) assert.deepEqual(await read(`build-0/${name}`)
 		, await read(`build-1/${name}`), name);
+	// Historical ordinary packages predate public Lean binder names.
+	const { declarations } = await json("build-0/binding-ir.json");
+	const names = declarations[0].source.extensions["lean-lang.org/parameter-names"];
+	if(names !== undefined) assert.deepEqual(names, ["value"]);
+	const signature = names === undefined && options.route === "ordinary"
+		? /keep: func\(arg0: u32\) -> u32;/gu : /keep: func\(value: u32\) -> u32;/gu;
 	const source = await read("wit-wasi/consumer.c");
 	assert.deepEqual(source, fixture(
 		"tests/fixtures/direct-proof-erasure-consumers/wit-wasi.c"
@@ -160,12 +162,12 @@ export const checkDirectProofErasureWitRecords = async (read, options) => {
 	assert.doesNotMatch(header.toString(), proofPattern);
 	assert.equal(report.observation.headerSha256, sha256(header));
 	const wit = await read("wit-wasi/directprooferasure.wit");
-	assert.equal((wit.toString().match(witSignature(options.route)) ?? []).length, 2);
+	assert.equal((wit.toString().match(signature) ?? []).length, 2);
 	assert.doesNotMatch(wit.toString(), proofPattern);
 	assert.equal(report.observation.witSha256, sha256(wit));
 	const componentWit = await read("wit-wasi/component.wit");
 	assert.match(componentWit.toString()
-		, new RegExp(witSignature(options.route).source, "u"));
+		, new RegExp(signature.source, "u"));
 	assert.doesNotMatch(componentWit.toString(), proofPattern);
 	assert.equal(report.observation.componentWitSha256, sha256(componentWit));
 	const negative = (await read(

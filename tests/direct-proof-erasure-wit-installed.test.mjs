@@ -144,10 +144,7 @@ for(const route of routes) test(
 		assert.equal(packages.length, 1);
 		const pkg = packages[0];
 		assert.equal(pkg.role, "component");
-		const parameter = route === "ordinary" ? "arg0" : "value";
-		const witSignature = new RegExp(
-			`keep: func\\(${parameter}: u32\\) -> u32;`, "gu"
-		);
+		const witSignature = /keep: func\(value: u32\) -> u32;/gu;
 		const source = await readFile(sourcePath, "utf8");
 		const consumerRoot = join(suite, "consumers");
 		const installed = await installCopiedConsumer({

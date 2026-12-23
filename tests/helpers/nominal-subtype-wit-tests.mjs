@@ -198,13 +198,17 @@ test("nominal WIT compiled components expose complete API interfaces instead of 
 		const result = await runCopied(command, args, root); commands.push({ command, args, result });
 		await saveLakeFile(root, "commands.json", canonicalJson(commands)); assert.equal(result.stderr, ""); return result.stdout;
 	};
-	for(const mode of nominalSubtypeWitModes) for(const route of nominalSubtypeWitRoutes)
+	let controls = 0;
+	for(const mode of nominalSubtypeWitModes) for(const route of nominalSubtypeWitRoutes) for(const named of [false, true])
 	{
 		const ir = nominalSubtypeWitReview(mode);
-		if(route === "ordinary") for(const declaration of ir.declarations)
-			for(const [index, site] of declaration.parameters.entries()) site.name = `arg${index}`;
+		for(const declaration of ir.declarations)
+		{
+			if(named) declaration.source.extensions["lean-lang.org/parameter-names"] = declaration.parameters.map(p => p.name);
+			if(route === "ordinary") for(const [index, site] of declaration.parameters.entries()) site.name = `arg${index}`;
+		}
 		const projection = compileCopiedWitModel(ir, { name: "nominalsubtypes", version: "1.0.0" }, { callables: true });
-		const name = `${route}-${mode}`;
+		const name = `${route}-${mode}-${named ? "named" : "legacy"}`;
 		await saveLakeFile(root, `${name}.wat`, projection.wat);
 		await run(["parse", `${name}.wat`, "-o", `${name}.wasm`]);
 		await run(["validate", "--features", "component-model", `${name}.wasm`]);
@@ -224,12 +228,27 @@ test("nominal WIT compiled components expose complete API interfaces instead of 
 			, item => { item.interfaces[api].functions.scalar.params[0].name = "wrong"; }
 			, item => { item.interfaces[api].functions.scalar.result = "u32"; }
 			, item => { item.interfaces[native].functions.scalar.params.pop(); }];
+		if(named && mode === "full")
+		{
+			assert.equal(projection.checked.checks.length, 13);
+			const factory = document.interfaces[api].functions["try-echo"];
+			const result = document.types[factory.result].kind.result;
+			const input = document.interfaces[api].functions["call-echo"].params[0];
+			mutations.push(
+				item => { delete item.interfaces[native].functions["try-echo"]; }
+				, item => { item.types[factory.result].kind.result.err = result.ok; }
+				, item => { item.types[factory.result].kind.result.ok = input.type; }
+				, item => { item.interfaces[api].functions["call-echo"].params[0].type = result.ok; }
+				, item => { item.types[input.type].kind.handle.borrow = item.interfaces[api].types["combine-input"]; }
+			);
+		}
 		for(const mutate of mutations)
 		{
 			const changed = structuredClone(document); mutate(changed); assert.throws(() => assertNominalSubtypeWitInterfaces(changed, projection));
+			controls++;
 		}
 	}
-	t.diagnostic("Four compiled components and 48 changed-interface controls; no Lean execution claim"); complete = true;
+	t.diagnostic(`Eight compiled components and ${controls} changed-interface controls; no Lean execution claim`); complete = true;
 });
 
 test("nominal WIT value snapshots and exact diagnostic causes reject altered data and unrelated errors", { skip: !callerControls }, async t => {
