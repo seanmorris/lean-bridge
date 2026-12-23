@@ -1,6 +1,6 @@
 {
   "baseline": "28cb74030df393d07bd3684759538bc86ee5ce13",
-  "release": "1537d59cde96deb0e1afae60da6de94b356fb49b",
+  "release": "a984f740915fba2f0e49b4768b8f540db3095693",
   "schemaVersion": 1,
   "updates": [
     {
@@ -4725,6 +4725,18 @@
       "previousSha256": "d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707"
     },
     {
+      "currentSha256": "73fd46ce97d0393424dd4bfbd71a8f51661e7db1a3a77448fe8d7c89db9af530",
+      "edits": [
+        {
+          "current": "\t\t, LEAN_BRIDGE_PYTHON: interpreters[0]\n",
+          "previous": "\t\t, LEAN_BRIDGE_BUILD_BACKEND: \"auto\", LEAN_BRIDGE_PYTHON: interpreters[0]\n",
+          "start": 5640
+        }
+      ],
+      "path": "tests/helpers/owned-callback-combined-release.mjs",
+      "previousSha256": "58c1f00082d7fdeaa6a856c3087f6f31d9f3c5501a6a5c5e3b4ebec31edf704a"
+    },
+    {
       "currentSha256": "73ad764b4a9c84792ca027ee21583fa8daf3050432b44c024fada1e8993176e5",
       "edits": [
         {
@@ -5006,6 +5018,54 @@
       "previousSha256": "e92fe8c32e621387a8c31880245a02cfcd7f7d5425bf3d51adb5802e6b4aa785"
     },
     {
+      "currentSha256": "34494e843957d16071ab4e9d2930aba87d0cf2984173804617d9c4cf858f484e",
+      "edits": [
+        {
+          "current": "\tconst environment = { ...nativeFixtureEnvironment([\"c\"])\n",
+          "previous": "\tconst environment = { ...nativeFixtureEnvironment([\"c\"]), LEAN_BRIDGE_BUILD_BACKEND: \"auto\"\n",
+          "start": 2822
+        }
+      ],
+      "path": "tests/owned-callback-result-combined-packaging.test.mjs",
+      "previousSha256": "86a1048f839412db90844ce185b889f083eac5d4fbcc465f9c59c7817bd288c9"
+    },
+    {
+      "currentSha256": "d532762d26e7ac1b1680363dd399a32569874d1836672a43ef198b5856634d15",
+      "edits": [
+        {
+          "current": "\t// These installed-CLI builds use this host's emsdk, so they ask for a host build.\n\t// An explicit outer choice, such as a CI job's, still wins.\n\tconst environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: process.env.LEAN_BRIDGE_BUILD_BACKEND ?? \"host\"\n",
+          "previous": "\tconst environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: \"auto\"\n",
+          "start": 4315
+        }
+      ],
+      "path": "tests/owned-callback-result-npm-packaging.test.mjs",
+      "previousSha256": "5ed1a7ed239d93358c0a6f2af5670d72a40f5c5d7b0bc2d566d7e21e1363e122"
+    },
+    {
+      "currentSha256": "503e2c56168b948a23e9f4852528d1d575abb28d19fc869d959b3d2cda3f9c94",
+      "edits": [
+        {
+          "current": "\tconst environment = { ...nativeFixtureEnvironment([\"c\", \"cpp\"])\n",
+          "previous": "\tconst environment = { ...nativeFixtureEnvironment([\"c\", \"cpp\"]), LEAN_BRIDGE_BUILD_BACKEND: \"auto\"\n",
+          "start": 2902
+        }
+      ],
+      "path": "tests/owned-cpp-callback-result-combined-packaging.test.mjs",
+      "previousSha256": "1c9c2e70833c94f9850bef90b9fd4d0ee283200d4fe73939607420af12a7d62f"
+    },
+    {
+      "currentSha256": "2f96c0560c36650fde108f84aeae0a3be683cddc74949acc5121c8666b5ea32a",
+      "edits": [
+        {
+          "current": "\t// These installed-CLI builds use this host's emsdk, so they ask for a host build.\n\t// An explicit outer choice, such as a CI job's, still wins.\n\tconst environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: process.env.LEAN_BRIDGE_BUILD_BACKEND ?? \"host\"\n",
+          "previous": "\tconst environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: \"auto\"\n",
+          "start": 4584
+        }
+      ],
+      "path": "tests/owned-javascript-borrow-packaging.test.mjs",
+      "previousSha256": "332d4df94da38c7144a2420f2a5b0a3e4235a0af4144b9bb78199b69a1065c08"
+    },
+    {
       "currentSha256": "2b46edbfe5f3db8348c28bdcc9576551f85080b26d0fc225356ac00991a30a6b",
       "edits": [
         {
@@ -5021,6 +5081,98 @@
       ],
       "path": "tests/owned-javascript-cli.test.mjs",
       "previousSha256": "a5223174f7734ad221d202e2fbc5eaa9c8367910093143c7df450badca0723b6"
+    },
+    {
+      "currentSha256": "a371aef8f4a07c320be6d8da9ce03061b4e8aabcf3a50796ccad6d7479abda37",
+      "edits": [
+        {
+          "current": "\t// A published package must come from the locked engine, so every case builds through the\n\t// injected Nix transport, which runs the engine request in this process.\n\tconst environment = { ...compilerEnvironment, LEAN_BRIDGE_BUILD_BACKEND: \"nix\"\n",
+          "previous": "\tconst environment = { ...compilerEnvironment, LEAN_BRIDGE_BUILD_BACKEND: reviewed ? \"nix\" : \"auto\"\n",
+          "start": 4062
+        },
+        {
+          "current": "\t\t\t, build: options => buildCanonicalProject({ ...options, runner })\n",
+          "previous": "\t\t\t, build: options => buildCanonicalProject({ ...options, ...(reviewed ? { runner } : {}) })\n",
+          "start": 6102
+        },
+        {
+          "current": "\tassert.equal(engineInvocations, 2);\n",
+          "previous": "\tassert.equal(engineInvocations, reviewed ? 2 : 0);\n",
+          "start": 7809
+        },
+        {
+          "current": "\t\t, injectedTransport: true, actualIsolation: false\n",
+          "previous": "\t\t, injectedTransport: reviewed, actualIsolation: false\n",
+          "start": 13029
+        }
+      ],
+      "path": "tests/owned-javascript-publication.test.mjs",
+      "previousSha256": "53dc7f0fa756a097bc10c3f0bc17731938a3747c03ac0d6e206a2671ba900a2f"
+    },
+    {
+      "currentSha256": "318650ca7a7603f0317a0438d7ccde470ffe16a00c726314f3f735cee0f7db2c",
+      "edits": [
+        {
+          "current": "\t// These installed-CLI builds use this host's emsdk, so they ask for a host build.\n\t// An explicit outer choice, such as a CI job's, still wins.\n\tconst environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: process.env.LEAN_BRIDGE_BUILD_BACKEND ?? \"host\"\n",
+          "previous": "\tconst environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: \"auto\"\n",
+          "start": 4362
+        }
+      ],
+      "path": "tests/owned-javascript-receiver-packaging.test.mjs",
+      "previousSha256": "02d8cc46fe3693b50cc96d9564dc13a0be14fcd1c4cbfc20c25e9189ca2230f0"
+    },
+    {
+      "currentSha256": "1b43d1388681e9de3a68d6adbd180e633a17309c8dfecb28b22f79147c9b8476",
+      "edits": [
+        {
+          "current": "\t// These installed-CLI builds use this host's emsdk, so they ask for a host build.\n\t// An explicit outer choice, such as a CI job's, still wins.\n\tconst environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: process.env.LEAN_BRIDGE_BUILD_BACKEND ?? \"host\"\n",
+          "previous": "\tconst environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: \"auto\"\n",
+          "start": 4503
+        }
+      ],
+      "path": "tests/owned-javascript-transfer-packaging.test.mjs",
+      "previousSha256": "2fe22915fdb599a2299313dc951df286c2fbd20b1b8b2b793332732da7a1b929"
+    },
+    {
+      "currentSha256": "f1eb866c2684a0d8812046fe9172ba47ae8eb306c88627772de26e211723782c",
+      "edits": [
+        {
+          "current": "// The installed CLI and the in-process reassembly must both build on this host, so the\n// producer environment selects the host backend explicitly; auto would use the locked engine.\n",
+          "previous": "",
+          "start": 2834
+        },
+        {
+          "current": "\tLEAN_BRIDGE_BUILD_BACKEND: \"host\"\n\t, PATH: \"/usr/bin:/bin\", LC_ALL: \"C\", TZ: \"UTC\"\n",
+          "previous": "\tPATH: \"/usr/bin:/bin\", LC_ALL: \"C\", TZ: \"UTC\"\n",
+          "start": 3096
+        }
+      ],
+      "path": "tests/owned-php-callback-result-packaging.test.mjs",
+      "previousSha256": "6e434237040bb90778f1380f5cfd69a29a9834665b114784d09929faecc99aa3"
+    },
+    {
+      "currentSha256": "9eeaa9dfc0bec9ccadab28af8e7fba495d4faf0447449dafbd64822f9c1ec6e8",
+      "edits": [
+        {
+          "current": "\t\t, LEAN_BRIDGE_PYTHON: interpreters[0]\n",
+          "previous": "\t\t, LEAN_BRIDGE_BUILD_BACKEND: \"auto\", LEAN_BRIDGE_PYTHON: interpreters[0]\n",
+          "start": 3874
+        }
+      ],
+      "path": "tests/owned-python-callback-result-combined-packaging.test.mjs",
+      "previousSha256": "cd0987cf54ffec1f50cf12c3df3fe08a56d38a4e564e1bee7bc1393a1011f466"
+    },
+    {
+      "currentSha256": "682bf1944e993261ce725bbc37a0758e3a9577093bb54fb24bbc4352782016a4",
+      "edits": [
+        {
+          "current": "\tconst environment = { ...nativeFixtureEnvironment([\"c\", \"cpp\", \"rust\"])\n",
+          "previous": "\tconst environment = { ...nativeFixtureEnvironment([\"c\", \"cpp\", \"rust\"]), LEAN_BRIDGE_BUILD_BACKEND: \"auto\"\n",
+          "start": 3266
+        }
+      ],
+      "path": "tests/owned-rust-callback-result-combined-packaging.test.mjs",
+      "previousSha256": "0099cb97064738fec0a0018b1d88112b1f4b2d71a72cf5b228924fce26edc1f8"
     },
     {
       "currentSha256": "f442b221af36fd18269fe4ada56a05e81aed146d665b4fff61b05c1859bee0f4",
