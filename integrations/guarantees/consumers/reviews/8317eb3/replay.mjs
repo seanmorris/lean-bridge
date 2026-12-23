@@ -1,0 +1,138 @@
+/** @file Check the recorded builds against their receipts and client results, without installing anything. */
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { canonicalJson, sha256 } from "../../../../../src/capsule/node.mjs";
+import { inventoryTarget } from "../../installed-inventory.mjs";
+
+const revision = "8317eb30c2c191a180b4953e1c9198fc55fd2543";
+const engine = "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b";
+const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url)));
+const hash = value => sha256(canonicalJson(value));
+const targets = {
+	c: "69a46372abae75ca67ea0b7006ccb074de688fdb6929ebb8458c98be7a340f76"
+	, cpp: "0902156cb1c74c02cbaa94334a8e56bd2a67dff4065a11b806d1ec27e7941ce6"
+};
+
+const checkPair = ({ report, receipt, builder }, match, identity, control) => {
+	const { target, candidate } = match;
+	assert.equal(report.result, "passed");
+	assert.equal(report.failure, null);
+	assert.deepEqual(report.differences, []);
+	assert.deepEqual(report.targets, [target]);
+	assert.equal(report.policy.cleanCommittedSource, true);
+	assert.equal(report.policy.externalRegistryWrites, false);
+	assert.equal(report.policy.independentSourceCheckouts, true);
+	assert.equal(report.policy.independentBuildOutputs, true);
+	assert.equal(report.policy.isolatedBuildsRequired, true);
+	assert.equal(report.policy.byteIdenticalArtifactsRequired, true);
+	assert.equal(candidate.revision, revision);
+	assert.equal(candidate.reportSha256, hash(report));
+	const inventorySha256 = hash(report.artifacts);
+	const id = hash({ source: report.source, targets: [target], inventorySha256 });
+	assert.deepEqual(report.candidate, { id, inventorySha256 });
+	assert.equal(id, candidate.candidateId);
+
+	const files = new Map(report.artifacts.map(file => [file.path, file]));
+	assert.equal(files.size, report.artifacts.length);
+	assert.equal(files.get("package-set-receipt.json").sha256, hash(receipt));
+	assert.equal(files.get("builder-identity.json").sha256, hash(builder));
+	assert.equal(hash(receipt), match.receiptSha256);
+	assert.equal(receipt.source.treeSha256, match.sourceTree);
+	assert.equal(builder.mode, "isolated");
+	assert.deepEqual(builder.targets, [target]);
+	assert.equal(builder.definition.engineIdentitySha256, engine);
+	assert.equal(builder.packageSetReceipt.sha256, match.receiptSha256);
+	assert.deepEqual(builder.source, receipt.source);
+	assert.deepEqual(report.builds.map(build => build.name), ["A", "B"]);
+	for(const build of report.builds)
+	{
+		assert.equal(build.builder.mode, "isolated");
+		assert.equal(build.builder.transport, "docker");
+		assert.deepEqual(build.builder.outputs, builder.definition.outputs);
+		assert.equal(build.receiptSha256, match.receiptSha256);
+		assert.equal(build.artifacts, files.size);
+	}
+
+	const packages = receipt.packages.filter(pkg => pkg.target === target);
+	const component = packages.find(pkg => pkg.role === "component");
+	const profile = receipt.profiles.find(item => item.id === component.profile);
+	assert.equal(profile.runtimeIdentity, match.runtimeIdentity);
+	assert.equal(profile.bindingIrSha256, match.bindingIrSha256);
+	assert.equal(identity.binding, match.bindingIrSha256);
+	assert.equal(identity.receipt, match.receiptSha256);
+	assert.equal(identity.receiptKind, "set");
+	assert.equal(match.receiptKind, identity.receiptKind);
+	const byPath = (a, b) => a.path.localeCompare(b.path);
+	const archives = packages.flatMap(pkg => pkg.artifacts);
+	assert.deepEqual(archives.toSorted(byPath), identity.archives.toSorted(byPath));
+	for(const archive of archives)
+	{
+		assert.equal(files.get(archive.path).sha256, archive.sha256);
+		assert.equal(files.get(archive.path).bytes, archive.bytes);
+	}
+	assert.deepEqual(control.changedArchives.toSorted(), archives.map(a => a.path).sort());
+	assert.equal(control.missingReceipt, true);
+	assert.equal(control.stale, "binding");
+};
+
+for(const [target, digest] of Object.entries(targets))
+{
+	const record = read("builds/" + target + ".json");
+	const load = name => read("observed/" + target + "/" + name + ".json");
+	const { result, controls, ...header } = load("review");
+	const observed = inventoryTarget(key => load(key + "-evidence"), target, target);
+	const { rows } = observed.reports[0];
+
+	test(target + ": complete build and client records", () => {
+		assert.equal(hash(record), digest);
+		assert.equal(record.target, target);
+		assert.equal(record.revision, revision);
+		assert.deepEqual(header, { revision, target });
+		assert.deepEqual(observed.issues, []);
+		assert.deepEqual(result.issues, []);
+		assert.equal(rows.length, 8);
+		assert.equal(result.sourceProjectsMatched, 8);
+		assert.equal(result.handoffs, 8);
+		assert.equal(Object.keys(record.gates).length, 8);
+		assert.equal(result.matches.length, 8);
+		assert.equal(new Set(result.matches.map(m => m.candidate.candidateId)).size, 8);
+		assert.equal(controls.length, 8);
+	});
+
+	test(target + ": reject a changed receipt, missing build, or stale client", () => {
+		const key = "ordinary/intervals";
+		const label = target + "/" + key;
+		const pair = record.gates[key];
+		const match = result.matches.find(m => m.label === label);
+		const control = controls.find(c => c.id === label);
+		const { identity } = rows.find(row => row.route === "ordinary" && row.name === "intervals");
+		checkPair(pair, match, identity, control);
+
+		const changed = structuredClone(pair);
+		changed.receipt.packages[0].artifacts[0].bytes++;
+		assert.throws(() => checkPair(changed, match, identity, control), assert.AssertionError);
+
+		// Refresh the outer digest to exercise the actual two-build requirement.
+		const single = structuredClone(pair);
+		single.report.builds.pop();
+		const revised = structuredClone(match);
+		revised.candidate.reportSha256 = hash(single.report);
+		assert.throws(() => checkPair(single, revised, identity, control), assert.AssertionError);
+
+		const stale = { ...identity, binding: "0".repeat(64) };
+		assert.throws(() => checkPair(pair, match, stale, control), assert.AssertionError);
+	});
+
+	for(const { profile, route, name, identity } of rows)
+	{
+		const key = route + "/" + name;
+		const label = profile + "/" + key;
+		test(label, () => {
+			const match = result.matches.find(m => m.label === label);
+			const control = controls.find(c => c.id === target + "/" + key);
+			assert.equal(match.target, target);
+			checkPair(record.gates[key], match, identity, control);
+		});
+	}
+}

@@ -1,0 +1,43 @@
+# Installed example checks for 8317eb3
+
+This is a partial review of [8317eb3](https://github.com/seanmorris/lean-bridge/commit/8317eb30c2c191a180b4953e1c9198fc55fd2543).
+It covers 16 of 96 build pairs and 16 of 136 client results. It doesn't
+authorize publication.
+
+Each target has four examples: interval checks, callbacks, borrowing a
+ticket, and transferring a ticket. Each example has two ways to select
+exports: ordinary Lean declarations and a reviewed interface. We built
+each combination twice from separate checkouts using a locked Nix
+environment in Docker. The two builds had to produce identical files.
+
+| Target | Build records | Installed client results |
+| --- | --- | --- |
+| C (local build) | [Eight pairs](builds/c.json) | [C review](observed/c/review.json) |
+| C++ ([hosted build](https://github.com/seanmorris/lean-bridge/actions/runs/51367854162/job/158705288956)) | [Eight pairs](builds/cpp.json) | [C++ review](observed/cpp/review.json) |
+
+We ran the clients in fresh Debian trixie containers with Node 22.24.0,
+no Lean or Nix installation, and networking disabled. For each pair we
+also tested copies with a missing receipt, a stale binding identifier,
+and an altered archive. The checks rejected all three changes.
+
+For example, the [C client](observed/c/c-intervals-evidence.json) reported
+`interval.reversed` at `[1, 2, "hi"]`, identifying the field that failed
+inside a nested input. Valid inputs returned widths of 7, 0, and 2.
+The [C++ client](observed/cpp/cpp-intervals-evidence.json) still read a
+saved width of 7 after the current width changed to 17.
+
+## Replay the records
+
+From the repository root, run this command with Node 22:
+
+```sh
+node --test integrations/guarantees/consumers/reviews/8317eb3/replay.mjs
+```
+
+The replay compares the recorded build inventories, receipts, builder
+identities, and installed client results. It also checks that changing a
+receipt, removing the second build, or substituting a stale binding makes
+the comparison fail. It doesn't reinstall packages or authenticate who
+produced the records. To rebuild the packages and run the clients, follow
+[the full comparison instructions](../../README.md#match-all-17-clients-to-two-builds-of-each-package)
+at the reviewed revision.
