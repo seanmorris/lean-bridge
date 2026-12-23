@@ -6,6 +6,7 @@ import { gzipSync } from 'node:zlib';
 import { auditChecks } from '../site/audit-checks.mjs';
 import { openBrowser } from './browser.mjs';
 import { scenarios } from './l4yaml/scenarios.mjs';
+import { checkKeys } from '../integrations/l4yaml/check-keys.mjs';
 import { docPages, demos, demoGroups } from '../site/registry.mjs';
 import { featuredDemos } from '../site/demo-presentation.mjs';
 import { startPreview } from './serve.mjs';
@@ -287,6 +288,11 @@ try
 				}
 			}
 			assert.equal(answers.length, 0);
+			const moduleUrl = url('/assets/constraints/lean-yaml-pilot/runtime/lean-yaml-pilot.mjs');
+			await checkKeys(input => lab.evaluate(async ({ path, text }) => {
+				const { normalize } = await import(path);
+				return normalize(text);
+			}, { path: moduleUrl, text: input }));
 			assert.equal(new Set(binaries).size, 2);
 			await lab.route('**/lean-yaml-pilot.mjs', route => route.abort());
 			await lab.reload();

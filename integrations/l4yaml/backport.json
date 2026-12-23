@@ -1,0 +1,125 @@
+{
+  "documents": [
+    {
+      "name": "block sequence as a key",
+      "input": "? - a\n  - b\n: pair\n",
+      "upstream": [
+        "ok",
+        "- a\n- b: pair"
+      ],
+      "pilot": [
+        "ok",
+        "[a, b]: pair"
+      ]
+    },
+    {
+      "name": "flow sequence as a key",
+      "input": "? [a, b]\n: pair\n",
+      "upstream": [
+        "ok",
+        "[a, b]: pair"
+      ],
+      "pilot": [
+        "ok",
+        "[a, b]: pair"
+      ]
+    },
+    {
+      "name": "literal scalar as a key",
+      "input": "? |\n  line1\n  line2\n: v\n",
+      "upstream": [
+        "ok",
+        "|\n  line1\n  line2\n: v"
+      ],
+      "pilot": [
+        "ok",
+        "\"line1\\nline2\\n\": v"
+      ]
+    },
+    {
+      "name": "folded scalar as a key",
+      "input": "? >\n  one\n  two\n: v\n",
+      "upstream": [
+        "ok",
+        "one two: v"
+      ],
+      "pilot": [
+        "ok",
+        "one two: v"
+      ]
+    },
+    {
+      "name": "double-quoted key with an escaped line break",
+      "input": "\"a\\nb\": v\n",
+      "upstream": [
+        "ok",
+        "|\n  a\n  b: v"
+      ],
+      "pilot": [
+        "ok",
+        "\"a\\nb\": v"
+      ]
+    },
+    {
+      "name": "nested: sequence key inside a sequence",
+      "input": "- ? - a\n    - b\n  : pair\n",
+      "upstream": [
+        "ok",
+        "-\n  - a\n  - b: pair"
+      ],
+      "pilot": [
+        "ok",
+        "-\n  [a, b]: pair"
+      ]
+    },
+    {
+      "name": "sequence key with a block value",
+      "input": "? - a\n: - x\n  - y\n",
+      "upstream": [
+        "ok",
+        "- a:\n  - x\n  - y"
+      ],
+      "pilot": [
+        "ok",
+        "[a]:\n  - x\n  - y"
+      ]
+    }
+  ],
+  "values": [
+    {
+      "name": "block mapping as a key",
+      "upstream": "x: 1: point",
+      "pilot": "{x: 1}: point"
+    },
+    {
+      "name": "block sequence as a key",
+      "upstream": "- a\n- b: pair",
+      "pilot": "[a, b]: pair"
+    },
+    {
+      "name": "multi-line plain scalar as a key",
+      "upstream": "|\n  one\n  two: v",
+      "pilot": "\"one\\ntwo\": v"
+    },
+    {
+      "name": "alias key in a block mapping",
+      "upstream": "*k: v",
+      "pilot": "*k : v"
+    },
+    {
+      "name": "alias key in a flow mapping",
+      "upstream": "{*k: v}",
+      "pilot": "{*k : v}"
+    },
+    {
+      "name": "alias key with a block value",
+      "upstream": "*k:\n  - a",
+      "pilot": "*k :\n  - a"
+    },
+    {
+      "name": "alias value (unchanged)",
+      "upstream": "second: *k",
+      "pilot": "second: *k"
+    }
+  ]
+}

@@ -5,7 +5,8 @@
     "lean-yaml-pilot/L4YAML/Indexed/CharStream.lean": "4761b21de4020a86d22d636998ee2715d9573eca14a18570c2f6e4848bb0c115",
     "lean-yaml-pilot/L4YAML/Indexed/Range.lean": "976ee4df902bbb917e4d682c2ff04e34f3176afc46c1efb3cbcaa479442acca1",
     "lean-yaml-pilot/L4YAML/Indexed/TokenStream.lean": "a93063dbd0f5d7bec1b44dba6e30e32c1eba6951526161ab7947657ff52bb356",
-    "lean-yaml-pilot/L4YAML/Output/Dump.lean": "0250b9c160397b171e3fea5c1ac288abaf02bdb1bc51fb606d95920f4e9e4e87",
+    "lean-yaml-pilot/L4YAML/Output/Dump.lean": "92ca44a6ae1c4145e7f0edb39986bd0cf9c2799fd2143ef43f0777e699bf9982",
+    "lean-yaml-pilot/L4YAML/Output/Emitter.lean": "17079c4fb561885961133627d7a966b7eceb10ecbfce215575ebd3f7a127c844",
     "lean-yaml-pilot/L4YAML/Parser/FuelIx.lean": "4b11fb8aaed650d8f4151a4a4f333f3c6ae4d4b4f2fdb597ef9565d3dbb63cb1",
     "lean-yaml-pilot/L4YAML/Parser/IndexedComposition.lean": "97b46cc055bba3464b8c53713a2fef1c2aa17373e47d70a2130acc838a6d0949",
     "lean-yaml-pilot/L4YAML/Parser/ParseStateIx.lean": "b6b2a4b3cfa3302dd565190d4bfc1a5adf9900462864c617d57009fd48349970",
@@ -40,15 +41,15 @@
     "lean-yaml-pilot/L4YAML/Spec/Types.lean": "dcfdfa289d03d1799d8bb9100a020e9cb706ac9b15b7bb094157df6d8049aa28",
     "lean-yaml-pilot/L4YAML/Token/Token.lean": "9064ced2688bd4b254d67152a31c650c4547dd82954581a0cfcaa3dde6fedf38",
     "lean-yaml-pilot/LICENSE": "31927613c68fb756ca9751c763b3f307067e49115b6a92128b59f50021c5ae58",
-    "lean-yaml-pilot/Pilot.lean": "fa225e488d50a709faef7a8ab2afb04dba9ca9b16702d0eb6a3a9661b1e101b6",
+    "lean-yaml-pilot/Pilot.lean": "104f73f56f02d5afcd7e66ffe34adb8e8f4d9c8f95c46f40d7b0a666c61f53fc",
     "lean-yaml-pilot/lakefile.toml": "2933f613fbbe93c65e9bd72014a1b62eb2c1c67f8d1fc55bb4836d89bfdd2699",
     "lean-yaml-pilot/lean-bridge.exports.json": "6b9a09a7f50a9a029efaa7e8b898a2099b535428976526f98b1a2d88974d246c",
     "lean-yaml-pilot/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-yaml-pilot/runtime/lean-yaml-pilot.mjs": "196f55a79c50cc36cd53de6504729f5653cc8ca2aedfe2ad04cd712f5bc75062",
-    "lean-yaml-pilot/runtime/lean-yaml-pilot.wasm": "59d915c8825e92b0005974badf7eb30c500afd27265bd163915b3051d534745b",
+    "lean-yaml-pilot/runtime/lean-yaml-pilot.mjs": "57f8b8a8b00202a098aab2eb6632948202efbde7696c1f2530319c684d3fd553",
+    "lean-yaml-pilot/runtime/lean-yaml-pilot.wasm": "d9ac7be8634e05cd3d0818353f762bc35b8d1ef2b49d6396512182f2763688d9",
     "shared/gallery-B-HxJaYv.wasm": "bfcaecde6dba0584f8abb11ca1b22888ccabe3c7131583e9a751d5aae433e345",
     "shared/gallery-B04ozLhe.mjs": "0d8e5d3f830c85d7ddccdf36f689924e18a0274e0780b52f4adaf8ee2e564c8d"
   },
-  "receipt": "37d61efab74c637e74119ba17758f5032fbff5afc2931257a0dc6ef336a6bc43",
-  "types": "// Generated from Binding IR SHA-256 6d3d403e91b4fd67ef40e86aa1adf0de2d12f769bffafd0892e5779eb218bbe0.\n/**\n * Call Pilot.normalize.\n *\n * Lean: Pilot.normalize (Pilot.lean:4). [Source metadata](./metadata/binding-ir.json)\n * @param input string.\n * @returns An ok value (string) or an error (string).\n * @throws If an argument fails a boundary check.\n */\nexport declare function normalize(input: string): Readonly<{ ok: string }> | Readonly<{ error: string }>;\n\ndeclare const bindings: Readonly<{\n  readonly normalize: typeof normalize;\n}>;\nexport default bindings;\n"
+  "receipt": "30a9f1cbd01d26e1d2ca092220771613180d77eef5d7a1fc14a324c765fff217",
+  "types": "// Generated from Binding IR SHA-256 9bd7a7d63803c886fc1aeccb8fe267e27929672d4222189e20d0974a8c0e0f06.\n/**\n * Parse one document and write it back. Report an error if the written text does not parse, or if its scalar text, item order, or structure changes when it is read back. Tags, anchors, and formatting are not compared.\n *\n * Lean: Pilot.normalize (Pilot.lean:5). [Source metadata](./metadata/binding-ir.json)\n * @param input string.\n * @returns An ok value (string) or an error (string).\n * @throws If an argument fails a boundary check.\n */\nexport declare function normalize(input: string): Readonly<{ ok: string }> | Readonly<{ error: string }>;\n\ndeclare const bindings: Readonly<{\n  readonly normalize: typeof normalize;\n}>;\nexport default bindings;\n"
 }

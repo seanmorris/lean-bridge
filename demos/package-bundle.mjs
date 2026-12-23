@@ -74,7 +74,7 @@ for(const { input, name, target, result } of inputs)
 	await copyFile(example + "/example.mjs", work + "/example.mjs");
 	if(yaml)
 	{
-		for(const file of ["cases.json", "installed.json"])
+		for(const file of ["cases.json", "installed.json", "backport.json", "check-keys.mjs"])
 			await copyFile(example + "/" + file, work + "/" + file);
 		for(const file of ["scenarios.mjs", "expected.json"])
 			await copyFile("site-smgen/l4yaml/" + file, work + "/" + file);

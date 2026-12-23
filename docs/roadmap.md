@@ -22,6 +22,8 @@ The checkout examples use prepared npm, Composer, and Python packages. These are
 
 The [L4YAML pilot](../integrations/l4yaml/README.md) compared an installed Python wheel with the upstream indexed parser on 12 inputs. All results matched, including five errors. The local npm package, `@lean-bridge/l4yaml`, matched those same results.
 
+Five of seven additional examples exposed a problem with how L4YAML 0.6.0 writes complex keys. A list used as a key could come back as a different data structure. The pilot includes two fixes submitted upstream and checks the output by reading it back. The installed Python and npm packages and the browser bundle passed all seven examples, including a second pass over each result.
+
 [Try the parser in your browser](concepts/adoption.md#try-l4yaml) to see how a missing bracket, an alias, or a second document changes the result. The demo uses fixed examples because the separate resource-limited API still needs review.
 
 In the [role editor](../demos/lean-policy/), a denial on a parent role overrides a direct grant. The [installed npm and Python packages](../demos/lean-policy/README.md) agreed on 18 policies, including cycles, conflicting rules, and invalid role IDs. The host still authenticates the user and enforces the decision.
