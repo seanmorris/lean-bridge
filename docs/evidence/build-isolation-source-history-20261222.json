@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "98ae77d297da9255484abf09971530f3b436760d",
+  "release": "c83c6a1bd9a5a5a25adb80fdfdc4e56fe9c71b0f",
   "schemaVersion": 1,
   "updates": [
     {
@@ -1227,7 +1227,7 @@
       "previousSha256": "fda19ac0a6f3f1998ee4010fb4bf1dca114375392194a166b86aeae9cb1cb9cc"
     },
     {
-      "currentSha256": "71b7bdba4fd488175b2016d2e217cd36917b36b1bc9262b048aeb10327250ea2",
+      "currentSha256": "9586c4bd4653223f652343c6630b962f71d6efccaa3b6c5cb7569db69a4c0b29",
       "edits": [
         {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
@@ -4525,9 +4525,19 @@
           "start": 1498777
         },
         {
+          "current": "          \"sha256\": \"8e7aeee8a52493d3ab7a91f9729c4adf33f901e6f5ee7f13f7c92c734f38ceaf\"\n",
+          "previous": "          \"sha256\": \"be119c7640c45f97416806555de75018540f67808c80da6689928a33cad6cfae\"\n",
+          "start": 1500114
+        },
+        {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
           "previous": "          \"sha256\": \"a4bf82b63bd139038ea9c222fe2316aeebcc37dd947d62f2cb537921f647ca15\"\n",
           "start": 1502060
+        },
+        {
+          "current": "          \"sha256\": \"78db8157b5976ce5eff35b3f3e08d42f325a42ffa47b27cd7ccb5befbaa1fbce\"\n",
+          "previous": "          \"sha256\": \"4514388a4f0047f0a69debe47f13106a30f11150f9edf3f556190ab56cf4d67e\"\n",
+          "start": 1503397
         },
         {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
@@ -4535,14 +4545,29 @@
           "start": 1505011
         },
         {
+          "current": "          \"sha256\": \"d066657f92d9e283ba7fab96f9803d21887ba6b5671d9dc36c8925b72c0c5e7b\"\n",
+          "previous": "          \"sha256\": \"0e875c02e5ec5a1e6c4b00c3d51d919b3db5aabd1037945b3cc613686e787b63\"\n",
+          "start": 1506354
+        },
+        {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
           "previous": "          \"sha256\": \"a4bf82b63bd139038ea9c222fe2316aeebcc37dd947d62f2cb537921f647ca15\"\n",
           "start": 1508110
         },
         {
+          "current": "          \"sha256\": \"428e90269afd68a84a138064f709aee48a07ee8ed7233f8bcef328bacd602a1b\"\n",
+          "previous": "          \"sha256\": \"4d614aa12f6707c9c45f20857e9a134da28a1f00eb95b7743138572507c5ba87\"\n",
+          "start": 1509444
+        },
+        {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
           "previous": "          \"sha256\": \"a4bf82b63bd139038ea9c222fe2316aeebcc37dd947d62f2cb537921f647ca15\"\n",
           "start": 1511289
+        },
+        {
+          "current": "          \"sha256\": \"4de159f8f14d3a131e2a2d1072be83142a599d6d1866c8015824edafe1676d11\"\n",
+          "previous": "          \"sha256\": \"ebf0ce859e6883891bc43dc082b02d4c789be521f292a8a737a9e0ad99394502\"\n",
+          "start": 1512623
         },
         {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
@@ -4658,6 +4683,46 @@
           "current": "          \"sha256\": \"62e8b7bdd5e5f22aff9f3de5a459f8673bb2d4c0ffb5e843953ea3771fa54a46\"\n",
           "previous": "          \"sha256\": \"1303ff514f6f00976e6805f10cb593b56d97f615043525a13e13dafbb0a7df77\"\n",
           "start": 1567115
+        },
+        {
+          "current": "          \"sha256\": \"7e871ad2dbf46d2ba6d4762b8078ccbbca231fb6065a5d2aa23b14920782e27a\"\n",
+          "previous": "          \"sha256\": \"88fe947a03cde2c0356e67cc13e875120f3813baf3f5b119a8e4852b8015678c\"\n",
+          "start": 1622996
+        },
+        {
+          "current": "          \"sha256\": \"7e871ad2dbf46d2ba6d4762b8078ccbbca231fb6065a5d2aa23b14920782e27a\"\n",
+          "previous": "          \"sha256\": \"88fe947a03cde2c0356e67cc13e875120f3813baf3f5b119a8e4852b8015678c\"\n",
+          "start": 1626382
+        },
+        {
+          "current": "          \"sha256\": \"7e871ad2dbf46d2ba6d4762b8078ccbbca231fb6065a5d2aa23b14920782e27a\"\n",
+          "previous": "          \"sha256\": \"88fe947a03cde2c0356e67cc13e875120f3813baf3f5b119a8e4852b8015678c\"\n",
+          "start": 1630236
+        },
+        {
+          "current": "          \"sha256\": \"7e871ad2dbf46d2ba6d4762b8078ccbbca231fb6065a5d2aa23b14920782e27a\"\n",
+          "previous": "          \"sha256\": \"88fe947a03cde2c0356e67cc13e875120f3813baf3f5b119a8e4852b8015678c\"\n",
+          "start": 1634110
+        },
+        {
+          "current": "          \"sha256\": \"7e871ad2dbf46d2ba6d4762b8078ccbbca231fb6065a5d2aa23b14920782e27a\"\n",
+          "previous": "          \"sha256\": \"88fe947a03cde2c0356e67cc13e875120f3813baf3f5b119a8e4852b8015678c\"\n",
+          "start": 1638168
+        },
+        {
+          "current": "          \"sha256\": \"7e871ad2dbf46d2ba6d4762b8078ccbbca231fb6065a5d2aa23b14920782e27a\"\n",
+          "previous": "          \"sha256\": \"88fe947a03cde2c0356e67cc13e875120f3813baf3f5b119a8e4852b8015678c\"\n",
+          "start": 1642058
+        },
+        {
+          "current": "          \"sha256\": \"7e871ad2dbf46d2ba6d4762b8078ccbbca231fb6065a5d2aa23b14920782e27a\"\n",
+          "previous": "          \"sha256\": \"88fe947a03cde2c0356e67cc13e875120f3813baf3f5b119a8e4852b8015678c\"\n",
+          "start": 1645933
+        },
+        {
+          "current": "          \"sha256\": \"7e871ad2dbf46d2ba6d4762b8078ccbbca231fb6065a5d2aa23b14920782e27a\"\n",
+          "previous": "          \"sha256\": \"88fe947a03cde2c0356e67cc13e875120f3813baf3f5b119a8e4852b8015678c\"\n",
+          "start": 1649577
         },
         {
           "current": "          \"sha256\": \"02660fdde20db5907c9907b3f3825993248c63f1af2e21ccb14298dfc092d7c9\"\n",
@@ -7504,6 +7569,23 @@
       "previousSha256": "bd650834679a6a884fa3ff6152fd4649366747f3b3446bfef263f72e544133b3"
     },
     {
+      "currentSha256": "e448991b2bbeb6e5d1f9cc2f2b15589ca92172499e1f60c6a5336baf705eecfd",
+      "edits": [
+        {
+          "current": "  bool closed() const noexcept;${anchoredResults || (transferredInputs && wholeOwners) ? `\n",
+          "previous": "  bool closed() const noexcept;${anchoredResults ? `\n",
+          "start": 2833
+        },
+        {
+          "current": "${anchoredResults ? \"  bool borrowed_result() const noexcept { return borrowed_result_; }\" : \"\"}\n",
+          "previous": "  bool borrowed_result() const noexcept { return borrowed_result_; }\n",
+          "start": 3227
+        }
+      ],
+      "path": "src/backends/cpp/owned-runtime.mjs",
+      "previousSha256": "f885531f35788e276f3b8ebedfc5b7e7b38fa640f32a3a0bf0813385f5731484"
+    },
+    {
       "currentSha256": "261516ae607c674827a3210967e3567f8bf4f890612aa05e4d17a34ef0b299c3",
       "edits": [
         {
@@ -8489,6 +8571,33 @@
       ],
       "path": "tests/docker-consumer-ci.test.mjs",
       "previousSha256": "fd2ad1dc97c948b843b25195ca8cc4250cbbec4b4eedf7539b742988ab642d82"
+    },
+    {
+      "currentSha256": "d066657f92d9e283ba7fab96f9803d21887ba6b5671d9dc36c8925b72c0c5e7b",
+      "edits": [
+        {
+          "current": "import { reviewedScalarHostIr, scalarFinEditorIr } from \"./helpers/reviewed-scalar-host-fixture.mjs\";\n",
+          "previous": "import { reviewedScalarHostIr } from \"./helpers/reviewed-scalar-host-fixture.mjs\";\n",
+          "start": 1149
+        },
+        {
+          "current": "const checkInstalledFinDocs = (docs, reviewed) => {\n\tconst value = reviewed ? \"arg0\" : \"value\";\n\tconst signature = '<member name=\"M:LeanBridge.NativeFin.Api.Mirror(System.Numerics.BigInteger)\">';\n\tconst member = docs.split(signature)[1]?.split(\"</member>\")[0];\n\tassert.ok(member, signature);\n\tcheckMirrorXml(member, value);\n};\n\nconst checkMirrorXml = (member, value) => {\n\tassert.ok(member.includes(`<param name=\"${value}\">${value} is below 10.</param>`), member);\n\tassert.ok(member.includes(\"<para>The result is below 10</para>\"), member);\n};\n\n",
+          "previous": "",
+          "start": 21223
+        },
+        {
+          "current": "\tfor(const reviewed of [false, true])\n\t{\n\t\tconst files = renderCopiedDotnetPackage(compileCopiedDotnetModel(scalarFinEditorIr(reviewed)));\n\t\tconst docs = Object.values(files).find(body => body.includes(\"BigInteger Mirror(\"));\n\t\tconst member = docs.split(\"BigInteger Mirror(\")[0].split(\"/// <summary>\").at(-1);\n\t\tconst value = reviewed ? \"arg0\" : \"value\";\n\t\tassert.ok(docs.includes(\"BigInteger Mirror(global::System.Numerics.BigInteger @\" + value + \")\"));\n\t\tcheckMirrorXml(member, value);\n\t}\n",
+          "previous": "",
+          "start": 21853
+        },
+        {
+          "current": "\t\tcheckInstalledFinDocs(docs, reviewed);\n",
+          "previous": "\t\tassert.match(docs, /Checked Lean Fin bounds: arg0 &lt; 10; result &lt; 10\\./);\n",
+          "start": 38169
+        }
+      ],
+      "path": "tests/dotnet-fin.test.mjs",
+      "previousSha256": "0e875c02e5ec5a1e6c4b00c3d51d919b3db5aabd1037945b3cc613686e787b63"
     },
     {
       "currentSha256": "ed4ddc9657f5e0440dc6c99f6212cfe7ba32be40b71425cd080c9ce77539a131",
@@ -11249,6 +11358,23 @@
       "previousSha256": "b1b9f90339fb281ff8767f3711ec3a9c1fefdd770c9110d400fcc961d2a74b75"
     },
     {
+      "currentSha256": "7e871ad2dbf46d2ba6d4762b8078ccbbca231fb6065a5d2aa23b14920782e27a",
+      "edits": [
+        {
+          "current": "import { parameterNamesKey } from \"../../src/binding-ir/public-parameters.mjs\";\nimport assert from \"node:assert/strict\";\n",
+          "previous": "",
+          "start": 168
+        },
+        {
+          "current": "\n/**\n * Exercise both public naming conventions without installing five toolchains.\n *\n * @param reviewed - Use the reviewed labels instead of NativeFin.lean's binders.\n */\nexport function scalarFinEditorIr(reviewed)\n{\n\tconst ir = reviewedScalarHostIr();\n\tfor(const d of ir.declarations)\n\t\td.source.extensions[parameterNamesKey] = reviewed ? d.parameters.map(p => p.name)\n\t\t\t: d.name === \"label\" ? [\"base\", \"offset\", \"name\"] : [\"value\"];\n\treturn ir;\n}\n\n/**\n * Check both bounds in the method's own JavaDoc or PHPDoc block.\n *\n * @param docs - Generated source.\n * @param signature - Exact method signature.\n * @param value - Public parameter name.\n */\nexport function checkMirrorComment(docs, signature, value)\n{\n\tconst method = docs.indexOf(signature);\n\tassert.ok(method >= 0, signature);\n\tconst comment = docs.slice(docs.lastIndexOf(\"/**\", method), method).trimEnd();\n\tassert.ok(comment.startsWith(\"/**\") && comment.indexOf(\"*/\") === comment.length - 2, signature);\n\tassert.ok(comment.includes(\"* \" + value + \" is below 10.\"), comment);\n\tassert.ok(comment.includes(\"* The result is below 10.\"), comment);\n}\n",
+          "previous": "",
+          "start": 802
+        }
+      ],
+      "path": "tests/helpers/reviewed-scalar-host-fixture.mjs",
+      "previousSha256": "88fe947a03cde2c0356e67cc13e875120f3813baf3f5b119a8e4852b8015678c"
+    },
+    {
       "currentSha256": "40f9650e5aa87b88977ae5d40bbbb938fa610b14d1d50a1066e1beb99f9292c7",
       "edits": [
         {
@@ -11673,6 +11799,33 @@
       ],
       "path": "tests/jvm-aliases.test.mjs",
       "previousSha256": "52445b60ded00504afa47ed5b87e880dfbba7cdc61fe36f4f95b3ce7dd22f011"
+    },
+    {
+      "currentSha256": "428e90269afd68a84a138064f709aee48a07ee8ed7233f8bcef328bacd602a1b",
+      "edits": [
+        {
+          "current": "import { checkMirrorComment, reviewedScalarHostIr, scalarFinEditorIr } from \"./helpers/reviewed-scalar-host-fixture.mjs\";\n",
+          "previous": "import { reviewedScalarHostIr } from \"./helpers/reviewed-scalar-host-fixture.mjs\";\n",
+          "start": 1126
+        },
+        {
+          "current": "const checkInstalledFinDocs = (docs, reviewed) => {\n\tconst value = reviewed ? \"arg0\" : \"value\";\n\tconst type = \"java.math.BigInteger\";\n\tconst signature = \"public static \" + type + \" mirror(\" + type + \" \" + value + \")\";\n\tcheckMirrorComment(docs, signature, value);\n};\n\n",
+          "previous": "",
+          "start": 46224
+        },
+        {
+          "current": "\tfor(const reviewed of [false, true])\n\t{\n\t\tconst files = renderCopiedJvmPackage(compileCopiedJvmModel(scalarFinEditorIr(reviewed)));\n\t\tconst docs = Object.entries(files).filter(([path]) => path.endsWith(\"/Api.java\"))\n\t\t\t.map(([, body]) => body).join(\"\\n\");\n\t\tcheckInstalledFinDocs(docs, reviewed);\n\t\tassert.throws(() => checkInstalledFinDocs(docs, !reviewed), assert.AssertionError);\n\t}\n",
+          "previous": "",
+          "start": 46575
+        },
+        {
+          "current": "\t\tcheckInstalledFinDocs(docs, reviewed);\n",
+          "previous": "\t\tassert.match(docs, /Checked Lean Fin bounds: arg0 &lt; 10; result &lt; 10\\./);\n",
+          "start": 52721
+        }
+      ],
+      "path": "tests/jvm-fin.test.mjs",
+      "previousSha256": "4d614aa12f6707c9c45f20857e9a134da28a1f00eb95b7743138572507c5ba87"
     },
     {
       "currentSha256": "ae95f3a48b09416644726c0d03ae6b403eaf9a2f7bccab4dde32057f13232502",
@@ -12513,6 +12666,33 @@
       "previousSha256": "2de3afacb6dd3debd9f361ba25444d94fef5deb56908a2ac279b5f65d16fd013"
     },
     {
+      "currentSha256": "4de159f8f14d3a131e2a2d1072be83142a599d6d1866c8015824edafe1676d11",
+      "edits": [
+        {
+          "current": "import { checkMirrorComment, reviewedScalarHostIr, scalarFinEditorIr } from \"./helpers/reviewed-scalar-host-fixture.mjs\";\n",
+          "previous": "import { reviewedScalarHostIr } from \"./helpers/reviewed-scalar-host-fixture.mjs\";\n",
+          "start": 1023
+        },
+        {
+          "current": "const checkInstalledFinDocs = (docs, reviewed) => {\n\tconst value = reviewed ? \"$arg0\" : \"$value\";\n\tconst signature = \"function mirror(\\\\Brick\\\\Math\\\\BigInteger \" + value + \"): \\\\Brick\\\\Math\\\\BigInteger\";\n\tcheckMirrorComment(docs, signature, value);\n};\n\n",
+          "previous": "",
+          "start": 15051
+        },
+        {
+          "current": "\tfor(const reviewed of [false, true])\n\t{\n\t\tconst files = renderCopiedPhpPackage(compileCopiedPhpModel(scalarFinEditorIr(reviewed)));\n\t\tconst docs = Object.entries(files).filter(([path]) => path.endsWith(\".php\"))\n\t\t\t.map(([, body]) => body).join(\"\\n\");\n\t\tcheckInstalledFinDocs(docs, reviewed);\n\t\tassert.throws(() => checkInstalledFinDocs(docs, !reviewed), assert.AssertionError);\n\t}\n",
+          "previous": "",
+          "start": 15388
+        },
+        {
+          "current": "\t\tcheckInstalledFinDocs(docs, reviewed);\n",
+          "previous": "\t\tassert.match(docs, /Checked Lean Fin bounds: \\$arg0 < 10; result < 10\\./);\n",
+          "start": 28287
+        }
+      ],
+      "path": "tests/php-fin.test.mjs",
+      "previousSha256": "ebf0ce859e6883891bc43dc082b02d4c789be521f292a8a737a9e0ad99394502"
+    },
+    {
       "currentSha256": "38ce0e3acc9475926c2bc7e3c8dc98d5c0f4a4be52edd3c7705ca4cc0c15b8fd",
       "edits": [
         {
@@ -12577,6 +12757,75 @@
       ],
       "path": "tests/php-wasm-ordinary.test.mjs",
       "previousSha256": "fa47928819f002203c8f49cd63a89ddfdfee7d13039aa53cf8252f6ea9a72146"
+    },
+    {
+      "currentSha256": "78db8157b5976ce5eff35b3f3e08d42f325a42ffa47b27cd7ccb5befbaa1fbce",
+      "edits": [
+        {
+          "current": "import { reviewedScalarHostIr, scalarFinEditorIr } from \"./helpers/reviewed-scalar-host-fixture.mjs\";\n",
+          "previous": "import { reviewedScalarHostIr } from \"./helpers/reviewed-scalar-host-fixture.mjs\";\n",
+          "start": 1264
+        },
+        {
+          "current": "const checkInstalledFinDocs = (docs, reviewed) => {\n\tconst [value, offset, name] = reviewed ? [\"arg0\", \"arg1\", \"arg2\"] : [\"value\", \"offset\", \"name\"];\n\tconst base = reviewed ? \"arg0\" : \"base\";\n\tassert.ok(docs.includes(`    # Checked Lean Fin bounds: ${value} < 10; result < 10.\\n    def mirror(${value})`));\n\tassert.ok(docs.includes(`    # Checked Lean Fin bounds: ${offset} < 4.\\n    def label(${base}, ${offset}, ${name})`));\n};\n\n",
+          "previous": "",
+          "start": 19131
+        },
+        {
+          "current": "\tfor(const reviewed of [false, true])\n\t{\n\t\tconst files = renderCopiedRubyPackage(compileCopiedRubyModel(scalarFinEditorIr(reviewed)));\n\t\tconst docs = Object.entries(files).filter(([path]) => path.endsWith(\"native_fin.rb\"))\n\t\t\t.map(([, body]) => body).join(\"\\n\");\n\t\tcheckInstalledFinDocs(docs, reviewed);\n\t\tassert.throws(() => checkInstalledFinDocs(docs, !reviewed), assert.AssertionError);\n\t}\n",
+          "previous": "",
+          "start": 19647
+        },
+        {
+          "current": "\t\tcheckInstalledFinDocs(docs, reviewed);\n",
+          "previous": "\t\tassert.match(docs, / {4}# Checked Lean Fin bounds: arg0 < 10; result < 10\\.\\n {4}def mirror\\(arg0\\)/);\n\t\tassert.match(docs, / {4}# Checked Lean Fin bounds: arg1 < 4\\.\\n {4}def label\\(arg0, arg1, arg2\\)/);\n",
+          "start": 33989
+        }
+      ],
+      "path": "tests/ruby-fin.test.mjs",
+      "previousSha256": "4514388a4f0047f0a69debe47f13106a30f11150f9edf3f556190ab56cf4d67e"
+    },
+    {
+      "currentSha256": "8e7aeee8a52493d3ab7a91f9729c4adf33f901e6f5ee7f13f7c92c734f38ceaf",
+      "edits": [
+        {
+          "current": "import { reviewedScalarHostIr, scalarFinEditorIr } from \"./helpers/reviewed-scalar-host-fixture.mjs\";\n",
+          "previous": "import { reviewedScalarHostIr } from \"./helpers/reviewed-scalar-host-fixture.mjs\";\n",
+          "start": 1078
+        },
+        {
+          "current": "const checkInstalledFinDocs = (lib, reviewed) => {\n\tconst [value, offset, name] = reviewed ? [\"arg0\", \"arg1\", \"arg2\"] : [\"value\", \"offset\", \"name\"];\n\tconst base = reviewed ? \"arg0\" : \"base\";\n\tconst check = (signature, facts) => {\n\t\tconst method = lib.indexOf(\"pub fn \" + signature);\n\t\tassert.ok(method >= 0, signature);\n\t\tconst comment = lib.slice(0, method).trimEnd().split(\"\\n\").reverse();\n\t\tconst end = comment.findIndex(line => !line.startsWith(\"///\"));\n\t\tconst lines = end < 0 ? comment : comment.slice(0, end);\n\t\tfor(const fact of facts) assert.ok(lines.includes(\"/// \" + fact + \".\"), signature + \": \" + fact);\n\t};\n\tcheck(`mirror(${value}: &BigUint) -> Result<BigUint, Error>`, [value + \" is below 10\", \"result is below 10\"]);\n\tcheck(`label(${base}: &BigUint, ${offset}: &BigUint, ${name}: &str) -> Result<String, Error>`, [offset + \" is below 4\"]);\n};\n\n",
+          "previous": "",
+          "start": 5049
+        },
+        {
+          "current": "\tfor(const reviewed of [false, true])\n\t{\n\t\tconst files = renderCopiedRustPackage(compileCopiedRustModel(scalarFinEditorIr(reviewed)));\n\t\tconst docs = Object.entries(files).filter(([path]) => path.endsWith(\"src/lib.rs\"))\n\t\t\t.map(([, body]) => body).join(\"\\n\");\n\t\tcheckInstalledFinDocs(docs, reviewed);\n\t\tassert.throws(() => checkInstalledFinDocs(docs, !reviewed), assert.AssertionError);\n\t}\n",
+          "previous": "",
+          "start": 5994
+        },
+        {
+          "current": " * @param options.reviewed - Check the names declared by the independent review.\n",
+          "previous": "",
+          "start": 9740
+        },
+        {
+          "current": "const installRustFin = async ({ consumer, handoff, packages, dependencies, environment, reviewed }) => {\n",
+          "previous": "const installRustFin = async ({ consumer, handoff, packages, dependencies, environment }) => {\n",
+          "start": 9825
+        },
+        {
+          "current": "\tcheckInstalledFinDocs(lib, reviewed);\n",
+          "previous": "\tassert.match(lib, /\\/\\/\\/ Checked Lean Fin bounds: arg0 < 10; result < 10\\.\\npub fn mirror\\(arg0: &BigUint\\) -> Result<BigUint, Error>/);\n\tassert.match(lib, /\\/\\/\\/ Checked Lean Fin bounds: arg1 < 4\\.\\npub fn label\\(arg0: &BigUint, arg1: &BigUint, arg2: &str\\) -> Result<String, Error>/);\n",
+          "start": 11198
+        },
+        {
+          "current": "\t\tconst observation = await installRustFin({ consumer, handoff, packages, dependencies, environment, reviewed });\n",
+          "previous": "\t\tconst observation = await installRustFin({ consumer, handoff, packages, dependencies, environment });\n",
+          "start": 18983
+        }
+      ],
+      "path": "tests/rust-fin.test.mjs",
+      "previousSha256": "be119c7640c45f97416806555de75018540f67808c80da6689928a33cad6cfae"
     },
     {
       "currentSha256": "36459af3296f9daf9dd0b3d781ab16f7dd5e02fde4a329cceb4bb0af4ae086b8",
