@@ -21781,6 +21781,269 @@
       ],
       "path": "tests/workflow-trigger-policy.test.mjs",
       "previousSha256": "257d8732334914f1e0263ea04f83f391486ca5d6262a8ad8f64ec41c11c6a803"
+    },
+    {
+      "currentSha256": "4db0db12a6a302c4d7787c9a8739329fb71020c1356736f1e476ba9d8323d025",
+      "edits": [
+        {
+          "current": "    /integrations/adoption/\n    /integrations/guarantees/\n    /integrations/l4yaml/\n",
+          "previous": "",
+          "start": 1693
+        },
+        {
+          "current": "      - name: Check installed example reports and offline controls\n        if: ${{ !cancelled() }}\n        run: node --test --test-concurrency=1 integrations/guarantees/consumers/*.test.mjs\n",
+          "previous": "",
+          "start": 11961
+        }
+      ],
+      "path": ".github/workflows/consumer-matrix.yml",
+      "previousSha256": "0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00"
+    },
+    {
+      "currentSha256": "cbee24c13adbb824c82b092686497330ba943f91fa2e23ebb959ec8e57f0d4a7",
+      "edits": [
+        {
+          "current": "    /integrations/adoption/\n    /integrations/guarantees/\n    /integrations/l4yaml/\n",
+          "previous": "",
+          "start": 579
+        }
+      ],
+      "path": ".github/workflows/demos-pages.yml",
+      "previousSha256": "64607cbec0dda73b6cdc758a0d31ec02de1bd180d993d5c342aa227235db1d4e"
+    },
+    {
+      "currentSha256": "d91a8c8e9ac016d37f95a7259fb110ae211e94cee89d282da47f610eee2d04ad",
+      "edits": [
+        {
+          "current": "In the [interval example](#check-an-interval-before-calculating-its-width), `intervals_width` checks the endpoints and calculates the width in one call. Use `intervals_width_try_new` to check the input now and calculate later.\n\n",
+          "previous": "",
+          "start": 81620
+        }
+      ],
+      "path": "docs/consume/c.md",
+      "previousSha256": "6d0d74048d0926e388fb08bad0fd1a8c4776baaa4f7f28cc18a0363955660cbb"
+    },
+    {
+      "currentSha256": "7174cc69a8fcb50ecaeae2ffd4acee615df28a1285aec8f66640d4a8a043f6ff",
+      "edits": [
+        {
+          "current": "In the [interval example](#check-an-interval-before-using-it), `api::width` checks the endpoints and calculates the width in one call. Use `Width::try_new` to check the input now and calculate later.\n\n",
+          "previous": "",
+          "start": 62564
+        }
+      ],
+      "path": "docs/consume/cpp.md",
+      "previousSha256": "a09d850e932238ad3878c8a5ec4255bb10a6cca2dcf75bdba9b1de713895e3bb"
+    },
+    {
+      "currentSha256": "7959a015300d75ad2866808fb7d79dbfb02581d3f42f66dfd6f9cd3d2c248478",
+      "edits": [
+        {
+          "current": "In the [interval example](#check-an-interval-before-using-it), `Api.Widths` checks the endpoints and calculates the width in one call. Use `WidthsInput.TryCreate` to check the input now and calculate later. If you use named arguments, [compare parameter names](../lean/existing-package.md#migrate-named-arguments) before upgrading.\n\n",
+          "previous": "",
+          "start": 77094
+        }
+      ],
+      "path": "docs/consume/dotnet.md",
+      "previousSha256": "5202a798bcf57c52f189fa47a18dd9424638029e14de27eae4c7b694db5654ab"
+    },
+    {
+      "currentSha256": "631de6a6ee0d185779da193d6cfaaa8d439a09b3c8003577d94af7fe37be387b",
+      "edits": [
+        {
+          "current": "In the [interval example](#check-an-interval-before-calculating-its-width), `Api.width` checks the endpoints and calculates the width in one call. Use `Api.WidthInput.create` to check the input now and calculate later.\n\n",
+          "previous": "",
+          "start": 74222
+        }
+      ],
+      "path": "docs/consume/java.md",
+      "previousSha256": "5536f6dc98123cbf5786eba10a587694e6284699cf603d7d54c6b64566abee25"
+    },
+    {
+      "currentSha256": "d3553dc22dfa63c94a8e5be8ba9d562fb09f83b5bf7dc13e320ba309ffb9cb65",
+      "edits": [
+        {
+          "current": "In the [interval example](#check-an-interval-before-calculating-its-width), `Api.width` checks the endpoints and calculates the width in one call. Use `Api.WidthInput.create` to check the input now and calculate later. If you use named arguments, [compare parameter names](../lean/existing-package.md#migrate-named-arguments) before upgrading.\n\n",
+          "previous": "",
+          "start": 62574
+        }
+      ],
+      "path": "docs/consume/kotlin.md",
+      "previousSha256": "2fc03dbf73b064f9865df877049b89fc696d621524c62982f6eb4d241f8470aa"
+    },
+    {
+      "currentSha256": "70aaac838e804d046fd8afcfc39ef5206df1b777a5e599a2e2c44972d234a4bb",
+      "edits": [
+        {
+          "current": "In the [interval example](#check-an-interval-before-using-it), `widths` checks the endpoints and calculates the width in one call. Use `try_widths` to check the input now and calculate later.\n\n",
+          "previous": "",
+          "start": 72798
+        }
+      ],
+      "path": "docs/consume/perl.md",
+      "previousSha256": "faaea58fd3d116fb87fc11537786e1c521d1937b68355276c823d3affd38ded8"
+    },
+    {
+      "currentSha256": "5ed29490993de42dd3ce1ba41708c3a0d1449e36fc75fd2b89065d5798fd591f",
+      "edits": [
+        {
+          "current": "In the [interval example](#check-an-interval-before-using-it), `widths` checks the endpoints and calculates the width in one call. Use `checked.WidthsInput.try_create` to check the input now and calculate later. If you use named arguments, [compare parameter names](../lean/existing-package.md#migrate-named-arguments) before upgrading.\n\n",
+          "previous": "",
+          "start": 75536
+        }
+      ],
+      "path": "docs/consume/python.md",
+      "previousSha256": "19a054e9aa31c319313b81fb26d513ac983a0b678b0fdf043bcea12200999c1f"
+    },
+    {
+      "currentSha256": "8b5f96e0b436e2d88929b3c83ac112dc588288095602ab179621cd1de3154630",
+      "edits": [
+        {
+          "current": "In the [interval example](#check-an-interval-before-using-it), `widths` checks the endpoints and calculates the width in one call. Use `Checked::WidthsInput.try_create` to check the input now and calculate later.\n\n",
+          "previous": "",
+          "start": 71794
+        }
+      ],
+      "path": "docs/consume/ruby.md",
+      "previousSha256": "18ea96cf7ae1ffca147a9e453bada5f01ffee0b7eb8e2ef77921661fc5b4fb85"
+    },
+    {
+      "currentSha256": "fe446b7b46a7aeb1303a5123d0383b0d4cd0538e00709cfbb7a6ba8283563d82",
+      "edits": [
+        {
+          "current": "In the [interval example](#check-an-interval-before-calculating-its-width), `intervals::width` checks the endpoints and calculates the width in one call. Use `WidthInput::try_new` to check the input now and calculate later.\n\n",
+          "previous": "",
+          "start": 69210
+        }
+      ],
+      "path": "docs/consume/rust.md",
+      "previousSha256": "610ea48e601fb6aa702d5c3f229f13a4abe38ccf838e5f7f31df665ea8c97060"
+    },
+    {
+      "currentSha256": "23b9f93ba109ae93e6b141a330779d8e81b187d6ef5180f28cd89ab16f02f406",
+      "edits": [
+        {
+          "current": "In the [interval example](#save-a-checked-interval-for-later), `width` checks the endpoints and calculates the width in one call. Use `try-width` to check the input now and calculate later.\n\n",
+          "previous": "",
+          "start": 100480
+        }
+      ],
+      "path": "docs/consume/wit-wasi.md",
+      "previousSha256": "cd230a53010f2e0a985787415942b8f668f33c79d44fecca2fb198e6e81ab139"
+    },
+    {
+      "currentSha256": "17f4cfcca11af6b2e5daf759e27fb663f714d763687e0ca527ad399cb6db05e8",
+      "edits": [
+        {
+          "current": "In the [interval example](#check-inputs-before-calling-a-function), `width` checks the endpoints and calculates the width in one call. Use `width.tryCreate` to check the input now and calculate later.\n\n",
+          "previous": "",
+          "start": 48736
+        }
+      ],
+      "path": "docs/javascript-typescript.md",
+      "previousSha256": "621a0cb9507387d8468edfdb243b4303813585728d38d515dc3a43e821e7959e"
+    },
+    {
+      "currentSha256": "cd3c3664f86b7449761c51aa2469cdc637db1f60298fecce8f1975e4152e0c10",
+      "edits": [
+        {
+          "current": "### Migrate named arguments\n\nIf a caller spells out an argument name, renaming it can break the call even when the type stays the same. For example, the PHP addition example used to take `$arg0` and `$arg1`. The new names are `$left` and `$right`. In a call, change `add(arg0: $a, arg1: $b)` to `add(left: $a, right: $b)`. The positional call `add($a, $b)` works with either signature.\n\nHere are the names in the [installed examples](../../integrations/guarantees/consumers/README.md). The ordinary and reviewed packages are alternatives, not successive releases. A reviewed API can choose different public names.\n\n| Example and argument | Ordinary | Reviewed |\n| --- | --- | --- |\n| Interval passed to `width` in PHP, Python, and Kotlin, or `Width` in C# | `value` | `interval` |\n| Borrowed ticket passed to `retain_ticket` in Python or `RetainTicket` in C# | `ticket` | `owner0` |\n| Ticket passed to `transfer_ticket` in the PHP borrowing example or `transferTicket` in Kotlin | `value` | `owner0` |\n| Ticket passed to the transfer example’s `retain_ticket`, `retainTicket`, or `RetainTicket` | `ticket` | `arg0` |\n| Callback passed to `call_host` in PHP or `callHost` in Kotlin | `callback` | `handler` |\n\nFor example, switch from `width(value=span)` to `width(interval=span)` in Python. In Kotlin, use `Api.width(interval = span)`. The field names `lo` and `hi` stay the same. The Java, JavaScript, TypeScript, C, C++, Perl, Ruby, and Rust examples pass arguments by position. Check their order and ownership rules even when no call needs renaming.\n\n",
+          "previous": "",
+          "start": 45943
+        }
+      ],
+      "path": "docs/lean/existing-package.md",
+      "previousSha256": "61c5e1c896a43a0e379bb247dd33a62d27f82ca4e493504e01f5b0064f318254"
+    },
+    {
+      "currentSha256": "1a14e38a04adacd30d58e818f3a0c2804af55fc9b5c89a7bd683cbc738486034",
+      "edits": [
+        {
+          "current": "In the [interval example](#check-an-interval-before-calculating-its-width), `width` checks the endpoints and calculates the width in one call. Use `WidthInput::tryCreate` to check the input now and calculate later. If you use named arguments, [compare parameter names](lean/existing-package.md#migrate-named-arguments) before upgrading.\n\n",
+          "previous": "",
+          "start": 134342
+        }
+      ],
+      "path": "docs/php.md",
+      "previousSha256": "67f976a82ec51c043c21a95d1940e843628aca5b56cb7a3f95056c8502d8fb24"
+    },
+    {
+      "currentSha256": "bb9d420d440f0458a810f277fccdc0103935a306e44b1e31fa6ac0c509e684e8",
+      "edits": [
+        {
+          "current": "With a package-set receipt, `inspect` checks the binding metadata against the npm component’s compiled profile. It also checks the shared runtime’s identity file and package metadata against that profile. A matching receipt checksum alone can’t catch a profile copied from a different build.\n\n",
+          "previous": "",
+          "start": 7615
+        }
+      ],
+      "path": "docs/reference/cli.md",
+      "previousSha256": "083e6f97b0cf049d3b0a59a7f4c8a08ce50161c3bc9b0071165d8c033fb0d608"
+    },
+    {
+      "currentSha256": "cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571",
+      "edits": [
+        {
+          "current": "const beforeWidth = \"check-an-interval-before-calculating-its-width\";\nconst beforeUse = \"check-an-interval-before-using-it\";\nconst intervalCalls = {\n\t\"javascript-typescript\": [\"width\", \"width.tryCreate\", \"check-inputs-before-calling-a-function\"]\n\t, php: [\"width\", \"WidthInput::tryCreate\", beforeWidth]\n\t, c: [\"intervals_width\", \"intervals_width_try_new\", beforeWidth]\n\t, cpp: [\"api::width\", \"Width::try_new\", beforeUse]\n\t, dotnet: [\"Api.Widths\", \"WidthsInput.TryCreate\", beforeUse]\n\t, java: [\"Api.width\", \"Api.WidthInput.create\", beforeWidth]\n\t, kotlin: [\"Api.width\", \"Api.WidthInput.create\", beforeWidth]\n\t, perl: [\"widths\", \"try_widths\", beforeUse]\n\t, python: [\"widths\", \"checked.WidthsInput.try_create\", beforeUse]\n\t, ruby: [\"widths\", \"Checked::WidthsInput.try_create\", beforeUse]\n\t, rust: [\"intervals::width\", \"WidthInput::try_new\", beforeWidth]\n\t, \"wit-wasi\": [\"width\", \"try-width\", \"save-a-checked-interval-for-later\"]\n};\n\n/**\n * Link the conversion rules to the installed example in the same guide.\n *\n * @param filename - Canonical guide source path.\n */\nfunction intervalNote(filename)\n{\n\tconst guide = typeGuideId(filename);\n\tconst [direct, check, heading] = intervalCalls[guide];\n\tconst migration = path.posix.relative(path.posix.dirname(filename), \"docs/lean/existing-package.md\");\n\tconst named = [\"php\", \"dotnet\", \"python\", \"kotlin\"].includes(guide)\n\t\t? ` If you use named arguments, [compare parameter names](${migration}#migrate-named-arguments) before upgrading.`\n\t\t: \"\";\n\treturn `In the [interval example](#${heading}), ${inline(direct)} checks the endpoints and calculates the width in one call. Use ${inline(check)} to check the input now and calculate later.${named}`;\n}\n\n",
+          "previous": "",
+          "start": 52135
+        },
+        {
+          "current": "\t\t, ...(document.shapes.some(shape => shape.id === \"checked-record\") ? [\"\", intervalNote(filename)] : [])\n",
+          "previous": "",
+          "start": 56181
+        }
+      ],
+      "path": "scripts/generate-type-docs.mjs",
+      "previousSha256": "1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf"
+    },
+    {
+      "currentSha256": "fd8cc46e5111497677bf637257091f13606404b125a03151d97f77f8e8bd86bc",
+      "edits": [
+        {
+          "current": "import { writeNpmPackageSet } from \"../src/release/package-set-assembly.mjs\";\n",
+          "previous": "",
+          "start": 1500
+        },
+        {
+          "current": "\tconst identity = canonicalJson({ schemaVersion: 1, files: [] });\n\tconst runtimeIdentity = sha256(identity);\n\tconst runtime = { name: \"@lean-bridge/runtime\", version: \"1.0.0\", leanBridge: { runtimeIdentity } };\n",
+          "previous": "\tconst runtime = { name: \"@lean-bridge/runtime\", version: \"1.0.0\" };\n",
+          "start": 14921
+        },
+        {
+          "current": "\tawait write(\"runtime\", runtime.name, { \"package.json\": canonicalJson(runtime), \"runtime-identity.json\": identity });\n",
+          "previous": "\tawait write(\"runtime\", runtime.name, { \"package.json\": canonicalJson(runtime) });\n",
+          "start": 15879
+        },
+        {
+          "current": "\treturn { ...local, installed: join(directory, info.name), ir, runtimeIdentity };\n",
+          "previous": "\treturn { ...local, installed: join(directory, info.name), ir };\n",
+          "start": 16360
+        },
+        {
+          "current": "test(\"inspection checks the compiled profile even when archives and receipt sidecar match\", async t => {\n\tfor(const field of [\"matching\", \"bindingIrSha256\", \"runtimeIdentity\"])\n\t{\n\t\tawait t.test(field, async child => {\n\t\t\tconst { directory, receipt, runtimeIdentity, installed } = await inspectionFixture(child);\n\t\t\tif(field === \"bindingIrSha256\") receipt.bindingIrSha256 = sha256(\"different bindings\");\n\t\t\tawait writeNpmPackageSet({\n\t\t\t\troot: directory, report: receipt\n\t\t\t\t, runtimeIdentity: field === \"runtimeIdentity\" ? sha256(\"another runtime\") : runtimeIdentity\n\t\t\t});\n\t\t\tconst receiptPath = join(directory, \"package-set-receipt.json\");\n\t\t\tconst inspection = { packagePath: installed, receiptPath, symbol: \"roundTrip\" };\n\t\t\tconst response = await inspectHandler({ inspection });\n\t\t\tif(field === \"matching\")\n\t\t\t{\n\t\t\t\tassert.equal(response.status, \"ok\");\n\t\t\t\tassert.equal(response.result.integrity.bindingIrSha256, receipt.bindingIrSha256);\n\t\t\t\tassert.equal(response.result.integrity.authenticated, false);\n\t\t\t\treturn;\n\t\t\t}\n\t\t\tassert.equal(response.status, \"failed\");\n\t\t\tassert.equal(response.result, null);\n\t\t\tassert.match(response.diagnostics[0].message, field === \"bindingIrSha256\"\n\t\t\t\t? /Binding metadata differs/u : /Runtime identity differs/u);\n\t\t});\n\t}\n});\n\n",
+          "previous": "",
+          "start": 16446
+        }
+      ],
+      "path": "tests/cli-verification.test.mjs",
+      "previousSha256": "04160c8d3c5436fac96ffe040080c8a8c79e76429e3123b4645c650810140a24"
+    },
+    {
+      "currentSha256": "96c23f014fe2d1923e3c29fdffc8283a974ed3c2f0ea50a9df4c088d20f47ebf",
+      "edits": [
+        {
+          "current": "\tfor(const section of [\"adoption\", \"guarantees\", \"l4yaml\"])\n\t\tassert.ok(sparse(consumers).includes(\"    /integrations/\" + section + \"/\\n\"), \"Missing documentation inputs for \" + section);\n",
+          "previous": "",
+          "start": 1034
+        },
+        {
+          "current": "\tconst documentation = consumers.split(\"\\n  documentation:\\n\")[1].split(/\\n {2}\\S/u)[0];\n\tassert.ok(documentation.includes(\"if: ${{ !cancelled() }}\\n\"\n\t\t+ \"        run: node --test --test-concurrency=1 integrations/guarantees/consumers/*.test.mjs\"));\n",
+          "previous": "",
+          "start": 1292
+        }
+      ],
+      "path": "tests/documentation-demo-api.test.mjs",
+      "previousSha256": "84eb0164437f0c80c0fa1f01bd303a50f57984a361b6addaa8f7ec25376dfbbf"
     }
   ]
 }

@@ -16,16 +16,26 @@ import { beforeInstalledReleaseSource, installedReleaseHistoryPath, nativeCiHist
 import { sha256, withInventoryDigest } from "./source-history-digest.mjs";
 
 const history = JSON.parse(await readFile(installedReleaseHistoryPath, "utf8"));
+// Rewind only recognized later edits before checking an intermediate revision.
+const asRecorded = async (path, digest) => beforeInstalledReleaseSource(path, await readFile(path, "utf8"), digest);
+
 test("CI scope, timeout, and shared input replay accepts only the recorded changes", async () => {
 	const { updates } = JSON.parse(await readFile(nativeCiHistoryPath, "utf8"));
+	const failures = [];
 	for(const { path, currentSha256, previousSha256 } of updates)
 	{
-		const live = await readFile(path, "utf8");
-		assert.equal(sha256(live), currentSha256, path);
-		assert.equal(sha256(beforeInstalledReleaseSource(path, live, previousSha256)), previousSha256, path);
-		const drift = live + "\n";
-		assert.equal(beforeInstalledReleaseSource(path, drift, previousSha256), drift, path);
+		try
+		{
+			const live = await asRecorded(path, currentSha256);
+			assert.equal(sha256(live), currentSha256, path);
+			assert.equal(sha256(beforeInstalledReleaseSource(path, live, previousSha256)), previousSha256, path);
+			const drift = live + "\n";
+			assert.equal(beforeInstalledReleaseSource(path, drift, previousSha256), drift, path);
+		}
+		catch(error)
+		{ failures.push({ path, currentSha256, message: error.message }); }
 	}
+	assert.deepEqual(failures, []);
 });
 
 test("old receipt path filters see every installed release and replay transition", async () => {
