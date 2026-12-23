@@ -205,8 +205,9 @@ export const corpusCatalog = inventory => {
  * @param cases - Exact host-neutral inputs handed to the consumer.
  * @param oracle - Results produced by a fresh Lean interpreter run.
  * @param actual - JSON emitted by the installed consumer program.
+ * @param namedPhpRoute - Author route for PHP-Wasm packages with typed, named parameters.
  */
-export const validateCorpusObservation = (library, cases, oracle, actual) => {
+export const validateCorpusObservation = (library, cases, oracle, actual, namedPhpRoute) => {
 	assert.equal(actual.schemaVersion, 1);
 	assert.ok(Object.hasOwn(corpusProfiles, actual.profile), "Unknown consumer adapter");
 	const wasm = corpusProfiles[actual.profile].transport === "wasm";
@@ -265,7 +266,17 @@ export const validateCorpusObservation = (library, cases, oracle, actual) => {
 		{
 			assert.equal(observed.status, "rejected-as-expected", entry.id);
 			assert.equal(observed.exception, corpusProfiles[actual.profile].errors[entry.expectation.category], entry.id);
-			if(entry.rejectionMessage) assert.ok(observed.message.startsWith(["php-native", "php-wasm", "dotnet", "java", "kotlin", "wit-wasi", "c", "cpp"].includes(actual.profile) ? entry.rejectionMessage : `${entry.rejectionMessage} at `), entry.id);
+			// On 32-bit PHP, UInt32 has a BigInteger parameter type. PHP rejects
+			// the boolean before the generated conversion body can run.
+			if(actual.profile === "php-wasm" && namedPhpRoute && entry.id.endsWith("/bool-as-number"))
+			{
+				assert.ok(["ordinary-source", "reviewed-ir"].includes(namedPhpRoute));
+				const parameter = namedPhpRoute === "reviewed-ir" ? "value0" : library.id === "shop" ? "units" : "tick";
+				const name = library.snakeOperations[library.operations.indexOf(entry.operation)];
+				const expected = `${library.phpModule}\\${name}(): Argument #1 ($${parameter}) must be of type Brick\\Math\\BigInteger, bool given`;
+				assert.equal(observed.message.split(", called in ")[0], expected, entry.id);
+			}
+			else if(entry.rejectionMessage) assert.ok(observed.message.startsWith(["php-native", "php-wasm", "dotnet", "java", "kotlin", "wit-wasi", "c", "cpp"].includes(actual.profile) ? entry.rejectionMessage : `${entry.rejectionMessage} at `), entry.id);
 			assert.equal(observed.recovered, true, entry.id);
 			if(["php-native", "php-wasm", "dotnet", "java", "kotlin", "wit-wasi"].includes(actual.profile)) assert.deepEqual(observed.recovery, oracle.dependency, entry.id);
 			if(wit)
@@ -620,13 +631,14 @@ export const corpusCoverage = (inventory, catalog, runs = []) => {
 			assert.equal(run.observation.abiKey, run.perlAbi.abiKey);
 		}
 		const cases = catalog.cases.filter(entry => entry.library === run.library);
-		validateCorpusObservation(library, cases, run.oracle, run.observation);
+		const namedPhpRoute = run.phpWasm?.signature === "named" ? run.path : undefined;
+		validateCorpusObservation(library, cases, run.oracle, run.observation, namedPhpRoute);
 		if(corpusProfiles[run.profile].browser) validateBrowserEvidence(run, library, cases);
 		if(run.profile === "rust") validateRustEvidence(run, library);
 		if(["c", "cpp"].includes(run.profile)) validateCFamilyEvidence(run, library);
 		if(run.profile === "dotnet") validateDotnetEvidence(run, library);
 		if(run.profile === "php-native") validatePhpEvidence(run, library, observation => validateCorpusObservation(library, cases, run.oracle, observation));
-		if(run.profile === "php-wasm") validatePhpWasmEvidence(run, library, observation => validateCorpusObservation(library, cases, run.oracle, observation));
+		if(run.profile === "php-wasm") validatePhpWasmEvidence(run, library, observation => validateCorpusObservation(library, cases, run.oracle, observation, namedPhpRoute));
 		if(run.profile === "wit-wasi") validateWitEvidence(run, library);
 		if(["java", "kotlin"].includes(run.profile)) validateJvmEvidence(run, library);
 		for(const entry of cases)

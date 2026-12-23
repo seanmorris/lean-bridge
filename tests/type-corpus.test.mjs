@@ -978,6 +978,29 @@ test("native PHP corpus accepts the PHP 8.4 boolean NTS constant", () => {
 	}
 });
 
+test("PHP-Wasm corpus distinguishes typed UInt32 rejections from converter errors", () => {
+	for(const library of catalog.libraries)
+	{
+		const run = validationFixture("php-wasm", library.id);
+		const cases = catalog.cases.filter(entry => entry.library === library.id);
+		const check = path => validateCorpusObservation(library, cases, run.oracle, run.observation, path);
+		const failure = run.observation.results.find(entry => entry.id === library.id + "/bool-as-number");
+		const [method, parameter] = library.id === "shop" ? ["LeanShop\\quote_units", "units"] : ["LeanTelemetry\\measure_tick", "tick"];
+		check();
+		assert.throws(() => check("ordinary-source"), /bool-as-number/u);
+		for(const route of ["ordinary-source", "reviewed-ir"])
+		{
+			const name = route === "ordinary-source" ? parameter : "value0";
+			failure.message = `${method}(): Argument #1 ($${name}) must be of type Brick\\Math\\BigInteger, bool given, called in consumer.php on line 1`;
+			check(route);
+			assert.throws(() => check(), /bool-as-number/u);
+			assert.throws(() => check(route === "ordinary-source" ? "reviewed-ir" : "ordinary-source"), /bool-as-number/u);
+			failure.message = failure.message.replace("bool given", "int given");
+			assert.throws(() => check(route), /bool-as-number/u);
+		}
+	}
+});
+
 test("PHP-Wasm corpus requires all installed loading routes and 32-bit callers", () => {
 	const runs = catalog.libraries.map(library => validationFixture("php-wasm", library.id));
 	assert.equal(corpusCoverage(inventory, catalog, runs).filter(cell => cell.status === "observed").length, 41);

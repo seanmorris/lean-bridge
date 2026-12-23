@@ -123,7 +123,7 @@ export const runPhpWasmCorpusLibrary = async (t, library, { path = "ordinary-sou
 	assert.equal(JSON.parse(verification.stdout).result.verificationType, "local-package-set");
 	t.diagnostic(`${library.id}: installing and executing PHP-Wasm without author sources or compilers`);
 	const observed = await installedPhpWasmCorpus({ t, library, consumer, handoff, receipt, packageSet, environment, clean, sourcePath: path });
-	validateCorpusObservation(library, corpusCases(library), oracle.result, observed.observation);
+	validateCorpusObservation(library, corpusCases(library), oracle.result, observed.observation, path);
 	const archiveFor = role => {
 		const pkg = receipt.packages.find(item => item.role === role);
 		assert.equal(pkg.artifacts.length, 1);
