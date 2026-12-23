@@ -194,6 +194,38 @@ test("archive controls cover shared clients once and leave the original set inta
 	assert.deepEqual(await verifyPackageSetReceipt({ receiptPath }), original);
 });
 
+test("npm release replay checks the installed declaration, candidate, and exact set receipt independently", async t => {
+	const { receipt, root, receiptPath } = await createPackageSetHandoff(t);
+	const { receiptSha256 } = await verifyPackageSetReceipt({ receiptPath });
+	const gate = { revision: "a".repeat(40), candidateId: "b".repeat(64), reportSha256: "c".repeat(64) };
+	const checkedSha256 = "d".repeat(64);
+	const archive = role => receipt.packages.find(p => p.target === "npm" && p.role === role).artifacts[0].sha256;
+	const rows = families.npm.map(profile => ({
+		profile, route: "ordinary", name: "borrow"
+		, identity: {
+			component: archive("component"), runtime: archive("runtime")
+			, receiptKind: "set"
+			, binding: receipt.profiles.find(p => p.id === "component-scalars-v1").bindingIrSha256
+			, receipt: receiptSha256, checkedSha256, gate
+		}
+	}));
+	const data = { issues: [], reports: [{ family: "npm", rows }] };
+	const check = hash => checkClientSets(data, () => root, () => ({ ...gate, checkedSha256, receiptSha256: hash }));
+	const good = await check(receiptSha256);
+	assert.deepEqual(good.issues, []);
+	assert.deepEqual(good.matches.map(m => m.candidate), rows.map(() => gate));
+	const stale = await check("0".repeat(64));
+	assert.equal(stale.issues.length, 5);
+	assert.ok(stale.issues.every(issue => /Different package set/u.test(issue.message)));
+	delete rows[0].identity.gate;
+	rows[1].identity.gate = { ...gate, candidateId: "f".repeat(64) };
+	rows[2].identity.checkedSha256 = "a".repeat(64);
+	const bad = await check(receiptSha256);
+	assert.equal(bad.matches.length, 2);
+	assert.deepEqual(bad.issues.map(issue => issue.label), rows.slice(0, 3).map(r => r.profile + "/ordinary/borrow"));
+	assert.match(bad.issues[2].message, /Stale checked declarations/u);
+});
+
 test("compare shared sources once per package and report each affected client", async () => {
 	const project = fileURLToPath(new URL("../intervals/", import.meta.url));
 	const { sourceTreeSha256 } = await inspectLeanProject(project);

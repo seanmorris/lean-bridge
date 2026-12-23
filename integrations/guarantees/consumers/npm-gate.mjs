@@ -32,6 +32,7 @@ export const verifyNpmGate = async options => {
 	await withFixtureSource({ projectRoot, revision, route, name, target: "npm" }, async (source, identity) => {
 		assert.deepEqual(report.source, identity, "Fixture, route, or bridge revision differs from the gate");
 		const captured = await inspectLeanProject(source);
+		assert.ok(Object.hasOwn(captured.configurationRecord.configuration.targets ?? {}, "npm"), "Missing export target: npm");
 		assert.equal(receipt.source.treeSha256, captured.sourceTreeSha256, "Different packaged source");
 	});
 	const engine = await identifyBuildEngine(".");

@@ -113,6 +113,7 @@ const npmClient = (read, profile, route, name) => {
 	return {
 		component: row.componentSha256, runtime: node.runtimeSha256
 		, binding: row.bindingIrSha256, receipt: row.receiptSha256
+		, ...row.gate && { gate: row.gate, checkedSha256: row.checkedSha256 }
 		, receiptKind: name === "borrow" || name === "transfer" ? "set" : "component"
 	};
 };

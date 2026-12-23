@@ -263,6 +263,54 @@ together and exits unsuccessfully if any check fails. It only covers npm.
 Use the [full inventory](#inventory-the-installed-examples) for all 17
 profiles.
 
+### Match all 17 clients to two builds of each package
+
+Use this check when you want to know whether the packages you tested
+are the ones you built twice. Start from one clean Git commit. Keep the
+build reports, input projects, and release directories together. Each
+target gets its own directory under `build/gates`. Use a new directory
+for each run, and keep the system temporary directory outside the checkout.
+
+For example, to check Java and Kotlin against the same Maven packages,
+set up the [JVM tools](#check-intervals-in-java-and-kotlin) and run:
+
+```sh
+export LEAN_BRIDGE_BUILD_BACKEND=docker
+clients=integrations/guarantees/consumers
+mkdir -p build/gates build/observed
+node "$clients/build.mjs" build/gates/maven maven --reproduce
+node "$clients/collect.mjs" maven build/gates/maven build/observed/maven --from-gates
+```
+
+You can also use `nix` for the build backend. The `build.mjs` script
+builds each example twice from separate checkouts. It does this
+for both ordinary exports and reviewed interfaces. The collector checks
+the build records before running the client. If one pair fails, the
+collector skips that package, records the failure, and tries the rest.
+For Maven, eight build pairs serve sixteen client checks.
+
+Repeat with `c`, `cpp`, `cargo`, `cpan`, `nuget`, `php-native`, `php-wasm`,
+`pypi`, `rubygems`, and `wit-wasi`, using each target's tools and directory
+name in place of `maven`. For npm, follow the [npm build and installation
+steps](#check-two-clean-builds-before-installing) with `gates=build/gates/npm`
+and `out=build/observed/npm`. Include the TypeScript and browser runs.
+
+Then run the following command from the same commit. It finds the packages
+and their source projects under `build/gates` without a separate path map.
+
+```sh
+node "$clients/inventory.mjs" --collected build/observed \
+  --from-gates build/gates --controls --output build/two-build-review
+```
+
+The inventory checks the build records again and compares them with
+the installed results. A complete review has 96 distinct build reports,
+136 client results, and 20 files listed in `index.json`. Look for
+`scope: "two-build-replay"`, the bridge revision, and
+`twoBuildReportsMatched: 96`. Each observation names its release candidate
+and the hash of its build report. The inventory checks consistency with
+those records. It does not run the builds again or authenticate the publisher.
+
 ## Measure checks and cleanup
 
 The [installed-package benchmark](benchmark/README.md) compares an ordinary

@@ -31,8 +31,9 @@ const verify = async (path, legacy) => {
  *
  * @param inventory - Installed results grouped by generator and profile.
  * @param locate - Resolve a local handoff directory for a target, route, and example.
+ * @param gate - Optional independent replay of the release and both builds.
  */
-export async function checkClientSets(inventory, locate)
+export async function checkClientSets(inventory, locate, gate)
 {
 	const seen = new Map(), matches = [], issues = [...inventory.issues];
 	for(const { family, rows } of inventory.reports)
@@ -65,8 +66,21 @@ export async function checkClientSets(inventory, locate)
 					assert.deepEqual(runtime.artifacts.map(a => a.sha256), [identity.runtime]);
 				}
 				else assert.deepEqual(sorted(packages.flatMap(p => p.artifacts)), sorted(identity.archives), "Stale archive identity");
+				let candidate;
+				if(gate)
+				{
+					const { revision, candidateId, reportSha256, receiptSha256, checkedSha256 } = await gate(target, route, name);
+					assert.equal(receiptSha256, result.receiptSha256, "Different package set from the two builds");
+					candidate = { revision, candidateId, reportSha256 };
+					if(family === "npm")
+					{
+						assert.deepEqual(identity.gate, candidate, "Installed client names a different release candidate");
+						assert.equal(identity.checkedSha256, checkedSha256, "Stale checked declarations");
+					}
+				}
 				matches.push({
 					label, target, receiptSha256: result.receiptSha256
+					, ...candidate && { candidate }
 					, bindingIrSha256: compiled.bindingIrSha256
 					, runtimeIdentity: compiled.runtimeIdentity
 					, sourceTree: receipt.source.treeSha256
