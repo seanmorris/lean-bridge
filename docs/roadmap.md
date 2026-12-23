@@ -371,7 +371,9 @@ The [source check](../integrations/guarantees/consumers/README.md#inventory-the-
 
 The [December 22 review](../integrations/guarantees/consumers/reviews/2026-12-22/README.md) combined packages from different stages of development. We’re now building each of the 96 package sets twice from one revision and matching the 136 client results to those builds.
 
-The [first 40 pairs](../integrations/guarantees/consumers/reviews/8317eb3/README.md) produced identical files for C, C++, Python, Perl, and Rust. The Perl client initially expected a compiled adapter. The packages included its source instead. After we corrected the installer, all eight packages worked on four Perl configurations without rebuilding the packages.
+The [first 64 pairs](../integrations/guarantees/consumers/reviews/8317eb3/README.md) produced identical files for C, C++, Python, Perl, Rust, Java, Kotlin, .NET, and Ruby. Java and Kotlin installed the same Maven packages. Both clients passed independently, bringing the total to 72 client results.
+
+The Perl client initially expected a compiled adapter. The packages included its source instead. After we corrected the installer, all eight packages worked on four Perl configurations without rebuilding the packages.
 
 You can now [match installed packages to their build reports](../integrations/guarantees/consumers/README.md#match-all-17-clients-to-two-builds-of-each-package) across all 17 profiles. For example, the check catches a Java client and a Kotlin client using different builds of the same Maven package.
 

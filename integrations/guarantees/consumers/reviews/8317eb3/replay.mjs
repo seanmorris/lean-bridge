@@ -17,6 +17,9 @@ const targets = {
 	, pypi: "be654668011bcea33f38b2c21066f79bfb6817b99b018d81e8f766ab3784b0e5"
 	, cpan: "a3387df26d7f6a9f1b4237becc4a9656bc9a613a779bca2164a8d9d507f4989a"
 	, cargo: "f806b115e7654243348ff39d052fc627a428b26d23f402ff7ec65ce20e646ad4"
+	, maven: "3582007b62afcfcb100395ffb050e6d09ce695e4fc9e0d88d8279482b9de1434"
+	, nuget: "cc188967cf0660f353297c64e1b7461a0addf0f09444f55ee70c7459ad51fb25"
+	, rubygems: "4c56f50ce55cbf38badf02911f76f6a8d8038ff51562156bf2cb96b8ab4c30f1"
 };
 // Computed from the original offline runs, including tool and example identifiers.
 const observations = {
@@ -25,6 +28,9 @@ const observations = {
 	, pypi: "a7da41300227312554fa5e8841d99a830961862eaf1175bf28551b8972cc8567"
 	, cpan: "4509c4f332ae73686c602ec6ab16a2fb289d2d17257489622e44b08f45c0db79"
 	, cargo: "8d0ea2d299d2fc1166795cd3775e648506af050a85d2bfc984110e706753315a"
+	, maven: "686a87f0f6c5fe7c6590ac1c367e128050d586541b9eb5231ddb4f2ea2a09df3"
+	, nuget: "75f873b47f5b1827444b6b35d060ade387e6bf90888ded710c9bb87917c96212"
+	, rubygems: "4548b591f31640e954eb3d7b068e4a2c91eefd9f2f12dfdde7f642e2077f9832"
 };
 
 // Use the same ordered file list as inspectLeanProject. These generated

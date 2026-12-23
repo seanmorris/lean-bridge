@@ -1,0 +1,1053 @@
+{
+  "ordinary/borrow": {
+    "settings": {
+      "schemaVersion": 1,
+      "modules": [
+        "Owned"
+      ],
+      "resources": [
+        "Owned.Ticket"
+      ],
+      "ownedAggregates": {
+        "ownership": "lease",
+        "disposal": "required",
+        "fallback": "queued-finalizer",
+        "cycles": "reject"
+      },
+      "exports": [
+        "Owned.newTicket",
+        "Owned.serial",
+        "Owned.label",
+        "Owned.retainTicket",
+        "Owned.bundle",
+        "Owned.primary",
+        "Owned.payload",
+        "Owned.echoArray",
+        "Owned.echoList",
+        "Owned.echoOption",
+        "Owned.echoResult",
+        "Owned.echoTuple",
+        "Owned.echoRecord",
+        "Owned.echoVariant",
+        "Owned.echoAlias",
+        "Owned.echoRow",
+        "Owned.echoRecursive",
+        "Owned.echoNested",
+        "Owned.callbackRecord",
+        "Owned.callbackRecursive",
+        "Owned.makeRecord",
+        "Owned.makeRecursive",
+        "Owned.transferTicket",
+        "Owned.mixedTicket",
+        "Owned.moveRecord",
+        "Owned.moveArray"
+      ],
+      "arities": {
+        "Owned.makeRecord": 1,
+        "Owned.makeRecursive": 1,
+        "Owned.moveRecord": 2,
+        "Owned.moveArray": 1
+      },
+      "contracts": {
+        "Owned.retainTicket": {
+          "result": {
+            "ownership": "borrow",
+            "lifetime": {
+              "scope": "parameter",
+              "anchor": "arg0"
+            }
+          }
+        },
+        "Owned.bundle": {
+          "result": {
+            "ownership": "borrow",
+            "lifetime": {
+              "scope": "parameter",
+              "anchor": "arg2"
+            }
+          }
+        },
+        "Owned.primary": {
+          "result": {
+            "ownership": "borrow",
+            "lifetime": {
+              "scope": "parameter",
+              "anchor": "arg0"
+            }
+          }
+        },
+        "Owned.echoArray": {
+          "result": {
+            "ownership": "borrow",
+            "lifetime": {
+              "scope": "parameter",
+              "anchor": "arg0"
+            }
+          }
+        },
+        "Owned.echoList": {
+          "result": {
+            "ownership": "borrow",
+            "lifetime": {
+              "scope": "parameter",
+              "anchor": "arg0"
+            }
+          }
+        },
+        "Owned.echoOption": {
+          "result": {
+            "ownership": "borrow",
+            "lifetime": {
+              "scope": "parameter",
+              "anchor": "arg0"
+            }
+          }
+        },
+        "Owned.echoResult": {
+          "result": {
+            "ownership": "borrow",
+            "lifetime": {
+              "scope": "parameter",
+              "anchor": "arg0"
+            }
+          }
+        },
+        "Owned.echoTuple": {
+          "result": {
+            "ownership": "borrow",
+            "lifetime": {
+              "scope": "parameter",
+              "anchor": "arg0"
+            }
+          }
+        },
+        "Owned.echoRecord": {
+          "result": {
+            "ownership": "borrow",
+            "lifetime": {
+              "scope": "parameter",
+              "anchor": "arg0"
+            }
+          }
+        },
+        "Owned.echoVariant": {
+          "result": {
+            "ownership": "borrow",
+            "lifetime": {
+              "scope": "parameter",
+              "anchor": "arg0"
+            }
+          }
+        },
+        "Owned.echoAlias": {
+          "result": {
+            "ownership": "borrow",
+            "lifetime": {
+              "scope": "parameter",
+              "anchor": "arg0"
+            }
+          }
+        },
+        "Owned.echoRow": {
+          "result": {
+            "ownership": "borrow",
+            "lifetime": {
+              "scope": "parameter",
+              "anchor": "arg0"
+            }
+          }
+        },
+        "Owned.echoRecursive": {
+          "result": {
+            "ownership": "borrow",
+            "lifetime": {
+              "scope": "parameter",
+              "anchor": "arg0"
+            }
+          }
+        },
+        "Owned.echoNested": {
+          "result": {
+            "ownership": "borrow",
+            "lifetime": {
+              "scope": "parameter",
+              "anchor": "arg0"
+            }
+          }
+        },
+        "Owned.callbackRecord": {
+          "result": {
+            "ownership": "borrow",
+            "lifetime": {
+              "scope": "parameter",
+              "anchor": "arg0"
+            }
+          }
+        },
+        "Owned.callbackRecursive": {
+          "result": {
+            "ownership": "borrow",
+            "lifetime": {
+              "scope": "parameter",
+              "anchor": "arg0"
+            }
+          }
+        },
+        "Owned.makeRecord": {
+          "result": {
+            "ownership": "borrow",
+            "lifetime": {
+              "scope": "parameter",
+              "anchor": "arg0"
+            }
+          }
+        },
+        "Owned.makeRecursive": {
+          "result": {
+            "ownership": "borrow",
+            "lifetime": {
+              "scope": "parameter",
+              "anchor": "arg0"
+            }
+          }
+        },
+        "Owned.transferTicket": {
+          "parameters": [
+            {
+              "ownership": "transfer",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            }
+          ]
+        },
+        "Owned.mixedTicket": {
+          "parameters": [
+            {
+              "ownership": "borrow",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            },
+            {
+              "ownership": "transfer",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            }
+          ],
+          "result": {
+            "ownership": "borrow",
+            "lifetime": {
+              "scope": "parameter",
+              "anchor": "arg0"
+            }
+          }
+        },
+        "Owned.moveRecord": {
+          "parameters": [
+            {
+              "ownership": "transfer",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            },
+            {
+              "ownership": "borrow",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            }
+          ]
+        },
+        "Owned.moveArray": {
+          "parameters": [
+            {
+              "ownership": "transfer",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            }
+          ]
+        }
+      },
+      "targets": {
+        "nuget": {
+          "name": "borrow",
+          "version": "1.0.0"
+        }
+      },
+      "package": {
+        "license": "MIT"
+      }
+    },
+    "files": {
+      "lakefile.toml": "cae37361374ab5cdb8517841f2223822fc4b62fc3dcb51592bc63dce441985eb",
+      "lean-bridge.exports.json": "25624d01e17bd61307ef3b6b7238db5305617ae5722b55d300f1d368cbf9c53b",
+      "lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+      "LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+      "Owned.lean": "88a7df7d415a7e11049fdb6d7b6c47df8512e6ae5439f00fff817c4226a3fa3c"
+    }
+  },
+  "ordinary/callbacksubtypes": {
+    "settings": {
+      "schemaVersion": 1,
+      "modules": [
+        "CallbackSubtypes"
+      ],
+      "targets": {
+        "nuget": {
+          "name": "callbacksubtypes",
+          "version": "1.0.0"
+        }
+      },
+      "exports": [
+        "CallbackSubtypes.callHost",
+        "CallbackSubtypes.makeClosure",
+        "CallbackSubtypes.callHostMixed",
+        "CallbackSubtypes.makeMixedClosure",
+        "CallbackSubtypes.callHostContainer",
+        "CallbackSubtypes.makeContainerClosure"
+      ],
+      "arities": {
+        "CallbackSubtypes.makeClosure": 1,
+        "CallbackSubtypes.makeMixedClosure": 1,
+        "CallbackSubtypes.makeContainerClosure": 1
+      },
+      "contracts": {
+        "CallbackSubtypes.callHost": {
+          "parameters": [
+            {
+              "ownership": "borrow",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              },
+              "callable": {
+                "parameters": [
+                  {
+                    "ownership": "copy",
+                    "lifetime": null
+                  }
+                ],
+                "result": {
+                  "ownership": "copy",
+                  "lifetime": null,
+                  "refinement": {
+                    "constructor": "CallbackSubtypes.checkedPositive"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "CallbackSubtypes.makeClosure": {
+          "parameters": [
+            {
+              "ownership": "copy",
+              "lifetime": null
+            }
+          ],
+          "result": {
+            "ownership": "lease",
+            "lifetime": {
+              "scope": "explicit",
+              "anchor": null
+            },
+            "callable": {
+              "parameters": [
+                {
+                  "ownership": "copy",
+                  "lifetime": null,
+                  "refinement": {
+                    "constructor": "CallbackSubtypes.checkedPositive"
+                  }
+                }
+              ],
+              "result": {
+                "ownership": "copy",
+                "lifetime": null
+              }
+            }
+          }
+        },
+        "CallbackSubtypes.callHostMixed": {
+          "parameters": [
+            {
+              "ownership": "borrow",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              },
+              "callable": {
+                "parameters": [
+                  {
+                    "ownership": "copy",
+                    "lifetime": null
+                  },
+                  {
+                    "ownership": "copy",
+                    "lifetime": null
+                  }
+                ],
+                "result": {
+                  "ownership": "copy",
+                  "lifetime": null,
+                  "refinement": {
+                    "constructor": "CallbackSubtypes.checkedPositive"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "CallbackSubtypes.makeMixedClosure": {
+          "parameters": [
+            {
+              "ownership": "copy",
+              "lifetime": null
+            }
+          ],
+          "result": {
+            "ownership": "lease",
+            "lifetime": {
+              "scope": "explicit",
+              "anchor": null
+            },
+            "callable": {
+              "parameters": [
+                {
+                  "ownership": "copy",
+                  "lifetime": null
+                },
+                {
+                  "ownership": "copy",
+                  "lifetime": null,
+                  "refinement": {
+                    "constructor": "CallbackSubtypes.checkedPositive"
+                  }
+                }
+              ],
+              "result": {
+                "ownership": "copy",
+                "lifetime": null
+              }
+            }
+          }
+        },
+        "CallbackSubtypes.callHostContainer": {
+          "parameters": [
+            {
+              "ownership": "borrow",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              },
+              "callable": {
+                "parameters": [
+                  {
+                    "ownership": "copy",
+                    "lifetime": null
+                  }
+                ],
+                "result": {
+                  "ownership": "copy",
+                  "lifetime": null,
+                  "refinement": {
+                    "kind": "result",
+                    "arguments": [
+                      {
+                        "kind": "option",
+                        "arguments": [
+                          {
+                            "constructor": "CallbackSubtypes.checkedPositive"
+                          }
+                        ]
+                      },
+                      null
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "CallbackSubtypes.makeContainerClosure": {
+          "parameters": [
+            {
+              "ownership": "copy",
+              "lifetime": null
+            }
+          ],
+          "result": {
+            "ownership": "lease",
+            "lifetime": {
+              "scope": "explicit",
+              "anchor": null
+            },
+            "callable": {
+              "parameters": [
+                {
+                  "ownership": "copy",
+                  "lifetime": null,
+                  "refinement": {
+                    "kind": "array",
+                    "arguments": [
+                      {
+                        "kind": "option",
+                        "arguments": [
+                          {
+                            "constructor": "CallbackSubtypes.checkedPositive"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "result": {
+                "ownership": "copy",
+                "lifetime": null
+              }
+            }
+          }
+        }
+      }
+    },
+    "files": {
+      "CallbackSubtypes.lean": "4eef12901f9b50dbecd449a8f03c112a5e9977618093637cb9e2a22fee7359f6",
+      "lakefile.toml": "01dcb994e647cefcb33b8dda43b2f6888ba720334c9ab97518f3058417a2ca4e",
+      "lean-bridge.exports.json": "5a72b1093a0183c33cd8eb3ecaa494ab84eb84691d2957fbc2fde881de14642f",
+      "lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+      "LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+      "package.json": "626454d19c597b2bd3f5e9916e4925431c4bfde6c5094c60a0604bd5309c8e0f"
+    }
+  },
+  "ordinary/intervals": {
+    "settings": {
+      "schemaVersion": 1,
+      "modules": [
+        "Intervals"
+      ],
+      "exports": [
+        "Intervals.width",
+        "Intervals.widths"
+      ],
+      "contracts": {
+        "Intervals.widths": {
+          "parameters": [
+            {
+              "ownership": "copy",
+              "lifetime": null,
+              "refinement": {
+                "kind": "array",
+                "arguments": [
+                  {
+                    "kind": "array",
+                    "arguments": [
+                      {
+                        "kind": "checked-record",
+                        "name": "Intervals.Interval",
+                        "constructor": "Intervals.make",
+                        "fields": [
+                          {
+                            "name": "lo",
+                            "refinement": null
+                          },
+                          {
+                            "name": "hi",
+                            "refinement": null
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "Intervals.width": {
+          "parameters": [
+            {
+              "ownership": "copy",
+              "lifetime": null,
+              "refinement": {
+                "constructor": "Intervals.make"
+              }
+            }
+          ],
+          "claims": [
+            {
+              "theorem": "Intervals.ordered",
+              "specification": "Intervals.Ordered",
+              "parameter": 0
+            },
+            {
+              "theorem": "Intervals.accepts",
+              "specification": "Intervals.AcceptsExactly",
+              "parameter": 0
+            },
+            {
+              "theorem": "Intervals.keeps",
+              "specification": "Intervals.KeepsEndpoints",
+              "parameter": 0
+            },
+            {
+              "theorem": "Intervals.distance",
+              "specification": "Intervals.MeasuresDistance"
+            }
+          ]
+        }
+      },
+      "targets": {
+        "nuget": {
+          "name": "intervals",
+          "version": "1.0.0"
+        }
+      },
+      "package": {
+        "license": "MIT"
+      }
+    },
+    "files": {
+      "Intervals.lean": "c6485ff2dd087ded378d25e9733fe6de9da57e56e4140c8b0c81aee65a4545e4",
+      "lakefile.toml": "00de8a150b3f3523fa7ec9a5eb9bde67d62c770601e5710e559c272bd40cb4c7",
+      "lean-bridge.exports.json": "81b218d1f74643e36b98f89a2aea3674afcef1a72bbc69b41a7d694dff08e83e",
+      "lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+      "LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+    }
+  },
+  "ordinary/transfer": {
+    "settings": {
+      "schemaVersion": 1,
+      "modules": [
+        "Owned"
+      ],
+      "resources": [
+        "Owned.Ticket"
+      ],
+      "ownedAggregates": {
+        "ownership": "lease",
+        "disposal": "required",
+        "fallback": "queued-finalizer",
+        "cycles": "reject"
+      },
+      "exports": [
+        "Owned.newTicket",
+        "Owned.serial",
+        "Owned.label",
+        "Owned.retainTicket",
+        "Owned.bundle",
+        "Owned.primary",
+        "Owned.payload",
+        "Owned.echoArray",
+        "Owned.echoList",
+        "Owned.echoOption",
+        "Owned.echoResult",
+        "Owned.echoTuple",
+        "Owned.echoRecord",
+        "Owned.echoVariant",
+        "Owned.echoAlias",
+        "Owned.echoRow",
+        "Owned.echoRecursive",
+        "Owned.echoNested",
+        "Owned.callbackRecord",
+        "Owned.callbackRecursive",
+        "Owned.makeRecord",
+        "Owned.makeRecursive",
+        "Owned.newRecordCallback",
+        "Owned.transferCallback",
+        "Owned.echoChain",
+        "Owned.echoMixed"
+      ],
+      "arities": {
+        "Owned.makeRecord": 1,
+        "Owned.makeRecursive": 1,
+        "Owned.newRecordCallback": 0,
+        "Owned.transferCallback": 1
+      },
+      "contracts": {
+        "Owned.retainTicket": {
+          "parameters": [
+            {
+              "ownership": "transfer",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            }
+          ]
+        },
+        "Owned.bundle": {
+          "parameters": [
+            {
+              "ownership": "transfer",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            },
+            {
+              "ownership": "borrow",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            },
+            {
+              "ownership": "transfer",
+              "lifetime": {
+                "scope": "explicit",
+                "anchor": null
+              }
+            },
+            {
+              "ownership": "borrow",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            },
+            {
+              "ownership": "copy",
+              "lifetime": null
+            }
+          ]
+        },
+        "Owned.echoArray": {
+          "parameters": [
+            {
+              "ownership": "transfer",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            }
+          ]
+        },
+        "Owned.echoList": {
+          "parameters": [
+            {
+              "ownership": "transfer",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            }
+          ]
+        },
+        "Owned.echoOption": {
+          "parameters": [
+            {
+              "ownership": "transfer",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            }
+          ]
+        },
+        "Owned.echoResult": {
+          "parameters": [
+            {
+              "ownership": "transfer",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            }
+          ]
+        },
+        "Owned.echoTuple": {
+          "parameters": [
+            {
+              "ownership": "transfer",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            }
+          ]
+        },
+        "Owned.echoRecord": {
+          "parameters": [
+            {
+              "ownership": "transfer",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            }
+          ]
+        },
+        "Owned.echoVariant": {
+          "parameters": [
+            {
+              "ownership": "transfer",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            }
+          ]
+        },
+        "Owned.echoAlias": {
+          "parameters": [
+            {
+              "ownership": "transfer",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            }
+          ]
+        },
+        "Owned.echoRow": {
+          "parameters": [
+            {
+              "ownership": "transfer",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            }
+          ]
+        },
+        "Owned.echoRecursive": {
+          "parameters": [
+            {
+              "ownership": "transfer",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            }
+          ]
+        },
+        "Owned.echoNested": {
+          "parameters": [
+            {
+              "ownership": "transfer",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            }
+          ]
+        },
+        "Owned.callbackRecord": {
+          "parameters": [
+            {
+              "ownership": "transfer",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            },
+            {
+              "ownership": "borrow",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            }
+          ]
+        },
+        "Owned.callbackRecursive": {
+          "parameters": [
+            {
+              "ownership": "transfer",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            },
+            {
+              "ownership": "borrow",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            }
+          ]
+        },
+        "Owned.makeRecord": {
+          "parameters": [
+            {
+              "ownership": "transfer",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            }
+          ]
+        },
+        "Owned.makeRecursive": {
+          "parameters": [
+            {
+              "ownership": "transfer",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            }
+          ]
+        },
+        "Owned.transferCallback": {
+          "parameters": [
+            {
+              "ownership": "transfer",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            }
+          ]
+        },
+        "Owned.echoChain": {
+          "parameters": [
+            {
+              "ownership": "transfer",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            }
+          ]
+        },
+        "Owned.echoMixed": {
+          "parameters": [
+            {
+              "ownership": "transfer",
+              "lifetime": {
+                "scope": "call",
+                "anchor": null
+              }
+            }
+          ]
+        }
+      },
+      "targets": {
+        "nuget": {
+          "name": "transfer",
+          "version": "1.0.0"
+        }
+      },
+      "package": {
+        "license": "MIT"
+      }
+    },
+    "files": {
+      "lakefile.toml": "cae37361374ab5cdb8517841f2223822fc4b62fc3dcb51592bc63dce441985eb",
+      "lean-bridge.exports.json": "09e56aa7618aa1655d22646c5082e353778b16f06837d7a7353a7979d59f92fe",
+      "lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+      "LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+      "Owned.lean": "614a4380c346cc3c33fe489940ba383d087ad1d633af1165c60d0678863b4767"
+    }
+  },
+  "reviewed/borrow": {
+    "settings": {
+      "schemaVersion": 1,
+      "modules": [
+        "Owned"
+      ],
+      "targets": {
+        "nuget": {
+          "name": "borrow",
+          "version": "1.0.0"
+        }
+      },
+      "package": {
+        "license": "MIT"
+      }
+    },
+    "files": {
+      "lakefile.toml": "cae37361374ab5cdb8517841f2223822fc4b62fc3dcb51592bc63dce441985eb",
+      "lean-bridge.exports.json": "957d278ce1314f5bfab6d8bf331983429568cf9d568024a3c737e16fb370db3c",
+      "lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+      "LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+      "Owned.lean": "88a7df7d415a7e11049fdb6d7b6c47df8512e6ae5439f00fff817c4226a3fa3c",
+      "reviewed.binding-ir.json": "aae115b59c3ae3f6f123a340e3e2d1cd54ba8ba5e124726f3b45cc781bfd7905"
+    }
+  },
+  "reviewed/callbacksubtypes": {
+    "settings": {
+      "schemaVersion": 1,
+      "modules": [
+        "CallbackSubtypes"
+      ],
+      "targets": {
+        "nuget": {
+          "name": "callbacksubtypes",
+          "version": "1.0.0"
+        }
+      }
+    },
+    "files": {
+      "api.binding-ir.json": "1f1b631eb943c836f21186b73462581155f2744b32dda1ce10ebef0eb5c8ab57",
+      "CallbackSubtypes.lean": "4eef12901f9b50dbecd449a8f03c112a5e9977618093637cb9e2a22fee7359f6",
+      "lakefile.toml": "01dcb994e647cefcb33b8dda43b2f6888ba720334c9ab97518f3058417a2ca4e",
+      "lean-bridge.exports.json": "935985d32a5e7b33035dff113949e117b47ad27a77e3a81b2e5110091c725208",
+      "lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+      "LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+      "package.json": "626454d19c597b2bd3f5e9916e4925431c4bfde6c5094c60a0604bd5309c8e0f"
+    }
+  },
+  "reviewed/intervals": {
+    "settings": {
+      "schemaVersion": 1,
+      "modules": [
+        "Intervals"
+      ],
+      "targets": {
+        "nuget": {
+          "name": "intervals",
+          "version": "1.0.0"
+        }
+      },
+      "package": {
+        "license": "MIT"
+      }
+    },
+    "files": {
+      "api.binding-ir.json": "7524f1829f2e4d2fa1a8ac284e0a9a92aaf4ec5e2fc17fead73cc88b6679cbd4",
+      "Intervals.lean": "c6485ff2dd087ded378d25e9733fe6de9da57e56e4140c8b0c81aee65a4545e4",
+      "lakefile.toml": "00de8a150b3f3523fa7ec9a5eb9bde67d62c770601e5710e559c272bd40cb4c7",
+      "lean-bridge.exports.json": "5afbdae5634bbfdfa0424e30a2f1292bba6d413a4da5a7048edd01d4d63a0b92",
+      "lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+      "LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996"
+    }
+  },
+  "reviewed/transfer": {
+    "settings": {
+      "schemaVersion": 1,
+      "modules": [
+        "Owned"
+      ],
+      "targets": {
+        "nuget": {
+          "name": "transfer",
+          "version": "1.0.0"
+        }
+      },
+      "package": {
+        "license": "MIT"
+      }
+    },
+    "files": {
+      "lakefile.toml": "cae37361374ab5cdb8517841f2223822fc4b62fc3dcb51592bc63dce441985eb",
+      "lean-bridge.exports.json": "ea3df7a16f5dfc3d87f529a0e620dc1fd3b86255f6db858ec998a0c996227255",
+      "lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+      "LICENSE": "0228993956219f4b7635fc90bdd7e8713e47973c34b0de1f19f8225ec8907996",
+      "Owned.lean": "614a4380c346cc3c33fe489940ba383d087ad1d633af1165c60d0678863b4767",
+      "reviewed.binding-ir.json": "bdf04b4503bae4dad6981fd2022ec6bc7951fcddc2a2834b40ad4c163ade8f2c"
+    }
+  }
+}

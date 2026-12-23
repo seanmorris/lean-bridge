@@ -1,7 +1,7 @@
 # Installed example checks for 8317eb3
 
 This is a partial review of [8317eb3](https://github.com/seanmorris/lean-bridge/commit/8317eb30c2c191a180b4953e1c9198fc55fd2543).
-It covers 40 of 96 build pairs and 40 of 136 client results. It doesn't
+It covers 64 of 96 build pairs and 72 of 136 client results. It doesn't
 authorize publication.
 
 Each target has four examples: interval checks, callbacks, borrowing a
@@ -17,6 +17,9 @@ environment in Docker. The two builds had to produce identical files.
 | Python ([hosted build](https://github.com/seanmorris/lean-bridge/actions/runs/51376521628/job/158738915357)) | [Eight pairs](builds/pypi.json) | [Python review](observed/pypi/review.json) |
 | Perl ([hosted build](https://github.com/seanmorris/lean-bridge/actions/runs/51376521628/job/158738915236)) | [Eight pairs](builds/cpan.json) | [Perl review](observed/cpan/review.json) |
 | Rust ([hosted build](https://github.com/seanmorris/lean-bridge/actions/runs/51376521628/job/158738915337)) | [Eight pairs](builds/cargo.json) | [Rust review](observed/cargo/review.json) |
+| Java and Kotlin ([hosted build](https://github.com/seanmorris/lean-bridge/actions/runs/51386179220/job/158774702610)) | [Eight pairs](builds/maven.json) | [Maven review](observed/maven/review.json) |
+| .NET ([hosted build](https://github.com/seanmorris/lean-bridge/actions/runs/51386179220/job/158774702819)) | [Eight pairs](builds/nuget.json) | [NuGet review](observed/nuget/review.json) |
+| Ruby ([hosted build](https://github.com/seanmorris/lean-bridge/actions/runs/51391123701/job/158791424553)) | [Eight pairs](builds/rubygems.json) | [Ruby review](observed/rubygems/review.json) |
 
 We ran the clients in fresh Debian trixie containers with Node 22.24.0,
 no Lean or Nix installation, and networking disabled. For each pair we
@@ -28,6 +31,18 @@ For example, the [C client](observed/c/c-intervals-evidence.json) reported
 inside a nested input. Valid inputs returned widths of 7, 0, and 2.
 The [C++ client](observed/cpp/cpp-intervals-evidence.json) still read a
 saved width of 7 after the current width changed to 17.
+The [.NET client](observed/nuget/dotnet-intervals-evidence.json) reported
+the same two widths.
+
+Java and Kotlin installed the same eight Maven packages. We checked each
+language separately, so eight pairs account for 16 client results.
+In the [callback example](observed/maven/jvm-callbacks-evidence.json),
+both clients identified the rejected value at `[1, value]`, recovered,
+and closed the callback.
+
+The [Ruby example](observed/rubygems/ruby-owned-evidence.json) tried to
+transfer a ticket through a borrowed view. The package refused the transfer,
+and the owner could still read the ticket’s value, 42.
 
 ## Replay the records
 
