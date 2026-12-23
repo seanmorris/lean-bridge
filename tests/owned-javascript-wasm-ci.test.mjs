@@ -72,6 +72,16 @@ test("owned checked-record npm CI retains TAP across output reset and preserves 
 });
 
 test("owned JavaScript CI builds production Wasm and executes every generated API layer", async () => {
+	const pin = "config/npm-packing.node-version";
+	assert.match((await readFile(pin, "utf8")).trim(), /^22\.\d+\.\d+$/u);
+	for(const workflow of ["consumer-matrix", "owned-checked-record-npm-browser"])
+	{
+		const source = await readFile(".github/workflows/" + workflow + ".yml", "utf8");
+		const job = source.split("\n  owned-javascript-wasm:\n")[1].split(/\n {2}[\w-]+:\n/u)[0];
+		const setup = job.split("uses: actions/setup-node@v6\n")[1].split("\n      - ")[0];
+		assert.ok(setup.includes("\n          node-version-file: " + pin + "\n"));
+		assert.doesNotMatch(job, /^ +node-version:/mu);
+	}
 	assert.deepEqual(assertOwnedJavaScriptWasmCi(await readFile(".github/workflows/consumer-matrix.yml", "utf8")), {
 		testFiles: 17, installedTestFiles: 6, coexistenceTestFiles: 2
 		, analysisTestFiles: 2, engineTestFiles: 5

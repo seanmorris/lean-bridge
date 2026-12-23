@@ -380,6 +380,8 @@ The [source check](../integrations/guarantees/consumers/README.md#inventory-the-
 
 The [December 22 review](../integrations/guarantees/consumers/reviews/2026-12-22/README.md) combined packages from different stages of development. For the [December 23 review](../integrations/guarantees/consumers/reviews/8317eb3/README.md), we built all 96 package sets twice from one revision. Each pair produced identical files. All 136 client results matched those builds.
 
+Rechecking the borrowing and transfer examples exposed a difference between building and using an npm package. Changing the Node patch version changed the runtime identity. CI now pins Node for those publication checks, and the examples report which tools differ. Consumers can still use the installed packages without matching the builder’s Node patch version.
+
 You can [replay the review](../integrations/guarantees/consumers/reviews/8317eb3/README.md#replay-the-records) with Node.js. For example, the replay checks that the browser worker used the same components as the Node.js client and rejected the same invalid intervals.
 
 The Perl client initially expected a compiled adapter. The packages included its source instead. After we corrected the installer, all eight packages worked on four Perl configurations without rebuilding the packages.

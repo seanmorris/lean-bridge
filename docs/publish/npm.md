@@ -559,7 +559,11 @@ The publication check matches every root notice and its bytes to the captured so
 
 The runtime is published centrally by Lean Bridge. Your publisher checks that its exact dependency coordinate and tarball hash already exist in the selected registry. It does not upload the runtime under your credentials. A missing or different runtime blocks publication before the component upload.
 
-The generated runtime version binds its payload, package generator, and packing environment. `runtime/package/runtime-identity.json` records the file hashes, fixed modes and timestamp, archive implementation, Node/zlib/ICU versions, platform, architecture, and default collation locale. Reproduce archives in that recorded environment. A different environment selects a different runtime version, which must also exist in the chosen registry before component publication. Installing or verifying downloaded packages does not require the producer's packing environment. See the [runtime packing audit](../evidence/runtime-packing-identities-20260916.md).
+The runtime version identifies its contents, the package generator, and the tools that packed it. The file `runtime/package/runtime-identity.json` records the file hashes, modes, timestamp, archive implementation, Node, zlib, and ICU versions, platform, architecture, and default collation locale.
+
+To reproduce a runtime or recheck an owned package that rebuilds it, use the recorded environment. Even a Node patch update changes the runtime version. The registry must contain that exact version before you publish the component.
+
+Consumers can install packages and verify downloaded files without matching the producer’s packing tools. See the [runtime packing audit](../evidence/runtime-packing-identities-20260916.md).
 
 ### Choose the npm name and version
 

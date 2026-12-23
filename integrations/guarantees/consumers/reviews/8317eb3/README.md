@@ -78,12 +78,13 @@ and the checks on altered copies. To rebuild and run the clients, follow
 [the full comparison instructions](../../README.md#match-all-17-clients-to-two-builds-of-each-package)
 at the reviewed revision.
 
-For a byte-for-byte recheck of the original npm archives, use the
-producer's Node version, **22.23.5**. With Node 22.24.0, the publication
-check rejected all four borrowing and transfer packages when recreating
-their compressed archives. The original archives passed unchanged with
-22.23.5. This version requirement applies to reproducing these archives,
-not to calling the installed library or replaying the JSON records.
+All eight npm publication checks passed with the producer’s Node version,
+**22.23.5**. On Node 22.24.0, the four checks that rebuild the runtime
+(borrowing and transfer) failed. The four copied-package checks passed.
+Recompressing all 16 original archives at level 9 gave identical bytes on
+both versions. The recorded Node and zlib versions changed the runtime
+identity, even though compression produced the same bytes. You don’t need
+22.23.5 to call the installed library or replay the JSON records.
 
 ### Check which package the author requested
 

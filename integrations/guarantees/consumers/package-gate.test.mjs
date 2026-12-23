@@ -7,14 +7,36 @@ import test from "node:test";
 import { inspectLeanProject } from "../../../src/analyze/lean-project.mjs";
 import { identifyBuildEngine } from "../../../src/build/engine-execution-request.mjs";
 import { canonicalJson, sha256 } from "../../../src/capsule/node.mjs";
+import { tarGzipPackingIdentity } from "../../../src/release/deterministic-archive.mjs";
 import {
 	packageSetReceiptName, readVerifiedPackageSetReceipt, writeBuilderIdentity, writePackageSetReceipt
 } from "../../../src/release/package-set-receipt.mjs";
 import { runPackageSetReproducibilityGate } from "../../../src/release/package-set-reproducibility-gate.mjs";
 import { createPackageSetHandoff } from "../../../tests/helpers/package-set.mjs";
 import { withFixtureSource } from "./fixture-source.mjs";
+import { verifyNpmGate } from "./npm-gate.mjs";
 import { verifyPackageGate } from "./package-gate.mjs";
 import { collectTarget } from "./collect-target.mjs";
+
+test("owned npm replay explains packing drift without authorizing a matching environment", async t => {
+	const root = await mkdtemp(join(tmpdir(), "packing-replay-"));
+	t.after(() => rm(root, { recursive: true, force: true }));
+	const local = await tarGzipPackingIdentity();
+	for(const name of ["borrow", "transfer"])
+	{
+		const route = "ordinary";
+		const runtime = join(root, route, name, "release/packages/npm/runtime/package");
+		await mkdir(runtime, { recursive: true });
+		const path = join(runtime, "runtime-identity.json");
+		const replay = () => verifyNpmGate({ root, route, name });
+		await writeFile(path, canonicalJson({ packing: { ...local, nodeVersion: "0.0.0", zlibVersion: "other" } }));
+		await assert.rejects(replay, /nodeVersion: recorded "0\.0\.0", local .*zlibVersion: recorded "other"/u);
+		await writeFile(path, canonicalJson({ packing: { ...local, nodeVersion: "unexpected\noutput" } }));
+		await assert.rejects(replay, /nodeVersion: recorded missing or invalid, local/u);
+		await writeFile(path, canonicalJson({ packing: local }));
+		await assert.rejects(replay, /publish-manifest\.json/u);
+	}
+});
 
 const setup = async (t, target, mismatch) => {
 	const root = await mkdtemp(join(tmpdir(), "replay-client-"));
