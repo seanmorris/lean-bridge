@@ -13,6 +13,8 @@ Start with one decision your application makes. Which item gets the last penny o
 
 If your team has the [offline trial](../../integrations/adoption/README.md), run `node verify.mjs` in the trial folder, then `npm install --offline --ignore-scripts --no-audit --no-fund`. The folder includes both npm packages and their shared runtime. You can try all three approaches without installing Lean.
 
+The trial also includes the Lean source and proofs. To [read a guarantee](../../integrations/adoption/README.md#read-a-guarantee), start with the question you need answered. For example, `validate_iff` explains why a receipt can balance to the penny and still fail validation.
+
 ### Replace one calculation
 
 Try the [checkout](../../demos/lean-discount/). The [installed example](../../demos/lean-discount/example.mjs) splits a $10 coupon between three $10 items. The split is $3.34, $3.33, and $3.33. Returning the first item credits $6.66. Retrying with the updated count credits nothing.

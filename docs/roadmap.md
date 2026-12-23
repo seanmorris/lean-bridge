@@ -364,6 +364,8 @@ the callback's reply, or an argument to a returned function.
 
 The [offline trial](../integrations/adoption/README.md) puts three examples in one Node.js project. Use the discount package for checkout, compare it with your own calculation in tests, or check an airport assignment from a separate solver.
 
+You can [read the proofs](../integrations/adoption/README.md#read-a-guarantee) alongside the code that runs in each package. The trial checks that the package receipt and the proof record identify the same implementation.
+
 We ran four [installed examples](../integrations/guarantees/consumers/README.md#inventory-the-installed-examples) on 17 language and runtime profiles. For each profile, we tested packages built from the Lean project’s exports and packages built with a reviewed interface. All 136 results matched their archives, receipts, and generated interfaces.
 
 Some clients share the same files. Java and Kotlin, for example, installed the same Maven packages. You can [review their results separately](../integrations/guarantees/consumers/README.md#collect-the-results-of-an-installed-run). We also tested copies of all 96 package sets. The checks caught every missing receipt, outdated interface identifier, and single-byte change to an archive.
