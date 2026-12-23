@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "d5a5fed4d3163317d77a11ec5eaafeec4ae38923",
+  "release": "9f201381374c9ac87531a50ce40b9e5cc8c11961",
   "schemaVersion": 1,
   "updates": [
     {
@@ -357,7 +357,7 @@
       "previousSha256": "faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0"
     },
     {
-      "currentSha256": "290eb9258236869585f3fc7b88708ffb21089415994327ede7a54b97c14f42eb",
+      "currentSha256": "9dd30b22a1ec878dd573087c1ea1f38ecaaccf7155de94b481de4477e48dac75",
       "edits": [
         {
           "current": "            integrations\n",
@@ -370,34 +370,34 @@
           "start": 1521
         },
         {
-          "current": "            /integrations/guarantees/\n",
+          "current": "            /integrations/adoption/\n            /integrations/guarantees/\n",
           "previous": "",
           "start": 3259
         },
         {
           "current": "            /site-smgen/.smgen.yaml\n",
           "previous": "",
-          "start": 3439
+          "start": 3475
         },
         {
           "current": "            /site-smgen/templates/gallery.php\n",
           "previous": "",
-          "start": 3509
+          "start": 3545
         },
         {
-          "current": "            /integrations/guarantees/\n",
+          "current": "            /integrations/adoption/\n            /integrations/guarantees/\n",
           "previous": "",
-          "start": 6510
+          "start": 6546
         },
         {
           "current": "            /site-smgen/.smgen.yaml\n",
           "previous": "",
-          "start": 6690
+          "start": 6762
         },
         {
           "current": "            /site-smgen/templates/gallery.php\n",
           "previous": "",
-          "start": 6760
+          "start": 6832
         }
       ],
       "path": ".github/workflows/quality.yml",
@@ -579,6 +579,18 @@
       ],
       "path": "demos/packages.md",
       "previousSha256": "66e3201afea3d028d1b6a04a7e82ae2ef5b2ae4fca7a21e0ef45f538deaf5ffe"
+    },
+    {
+      "currentSha256": "3d7f0c588757b69f3e628336762d04444d347bdb413ab819af2b56ea6aa003c9",
+      "edits": [
+        {
+          "current": "What if the prices differ? The package processes lines in ascending item ID order. After each line, it rounds the remaining coupon down. The [café example](../../integrations/adoption/README.md#try-a-partial-return) shows why that gives a different answer from assigning the extra cent to the largest fractional share.\n\nFor an accepted allocation, the discounts sum to the coupon and each line stays within its eligible price. Store the number of units already returned for each line. A request for two units means two in total, even if one came back yesterday. Retrying an earlier count gives no new credit. Keep payment authorization and storage on the server.\n",
+          "previous": "For an accepted allocation, the discounts sum to the coupon and each line stays within its eligible price. The refund bound depends on the application carrying the previous count forward. Keep payment authorization and storage on the server.\n",
+          "start": 1521
+        }
+      ],
+      "path": "docs/concepts/adoption.md",
+      "previousSha256": "83e41d0ca595f2a6fd49fc581291eabec2dbefaefaf94e1ed133c7f200dc48b8"
     },
     {
       "currentSha256": "b81d7f528db43d44f4ce5f02d907173a1c5427184bfd70223b8328501205da7d",
@@ -1080,7 +1092,7 @@
       "previousSha256": "fda19ac0a6f3f1998ee4010fb4bf1dca114375392194a166b86aeae9cb1cb9cc"
     },
     {
-      "currentSha256": "ec036416b5a8c8a629f3a289e53997d2091c2ad5708bed2ec2e29a2822dcee4a",
+      "currentSha256": "b97579285d96d8f9cc4c3fc100693203e78382a092c055ff1c48852a00700d38",
       "edits": [
         {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
@@ -3923,7 +3935,7 @@
           "start": 1351422
         },
         {
-          "current": "          \"sha256\": \"290eb9258236869585f3fc7b88708ffb21089415994327ede7a54b97c14f42eb\"\n",
+          "current": "          \"sha256\": \"9dd30b22a1ec878dd573087c1ea1f38ecaaccf7155de94b481de4477e48dac75\"\n",
           "previous": "          \"sha256\": \"4dcaa74d722095c696e0f61859c15210f8591e161316c7455ae14d1e04766033\"\n",
           "start": 1351581
         },
@@ -5559,6 +5571,18 @@
       ],
       "path": "flake.nix",
       "previousSha256": "474248695a2c62b1ef91576ef94ddb908e4749aa531f185789ccf23ecad7ce87"
+    },
+    {
+      "currentSha256": "57ee8dae5d6de6753ed7888ca25b65413612314979ff3b7daf36629cdfb3dd26",
+      "edits": [
+        {
+          "current": "### Try a partial return\n\nTwo lattes cost 450 cents each. Three croissants cost 325 cents each.\nA gift card doesn't qualify for the coupon. Replace the order in\n`discount.mjs` with this one:\n\n```js\nconst order = {\n  currency: \"USD\",\n  discount: 701n,\n  items: [\n    { id: 1, price: 450n, quantity: 2n, eligible: true },\n    { id: 2, price: 325n, quantity: 3n, eligible: true },\n    { id: 3, price: 2500n, quantity: 1n, eligible: false },\n  ],\n};\n```\n\nThe discounts are `[337n, 364n, 0n]`. The calculation visits lines in\nascending ID order and rounds the **remaining coupon** down. After the\nlattes, 975 of the 1,875 eligible cents remain. The croissants get\n`701 × 975 ÷ 1875` rounded down to 364 cents. The lattes get the other\n337 cents, even though the croissants have the larger fractional share.\n\nChange the loop's targets to `[1n, 2n, 2n, 1n]`. The lattes cost 563 cents\nafter the discount. You should see credits of 281, 282, 0, and 0 cents.\n\n- `previous` is the number of units already returned for this line.\n- `target` is the total number you want to have returned, not the number\n  to add. Repeating an old target never undoes a return.\n- Save `returned` as the next `previous`. Credit only `amount`.\n  The `cumulative` field includes earlier credits for this line.\n\nKeep the count with your payment record. The package doesn't save it.\nIf you use JSON, convert bigints to decimal strings before saving and\nuse `BigInt` to read them back.\n\n### Use the package in another project\n\nRun the verification step above first. From your own Node project, set\n`trial` to the absolute path of the unpacked trial folder. Install both\nfiles together so npm can find the runtime without a registry:\n\n```sh\ntrial=/absolute/path/to/pilot\nnpm install --offline --ignore-scripts --no-audit --no-fund \\\n  \"$trial\"/packages/lean-bridge-runtime-*.tgz \\\n  \"$trial\"/packages/@lean-gallery-discount-1.0.0.tgz\ncp -n \"$trial/discount.mjs\" ./discount.mjs\nnode discount.mjs\n```\n\nUse exactly the fields shown above. Keep names and other store data in\nyour application. The adapter throws a `TypeError` for a missing or extra\nfield, the wrong numeric type, or a negative price or discount. IDs are\nunsigned 32-bit numbers. Use bigints for quantities and money.\n\n| Error result | What to check |\n| --- | --- |\n| `order.invalid` | Use three uppercase currency letters and 1–1,024 lines in strictly increasing ID order. Quantities must be 1–10¹² and prices at most 10³⁰. |\n| `discount.exceeds_eligible_total` | The coupon exceeds the eligible subtotal. The package rejects it instead of reducing it. |\n| `allocation.mismatch` | Check the allocation against the original order, including the currency and every line. |\n| `return.unknown_item` | Use an ID from the allocation. |\n| `return.exceeds_quantity` | Neither return count can exceed the quantity purchased. |\n\n`validateAllocation` returns a boolean instead of an error code. Treat\nresults as read-only. TypeScript's `Readonly` doesn't freeze JavaScript\nobjects at runtime.\n\n",
+          "previous": "",
+          "start": 883
+        }
+      ],
+      "path": "integrations/adoption/README.md",
+      "previousSha256": "f126c6b5e20ce043b13b7a1eacb35e6a5e9344b293a435265c03b5f364bd08cd"
     },
     {
       "currentSha256": "f08dd96c0eb0f50b960e52efb98c85a0b6abfe988406d25c1934013d35b2161c",
@@ -8081,7 +8105,7 @@
       "previousSha256": "d224577fca0f5f1d4bc44ffd39e4eaaddce70005c52c5c33d2c0062dae619707"
     },
     {
-      "currentSha256": "2981c559d54512f7c2bfd21a12262aad75a19c197c9d67a36b047057005b0c5e",
+      "currentSha256": "d3d6b10186a6330f7736127ea2680f00e293d355185921d27a67a0f39cd9192f",
       "edits": [
         {
           "current": "\t\t\".github\"\n\t\t, \"acceptance\"\n\t\t, \"config\"\n\t\t, \"containers\"\n\t\t, \"demos\"\n\t\t, \"integrations\"\n\t\t, \"nix\"\n\t\t, \"notices\"\n\t\t, \"patches\"\n\t\t, \"poc\"\n\t\t, \"schema\"\n\t\t, \"scripts\"\n\t\t, \"site\"\n\t\t, \"site-smgen\"\n\t\t, \"src\"\n",
@@ -8089,14 +8113,14 @@
           "start": 3935
         },
         {
-          "current": "\t\t, \"/containers/\"\n\t\t, \"/demos/\"\n\t\t, \"/integrations/guarantees/\"\n\t\t, \"/nix/\"\n\t\t, \"/notices/\"\n\t\t, \"/patches/\"\n\t\t, \"/poc/\", \"/schema/\", \"/scripts/\", \"/site/\"\n\t\t, \"/site-smgen/.smgen.yaml\"\n\t\t, \"/site-smgen/README.md\"\n\t\t, \"/site-smgen/templates/gallery.php\"\n",
+          "current": "\t\t, \"/containers/\"\n\t\t, \"/demos/\"\n\t\t, \"/integrations/adoption/\"\n\t\t, \"/integrations/guarantees/\"\n\t\t, \"/nix/\"\n\t\t, \"/notices/\"\n\t\t, \"/patches/\"\n\t\t, \"/poc/\", \"/schema/\", \"/scripts/\", \"/site/\"\n\t\t, \"/site-smgen/.smgen.yaml\"\n\t\t, \"/site-smgen/README.md\"\n\t\t, \"/site-smgen/templates/gallery.php\"\n",
           "previous": "\t\t, \"/containers/\", \"/demos/\", \"/nix/\", \"/notices/\", \"/patches/\"\n\t\t, \"/poc/\", \"/schema/\", \"/scripts/\", \"/site/\", \"/site-smgen/README.md\"\n",
           "start": 5141
         },
         {
           "current": "\t\t, source.replace(\"            integrations\\n\", \"\")\n\t\t, source.replace(\"            site-smgen\\n\", \"\")\n\t\t, source.replaceAll(\"            /integrations/guarantees/\\n\", \"\")\n\t\t, source.replaceAll(\"            /site-smgen/templates/gallery.php\\n\", \"\")\n",
           "previous": "",
-          "start": 21717
+          "start": 21747
         }
       ],
       "path": "tests/helpers/core-quality-budget-tests.mjs",
