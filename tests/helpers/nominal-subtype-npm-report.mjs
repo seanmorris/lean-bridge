@@ -121,7 +121,11 @@ export const checkNominalSubtypeNpmReport = async (read, { route, mode, producer
 		for(const key of ["compilationPlanSha256", "componentArtifactManifestSha256", "linkManifestSha256", "targetCManifestSha256"]) digest(provenance[key]);
 	}
 	for(const path of buildPaths) assert.deepEqual(await read(`build-0/${path}`), await read(`build-1/${path}`));
-	const caller = `import * as api from "${nominalSubtypeName}";\nimport {checkNominalSubtypes} from "./fixtures/nominal-subtype-consumers/javascript.mjs";\nconsole.log(JSON.stringify(checkNominalSubtypes(api, {resultOnly: ${resultOnly}})));\n`;
+	// The archived caller predates explicit public parameter names.
+	const legacy = sha256(original("tests/fixtures/nominal-subtype-consumers/javascript.mjs"))
+		=== "5442f1ccf6ed2e99a3fe66e46a3e956fa8f9b8325c7378157c9a5e19cfce39d0";
+	const selection = legacy ? "" : `route: "${route}", `;
+	const caller = `import * as api from "${nominalSubtypeName}";\nimport {checkNominalSubtypes} from "./fixtures/nominal-subtype-consumers/javascript.mjs";\nconsole.log(JSON.stringify(checkNominalSubtypes(api, {${selection}resultOnly: ${resultOnly}})));\n`;
 	assert.equal((await read("callers/index.mjs")).toString(), caller);
 	assert.deepEqual(Object.keys(report.callers).sort(), callerPaths(mode).sort());
 	for(const path of callerPaths(mode))

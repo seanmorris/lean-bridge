@@ -119,19 +119,31 @@ test("nominal browser phases require 204 complete lifecycle observations across 
 test("nominal browser entry runs the unchanged caller and refuses invalid requests before dispatch", async t => {
 	const root = await mkdtemp(join(tmpdir(), "lean-bridge-nominal-browser-caller-control-"));
 	t.after(() => rm(root, { recursive: true }));
-	for(const mode of nominalSubtypeBrowserModes)
+	for(const mode of nominalSubtypeBrowserModes) for(const route of nominalSubtypeBrowserRoutes)
 	{
-		const directory = join(root, mode), resultOnly = mode === "result-only";
-		const files = generateJavaScriptPackage(nominalSubtypeInstalledReview(resultOnly));
+		const directory = join(root, mode, route), resultOnly = mode === "result-only";
+		const ir = nominalSubtypeInstalledReview(resultOnly);
+		if(route === "ordinary" && !resultOnly)
+			for(const declaration of ir.declarations)
+			{
+				if(["combine", "aliases"].includes(declaration.name))
+					declaration.source.extensions["lean-lang.org/parameter-names"] = ["left", "right"];
+				if(["nested", "echoEvent", "plainFin"].includes(declaration.name))
+					declaration.source.extensions["lean-lang.org/parameter-names"] = ["value"];
+			}
+		const files = generateJavaScriptPackage(ir);
 		for(const path of ["index.mjs", "internal/validators.mjs"]) await saveLakeFile(directory, path, files[path]);
 		await saveLakeFile(directory, "internal/runtime.mjs", "export const control = { api: null, calls: 0 }; export const runtime = { call(id, args) { control.calls++; return control.api[id.split('.').at(-1)](...args); } };\n");
 		const { control } = await import(pathToFileURL(join(directory, "internal/runtime.mjs")));
 		control.api = nominalSubtypeCallerModel();
 		const api = await import(pathToFileURL(join(directory, "index.mjs")));
-		for(const route of nominalSubtypeBrowserRoutes) for(const profile of nominalSubtypeBrowserProfiles)
+		for(const profile of nominalSubtypeBrowserProfiles)
 		{
 			const request = { module: "nominalsubtypes", profile, route, mode, resultOnly };
 			assert.deepEqual(executeCorpus(request, api), { module: request.module, route, mode, resultOnly, ...nominalSubtypeBrowserExpected(mode) });
+			if(!resultOnly)
+				assert.throws(() => executeCorpus({ ...request, route: route === "ordinary" ? "reviewed" : "ordinary" }, api)
+					, /wrong rejection: combine/u);
 			const before = control.calls;
 			for(const changed of [undefined, null, [], {}, { ...request, extra: true }
 				, { ...request, module: "checkedrecords" }
