@@ -1,6 +1,7 @@
 /**
  * Keep the reviewed CLI sources and archived consumer test vectors byte-exact.
- * The manifest lists inputs from 5f6cc9d, not directories or a baseline quota.
+ * The manifest lists inputs from 5f6cc9d and the five TypeScript sources
+ * authenticated by the December 22 installed-client review.
  * Remove a pin when replacing an input; never regenerate it to bless a lint run.
  *
  * @file
@@ -20,6 +21,7 @@ const style = new Set([
 	, "jsdoc/require-param"
 	, "jsdoc-exported-arrow/require-jsdoc"
 	, "sm-no-saccade-style/allman-tabs"
+	, "sm-no-saccade-style/final-comma-line"
 	, "sm-no-saccade-style/leading-comma-lists"
 	, "sm-no-saccade-style/leading-operators"
 	, "sm-no-saccade-style/no-space-control-paren"

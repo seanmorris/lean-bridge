@@ -136,7 +136,9 @@ test("release style pins cover only exact reviewed bytes and never mask correctn
 	assert.ok(files.length > 0);
 	for(const path of files)
 	{
-		assert.match(path, /^(?:src|tests\/fixtures)\/[\w./-]+\.(?:mjs|mts|ts)$/u);
+		if(path.startsWith("integrations/"))
+			assert.match(path, /^integrations\/guarantees\/consumers\/(?:borrow|callbacksubtypes|intervals|transfer|worker)\.mts$/u);
+		else assert.match(path, /^(?:src|tests\/fixtures)\/[\w./-]+\.(?:mjs|mts|ts)$/u);
 		const original = await readFile(path, "utf8");
 		assert.deepEqual(lint(resolve(path), original), errors, path);
 		assert.deepEqual(lint(resolve(path), original + "\n"), messages, path);

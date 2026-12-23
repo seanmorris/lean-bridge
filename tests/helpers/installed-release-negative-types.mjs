@@ -37,9 +37,13 @@ const inputs = new Map(["observer", "host-field"].map(name => [
 ]));
 const roots = [...clients.keys()].map(fixture);
 test("lint requires every exact negative-client finding and no other diagnostics", async () => {
-	const results = await new ESLint().lintFiles(roots);
-	assert.equal(results.length, 10);
-	assert.equal(checkReleaseLint(results).length, 11);
+	const results = await new ESLint().lintFiles([...roots, "integrations/guarantees/consumers/*.mts"]);
+	assert.equal(results.length, 15);
+	assert.equal(checkReleaseLint(results).length, 15);
+	const intervals = results.find(row => row.filePath.endsWith("/intervals.mts"));
+	assert.throws(() => checkReleaseLint(results.filter(row => row !== intervals)), /Missing lint clients/u);
+	assert.throws(() => checkReleaseLint(results.map(row =>
+		row === intervals ? { ...row, source: row.source + "\n" } : row)));
 	const [first, ...rest] = results;
 	const [message] = first.messages;
 	assert.throws(() => checkReleaseLint(rest), /Missing lint clients/u);
@@ -55,7 +59,7 @@ test("lint requires every exact negative-client finding and no other diagnostics
 		].map(fields => ({ messages: [{ ...message, ...fields }] }))
 	]) assert.throws(() => checkReleaseLint([{ ...first, ...change }, ...rest]));
 	const other = { filePath: resolve("src/other.mjs"), messages: [] };
-	assert.equal(checkReleaseLint([...results, other]).length, 11);
+	assert.equal(checkReleaseLint([...results, other]).length, 15);
 	for(const severity of [1, 2])
 		assert.throws(() => checkReleaseLint([...results, { ...other, messages: [{ ...message, severity }] }]));
 });

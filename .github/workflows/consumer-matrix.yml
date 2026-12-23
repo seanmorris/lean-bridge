@@ -7235,6 +7235,7 @@ jobs:
     name: Publish consumer support summary
     if: always()
     needs:
+      - callback-runtime
       - type-surface-authentication
       - host-null-systems
       - wasi-qualifications

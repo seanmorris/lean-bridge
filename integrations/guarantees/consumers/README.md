@@ -1,5 +1,11 @@
 # Check installed packages
 
+The December 22 review checks the exact TypeScript clients and worker template.
+Their [style pins](../../../config/installed-release-style.v1.json) apply only to
+those bytes. `npm run lint` requires the four `if (false)` branches that keep
+invalid calls out of the running programs. TypeScript still checks those calls.
+When changing an example, rerun its installed checks before replacing its evidence.
+
 Start with [intervals.mjs](intervals.mjs): the user edits the form, but the calculation still uses the endpoints they checked. Each example imports the public package and its `/checked` entry. Run the JavaScript clients first to see what happens without a type checker. Then compare [intervals.mts](intervals.mts) to see which mistakes TypeScript can catch before the program runs.
 
 | Client | What to look for |

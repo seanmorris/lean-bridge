@@ -15,7 +15,7 @@ const condition = (line, column) => ({
 	, message: "Unexpected constant condition."
 	, line, column, endLine: line, endColumn: column + 5
 });
-const clients = {
+const fixtures = {
 	"candidate-npm-consumers/dependentsignatures.ts": [condition(4, 4)]
 	, "candidate-npm-consumers/specialized.ts": [condition(3, 4)]
 	, "candidate-npm-consumers/structuralsubtypes.ts": [condition(14, 5)]
@@ -36,6 +36,13 @@ const clients = {
 	, "structured-types/ticket-positions.mts": [condition(7, 9)]
 	, "structured-types/ticket-result-only.mts": [condition(10, 5)]
 };
+const clients = [
+	...Object.entries(fixtures).map(([name, messages]) => ["tests/fixtures/" + name, messages])
+	, ["integrations/guarantees/consumers/borrow.mts", [condition(17, 5)]]
+	, ["integrations/guarantees/consumers/callbacksubtypes.mts", [condition(12, 5)]]
+	, ["integrations/guarantees/consumers/intervals.mts", [condition(15, 5)]]
+	, ["integrations/guarantees/consumers/transfer.mts", [condition(18, 5)]]
+];
 
 /**
  * Fail on a missing client, changed source or diagnostic, or any other finding.
@@ -43,10 +50,7 @@ const clients = {
  * @param results - Unfiltered results from a single whole-repository ESLint pass.
  */
 export const checkReleaseLint = results => {
-	const expected = new Map(Object.entries(clients).map(([name, messages]) => {
-		const path = "tests/fixtures/" + name;
-		return [resolve(path), { path, messages }];
-	}));
+	const expected = new Map(clients.map(([path, messages]) => [resolve(path), { path, messages }]));
 	const checks = [];
 	for(const { filePath, messages, source } of results)
 	{
