@@ -11,6 +11,11 @@ import { assertNativeOwnedGate } from "./helpers/native-owned-gate.mjs";
 import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
 import { generateOwnedCValues } from "../src/backends/c/owned-values.mjs";
 import { generateOwnedCPackage } from "../src/backends/c/owned-package.mjs";
+import { compileOwnedJvmLayout } from "../src/backends/jvm/owned-layout.mjs";
+import { generateOwnedPhpValues } from "../src/backends/php/owned-values.mjs";
+import { generateOwnedPythonPackage } from "../src/backends/python/owned-package.mjs";
+import { generateOwnedRustCallables } from "../src/backends/rust/owned-callables.mjs";
+import { parameterNamesKey } from "../src/binding-ir/public-parameters.mjs";
 import { leasedClosureFieldReviewedIr, ownedAggregateReviewedIr } from "./helpers/owned-aggregate-fixture.mjs";
 import { compileOwnedAggregateFixture } from "./helpers/owned-aggregate-native.mjs";
 import { saveLakeFile } from "./helpers/lake-workspace.mjs";
@@ -86,6 +91,29 @@ test("owned C values retain semantic names and hide native identity/tag storage"
 	const fields = structuredClone(ir);
 	fields.types.find(type => type.name === "Bundle").fields[1].name = "primary";
 	assert.throws(() => generateOwnedCValues(fields), /duplicate/u);
+});
+
+test("embedded native headers match the C adapter with and without named parameters", () => {
+	const ir = ownedAggregateReviewedIr();
+	const options = { hostCallbacks: true, valueCopies: true };
+	const original = generateOwnedCValues(ir, { ...options, inputChecks: false }).header;
+	for(const inputChecks of [false, true])
+	{
+		if(inputChecks) ir.declarations.find(d => d.name === "echoRow").source.extensions[parameterNamesKey] = ["theRow"];
+		const expected = generateOwnedCValues(ir, { ...options, inputChecks }).header;
+		if(inputChecks)
+		{
+			assert.match(expected, /echo_row\(.*\bthe_row,/u);
+			assert.match(expected, /echo_row_check\(/u);
+		}
+		for(const projection of [
+			compileOwnedJvmLayout(ir, options), generateOwnedPhpValues(ir, options)
+			, generateOwnedPythonPackage(ir, null, options)
+			, generateOwnedRustCallables(ir, options)
+		]) assert.equal(projection.c.header, expected);
+		// The 32-bit Zend transport does not compile native input checks.
+		assert.equal(generateOwnedPhpValues(ir, { ...options, wordBits: 32 }).c.header, original);
+	}
 });
 
 test("owned C anonymous aliases remain finite across shared type diamonds", () => {

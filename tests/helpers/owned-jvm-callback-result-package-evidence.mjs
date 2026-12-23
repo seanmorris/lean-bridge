@@ -5,8 +5,10 @@
  */
 import assert from "node:assert/strict";
 import { beforeFinRefinementSource } from "./fin-refinement-source-history.mjs";
-import { readFile } from "node:fs/promises";
-import { basename } from "node:path";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { basename, join } from "node:path";
+import { attachMavenSources } from "../../src/release/maven-sources.mjs";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { compiledPackageMetadata, mavenPackageMetadata } from "../../src/analyze/package-metadata.mjs";
 import { generateOwnedCPackage } from "../../src/backends/c/owned-package.mjs";
@@ -233,6 +235,21 @@ const jvmPackageChecker = replay => {
 				, ...combined ? ["callbacks.c"] : []
 				, ...model.sourceIdentity.lakeDependencies?.generatedSourcesSha256 ? ["lake-generated-sources.json"] : []].map(path => `META-INF/lean-bridge/component/${path}`)
 			, ...["Lean-LICENSE", "Lean-LICENSES", "LeanBridge-LICENSE", "source-notices.json"].map(path => `META-INF/lean-bridge/licenses/${path}`)];
+		// The historical producer predates source attachments. For live packages
+		// derive the exact checksum from regenerated sources, never the report.
+		if(!replay)
+		{
+			const path = "META-INF/lean-bridge/sources.jar.sha256";
+			payloadPaths.push(path);
+			const root = await mkdtemp(join(tmpdir(), "jvm-callback-sources-"));
+			try
+			{
+				const checksum = await attachMavenSources(root, join(root, "repo"), artifact + "-" + version, packaged.files);
+				assert.deepEqual(manifest.files[path], identity(checksum), path);
+			}
+			finally
+			{ await rm(root, { recursive: true, force: true }); }
+		}
 		assert.deepEqual(Object.keys(manifest.files).sort(), payloadPaths.sort());
 		return { model, projection, packaged, libraries, pom };
 	};

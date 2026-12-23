@@ -39,7 +39,8 @@ export const generateOwnedPhpValues = (ir, { integerBits = 64, wordBits = intege
 	if(![32, 64].includes(integerBits) || ![32, 64].includes(wordBits)) throw new TypeError("PHP and Lean integer widths must be 32 or 64");
 	const identityEquality = receiverExports && ir.declarations.some(item => item.receiver);
 	const options = { hostCallbacks, transferredInputs, anchoredResults
-		, receiverExports, callbackResultAnchors, identityEquality };
+		, receiverExports, callbackResultAnchors, identityEquality
+		, ...wordBits === 32 ? { inputChecks: false } : {} };
 	let c = generateOwnedCValues(ir, options);
 	if(!c.copies && ownedCProjectionRequiresValueCopies(c))
 		c = generateOwnedCValues(ir, { ...options, valueCopies: true });

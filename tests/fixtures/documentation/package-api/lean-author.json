@@ -108,6 +108,10 @@
           "producer": "lean",
           "declaration": "OnboardingSmall.add",
           "extensions": {
+            "lean-lang.org/parameter-names": [
+              "left",
+              "right"
+            ],
             "lean-lang.org/theorem-references": [
               "OnboardingSmall.add_commutative"
             ]
@@ -162,6 +166,9 @@
           "producer": "lean",
           "declaration": "OnboardingSmall.isEmpty",
           "extensions": {
+            "lean-lang.org/parameter-names": [
+              "value"
+            ],
             "lean-lang.org/theorem-references": []
           }
         }

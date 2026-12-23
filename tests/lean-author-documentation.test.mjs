@@ -378,8 +378,8 @@ test("the documented compiler API keeps theorem references separate from assuran
 	assert.match(source, /assurance arrays stay empty/);
 	const generated = generateJavaScriptPackage(ir);
 	assert.doesNotMatch(generated["index.d.ts"], /\bany\b|export.*add_commutative/);
-	assert.match(generated["index.d.ts"], /add\(arg0: bigint, arg1: bigint\): bigint/);
-	assert.match(generated["index.d.ts"], /isEmpty\(arg0: string\): boolean/);
+	assert.match(generated["index.d.ts"], /add\(left: bigint, right: bigint\): bigint/);
+	assert.match(generated["index.d.ts"], /isEmpty\(value: string\): boolean/);
 });
 
 test("author pages use portable local links, explicit dry runs, and public examples", async () => {

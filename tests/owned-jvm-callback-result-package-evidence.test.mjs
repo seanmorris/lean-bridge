@@ -26,7 +26,9 @@ test("JVM callback package reports reconstruct all native and managed contracts"
 		const original = await report(mode, variant);
 		await assertOwnedJvmCallbackPackageInputs(original); reports++;
 		const mutations = [
-			item => { item.adapter.jvmValues.callbackResultAnchors.anchor = "closure-owner"; }
+			item => { delete item.manifest.files["META-INF/lean-bridge/sources.jar.sha256"]; }
+			, item => { item.manifest.files["META-INF/lean-bridge/sources.jar.sha256"].sha256 = "1".repeat(64); }
+			, item => { item.adapter.jvmValues.callbackResultAnchors.anchor = "closure-owner"; }
 			, item => { item.compiled.ownedValues.callbackResultAnchors.signatures.pop(); }
 			, item => { item.manifest.ownedValues.callbackResultAnchors.signatures[1].parameter = 0; }
 			, item => { item.componentReceipt.callbackResultAnchors.maximumDepth++; }
@@ -61,7 +63,7 @@ test("JVM callback package reports reconstruct all native and managed contracts"
 			await assert.rejects(assertOwnedJvmCallbackPackageInputs(changed), `${mode}/${variant} input forgery ${index}`); rejected++;
 		}
 	}
-	assert.equal(reports, 4); assert.equal(rejected, 80);
+	assert.equal(reports, 4); assert.equal(rejected, 88);
 	t.diagnostic(JSON.stringify({ reports, rejected }));
 });
 

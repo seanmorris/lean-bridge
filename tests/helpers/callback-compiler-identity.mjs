@@ -20,20 +20,33 @@ const baselineExtractor = "9d39776bae35a6a4c0074e45dc710e17d4e4d7a74103b2b39ec9d
 const baselineExtractorRevision = "44c6789c830869b9923245cb38c29d4215da1433";
 
 /**
- * Authenticate the real invocation before rebasing only its extractor identity.
- * Every declaration, interface, diagnostic and selection remains unchanged.
+ * Authenticate the invocation and check new binder annotations before comparing
+ * with the older extractor, which recorded the same names without the flags.
  *
  * @param input - Observed metadata and independently recorded source identity.
  * @param readSource - Current source or authenticated historical source reader.
  */
 export const callbackCompilerInputAtBaseline = async (input, readSource = readFile) => {
 	const path = "src/analyze/NativeExports.lean", bytes = await readSource(path);
-	assert.equal(sha256(beforeFinRefinementSource(path, bytes, input.sourceIdentity.extractorSha256)), input.sourceIdentity.extractorSha256);
+	const extractor = beforeFinRefinementSource(path, bytes, input.sourceIdentity.extractorSha256);
+	assert.equal(sha256(extractor), input.sourceIdentity.extractorSha256);
 	const baselineSource = await sourceAtFinHistoryRevision(
 		baselineExtractorRevision, path, baselineExtractor);
 	assert.equal(sha256(baselineSource), baselineExtractor);
 	projectNativeMetadata(input.metadata, input.sourceIdentity, { ownedGraphs: true, copiedGraphs: true });
 	const copy = structuredClone(input), identity = copy.sourceIdentity;
+	// These fixed callback fixtures use only named binders and Lean's generated
+	// placeholder for "_". The frozen digest still binds each exact binder name.
+	const annotated = extractor.toString().includes('("anonymous", toJson (binder.userName.isAnonymous || binder.userName.hasMacroScopes))');
+	for(const module of copy.metadata.modules)
+		for(const declaration of module.declarations)
+			for(const parameter of declaration.parameters)
+			{
+				assert.equal(Object.hasOwn(parameter, "anonymous"), annotated, "Binder annotation differs from extractor");
+				if(!annotated) continue;
+				assert.equal(parameter.anonymous, parameter.name === "a._@._internal._hyg.0", parameter.name);
+				delete parameter.anonymous;
+			}
 	const selection = structuredClone(identity.request);
 	delete selection.metadata;
 	identity.extractorSha256 = baselineExtractor;

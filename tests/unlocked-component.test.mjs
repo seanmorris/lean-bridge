@@ -286,10 +286,14 @@ for(const variant of ["tutorial", "custom", "scalars"]) test(`unlocked ${variant
 		if(variant === "custom")
 		{
 			assert.match(declarations, /export type Word = bigint;/);
-			assert.match(declarations, /add\(arg0: Word, arg1: Word\): Word/);
+			assert.match(declarations, /add\(a: Word, b: Word\): Word/);
+			assert.match(declarations, /isEmpty\(v: string\): boolean/);
 		}
-		else assert.match(declarations, /add\(arg0: bigint, arg1: bigint\): bigint/);
-		assert.match(declarations, /isEmpty\(arg0: string\): boolean/);
+		else
+		{
+			assert.match(declarations, /add\(left: bigint, right: bigint\): bigint/);
+			assert.match(declarations, /isEmpty\(value: string\): boolean/);
+		}
 	}
 });
 
@@ -396,15 +400,15 @@ console.log("finite exports passed");
 	assert.equal(installed.stdout.trim(), "finite exports passed");
 	const declarations = await readFile(join(consumer, "node_modules/onboarding-small/index.d.ts"), "utf8");
 	assert.match(declarations, /export type Word = number;/);
-	assert.match(declarations, /echoWord\(arg0: Word\): Word/);
-	assert.match(declarations, /echoText\(arg0: string\): string/);
-	assert.match(declarations, /echoNat\(arg0: bigint\): bigint/);
-	assert.match(declarations, /chooseWord\(arg0: boolean, arg1: number\): number/);
-	assert.match(declarations, /firstWord\(arg0: number, arg1: string\): number/);
-	assert.match(declarations, /plainWord\(arg0: number\): number/);
-	assert.match(declarations, /bounded\(arg0: bigint\): bigint/);
-	assert.match(declarations, /echoSmall\(arg0: number\): number/);
-	assert.match(declarations, /echoNonEmpty\(arg0: string\): string/);
+	assert.match(declarations, /echoWord\(value: Word\): Word/);
+	assert.match(declarations, /echoText\(value: string\): string/);
+	assert.match(declarations, /echoNat\(value: bigint\): bigint/);
+	assert.match(declarations, /chooseWord\(useValue: boolean, value: number\): number/);
+	assert.match(declarations, /firstWord\(a: number, _b: string\): number/);
+	assert.match(declarations, /plainWord\(value: number\): number/);
+	assert.match(declarations, /bounded\(value: bigint\): bigint/);
+	assert.match(declarations, /echoSmall\(value: number\): number/);
+	assert.match(declarations, /echoNonEmpty\(value: string\): string/);
 	assert.doesNotMatch(declarations, /<T>|\bany\b/);
 	await saveLakeFile(consumer, "index.mts", `import * as api from "onboarding-small";
 const word: number = api.echoWord(4294967295);

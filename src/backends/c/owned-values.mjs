@@ -10,6 +10,7 @@ import { sha256 } from "../../capsule/node.mjs";
 import { ownedCallbackRecovery } from "../../build/owned-callback-carriers.mjs";
 import { ownedHostRecordInputs } from "./owned-host-records.mjs";
 import { publicComment, publicSlots } from "./editor.mjs";
+import { parameterNamesKey } from "../../binding-ir/public-parameters.mjs";
 
 const fail = message => { throw new TypeError(`Owned C values: ${message}`); };
 const safe = name => /^[a-z][a-z0-9_]*$/.test(name) && !name.includes("__") && !cKeywords.has(name);
@@ -51,8 +52,11 @@ export const ownedCProjectionRequiresValueCopies = values => {
  * @param options.callbackResultAnchors - Preserve callback-local result owners.
  * @param options.identityEquality - Expose checked canonical identity comparison without result anchors.
  */
-export const generateOwnedCValues = (ir, { hostCallbacks = false, valueCopies = false, publicPrefix, transferredInputs = false, anchoredResults = false, receiverExports = false, callbackResultAnchors = false, identityEquality = false, inputChecks = false } = {}) => {
+export const generateOwnedCValues = (ir, { hostCallbacks = false, valueCopies = false, publicPrefix, transferredInputs = false, anchoredResults = false, receiverExports = false, callbackResultAnchors = false, identityEquality = false, inputChecks } = {}) => {
 	const native = compileOwnedNativeValueLayout(ir, { transferredInputs, anchoredResults, receiverExports, callbackResultAnchors });
+	// Embedded native headers must agree with the compiled C adapter. Older
+	// contracts have no named slots; non-native transports can opt out.
+	inputChecks ??= ir.declarations.some(d => d.source.extensions[parameterNamesKey]);
 	const hasAnchors = [...native.functions, ...native.callbacks].some(item => item.anchor !== undefined);
 	// Returned owners may share a canonical token. That token is not itself
 	// a call-scoped borrow. Only generate frame views if a callback can receive
