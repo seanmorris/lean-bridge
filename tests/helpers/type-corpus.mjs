@@ -267,13 +267,13 @@ export const validateCorpusObservation = (library, cases, oracle, actual, namedP
 			assert.equal(observed.status, "rejected-as-expected", entry.id);
 			assert.equal(observed.exception, corpusProfiles[actual.profile].errors[entry.expectation.category], entry.id);
 			// On 32-bit PHP, UInt32 has a BigInteger parameter type. PHP rejects
-			// the boolean before the generated conversion body can run.
+			// the literal true before the generated conversion body can run.
 			if(actual.profile === "php-wasm" && namedPhpRoute && entry.id.endsWith("/bool-as-number"))
 			{
 				assert.ok(["ordinary-source", "reviewed-ir"].includes(namedPhpRoute));
 				const parameter = namedPhpRoute === "reviewed-ir" ? "value0" : library.id === "shop" ? "units" : "tick";
 				const name = library.snakeOperations[library.operations.indexOf(entry.operation)];
-				const expected = `${library.phpModule}\\${name}(): Argument #1 ($${parameter}) must be of type Brick\\Math\\BigInteger, bool given`;
+				const expected = `${library.phpModule}\\${name}(): Argument #1 ($${parameter}) must be of type Brick\\Math\\BigInteger, true given`;
 				assert.equal(observed.message.split(", called in ")[0], expected, entry.id);
 			}
 			else if(entry.rejectionMessage) assert.ok(observed.message.startsWith(["php-native", "php-wasm", "dotnet", "java", "kotlin", "wit-wasi", "c", "cpp"].includes(actual.profile) ? entry.rejectionMessage : `${entry.rejectionMessage} at `), entry.id);

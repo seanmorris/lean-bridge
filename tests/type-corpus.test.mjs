@@ -991,12 +991,16 @@ test("PHP-Wasm corpus distinguishes typed UInt32 rejections from converter error
 		for(const route of ["ordinary-source", "reviewed-ir"])
 		{
 			const name = route === "ordinary-source" ? parameter : "value0";
-			failure.message = `${method}(): Argument #1 ($${name}) must be of type Brick\\Math\\BigInteger, bool given, called in consumer.php on line 1`;
+			const message = `${method}(): Argument #1 ($${name}) must be of type Brick\\Math\\BigInteger, true given, called in consumer.php on line 1`;
+			failure.message = message;
 			check(route);
 			assert.throws(() => check(), /bool-as-number/u);
 			assert.throws(() => check(route === "ordinary-source" ? "reviewed-ir" : "ordinary-source"), /bool-as-number/u);
-			failure.message = failure.message.replace("bool given", "int given");
-			assert.throws(() => check(route), /bool-as-number/u);
+			for(const wrong of ["bool", "false", "int"])
+			{
+				failure.message = message.replace("true given", wrong + " given");
+				assert.throws(() => check(route), /bool-as-number/u);
+			}
 		}
 	}
 });
