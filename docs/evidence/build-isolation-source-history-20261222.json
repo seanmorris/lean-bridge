@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "c83c6a1bd9a5a5a25adb80fdfdc4e56fe9c71b0f",
+  "release": "ade5f1510cd614b094eb5a88add13c73151626f0",
   "schemaVersion": 1,
   "updates": [
     {
@@ -622,38 +622,137 @@
       "previousSha256": "8176712db1d8ba2e067b830dfbf93b8dec92b0103548375d531840af2ca13e61"
     },
     {
-      "currentSha256": "9dd9e69779a63c6a82e94e86b30aa91dd63b5de75933a8654bb5ef5767bd78c7",
+      "currentSha256": "28e86f809b45eec2281f39b9b2f85ce3ff2f2329147f66a005ad48bd1cba0163",
       "edits": [
+        {
+          "current": "import assert from \"node:assert/strict\";\nimport { galleryName, verifyGalleryFiles } from \"./package-record.mjs\";\n",
+          "previous": "",
+          "start": 300
+        },
+        {
+          "current": "const { demos } = JSON.parse(await readFile(\"demos/manifest.json\"));\n",
+          "previous": "",
+          "start": 1510
+        },
+        {
+          "current": "const check = slug === \"--check\" || slug === \"--check-isolated\";\nif(check || slug === \"--plan\" || slug === \"--gallery\")\n{\n\tconst errors = [];\n\tlet runtime;\n\tfor(const demo of demos)\n\t{\n\t\ttry\n\t\t{\n\t\t\tif(!check)\n\t\t\t{\n\t\t\t\tconst root = \"demos/\" + demo.slug + \"/\";\n\t\t\t\tconst config = JSON.parse(await readFile(root + \"lean-bridge.exports.json\"));\n\t\t\t\tconst name = galleryName(demo.slug, config);\n\t\t\t\tconst example = await readFile(root + \"example.mjs\", \"utf8\");\n\t\t\t\tassert.ok(example.includes('from \"' + name + '\"'), \"Example does not import \" + name);\n\t\t\t\tconst engine = config.ownedAggregates ? \"component-build-engine\" : \"npm-effects-build-engine\";\n\t\t\t\tconst also = Object.keys(config.targets).filter(target => target !== \"npm\");\n\t\t\t\tconst proposed = \"@lean-bridge/\" + demo.slug.slice(5);\n\t\t\t\tconsole.log(name, engine, name === proposed ? \"\" : \"→ \" + proposed,\n\t\t\t\t\talso.length ? \"(also verify \" + also.join(\", \") + \")\" : \"\");\n\t\t\t\tcontinue;\n\t\t\t}\n\t\t\tconst { info, shared } = await verifyGalleryFiles(\"demos\", \"demos\", demo.slug, {\n\t\t\t\trequireIsolated: slug === \"--check-isolated\"\n\t\t\t});\n\t\t\truntime ??= shared;\n\t\t\tassert.deepEqual(shared, runtime, \"Shared runtime differs\");\n\t\t\tconsole.log(info.name, info.builderIdentity?.mode ?? \"no builder record\");\n\t\t}\n\t\tcatch(error)\n\t\t{\n\t\t\terrors.push(demo.slug + \": \" + error.message);\n\t\t}\n\t}\n\tif(errors.length) throw Error(errors.join(\"\\n\"));\n}\n",
+          "previous": "",
+          "start": 1622
+        },
+        {
+          "current": "",
+          "previous": "\tconst { demos } = JSON.parse(await readFile(\"demos/manifest.json\"));\n",
+          "start": 3030
+        },
+        {
+          "current": "else if(!check && slug !== \"--plan\")\n{\n\tif(!demos.some(demo => demo.slug === \"lean-\" + slug)) throw Error(\"Expected a gallery demo name\");\n\targs.push(await handoff(slug));\n}\nif(args.length > 1) execFileSync(process.execPath, args, { stdio: \"inherit\" });\n",
+          "previous": "else args.push(await handoff(slug));\nexecFileSync(process.execPath, args, { stdio: \"inherit\" });\n",
+          "start": 3224
+        }
+      ],
+      "path": "demos/package-build.mjs",
+      "previousSha256": "3c389fa461ef2a3c4658b7ea5924cfb5a25407c527671bd97770001c13f2063a"
+    },
+    {
+      "currentSha256": "635e6d66858b7c7b38284582e84cd831e2b936713a139b48a72cd07d5aea8e89",
+      "edits": [
+        {
+          "current": "import { checkGalleryRecord, galleryName, galleryProvenance } from \"./package-record.mjs\";\n",
+          "previous": "",
+          "start": 427
+        },
+        {
+          "current": "",
+          "previous": "\tconst name = yaml ? \"@lean-bridge/l4yaml\" : \"@lean-gallery/\" + slug;\n",
+          "start": 1861
+        },
+        {
+          "current": "\tconst config = guide ? null : JSON.parse(await readFile(input + \"/source/lean-bridge.exports.json\"));\n\tconst name = guide ? (yaml ? \"@lean-bridge/l4yaml\" : \"@lean-gallery/constraints\") : galleryName(target, config);\n\tconst record = { name, receipt: result.receiptSha256 };\n\tif(!guide)\n\t{\n\t\tObject.assign(record, await galleryProvenance(input + \"/release\", receipt));\n\t\tcheckGalleryRecord(target, config, record, closed && process.env.LEAN_BRIDGE_BUILD_BACKEND !== \"host\");\n\t}\n",
+          "previous": "",
+          "start": 2058
+        },
+        {
+          "current": "\tinputs.push({ input, slug, target, name, record });\n",
+          "previous": "\tinputs.push({ input, slug, target, name, result });\n",
+          "start": 2977
+        },
+        {
+          "current": "for(const { input, name, target, record } of inputs)\n",
+          "previous": "for(const { input, name, target, result } of inputs)\n",
+          "start": 3795
+        },
         {
           "current": "\t\tfor(const file of [\"cases.json\", \"installed.json\", \"backport.json\", \"check-keys.mjs\"])\n",
           "previous": "\t\tfor(const file of [\"cases.json\", \"installed.json\"])\n",
-          "start": 3533
+          "start": 4031
+        },
+        {
+          "current": "\t\t\t{ ...record, digests, types: await readFile(component + \"/index.d.ts\", \"utf8\") },\n",
+          "previous": "\t\t\t{ name, digests, receipt: result.receiptSha256, types: await readFile(component + \"/index.d.ts\", \"utf8\") },\n",
+          "start": 7185
         }
       ],
       "path": "demos/package-bundle.mjs",
       "previousSha256": "85a613a68afbae49108a0064134749245ab8306f6579e904aab9a039b412464a"
     },
     {
-      "currentSha256": "324c172600c5d3631a627aa5c9fcb2f77cb189d8b5a14ea43006cc80c9c68df9",
+      "currentSha256": "820831907787ffbf787286159727a092c1717ee71f725fc608e779bc8d887334",
       "edits": [
+        {
+          "current": "## Check the gallery without rebuilding\n\nRun these commands from the repository root. Neither command installs a package or starts a compiler.\n\n```sh\nnode demos/package-build.mjs --plan\nnode demos/package-build.mjs --check\n```\n\nThe plan lists the current npm name, the build engine, and the proposed `@lean-bridge` name. It also identifies the packages with other consumers. The check compares the example imports, source files, browser bundles, and shared runtime against the package records. Both commands report problems across the whole gallery.\n\nThe gallery now contains 21 packages. Discount and Policy also have installed-client records. When changing names, update each export file and example together. Check the dependency graph package, discount comparison, and offline trial imports too. Rerun the installed checks for Discount (npm, Composer, and PyPI) and Policy (npm and PyPI) with the new handoffs. Keep the original receipts until the new results pass.\n\n",
+          "previous": "",
+          "start": 664
+        },
         {
           "current": "The published gallery packages were built on the host with the local author SDK, so this rebuild selects `LEAN_BRIDGE_BUILD_BACKEND=host` to reproduce them. They are demonstration builds, not release builds, and have not yet been rebuilt in Docker or Nix.\n\n",
           "previous": "",
-          "start": 814
+          "start": 1785
         },
         {
           "current": "export LEAN_BRIDGE_BUILD_BACKEND=host\n",
           "previous": "export LEAN_BRIDGE_BUILD_BACKEND=auto\n",
-          "start": 1285
+          "start": 2256
+        },
+        {
+          "current": "When the shared runtime changes, rebuild all demos together, review the changed hashes, and update the generated-loader entry in ESLint. Pages reads the shared filenames from the Backoff record and checks the published bytes against every demo’s digests.\n\n## Check an isolated rebuild\n\nUse `LEAN_BRIDGE_BUILD_BACKEND=auto` instead of `host` in the rebuild instructions to select Docker or native Nix. Use the Node version in `config/npm-packing.node-version` when comparing npm builds. After rebuilding, run `node demos/package-build.mjs --check-isolated` before the browser tests. The current gallery predates builder records, so this stricter check reports every missing record.\n\nNew bundles retain the npm receipt and builder identity in `runtime/package-info.json`. The builder identifies the whole build, whose archive paths start with `packages/npm/`. The browser shows the digest of the npm receipt, whose paths are relative to that directory. The check verifies both digests, the source identity, and the selected engine. This checks consistency, not who ran the build.\n",
+          "previous": "When the shared runtime changes, rebuild all demos together, review the changed hashes, and update the two shared filenames in the publication allowlist and inventory, plus the generated-loader entry in ESLint. Pages checks proofs, input and artifact digests, differential workloads, and browser behavior without reinstalling the author SDK for each module.\n",
+          "start": 3650
         },
         {
           "current": "against the recorded demos and includes one copy of the shared runtime.\nIt checks that each package and its proof record refer to the same\nLean source. Give the developer the entire folder, including the\n",
           "previous": "against the recorded demos and includes just one copy of the shared\nruntime. Give the developer the entire folder, including the\n",
-          "start": 3497
+          "start": 5188
         }
       ],
       "path": "demos/packages.md",
       "previousSha256": "66e3201afea3d028d1b6a04a7e82ae2ef5b2ae4fca7a21e0ef45f538deaf5ffe"
+    },
+    {
+      "currentSha256": "fa59b816fdd8d201f120abb070fdbb63e131c35a81bc92fdb270f9a6872ba882",
+      "edits": [
+        {
+          "current": "import { access, copyFile, mkdir, readFile } from \"node:fs/promises\";\n",
+          "previous": "import { access, readFile } from \"node:fs/promises\";\n",
+          "start": 209
+        },
+        {
+          "current": "import { checkGalleryRecord, galleryName, galleryProvenance, sharedRuntimeFiles } from \"./package-record.mjs\";\nimport { canonicalJson, sha256 } from \"../src/capsule/node.mjs\";\nimport { writeBuilderIdentity, writePackageSetReceipt } from \"../src/release/package-set-receipt.mjs\";\nimport { writeCombinedPackageSet } from \"../src/release/package-set-assembly.mjs\";\nimport { createPackageSetHandoff } from \"../tests/helpers/package-set.mjs\";\n",
+          "previous": "",
+          "start": 641
+        },
+        {
+          "current": "test(\"gallery checks both receipt levels, the builder, and the package scope\", async t => {\n\tconst { root, receipt } = await createPackageSetHandoff(t);\n\tconst release = resolve(root, \"gallery\");\n\tconst feed = resolve(release, \"packages/npm\");\n\tconst packages = receipt.packages.filter(p => p.target === \"npm\");\n\tconst name = \"@lean-bridge/willow\";\n\tconst config = { nativeEffects: [], targets: { npm: { name, version: \"1.0.0\" } } };\n\tpackages.find(pkg => pkg.role === \"component\").name = name;\n\tfor(const pkg of packages) for(const file of pkg.artifacts)\n\t{\n\t\tawait mkdir(dirname(resolve(feed, file.path)), { recursive: true });\n\t\tawait copyFile(resolve(root, file.path), resolve(feed, file.path));\n\t}\n\tconst { component, source } = receipt;\n\tconst profiles = receipt.profiles.filter(p => p.id === packages[0].profile);\n\tconst npm = await writePackageSetReceipt({ root: feed, component, source, packages, profiles });\n\tawait writeCombinedPackageSet({ root: release, roots: [\"packages/npm\"], component, source });\n\tawait assert.rejects(galleryProvenance(release, npm), /absent/);\n\tconst definition = {\n\t\tengineIdentitySha256: \"a\".repeat(64)\n\t\t, flakeLockSha256: \"b\".repeat(64)\n\t\t, outputs: [\"npm-effects-build-engine\"]\n\t};\n\tawait writeBuilderIdentity({\n\t\troot: release, source, mode: \"isolated\", definition\n\t\t, routes: [\"npm-effects\"], targets: [\"npm\"]\n\t});\n\tconst record = { name, receipt: sha256(canonicalJson(npm)), ...await galleryProvenance(release, npm) };\n\tconst check = info => checkGalleryRecord(\"lean-willow\", config, info, true);\n\tcheck(record);\n\tfor(const mutate of [\n\t\tinfo => info.receipt = \"0\".repeat(64)\n\t\t, info => info.builderIdentity.packageSetReceipt.sha256 = \"1\".repeat(64)\n\t\t, info => info.builderIdentity.routes = [\"owned-npm\"]\n\t\t, info => info.name = \"@other/willow\"\n\t\t, info => delete info.builderIdentity\n\t]){\n\t\tconst bad = structuredClone(record);\n\t\tmutate(bad);\n\t\tassert.throws(() => check(bad));\n\t}\n\tassert.throws(() => sharedRuntimeFiles({ digests: { \"shared/../bad.mjs\": \"\", \"shared/gallery-ok.wasm\": \"\" } }));\n});\n\n",
+          "previous": "",
+          "start": 9632
+        },
+        {
+          "current": "\t\tconst config = JSON.parse(await readFile(resolve(sourceRoot, slug, \"lean-bridge.exports.json\"), \"utf8\"));\n\t\tassert.equal(info.name, galleryName(slug, config));\n",
+          "previous": "\t\tassert.equal(info.name, \"@lean-gallery/\" + slug.slice(5));\n",
+          "start": 13678
+        }
+      ],
+      "path": "demos/site.test.mjs",
+      "previousSha256": "5f8c9174323b69e0372c2a6e6bf33ce0bd576198e4395e3e5577f53b59b1035f"
     },
     {
       "currentSha256": "175901ecec40e57eba5eff3668df1321ff5a0bf484a829a780bd1b8e1227d909",
@@ -1138,7 +1237,7 @@
       "previousSha256": "a3b1f105e9346b71ae31676643368d673ebd630694c4fd9a0354ca95ee7624b6"
     },
     {
-      "currentSha256": "260f1819f77866e963025d8f7b221222b679e7074a9f6764ebad5cc07d4e9b54",
+      "currentSha256": "292a0434cb7fe7d75a7eaad47cb2769e99127619db7fe6d5a11a62d6180f22c9",
       "edits": [
         {
           "current": "Five of seven additional examples exposed a problem with how L4YAML 0.6.0 writes complex keys. A list used as a key could come back as a different data structure. The pilot includes two fixes submitted upstream and checks the output by reading it back. The installed Python and npm packages and the browser bundle passed all seven examples, including a second pass over each result.\n\n",
@@ -1196,14 +1295,14 @@
           "start": 26112
         },
         {
-          "current": "### Faster builds in Docker or Nix\n\nBy default, Lean Bridge uses Docker when its daemon is running. Otherwise, it uses [native Nix on x86-64 Linux](lean/setup.md#select-the-build-backend). `lean-bridge publish` builds a package twice from clean checkouts, compares every file, and refuses packages built with locally installed tools.\n\nThe first build still compiles part of the toolchain. An npm package with tasks took about 18 minutes on two cores. We’re testing whether downloading prebuilt tools can shorten that wait. We also need to rebuild the demo gallery’s packages in Docker or Nix.\n\n",
+          "current": "### Faster builds in Docker or Nix\n\nBy default, Lean Bridge uses Docker when its daemon is running. Otherwise, it uses [native Nix on x86-64 Linux](lean/setup.md#select-the-build-backend). `lean-bridge publish` builds a package twice from clean checkouts, compares every file, and refuses packages built with locally installed tools.\n\nThe first build still compiles part of the toolchain. An npm package with tasks took about 18 minutes on two cores. We’re testing whether downloading prebuilt tools can shorten that wait.\n\nThe [gallery checks](../demos/packages.md#check-the-gallery-without-rebuilding) compare all 21 demos with their source files and browser bundles. The current packages were built on the host. After the package names are settled, we’ll rebuild them in Docker or Nix and check the builder identity against each package receipt.\n\n",
           "previous": "",
           "start": 27822
         },
         {
           "current": "",
           "previous": "### Reproducible builds\n\nThe release work extends the locked Nix build to more package formats. The planned default will run the pinned build in Docker or use native Nix when Docker is unavailable. A local host build will require an explicit choice. The release check will require independent reproduction of the isolated build, not just a matching label on a receipt.\n\n",
-          "start": 28936
+          "start": 29192
         }
       ],
       "path": "docs/roadmap.md",
@@ -1227,7 +1326,7 @@
       "previousSha256": "fda19ac0a6f3f1998ee4010fb4bf1dca114375392194a166b86aeae9cb1cb9cc"
     },
     {
-      "currentSha256": "9586c4bd4653223f652343c6630b962f71d6efccaa3b6c5cb7569db69a4c0b29",
+      "currentSha256": "af495799531b011b0a6bbe0ba9f1826cb755b179606fc83bbfcff0a32428b551",
       "edits": [
         {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
@@ -6150,6 +6249,11 @@
           "start": 75708510
         },
         {
+          "current": "          \"sha256\": \"f60c84a6de895ddf8b6bf4b037d3195d2cd690b9ac140f4455457e2cb22885a7\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 75708675
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 75708835
@@ -6168,6 +6272,11 @@
           "current": "          \"sha256\": \"04ce62dd6e973be160e5443e146c4cfc2d54e5ce1b953829ee167b390a87a6fc\"\n",
           "previous": "          \"sha256\": \"f57e28d4ded903fc43b8357d5eb0b4173da1fd449a2b1a2ec05c3fe9ea3cf28c\"\n",
           "start": 75715384
+        },
+        {
+          "current": "          \"sha256\": \"f60c84a6de895ddf8b6bf4b037d3195d2cd690b9ac140f4455457e2cb22885a7\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 75715549
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -6190,6 +6299,11 @@
           "start": 75722269
         },
         {
+          "current": "          \"sha256\": \"f60c84a6de895ddf8b6bf4b037d3195d2cd690b9ac140f4455457e2cb22885a7\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 75722434
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 75722594
@@ -6208,6 +6322,11 @@
           "current": "          \"sha256\": \"04ce62dd6e973be160e5443e146c4cfc2d54e5ce1b953829ee167b390a87a6fc\"\n",
           "previous": "          \"sha256\": \"f57e28d4ded903fc43b8357d5eb0b4173da1fd449a2b1a2ec05c3fe9ea3cf28c\"\n",
           "start": 75729195
+        },
+        {
+          "current": "          \"sha256\": \"f60c84a6de895ddf8b6bf4b037d3195d2cd690b9ac140f4455457e2cb22885a7\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 75729360
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -6275,9 +6394,19 @@
           "start": 89587072
         },
         {
+          "current": "          \"sha256\": \"f60c84a6de895ddf8b6bf4b037d3195d2cd690b9ac140f4455457e2cb22885a7\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 89623331
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 89623491
+        },
+        {
+          "current": "          \"sha256\": \"f60c84a6de895ddf8b6bf4b037d3195d2cd690b9ac140f4455457e2cb22885a7\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 89629686
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -6285,9 +6414,19 @@
           "start": 89629846
         },
         {
+          "current": "          \"sha256\": \"f60c84a6de895ddf8b6bf4b037d3195d2cd690b9ac140f4455457e2cb22885a7\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 89636235
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 89636395
+        },
+        {
+          "current": "          \"sha256\": \"f60c84a6de895ddf8b6bf4b037d3195d2cd690b9ac140f4455457e2cb22885a7\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 89643059
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -6295,9 +6434,19 @@
           "start": 89643219
         },
         {
+          "current": "          \"sha256\": \"f60c84a6de895ddf8b6bf4b037d3195d2cd690b9ac140f4455457e2cb22885a7\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 89649857
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 89650017
+        },
+        {
+          "current": "          \"sha256\": \"f60c84a6de895ddf8b6bf4b037d3195d2cd690b9ac140f4455457e2cb22885a7\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 89655974
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -6305,9 +6454,19 @@
           "start": 89656134
         },
         {
+          "current": "          \"sha256\": \"f60c84a6de895ddf8b6bf4b037d3195d2cd690b9ac140f4455457e2cb22885a7\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 89662139
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 89662299
+        },
+        {
+          "current": "          \"sha256\": \"f60c84a6de895ddf8b6bf4b037d3195d2cd690b9ac140f4455457e2cb22885a7\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 89668518
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -6315,9 +6474,19 @@
           "start": 89668678
         },
         {
+          "current": "          \"sha256\": \"f60c84a6de895ddf8b6bf4b037d3195d2cd690b9ac140f4455457e2cb22885a7\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 89697544
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 89697704
+        },
+        {
+          "current": "          \"sha256\": \"f60c84a6de895ddf8b6bf4b037d3195d2cd690b9ac140f4455457e2cb22885a7\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 89704486
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -6325,9 +6494,19 @@
           "start": 89704646
         },
         {
+          "current": "          \"sha256\": \"f60c84a6de895ddf8b6bf4b037d3195d2cd690b9ac140f4455457e2cb22885a7\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 89711603
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 89711763
+        },
+        {
+          "current": "          \"sha256\": \"f60c84a6de895ddf8b6bf4b037d3195d2cd690b9ac140f4455457e2cb22885a7\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 89718321
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -7226,6 +7405,23 @@
       "previousSha256": "e57495e301197a62dfdf89a7027b42809b94cb1eab586ba91315d1f91c69a3e8"
     },
     {
+      "currentSha256": "aef12b0c12bdf5f34c6078c20076d3b75375525fa0643b089307cd5d4d947e3b",
+      "edits": [
+        {
+          "current": "import { sharedRuntimeFiles } from '../demos/package-record.mjs';\nimport backoff from '../demos/lean-backoff/runtime/package-info.json' with { type: 'json' };\n",
+          "previous": "",
+          "start": 622
+        },
+        {
+          "current": "\t, ...sharedRuntimeFiles(backoff).map(file => file.slice('shared/'.length))\n",
+          "previous": "\t, 'gallery-DonJjU9Y.wasm'\n\t, 'gallery-r0oKQeDh.mjs'\n",
+          "start": 1038
+        }
+      ],
+      "path": "scripts/build-demos-site.mjs",
+      "previousSha256": "d06c0a33d1d752c65c3052958d2e2860db17a93f4bde2b718230575f1e1dff05"
+    },
+    {
       "currentSha256": "a333fce37e1445b8a51ab7431a6a718304e7e0f2a0c6fc33c4ebc6fa4303b548",
       "edits": [
         {
@@ -7246,6 +7442,23 @@
       ],
       "path": "scripts/core-contract-costs.json",
       "previousSha256": "6b9dbdcbf5ae7628d97b3f8d06bcfa7d08d772a76c9fd4f61021efb3cfb759d0"
+    },
+    {
+      "currentSha256": "f60c84a6de895ddf8b6bf4b037d3195d2cd690b9ac140f4455457e2cb22885a7",
+      "edits": [
+        {
+          "current": "import { galleryName } from '../demos/package-record.mjs';\n",
+          "previous": "",
+          "start": 360
+        },
+        {
+          "current": "\tassert.equal(info.name, galleryName(demo.slug, JSON.parse(await readFile(path.join(folder, 'lean-bridge.exports.json'), 'utf8'))));\n",
+          "previous": "\tassert.equal(info.name, '@lean-gallery/' + demo.slug.slice(5));\n",
+          "start": 3531
+        }
+      ],
+      "path": "scripts/generate-reference-docs.mjs",
+      "previousSha256": "eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536"
     },
     {
       "currentSha256": "81d1093cb9a6c2a36e3d53477948cafed1082c4f30c3133d62d8d7081a3addbb",
@@ -7392,12 +7605,22 @@
       "previousSha256": "06a4e21cc10ba47811df6fcef56108204be0c3b399a68716853fa4484aff5fe2"
     },
     {
-      "currentSha256": "c4ecf4c0b8918593504e1877865629b13b47df9b728f76e41beb909cf4c210fe",
+      "currentSha256": "55c2def7013aa013ba03f7d04ed440f98e9a5c231ae1956ca54670421b3b9b5b",
       "edits": [
+        {
+          "current": "import { verifyGalleryFiles } from '../demos/package-record.mjs';\n",
+          "previous": "",
+          "start": 348
+        },
         {
           "current": "\tawait check(join(root, 'integrations/l4yaml/Pilot.lean'), digests['lean-yaml-pilot/Pilot.lean']);\n",
           "previous": "",
-          "start": 4995
+          "start": 5061
+        },
+        {
+          "current": "\tconst source = join(root, 'demos');\n\tconst { info: { digests, receipt } } = await verifyGalleryFiles(source, source, slug);\n",
+          "previous": "\tconst { digests, receipt } = JSON.parse(await readFile(join(root, 'demos', slug, 'runtime/package-info.json'), 'utf8'));\n",
+          "start": 11919
         }
       ],
       "path": "site-smgen/build.mjs",
@@ -7487,6 +7710,38 @@
       "previousSha256": "e9a1b8a74288bab610168b19bd935f65e9c483daef53ab122b82383a17ec8436"
     },
     {
+      "currentSha256": "cdca90f221486ffd2a491bb28a5cccd5b3b653261fed014637fd6027344b1fdb",
+      "edits": [
+        {
+          "current": "import { verifyGalleryFiles } from '../demos/package-record.mjs';\n",
+          "previous": "",
+          "start": 280
+        },
+        {
+          "current": "\t\tassert.equal(runtimeKind, 'package', slug);\n\t\tconst { config, info: facts } = await verifyGalleryFiles(source, output, slug);\n\t\tassert(config.modules.includes(module), slug);\n\t\tif(slug === 'lean-backoff')\n",
+          "previous": "\t\tconst facts = JSON.parse(await readFile(join(output, slug, 'runtime/package-info.json')));\n\t\tif(runtimeKind === 'package')\n",
+          "start": 2351
+        },
+        {
+          "current": "\t\t\tconst home = await readFile(join(output, 'index.html'), 'utf8');\n\t\t\tconst lines = home.replaceAll(/<[^>]+>/gu, '\\n').split('\\n').map(line => line.trim().replaceAll(/\\s+/gu, ' '));\n\t\t\tfor(const path of ['Backoff.lean', 'lean-toolchain', 'runtime/lean-backoff.mjs', 'runtime/lean-backoff.wasm', 'package receipt'])\n",
+          "previous": "\t\t\tassert.match(facts.receipt, /^[a-f0-9]{64}$/);\n\t\t\tconst config = JSON.parse(await readFile(join(source, slug, 'lean-bridge.exports.json')));\n\t\t\tassert(config.modules.includes(module), slug);\n\t\t\tconst inputs = ['lakefile.toml', 'lean-toolchain', 'lean-bridge.exports.json'];\n\t\t\tfor(const name of config.modules)\n",
+          "start": 2562
+        },
+        {
+          "current": "\t\t\t\tconst digest = path === 'package receipt' ? facts.receipt : facts.digests[slug + '/' + path];\n\t\t\t\tconst label = path.split('/').at(-1);\n\t\t\t\tassert(lines.includes(label + ' ' + digest.slice(0, 12) + '…'), 'Homepage digest for ' + label);\n",
+          "previous": "\t\t\t\tassert.match(name, /^[A-Za-z][A-Za-z0-9_]*$/u);\n\t\t\t\tinputs.push(name + '.lean');\n",
+          "start": 2883
+        },
+        {
+          "current": "",
+          "previous": "\t\t\tfor(const file of inputs)\n\t\t\t\tassert.equal((await hash(join(source, slug, file))).sha256, facts.digests[slug + '/' + file], file);\n\t\t\tconst runtime = slug + '/runtime/' + slug;\n\t\t\tconst published = [\n\t\t\t\truntime + '.wasm'\n\t\t\t\t, runtime + '.mjs'\n\t\t\t\t, 'shared/gallery-DonJjU9Y.wasm'\n\t\t\t\t, 'shared/gallery-r0oKQeDh.mjs'\n\t\t\t];\n\t\t\tfor(const path of published)\n\t\t\t\tassert.equal((await hash(join(output, path))).sha256, facts.digests[path], path);\n",
+          "start": 3129
+        }
+      ],
+      "path": "site-smgen/inventory.mjs",
+      "previousSha256": "86ed854f2a9576f404eecdf9909ced810df5c7b2718d4cfdc937214eb833fdfb"
+    },
+    {
       "currentSha256": "848508ebbee576ab244cfcfa3c2b973402861d7ca7f21d67eb252b7456b0fb59",
       "edits": [
         {
@@ -7499,12 +7754,17 @@
       "previousSha256": "b9ad3d970ff737b4f07a6896b281470cd289db6c1062e65f217c6107147bc78d"
     },
     {
-      "currentSha256": "f81378a5adbfa70d6e83d5a73183a5db778ed92d1410eed06dbe05e2b2a0cce7",
+      "currentSha256": "a777b4c210a7a659d34af5b9189e313bd78b9240326523484c99c12be09f9a23",
       "edits": [
         {
           "current": "<p>By default every build runs a pinned Nix toolchain, in Docker or natively, which fixes the sources, compilers, and build flags. Before <code>lean-bridge publish</code> uploads a package, it builds the package twice from clean checkouts and compares every file byte-for-byte. It refuses packages built with locally installed tools. Lean Bridge’s own releases are checked the same way, and every build writes a receipt that lists each archive with its hash.</p>\n<p class=\"concept-links\"><a href=\"<?= $url('/docs/lean/setup/') ?>#select-the-build-backend\">Choose Docker or Nix →</a><a href=\"<?= $url('/docs/publish/local-handoff/') ?>#reproduce-the-package\">Reproduce a package →</a><a href=\"<?= $url('/docs/consume/receive-package/') ?>#verify-a-local-package-set\">Verify a receipt →</a></p>\n",
           "previous": "<p>Nix pins the sources, compilers, and build flags. Lean Bridge builds its own releases twice from clean sources and compares the archives byte-for-byte before anything is published. For your own library, <a href=\"<?= $url('/docs/lean/setup/') ?>\">the build tools depend on the target</a>. For every language, the build writes a receipt that lists each archive with its hash.</p>\n<p class=\"concept-links\"><a href=\"<?= $url('/docs/lean/setup/') ?>#select-the-build-backend\">Select the Nix build engine →</a><a href=\"<?= $url('/docs/publish/local-handoff/') ?>#reproduce-the-package\">Reproduce a package →</a><a href=\"<?= $url('/docs/consume/receive-package/') ?>#verify-a-local-package-set\">Verify a receipt →</a></p>\n",
           "start": 5755
+        },
+        {
+          "current": "<strong># First 12 digits of each SHA-256.\n# The site build checks the source\n# files and browser bundles.</strong></code></pre></figure>\n",
+          "previous": "<strong># SHA-256 of each file. The demo\n# page checks them in your browser.</strong></code></pre></figure>\n",
+          "start": 7086
         }
       ],
       "path": "site-smgen/templates/gallery.php",
