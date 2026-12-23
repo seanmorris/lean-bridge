@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "9207f0c67e91d29bc01381671308007b27dea2c2",
+  "release": "49253283a0d12475b3b4cc83968e98afa1d71fb7",
   "schemaVersion": 1,
   "updates": [
     {
@@ -969,7 +969,7 @@
       "previousSha256": "fda19ac0a6f3f1998ee4010fb4bf1dca114375392194a166b86aeae9cb1cb9cc"
     },
     {
-      "currentSha256": "23c1be6899bf6b14459c947dd09a5346692748bea743b957a661f5d554d1cab8",
+      "currentSha256": "8f35006b4ca3c5976223e695bb9aee10df4a45b39089781bb34b27270adada9d",
       "edits": [
         {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
@@ -4577,6 +4577,26 @@
           "start": 4671453
         },
         {
+          "current": "          \"sha256\": \"1e8eabc2699cf93edf31a846a798b8379820084ae12f94628ab4ff1c9b474185\"\n",
+          "previous": "          \"sha256\": \"3d6a98dda205c75154385b70e20b52408d58caf9797d8922a829fedf4be1318d\"\n",
+          "start": 4939872
+        },
+        {
+          "current": "          \"sha256\": \"1e8eabc2699cf93edf31a846a798b8379820084ae12f94628ab4ff1c9b474185\"\n",
+          "previous": "          \"sha256\": \"3d6a98dda205c75154385b70e20b52408d58caf9797d8922a829fedf4be1318d\"\n",
+          "start": 4956854
+        },
+        {
+          "current": "          \"sha256\": \"1e8eabc2699cf93edf31a846a798b8379820084ae12f94628ab4ff1c9b474185\"\n",
+          "previous": "          \"sha256\": \"3d6a98dda205c75154385b70e20b52408d58caf9797d8922a829fedf4be1318d\"\n",
+          "start": 4973794
+        },
+        {
+          "current": "          \"sha256\": \"1e8eabc2699cf93edf31a846a798b8379820084ae12f94628ab4ff1c9b474185\"\n",
+          "previous": "          \"sha256\": \"3d6a98dda205c75154385b70e20b52408d58caf9797d8922a829fedf4be1318d\"\n",
+          "start": 4990776
+        },
+        {
           "current": "          \"sha256\": \"a864ec55a3a7859c61b8818a0cb06ff6cc493860f330bbfd5c47beba87d37ec3\"\n",
           "previous": "          \"sha256\": \"5dca2ed440135a66f69fe5406d5698a2005316655d800f33c1d7346fde0198fd\"\n",
           "start": 5999387
@@ -4635,6 +4655,26 @@
           "current": "          \"sha256\": \"f0bb2b9413b8336907f7e4275dcaf42b8dc465d757ac857f8c24d87fea584bfa\"\n",
           "previous": "          \"sha256\": \"67b12a87c0be1c70f462dfbb63c7eff0cb3fe602d849d74b0314a2005d39f8cd\"\n",
           "start": 7627968
+        },
+        {
+          "current": "          \"sha256\": \"c74c18dcad1a70d756dd1e7706691e3a4aa46e5566332e491cc2d0265b5358be\"\n",
+          "previous": "          \"sha256\": \"024ca955c0ab1be34538d219832259e23d8bd45d54c951d68bb243031497df07\"\n",
+          "start": 10216596
+        },
+        {
+          "current": "          \"sha256\": \"c74c18dcad1a70d756dd1e7706691e3a4aa46e5566332e491cc2d0265b5358be\"\n",
+          "previous": "          \"sha256\": \"024ca955c0ab1be34538d219832259e23d8bd45d54c951d68bb243031497df07\"\n",
+          "start": 10257763
+        },
+        {
+          "current": "          \"sha256\": \"c74c18dcad1a70d756dd1e7706691e3a4aa46e5566332e491cc2d0265b5358be\"\n",
+          "previous": "          \"sha256\": \"024ca955c0ab1be34538d219832259e23d8bd45d54c951d68bb243031497df07\"\n",
+          "start": 10299611
+        },
+        {
+          "current": "          \"sha256\": \"c74c18dcad1a70d756dd1e7706691e3a4aa46e5566332e491cc2d0265b5358be\"\n",
+          "previous": "          \"sha256\": \"024ca955c0ab1be34538d219832259e23d8bd45d54c951d68bb243031497df07\"\n",
+          "start": 10340778
         },
         {
           "current": "          \"sha256\": \"cf9a39c2d6028cede9fa6d7fd9e19846a006283e6e37a97055083bce5447729c\"\n",
@@ -7150,6 +7190,18 @@
       "previousSha256": "589d7844501fc8d48f7cb63b84d2a9abd874491e06242c0df98c69d4b2241ac2"
     },
     {
+      "currentSha256": "6c7a009e9ce3c8e466b42b95a22e23644ba2167c0b3f29dd76eaf4c191daaafd",
+      "edits": [
+        {
+          "current": "\t\t, ...checkInheritedCheckedRecords(api, { resultOnly: request.resultOnly, reviewed: request.route.startsWith(\"reviewed-\") })\n",
+          "previous": "\t\t, ...checkInheritedCheckedRecords(api, { resultOnly: request.resultOnly })\n",
+          "start": 1159
+        }
+      ],
+      "path": "tests/fixtures/inherited-checked-record-consumers/browser.mjs",
+      "previousSha256": "25270e52940474ab172121d8e6353cf015fa905f56ec275f820dff052cf81500"
+    },
+    {
       "currentSha256": "eea556c6964ecb06ee8bfd513e2075b885971fc28af0ab43d3a0ca9e110122ad",
       "edits": [
         {
@@ -7160,6 +7212,33 @@
       ],
       "path": "tests/fixtures/inherited-checked-record-consumers/java.java",
       "previousSha256": "43fcf5b84feea496adfa8606c6f8996c21d5fff7635209edfa26292ccfe58051"
+    },
+    {
+      "currentSha256": "6f1bc829e4d9acb9eba0bfb88c85deee6d0f4136667c8ce252536363a90d4555",
+      "edits": [
+        {
+          "current": " * @param root0.reviewed - Use the reviewed API's positional public names.\n",
+          "previous": "",
+          "start": 2656
+        },
+        {
+          "current": "export const checkInheritedCheckedRecords = (api, { resultOnly = false, reviewed = false } = {}) => {\n\tif(typeof reviewed !== \"boolean\") throw new TypeError(\"Expected the author route\");\n\tconst markFailure = reviewed ? /^nested\\.value0\\.mark must be bigint below 8$/u\n\t\t: /^nested\\.value\\.mark must be bigint below 8$/u;\n",
+          "previous": "export const checkInheritedCheckedRecords = (api, { resultOnly = false } = {}) => {\n",
+          "start": 2813
+        },
+        {
+          "current": "\t\t, markFailure);\n",
+          "previous": "\t\t, /^nested\\.(?:arg0|value0)\\.mark must be bigint below 8$/u);\n",
+          "start": 6513
+        },
+        {
+          "current": "\t\t\t, markFailure);\n",
+          "previous": "\t\t\t, /^nested\\.(?:arg0|value0)\\.mark must be bigint below 8$/u);\n",
+          "start": 7925
+        }
+      ],
+      "path": "tests/fixtures/inherited-checked-record-consumers/javascript.mjs",
+      "previousSha256": "7ee7119df916f4cc02b8a12f250d3897a970300cd05ba327512a24a31d27cf1f"
     },
     {
       "currentSha256": "5ff9980a526b925d952f3a8cd984f30d25666d7396c8509bc77aaee1e936bdae",
@@ -7174,6 +7253,87 @@
       "previousSha256": "f80ff9de38327d5f0f9335e2a72f262d9436f036ff4719b4db07b32e739959c0"
     },
     {
+      "currentSha256": "5f03781969136cfa4fb6257e1566e861d0d6ea62834f538523ab95842518d9d7",
+      "edits": [
+        {
+          "current": "\t\t, ...checkMutualCheckedRecords(api, request.route) };\n",
+          "previous": "\t\t, ...checkMutualCheckedRecords(api) };\n",
+          "start": 843
+        }
+      ],
+      "path": "tests/fixtures/mutual-checked-record-consumers/browser.mjs",
+      "previousSha256": "0c9e1032862a4dc0d1286212718b9336868e1e1a55ffacdc32ca850baf273818"
+    },
+    {
+      "currentSha256": "4ca43910643efa9f8ce63d92a9468b11ec15cef98dcfe326a508df507264efdd",
+      "edits": [
+        {
+          "current": " * @param route - Origin of the public JavaScript argument names.\n",
+          "previous": "",
+          "start": 1713
+        },
+        {
+          "current": "export const checkMutualCheckedRecords = (api, route) => {\n\tif(![\"ordinary\", \"reviewed\"].includes(route)) throw new TypeError(\"Unknown mutual checked-record route\");\n\tconst parameterName = route === \"ordinary\" ? \"value\" : \"value0\";\n\tconst hostError = suffix => error => error instanceof TypeError\n\t\t&& error.message === `first.${parameterName}${suffix}`;\n",
+          "previous": "export const checkMutualCheckedRecords = api => {\n",
+          "start": 1783
+        },
+        {
+          "current": "\t\t, hostError(\".mode must be bigint below 3\")\n",
+          "previous": "\t\t, error => error instanceof TypeError\n\t\t\t&& /^first\\.(?:arg0|value0)\\.mode must be bigint below 3$/u.test(error.message)\n",
+          "start": 6000
+        },
+        {
+          "current": "\t\t, hostError(\".next.value.packet.mode must be bigint below 3\")\n",
+          "previous": "\t\t, error => error instanceof TypeError\n\t\t\t&& /^first\\.(?:arg0|value0)\\.next\\.value\\.packet\\.mode must be bigint below 3$/u\n\t\t\t\t.test(error.message)\n",
+          "start": 6118
+        },
+        {
+          "current": "\t\t, hostError(\" does not match the declared copied fields\")\n",
+          "previous": "\t\t, error => error instanceof TypeError\n\t\t\t&& /^first\\.(?:arg0|value0) does not match the declared copied fields$/u\n\t\t\t\t.test(error.message)\n",
+          "start": 6260
+        },
+        {
+          "current": "\t\t, hostError(\" does not match the declared copied fields\")\n",
+          "previous": "\t\t, error => error instanceof TypeError\n\t\t\t&& /^first\\.(?:arg0|value0) does not match the declared copied fields$/u\n\t\t\t\t.test(error.message)\n",
+          "start": 6395
+        },
+        {
+          "current": "\t\t, hostError(\".next must be Option tag\")\n",
+          "previous": "\t\t, error => error instanceof TypeError\n\t\t\t&& /^first\\.(?:arg0|value0)\\.next must be Option tag$/u.test(error.message)\n",
+          "start": 6544
+        },
+        {
+          "current": "\t\t, hostError(\".next.value must be declared variant constructor\")\n",
+          "previous": "\t\t, error => error instanceof TypeError\n\t\t\t&& /^first\\.(?:arg0|value0)\\.next\\.value must be declared variant constructor$/u\n\t\t\t\t.test(error.message)\n",
+          "start": 6679
+        },
+        {
+          "current": "\t\t, hostError(\".next.value does not match the declared copied fields\")\n",
+          "previous": "\t\t, error => error instanceof TypeError\n\t\t\t&& /^first\\.(?:arg0|value0)\\.next\\.value does not match the declared copied fields$/u\n\t\t\t\t.test(error.message)\n",
+          "start": 6836
+        },
+        {
+          "current": "\t\t, hostError(\".next.value does not match the declared copied fields\")\n",
+          "previous": "\t\t, error => error instanceof TypeError\n\t\t\t&& /^first\\.(?:arg0|value0)\\.next\\.value does not match the declared copied fields$/u\n\t\t\t\t.test(error.message)\n",
+          "start": 7025
+        }
+      ],
+      "path": "tests/fixtures/mutual-checked-record-consumers/javascript.mjs",
+      "previousSha256": "8390e405ab7eb6ffee07b57e9818e6996860d48094cb9003641baf53fb0233fd"
+    },
+    {
+      "currentSha256": "0542693c907193eaef63d32cd1ddea66cd73fb8f609c03e6501248385fd7c2ed",
+      "edits": [
+        {
+          "current": "\t\t, ...checkNestedCheckedRecords(api, { resultOnly: request.resultOnly, reviewed: request.route.startsWith(\"reviewed-\") })\n",
+          "previous": "\t\t, ...checkNestedCheckedRecords(api, { resultOnly: request.resultOnly })\n",
+          "start": 1133
+        }
+      ],
+      "path": "tests/fixtures/nested-checked-record-consumers/browser.mjs",
+      "previousSha256": "df75cf6958faa1e8cd4cf2ce8d4e01dc22678c44627c86ad06c4d7b34b233615"
+    },
+    {
       "currentSha256": "57d6ccb1930e7ab76092c1966af68ac52b1888dd2b2dac4ec6aa9954ddf86cce",
       "edits": [
         {
@@ -7184,6 +7344,48 @@
       ],
       "path": "tests/fixtures/nested-checked-record-consumers/java.java",
       "previousSha256": "4228b7f8fbc9d8ab848b1fce225a41a9821398a0ddd26fc122b32aee324127d3"
+    },
+    {
+      "currentSha256": "02a73c2d614c0722eecb3cfbb1f860dcc4788faa49e3031d7f62bb74e63365bd",
+      "edits": [
+        {
+          "current": " * @param root0.reviewed - Use the reviewed API's positional public names.\n",
+          "previous": "",
+          "start": 2630
+        },
+        {
+          "current": "export const checkNestedCheckedRecords = (api, { resultOnly = false, reviewed = false } = {}) => {\n\tif(typeof reviewed !== \"boolean\") throw new TypeError(\"Expected the author route\");\n\tconst valueName = reviewed ? \"value0\" : \"value\";\n",
+          "previous": "export const checkNestedCheckedRecords = (api, { resultOnly = false } = {}) => {\n",
+          "start": 2787
+        },
+        {
+          "current": "\trefused(\"first\", [packet(10n, 12n)], new RegExp(`^first\\\\.${valueName}\\\\.digit must be bigint below 10$`, \"u\"));\n",
+          "previous": "\trefused(\"first\", [packet(10n, 12n)], /^first\\.(?:arg0|value0)\\.digit must be bigint below 10$/u);\n",
+          "start": 6804
+        },
+        {
+          "current": "\trefused(\"pair\", [first, packet(10n, 0n)], new RegExp(`^pair\\\\.${reviewed ? \"value1\" : \"right\"}\\\\.digit must be bigint below 10$`, \"u\"));\n",
+          "previous": "\trefused(\"pair\", [first, packet(10n, 0n)], /^pair\\.(?:arg1|value1)\\.digit must be bigint below 10$/u);\n",
+          "start": 6983
+        },
+        {
+          "current": "\trefused(\"inArray\", [[first, packet(10n, 12n)]], new RegExp(`^inArray\\\\.${reviewed ? \"value0\" : \"values\"}\\\\.1\\\\.digit must be bigint below 10$`, \"u\"));\n",
+          "previous": "\trefused(\"inArray\", [[first, packet(10n, 12n)]], /^inArray\\.(?:arg0|value0)\\.1\\.digit must be bigint below 10$/u);\n",
+          "start": 7259
+        },
+        {
+          "current": "\trefused(\"inProduct\", [[first, packet(10n, 0n)]], new RegExp(`^inProduct\\\\.${valueName}\\\\.1\\\\.digit must be bigint below 10$`, \"u\"));\n\trefused(\"inExcept\", [{ ok: packet(10n, 0n) }], new RegExp(`^inExcept\\\\.${valueName}\\\\.ok\\\\.digit must be bigint below 10$`, \"u\"));\n",
+          "previous": "\trefused(\"inProduct\", [[first, packet(10n, 0n)]], /^inProduct\\.(?:arg0|value0)\\.1\\.digit must be bigint below 10$/u);\n\trefused(\"inExcept\", [{ ok: packet(10n, 0n) }], /^inExcept\\.(?:arg0|value0)\\.ok\\.digit must be bigint below 10$/u);\n",
+          "start": 7480
+        },
+        {
+          "current": "\trefused(\"inHolder\", [{ packet: packet(10n, 0n), tag: 9n }], new RegExp(`^inHolder\\\\.${valueName}\\\\.packet\\\\.digit must be bigint below 10$`, \"u\"));\n",
+          "previous": "\trefused(\"inHolder\", [{ packet: packet(10n, 0n), tag: 9n }], /^inHolder\\.(?:arg0|value0)\\.packet\\.digit must be bigint below 10$/u);\n",
+          "start": 7820
+        }
+      ],
+      "path": "tests/fixtures/nested-checked-record-consumers/javascript.mjs",
+      "previousSha256": "abf9e5b9f2e2fe6622cdd39e1f594e3d14ca9a345b0bed435a50bfe8f308c751"
     },
     {
       "currentSha256": "b44dd0a81f4de127fed0386000aec735fd320431a5cbf82725b26d5217aa5bc7",
@@ -7222,6 +7424,18 @@
       "previousSha256": "bd6255b02966256340922c4df562fe58424b1ce40ce3a9b453c5e3a5cc1f4709"
     },
     {
+      "currentSha256": "13a1c01cae5d368142e1fe86e8852b9f0584f5d23013a368be9f33bab6753f83",
+      "edits": [
+        {
+          "current": "\t\t, ...checkNominalSubtypes(api, { resultOnly: request.resultOnly, route: request.route }) };\n",
+          "previous": "\t\t, ...checkNominalSubtypes(api, { resultOnly: request.resultOnly }) };\n",
+          "start": 1293
+        }
+      ],
+      "path": "tests/fixtures/nominal-subtype-consumers/browser.mjs",
+      "previousSha256": "06ce7a10341666f334c0256530324757b3e886668ff891b746dcf2759c44288e"
+    },
+    {
       "currentSha256": "d4a095fdd67b42afd79512713ea204f7f6b3959f545a91c27b2123f0e37e0318",
       "edits": [
         {
@@ -7232,6 +7446,38 @@
       ],
       "path": "tests/fixtures/nominal-subtype-consumers/java.java",
       "previousSha256": "147c6d54c5cedd3d6c28fd0dd36df18b3bf8d34f7944c1730066d63b3e560030"
+    },
+    {
+      "currentSha256": "f175e84619213debc1c1c7117bdc1ae4ac687b3787d4a50ef95ee022feef535e",
+      "edits": [
+        {
+          "current": " * @param options.route - The ordinary Lean source or the independently reviewed API.\n",
+          "previous": "",
+          "start": 577
+        },
+        {
+          "current": "export const checkNominalSubtypes = (api, { resultOnly = false, route = \"reviewed\" } = {}) => {\n\tif(![\"ordinary\", \"reviewed\"].includes(route)) throw new Error(\"Unknown nominal Subtype route\");\n",
+          "previous": "export const checkNominalSubtypes = (api, { resultOnly = false } = {}) => {\n",
+          "start": 667
+        },
+        {
+          "current": "\t\t\tconst matches = typeof pattern === \"string\" ? error?.message === pattern : pattern.test(String(error?.message));\n\t\t\tif(!matches) throw new Error(`wrong rejection: ${name}: ${error?.message}`, { cause: error });\n",
+          "previous": "\t\t\tif(!pattern.test(String(error?.message))) throw new Error(`wrong rejection: ${name}: ${error?.message}`, { cause: error });\n",
+          "start": 1499
+        },
+        {
+          "current": "\tconst valueName = route === \"ordinary\" ? \"value\" : \"value0\";\n\tconst rightName = route === \"ordinary\" ? \"right\" : \"value1\";\n\trefused(\"combine\", [box(100n), box(40n, 3n)], `combine.${rightName}.digit must be bigint below 3`);\n\trefused(\"nested\", [{ left: box(100n), right: box(40n, 3n) }], `nested.${valueName}.right.digit must be bigint below 3`);\n\trefused(\"aliases\", [[some(box(100n))], [none, some(box(40n, 3n))]], `aliases.${rightName}.1.value.digit must be bigint below 3`);\n\trefused(\"echoEvent\", [{ kind: \"box\", value: box(100n, 3n) }], `echoEvent.${valueName}.value.digit must be bigint below 3`);\n",
+          "previous": "\trefused(\"combine\", [box(100n), box(40n, 3n)], /^combine\\.(?:arg1|value1)\\.digit must be bigint below 3$/u);\n\trefused(\"nested\", [{ left: box(100n), right: box(40n, 3n) }], /^nested\\.(?:arg0|value0)\\.right\\.digit must be bigint below 3$/u);\n\trefused(\"aliases\", [[some(box(100n))], [none, some(box(40n, 3n))]], /^aliases\\.(?:arg1|value1)\\.1\\.value\\.digit must be bigint below 3$/u);\n\trefused(\"echoEvent\", [{ kind: \"box\", value: box(100n, 3n) }], /^echoEvent\\.(?:arg0|value0)\\.value\\.digit must be bigint below 3$/u);\n",
+          "start": 5882
+        },
+        {
+          "current": "\trefused(\"plainFin\", [3n], `plainFin.${valueName} must be bigint below 3`);\n",
+          "previous": "\trefused(\"plainFin\", [3n], /^plainFin\\.(?:arg0|value0) must be bigint below 3$/u);\n",
+          "start": 6514
+        }
+      ],
+      "path": "tests/fixtures/nominal-subtype-consumers/javascript.mjs",
+      "previousSha256": "5442f1ccf6ed2e99a3fe66e46a3e956fa8f9b8325c7378157c9a5e19cfce39d0"
     },
     {
       "currentSha256": "66550368a937e7b0a3b668905e925f41c41491dd63e56602370becf6399da0d9",
@@ -7831,6 +8077,35 @@
       "previousSha256": "d13b3beaec4f546bb579d6c1179aceb6a12f36f5ca1e79ff1c128152f65eb253"
     },
     {
+      "currentSha256": "d3032638202d6e78784fc3d7fdf9e3d986b2e8bd4d808fa1498464b4cc918c70",
+      "edits": [
+        {
+          "current": "\tconst script = `import * as api from \"inheritedcheckedrecords\";\\nimport {checkInheritedCheckedRecords} from \"./check.mjs\";\\nconsole.log(JSON.stringify(checkInheritedCheckedRecords(api, {reviewed: ${selection.reviewed}, resultOnly: ${selection.resultOnly}})));\\n`;\n",
+          "previous": "\tconst script = `import * as api from \"inheritedcheckedrecords\";\\nimport {checkInheritedCheckedRecords} from \"./check.mjs\";\\nconsole.log(JSON.stringify(checkInheritedCheckedRecords(api, {resultOnly: ${selection.resultOnly}})));\\n`;\n",
+          "start": 9965
+        }
+      ],
+      "path": "tests/helpers/inherited-checked-record-npm-installed-tests.mjs",
+      "previousSha256": "58dea49507ac95224fe2b1ef49433759168766203457ce0887f76669bb004f1d"
+    },
+    {
+      "currentSha256": "0b21651d08edbf3f04971d40588e2f032b8f9cb25436dc645a239c88931dd1d8",
+      "edits": [
+        {
+          "current": "\t// Original releases did not pass the review flag to the installed caller.\n\tconst legacy = sha256(original(\"tests/fixtures/inherited-checked-record-consumers/javascript.mjs\"))\n\t\t=== \"7ee7119df916f4cc02b8a12f250d3897a970300cd05ba327512a24a31d27cf1f\";\n\tconst flag = legacy ? \"\" : `reviewed: ${selection.reviewed}, `;\n",
+          "previous": "",
+          "start": 14797
+        },
+        {
+          "current": "\t\t\"index.mjs\": `import * as api from \"${inheritedCheckedRecordName}\";\\nimport {checkInheritedCheckedRecords} from \"./check.mjs\";\\nconsole.log(JSON.stringify(checkInheritedCheckedRecords(api, {${flag}resultOnly: ${resultOnly}})));\\n`\n",
+          "previous": "\t\t\"index.mjs\": `import * as api from \"${inheritedCheckedRecordName}\";\\nimport {checkInheritedCheckedRecords} from \"./check.mjs\";\\nconsole.log(JSON.stringify(checkInheritedCheckedRecords(api, {resultOnly: ${resultOnly}})));\\n`\n",
+          "start": 15132
+        }
+      ],
+      "path": "tests/helpers/inherited-checked-record-npm-report.mjs",
+      "previousSha256": "261c58e10a88e71502ace948bba63059573e69e235c2a6b1e7c706b11eec876d"
+    },
+    {
       "currentSha256": "aff7da093a072a734130b8263acac5eea5335fb4c8024ac541caa004e53d4a26",
       "edits": [
         {
@@ -7887,6 +8162,139 @@
       "previousSha256": "4b7e34bf5e937b464e6adf1048ab2fcd56aa932e996f87e5e46cc917527c55b0"
     },
     {
+      "currentSha256": "7f7d781d61252555e5265332d9967a3198e3e9b1b1db7dbfebfbd346c2ad2676",
+      "edits": [
+        {
+          "current": " * @param producerCommit - Pinned archive producer for historical diagnostics.\n",
+          "previous": "",
+          "start": 875
+        },
+        {
+          "current": "export const validateMutualCheckedRecordBrowserObservation = (result, profile, route, producerCommit) => {\n",
+          "previous": "export const validateMutualCheckedRecordBrowserObservation = (result, profile, route) => {\n",
+          "start": 958
+        },
+        {
+          "current": "\t\t\t, ...mutualCheckedRecordNpmExpected(route, producerCommit)\n",
+          "previous": "\t\t\t, ...mutualCheckedRecordNpmExpected(route)\n",
+          "start": 1499
+        },
+        {
+          "current": " * @param producerCommit - Pinned archive producer for historical diagnostics.\n",
+          "previous": "",
+          "start": 2442
+        },
+        {
+          "current": "\tobservations, profile, engines, route, producerCommit\n",
+          "previous": "\tobservations, profile, engines, route\n",
+          "start": 2583
+        },
+        {
+          "current": "\t\tvalidateMutualCheckedRecordBrowserObservation(result.observation, profile, route, producerCommit);\n",
+          "previous": "\t\tvalidateMutualCheckedRecordBrowserObservation(result.observation, profile, route);\n",
+          "start": 3210
+        }
+      ],
+      "path": "tests/helpers/mutual-checked-record-browser-fixture.mjs",
+      "previousSha256": "b58a9c9b844b940d26c2d8c39cb1f9cce7957f249d77c68ea9e80affcfff97e6"
+    },
+    {
+      "currentSha256": "fb1a70ca158db72e01bd5ae7db9291a282a3c4b7f71ba3d03d61aaf88416c7e6",
+      "edits": [
+        {
+          "current": "\tassert.deepEqual(npm.expected, mutualCheckedRecordNpmExpected(route, producerCommit));\n",
+          "previous": "\tassert.deepEqual(npm.expected, mutualCheckedRecordNpmExpected(route));\n",
+          "start": 2918
+        },
+        {
+          "current": "\t\t\treport.observations, report.profile, mutualCheckedRecordBrowserEngines, route, producerCommit\n",
+          "previous": "\t\t\treport.observations, report.profile, mutualCheckedRecordBrowserEngines, route\n",
+          "start": 7716
+        },
+        {
+          "current": "\t\t\treport.observation, report.profile, route, producerCommit\n",
+          "previous": "\t\t\treport.observation, report.profile, route\n",
+          "start": 7867
+        },
+        {
+          "current": "\t\t\t\texecution.observation, report.profile, route, producerCommit\n",
+          "previous": "\t\t\t\texecution.observation, report.profile, route\n",
+          "start": 8428
+        }
+      ],
+      "path": "tests/helpers/mutual-checked-record-browser-report.mjs",
+      "previousSha256": "30c60e6b4211e809e89555026c1763be96419a74db355562331ef18bb736adb6"
+    },
+    {
+      "currentSha256": "024395ecec53eaf3a4643ebadc4db6c3b153d5e581b4bf3efa9dc5c7d8e68a1f",
+      "edits": [
+        {
+          "current": " * @param producerCommit - Pinned archive revision, if replaying original observations.\n",
+          "previous": "",
+          "start": 1166
+        },
+        {
+          "current": "export const mutualCheckedRecordNpmExpected = (route, producerCommit) => {\n",
+          "previous": "export const mutualCheckedRecordNpmExpected = route => {\n",
+          "start": 1258
+        },
+        {
+          "current": "\t// Only host validation names a public binder. Wasm constructor errors use adapter slots.\n\tconst archived = producerCommit === \"c3e8099992d277bdb68e8696de31f4ae8e070ee7\";\n\tconst host = archived || route === \"reviewed\" ? argument : \"first.value\";\n",
+          "previous": "",
+          "start": 1511
+        },
+        {
+          "current": "\t\t\t, \"outer-fin\": error(\"TypeError\", `${host}.mode must be bigint below 3`)\n",
+          "previous": "\t\t\t, \"outer-fin\": error(\"TypeError\", `${argument}.mode must be bigint below 3`)\n",
+          "start": 2562
+        },
+        {
+          "current": "\t\t\t\t, `${host}.next.value.packet.mode must be bigint below 3`)\n",
+          "previous": "\t\t\t\t, `${argument}.next.value.packet.mode must be bigint below 3`)\n",
+          "start": 2675
+        },
+        {
+          "current": "\t\t\t\t, `${host} does not match the declared copied fields`)\n",
+          "previous": "\t\t\t\t, `${argument} does not match the declared copied fields`)\n",
+          "start": 2777
+        },
+        {
+          "current": "\t\t\t\t, `${host} does not match the declared copied fields`)\n\t\t\t, \"option-tag\": error(\"TypeError\", `${host}.next must be Option tag`)\n",
+          "previous": "\t\t\t\t, `${argument} does not match the declared copied fields`)\n\t\t\t, \"option-tag\": error(\"TypeError\", `${argument}.next must be Option tag`)\n",
+          "start": 2876
+        },
+        {
+          "current": "\t\t\t\t, `${host}.next.value must be declared variant constructor`)\n",
+          "previous": "\t\t\t\t, `${argument}.next.value must be declared variant constructor`)\n",
+          "start": 3046
+        },
+        {
+          "current": "\t\t\t\t, `${host}.next.value does not match the declared copied fields`)\n",
+          "previous": "\t\t\t\t, `${argument}.next.value does not match the declared copied fields`)\n",
+          "start": 3158
+        },
+        {
+          "current": "\t\t\t\t, `${host}.next.value does not match the declared copied fields`)\n",
+          "previous": "\t\t\t\t, `${argument}.next.value does not match the declared copied fields`)\n",
+          "start": 3269
+        }
+      ],
+      "path": "tests/helpers/mutual-checked-record-npm-fixture.mjs",
+      "previousSha256": "a631e0b6f4ea00e3f44a035b9037476898b3bde1a131e225a91e8890e5d0accd"
+    },
+    {
+      "currentSha256": "f5040a432b4f68eba777e3535d99c8de3a0a039c5b31fa903f1e020212d8f428",
+      "edits": [
+        {
+          "current": "\t\t\t+ `console.log(JSON.stringify(checkMutualCheckedRecords(api, \"${route}\")));\\n`;\n",
+          "previous": "\t\t\t+ \"console.log(JSON.stringify(checkMutualCheckedRecords(api)));\\n\";\n",
+          "start": 9489
+        }
+      ],
+      "path": "tests/helpers/mutual-checked-record-npm-installed-tests.mjs",
+      "previousSha256": "4873282d26180f2aefc4038379f6411f0aa6f7acec778c1cfcb9b480e633bf77"
+    },
+    {
       "currentSha256": "6d38442d47347738358d6fda216eb6d843c44c97d60444781c5595d5d6f4c989",
       "edits": [
         {
@@ -7902,6 +8310,35 @@
       ],
       "path": "tests/helpers/nested-checked-record-jvm-caller-tests.mjs",
       "previousSha256": "bb7c127a5dca823823df763d717f2d1e6a270e0e1c98b1362a5183158aa2139f"
+    },
+    {
+      "currentSha256": "4a40d41b0ade49f067237447dcf35488a1a2bc7a1cc3c51cc28de3bde09cad0d",
+      "edits": [
+        {
+          "current": "\tconst script = `import * as api from \"nestedcheckedrecords\";\\nimport {checkNestedCheckedRecords} from \"./check.mjs\";\\nconsole.log(JSON.stringify(checkNestedCheckedRecords(api, {reviewed: ${selection.reviewed}, resultOnly: ${selection.resultOnly}})));\\n`;\n",
+          "previous": "\tconst script = `import * as api from \"nestedcheckedrecords\";\\nimport {checkNestedCheckedRecords} from \"./check.mjs\";\\nconsole.log(JSON.stringify(checkNestedCheckedRecords(api, {resultOnly: ${selection.resultOnly}})));\\n`;\n",
+          "start": 9869
+        }
+      ],
+      "path": "tests/helpers/nested-checked-record-npm-installed-tests.mjs",
+      "previousSha256": "52b72f9849f5de8e5818e9383079dc68997d005003e1c6a8ebdcbeb5969aca57"
+    },
+    {
+      "currentSha256": "c74c18dcad1a70d756dd1e7706691e3a4aa46e5566332e491cc2d0265b5358be",
+      "edits": [
+        {
+          "current": "\t// Original releases did not pass the review flag to the installed caller.\n\tconst legacy = [\n\t\t\"9f493c77d4187d02e6c280de584f7d21ba7c371af77fcdb343771123e9c67697\"\n\t\t, \"abf9e5b9f2e2fe6622cdd39e1f594e3d14ca9a345b0bed435a50bfe8f308c751\"\n\t].includes(sha256(original(\"tests/fixtures/nested-checked-record-consumers/javascript.mjs\")));\n\tconst flag = legacy ? \"\" : `reviewed: ${selection.reviewed}, `;\n",
+          "previous": "",
+          "start": 14728
+        },
+        {
+          "current": "\t\t\"index.mjs\": `import * as api from \"${nestedCheckedRecordName}\";\\nimport {checkNestedCheckedRecords} from \"./check.mjs\";\\nconsole.log(JSON.stringify(checkNestedCheckedRecords(api, {${flag}resultOnly: ${resultOnly}})));\\n`\n",
+          "previous": "\t\t\"index.mjs\": `import * as api from \"${nestedCheckedRecordName}\";\\nimport {checkNestedCheckedRecords} from \"./check.mjs\";\\nconsole.log(JSON.stringify(checkNestedCheckedRecords(api, {resultOnly: ${resultOnly}})));\\n`\n",
+          "start": 15142
+        }
+      ],
+      "path": "tests/helpers/nested-checked-record-npm-report.mjs",
+      "previousSha256": "024ca955c0ab1be34538d219832259e23d8bd45d54c951d68bb243031497df07"
     },
     {
       "currentSha256": "a9ac7923f88acdd2cac3edd26cd3529ec84deb6278328aa803f00862798da228",
@@ -8045,6 +8482,33 @@
       "previousSha256": "8c3e6ca28a8237c40e4805bb196f98ee83be13fb988524486153c0c38ef474d8"
     },
     {
+      "currentSha256": "0fb6e65fa2fff6b3a5f5ae54cf2145bfbb0d5ed700ba7bffa8c80d8c135bb2b9",
+      "edits": [
+        {
+          "current": "\tfor(const mode of nominalSubtypeBrowserModes) for(const route of nominalSubtypeBrowserRoutes)\n",
+          "previous": "\tfor(const mode of nominalSubtypeBrowserModes)\n",
+          "start": 8035
+        },
+        {
+          "current": "\t\tconst directory = join(root, mode, route), resultOnly = mode === \"result-only\";\n\t\tconst ir = nominalSubtypeInstalledReview(resultOnly);\n\t\tif(route === \"ordinary\" && !resultOnly)\n\t\t\tfor(const declaration of ir.declarations)\n\t\t\t{\n\t\t\t\tif([\"combine\", \"aliases\"].includes(declaration.name))\n\t\t\t\t\tdeclaration.source.extensions[\"lean-lang.org/parameter-names\"] = [\"left\", \"right\"];\n\t\t\t\tif([\"nested\", \"echoEvent\", \"plainFin\"].includes(declaration.name))\n\t\t\t\t\tdeclaration.source.extensions[\"lean-lang.org/parameter-names\"] = [\"value\"];\n\t\t\t}\n\t\tconst files = generateJavaScriptPackage(ir);\n",
+          "previous": "\t\tconst directory = join(root, mode), resultOnly = mode === \"result-only\";\n\t\tconst files = generateJavaScriptPackage(nominalSubtypeInstalledReview(resultOnly));\n",
+          "start": 8133
+        },
+        {
+          "current": "\t\tfor(const profile of nominalSubtypeBrowserProfiles)\n",
+          "previous": "\t\tfor(const route of nominalSubtypeBrowserRoutes) for(const profile of nominalSubtypeBrowserProfiles)\n",
+          "start": 9261
+        },
+        {
+          "current": "\t\t\tif(!resultOnly)\n\t\t\t\tassert.throws(() => executeCorpus({ ...request, route: route === \"ordinary\" ? \"reviewed\" : \"ordinary\" }, api)\n\t\t\t\t\t, /wrong rejection: combine/u);\n",
+          "previous": "",
+          "start": 9546
+        }
+      ],
+      "path": "tests/helpers/nominal-subtype-browser-tests.mjs",
+      "previousSha256": "7a310d4cb89f175eb4566bcf103944cab171174140b802b1a9487ce775a025de"
+    },
+    {
       "currentSha256": "35a59b0664185d08a877a919a8babf30f58c1a9e03d3b018f41674bbb2b71278",
       "edits": [
         {
@@ -8075,6 +8539,30 @@
       ],
       "path": "tests/helpers/nominal-subtype-jvm-caller-tests.mjs",
       "previousSha256": "b304eb1903d2da11ed4408447000fd052b195dd1a7528ae226d76044797fc93e"
+    },
+    {
+      "currentSha256": "638cf19b9c8ffac91206364ede7cfd3b9b57a055bafe6fe5e9cba92062b8e584",
+      "edits": [
+        {
+          "current": "\tconst callers = { \"index.mjs\": `import * as api from \"${nominalSubtypeName}\";\\nimport {checkNominalSubtypes} from \"./fixtures/nominal-subtype-consumers/javascript.mjs\";\\nconsole.log(JSON.stringify(checkNominalSubtypes(api, {route: \"${route}\", resultOnly: ${resultOnly}})));\\n` };\n",
+          "previous": "\tconst callers = { \"index.mjs\": `import * as api from \"${nominalSubtypeName}\";\\nimport {checkNominalSubtypes} from \"./fixtures/nominal-subtype-consumers/javascript.mjs\";\\nconsole.log(JSON.stringify(checkNominalSubtypes(api, {resultOnly: ${resultOnly}})));\\n` };\n",
+          "start": 9632
+        }
+      ],
+      "path": "tests/helpers/nominal-subtype-npm-installed-tests.mjs",
+      "previousSha256": "d528128c32dddc333af994f295e9963bd78e03a6e93caed3ab62e7bb2c6f48a3"
+    },
+    {
+      "currentSha256": "1e8eabc2699cf93edf31a846a798b8379820084ae12f94628ab4ff1c9b474185",
+      "edits": [
+        {
+          "current": "\t// The archived caller predates explicit public parameter names.\n\tconst legacy = sha256(original(\"tests/fixtures/nominal-subtype-consumers/javascript.mjs\"))\n\t\t=== \"5442f1ccf6ed2e99a3fe66e46a3e956fa8f9b8325c7378157c9a5e19cfce39d0\";\n\tconst selection = legacy ? \"\" : `route: \"${route}\", `;\n\tconst caller = `import * as api from \"${nominalSubtypeName}\";\\nimport {checkNominalSubtypes} from \"./fixtures/nominal-subtype-consumers/javascript.mjs\";\\nconsole.log(JSON.stringify(checkNominalSubtypes(api, {${selection}resultOnly: ${resultOnly}})));\\n`;\n",
+          "previous": "\tconst caller = `import * as api from \"${nominalSubtypeName}\";\\nimport {checkNominalSubtypes} from \"./fixtures/nominal-subtype-consumers/javascript.mjs\";\\nconsole.log(JSON.stringify(checkNominalSubtypes(api, {resultOnly: ${resultOnly}})));\\n`;\n",
+          "start": 8705
+        }
+      ],
+      "path": "tests/helpers/nominal-subtype-npm-report.mjs",
+      "previousSha256": "3d6a98dda205c75154385b70e20b52408d58caf9797d8922a829fedf4be1318d"
     },
     {
       "currentSha256": "af07198482babfb4cea68104fab20ee20dfc23ef229cc2d9cd312db0acf219cc",
@@ -9029,6 +9517,48 @@
       "previousSha256": "fdf22c789e52848674fd723552bb444edc8f310d2c4de95b2bb6847132044a84"
     },
     {
+      "currentSha256": "bd18a2bc682f01910a13de9d4c524e8f4eab487f7e97df20b4e337c6dfcff53e",
+      "edits": [
+        {
+          "current": "const checkedStamped = (value, path, reviewed) => {\n",
+          "previous": "const checkedStamped = (value, path) => {\n",
+          "start": 2470
+        },
+        {
+          "current": "\tif(mark >= 8n) throw new TypeError(reviewed ? \"nested.value0.mark must be bigint below 8\" : \"nested.value.mark must be bigint below 8\");\n",
+          "previous": "\tif(mark >= 8n) throw new TypeError(`${path}.mark must be bigint below 8`);\n",
+          "start": 2724
+        },
+        {
+          "current": "const fullApi = reviewed => ({\n",
+          "previous": "const fullApi = {\n",
+          "start": 3172
+        },
+        {
+          "current": "\t\tconst stamped = checkedStamped(value, \"nested.arg0\", reviewed);\n",
+          "previous": "\t\tconst stamped = checkedStamped(value, \"nested.arg0\");\n",
+          "start": 3927
+        },
+        {
+          "current": "});\n",
+          "previous": "};\n",
+          "start": 4141
+        },
+        {
+          "current": "\t\t\tselection.resultOnly ? resultApi : fullApi(selection.reviewed)\n\t\t\t, { resultOnly: selection.resultOnly, reviewed: selection.reviewed }\n",
+          "previous": "\t\t\tselection.resultOnly ? resultApi : fullApi\n\t\t\t, { resultOnly: selection.resultOnly }\n",
+          "start": 5603
+        },
+        {
+          "current": "\t\tif(!selection.resultOnly)\n\t\t\tassert.throws(() => checkInheritedCheckedRecords(fullApi(!selection.reviewed), { reviewed: selection.reviewed })\n\t\t\t\t, /nested wrong refusal/u);\n",
+          "previous": "",
+          "start": 5789
+        }
+      ],
+      "path": "tests/inherited-checked-record-npm-source.test.mjs",
+      "previousSha256": "7b1c52a3f059bec3e958c209ebd4ec6a77b7c289b87921bf9c2ef613af99880f"
+    },
+    {
       "currentSha256": "f446e881c1a5dea11ee561747ad7d247cd65f07b1add6944bfc0ac12a926b54a",
       "edits": [
         {
@@ -9063,6 +9593,18 @@
       ],
       "path": "tests/multi-profile-project.test.mjs",
       "previousSha256": "590cce40f235920d1d90e1919248e118cd830926b0ea4ff9c0deea75811451b5"
+    },
+    {
+      "currentSha256": "5a61b301c00644eb901eac97140e7afd71696fb1463cd00e44661e5b89fcada3",
+      "edits": [
+        {
+          "current": "\t\t\tconst slot = route === \"ordinary\" ? \"arg0\" : \"value0\";\n\t\t\tconst binder = route === \"ordinary\" ? \"value\" : \"value0\";\n\t\t\tassert.equal(value.results.failures[\"outer-subtype\"].message\n\t\t\t\t, `first.${slot}.value was rejected by MutualCheckedRecords.plusOne`);\n\t\t\tassert.equal(value.results.failures[\"outer-fin\"].message\n\t\t\t\t, `first.${binder}.mode must be bigint below 3`);\n\t\t\tconst wrong = structuredClone(value);\n\t\t\twrong.results.failures[\"outer-fin\"].message = \"first.arg0.mode must be bigint below 3\";\n\t\t\tassert.throws(() => validateMutualCheckedRecordBrowserObservation(wrong, profile, route));\n",
+          "previous": "",
+          "start": 2369
+        }
+      ],
+      "path": "tests/mutual-checked-record-browser.test.mjs",
+      "previousSha256": "4006e19d25c8b6a9651a2214f337c5ea65e4cfa8059d687401d15a1ea42a67cb"
     },
     {
       "currentSha256": "d71f9b0038632d27db2e3e3e6273984d72e8bc287383f1e1382c8ccb7669c0f9",
@@ -9171,6 +9713,28 @@
       ],
       "path": "tests/native-wit.test.mjs",
       "previousSha256": "e051419369184b3be384f66b0dfe30cbda042b94f2df7680f821d39ba5911e58"
+    },
+    {
+      "currentSha256": "d0d11cbc64ec49754cdb819f8bf0fcc4d5e7a9fcc62f091f343d80161c348569",
+      "edits": [
+        {
+          "current": "\tlet reviewed = false;\n",
+          "previous": "",
+          "start": 5167
+        },
+        {
+          "current": "\t\tconst publicPath = reviewed ? finPath.replace(\".arg\", \".value\")\n\t\t\t: finPath.replace(/^inArray\\.arg0/u, \"inArray.values\")\n\t\t\t\t.replace(/^pair\\.arg1/u, \"pair.right\").replace(\".arg0\", \".value\");\n\t\tif(source.digit < 0n || source.digit >= 10n) throw new TypeError(`${publicPath}.digit must be bigint below 10`);\n",
+          "previous": "\t\tif(source.digit < 0n || source.digit >= 10n) throw new TypeError(`${finPath}.digit must be bigint below 10`);\n",
+          "start": 5388
+        },
+        {
+          "current": "\tfor(reviewed of [false, true])\n\t{\n\t\tassert.deepEqual(checkNestedCheckedRecords(full, { reviewed })\n\t\t\t, { checks: 10077, rejections: 2017, calls: 5037, snapshots: 5037, recoveries: 1000 });\n\t\tassert.throws(() => checkNestedCheckedRecords(full, { reviewed: !reviewed }), /first wrong refusal/u);\n\t}\n",
+          "previous": "\tassert.deepEqual(checkNestedCheckedRecords(full)\n\t\t, { checks: 10077, rejections: 2017, calls: 5037, snapshots: 5037, recoveries: 1000 });\n",
+          "start": 8476
+        }
+      ],
+      "path": "tests/nested-checked-record-foundation.test.mjs",
+      "previousSha256": "26cea9156eb3b933cb337e9286fbffcd5de165bc5389e877c5d9d2bbbc699024"
     },
     {
       "currentSha256": "5c59f5a08536c8ac0e87e39d273a4904098de58c13b496725dd5b589d5726696",
