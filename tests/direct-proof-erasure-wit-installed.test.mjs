@@ -27,6 +27,7 @@ import {
 } from "./helpers/direct-proof-erasure-packages.mjs";
 import { lakeInputState, saveLakeFile } from "./helpers/lake-workspace.mjs";
 import { retainPackageSetEvidence } from "./helpers/package-set.mjs";
+import { assertProofErasedWit } from "./helpers/direct-proof-erasure-wit-report.mjs";
 
 const flag = process.env.LEAN_BRIDGE_DIRECT_PROOF_WIT_TEST;
 assert.ok(flag === undefined || ["0", "1"].includes(flag)
@@ -144,7 +145,6 @@ for(const route of routes) test(
 		assert.equal(packages.length, 1);
 		const pkg = packages[0];
 		assert.equal(pkg.role, "component");
-		const witSignature = /keep: func\(value: u32\) -> u32;/gu;
 		const source = await readFile(sourcePath, "utf8");
 		const consumerRoot = join(suite, "consumers");
 		const installed = await installCopiedConsumer({
@@ -152,7 +152,7 @@ for(const route of routes) test(
 			, fixture: {
 				source: () => source, success: "direct-proof-wit-wasi"
 				, expectedChecks: 1005
-				, wit: [new RegExp(witSignature.source, "u")]
+				, wit: [/keep: func\(value: u32\) -> u32;/u]
 				, verifyInstalledPackage: verifyFinContainerEdgeArchiveClosure
 			}
 		});
@@ -177,17 +177,12 @@ for(const route of routes) test(
 		const wit = await readFile(
 			join(installedRoot, "wit/directprooferasure.wit")
 		);
-		for(const bytes of [header, wit])
-			assert.doesNotMatch(bytes.toString()
-				, /(?:\bTrue\b|\bproof\b|_before|_after)/iu);
-		assert.equal((wit.toString().match(witSignature)
-			?? []).length, 2);
+		assert.doesNotMatch(header.toString(), /(?:\bTrue\b|\bproof\b|_before|_after)/iu);
+		assertProofErasedWit(wit.toString());
 		const componentWit = (await runCopied(environment.LEAN_BRIDGE_WASM_TOOLS, [
 			"component", "wit", join(installedRoot, `component/${pkg.name}.wasm`)
 		], relocated)).stdout;
-		assert.match(componentWit, new RegExp(witSignature.source, "u"));
-		assert.doesNotMatch(componentWit
-			, /(?:\bTrue\b|\bproof\b|_before|_after)/iu);
+		assertProofErasedWit(componentWit, "value", true);
 		await saveLakeFile(relocated, "proof-argument-negative.c", negativeSource);
 		const compile = {
 			...copiedCleanEnvironment, PATH: join(relocated, "tools")
