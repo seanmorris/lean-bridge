@@ -22044,6 +22044,18 @@
       ],
       "path": "tests/documentation-demo-api.test.mjs",
       "previousSha256": "84eb0164437f0c80c0fa1f01bd303a50f57984a361b6addaa8f7ec25376dfbbf"
+    },
+    {
+      "currentSha256": "3b2210447be7b70b7c05c1c96ee7a9517082965290f695f90202639284601e5d",
+      "edits": [
+        {
+          "current": "\tassertExportConfigurationCapabilities(configuration, { target: \"npm\", fields: [\"package\", \"modules\", \"exports\", \"arities\", \"generators\", \"specializations\", \"hostProjections\", \"contracts\"], targetFields: [\"name\", \"version\"] });\n",
+          "previous": "\tassertExportConfigurationCapabilities(configuration, { target: \"npm\", fields: [\"package\", \"modules\", \"exports\", \"generators\", \"specializations\", \"hostProjections\", \"contracts\"], targetFields: [\"name\", \"version\"] });\n",
+          "start": 7558
+        }
+      ],
+      "path": "src/release/component-publication.mjs",
+      "previousSha256": "a246ff9cbb11fcd96b7731b16f4d619acc92d3a4a0a46c1ec57c323b8fa0b0e4"
     }
   ]
 }
