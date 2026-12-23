@@ -19,6 +19,7 @@ import { collectionReviewedIr } from "./helpers/collection-fixture.mjs";
 import { corpusLibraries } from "./fixtures/type-corpus/cases.mjs";
 import { corpusReviewedIr } from "./helpers/type-corpus-reviewed-ir.mjs";
 import { corpusPhpRequest, corpusPhpSource } from "./helpers/type-corpus-php-source.mjs";
+import { checkPhpGraphSignatures } from "./helpers/php-graph-signatures.mjs";
 import { runCopied } from "./helpers/copied-fixture-install.mjs";
 import { saveLakeFile } from "./helpers/lake-workspace.mjs";
 
@@ -107,6 +108,9 @@ test("PHP and C select the same checked inputs for bounds stored on nominal fiel
 });
 
 const php = process.env.LEAN_BRIDGE_PHP ?? "/usr/bin/php";
+
+test("PHP graph signatures agree with all six installed consumers before loading Lean",
+	{ skip: !existsSync(php) }, () => checkPhpGraphSignatures(php));
 
 test("checked calls expose only constrained inputs and reject malformed diagnostics",
 	{ skip: !existsSync(php) }, async t => {

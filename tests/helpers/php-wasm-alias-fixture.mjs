@@ -78,7 +78,11 @@ export const checkPhpWasmAliasFiles = (files, path = "reviewed-ir") => {
 	for(const fn of nativeAliasSignatures)
 	{
 		const site = api.split(`\nfunction ${fn.name.split(".").at(-1)}(`)[0].split("/**").at(-1);
-		for(const [index, ref] of fn.parameters.entries()) assert.ok(site.includes(`@lean-bridge-param ${contractType(ref)} $${path === "reviewed-ir" ? "value" : "arg"}${index}`), fn.name);
+		for(const [index, ref] of fn.parameters.entries())
+		{
+			const name = path === "reviewed-ir" ? "value" + index : fn.name === "Aliases.produce" ? "count" : "value";
+			assert.ok(site.includes(`@lean-bridge-param ${contractType(ref)} $${name}`), fn.name);
+		}
 		assert.ok(site.includes(`@lean-bridge-return ${contractType(fn.result)}`), fn.name);
 	}
 	for(const type of ir.types.filter(type => type.kind === "record"))

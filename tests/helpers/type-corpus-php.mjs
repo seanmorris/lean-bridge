@@ -13,6 +13,7 @@ import { processBuildRunner } from "../../src/build/process-runner.mjs";
 import { nativeArtifactPaths, verifyNativeFiles } from "../../src/build/native-artifacts.mjs";
 import { saveLakeFile } from "./lake-workspace.mjs";
 import { corpusPhpRequestJson, corpusPhpSource, phpRuntimeCases } from "./type-corpus-php-source.mjs";
+import { currentPhpConsumer } from "./current-php-consumer.mjs";
 import { brickMathRepository, validateBrickMathInstall } from "./brick-math.mjs";
 
 const run = (command, args, cwd, env) => processBuildRunner.capture({ command, args, cwd, env, timeoutMs: 180_000 });
@@ -52,7 +53,8 @@ export const phpIsolationFlags = Object.freeze([
  */
 export const installedPhpCorpus = async ({ library, consumer, handoff, pkg, environment, clean, sourcePath = "ordinary-source", fixture }) => {
 	const request = fixture ? fixture.request(sourcePath) : corpusPhpRequestJson(library);
-	const source = mode => fixture ? fixture.source(mode, sourcePath) : corpusPhpSource(mode, "php-native", sourcePath, "named");
+	const source = mode => fixture ? currentPhpConsumer(fixture.source(mode, sourcePath), library.phpModule)
+		: corpusPhpSource(mode, "php-native", sourcePath, "named");
 	const root = join(consumer, "php-native"), project = join(root, "project");
 	const feed = join(project, "feed"), home = join(project, "composer-home"), cache = join(project, "cache");
 	for(const directory of [feed, home, cache]) await mkdir(directory, { recursive: true });
