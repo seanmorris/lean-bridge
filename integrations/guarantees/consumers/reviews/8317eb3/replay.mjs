@@ -15,6 +15,7 @@ const targets = {
 	, cpp: "0902156cb1c74c02cbaa94334a8e56bd2a67dff4065a11b806d1ec27e7941ce6"
 	, pypi: "be654668011bcea33f38b2c21066f79bfb6817b99b018d81e8f766ab3784b0e5"
 	, cpan: "a3387df26d7f6a9f1b4237becc4a9656bc9a613a779bca2164a8d9d507f4989a"
+	, cargo: "f806b115e7654243348ff39d052fc627a428b26d23f402ff7ec65ce20e646ad4"
 };
 
 const checkPair = ({ report, receipt, builder }, match, identity, control) => {

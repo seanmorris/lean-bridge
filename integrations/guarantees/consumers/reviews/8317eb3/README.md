@@ -1,7 +1,7 @@
 # Installed example checks for 8317eb3
 
 This is a partial review of [8317eb3](https://github.com/seanmorris/lean-bridge/commit/8317eb30c2c191a180b4953e1c9198fc55fd2543).
-It covers 32 of 96 build pairs and 32 of 136 client results. It doesn't
+It covers 40 of 96 build pairs and 40 of 136 client results. It doesn't
 authorize publication.
 
 Each target has four examples: interval checks, callbacks, borrowing a
@@ -16,6 +16,7 @@ environment in Docker. The two builds had to produce identical files.
 | C++ ([hosted build](https://github.com/seanmorris/lean-bridge/actions/runs/51367854162/job/158705288956)) | [Eight pairs](builds/cpp.json) | [C++ review](observed/cpp/review.json) |
 | Python ([hosted build](https://github.com/seanmorris/lean-bridge/actions/runs/51376521628/job/158738915357)) | [Eight pairs](builds/pypi.json) | [Python review](observed/pypi/review.json) |
 | Perl ([hosted build](https://github.com/seanmorris/lean-bridge/actions/runs/51376521628/job/158738915236)) | [Eight pairs](builds/cpan.json) | [Perl review](observed/cpan/review.json) |
+| Rust ([hosted build](https://github.com/seanmorris/lean-bridge/actions/runs/51376521628/job/158738915337)) | [Eight pairs](builds/cargo.json) | [Rust review](observed/cargo/review.json) |
 
 We ran the clients in fresh Debian trixie containers with Node 22.24.0,
 no Lean or Nix installation, and networking disabled. For each pair we
