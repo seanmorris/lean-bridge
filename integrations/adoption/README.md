@@ -94,6 +94,36 @@ unsigned 32-bit numbers. Use bigints for quantities and money.
 results as read-only. TypeScript's `Readonly` doesn't freeze JavaScript
 objects at runtime.
 
+### Check a split from your own checkout
+
+Keep your existing calculation. Give `validateAllocation` the original
+order and the split your checkout produced. For example, save this as
+`validate.mjs` and run `node validate.mjs`:
+
+```js
+import { validateAllocation } from "@lean-gallery/discount";
+
+const order = {
+  currency: "USD",
+  discount: 1n,
+  items: [1, 2].map(id => ({ id, price: 1n, quantity: 1n, eligible: true })),
+};
+const receipt = {
+  currency: "USD",
+  lines: [
+    { id: 1, quantity: 1n, discount: 0n, paid: 1n },
+    { id: 2, quantity: 1n, discount: 1n, paid: 0n },
+  ],
+};
+console.log(validateAllocation(order, receipt)); // false
+```
+
+Both items cost one cent. The total is right, but this receipt gives the
+coupon to item 2. Swap the two lines’ `discount` and `paid` amounts,
+keeping the IDs in place, and run it again. The result is `true`.
+The validator recomputes the package’s split and compares every field.
+A disagreement may mean your checkout uses a different rounding rule.
+
 ## Keep your calculation and compare results in tests
 
 Run `node run.mjs check` to compare the JavaScript in `host.mjs` with
@@ -104,6 +134,22 @@ Now run `node run.mjs replay penny.json`. The example changes how the
 JavaScript code rounds a discount. Two items cost a penny each. Both
 calculations spend the entire one-cent coupon, but they give it to
 different items. Open `penny.json` and compare the two receipts.
+
+### Measure the cost of the comparison
+
+Run `node run.mjs bench` in a fresh Node process. The script uses one
+generated order for both implementations and checks that their complete
+results agree. It reports:
+
+- `importMs`: milliseconds to load the installed reference package.
+- `firstCallMs`: milliseconds for its first allocation after import.
+- `hostUs` and `referenceUs`: microseconds per call for JavaScript and
+  the installed reference, respectively. Each is the median of 31 batches
+  of 100 calls after one warm-up batch.
+
+The order is already in memory. The reference time includes copying data
+through the adapter. Neither time includes reading an order from storage
+or comparing the returned results.
 
 ## Check an answer from another solver
 
