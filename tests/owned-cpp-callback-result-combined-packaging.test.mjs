@@ -38,7 +38,7 @@ test("installed C/C++/npm archives combine callback lifetimes, receiver methods 
 	assert.equal(candidate.report.javascriptWasmInputsIncluded, true);
 	const cliArchive = await readFile(candidate.archive);
 	await rm(candidate.output, { recursive: true }); await rm(inputs.output, { recursive: true });
-	const environment = { ...nativeFixtureEnvironment(["c", "cpp"]), LEAN_BRIDGE_BUILD_BACKEND: "auto"
+	const environment = { ...nativeFixtureEnvironment(["c", "cpp"])
 		, LEAN_BRIDGE_JS_EMSDK: resolve(process.env.LEAN_BRIDGE_JS_EMSDK ?? ".toolchains/emsdk") };
 	for(const key of ["LEAN_BRIDGE_RUNTIME_ROOT", "LEAN_BRIDGE_JS_INPUTS", "LEAN_BRIDGE_JS_TARGET_RUNTIME", "NODE_PATH", "NODE_OPTIONS"]) delete environment[key];
 	const run = (command, args, cwd, env = environment, timeoutMs = 900000) => processBuildRunner.capture({ command, args, cwd, env, timeoutMs })

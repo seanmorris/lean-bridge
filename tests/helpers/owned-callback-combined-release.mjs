@@ -79,7 +79,7 @@ export const runOwnedCallbackCombinedRelease = async (t, options) => {
 	const interpreters = JSON.parse(process.env.LEAN_BRIDGE_COLLECTION_PYTHONS ?? JSON.stringify([resolve(".toolchains/python311/bin/python3.11"), resolve(".toolchains/python312/bin/python3.12")]));
 	assert.equal(interpreters.length, 2);
 	const environment = { ...nativeFixtureEnvironment(["c", "cpp", "rust", "python", "ruby", ...dotnet ? ["dotnet"] : [], ...jvm ? ["java", "kotlin"] : [], ...extra ? [extra.profile] : []])
-		, LEAN_BRIDGE_BUILD_BACKEND: "auto", LEAN_BRIDGE_PYTHON: interpreters[0]
+		, LEAN_BRIDGE_PYTHON: interpreters[0]
 		, LEAN_BRIDGE_RUBY: resolve(process.env.LEAN_BRIDGE_RUBY ?? ".toolchains/ruby33/bin/ruby")
 		, LEAN_BRIDGE_GEM: resolve(process.env.LEAN_BRIDGE_GEM ?? ".toolchains/ruby33/bin/gem")
 		, ...dotnet ? { LEAN_BRIDGE_DOTNET: resolve(process.env.LEAN_BRIDGE_DOTNET ?? ".toolchains/dotnet/dotnet") } : {}

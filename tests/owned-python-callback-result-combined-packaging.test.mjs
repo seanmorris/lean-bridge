@@ -48,7 +48,7 @@ test("installed C/C++/Cargo/PyPI/npm archives combine callback lifetimes, receiv
 	const interpreters = JSON.parse(process.env.LEAN_BRIDGE_COLLECTION_PYTHONS ?? JSON.stringify([resolve(".toolchains/python311/bin/python3.11"), resolve(".toolchains/python312/bin/python3.12")]));
 	assert.equal(interpreters.length, 2);
 	const environment = { ...nativeFixtureEnvironment(["c", "cpp", "rust", "python"])
-		, LEAN_BRIDGE_BUILD_BACKEND: "auto", LEAN_BRIDGE_PYTHON: interpreters[0]
+		, LEAN_BRIDGE_PYTHON: interpreters[0]
 		, CARGO_HOME: process.env.CARGO_HOME ?? resolve(".toolchains/cargo-copied")
 		, LEAN_BRIDGE_JS_EMSDK: resolve(process.env.LEAN_BRIDGE_JS_EMSDK ?? ".toolchains/emsdk") };
 	for(const key of ["LEAN_BRIDGE_RUNTIME_ROOT", "LEAN_BRIDGE_JS_INPUTS", "LEAN_BRIDGE_JS_TARGET_RUNTIME", "NODE_PATH", "NODE_OPTIONS"]) delete environment[key];
