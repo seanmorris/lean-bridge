@@ -42,3 +42,34 @@ the comparison fail. It doesn't reinstall packages or authenticate who
 produced the records. To rebuild the packages and run the clients, follow
 [the full comparison instructions](../../README.md#match-all-17-clients-to-two-builds-of-each-package)
 at the reviewed revision.
+
+## Recheck the Perl client
+
+The locked builder shipped the Perl adapter (XS) as source. The client at
+`8317eb3` requested a precompiled adapter and stopped at `Makefile.PL` on
+all eight packages. The [corrected client](https://github.com/seanmorris/lean-bridge/commit/337c4f58f9f94326255593c2811bc9b1e89827c2)
+reads the manifests in the verified archives before choosing how to install
+them. It compiles the adapter for source-only pairs. If the packages include
+precompiled adapters, it still requires a compatible one.
+
+To repeat this check, keep the producer checkout at
+`8317eb30c2c191a180b4953e1c9198fc55fd2543` and a separate client checkout at
+`337c4f58f9f94326255593c2811bc9b1e89827c2`. Both must be clean.
+Set `LEAN_BRIDGE_PERLS` to the four interpreter paths in the
+[Perl example](../../README.md#check-intervals-in-perl) and install Make,
+a C compiler, and the matching Perl headers. You don’t need Lean.
+
+Run this from the producer checkout. Set `REVIEW` to the absolute path of
+the directory containing this README, `CLIENT` to the client checkout, and
+`CPAN_GATES` to the unpacked `cpan` directory from the
+[original build](https://github.com/seanmorris/lean-bridge/actions/runs/51376521628/job/158738915236).
+Choose a new output directory.
+
+```sh
+node "$REVIEW/collect-cpan.mjs" "$CLIENT" "$CPAN_GATES" ./cpan-results
+```
+
+The producer validates each pair of independent builds before the client
+installs the archives. The client moves the installed files before running
+the Perl examples. Look for the installation mode in each row of
+`perl-*-evidence.json` and any failures in `checks.json`.
