@@ -7,6 +7,35 @@ const response = "lean-bridge-bin-layout.rsp", body = "-Wl,-rpath,$ORIGIN/../lib
 const member = "lib/" + response;
 
 /**
+ * Check the SDK layout against the frozen producer, not the possibly incomplete
+ * package manifest. Older C-family packagers emitted the rpath inline.
+ *
+ * @param producer - Original native-c-family.mjs bytes.
+ * @param files - Unpacked archive members.
+ * @param packaged - Verified SDK manifest.
+ */
+export function nativeLayoutRecords(producer, files, packaged)
+{
+	const current = producer.includes("./linux-sdk-layout.mjs");
+	assert.equal(files.has(member), current, member);
+	assert.equal(Object.hasOwn(packaged.files, member), current, member);
+	if(!current) return {};
+
+	const option = sdkFixtureOption(packaged.files, "${libdir}");
+	const pc = files.get("lib/pkgconfig/" + packaged.pkgConfig + ".pc").toString();
+	const cmake = packaged.cmakePackage;
+	const config = files.get("lib/cmake/" + cmake + "/" + cmake + "Config.cmake").toString();
+	const flags = pc.split("\n").filter(line => line.startsWith("Libs:"));
+	assert.equal(flags.length, 1);
+	const links = flags[0].split(/\s+/u).slice(1);
+	assert.deepEqual(links.filter(flag => !flag.startsWith("-l")), ["-L${libdir}", option]);
+	assert.deepEqual(config.split("\n").map(line => line.trim()).filter(line => line.startsWith("INTERFACE_LINK_OPTIONS"))
+		, ['INTERFACE_LINK_OPTIONS "@${_LB_PREFIX}/' + member + '"']);
+	assert.deepEqual(files.get(member), Buffer.from(body));
+	return { [member]: packaged.files[member] };
+}
+
+/**
  * Expected metadata for the authenticated release, including historical receipts.
  *
  * @param files - Original package file inventory.

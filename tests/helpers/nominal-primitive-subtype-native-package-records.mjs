@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { nativeLayoutRecords } from "./sdk-fixture-layout.mjs";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { validatePackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
 import { readOwnedPerlCallbackVariantTar as readRepositoryTar } from "./owned-perl-callback-result-variant-archives.mjs";
@@ -81,6 +82,7 @@ export const checkNominalPrimitiveSubtypeNativePackages = async ({ read, model, 
 		assert.equal(packaged.adapterReceiptSha256, sha256(canonicalJson(adapter)));
 		assert.equal(adapter.componentReceiptSha256, packaged.componentReceiptSha256);
 		const libraries = {
+			...nativeLayoutRecords(nominalPrimitiveSubtypeNativeOriginal(producerCommit, "src/release/native-c-family.mjs"), files, packaged),
 			["lib/" + adapter.library]: adapter.files["lib/" + adapter.library]
 			, ["lib/" + component.library]: component.nativeLibrary
 			, ...Object.fromEntries(Object.entries(runtime.files).filter(([path]) => path.startsWith("lib/")))
