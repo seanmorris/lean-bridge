@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { namedPhpGraphConsumer } from "./named-php-graph-consumer.mjs";
 import { mkdir, readFile, readdir, realpath, rename, rm, statfs, symlink } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -313,7 +314,8 @@ export const checkPhpWasmGraphPackages = async (directory, diagnostic = () => {}
 		, LEAN_BRIDGE_PHP_COPIED_RUNTIME: runtime.root };
 	delete environment.LEAN_BRIDGE_PHP_INPUTS;
 	const original = (await nativeRecursiveSource()).replace("value == 18446744073709551615", "value == 4294967295").replace("value == -9223372036854775808", "value == -2147483648");
-	const fixture = await readFile("tests/fixtures/structured-types/recursive-php-wasm-installed.php", "utf8"), observations = [];
+	const fixture = namedPhpGraphConsumer(await readFile("tests/fixtures/structured-types/recursive-php-wasm-installed.php", "utf8"));
+	const observations = [];
 	for(const reviewed of [false, true])
 	{
 		const root = join(directory, reviewed ? "reviewed" : "ordinary"), author = join(root, "author"), projectRoot = join(author, "project"), outputRoot = join(author, "release");
