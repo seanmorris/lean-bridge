@@ -57,14 +57,14 @@ public:
   ~Lease();
   const std::shared_ptr<State>& state() const noexcept { return state_; }
   void require() const;
-  bool closed() const noexcept;${anchoredResults ? `
+  bool closed() const noexcept;${anchoredResults || (transferredInputs && wholeOwners) ? `
   ${p}_result *owner(const std::shared_ptr<State>& state) const {
     require();
     if (state != state_ || !slot_) throw Error(${m}_INVALID_ARGUMENT);
     ${transferredInputs ? "const auto pending = transfer_.load(); if (pending) return pending->owner.value;" : ""}
     return slot_->owner.load();
   }
-  bool borrowed_result() const noexcept { return borrowed_result_; }
+${anchoredResults ? "  bool borrowed_result() const noexcept { return borrowed_result_; }" : ""}
 ` : ""}${transferredInputs ? `
   bool transferred() const noexcept {
     if (transferred_.load()) return true;
