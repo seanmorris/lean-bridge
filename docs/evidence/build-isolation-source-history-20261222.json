@@ -1,6 +1,6 @@
 {
   "baseline": "28cb74030df393d07bd3684759538bc86ee5ce13",
-  "release": "a984f740915fba2f0e49b4768b8f540db3095693",
+  "release": "48067ceb276a8e087e7f11473e3c78c0cfc54137",
   "schemaVersion": 1,
   "updates": [
     {
@@ -4578,6 +4578,28 @@
       "previousSha256": "1303ff514f6f00976e6805f10cb593b56d97f615043525a13e13dafbb0a7df77"
     },
     {
+      "currentSha256": "5d24313176df9f2fb3f58284a8197f4564864f490df853976b4bb405e1a73a0f",
+      "edits": [
+        {
+          "current": "import { readFile } from \"node:fs/promises\";\n",
+          "previous": "",
+          "start": 100
+        },
+        {
+          "current": "import { builderIdentityName, readBuilderIdentityClaim, readVerifiedPackageSetReceipt } from \"./package-set-receipt.mjs\";\n",
+          "previous": "import { readVerifiedPackageSetReceipt } from \"./package-set-receipt.mjs\";\n",
+          "start": 659
+        },
+        {
+          "current": "\t// A build records its builder beside the root receipt. The record is a claim, not proof of\n\t// isolation, so it is authorized only when it is bound to that receipt and agrees with the\n\t// compiler backend above. Releases built before the record existed have none.\n\tconst builderBytes = actual.get(builderIdentityName)?.bytes;\n\tif(builderBytes)\n\t{\n\t\tconst identityPath = join(root, builderIdentityName);\n\t\tconst receiptBytes = actual.get(\"package-set-receipt.json\").bytes;\n\t\tconst claim = await readBuilderIdentityClaim({ identityPath, receiptBytes, receipt: combined.receipt, signal });\n\t\tif(claim.status !== \"valid\") fail(`Owned release builder identity is ${claim.status}: ${claim.diagnostics.join(\"; \")}`);\n\t\tif(!(await readFile(identityPath)).equals(builderBytes)) fail(\"Owned release builder identity changed while verifying\");\n\t\tif(claim.identity.mode !== (isolated ? \"isolated\" : \"host\") || canonicalJson(claim.identity.routes) !== canonicalJson([\"owned-npm\"]))\n\t\t\tfail(\"Owned release builder identity differs from its compiler backend\");\n\t\texpected.set(builderIdentityName, builderBytes);\n\t}\n",
+          "previous": "",
+          "start": 5104
+        }
+      ],
+      "path": "src/release/owned-javascript-publication.mjs",
+      "previousSha256": "ef89ec6f6a57101ad6e77458b5d74674fd466bf29dbc6a918079994a3252792c"
+    },
+    {
       "currentSha256": "c4bc5802057cf053d93d56b63fef05884331bc3aaca90808e05101eef05a74e2",
       "edits": [
         {
@@ -5083,7 +5105,7 @@
       "previousSha256": "a5223174f7734ad221d202e2fbc5eaa9c8367910093143c7df450badca0723b6"
     },
     {
-      "currentSha256": "a371aef8f4a07c320be6d8da9ce03061b4e8aabcf3a50796ccad6d7479abda37",
+      "currentSha256": "318db0a0a55c1e49c7ff4ce1af90e5191af3aa14bbd7842e8180b768740f34ca",
       "edits": [
         {
           "current": "\t// A published package must come from the locked engine, so every case builds through the\n\t// injected Nix transport, which runs the engine request in this process.\n\tconst environment = { ...compilerEnvironment, LEAN_BRIDGE_BUILD_BACKEND: \"nix\"\n",
@@ -5096,14 +5118,19 @@
           "start": 6102
         },
         {
-          "current": "\tassert.equal(engineInvocations, 2);\n",
+          "current": "\tassert.equal(engineInvocations, 2);\n\tconst builderPath = join(gateRoot, \"release/builder-identity.json\"), builderBytes = await readFile(builderPath);\n\tconst builder = JSON.parse(builderBytes);\n\tassert.equal(builder.mode, \"isolated\"); assert.deepEqual(builder.routes, [\"owned-npm\"]);\n",
           "previous": "\tassert.equal(engineInvocations, reviewed ? 2 : 0);\n",
           "start": 7809
         },
         {
+          "current": "\tawait writeFile(builderPath, `${JSON.stringify({ ...builder, packageSetReceipt: { sha256: \"0\".repeat(64) } }, null, 2)}\\n`);\n\tawait reseal(gateRoot);\n\tawait assert.rejects(verifyEvidence(), /builder identity is conflicting: Builder identity is bound to a different package-set receipt/);\n\trejectedMutations++;\n\tawait writeFile(builderPath, builderBytes); await writeFile(reportPath, reportBytes);\n",
+          "previous": "",
+          "start": 9171
+        },
+        {
           "current": "\t\t, injectedTransport: true, actualIsolation: false\n",
           "previous": "\t\t, injectedTransport: reviewed, actualIsolation: false\n",
-          "start": 13029
+          "start": 13674
         }
       ],
       "path": "tests/owned-javascript-publication.test.mjs",
