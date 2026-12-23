@@ -35,7 +35,7 @@ export const assertOwnedJavaScriptReceiverCi = (workflow, manifest) => {
 	const lines = step.split("        run: |\n")[1]?.trim().replace(/^ {10}/gmu, "");
 	assert.equal(lines, ["set -euo pipefail", "source scripts/env.sh"
 		, "npm run test:owned-javascript-receivers 2>&1 | tee build/owned-javascript-receivers.log"
-		, ...["tests 28", "pass 28", "fail 0", "cancelled 0", "skipped 0"].map(line => `rg '^# ${line}$' build/owned-javascript-receivers.log`)
+		, ...["tests 29", "pass 29", "fail 0", "cancelled 0", "skipped 0"].map(line => `rg '^# ${line}$' build/owned-javascript-receivers.log`)
 		, ...ownedJavaScriptReceiverReports.map(path => "test -s " + path)].join("\n"));
 	const upload = job.split("      - name: Preserve JavaScript receiver acceptance\n")[1];
 	assert.match(upload, /^ {8}if: always\(\)$/mu);
@@ -44,5 +44,5 @@ export const assertOwnedJavaScriptReceiverCi = (workflow, manifest) => {
 	const summary = workflow.split("  support-summary:\n")[1];
 	assert.match(summary, /^ {6}- owned-javascript-receivers$/mu);
 	assert.ok(summary.includes("        if: needs.owned-javascript-receivers.result != 'success'\n        run: exit 1\n"));
-	return { tests: 28, testFiles: 9, reports: 23, failurePropagated: true };
+	return { tests: 29, testFiles: 9, reports: 23, failurePropagated: true };
 };

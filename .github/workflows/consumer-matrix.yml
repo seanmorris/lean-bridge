@@ -665,8 +665,8 @@ jobs:
           set -euo pipefail
           source scripts/env.sh
           npm run test:owned-javascript-receivers 2>&1 | tee build/owned-javascript-receivers.log
-          rg '^# tests 28$' build/owned-javascript-receivers.log
-          rg '^# pass 28$' build/owned-javascript-receivers.log
+          rg '^# tests 29$' build/owned-javascript-receivers.log
+          rg '^# pass 29$' build/owned-javascript-receivers.log
           rg '^# fail 0$' build/owned-javascript-receivers.log
           rg '^# cancelled 0$' build/owned-javascript-receivers.log
           rg '^# skipped 0$' build/owned-javascript-receivers.log
