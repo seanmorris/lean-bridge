@@ -14,6 +14,7 @@ const targets = {
 	c: "69a46372abae75ca67ea0b7006ccb074de688fdb6929ebb8458c98be7a340f76"
 	, cpp: "0902156cb1c74c02cbaa94334a8e56bd2a67dff4065a11b806d1ec27e7941ce6"
 	, pypi: "be654668011bcea33f38b2c21066f79bfb6817b99b018d81e8f766ab3784b0e5"
+	, cpan: "a3387df26d7f6a9f1b4237becc4a9656bc9a613a779bca2164a8d9d507f4989a"
 };
 
 const checkPair = ({ report, receipt, builder }, match, identity, control) => {
@@ -102,6 +103,13 @@ for(const [target, digest] of Object.entries(targets))
 		assert.equal(result.matches.length, rows.length);
 		assert.equal(new Set(result.matches.map(m => m.candidate.candidateId)).size, 8);
 		assert.equal(controls.length, 8);
+		if(target === "cpan")
+			for(const name of new Set(rows.map(row => row.name)))
+			{
+				const installed = load("perl-" + name + "-evidence");
+				assert.equal(installed.length, 8);
+				for(const row of installed) assert.equal(row.xsInstallMode, "build-xs");
+			}
 	});
 
 	test(target + ": reject a changed receipt, missing build, or stale client", () => {
