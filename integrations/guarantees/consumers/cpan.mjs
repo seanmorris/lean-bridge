@@ -8,6 +8,7 @@ import { installCpanArchive } from "../../../src/release/cpan-install.mjs";
 import { readVerifiedPackageSetReceipt } from "../../../src/release/package-set-receipt.mjs";
 import { checkedRecordPerlConfigurations, probeCheckedRecordPerl } from "../../../tests/helpers/checked-record-perl-install.mjs";
 import { copiedCleanEnvironment, runCopied } from "../../../tests/helpers/copied-fixture-install.mjs";
+import { cpanXsMode } from "./cpan-xs.mjs";
 
 const interpreters = JSON.parse(process.env.LEAN_BRIDGE_PERLS);
 assert.equal(interpreters.length, checkedRecordPerlConfigurations.length);
@@ -196,6 +197,8 @@ for(const route of process.argv[3] && process.argv[3] !== "both" ? [process.argv
 		assert.equal(pkg.artifacts.length, 1);
 		return pkg.artifacts[0];
 	});
+	// The historical rejection audit must still use its prebuilt copies.
+	const mode = audit ? "prebuilt-only" : cpanXsMode(archives.map(item => join(release, item.path)));
 	const caller = await readFile(new URL(spec.client ?? name + ".pl", import.meta.url), "utf8");
 	const slots = spec[route];
 	for(const [index, perl] of interpreters.entries())
@@ -212,7 +215,7 @@ for(const route of process.argv[3] && process.argv[3] !== "both" ? [process.argv
 				, workingRoot: root
 				, prefix
 				, perl
-				, mode: "prebuilt-only"
+				, mode
 				, environment: {
 					HOME: root, PATH: "/usr/bin:/bin", TMPDIR: root
 					, LEAN_NUM_THREADS: "1"
@@ -253,7 +256,7 @@ for(const route of process.argv[3] && process.argv[3] !== "both" ? [process.argv
 				, podSha256: sha256(pod)
 				, callerSha256: sha256(caller)
 				, ...audit ? { audit: { tap, receiptSha256: result.receiptSha256 } }
-					: { receiptSha256: result.receiptSha256, bindingIrSha256 }
+					: { receiptSha256: result.receiptSha256, bindingIrSha256, xsInstallMode: mode }
 				, ...spec.result ? { result: tap } : { tapSha256: sha256(tap) }
 				, guideSha256: guide.map(code => sha256(code))
 				, output });

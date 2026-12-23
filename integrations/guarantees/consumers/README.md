@@ -1395,9 +1395,16 @@ node "$clients/build.mjs" "$out" cpan intervals
 node "$clients/cpan.mjs" "$out"
 ```
 
-The runner verifies both receipts, installs the runtime and component with
-`Makefile.PL` in prebuilt-only mode, and moves each installation before
-running the [caller](intervals.pl) and the [guide examples](../../../docs/consume/perl.md#check-an-interval-before-using-it).
+The runner verifies each receipt and checks both archives before installation.
+The locked builder ships the Perl adapter (XS) as source. Install Make,
+a C compiler, and the headers for each Perl to build the adapter. The Lean
+library is already compiled. When both archives include prebuilt adapters,
+the runner requires a compatible one and won’t compile a replacement.
+It rejects a pair that mixes the two formats.
+
+The runner moves each installation before running the [caller](intervals.pl)
+and the [guide examples](../../../docs/consume/perl.md#check-an-interval-before-using-it).
+Each new result records the installation mode in `xsInstallMode`.
 The installed help calls the first argument `value` in the ordinary package
 and `interval` in the reviewed package. Both report the same nested field
 when a row contains a reversed interval.

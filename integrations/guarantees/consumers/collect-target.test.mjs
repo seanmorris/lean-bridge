@@ -1,17 +1,42 @@
 /** @file A failed client must not hide unrelated examples on the same package target. */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { verifyPackageSetReceipt } from "../../../src/release/package-set-receipt.mjs";
+import { createDeterministicTarGzFromFiles } from "../../../src/release/deterministic-archive.mjs";
 import { sha256 } from "../../../src/capsule/node.mjs";
 import { copyPackageSetHandoff, createPackageSetHandoff } from "../../../tests/helpers/package-set.mjs";
 import { collectTarget } from "./collect-target.mjs";
+import { cpanXsMode } from "./cpan-xs.mjs";
 import { reconcileCollections, targets } from "./check-client-sets.mjs";
 import { families, inventoryInstalled, sourceFor } from "./installed-inventory.mjs";
 import { saveInventory } from "./save-inventory.mjs";
+
+test("CPAN clients compile source-only XS without letting prebuilt packages fall back", async t => {
+	const root = await mkdtemp(join(tmpdir(), "cpan-clients-"));
+	t.after(() => rm(root, { recursive: true, force: true }));
+	const pack = async (name, prebuilt, files = { "Component.xs": sha256("xs") }) => {
+		const path = join(root, name + ".tar.gz");
+		const bytes = Buffer.from(JSON.stringify({ schemaVersion: 1, ecosystem: "cpan", prebuilt, xs: "Component.xs", files }));
+		await writeFile(path, createDeterministicTarGzFromFiles({
+			files: [{ path: name + "/lean-bridge-package.json", mode: 0o644, bytes }]
+			, sourceDateEpoch: 1
+		}));
+		return path;
+	};
+	const source = await pack("source", []);
+	const prepared = await pack("prepared", [{ abiKey: "different-perl" }]);
+	assert.equal(cpanXsMode([source, source]), "build-xs");
+	assert.equal(cpanXsMode([prepared, prepared]), "prebuilt-only");
+	assert.throws(() => cpanXsMode([prepared, source]), /disagree/u);
+	const noFiles = await pack("empty", [], {});
+	assert.throws(() => cpanXsMode([source, noFiles]), assert.AssertionError);
+	const unknown = await pack("unknown", undefined);
+	assert.throws(() => cpanXsMode([source, unknown]), assert.AssertionError);
+});
 
 test("collect both JVM clients, isolate errors, and never overwrite another job", async t => {
 	const root = await mkdtemp(join(tmpdir(), "collect-clients-"));

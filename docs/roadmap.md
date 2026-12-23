@@ -297,6 +297,11 @@ checks what happens when a caller passes the wrong type, a value that
 breaks a Lean rule, or a ticket it no longer owns. We ran the same examples
 on threaded and unthreaded builds of Perl 5.36.3 and 5.38.2.
 
+For packages built in Docker or Nix, the [Perl installer](consume/perl.md)
+compiles only the adapter that connects Perl to the compiled Lean library.
+We’re checking those installations on the same four Perl configurations,
+separately from packages that include a precompiled adapter.
+
 The [Perl interval example](consume/perl.md#check-an-interval-before-using-it)
 shows how to find a rejected endpoint in a nested array and reuse checked
 inputs after editing the original data.
