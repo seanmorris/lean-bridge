@@ -64,8 +64,21 @@ const assertCoreQualityBudget = source => {
 		staticJob);
 	assert.ok(staticSparse, "Static analysis must declare its complete source roots");
 	assert.deepEqual(staticSparse[1].trim().split("\n").map(line => line.trim()), [
-		".github", "acceptance", "config", "containers", "demos", "nix"
-		, "notices", "patches", "poc", "schema", "scripts", "site", "src"
+		".github"
+		, "acceptance"
+		, "config"
+		, "containers"
+		, "demos"
+		, "integrations"
+		, "nix"
+		, "notices"
+		, "patches"
+		, "poc"
+		, "schema"
+		, "scripts"
+		, "site"
+		, "site-smgen"
+		, "src"
 		, "tests"
 	], "Static analysis must omit only the retained documentation payload tree");
 	assert.match(staticJob, /sparse-checkout-cone-mode: true/u);
@@ -81,8 +94,16 @@ const assertCoreQualityBudget = source => {
 	assert.match(typeSurfaceJob, /name: core-type-surface-\$\{\{ github\.sha \}\}/u);
 	const evidenceBaseline = [
 		"/*", "!/*/", "/.github/", "/acceptance/", "/config/"
-		, "/containers/", "/demos/", "/nix/", "/notices/", "/patches/"
-		, "/poc/", "/schema/", "/scripts/", "/site/", "/site-smgen/README.md"
+		, "/containers/"
+		, "/demos/"
+		, "/integrations/guarantees/"
+		, "/nix/"
+		, "/notices/"
+		, "/patches/"
+		, "/poc/", "/schema/", "/scripts/", "/site/"
+		, "/site-smgen/.smgen.yaml"
+		, "/site-smgen/README.md"
+		, "/site-smgen/templates/gallery.php"
 		, "/src/", "/tests/"
 		, "/docs/", "!/docs/evidence/*", "/docs/evidence/*.json"
 		, "/docs/evidence/*.md", "/docs/evidence/*.xml"
@@ -329,6 +350,10 @@ test("Core quality has bounded static, sharded contract, and aggregate gates", a
 		, source.replace("            tests\n", "            tests/helpers\n")
 		, source.replace("            src\n", "            docs/evidence\n")
 		, source.replace("            scripts\n", "")
+		, source.replace("            integrations\n", "")
+		, source.replace("            site-smgen\n", "")
+		, source.replaceAll("            /integrations/guarantees/\n", "")
+		, source.replaceAll("            /site-smgen/templates/gallery.php\n", "")
 		, source.replace("sparse-checkout-cone-mode: true", "sparse-checkout-cone-mode: false")
 		, source.replace("          sparse-checkout-cone-mode: false"
 			, "          sparse-checkout-cone-mode: true")
