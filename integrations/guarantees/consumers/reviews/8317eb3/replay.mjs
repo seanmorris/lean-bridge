@@ -8,6 +8,7 @@ import { families, inventoryTarget, sourceFor } from "../../installed-inventory.
 
 const revision = "8317eb30c2c191a180b4953e1c9198fc55fd2543";
 const engine = "8bd9ab4155343905248b09525b3f9d48b3cfbfcf9128d5353ceeabf806f7288b";
+const flakeLock = "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5";
 const read = path => JSON.parse(readFileSync(new URL(path, import.meta.url)));
 const hash = value => sha256(canonicalJson(value));
 const targets = {
@@ -65,11 +66,17 @@ const checkPair = ({ report, receipt, builder }, match, identity, control) => {
 	assert.equal(builder.mode, "isolated");
 	assert.deepEqual(builder.targets, [target]);
 	assert.equal(builder.definition.engineIdentitySha256, engine);
+	assert.equal(builder.definition.flakeLockSha256, flakeLock);
+	assert.deepEqual(builder.routes, [target === "php-wasm" ? "php-wasm" : "native-engine"]);
 	assert.equal(builder.packageSetReceipt.sha256, match.receiptSha256);
 	assert.deepEqual(builder.source, receipt.source);
 	assert.deepEqual(report.builds.map(build => build.name), ["A", "B"]);
+	assert.deepEqual(report.builds[0].phpWasmInputs, report.builds[1].phpWasmInputs);
 	for(const build of report.builds)
 	{
+		assert.equal(build.sharedRuntime, null);
+		if(target === "php-wasm") assert.match(build.phpWasmInputs.identity, /^[a-f0-9]{64}$/u);
+		else assert.equal(build.phpWasmInputs, null);
 		assert.equal(build.builder.mode, "isolated");
 		assert.equal(build.builder.transport, "docker");
 		assert.deepEqual(build.builder.outputs, builder.definition.outputs);
@@ -80,6 +87,7 @@ const checkPair = ({ report, receipt, builder }, match, identity, control) => {
 	const packages = receipt.packages.filter(pkg => pkg.target === target);
 	const component = packages.find(pkg => pkg.role === "component");
 	const profile = receipt.profiles.find(item => item.id === component.profile);
+	if(target === "php-native") assert.deepEqual(identity.compiled, profile);
 	assert.equal(profile.runtimeIdentity, match.runtimeIdentity);
 	assert.equal(profile.bindingIrSha256, match.bindingIrSha256);
 	assert.equal(identity.binding, match.bindingIrSha256);
