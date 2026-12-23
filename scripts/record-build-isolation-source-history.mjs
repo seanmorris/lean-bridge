@@ -6,7 +6,8 @@
  * Run on the committed branch tip with a clean tree. The ledger holds one transition per
  * modified path from the branch base to the tip, newest first. A path whose newest recorded
  * source differs from the base also gets the unrecorded base edit, so every chain stays
- * continuous. Added files, evidence, and the history module and its tests are not recorded.
+ * continuous. Added files, evidence, generated site Wasm, and the history module and its tests
+ * are not recorded. A binary already named in an earlier ledger must never be skipped.
  *
  * @file
  */
@@ -53,6 +54,13 @@ const paths = git("diff", "--diff-filter=M", "--name-only", baseline, release).s
 const updates = [], gaps = [];
 for(const path of paths)
 {
+	// The text ledger cannot reconstruct generated binaries. Their package
+	// records and the site checks cover the compiled bytes independently.
+	if(path.startsWith("site-smgen/constraints/bundle/") && path.endsWith(".wasm"))
+	{
+		assert.ok(!recorded.has(path), "Cannot omit a pinned binary: " + path);
+		continue;
+	}
 	updates.push(await gitSourceHistoryTransition(path, baseline, release));
 	const newest = recorded.get(path);
 	if(!newest || newest.currentSha256 === blobSha256(baseline, path)) continue;
