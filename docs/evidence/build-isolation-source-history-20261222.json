@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "0c72f62faeb2e74e8426e1ed3c086e07b0801b20",
+  "release": "319f4922d9901b5922d999b633bb512d4936724d",
   "schemaVersion": 1,
   "updates": [
     {
@@ -1119,7 +1119,7 @@
       "previousSha256": "fda19ac0a6f3f1998ee4010fb4bf1dca114375392194a166b86aeae9cb1cb9cc"
     },
     {
-      "currentSha256": "a78151f0e39cc59ba7cef7f7cce27e52ddf9c65ded3fa876904979c890983795",
+      "currentSha256": "2956e93ec74a2182cd31bc08c9ceb88451b04a1fa2d793ca8942b54a7c903739",
       "edits": [
         {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
@@ -4830,6 +4830,26 @@
           "current": "          \"sha256\": \"c74c18dcad1a70d756dd1e7706691e3a4aa46e5566332e491cc2d0265b5358be\"\n",
           "previous": "          \"sha256\": \"024ca955c0ab1be34538d219832259e23d8bd45d54c951d68bb243031497df07\"\n",
           "start": 10340778
+        },
+        {
+          "current": "          \"sha256\": \"85c92dcd25c43980aa902923169f2d3dbfa96d8d7f82c0ffe7f5697162932002\"\n",
+          "previous": "          \"sha256\": \"caed48b3a7f02b32bb70d2187e605b0799b2cacb492ed97578c99c80a83c9683\"\n",
+          "start": 10811345
+        },
+        {
+          "current": "          \"sha256\": \"85c92dcd25c43980aa902923169f2d3dbfa96d8d7f82c0ffe7f5697162932002\"\n",
+          "previous": "          \"sha256\": \"caed48b3a7f02b32bb70d2187e605b0799b2cacb492ed97578c99c80a83c9683\"\n",
+          "start": 10951554
+        },
+        {
+          "current": "          \"sha256\": \"85c92dcd25c43980aa902923169f2d3dbfa96d8d7f82c0ffe7f5697162932002\"\n",
+          "previous": "          \"sha256\": \"caed48b3a7f02b32bb70d2187e605b0799b2cacb492ed97578c99c80a83c9683\"\n",
+          "start": 11092113
+        },
+        {
+          "current": "          \"sha256\": \"85c92dcd25c43980aa902923169f2d3dbfa96d8d7f82c0ffe7f5697162932002\"\n",
+          "previous": "          \"sha256\": \"caed48b3a7f02b32bb70d2187e605b0799b2cacb492ed97578c99c80a83c9683\"\n",
+          "start": 11232784
         },
         {
           "current": "          \"sha256\": \"cf9a39c2d6028cede9fa6d7fd9e19846a006283e6e37a97055083bce5447729c\"\n",
@@ -8842,6 +8862,23 @@
       "previousSha256": "d13b3beaec4f546bb579d6c1179aceb6a12f36f5ca1e79ff1c128152f65eb253"
     },
     {
+      "currentSha256": "22dbf77f1d9c8ab494fed4cd90754ccc958d7193fcd6a4b0620d0b5e87d7813e",
+      "edits": [
+        {
+          "current": "import { nativeLayoutRecords } from \"./sdk-fixture-layout.mjs\";\n",
+          "previous": "",
+          "start": 168
+        },
+        {
+          "current": "\t\t\t...nativeLayoutRecords(original(producerCommit, \"src/release/native-c-family.mjs\"), files, packaged),\n",
+          "previous": "",
+          "start": 15034
+        }
+      ],
+      "path": "tests/helpers/inherited-checked-record-native-report.mjs",
+      "previousSha256": "8b9884d2e09f7b6f615bc05bade3f29343f05d2ebdb4ad285f65d227dc69c263"
+    },
+    {
       "currentSha256": "d3032638202d6e78784fc3d7fdf9e3d986b2e8bd4d808fa1498464b4cc918c70",
       "edits": [
         {
@@ -9008,6 +9045,23 @@
       "previousSha256": "30c60e6b4211e809e89555026c1763be96419a74db355562331ef18bb736adb6"
     },
     {
+      "currentSha256": "f326070604217c97a247196ae16c07322619684ebd7887198f09c45766895c46",
+      "edits": [
+        {
+          "current": "import { nativeLayoutRecords } from \"./sdk-fixture-layout.mjs\";\n",
+          "previous": "",
+          "start": 130
+        },
+        {
+          "current": "\t\t\t...nativeLayoutRecords(original(producerCommit, \"src/release/native-c-family.mjs\"), files, packaged),\n",
+          "previous": "",
+          "start": 23257
+        }
+      ],
+      "path": "tests/helpers/mutual-checked-record-native-report.mjs",
+      "previousSha256": "d3fb28e8c55fb810cc75742ed4700886ea2ac095993e083923cf30defebb20dc"
+    },
+    {
       "currentSha256": "024395ecec53eaf3a4643ebadc4db6c3b153d5e581b4bf3efa9dc5c7d8e68a1f",
       "edits": [
         {
@@ -9092,6 +9146,23 @@
       ],
       "path": "tests/helpers/nested-checked-record-jvm-caller-tests.mjs",
       "previousSha256": "bb7c127a5dca823823df763d717f2d1e6a270e0e1c98b1362a5183158aa2139f"
+    },
+    {
+      "currentSha256": "85c92dcd25c43980aa902923169f2d3dbfa96d8d7f82c0ffe7f5697162932002",
+      "edits": [
+        {
+          "current": "import { nativeLayoutRecords } from \"./sdk-fixture-layout.mjs\";\n",
+          "previous": "",
+          "start": 165
+        },
+        {
+          "current": "\t\t\t...nativeLayoutRecords(original(producerCommit, \"src/release/native-c-family.mjs\"), files, packaged),\n",
+          "previous": "",
+          "start": 14894
+        }
+      ],
+      "path": "tests/helpers/nested-checked-record-native-report.mjs",
+      "previousSha256": "caed48b3a7f02b32bb70d2187e605b0799b2cacb492ed97578c99c80a83c9683"
     },
     {
       "currentSha256": "4a40d41b0ade49f067237447dcf35488a1a2bc7a1cc3c51cc28de3bde09cad0d",
@@ -9187,6 +9258,23 @@
       ],
       "path": "tests/helpers/nominal-primitive-subtype-jvm-caller-tests.mjs",
       "previousSha256": "9b1a3c81a2e9d4171277a48440d8607d5ada1958b3a2ad971119e490009f1121"
+    },
+    {
+      "currentSha256": "7974386afb98b5e0ce37e8e7dc2bd043e64fa226ba1efb786ffdf3e6804d197f",
+      "edits": [
+        {
+          "current": "import { nativeLayoutRecords } from \"./sdk-fixture-layout.mjs\";\n",
+          "previous": "",
+          "start": 144
+        },
+        {
+          "current": "\t\t\t...nativeLayoutRecords(nominalPrimitiveSubtypeNativeOriginal(producerCommit, \"src/release/native-c-family.mjs\"), files, packaged),\n",
+          "previous": "",
+          "start": 5578
+        }
+      ],
+      "path": "tests/helpers/nominal-primitive-subtype-native-package-records.mjs",
+      "previousSha256": "48d90db770341e0192b26dfb604c6c138b7879783eba3859b4a7f77a7fa5fd64"
     },
     {
       "currentSha256": "f0bb2b9413b8336907f7e4275dcaf42b8dc465d757ac857f8c24d87fea584bfa",
@@ -10115,6 +10203,18 @@
       "previousSha256": "b1b9f90339fb281ff8767f3711ec3a9c1fefdd770c9110d400fcc961d2a74b75"
     },
     {
+      "currentSha256": "40f9650e5aa87b88977ae5d40bbbb938fa610b14d1d50a1066e1beb99f9292c7",
+      "edits": [
+        {
+          "current": "/**\n * Check the SDK layout against the frozen producer, not the possibly incomplete\n * package manifest. Older C-family packagers emitted the rpath inline.\n *\n * @param producer - Original native-c-family.mjs bytes.\n * @param files - Unpacked archive members.\n * @param packaged - Verified SDK manifest.\n */\nexport function nativeLayoutRecords(producer, files, packaged)\n{\n\tconst current = producer.includes(\"./linux-sdk-layout.mjs\");\n\tassert.equal(files.has(member), current, member);\n\tassert.equal(Object.hasOwn(packaged.files, member), current, member);\n\tif(!current) return {};\n\n\tconst option = sdkFixtureOption(packaged.files, \"${libdir}\");\n\tconst pc = files.get(\"lib/pkgconfig/\" + packaged.pkgConfig + \".pc\").toString();\n\tconst cmake = packaged.cmakePackage;\n\tconst config = files.get(\"lib/cmake/\" + cmake + \"/\" + cmake + \"Config.cmake\").toString();\n\tconst flags = pc.split(\"\\n\").filter(line => line.startsWith(\"Libs:\"));\n\tassert.equal(flags.length, 1);\n\tconst links = flags[0].split(/\\s+/u).slice(1);\n\tassert.deepEqual(links.filter(flag => !flag.startsWith(\"-l\")), [\"-L${libdir}\", option]);\n\tassert.deepEqual(config.split(\"\\n\").map(line => line.trim()).filter(line => line.startsWith(\"INTERFACE_LINK_OPTIONS\"))\n\t\t, ['INTERFACE_LINK_OPTIONS \"@${_LB_PREFIX}/' + member + '\"']);\n\tassert.deepEqual(files.get(member), Buffer.from(body));\n\treturn { [member]: packaged.files[member] };\n}\n\n",
+          "previous": "",
+          "start": 365
+        }
+      ],
+      "path": "tests/helpers/sdk-fixture-layout.mjs",
+      "previousSha256": "8b8c021d58fa20614df8e43874a577d92522a0dcb99295a040f149dc31a396f3"
+    },
+    {
       "currentSha256": "6263c05fdee39bf1fce89fa7297487626a43bfd190b128b91ab4ba6bcc4c63ed",
       "edits": [
         {
@@ -10417,6 +10517,23 @@
       ],
       "path": "tests/lean-author-documentation.test.mjs",
       "previousSha256": "8afa2cff534e1463dc442de14f7348149abbf6374ff35db4b40d3e353dcef558"
+    },
+    {
+      "currentSha256": "a477f72ed7196941ca650b2f7f6c9dc72af23f96a73fdf56151e1a63a22c9113",
+      "edits": [
+        {
+          "current": "import { nativeLayoutRecords, sdkFixtureOption, withFixtureRpath } from \"./helpers/sdk-fixture-layout.mjs\";\n",
+          "previous": "import { sdkFixtureOption, withFixtureRpath } from \"./helpers/sdk-fixture-layout.mjs\";\n",
+          "start": 572
+        },
+        {
+          "current": "test(\"native reports require the producer's layout file and both discovery references\", () => {\n\tconst current = Buffer.from('import { sdkLayoutFile } from \"./linux-sdk-layout.mjs\";');\n\tconst legacy = Buffer.from(\"Libs: -L${libdir} -Wl,-rpath,${libdir}\");\n\tconst receipt = { pkgConfig: \"sample\", cmakePackage: \"Sample\", files: {} };\n\tconst files = new Map();\n\tconst verify = producer => nativeLayoutRecords(producer, files, receipt);\n\tassert.deepEqual(verify(legacy), {});\n\tassert.throws(() => verify(current), /lean-bridge-bin-layout/u);\n\n\tconst pc = \"lib/pkgconfig/sample.pc\", cmake = \"lib/cmake/Sample/SampleConfig.cmake\";\n\tfiles.set(pc, Buffer.from(\"Libs: -L${libdir} \" + sdkPkgConfigOption + \" -lsample\"));\n\tfiles.set(cmake, Buffer.from(sdkCmakeLinkProperty(\"${_LB_PREFIX}\")));\n\tfiles.set(sdkLayoutFile, Buffer.from(sdkLayoutContents));\n\treceipt.files[sdkLayoutFile] = { bytes: Buffer.byteLength(sdkLayoutContents), sha256: sha256(sdkLayoutContents) };\n\tassert.deepEqual(verify(current), receipt.files);\n\tassert.throws(() => verify(legacy), /lean-bridge-bin-layout/u);\n\tfor(const [path, token] of [[pc, \"-L${libdir}\"], [pc, sdkPkgConfigOption], [cmake, sdkLayoutFile], [sdkLayoutFile, \"$ORIGIN\"]])\n\t{\n\t\tconst bytes = files.get(path);\n\t\tfiles.set(path, Buffer.from(bytes.toString().replace(token, \"wrong\")));\n\t\tassert.throws(() => verify(current), assert.AssertionError, path);\n\t\tfiles.set(path, bytes);\n\t}\n});\n\n",
+          "previous": "",
+          "start": 5852
+        }
+      ],
+      "path": "tests/linux-sdk-layout.test.mjs",
+      "previousSha256": "06f92a7d499c1dc455db27b611f52f7b78bf361df980c366cf876600d5efa9c1"
     },
     {
       "currentSha256": "85f042e810d7c7712d4d93d17d4efff5215ad4a11715ec2cbcbca8b8c55b38c6",
