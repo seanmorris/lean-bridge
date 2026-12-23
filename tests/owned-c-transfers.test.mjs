@@ -55,8 +55,9 @@ test("C checks take owner values while real transfers take owner slots", () => {
 	assert.equal(generateOwnedCValues(ir, checked).header, legacy.header);
 	const bundle = ir.declarations.find(d => d.name === "bundle");
 	bundle.source.extensions["lean-lang.org/parameter-names"] = ["first", "session", "first_owner", "items", "payload"];
-	assert.equal(generateOwnedCValues(ir, options).header, legacy.header);
+	assert.equal(generateOwnedCValues(ir, { ...options, inputChecks: false }).header, legacy.header);
 	const { header, checks } = generateOwnedCValues(ir, checked);
+	assert.equal(generateOwnedCValues(ir, options).header, header);
 	assert.deepEqual([...checks], ["owned_aggregates_bundle"]);
 	assert.match(header, /bundle_check\(.*\*first_owner, .*session_input, .*\*first_owner_input_owner,/u);
 	assert.match(header, /bundle\(.*\*\*first_owner, .*session_input, .*\*\*first_owner_input_owner,/u);
