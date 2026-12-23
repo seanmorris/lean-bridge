@@ -159,7 +159,9 @@ jobs:
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v6
         with:
-          node-version: 22
+          # The selected revision may predate config/npm-packing.node-version.
+          # Match the 8317eb3 npm producer without pinning the other targets.
+          node-version: ${{ matrix.target == 'npm' && '22.23.5' || '22' }}
           cache: npm
       - name: Check the candidate and prepare build dependencies
         run: |
