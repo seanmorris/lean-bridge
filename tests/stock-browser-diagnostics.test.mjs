@@ -90,8 +90,13 @@ test("Firefox's legacy WASM compiler warning requires the actual runtime respons
 		guard.assertClean(assets);
 	};
 	check();
+	const patched={status: 200,sha256: "4d35d3099e6a1381848c7b5416a46b8b643613c6e18f8343a506661df8fc22dc"};
+	check({assets: [patched]});
 	for(const change of [
 		{engine: "webkit"},{engine: "chromium"},{assets: []}
+		, {assets: [{...patched,status: 404}]}
+		, {assets: [{...patched,sha256: patched.sha256.slice(0,-1)+"0"}]}
+		, {assets: [patched],url: "http://local/app.js"}
 		, {assets: [{...asset,status: 404}]}
 		, {assets: [{...asset,sha256: "0".repeat(64)}]}
 		, {url: "http://local/app.js"},{lineNumber: 1},{columnNumber: 2}
