@@ -526,22 +526,45 @@ test("every npm effects profile, npm or PHP-Wasm, returns its release through th
   }
 });
 
-test("every engine builds from the Lake snapshot its request pins", async () => {
-  // A combined set compares each member's recorded snapshot with the front door's capture, so an
-  // engine that verified the snapshot but built without it fails multi-profile agreement.
+test("every engine builds from the Lake capture its request pins", async () => {
+  // The front door stages the pinned capture beside the request. An engine that recaptured the
+  // checkout it was given would fail on a clean checkout without dependency caches. A combined set
+  // compares each member's recorded snapshot with the front door's capture, so an engine that
+  // verified the capture but built without it fails multi-profile agreement.
   const builds = [
     ["scripts/run-perl-engine.mjs", "buildNativeProject({"]
     , ["scripts/run-php-wasm-engine.mjs", "buildPhpWasmProject({"]
     , ["scripts/run-npm-effects-engine.mjs", "buildJavaScriptIOProject({"]
   ];
+  const opened = /openStagedLakeCapture\(\{\s*requestPath: flags\.get\("--request"\)\s*, expectedSha256: request\.lakeSnapshotSha256\s*, componentRoot: flags\.get\("--component"\)\s*\}\)/u;
   for(const [script, call] of builds)
   {
     const source = await readFile(script, "utf8");
-    assert.match(source, /snapshot\.sha256 !== request\.lakeSnapshotSha256/u, `${script} checks the pinned snapshot`);
+    assert.match(source, opened, `${script} opens the capture the request pins`);
+    assert.doesNotMatch(source, /prepareLakeDependencySnapshot/u, `${script} does not recapture the checkout it was given`);
     const start = source.lastIndexOf(call);
     const argumentsText = source.slice(start, source.indexOf("})", start));
-    assert.ok(start >= 0 && argumentsText.includes("lakeSnapshot"), `${script} builds from it`);
+    assert.ok(start >= 0 && argumentsText.includes("lakeSnapshot") && /\bprojectRoot\b/u.test(argumentsText), `${script} builds the capture's project from it`);
   }
+});
+
+test("a build handed a caller's capture rechecks only the root files of its checkout", async () => {
+  // The reproducibility gate builds clean checkouts from one capture of the author's tree. They
+  // have no dependency caches, so a builder that was handed the capture compares the root files
+  // and leaves the full recheck to whoever captured the tree. A builder that captured the tree
+  // itself still rechecks all of it.
+  const recheck = "await (lakeSnapshot ? verifyLakeSnapshotProject : verifyLakeSnapshotSourceTree)({ snapshot: intent.lakeSnapshot, projectRoot: project, signal });";
+  for(const file of ["src/build/multi-profile-project.mjs", "src/build/javascript-wasm-owned-project.mjs"])
+  {
+    const source = await readFile(file, "utf8");
+    assert.equal(source.split(recheck).length, 2, `${file} selects the recheck by who captured the tree`);
+    assert.equal(source.split("verifyLakeSnapshotSourceTree({").length, 1, `${file} has no unconditional full recheck`);
+  }
+  const frontDoor = await readFile("src/build/canonical-build.mjs", "utf8");
+  assert.match(frontDoor, /if\(authorized\) await verifyLakeSnapshotProject\(\{ snapshot: authorized, projectRoot: root, signal \}\);\n\tconst lakeSnapshot = authorized \?\? await prepareLakeDependencySnapshot\(/u);
+  // Each locked engine and each member of a combined set receives the caller's capture.
+  assert.equal(frontDoor.split("\t\t, lakeSnapshot\n\t\t, kind: \"lean-bridge-").length, 4);
+  assert.equal(frontDoor.split("lakeSnapshot: options.lakeSnapshot").length, 3);
 });
 
 test("a test run that requires a declared backend refuses a build that declares none", () => {
@@ -678,6 +701,12 @@ test("Python and CPAN packages build in the locked native engine with a pinned r
       {
         const requestPath = request.args[request.args.indexOf("--request") + 1];
         calls.at(-1).request = JSON.parse(await readFile(requestPath, "utf8"));
+        const capture = join(dirname(requestPath), "lake");
+        calls.at(-1).staged = {
+          directory: dirname(requestPath)
+          , captureSha256: sha256(await readFile(join(capture, "lake-dependency-snapshot.json")))
+          , source: await readFile(join(capture, "root/OnboardingSmall.lean"), "utf8")
+        };
         throw Object.assign(new Error("engine stopped by the test"), { code: "test-stop" });
       }
       if(!available.includes(request.command)) throw unavailable(request.command);
@@ -694,6 +723,11 @@ test("Python and CPAN packages build in the locked native engine with a pinned r
     assert.match(run.request.sourceTreeSha256, /^[a-f0-9]{64}$/u);
     assert.match(run.request.lakeSnapshotSha256, /^[a-f0-9]{64}$/u);
     assert.equal(run.args[run.args.indexOf("--component") + 1], project);
+    // The pinned capture is staged beside the request, outside the project it was taken from.
+    assert.equal(run.staged.captureSha256, run.request.lakeSnapshotSha256, "the staged capture is the one the request pins");
+    assert.equal(run.staged.source, await readFile(join(project, "OnboardingSmall.lean"), "utf8"));
+    assert.ok(relative(project, run.staged.directory).startsWith(".."), "the request and capture are staged outside the project");
+    await assert.rejects(access(run.staged.directory, constants.F_OK), error => error.code === "ENOENT", "the staged request and capture are removed");
     await assert.rejects(access(output, constants.F_OK), error => error.code === "ENOENT");
     assert.deepEqual((await readdir(scratch)).sort(), ["project"], "the engine's work directory is removed");
 
@@ -714,6 +748,21 @@ test("Python and CPAN packages build in the locked native engine with a pinned r
     assert.deepEqual(docker.args.slice(-2), [image, "component"]);
     assert.ok(docker.args.some(argument => argument.endsWith(",target=/workspace/component,readonly")), "the source is mounted read-only");
     assert.equal(calls.some(call => call.args.includes("--project")), false, "nothing ran outside the engine");
+    // Docker has to see the staged request and capture, so they honor the staging root.
+    calls.length = 0;
+    const stagingRoot = join(scratch, "docker-staging");
+    await mkdir(stagingRoot);
+    await assert.rejects(buildCanonicalProject({ ...dockerOnly, environment: { ...dockerOnly.environment, LEAN_BRIDGE_DOCKER_STAGING_ROOT: stagingRoot } }));
+    const staged = calls.find(call => call.command === "docker" && call.args[0] === "run")
+      .args.find(argument => argument.endsWith(",target=/workspace/request,readonly"));
+    assert.ok(/source=([^,]+)/u.exec(staged)[1].startsWith(`${await realpath(stagingRoot)}/.lean-bridge-locked-request-`), "the request mount comes from the staging root");
+    assert.deepEqual(await readdir(stagingRoot), [], "the staged request is removed");
+    await rm(stagingRoot, { recursive: true });
+    // A staging root inside the project is refused: a capture is never written into its own source.
+    await mkdir(join(project, "staging"));
+    await assert.rejects(buildCanonicalProject({ ...dockerOnly, environment: { ...dockerOnly.environment, LEAN_BRIDGE_DOCKER_STAGING_ROOT: join(project, "staging") } })
+      , error => error.code === "invalid-output-root");
+    await rm(join(project, "staging"), { recursive: true });
     // Once the engine has started, a failure is final: with Nix also available, nothing runs
     // after the failed Docker build, neither Nix nor a host compiler, and no output appears.
     // With Nix present, Docker first copies the engine closure into a host cache, as real Nix does.

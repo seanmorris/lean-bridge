@@ -16,7 +16,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readExportConfiguration } from "../src/analyze/export-configuration.mjs";
 import { inspectLeanProject } from "../src/analyze/lean-project.mjs";
-import { prepareLakeDependencySnapshot } from "../src/build/lake-dependency-snapshot.mjs";
+import { openStagedLakeCapture } from "../src/build/lake-dependency-snapshot.mjs";
 import { processBuildRunner } from "../src/build/process-runner.mjs";
 import { buildJavaScriptIOProject } from "../src/build/javascript-wasm-io-project.mjs";
 import { resolveBuildPolicy } from "../src/build/canonical-build.mjs";
@@ -68,12 +68,16 @@ for(const [name, expected] of [["main.mjs", request.runtime.mainModuleSha256], [
 	if(createHash("sha256").update(await readFile(join(runtimeRoot, name))).digest("hex") !== expected)
 		throw new Error(`The staged shared runtime ${name} differs from the one the build request pinned`);
 
-const projectRoot = resolve(flags.get("--component"));
-// Build only the source the front door pinned: the read-only copy must hash the same here.
+// Build only the source the front door pinned. It staged that capture beside the request, with
+// every locked dependency, so a clean checkout without `.lake` builds the same bytes. The checkout
+// given as the component must hold the captured root files.
+const { snapshot, projectRoot } = await openStagedLakeCapture({
+	requestPath: flags.get("--request")
+	, expectedSha256: request.lakeSnapshotSha256
+	, componentRoot: flags.get("--component")
+});
 const inventory = await inspectLeanProject(projectRoot);
-const snapshot = await prepareLakeDependencySnapshot({ projectRoot, includeProject: true, allowMissingLock: true });
-if(inventory.configurationRecord.sha256 !== request.configurationSha256 || inventory.sourceTreeSha256 !== request.sourceTreeSha256
-	|| snapshot.sha256 !== request.lakeSnapshotSha256)
+if(inventory.configurationRecord.sha256 !== request.configurationSha256 || inventory.sourceTreeSha256 !== request.sourceTreeSha256)
 	throw new Error("The source given to the npm effects engine differs from the source the build request pinned");
 const record = await readExportConfiguration(projectRoot);
 if(record.sha256 !== request.configurationSha256) throw new Error("The export configuration changed after the request was checked");

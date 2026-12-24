@@ -13,7 +13,7 @@ import { buildNativeProject, supportsNativeCallbackRefinementTargets, supportsNa
 import { createCompiledNativeModel } from "./native-graph-model.mjs";
 import { verifyNativeFiles } from "./native-artifacts.mjs";
 import { prepareLakeEntryIntent } from "./lake-entry-intent.mjs";
-import { verifyLakeSnapshotSourceTree } from "./lake-dependency-snapshot.mjs";
+import { verifyLakeSnapshotProject, verifyLakeSnapshotSourceTree } from "./lake-dependency-snapshot.mjs";
 import { validateComponentBuildPlan } from "./component-plan.mjs";
 import { buildComponentNpmPackages } from "../release/component-npm-package.mjs";
 import { verifyComponentPackageReceipt } from "../release/component-package-receipt.mjs";
@@ -252,7 +252,10 @@ export const buildMultiProfileProject = async ({
 			, policies: { sourceReadOnly: true, profilesCompiledOnce: true
 				, componentBinariesRebuiltByProjection: false }
 		};
-		await verifyLakeSnapshotSourceTree({ snapshot: intent.lakeSnapshot, projectRoot: project, signal });
+		// Whoever captured the tree rechecks all of it. A caller's capture, such as the reproducibility
+		// gate's, comes with a clean checkout that has no dependency caches: its root files are compared
+		// here and the caller rechecks the tree it captured.
+		await (lakeSnapshot ? verifyLakeSnapshotProject : verifyLakeSnapshotSourceTree)({ snapshot: intent.lakeSnapshot, projectRoot: project, signal });
 		if((await readExportConfiguration(project, { signal })).sha256 !== record.sha256)
 			fail("Export configuration changed during the multi-profile build");
 		await writeFile(join(staging, "multi-profile-release.json"), canonicalJson(manifest), { flag: "wx" });
