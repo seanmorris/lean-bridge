@@ -1,6 +1,7 @@
 /* Sections added to a demo that packages a third-party Lean library. */
 .demo-page .library-limits { margin: 56px 0 0; padding: 44px 0 0; border-top: 1px solid var(--frame-line); }
-.demo-page .library-limits dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; margin: 0; }
+.demo-page .library-limits dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; margin: 0; }
+.demo-page .library-limits code { color: var(--frame-ink); font-family: var(--frame-mono); }
 .demo-page .library-limits dl > div { padding: 14px 0; border-top: 1px solid var(--frame-line); }
 .demo-page .library-limits dt { margin: 0 0 4px; color: var(--frame-ink); font-size: 15px; font-weight: 650; }
 .demo-page .library-limits dd { max-width: 62ch; margin: 0; color: var(--frame-muted); font-size: 14px; line-height: 1.6; }

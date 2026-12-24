@@ -400,6 +400,9 @@ try
 			if(!packageAdapter || slug === 'lean-dijkstra' || slug === 'lean-topological-sort') await checkLab(page, slug);
 			if(library)
 			{
+				const record = new URL('../demos/' + slug + '/runtime/package-info.json', import.meta.url);
+				const { name } = JSON.parse(await readFile(record, 'utf8'));
+				assert.equal(await page.locator('#use-it [data-package-name]').innerText(), name, slug);
 				// A library's theorem is quoted from upstream at the pinned commit. The page has no audit to wait for.
 				const proof = page.locator('.library-proof');
 				await proof.scrollIntoViewIfNeeded();

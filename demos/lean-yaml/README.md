@@ -89,7 +89,7 @@ Lean 4.32.2 ends the list that `String.toList` returns with an allocated object 
 ## What is not covered
 
 - **`normalize` can change types.** The 0.6.0 dumper chooses quotes from the text alone: `true`, `false`, `null`, and `~` come back quoted, and a quoted number comes back unquoted. The read-back check compares text, not types. `parse` is not affected.
-- **No proof is compiled.** The 18 modules hold no proof module. Upstream's `universal_roundtrip` (`L4YAML/Proofs/Output/EmitterScannability.lean`, line 1553) is about the parser and the canonical emitter this package calls. Its import closure reaches `L4YAML.Surface.Node`, which needs the Lean compiler, so it cannot be staged for the browser. It has not been built here.
+- **The scanner and the writer have separate proofs.** Lean checks the [wrapper’s scanner proofs](#a-scanner-loop-proved-equal-to-l4yamls) during the build. L4YAML’s `universal_roundtrip` theorem covers the canonical writer and parser. This build does not check that upstream theorem: its imports include `L4YAML.Surface.Node`, which requires the Lean compiler.
 - **A local build.** The package came from Lean Bridge's local test engine. It is not an isolated release build and has no reproducibility record.
 
 ## Checks
@@ -98,7 +98,7 @@ Lean 4.32.2 ends the list that `String.toList` returns with an allocated object 
 node --test demos/lean-yaml/test.mjs
 ```
 
-[expected.json](expected.json) holds what the wrapper returned natively (Lean 4.32.2) on unmodified L4YAML 0.6.0 with the two carried dumper fixes, for 24 documents: this page's 11 samples, the adoption guide's ten documents in [scenario.mjs](scenario.mjs), and three documents of tags and scalar types. The test compares all three functions on each, 72 results in all.
+[expected.json](expected.json) holds what the wrapper returned natively (Lean 4.32.2) using L4YAML 0.6.0 with the same two writer fixes. The 24 documents include this page's 11 samples, the adoption guide's ten documents in [scenario.mjs](scenario.mjs), and three documents of tags and scalar types. The test compares all three functions on each, 72 results in all.
 
 The package returns all 72 exactly. That includes the float `6.02e23`. The second build read it one unit in the last place low, as 6.019999999999999e+23, because it multiplied where upstream calls `Float.pow`. The test pins upstream's bits for that number. It also checks each limit at and just past its value.
 

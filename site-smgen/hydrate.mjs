@@ -21,7 +21,7 @@ loadWorkbench(element.dataset.workbench).then(({ default: Workbench }) => {
 	const sources = {
 		files: proof ? { [proof]: text('#proof-code') } : {}
 		, facts: {
-			name: text('.usage-heading code')
+			name: text('#use-it [data-package-name]')
 			, receipt: text('.usage-receipt code')
 			, example: text('[aria-label="Example caller"]')
 			, types: text('[aria-label="All generated TypeScript declarations"]')

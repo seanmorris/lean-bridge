@@ -47,7 +47,7 @@ test("the wrapper carries its equality proofs, with nothing assumed", async () =
 	assert.ok(!/\bsorry\b|\baxiom\b|\bunsafe\b|\bpartial\b|implemented_by|extern/u.test(wrapper));
 });
 
-test("the package returns what the original Lean functions returned for 24 documents", async () => {
+test("the package matches the native wrapper on 24 documents", async () => {
 	const expected = JSON.parse(await read("./expected.json"));
 	const inputs = [
 		...samples.flatMap(group => group.items.map(([, input]) => input))
@@ -57,7 +57,7 @@ test("the package returns what the original Lean functions returned for 24 docum
 	assert.deepEqual(expected.slice(0, inputs.length).map(row => row.input), inputs);
 	assert.equal(inputs.length, 21);
 	assert.equal(expected.length, 24);
-	// expected.json holds what unmodified L4YAML returned natively. Floats are compared by their bits.
+	// The native wrapper uses the same two writer fixes. Compare floats by their bits.
 	for(const row of expected)
 	{
 		assert.deepEqual(text(normalize(row.input)), row.normalize, JSON.stringify(row.input));
@@ -231,21 +231,25 @@ test("the example on the page runs against the package and prints what its comme
 	const specifier = JSON.stringify(record.name);
 	assert.equal(source.split(specifier).length, 2);
 	const printed = [];
+	let example;
 	const log = console.log;
 	console.log = (...values) => printed.push(values.join(" "));
 	try
 	{
 		const loader = JSON.stringify(new URL("runtime.mjs", import.meta.url).href);
-		await import("data:text/javascript," + encodeURIComponent(source.replace(specifier, loader)));
+		example = await import("data:text/javascript," + encodeURIComponent(source.replace(specifier, loader)));
 	}
 	finally
 	{
 		console.log = log;
 	}
-	assert.deepEqual(printed, [
-		"name is a str, port is a str, retries is a int, tags is a seq"
-		, "name: bridge\nport: 8080\nretries: 3\ntags: [lean, yaml]"
-	]);
+	assert.deepEqual(printed, ["Port: 8080"]);
+	assert.equal(example.readPort('port: "08080"'), "08080");
+	assert.throws(() => example.readPort("port: 8080"), /Quote the port/u);
+	assert.throws(() => example.readPort("retries: 3"), /exactly once/u);
+	assert.throws(() => example.readPort('port: "80"\nport: "81"'), /exactly once/u);
+	assert.throws(() => example.readPort('port: "80"\n---\nport: "81"'), /one settings document/u);
+	assert.throws(() => example.readPort("port: [80"), /unterminated/u);
 	for(const line of printed.join("\n").split("\n")) assert.ok(source.includes("// " + line + "\n"), line);
 });
 

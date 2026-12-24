@@ -1,11 +1,10 @@
 /**
- * Sections for a demo that packages a third-party Lean library: what the package
- * leaves out, and an upstream theorem, with whether this build compiled it.
+ * Usage notes and proof details for a demo that packages a third-party Lean library.
  *
  * @file
  */
 
-import { useMemo } from "react";
+import { useMemo, type ReactNode } from "react";
 import { highlightSource } from "../../../demos/shared/proof-services.mjs";
 import { assetHref } from "../urls";
 import { demoBySlug } from "./DemoIntro";
@@ -32,8 +31,10 @@ export interface LibraryDetails
 	buildNote: string;
 	/** Upstream modules compiled into the package. */
 	modules: number;
-	/** Each limit as a short name and one or two sentences. */
-	limits: ReadonlyArray<readonly [string, string]>;
+	/** Which operation to use for a common application task. */
+	usage: ReactNode;
+	/** Practical constraints on the inputs and results. */
+	limits: ReadonlyArray<readonly [string, ReactNode]>;
 	/** Guide that carries the build steps and the comparison, when another page does. */
 	guide?: string;
 	/** Name of the upstream theorem. */
@@ -62,7 +63,7 @@ function upstream(slug: string, source: LibrarySource)
 }
 
 /**
- * State what the package leaves out before the reader copies the call.
+ * Explain how to use the package before the reader copies the call.
  *
  * @param root0 Component properties.
  * @param root0.slug Manifest slug of the demo.
@@ -73,9 +74,8 @@ export function LibraryLimits({ slug, details }: { slug: string; details: Librar
 	const { library } = demoBySlug(slug);
 	return <section className="library-limits" aria-labelledby="limits-title">
 		<div className="usage-heading">
-			<h2 id="limits-title">Limits of this package</h2>
-			<p>{library!.name} is a separate project with its own authors. This page is an independent experiment
-				by Lean Bridge. It is not a {library!.name} release, and its authors have not endorsed it.</p>
+			<h2 id="limits-title">Working with {library!.name}</h2>
+			<p>{details.usage}</p>
 		</div>
 		<dl>{details.limits.map(([name, text]) => <div key={name}><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
 		{details.guide && <p className="library-more"><a href={assetHref(details.guide)}>Build steps and the comparison with the original Lean functions</a></p>}
@@ -112,8 +112,7 @@ export function LibraryProof({ slug, details, description }: { slug: string; det
 			<h3>Package build</h3>
 			<p className="audit-copy">{compiled
 				? "The wrapper imports this theorem’s module, so Lean checked the proof when it compiled the package."
-				: "This theorem is quoted from the library at the pinned commit. Its module is not among the modules this package compiles, so this build did not check the proof."}
-			{" "}The package record lists the SHA-256 of each module it compiled.</p>
+				: "The theorem comes from the library’s repository. This package does not compile its proof module."}</p>
 			<dl><div><dt>Library</dt><dd>{library!.name} {library!.version}</dd></div>
 				<div><dt>Pinned commit</dt><dd><a href={library!.repository + "/tree/" + library!.commit}
 					target="_blank" rel="noopener noreferrer">{library!.commit.slice(0, 12)} ↗</a></dd></div>

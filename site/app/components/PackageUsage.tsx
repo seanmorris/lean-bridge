@@ -116,7 +116,7 @@ export function DemoPackage({ slug, build }: { slug: string; build?: PackageBuil
 	return <section ref={section} className="package-usage" id="use-it" aria-labelledby="usage-title">
 		<div className="usage-heading">
 			<h2 id="usage-title">From Lean to your application</h2>
-			<p>The application above calls {facts ? <code>{facts.name}</code> : "an npm package"}, which Lean Bridge
+			<p>The application above calls {facts ? <code data-package-name>{facts.name}</code> : "an npm package"}, which Lean Bridge
 				generated from <code>{module}.lean</code>. It imports the installed package from a bundle built for this
 				site. None of the binding code is written by hand.</p>
 		</div>

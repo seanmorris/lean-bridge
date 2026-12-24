@@ -185,7 +185,7 @@ test('the page states the commit, module count, limits, and theorem that the rec
 });
 
 test('the demo tests the documents the adoption guide offers', async () => {
-	// The page and README say the 24 compared documents include the guide's ten. The demo keeps its own copy,
+	// The 24 compared documents include the guide's ten. The demo keeps its own copy,
 	// so the guide's files stay the guide's. When the guide's list changes, copy it to demos/lean-yaml/scenario.mjs
 	// and regenerate demos/lean-yaml/expected.json as that folder's README describes.
 	const { scenarios: guide } = await import('../site-smgen/l4yaml/scenarios.mjs');

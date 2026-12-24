@@ -1,12 +1,26 @@
-/** @file Smallest use of the package: typed values, then the same document written back. */
-import { normalize, parse } from "@lean-bridge/yaml";
+/** @file Read an application setting without changing its type. */
+import { parse } from "@lean-bridge/yaml";
 
-const text = "name: bridge\nport: \"8080\"\nretries: 3\ntags: [lean, yaml]\n";
-console.log(parse(text).ok[0].pairs.map(([key, value]) => key.s + " is a " + value.kind).join(", "));
-// name is a str, port is a str, retries is a int, tags is a seq
-console.log(normalize(text).ok);
-// name: bridge
-// port: 8080
-// retries: 3
-// tags: [lean, yaml]
-// The typed values keep "8080" a string. L4YAML 0.6.0 writes it back without the quotes.
+/**
+ * Read the port as a string for an environment variable.
+ *
+ * @param text YAML settings supplied by the application.
+ */
+export function readPort(text)
+{
+	const result = parse(text);
+	if("error" in result) throw new Error(result.error);
+
+	const [settings] = result.ok;
+	if(result.ok.length !== 1 || settings.kind !== "map")
+		throw new Error("Expected one settings document with named fields.");
+
+	const ports = settings.pairs.filter(([key]) => key.kind === "str" && key.s === "port");
+	if(ports.length !== 1) throw new Error("Set port exactly once.");
+	const [, port] = ports[0];
+	if(port.kind !== "str") throw new Error("Quote the port number.");
+	return port.s;
+}
+
+console.log("Port:", readPort("port: \"8080\"\nretries: 3\n"));
+// Port: 8080
