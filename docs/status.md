@@ -35,6 +35,8 @@ Packages for every native target build in a locked native engine, run through Do
 
 npm packages with IO, host imports, tasks, or async iterators build in a locked npm effects engine, and PHP-Wasm packages build in a locked PHP-Wasm engine. A set that combines targets builds each member in its own engine. Every engine builds from a copy of the project and its locked Lake dependencies that the build stages beside its request, and refuses a copy whose configuration, source tree, or Lake snapshot differs from the hashes in that request. A build with the author's installed tools runs only when the author sets `LEAN_BRIDGE_BUILD_BACKEND=host`, and `lean-bridge publish` refuses its packages. Every build with a package-set receipt writes `builder-identity.json`, which `lean-bridge verify` reports as a claim.
 
+Docker and Nix builds pack every npm package inside a locked engine, with the engine's Node. The shared runtime's version records the Node that packed it, so it does not follow the Node installed on the author's machine. A host build packs with the author's Node.
+
 [Component engine evidence](evidence/native-component-engine.md), [Docker engine evidence](evidence/docker-component-engine.md), [side-module evidence](evidence/plain-component-side-module.md), and [artifact manifest evidence](evidence/component-artifact-manifest.md) retain the build details.
 
 ## Generated runtime behavior

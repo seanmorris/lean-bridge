@@ -409,7 +409,10 @@ lean-bridge publish --manifest /path/to/new-candidate/publish-manifest.json
 The dry run compiles two independent clean checkouts in Docker or Nix and
 compares the complete release, including both npm archives. It validates the owned package-set receipt,
 reconstructs generated package bytes, and retains the ownership build plan,
-SBOM, compiler assurance, and provenance. The execute command uses the same
+SBOM, compiler assurance, and provenance. The engine packs the archives.
+If the local packing tools match the recorded versions, verification can
+reconstruct the archives locally. Otherwise, it uses the locked engine.
+The execute command uses the same
 signer configuration and immutable registry transaction described below.
 Its shared-runtime dependency must already be available at the exact recorded
 version and archive hash. Retrying a completed transaction does not republish it.
@@ -563,7 +566,7 @@ The runtime is published centrally by Lean Bridge. Your publisher checks that it
 
 The runtime version identifies its contents, the package generator, and the tools that packed it. The file `runtime/package/runtime-identity.json` records the file hashes, modes, timestamp, archive implementation, Node, zlib, and ICU versions, platform, architecture, and default collation locale.
 
-To reproduce a runtime or recheck an owned package that rebuilds it, use the recorded environment. Even a Node patch update changes the runtime version. The registry must contain that exact version before you publish the component.
+To reproduce a runtime or recheck an owned package that rebuilds it, use the recorded environment. Even a Node patch update changes the runtime version. In a Docker or Nix build the engine packs both archives with its own Node, for every kind of npm package, so the runtime version does not depend on the Node installed on your machine. A host build packs with your Node, and its runtime version follows it. The registry must contain that exact version before you publish the component.
 
 Consumers can install packages and verify downloaded files without matching the producer’s packing tools. See the [runtime packing audit](../evidence/runtime-packing-identities-20260916.md).
 
