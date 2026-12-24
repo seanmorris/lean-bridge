@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "47d9934e4fd5567de6ad827ce5d72da3fd04c2f7",
+  "release": "6d4bdbc66f3ba4e097f96b94429392eaf2297ad3",
   "schemaVersion": 1,
   "updates": [
     {
@@ -3357,12 +3357,17 @@
       "previousSha256": "e02f09129e70dd04dfe0e713de549c50353489543a92ee63059601858c9592df"
     },
     {
-      "currentSha256": "4b06c34be9b26d40fc6246dcac00d6f8779ccffb900739f16d02966d4e866c1f",
+      "currentSha256": "dd3a371e774aac67035d7a8def72b63849e5c645baa8fd2ba87e21d7b6ddc688",
       "edits": [
         {
           "current": "## Choose where test packages build\n\nAuthor builds use `auto`: Docker, or native Nix when Docker is unavailable. Many\nrepository tests instead compile with the Lean and compilers this checkout\ninstalls under `.toolchains`, and they must say so. Tests that build through the\nshared fixture helpers already ask for the host. When you run any other native,\nPHP-Wasm, owned npm, or npm-with-effects build test directly, set the host\nyourself:\n\n```sh\nLEAN_BRIDGE_BUILD_BACKEND=host node --test tests/owned-subtype-perl-packaging.test.mjs\n```\n\nWithout it, the build runs in Docker or Nix.\n\nCI declares the host on each step that compiles with host tools, never for a\nwhole workflow. Those steps also set `LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND=1`,\nso a build inside them that names no backend stops with\n`undeclared-build-backend` instead of quietly taking the default. Steps that run\nrefusal tests, which build from deliberately empty environments, declare the\nhost without that requirement. Set the requirement locally to check a new test:\n\n```sh\nLEAN_BRIDGE_BUILD_BACKEND=host LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND=1 node --test tests/YOUR.test.mjs\n```\n\n",
           "previous": "",
           "start": 1384
+        },
+        {
+          "current": "## Check a new PHP-Wasm report or replay an old one\n\nUse `--directory` for a new Fin, Subtype, or Subtype entry run. The checker\nrequires the current compiler and runtime pins. An old package does not count\nas a new run, even if the same inputs still give the same answers.\n\nTo repeat the checks on the October 10, 2026 reports, use the dated replay\noption. For example:\n\n```sh\nnode scripts/check-php-wasm-subtype-reports.mjs \\\n  --replay-20261010 docs/evidence/php-wasm-subtype-installed-20261010\n```\n\nThe checker first matches each report to its original SHA-256 digest. It\nthen checks both source routes with the compiler settings from that build.\nThe direct Fin and instrumented Subtype entry checkers accept the same\noption for their own reports.\n\n",
+          "previous": "",
+          "start": 3181
         }
       ],
       "path": "docs/contributing/testing.md",
@@ -3944,7 +3949,7 @@
       "previousSha256": "fda19ac0a6f3f1998ee4010fb4bf1dca114375392194a166b86aeae9cb1cb9cc"
     },
     {
-      "currentSha256": "7c70cf60f11473c68261734f0cb69e3eb29c4c8ee23758eeb3fcd417dd4d027e",
+      "currentSha256": "d15b97caf49454bdf769b20cd62352b495cf2a26620bf02f94092964fef18159",
       "edits": [
         {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
@@ -6767,7 +6772,7 @@
           "start": 1167660
         },
         {
-          "current": "          \"sha256\": \"4b06c34be9b26d40fc6246dcac00d6f8779ccffb900739f16d02966d4e866c1f\"\n",
+          "current": "          \"sha256\": \"dd3a371e774aac67035d7a8def72b63849e5c645baa8fd2ba87e21d7b6ddc688\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1167818
         },
@@ -6812,7 +6817,7 @@
           "start": 1177774
         },
         {
-          "current": "          \"sha256\": \"4b06c34be9b26d40fc6246dcac00d6f8779ccffb900739f16d02966d4e866c1f\"\n",
+          "current": "          \"sha256\": \"dd3a371e774aac67035d7a8def72b63849e5c645baa8fd2ba87e21d7b6ddc688\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1177932
         },
@@ -6852,7 +6857,7 @@
           "start": 1189535
         },
         {
-          "current": "          \"sha256\": \"4b06c34be9b26d40fc6246dcac00d6f8779ccffb900739f16d02966d4e866c1f\"\n",
+          "current": "          \"sha256\": \"dd3a371e774aac67035d7a8def72b63849e5c645baa8fd2ba87e21d7b6ddc688\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1189868
         },
@@ -6922,7 +6927,7 @@
           "start": 1222096
         },
         {
-          "current": "          \"sha256\": \"4b06c34be9b26d40fc6246dcac00d6f8779ccffb900739f16d02966d4e866c1f\"\n",
+          "current": "          \"sha256\": \"dd3a371e774aac67035d7a8def72b63849e5c645baa8fd2ba87e21d7b6ddc688\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1222429
         },
@@ -6987,7 +6992,7 @@
           "start": 1252375
         },
         {
-          "current": "          \"sha256\": \"4b06c34be9b26d40fc6246dcac00d6f8779ccffb900739f16d02966d4e866c1f\"\n",
+          "current": "          \"sha256\": \"dd3a371e774aac67035d7a8def72b63849e5c645baa8fd2ba87e21d7b6ddc688\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1252708
         },
@@ -7057,7 +7062,7 @@
           "start": 1285526
         },
         {
-          "current": "          \"sha256\": \"4b06c34be9b26d40fc6246dcac00d6f8779ccffb900739f16d02966d4e866c1f\"\n",
+          "current": "          \"sha256\": \"dd3a371e774aac67035d7a8def72b63849e5c645baa8fd2ba87e21d7b6ddc688\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1285859
         },
@@ -7162,7 +7167,7 @@
           "start": 1325804
         },
         {
-          "current": "          \"sha256\": \"4b06c34be9b26d40fc6246dcac00d6f8779ccffb900739f16d02966d4e866c1f\"\n",
+          "current": "          \"sha256\": \"dd3a371e774aac67035d7a8def72b63849e5c645baa8fd2ba87e21d7b6ddc688\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1325962
         },
@@ -7227,7 +7232,7 @@
           "start": 1352224
         },
         {
-          "current": "          \"sha256\": \"4b06c34be9b26d40fc6246dcac00d6f8779ccffb900739f16d02966d4e866c1f\"\n",
+          "current": "          \"sha256\": \"dd3a371e774aac67035d7a8def72b63849e5c645baa8fd2ba87e21d7b6ddc688\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1352382
         },
@@ -7302,7 +7307,7 @@
           "start": 1374904
         },
         {
-          "current": "          \"sha256\": \"4b06c34be9b26d40fc6246dcac00d6f8779ccffb900739f16d02966d4e866c1f\"\n",
+          "current": "          \"sha256\": \"dd3a371e774aac67035d7a8def72b63849e5c645baa8fd2ba87e21d7b6ddc688\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1375062
         },
@@ -7382,7 +7387,7 @@
           "start": 1394571
         },
         {
-          "current": "          \"sha256\": \"4b06c34be9b26d40fc6246dcac00d6f8779ccffb900739f16d02966d4e866c1f\"\n",
+          "current": "          \"sha256\": \"dd3a371e774aac67035d7a8def72b63849e5c645baa8fd2ba87e21d7b6ddc688\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1394729
         },
@@ -7437,6 +7442,11 @@
           "start": 1406361
         },
         {
+          "current": "          \"sha256\": \"5658b39e4d2b1f22e730ae6a75b19d40ff197af1af43c364df514dda20a9e7b7\"\n",
+          "previous": "          \"sha256\": \"5e82e6c018352be701a4e3a9fdfd9d4519de2d6fa2fd14918e0280448218145b\"\n",
+          "start": 1406726
+        },
+        {
           "current": "          \"sha256\": \"dae58d523ecf64714f33894e4bed86cabb26252324a8a9a0967d7529df5d4a74\"\n",
           "previous": "          \"sha256\": \"fa47928819f002203c8f49cd63a89ddfdfee7d13039aa53cf8252f6ea9a72146\"\n",
           "start": 1410784
@@ -7462,7 +7472,7 @@
           "start": 1417659
         },
         {
-          "current": "          \"sha256\": \"4b06c34be9b26d40fc6246dcac00d6f8779ccffb900739f16d02966d4e866c1f\"\n",
+          "current": "          \"sha256\": \"dd3a371e774aac67035d7a8def72b63849e5c645baa8fd2ba87e21d7b6ddc688\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1417817
         },
@@ -7817,6 +7827,86 @@
           "start": 1951925
         },
         {
+          "current": "          \"sha256\": \"bb55084d4901d0a40814c19f3d8218b37f2fc8b6bc1d73cd1746099dd5060d93\"\n",
+          "previous": "          \"sha256\": \"304b796869c13224535f0e619888784e640df7f183db72ed360d059d2893977f\"\n",
+          "start": 3345787
+        },
+        {
+          "current": "          \"sha256\": \"1a1160ad7cd9ff460e05adbc535de6c914f8a92960e64e150e9c6c0d6108c97f\"\n",
+          "previous": "          \"sha256\": \"ff17d6e7e7cfcfa062ebfc04e5989e8844f015cfd0eef045abb9ff8781474195\"\n",
+          "start": 3345961
+        },
+        {
+          "current": "          \"sha256\": \"bb55084d4901d0a40814c19f3d8218b37f2fc8b6bc1d73cd1746099dd5060d93\"\n",
+          "previous": "          \"sha256\": \"304b796869c13224535f0e619888784e640df7f183db72ed360d059d2893977f\"\n",
+          "start": 3358748
+        },
+        {
+          "current": "          \"sha256\": \"1a1160ad7cd9ff460e05adbc535de6c914f8a92960e64e150e9c6c0d6108c97f\"\n",
+          "previous": "          \"sha256\": \"ff17d6e7e7cfcfa062ebfc04e5989e8844f015cfd0eef045abb9ff8781474195\"\n",
+          "start": 3358922
+        },
+        {
+          "current": "          \"sha256\": \"bb55084d4901d0a40814c19f3d8218b37f2fc8b6bc1d73cd1746099dd5060d93\"\n",
+          "previous": "          \"sha256\": \"304b796869c13224535f0e619888784e640df7f183db72ed360d059d2893977f\"\n",
+          "start": 3371713
+        },
+        {
+          "current": "          \"sha256\": \"1a1160ad7cd9ff460e05adbc535de6c914f8a92960e64e150e9c6c0d6108c97f\"\n",
+          "previous": "          \"sha256\": \"ff17d6e7e7cfcfa062ebfc04e5989e8844f015cfd0eef045abb9ff8781474195\"\n",
+          "start": 3371887
+        },
+        {
+          "current": "          \"sha256\": \"bb55084d4901d0a40814c19f3d8218b37f2fc8b6bc1d73cd1746099dd5060d93\"\n",
+          "previous": "          \"sha256\": \"304b796869c13224535f0e619888784e640df7f183db72ed360d059d2893977f\"\n",
+          "start": 3384670
+        },
+        {
+          "current": "          \"sha256\": \"1a1160ad7cd9ff460e05adbc535de6c914f8a92960e64e150e9c6c0d6108c97f\"\n",
+          "previous": "          \"sha256\": \"ff17d6e7e7cfcfa062ebfc04e5989e8844f015cfd0eef045abb9ff8781474195\"\n",
+          "start": 3384844
+        },
+        {
+          "current": "          \"sha256\": \"09a5eb7631444397f5d90cb132d5e41ba8731fa46f5761459787f30fdbb70d38\"\n",
+          "previous": "          \"sha256\": \"11a6ff1fca31edde52dde5fa8a318b943aa21281a8518ba7af503030a0606297\"\n",
+          "start": 3397871
+        },
+        {
+          "current": "          \"sha256\": \"6c59df6ce1ef03a7ed8948792383da76bb552ea3852b6c5aaeb039eb5e7f6baf\"\n",
+          "previous": "          \"sha256\": \"34e361cce270fa9a2d34d06ea9c82be0f60ec00ad703a4d6e3aea69c0508bae0\"\n",
+          "start": 3398042
+        },
+        {
+          "current": "          \"sha256\": \"1a1160ad7cd9ff460e05adbc535de6c914f8a92960e64e150e9c6c0d6108c97f\"\n",
+          "previous": "          \"sha256\": \"ff17d6e7e7cfcfa062ebfc04e5989e8844f015cfd0eef045abb9ff8781474195\"\n",
+          "start": 3398388
+        },
+        {
+          "current": "          \"sha256\": \"3f022d4b93d92fcd29e38e19aa7903d452fa62055850f52454bfff477dc9fa4f\"\n",
+          "previous": "          \"sha256\": \"e1155f29427dbe879589c4bee592cd24b01a07fadec37c024b9819d45afe8304\"\n",
+          "start": 3398732
+        },
+        {
+          "current": "          \"sha256\": \"09a5eb7631444397f5d90cb132d5e41ba8731fa46f5761459787f30fdbb70d38\"\n",
+          "previous": "          \"sha256\": \"11a6ff1fca31edde52dde5fa8a318b943aa21281a8518ba7af503030a0606297\"\n",
+          "start": 3410499
+        },
+        {
+          "current": "          \"sha256\": \"6c59df6ce1ef03a7ed8948792383da76bb552ea3852b6c5aaeb039eb5e7f6baf\"\n",
+          "previous": "          \"sha256\": \"34e361cce270fa9a2d34d06ea9c82be0f60ec00ad703a4d6e3aea69c0508bae0\"\n",
+          "start": 3410670
+        },
+        {
+          "current": "          \"sha256\": \"1a1160ad7cd9ff460e05adbc535de6c914f8a92960e64e150e9c6c0d6108c97f\"\n",
+          "previous": "          \"sha256\": \"ff17d6e7e7cfcfa062ebfc04e5989e8844f015cfd0eef045abb9ff8781474195\"\n",
+          "start": 3411016
+        },
+        {
+          "current": "          \"sha256\": \"3f022d4b93d92fcd29e38e19aa7903d452fa62055850f52454bfff477dc9fa4f\"\n",
+          "previous": "          \"sha256\": \"e1155f29427dbe879589c4bee592cd24b01a07fadec37c024b9819d45afe8304\"\n",
+          "start": 3411360
+        },
+        {
           "current": "          \"sha256\": \"a520aaf47b690f2ce537591cb703bb601fe18ff050ea51e5580be2fdf1095f22\"\n",
           "previous": "          \"sha256\": \"4ca945c08e7420abe038d0a09c761b6e83c5554f83791784924af0e2111a69b2\"\n",
           "start": 3855554
@@ -7847,7 +7937,7 @@
           "start": 4012294
         },
         {
-          "current": "          \"sha256\": \"cac2177d1f7b6a9b4a99a6caef7d2131e1eb828e01e19f366a9da994cbb4aa27\"\n",
+          "current": "          \"sha256\": \"d02281a8e24018f1a6d2ec10229becff377ed8302bc65033ddafe2a9f9b227a4\"\n",
           "previous": "          \"sha256\": \"5480cae34e6aa116b73ad630ddd8c0988d98a29e2d876783e12867fd5ba0ebd4\"\n",
           "start": 4012476
         },
@@ -7862,7 +7952,7 @@
           "start": 4031313
         },
         {
-          "current": "          \"sha256\": \"cac2177d1f7b6a9b4a99a6caef7d2131e1eb828e01e19f366a9da994cbb4aa27\"\n",
+          "current": "          \"sha256\": \"d02281a8e24018f1a6d2ec10229becff377ed8302bc65033ddafe2a9f9b227a4\"\n",
           "previous": "          \"sha256\": \"5480cae34e6aa116b73ad630ddd8c0988d98a29e2d876783e12867fd5ba0ebd4\"\n",
           "start": 4031495
         },
@@ -7877,7 +7967,7 @@
           "start": 4050499
         },
         {
-          "current": "          \"sha256\": \"cac2177d1f7b6a9b4a99a6caef7d2131e1eb828e01e19f366a9da994cbb4aa27\"\n",
+          "current": "          \"sha256\": \"d02281a8e24018f1a6d2ec10229becff377ed8302bc65033ddafe2a9f9b227a4\"\n",
           "previous": "          \"sha256\": \"5480cae34e6aa116b73ad630ddd8c0988d98a29e2d876783e12867fd5ba0ebd4\"\n",
           "start": 4050681
         },
@@ -7892,7 +7982,7 @@
           "start": 4074539
         },
         {
-          "current": "          \"sha256\": \"cac2177d1f7b6a9b4a99a6caef7d2131e1eb828e01e19f366a9da994cbb4aa27\"\n",
+          "current": "          \"sha256\": \"d02281a8e24018f1a6d2ec10229becff377ed8302bc65033ddafe2a9f9b227a4\"\n",
           "previous": "          \"sha256\": \"5480cae34e6aa116b73ad630ddd8c0988d98a29e2d876783e12867fd5ba0ebd4\"\n",
           "start": 4074721
         },
@@ -7907,7 +7997,7 @@
           "start": 4098579
         },
         {
-          "current": "          \"sha256\": \"cac2177d1f7b6a9b4a99a6caef7d2131e1eb828e01e19f366a9da994cbb4aa27\"\n",
+          "current": "          \"sha256\": \"d02281a8e24018f1a6d2ec10229becff377ed8302bc65033ddafe2a9f9b227a4\"\n",
           "previous": "          \"sha256\": \"5480cae34e6aa116b73ad630ddd8c0988d98a29e2d876783e12867fd5ba0ebd4\"\n",
           "start": 4098761
         },
@@ -7922,7 +8012,7 @@
           "start": 4122619
         },
         {
-          "current": "          \"sha256\": \"cac2177d1f7b6a9b4a99a6caef7d2131e1eb828e01e19f366a9da994cbb4aa27\"\n",
+          "current": "          \"sha256\": \"d02281a8e24018f1a6d2ec10229becff377ed8302bc65033ddafe2a9f9b227a4\"\n",
           "previous": "          \"sha256\": \"5480cae34e6aa116b73ad630ddd8c0988d98a29e2d876783e12867fd5ba0ebd4\"\n",
           "start": 4122801
         },
@@ -7937,7 +8027,7 @@
           "start": 4146510
         },
         {
-          "current": "          \"sha256\": \"cac2177d1f7b6a9b4a99a6caef7d2131e1eb828e01e19f366a9da994cbb4aa27\"\n",
+          "current": "          \"sha256\": \"d02281a8e24018f1a6d2ec10229becff377ed8302bc65033ddafe2a9f9b227a4\"\n",
           "previous": "          \"sha256\": \"5480cae34e6aa116b73ad630ddd8c0988d98a29e2d876783e12867fd5ba0ebd4\"\n",
           "start": 4146692
         },
@@ -7952,7 +8042,7 @@
           "start": 4165226
         },
         {
-          "current": "          \"sha256\": \"cac2177d1f7b6a9b4a99a6caef7d2131e1eb828e01e19f366a9da994cbb4aa27\"\n",
+          "current": "          \"sha256\": \"d02281a8e24018f1a6d2ec10229becff377ed8302bc65033ddafe2a9f9b227a4\"\n",
           "previous": "          \"sha256\": \"5480cae34e6aa116b73ad630ddd8c0988d98a29e2d876783e12867fd5ba0ebd4\"\n",
           "start": 4165408
         },
@@ -7967,7 +8057,7 @@
           "start": 4183942
         },
         {
-          "current": "          \"sha256\": \"cac2177d1f7b6a9b4a99a6caef7d2131e1eb828e01e19f366a9da994cbb4aa27\"\n",
+          "current": "          \"sha256\": \"d02281a8e24018f1a6d2ec10229becff377ed8302bc65033ddafe2a9f9b227a4\"\n",
           "previous": "          \"sha256\": \"5480cae34e6aa116b73ad630ddd8c0988d98a29e2d876783e12867fd5ba0ebd4\"\n",
           "start": 4184124
         },
@@ -7982,7 +8072,7 @@
           "start": 4201037
         },
         {
-          "current": "          \"sha256\": \"cac2177d1f7b6a9b4a99a6caef7d2131e1eb828e01e19f366a9da994cbb4aa27\"\n",
+          "current": "          \"sha256\": \"d02281a8e24018f1a6d2ec10229becff377ed8302bc65033ddafe2a9f9b227a4\"\n",
           "previous": "          \"sha256\": \"5480cae34e6aa116b73ad630ddd8c0988d98a29e2d876783e12867fd5ba0ebd4\"\n",
           "start": 4201219
         },
@@ -7997,7 +8087,7 @@
           "start": 4218144
         },
         {
-          "current": "          \"sha256\": \"cac2177d1f7b6a9b4a99a6caef7d2131e1eb828e01e19f366a9da994cbb4aa27\"\n",
+          "current": "          \"sha256\": \"d02281a8e24018f1a6d2ec10229becff377ed8302bc65033ddafe2a9f9b227a4\"\n",
           "previous": "          \"sha256\": \"5480cae34e6aa116b73ad630ddd8c0988d98a29e2d876783e12867fd5ba0ebd4\"\n",
           "start": 4218326
         },
@@ -8012,7 +8102,7 @@
           "start": 4241930
         },
         {
-          "current": "          \"sha256\": \"cac2177d1f7b6a9b4a99a6caef7d2131e1eb828e01e19f366a9da994cbb4aa27\"\n",
+          "current": "          \"sha256\": \"d02281a8e24018f1a6d2ec10229becff377ed8302bc65033ddafe2a9f9b227a4\"\n",
           "previous": "          \"sha256\": \"5480cae34e6aa116b73ad630ddd8c0988d98a29e2d876783e12867fd5ba0ebd4\"\n",
           "start": 4242112
         },
@@ -8027,7 +8117,7 @@
           "start": 4265698
         },
         {
-          "current": "          \"sha256\": \"cac2177d1f7b6a9b4a99a6caef7d2131e1eb828e01e19f366a9da994cbb4aa27\"\n",
+          "current": "          \"sha256\": \"d02281a8e24018f1a6d2ec10229becff377ed8302bc65033ddafe2a9f9b227a4\"\n",
           "previous": "          \"sha256\": \"5480cae34e6aa116b73ad630ddd8c0988d98a29e2d876783e12867fd5ba0ebd4\"\n",
           "start": 4265880
         },
@@ -8042,7 +8132,7 @@
           "start": 4286184
         },
         {
-          "current": "          \"sha256\": \"cac2177d1f7b6a9b4a99a6caef7d2131e1eb828e01e19f366a9da994cbb4aa27\"\n",
+          "current": "          \"sha256\": \"d02281a8e24018f1a6d2ec10229becff377ed8302bc65033ddafe2a9f9b227a4\"\n",
           "previous": "          \"sha256\": \"5480cae34e6aa116b73ad630ddd8c0988d98a29e2d876783e12867fd5ba0ebd4\"\n",
           "start": 4286366
         },
@@ -8057,7 +8147,7 @@
           "start": 4306677
         },
         {
-          "current": "          \"sha256\": \"cac2177d1f7b6a9b4a99a6caef7d2131e1eb828e01e19f366a9da994cbb4aa27\"\n",
+          "current": "          \"sha256\": \"d02281a8e24018f1a6d2ec10229becff377ed8302bc65033ddafe2a9f9b227a4\"\n",
           "previous": "          \"sha256\": \"5480cae34e6aa116b73ad630ddd8c0988d98a29e2d876783e12867fd5ba0ebd4\"\n",
           "start": 4306859
         },
@@ -8072,7 +8162,7 @@
           "start": 4334917
         },
         {
-          "current": "          \"sha256\": \"cac2177d1f7b6a9b4a99a6caef7d2131e1eb828e01e19f366a9da994cbb4aa27\"\n",
+          "current": "          \"sha256\": \"d02281a8e24018f1a6d2ec10229becff377ed8302bc65033ddafe2a9f9b227a4\"\n",
           "previous": "          \"sha256\": \"5480cae34e6aa116b73ad630ddd8c0988d98a29e2d876783e12867fd5ba0ebd4\"\n",
           "start": 4335099
         },
@@ -8087,7 +8177,7 @@
           "start": 4363155
         },
         {
-          "current": "          \"sha256\": \"cac2177d1f7b6a9b4a99a6caef7d2131e1eb828e01e19f366a9da994cbb4aa27\"\n",
+          "current": "          \"sha256\": \"d02281a8e24018f1a6d2ec10229becff377ed8302bc65033ddafe2a9f9b227a4\"\n",
           "previous": "          \"sha256\": \"5480cae34e6aa116b73ad630ddd8c0988d98a29e2d876783e12867fd5ba0ebd4\"\n",
           "start": 4363337
         },
@@ -8102,7 +8192,7 @@
           "start": 4387995
         },
         {
-          "current": "          \"sha256\": \"cac2177d1f7b6a9b4a99a6caef7d2131e1eb828e01e19f366a9da994cbb4aa27\"\n",
+          "current": "          \"sha256\": \"d02281a8e24018f1a6d2ec10229becff377ed8302bc65033ddafe2a9f9b227a4\"\n",
           "previous": "          \"sha256\": \"5480cae34e6aa116b73ad630ddd8c0988d98a29e2d876783e12867fd5ba0ebd4\"\n",
           "start": 4388177
         },
@@ -8117,7 +8207,7 @@
           "start": 4412941
         },
         {
-          "current": "          \"sha256\": \"cac2177d1f7b6a9b4a99a6caef7d2131e1eb828e01e19f366a9da994cbb4aa27\"\n",
+          "current": "          \"sha256\": \"d02281a8e24018f1a6d2ec10229becff377ed8302bc65033ddafe2a9f9b227a4\"\n",
           "previous": "          \"sha256\": \"5480cae34e6aa116b73ad630ddd8c0988d98a29e2d876783e12867fd5ba0ebd4\"\n",
           "start": 4413123
         },
@@ -8132,7 +8222,7 @@
           "start": 4478005
         },
         {
-          "current": "          \"sha256\": \"cac2177d1f7b6a9b4a99a6caef7d2131e1eb828e01e19f366a9da994cbb4aa27\"\n",
+          "current": "          \"sha256\": \"d02281a8e24018f1a6d2ec10229becff377ed8302bc65033ddafe2a9f9b227a4\"\n",
           "previous": "          \"sha256\": \"5480cae34e6aa116b73ad630ddd8c0988d98a29e2d876783e12867fd5ba0ebd4\"\n",
           "start": 4478187
         },
@@ -8147,7 +8237,7 @@
           "start": 4543384
         },
         {
-          "current": "          \"sha256\": \"cac2177d1f7b6a9b4a99a6caef7d2131e1eb828e01e19f366a9da994cbb4aa27\"\n",
+          "current": "          \"sha256\": \"d02281a8e24018f1a6d2ec10229becff377ed8302bc65033ddafe2a9f9b227a4\"\n",
           "previous": "          \"sha256\": \"5480cae34e6aa116b73ad630ddd8c0988d98a29e2d876783e12867fd5ba0ebd4\"\n",
           "start": 4543566
         },
@@ -8162,7 +8252,7 @@
           "start": 4589865
         },
         {
-          "current": "          \"sha256\": \"cac2177d1f7b6a9b4a99a6caef7d2131e1eb828e01e19f366a9da994cbb4aa27\"\n",
+          "current": "          \"sha256\": \"d02281a8e24018f1a6d2ec10229becff377ed8302bc65033ddafe2a9f9b227a4\"\n",
           "previous": "          \"sha256\": \"5480cae34e6aa116b73ad630ddd8c0988d98a29e2d876783e12867fd5ba0ebd4\"\n",
           "start": 4590047
         },
@@ -8177,7 +8267,7 @@
           "start": 4636392
         },
         {
-          "current": "          \"sha256\": \"cac2177d1f7b6a9b4a99a6caef7d2131e1eb828e01e19f366a9da994cbb4aa27\"\n",
+          "current": "          \"sha256\": \"d02281a8e24018f1a6d2ec10229becff377ed8302bc65033ddafe2a9f9b227a4\"\n",
           "previous": "          \"sha256\": \"5480cae34e6aa116b73ad630ddd8c0988d98a29e2d876783e12867fd5ba0ebd4\"\n",
           "start": 4636574
         },
@@ -8192,27 +8282,27 @@
           "start": 4671453
         },
         {
-          "current": "          \"sha256\": \"cac2177d1f7b6a9b4a99a6caef7d2131e1eb828e01e19f366a9da994cbb4aa27\"\n",
+          "current": "          \"sha256\": \"d02281a8e24018f1a6d2ec10229becff377ed8302bc65033ddafe2a9f9b227a4\"\n",
           "previous": "          \"sha256\": \"5480cae34e6aa116b73ad630ddd8c0988d98a29e2d876783e12867fd5ba0ebd4\"\n",
           "start": 4671635
         },
         {
-          "current": "          \"sha256\": \"8a1b3405b4e7d4d75e43de761279f607d01fb5eb0401a9b4eb47de5763d9703a\"\n",
+          "current": "          \"sha256\": \"4fc2f80cf7174611f73ee019fad4afa59b55178fcd868e47a60e7f91ed43e056\"\n",
           "previous": "          \"sha256\": \"4c253997e5946c05fc5a5d966fe471f82fca96bb18ce515a722c8608a55bdb47\"\n",
           "start": 4836883
         },
         {
-          "current": "          \"sha256\": \"8a1b3405b4e7d4d75e43de761279f607d01fb5eb0401a9b4eb47de5763d9703a\"\n",
+          "current": "          \"sha256\": \"4fc2f80cf7174611f73ee019fad4afa59b55178fcd868e47a60e7f91ed43e056\"\n",
           "previous": "          \"sha256\": \"4c253997e5946c05fc5a5d966fe471f82fca96bb18ce515a722c8608a55bdb47\"\n",
           "start": 4862371
         },
         {
-          "current": "          \"sha256\": \"8a1b3405b4e7d4d75e43de761279f607d01fb5eb0401a9b4eb47de5763d9703a\"\n",
+          "current": "          \"sha256\": \"4fc2f80cf7174611f73ee019fad4afa59b55178fcd868e47a60e7f91ed43e056\"\n",
           "previous": "          \"sha256\": \"4c253997e5946c05fc5a5d966fe471f82fca96bb18ce515a722c8608a55bdb47\"\n",
           "start": 4888132
         },
         {
-          "current": "          \"sha256\": \"8a1b3405b4e7d4d75e43de761279f607d01fb5eb0401a9b4eb47de5763d9703a\"\n",
+          "current": "          \"sha256\": \"4fc2f80cf7174611f73ee019fad4afa59b55178fcd868e47a60e7f91ed43e056\"\n",
           "previous": "          \"sha256\": \"4c253997e5946c05fc5a5d966fe471f82fca96bb18ce515a722c8608a55bdb47\"\n",
           "start": 4914217
         },
@@ -8257,22 +8347,22 @@
           "start": 6097266
         },
         {
-          "current": "          \"sha256\": \"0fc5380dac9e224ed3232682e02cf049701cce6d93cf24d33556f01fe714f42a\"\n",
+          "current": "          \"sha256\": \"7f1b83efdc09a3fdce8b85288fa9a6943ea359517b26d43932087716c2b35cb2\"\n",
           "previous": "          \"sha256\": \"526cf04c0e759139af8bb40adb46f99a4ec791ed0f4648958c2119b64be29883\"\n",
           "start": 6668794
         },
         {
-          "current": "          \"sha256\": \"0fc5380dac9e224ed3232682e02cf049701cce6d93cf24d33556f01fe714f42a\"\n",
+          "current": "          \"sha256\": \"7f1b83efdc09a3fdce8b85288fa9a6943ea359517b26d43932087716c2b35cb2\"\n",
           "previous": "          \"sha256\": \"526cf04c0e759139af8bb40adb46f99a4ec791ed0f4648958c2119b64be29883\"\n",
           "start": 6698415
         },
         {
-          "current": "          \"sha256\": \"0fc5380dac9e224ed3232682e02cf049701cce6d93cf24d33556f01fe714f42a\"\n",
+          "current": "          \"sha256\": \"7f1b83efdc09a3fdce8b85288fa9a6943ea359517b26d43932087716c2b35cb2\"\n",
           "previous": "          \"sha256\": \"526cf04c0e759139af8bb40adb46f99a4ec791ed0f4648958c2119b64be29883\"\n",
           "start": 6728453
         },
         {
-          "current": "          \"sha256\": \"0fc5380dac9e224ed3232682e02cf049701cce6d93cf24d33556f01fe714f42a\"\n",
+          "current": "          \"sha256\": \"7f1b83efdc09a3fdce8b85288fa9a6943ea359517b26d43932087716c2b35cb2\"\n",
           "previous": "          \"sha256\": \"526cf04c0e759139af8bb40adb46f99a4ec791ed0f4648958c2119b64be29883\"\n",
           "start": 6758528
         },
@@ -8297,7 +8387,7 @@
           "start": 7627968
         },
         {
-          "current": "          \"sha256\": \"3ae8eaa3a189041fc154c972b0f8d5bf22700e18eaf0d121fe4259f4c68d27ff\"\n",
+          "current": "          \"sha256\": \"68b219d1409baf1f4849076fe83b31412d5cacd7b9e7cbfd9dcb3e546539c25f\"\n",
           "previous": "          \"sha256\": \"21f27ca0a90442f03e6c28b2faea9ba16601b5fab01ca04dd4f2855e32d71e27\"\n",
           "start": 9617910
         },
@@ -8307,7 +8397,7 @@
           "start": 9618101
         },
         {
-          "current": "          \"sha256\": \"3ae8eaa3a189041fc154c972b0f8d5bf22700e18eaf0d121fe4259f4c68d27ff\"\n",
+          "current": "          \"sha256\": \"68b219d1409baf1f4849076fe83b31412d5cacd7b9e7cbfd9dcb3e546539c25f\"\n",
           "previous": "          \"sha256\": \"21f27ca0a90442f03e6c28b2faea9ba16601b5fab01ca04dd4f2855e32d71e27\"\n",
           "start": 9763266
         },
@@ -8317,7 +8407,7 @@
           "start": 9763457
         },
         {
-          "current": "          \"sha256\": \"3ae8eaa3a189041fc154c972b0f8d5bf22700e18eaf0d121fe4259f4c68d27ff\"\n",
+          "current": "          \"sha256\": \"68b219d1409baf1f4849076fe83b31412d5cacd7b9e7cbfd9dcb3e546539c25f\"\n",
           "previous": "          \"sha256\": \"21f27ca0a90442f03e6c28b2faea9ba16601b5fab01ca04dd4f2855e32d71e27\"\n",
           "start": 9909025
         },
@@ -8327,7 +8417,7 @@
           "start": 9909216
         },
         {
-          "current": "          \"sha256\": \"3ae8eaa3a189041fc154c972b0f8d5bf22700e18eaf0d121fe4259f4c68d27ff\"\n",
+          "current": "          \"sha256\": \"68b219d1409baf1f4849076fe83b31412d5cacd7b9e7cbfd9dcb3e546539c25f\"\n",
           "previous": "          \"sha256\": \"21f27ca0a90442f03e6c28b2faea9ba16601b5fab01ca04dd4f2855e32d71e27\"\n",
           "start": 10054855
         },
@@ -8457,22 +8547,22 @@
           "start": 14465298
         },
         {
-          "current": "          \"sha256\": \"5f757dfdadfc47a8c5c98a73c9dcc30528bf191f929015f4934ea83dcb6cc315\"\n",
+          "current": "          \"sha256\": \"719287d2a4b1862db0188c1a9e7e9d2605598b374b82e2049a1bfc60007fa464\"\n",
           "previous": "          \"sha256\": \"46bfaa577b69796f173f79a07c30c6be32b99eeb7bb75cf43e9669eff5556a2f\"\n",
           "start": 16055865
         },
         {
-          "current": "          \"sha256\": \"5f757dfdadfc47a8c5c98a73c9dcc30528bf191f929015f4934ea83dcb6cc315\"\n",
+          "current": "          \"sha256\": \"719287d2a4b1862db0188c1a9e7e9d2605598b374b82e2049a1bfc60007fa464\"\n",
           "previous": "          \"sha256\": \"46bfaa577b69796f173f79a07c30c6be32b99eeb7bb75cf43e9669eff5556a2f\"\n",
           "start": 16210547
         },
         {
-          "current": "          \"sha256\": \"5f757dfdadfc47a8c5c98a73c9dcc30528bf191f929015f4934ea83dcb6cc315\"\n",
+          "current": "          \"sha256\": \"719287d2a4b1862db0188c1a9e7e9d2605598b374b82e2049a1bfc60007fa464\"\n",
           "previous": "          \"sha256\": \"46bfaa577b69796f173f79a07c30c6be32b99eeb7bb75cf43e9669eff5556a2f\"\n",
           "start": 16365753
         },
         {
-          "current": "          \"sha256\": \"5f757dfdadfc47a8c5c98a73c9dcc30528bf191f929015f4934ea83dcb6cc315\"\n",
+          "current": "          \"sha256\": \"719287d2a4b1862db0188c1a9e7e9d2605598b374b82e2049a1bfc60007fa464\"\n",
           "previous": "          \"sha256\": \"46bfaa577b69796f173f79a07c30c6be32b99eeb7bb75cf43e9669eff5556a2f\"\n",
           "start": 16520901
         },
@@ -10702,6 +10792,77 @@
       ],
       "path": "scripts/build-lean-link-spike.sh",
       "previousSha256": "debd2a407d1473b16ad7bca00d73efcaa667745f133150ae9adcbe8dc40a81c9"
+    },
+    {
+      "currentSha256": "aa9e476b9c4b7f8fbb50c8f3be7de157b2ad3db9c307928ea28a3ef9f78ed50f",
+      "edits": [
+        {
+          "current": "import { phpWasmReportPins } from \"../tests/helpers/php-wasm-producer-pins.mjs\";\n",
+          "previous": "",
+          "start": 143
+        },
+        {
+          "current": "assert.ok([\"--directory\", \"--replay-20261010\"].includes(flag) && directory && !directory.startsWith(\"--\") && extra.length === 0,\n\t\"Usage: check-php-wasm-direct-fin-reports.mjs (--directory | --replay-20261010) <report-directory>\");\n",
+          "previous": "assert.ok(flag === \"--directory\" && directory && !directory.startsWith(\"--\") && extra.length === 0,\n\t\"Usage: check-php-wasm-direct-fin-reports.mjs --directory <report-directory>\");\n",
+          "start": 486
+        },
+        {
+          "current": "{\n\tconst bytes = await readFile(join(directory, `${route}.json`));\n\tconst pins = phpWasmReportPins(flag, \"fin\", route, bytes);\n\tassertPhpWasmDirectFinReport(JSON.parse(bytes), `${route}-source`, inputs, pins);\n}\nif(flag === \"--replay-20261010\") process.stdout.write(\"Replayed October 10, 2026 evidence. \");\n",
+          "previous": "\tassertPhpWasmDirectFinReport(JSON.parse(await readFile(join(directory, `${route}.json`), \"utf8\")), `${route}-source`, inputs);\n",
+          "start": 813
+        }
+      ],
+      "path": "scripts/check-php-wasm-direct-fin-reports.mjs",
+      "previousSha256": "ffb76fc23d89f8c34b25e9548539c4d29499afddd945f9543a11c743f5a358ca"
+    },
+    {
+      "currentSha256": "2b2ee7f534720e08c1869db2b392acf326cb9b9ac46d7eb2fa1550ca129ddb2c",
+      "edits": [
+        {
+          "current": "import { phpWasmReportPins } from \"../tests/helpers/php-wasm-producer-pins.mjs\";\n",
+          "previous": "",
+          "start": 154
+        },
+        {
+          "current": "assert.ok([\"--directory\", \"--replay-20261010\"].includes(flag) && directory && !directory.startsWith(\"--\") && (extra.length === 0 || suppliedTap),\n\t\"Usage: check-php-wasm-subtype-entry-reports.mjs (--directory | --replay-20261010) <report-directory> [--tap <original-tap>]\");\n",
+          "previous": "assert.ok(flag === \"--directory\" && directory && !directory.startsWith(\"--\") && (extra.length === 0 || suppliedTap),\n\t\"Usage: check-php-wasm-subtype-entry-reports.mjs --directory <report-directory> [--tap <original-tap>]\");\n",
+          "start": 744
+        },
+        {
+          "current": "\tconst bytes = await readFile(join(root, \"report.json\"));\n\tconst pins = phpWasmReportPins(flag, \"entry\", route, bytes);\n\tassertPhpWasmSubtypeEntryReport(JSON.parse(bytes), route, input, await readPhpWasmSubtypeEntryBuilds(root), pins);\n",
+          "previous": "\tassertPhpWasmSubtypeEntryReport(JSON.parse(await readFile(join(root, \"report.json\"))), route, input, await readPhpWasmSubtypeEntryBuilds(root));\n",
+          "start": 1238
+        },
+        {
+          "current": "if(flag === \"--replay-20261010\") process.stdout.write(\"Replayed October 10, 2026 evidence. \");\n",
+          "previous": "",
+          "start": 1476
+        }
+      ],
+      "path": "scripts/check-php-wasm-subtype-entry-reports.mjs",
+      "previousSha256": "0d1d44e7e97e6ebf4c07b10142ff42df453b400fc1d16f0207163e78894e9e50"
+    },
+    {
+      "currentSha256": "3f022d4b93d92fcd29e38e19aa7903d452fa62055850f52454bfff477dc9fa4f",
+      "edits": [
+        {
+          "current": "import { phpWasmReportPins } from \"../tests/helpers/php-wasm-producer-pins.mjs\";\n",
+          "previous": "",
+          "start": 136
+        },
+        {
+          "current": "assert.ok([\"--directory\", \"--replay-20261010\"].includes(flag) && directory && !directory.startsWith(\"--\") && extra.length === 0,\n\t\"Usage: check-php-wasm-subtype-reports.mjs (--directory | --replay-20261010) <report-directory>\");\n",
+          "previous": "assert.ok(flag === \"--directory\" && directory && !directory.startsWith(\"--\") && extra.length === 0,\n\t\"Usage: check-php-wasm-subtype-reports.mjs --directory <report-directory>\");\n",
+          "start": 474
+        },
+        {
+          "current": "{\n\tconst bytes = await readFile(join(directory, `${route}.json`));\n\tconst pins = phpWasmReportPins(flag, \"subtype\", route, bytes);\n\tassertPhpWasmSubtypeReport(JSON.parse(bytes), `${route}-source`, input, pins);\n}\nif(flag === \"--replay-20261010\") process.stdout.write(\"Replayed October 10, 2026 evidence. \");\n",
+          "previous": "\tassertPhpWasmSubtypeReport(JSON.parse(await readFile(join(directory, `${route}.json`), \"utf8\")), `${route}-source`, input);\n",
+          "start": 797
+        }
+      ],
+      "path": "scripts/check-php-wasm-subtype-reports.mjs",
+      "previousSha256": "e1155f29427dbe879589c4bee592cd24b01a07fadec37c024b9819d45afe8304"
     },
     {
       "currentSha256": "a333fce37e1445b8a51ab7431a6a718304e7e0f2a0c6fc33c4ebc6fa4303b548",
@@ -13694,17 +13855,27 @@
       "previousSha256": "4ca945c08e7420abe038d0a09c761b6e83c5554f83791784924af0e2111a69b2"
     },
     {
-      "currentSha256": "8a1b3405b4e7d4d75e43de761279f607d01fb5eb0401a9b4eb47de5763d9703a",
+      "currentSha256": "4fc2f80cf7174611f73ee019fad4afa59b55178fcd868e47a60e7f91ed43e056",
       "edits": [
+        {
+          "current": "import { phpWasmProducerPins } from \"./php-wasm-producer-pins.mjs\";\n",
+          "previous": "",
+          "start": 119
+        },
         {
           "current": "import { phpWasmPublicApi } from \"./structural-subtype-php-generators.mjs\";\n",
           "previous": "import { copiedPhpPublicSource } from \"../../src/backends/php/copied-values.mjs\";\nimport { compileCopiedPhpModel } from \"../../src/backends/php/copied-model.mjs\";\n",
-          "start": 639
+          "start": 707
+        },
+        {
+          "current": "\t\t, ...report.builds[0] }, fixture, \"checkedrecords\", text(\"build-0/CheckedRecords.lean\"), phpWasmProducerPins(original));\n",
+          "previous": "\t\t, ...report.builds[0] }, fixture, \"checkedrecords\", text(\"build-0/CheckedRecords.lean\"));\n",
+          "start": 8804
         },
         {
           "current": "\tconst generated = await phpWasmPublicApi(producerCommit, model.bindingIr);\n",
           "previous": "\tconst generated = copiedPhpPublicSource(compileCopiedPhpModel(model.bindingIr, { integerBits: 32, structuredCallables: true, lists: true, variants: true }));\n",
-          "start": 12956
+          "start": 13055
         }
       ],
       "path": "tests/helpers/checked-record-php-wasm-report.mjs",
@@ -13767,17 +13938,27 @@
       "previousSha256": "2d95027ce3df9495dc840adb8bf75540164602888d57bfc39f6edddfa81c218b"
     },
     {
-      "currentSha256": "93aca4181e38c4acd85920ccfc0a296c970250f7475de6086ce354530d3ec166",
+      "currentSha256": "20ae23b3af29672640e8ea0f1fb6f0e3303f553c03b9db58a79527790ef63bea",
       "edits": [
+        {
+          "current": "import { phpWasmProducerPins } from \"./php-wasm-producer-pins.mjs\";\n",
+          "previous": "",
+          "start": 100
+        },
         {
           "current": "import { phpWasmPublicApi } from \"./structural-subtype-php-generators.mjs\";\n",
           "previous": "import { copiedPhpPublicSource } from \"../../src/backends/php/copied-values.mjs\";\nimport { compileCopiedPhpModel } from \"../../src/backends/php/copied-model.mjs\";\n",
-          "start": 620
+          "start": 688
+        },
+        {
+          "current": "\t, checkedRecordValueIndexPackage, text(\"build-0/CheckedRecordValueIndices.lean\"), phpWasmProducerPins(original));\n",
+          "previous": "\t, checkedRecordValueIndexPackage, text(\"build-0/CheckedRecordValueIndices.lean\"));\n",
+          "start": 10155
         },
         {
           "current": "\tconst generated = await phpWasmPublicApi(producerCommit, model.bindingIr);\n",
           "previous": "\tconst generated = copiedPhpPublicSource(compileCopiedPhpModel(model.bindingIr, {\n\t\tintegerBits: 32, structuredCallables: true, lists: true, variants: true\n\t}));\n",
-          "start": 15574
+          "start": 15673
         }
       ],
       "path": "tests/helpers/checked-record-value-index-php-wasm-report.mjs",
@@ -13942,17 +14123,27 @@
       "previousSha256": "35793ae2c320d2fe38330305da1bfee385ee94bbaaef06ecb1b2569472ac82d9"
     },
     {
-      "currentSha256": "7dd92da2afd3db67448264b9dcc68eeb7d3425094157d6ad2962fd581ee650a6",
+      "currentSha256": "04d1fb8ea8167a322562d7e80a6177bceb31270acc8ccefc07859dd2ee28ff31",
       "edits": [
+        {
+          "current": "import { phpWasmProducerPins } from \"./php-wasm-producer-pins.mjs\";\n",
+          "previous": "",
+          "start": 96
+        },
         {
           "current": "import { phpWasmPublicApi } from \"./structural-subtype-php-generators.mjs\";\n",
           "previous": "import { copiedPhpPublicSource } from \"../../src/backends/php/copied-values.mjs\";\nimport { compileCopiedPhpModel } from \"../../src/backends/php/copied-model.mjs\";\n",
-          "start": 616
+          "start": 684
+        },
+        {
+          "current": "\t, dependentCheckedRecordName, text(\"build-0/DependentRecords.lean\"), phpWasmProducerPins(original));\n",
+          "previous": "\t, dependentCheckedRecordName, text(\"build-0/DependentRecords.lean\"));\n",
+          "start": 11341
         },
         {
           "current": "\tconst generated = await phpWasmPublicApi(producerCommit, model.bindingIr);\n",
           "previous": "\tconst generated = copiedPhpPublicSource(compileCopiedPhpModel(model.bindingIr, {\n\t\tintegerBits: 32, structuredCallables: true, lists: true, variants: true\n\t}));\n",
-          "start": 16747
+          "start": 16846
         }
       ],
       "path": "tests/helpers/dependent-checked-record-php-wasm-report.mjs",
@@ -14286,22 +14477,32 @@
       "previousSha256": "de8b909044fc0b90c81ace85ed75e282f2e6f4f96b1743e30a098d2804269ece"
     },
     {
-      "currentSha256": "86c3748affb8337792a89bc085e4406ef6ce998394b9e8e2ab62e94b91b1dd66",
+      "currentSha256": "e704656a6f747499174521b14cda39a532cae0ce089f88ea8fbf640b90287619",
       "edits": [
+        {
+          "current": "import { phpWasmProducerPins } from \"./php-wasm-producer-pins.mjs\";\n",
+          "previous": "",
+          "start": 121
+        },
         {
           "current": "import { phpWasmPublicApi } from \"./structural-subtype-php-generators.mjs\";\n",
           "previous": "",
-          "start": 162
+          "start": 230
+        },
+        {
+          "current": "\t}, fixture, \"inheritedcheckedrecords\", source.toString(), phpWasmProducerPins(original));\n",
+          "previous": "\t}, fixture, \"inheritedcheckedrecords\", source.toString());\n",
+          "start": 11547
         },
         {
           "current": "\tconst { bundledBrickMath } = await inheritedCheckedRecordPhpWasmGenerators(producerCommit);\n",
           "previous": "\tconst { copiedPhpPublicSource, compileCopiedPhpModel, bundledBrickMath } = await inheritedCheckedRecordPhpWasmGenerators(producerCommit);\n",
-          "start": 16883
+          "start": 16982
         },
         {
           "current": "\tconst generated = await phpWasmPublicApi(producerCommit, model.bindingIr);\n",
           "previous": "\tconst generated = copiedPhpPublicSource(compileCopiedPhpModel(model.bindingIr, { integerBits: 32, structuredCallables: true, lists: true, variants: true }));\n",
-          "start": 17176
+          "start": 17275
         }
       ],
       "path": "tests/helpers/inherited-checked-record-php-wasm-report.mjs",
@@ -14623,22 +14824,32 @@
       "previousSha256": "de49d6d921f3f59cd59b5994b9faba1b41a46852fdf9b8d2a26cd1bb41e3aade"
     },
     {
-      "currentSha256": "5f757dfdadfc47a8c5c98a73c9dcc30528bf191f929015f4934ea83dcb6cc315",
+      "currentSha256": "719287d2a4b1862db0188c1a9e7e9d2605598b374b82e2049a1bfc60007fa464",
       "edits": [
+        {
+          "current": "import { phpWasmProducerPins } from \"./php-wasm-producer-pins.mjs\";\n",
+          "previous": "",
+          "start": 118
+        },
         {
           "current": "import { phpWasmPublicApi } from \"./structural-subtype-php-generators.mjs\";\n",
           "previous": "",
-          "start": 159
+          "start": 227
+        },
+        {
+          "current": "\tassertPhpWasmRefinementPackage({ phpWasm: evidence, packages: report.receipt.packages, ...report.builds[0] }, fixture, \"nestedcheckedrecords\", source.toString(), phpWasmProducerPins(original));\n",
+          "previous": "\tassertPhpWasmRefinementPackage({ phpWasm: evidence, packages: report.receipt.packages, ...report.builds[0] }, fixture, \"nestedcheckedrecords\", source.toString());\n",
+          "start": 11340
         },
         {
           "current": "\tconst { bundledBrickMath } = await nestedCheckedRecordPhpWasmGenerators(producerCommit);\n",
           "previous": "\tconst { copiedPhpPublicSource, compileCopiedPhpModel, bundledBrickMath } = await nestedCheckedRecordPhpWasmGenerators(producerCommit);\n",
-          "start": 16737
+          "start": 16836
         },
         {
           "current": "\tconst generated = await phpWasmPublicApi(producerCommit, model.bindingIr);\n",
           "previous": "\tconst generated = copiedPhpPublicSource(compileCopiedPhpModel(model.bindingIr, { integerBits: 32, structuredCallables: true, lists: true, variants: true }));\n",
-          "start": 17027
+          "start": 17126
         }
       ],
       "path": "tests/helpers/nested-checked-record-php-wasm-report.mjs",
@@ -14815,22 +15026,32 @@
       "previousSha256": "db564b6bbd184971180c051a1a2b77a765d02c56003b406a903098173ae6856b"
     },
     {
-      "currentSha256": "3ae8eaa3a189041fc154c972b0f8d5bf22700e18eaf0d121fe4259f4c68d27ff",
+      "currentSha256": "68b219d1409baf1f4849076fe83b31412d5cacd7b9e7cbfd9dcb3e546539c25f",
       "edits": [
+        {
+          "current": "import { phpWasmProducerPins } from \"./php-wasm-producer-pins.mjs\";\n",
+          "previous": "",
+          "start": 119
+        },
         {
           "current": "import { phpWasmPublicApi } from \"./structural-subtype-php-generators.mjs\";\n",
           "previous": "",
-          "start": 160
+          "start": 228
+        },
+        {
+          "current": "\tassertPhpWasmRefinementPackage({ phpWasm: evidence, packages: report.receipt.packages, ...report.builds[0] }, fixture, \"nominalprimitivesubtypes\", source.toString(), phpWasmProducerPins(original));\n",
+          "previous": "\tassertPhpWasmRefinementPackage({ phpWasm: evidence, packages: report.receipt.packages, ...report.builds[0] }, fixture, \"nominalprimitivesubtypes\", source.toString());\n",
+          "start": 11327
         },
         {
           "current": "\tconst { bundledBrickMath } = await nominalPrimitiveSubtypePhpWasmGenerators(producerCommit);\n",
           "previous": "\tconst { copiedPhpPublicSource, compileCopiedPhpModel, bundledBrickMath } = await nominalPrimitiveSubtypePhpWasmGenerators(producerCommit);\n",
-          "start": 16605
+          "start": 16704
         },
         {
           "current": "\tconst generated = await phpWasmPublicApi(producerCommit, model.bindingIr);\n",
           "previous": "\tconst generated = copiedPhpPublicSource(compileCopiedPhpModel(model.bindingIr, { integerBits: 32, structuredCallables: true, lists: true, variants: true }));\n",
-          "start": 16899
+          "start": 16998
         }
       ],
       "path": "tests/helpers/nominal-primitive-subtype-php-wasm-report.mjs",
@@ -15022,32 +15243,42 @@
       "previousSha256": "a5b3bcff38fde01413cb75394fdf946c4ad6e3a5acec8cbc1d0f106106621853"
     },
     {
-      "currentSha256": "0fc5380dac9e224ed3232682e02cf049701cce6d93cf24d33556f01fe714f42a",
+      "currentSha256": "7f1b83efdc09a3fdce8b85288fa9a6943ea359517b26d43932087716c2b35cb2",
       "edits": [
+        {
+          "current": "import { phpWasmProducerPins } from \"./php-wasm-producer-pins.mjs\";\n",
+          "previous": "",
+          "start": 104
+        },
         {
           "current": "import { phpWasmPublicApi } from \"./structural-subtype-php-generators.mjs\";\n",
           "previous": "",
-          "start": 145
+          "start": 213
         },
         {
           "current": "import { nominalSubtypePhpReview, reviewedNominalPhpCaller } from \"./nominal-subtype-php-fixture.mjs\";\n",
           "previous": "import { nominalSubtypePhpReview } from \"./nominal-subtype-php-fixture.mjs\";\n",
-          "start": 884
+          "start": 952
+        },
+        {
+          "current": "\tassertPhpWasmRefinementPackage({ phpWasm: evidence, packages: report.receipt.packages, ...report.builds[0] }, fixture, \"nominalsubtypes\", source.toString(), phpWasmProducerPins(original));\n",
+          "previous": "\tassertPhpWasmRefinementPackage({ phpWasm: evidence, packages: report.receipt.packages, ...report.builds[0] }, fixture, \"nominalsubtypes\", source.toString());\n",
+          "start": 11156
         },
         {
           "current": "\tif(route === \"reviewed\") native = reviewedNominalPhpCaller(native);\n",
           "previous": "\tif(route === \"reviewed\") native = native.replaceAll(/arg([01])/gu, \"value$1\");\n",
-          "start": 15580
+          "start": 15679
         },
         {
           "current": "\tconst { bundledBrickMath } = await nominalSubtypePhpWasmGenerators(producerCommit);\n",
           "previous": "\tconst { copiedPhpPublicSource, compileCopiedPhpModel, bundledBrickMath } = await nominalSubtypePhpWasmGenerators(producerCommit);\n",
-          "start": 16356
+          "start": 16455
         },
         {
           "current": "\tconst generated = await phpWasmPublicApi(producerCommit, model.bindingIr);\n",
           "previous": "\tconst generated = copiedPhpPublicSource(compileCopiedPhpModel(model.bindingIr, { integerBits: 32, structuredCallables: true, lists: true, variants: true }));\n",
-          "start": 16641
+          "start": 16740
         }
       ],
       "path": "tests/helpers/nominal-subtype-php-wasm-report.mjs",
@@ -15493,6 +15724,28 @@
       "previousSha256": "5f59e0467e2eed20b9f2e7b2d27fc7b47698151b2bb385a68f8ffcf190079cdd"
     },
     {
+      "currentSha256": "db1b25689a8a2f2f338eb6bc767b8a8762d37c2a9a8b93d0058a5869b649f3f5",
+      "edits": [
+        {
+          "current": "import { moduleAtProducer } from \"./producer-module.mjs\";\n",
+          "previous": "import { generateOwnedNativeValueAdapters } from \"../../src/backends/native/owned-value-adapters.mjs\";\nimport { ownedAggregateLeaseSource } from \"../../src/backends/native/owned-aggregate-leases.mjs\";\nimport { nativeAllocationGuardHeader } from \"../../src/build/native-allocation-guard.mjs\";\nimport { phpWasmCopiedPins } from \"../../src/build/php-wasm-copied-artifacts.mjs\";\n",
+          "start": 254
+        },
+        {
+          "current": " * @param record - Retained September transport observations, not an installed package receipt.\n",
+          "previous": " * @param record - New transport acceptance, not an installed package receipt.\n",
+          "start": 3276
+        },
+        {
+          "current": "\t// Use the adapter and support files that emitted the archived C bytes.\n\t// Never take the revision from the report or import its old verifier.\n\tconst producer = \"4815b87d04ba4c217a17ca33e1bdff39f2e499ee\";\n\tconst { generateOwnedNativeValueAdapters } = await moduleAtProducer(producer, \"src/backends/native/owned-value-adapters.mjs\");\n\tconst { ownedAggregateLeaseSource } = await moduleAtProducer(producer, \"src/backends/native/owned-aggregate-leases.mjs\");\n\tconst { nativeAllocationGuardHeader } = await moduleAtProducer(producer, \"src/build/native-allocation-guard.mjs\");\n\tconst { phpWasmCopiedPins } = await moduleAtProducer(producer, \"src/build/php-wasm-copied-artifacts.mjs\");\n",
+          "previous": "",
+          "start": 3436
+        }
+      ],
+      "path": "tests/helpers/owned-wasm32-evidence.mjs",
+      "previousSha256": "a36cf94fa9ea19250205e7f55cb247ef3eb454a4c5c88058d9411f17e4d81e8d"
+    },
+    {
       "currentSha256": "cc716a2e4091ada1034df2ea5fba74fe27c1d739f75145456050d7487895ad5b",
       "edits": [
         {
@@ -15561,6 +15814,23 @@
       "previousSha256": "0c1eefc569a66bc9363482327d024c56eecab60da0b5cc56ed91bce2ba4c798f"
     },
     {
+      "currentSha256": "5788520102e7ae7ea19f0d7b9c7750fa85b7d615d0cf32e59206ccf9b704f58e",
+      "edits": [
+        {
+          "current": "import { phpWasmCopiedProfile } from \"../../src/build/php-wasm-copied-artifacts.mjs\";\nimport { retainedPhpWasmPins } from \"./php-wasm-producer-pins.mjs\";\n",
+          "previous": "import { phpWasmCopiedPins, phpWasmCopiedProfile } from \"../../src/build/php-wasm-copied-artifacts.mjs\";\n",
+          "start": 573
+        },
+        {
+          "current": "\tassert.deepEqual(transport.runtimeManifest.pins, retainedPhpWasmPins);\n",
+          "previous": "\tassert.deepEqual(transport.runtimeManifest.pins, phpWasmCopiedPins);\n",
+          "start": 7050
+        }
+      ],
+      "path": "tests/helpers/php-graph-zend-receipt.mjs",
+      "previousSha256": "c026ca63a998914b5aa00e3d268924f25836add09af3c4af2d69d0a5e68cfc17"
+    },
+    {
       "currentSha256": "c58783bd35924ef1963f0d572ae92fbc85de7ef3e04fa479d8c11df7dca6adf4",
       "edits": [
         {
@@ -15571,6 +15841,102 @@
       ],
       "path": "tests/helpers/php-wasm-alias-fixture.mjs",
       "previousSha256": "7fd3b35c86e82ce5e04381b71738937d2a277e194210d2d0c17f05dfcc954b64"
+    },
+    {
+      "currentSha256": "bb55084d4901d0a40814c19f3d8218b37f2fc8b6bc1d73cd1746099dd5060d93",
+      "edits": [
+        {
+          "current": "import { retainedPhpWasmPins } from \"./php-wasm-producer-pins.mjs\";\n",
+          "previous": "",
+          "start": 110
+        },
+        {
+          "current": "\t\tconst report = json(name); assertPhpWasmDirectFinReport(report, route, inputs, retainedPhpWasmPins);\n",
+          "previous": "\t\tconst report = json(name); assertPhpWasmDirectFinReport(report, route, inputs);\n",
+          "start": 5040
+        }
+      ],
+      "path": "tests/helpers/php-wasm-fin-direct-archive.mjs",
+      "previousSha256": "304b796869c13224535f0e619888784e640df7f183db72ed360d059d2893977f"
+    },
+    {
+      "currentSha256": "f25d3ec0e0d49d81e0b5ffeb59bdd520e6b72bde993a419953f142f188191a58",
+      "edits": [
+        {
+          "current": "import { retainedPhpWasmPins } from \"./php-wasm-producer-pins.mjs\";\n",
+          "previous": "",
+          "start": 108
+        },
+        {
+          "current": "\t\t\tassert.throws(() => assertPhpWasmDirectFinReport(report, route, inputs, retainedPhpWasmPins));\n",
+          "previous": "\t\t\tassert.throws(() => assertPhpWasmDirectFinReport(report, route, inputs));\n",
+          "start": 2021
+        },
+        {
+          "current": "\t\tassert.throws(() => assertPhpWasmDirectFinReport(original, \"unknown\", inputs, retainedPhpWasmPins));\n\t\tassert.throws(() => assertPhpWasmDirectFinReport(original, route === \"ordinary-source\" ? \"reviewed-source\" : \"ordinary-source\", inputs, retainedPhpWasmPins));\n",
+          "previous": "\t\tassert.throws(() => assertPhpWasmDirectFinReport(original, \"unknown\", inputs));\n\t\tassert.throws(() => assertPhpWasmDirectFinReport(original, route === \"ordinary-source\" ? \"reviewed-source\" : \"ordinary-source\", inputs));\n",
+          "start": 2376
+        },
+        {
+          "current": "\tconst args = [\"--replay-20261010\", root];\n",
+          "previous": "\tconst args = [\"--directory\", root];\n",
+          "start": 5725
+        },
+        {
+          "current": "\tassert.equal(cli([\"--directory\", root]).status, 1, \"A retained pair cannot pass as a new build\");\n",
+          "previous": "",
+          "start": 6010
+        }
+      ],
+      "path": "tests/helpers/php-wasm-fin-direct-report-tests.mjs",
+      "previousSha256": "6be96ce54ad39c5aef3bb895fc0287d71a376613f939935d03e225655361cbfe"
+    },
+    {
+      "currentSha256": "1a1160ad7cd9ff460e05adbc535de6c914f8a92960e64e150e9c6c0d6108c97f",
+      "edits": [
+        {
+          "current": " * @param pins - Expected producer toolchain. New checks use the current compiler.\n",
+          "previous": "",
+          "start": 5235
+        },
+        {
+          "current": "export const assertPhpWasmDirectFinReport = (archive, route, inputs, pins = phpWasmCopiedPins) => {\n",
+          "previous": "export const assertPhpWasmDirectFinReport = (archive, route, inputs) => {\n",
+          "start": 5322
+        },
+        {
+          "current": "\t\tassertPhpWasmRefinementPackage(row, fixture, name, lean, pins);\n",
+          "previous": "\t\tassertPhpWasmRefinementPackage(row, fixture, name, lean);\n",
+          "start": 6653
+        },
+        {
+          "current": " * @param pins - Expected producer toolchain. New checks use the current compiler.\n",
+          "previous": "",
+          "start": 7061
+        },
+        {
+          "current": "export const assertPhpWasmRefinementPackage = (row, fixture, name, lean, pins = phpWasmCopiedPins) => {\n",
+          "previous": "export const assertPhpWasmRefinementPackage = (row, fixture, name, lean) => {\n",
+          "start": 7148
+        },
+        {
+          "current": "\tassert.deepEqual(runtime.pins, pins);\n",
+          "previous": "\tassert.deepEqual(runtime.pins, phpWasmCopiedPins);\n",
+          "start": 8053
+        },
+        {
+          "current": "\tassert.equal(component.compiler.emsdkCommit, pins.emsdkCommit);\n\tassert.ok(component.compiler.version.endsWith(` ${pins.emscriptenVersion} (${pins.emscriptenCommit})`));\n",
+          "previous": "\tassert.equal(component.compiler.emsdkCommit, phpWasmCopiedPins.emsdkCommit);\n\tassert.ok(component.compiler.version.endsWith(` ${phpWasmCopiedPins.emscriptenVersion} (${phpWasmCopiedPins.emscriptenCommit})`));\n",
+          "start": 8149
+        },
+        {
+          "current": "\tassert.equal(source.leanCommit, pins.leanCommit);\n",
+          "previous": "\tassert.equal(source.leanCommit, phpWasmCopiedPins.leanCommit);\n",
+          "start": 8452
+        }
+      ],
+      "path": "tests/helpers/php-wasm-fin-direct-report.mjs",
+      "previousSha256": "ff17d6e7e7cfcfa062ebfc04e5989e8844f015cfd0eef045abb9ff8781474195"
     },
     {
       "currentSha256": "73ad764b4a9c84792ca027ee21583fa8daf3050432b44c024fada1e8993176e5",
@@ -15607,6 +15973,45 @@
       "previousSha256": "8e06d1b69492bc8809e9b4c2b9e7b0ac103988979b88f968806f4ea1293952ea"
     },
     {
+      "currentSha256": "f3ad2fdeff57320cccc2f8feb732a2a450d5233be1cd9994caff2266a2114e77",
+      "edits": [
+        {
+          "current": "import { retainedPhpWasmPins } from \"./php-wasm-producer-pins.mjs\";\n",
+          "previous": "import { phpWasmCopiedPins } from \"../../src/build/php-wasm-copied-artifacts.mjs\";\n",
+          "start": 499
+        },
+        {
+          "current": "\tassert.deepEqual(report.runtimeManifest.pins, retainedPhpWasmPins); assert.equal(report.runtimeManifest.pointerBits, 32);\n",
+          "previous": "\tassert.deepEqual(report.runtimeManifest.pins, phpWasmCopiedPins); assert.equal(report.runtimeManifest.pointerBits, 32);\n",
+          "start": 5100
+        }
+      ],
+      "path": "tests/helpers/php-wasm-graph-receipt.mjs",
+      "previousSha256": "549784864a13dca9a1e926a760fde742838a67307269cfaa1cf73f429e4dcd4e"
+    },
+    {
+      "currentSha256": "96ec28de3870aece8e1ee2a82ba35e923d83843cac6c0d9dab6f9ba7d35e1666",
+      "edits": [
+        {
+          "current": "import { retainedPhpWasmPins } from \"./php-wasm-producer-pins.mjs\";\n",
+          "previous": "",
+          "start": 113
+        },
+        {
+          "current": "\t\tassertPhpWasmDirectFinReport(json(`php-wasm-fin-direct/${route}.json`), `${route}-source`, direct, retainedPhpWasmPins);\n\t\tassertPhpWasmSubtypeReport(json(`php-wasm-subtype/${route}.json`), `${route}-source`, subtype, retainedPhpWasmPins);\n",
+          "previous": "\t\tassertPhpWasmDirectFinReport(json(`php-wasm-fin-direct/${route}.json`), `${route}-source`, direct);\n\t\tassertPhpWasmSubtypeReport(json(`php-wasm-subtype/${route}.json`), `${route}-source`, subtype);\n",
+          "start": 1944
+        },
+        {
+          "current": "\t\tassertPhpWasmSubtypeEntryReport(json(prefix + \"report.json\"), route, entry, builds, retainedPhpWasmPins);\n",
+          "previous": "\t\tassertPhpWasmSubtypeEntryReport(json(prefix + \"report.json\"), route, entry, builds);\n",
+          "start": 2802
+        }
+      ],
+      "path": "tests/helpers/php-wasm-hosted-refinements.mjs",
+      "previousSha256": "03f78636ce6ecb521eee5c5ff8ac52bf0d80f1516982518d8a1f5ea5878d766e"
+    },
+    {
       "currentSha256": "61fd78e4eb065a4e26298b360aab579c0710d55b46a0ef810c3d9ba1b18604fc",
       "edits": [
         {
@@ -15617,6 +16022,23 @@
       ],
       "path": "tests/helpers/php-wasm-recursive-callable-packages.mjs",
       "previousSha256": "5a268604f6b4f1967283ffeb6d7cda10dec0e463d9fa2551085a3a300c665529"
+    },
+    {
+      "currentSha256": "5658b39e4d2b1f22e730ae6a75b19d40ff197af1af43c364df514dda20a9e7b7",
+      "edits": [
+        {
+          "current": "import { retainedPhpWasmPins } from \"./php-wasm-producer-pins.mjs\";\n",
+          "previous": "import { phpWasmCopiedPins } from \"../../src/build/php-wasm-copied-artifacts.mjs\";\n",
+          "start": 377
+        },
+        {
+          "current": "\tassert.deepEqual(report.runtimeManifest.pins, retainedPhpWasmPins); assert.equal(report.runtimeManifest.pointerBits, 32);\n",
+          "previous": "\tassert.deepEqual(report.runtimeManifest.pins, phpWasmCopiedPins); assert.equal(report.runtimeManifest.pointerBits, 32);\n",
+          "start": 3197
+        }
+      ],
+      "path": "tests/helpers/php-wasm-recursive-callable-receipt.mjs",
+      "previousSha256": "5e82e6c018352be701a4e3a9fdfd9d4519de2d6fa2fd14918e0280448218145b"
     },
     {
       "currentSha256": "a4add98b01c3885bd47ac6f32de966ce751cdf69f556890de36ff8c31fd122e5",
@@ -15708,6 +16130,23 @@
       "previousSha256": "37489925f2a02ff7c1bb95f0aea9c6951d95b254f862196a01a75fcbf3f7ed0a"
     },
     {
+      "currentSha256": "09a5eb7631444397f5d90cb132d5e41ba8731fa46f5761459787f30fdbb70d38",
+      "edits": [
+        {
+          "current": "import { retainedPhpWasmPins } from \"./php-wasm-producer-pins.mjs\";\n",
+          "previous": "",
+          "start": 118
+        },
+        {
+          "current": "\t\tconst report = json(name); assertPhpWasmSubtypeReport(report, route, input, retainedPhpWasmPins);\n",
+          "previous": "\t\tconst report = json(name); assertPhpWasmSubtypeReport(report, route, input);\n",
+          "start": 5428
+        }
+      ],
+      "path": "tests/helpers/php-wasm-subtype-archive.mjs",
+      "previousSha256": "11a6ff1fca31edde52dde5fa8a318b943aa21281a8518ba7af503030a0606297"
+    },
+    {
       "currentSha256": "c38fbbe8cc1d0c79e2b85d154c458f0ac699ee5399e583dd80d088fc4a204792",
       "edits": [
         {
@@ -15725,6 +16164,23 @@
       "previousSha256": "8c7d576edc03210c894b9e65218de6f09b414b4b11e19cb9c91fbb00140be855"
     },
     {
+      "currentSha256": "8610d7c1b69e78d202cad6bd2b02b0b6c4935b24e41033cd5ee004731a31eb8f",
+      "edits": [
+        {
+          "current": "\tconst args = [command, \"--replay-20261010\", join(archive, \"r1\"), \"--tap\", join(archive, \"run/tap\")];\n",
+          "previous": "\tconst args = [command, \"--directory\", join(archive, \"r1\"), \"--tap\", join(archive, \"run/tap\")];\n",
+          "start": 9364
+        },
+        {
+          "current": "\t\tconst rejected = spawnSync(process.execPath, [command, \"--replay-20261010\", join(archive, \"r1\"), ...extra], { encoding: \"utf8\" });\n",
+          "previous": "\t\tconst rejected = spawnSync(process.execPath, [command, \"--directory\", join(archive, \"r1\"), ...extra], { encoding: \"utf8\" });\n",
+          "start": 9804
+        }
+      ],
+      "path": "tests/helpers/php-wasm-subtype-entry-ci-tests.mjs",
+      "previousSha256": "0a11bcbaa9a9fd24cb80ad984b5cea18b79f70264d8e05fc10e15650389bfa23"
+    },
+    {
       "currentSha256": "cf92af272ab808a3afc3718d4847c447b57b79bdff081b096d7e50c1d46547f7",
       "edits": [
         {
@@ -15740,6 +16196,154 @@
       ],
       "path": "tests/helpers/php-wasm-subtype-entry-installed-tests.mjs",
       "previousSha256": "1cc6c50e2ebf0a36d495ca319ed9140685bb270e742084d01a9f1512a0b4e31a"
+    },
+    {
+      "currentSha256": "20245d9a5dafaf371b5f2c4fa60d60f4bd40001d1893c037f5003b0e7241dd8c",
+      "edits": [
+        {
+          "current": "import { retainedPhpWasmPins } from \"./php-wasm-producer-pins.mjs\";\n",
+          "previous": "",
+          "start": 100
+        },
+        {
+          "current": "\tfor(const [route, { report, builds }] of Object.entries(routes)) assert.equal(assertPhpWasmSubtypeEntryReport(report, route, input, builds, retainedPhpWasmPins), true);\n",
+          "previous": "\tfor(const [route, { report, builds }] of Object.entries(routes)) assert.equal(assertPhpWasmSubtypeEntryReport(report, route, input, builds), true);\n",
+          "start": 1338
+        },
+        {
+          "current": "\t\tassert.throws(() => assertPhpWasmSubtypeEntryReport(report, route, input, builds, retainedPhpWasmPins), undefined, `${route}: ${label}`);\n",
+          "previous": "\t\tassert.throws(() => assertPhpWasmSubtypeEntryReport(report, route, input, builds), undefined, `${route}: ${label}`);\n",
+          "start": 5285
+        },
+        {
+          "current": "\tassert.throws(() => assertPhpWasmSubtypeEntryReport(routes.ordinary.report, \"unknown\", input, routes.ordinary.builds, retainedPhpWasmPins));\n",
+          "previous": "\tassert.throws(() => assertPhpWasmSubtypeEntryReport(routes.ordinary.report, \"unknown\", input, routes.ordinary.builds));\n",
+          "start": 5428
+        },
+        {
+          "current": "\tconst result = spawnSync(process.execPath, [command, \"--replay-20261010\", directory], { encoding: \"utf8\" });\n",
+          "previous": "\tconst result = spawnSync(process.execPath, [command, \"--directory\", directory], { encoding: \"utf8\" });\n",
+          "start": 6474
+        },
+        {
+          "current": "\tfor(const args of [[], [\"--directory\", directory], [\"--directory\"], [\"--unknown\", directory], [\"--directory\", directory, \"--extra\"], [\"--directory\", join(directory, \"ordinary\")]])\n",
+          "previous": "\tfor(const args of [[], [\"--directory\"], [\"--unknown\", directory], [\"--directory\", directory, \"--extra\"], [\"--directory\", join(directory, \"ordinary\")]])\n",
+          "start": 6731
+        }
+      ],
+      "path": "tests/helpers/php-wasm-subtype-entry-report-tests.mjs",
+      "previousSha256": "a89b709b6063f75c7685e411a7ed01f90edbf441223a8611e726dd1a410f3490"
+    },
+    {
+      "currentSha256": "59e447739a7bba0ace8b5808db602270f010668bf30c6a7d23a4c87dbafc801d",
+      "edits": [
+        {
+          "current": " * @param pins - Expected producer toolchain. New checks use the current compiler.\n",
+          "previous": "",
+          "start": 3246
+        },
+        {
+          "current": "export const assertPhpWasmSubtypeEntryReport = (report, route, input, builds, pins = phpWasmCopiedPins) => {\n",
+          "previous": "export const assertPhpWasmSubtypeEntryReport = (report, route, input, builds) => {\n",
+          "start": 3333
+        },
+        {
+          "current": "\t\tassertProbeBuild(build, route, input, receipt, component, pins);\n",
+          "previous": "\t\tassertProbeBuild(build, route, input, receipt, component);\n",
+          "start": 4797
+        },
+        {
+          "current": "\tassert.deepEqual(runtime.pins, pins); assert.deepEqual(component.compiler, runtime.compiler);\n\tassert.equal(component.compiler.emsdkCommit, pins.emsdkCommit);\n\tassert.ok(component.compiler.version.endsWith(` ${pins.emscriptenVersion} (${pins.emscriptenCommit})`));\n",
+          "previous": "\tassert.deepEqual(runtime.pins, phpWasmCopiedPins); assert.deepEqual(component.compiler, runtime.compiler);\n\tassert.equal(component.compiler.emsdkCommit, phpWasmCopiedPins.emsdkCommit);\n\tassert.ok(component.compiler.version.endsWith(` ${phpWasmCopiedPins.emscriptenVersion} (${phpWasmCopiedPins.emscriptenCommit})`));\n",
+          "start": 5445
+        },
+        {
+          "current": " * @param pins - Expected producer toolchain.\n",
+          "previous": "",
+          "start": 11751
+        },
+        {
+          "current": "const assertProbeBuild = (build, route, input, receipt, component, pins) => {\n",
+          "previous": "const assertProbeBuild = (build, route, input, receipt, component) => {\n",
+          "start": 11801
+        },
+        {
+          "current": "\tassert.equal(source.leanCommit, pins.leanCommit);\n",
+          "previous": "\tassert.equal(source.leanCommit, phpWasmCopiedPins.leanCommit);\n",
+          "start": 17250
+        }
+      ],
+      "path": "tests/helpers/php-wasm-subtype-entry-report.mjs",
+      "previousSha256": "2d71a0b60c1ba14dfdee7b57f52a5fd0935ff65334166ab34651c7caf126f865"
+    },
+    {
+      "currentSha256": "10683d0aafb5de8dcd6a23a2ab4a8acccd4ffe912d8cab97b0bd5558bb90e90f",
+      "edits": [
+        {
+          "current": "import { phpWasmCopiedPins } from \"../../src/build/php-wasm-copied-artifacts.mjs\";\nimport { phpWasmProducerPins, phpWasmReportPins, retainedPhpWasmPins } from \"./php-wasm-producer-pins.mjs\";\n",
+          "previous": "",
+          "start": 432
+        },
+        {
+          "current": "import { assertPhpWasmRefinementPackage } from \"./php-wasm-fin-direct-report.mjs\";\nimport { assertPhpWasmSubtypeReport, phpWasmSubtypeFixtureForRefinements } from \"./php-wasm-subtype-report.mjs\";\n",
+          "previous": "import { assertPhpWasmSubtypeReport } from \"./php-wasm-subtype-report.mjs\";\n",
+          "start": 849
+        },
+        {
+          "current": "test(\"PHP-Wasm reports use the selected producer, never the pins claimed by the report\", async () => {\n\tconst { files, input } = await assertPhpWasmSubtypeArchive(digest);\n\tconst bytes = files.get(\"ordinary.json\"), report = JSON.parse(bytes);\n\tconst source = \"src/build/php-wasm-copied-artifacts.mjs\";\n\tconst current = await readFile(source);\n\tassert.deepEqual(phpWasmProducerPins(path => files.get(\"sources/\" + path)), retainedPhpWasmPins);\n\tassert.deepEqual(phpWasmProducerPins(() => current), phpWasmCopiedPins);\n\tassert.throws(() => phpWasmProducerPins(() => current.toString().replace(\"leanCommit:\", \"phpCommit:\")));\n\tassert.throws(() => phpWasmReportPins(\"--replay-20261010\", \"subtype\", \"reviewed\", bytes));\n\tassert.throws(() => assertPhpWasmSubtypeReport(report, \"ordinary-source\", input),\n\t\t{ actual: retainedPhpWasmPins, expected: phpWasmCopiedPins });\n\t// Isolate the package check: the full observation would reject the stale\n\t// runtime identity before comparing the producer's toolchain.\n\tconst fixture = phpWasmSubtypeFixtureForRefinements(input, report.refinements);\n\treport.phpWasm.runtime.pins = phpWasmCopiedPins;\n\tassert.throws(() => assertPhpWasmRefinementPackage(report, fixture, input.name, input.lean, retainedPhpWasmPins),\n\t\t{ actual: phpWasmCopiedPins, expected: retainedPhpWasmPins });\n});\n\n",
+          "previous": "",
+          "start": 1207
+        },
+        {
+          "current": "\t\t\tassert.throws(() => assertPhpWasmSubtypeReport(report, route, input, retainedPhpWasmPins));\n",
+          "previous": "\t\t\tassert.throws(() => assertPhpWasmSubtypeReport(report, route, input));\n",
+          "start": 3634
+        },
+        {
+          "current": "\t\t\tassert.throws(() => assertPhpWasmSubtypeReport(original, badRoute, input, retainedPhpWasmPins));\n",
+          "previous": "\t\t\tassert.throws(() => assertPhpWasmSubtypeReport(original, badRoute, input));\n",
+          "start": 3975
+        },
+        {
+          "current": "\tconst args = [\"--replay-20261010\", root];\n",
+          "previous": "\tconst args = [\"--directory\", root];\n",
+          "start": 8298
+        },
+        {
+          "current": "\tassert.equal(cli([\"--directory\", root]).status, 1, \"A retained pair cannot pass as a new build\");\n",
+          "previous": "",
+          "start": 8585
+        }
+      ],
+      "path": "tests/helpers/php-wasm-subtype-report-tests.mjs",
+      "previousSha256": "e4e8d65488cf1f9a94f06b6ac0a1cf25cb1d6ea67e94e74dd4f3933230ec0e93"
+    },
+    {
+      "currentSha256": "6c59df6ce1ef03a7ed8948792383da76bb552ea3852b6c5aaeb039eb5e7f6baf",
+      "edits": [
+        {
+          "current": "import { phpWasmCopiedPins } from \"../../src/build/php-wasm-copied-artifacts.mjs\";\n",
+          "previous": "",
+          "start": 422
+        },
+        {
+          "current": " * @param pins - Expected producer toolchain. New checks use the current compiler.\n",
+          "previous": "",
+          "start": 4330
+        },
+        {
+          "current": "export const assertPhpWasmSubtypeReport = (report, route, input, pins = phpWasmCopiedPins) => {\n",
+          "previous": "export const assertPhpWasmSubtypeReport = (report, route, input) => {\n",
+          "start": 4417
+        },
+        {
+          "current": "\tassertPhpWasmRefinementPackage(report, fixture, name, lean, pins);\n",
+          "previous": "\tassertPhpWasmRefinementPackage(report, fixture, name, lean);\n",
+          "start": 6469
+        }
+      ],
+      "path": "tests/helpers/php-wasm-subtype-report.mjs",
+      "previousSha256": "34e361cce270fa9a2d34d06ea9c82be0f60ec00ad703a4d6e3aea69c0508bae0"
     },
     {
       "currentSha256": "671652b381ce01e9fad827a33e6bbc3eb8b5e8ab333f3a2eb41b7a175be29e39",
@@ -15796,6 +16400,23 @@
       ],
       "path": "tests/helpers/recursive-checked-record-perl-records.mjs",
       "previousSha256": "be9d468ae777970b3cc12eb35ed68bf52aab975a87e0503642c87ac458b9d5a5"
+    },
+    {
+      "currentSha256": "617cad87bceee7eb0959556dbadd0cf1999fd173d6421717eb01d91e0e0a9f55",
+      "edits": [
+        {
+          "current": "import { phpWasmProducerPins } from \"./php-wasm-producer-pins.mjs\";\n",
+          "previous": "",
+          "start": 121
+        },
+        {
+          "current": "\tassertPhpWasmRefinementPackage({ phpWasm: evidence, packages: report.receipt.packages, ...report.builds[0] }, packaged, componentName, source.toString(), phpWasmProducerPins(original));\n",
+          "previous": "\tassertPhpWasmRefinementPackage({ phpWasm: evidence, packages: report.receipt.packages, ...report.builds[0] }, packaged, componentName, source.toString());\n",
+          "start": 9895
+        }
+      ],
+      "path": "tests/helpers/recursive-checked-record-php-wasm-report.mjs",
+      "previousSha256": "5a1d7147db9bc8c5a4047e2bbe06dbcdf1f7d9e2d01e5fe3465062f1fbc44771"
     },
     {
       "currentSha256": "3cfd52367d597d94b17680810fa0172438c3bbcddfc2a5ee89d0c24e154070af",
@@ -15980,17 +16601,27 @@
       "previousSha256": "49c28428a80deadc1105708b8410ff329fe7f1eacf57fdab200373178c13a8eb"
     },
     {
-      "currentSha256": "cac2177d1f7b6a9b4a99a6caef7d2131e1eb828e01e19f366a9da994cbb4aa27",
+      "currentSha256": "d02281a8e24018f1a6d2ec10229becff377ed8302bc65033ddafe2a9f9b227a4",
       "edits": [
+        {
+          "current": "import { phpWasmProducerPins } from \"./php-wasm-producer-pins.mjs\";\n",
+          "previous": "",
+          "start": 115
+        },
         {
           "current": "import { phpWasmPublicApi } from \"./structural-subtype-php-generators.mjs\";\n",
           "previous": "import { structuralSubtypePhpGenerators } from \"./structural-subtype-php-generators.mjs\";\n",
-          "start": 400
+          "start": 468
+        },
+        {
+          "current": "\t\t, ...report.builds[0] }, fixture, \"structuralsubtypes\", text(\"build-0/StructuralSubtypes.lean\"), phpWasmProducerPins(original));\n",
+          "previous": "\t\t, ...report.builds[0] }, fixture, \"structuralsubtypes\", text(\"build-0/StructuralSubtypes.lean\"));\n",
+          "start": 9241
         },
         {
           "current": "\tconst generated = await phpWasmPublicApi(producerCommit, model.bindingIr);\n",
           "previous": "\tconst { copiedPhpPublicSource, compileCopiedPhpModel } = await structuralSubtypePhpGenerators(producerCommit);\n\tconst generated = copiedPhpPublicSource(compileCopiedPhpModel(model.bindingIr, { integerBits: 32, structuredCallables: true, lists: true, variants: true }));\n",
-          "start": 13335
+          "start": 13434
         }
       ],
       "path": "tests/helpers/structural-subtype-php-wasm-report.mjs",
@@ -16114,6 +16745,23 @@
       "previousSha256": "27f1a857215f3d93fb03a2ffe82daef1d4d13442d564b7e8d3192eb55498ef23"
     },
     {
+      "currentSha256": "3d6702bffb9a969819197773c7cd6081c86352d8fe95c5f8e188cdd5a0bcb0f6",
+      "edits": [
+        {
+          "current": "import { phpWasmCopiedProfile } from \"../../src/build/php-wasm-copied-artifacts.mjs\";\nimport { retainedPhpWasmPins } from \"./php-wasm-producer-pins.mjs\";\n",
+          "previous": "import { phpWasmCopiedPins, phpWasmCopiedProfile } from \"../../src/build/php-wasm-copied-artifacts.mjs\";\n",
+          "start": 598
+        },
+        {
+          "current": "\tassert.deepEqual(report.runtimeManifest.pins, retainedPhpWasmPins);\n",
+          "previous": "\tassert.deepEqual(report.runtimeManifest.pins, phpWasmCopiedPins);\n",
+          "start": 6378
+        }
+      ],
+      "path": "tests/helpers/wasm32-graph-receipt.mjs",
+      "previousSha256": "450c459fdbc512e84e4afb062c8c31ef65626bb23baac758a35155c3a88798ef"
+    },
+    {
       "currentSha256": "5e11732fad7d55deef3bb55641b153efb1db01fac36b402ea92320cbda77807c",
       "edits": [
         {
@@ -16182,17 +16830,27 @@
       "previousSha256": "fdf22c789e52848674fd723552bb444edc8f310d2c4de95b2bb6847132044a84"
     },
     {
-      "currentSha256": "1dd481ec0f82e0e1fab209667c3fedd944701581131dc508a8cde049dc8336d8",
+      "currentSha256": "b2019dc62122dac265454af78124f5d8f35efe1b64c97070a1fd4a8d40a8a7da",
       "edits": [
+        {
+          "current": "import { phpWasmProducerPins } from \"./php-wasm-producer-pins.mjs\";\n",
+          "previous": "",
+          "start": 99
+        },
         {
           "current": "import { phpWasmPublicApi } from \"./structural-subtype-php-generators.mjs\";\n",
           "previous": "import { copiedPhpPublicSource } from \"../../src/backends/php/copied-values.mjs\";\nimport { compileCopiedPhpModel } from \"../../src/backends/php/copied-model.mjs\";\n",
-          "start": 705
+          "start": 773
+        },
+        {
+          "current": "\t, zeroPayloadBrowserName, text(\"build-0/ZeroPayloadCheckedRecords.lean\"), phpWasmProducerPins(original));\n",
+          "previous": "\t, zeroPayloadBrowserName, text(\"build-0/ZeroPayloadCheckedRecords.lean\"));\n",
+          "start": 9890
         },
         {
           "current": "\tconst generated = await phpWasmPublicApi(producerCommit, model.bindingIr);\n",
           "previous": "\tconst generated = copiedPhpPublicSource(compileCopiedPhpModel(model.bindingIr, {\n\t\tintegerBits: 32, structuredCallables: true, lists: true, variants: true\n\t}));\n",
-          "start": 15254
+          "start": 15353
         }
       ],
       "path": "tests/helpers/zero-payload-checked-record-php-wasm-report.mjs",
