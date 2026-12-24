@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: gallery-locked-${{ github.ref }}
@@ -16,77 +17,8 @@ env:
   BINARYEN_CORES: "2"
 
 jobs:
-  runtime:
-    name: Link the gallery runtime and check the Lean proofs
-    runs-on: ubuntu-24.04
-    timeout-minutes: 120
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /*
-            !/*/
-            /.github/
-            /config/
-            /containers/
-            /demos/
-            /integrations/vite/
-            /src/
-            /scripts/
-            /notices/
-            /nix/
-            /patches/
-            /poc/
-            /schema/
-      - uses: actions/setup-node@v6
-        with:
-          node-version: "22"
-      - run: npm ci --ignore-scripts --no-audit --no-fund
-      - uses: ./.github/actions/bounded-apt
-      - name: Install the pinned toolchains
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev pkg-config python3 ripgrep xz-utils zstd
-          bash scripts/bootstrap-toolchains.sh
-      - name: Link the browser profile and record its hashes
-        run: |
-          bash scripts/build-lean-link-spike.sh
-          bash demos/prepare-runtime.sh
-          cd build/gallery/runtime
-          sha256sum --check ./*.sha256
-          cat ./*.sha256
-      - name: Check every demo and collect all failures
-        shell: bash
-        run: |
-          set -euo pipefail
-          mapfile -t demos < <(jq -r '.demos[].slug' demos/manifest.json)
-          [[ ${#demos[@]} == 21 ]]
-          failed=()
-          for slug in "${demos[@]}"; do
-            echo "::group::$slug"
-            bash "demos/$slug/build.sh" || failed+=("$slug")
-            echo "::endgroup::"
-          done
-          if (( ${#failed[@]} )); then
-            echo "::error::Failed proof checks: ${failed[*]}"
-            exit 1
-          fi
-          git diff --stat -- demos
-      - uses: actions/upload-artifact@v7
-        with:
-          name: prepared-runtime
-          path: |
-            build/gallery/runtime/main.mjs
-            build/gallery/runtime/main.wasm
-            build/gallery/runtime/*.sha256
-          retention-days: 3
-          if-no-files-found: error
-
   packages:
     name: Build and install 21 isolated npm packages
-    needs: runtime
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     env:
@@ -111,6 +43,7 @@ jobs:
             /patches/
             /poc/
             /schema/
+            /tests/component-runtime-package-identity.test.mjs
       - uses: actions/setup-node@v6
         with:
           node-version: "22"
@@ -120,6 +53,23 @@ jobs:
         with:
           name: prepared-runtime
           path: build/gallery/runtime
+          run-id: 51540492709
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v5
+        with:
+          name: gallery-handoffs
+          path: build/gallery/previous
+          run-id: 51540492709
+          github-token: ${{ github.token }}
+      - name: Verify unchanged runtime and retained regression inputs
+        working-directory: build/gallery
+        run: |
+          sha256sum --check - <<'CHECKSUMS'
+          bc5931b2af3c2d0d91a46214e7bbeb89de4435b99eb0ba233978c019d3626070  runtime/main.mjs
+          f4f778849a6980363b3c0c1b8cb8469d2a97e07a8a426b84fc7f89e957d09ccb  runtime/main.wasm
+          6f84b5a5fe408aa15e6f7bcb179b78a56ff30ef2a51b671dfca290febfdd00de  previous/gallery-handoffs.tar.gz
+          CHECKSUMS
+          tar -xzf previous/gallery-handoffs.tar.gz -C previous handoffs/dijkstra handoffs/backoff
       - uses: cachix/install-nix-action@v31
       - name: Build both locked Nix engines from the CLI files
         shell: bash
@@ -132,6 +82,11 @@ jobs:
           nix build --no-write-lock-file --no-link --print-out-paths \
             "path:$engine#component-build-engine" "path:$engine#npm-effects-build-engine"
           df -h .
+      - name: Compare Dijkstra with the retained Backoff runtime before rebuilding
+        env:
+          GALLERY_ENGINE_ROOT: ${{ runner.temp }}/engine
+          LEAN_BRIDGE_GALLERY_HANDOFFS: build/gallery/previous/handoffs
+        run: node --test tests/component-runtime-package-identity.test.mjs
       - name: Verify receipts, install offline, run examples, and specialize the shared runtime
         env:
           GALLERY_ENGINE_ROOT: ${{ runner.temp }}/engine

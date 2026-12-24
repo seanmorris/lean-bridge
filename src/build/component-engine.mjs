@@ -5,14 +5,14 @@
  */
 
 import { mkdir, mkdtemp, readFile, readdir, rename, rm, stat, writeFile } from "node:fs/promises";
-import { dirname, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 
 import { analyzeLeanProject } from "../analyze/lean-project.mjs";
 import { canonicalJson, sha256 } from "../capsule/node.mjs";
 import { validateComponentBuildPlan } from "./component-plan.mjs";
 import { generateCompilerAdapters } from "./compiler-adapters.mjs";
 import { prepareComponentCompilationPlan, validateComponentCompilationPlan } from "./component-compilation-plan.mjs";
-import { readVerifiedEngineExecutionRequest, identifyComponentInputClosure } from "./engine-execution-request.mjs";
+import { readVerifiedEngineExecutionRequest, npmPackRequest, identifyComponentInputClosure } from "./engine-execution-request.mjs";
 import { compileLeanComponentSources } from "./lean-component-compiler.mjs";
 import { linkComponentSideModule } from "./component-side-linker.mjs";
 import { auditComponentSideModule } from "./side-module-audit.mjs";
@@ -136,6 +136,40 @@ export const executeComponentEngineRequest = async ({
 	const output = resolve(outputRoot);
 	const engine = resolve(engineRoot);
 	await assertAbsent(output);
+	if(basename(requestPath) === "npm-pack-request.json")
+	{
+		// A separate request keeps the compiler's source-only inputs and output
+		// authorization intact. Never import or run code from the package.
+		const bytes = await readFile(requestPath, "utf8");
+		const { profile } = JSON.parse(bytes);
+		const runtimeRoot = join(dirname(requestPath), "runtime");
+		const verify = async () => {
+			const expected = await npmPackRequest(profile, engine, inputs, runtimeRoot);
+			if(canonicalJson(expected) !== bytes)
+				fail("invalid-npm-pack-request", "npm packaging request differs from the engine, component or prepared runtime");
+		};
+		await verify();
+		signal?.throwIfAborted();
+		if(profile === "owned")
+		{
+			const { buildOwnedJavaScriptNpmPackages } = await import("../release/owned-javascript-npm-package.mjs");
+			await buildOwnedJavaScriptNpmPackages({ componentRoot: inputs, runtimeRoot, outputRoot: output, signal });
+		}
+		else
+		{
+			const { buildComponentNpmPackages } = await import("../release/component-npm-package.mjs");
+			await buildComponentNpmPackages({ bundleRoot: inputs, runtimeRoot, outputRoot: output });
+		}
+		await verify();
+		const packageSet = await readFile(join(output, "package-set-receipt.json"));
+		const packages = JSON.parse(packageSet);
+		const report = {
+			component: packages.component.id
+			, requestSha256: sha256(bytes)
+			, packageSetSha256: sha256(packageSet)
+		};
+		return { output, packages, report };
+	}
 	const verifiedRequest = await readVerifiedEngineExecutionRequest({ requestPath, engineRoot: engine, inputRoot: inputs });
 	if(verifiedRequest.document.schemaVersion === 4)
 	{

@@ -45,8 +45,9 @@ try
 		, component: result.report.component
 		, requestSha256: result.report.requestSha256
 		, ...(result.analysis ? { analysisSha256: result.report.analysisSha256 }
-			: result.component ? { componentReceiptSha256: result.report.componentReceiptSha256 }
-				: { bundleManifestSha256: result.report.bundleManifestSha256 })
+			: result.packages ? { packageSetSha256: result.report.packageSetSha256 }
+				: result.component ? { componentReceiptSha256: result.report.componentReceiptSha256 }
+					: { bundleManifestSha256: result.report.bundleManifestSha256 })
 	}));
 } catch(error)
 {

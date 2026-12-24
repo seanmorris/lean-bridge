@@ -37,8 +37,8 @@ import { generateCompilerAdapters } from "./compiler-adapters.mjs";
 import { prepareComponentCompilationPlan, writeComponentCompilationInputs } from "./component-compilation-plan.mjs";
 import { captureLockedLakeProject } from "./lake-workspace.mjs";
 import { prepareLakeDependencySnapshot, stagedLakeCaptureName, verifyLakeSnapshotProject, writeLakeDependencySnapshot } from "./lake-dependency-snapshot.mjs";
-import { identifyBuildEngine, writeEngineExecutionRequest } from "./engine-execution-request.mjs";
-import { packageSetReceiptName, writeBuilderIdentity } from "../release/package-set-receipt.mjs";
+import { identifyBuildEngine, identifyComponentInputClosure, npmPackRequest, writeEngineExecutionRequest } from "./engine-execution-request.mjs";
+import { packageSetReceiptName, readVerifiedPackageSetReceipt, writeBuilderIdentity } from "../release/package-set-receipt.mjs";
 import { canonicalJson } from "../capsule/node.mjs";
 import { hashBindingIr, parseBindingIr } from "../binding-ir/canonical.mjs";
 import { readVerifiedCanonicalBundle } from "../release/canonical-bundle-input.mjs";
@@ -1516,6 +1516,99 @@ const buildNativeProjectInEngine = async ({ root, engine, outputRoot, environmen
 	return Object.freeze({ schemaVersion: 1, project: root, output, targets, ...manifest, backend, lakeSnapshotSha256 });
 };
 
+/**
+ * Package verified compiler output with the component engine's Node, never the caller's.
+ * The host checks the archives before copying them into the private release staging tree.
+ *
+ * @param options - Source, runtime, destination and build transport.
+ * @param options.componentRoot - Verified owned component, or use bundleRoot instead.
+ * @param options.bundleRoot - Verified copied component bundle.
+ * @param options.runtimeRoot - Prepared browser runtime.
+ * @param options.outputRoot - New npm handoff directory.
+ * @param options.engineRoot - CLI engine sources.
+ * @param options.environment - Build environment.
+ * @param options.runner - Command transport.
+ * @param options.selection - Already selected backend, when compiling and packing together.
+ * @param options.cache - Engine closure cache policy.
+ * @param options.privateStore - Reuse only the invoking compiler's private cache-off store.
+ * @param options.signal - Cancellation signal.
+ */
+export const packIsolatedNpm = async ({
+	componentRoot
+	, bundleRoot
+	, runtimeRoot
+	, outputRoot
+	, engineRoot = installedEngineRoot
+	, environment = process.env
+	, runner = processBuildRunner
+	, selection
+	, cache = { policy: "use" }
+	, privateStore
+	, signal
+}) => {
+	signal?.throwIfAborted();
+	if(Boolean(componentRoot) === Boolean(bundleRoot)) fail("invalid-npm-pack-request", "Expected one compiled npm input");
+	const inputRoot = resolve(componentRoot ?? bundleRoot);
+	const profile = componentRoot ? "owned" : "copied";
+	const transport = selection ?? await detectBuildBackend({ environment, runner });
+	const parent = await realpath(transport.backend === "docker" && environment.LEAN_BRIDGE_DOCKER_STAGING_ROOT
+		? environment.LEAN_BRIDGE_DOCKER_STAGING_ROOT : tmpdir());
+	if(insideTree(inputRoot, parent) || insideTree(engineRoot, parent))
+		fail("invalid-output-root", "npm packing must stage outside compiler inputs and the engine");
+	const work = await mkdtemp(join(parent, ".lean-bridge-npm-pack-"));
+	try
+	{
+		const requestPath = join(work, "request/npm-pack-request.json");
+		const runtime = join(work, "request/runtime");
+		const output = join(work, "output/npm");
+		await mkdir(runtime, { recursive: true });
+		await mkdir(dirname(output));
+		for(const name of ["main.mjs", "main.wasm"]) await copyFile(join(runtimeRoot, name), join(runtime, name));
+		const request = await npmPackRequest(profile, engineRoot, inputRoot, runtime);
+		await writeFile(requestPath, canonicalJson(request), { flag: "wx" });
+		const options = {
+			engineRoot, inputRoot, requestPath, outputRoot: output, selection: transport
+			, runner: { capture: command => runner.capture({ ...command, signal }) }
+			, cache: { ...cache, directory: cache.directory ?? null }
+			, environment: {
+				...environment
+				, ...(cache.policy === "off" ? { LEAN_BRIDGE_NIX_STORE: privateStore ?? join(work, "store") }
+					: cache.directory ? { LEAN_BRIDGE_NIX_STORE: cache.directory } : {})
+				, ...(cache.policy === "refresh" ? { LEAN_BRIDGE_NIX_REFRESH: "1" } : {})
+			}
+		};
+		if(transport.backend === "docker") await runDockerComponentEngine(options);
+		else await runNativeComponentEngine(options);
+		signal?.throwIfAborted();
+		if(canonicalJson(request) !== canonicalJson(await npmPackRequest(profile, engineRoot, inputRoot, runtime)))
+			fail("invalid-engine-output", "Inputs changed during npm packaging");
+		const contents = await identifyComponentInputClosure(output);
+		const { receipt } = await readVerifiedPackageSetReceipt({ receiptPath: join(output, packageSetReceiptName), signal });
+		const allowed = new Set([packageSetReceiptName, `${packageSetReceiptName}.sha256`]);
+		for(const pkg of receipt.packages) for(const item of pkg.artifacts) allowed.add(item.path);
+		if(bundleRoot)
+		{
+			allowed.add("component-package-receipt.json");
+			allowed.add("verify-component-package-receipt.mjs");
+		}
+		if(receipt.packages.length !== 2 || contents.files.some(({ path }) => !allowed.has(path)
+			&& !path.startsWith("runtime/package/") && !path.startsWith("component/package/")))
+			fail("invalid-engine-output", "Unexpected npm packaging output");
+		const shipped = await readShippedJavaScriptRuntime({ output, manifest: { ...receipt, packageSet: packageSetReceiptName }, threaded: false });
+		if(shipped.moduleSha256 !== await fileSha256(join(runtime, "main.mjs"))
+			|| shipped.wasmSha256 !== await fileSha256(join(runtime, "main.wasm")))
+			fail("invalid-engine-output", "The npm package ships a different prepared runtime");
+		await cp(output, outputRoot, { recursive: true, errorOnExist: true, force: false });
+		const result = { output: outputRoot, runtimeIdentity: receipt.profiles[0].runtimeIdentity };
+		if(bundleRoot) result.report = JSON.parse(await readFile(join(output, "component-package-receipt.json")));
+		return result;
+	}
+	finally
+	{
+		await rm(work, { recursive: true, force: true });
+	}
+};
+
 // Release manifests the npm effects build writes, one per profile.
 const npmEffectsManifests = [
 	"javascript-wasm-io-release.json"
@@ -1592,7 +1685,7 @@ const readShippedJavaScriptRuntime = async ({ output, manifest, threaded }) => {
 	const runtimes = Array.isArray(manifest.packages) ? manifest.packages.filter(pkg => pkg?.role === "runtime") : [];
 	const artifact = runtimes.length === 1 && runtimes[0].artifacts?.length === 1 ? runtimes[0].artifacts[0] : null;
 	if(!artifact || !relativePath(artifact.path) || !relativePath(manifest.packageSet))
-		invalid("The npm effects release must name exactly one shipped runtime package");
+		invalid("The npm release must name exactly one shipped runtime package");
 	const archive = await readFile(join(output, dirname(manifest.packageSet), artifact.path));
 	const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
 	if(sha256(archive) !== artifact.sha256) invalid("The shipped runtime package differs from the release's record of it");
