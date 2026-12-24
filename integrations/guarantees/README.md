@@ -39,10 +39,10 @@ To inspect the same reviewed map with the CLI, use its independently recorded di
 ```sh
 lean-bridge inspect --package node_modules/@lean-gallery/discount \
   --symbol allocateDiscount --evidence "$tools/discount.json" \
-  --evidence-sha256 3261c84cf8464e436c283b6ce34b726e51aca863770167d320559cad1cdc9393
+  --evidence-sha256 c0cf0c1bd3a4ed78a04f17e4bb09e18fe9b1640e6d12d9feb01d9ea0b3219d0f
 ```
 
-The CLI compares both installed packages with the map. It labels this as editor evidence because this release predates package-level theorem selections.
+The CLI compares both installed packages with the map. It labels the theorem as editor evidence because the discount package doesn’t select a theorem for this function.
 
 To show the same record beside your normal TypeScript signature, generate a declaration snapshot:
 
@@ -95,6 +95,8 @@ node integrations/guarantees/record.mjs "$modules" "$feed/package-set-receipt.js
 node integrations/guarantees/check-installed.mjs "$modules"
 ```
 
-The recorder verifies the receipt, recreates the npm archives from installed files, checks the compiled module's source hash, runs Lean over both source files, and asks Lean for each theorem and its axiom dependencies. It does not add claims to the compiler's assurance record. The second command uses the TypeScript language service against a relocated copy and exercises missing, changed, and stale inputs.
+The recorder verifies the compressed archives against the receipt. It compares each uncompressed tar stream with one rebuilt from the installed files, including file names, headers, and contents. This lets you check a package built with another zlib version without changing its recorded archive hash.
+
+The recorder also checks the compiled module's source hash, runs Lean over both source files, and asks Lean for each theorem and its axiom dependencies. It does not add claims to the compiler's assurance record. The second command uses the TypeScript language service against a relocated copy and checks the original parameter help, the added theorem text, and rejection of missing, changed, or stale inputs.
 
 This prototype does not run a discovery service, change package resolution at runtime, or implement an IDE extension.

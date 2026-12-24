@@ -34,7 +34,7 @@ In the [role editor](../demos/lean-policy/), a denial on a parent role overrides
 
 The [TypeScript prototype](../integrations/guarantees/README.md) adds theorem links, assumptions, and runtime checks to three checkout functions. It checks the installed files before generating a local declaration snapshot. Regenerate it after changing dependencies.
 
-New npm builds use [Lean parameter names](lean/existing-package.md#name-the-arguments-in-an-npm-package) or the names in a reviewed API. We compared 70 exported functions across 21 demos. Parameter names changed in 66 signatures. Every function kept the same number of arguments. The gallery still uses its pinned packages, so you may see the old names there.
+The [gallery](../demos/) now uses [Lean parameter names](lean/existing-package.md#name-the-arguments-in-an-npm-package) or the names in a reviewed API. For example, Dijkstra’s `prepare(offsets, targets, weights)` names all three inputs. In a comparison of 70 exported functions across 21 demos, 66 signatures gained new parameter names. Every function kept the same number of arguments.
 
 The role policy pilot passed 18 checks with a freshly installed npm package.
 
@@ -404,7 +404,7 @@ By default, Lean Bridge uses Docker when its daemon is running. Otherwise, it us
 
 The first build still compiles part of the toolchain. An npm package with tasks took about 18 minutes on two cores. We’re testing whether downloading prebuilt tools can shorten that wait.
 
-The first isolated gallery rebuild produced two versions of the shared runtime. Some components used the host’s Node to pack the same files that others packed with Nix. Isolated builds now pack both npm archives inside the engine. We’re checking that all 21 packages install offline with one runtime and that the examples match the installed declarations.
+All 21 gallery packages [built in Nix and installed offline together](https://github.com/seanmorris/lean-bridge/actions/runs/51560865392/job/159355530521). Each example ran against the installed package. The first build had produced two runtime versions because some packages used the host’s Node to pack the archives. The build now packs both archives inside the engine, so all 21 packages share one runtime.
 
 The host still supplies the browser runtime. The [gallery build](../demos/packages.md#rebuild) checks that the installed loader and Wasm match the files prepared for the current Lean version and patches.
 

@@ -10,7 +10,7 @@
     {
       "verified": true,
       "component": "policy@1.0.0",
-      "receiptSha256": "c03b47707e92e0f20122115fd99b9ca96cf7dba86702a6fd97f8cff3cf59f5b2",
+      "receiptSha256": "778c2f75fec4effdd435fb67385cd160494e19ff751c4d98add80f739f877ddb",
       "profiles": [
         "javascript-wasm-owned-v1"
       ],
@@ -18,9 +18,9 @@
         {
           "artifacts": [
             {
-              "bytes": 1676916,
-              "path": "lean-bridge-runtime-0.0.0-abi2.ba2502a4c5f87a4e1aca59dc16565b78c4d192c2bacc0a7effba441605fe37f2.tgz",
-              "sha256": "4732a2211a75d05083e401947ed6bcb7d825751703089ccb2caa2c7594844b5b"
+              "bytes": 1667452,
+              "path": "lean-bridge-runtime-0.0.0-abi2.3c5a143a23080b6dd1e73afb66e1c06ad71cd2f710c677fa2063a13303676189.tgz",
+              "sha256": "7dc3ed447eb881ae73115133e3f1122c12235be09db57cb483f60107df9f784f"
             }
           ],
           "ecosystem": "npm",
@@ -29,16 +29,16 @@
           "requires": [],
           "role": "runtime",
           "runtimeDelivery": "provided",
-          "runtimeIdentity": "ba2502a4c5f87a4e1aca59dc16565b78c4d192c2bacc0a7effba441605fe37f2",
+          "runtimeIdentity": "3c5a143a23080b6dd1e73afb66e1c06ad71cd2f710c677fa2063a13303676189",
           "target": "npm",
-          "version": "0.0.0-abi2.ba2502a4c5f87a4e1aca59dc16565b78c4d192c2bacc0a7effba441605fe37f2"
+          "version": "0.0.0-abi2.3c5a143a23080b6dd1e73afb66e1c06ad71cd2f710c677fa2063a13303676189"
         },
         {
           "artifacts": [
             {
-              "bytes": 102388,
+              "bytes": 104200,
               "path": "@lean-gallery-policy-1.0.0.tgz",
-              "sha256": "438c3c3e75084d24cc45cbbabb5f8a3c44858651c6955bec42b1e2b42b6cb4e5"
+              "sha256": "d3937f1d8e0866a991a4488f54bbd96634c44367aaed6fbf09028e2c3b8d16bc"
             }
           ],
           "ecosystem": "npm",
@@ -48,12 +48,12 @@
             {
               "ecosystem": "npm",
               "name": "@lean-bridge/runtime",
-              "version": "0.0.0-abi2.ba2502a4c5f87a4e1aca59dc16565b78c4d192c2bacc0a7effba441605fe37f2"
+              "version": "0.0.0-abi2.3c5a143a23080b6dd1e73afb66e1c06ad71cd2f710c677fa2063a13303676189"
             }
           ],
           "role": "component",
           "runtimeDelivery": "dependency",
-          "runtimeIdentity": "ba2502a4c5f87a4e1aca59dc16565b78c4d192c2bacc0a7effba441605fe37f2",
+          "runtimeIdentity": "3c5a143a23080b6dd1e73afb66e1c06ad71cd2f710c677fa2063a13303676189",
           "target": "npm",
           "version": "1.0.0"
         }

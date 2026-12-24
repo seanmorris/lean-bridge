@@ -2,7 +2,8 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
+import { gunzipSync } from "node:zlib";
 import { createDeterministicTarGzFromFiles } from "../../src/release/deterministic-archive.mjs";
 import { readVerifiedPackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
 import { component, digest, packages, snapshot } from "./installed.mjs";
@@ -23,8 +24,15 @@ for(const pkg of receipt.packages)
 		, files: [...installed.files].map(([path, bytes]) => ({ path: "package/" + path, bytes, mode: 0o644 }))
 	});
 	assert.equal(pkg.artifacts.length, 1);
-	assert.equal(digest(archive), pkg.artifacts[0].sha256);
-	artifacts[pkg.name] = { version: pkg.version, archive: digest(archive), tree: installed.tree };
+	const [artifact] = pkg.artifacts;
+	const shipped = readFileSync(resolve(dirname(receiptPath), artifact.path));
+	assert.equal(digest(shipped), artifact.sha256);
+	// Different zlib versions can compress the same tar stream differently.
+	// Bind the actual archive above and compare all headers, padding and files here.
+	const expected = gunzipSync(archive);
+	assert(gunzipSync(shipped, { maxOutputLength: expected.length }).equals(expected),
+		"Installed files differ from the verified npm archive: " + pkg.name);
+	artifacts[pkg.name] = { version: pkg.version, archive: artifact.sha256, tree: installed.tree };
 	if(pkg.name === component) files = installed.files;
 }
 const metadata = file => JSON.parse(files.get("metadata/compiler/" + file));

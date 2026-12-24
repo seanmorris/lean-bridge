@@ -5,11 +5,39 @@
     "lean-backoff/lakefile.toml": "6dc3a175adb492650947731a89adb9b10afb4894369c5412721c76becb23c1c5",
     "lean-backoff/lean-bridge.exports.json": "968eb49326def48fded465c98190cea6cc64a4d8e68aaedf7e3bee3a4e6efc86",
     "lean-backoff/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-backoff/runtime/lean-backoff.mjs": "b2b6a0108ac63965e2989138629697f486385a5e33073974c4394bf9649a3e72",
-    "lean-backoff/runtime/lean-backoff.wasm": "7446782c46be591416acd85cf16c8353adc5239211303dd857566cb4f311f5cf",
-    "shared/gallery-DonJjU9Y.wasm": "4a90c2d9a05adbc8847ab4ba87e3cd90bde6f112b1f6b8805954258657a5d0c3",
-    "shared/gallery-r0oKQeDh.mjs": "6ab1911a5e13b7873c0fe9bfe3e53ad26eaa4d86781cc3bb84866d1220d50946"
+    "lean-backoff/runtime/lean-backoff.mjs": "a0192e4cd426af790de9f475845e34c8d942dee19120d2d5343a8b4d34398f3c",
+    "lean-backoff/runtime/lean-backoff.wasm": "75a0d1078ce20f35eaf872be800e85bec266dfb52c59818d67dfe6473dc6eac6",
+    "shared/gallery-CE7g2jkG.mjs": "8970dc935e5e8c2dd3e25e2a07c1006b55e452ee6904e6b8291930241604251f",
+    "shared/gallery-Dmeqp7ov.wasm": "47af22bade779a13533c3326e5249901f0dbd42850f14181eaa7f254ba40148d"
   },
-  "receipt": "65728cd4fddb55c64798cb7d7aa33bd45a85439cdd9d71fba3a7e77e9f30866c",
+  "receipt": "904860df2c2735b2380b4bc42488a7de77e55cfaaa46251cde951636a5074f3d",
+  "builder": {
+    "definition": {
+      "engineIdentitySha256": "35bce74ac46a2d64d8365c82a2a2fba8ba857f3cd94209e330779e426442a70c",
+      "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+      "outputs": [
+        "npm-effects-build-engine"
+      ]
+    },
+    "kind": "lean-bridge-builder-identity",
+    "lakeSnapshot": {
+      "sha256": "002b5e5968b7497ba8b1efc8647f92665056025fa324fedda550a9055a228328"
+    },
+    "mode": "isolated",
+    "packageSetReceipt": {
+      "sha256": "f8c815a687a42beb008ba151bc4a2e4861bd8c6562ca85ea737c4623c1299d95"
+    },
+    "routes": [
+      "npm-effects"
+    ],
+    "schemaVersion": 1,
+    "source": {
+      "treeSha256": "6460d6a00dba9836ecb3853ca29b750ab035cfd55d1255231c0e80c4183746e7"
+    },
+    "targets": [
+      "npm"
+    ],
+    "toolchain": null
+  },
   "types": "// Generated from Binding IR SHA-256 847498b8fc6c539969b9817613421d743b895d552ff9d5828dd8ab162fee9071.\n/**\n * Typed synchronous failure of Backoff.delay.\n */\nexport declare class EIO_Backoff_delay extends Error {\n  readonly code: \"error:EIO.Backoff.delay\";\n  readonly payload: string;\n  constructor(payload: string, options?: ErrorOptions);\n}\n\n/**\n * Pure entry Backoff.ceilingMs.\n */\nexport declare function ceiling_ms(base: number, cap: number, attempt: number): number;\n\n/**\n * Synchronous EIO entry Backoff.delay.\n */\nexport declare function delay(base: number, cap: number, attempt: number, seed: number): number;\n\ndeclare const bindings: Readonly<{\n  readonly EIO_Backoff_delay: typeof EIO_Backoff_delay;\n  readonly ceiling_ms: typeof ceiling_ms;\n  readonly delay: typeof delay;\n}>;\nexport default bindings;\n"
 }

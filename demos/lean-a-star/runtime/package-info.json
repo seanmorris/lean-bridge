@@ -13,11 +13,39 @@
     "lean-a-star/lakefile.toml": "69ed052a83702b359e4dced44eae08a1034d8cc30266883184c5e529ad86a0c6",
     "lean-a-star/lean-bridge.exports.json": "b29ab1329b1b9cb78ad509cda92b07d985effecfcab939ab7c0ee831e04d1ee3",
     "lean-a-star/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-a-star/runtime/lean-a-star.mjs": "7eaddd8bafe98c05b85c8e853e272edb81f09ae6ac6c38eeee0dbf3a9cd8fe24",
-    "lean-a-star/runtime/lean-a-star.wasm": "9bf7e4bf980631d445d1e416bdfb62dec569bce2abb891aa6ded435e533a00cc",
-    "shared/gallery-DonJjU9Y.wasm": "4a90c2d9a05adbc8847ab4ba87e3cd90bde6f112b1f6b8805954258657a5d0c3",
-    "shared/gallery-r0oKQeDh.mjs": "6ab1911a5e13b7873c0fe9bfe3e53ad26eaa4d86781cc3bb84866d1220d50946"
+    "lean-a-star/runtime/lean-a-star.mjs": "d18f90c56b5e6873ab319c7e08f809996675c61cf37a32a13b561761fa317042",
+    "lean-a-star/runtime/lean-a-star.wasm": "1f6c860971ca99a9a690516e5d4939a78d369879b05449f66e3c0bf382c783a2",
+    "shared/gallery-CE7g2jkG.mjs": "8970dc935e5e8c2dd3e25e2a07c1006b55e452ee6904e6b8291930241604251f",
+    "shared/gallery-Dmeqp7ov.wasm": "47af22bade779a13533c3326e5249901f0dbd42850f14181eaa7f254ba40148d"
   },
-  "receipt": "2878966d96e94340c3e7417021ed2846d433bc8fd4b13c2ab77abf1327395b21",
-  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean RouteSearch.Problem. */\nexport interface Problem extends LeanLease {\n  readonly [leanResource]: \"lean:RouteSearch.Problem\";\n}\n\n/** Validate and snapshot packed 32-bit inputs for repeated queries.  */\nexport function prepare(arg0: number, arg1: number, arg2: number, arg3: Uint8Array, arg4: Uint8Array, arg5: Uint8Array, arg6: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Problem }>);\n\n/** Call RouteSearch.solve. */\nexport function solve(arg0: Problem): Uint8Array;\n\n/** Call RouteSearch.solveTotal. */\nexport function solveTotal(arg0: Problem): Uint8Array;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  prepare: typeof prepare;\n  solve: typeof solve;\n  solveTotal: typeof solveTotal;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
+  "receipt": "35e062fba23304a02da85805f9e1f5b30d66c05e39331ceb4fae9c2204937101",
+  "builder": {
+    "definition": {
+      "engineIdentitySha256": "35bce74ac46a2d64d8365c82a2a2fba8ba857f3cd94209e330779e426442a70c",
+      "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+      "outputs": [
+        "component-build-engine"
+      ]
+    },
+    "kind": "lean-bridge-builder-identity",
+    "lakeSnapshot": {
+      "sha256": "64cecb3f8c5b227017cc8001f162df412a7acdc9ccf667e248c657dbfe3dca4d"
+    },
+    "mode": "isolated",
+    "packageSetReceipt": {
+      "sha256": "4a5fbfa41377ae02ebc05d0ee3067d21c6bc37bc52e438030fbc0f37f5ec8e5b"
+    },
+    "routes": [
+      "owned-npm"
+    ],
+    "schemaVersion": 1,
+    "source": {
+      "treeSha256": "1f926e74537807477574e275499abc3df59447ba7c641e0199ada0158995898a"
+    },
+    "targets": [
+      "npm"
+    ],
+    "toolchain": null
+  },
+  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean RouteSearch.Problem. */\nexport interface Problem extends LeanLease {\n  readonly [leanResource]: \"lean:RouteSearch.Problem\";\n}\n\n/**\n * Validate and snapshot packed 32-bit inputs for repeated queries.\n *\n * Lean: RouteSearch.prepare (RouteSearch.lean:10). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param count uint32.\n * @param start uint32.\n * @param target uint32.\n * @param offsets bytes.\n * @param targets bytes.\n * @param weights bytes.\n * @param heuristic bytes.\n * @returns option of {@link Problem}. Dispose when finished.\n * @throws If an argument fails a boundary check.\n */\nexport function prepare(count: number, start: number, target: number, offsets: Uint8Array, targets: Uint8Array, weights: Uint8Array, heuristic: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Problem }>);\n\n/**\n * Call RouteSearch.solve.\n *\n * Lean: RouteSearch.solve (RouteSearch.lean:19). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param problem {@link Problem}. Borrowed for the call.\n * @returns bytes.\n * @throws If an argument fails a boundary check.\n */\nexport function solve(problem: Problem): Uint8Array;\n\n/**\n * Call RouteSearch.solveTotal.\n *\n * Lean: RouteSearch.solveTotal (RouteSearch.lean:22). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param problem {@link Problem}. Borrowed for the call.\n * @returns bytes.\n * @throws If an argument fails a boundary check.\n */\nexport function solveTotal(problem: Problem): Uint8Array;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  prepare: typeof prepare;\n  solve: typeof solve;\n  solveTotal: typeof solveTotal;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
 }

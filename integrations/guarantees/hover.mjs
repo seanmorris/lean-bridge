@@ -4,7 +4,7 @@ import { pathToFileURL } from "node:url";
 import { component, digest, packages, snapshot } from "./installed.mjs";
 
 // Reviewed independently of the consumer's installation and map file.
-const pin = "3261c84cf8464e436c283b6ce34b726e51aca863770167d320559cad1cdc9393";
+const pin = "c0cf0c1bd3a4ed78a04f17e4bb09e18fe9b1640e6d12d9feb01d9ea0b3219d0f";
 
 /**
  * Read only pinned metadata and return the declarations from that same snapshot.
@@ -41,16 +41,21 @@ export function declarations(modules)
 	for(const claim of map.symbols)
 	{
 		if(claim.conjectureHypotheses.length) throw Error("Conditional conjectures need separate review");
-		const original = `/** Call ${claim.lean}. */\nexport function ${claim.symbol}(`;
-		if(overlay.split(original).length !== 2) throw Error("Unexpected signature for " + claim.symbol);
+		const signature = ` */\nexport function ${claim.symbol}(`;
+		const marker = ` * Lean: ${claim.lean} (`;
+		const end = overlay.indexOf(signature);
+		const start = overlay.lastIndexOf("/**", end);
+		const insert = overlay.indexOf(marker, start);
+		if(end < 0 || overlay.lastIndexOf(signature) !== end || start < 0 || insert < start || insert >= end
+			|| overlay.indexOf("*/", start) !== end + 1) throw Error("Unexpected signature for " + claim.symbol);
 		const lines = [
 			`Lean theorem: [${claim.theorem}](${claim.proof}). ${claim.summary}`
 			, "Assumptions: " + claim.assumes
 			, `Runtime checks: ${claim.checks}`
 			, `[Lean source](${claim.implementation}) · Recorded receipt ${map.receiptSha256.slice(0, 16)}…`
 		];
-		const comment = "/**\n * " + lines.join("\n *\n * ") + "\n */";
-		overlay = overlay.replace(original, () => comment + "\nexport function " + claim.symbol + "(");
+		const addition = " * " + lines.join("\n *\n * ") + "\n *\n";
+		overlay = overlay.slice(0, insert) + addition + overlay.slice(insert);
 	}
 	return overlay;
 }

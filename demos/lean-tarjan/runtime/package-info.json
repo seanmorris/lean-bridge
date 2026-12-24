@@ -12,11 +12,39 @@
     "lean-tarjan/lakefile.toml": "eb905ca688755d2a1af7f6ce88ab08adcffe1ebfdf2f7455110521ddeb7716da",
     "lean-tarjan/lean-bridge.exports.json": "9fd03f2bec56dcaa0150ecc294ef62b73a13a8e673d69fbc9b44acaf33c41e8b",
     "lean-tarjan/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-tarjan/runtime/lean-tarjan.mjs": "4add389e92cd3d6e626d13fbb4ebe9538ffc0c1e3bb0c62451867a7b5b660c95",
-    "lean-tarjan/runtime/lean-tarjan.wasm": "a5d60cebcea436abc9fd6d60590c6929a0a1c702ed7fe5e9ad5fda841eeed3dd",
-    "shared/gallery-DonJjU9Y.wasm": "4a90c2d9a05adbc8847ab4ba87e3cd90bde6f112b1f6b8805954258657a5d0c3",
-    "shared/gallery-r0oKQeDh.mjs": "6ab1911a5e13b7873c0fe9bfe3e53ad26eaa4d86781cc3bb84866d1220d50946"
+    "lean-tarjan/runtime/lean-tarjan.mjs": "46bda843a63df446d110c330e6efd109d9b62f1ca62dd959dfffa838d516d602",
+    "lean-tarjan/runtime/lean-tarjan.wasm": "d27788be0ee6b70f2bc9e072e4e9f60b2a2f9b8de48afb0129e8779f68b11798",
+    "shared/gallery-CE7g2jkG.mjs": "8970dc935e5e8c2dd3e25e2a07c1006b55e452ee6904e6b8291930241604251f",
+    "shared/gallery-Dmeqp7ov.wasm": "47af22bade779a13533c3326e5249901f0dbd42850f14181eaa7f254ba40148d"
   },
-  "receipt": "5cc0102ccf7f0b992b8b030b4f2001664038b5645ba22e5c674f0ed6fe82d01f",
-  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean StrongComponents.Problem. */\nexport interface Problem extends LeanLease {\n  readonly [leanResource]: \"lean:StrongComponents.Problem\";\n}\n\n/** Validate and snapshot packed 32-bit inputs for repeated queries.  */\nexport function prepare(arg0: number, arg1: Uint8Array, arg2: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Problem }>);\n\n/** Call StrongComponents.solve. */\nexport function solve(arg0: Problem): Uint8Array;\n\n/** Call StrongComponents.solveTotal. */\nexport function solveTotal(arg0: Problem): Uint8Array;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  prepare: typeof prepare;\n  solve: typeof solve;\n  solveTotal: typeof solveTotal;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
+  "receipt": "349e2c752b74c486f8031d645578e79903dc2624658a86fb648bfbdf6ee574c9",
+  "builder": {
+    "definition": {
+      "engineIdentitySha256": "35bce74ac46a2d64d8365c82a2a2fba8ba857f3cd94209e330779e426442a70c",
+      "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+      "outputs": [
+        "component-build-engine"
+      ]
+    },
+    "kind": "lean-bridge-builder-identity",
+    "lakeSnapshot": {
+      "sha256": "cb39fec6b01354f38dde422bd703d5cc207b5f4a19adf9cc9ba2c2f67e6b2e9e"
+    },
+    "mode": "isolated",
+    "packageSetReceipt": {
+      "sha256": "51ffd0545f83678a5699a077168ea2330275042552c6346316e8f08572431de3"
+    },
+    "routes": [
+      "owned-npm"
+    ],
+    "schemaVersion": 1,
+    "source": {
+      "treeSha256": "350651067dab366b8940155a5544ed25ab7f77f71701ac51c05df5c3692affda"
+    },
+    "targets": [
+      "npm"
+    ],
+    "toolchain": null
+  },
+  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean StrongComponents.Problem. */\nexport interface Problem extends LeanLease {\n  readonly [leanResource]: \"lean:StrongComponents.Problem\";\n}\n\n/**\n * Validate and snapshot packed 32-bit inputs for repeated queries.\n *\n * Lean: StrongComponents.prepare (StrongComponents.lean:10). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param count uint32.\n * @param offsets bytes.\n * @param targets bytes.\n * @returns option of {@link Problem}. Dispose when finished.\n * @throws If an argument fails a boundary check.\n */\nexport function prepare(count: number, offsets: Uint8Array, targets: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Problem }>);\n\n/**\n * Call StrongComponents.solve.\n *\n * Lean: StrongComponents.solve (StrongComponents.lean:17). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param problem {@link Problem}. Borrowed for the call.\n * @returns bytes.\n * @throws If an argument fails a boundary check.\n */\nexport function solve(problem: Problem): Uint8Array;\n\n/**\n * Call StrongComponents.solveTotal.\n *\n * Lean: StrongComponents.solveTotal (StrongComponents.lean:20). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param problem {@link Problem}. Borrowed for the call.\n * @returns bytes.\n * @throws If an argument fails a boundary check.\n */\nexport function solveTotal(problem: Problem): Uint8Array;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  prepare: typeof prepare;\n  solve: typeof solve;\n  solveTotal: typeof solveTotal;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
 }

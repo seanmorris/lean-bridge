@@ -7,11 +7,39 @@
     "lean-tutte/lakefile.toml": "6953550923d95f8ed11cef70ca80a872ba1f836384f1e59907eb617d603e12f1",
     "lean-tutte/lean-bridge.exports.json": "470f6b5dc836a1323461394a70975785e4b5cd0eefd8b6e5c70813d4638d11c2",
     "lean-tutte/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-tutte/runtime/lean-tutte.mjs": "e7be33b74869d2dbc838bb725aab77296e4d8e0239cf3cee7a4dc9fa937ae495",
-    "lean-tutte/runtime/lean-tutte.wasm": "eae72fb2b83ad15653dec336770ea926f9c5305035dc08edefac5a762ee3c503",
-    "shared/gallery-DonJjU9Y.wasm": "4a90c2d9a05adbc8847ab4ba87e3cd90bde6f112b1f6b8805954258657a5d0c3",
-    "shared/gallery-r0oKQeDh.mjs": "6ab1911a5e13b7873c0fe9bfe3e53ad26eaa4d86781cc3bb84866d1220d50946"
+    "lean-tutte/runtime/lean-tutte.mjs": "209fe638ed6316322a88500d6e83279a2377640a6577c87c6f7f8865cfe960e9",
+    "lean-tutte/runtime/lean-tutte.wasm": "ce10c17f3163b52e1d68a32fbae1e05c8ae25ca1087d4faa29b81358332717a0",
+    "shared/gallery-CE7g2jkG.mjs": "8970dc935e5e8c2dd3e25e2a07c1006b55e452ee6904e6b8291930241604251f",
+    "shared/gallery-Dmeqp7ov.wasm": "47af22bade779a13533c3326e5249901f0dbd42850f14181eaa7f254ba40148d"
   },
-  "receipt": "d9af26e273ab7e0b13aefd25d6e0a6a10aa95cb4329f87f86712c0942723d8aa",
-  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean SquareTiling.Certificate. */\nexport interface Certificate extends LeanLease {\n  readonly [leanResource]: \"lean:SquareTiling.Certificate\";\n}\n\n/** Call SquareTiling.check. */\nexport function check(arg0: number, arg1: number, arg2: Uint8Array, arg3: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Certificate }>);\n\n/** Call SquareTiling.flags. */\nexport function flags(arg0: Certificate): Uint8Array;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  check: typeof check;\n  flags: typeof flags;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
+  "receipt": "bfebf073ed0d3db396398c8456f9523632b51d45c48a6c21f6e295ffe23e8523",
+  "builder": {
+    "definition": {
+      "engineIdentitySha256": "35bce74ac46a2d64d8365c82a2a2fba8ba857f3cd94209e330779e426442a70c",
+      "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+      "outputs": [
+        "component-build-engine"
+      ]
+    },
+    "kind": "lean-bridge-builder-identity",
+    "lakeSnapshot": {
+      "sha256": "c7b9c4a7da6ae0af115a1852e94acc5ba0317f39031023c67613ae9fe454d1af"
+    },
+    "mode": "isolated",
+    "packageSetReceipt": {
+      "sha256": "83cd64226d92c67fabc178881c34feec37385ec19f48bffb1050fe6bc00456ea"
+    },
+    "routes": [
+      "owned-npm"
+    ],
+    "schemaVersion": 1,
+    "source": {
+      "treeSha256": "1bae026a111618a92501f4f21931fa7fbb54f3206d57c24e67d00510d23283e6"
+    },
+    "targets": [
+      "npm"
+    ],
+    "toolchain": null
+  },
+  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean SquareTiling.Certificate. */\nexport interface Certificate extends LeanLease {\n  readonly [leanResource]: \"lean:SquareTiling.Certificate\";\n}\n\n/**\n * Call SquareTiling.check.\n *\n * Lean: SquareTiling.check (SquareTiling.lean:10). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param width uint32.\n * @param height uint32.\n * @param junctions bytes.\n * @param records bytes.\n * @returns option of {@link Certificate}. Dispose when finished.\n * @throws If an argument fails a boundary check.\n */\nexport function check(width: number, height: number, junctions: Uint8Array, records: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Certificate }>);\n\n/**\n * Call SquareTiling.flags.\n *\n * Lean: SquareTiling.flags (SquareTiling.lean:19). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param certificate {@link Certificate}. Borrowed for the call.\n * @returns bytes.\n * @throws If an argument fails a boundary check.\n */\nexport function flags(certificate: Certificate): Uint8Array;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  check: typeof check;\n  flags: typeof flags;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
 }

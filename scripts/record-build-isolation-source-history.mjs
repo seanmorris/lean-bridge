@@ -56,9 +56,17 @@ for(const path of paths)
 {
 	// The text ledger cannot reconstruct generated binaries. Their package
 	// records and the site checks cover the compiled bytes independently.
-	if(path.startsWith("site-smgen/constraints/bundle/") && path.endsWith(".wasm"))
+	const constraintWasm = path.startsWith("site-smgen/constraints/bundle/") && path.endsWith(".wasm");
+	const demoWasm = /^demos\/(lean-[a-z0-9-]+)\/runtime\/\1\.wasm$/u.test(path);
+	if(constraintWasm || demoWasm)
 	{
 		assert.ok(!recorded.has(path), "Cannot omit a pinned binary: " + path);
+		if(demoWasm)
+		{
+			const infoPath = path.replace(/[^/]+$/u, "package-info.json");
+			const info = JSON.parse(git("show", release + ":" + infoPath));
+			assert.equal(info.digests[path.slice("demos/".length)], blobSha256(release, path), path);
+		}
 		continue;
 	}
 	updates.push(await gitSourceHistoryTransition(path, baseline, release));

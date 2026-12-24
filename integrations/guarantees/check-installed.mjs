@@ -46,6 +46,8 @@ for(const claim of map.symbols)
 	const info = hover(claim.symbol);
 	assert.match(ts.displayPartsToString(info.displayParts), /OrderInput/u);
 	const doc = ts.displayPartsToString(info.documentation);
+	assert(doc.includes("Lean: " + claim.lean + " (Discount.lean:"));
+	for(const name of ["param", "returns", "throws"]) assert(info.tags.some(tag => tag.name === name), name);
 	for(const part of [claim.theorem, claim.assumes, claim.checks, claim.proof, map.receiptSha256.slice(0, 16)])
 		assert(doc.includes(part), part);
 }

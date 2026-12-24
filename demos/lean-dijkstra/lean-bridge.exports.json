@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "modules": ["ShortestPath", "DijkstraCore"],
   "exports": ["ShortestPath.prepare", "ShortestPath.prepareBytes", "ShortestPath.query"],
-  "targets": { "npm": { "name": "@lean-gallery/dijkstra", "version": "1.0.0" } },
+  "targets": { "npm": { "name": "@lean-bridge/dijkstra", "version": "1.0.0" } },
   "resources": ["ShortestPath.Network"],
   "ownedAggregates": {
     "ownership": "lease",

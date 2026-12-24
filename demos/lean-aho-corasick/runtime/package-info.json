@@ -7,11 +7,39 @@
     "lean-aho-corasick/lakefile.toml": "218e22d8507684205db4d17a7c831dd943193e741f614d6ac2daa8ca8e89895e",
     "lean-aho-corasick/lean-bridge.exports.json": "64d6a035ce75eebc738e9684050c2601775b09e850dea8a55decda64ebeaf49c",
     "lean-aho-corasick/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-aho-corasick/runtime/lean-aho-corasick.mjs": "e0ce9ebf6f5cb6240a88039de3ca9fdbbe17bb3d4b6606932e1b6c579e10f280",
-    "lean-aho-corasick/runtime/lean-aho-corasick.wasm": "aa661fc347bd8de1eb5a09aa5f7603b5f3205cb5cf06b2b0bd36f405cf208057",
-    "shared/gallery-DonJjU9Y.wasm": "4a90c2d9a05adbc8847ab4ba87e3cd90bde6f112b1f6b8805954258657a5d0c3",
-    "shared/gallery-r0oKQeDh.mjs": "6ab1911a5e13b7873c0fe9bfe3e53ad26eaa4d86781cc3bb84866d1220d50946"
+    "lean-aho-corasick/runtime/lean-aho-corasick.mjs": "da08dbbb5d92fbd97e9be391808cdce64819f7b0c165fe5af9056e77d1731ceb",
+    "lean-aho-corasick/runtime/lean-aho-corasick.wasm": "5e401fc4ce203ba1b55f947b38c8f7a80be512b148421455413d17d9cde7b547",
+    "shared/gallery-CE7g2jkG.mjs": "8970dc935e5e8c2dd3e25e2a07c1006b55e452ee6904e6b8291930241604251f",
+    "shared/gallery-Dmeqp7ov.wasm": "47af22bade779a13533c3326e5249901f0dbd42850f14181eaa7f254ba40148d"
   },
-  "receipt": "4be131494fadf7572b7d152c8b11746078e13bb4d00a1902aee0129b3fab3e96",
-  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean FindPatterns.Matcher. */\nexport interface Matcher extends LeanLease {\n  readonly [leanResource]: \"lean:FindPatterns.Matcher\";\n}\n\n/** Call FindPatterns.prepare. */\nexport function prepare(arg0: Uint8Array, arg1: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Matcher }>);\n\n/** Call FindPatterns.scan. */\nexport function scan(arg0: Matcher, arg1: Uint8Array): Uint8Array;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  prepare: typeof prepare;\n  scan: typeof scan;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
+  "receipt": "9b0ea3a070e3a1a6ee6ec13ab70894ea7ab55ef1d00c6cfa1e51da3165dba902",
+  "builder": {
+    "definition": {
+      "engineIdentitySha256": "35bce74ac46a2d64d8365c82a2a2fba8ba857f3cd94209e330779e426442a70c",
+      "flakeLockSha256": "81cffbee9e26c9a7a8f7a2aa6257252cc2efb1895513e4894d5a7c5257df7dc5",
+      "outputs": [
+        "component-build-engine"
+      ]
+    },
+    "kind": "lean-bridge-builder-identity",
+    "lakeSnapshot": {
+      "sha256": "3d74d6421c6c718199c244149ff306a4661849a5b1e33d672a77fa25c1040f02"
+    },
+    "mode": "isolated",
+    "packageSetReceipt": {
+      "sha256": "3ac49946cee0e79acf4467c91f87237e175696286713872a8f9e9f64d0184031"
+    },
+    "routes": [
+      "owned-npm"
+    ],
+    "schemaVersion": 1,
+    "source": {
+      "treeSha256": "63d65c6c7e5d92adc3f0b9e80c0d5cbacc68f8ebe4270e49d43c71160b68586f"
+    },
+    "targets": [
+      "npm"
+    ],
+    "toolchain": null
+  },
+  "types": "declare const leanResource: unique symbol;\n\nexport interface LeanLease {\n  readonly disposed: boolean;\n  dispose(): boolean;\n  retain(): this;\n}\n\n/** Checked Lean FindPatterns.Matcher. */\nexport interface Matcher extends LeanLease {\n  readonly [leanResource]: \"lean:FindPatterns.Matcher\";\n}\n\n/**\n * Call FindPatterns.prepare.\n *\n * Lean: FindPatterns.prepare (FindPatterns.lean:13). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param rows bytes.\n * @param tokens bytes.\n * @returns option of {@link Matcher}. Dispose when finished.\n * @throws If an argument fails a boundary check.\n */\nexport function prepare(rows: Uint8Array, tokens: Uint8Array): (Readonly<{ tag: \"none\" }> | Readonly<{ tag: \"some\"; value: Matcher }>);\n\n/**\n * Call FindPatterns.scan.\n *\n * Lean: FindPatterns.scan (FindPatterns.lean:21). [Source metadata](./metadata/compiler/binding-ir.json)\n * @param matcher {@link Matcher}. Borrowed for the call.\n * @param text bytes.\n * @returns bytes.\n * @throws If an argument fails a boundary check.\n */\nexport function scan(matcher: Matcher, text: Uint8Array): Uint8Array;\n\n/** Release this component and invalidate its outstanding leases. */\nexport function close(): boolean;\n/** Supply the typed fallback required by an uninhabited callback result. */\nexport function withRecovery<Args extends readonly unknown[], Result>(operation: (...args: Args) => Result, recovery: Result): (...args: Args) => Result;\n\ndeclare const bindings: Readonly<{\n  prepare: typeof prepare;\n  scan: typeof scan;\n  close: typeof close;\n  withRecovery: typeof withRecovery;\n}>;\nexport default bindings;\n"
 }
