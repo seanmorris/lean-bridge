@@ -135,7 +135,7 @@ theorem bounded (b c i : Nat) :
 </section>
 <section class="home-evidence value-example" aria-labelledby="values-title">
 <div>
-<h2 id="values-title">Passing values and functions to Lean</h2>
+<h2 id="values-title">Values are marshaled, not serialized</h2>
 <p>JSON can’t represent a JavaScript function or a <code>bigint</code>. Lean Bridge generates code that converts arguments and results between your language and Lean. This conversion is called marshaling.</p>
 <p>Here, <code>callNat</code> receives a 31-digit integer and a JavaScript function. Lean calls the function while <code>callNat</code> runs, and JavaScript gets the exact sum back. If the function throws, the caller receives that exception.</p>
 <p>The same converters keep every digit of a <code>Nat</code>, embedded NUL characters in a string, and the bytes of a <code>ByteArray</code>. Each crossing copies the data, so a change you make afterward does not reach Lean. A function that Lean returns stays in Lean, and you call it until you dispose of it.</p>
