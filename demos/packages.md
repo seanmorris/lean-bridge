@@ -35,6 +35,14 @@ The preparation script records the hashes of `main.mjs` and `main.wasm` under th
 
 The gallery build prints one private scratch directory per npm handoff under `build/gallery` and a final bundle directory. It verifies every package-set receipt, installs the archives together offline, runs each example, and specializes a single shared runtime for all components. No registry credentials or uploads are involved. To repeat just the bundle step, run `node demos/package-bundle.mjs --specialize` followed by all the absolute handoff directory paths. A single demo's `build.sh --package` uses the universal runtime for development. Rebuild the whole gallery before publishing. See [browser specialization](../docs/concepts/shared-runtime.md#specialize-a-browser-build) for the consumer configuration and limitations.
 
+To check a previous isolated build before recompiling, use the same prepared runtime and Docker or Nix. Pass the Dijkstra and Backoff directories printed by that build:
+
+```sh
+node demos/check-runtime-packing.mjs /path/to/dijkstra /path/to/backoff
+```
+
+The check repacks the compiled Dijkstra component, verifies both package receipts and their exact dependencies, and compares its runtime archive with Backoff’s. It leaves the originals untouched.
+
 When the shared runtime changes, rebuild all demos together, review the changed hashes, and update the two shared filenames in the publication allowlist and inventory, plus the generated-loader entry in ESLint. Pages checks proofs, input and artifact digests, differential workloads, and browser behavior without reinstalling the author SDK for each module.
 
 ## Prepare an offline trial

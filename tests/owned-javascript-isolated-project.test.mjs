@@ -91,7 +91,8 @@ const callback=api.dispatch(value);assert.deepEqual(callback(input=>input),value
 resource.dispose();assert.equal(api.close(),true);console.log("owned engine consumer passed");
 `);
 	assert.equal((await run(process.execPath, ["call.mjs"])).stdout, "owned engine consumer passed\n");
-	t.diagnostic(JSON.stringify({ reviewed, engineInvocations: 1
+	t.diagnostic(JSON.stringify({ reviewed, engineInvocations: invocations.length
+		, compilerInvocations: 1, packingInvocations: 1
 		, ignoredHostSdk: true, installedNode: true, producerRemoved: true
 		, requestSchema: 4, injectedTransport: true, nixIsolation: false }));
 });

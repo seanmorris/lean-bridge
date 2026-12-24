@@ -53,13 +53,13 @@ for(const { reviewed, licensed } of [{ reviewed: false, licensed: true }, { revi
 	// injected Nix transport, which runs the engine request in this process.
 	const environment = { ...compilerEnvironment, LEAN_BRIDGE_BUILD_BACKEND: "nix"
 		, LEAN_BRIDGE_RUNTIME_ROOT: resolve(process.env.LEAN_BRIDGE_OWNED_JS_WASM_PREPARED_ROOT ?? "build/lean-link-spike", "lazy") };
-	let engineInvocations = 0, packingInvocations = 0;
+	let compilerInvocations = 0, packingInvocations = 0;
 	const runner = { capture: async request => {
 		assert.equal(request.command, "nix");
 		if(request.args[0] === "--version") return { stdout: "nix (Nix) 2.24.11", stderr: "", code: 0 };
 		const flag = name => request.args[request.args.indexOf(name) + 1];
 		if(flag("--request").endsWith("/npm-pack-request.json")) packingInvocations++;
-		else engineInvocations++;
+		else compilerInvocations++;
 		await executeComponentEngineRequest({ requestPath: flag("--request")
 			, inputRoot: flag("--component"), outputRoot: flag("--output")
 			, engineRoot: flag("--engine"), backend: "native-nix"
@@ -104,7 +104,7 @@ for(const { reviewed, licensed } of [{ reviewed: false, licensed: true }, { revi
 	const reportPath = join(gateRoot, "evidence/reproducibility.json"), reportBytes = await readFile(reportPath);
 	const report = JSON.parse(reportBytes);
 	assert.equal(report.builds.length, 2); assert.deepEqual(report.differences, []);
-	assert.equal(engineInvocations, 2);
+	assert.equal(compilerInvocations, 2);
 	assert.equal(packingInvocations, 2);
 	const builderPath = join(gateRoot, "release/builder-identity.json"), builderBytes = await readFile(builderPath);
 	const builder = JSON.parse(builderBytes);
@@ -180,7 +180,9 @@ assert.equal(api.label(resource),"published\\0🙂");
 resource.dispose();assert.equal(api.close(),true);console.log("owned published consumer passed");
 `);
 	assert.equal((await run(process.execPath, ["call.mjs"], consumer)).stdout, "owned published consumer passed\n");
-	t.diagnostic(JSON.stringify({ reviewed, cleanBuilds: 2, engineInvocations
+	t.diagnostic(JSON.stringify({ reviewed, cleanBuilds: 2
+		, engineInvocations: compilerInvocations + packingInvocations
+		, compilerInvocations, packingInvocations
 		, injectedTransport: true, actualIsolation: false
 		, signedPublication: true, idempotentWrites: writes
 		, standaloneVerification: true, installedNode: true
