@@ -665,7 +665,7 @@ test("a build handed a caller's capture rechecks only the root files of its chec
   const frontDoor = await readFile("src/build/canonical-build.mjs", "utf8");
   assert.match(frontDoor, /if\(authorized\) await verifyLakeSnapshotProject\(\{ snapshot: authorized, projectRoot: root, signal \}\);\n\tconst lakeSnapshot = authorized \?\? await prepareLakeDependencySnapshot\(/u);
   // Each locked engine and each member of a combined set receives the caller's capture.
-  assert.equal(frontDoor.split("\t\t, lakeSnapshot\n\t\t, kind: \"lean-bridge-").length, 4);
+  assert.equal(frontDoor.split("\t\t, lakeSnapshot\n\t\t, cache\n\t\t, kind: \"lean-bridge-").length, 4);
   assert.equal(frontDoor.split("lakeSnapshot: options.lakeSnapshot").length, 3);
 });
 
