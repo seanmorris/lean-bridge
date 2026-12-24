@@ -5,6 +5,7 @@ import { execFileSync } from "node:child_process";
 import { readFile, readdir, mkdtemp, mkdir, copyFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { readVerifiedPackageSetReceipt } from "../src/release/package-set-receipt.mjs";
+import { checkGalleryRuntime } from "./gallery-runtime.mjs";
 
 /**
  * Add the fallback before Vite hashes the shared chunk.
@@ -36,9 +37,10 @@ for(const dir of roots)
 	const { receipt, result } = await readVerifiedPackageSetReceipt({ receiptPath: feed + "/package-set-receipt.json" });
 	const slug = receipt.component.name;
 	const target = "lean-" + slug;
-	const name = yaml ? "@lean-bridge/l4yaml" : "@lean-gallery/" + slug;
 	if((guide ? slug !== (yaml ? "yaml-pilot" : "constraints") : !demos.some(d => d.slug === target)) || inputs.some(item => item.slug === slug))
 		throw Error("Unknown or repeated demo: " + target);
+	const name = guide ? (yaml ? "@lean-bridge/l4yaml" : "@lean-gallery/constraints")
+		: JSON.parse(await readFile("demos/" + target + "/lean-bridge.exports.json", "utf8")).targets.npm.name;
 	for(const pkg of receipt.packages)
 	{
 		if(![name, "@lean-bridge/runtime"].includes(pkg.name)
@@ -59,6 +61,7 @@ execFileSync("npm", [
 	, "--no-fund", ...Array.from(archives.values(), file => file.path)
 ], { cwd: work });
 const plugins = [];
+if(!guide) await checkGalleryRuntime(work + "/node_modules/@lean-bridge/runtime/internal");
 // Checked records require the ordinary runtime. Specialize only the gallery.
 if(closed)
 {

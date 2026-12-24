@@ -7,7 +7,8 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { gzipSync } from "node:zlib";
-import { access, readFile } from "node:fs/promises";
+import { access, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import test from "node:test";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,6 +16,7 @@ import {
 	attachBrowserBenchmark, measureAsyncBenchmark, measureSyncBenchmark
 } from "./shared/browser-benchmark.mjs";
 import { renderGalleryCard } from "./shared/gallery-card.mjs";
+import { checkGalleryRuntime } from "./gallery-runtime.mjs";
 import { checkCorpus } from "../site-smgen/check-search.mjs";
 import { demos, docPages, prerenderPaths } from "../site/registry.mjs";
 import { normalizeBase, withBase } from "../site/paths.mjs";
@@ -251,6 +253,26 @@ test("gallery manifest preserves every published demo artifact directory", async
 	}
 });
 
+test("gallery preparation rejects a stale patch record, loader, or Wasm", async t => {
+	const dir = await mkdtemp(resolve(tmpdir(), "gallery-runtime-"));
+	t.after(() => rm(dir, { recursive: true, force: true }));
+	const { runtime } = JSON.parse(await readFile(resolve(repositoryRoot, "poc/lean-link-spike/graph-lock.json")));
+	const stamp = runtime.leanCommit + "-" + runtime.patchSetSha256 + "-browser.sha256";
+	const files = ["main.mjs", "main.wasm"];
+	const record = files.map(file => createHash("sha256").update(file).digest("hex") + "  " + file + "\n").join("");
+	for(const file of files) await writeFile(resolve(dir, file), file);
+	await writeFile(resolve(dir, "old-browser.sha256"), record);
+	await assert.rejects(checkGalleryRuntime(dir, dir), /prepare-runtime\.sh/u);
+	await writeFile(resolve(dir, stamp), record);
+	await checkGalleryRuntime(dir, dir);
+	for(const file of files)
+	{
+		await writeFile(resolve(dir, file), "stale");
+		await assert.rejects(checkGalleryRuntime(dir, dir), /Gallery runtime differs/u);
+		await writeFile(resolve(dir, file), file);
+	}
+});
+
 test("all workbenches share one loader and Wasm within the compressed runtime budget", async () => {
 	let shared;
 	for(const { slug } of demos)
@@ -261,6 +283,10 @@ test("all workbenches share one loader and Wasm within the compressed runtime bu
 		assert.deepEqual(paths, shared, slug);
 	}
 	assert.deepEqual(shared.map(file => file.split(".").pop()).sort(), ["mjs", "wasm"]);
+	const bundled = (await readdir(resolve(siteRoot, "shared")))
+		.filter(file => /^gallery-(?!card\.mjs$).+\.(?:wasm|mjs)$/u.test(file))
+		.map(file => "shared/" + file).sort();
+	assert.deepEqual(bundled, shared, "Remove obsolete gallery runtimes after regeneration");
 	let bytes = 0;
 	for(const path of shared) bytes += gzipSync(await readFile(resolve(siteRoot, path))).length;
 	assert.ok(bytes <= 700 * 1024, "Shared runtime compressed bytes: " + bytes);
@@ -273,7 +299,8 @@ test("every workbench loads its installed package and publishes a matching examp
 		assert.equal(runtimeKind, "package", slug);
 		const read = file => readFile(resolve(siteRoot, slug, file), "utf8");
 		const info = JSON.parse(await read("runtime/package-info.json"));
-		assert.equal(info.name, "@lean-gallery/" + slug.slice(5));
+		const config = JSON.parse(await readFile(resolve(sourceRoot, slug, "lean-bridge.exports.json"), "utf8"));
+		assert.equal(info.name, config.targets.npm.name, slug);
 		assert.ok((await read("example.mjs")).includes(info.name), slug);
 		assert.ok((await read(module + ".lean")).includes("namespace " + module), slug);
 		const facade = await read("runtime.mjs");

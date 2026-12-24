@@ -3,6 +3,7 @@ import { buildCanonicalProject } from "../src/build/canonical-build.mjs";
 import { mkdtemp, mkdir, copyFile, readFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
+import { checkGalleryRuntime } from "./gallery-runtime.mjs";
 
 /**
  * Build one unmodified author project in a private directory.
@@ -35,6 +36,7 @@ async function handoff(slug)
 }
 
 const slug = process.argv[2];
+await checkGalleryRuntime("build/gallery/runtime");
 const args = ["demos/package-bundle.mjs"];
 if(slug === "--gallery")
 {

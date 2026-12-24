@@ -6,9 +6,9 @@ For HTTP previews on a LAN, browsers may omit Web Crypto. The gallery bundler su
 
 ## Rebuild
 
-Use Node 22 and the repository's pinned toolchains from the checkout root. With a prepared browser runtime, skip the first two commands.
+Use Node 22 and the repository's pinned toolchains from the checkout root. With a prepared browser SDK for the current patch set, skip the first two commands. Run `bash demos/prepare-runtime.sh` before rebuilding the packages.
 
-The published gallery packages were built on the host with the local author SDK, so this rebuild selects `LEAN_BRIDGE_BUILD_BACKEND=host` to reproduce them. They are demonstration builds, not release builds, and have not yet been rebuilt in Docker or Nix.
+The gallery currently ships demonstration packages built with the local author SDK. The commands below use `host` for local testing. For the isolated rebuild, [select Docker or Nix](../docs/lean/setup.md#select-the-build-backend) instead. That choice controls how Lean Bridge compiles each component. The host still supplies the browser runtime.
 
 ```sh
 npm run bootstrap
@@ -28,6 +28,8 @@ npm run site:check
 ```
 
 The gallery links its own single-agent runtime in `build/gallery/runtime`. It uses the pinned SDK's side-module ABI and a bounded positive symbol cache. Only use it with resident, non-unloading components. The preparation script checks the before and after source digests and applies the patch to a build copy. It does not edit the SDK or any release input.
+
+The preparation script records the hashes of `main.mjs` and `main.wasm` under the Lean commit and patch set. The build checks both files before compiling the first component. After installing the archives offline, the bundler checks the installed copies against the same record before specialization. If they differ, check which runtime the handoff used. Rebuild stale packages instead of editing the hashes. The interactive guides use a separate, unspecialized runtime.
 
 The gallery build prints one private scratch directory per npm handoff under `build/gallery` and a final bundle directory. It verifies every package-set receipt, installs the archives together offline, runs each example, and specializes a single shared runtime for all components. No registry credentials or uploads are involved. To repeat just the bundle step, run `node demos/package-bundle.mjs --specialize` followed by all the absolute handoff directory paths. A single demo's `build.sh --package` uses the universal runtime for development. Rebuild the whole gallery before publishing. See [browser specialization](../docs/concepts/shared-runtime.md#specialize-a-browser-build) for the consumer configuration and limitations.
 
