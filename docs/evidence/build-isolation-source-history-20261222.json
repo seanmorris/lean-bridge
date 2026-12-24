@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "a95cab2d27046f67e96268bb13d228e5a03182fc",
+  "release": "1dc678614cb46eaa400c5c5f79dbd36cf53cb951",
   "schemaVersion": 1,
   "updates": [
     {
@@ -10049,6 +10049,23 @@
       ],
       "path": "tests/helpers/checked-record-value-index-php-wasm-report.mjs",
       "previousSha256": "a0ef477af9a16074ae186d25e6f733090717cd976dd02049f58abe43ae6e08bb"
+    },
+    {
+      "currentSha256": "8b9c9dee32f642bef5a195c053341133ef0fdec360b299e0579aa376c867a750",
+      "edits": [
+        {
+          "current": "",
+          "previous": "import { sourceAtHistoryMilestone, withHistorySourcePins } from \"./source-history-test-source.mjs\";\nimport { beforeFinRefinementSource } from \"./fin-refinement-source-history.mjs\";\nimport { beforeCliImportRepairSource\n\t, cliImportRepairHistoryPath\n} from \"./cli-import-repair-history.mjs\";\nimport { beforeComponentEngineClosureSource, componentEngineClosureChangedPaths, componentEngineClosureHistoryPath, componentEngineClosurePredecessor, reverseComponentEngineClosureUpdate } from \"./component-engine-closure-history.mjs\";\n",
+          "start": 383
+        },
+        {
+          "current": "\t// Node loads test modules before applying --test-name-pattern. The filtered\n\t// engine checks run in sparse checkouts without the release history ledgers.\n\tconst { beforeFinRefinementSource } = await import(\"./fin-refinement-source-history.mjs\");\n\tconst { sourceAtHistoryMilestone, withHistorySourcePins } = await import(\"./source-history-test-source.mjs\");\n\tconst { beforeCliImportRepairSource, cliImportRepairHistoryPath } = await import(\"./cli-import-repair-history.mjs\");\n\tconst {\n\t\tbeforeComponentEngineClosureSource, componentEngineClosureChangedPaths\n\t\t, componentEngineClosureHistoryPath, componentEngineClosurePredecessor\n\t\t, reverseComponentEngineClosureUpdate\n\t} = await import(\"./component-engine-closure-history.mjs\");\n",
+          "previous": "",
+          "start": 498
+        }
+      ],
+      "path": "tests/helpers/component-engine-closure-history-tests.mjs",
+      "previousSha256": "3dc7d6a3eb627000f38e4a70a359c288ef4c456c690532a2fe956b0318d202e2"
     },
     {
       "currentSha256": "b7380bf1b92c6d5a07cffb82224a3ca1136f0561a5a5363ed8494c4cf0448b29",
