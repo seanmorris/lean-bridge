@@ -37,6 +37,7 @@ import { cpanXsPerls } from "../src/build/cpan-projection.mjs";
 import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
 import { inspectLeanProject } from "../src/analyze/lean-project.mjs";
 import { combinedMemberProvenance } from "../src/build/multi-profile-project.mjs";
+import { lakeWorkspaceFixture, saveLakeFile } from "./helpers/lake-workspace.mjs";
 import { createDeterministicTarGzFromFiles } from "../src/release/deterministic-archive.mjs";
 import { prepareLakeDependencySnapshot, writeLakeDependencySnapshot } from "../src/build/lake-dependency-snapshot.mjs";
 import { rehearseRelease } from "../src/release/release-rehearsal.mjs";
@@ -590,6 +591,47 @@ test("every npm effects profile, npm or PHP-Wasm, returns its release through th
     , targets: ["npm"]
   });
   assert.equal(bare.sharedRuntime.taskWasmSha256, sha256(task.wasm));
+});
+
+test("the native engine's entry script builds the staged capture of a clean checkout that lacks its dependencies", async t => {
+  // A project with a path dependency beside it and a Git dependency cached under `.lake`. The
+  // checkout the engine is given has neither, as a clean clone of the project has neither.
+  const context = await lakeWorkspaceFixture(t);
+  const { root, directory, names } = context;
+  const snapshot = await prepareLakeDependencySnapshot({ projectRoot: root, includeProject: true });
+  const inventory = await inspectLeanProject(root);
+  const checkout = join(directory, "checkout"), request = join(directory, "request");
+  await cp(root, checkout, { recursive: true, filter: source => !source.includes("/.lake") });
+  await mkdir(request);
+  await writeLakeDependencySnapshot({ snapshot, outputRoot: join(request, "lake") });
+  await writeFile(join(request, "native.json"), JSON.stringify({
+    schemaVersion: 1
+    , kind: "lean-bridge-native-build-request"
+    , targets: ["cpan"]
+    , configurationSha256: inventory.configurationRecord.sha256
+    , sourceTreeSha256: inventory.sourceTreeSha256
+    , lakeSnapshotSha256: snapshot.sha256
+  }));
+  // The script runs with no Lean, so it stops when it first needs the compiler. Everything before
+  // that is the engine's own code: opening the capture, checking the checkout and the source
+  // identity, and the tool-free checks of the build.
+  const run = promisify(execFile);
+  const engine = (component, output) => run(process.execPath
+    , ["scripts/run-perl-engine.mjs", "--request", join(request, "native.json"), "--component", component, "--output", output]
+    , { env: { PATH: process.env.PATH, LEAN_BRIDGE_LEAN_PREFIX: join(directory, "no-lean") } }).then(() => null, error => error);
+  const reached = "Compiling checked native Lean exports";
+  const failure = await engine(checkout, join(directory, "output"));
+  assert.ok(failure, "the build stops without a compiler");
+  assert.ok(failure.stderr.includes(reached), `the engine reached its build:\n${failure.stderr}`);
+  await assert.rejects(access(join(checkout, ".lake"), constants.F_OK), error => error.code === "ENOENT");
+  await assert.rejects(access(join(directory, "output"), constants.F_OK), error => error.code === "ENOENT");
+  // A checkout whose root files differ from the capture is refused before the build starts.
+  await saveLakeFile(checkout, `${names.root}.lean`, "def changed := 99\n");
+  const refused = await engine(checkout, join(directory, "refused"));
+  assert.ok(refused && !refused.stderr.includes(reached));
+  const decoded = decodeComponentEngineFailure(Object.assign(new Error("engine exited with status 1")
+    , { code: "build-command-failed", details: { command: "nix", stderr: refused.stderr } }));
+  assert.equal(decoded.message, "Independent project files differ from the captured root inputs");
 });
 
 test("the npm effects engine takes a prepared runtime pin exactly when the package embeds that runtime", async t => {
