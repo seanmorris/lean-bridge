@@ -8,6 +8,7 @@
 import { StaticSources } from "./DemoSources";
 import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { highlightSource } from "../../../demos/shared/proof-services.mjs";
+import { highlightScript } from "../../../demos/shared/script-highlight.mjs";
 import { assetHref } from "../urls";
 import { demoBySlug } from "./DemoIntro";
 import "./demo-frame.css";
@@ -112,7 +113,12 @@ export function DemoPackage({ slug, build }: { slug: string; build?: PackageBuil
 		+ "npm install ./release/packages/npm/*.tgz";
 	const pending = failed ? "This file could not be loaded. Reload the page to try again." : "Loading…";
 	const lean = useMemo(() => facts ? highlightSource(facts.core) : "", [facts]);
-	const declarations = useMemo(() => facts ? facts.types.split("\n").filter(isLeanFunction).join("\n") : "", [facts]);
+	// The three script blocks are highlighted from the same text the page already holds.
+	const script = useMemo(() => facts ? {
+		declarations: highlightScript(facts.types.split("\n").filter(isLeanFunction).join("\n"), { typescript: true })
+		, example: highlightScript(facts.example)
+		, types: highlightScript(facts.types, { typescript: true })
+	} : null, [facts]);
 	return <section ref={section} className="package-usage" id="use-it" aria-labelledby="usage-title">
 		<div className="usage-heading">
 			<h2 id="usage-title">From Lean to your application</h2>
@@ -139,12 +145,18 @@ export function DemoPackage({ slug, build }: { slug: string; build?: PackageBuil
 			<li className="usage-stage">
 				<h3><span>3</span> Call it from your code</h3>
 				<p className="usage-file">Generated TypeScript, one declaration per exported Lean function</p>
-				<pre tabIndex={0} aria-label="Generated function declarations">{facts ? declarations : pending}</pre>
+				{script
+					? <pre tabIndex={0} aria-label="Generated function declarations" dangerouslySetInnerHTML={{ __html: script.declarations }} />
+					: <pre tabIndex={0} aria-label="Generated function declarations">{pending}</pre>}
 				<p className="usage-file">example.mjs</p>
-				<pre tabIndex={0} aria-label="Example caller">{facts?.example ?? pending}</pre>
+				{script
+					? <pre tabIndex={0} aria-label="Example caller" dangerouslySetInnerHTML={{ __html: script.example }} />
+					: <pre tabIndex={0} aria-label="Example caller">{pending}</pre>}
 				<details>
 					<summary>All generated declarations</summary>
-					<pre tabIndex={0} aria-label="All generated TypeScript declarations">{facts?.types ?? pending}</pre>
+					{script
+						? <pre tabIndex={0} aria-label="All generated TypeScript declarations" dangerouslySetInnerHTML={{ __html: script.types }} />
+						: <pre tabIndex={0} aria-label="All generated TypeScript declarations">{pending}</pre>}
 				</details>
 				<p><a href={assetHref("/docs/consume/javascript-typescript/")}>Use a package from JavaScript or TypeScript</a></p>
 			</li>
