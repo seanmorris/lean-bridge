@@ -1457,7 +1457,7 @@ retainedTest("consumer CI history preserves every consumer and pinned build path
   const ordinaryPhpWasm = workflow.split("id: ordinary_php_wasm\n")[1].split("      - name:")[0];
   assert.match(ordinaryPhpWasm, /LEAN_BRIDGE_PHP_WASM_ORDINARY_TEST: "1"/);
   assert.match(ordinaryPhpWasm, /LEAN_BRIDGE_PHP_WASM_BROWSER_TEST: "1"/);
-  assertDependencyStep(workflow, "ordinary_php_wasm", "npx playwright install --with-deps chromium");
+  assertDependencyStep(workflow, "ordinary_php_wasm", "bash scripts/install-playwright-browsers.sh chromium");
   assert.match(ordinaryPhpWasm, /node --test tests\/php-wasm-ordinary\.test\.mjs/);
   assert.match(workflow, /steps\.ordinary_php_wasm\.outcome != 'success'/);
   assert.match(workflow, /steps\.ordinary_php\.outcome != 'success'/);

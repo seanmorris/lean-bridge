@@ -121,11 +121,48 @@ jobs:
     outputs:
       sha256: ${{ steps.pack.outputs.sha256 }}
     steps:
+      - &warm-attributes
+        name: Prefetch Git attributes for sparse checkout
+        timeout-minutes: 4
+        shell: bash
+        run: |
+          # Before checkout there are no local actions. Only seed Git objects,
+          # never configuration, hooks, refs, or the shallow boundary.
+          set -euo pipefail
+          seed=$(mktemp -d "$RUNNER_TEMP/attributes.XXXXXXXX")
+          git init -q --bare "$seed"
+          cd "$seed"
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
+          fetch() {
+            local attempt
+            for attempt in 1 2 3; do
+              if timeout -k 3 30 git -c http.version=HTTP/1.1 fetch --no-tags --no-recurse-submodules \
+                --filter=blob:none --depth=1 origin "$@"; then return 0; fi
+              if (( attempt < 3 )); then sleep "$((attempt * 2))"; fi
+            done
+            return 1
+          }
+          if ! fetch "$GITHUB_SHA"; then
+            echo "::warning::Attribute discovery failed; using the normal sparse checkout"
+            exit 0
+          fi
+          git ls-tree -r "$GITHUB_SHA" | awk '$2 == "blob" && $0 ~ /[\/\t]\.gitattributes$/ {print $3}' | sort -u > ids
+          mapfile -t attrs < ids
+          if (( ${#attrs[@]} == 0 )); then exit 0; fi
+          if ! fetch "${attrs[@]}"; then
+            echo "::warning::Attribute prefetch failed; using the normal sparse checkout"
+            exit 0
+          fi
+          dest="$RUNNER_TEMP/attribute-template/objects/pack"
+          mkdir -p "$dest"
+          GIT_NO_LAZY_FETCH=1 git pack-objects "$dest/pack" < ids
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - uses: actions/setup-node@v6
         with:
           node-version: ${{ env.NODE_VERSION }}
@@ -167,6 +204,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -174,6 +212,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -209,6 +249,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -216,6 +257,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Restore the authenticated type-surface receipt
         uses: actions/download-artifact@v8
         with:
@@ -251,6 +294,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -279,6 +323,8 @@ jobs:
             !/tests/*
             /tests/nix-publication.test.mjs
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -302,6 +348,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -310,6 +357,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_DOCUMENTATION_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Restore the authenticated type-surface receipt
         uses: actions/download-artifact@v8
         with:
@@ -363,6 +412,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -371,6 +421,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Require source history before owned JavaScript builds
         shell: bash
         run: |
@@ -623,6 +675,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -630,6 +683,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -723,6 +778,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -730,6 +786,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -865,6 +923,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -872,6 +931,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -911,8 +972,7 @@ jobs:
       - name: Install apt dependencies for Install native tools, Maven, Lean and Kotlin
         timeout-minutes: 20
         run: |
-          sudo apt-get update
-          sudo apt-get install -y build-essential cmake curl git jq libgmp-dev libuv1-dev m4 maven pkg-config python3-venv ripgrep unzip zstd
+          bash scripts/install-ci-apt.sh build-essential cmake curl git jq libgmp-dev libuv1-dev m4 maven pkg-config python3-venv ripgrep unzip zstd
       - name: Install native tools, Maven, Lean and Kotlin
         shell: bash
         run: |
@@ -1054,6 +1114,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -1061,6 +1122,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -1100,8 +1163,7 @@ jobs:
       - name: Install apt dependencies for Install native tools, Maven, Lean and Kotlin
         timeout-minutes: 20
         run: |
-          sudo apt-get update
-          sudo apt-get install -y build-essential cmake curl git jq libgmp-dev libuv1-dev m4 maven pkg-config python3-venv ripgrep unzip zstd
+          bash scripts/install-ci-apt.sh build-essential cmake curl git jq libgmp-dev libuv1-dev m4 maven pkg-config python3-venv ripgrep unzip zstd
       - name: Install native tools, Maven, Lean and Kotlin
         shell: bash
         run: |
@@ -1215,6 +1277,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -1222,6 +1285,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -1326,6 +1391,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -1333,6 +1399,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -1434,6 +1502,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -1441,6 +1510,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -1521,6 +1592,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -1528,6 +1600,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -1606,6 +1680,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -1613,6 +1688,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -1707,6 +1784,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -1715,6 +1793,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -2124,12 +2204,15 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -2175,12 +2258,15 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -2223,7 +2309,7 @@ jobs:
       - name: Install dependencies for Build one captured API for npm, CPAN, C, C++, NuGet, Maven, RubyGems, WIT, PyPI, Cargo and PHP and execute installations
         timeout-minutes: 20
         run: |
-          sudo apt-get update && sudo apt-get install -y build-essential libperl-dev pkg-config python3-venv php-cli php-common composer maven xz-utils ripgrep zstd m4 unzip
+          bash scripts/install-ci-apt.sh build-essential libperl-dev pkg-config python3-venv php-cli php-common composer maven xz-utils ripgrep zstd m4 unzip
       - name: Restore the verified prepared runtime
         uses: ./.github/actions/projection-runtime
         with:
@@ -2283,12 +2369,15 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -2354,12 +2443,15 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -2383,7 +2475,7 @@ jobs:
         timeout-minutes: 20
         run: |
           npm ci --ignore-scripts
-          npx playwright install --with-deps chromium
+          bash scripts/install-playwright-browsers.sh chromium
       - name: Install the npm archive and execute real Lean in Chromium
         id: consumer
         continue-on-error: true
@@ -2418,6 +2510,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -2426,6 +2519,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -2523,6 +2618,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -2530,6 +2626,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -2607,12 +2705,15 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -2657,7 +2758,7 @@ jobs:
       - name: Install dependencies for Build the pinned PHP-Wasm runtime and browser host
         timeout-minutes: 20
         run: |
-          npx playwright install --with-deps chromium
+          bash scripts/install-playwright-browsers.sh chromium
       - name: Build the pinned PHP-Wasm runtime and browser host
         run: |
           bash scripts/bootstrap-php-wasm-ci.sh
@@ -2721,12 +2822,15 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -2780,7 +2884,7 @@ jobs:
       - name: Install dependencies for Build the pinned PHP-Wasm runtime and browser host
         timeout-minutes: 20
         run: |
-          npx playwright install --with-deps chromium
+          bash scripts/install-playwright-browsers.sh chromium
       - name: Build the pinned PHP-Wasm runtime and browser host
         run: |
           bash scripts/bootstrap-php-wasm-ci.sh
@@ -2834,6 +2938,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -2842,6 +2947,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -3165,6 +3272,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -3173,6 +3281,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -3397,6 +3507,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -3405,6 +3516,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Materialize the bounded PHP-Wasm generic-record replay archive
@@ -3462,7 +3575,7 @@ jobs:
           env -i PATH=/usr/bin:/bin /usr/bin/php -r 'if (extension_loaded("xdebug")) { fwrite(STDERR, "Consumer PHP must run without Xdebug.\n"); exit(1); }'
       - name: Install Chromium for installed corpus checks
         timeout-minutes: 20
-        run: npx playwright install --with-deps chromium
+        run: bash scripts/install-playwright-browsers.sh chromium
       - name: Build the pinned PHP-Wasm runtime and host
         timeout-minutes: 100
         env:
@@ -3693,6 +3806,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
+      - *warm-attributes
+      - *warm-attributes
       - name: Check out the support reporter
         uses: actions/checkout@v6
         with:
@@ -3704,6 +3819,8 @@ jobs:
             /src/adoption/consumer-support.mjs
             /docs/consumer-support.v1.json
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -3758,6 +3875,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -3766,6 +3884,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -3834,6 +3954,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -3842,6 +3963,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -4100,6 +4223,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -4108,6 +4232,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -5169,6 +5295,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -5177,6 +5304,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -5269,7 +5398,7 @@ jobs:
         timeout-minutes: 20
         if: matrix.profile == 'jvm'
         run: |
-          sudo apt-get install -y maven unzip
+          bash scripts/install-ci-apt.sh maven unzip
       - name: Install dependencies for type_corpus_jvm
         timeout-minutes: 20
         if: matrix.profile == 'jvm'
@@ -6189,6 +6318,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -6197,6 +6327,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -6248,7 +6380,7 @@ jobs:
       - name: Install Maven and the corpus helper packages
         timeout-minutes: 20
         run: |
-          sudo apt-get install -y maven unzip python3-venv pkg-config
+          bash scripts/install-ci-apt.sh maven unzip python3-venv pkg-config
       - name: Install the pinned Kotlin compiler
         run: |
           mkdir -p build
@@ -6390,12 +6522,15 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -6482,12 +6617,15 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -6608,6 +6746,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -6616,6 +6755,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -7061,6 +7202,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -7086,6 +7228,8 @@ jobs:
             /src/
             /tests/
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Docker source closure is sparse and bounded
         shell: bash
         run: |
@@ -7142,6 +7286,7 @@ jobs:
           df -h /
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h /
+      - *warm-attributes
       - name: Check out the exact revision
         uses: actions/checkout@v6
         with:
@@ -7150,6 +7295,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Confirm the Nix consumer source closure is sparse and bounded
         run: bash scripts/check-consumer-source-closure.sh
       - name: Restore the authenticated type-surface receipt
@@ -7264,6 +7411,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
+      - *warm-attributes
       - name: Check out the exact observation writer
         uses: actions/checkout@v6
         with:
@@ -7271,6 +7419,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -7321,6 +7471,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
+      - *warm-attributes
       - name: Check out the exact receipt verifier
         uses: actions/checkout@v6
         with:
@@ -7328,6 +7479,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
@@ -7415,6 +7568,8 @@ jobs:
           persist-credentials: false
           sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}
           sparse-checkout-cone-mode: false
+        env:
+          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template
       - name: Install Node.js
         if: always()
         uses: actions/setup-node@v6

@@ -105,6 +105,8 @@ export const assertOwnedJavaScriptWasmCi = workflow => {
 		, "          persist-credentials: false"
 		, "          sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}"
 		, "          sparse-checkout-cone-mode: false"
+		, "        env:"
+		, "          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template"
 	].join("\n"));
 	const cleanupName = "Free hosted runner disk before history-aware sparse checkout";
 	requiredStep(job, cleanupName);

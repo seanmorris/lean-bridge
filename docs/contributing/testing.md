@@ -75,6 +75,7 @@ or start a hosted job.
 node scripts/audit-ci-provisioning.mjs
 node scripts/audit-ci-provisioning.mjs --list
 node --test tests/helpers/ci-provisioning-tests.mjs
+node --test tests/helpers/bounded-apt-tests.mjs
 ```
 
 The inventory counts matching lines in workflows and local actions. The
@@ -92,6 +93,27 @@ GitHub routes depend on GitHub. For an independent cold-start fallback, set
 the repository variable `LEAN_BRIDGE_TEMURIN_MIRROR` to the complete HTTPS
 URL of the same archive on a separate host. Use a public, credential-free
 URL. A different build with the same version number will fail verification.
+
+### How CI handles interrupted downloads
+
+Git reads `.gitattributes` even in directories excluded from a sparse
+checkout. The Consumer Matrix and its Perl workflow fetch those files as
+one batch for the requested commit. The checkout template contains only
+their Git objects. It does not include history, Git settings, or archived
+packages. If the batch fails three times, the checkout action can still
+fetch the files itself. Keep the two prefetch steps identical: neither
+workflow has access to a local action before checkout.
+
+Lean, Emscripten, PHP, and PHP-Wasm source builds reuse a checkout at the
+required commit. Otherwise, the bootstrap script tries the pinned revision
+up to three times. A revision mismatch stops the build.
+
+In the Consumer Matrix, Maven setup skips installed system packages and
+can use Maven 3.9.11 from the runner. If apt needs packages, it downloads
+them before installation. After a failed download, it retries once,
+preferring `archive.ubuntu.com` when the runner lists it. Installation
+runs once, without network access. Browser jobs use the same mirror
+preference on retry through `scripts/install-playwright-browsers.sh`.
 
 ### Retry a failed consumer job
 

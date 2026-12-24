@@ -158,10 +158,7 @@ if [[ "${1:-}" == "--lean-only" ]]; then
   exit 0
 fi
 
-if [[ ! -d "$LEAN_SOURCE_DIR/.git" ]]; then
-  git clone --filter=blob:none --no-checkout "$LEAN_SOURCE_URL" "$LEAN_SOURCE_DIR"
-fi
-git -C "$LEAN_SOURCE_DIR" fetch --depth 1 origin "$LEAN_COMMIT"
+bash "$LEAN_WASM_PROJECT_ROOT/scripts/fetch-pinned-source.sh" "$LEAN_SOURCE_DIR" "$LEAN_SOURCE_URL" "$LEAN_COMMIT"
 git -C "$LEAN_SOURCE_DIR" checkout --detach "$LEAN_COMMIT"
 
 actual_lean_source_commit=$(git -C "$LEAN_SOURCE_DIR" rev-parse HEAD)
@@ -170,9 +167,9 @@ if [[ "$actual_lean_source_commit" != "$LEAN_COMMIT" ]]; then
   exit 1
 fi
 
-if [[ ! -d "$LEAN_WASM_TOOLCHAINS/emsdk/.git" ]]; then
-  git clone --branch "$EMSDK_VERSION" --depth 1 https://github.com/emscripten-core/emsdk.git "$LEAN_WASM_TOOLCHAINS/emsdk"
-fi
+bash "$LEAN_WASM_PROJECT_ROOT/scripts/fetch-pinned-source.sh" "$LEAN_WASM_TOOLCHAINS/emsdk" \
+  https://github.com/emscripten-core/emsdk.git "$EMSDK_COMMIT"
+git -C "$LEAN_WASM_TOOLCHAINS/emsdk" checkout --detach "$EMSDK_COMMIT"
 
 actual_emsdk_commit=$(git -C "$LEAN_WASM_TOOLCHAINS/emsdk" rev-parse HEAD)
 if [[ "$actual_emsdk_commit" != "$EMSDK_COMMIT" ]]; then

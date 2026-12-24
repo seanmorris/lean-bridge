@@ -7,6 +7,7 @@ import { join, resolve } from "node:path";
 import test from "node:test";
 import { promisify } from "node:util";
 import { sha256 } from "../../src/capsule/node.mjs";
+import "./ci-download-tests.mjs";
 
 const run = promisify(execFile);
 const action = name => resolve(".github/actions", name);

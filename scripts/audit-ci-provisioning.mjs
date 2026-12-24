@@ -9,9 +9,9 @@ const probes = {
 	, Ruby: /ruby\/setup-ruby@|\bgem install\b/u
 	, dotnet: /actions\/setup-dotnet@|dotnet (?:restore|tool install)\b/u
 	, npm: /\bnpm (?:ci|install|i)\b/u
-	, Maven: /actions\/consumer-maven|prepare-candidate-jvm-maven-feed|(?:apt-get install.*\bmaven\b)|\bmvn\b/u
+	, Maven: /actions\/consumer-maven|prepare-candidate-jvm-maven-feed|(?:(?:install-ci-apt\.sh|apt-get install).*\bmaven\b)|\bmvn\b/u
 	, browsers: /install-playwright-browsers\.sh|playwright install\b/u
-	, apt: /\bapt(?:-get)? (?:update|install)\b/u
+	, apt: /install-ci-apt\.sh|\bapt(?:-get)? (?:update|install)\b/u
 	, Nix: /cachix\/install-nix-action@|\bnix (?:build|develop|shell)\b/u
 	, Lean: /bootstrap-toolchains\.sh\b/u
 	, Rust: /bootstrap-rust-ci\.sh|\brustup (?:install|toolchain|target)\b/u
@@ -44,6 +44,10 @@ for(const path of [...workflows, ...actions])
 			firstTest = 0;
 		}
 		const location = path + ":" + (index + 1);
+		if(path.endsWith("/consumer-matrix.yml") && /\bplaywright install\b/u.test(line))
+			errors.push(location + " bypasses the bounded Playwright installer");
+		if(path.endsWith("/consumer-matrix.yml") && /apt-get install .*\bmaven\b/u.test(line))
+			errors.push(location + " bypasses the staged Maven dependency download");
 		if(/actions\/setup-java@|api\.adoptium\.net/u.test(line))
 			errors.push(location + " uses live Java discovery instead of the pinned installer");
 		if(!firstTest && /\b(?:npm run test:|node --test\b|bash scripts\/run-[\w-]+-ci\.sh)/u.test(line))
@@ -59,7 +63,7 @@ for(const path of [...workflows, ...actions])
 			if(detail)
 				console.log([location, job, name, late ? "after-test" : "setup"].join("\t"));
 			if(late && path.endsWith("/consumer-matrix.yml")
-				&& /uses: (?:actions\/setup-|ruby\/setup-|\.\/\.github\/actions\/temurin)|npm install .*verdaccio@|\bpip (?:install|download)\b|apt-get install|playwright install|install-playwright-browsers/u.test(line))
+				&& /uses: (?:actions\/setup-|ruby\/setup-|\.\/\.github\/actions\/temurin)|npm install .*verdaccio@|\bpip (?:install|download)\b|install-ci-apt|apt-get install|playwright install|install-playwright-browsers/u.test(line))
 				errors.push(location + " " + job + " provisions " + name + " after tests at line " + firstTest);
 		}
 	}

@@ -183,14 +183,14 @@ test("the owned JVM job installs every toolchain the former JVM step relied on",
 		, "sudo apt-get install -y ripgrep", "dotnet-version: '8.0.424'"
 		, "ruby-version: '3.3.12'", "distribution: temurin"
 		, "java-version: '22.0.2'"
-		, "sudo apt-get install -y maven unzip python3-venv pkg-config"
+		, "bash scripts/install-ci-apt.sh maven unzip python3-venv pkg-config"
 		, "bash scripts/download-pinned-release-asset.sh kotlin-compiler \"build/kotlin-compiler.zip\""
 		, "unzip -q build/kotlin-compiler.zip -d build/kotlin-tools"
 		, "bash scripts/bootstrap-rust-ci.sh"];
 	for(const fragment of fragments)
 		assert.ok(owned.includes(fragment), fragment);
 	// Every apt step is bounded and follows the shared apt network settings.
-	for(const step of owned.split("      - name: ").filter(text => /apt-get install/u.test(text)))
+	for(const step of owned.split("      - name: ").filter(text => /apt-get install|install-ci-apt/u.test(text)))
 		assert.match(step, /^ {8}timeout-minutes: 20$/mu, step.split("\n")[0]);
 	assert.ok(owned.indexOf("./.github/actions/bounded-apt") < owned.indexOf("apt-get update"));
 });
