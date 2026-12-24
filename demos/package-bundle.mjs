@@ -62,7 +62,7 @@ for(const dir of roots)
 	const target = "lean-" + slug;
 	if((guide ? slug !== (yaml ? "yaml-pilot" : "constraints") : !demos.some(d => d.slug === target)) || inputs.some(item => item.slug === slug))
 		throw Error("Unknown or repeated demo: " + target);
-	const name = guide ? (yaml ? "@lean-bridge/l4yaml" : "@lean-gallery/constraints")
+	const name = guide ? (yaml ? "@lean-bridge/l4yaml" : "@lean-bridge/constraints")
 		: JSON.parse(await readFile("demos/" + target + "/lean-bridge.exports.json", "utf8")).targets.npm.name;
 	for(const pkg of receipt.packages)
 	{

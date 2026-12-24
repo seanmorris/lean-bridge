@@ -58,7 +58,8 @@ async function copyPlayground()
 	const bundle = join(source, 'bundle');
 	const dest = join(assets, 'constraints');
 	const info = 'lean-constraints/runtime/package-info.json';
-	const { digests } = JSON.parse(await readFile(join(bundle, info)));
+	const { name, digests } = JSON.parse(await readFile(join(bundle, info)));
+	if(name !== '@lean-bridge/constraints') throw Error('Unexpected constraint playground package: ' + name);
 	const files = ['Constraints.lean', 'lean-toolchain', 'lakefile.toml', 'lean-bridge.exports.json']
 		.map(file => 'lean-constraints/' + file);
 	for(const ext of ['mjs', 'wasm'])
