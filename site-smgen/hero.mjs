@@ -1,6 +1,6 @@
 /** @file Enhance the static bridge only when a pointer can turn it. */
 const figure = globalThis.document.querySelector('[data-hero-model]');
-const hero = figure.parentElement;
+const hero = figure.closest('.home-hero');
 const start = event => {
 	if(event.pointerType === 'touch' || event.target.closest('a') || !figure.clientWidth
 		|| globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches

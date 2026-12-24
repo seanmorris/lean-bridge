@@ -70,6 +70,7 @@ try
 		await page.setViewportSize({ width: 390, height: 900 });
 		await page.mouse.move(200, 100);
 		assert(!await hero.isVisible());
+		assert(!await page.locator('.hero-quote').isVisible());
 		await page.setViewportSize({ width: 1600, height: 900 });
 		await page.emulateMedia({ reducedMotion: 'reduce' });
 		await page.mouse.move(1000, 300);
@@ -82,6 +83,46 @@ try
 		await metadata();
 		assert.equal(await page.locator('.demo-card').count(), featuredDemos.length);
 		assert.equal(await page.locator('section.home-steps .value-steps > li').count(), 3);
+		const caption = page.locator('.hero-quote summary');
+		const steps = page.locator('.home-steps');
+		const top = () => steps.evaluate(node => node.getBoundingClientRect().top + globalThis.scrollY);
+		const before = await top();
+		await caption.click();
+		assert(await page.locator('.hero-quote p').isVisible());
+		assert.equal(await top(), before);
+		await caption.click();
+		assert.match(await page.locator('.value-example').innerText(), /callNat\(1n << 100n/u);
+		const shot = page.locator('.home-proofs + .editor-example .editor-shot:visible');
+		assert.equal(await page.locator('.editor-example .concept-links a:last-child').evaluate(link => link.href),
+			url('/docs/consume/') + '#choose-your-language');
+		assert.equal(await shot.getAttribute('aria-haspopup'), 'dialog');
+		await shot.scrollIntoViewIfNeeded();
+		const dimensions = await shot.locator('img').evaluate(async image => {
+			await image.decode();
+			return [image.naturalWidth, image.naturalHeight, image.currentSrc === image.parentElement.href];
+		});
+		assert.deepEqual(dimensions, [1380, 696, true]);
+		for(const theme of ['light', 'dark'])
+		{
+			await page.emulateMedia({ colorScheme: theme });
+			await page.locator('.editor-shot[data-shot="' + theme + '"]').waitFor();
+			assert.equal(await shot.count(), 1);
+			assert(await shot.locator('img').evaluate(async image => {
+				await image.decode();
+				return image.naturalWidth === 1380 && image.currentSrc === image.parentElement.href;
+			}));
+			await shot.focus();
+			await page.keyboard.press('Enter');
+			const dialog = page.getByRole('dialog', { name: 'Full-size image' });
+			await dialog.waitFor();
+			assert.equal(await dialog.locator('img').getAttribute('src'), await shot.evaluate(link => link.href));
+			await dialog.getByRole('button', { name: 'Actual size' }).click();
+			assert.equal(await dialog.locator('img').evaluate(image => image.width), 1380);
+			if(theme === 'light') await page.keyboard.press('Escape');
+			else await dialog.getByRole('button', { name: 'Close image' }).click();
+			await dialog.waitFor({ state: 'hidden' });
+			assert(await shot.evaluate(link => link === globalThis.document.activeElement));
+		}
 		const example = page.locator('.interval-example');
 		assert.equal(await example.locator('a').evaluate(link => link.href), url('/docs/concepts/dependent-types/'));
 		assert.match(await example.innerText(), /ordered : lo ≤ hi/);

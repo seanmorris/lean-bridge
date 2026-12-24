@@ -297,7 +297,18 @@ try
 		await cp(join(project, 'thumbnails', slug + '.jpg'), join(assets, 'thumbnails', slug + '.jpg'));
 	await cp(join(project, 'navigation.mjs'), join(assets, 'navigation.mjs'));
 	await cp(join(project, 'gallery-filter.mjs'), join(assets, 'gallery-filter.mjs'));
-	await cp(join(project, 'links.mjs'), join(assets, 'links.mjs'));
+	await build({
+		configFile: false, publicDir: false
+		, build: {
+			outDir: assets, emptyOutDir: false, modulePreload: false
+			, rollupOptions: {
+				input: join(project, 'links.mjs')
+				, output: { entryFileNames: 'links.mjs' }
+			}
+		}
+	});
+	for(const file of ['dijkstra-tooltip.png', 'dijkstra-tooltip-light.png'])
+		await cp(join(project, file), join(assets, file));
 	await copyPlayground();
 	// The home hero's bridge: its script, the model, and the two pictures shown where WebGL is missing.
 	await cp(join(project, 'hero.mjs'), join(assets, 'hero.mjs'));
