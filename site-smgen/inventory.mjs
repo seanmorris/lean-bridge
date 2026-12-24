@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { cp, lstat, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
-import { allowedDemoPath, demoRedirect, readGalleryRuntime } from '../scripts/build-demos-site.mjs';
+import { allowedDemoPath, demoRedirect, readGalleryRuntime, sharedRuntimePair } from '../scripts/build-demos-site.mjs';
 import { verifyPagesInventory } from '../scripts/package-pages-artifact.mjs';
 import { demos, docPages, prerenderPaths } from '../site/registry.mjs';
 
@@ -75,10 +75,7 @@ export async function assemble({ output, root, base, context, tracked, render })
 				assert.equal((await hash(join(source, slug, file))).sha256, facts.digests[slug + '/' + file], file);
 			const runtime = slug + '/runtime/' + slug;
 			// A runtime published away from the site root is linked against the shared files its own record names.
-			const shared = runtimeBase
-				? Object.keys(facts.digests).filter(path => /^shared\/gallery-[\w-]+\.(?:wasm|mjs)$/u.test(path))
-				: gallery;
-			assert.equal(shared.length, 2, slug);
+			const shared = runtimeBase ? sharedRuntimePair(facts.digests, slug) : gallery;
 			const published = [runtime + '.wasm', runtime + '.mjs', ...shared];
 			for(const path of published)
 				assert.equal((await hash(join(output, runtimeBase, path))).sha256, facts.digests[path], path);

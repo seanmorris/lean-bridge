@@ -14,7 +14,7 @@ import test from 'node:test';
 import { demos, prerenderPaths } from './registry.mjs';
 import {
 	allowedDemoPath, assembleSite, demoRedirect, publishStagedSite, reactOutputPath
-	, readGalleryRuntime, validateOutputDirectory
+	, readGalleryRuntime, sharedRuntimePair, validateOutputDirectory
 } from '../scripts/build-demos-site.mjs';
 
 test('demo allowlist excludes private files, build scripts, test code, and runtime extras', () => {
@@ -42,25 +42,48 @@ test('only the shared pair named by every gallery package can be published', asy
 	const scratch = await mkdtemp(path.join(tmpdir(), 'lean-gallery-runtime-'));
 	const pair = ['shared/gallery-A9_qw1-d.mjs', 'shared/gallery-7cK_g-2W.wasm'];
 	const record = files => JSON.stringify({ digests: Object.fromEntries(files.map(file => [file, 'a'.repeat(64)])) });
+	// A package published away from the gallery root loads the runtime published there, so it names its own pair.
+	const elsewhere = ['shared/gallery-Zz9_yX-1.mjs', 'shared/gallery-Qq3_wE-7.wasm'];
+	const root = demos.filter(demo => demo.runtimeKind === 'package' && !demo.runtimeBase);
+	const apart = demos.filter(demo => demo.runtimeKind === 'package' && demo.runtimeBase);
+	assert.equal(root.length, 21);
+	assert.deepEqual(apart.map(demo => demo.slug), ['lean-yaml']);
+	const malformed = [
+		[pair[0]], [...pair, 'shared/extra.mjs'], [pair[0], 'shared/../secret.wasm']
+		, [pair[0], 'shared/gallery-00000000.mjs']
+	];
 	try
 	{
-		for(const { slug } of demos)
+		for(const { slug, runtimeBase } of demos)
 		{
 			const dir = path.join(scratch, slug, 'runtime');
 			await mkdir(dir, { recursive: true });
-			await writeFile(path.join(dir, 'package-info.json'), record(pair));
+			await writeFile(path.join(dir, 'package-info.json'), record(runtimeBase ? elsewhere : pair));
 		}
 		const selected = await readGalleryRuntime(scratch);
+		assert.deepEqual(selected, [...pair].sort());
 		for(const file of pair) assert(allowedDemoPath(file, selected));
 		assert(!allowedDemoPath('shared/gallery-00000000.mjs', selected));
-		const last = path.join(scratch, demos.at(-1).slug, 'runtime/package-info.json');
-		for(const invalid of [
-			[pair[0]], [...pair, 'shared/extra.mjs'], [pair[0], 'shared/../secret.wasm']
-			, [pair[0], 'shared/gallery-00000000.mjs']
-			, [pair[0], 'shared/gallery-00000000.wasm']
-		]){
-			await writeFile(last, record(invalid));
-			await assert.rejects(readGalleryRuntime(scratch), /shared runtime/u);
+		// The other pair is never published at the gallery root.
+		for(const file of elsewhere) assert(!allowedDemoPath(file, selected));
+		// Every one of the 21 root packages has to name the same pair.
+		for(const { slug } of root)
+		{
+			const file = path.join(scratch, slug, 'runtime/package-info.json');
+			for(const invalid of [...malformed, [pair[0], 'shared/gallery-00000000.wasm'], elsewhere])
+			{
+				await writeFile(file, record(invalid));
+				await assert.rejects(readGalleryRuntime(scratch), /shared runtime/u, slug);
+			}
+			await writeFile(file, record(pair));
+		}
+		assert.deepEqual(await readGalleryRuntime(scratch), selected);
+		// A package published apart is read by the inventory through the same validator.
+		for(const { slug } of apart)
+		{
+			assert.deepEqual(sharedRuntimePair(JSON.parse(record(elsewhere)).digests, slug), [...elsewhere].sort());
+			for(const invalid of malformed)
+				assert.throws(() => sharedRuntimePair(JSON.parse(record(invalid)).digests, slug), /Invalid shared runtime for lean-yaml/u);
 		}
 	}
 	finally

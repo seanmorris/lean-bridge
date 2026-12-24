@@ -39,6 +39,21 @@ const demoFiles = new Set([
 ]);
 
 /**
+ * Read the one hashed loader and the one Wasm file that a package record names.
+ *
+ * @param digests - The record's digests by published path.
+ * @param slug - Demo the record belongs to.
+ */
+export function sharedRuntimePair(digests, slug)
+{
+	const paths = Object.keys(digests).filter(file => file.startsWith('shared/')).sort();
+	if(paths.length !== 2 || paths.some(file => !/^shared\/gallery-[\w-]{8}\.(?:mjs|wasm)$/u.test(file))
+		|| !paths.some(file => file.endsWith('.mjs')) || !paths.some(file => file.endsWith('.wasm')))
+		throw new Error(`Invalid shared runtime for ${slug}`);
+	return paths;
+}
+
+/**
  * Allow only the hashed loader and Wasm named by every package in this build.
  *
  * @param demoRoot - Directory containing the demo projects.
@@ -46,14 +61,13 @@ const demoFiles = new Set([
 export async function readGalleryRuntime(demoRoot)
 {
 	let pair;
-	for(const { slug, runtimeKind } of demos)
+	for(const { slug, runtimeKind, runtimeBase } of demos)
 	{
-		if(runtimeKind !== 'package') continue;
+		// A package published away from the gallery root loads the runtime published there. The
+		// inventory authenticates that pair from the package's own record.
+		if(runtimeKind !== 'package' || runtimeBase) continue;
 		const { digests } = JSON.parse(await readFile(resolve(demoRoot, slug, 'runtime/package-info.json'), 'utf8'));
-		const paths = Object.keys(digests).filter(file => file.startsWith('shared/')).sort();
-		if(paths.length !== 2 || paths.some(file => !/^shared\/gallery-[\w-]{8}\.(?:mjs|wasm)$/u.test(file))
-			|| !paths.some(file => file.endsWith('.mjs')) || !paths.some(file => file.endsWith('.wasm')))
-			throw new Error(`Invalid shared runtime for ${slug}`);
+		const paths = sharedRuntimePair(digests, slug);
 		pair ??= paths;
 		if(paths.some((file, i) => file !== pair[i])) throw new Error(`Different shared runtime for ${slug}`);
 	}

@@ -2,5 +2,5 @@
   "schemaVersion": 1,
   "modules": ["Yaml"],
   "exports": ["Yaml.normalize", "Yaml.canonical", "Yaml.parse"],
-  "targets": { "npm": { "name": "@lean-gallery/yaml", "version": "0.1.0" } }
+  "targets": { "npm": { "name": "@lean-bridge/yaml", "version": "0.1.0" } }
 }

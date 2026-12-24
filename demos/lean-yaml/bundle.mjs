@@ -17,7 +17,7 @@ import { readVerifiedPackageSetReceipt } from "../../src/release/package-set-rec
 assert.ok(process.argv[2], "Use: node demos/lean-yaml/bundle.mjs WORK");
 const work = resolve(process.argv[2]);
 const target = "lean-yaml";
-const name = "@lean-gallery/yaml";
+const name = "@lean-bridge/yaml";
 const guide = "site-smgen/constraints/bundle/";
 const out = target + "/runtime/";
 const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");

@@ -86,7 +86,7 @@ async function copyYamlDemo()
 	const target = 'lean-yaml/runtime';
 	const info = await readFile(join(bundle, target, 'package-info.json'));
 	const { digests, name } = JSON.parse(info);
-	if(name !== '@lean-gallery/yaml') throw Error('Unexpected YAML demo package');
+	if(name !== '@lean-bridge/yaml') throw Error('Unexpected YAML demo package');
 	const check = async (file, digest) => {
 		if(createHash('sha256').update(await readFile(file)).digest('hex') !== digest)
 			throw Error('YAML demo package is out of date: ' + file);

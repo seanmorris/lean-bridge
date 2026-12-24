@@ -1,5 +1,5 @@
 /** @file Smallest use of the package: typed values, then the same document written back. */
-import { normalize, parse } from "@lean-gallery/yaml";
+import { normalize, parse } from "@lean-bridge/yaml";
 
 const text = "name: bridge\nport: \"8080\"\nretries: 3\ntags: [lean, yaml]\n";
 console.log(parse(text).ok[0].pairs.map(([key, value]) => key.s + " is a " + value.kind).join(", "));
