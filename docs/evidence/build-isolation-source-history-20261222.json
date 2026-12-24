@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "4c6cd824b2dc9e3568a4b0d17a2e97320d0d21e4",
+  "release": "5289893e7531950fb42cb8d7153c3a933048b710",
   "schemaVersion": 1,
   "updates": [
     {
@@ -713,7 +713,7 @@
       "previousSha256": "85a613a68afbae49108a0064134749245ab8306f6579e904aab9a039b412464a"
     },
     {
-      "currentSha256": "42ca1aedc7bdb81de022be06bf07130a606547d3d21f1fe5eddd62f9986c0107",
+      "currentSha256": "dfce85f5a007a41b06c88a82711f974c5e04238c5c424ba9579eacf4ba26de4e",
       "edits": [
         {
           "current": "Use Node 22 and the repository's pinned toolchains from the checkout root. With a prepared browser SDK for the current patch set, skip the first two commands. Run `bash demos/prepare-runtime.sh` before rebuilding the packages.\n\nThe commands below use `host` for local testing. For an isolated rebuild, [select Docker or Nix](../docs/lean/setup.md#select-the-build-backend) instead. The host supplies the prepared browser runtime. The selected engine compiles the components and packs both npm archives for each demo.\n\nRebuild the whole gallery with the same backend. The runtime version includes the versions of Node, zlib, and ICU that packed the archive. Mixing host and engine handoffs can produce two different packages even when `main.mjs` and `main.wasm` match. If the bundler reports different runtime archives, compare their `runtime-identity.json` files before rebuilding. Each component must require the exact runtime it shipped with.\n",
@@ -731,9 +731,14 @@
           "start": 2498
         },
         {
+          "current": "To check a previous isolated build before recompiling, use the same prepared runtime and Docker or Nix. Pass the Dijkstra and Backoff directories printed by that build:\n\n```sh\nnode demos/check-runtime-packing.mjs /path/to/dijkstra /path/to/backoff\n```\n\nThe check repacks the compiled Dijkstra component, verifies both package receipts and their exact dependencies, and compares its runtime archive with Backoff’s. It leaves the originals untouched.\n\n",
+          "previous": "",
+          "start": 3702
+        },
+        {
           "current": "against the recorded demos and includes one copy of the shared runtime.\nIt checks that each package and its proof record refer to the same\nLean source. Give the developer the entire folder, including the\n",
           "previous": "against the recorded demos and includes just one copy of the shared\nruntime. Give the developer the entire folder, including the\n",
-          "start": 4520
+          "start": 4970
         }
       ],
       "path": "demos/packages.md",
@@ -10013,23 +10018,6 @@
       "previousSha256": "8d484fe6d0484fd22207531532354081b4885035a7f24b8caa7da9f80cba8199"
     },
     {
-      "currentSha256": "9adc6454663a7fef4a9bba60bc7a65e200c4beeb23fe779881319a983de3c1e2",
-      "edits": [
-        {
-          "current": "import { join, posix, resolve } from \"node:path\";\nimport { mkdtemp, readFile, rm } from \"node:fs/promises\";\nimport { tmpdir } from \"node:os\";\n",
-          "previous": "import { posix } from \"node:path\";\n",
-          "start": 139
-        },
-        {
-          "current": "// The gallery job supplies actual owned and synchronous IO packages. A test\n// that assembles both in this process cannot detect a host/engine split.\nconst handoffs = process.env.LEAN_BRIDGE_GALLERY_HANDOFFS;\ntest(\"locked packing reproduces the effects runtime from an owned component\", {\n\tskip: !handoffs, timeout: 120000\n}, async t => {\n\tconst { packIsolatedNpm } = await import(\"../src/build/canonical-build.mjs\");\n\tconst { readVerifiedPackageSetReceipt } = await import(\"../src/release/package-set-receipt.mjs\");\n\tconst outputRoot = await mkdtemp(join(tmpdir(), \"lean-gallery-package-test-\"));\n\tt.after(() => rm(outputRoot, { recursive: true, force: true }));\n\tconst archive = async (root, profile) => {\n\t\tconst receiptPath = join(root, \"package-set-receipt.json\");\n\t\tconst { receipt } = await readVerifiedPackageSetReceipt({ receiptPath });\n\t\tconst runtime = receipt.packages.find(p => p.role === \"runtime\");\n\t\tconst component = receipt.packages.find(p => p.role === \"component\");\n\t\tassert.equal(runtime.profile, profile);\n\t\tassert.equal(component.requires[0].version, runtime.version);\n\t\treturn readFile(join(root, runtime.artifacts[0].path));\n\t};\n\tconst npm = join(outputRoot, \"npm\");\n\tawait packIsolatedNpm({\n\t\tcomponentRoot: resolve(handoffs, \"dijkstra/release/javascript-wasm/component\")\n\t\t, engineRoot: process.env.GALLERY_ENGINE_ROOT\n\t\t, runtimeRoot: resolve(\"build/gallery/runtime\"), outputRoot: npm\n\t});\n\tconst effects = await archive(join(handoffs, \"backoff/release/packages/npm\"), \"javascript-wasm-sync-io-v1\");\n\tconst owned = await archive(npm, \"javascript-wasm-owned-v1\");\n\tassert.equal(sha256(owned), sha256(effects));\n});\n\n",
-          "previous": "",
-          "start": 559
-        }
-      ],
-      "path": "tests/component-runtime-package-identity.test.mjs",
-      "previousSha256": "8b0e9aadbcf5e88185a34abbdc7f0ed8b270bdf41937062ce9a8f1944ac14d6c"
-    },
-    {
       "currentSha256": "2d01ff251c1ffdbe28b59b0c988ea0872538733437d982b503d139e02a0e8583",
       "edits": [
         {
@@ -14106,7 +14094,7 @@
       "previousSha256": "eef4cec64b3f6771d029270591ecb011c60c6d43f486febc30b1bfde5c769ba2"
     },
     {
-      "currentSha256": "8ec8a162c32481f722cbbc94c7bba7a288a22b51e916b6e590afbc68ffeacac7",
+      "currentSha256": "75635e65dd1449622b7a8a6c4491e65e6c20d209b7f6b112254b20419941a8d1",
       "edits": [
         {
           "current": "\t\t, LEAN_BRIDGE_JS_TARGET_RUNTIME: resolve(process.env.LEAN_BRIDGE_JS_TARGET_RUNTIME ?? \"build/lean-runtime/f3b06c705e6c85f5314019d5d3baab0fec5b580c-03d606ee619bf00a8c1e8dc9374f724cbfa95f6eaff90f3a9cfd6f5729fb9e98-browser\") };\n",
@@ -14122,6 +14110,11 @@
           "current": "\tassert.equal(invocations.length, 2); assert.equal(result.backend, \"native-nix\");\n",
           "previous": "\tassert.equal(invocations.length, 1); assert.equal(result.backend, \"native-nix\");\n",
           "start": 3657
+        },
+        {
+          "current": "\tt.diagnostic(JSON.stringify({ reviewed, engineInvocations: invocations.length\n\t\t, compilerInvocations: 1, packingInvocations: 1\n",
+          "previous": "\tt.diagnostic(JSON.stringify({ reviewed, engineInvocations: 1\n",
+          "start": 5992
         }
       ],
       "path": "tests/owned-javascript-isolated-project.test.mjs",
@@ -14140,7 +14133,7 @@
       "previousSha256": "d211d43e3bd5357867a41df0a55315b1763fd26f88ce605a23c1e47d235b32ba"
     },
     {
-      "currentSha256": "d42a7c8c74da228b9c076bf8e5d9c5571fa5456ac5cc3a88b3349c02753e842a",
+      "currentSha256": "b705d13801bdbb0ab16cc3ca12c5ac8f69c473c53fdf43ff33573d290b48b818",
       "edits": [
         {
           "current": "\t\t, LEAN_BRIDGE_JS_TARGET_RUNTIME: resolve(process.env.LEAN_BRIDGE_JS_TARGET_RUNTIME ?? \"build/lean-runtime/f3b06c705e6c85f5314019d5d3baab0fec5b580c-03d606ee619bf00a8c1e8dc9374f724cbfa95f6eaff90f3a9cfd6f5729fb9e98-browser\") };\n\t// A published package must come from the locked engine, so every case builds through the\n\t// injected Nix transport, which runs the engine request in this process.\n\tconst environment = { ...compilerEnvironment, LEAN_BRIDGE_BUILD_BACKEND: \"nix\"\n",
@@ -14148,34 +14141,34 @@
           "start": 3835
         },
         {
-          "current": "\tlet engineInvocations = 0, packingInvocations = 0;\n",
+          "current": "\tlet compilerInvocations = 0, packingInvocations = 0;\n",
           "previous": "\tlet engineInvocations = 0;\n",
           "start": 4437
         },
         {
-          "current": "\t\tif(flag(\"--request\").endsWith(\"/npm-pack-request.json\")) packingInvocations++;\n\t\telse engineInvocations++;\n",
+          "current": "\t\tif(flag(\"--request\").endsWith(\"/npm-pack-request.json\")) packingInvocations++;\n\t\telse compilerInvocations++;\n",
           "previous": "\t\tengineInvocations++;\n",
-          "start": 4743
+          "start": 4745
         },
         {
           "current": "\t\t\t, build: options => buildCanonicalProject({ ...options, runner })\n",
           "previous": "\t\t\t, build: options => buildCanonicalProject({ ...options, ...(reviewed ? { runner } : {}) })\n",
-          "start": 6212
+          "start": 6216
         },
         {
-          "current": "\tassert.equal(engineInvocations, 2);\n\tassert.equal(packingInvocations, 2);\n\tconst builderPath = join(gateRoot, \"release/builder-identity.json\"), builderBytes = await readFile(builderPath);\n\tconst builder = JSON.parse(builderBytes);\n\tassert.equal(builder.mode, \"isolated\"); assert.deepEqual(builder.routes, [\"owned-npm\"]);\n",
+          "current": "\tassert.equal(compilerInvocations, 2);\n\tassert.equal(packingInvocations, 2);\n\tconst builderPath = join(gateRoot, \"release/builder-identity.json\"), builderBytes = await readFile(builderPath);\n\tconst builder = JSON.parse(builderBytes);\n\tassert.equal(builder.mode, \"isolated\"); assert.deepEqual(builder.routes, [\"owned-npm\"]);\n",
           "previous": "\tassert.equal(engineInvocations, reviewed ? 2 : 0);\n",
-          "start": 7919
+          "start": 7923
         },
         {
           "current": "\tawait writeFile(builderPath, `${JSON.stringify({ ...builder, packageSetReceipt: { sha256: \"0\".repeat(64) } }, null, 2)}\\n`);\n\tawait reseal(gateRoot);\n\tawait assert.rejects(verifyEvidence(), /builder identity is conflicting: Builder identity is bound to a different package-set receipt/);\n\trejectedMutations++;\n\tawait writeFile(builderPath, builderBytes); await writeFile(reportPath, reportBytes);\n",
           "previous": "",
-          "start": 9319
+          "start": 9325
         },
         {
-          "current": "\t\t, injectedTransport: true, actualIsolation: false\n",
-          "previous": "\t\t, injectedTransport: reviewed, actualIsolation: false\n",
-          "start": 13822
+          "current": "\tt.diagnostic(JSON.stringify({ reviewed, cleanBuilds: 2\n\t\t, engineInvocations: compilerInvocations + packingInvocations\n\t\t, compilerInvocations, packingInvocations\n\t\t, injectedTransport: true, actualIsolation: false\n",
+          "previous": "\tt.diagnostic(JSON.stringify({ reviewed, cleanBuilds: 2, engineInvocations\n\t\t, injectedTransport: reviewed, actualIsolation: false\n",
+          "start": 13753
         }
       ],
       "path": "tests/owned-javascript-publication.test.mjs",
