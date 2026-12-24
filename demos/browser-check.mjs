@@ -172,17 +172,61 @@ const auditDemo = async (browser, engine, demo) => {
 	{ await page.close(); }
 };
 
+/**
+ * Audit a library entry's page. A library packages third-party Lean code, so it has no proof receipt
+ * or benchmark for the demo audit to drive. Its page still has to load its package without errors,
+ * keep one heading and unique IDs, and fit every width.
+ *
+ * @param browser - Browser under test.
+ * @param engine - Its name, for the report.
+ * @param demo - Registry entry of the library.
+ */
+const auditLibrary = async (browser, engine, demo) => {
+	const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce" });
+	const errors = errorsFor(page);
+	try
+	{
+		await page.goto(base + demo.canonicalPage.slice(1));
+		await waitForWorkbench(page, demo.slug);
+		await page.evaluate(() => globalThis.document.fonts.ready.then(() => undefined));
+		assert.equal(await page.locator("h1").count(), 1, `${demo.slug}: one page heading`);
+		assert.equal(await page.locator(".site-header").count(), 1, `${demo.slug}: one shared site header`);
+		assert.equal(await page.locator("#audit-status, #browser-benchmark").count(), 0, `${demo.slug}: no audit or benchmark panel`);
+		const duplicateIds = await page.locator("[id]").evaluateAll(nodes => {
+			const ids = nodes.map(node => node.id);
+			return ids.filter((id, index) => ids.indexOf(id) !== index);
+		});
+		assert.deepEqual(duplicateIds, [], `${demo.slug}: unique IDs`);
+		await checkLayout(page, `${engine}/${demo.slug}`);
+		assert.deepEqual(errors, [], `${engine}/${demo.slug}: no browser or HTTP errors`);
+		report.checks.push({ engine, demo: demo.slug, status: "passed" });
+		console.log(`PASS ${engine}: ${demo.slug} (Wasm, layout)`);
+	}
+	catch(error)
+	{
+		console.error(`${engine}/${demo.slug}`, error, errors);
+		try
+		{ await page.screenshot({ path: resolve(output, `${engine}-${demo.slug}.png`), timeout: 5000 }); }
+		catch(captureError)
+		{ console.warn("Could not capture the failing viewport:", captureError.message); }
+		throw error;
+	}
+	finally
+	{ await page.close(); }
+};
+
 const auditFailures = async browser => {
 	const page = await browser.newPage();
 	const errors = [];
 	page.on("pageerror", error => errors.push(error.message));
 	await page.route("**/build-identity.json", route => route.abort());
 	await page.goto(base + "demos/");
-	await page.waitForFunction(count => globalThis.document.querySelectorAll(".demo-card").length === count, manifest.demos.length);
+	// The gallery lists every registry entry: the manifest's demos and its libraries.
+	await page.waitForFunction(count => globalThis.document.querySelectorAll(".demo-card").length === count, demos.length);
 	await page.route("**/manifest.json", route => route.fulfill({ status: 503, body: "Unavailable" }));
 	await page.reload();
 	await page.waitForFunction(() => globalThis.document.querySelector("#build-identity").textContent.includes("Source"));
-	assert.equal(await page.locator(".demo-card").count(), manifest.demos.length);
+	assert.equal(await page.locator(".demo-card").count(), demos.length);
 	const showSweepProof = async () => {
 		await page.locator(".proof-section").scrollIntoViewIfNeeded();
 		// Proof errors can arrive before Wasm finishes loading. Reloading then
@@ -292,12 +336,15 @@ try
 			await audit.check(engine, "Static gallery", async () => {
 				const noScript = await browser.newPage({ javaScriptEnabled: false });
 				await noScript.goto(base + "demos/");
-				assert.equal(await noScript.locator(".demo-card").count(), manifest.demos.length);
+				assert.equal(demos.length, manifest.demos.length + manifest.libraries.length);
+				assert.equal(await noScript.locator(".demo-card").count(), demos.length);
 				await checkLayout(noScript, `${engine}/gallery-without-JS`);
 				await noScript.close();
 			});
 			for(const demo of manifest.demos)
 				await audit.check(engine, demo.slug, () => auditDemo(browser, engine, demo));
+			for(const demo of demos.filter(entry => entry.library))
+				await audit.check(engine, demo.slug, () => auditLibrary(browser, engine, demo));
 			await audit.check(engine, "Union Find scheduling", async () => {
 				const scheduling = await checkUnionFindBenchmarkScheduling(browser, base);
 				report.checks.push({ engine, script: "union-find-benchmark-scheduling", ...scheduling });

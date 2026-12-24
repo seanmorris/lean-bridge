@@ -1,0 +1,25 @@
+/* Sections added to a demo that packages a third-party Lean library. */
+.demo-page .library-limits { margin: 56px 0 0; padding: 44px 0 0; border-top: 1px solid var(--frame-line); }
+.demo-page .library-limits dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; margin: 0; }
+.demo-page .library-limits dl > div { padding: 14px 0; border-top: 1px solid var(--frame-line); }
+.demo-page .library-limits dt { margin: 0 0 4px; color: var(--frame-ink); font-size: 15px; font-weight: 650; }
+.demo-page .library-limits dd { max-width: 62ch; margin: 0; color: var(--frame-muted); font-size: 14px; line-height: 1.6; }
+.demo-page .library-more { margin: 18px 0 0; font-size: 14px; }
+.demo-page .library-more a, .demo-page .library-proof a { color: var(--control); }
+
+/* The excerpts are a few lines each, so they take their own height. */
+.demo-page .library-proof figure { margin: 0; }
+.demo-page .library-proof figure + figure { border-top: 1px solid var(--line, rgba(173, 204, 235, .16)); }
+.demo-page .library-proof .source-toolbar { flex-wrap: wrap; padding-block: 8px; font-size: 12px; }
+.demo-page .library-proof .source-meta { font-size: 12px; line-height: 1.4; }
+.demo-page .library-proof .proof-code { height: auto; font-size: 13px; }
+.demo-page .library-proof .proof-audit h3 { margin-top: 0; }
+.demo-page .library-proof .proof-audit dl { margin: 20px 0; }
+.demo-page .library-proof .audit-copy { font-size: 13px; }
+
+@media (max-width: 850px) {
+	.demo-page .library-limits dl { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+	.workbench-page .library-limits { margin-inline: 12px; }
+}

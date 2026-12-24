@@ -5,6 +5,7 @@ import { BenchmarkPanel } from "../components/BenchmarkPanel";
 import { DemoIntro } from "../components/DemoIntro";
 import { DemoNav } from "../components/DemoNav";
 import { DemoPackage } from "../components/PackageUsage";
+import { LibraryLimits, LibraryProof, type LibraryDetails } from "../components/LibraryNotes";
 import { assetHref } from "../urls";
 import "../components/workbench-page.css";
 import "./package-page.css";
@@ -15,9 +16,14 @@ interface Spec {
 	title: string;
 	algorithm: string;
 	summary: string;
-	names: string[];
+	names?: string[];
 	description: string;
-	work: string;
+	work?: string;
+	/**
+	 * Set for a third-party library. Its proof is upstream's and it has no JavaScript reference to time,
+	 * so the page states the package's limits and quotes the theorem where other demos benchmark and audit.
+	 */
+	library?: LibraryDetails;
 }
 
 /** Load one generated algorithm and its public API documentation. */
@@ -33,8 +39,8 @@ export default function PackagePage({ spec: s }: { spec: Spec })
 			, proof: "Proof.lean"
 			, dependencies: []
 			, namespace: s.module
-			, comparator: s.names.at(-1)!
-			, theorems: s.names.map((n) => s.module + "." + n)
+			, comparator: s.names?.at(-1) ?? ""
+			, theorems: (s.names ?? []).map((n) => s.module + "." + n)
 			, description: s.description
 		}),
 		[s],
@@ -96,9 +102,13 @@ export default function PackagePage({ spec: s }: { spec: Spec })
 				</div>
 				<div ref={host} className="lab-host" data-running="true" />
 			</section>
-			<BenchmarkPanel artifactBase={base} config={bench} />
-			<DemoPackage slug={"lean-" + s.id} />
-			<ProofViewer artifactBase={base} config={proof} />
+			{s.library
+				? <><LibraryLimits slug={"lean-" + s.id} details={s.library} />
+					<DemoPackage slug={"lean-" + s.id} build={s.library} />
+					<LibraryProof slug={"lean-" + s.id} details={s.library} description={s.description} /></>
+				: <><BenchmarkPanel artifactBase={base} config={bench} />
+					<DemoPackage slug={"lean-" + s.id} />
+					<ProofViewer artifactBase={base} config={proof} /></>}
 			<DemoNav slug={"lean-" + s.id} />
 		</main>
 	);

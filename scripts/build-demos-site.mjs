@@ -15,6 +15,9 @@ import { readBuildContext } from '../site/build-context.mjs';
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const demoSlugs = new Set(demos.map(demo => demo.slug));
+// The SMGen build publishes some runtimes outside the demos tree. This assembler has no copy of those
+// to check, so it verifies the runtime and proof audit of the demos that keep both in their own folder.
+const localDemos = demos.filter(demo => !demo.runtimeBase);
 const rootFiles = new Set(['manifest.json']);
 const sharedFiles = new Set([
 	'packed-words.mjs'
@@ -74,6 +77,8 @@ export function allowedDemoPath(localPath, gallery = [])
 	if(!demoSlugs.has(parts[0])) return false;
 	if(parts.length === 2 && parts[0] === 'lean-rendezvous' && parts[1] === 'images.bin') return true;
 	if(parts.length === 2 && parts[0] === 'lean-backoff' && parts[1] === 'worker.mjs') return true;
+	// The YAML demo's page: its worker, the deadline it keeps, the values view, and the sample documents.
+	if(parts.length === 2 && parts[0] === 'lean-yaml' && ['worker.mjs', 'engine.mjs', 'view.mjs', 'samples.mjs'].includes(parts[1])) return true;
 	if(demos.some(d => d.slug === parts[0] && d.runtimeKind === 'package')
 		&& ['example.mjs','runtime/package-info.json'].includes(parts.slice(1).join('/'))) return true;
 	if(parts.length === 2)
@@ -252,7 +257,7 @@ export async function assembleSite(options = {})
 	const permittedLean = new Set(execFileSync('git', ['ls-files', '-z', '--', 'demos'], {
 		cwd: root, encoding: 'utf8'
 	}).split('\0').filter(file => file.endsWith('.lean')).map(file => file.slice('demos/'.length)));
-	for(const demo of demos)
+	for(const demo of localDemos)
 	{
 		// React routes supply their own prerendered page and generated artifact alias.
 		if(demo.renderingMode !== 'react') await readFile(resolve(demoRoot, demo.slug, 'index.html'));
@@ -352,7 +357,7 @@ export async function assembleSite(options = {})
 			, artifacts: {}
 			, staticFiles: {}
 		};
-		for(const demo of demos)
+		for(const demo of localDemos)
 		{
 			const audit = JSON.parse(await readFile(resolve(staging, demo.slug, 'runtime/proof-audit.json'), 'utf8'));
 			for(const [file, expected] of Object.entries(audit.sourceFiles))

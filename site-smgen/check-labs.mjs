@@ -199,6 +199,36 @@ export async function checkLab(page, slug)
 			assert.equal(await text('.track:last-of-type span'), result);
 			break;
 		}
+		case 'lean-yaml':
+		{
+			const headline = pattern => host.locator('[data-headline]').filter({ hasText: pattern }).waitFor();
+			const press = name => host.getByRole('button', { name, exact: true }).click();
+			assert.equal(await host.locator('.yaml-samples button').count(), 11);
+			await headline(/^Parsed · 1 document · \d+ values/);
+			assert.equal(await host.locator('.yaml-tree').count(), 1);
+			// A block of text followed by another key, which the package's older parser reads.
+			await press('CI workflow');
+			await headline(/^Parsed · 1 document/);
+			await press('Written back');
+			await host.locator('[data-view] pre').filter({ hasText: 'run: |' }).waitFor();
+			await press('Two documents');
+			await headline(/^Parsed · 2 documents/);
+			await press('Missing bracket');
+			await headline(/^Refused$/);
+			assert.match(await text('[data-view] pre'), /^unterminated flow collection/);
+			assert.equal(await text('[data-line]'), 'Select line 1');
+			await press('Nested aliases');
+			await host.locator('[data-view] pre').filter({ hasText: '490329064 values' }).waitFor();
+			// Text the visitor types, not a sample.
+			await host.locator('[data-input]').fill('port: "8080"\ncount: 3\n');
+			await headline(/^Parsed · 1 document · 5 values/);
+			await press('Values');
+			assert.equal(await text('.yaml-value[data-type="string"]'), '"8080"');
+			assert.equal(await text('.yaml-value[data-type="integer"]'), '3');
+			await press('Canonical');
+			assert.equal(await text('[data-view] pre'), '{"port": "8080", "count": "3"}');
+			break;
+		}
 		default: throw Error('No package workbench check: ' + slug);
 	}
 }

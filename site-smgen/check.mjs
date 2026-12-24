@@ -175,6 +175,8 @@ try
 		assert.equal(await page.locator('.empty-gallery:visible').count(), 0);
 		assert.equal(await page.locator('.gallery-example:visible a').evaluate(a => a.href),
 			url('/docs/concepts/adoption/') + '#try-l4yaml');
+		// The search also finds the YAML demo, the one card that matches.
+		assert.equal(await page.locator('.demo-card:visible a').evaluate(a => a.href), url('/demos/lean-yaml/'));
 	});
 	const evidence = docPages.find(guide => guide.source === typeEvidencePath);
 	const targets = new Set();
@@ -364,7 +366,7 @@ try
 			await retry.close();
 		}
 	});
-	for(const { slug, canonicalPage, packageAdapter } of demos)
+	for(const { slug, canonicalPage, packageAdapter, library } of demos)
 	{
 		await check(slug, async () => {
 			requests.length = 0;
@@ -387,7 +389,8 @@ try
 				const started = globalThis.document.head.querySelectorAll('link[rel=preload][type="application/wasm"]');
 				return [...pending, ...started].map(link => new URL(link.getAttribute('href'), globalThis.location.href).href);
 			});
-			assert.equal(preloads.length, slug === 'lean-backoff' ? 0 : 2, slug);
+			// Backoff and YAML load their packages in a worker, so the page preloads no Wasm for them.
+			assert.equal(preloads.length, slug === 'lean-backoff' || slug === 'lean-yaml' ? 0 : 2, slug);
 			for(const binary of preloads)
 				assert.equal(requests.filter(path => path === binary).length, 1, slug + ': load once: ' + binary);
 			assert(!requests.some(path => path.endsWith('.lean')), slug + ': sources stay offscreen until requested');
@@ -395,8 +398,22 @@ try
 			await page.locator('#use-it .usage-receipt').waitFor();
 			assert.match(await page.locator('#use-it [aria-label="Generated function declarations"]').innerText(), /\w+\(/);
 			if(!packageAdapter || slug === 'lean-dijkstra' || slug === 'lean-topological-sort') await checkLab(page, slug);
-			await page.locator('#audit-status').scrollIntoViewIfNeeded();
-			await page.locator('#audit-status.verified').waitFor({ timeout: 15000 });
+			if(library)
+			{
+				// A library's theorem is quoted from upstream at the pinned commit. The page has no audit to wait for.
+				const proof = page.locator('.library-proof');
+				await proof.scrollIntoViewIfNeeded();
+				const theorem = await proof.locator('.proof-theorems code').innerText();
+				assert(await proof.locator('.proof-code').first().innerText().then(source => source.includes(theorem)), slug);
+				assert((await proof.locator('.source-toolbar a').first().getAttribute('href'))
+					.startsWith(library.repository + '/blob/' + library.commit + '/'), slug);
+				assert.equal(await page.locator('#audit-status, .browser-benchmark').count(), 0, slug);
+			}
+			else
+			{
+				await page.locator('#audit-status').scrollIntoViewIfNeeded();
+				await page.locator('#audit-status.verified').waitFor({ timeout: 15000 });
+			}
 			assert(requests.some(path => path.includes(slug + '.wasm')), slug);
 			console.log('Verified workbench and proof:', slug);
 		});

@@ -79,6 +79,34 @@ async function copyPlayground()
 	await cp(join(bundle, info), join(dest, info));
 	for(const file of ['playground.css', 'playground.mjs', 'mount.mjs']) await cp(join(source, file), join(dest, file));
 }
+/** Publish the YAML demo's own package beside the guide's. Both are linked against the guide's shared runtime. */
+async function copyYamlDemo()
+{
+	const bundle = join(project, 'constraints/bundle');
+	const target = 'lean-yaml/runtime';
+	const info = await readFile(join(bundle, target, 'package-info.json'));
+	const { digests, name } = JSON.parse(info);
+	if(name !== '@lean-gallery/yaml') throw Error('Unexpected YAML demo package');
+	const check = async (file, digest) => {
+		if(createHash('sha256').update(await readFile(file)).digest('hex') !== digest)
+			throw Error('YAML demo package is out of date: ' + file);
+	};
+	await mkdir(join(assets, 'constraints', target), { recursive: true });
+	const notice = join(bundle, target, 'LICENSE.txt');
+	await check(notice, digests['lean-yaml/LICENSE']);
+	await cp(notice, join(assets, 'constraints', target, 'LICENSE.txt'));
+	for(const ext of ['mjs', 'wasm'])
+	{
+		const file = target + '/lean-yaml.' + ext;
+		await check(join(bundle, file), digests[file]);
+		await cp(join(bundle, file), join(assets, 'constraints', file));
+		const shared = Object.keys(digests).filter(key => /^shared\/gallery-[\w-]+\.(wasm|mjs)$/.test(key) && key.endsWith('.' + ext));
+		if(shared.length !== 1) throw Error('Missing or ambiguous YAML demo runtime: ' + ext);
+		await check(join(assets, 'constraints', shared[0]), digests[shared[0]]);
+	}
+	await writeFile(join(assets, 'constraints', target, 'package-info.json'), info);
+}
+
 /** Publish the independent parser with its license and the existing guide runtime. */
 async function copyYamlLab()
 {
@@ -297,14 +325,14 @@ async function workbenches()
 		const entry = standalone ? 'controller.mjs' : 'hydrate.mjs';
 		page.client = manifest[entry].file;
 		page.imports = dependencies(entry).map(chunk => chunk.file);
-		// Backoff loads in a worker, which has a separate preload cache.
-		if(demo.slug !== 'lean-backoff')
+		// Backoff and YAML load in a worker, which has a separate preload cache.
+		if(demo.slug !== 'lean-backoff' && demo.slug !== 'lean-yaml')
 		{
 			const { digests } = JSON.parse(await readFile(join(root, 'demos', demo.slug, 'runtime/package-info.json')));
 			const shared = Object.keys(digests).find(path => /^shared\/gallery-[\w-]+\.wasm$/u.test(path));
 			const component = demo.slug + '/runtime/' + demo.slug + '.wasm';
 			if(!shared || !digests[component]) throw Error('Missing Wasm assets for ' + demo.slug);
-			pages[demo.canonicalPage].wasm = [shared, component];
+			pages[demo.canonicalPage].wasm = [shared, component].map(path => demo.runtimeBase + path);
 		}
 	}
 	const server = join(scratch, 'server');
@@ -357,6 +385,7 @@ try
 		await cp(join(project, file), join(assets, file));
 	await copyPlayground();
 	await copyYamlLab();
+	await copyYamlDemo();
 	// The home hero's bridge: its script, the model, and the two pictures shown where WebGL is missing.
 	await cp(join(project, 'hero.mjs'), join(assets, 'hero.mjs'));
 	await cp(join(project, 'hero-model.mjs'), join(assets, 'hero-model.mjs'));
