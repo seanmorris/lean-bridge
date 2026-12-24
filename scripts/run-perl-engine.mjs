@@ -7,7 +7,8 @@
  *   Without `--targets` it builds CPAN packages, as it always has.
  * - `--request REQUEST --component SOURCE --output NEW_DIRECTORY [--engine ROOT] [--backend NAME]`:
  *   the closed request the build front door sends through native Nix or Docker, the same shape
- *   the component engine takes.
+ *   the component engine takes. Its source is the Lake capture staged beside the request, checked
+ *   against the digest the request pins.
  *
  * @file
  */

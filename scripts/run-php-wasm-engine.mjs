@@ -3,9 +3,10 @@
  * its own Lean and its pinned Emscripten 3.1.68, and nothing from the caller's PATH.
  *
  * `--request REQUEST --component SOURCE --output NEW_DIRECTORY [--engine ROOT] [--backend NAME]`
- * builds the PHP-Wasm package of an ordinary or owned Lean project. The request is closed, and
- * the engine recomputes the configuration, source tree, and Lake snapshot hashes it names before
- * compiling anything. The PHP-Wasm compiler inputs (the prebuilt runtime and configured PHP
+ * builds the PHP-Wasm package of an ordinary or owned Lean project. The request is closed. Before
+ * compiling anything the engine checks the Lake capture staged beside the request against the
+ * digest the request pins, and recomputes the configuration and source tree hashes from that
+ * capture. The PHP-Wasm compiler inputs (the prebuilt runtime and configured PHP
  * headers the installed CLI ships) arrive beside the request and must have the identity it pins.
  * PHP-Wasm with tasks or host imports is not built here yet.
  *
