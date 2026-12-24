@@ -118,14 +118,31 @@ code { overflow-wrap: anywhere; }
 	.hero-model:not([data-state="model"]) { background: url("./hero/lean-bridge-dark.webp") center / contain no-repeat; }
 	.light .hero-model:not([data-state="model"]) { background-image: url("./hero/lean-bridge-light.webp"); }
 }
-.home-hero h1 { max-width: 880px; margin-bottom: 20px; font-size: clamp(2.1rem, 3.9vw, 3.4rem); line-height: 1.08; text-wrap: balance; }
-.home-hero .lede { margin-bottom: 20px; }
+/* The caption under the model: a closed disclosure whose answer appears below it. It shows
+   only where the model does. */
+.hero-art { display: none; }
+@media (min-width: 1040px) { .hero-art { display: grid; gap: 4px; } }
+.hero-quote { position: relative; justify-self: center; max-width: 34rem; text-align: center; font-size: .95rem; line-height: 1.45; color: var(--muted); }
+.hero-quote summary { display: inline-flex; flex-direction: column; align-items: center; gap: 1px; padding: 3px 8px; border-radius: 4px; list-style: none; cursor: pointer; }
+.hero-quote summary::-webkit-details-marker { display: none; }
+.hero-quote summary:hover q { color: var(--ink); }
+.hero-quote summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hero-quote q { font-style: italic; text-wrap: balance; transition: color .2s; }
+.hero-quote-source { font-size: .8rem; letter-spacing: .02em; opacity: .8; }
+.hero-quote cite { font-style: normal; }
+/* The answer sits below the caption outside the layout, so opening it moves neither the model nor the page. */
+.hero-quote p { position: absolute; top: 100%; left: 50%; width: max-content; max-width: min(34rem, 90vw); margin: 6px 0 0; transform: translateX(-50%); font-style: italic; color: var(--ink); }
+.hero-quote[open] p { animation: hero-answer 1.6s ease-out both; }
+@keyframes hero-answer { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hero-quote[open] p { animation: none; } .hero-quote q { transition: none; } }
+.home-hero h1 { max-width: 880px; margin-bottom: 32px; font-size: clamp(2.1rem, 3.9vw, 3.4rem); line-height: 1.08; text-wrap: balance; }
+.home-hero .lede { margin-bottom: 32px; }
 .hero-targets { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .hero-targets a { display: block; padding: 5px 10px; border: 1px solid var(--line); border-radius: 5px; color: var(--ink); font-size: .88rem; font-weight: 600; text-decoration: none; }
 .hero-targets a:hover { border-color: var(--cyan); color: var(--cyan); }
 .lede { font-size: 1.18rem; color: var(--muted); line-height: 1.65; max-width: 760px; }
 .eyebrow { color: var(--cyan); font: 700 .75rem/1.6 ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 14px; }
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 26px; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 40px; }
 .action-link { display: inline-block; border: 1px solid var(--mint); color: var(--bg); background: var(--mint); border-radius: 5px; text-decoration: none; padding: 10px 18px; font-weight: 700; }
 /* A link that stands alone and leads onward is green and bold. A link inside a sentence or a list keeps the default blue underline. */
 .text-link, .value-steps li > a, .concept-links a, .hero-actions a:not(.action-link) { color: var(--mint); font-weight: 600; text-decoration: none; }

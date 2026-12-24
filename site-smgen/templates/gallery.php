@@ -41,7 +41,13 @@ $guide = static function (string $route) use ($site, $escape, $url) {
 </ul>
 <div class="hero-actions"><a class="action-link" href="<?= $url('/demos/') ?>">Explore the demos →</a><a class="text-link" href="<?= $url('/docs/') ?>">Read the documentation →</a></div>
 </div>
+<div class="hero-art">
 <figure class="hero-model" aria-hidden="true" data-hero-model="<?= $url('assets/hero/lean-bridge.glb') ?>"></figure>
+<details class="hero-quote">
+<summary><q>How can the net amount of entropy of the universe be massively decreased?</q><span class="hero-quote-source">Isaac Asimov, <cite>“The Last Question”</cite></span></summary>
+<p>There is now sufficient data for a meaningful answer.</p>
+</details>
+</div>
 </header>
 <section class="home-steps" aria-labelledby="business-title">
 <h2 id="business-title" class="steps-heading">What Lean Bridge does</h2>
@@ -126,6 +132,29 @@ theorem bounded (b c i : Nat) :
 <img src="<?= $url('assets/' . $file) ?>" alt="TypeScript highlights weights in prepare(offsets, targets, weights) from @lean-bridge/dijkstra. The note from ShortestPath.lean says to prepare the graph once and reuse it for multiple queries." width="1380" height="696" loading="lazy" decoding="async">
 </a>
 <?php endforeach ?>
+</section>
+<section class="home-evidence value-example" aria-labelledby="values-title">
+<div>
+<h2 id="values-title">Values are marshaled, not serialized</h2>
+<p>JSON can’t represent a JavaScript function or a <code>bigint</code>. Lean Bridge generates code that converts arguments and results between your language and Lean. This conversion is called marshaling.</p>
+<p>Here, <code>callNat</code> receives a 31-digit integer and a JavaScript function. Lean calls the function while <code>callNat</code> runs, and JavaScript gets the exact sum back. If the function throws, the caller receives that exception.</p>
+<p>The same converters keep every digit of a <code>Nat</code>, embedded NUL characters in a string, and the bytes of a <code>ByteArray</code>. Each crossing copies the data, so a change you make afterward does not reach Lean. A function that Lean returns stays in Lean, and you call it until you dispose of it.</p>
+<p class="concept-links"><a href="<?= $url('/docs/reference/types/') ?>#generated-host-types">How each type converts →</a><a href="<?= $url('/docs/consume/javascript-typescript/') ?>#values-and-cleanup">Pass and return functions →</a><a href="<?= $url('/docs/concepts/ownership/') ?>">Release what Lean returns →</a></p>
+</div>
+<figure><figcaption>Lean</figcaption><pre><code>def callNat (value : Nat)
+    <strong>(callback : Nat → Nat)</strong> :
+    Nat :=
+  callback value</code></pre></figure>
+<figure><figcaption>JavaScript</figcaption><pre><code>callNat(1n &lt;&lt; 100n,
+  value =&gt; value + 1n)
+<strong>// Returns (1n &lt;&lt; 100n) + 1n.
+// Lean called the function.</strong>
+
+JSON.stringify(1n &lt;&lt; 100n)
+<strong class="rejected">// Throws a TypeError</strong>
+JSON.stringify(
+  value =&gt; value + 1n)
+<strong class="rejected">// Returns undefined</strong></code></pre></figure>
 </section>
 <section class="audience-section" aria-labelledby="start-title"><div class="section-heading"><h2 id="start-title">Getting started</h2></div>
 <div class="start-paths">

@@ -72,6 +72,7 @@ try
 		await page.setViewportSize({ width: 390, height: 900 });
 		await page.mouse.move(200, 100);
 		assert(!await hero.isVisible());
+		assert(!await page.locator('.hero-quote').isVisible());
 		await page.setViewportSize({ width: 1600, height: 900 });
 		await page.emulateMedia({ reducedMotion: 'reduce' });
 		await page.mouse.move(1000, 300);
@@ -84,6 +85,15 @@ try
 		await metadata();
 		assert.equal(await page.locator('.demo-card').count(), featuredDemos.length);
 		assert.equal(await page.locator('section.home-steps .value-steps > li').count(), 3);
+		const caption = page.locator('.hero-quote summary');
+		const steps = page.locator('.home-steps');
+		const top = () => steps.evaluate(node => node.getBoundingClientRect().top + globalThis.scrollY);
+		const before = await top();
+		await caption.click();
+		assert(await page.locator('.hero-quote p').isVisible());
+		assert.equal(await top(), before);
+		await caption.click();
+		assert.match(await page.locator('.value-example').innerText(), /callNat\(1n << 100n/u);
 		const shot = page.locator('.home-proofs + .editor-example .editor-shot:visible');
 		assert.equal(await page.locator('.editor-example .concept-links a:last-child').evaluate(link => link.href),
 			url('/docs/consume/') + '#choose-your-language');
