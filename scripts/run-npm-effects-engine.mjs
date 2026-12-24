@@ -5,8 +5,10 @@
  * `--request REQUEST --component SOURCE --output NEW_DIRECTORY [--engine ROOT] [--backend NAME]`
  * builds the npm package of a project with synchronous IO, host imports, tasks or async
  * iterators, or the PHP-Wasm package of class bindings over the same runtime. The request is
- * closed, and the engine recomputes the configuration, source tree, and Lake snapshot hashes it
- * names before compiling anything. Tasks and async iterators use the flake's threaded SDK.
+ * closed. Before compiling anything the engine checks the Lake capture staged beside the request
+ * against the digest the request pins, and recomputes the configuration and source tree hashes
+ * from that capture. Tasks and async iterators use the flake's threaded SDK, and their request
+ * pins no prepared runtime.
  *
  * @file
  */
@@ -16,7 +18,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readExportConfiguration } from "../src/analyze/export-configuration.mjs";
 import { inspectLeanProject } from "../src/analyze/lean-project.mjs";
-import { prepareLakeDependencySnapshot } from "../src/build/lake-dependency-snapshot.mjs";
+import { openStagedLakeCapture } from "../src/build/lake-dependency-snapshot.mjs";
 import { processBuildRunner } from "../src/build/process-runner.mjs";
 import { buildJavaScriptIOProject } from "../src/build/javascript-wasm-io-project.mjs";
 import { resolveBuildPolicy } from "../src/build/canonical-build.mjs";
@@ -57,23 +59,30 @@ if(!request || typeof request !== "object" || Array.isArray(request)
 	|| JSON.stringify(Object.keys(request).sort()) !== JSON.stringify(fields)
 	|| request.schemaVersion !== 1 || request.kind !== requestKind
 	|| ![request.configurationSha256, request.sourceTreeSha256, request.lakeSnapshotSha256].every(hash)
-	|| !request.runtime || JSON.stringify(Object.keys(request.runtime).sort()) !== JSON.stringify(["mainModuleSha256", "mainWasmSha256"])
-	|| !hash(request.runtime.mainModuleSha256) || !hash(request.runtime.mainWasmSha256)
+	|| (request.runtime !== null && (typeof request.runtime !== "object"
+		|| JSON.stringify(Object.keys(request.runtime).sort()) !== JSON.stringify(["mainModuleSha256", "mainWasmSha256"])
+		|| !hash(request.runtime.mainModuleSha256) || !hash(request.runtime.mainWasmSha256)))
 	|| !["npm", "php-wasm"].includes(request.target))
-	throw new Error("The npm effects build request must be closed: schemaVersion 1, kind, configurationSha256, sourceTreeSha256, lakeSnapshotSha256, the runtime hashes and an npm or php-wasm target");
+	throw new Error("The npm effects build request must be closed: schemaVersion 1, kind, configurationSha256, sourceTreeSha256, lakeSnapshotSha256, the runtime hashes or null, and an npm or php-wasm target");
 
-// The shared runtime the package embeds arrives beside the request; it must be the one pinned.
+// The single-threaded runtime a package embeds arrives beside the request; it must be the one
+// pinned. A request for tasks or async iterators pins none: that package embeds the flake's
+// threaded runtime.
 const runtimeRoot = join(dirname(resolve(flags.get("--request"))), "runtime");
-for(const [name, expected] of [["main.mjs", request.runtime.mainModuleSha256], ["main.wasm", request.runtime.mainWasmSha256]])
+for(const [name, expected] of request.runtime === null ? [] : [["main.mjs", request.runtime.mainModuleSha256], ["main.wasm", request.runtime.mainWasmSha256]])
 	if(createHash("sha256").update(await readFile(join(runtimeRoot, name))).digest("hex") !== expected)
 		throw new Error(`The staged shared runtime ${name} differs from the one the build request pinned`);
 
-const projectRoot = resolve(flags.get("--component"));
-// Build only the source the front door pinned: the read-only copy must hash the same here.
+// Build only the source the front door pinned. It staged that capture beside the request, with
+// every locked dependency, so a clean checkout without `.lake` builds the same bytes. The checkout
+// given as the component must hold the captured root files.
+const { snapshot, projectRoot } = await openStagedLakeCapture({
+	requestPath: flags.get("--request")
+	, expectedSha256: request.lakeSnapshotSha256
+	, componentRoot: flags.get("--component")
+});
 const inventory = await inspectLeanProject(projectRoot);
-const snapshot = await prepareLakeDependencySnapshot({ projectRoot, includeProject: true, allowMissingLock: true });
-if(inventory.configurationRecord.sha256 !== request.configurationSha256 || inventory.sourceTreeSha256 !== request.sourceTreeSha256
-	|| snapshot.sha256 !== request.lakeSnapshotSha256)
+if(inventory.configurationRecord.sha256 !== request.configurationSha256 || inventory.sourceTreeSha256 !== request.sourceTreeSha256)
 	throw new Error("The source given to the npm effects engine differs from the source the build request pinned");
 const record = await readExportConfiguration(projectRoot);
 if(record.sha256 !== request.configurationSha256) throw new Error("The export configuration changed after the request was checked");
@@ -82,6 +91,8 @@ if(record.sha256 !== request.configurationSha256) throw new Error("The export co
 const threaded = Boolean(record.configuration.taskExports?.length || record.configuration.asyncIterators?.length);
 if(threaded && !process.env.LEAN_BRIDGE_JS_TASK_INPUTS)
 	throw new Error("The npm effects engine needs LEAN_BRIDGE_JS_TASK_INPUTS, the flake's threaded SDK, to build tasks");
+if(threaded !== (request.runtime === null))
+	throw new Error("The build request must pin the prepared shared runtime exactly when the package embeds it, which a package with tasks or async iterators does not");
 
 // Inside the engine the only tools are the engine's own, so its host route is the locked build.
 const policy = resolveBuildPolicy({ environment: { LEAN_BRIDGE_BUILD_BACKEND: "host" }, routes: ["npm-effects"] });
@@ -90,7 +101,7 @@ const result = await buildJavaScriptIOProject({
 	projectRoot
 	, engineRoot
 	, outputRoot: resolve(flags.get("--output"))
-	, environment: { ...process.env, LEAN_BRIDGE_RUNTIME_ROOT: runtimeRoot }
+	, environment: threaded ? { ...process.env } : { ...process.env, LEAN_BRIDGE_RUNTIME_ROOT: runtimeRoot }
 	, runner: processBuildRunner
 	, cache: { policy: "off", directory: null }
 	, record

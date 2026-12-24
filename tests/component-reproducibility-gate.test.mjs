@@ -5,7 +5,7 @@
  */
 
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -16,6 +16,13 @@ import { assertIsolatedBuilds } from "../src/release/component-publication.mjs";
 import { runPackageSetReproducibilityGate } from "../src/release/package-set-reproducibility-gate.mjs";
 import { copyPackageSetHandoff, createPackageSetHandoff } from "./helpers/package-set.mjs";
 import { ReproducibilityGateError } from "../src/release/reproducibility-gate.mjs";
+import { buildCanonicalProject } from "../src/build/canonical-build.mjs";
+import { openStagedLakeCapture, prepareLakeDependencySnapshot } from "../src/build/lake-dependency-snapshot.mjs";
+import { inspectLeanProject } from "../src/analyze/lean-project.mjs";
+import { processBuildRunner } from "../src/build/process-runner.mjs";
+import { runSelectedReproducibilityGate } from "../src/cli/commands.mjs";
+import { writePackageSetReceipt } from "../src/release/package-set-receipt.mjs";
+import { lakeGit, lakeWorkspaceFixture, saveLakeFile } from "./helpers/lake-workspace.mjs";
 
 const hash = character => character.repeat(64);
 
@@ -282,6 +289,26 @@ test("a package set is reproduced twice in Docker or Nix and handed off as exact
   await assert.rejects(run({ build: async options => phpInputs((phpBuilds += 1) === 1 ? "d".repeat(64) : "e".repeat(64))(options) }, phpDriftOutput),
     error => error.code === "php-wasm-inputs-drift");
   await assert.rejects(readFile(join(phpDriftOutput, "release-authorization.json")), error => error.code === "ENOENT");
+  // A combined set names each member's transport, and carries its PHP-Wasm member's inputs the
+  // same way, so two sets whose members used different inputs are not authorized either.
+  const members = [{ targets: ["php-native"], transport: "docker" }, { targets: ["php-wasm"], transport: "docker" }];
+  const combined = identity => async options => ({
+    ...await build({ ...isolated, routes: ["native-engine", "php-wasm"], run: { transport: "docker", members } })(options)
+    , members: [{ targets: ["php-native"], backend: "docker-nix" }, { targets: ["php-wasm"], backend: "docker-nix", phpWasmInputs: { identity } }]
+    , phpWasmInputs: { identity }
+  });
+  const combinedOutput = join(handoff.root, "..", `gate-combined-${process.pid}`);
+  t.after(() => rm(combinedOutput, { recursive: true, force: true }));
+  const combinedReport = JSON.parse(await readFile((await run({ build: combined("d".repeat(64)) }, combinedOutput)).report, "utf8"));
+  assert.deepEqual(combinedReport.builds.map(item => item.builder.members), [members, members]);
+  assert.deepEqual(combinedReport.builds.map(item => item.phpWasmInputs.identity), ["d".repeat(64), "d".repeat(64)]);
+  assert.ok(!("members" in report.builds[0].builder), "a single build records no members");
+  let combinedBuilds = 0;
+  const combinedDriftOutput = join(handoff.root, "..", `gate-combined-drift-${process.pid}`);
+  t.after(() => rm(combinedDriftOutput, { recursive: true, force: true }));
+  await assert.rejects(run({ build: async options => combined((combinedBuilds += 1) === 1 ? "d".repeat(64) : "e".repeat(64))(options) }, combinedDriftOutput),
+    error => error.code === "php-wasm-inputs-drift");
+  await assert.rejects(readFile(join(combinedDriftOutput, "release-authorization.json")), error => error.code === "ENOENT");
   let pinned = 0;
   const runtimeDriftOutput = join(handoff.root, "..", `gate-runtime-drift-${process.pid}`);
   t.after(() => rm(runtimeDriftOutput, { recursive: true, force: true }));
@@ -291,4 +318,156 @@ test("a package set is reproduced twice in Docker or Nix and handed off as exact
   assert.equal(runtimeDrift.failure.code, "shared-runtime-drift");
   assert.deepEqual(runtimeDrift.builds.map(item => item.sharedRuntime.mainWasmSha256), ["b".repeat(64), "c".repeat(64)]);
   await assert.rejects(readFile(join(runtimeDriftOutput, "release-authorization.json")), error => error.code === "ENOENT");
+});
+
+test("both clean builds of a package set get the locked dependencies from the gate's one capture", async t => {
+  // An ordinary project with a path dependency beside it and a Git dependency cached under `.lake`.
+  // Git ignores the cache, so neither dependency exists in a clean checkout of the project.
+  const context = await lakeWorkspaceFixture(t);
+  const { root, cached, local, names, directory } = context;
+  const configuration = JSON.parse(await readFile(join(root, "lean-bridge.exports.json"), "utf8"));
+  configuration.targets = { pypi: { name: "shop", version: "1.0.0" } };
+  await saveLakeFile(root, "lean-bridge.exports.json", JSON.stringify(configuration));
+  await saveLakeFile(root, ".gitignore", ".lake/\nbuild/\n");
+  await lakeGit(root, "init", "--quiet");
+  await lakeGit(root, "add", ".");
+  await lakeGit(root, "commit", "--quiet", "-m", "Release candidate");
+  assert.equal(await lakeGit(root, "status", "--porcelain", "--untracked-files=all"), "");
+  const dependency = join(cached, `lib/${names.remote}.lean`);
+  const pinned = await readFile(dependency, "utf8");
+  const authored = await prepareLakeDependencySnapshot({ projectRoot: root, includeProject: true });
+  // The package set the stand-in engine returns: one inert Python archive under a real receipt.
+  const handoff = { root: join(directory, "engine-result") };
+  const archive = Buffer.from("Inert receipt-test bytes, not an installable package\n");
+  await saveLakeFile(handoff.root, "archives/pypi/shop-0.fixture", archive);
+  await writePackageSetReceipt({
+    root: handoff.root
+    , component: { id: "shop@1.0.0", name: "shop", version: "1.0.0" }
+    , source: { treeSha256: "9".repeat(64) }
+    , profiles: [{ id: "native-library-v1", bindingIrSha256: "2".repeat(64), runtimeIdentity: "5".repeat(64) }]
+    , packages: [{
+      target: "pypi"
+      , ecosystem: "pypi"
+      , name: "shop"
+      , version: "1.0.0"
+      , profile: "native-library-v1"
+      , role: "component"
+      , runtimeIdentity: "5".repeat(64)
+      , runtimeDelivery: "embedded"
+      , requires: []
+      , artifacts: [{ path: "archives/pypi/shop-0.fixture", bytes: archive.length, sha256: sha256(archive) }]
+    }]
+  });
+
+  // Stand in for the native engine: open the staged capture as the engine does, record what it
+  // was given, and write a package set where the engine writes its output.
+  const gate = async (output, { beforeOpen = null, afterBuild = null } = {}) => {
+    const engines = [];
+    const runner = { capture: async call => {
+      if(call.command === "git") return processBuildRunner.capture(call);
+      if(call.command !== "nix") throw Object.assign(new Error(`${call.command} is unavailable`), { code: "ENOENT" });
+      if(!call.args.includes("run")) return { code: 0, stdout: "nix (Nix) 2.24.11\n", stderr: "" };
+      const value = flag => call.args[call.args.indexOf(flag) + 1];
+      const requestPath = value("--request"), component = value("--component");
+      const request = JSON.parse(await readFile(requestPath, "utf8"));
+      const staged = join(requestPath, "..", "lake", "packages", names.remote, "lib", `${names.remote}.lean`);
+      await beforeOpen?.({ staged, index: engines.length });
+      const opened = await openStagedLakeCapture({ requestPath, expectedSha256: request.lakeSnapshotSha256, componentRoot: component });
+      // The engine's next check: the capture's project has the source identity the request pins.
+      const inventory = await inspectLeanProject(opened.projectRoot);
+      assert.deepEqual([inventory.configurationRecord.sha256, inventory.sourceTreeSha256], [request.configurationSha256, request.sourceTreeSha256]);
+      engines.push({
+        component
+        , snapshot: request.lakeSnapshotSha256
+        , project: opened.projectRoot
+        , checkout: (await readdir(component)).sort()
+        , dependency: await readFile(staged, "utf8")
+        , pathDependency: await readFile(join(requestPath, "..", "lake", "packages", names.local, `${names.local}.lean`), "utf8")
+      });
+      await copyPackageSetHandoff(handoff.root, value("--output"));
+      await writeFile(join(value("--output"), "native-release.json"), JSON.stringify({ schemaVersion: 1, profile: "native-library-v1" }));
+      await afterBuild?.({ index: engines.length });
+      return { code: 0, stdout: "", stderr: "" };
+    } };
+    t.after(() => rm(output, { recursive: true, force: true }));
+    const run = runPackageSetReproducibilityGate({
+      projectRoot: root
+      , outputRoot: output
+      , environment: {}
+      , runner
+      , build: options => buildCanonicalProject({ ...options, runner })
+      , now: () => 0
+      , targets: ["pypi"]
+    });
+    return { engines, run };
+  };
+
+  const { engines, run } = await gate(join(directory, "gate"));
+  const passed = await run;
+  assert.equal(passed.result, "passed");
+  assert.equal(engines.length, 2);
+  for(const engine of engines)
+  {
+    // The checkout is clean: no `.lake`, and no path dependency beside it.
+    assert.ok(!engine.checkout.includes(".lake") && engine.checkout.includes(`${names.root}.lean`), "the engine was given a clean checkout");
+    await assert.rejects(readFile(join(engine.component, "..", "local", `${names.local}.lean`)), error => error.code === "ENOENT");
+    // The dependencies came from the author's verified capture, and the engine builds that capture.
+    assert.equal(engine.snapshot, authored.sha256, "the request pins the capture of the author's tree");
+    assert.equal(engine.dependency, pinned);
+    assert.equal(engine.pathDependency, await readFile(join(local, `${names.local}.lean`), "utf8"));
+    assert.notEqual(engine.project, engine.component, "the engine builds the capture's project, not the checkout");
+  }
+  assert.notEqual(engines[0].component, engines[1].component, "two independent checkouts");
+  const report = JSON.parse(await readFile(passed.report, "utf8"));
+  assert.deepEqual(report.builds.map(item => [item.builder.mode, item.builder.transport]), [["isolated", "nix"], ["isolated", "nix"]]);
+  assert.deepEqual(report.differences, []);
+  assert.equal(JSON.parse(await readFile(join(passed.release, "builder-identity.json"), "utf8")).lakeSnapshot.sha256, authored.sha256);
+
+  // The author's cached dependency changes while the second build runs. That build still used the
+  // capture, and the gate refuses to authorize a release whose source moved underneath it.
+  const moved = await gate(join(directory, "gate-moved"), {
+    afterBuild: async ({ index }) => { if(index === 2) await writeFile(dependency, "def changed := 99\n"); }
+  });
+  await assert.rejects(moved.run, error => ["lake-source-drift", "lake-git-drift"].includes(error.code));
+  assert.deepEqual(moved.engines.map(engine => engine.dependency), [pinned, pinned], "both builds used the captured bytes");
+  await assert.rejects(readFile(join(directory, "gate-moved", "release-authorization.json")), error => error.code === "ENOENT");
+  await writeFile(dependency, pinned);
+
+  // Staged bytes that differ from the pinned capture stop the engine before it builds.
+  const tampered = await gate(join(directory, "gate-tampered"), {
+    beforeOpen: async ({ staged, index }) => { if(index === 1) await writeFile(staged, "def changed := 99\n"); }
+  });
+  await assert.rejects(tampered.run, error => error instanceof ReproducibilityGateError);
+  assert.equal(tampered.engines.length, 1, "the second engine built nothing");
+  assert.equal(JSON.parse(await readFile(join(directory, "gate-tampered", "evidence", "reproducibility.json"), "utf8")).result, "failed");
+  await assert.rejects(readFile(join(directory, "gate-tampered", "release-authorization.json")), error => error.code === "ENOENT");
+});
+
+test("a dry run of a project with effects reproduces its npm package whether or not the target is named", async t => {
+  const scratch = await mkdtemp(join(tmpdir(), "lean-bridge-gate-selection-"));
+  t.after(() => rm(scratch, { recursive: true, force: true }));
+  // Host imports make this an npm package with effects. The other project has none.
+  const effects = join(scratch, "effects"), plain = join(scratch, "plain");
+  await cp("tests/fixtures/javascript-host-meter", effects, { recursive: true });
+  await mkdir(plain);
+  for(const file of ["OnboardingSmall.lean", "lakefile.toml", "lean-toolchain"])
+    await writeFile(join(plain, file), await readFile(join("tests/fixtures/onboarding/small", file)));
+  await writeFile(join(plain, "lean-bridge.exports.json"), JSON.stringify({ schemaVersion: 1, modules: ["OnboardingSmall"] }));
+  const gates = Object.fromEntries(["reference", "packageSet", "component"].map(name => [name, async options => ({ gate: name, targets: options.targets })]));
+  const select = (projectRoot, targets) => runSelectedReproducibilityGate({ projectRoot, ...(targets === undefined ? {} : { targets }) }, gates);
+
+  // With no target named, the package set to reproduce is the one `--target npm` names.
+  const named = await select(effects, ["npm"]);
+  assert.deepEqual(named, { gate: "packageSet", targets: ["npm"] });
+  assert.deepEqual(await select(effects, []), named);
+  assert.deepEqual(await select(effects, undefined), named);
+  // The package-set gate still refuses a request that names nothing, before it writes anything.
+  await assert.rejects(runPackageSetReproducibilityGate({ projectRoot: effects, outputRoot: join(scratch, "gate"), targets: [] })
+    , error => error.code === "unknown-package-target");
+  assert.deepEqual(await readdir(scratch), ["effects", "plain"]);
+  // Named targets pass through as written, and a project without effects keeps the component gate.
+  assert.deepEqual(await select(effects, ["php-wasm"]), { gate: "packageSet", targets: ["php-wasm"] });
+  assert.deepEqual(await select(plain, ["pypi", "npm"]), { gate: "packageSet", targets: ["pypi", "npm"] });
+  assert.equal((await select(plain, [])).gate, "component");
+  assert.equal((await select(plain, ["npm"])).gate, "component");
 });

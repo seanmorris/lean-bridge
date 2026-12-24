@@ -28,6 +28,7 @@ import {
 	sep,
 } from "node:path";
 import { homedir, tmpdir } from "node:os";
+import { gunzipSync } from "node:zlib";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { ComponentBuildPlanError, createComponentBuildPlan } from "./component-plan.mjs";
@@ -35,7 +36,7 @@ import { analyzeLeanProject, inspectLeanProject } from "../analyze/lean-project.
 import { generateCompilerAdapters } from "./compiler-adapters.mjs";
 import { prepareComponentCompilationPlan, writeComponentCompilationInputs } from "./component-compilation-plan.mjs";
 import { captureLockedLakeProject } from "./lake-workspace.mjs";
-import { prepareLakeDependencySnapshot, verifyLakeSnapshotProject } from "./lake-dependency-snapshot.mjs";
+import { prepareLakeDependencySnapshot, stagedLakeCaptureName, verifyLakeSnapshotProject, writeLakeDependencySnapshot } from "./lake-dependency-snapshot.mjs";
 import { identifyBuildEngine, writeEngineExecutionRequest } from "./engine-execution-request.mjs";
 import { packageSetReceiptName, writeBuilderIdentity } from "../release/package-set-receipt.mjs";
 import { canonicalJson } from "../capsule/node.mjs";
@@ -337,17 +338,35 @@ const prepareBuilderRecord = async ({ policy, targets, environment, runner, proj
 	return Object.freeze({ engine, toolchain: await describe() });
 };
 
+/**
+ * Name the transport a finished build ran through. A combined set builds each member in its own
+ * engine, so each member keeps its own transport, and the set's is theirs when they agree.
+ *
+ * @param root0 - What the build reported.
+ * @param root0.mode - The request's build mode.
+ * @param root0.backend - Backend of a single build.
+ * @param root0.members - Member results of a combined build, each with its targets and backend.
+ */
+export const builderTransport = ({ mode, backend, members }) => {
+	const name = value => value === "docker-nix" || value === "docker" ? "docker" : value === "native-nix" || value === "nix" ? "nix" : "isolated";
+	if(mode === "host") return Object.freeze({ transport: "host", members: null });
+	if(!Array.isArray(members) || !members.length) return Object.freeze({ transport: name(backend), members: null });
+	const named = Object.freeze(members.map(member => Object.freeze({ targets: Object.freeze([...member.targets]), transport: name(member.backend) })));
+	const distinct = new Set(named.map(member => member.transport));
+	return Object.freeze({ transport: distinct.size === 1 ? named[0].transport : "mixed", members: named });
+};
+
 const recordBuilder = async ({ result, policy, routes, prepared, lakeSnapshot, environment, signal }) => {
 	const output = result?.output;
 	const receipt = output && await stat(join(output, packageSetReceiptName)).catch(error => {
 		if(error.code === "ENOENT") return null;
 		throw error;
 	});
-	const transport = policy.mode === "host" ? "host" : result?.backend === "docker-nix" || result?.backend === "docker" ? "docker"
-		: result?.backend === "native-nix" || result?.backend === "nix" ? "nix" : "isolated";
+	const { transport, members } = builderTransport({ mode: policy.mode, backend: result?.backend, members: result?.members });
 	const run = Object.freeze({
 		requested: environment.LEAN_BRIDGE_BUILD_BACKEND ?? "auto"
 		, transport
+		, ...(members ? { members } : {})
 		, reason: environment.LEAN_BRIDGE_BUILD_BACKEND === undefined || environment.LEAN_BRIDGE_BUILD_BACKEND === "auto" ? "auto" : "requested"
 		, platform: `${process.platform}/${process.arch}`
 	});
@@ -1332,15 +1351,25 @@ export const inspectUniversalFixture = async (root, signal = undefined) => {
 	return { analysis, runtime: graph.runtime };
 };
 
+// Whether `child` is `parent` or lies inside it.
+const insideTree = (parent, child) => {
+	const path = relative(parent, child);
+	return !isAbsolute(path) && path !== ".." && !path.startsWith(`..${sep}`);
+};
+
 /**
  * Run one closed request through a locked engine output and move its result into place. The
  * request pins the configuration, the source tree and the Lake snapshot (the project with the
- * dependency sources its lock pins) by hash, and the engine refuses a source that hashes
- * differently. Docker runs the engine through the builder image's closed set of outputs; native
- * Nix runs it directly. Nothing runs on the host.
+ * dependency sources its lock pins) by hash. The snapshot's bytes are staged beside the request,
+ * and the engine builds from them after checking them against the pinned hash, so the build does
+ * not depend on dependency caches in the checkout. Docker runs the engine through the builder
+ * image's closed set of outputs; native Nix runs it directly. Nothing runs on the host.
  *
  * @param root0 - The request, its source, and where the engine writes.
- * @param root0.root - Source project root, mounted read-only.
+ * @param root0.root - Source project root, mounted read-only. It must hold the snapshot's root files.
+ * @param root0.lakeSnapshot - A caller's capture of the author's tree, such as the reproducibility
+ * gate's, for a clean checkout that has no dependency caches. Without it the project is captured here.
+ * @param root0.cache - Cache policy and optional Nix store directory for the engine closure.
  * @param root0.engine - Engine root holding the flake.
  * @param root0.output - Absent output directory.
  * @param root0.environment - Environment carrying the backend selection.
@@ -1354,20 +1383,54 @@ export const inspectUniversalFixture = async (root, signal = undefined) => {
  * @param root0.stage - Writes inputs the request pins into the request directory, which the
  * engine reads read-only.
  */
-const runLockedEngine = async ({ root, engine, output, environment, runner, signal, onProgress, kind, fields = {}, engineOutput, message, stage = null }) => {
+const runLockedEngine = async ({ root, engine, output, environment, runner, signal, onProgress, kind, fields = {}, engineOutput, message, stage = null, lakeSnapshot: authorized = undefined, cache = { policy: "use", directory: null } }) => {
+	// The cache policy is the component engine's: `use` reuses the engine closure, `refresh` checks
+	// it against its sources again, `off` builds it in a private store that is removed afterwards,
+	// and a directory names the Nix store to use. A setting no backend can honor stops here.
+	if(cache === null || typeof cache !== "object" || !["use", "refresh", "off"].includes(cache.policy))
+		fail("invalid-cache-policy", "Build cache policy must be use, refresh, or off");
+	const cacheDirectory = cache.directory ?? null;
+	if(cacheDirectory !== null && typeof cacheDirectory !== "string") fail("invalid-cache-directory", "Build cache directory must be a path or null");
+	if(cache.policy === "off" && cacheDirectory !== null) fail("invalid-cache-policy", "Build cache directory must be null when caching is off");
 	const inventory = await inspectLeanProject(root, { signal });
-	const lakeSnapshot = await prepareLakeDependencySnapshot({ projectRoot: root, includeProject: true, allowMissingLock: true, signal });
+	// A caller's capture, such as the reproducibility gate's, was taken from the author's tree with
+	// its locked dependencies. A clean checkout holds only the root files, so those are compared
+	// here and the dependencies reach the engine from the capture.
+	if(authorized) await verifyLakeSnapshotProject({ snapshot: authorized, projectRoot: root, signal });
+	const lakeSnapshot = authorized ?? await prepareLakeDependencySnapshot({ projectRoot: root, includeProject: true, allowMissingLock: true, signal });
 	const selectedRunner = signal === undefined ? runner : Object.freeze({ capture: request => runner.capture({ ...request, signal }) });
 	onProgress?.({ phase: "backend", state: "started", message: "Preparing the isolated build environment" });
 	const selection = await detectBuildBackend({ environment, runner: selectedRunner });
 	onProgress?.({ phase: "backend", state: "completed", message: "Isolated build environment ready" });
+	// The request and the capture staged beside it stay outside the project and the engine: a
+	// capture is never written into a tree it was taken from. Docker has to see the directory, so
+	// it honors the same staging root as the component engine, and creates it the same way. The
+	// root is resolved before anything is created beside the output, so a root that cannot be
+	// used leaves nothing behind.
+	const stagingRoot = selection.backend === "docker" && environment.LEAN_BRIDGE_DOCKER_STAGING_ROOT
+		? resolve(environment.LEAN_BRIDGE_DOCKER_STAGING_ROOT) : tmpdir();
+	await mkdir(stagingRoot, { recursive: true });
+	const stagingParent = await realpath(stagingRoot);
 	await mkdir(dirname(output), { recursive: true });
 	const work = await mkdtemp(join(dirname(output), ".lean-bridge-locked-engine-"));
+	let staging = null, privateStore = null;
 	try
 	{
-		const requestPath = join(work, "request", `${kind.replace(/^lean-bridge-/u, "")}.json`);
+		// Docker keeps the engine closure in its own cache and cannot take a store directory.
+		if(selection.backend === "docker" && cacheDirectory !== null)
+			fail("cache-directory-unsupported", "An explicit cache directory requires the native Nix backend", {
+				hint: "Select native Nix or omit --cache-directory when Docker is active."
+			});
+		if(insideTree(root, stagingParent) || insideTree(engine, stagingParent))
+			fail("invalid-output-root", "Locked engine staging must be outside the source and engine trees", {
+				hint: "Set LEAN_BRIDGE_DOCKER_STAGING_ROOT or TMPDIR to a directory outside the project."
+			});
+		staging = await mkdtemp(join(stagingParent, ".lean-bridge-locked-request-"));
+		const requestPath = join(staging, "request", `${kind.replace(/^lean-bridge-/u, "")}.json`);
 		await mkdir(dirname(requestPath));
 		if(stage) await stage(dirname(requestPath));
+		// The engine builds from these bytes, not from the checkout it is given.
+		await writeLakeDependencySnapshot({ snapshot: lakeSnapshot, outputRoot: join(dirname(requestPath), stagedLakeCaptureName), signal });
 		await writeFile(requestPath, canonicalJson({
 			schemaVersion: 1
 			, kind
@@ -1378,6 +1441,7 @@ const runLockedEngine = async ({ root, engine, output, environment, runner, sign
 		}), { flag: "wx" });
 		const engineResult = join(work, "output");
 		onProgress?.({ phase: "compile", state: "started", message });
+		if(selection.backend === "nix" && cache.policy === "off") privateStore = `${staging}-nix-store`;
 		const engineRun = {
 			engineRoot: engine
 			, inputRoot: root
@@ -1385,10 +1449,14 @@ const runLockedEngine = async ({ root, engine, output, environment, runner, sign
 			, outputRoot: engineResult
 			, selection
 			, runner: selectedRunner
-			, environment
+			, environment: {
+				...environment
+				, ...(privateStore !== null ? { LEAN_BRIDGE_NIX_STORE: privateStore } : cacheDirectory === null ? {} : { LEAN_BRIDGE_NIX_STORE: cacheDirectory })
+				, ...(cache.policy === "refresh" ? { LEAN_BRIDGE_NIX_REFRESH: "1" } : {})
+			}
 			, engineOutput
 		};
-		if(selection.backend === "docker") await runDockerComponentEngine({ ...engineRun, cache: { policy: "use", directory: null } });
+		if(selection.backend === "docker") await runDockerComponentEngine({ ...engineRun, cache: { policy: cache.policy, directory: cacheDirectory } });
 		else await runNativeComponentEngine(engineRun);
 		signal?.throwIfAborted();
 		onProgress?.({ phase: "compile", state: "completed", message: "Locked engine build finished" });
@@ -1397,7 +1465,11 @@ const runLockedEngine = async ({ root, engine, output, environment, runner, sign
 		return Object.freeze({ backend: selection.backend === "docker" ? "docker-nix" : "native-nix", lakeSnapshotSha256: lakeSnapshot.sha256 });
 	}
 	finally
-	{ await rm(work, { recursive: true, force: true }); }
+	{
+		await rm(work, { recursive: true, force: true });
+		if(staging) await rm(staging, { recursive: true, force: true });
+		if(privateStore) await rm(privateStore, { recursive: true, force: true });
+	}
 };
 
 /**
@@ -1412,8 +1484,10 @@ const runLockedEngine = async ({ root, engine, output, environment, runner, sign
  * @param root0.targets - Native targets, each one the engine builds.
  * @param root0.signal - Abort signal.
  * @param root0.onProgress - Progress observer.
+ * @param root0.lakeSnapshot - A caller's capture of the author's tree, staged for the engine in place of a new one.
+ * @param root0.cache - Cache policy and optional Nix store directory for the engine closure.
  */
-const buildNativeProjectInEngine = async ({ root, engine, outputRoot, environment, runner, targets, signal, onProgress }) => {
+const buildNativeProjectInEngine = async ({ root, engine, outputRoot, environment, runner, targets, signal, onProgress, lakeSnapshot, cache }) => {
 	if(targets.some(target => !nativeEngineTargets.includes(target)))
 		fail("isolated-build-unavailable", `The native engine does not build ${targets.filter(target => !nativeEngineTargets.includes(target)).join(", ")}`);
 	// A request the engine would refuse, such as reviewed inputs or invalid settings, stops here
@@ -1431,6 +1505,8 @@ const buildNativeProjectInEngine = async ({ root, engine, outputRoot, environmen
 		, runner
 		, signal
 		, onProgress
+		, lakeSnapshot
+		, cache
 		, kind: "lean-bridge-native-build-request"
 		, fields: { targets }
 		, engineOutput: nativeEngineOutputFor(targets)
@@ -1471,6 +1547,62 @@ export const selectsNpmEffects = async ({ projectRoot, signal = undefined }) => 
 };
 
 /**
+ * Read named regular files from a gzip-compressed ustar archive, such as an npm package a release
+ * ships. A name the archive does not hold is left out of the result.
+ *
+ * @param archive - Archive bytes.
+ * @param names - Entry paths to read.
+ */
+const tarGzEntries = (archive, names) => {
+	const tar = gunzipSync(archive, { maxOutputLength: 512 * 1024 * 1024 });
+	const wanted = new Set(names), found = new Map();
+	for(let offset = 0; offset + 512 <= tar.length;)
+	{
+		const header = tar.subarray(offset, offset + 512);
+		if(header.every(byte => byte === 0)) break;
+		const field = (start, length) => {
+			const bytes = header.subarray(start, start + length), end = bytes.indexOf(0);
+			return bytes.subarray(0, end < 0 ? length : end).toString("utf8");
+		};
+		const size = Number.parseInt(field(124, 12).trim(), 8);
+		if(!Number.isSafeInteger(size) || size < 0) fail("invalid-engine-output", "A shipped package archive has an invalid entry size");
+		const prefix = field(345, 155), path = prefix ? `${prefix}/${field(0, 100)}` : field(0, 100);
+		// Type "0" is a regular file.
+		if(header[156] === 48 && wanted.has(path)) found.set(path, Buffer.from(tar.subarray(offset + 512, offset + 512 + size)));
+		offset += 512 + Math.ceil(size / 512) * 512;
+	}
+	return found;
+};
+
+/**
+ * Hash the runtime module and Wasm a finished npm effects build shipped, read from its runtime
+ * package: `main.mjs` and `main.wasm`, or `task.mjs` and `task.wasm` for tasks and async iterators.
+ * These are the bytes a consumer installs, so the builder record never names a runtime the
+ * package does not embed.
+ *
+ * @param root0 - Finished build.
+ * @param root0.output - Release directory the engine wrote.
+ * @param root0.manifest - Its release manifest.
+ * @param root0.threaded - Whether the project has tasks or async iterators.
+ */
+const readShippedJavaScriptRuntime = async ({ output, manifest, threaded }) => {
+	const invalid = message => fail("invalid-engine-output", message);
+	const relativePath = value => typeof value === "string" && !isAbsolute(value)
+		&& value.split("/").every(part => part && part !== "." && part !== "..");
+	const runtimes = Array.isArray(manifest.packages) ? manifest.packages.filter(pkg => pkg?.role === "runtime") : [];
+	const artifact = runtimes.length === 1 && runtimes[0].artifacts?.length === 1 ? runtimes[0].artifacts[0] : null;
+	if(!artifact || !relativePath(artifact.path) || !relativePath(manifest.packageSet))
+		invalid("The npm effects release must name exactly one shipped runtime package");
+	const archive = await readFile(join(output, dirname(manifest.packageSet), artifact.path));
+	const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
+	if(sha256(archive) !== artifact.sha256) invalid("The shipped runtime package differs from the release's record of it");
+	const stem = threaded ? "task" : "main";
+	const files = tarGzEntries(archive, [`package/internal/${stem}.mjs`, `package/internal/${stem}.wasm`]);
+	if(files.size !== 2) invalid(`The shipped runtime package does not embed ${stem}.mjs and ${stem}.wasm`);
+	return { moduleSha256: sha256(files.get(`package/internal/${stem}.mjs`)), wasmSha256: sha256(files.get(`package/internal/${stem}.wasm`)) };
+};
+
+/**
  * Build a package with synchronous IO, host imports, tasks or async iterators in the locked npm
  * effects engine: an npm package, or a PHP-Wasm package of class bindings over the same
  * JavaScript-Wasm runtime. The engine builds both with one toolchain and threaded SDK.
@@ -1484,13 +1616,19 @@ export const selectsNpmEffects = async ({ projectRoot, signal = undefined }) => 
  * @param root0.runner - Process runner for the engine.
  * @param root0.signal - Abort signal.
  * @param root0.onProgress - Progress observer.
+ * @param root0.lakeSnapshot - A caller's capture of the author's tree, staged for the engine in place of a new one.
+ * @param root0.cache - Cache policy and optional Nix store directory for the engine closure.
  */
-const buildNpmEffectsInEngine = async ({ root, engine, outputRoot, environment, runner, signal, onProgress, target = "npm" }) => {
+const buildNpmEffectsInEngine = async ({ root, engine, outputRoot, environment, runner, signal, onProgress, target = "npm", lakeSnapshot, cache }) => {
 	const output = await assertOutputIsAbsent({ projectRoot: root, outputRoot: outputRoot ?? join(root, "build/lean-bridge-release") });
-	// The shared runtime the package embeds is the installed CLI's prepared runtime, not something
-	// the engine compiles. It goes in beside the request, pinned by hash.
-	const runtimeRoot = await resolveComponentRuntimeRoot({ engineRoot: engine, environment });
-	const runtime = {
+	// A package with tasks or async iterators embeds the threaded runtime, which the engine builds
+	// from its own flake, so the request pins no prepared runtime for it. Every other package
+	// embeds the installed CLI's prepared single-threaded runtime, which the engine does not
+	// compile. That one goes in beside the request, pinned by hash.
+	const { configuration } = await readExportConfiguration(root, { signal });
+	const threaded = Boolean(configuration.taskExports?.length || configuration.asyncIterators?.length);
+	const runtimeRoot = threaded ? null : await resolveComponentRuntimeRoot({ engineRoot: engine, environment });
+	const runtime = threaded ? null : {
 		mainModuleSha256: await fileSha256(join(runtimeRoot, "main.mjs"))
 		, mainWasmSha256: await fileSha256(join(runtimeRoot, "main.wasm"))
 	};
@@ -1502,11 +1640,13 @@ const buildNpmEffectsInEngine = async ({ root, engine, outputRoot, environment, 
 		, runner
 		, signal
 		, onProgress
+		, lakeSnapshot
+		, cache
 		, kind: "lean-bridge-npm-effects-build-request"
 		, fields: { runtime, target }
 		, engineOutput: "npm-effects-build-engine"
 		, message: `Building the ${target === "npm" ? "npm" : "PHP-Wasm"} package in the locked engine`
-		, stage: async directory => {
+		, stage: threaded ? null : async directory => {
 			await mkdir(join(directory, "runtime"));
 			for(const name of ["main.mjs", "main.wasm"]) await copyFile(join(runtimeRoot, name), join(directory, "runtime", name));
 		}
@@ -1516,8 +1656,19 @@ const buildNpmEffectsInEngine = async ({ root, engine, outputRoot, environment, 
 		if(await stat(join(output, name)).catch(error => { if(error.code === "ENOENT") return null; throw error; })) present.push(name);
 	if(present.length !== 1) fail("invalid-engine-output", "The npm effects engine must write exactly one release manifest");
 	const manifest = JSON.parse(await readFile(join(output, present[0]), "utf8"));
-	// The runtime is an input the engine did not build; the gate records it for both builds.
-	return Object.freeze({ ...manifest, output, targets: [target], backend, lakeSnapshotSha256, sharedRuntime: Object.freeze(runtime) });
+	// The record names the runtime the package ships, hashed from the shipped runtime package. A
+	// single-threaded package must ship the prepared runtime its request pinned. A threaded one
+	// ships the engine's own, named with the identity of the SDK the engine built it from.
+	const shipped = await readShippedJavaScriptRuntime({ output, manifest, threaded });
+	if(threaded !== (typeof manifest.taskInputsSha256 === "string"))
+		fail("invalid-engine-output", "The release's profile disagrees with the project's use of tasks and async iterators");
+	if(!threaded && (shipped.moduleSha256 !== runtime.mainModuleSha256 || shipped.wasmSha256 !== runtime.mainWasmSha256))
+		fail("invalid-engine-output", "The package ships a shared runtime other than the one its build request pinned");
+	const sharedRuntime = threaded
+		? { taskInputsSha256: manifest.taskInputsSha256, taskModuleSha256: shipped.moduleSha256, taskWasmSha256: shipped.wasmSha256 }
+		: runtime;
+	// The gate records it for both builds and refuses two builds that shipped different runtimes.
+	return Object.freeze({ ...manifest, output, targets: [target], backend, lakeSnapshotSha256, sharedRuntime: Object.freeze(sharedRuntime) });
 };
 
 /**
@@ -1533,8 +1684,10 @@ const buildNpmEffectsInEngine = async ({ root, engine, outputRoot, environment, 
  * @param root0.runner - Process runner for the engine.
  * @param root0.signal - Abort signal.
  * @param root0.onProgress - Progress observer.
+ * @param root0.lakeSnapshot - A caller's capture of the author's tree, staged for the engine in place of a new one.
+ * @param root0.cache - Cache policy and optional Nix store directory for the engine closure.
  */
-const buildPhpWasmInEngine = async ({ root, engine, outputRoot, environment, runner, signal, onProgress }) => {
+const buildPhpWasmInEngine = async ({ root, engine, outputRoot, environment, runner, signal, onProgress, lakeSnapshot, cache }) => {
 	const raw = ["LEAN_BRIDGE_PHP_SOURCE", "LEAN_BRIDGE_PHP_COPIED_RUNTIME", "LEAN_BRIDGE_PHP_LEAN_RUNTIME"].filter(name => environment[name] !== undefined);
 	if(raw.length)
 		fail("isolated-build-unavailable", `An isolated PHP-Wasm build uses prepared compiler inputs, not ${raw.join(", ")}`, {
@@ -1556,6 +1709,8 @@ const buildPhpWasmInEngine = async ({ root, engine, outputRoot, environment, run
 		, runner
 		, signal
 		, onProgress
+		, lakeSnapshot
+		, cache
 		, kind: "lean-bridge-php-wasm-build-request"
 		, fields: { phpWasmInputs: { identity: inputs.identity } }
 		, engineOutput: "php-wasm-build-engine"
@@ -1642,7 +1797,7 @@ export const buildCanonicalProject = async ({
 			const policy = resolveBuildPolicy({ environment, routes: ["npm-effects"], targets: normalized });
 			const prepared = await prepareBuilderRecord({ policy, targets: normalized, environment, runner, project: root, engine, signal });
 			const result = policy.mode === "isolated"
-				? await buildNpmEffectsInEngine({ root, engine, outputRoot, environment, runner, signal, onProgress })
+				? await buildNpmEffectsInEngine({ root, engine, outputRoot, environment, runner, signal, onProgress, lakeSnapshot, cache })
 				: await buildJavaScriptIOProject({projectRoot: root, engineRoot: engine, outputRoot, environment, runner, cache, signal, onProgress, lakeSnapshot, record,threaded, policy});
 			return recordIdentity ? recordBuilder({ result, policy, routes: policy.routes, prepared, lakeSnapshot, environment, signal }) : result;
 		}
@@ -1688,12 +1843,12 @@ export const buildCanonicalProject = async ({
 			// The builder record names the route the build took: the npm effects engine.
 			if(policy.mode === "isolated" && effects)
 			{
-				const built = buildNpmEffectsInEngine({ root, engine, outputRoot, environment, runner, signal, onProgress, target: "php-wasm" });
+				const built = buildNpmEffectsInEngine({ root, engine, outputRoot, environment, runner, signal, onProgress, target: "php-wasm", lakeSnapshot, cache });
 				if(!recordIdentity) return built;
 				return recordBuilder({ result: await built, policy, routes: ["npm-effects"], prepared, lakeSnapshot, environment, signal });
 			}
 			if(policy.mode === "isolated")
-				return finish(buildPhpWasmInEngine({ root, engine, outputRoot, environment, runner, signal, onProgress }));
+				return finish(buildPhpWasmInEngine({ root, engine, outputRoot, environment, runner, signal, onProgress, lakeSnapshot, cache }));
 			if(phpTasks)
 				return finish(buildJavaScriptIOProject({projectRoot: root,engineRoot: engine,outputRoot,environment,runner,cache,signal,onProgress,lakeSnapshot,record,threaded: true,phpWasm: true,policy}));
 			if(record.configuration.hostImports)
@@ -1702,7 +1857,7 @@ export const buildCanonicalProject = async ({
 		}
 		if(!normalized.includes("npm") && !phpWasm)
 			return finish(policy.mode === "isolated"
-				? buildNativeProjectInEngine({ root, engine, outputRoot, environment, runner, cache, targets: normalized, signal, onProgress })
+				? buildNativeProjectInEngine({ root, engine, outputRoot, environment, runner, cache, targets: normalized, signal, onProgress, lakeSnapshot })
 				: buildNativeProject({ projectRoot: root, outputRoot, environment, targets: normalized, signal, onProgress, lakeSnapshot }));
 		// An isolated combined set builds its native members in the locked native engine.
 		const isolatedNative = options => buildNativeProjectInEngine({
@@ -1715,6 +1870,7 @@ export const buildCanonicalProject = async ({
 			, targets: options.targets
 			, signal
 			, onProgress
+			, lakeSnapshot: options.lakeSnapshot
 		});
 		return finish(buildMultiProfileProject({ projectRoot: root, engineRoot: engine
 			, outputRoot, environment, runner, cache, signal, onProgress, lakeSnapshot
@@ -1723,7 +1879,7 @@ export const buildCanonicalProject = async ({
 			, buildWasm: options => buildCanonicalProject({ ...options, recordIdentity: false })
 			, ...(policy.mode === "isolated" ? {
 				buildNative: isolatedNative
-				, buildPhpWasm: options => buildPhpWasmInEngine({ root, engine, outputRoot: options.outputRoot, environment, runner, signal, onProgress })
+				, buildPhpWasm: options => buildPhpWasmInEngine({ root, engine, outputRoot: options.outputRoot, environment, runner, signal, onProgress, lakeSnapshot: options.lakeSnapshot, cache })
 			} : {}) }));
 	}
 	if(ownedNpm)

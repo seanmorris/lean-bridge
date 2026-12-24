@@ -18,6 +18,7 @@ import "./helpers/canonical-fixture-plan-tests.mjs";
 
 import {
 	buildCanonicalProject,
+	builderTransport,
 	CanonicalBuildError,
 	detectBuildBackend,
 	processBuildRunner,
@@ -35,6 +36,11 @@ import { decodeComponentEngineFailure } from "../src/build/component-engine-fail
 import { phpWasmCopiedCompilerFiles, phpWasmCopiedPins } from "../src/build/php-wasm-copied-artifacts.mjs";
 import { cpanXsPerls } from "../src/build/cpan-projection.mjs";
 import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
+import { inspectLeanProject } from "../src/analyze/lean-project.mjs";
+import { combinedMemberProvenance } from "../src/build/multi-profile-project.mjs";
+import { lakeWorkspaceFixture, saveLakeFile } from "./helpers/lake-workspace.mjs";
+import { createDeterministicTarGzFromFiles } from "../src/release/deterministic-archive.mjs";
+import { prepareLakeDependencySnapshot, writeLakeDependencySnapshot } from "../src/build/lake-dependency-snapshot.mjs";
 import { rehearseRelease } from "../src/release/release-rehearsal.mjs";
 import { buildUniversalReleaseBundle } from "../src/release/universal-release-bundle.mjs";
 
@@ -540,28 +546,48 @@ test("every npm effects profile, npm or PHP-Wasm, returns its release through th
     , ["javascript-wasm-generated-tasks", "npm", "javascript-wasm-task-release.json", null]
     , ["javascript-wasm-generated-tasks", "php-wasm", "php-wasm-task-release.json", phpTasks]
   ];
+  // The threaded runtime the engine's flake builds. Its bytes differ from the prepared runtime's.
+  const task = { module: Buffer.from("export default { threads: true };\n"), wasm: Buffer.from([0, 97, 115, 109, 1, 0, 0, 0, 0]) };
+  const prepared = { module: await readFile(join(runtime, "main.mjs")), wasm: await readFile(join(runtime, "main.wasm")) };
+  const taskInputsSha256 = "7".repeat(64);
+  // Stand in for the engine: read the staged request, then write one release manifest and the
+  // runtime package it names where the engine writes its output.
+  const engine = ({ manifest, target, ships, observed }) => ({ capture: async call => {
+    if(call.command !== "docker") throw unavailable(call.command);
+    if(call.args[0] !== "run") return { code: 0, stdout: "24.0.9\n", stderr: "" };
+    const mount = flag => /source=([^,]+)/.exec(call.args.find(argument => argument.endsWith(flag)))[1];
+    const requestDirectory = mount(",target=/workspace/request,readonly");
+    observed.staged = (await readdir(requestDirectory)).sort();
+    observed.request = JSON.parse(await readFile(join(requestDirectory, observed.staged.find(name => name.endsWith(".json"))), "utf8"));
+    const name = call.args.find(argument => argument.startsWith("LEAN_BRIDGE_OUTPUT=")).slice("LEAN_BRIDGE_OUTPUT=/workspace/output/".length);
+    const execution = join(mount(",target=/workspace/output"), name), handoff = `packages/${target}`;
+    const files = [
+      { path: "package/index.mjs", bytes: Buffer.from("export {};\n"), mode: 0o644 }
+      , { path: `package/internal/${ships.stem}.mjs`, bytes: ships.module, mode: 0o644 }
+      , { path: `package/internal/${ships.stem}.wasm`, bytes: ships.wasm, mode: 0o644 }
+    ];
+    const archive = createDeterministicTarGzFromFiles({ sourceDateEpoch: 1, files });
+    await mkdir(join(execution, handoff), { recursive: true });
+    await writeFile(join(execution, handoff, "lean-bridge-runtime-1.tgz"), archive);
+    await writeFile(join(execution, manifest), JSON.stringify({
+      schemaVersion: 1
+      , profile: manifest.replace(/-release\.json$/u, "")
+      , ...(manifest.includes("task") ? { taskInputsSha256 } : {})
+      , packageSet: `${handoff}/package-set-receipt.json`
+      , packages: [{ role: "runtime", artifacts: [{ path: "lean-bridge-runtime-1.tgz", bytes: archive.length, sha256: ships.recordedSha256 ?? sha256(archive) }] }]
+    }));
+    return { code: 0, stdout: "", stderr: "" };
+  } });
+  const environment = { LEAN_BRIDGE_BUILDER_IMAGE: image, LEAN_BRIDGE_RUNTIME_ROOT: runtime };
   for(const [fixture, target, manifest, prepare] of cases)
   {
     const project = join(scratch, `${fixture}-${target}`), output = join(scratch, `${fixture}-${target}-release`);
     await cp(`tests/fixtures/${fixture}`, project, { recursive: true });
     if(prepare) await prepare(project);
-    let request = null;
-    const runner = { capture: async call => {
-      if(call.command !== "docker") throw unavailable(call.command);
-      if(call.args[0] !== "run") return { code: 0, stdout: "24.0.9\n", stderr: "" };
-      // Stand in for the engine: read the staged request and write one release manifest where the
-      // engine writes its output.
-      const mount = flag => /source=([^,]+)/.exec(call.args.find(argument => argument.endsWith(flag)))[1];
-      const requestDirectory = mount(",target=/workspace/request,readonly");
-      request = JSON.parse(await readFile(join(requestDirectory, (await readdir(requestDirectory)).find(name => name.endsWith(".json"))), "utf8"));
-      const name = call.args.find(argument => argument.startsWith("LEAN_BRIDGE_OUTPUT=")).slice("LEAN_BRIDGE_OUTPUT=/workspace/output/".length);
-      const execution = join(mount(",target=/workspace/output"), name);
-      await mkdir(execution, { recursive: true });
-      await writeFile(join(execution, manifest), JSON.stringify({ schemaVersion: 1, profile: manifest.replace(/-release\.json$/u, "") }));
-      return { code: 0, stdout: "", stderr: "" };
-    } };
-    const environment = { LEAN_BRIDGE_BUILDER_IMAGE: image, LEAN_BRIDGE_RUNTIME_ROOT: runtime };
-    const result = await buildCanonicalProject({ projectRoot: project, outputRoot: output, runner, environment, targets: [target] });
+    const threaded = manifest.includes("task"), observed = {};
+    const ships = threaded ? { stem: "task", ...task } : { stem: "main", ...prepared };
+    const result = await buildCanonicalProject({ projectRoot: project, outputRoot: output, runner: engine({ manifest, target, ships, observed }), environment, targets: [target] });
+    const { request } = observed;
     assert.equal(request.kind, "lean-bridge-npm-effects-build-request", fixture);
     assert.equal(request.target, target, `${fixture} names its target in the closed request`);
     assert.deepEqual(result.targets, [target]);
@@ -571,25 +597,202 @@ test("every npm effects profile, npm or PHP-Wasm, returns its release through th
     assert.match(request.lakeSnapshotSha256, /^[a-f0-9]{64}$/u);
     assert.equal(result.lakeSnapshotSha256, request.lakeSnapshotSha256, "the builder record names the Lake snapshot the request pinned");
     assert.ok(await access(join(output, manifest), constants.F_OK).then(() => true));
+    // The record names the runtime the package ships, hashed from the shipped runtime package.
+    const pinned = { mainModuleSha256: sha256(prepared.module), mainWasmSha256: sha256(prepared.wasm) };
+    if(threaded)
+    {
+      // Tasks and async iterators ship the engine's threaded runtime. The prepared single-threaded
+      // runtime is neither pinned nor staged, and the record does not name it.
+      assert.equal(request.runtime, null, `${fixture} ${target}`);
+      assert.ok(!observed.staged.includes("runtime"), "no prepared runtime is staged for a threaded build");
+      assert.deepEqual(result.sharedRuntime, { taskInputsSha256, taskModuleSha256: sha256(task.module), taskWasmSha256: sha256(task.wasm) });
+      assert.ok(!Object.values(result.sharedRuntime).some(value => Object.values(pinned).includes(value)));
+    }
+    else
+    {
+      assert.deepEqual(request.runtime, pinned);
+      assert.ok(observed.staged.includes("runtime"));
+      assert.deepEqual(result.sharedRuntime, pinned);
+    }
+  }
+  // A release that ships another runtime than its record would name is refused.
+  const [hostFixture, , hostManifest] = cases[0], [taskFixture, , taskManifest] = cases[1];
+  const refused = [
+    [hostFixture, hostManifest, { stem: "main", module: prepared.module, wasm: task.wasm }, "a single-threaded package that ships Wasm other than the pinned runtime"]
+    , [taskFixture, taskManifest, { stem: "main", ...prepared }, "a threaded package that ships the single-threaded runtime"]
+    , [taskFixture, taskManifest, { stem: "task", ...task, recordedSha256: "0".repeat(64) }, "a runtime package that differs from the release's record of it"]
+  ];
+  for(const [index, [fixture, manifest, ships, label]] of refused.entries())
+    await assert.rejects(buildCanonicalProject({
+      projectRoot: join(scratch, `${fixture}-npm`)
+      , outputRoot: join(scratch, `refused-${index}`)
+      , runner: engine({ manifest, target: "npm", ships, observed: {} })
+      , environment
+      , targets: ["npm"]
+    }), error => error.code === "invalid-engine-output", label);
+  // A threaded project needs no prepared runtime at all: the CLI may have none installed.
+  const bare = await buildCanonicalProject({
+    projectRoot: join(scratch, `${taskFixture}-npm`)
+    , outputRoot: join(scratch, "without-prepared-runtime")
+    , runner: engine({ manifest: taskManifest, target: "npm", ships: { stem: "task", ...task }, observed: {} })
+    , environment: { LEAN_BRIDGE_BUILDER_IMAGE: image, LEAN_BRIDGE_RUNTIME_ROOT: join(scratch, "absent-runtime") }
+    , targets: ["npm"]
+  });
+  assert.equal(bare.sharedRuntime.taskWasmSha256, sha256(task.wasm));
+});
+
+test("the native engine's entry script builds the staged capture of a clean checkout that lacks its dependencies", async t => {
+  // A project with a path dependency beside it and a Git dependency cached under `.lake`. The
+  // checkout the engine is given has neither, as a clean clone of the project has neither.
+  const context = await lakeWorkspaceFixture(t);
+  const { root, directory, names } = context;
+  const snapshot = await prepareLakeDependencySnapshot({ projectRoot: root, includeProject: true });
+  const inventory = await inspectLeanProject(root);
+  const checkout = join(directory, "checkout"), request = join(directory, "request");
+  await cp(root, checkout, { recursive: true, filter: source => !source.includes("/.lake") });
+  await mkdir(request);
+  await writeLakeDependencySnapshot({ snapshot, outputRoot: join(request, "lake") });
+  await writeFile(join(request, "native.json"), JSON.stringify({
+    schemaVersion: 1
+    , kind: "lean-bridge-native-build-request"
+    , targets: ["cpan"]
+    , configurationSha256: inventory.configurationRecord.sha256
+    , sourceTreeSha256: inventory.sourceTreeSha256
+    , lakeSnapshotSha256: snapshot.sha256
+  }));
+  // The script runs with no Lean, so it stops when it first needs the compiler. Everything before
+  // that is the engine's own code: opening the capture, checking the checkout and the source
+  // identity, and the tool-free checks of the build.
+  const run = promisify(execFile);
+  const engine = (component, output) => run(process.execPath
+    , ["scripts/run-perl-engine.mjs", "--request", join(request, "native.json"), "--component", component, "--output", output]
+    , { env: { PATH: process.env.PATH, LEAN_BRIDGE_LEAN_PREFIX: join(directory, "no-lean") } }).then(() => null, error => error);
+  const reached = "Compiling checked native Lean exports";
+  const failure = await engine(checkout, join(directory, "output"));
+  assert.ok(failure, "the build stops without a compiler");
+  assert.ok(failure.stderr.includes(reached), `the engine reached its build:\n${failure.stderr}`);
+  await assert.rejects(access(join(checkout, ".lake"), constants.F_OK), error => error.code === "ENOENT");
+  await assert.rejects(access(join(directory, "output"), constants.F_OK), error => error.code === "ENOENT");
+  // A checkout whose root files differ from the capture is refused before the build starts.
+  await saveLakeFile(checkout, `${names.root}.lean`, "def changed := 99\n");
+  const refused = await engine(checkout, join(directory, "refused"));
+  assert.ok(refused && !refused.stderr.includes(reached));
+  const decoded = decodeComponentEngineFailure(Object.assign(new Error("engine exited with status 1")
+    , { code: "build-command-failed", details: { command: "nix", stderr: refused.stderr } }));
+  assert.equal(decoded.message, "Independent project files differ from the captured root inputs");
+});
+
+test("the npm effects engine takes a prepared runtime pin exactly when the package embeds that runtime", async t => {
+  const scratch = await mkdtemp(join(tmpdir(), "lean-bridge-effects-runtime-pin-"));
+  t.after(() => rm(scratch, { recursive: true, force: true }));
+  const run = promisify(execFile);
+  const prepared = { "main.mjs": Buffer.from("export default {};\n"), "main.wasm": Buffer.from([0, 97, 115, 109, 1, 0, 0, 0]) };
+  const refusal = "The build request must pin the prepared shared runtime exactly when the package embeds it, which a package with tasks or async iterators does not";
+  // A single-threaded project with no pin, and a threaded project with one.
+  const pin = { mainModuleSha256: sha256(prepared["main.mjs"]), mainWasmSha256: sha256(prepared["main.wasm"]) };
+  for(const [fixture, runtime] of [["javascript-host-meter", null], ["javascript-wasm-generated-tasks", pin]])
+  {
+    const project = join(scratch, fixture), directory = join(scratch, `${fixture}-request`), output = join(scratch, `${fixture}-output`);
+    await cp(`tests/fixtures/${fixture}`, project, { recursive: true });
+    const inventory = await inspectLeanProject(project);
+    const snapshot = await prepareLakeDependencySnapshot({ projectRoot: project, includeProject: true, allowMissingLock: true });
+    await mkdir(join(directory, "runtime"), { recursive: true });
+    await writeLakeDependencySnapshot({ snapshot, outputRoot: join(directory, "lake") });
+    for(const [name, bytes] of Object.entries(prepared)) await writeFile(join(directory, "runtime", name), bytes);
+    await writeFile(join(directory, "request.json"), JSON.stringify({
+      schemaVersion: 1
+      , kind: "lean-bridge-npm-effects-build-request"
+      , configurationSha256: inventory.configurationRecord.sha256
+      , sourceTreeSha256: inventory.sourceTreeSha256
+      , lakeSnapshotSha256: snapshot.sha256
+      , runtime
+      , target: "npm"
+    }));
+    const failure = await run(process.execPath, ["scripts/run-npm-effects-engine.mjs", "--request", join(directory, "request.json"), "--component", project, "--output", output]
+      , { env: { PATH: process.env.PATH, LEAN_BRIDGE_JS_TARGET_RUNTIME: join(scratch, "unused"), LEAN_BRIDGE_JS_TASK_INPUTS: join(scratch, "unused") } }).then(() => null, error => error);
+    assert.ok(failure, `${fixture} must be refused`);
+    const decoded = decodeComponentEngineFailure(Object.assign(new Error("engine exited with status 1")
+      , { code: "build-command-failed", details: { command: "nix", stderr: failure.stderr } }));
+    assert.equal(decoded.message, refusal, fixture);
+    await assert.rejects(access(output, constants.F_OK), error => error.code === "ENOENT");
   }
 });
 
-test("every engine builds from the Lake snapshot its request pins", async () => {
-  // A combined set compares each member's recorded snapshot with the front door's capture, so an
-  // engine that verified the snapshot but built without it fails multi-profile agreement.
+test("every engine builds from the Lake capture its request pins", async () => {
+  // The front door stages the pinned capture beside the request. An engine that recaptured the
+  // checkout it was given would fail on a clean checkout without dependency caches. A combined set
+  // compares each member's recorded snapshot with the front door's capture, so an engine that
+  // verified the capture but built without it fails multi-profile agreement.
   const builds = [
     ["scripts/run-perl-engine.mjs", "buildNativeProject({"]
     , ["scripts/run-php-wasm-engine.mjs", "buildPhpWasmProject({"]
     , ["scripts/run-npm-effects-engine.mjs", "buildJavaScriptIOProject({"]
   ];
+  const opened = /openStagedLakeCapture\(\{\s*requestPath: flags\.get\("--request"\)\s*, expectedSha256: request\.lakeSnapshotSha256\s*, componentRoot: flags\.get\("--component"\)\s*\}\)/u;
   for(const [script, call] of builds)
   {
     const source = await readFile(script, "utf8");
-    assert.match(source, /snapshot\.sha256 !== request\.lakeSnapshotSha256/u, `${script} checks the pinned snapshot`);
+    assert.match(source, opened, `${script} opens the capture the request pins`);
+    assert.doesNotMatch(source, /prepareLakeDependencySnapshot/u, `${script} does not recapture the checkout it was given`);
     const start = source.lastIndexOf(call);
     const argumentsText = source.slice(start, source.indexOf("})", start));
-    assert.ok(start >= 0 && argumentsText.includes("lakeSnapshot"), `${script} builds from it`);
+    assert.ok(start >= 0 && argumentsText.includes("lakeSnapshot") && /\bprojectRoot\b/u.test(argumentsText), `${script} builds the capture's project from it`);
   }
+});
+
+test("a build handed a caller's capture rechecks only the root files of its checkout", async () => {
+  // The reproducibility gate builds clean checkouts from one capture of the author's tree. They
+  // have no dependency caches, so a builder that was handed the capture compares the root files
+  // and leaves the full recheck to whoever captured the tree. A builder that captured the tree
+  // itself still rechecks all of it.
+  const recheck = "await (lakeSnapshot ? verifyLakeSnapshotProject : verifyLakeSnapshotSourceTree)({ snapshot: intent.lakeSnapshot, projectRoot: project, signal });";
+  for(const file of ["src/build/multi-profile-project.mjs", "src/build/javascript-wasm-owned-project.mjs"])
+  {
+    const source = await readFile(file, "utf8");
+    assert.equal(source.split(recheck).length, 2, `${file} selects the recheck by who captured the tree`);
+    assert.equal(source.split("verifyLakeSnapshotSourceTree({").length, 1, `${file} has no unconditional full recheck`);
+  }
+  const frontDoor = await readFile("src/build/canonical-build.mjs", "utf8");
+  assert.match(frontDoor, /if\(authorized\) await verifyLakeSnapshotProject\(\{ snapshot: authorized, projectRoot: root, signal \}\);\n\tconst lakeSnapshot = authorized \?\? await prepareLakeDependencySnapshot\(/u);
+  // Each locked engine and each member of a combined set receives the caller's capture.
+  assert.equal(frontDoor.split("\t\t, lakeSnapshot\n\t\t, cache\n\t\t, kind: \"lean-bridge-").length, 4);
+  assert.equal(frontDoor.split("lakeSnapshot: options.lakeSnapshot").length, 3);
+});
+
+test("a combined set keeps each member's backend and its PHP-Wasm compiler inputs", async () => {
+  const inputs = { identity: "d".repeat(64) };
+  const set = combinedMemberProvenance({
+    npm: { backend: "nix", output: "/unused" }
+    , native: { backend: "native-nix", lakeSnapshotSha256: "1".repeat(64) }
+    , php: { backend: "native-nix", phpWasmInputs: inputs }
+    , nativeTargets: ["php-native", "pypi"]
+  });
+  assert.deepEqual(set.members, [
+    { targets: ["npm"], backend: "nix" }
+    , { targets: ["php-native", "pypi"], backend: "native-nix" }
+    , { targets: ["php-wasm"], backend: "native-nix", phpWasmInputs: inputs }
+  ]);
+  // The set carries the inputs where a PHP-Wasm build alone carries them, so the gate compares them.
+  assert.deepEqual(set.phpWasmInputs, inputs);
+  // A set without PHP-Wasm has none, and a host member reports no backend.
+  const host = combinedMemberProvenance({ npm: {}, native: {}, php: null, nativeTargets: ["cpan"] });
+  assert.deepEqual(host, { members: [{ targets: ["npm"], backend: null }, { targets: ["cpan"], backend: null }] });
+  // The build returns exactly this beside its manifest.
+  const source = await readFile("src/build/multi-profile-project.mjs", "utf8");
+  assert.equal(source.split(", ...combinedMemberProvenance({ npm: wasm, native: built, php, nativeTargets })").length, 2);
+  assert.match(source, /const wasm = npmSelected \? await buildWasm\(/u);
+
+  // The builder record names each member's transport, and the set's when they agree.
+  assert.deepEqual(builderTransport({ mode: "isolated", members: set.members }), {
+    transport: "nix"
+    , members: [{ targets: ["npm"], transport: "nix" }, { targets: ["php-native", "pypi"], transport: "nix" }, { targets: ["php-wasm"], transport: "nix" }]
+  });
+  const mixed = builderTransport({ mode: "isolated", members: [{ targets: ["npm"], backend: "docker" }, { targets: ["php-wasm"], backend: "native-nix" }] });
+  assert.deepEqual([mixed.transport, mixed.members.map(member => member.transport)], ["mixed", ["docker", "nix"]]);
+  // A single build and a host build are named as before.
+  assert.deepEqual(builderTransport({ mode: "isolated", backend: "docker-nix" }), { transport: "docker", members: null });
+  assert.deepEqual(builderTransport({ mode: "isolated", backend: undefined }), { transport: "isolated", members: null });
+  assert.deepEqual(builderTransport({ mode: "host", members: host.members }), { transport: "host", members: null });
 });
 
 test("a test run that requires a declared backend refuses a build that declares none", () => {
@@ -726,6 +929,12 @@ test("Python and CPAN packages build in the locked native engine with a pinned r
       {
         const requestPath = request.args[request.args.indexOf("--request") + 1];
         calls.at(-1).request = JSON.parse(await readFile(requestPath, "utf8"));
+        const capture = join(dirname(requestPath), "lake");
+        calls.at(-1).staged = {
+          directory: dirname(requestPath)
+          , captureSha256: sha256(await readFile(join(capture, "lake-dependency-snapshot.json")))
+          , source: await readFile(join(capture, "root/OnboardingSmall.lean"), "utf8")
+        };
         throw Object.assign(new Error("engine stopped by the test"), { code: "test-stop" });
       }
       if(!available.includes(request.command)) throw unavailable(request.command);
@@ -742,6 +951,11 @@ test("Python and CPAN packages build in the locked native engine with a pinned r
     assert.match(run.request.sourceTreeSha256, /^[a-f0-9]{64}$/u);
     assert.match(run.request.lakeSnapshotSha256, /^[a-f0-9]{64}$/u);
     assert.equal(run.args[run.args.indexOf("--component") + 1], project);
+    // The pinned capture is staged beside the request, outside the project it was taken from.
+    assert.equal(run.staged.captureSha256, run.request.lakeSnapshotSha256, "the staged capture is the one the request pins");
+    assert.equal(run.staged.source, await readFile(join(project, "OnboardingSmall.lean"), "utf8"));
+    assert.ok(relative(project, run.staged.directory).startsWith(".."), "the request and capture are staged outside the project");
+    await assert.rejects(access(run.staged.directory, constants.F_OK), error => error.code === "ENOENT", "the staged request and capture are removed");
     await assert.rejects(access(output, constants.F_OK), error => error.code === "ENOENT");
     assert.deepEqual((await readdir(scratch)).sort(), ["project"], "the engine's work directory is removed");
 
@@ -762,6 +976,35 @@ test("Python and CPAN packages build in the locked native engine with a pinned r
     assert.deepEqual(docker.args.slice(-2), [image, "component"]);
     assert.ok(docker.args.some(argument => argument.endsWith(",target=/workspace/component,readonly")), "the source is mounted read-only");
     assert.equal(calls.some(call => call.args.includes("--project")), false, "nothing ran outside the engine");
+    // Docker has to see the staged request and capture, so they honor the staging root.
+    calls.length = 0;
+    const stagingRoot = join(scratch, "docker-staging");
+    await mkdir(stagingRoot);
+    await assert.rejects(buildCanonicalProject({ ...dockerOnly, environment: { ...dockerOnly.environment, LEAN_BRIDGE_DOCKER_STAGING_ROOT: stagingRoot } }));
+    const staged = calls.find(call => call.command === "docker" && call.args[0] === "run")
+      .args.find(argument => argument.endsWith(",target=/workspace/request,readonly"));
+    assert.ok(/source=([^,]+)/u.exec(staged)[1].startsWith(`${await realpath(stagingRoot)}/.lean-bridge-locked-request-`), "the request mount comes from the staging root");
+    assert.deepEqual(await readdir(stagingRoot), [], "the staged request is removed");
+    await rm(stagingRoot, { recursive: true });
+    // A staging root inside the project is refused: a capture is never written into its own source.
+    await mkdir(join(project, "staging"));
+    await assert.rejects(buildCanonicalProject({ ...dockerOnly, environment: { ...dockerOnly.environment, LEAN_BRIDGE_DOCKER_STAGING_ROOT: join(project, "staging") } })
+      , error => error.code === "invalid-output-root");
+    await rm(join(project, "staging"), { recursive: true });
+    assert.deepEqual((await readdir(scratch)).sort(), ["project"], "a refused staging root leaves no work directory");
+    // A staging root that does not exist yet is created, as for the component engine.
+    calls.length = 0;
+    const absentRoot = join(scratch, "absent", "staging");
+    await assert.rejects(buildCanonicalProject({ ...dockerOnly, environment: { ...dockerOnly.environment, LEAN_BRIDGE_DOCKER_STAGING_ROOT: absentRoot } }));
+    assert.ok(calls.some(call => call.command === "docker" && call.args[0] === "run"), "the engine ran from the new staging root");
+    assert.deepEqual(await readdir(absentRoot), []);
+    await rm(join(scratch, "absent"), { recursive: true });
+    // One that cannot be created stops the build before anything is written beside the output.
+    await writeFile(join(scratch, "occupied"), "not a directory\n");
+    await assert.rejects(buildCanonicalProject({ ...dockerOnly, environment: { ...dockerOnly.environment, LEAN_BRIDGE_DOCKER_STAGING_ROOT: join(scratch, "occupied", "staging") } })
+      , error => ["ENOTDIR", "EEXIST"].includes(error.code));
+    assert.deepEqual((await readdir(scratch)).sort(), ["occupied", "project"], "no work directory is left beside the output");
+    await rm(join(scratch, "occupied"));
     // Once the engine has started, a failure is final: with Nix also available, nothing runs
     // after the failed Docker build, neither Nix nor a host compiler, and no output appears.
     // With Nix present, Docker first copies the engine closure into a host cache, as real Nix does.
@@ -827,6 +1070,112 @@ test("Python and CPAN packages build in the locked native engine with a pinned r
 {
     await rm(scratch, { recursive: true, force: true });
 }
+});
+
+test("the locked engines apply the cache policy under Nix and Docker and refuse what a backend cannot do", async t => {
+  const scratch = await mkdtemp(join(tmpdir(), "lean-bridge-locked-cache-"));
+  t.after(() => rm(scratch, { recursive: true, force: true }));
+  const project = join(scratch, "project"), cacheRoot = join(scratch, "docker-nix-cache");
+  await mkdir(project);
+  for(const file of ["OnboardingSmall.lean", "lakefile.toml", "lean-toolchain"])
+    await writeFile(join(project, file), await readFile(join("tests/fixtures/onboarding/small", file)));
+  await writeFile(join(project, "lean-bridge.exports.json"), JSON.stringify({ schemaVersion: 1, modules: ["OnboardingSmall"], targets: { pypi: { name: "onboarding-small", version: "1.0.0" } } }));
+  const image = `lean-bridge-builder@sha256:${"a".repeat(64)}`;
+  // Stop at the engine, having recorded every command before it. With Nix present, Docker first
+  // copies the engine closure into a host cache, as real Nix does.
+  const build = async ({ available, cache, environment = {}, projectRoot = project, targets = ["pypi"] }) => {
+    const calls = [];
+    const runner = { capture: async request => {
+      const verb = request.command === "nix" ? request.args.find(argument => ["build", "copy", "run"].includes(argument)) : undefined;
+      if(request.args[0] === "--version" || request.args[0] === "info")
+      {
+        if(!available.includes(request.command)) throw unavailable(request.command);
+        return { code: 0, stdout: request.command === "docker" ? "24.0.9\n" : "nix (Nix) 2.24.11\n", stderr: "" };
+      }
+      calls.push(request);
+      if(verb === "build") return { code: 0, stdout: `/nix/store/${"a".repeat(32)}-lean-bridge-${request.args.at(-1).split("#").at(-1).replace("-build-engine", "-engine")}\n`, stderr: "" };
+      if(verb === "copy")
+      {
+        const storePath = request.args.at(-1), program = join(cacheRoot, storePath, "bin", basename(storePath).slice(33));
+        await mkdir(dirname(program), { recursive: true });
+        await writeFile(program, "");
+        return { code: 0, stdout: "", stderr: "" };
+      }
+      throw Object.assign(new Error("engine stopped by the test"), { code: "test-stop" });
+    } };
+    const error = await buildCanonicalProject({
+      projectRoot
+      , outputRoot: join(scratch, "result")
+      , runner
+      , environment: { LEAN_BRIDGE_DOCKER_NIX_CACHE_ROOT: cacheRoot, ...environment }
+      , targets
+      , cache
+    }).then(() => null, failure => failure);
+    const nix = verb => calls.filter(call => call.command === "nix" && call.args.includes(verb));
+    return { calls, error, nix, docker: calls.find(call => call.command === "docker" && call.args[0] === "run") };
+  };
+  const store = call => call.args.includes("--store") ? call.args[call.args.indexOf("--store") + 1] : null;
+
+  // Native Nix: each policy reaches the engine's own invocation.
+  const use = await build({ available: ["nix"], cache: { policy: "use", directory: null } });
+  assert.equal(use.error.code, "test-stop");
+  assert.deepEqual([use.nix("run").length, use.nix("run")[0].args.includes("--refresh"), store(use.nix("run")[0])], [1, false, null]);
+  const refresh = await build({ available: ["nix"], cache: { policy: "refresh", directory: null } });
+  assert.deepEqual([refresh.nix("run")[0].args.includes("--refresh"), store(refresh.nix("run")[0])], [true, null]);
+  assert.ok(refresh.nix("run")[0].args.indexOf("--refresh") < refresh.nix("run")[0].args.indexOf("run"), "refresh is a Nix option, not an engine argument");
+  // Off builds the engine closure in a private store, outside the project, and removes it.
+  const off = await build({ available: ["nix"], cache: { policy: "off", directory: null } });
+  const privateStore = /^local\?root=(.+-nix-store)$/u.exec(store(off.nix("run")[0]))?.[1];
+  assert.ok(privateStore, "a private store is selected when caching is off");
+  assert.ok(relative(project, privateStore).startsWith(".."), "the private store is outside the project");
+  assert.equal(off.nix("run")[0].args.includes("--refresh"), false);
+  await assert.rejects(access(privateStore, constants.F_OK), error => error.code === "ENOENT", "the private store is removed");
+  // A directory names the store to use.
+  const custom = join(scratch, "custom-store");
+  const directory = await build({ available: ["nix"], cache: { policy: "use", directory: custom } });
+  assert.equal(store(directory.nix("run")[0]), `local?root=${custom}`);
+
+  // Docker: the policy governs the engine closure it copies from Nix into its cache.
+  const pinned = { LEAN_BRIDGE_BUILDER_IMAGE: image };
+  const dockerUse = await build({ available: ["docker", "nix"], cache: { policy: "use", directory: null }, environment: pinned });
+  assert.deepEqual([dockerUse.nix("build").length, dockerUse.nix("copy").length], [1, 1]);
+  assert.ok(![...dockerUse.nix("build"), ...dockerUse.nix("copy")].some(call => call.args.includes("--refresh")));
+  assert.ok(dockerUse.docker.args.some(argument => argument.endsWith(",target=/nix/store,readonly")), "the cached closure is mounted");
+  const dockerRefresh = await build({ available: ["docker", "nix"], cache: { policy: "refresh", directory: null }, environment: pinned });
+  assert.ok([...dockerRefresh.nix("build"), ...dockerRefresh.nix("copy")].every(call => call.args.includes("--refresh")), "refresh reaches both Nix commands");
+  assert.deepEqual([dockerRefresh.nix("build").length, dockerRefresh.nix("copy").length], [1, 1]);
+  const dockerOff = await build({ available: ["docker", "nix"], cache: { policy: "off", directory: null }, environment: pinned });
+  assert.deepEqual([dockerOff.nix("build").length, dockerOff.nix("copy").length], [0, 0], "off uses no cached closure");
+  assert.ok(dockerOff.docker && !dockerOff.docker.args.some(argument => argument.endsWith(",target=/nix/store,readonly")));
+  // Docker cannot take a store directory, and says so before it runs anything.
+  const dockerDirectory = await build({ available: ["docker", "nix"], cache: { policy: "use", directory: custom }, environment: pinned });
+  assert.equal(dockerDirectory.error.code, "cache-directory-unsupported");
+  assert.deepEqual(dockerDirectory.calls, []);
+
+  // Settings no backend can honor stop before any probe.
+  for(const cache of [{ policy: "always", directory: null }, { policy: "off", directory: custom }, { policy: "use", directory: 7 }, null])
+  {
+    const refused = await build({ available: ["nix"], cache });
+    assert.ok(["invalid-cache-policy", "invalid-cache-directory"].includes(refused.error.code), JSON.stringify(cache));
+    assert.deepEqual(refused.calls, []);
+  }
+
+  // The npm effects engine takes the same policy.
+  const effects = join(scratch, "effects"), runtime = join(scratch, "runtime");
+  await cp("tests/fixtures/javascript-host-meter", effects, { recursive: true });
+  await mkdir(runtime);
+  await writeFile(join(runtime, "main.mjs"), "export default {};\n");
+  await writeFile(join(runtime, "main.wasm"), Buffer.from([0, 97, 115, 109, 1, 0, 0, 0]));
+  const effectsRefresh = await build({ available: ["nix"], cache: { policy: "refresh", directory: null }, environment: { LEAN_BRIDGE_RUNTIME_ROOT: runtime }, projectRoot: effects, targets: ["npm"] });
+  assert.match(effectsRefresh.nix("run")[0].args.find(argument => argument.includes("#")), /#npm-effects-build-engine$/u);
+  assert.ok(effectsRefresh.nix("run")[0].args.includes("--refresh"));
+  // So does the PHP-Wasm engine: every call passes the request's policy on.
+  const frontDoor = await readFile("src/build/canonical-build.mjs", "utf8");
+  for(const builder of ["buildNativeProjectInEngine", "buildNpmEffectsInEngine", "buildPhpWasmInEngine"])
+  {
+    const callSites = frontDoor.split(`${builder}({`).slice(1).map(text => text.slice(0, text.indexOf("})")));
+    assert.ok(callSites.length >= 2 && callSites.every(text => /\bcache\b/u.test(text)), `${builder} receives the cache policy at every call`);
+  }
 });
 
 test("CPAN XS ships as source only when asked for explicitly", () => {
@@ -1038,7 +1387,7 @@ test("npm packages with IO, host imports, or threaded tasks build in the npm eff
         const mount = request.args.find(argument => argument.endsWith(",target=/workspace/request,readonly"));
         const directory = /source=([^,]+)/.exec(mount)[1];
         const [name] = (await readdir(directory)).filter(entry => entry.endsWith(".json"));
-        staged = { request: JSON.parse(await readFile(join(directory, name), "utf8")), files: (await readdir(join(directory, "runtime"))).sort() };
+        staged = { request: JSON.parse(await readFile(join(directory, name), "utf8")), files: (await readdir(join(directory, "runtime")).catch(() => [])).sort() };
         throw Object.assign(new Error("engine stopped by the test"), { code: "test-stop" });
       }
       if(request.command === "docker") return { code: 0, stdout: "24.0.9\n", stderr: "" };
@@ -1067,6 +1416,8 @@ test("npm packages with IO, host imports, or threaded tasks build in the npm eff
     const threadedRun = calls.find(call => call.command === "docker" && call.args[0] === "run");
     assert.ok(threadedRun?.args.includes("LEAN_BRIDGE_ENGINE_OUTPUT=npm-effects-build-engine"), "the threaded build ran through the npm effects engine");
     assert.equal(staged.request.kind, "lean-bridge-npm-effects-build-request");
+    assert.equal(staged.request.runtime, null, "a threaded request pins no prepared runtime");
+    assert.deepEqual(staged.files, [], "and stages none");
     await assert.rejects(access(join(scratch, "threaded-result"), constants.F_OK), error => error.code === "ENOENT");
 } finally
 {

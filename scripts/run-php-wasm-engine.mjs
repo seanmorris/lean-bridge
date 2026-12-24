@@ -3,9 +3,10 @@
  * its own Lean and its pinned Emscripten 3.1.68, and nothing from the caller's PATH.
  *
  * `--request REQUEST --component SOURCE --output NEW_DIRECTORY [--engine ROOT] [--backend NAME]`
- * builds the PHP-Wasm package of an ordinary or owned Lean project. The request is closed, and
- * the engine recomputes the configuration, source tree, and Lake snapshot hashes it names before
- * compiling anything. The PHP-Wasm compiler inputs (the prebuilt runtime and configured PHP
+ * builds the PHP-Wasm package of an ordinary or owned Lean project. The request is closed. Before
+ * compiling anything the engine checks the Lake capture staged beside the request against the
+ * digest the request pins, and recomputes the configuration and source tree hashes from that
+ * capture. The PHP-Wasm compiler inputs (the prebuilt runtime and configured PHP
  * headers the installed CLI ships) arrive beside the request and must have the identity it pins.
  * PHP-Wasm with tasks or host imports is not built here yet.
  *
@@ -16,7 +17,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readExportConfiguration } from "../src/analyze/export-configuration.mjs";
 import { inspectLeanProject } from "../src/analyze/lean-project.mjs";
-import { prepareLakeDependencySnapshot } from "../src/build/lake-dependency-snapshot.mjs";
+import { openStagedLakeCapture } from "../src/build/lake-dependency-snapshot.mjs";
 import { buildPhpWasmProject } from "../src/build/php-wasm-project.mjs";
 import { readVerifiedPhpWasmCompilerInputs } from "../src/release/php-wasm-compiler-inputs.mjs";
 import { describeComponentEngineFailure, encodeComponentEngineFailure } from "../src/build/component-engine-failure.mjs";
@@ -65,12 +66,16 @@ const inputs = await readVerifiedPhpWasmCompilerInputs(inputsRoot);
 if(inputs.identity !== request.phpWasmInputs.identity)
 	throw new Error("The staged PHP-Wasm compiler inputs differ from the ones the build request pinned");
 
-const projectRoot = resolve(flags.get("--component"));
-// Build only the source the front door pinned: the read-only copy must hash the same here.
+// Build only the source the front door pinned. It staged that capture beside the request, with
+// every locked dependency, so a clean checkout without `.lake` builds the same bytes. The checkout
+// given as the component must hold the captured root files.
+const { snapshot, projectRoot } = await openStagedLakeCapture({
+	requestPath: flags.get("--request")
+	, expectedSha256: request.lakeSnapshotSha256
+	, componentRoot: flags.get("--component")
+});
 const inventory = await inspectLeanProject(projectRoot);
-const snapshot = await prepareLakeDependencySnapshot({ projectRoot, includeProject: true, allowMissingLock: true });
-if(inventory.configurationRecord.sha256 !== request.configurationSha256 || inventory.sourceTreeSha256 !== request.sourceTreeSha256
-	|| snapshot.sha256 !== request.lakeSnapshotSha256)
+if(inventory.configurationRecord.sha256 !== request.configurationSha256 || inventory.sourceTreeSha256 !== request.sourceTreeSha256)
 	throw new Error("The source given to the PHP-Wasm engine differs from the source the build request pinned");
 const record = await readExportConfiguration(projectRoot);
 if(record.sha256 !== request.configurationSha256) throw new Error("The export configuration changed after the request was checked");

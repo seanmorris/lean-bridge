@@ -18,6 +18,8 @@ lean-bridge build --project /path/to/library --target npm --output /path/to/new-
 
 The CLI uses Node and Git to capture the root project and locked dependencies without running Lean. It verifies cached Git objects and hashes local files. It neither fetches packages nor updates your lock.
 
+A `publish --dry-run` takes that capture once, from your tree, and gives it to both of its clean builds. The dependency cache under `.lake` and path dependencies outside the repository do not have to be committed.
+
 For copied values, the CLI passes the snapshot and selected modules to the [Docker or Nix engine](../lean/setup.md#select-the-build-backend). The engine uses its own Lean installation to resolve imports through Lake, compile fresh interfaces, and derive the public signatures before generating adapters and linking the Wasm component. The compiler resolves aliases, notation, and inferred result types.
 
 Under `auto`, every npm build runs in Docker, or in native Nix when Docker is unavailable: [owned-value packages](#build-owned-value-npm-packages), [synchronous IO](#export-synchronous-lean-io), [host imports](#export-functions-that-call-javascript-objects), and [tasks and async iterators](#build-a-threaded-npm-handoff) included. The local author SDK runs only when you set `LEAN_BRIDGE_BUILD_BACKEND=host`, and `publish` refuses what it builds.

@@ -363,7 +363,7 @@ export const readLakeDependencySnapshot = async ({ snapshotRoot, expectedSha256,
 		names.add(entry.name);
 	}
 	const snapshot = Object.freeze({ document: frozen(document), sha256: expectedSha256 });
-	captured.set(snapshot, { files, limits: bound, roots: [root] });
+	captured.set(snapshot, { files, limits: bound, roots: [root], transport: root });
 	return snapshot;
 };
 
@@ -484,14 +484,22 @@ export const prepareLakeDependencySnapshot = async ({ projectRoot, signal, limit
  * Root-only verification is reserved for relocated engine inputs whose dependency
  * paths are intentionally supplied by the captured workspace instead.
  *
+ * A capture read from a transport directory has no author tree behind it. Its source is
+ * the transported bytes, so its own root project is rechecked against that directory.
+ *
  * @param options - Complete capture and live author root.
  * @param options.snapshot - Opaque complete source snapshot.
- * @param options.projectRoot - Original or relocated author checkout.
+ * @param options.projectRoot - Original or relocated author checkout, or a transported capture's root.
  * @param options.signal - Optional cancellation signal.
  */
 export const verifyLakeSnapshotSourceTree = async ({ snapshot, projectRoot, signal }) => {
 	const state = captured.get(snapshot);
 	if(!state || ![2, 3].includes(snapshot.document.schemaVersion)) fail("invalid-lake-snapshot", "Source verification requires a complete prepared snapshot");
+	if(state.transport !== undefined && resolve(projectRoot) === join(state.transport, "root"))
+	{
+		await verifyLakeDependencySnapshot({ snapshot, snapshotRoot: state.transport, signal });
+		return true;
+	}
 	const current = await prepareLakeDependencySnapshot({ projectRoot, signal
 		, limits: state.limits, includeProject: true, allowMissingLock: true });
 	if(current.sha256 !== snapshot.sha256)
@@ -558,4 +566,34 @@ export const verifyLakeDependencySnapshot = async ({ snapshot, snapshotRoot, sig
 	files.delete(manifestName);
 	if(!same(describe(files), describe(state.files))) fail("lake-snapshot-drift", "Snapshot files differ from the prepared identity");
 	return Object.freeze({ verified: true, sha256: snapshot.sha256, packages: snapshot.document.packages.length });
+};
+
+/** Directory beside a locked engine's request that holds the capture the request pins. */
+export const stagedLakeCaptureName = "lake";
+
+/**
+ * Open the capture a build front door staged beside a locked engine's request. The engine
+ * builds from these bytes, not from the checkout it was given, so a clean checkout without
+ * `.lake` or path dependencies builds exactly what the front door captured.
+ *
+ * The transported bytes must match the digest the request pins, and the checkout must hold
+ * the captured root files. Its dependency locations are not read. The result holds the
+ * authenticated capture and its root project, which is the directory to build.
+ *
+ * @param options - Request location, pinned identity and the engine's source mount.
+ * @param options.requestPath - Build request the capture was staged beside.
+ * @param options.expectedSha256 - Capture digest pinned by the request.
+ * @param options.componentRoot - Checkout given to the engine.
+ * @param options.signal - Optional cancellation signal.
+ * @param options.limits - Optional positive resource limits.
+ */
+export const openStagedLakeCapture = async ({ requestPath, expectedSha256, componentRoot, signal, limits = {} }) => {
+	const requestRoot = await optional(() => realpath(dirname(resolve(requestPath))));
+	const captureRoot = requestRoot === null ? null : join(requestRoot, stagedLakeCaptureName);
+	if(captureRoot === null || !await optional(() => lstat(captureRoot)))
+		fail("missing-lake-capture", "The build request has no staged Lake capture beside it");
+	const snapshot = await readLakeDependencySnapshot({ snapshotRoot: captureRoot, expectedSha256, signal, limits });
+	if(![2, 3].includes(snapshot.document.schemaVersion)) fail("invalid-lake-snapshot", "A locked engine builds from a capture of the complete project");
+	await verifyLakeSnapshotProject({ snapshot, projectRoot: componentRoot, signal });
+	return Object.freeze({ snapshot, projectRoot: join(captureRoot, "root") });
 };

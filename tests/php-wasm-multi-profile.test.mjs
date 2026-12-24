@@ -100,6 +100,13 @@ test(`${reviewed ? "Reviewed" : "Ordinary"} PHP-Wasm combines atomically with ei
 		assert.equal(calls("native-build-engine-managed"), Number(targets.includes("php-native")));
 		assert.equal(calls("php-wasm-build-engine"), 1);
 		assert.equal(engineCalls.length, targets.length, "one engine run per member");
+		// Each member keeps the transport its engine ran through, and the set carries the compiler
+		// inputs its PHP-Wasm member used, so the reproducibility gate has both to compare.
+		assert.equal(built.builder.run.transport, "nix");
+		assert.deepEqual(built.builder.run.members.map(member => member.transport), targets.map(() => "nix"));
+		assert.deepEqual(built.builder.run.members.flatMap(member => member.targets).sort(), [...targets].sort());
+		assert.match(built.phpWasmInputs.identity, /^[a-f0-9]{64}$/u);
+		assert.deepEqual(built.members.find(member => member.targets.includes("php-wasm")).phpWasmInputs, built.phpWasmInputs);
 		assert.equal(built.schemaVersion, 2); assert.deepEqual([...built.targets].sort(), [...targets].sort());
 		assert.equal(built.reviewedBindingIrSha256, review ? hashBindingIr(review) : undefined);
 		assert.equal(built.profiles.length, targets.length); assert.equal(built.packages.length, targets.length);
