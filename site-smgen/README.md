@@ -55,15 +55,25 @@ and build revisions cannot be packaged for deployment.
   `Constraints.lean`, `lakefile.toml`, `lean-toolchain`, and
   `lean-bridge.exports.json` from `site-smgen/constraints/` to its `source/`
   subdirectory. From the repository root, run the following with
-  `work` set to that directory's absolute path:
+  `work` set to that directory's absolute path. Use the ordinary browser
+  runtime from `bash scripts/build-lean-link-spike.sh`, not the specialized
+  gallery runtime. The build produces the component; the second command
+  packages that component and its runtime for npm.
 
   ```sh
+  export LEAN_BRIDGE_RUNTIME_ROOT="$PWD/build/lean-link-spike/lazy"
   lean-bridge build --project "$work/source" --target npm --output "$work/release"
+  node scripts/build-component-npm-package.mjs \
+    --bundle "$work/release/bundle" --runtime "$LEAN_BRIDGE_RUNTIME_ROOT" \
+    --output "$work/release/packages/npm"
   node demos/package-bundle.mjs --constraints "$work"
   ```
 
   The bundler verifies the handoff, installs both local archives offline,
   and runs `constraints/example.mjs` before writing the browser assets.
+  When the shared files change, rebuild the [YAML guide](../integrations/l4yaml/README.md)
+  with the same runtime. Its bundler checks both files byte for byte.
+  Retire the old loader and Wasm together after checking every guide bundle.
 - `links.mjs` adapts SMGen’s hover and mouse-down behavior for internal
   pages. A 75 ms hover hints that the browser should fetch the HTML, unless
   the connection reports data saving or 2G. External web links and links to

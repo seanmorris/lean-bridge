@@ -45,11 +45,11 @@
     "lean-yaml-pilot/lakefile.toml": "2933f613fbbe93c65e9bd72014a1b62eb2c1c67f8d1fc55bb4836d89bfdd2699",
     "lean-yaml-pilot/lean-bridge.exports.json": "6b9a09a7f50a9a029efaa7e8b898a2099b535428976526f98b1a2d88974d246c",
     "lean-yaml-pilot/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
-    "lean-yaml-pilot/runtime/lean-yaml-pilot.mjs": "57f8b8a8b00202a098aab2eb6632948202efbde7696c1f2530319c684d3fd553",
+    "lean-yaml-pilot/runtime/lean-yaml-pilot.mjs": "5e9ed8ddf3450706093de65fd957a08a283710b64f3de0d9171c22c409cacba5",
     "lean-yaml-pilot/runtime/lean-yaml-pilot.wasm": "d9ac7be8634e05cd3d0818353f762bc35b8d1ef2b49d6396512182f2763688d9",
-    "shared/gallery-B-HxJaYv.wasm": "bfcaecde6dba0584f8abb11ca1b22888ccabe3c7131583e9a751d5aae433e345",
-    "shared/gallery-B04ozLhe.mjs": "0d8e5d3f830c85d7ddccdf36f689924e18a0274e0780b52f4adaf8ee2e564c8d"
+    "shared/gallery-DPr_HaKf.mjs": "7e445217947cba3de92553e374f40076cea2022245ef432294c72790d3e0c086",
+    "shared/gallery-Dr_78GpB.wasm": "4d35d3099e6a1381848c7b5416a46b8b643613c6e18f8343a506661df8fc22dc"
   },
-  "receipt": "30a9f1cbd01d26e1d2ca092220771613180d77eef5d7a1fc14a324c765fff217",
+  "receipt": "d5d661a87852093a47a76b05fd1e8917fd9e75f5e0227f7b0b9a65825c2fc049",
   "types": "// Generated from Binding IR SHA-256 9bd7a7d63803c886fc1aeccb8fe267e27929672d4222189e20d0974a8c0e0f06.\n/**\n * Parse one document and write it back. Report an error if the written text does not parse, or if its scalar text, item order, or structure changes when it is read back. Tags, anchors, and formatting are not compared.\n *\n * Lean: Pilot.normalize (Pilot.lean:5). [Source metadata](./metadata/binding-ir.json)\n * @param input string.\n * @returns An ok value (string) or an error (string).\n * @throws If an argument fails a boundary check.\n */\nexport declare function normalize(input: string): Readonly<{ ok: string }> | Readonly<{ error: string }>;\n\ndeclare const bindings: Readonly<{\n  readonly normalize: typeof normalize;\n}>;\nexport default bindings;\n"
 }
