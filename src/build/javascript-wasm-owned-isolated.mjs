@@ -7,7 +7,7 @@ import { cp, mkdir, mkdtemp, realpath, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, isAbsolute, join, relative, sep } from "node:path";
 import { canonicalJson } from "../capsule/node.mjs";
-import { detectBuildBackend, runDockerComponentEngine, runNativeComponentEngine } from "./canonical-build.mjs";
+import { detectBuildBackend, packIsolatedNpm, runDockerComponentEngine, runNativeComponentEngine } from "./canonical-build.mjs";
 import { writeEngineExecutionRequest } from "./engine-execution-request.mjs";
 import { writeLakeEntryInputs } from "./lake-entry-intent.mjs";
 import { readVerifiedOwnedJavaScriptEngineOutput } from "./javascript-wasm-owned-engine.mjs";
@@ -40,7 +40,7 @@ export const prepareIsolatedOwnedJavaScriptCompiler = async ({ project, engineRo
 	if(selection.backend === "docker" && cache.directory !== null && cache.directory !== undefined)
 		throw new CanonicalBuildError("cache-directory-unsupported", "An explicit cache directory requires the native Nix backend");
 	const backend = selection.backend === "docker" ? "docker-nix" : "native-nix";
-	const compile = async ({ componentRoot }) => {
+	const compile = async ({ componentRoot, runtimeRoot, outputRoot: packageRoot }) => {
 		const parent = await realpath(selection.backend === "docker" && environment.LEAN_BRIDGE_DOCKER_STAGING_ROOT ? environment.LEAN_BRIDGE_DOCKER_STAGING_ROOT : tmpdir());
 		if(inside(project, parent) || inside(engineRoot, parent)) throw new CanonicalBuildError("invalid-output-root", "Owned engine staging must be outside the source and engine trees");
 		const working = await mkdtemp(join(parent, ".lean-owned-javascript-isolated-"));
@@ -68,7 +68,12 @@ export const prepareIsolatedOwnedJavaScriptCompiler = async ({ project, engineRo
 			if((await readVerifiedOwnedJavaScriptWasmComponent(componentRoot)).identity !== checked.identity) throw new Error("Owned component changed during output handoff");
 			await writeFile(join(dirname(componentRoot), "engine-execution-request.json"), canonicalJson(request.document), { flag: "wx", signal });
 			await writeFile(join(dirname(componentRoot), "engine-execution-report.json"), canonicalJson(checked.report), { flag: "wx", signal });
-			return checked;
+			const packages = await packIsolatedNpm({
+				componentRoot, runtimeRoot, outputRoot: packageRoot, engineRoot, selection
+				, runner, signal, cache, environment
+				, privateStore: join(working, "nix-store")
+			});
+			return { ...checked, packages };
 		} finally
 		{ await rm(working, { recursive: true, force: true }); }
 	};

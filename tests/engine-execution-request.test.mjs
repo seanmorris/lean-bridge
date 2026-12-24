@@ -8,8 +8,11 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { chmod, cp, mkdir, mkdtemp, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
-import { pathToFileURL } from "node:url";
+import { dirname, join, relative } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { syncBuiltinESMExports } from "node:module";
+import fs from "node:fs/promises";
+import { assembleComponentNpmRuntime } from "../src/release/component-npm-package.mjs";
 import test from "node:test";
 import { collectModuleClosure } from "./helpers/module-closure.mjs";
 import "./helpers/component-engine-closure-history-tests.mjs";
@@ -39,15 +42,36 @@ const prepare = async ({ projectRoot, scratch }) => {
 	return { componentPlan, compilationPlan, inputRoot };
 };
 
-test("the Nix component engine source boundary closes the executable module graph", async () => {
+test("the Nix component engine source boundary closes the executable module graph", async t => {
   const boundary = JSON.parse(await readFile("nix/component-engine-source-boundary.json", "utf8"));
   const dataFiles = ["poc/lean-link-spike/graph-lock.json", "poc/lean-link-spike/component_scalar.h", "src/build/ResolveLakeWorkspace.lean", "src/analyze/NativeExports.lean"];
   assert.ok(boundary.includedFiles.includes("src/build/ResolveLakeWorkspace.lean"));
   assert.ok(boundary.includedFiles.includes("src/analyze/NativeExports.lean"));
   assert.match(await readFile("src/build/lean-component-compiler.mjs", "utf8"), /"src\/analyze\/NativeExports\.lean"/);
   assert.match(await readFile("src/build/lake-workspace.mjs", "utf8"), /new URL\("ResolveLakeWorkspace\.lean", import\.meta\.url\)/);
-  const executableFiles = boundary.includedFiles.filter(path => !dataFiles.includes(path)).sort();
-  assert.deepEqual(await collectModuleClosure("scripts/run-component-engine.mjs"), executableFiles);
+  // The runtime assembler also reads files as package payloads rather than imports.
+  const required = new Set([...dataFiles, ...await collectModuleClosure("scripts/run-component-engine.mjs")]);
+  const core = JSON.parse(await readFile("nix/core-source-boundary.json", "utf8"));
+  const original = fs.readFile;
+  const read = t.mock.method(fs, "readFile", (path, ...args) => {
+    if(path instanceof URL)
+    {
+      const file = relative(process.cwd(), fileURLToPath(path));
+      if(!core.includedFiles.includes(file)) required.add(file);
+    }
+    return original(path, ...args);
+  });
+  syncBuiltinESMExports();
+  try
+  {
+    await assembleComponentNpmRuntime({ mainModule: Buffer.alloc(0), mainWasm: Buffer.alloc(0), runtimeRequirement: {} });
+  }
+  finally
+  {
+    read.mock.restore();
+    syncBuiltinESMExports();
+  }
+  assert.deepEqual(boundary.includedFiles.slice().sort(), [...required].sort());
 });
 
 test("the filtered Nix engine retains every input needed to authenticate a host request", async t => {

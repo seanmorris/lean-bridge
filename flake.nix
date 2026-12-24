@@ -649,6 +649,12 @@
             name = "lean-bridge-component-engine";
             runtimeInputs = [ pkgs.coreutils pkgs.nodejs_22 pkgs.python3 ];
             text = ''
+              # Pack with the npm effects engine's Node and locale. Packaging
+              # verified outputs needs neither a writable EM_CACHE nor a compiler.
+              if [[ "''${1:-}" == --request && "''${2:-}" == */npm-pack-request.json ]]; then
+                exec env -i LANG=C.UTF-8 LC_ALL=C.UTF-8 TZ=UTC \
+                  '${pkgs.nodejs_22}/bin/node' '${componentEngineSource}/scripts/run-component-engine.mjs' "$@"
+              fi
               export EMSDK='${wasmToolchain.emsdk}'
               export EM_CONFIG='${wasmToolchain.emsdk}/.emscripten'
               export EMSCRIPTEN_ROOT='${wasmToolchain.emscriptenUpstream}/emscripten'

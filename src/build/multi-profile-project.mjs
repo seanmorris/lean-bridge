@@ -15,7 +15,7 @@ import { verifyNativeFiles } from "./native-artifacts.mjs";
 import { prepareLakeEntryIntent } from "./lake-entry-intent.mjs";
 import { verifyLakeSnapshotProject, verifyLakeSnapshotSourceTree } from "./lake-dependency-snapshot.mjs";
 import { validateComponentBuildPlan } from "./component-plan.mjs";
-import { buildComponentNpmPackages } from "../release/component-npm-package.mjs";
+import { packIsolatedNpm } from "./canonical-build.mjs";
 import { verifyComponentPackageReceipt } from "../release/component-package-receipt.mjs";
 import { resolveComponentRuntimeRoot } from "../release/component-runtime-root.mjs";
 import { CanonicalBuildError } from "./build-error.mjs";
@@ -237,7 +237,10 @@ export const buildMultiProfileProject = async ({
 			wasmIr = await json(join(bundleRoot, "binding/binding-ir.json"));
 			const wasmElaboration = await json(join(bundleRoot, "metadata/lake-entry-exports.json"));
 			sourceApiSha256 = assertProfileApiAgreement({ intent, configurationSha256: record.sha256, wasmPlan, wasmIr, nativeModel: models[0], wasmElaboration });
-			npm = await buildComponentNpmPackages({ bundleRoot, runtimeRoot, outputRoot: join(staging, "packages/npm") });
+			npm = await packIsolatedNpm({
+				bundleRoot, runtimeRoot, outputRoot: join(staging, "packages/npm")
+				, engineRoot, environment, runner, cache, signal
+			});
 			await verifyComponentPackageReceipt({ receiptPath: join(npm.output, "component-package-receipt.json") });
 		}
 		const identify = async path => ({ path, sha256: sha256(await readFile(join(staging, path))) });

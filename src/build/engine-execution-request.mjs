@@ -170,6 +170,27 @@ export const identifyComponentInputClosure = async inputRoot => {
 	});
 };
 
+/**
+ * Pin the verified compiler result and the only two runtime inputs the npm packer accepts.
+ *
+ * @param profile - Compiler output format.
+ * @param engineRoot - Locked source tree.
+ * @param inputRoot - Verified component or release bundle.
+ * @param runtimeRoot - Prepared runtime staged beside the request.
+ */
+export const npmPackRequest = async (profile, engineRoot, inputRoot, runtimeRoot) => {
+	if(!["owned", "copied"].includes(profile)) fail("invalid-npm-pack-request", "Unknown npm packaging profile");
+	const runtime = await identifyComponentInputClosure(runtimeRoot);
+	if(runtime.files.length !== 2 || runtime.files[0].path !== "main.mjs" || runtime.files[1].path !== "main.wasm")
+		fail("invalid-npm-pack-request", "Expected only main.mjs and main.wasm");
+	return {
+		schemaVersion: 1, kind: "lean-bridge-npm-pack", profile
+		, engine: (await identifyBuildEngine(engineRoot)).identitySha256
+		, input: (await identifyComponentInputClosure(inputRoot)).identitySha256
+		, runtime: runtime.identitySha256
+	};
+};
+
 const authorizedBundleFiles = ({ sourceInputs, sideModule, lakeSnapshot, generators, elaborated }) => Object.freeze([
 	"README.md"
 	, sideModule

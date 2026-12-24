@@ -103,9 +103,15 @@ export const buildOwnedJavaScriptProject = async options => {
 	{
 		onProgress?.({ phase: "build", state: "info", message: `Compiling owned Lean exports with ${compiler.backend}` });
 		const componentRoot = join(staging, "javascript-wasm/component");
-		const built = await compiler.compile({ staging, componentRoot, configurationSha256: record.sha256 });
-		const packages = await buildOwnedJavaScriptNpmPackages({ componentRoot, runtimeRoot, outputRoot: join(staging, "packages/npm"), signal });
+		const packageOptions = { componentRoot, runtimeRoot, outputRoot: join(staging, "packages/npm"), signal };
+		const built = await compiler.compile({ staging, ...packageOptions, configurationSha256: record.sha256 });
+		const packages = isolated ? built.packages : await buildOwnedJavaScriptNpmPackages(packageOptions);
 		const report = await readVerifiedPackageSetReceipt({ receiptPath: join(packages.output, "package-set-receipt.json"), signal });
+		if(canonicalJson(report.receipt.component) !== canonicalJson(built.model.component)
+			|| report.receipt.source.treeSha256 !== built.receipt.sourceIdentity.sourceTreeSha256
+			|| report.receipt.profiles.length !== 1 || report.receipt.profiles[0].id !== profile
+			|| report.receipt.profiles[0].bindingIrSha256 !== built.model.bindingIrSha256)
+			throw new CanonicalBuildError("invalid-engine-output", "The npm package set does not identify the compiled component");
 		const manifest = { schemaVersion: 1, profile, backend: compiler.backend
 			, engineIdentitySha256: engineIdentity.identitySha256
 			, component: built.model.component

@@ -18,11 +18,10 @@ import {
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { buildCanonicalProject, processBuildRunner } from "../build/canonical-build.mjs";
+import { buildCanonicalProject, packIsolatedNpm, processBuildRunner } from "../build/canonical-build.mjs";
 import { prepareLakeDependencySnapshot, verifyLakeSnapshotProject } from "../build/lake-dependency-snapshot.mjs";
 import { canonicalJson } from "../capsule/node.mjs";
 import { publicRepositoryIdentity } from "./source-identity.mjs";
-import { buildComponentNpmPackages } from "./component-npm-package.mjs";
 import { verifyComponentPackageReceipt } from "./component-package-receipt.mjs";
 import { writeComponentPublication } from "./component-publication.mjs";
 import { readVerifiedOwnedJavaScriptRelease } from "./owned-javascript-publication.mjs";
@@ -258,7 +257,7 @@ export const runComponentReproducibilityGate = async ({
 	, environment = process.env
 	, runner = processBuildRunner
 	, build = buildCanonicalProject
-	, packageComponent = buildComponentNpmPackages
+	, packageComponent = packIsolatedNpm
 	, verifyReceipt = verifyComponentPackageReceipt
 	, sourcePreparer = prepareCleanComponentSources
 	, writePublication = writeComponentPublication
@@ -296,6 +295,7 @@ export const runComponentReproducibilityGate = async ({
 		signal?.throwIfAborted();
 		onProgress?.({ phase: "source", state: "completed", message: "Project revision is clean and locked" });
 		const runtimeRoot = await resolveComponentRuntimeRoot({ engineRoot: engine, environment });
+		const transport = { engineRoot: engine, environment, runner, cache };
 		const built = [];
 		for(const [index, name] of ["A", "B"].entries())
 		{
@@ -318,13 +318,16 @@ export const runComponentReproducibilityGate = async ({
 			let packages, receipt, inventory;
 			if(owned)
 			{
-				const release = await readVerifiedOwnedJavaScriptRelease({ root: buildRoot, signal });
+				const release = await readVerifiedOwnedJavaScriptRelease({ root: buildRoot, signal, transport });
 				packageRoot = join(buildRoot, "packages/npm");
 				packages = { report: release.receipt }; receipt = release.checked; inventory = release.inventory;
 			}
 			else
 			{
-				packages = await packageComponent({ bundleRoot: join(buildRoot, "bundle"), runtimeRoot, outputRoot: packageRoot });
+				packages = await packageComponent({
+					bundleRoot: join(buildRoot, "bundle"), runtimeRoot, outputRoot: packageRoot
+					, engineRoot: engine, environment, runner, cache, signal
+				});
 				receipt = await verifyReceipt({ receiptPath: join(packageRoot, "component-package-receipt.json") });
 				inventory = await combinedInventory({ buildRoot, packageRoot });
 			}
@@ -368,7 +371,7 @@ export const runComponentReproducibilityGate = async ({
 			, cp(left.packageRoot, join(staging, "release", "packages", "npm"), { recursive: true, dereference: true })
 		]);
 		const receiptName = left.owned ? "package-set-receipt.json" : "component-package-receipt.json";
-		const copiedReceipt = left.owned ? (await readVerifiedOwnedJavaScriptRelease({ root: join(staging, "release"), signal })).checked
+		const copiedReceipt = left.owned ? (await readVerifiedOwnedJavaScriptRelease({ root: join(staging, "release"), signal, transport })).checked
 			: await verifyReceipt({ receiptPath: join(staging, "release", "packages", "npm", receiptName) });
 		await mkdir(join(staging, "evidence"), { recursive: true });
 		const reportSource = canonicalJson(report);
