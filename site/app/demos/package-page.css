@@ -1,6 +1,7 @@
 /* Shared workbench surfaces for the package gallery. */
 .package-page .lab {
 	position: relative;
+	max-width: 100%;
 	margin: 24px auto;
 	background: var(--stage-slate-3);
 	border: 1px solid var(--stage-slate-6);
@@ -37,6 +38,11 @@
 }
 .lab-host .toolbar {
 	margin-bottom: 18px;
+}
+/* A select's longest option must fit inside the padded workbench on phones. */
+.lab-host .row > label,
+.lab-host select {
+	max-width: 100%;
 }
 .lab-host .split {
 	display: grid;

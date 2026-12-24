@@ -214,18 +214,20 @@ test('raw HTML, private images, and non-canonical sources cannot enter compiled 
 	assert.doesNotMatch(inert.code, /^import value from/mu);
 });
 
-test('React, HTML, and Nix examples are highlighted as inert documentation', async () => {
+test('React, HTML, Nix, and Ruby signatures are highlighted as inert documentation', async () => {
 	const compiled = await compileDocumentationPage([
 		'# React example', '', '```tsx'
 		, 'export const Example = () => <output>42</output>;', '```'
 		, '', '```html', '<script type="module" src="/main.tsx"></script>', '```'
 		, '', '```nix', '{ nix.settings.require-sigs = true; }', '```'
 		, '', '```ini', 'require-sigs = true', '```'
+		, '', '```rbs', 'class Interval', '  def width: () -> Integer', 'end', '```'
 	].join('\n'), page, { revision });
 	assert.match(compiled.code, /"data-language": "tsx"/u);
 	assert.match(compiled.code, /"data-language": "html"/u);
 	assert.match(compiled.code, /"data-language": "nix"/u);
 	assert.match(compiled.code, /"data-language": "ini"/u);
+	assert.match(compiled.code, /"data-language": "rbs"/u);
 	assert.doesNotMatch(compiled.code, /^export const Example/mu);
 });
 

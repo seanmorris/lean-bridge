@@ -31,7 +31,7 @@ const demoPages = new Map([
 ]);
 const languages = [
 	'sh', 'js', 'ts', 'tsx', 'html', 'json', 'lean', 'toml', 'php', 'python'
-	, 'rust', 'c', 'cpp', 'csharp', 'java', 'kotlin', 'ruby', 'perl'
+	, 'rust', 'c', 'cpp', 'csharp', 'java', 'kotlin', 'ruby', 'rbs', 'perl'
 	, 'xml', 'cmake', 'wit', 'nix', 'ini'
 ];
 /** Class for each token color of the github-dark-default theme, so the stylesheet can color a token per theme. */
