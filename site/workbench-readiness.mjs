@@ -16,6 +16,8 @@ export const waitForWorkbench = async (page, slug) => {
 		, "lean-tutte": [".tutte-verdict", "Lean accepts this construction"]
 		, "lean-flood-fill": ["#runtime", "^[0-9]"]
 		, "lean-union-find": ["#runtime", "^[0-9]"]
+		// The runtime is ready before the asynchronous dependency analysis finishes.
+		, "lean-topological-sort": ["#schedule .schedule-step", "."]
 		// The matcher resets its count to zero while loading, before the first scan.
 		, "lean-aho-corasick": ["#scan-time", " ms$"]
 		, "lean-a-star": ["#runtime-status", "Both searches run"]
