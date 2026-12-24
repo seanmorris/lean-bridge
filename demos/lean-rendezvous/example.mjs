@@ -1,5 +1,5 @@
 /** @file Rendezvous hashing with the installed package. */
-import * as api from "@lean-gallery/rendezvous";
+import * as api from "@lean-bridge/rendezvous";
 
 const library = api.library([17, 41, 98]);
 try

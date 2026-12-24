@@ -1,5 +1,5 @@
 /** @file Exercise the installed flood-fill package. */
-import { reach } from "@lean-gallery/flood-fill";
+import { reach } from "@lean-bridge/flood-fill";
 
 // 0 → 1, with both vertices and the edge enabled.
 const words = (...values) => Uint8Array.from(values.flatMap(n => [n, 0, 0, 0]));

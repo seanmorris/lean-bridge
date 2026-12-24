@@ -1,5 +1,5 @@
 /** @file Split a $10 coupon and refund one item exactly once. */
-import { allocateDiscount, validateAllocation, calculateRefund } from "@lean-gallery/discount";
+import { allocateDiscount, validateAllocation, calculateRefund } from "@lean-bridge/discount";
 
 const order = {
 	currency: "USD"

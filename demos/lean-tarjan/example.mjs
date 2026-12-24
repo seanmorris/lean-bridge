@@ -1,5 +1,5 @@
 /** @file Exercise the installed tarjan package. */
-import { prepare, solve } from "@lean-gallery/tarjan";
+import { prepare, solve } from "@lean-bridge/tarjan";
 
 // Pack small unsigned words in little-endian order.
 const words = (...values) => Uint8Array.from(values.flatMap(n => [n, 0, 0, 0]));

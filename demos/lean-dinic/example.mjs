@@ -1,5 +1,5 @@
 /** @file Exercise the installed dinic package. */
-import { prepare, solve } from "@lean-gallery/dinic";
+import { prepare, solve } from "@lean-bridge/dinic";
 
 // Pack small unsigned words in little-endian order.
 const words = (...values) => Uint8Array.from(values.flatMap(n => [n, 0, 0, 0]));

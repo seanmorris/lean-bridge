@@ -103,8 +103,8 @@ jobs:
           for (const { slug } of demos) {
             const info = require("./demos/" + slug + "/runtime/package-info.json");
             assert.equal(info.builder.mode, "isolated", slug);
+            assert.equal(info.name, "@lean-bridge/" + slug.slice(5), slug);
             if (slug === "lean-dijkstra") {
-              assert.equal(info.name, "@lean-bridge/dijkstra");
               assert.match(info.types, /function prepare\(offsets: [^,]+, targets: [^,]+, weights: /);
               assert.ok(info.types.includes("Prepare a graph once and reuse it for multiple queries."));
             }

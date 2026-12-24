@@ -1,5 +1,5 @@
 /** @file Check another solver's assignment against the original graph. */
-import * as api from "@lean-gallery/matching";
+import * as api from "@lean-bridge/matching";
 
 const options = [{ left: 0, right: 1 }, { left: 1, right: 1 }];
 const graph = api.graph(options);

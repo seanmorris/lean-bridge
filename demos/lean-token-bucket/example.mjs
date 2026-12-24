@@ -1,5 +1,5 @@
 /** @file Exercise the installed token-bucket package. */
-import { create, request, snapshot } from "@lean-gallery/token-bucket";
+import { create, request, snapshot } from "@lean-bridge/token-bucket";
 
 const initial = create(5, 1, 0);
 try
