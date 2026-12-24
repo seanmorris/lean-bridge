@@ -15,6 +15,7 @@ import ts from "typescript";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import {
 	phpWasmEntryReplaySourceScopes, phpWasmEntryReplaySourceManifest
+	, phpWasmEntryReplaySourceScopesAt
 	, phpWasmEntryReplaySnapshotFiles, phpWasmEntryReplaySourceSupplementPath
 	, phpWasmEntryReplaySourceSupplementSha256
 	, phpWasmEntryReplayBuildInputScopes, readPhpWasmEntryReplayBuildInput
@@ -37,6 +38,17 @@ const run = (root, script) => execFileSync(process.execPath, [
 	, `import * as source from ${JSON.stringify(moduleUrl)};\n${script}`]
 , { cwd: root, env: cleanEnvironment(), encoding: "utf8", timeout: 15_000
 	, maxBuffer: 2 * 1024 * 1024, stdio: ["ignore", "pipe", "pipe"] });
+const characterListPatch = "patches/lean4-4.32.2-wasm-string-list-nil.patch";
+const runtimeConfigurationPath = "scripts/lean-runtime-config.sh";
+// The same declaration form as the real configuration: one quoted path for each patch.
+const runtimeConfiguration = patches => "LEAN_WASM_LEAN_PATCHES=(\n"
+	+ patches.map(path => '  "$LEAN_WASM_PROJECT_ROOT/' + path + '"\n').join("") + ")\n";
+const commit = (root, message) => {
+	git(root, ["add", "--all", "."]);
+	git(root, ["-c", "user.name=Test", "-c", "user.email=test@example.invalid"
+		, "-c", "commit.gpgsign=false", "commit", "--quiet", "-m", message]);
+	return git(root, ["rev-parse", "HEAD"]).trim();
+};
 const fixture = async t => {
 	const root = await mkdtemp(join(tmpdir(), "lean-php-entry-source-tests-"));
 	t.after(() => rm(root, { recursive: true, force: true }));
@@ -55,6 +67,9 @@ const fixture = async t => {
 	files["tests/binary.dat"] = Buffer.alloc(256 * 1024, 0xa5);
 	files["scripts/summarize-php-wasm-refinement-entry-hosted.mjs"]
 		= 'import {writeFileSync} from "node:fs"; writeFileSync("executed", "wrong");\n';
+	// The miniature revision declares every patch it holds, as a current producer does.
+	files[runtimeConfigurationPath] = runtimeConfiguration(phpWasmEntryReplaySourceScopes
+		.filter(scope => scope.startsWith("patches/")));
 	for(const [path, bytes] of Object.entries(files))
 	{
 		await mkdir(dirname(join(root, path)), { recursive: true });
@@ -70,7 +85,7 @@ test("PHP-Wasm replay scopes retain runtime, packaging and preflight data", asyn
 	const patches = await readFile("scripts/lean-runtime-config.sh", "utf8");
 	const patchPaths = [...patches.matchAll(/\$LEAN_WASM_PROJECT_ROOT\/(patches\/[^"\n]+)/gu)]
 		.map(match => match[1]);
-	assert.equal(patchPaths.length, 4);
+	assert.equal(patchPaths.length, 5);
 	for(const path of ["LICENSE", "notices/runtime", "notices/php-wasm.txt"
 		, ...patchPaths, "poc/lean-link-spike/component_scalar.h"
 		, "poc/lean-link-spike/graph-lock.json"
@@ -80,6 +95,73 @@ test("PHP-Wasm replay scopes retain runtime, packaging and preflight data", asyn
 		, "docs/evidence/callback-refinements-php-wasm-20261023/hosted/output/records/checked-record/reviewed/build-0/model.json"])
 		assert.ok(phpWasmEntryReplaySourceScopes.some(scope =>
 			path === scope || path.startsWith(scope + "/")), path);
+});
+
+test("PHP-Wasm replay selects source scopes by what each revision records", async t => {
+	const original = [
+		"src", "tests", "scripts", "config", "schema", ".github"
+		, "package.json", "package-lock.json", "lean-toolchain"
+		, "flake.nix", "flake.lock", "docs/consumer-support.v1.json"
+		, "site/paths.mjs", "site/serve.mjs"
+		, "LICENSE", "notices/runtime", "notices/php-wasm.txt"
+		, "patches/lean4-4.32.2-emscripten-runtime-signatures.patch"
+		, "patches/lean4-4.32.2-emscripten-conditional-pthreads.patch"
+		, "patches/lean4-4.32.2-offline-libuv-source.patch"
+		, "poc/lean-link-spike/graph-lock.json"
+		, "poc/lean-link-spike/bindings/alpha.binding-ir.json"
+		, "poc/lean-link-spike/bindings/php-wasm.package.json"
+		, "docs/evidence/owned-php-wasm-transfers-20260930.json"
+		, "docs/evidence/callback-refinements-php-wasm-20261023/hosted/output/records/checked-record/reviewed/build-0/model.json"
+	];
+	const intervening = [...original
+		, "patches/lean4-4.32.2-task-io-world.patch"
+		, "poc/lean-link-spike/component_scalar.h"];
+	const current = [...intervening, characterListPatch];
+	assert.deepEqual(phpWasmEntryReplaySourceScopes, current);
+	// The three immutable captures keep the original scopes, whatever the repository now holds.
+	assert.equal(phpWasmEntryReplayBuildInputSupplement.snapshots.length, 3);
+	for(const { revision } of phpWasmEntryReplayBuildInputSupplement.snapshots)
+		assert.deepEqual(phpWasmEntryReplaySourceScopesAt(revision), original);
+
+	const { root, revision } = await fixture(t);
+	const configuration = join(root, runtimeConfigurationPath);
+	const patches = current.filter(scope => scope.startsWith("patches/"));
+	const earlier = patches.filter(path => path !== characterListPatch);
+	const scopes = id => `console.log(JSON.stringify(source.phpWasmEntryReplaySourceScopesAt('${id}')));`;
+	const paths = id => `console.log(JSON.stringify((await source.phpWasmEntryReplaySourceManifest('${id}')).map(file => file.path)));`;
+	const snapshot = (id, name) => `await source.writePhpWasmEntryReplaySourceSnapshot('${id}',${JSON.stringify(join(root, name))});`;
+	// A revision that declares the character-list patch retains it.
+	assert.deepEqual(JSON.parse(run(root, scopes(revision))), current);
+	assert.ok(JSON.parse(run(root, paths(revision))).includes(characterListPatch));
+	run(root, snapshot(revision, "current.zip"));
+	// A revision that does not declare it keeps exactly the earlier inputs, even while the file exists.
+	await writeFile(configuration, runtimeConfiguration(earlier));
+	const undeclared = commit(root, "configuration without the character-list patch");
+	assert.deepEqual(JSON.parse(run(root, scopes(undeclared))), intervening);
+	assert.ok(!JSON.parse(run(root, paths(undeclared))).includes(characterListPatch));
+	// The same revision shape as the real ones in between: neither declared nor present.
+	await rm(join(root, characterListPatch));
+	const between = commit(root, "before the character-list patch");
+	assert.deepEqual(JSON.parse(run(root, scopes(between))), intervening);
+	assert.ok(!JSON.parse(run(root, paths(between))).includes(characterListPatch));
+	run(root, snapshot(between, "between.zip"));
+	// Declared and absent is refused. A missing input is never filtered out.
+	await writeFile(configuration, runtimeConfiguration(patches));
+	const absent = commit(root, "declared patch without its file");
+	assert.deepEqual(JSON.parse(run(root, scopes(absent))), current);
+	assert.throws(() => run(root, paths(absent)), /wasm-string-list-nil\.patch/u);
+	assert.throws(() => run(root, snapshot(absent, "absent.zip")));
+	assert.equal(existsSync(join(root, "absent.zip")), false);
+	// A declared patch that no scope names is refused, so a later patch cannot be left out.
+	await writeFile(join(root, "patches/unretained.patch"), "original patches/unretained.patch\n");
+	await writeFile(configuration, runtimeConfiguration([...earlier, "patches/unretained.patch"]));
+	const unretained = commit(root, "a declared patch outside the scopes");
+	assert.throws(() => run(root, scopes(unretained)), /do not retain the declared patch patches\/unretained\.patch/u);
+	assert.throws(() => run(root, paths(unretained)), /unretained\.patch/u);
+	// A revision without a runtime configuration is refused: nothing says what it declares.
+	await rm(configuration);
+	const unconfigured = commit(root, "no runtime configuration");
+	assert.throws(() => run(root, scopes(unconfigured)), /does not record scripts\/lean-runtime-config\.sh/u);
 });
 
 test("PHP-Wasm replay sources hash exact Git blobs including non-module assets", async t => {
@@ -194,6 +276,7 @@ test("PHP-Wasm replay authenticates site modules and new build inputs before exe
 		"site/paths.mjs", "site/serve.mjs"
 		, "patches/lean4-4.32.2-task-io-world.patch"
 		, "poc/lean-link-spike/component_scalar.h"
+		, characterListPatch
 	];
 	for(const path of inputs)
 	{

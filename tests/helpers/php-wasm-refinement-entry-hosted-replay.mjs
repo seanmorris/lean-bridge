@@ -41,8 +41,12 @@ const additionalBuildInputs = [
 	"patches/lean4-4.32.2-task-io-world.patch"
 	, "poc/lean-link-spike/component_scalar.h"
 ];
+// A revision retains this patch only when its own runtime configuration declares it.
+const declaredBuildInputs = Object.freeze([
+	"patches/lean4-4.32.2-wasm-string-list-nil.patch"
+]);
 export const phpWasmEntryReplayBuildInputScopes = Object.freeze([
-	...originalBuildInputs, ...additionalBuildInputs
+	...originalBuildInputs, ...additionalBuildInputs, ...declaredBuildInputs
 ]);
 const originalScopes = Object.freeze([
 	"src", "tests", "scripts", "config", "schema", ".github"
@@ -51,12 +55,14 @@ const originalScopes = Object.freeze([
 	, "site/paths.mjs", "site/serve.mjs"
 	, ...originalBuildInputs
 ]);
-export const phpWasmEntryReplaySourceScopes = Object.freeze([
+// Revisions after the three immutable captures and before the character-list patch.
+const interveningScopes = Object.freeze([
 	...originalScopes, ...additionalBuildInputs
 ]);
-// Only the three immutable captures predate the task patch and scalar dependency.
-const sourceScopesAt = revision => phpWasmEntryReplayBuildInputSupplement.snapshots
-	.some(snapshot => snapshot.revision === revision) ? originalScopes : phpWasmEntryReplaySourceScopes;
+export const phpWasmEntryReplaySourceScopes = Object.freeze([
+	...interveningScopes, ...declaredBuildInputs
+]);
+const runtimeConfigurationPath = "scripts/lean-runtime-config.sh";
 export const phpWasmEntryReplaySourceSupplementPath
 	= "docs/evidence/php-wasm-entry-source-supplement-20261025.json";
 export const phpWasmEntryReplaySourceSupplementSha256
@@ -71,6 +77,16 @@ const environment = () => Object.fromEntries(Object.entries(process.env)
 		&& !["NODE_OPTIONS", "NODE_PATH"].includes(key)));
 const git = (arguments_, cwd = process.cwd()) => execFileSync("git", arguments_
 	, { cwd, env: environment(), encoding: "utf8", maxBuffer: 8 * 1024 * 1024 });
+const recordedRuntimeConfiguration = revision => {
+	try
+	{
+		return execFileSync("git", ["show", `${revision}:${runtimeConfigurationPath}`]
+			, { env: environment(), encoding: "utf8", maxBuffer: 8 * 1024 * 1024
+				, stdio: ["ignore", "pipe", "pipe"] });
+	}
+	catch
+	{ return assert.fail(`Replay revision ${revision} does not record ${runtimeConfigurationPath}`); }
+};
 const completion = child => {
 	let stderr = "";
 	child.stderr?.on("data", chunk => { stderr = (stderr + chunk).slice(-65_536); });
@@ -83,6 +99,29 @@ const completion = child => {
 };
 
 /**
+ * Select the sources one revision retains, by what that revision records.
+ * Only the three immutable captures predate the task patch and scalar dependency, and they keep
+ * their original scopes. Every later revision keeps both. It also keeps the character-list patch
+ * when its own runtime configuration declares that patch. A declared patch that the selected
+ * scopes do not name is refused, so a new patch cannot be left out of a snapshot silently.
+ * Scopes are never filtered by what exists: every selected scope must be present.
+ *
+ * @param revision - Full immutable producer or archiver revision.
+ */
+export const phpWasmEntryReplaySourceScopesAt = revision => {
+	assert.match(revision, /^[a-f0-9]{40}$/u);
+	if(phpWasmEntryReplayBuildInputSupplement.snapshots.some(snapshot => snapshot.revision === revision))
+		return originalScopes;
+	const declared = [...recordedRuntimeConfiguration(revision)
+		.matchAll(/\$LEAN_WASM_PROJECT_ROOT\/(patches\/[^"\n]+)/gu)].map(match => match[1]);
+	const scopes = declaredBuildInputs.every(path => declared.includes(path))
+		? phpWasmEntryReplaySourceScopes : interveningScopes;
+	for(const path of declared)
+		assert.ok(scopes.includes(path), `Replay scopes do not retain the declared patch ${path}`);
+	return scopes;
+};
+
+/**
  * Hash every selected original Git blob through one bounded batch reader.
  * Git SHA-1 object IDs select bytes; retained identities use SHA-256.
  *
@@ -90,7 +129,7 @@ const completion = child => {
  */
 export const phpWasmEntryReplaySourceManifest = async revision => {
 	assert.match(revision, /^[a-f0-9]{40}$/u);
-	const scopes = sourceScopesAt(revision);
+	const scopes = phpWasmEntryReplaySourceScopesAt(revision);
 	const source = git(["ls-tree", "-r", "-l", "-z", revision, "--", ...scopes]);
 	const files = source.split("\0").filter(Boolean).map(line => {
 		const match = line.match(/^(100644|100755) blob ([a-f0-9]{40})\s+([0-9]+)\t(.+)$/u);
@@ -277,7 +316,7 @@ export const writePhpWasmEntryReplaySourceSnapshot = async (revision, destinatio
 	assert.ok(isAbsolute(destination) && resolve(destination) === destination);
 	await canonicalRoot(dirname(destination));
 	const files = await phpWasmEntryReplaySourceManifest(revision);
-	const child = spawn("git", ["archive", "--format=zip", "-1", revision, "--", ...sourceScopesAt(revision)]
+	const child = spawn("git", ["archive", "--format=zip", "-1", revision, "--", ...phpWasmEntryReplaySourceScopesAt(revision)]
 		, { env: environment(), stdio: ["ignore", "pipe", "pipe"] });
 	const done = completion(child);
 	try
