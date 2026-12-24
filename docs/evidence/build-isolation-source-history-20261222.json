@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "1531497aab223fb3028b29f71fd183bc2fc8daf8",
+  "release": "4b5d585368dc0ff597607e1578b128daf62df0e9",
   "schemaVersion": 1,
   "updates": [
     {
@@ -627,38 +627,129 @@
       "previousSha256": "8176712db1d8ba2e067b830dfbf93b8dec92b0103548375d531840af2ca13e61"
     },
     {
-      "currentSha256": "9dd9e69779a63c6a82e94e86b30aa91dd63b5de75933a8654bb5ef5767bd78c7",
+      "currentSha256": "8d0a959ed7323b9fba0d2964a7f9258ebc032ad372ece178f9f9b340e0b9c347",
       "edits": [
+        {
+          "current": "import { checkGalleryRuntime } from \"./gallery-runtime.mjs\";\n",
+          "previous": "",
+          "start": 300
+        },
+        {
+          "current": "await checkGalleryRuntime(\"build/gallery/runtime\");\n",
+          "previous": "",
+          "start": 1458
+        }
+      ],
+      "path": "demos/package-build.mjs",
+      "previousSha256": "3c389fa461ef2a3c4658b7ea5924cfb5a25407c527671bd97770001c13f2063a"
+    },
+    {
+      "currentSha256": "b5b3e7f6221fd682062aad020f43bc8fc5d2df31eedfc1151b715e519248d86f",
+      "edits": [
+        {
+          "current": "import { checkGalleryRuntime } from \"./gallery-runtime.mjs\";\n",
+          "previous": "",
+          "start": 427
+        },
+        {
+          "current": "",
+          "previous": "\tconst name = yaml ? \"@lean-bridge/l4yaml\" : \"@lean-gallery/\" + slug;\n",
+          "start": 1831
+        },
+        {
+          "current": "\tconst name = guide ? (yaml ? \"@lean-bridge/l4yaml\" : \"@lean-gallery/constraints\")\n\t\t: JSON.parse(await readFile(\"demos/\" + target + \"/lean-bridge.exports.json\", \"utf8\")).targets.npm.name;\n",
+          "previous": "",
+          "start": 2028
+        },
+        {
+          "current": "if(!guide) await checkGalleryRuntime(work + \"/node_modules/@lean-bridge/runtime/internal\");\n",
+          "previous": "",
+          "start": 3126
+        },
         {
           "current": "\t\tfor(const file of [\"cases.json\", \"installed.json\", \"backport.json\", \"check-keys.mjs\"])\n",
           "previous": "\t\tfor(const file of [\"cases.json\", \"installed.json\"])\n",
-          "start": 3533
+          "start": 3805
         }
       ],
       "path": "demos/package-bundle.mjs",
       "previousSha256": "85a613a68afbae49108a0064134749245ab8306f6579e904aab9a039b412464a"
     },
     {
-      "currentSha256": "324c172600c5d3631a627aa5c9fcb2f77cb189d8b5a14ea43006cc80c9c68df9",
+      "currentSha256": "bc0676fe8bd1e5c380f2526ed333b80d4f0f681855eba3bf3ec9885984b8870d",
       "edits": [
         {
-          "current": "The published gallery packages were built on the host with the local author SDK, so this rebuild selects `LEAN_BRIDGE_BUILD_BACKEND=host` to reproduce them. They are demonstration builds, not release builds, and have not yet been rebuilt in Docker or Nix.\n\n",
-          "previous": "",
-          "start": 814
+          "current": "Use Node 22 and the repository's pinned toolchains from the checkout root. With a prepared browser SDK for the current patch set, skip the first two commands. Run `bash demos/prepare-runtime.sh` before rebuilding the packages.\n\nThe gallery currently ships demonstration packages built with the local author SDK. The commands below use `host` for local testing. For the isolated rebuild, [select Docker or Nix](../docs/lean/setup.md#select-the-build-backend) instead. That choice controls how Lean Bridge compiles each component. The host still supplies the browser runtime.\n",
+          "previous": "Use Node 22 and the repository's pinned toolchains from the checkout root. With a prepared browser runtime, skip the first two commands.\n",
+          "start": 676
         },
         {
           "current": "export LEAN_BRIDGE_BUILD_BACKEND=host\n",
           "previous": "export LEAN_BRIDGE_BUILD_BACKEND=auto\n",
-          "start": 1285
+          "start": 1465
+        },
+        {
+          "current": "The preparation script records the hashes of `main.mjs` and `main.wasm` under the Lean commit and patch set. The build checks both files before compiling the first component. After installing the archives offline, the bundler checks the installed copies against the same record before specialization. If they differ, check which runtime the handoff used. Rebuild stale packages instead of editing the hashes. The interactive guides use a separate, unspecialized runtime.\n\n",
+          "previous": "",
+          "start": 2127
         },
         {
           "current": "against the recorded demos and includes one copy of the shared runtime.\nIt checks that each package and its proof record refer to the same\nLean source. Give the developer the entire folder, including the\n",
           "previous": "against the recorded demos and includes just one copy of the shared\nruntime. Give the developer the entire folder, including the\n",
-          "start": 3497
+          "start": 4149
         }
       ],
       "path": "demos/packages.md",
       "previousSha256": "66e3201afea3d028d1b6a04a7e82ae2ef5b2ae4fca7a21e0ef45f538deaf5ffe"
+    },
+    {
+      "currentSha256": "5f727116e1dce732f91ecf015c749823cbf27dc04714fb7736c59050d58813ce",
+      "edits": [
+        {
+          "current": "[[ \"$(<\"$sdk/source/.lean-wasm-patched\")\" == \"$LEAN_WASM_LEAN_COMMIT $LEAN_WASM_PATCH_SET_SHA browser\" ]]\n",
+          "previous": "",
+          "start": 487
+        },
+        {
+          "current": "# This runtime is an input to the component builds, including those run in Docker.\n(cd \"$out\" && sha256sum main.mjs main.wasm > \"$LEAN_WASM_RUNTIME_BUILD_ID.sha256\")\n",
+          "previous": "",
+          "start": 2058
+        }
+      ],
+      "path": "demos/prepare-runtime.sh",
+      "previousSha256": "5c1d4b65f82eb7b4cd8056fb8089131be26b3e8381744deef3564cdd35c24cc2"
+    },
+    {
+      "currentSha256": "d7502fdf83949a36393670d4353271ce67bb7b36cd3da54ca393801a368e99a1",
+      "edits": [
+        {
+          "current": "import { access, mkdtemp, readFile, readdir, rm, writeFile } from \"node:fs/promises\";\nimport { tmpdir } from \"node:os\";\n",
+          "previous": "import { access, readFile } from \"node:fs/promises\";\n",
+          "start": 209
+        },
+        {
+          "current": "import { checkGalleryRuntime } from \"./gallery-runtime.mjs\";\n",
+          "previous": "",
+          "start": 629
+        },
+        {
+          "current": "test(\"gallery preparation rejects a stale patch record, loader, or Wasm\", async t => {\n\tconst dir = await mkdtemp(resolve(tmpdir(), \"gallery-runtime-\"));\n\tt.after(() => rm(dir, { recursive: true, force: true }));\n\tconst { runtime } = JSON.parse(await readFile(resolve(repositoryRoot, \"poc/lean-link-spike/graph-lock.json\")));\n\tconst stamp = runtime.leanCommit + \"-\" + runtime.patchSetSha256 + \"-browser.sha256\";\n\tconst files = [\"main.mjs\", \"main.wasm\"];\n\tconst record = files.map(file => createHash(\"sha256\").update(file).digest(\"hex\") + \"  \" + file + \"\\n\").join(\"\");\n\tfor(const file of files) await writeFile(resolve(dir, file), file);\n\tawait writeFile(resolve(dir, \"old-browser.sha256\"), record);\n\tawait assert.rejects(checkGalleryRuntime(dir, dir), /prepare-runtime\\.sh/u);\n\tawait writeFile(resolve(dir, stamp), record);\n\tawait checkGalleryRuntime(dir, dir);\n\tfor(const file of files)\n\t{\n\t\tawait writeFile(resolve(dir, file), \"stale\");\n\t\tawait assert.rejects(checkGalleryRuntime(dir, dir), /Gallery runtime differs/u);\n\t\tawait writeFile(resolve(dir, file), file);\n\t}\n});\n\n",
+          "previous": "",
+          "start": 10180
+        },
+        {
+          "current": "\tconst bundled = (await readdir(resolve(siteRoot, \"shared\")))\n\t\t.filter(file => /^gallery-(?!card\\.mjs$).+\\.(?:wasm|mjs)$/u.test(file))\n\t\t.map(file => \"shared/\" + file).sort();\n\tassert.deepEqual(bundled, shared, \"Remove obsolete gallery runtimes after regeneration\");\n",
+          "previous": "",
+          "start": 11750
+        },
+        {
+          "current": "\t\tconst config = JSON.parse(await readFile(resolve(sourceRoot, slug, \"lean-bridge.exports.json\"), \"utf8\"));\n\t\tassert.equal(info.name, config.targets.npm.name, slug);\n",
+          "previous": "\t\tassert.equal(info.name, \"@lean-gallery/\" + slug.slice(5));\n",
+          "start": 12647
+        }
+      ],
+      "path": "demos/site.test.mjs",
+      "previousSha256": "5f8c9174323b69e0372c2a6e6bf33ce0bd576198e4395e3e5577f53b59b1035f"
     },
     {
       "currentSha256": "c86839af22a6008d8548e9b7e7b6667aaf17b307e090458f516ead58edc71a5f",
@@ -1187,7 +1278,7 @@
       "previousSha256": "a3b1f105e9346b71ae31676643368d673ebd630694c4fd9a0354ca95ee7624b6"
     },
     {
-      "currentSha256": "8645a09372041de1ed7bd9340a9fab973480176af6a2eb176b291d80dda01b39",
+      "currentSha256": "ee5d8c492a17837794b5d6898e095793d975a0cb28b39b549c4a1ac4e016fd09",
       "edits": [
         {
           "current": "Five of seven additional examples exposed a problem with how L4YAML 0.6.0 writes complex keys. A list used as a key could come back as a different data structure. The pilot includes two fixes submitted upstream and checks the output by reading it back. The installed Python and npm packages and the browser bundle passed all seven examples, including a second pass over each result.\n\n",
@@ -1245,24 +1336,24 @@
           "start": 25049
         },
         {
-          "current": "The [December 22 review](../integrations/guarantees/consumers/reviews/2026-12-22/README.md) combined packages from different stages of development. For the [December 23 review](../integrations/guarantees/consumers/reviews/8317eb3/README.md), we built all 96 package sets twice from one revision. Each pair produced identical files. All 136 client results matched those builds.\n\nRechecking the borrowing and transfer examples exposed a difference between building and using an npm package. Changing the Node patch version changed the runtime identity. CI now pins Node for those publication checks, and the examples report which tools differ. Consumers can still use the installed packages without matching the builder’s Node patch version.\n\nYou can [replay the review](../integrations/guarantees/consumers/reviews/8317eb3/README.md#replay-the-records) with Node.js. For example, the replay checks that the browser worker used the same components as the Node.js client and rejected the same invalid intervals.\n",
+          "current": "The [December 22 review](../integrations/guarantees/consumers/reviews/2026-12-22/README.md) combined packages from different stages of development. For the [December 23 review](../integrations/guarantees/consumers/reviews/8317eb3/README.md), we built all 96 package sets twice from one revision. Each pair produced identical files. All 136 client results matched those builds.\n",
           "previous": "The [local review](../integrations/guarantees/consumers/reviews/2026-12-22/README.md) combines packages from different stages of development. Before release, we still need to compare two independent builds of every package from the same revision.\n",
           "start": 26279
         },
         {
-          "current": "The Perl client initially expected a compiled adapter. The packages included its source instead. After we corrected the installer, all eight packages worked on four Perl configurations without rebuilding the packages.\n\nYou can now [match installed packages to their build reports](../integrations/guarantees/consumers/README.md#match-all-17-clients-to-two-builds-of-each-package) across all 17 profiles. For example, the check catches a Java client and a Kotlin client using different builds of the same Maven package.\n",
+          "current": "Rechecking the borrowing and transfer examples exposed a difference between building and using an npm package. Changing the Node patch version changed the runtime identity. CI now pins Node for those publication checks, and the examples report which tools differ. Consumers can still use the installed packages without matching the builder’s Node patch version.\n\nYou can [replay the review](../integrations/guarantees/consumers/reviews/8317eb3/README.md#replay-the-records) with Node.js. For example, the replay checks that the browser worker used the same components as the Node.js client and rejected the same invalid intervals.\n\nThe Perl client initially expected a compiled adapter. The packages included its source instead. After we corrected the installer, all eight packages worked on four Perl configurations without rebuilding the packages.\n\nYou can now [match installed packages to their build reports](../integrations/guarantees/consumers/README.md#match-all-17-clients-to-two-builds-of-each-package) across all 17 profiles. For example, the check catches a Java client and a Kotlin client using different builds of the same Maven package.\n",
           "previous": "For npm, you can [compare two clean builds](../integrations/guarantees/consumers/README.md#check-two-clean-builds-before-installing) and install the archives they produced. That lets you test the same files you reviewed without rebuilding them during installation.\n",
-          "start": 27289
+          "start": 26657
         },
         {
-          "current": "### Faster builds in Docker or Nix\n\nBy default, Lean Bridge uses Docker when its daemon is running. Otherwise, it uses [native Nix on x86-64 Linux](lean/setup.md#select-the-build-backend). `lean-bridge publish` builds a package twice from clean checkouts, compares every file, and refuses packages built with locally installed tools.\n\nThe first build still compiles part of the toolchain. An npm package with tasks took about 18 minutes on two cores. We’re testing whether downloading prebuilt tools can shorten that wait. We also need to rebuild the demo gallery’s packages in Docker or Nix.\n\n",
+          "current": "### Faster builds in Docker or Nix\n\nBy default, Lean Bridge uses Docker when its daemon is running. Otherwise, it uses [native Nix on x86-64 Linux](lean/setup.md#select-the-build-backend). `lean-bridge publish` builds a package twice from clean checkouts, compares every file, and refuses packages built with locally installed tools.\n\nThe first build still compiles part of the toolchain. An npm package with tasks took about 18 minutes on two cores. We’re testing whether downloading prebuilt tools can shorten that wait.\n\nWe still need to rebuild the gallery’s packages in Docker or Nix. The host supplies the browser runtime separately. The gallery build now checks that the installed loader and Wasm match the files prepared for the current Lean version and patches. Before publishing, we’ll also compare the package names and signatures in the examples with the installed declarations.\n\n",
           "previous": "",
           "start": 28367
         },
         {
           "current": "",
           "previous": "### Reproducible builds\n\nThe release work extends the locked Nix build to more package formats. The planned default will run the pinned build in Docker or use native Nix when Docker is unavailable. A local host build will require an explicit choice. The release check will require independent reproduction of the isolated build, not just a matching label on a receipt.\n\n",
-          "start": 29481
+          "start": 29779
         }
       ],
       "path": "docs/roadmap.md",
@@ -7850,7 +7941,7 @@
       "previousSha256": "c716d6c19ceb224ed3e9cca92863b0d4cb98ff0d974b844424e18b367cb91d3c"
     },
     {
-      "currentSha256": "7c5e7a5ddaf1d5859e21f1f318009922dae09fb6ce38461e23e9ff60f162213e",
+      "currentSha256": "f4858b731554e018ee67826061e7a208a1d2a19c4281680897bd9c66559d5616",
       "edits": [
         {
           "current": "import { checkKeys } from '../integrations/l4yaml/check-keys.mjs';\n",
@@ -7858,9 +7949,19 @@
           "start": 394
         },
         {
+          "current": "\t\tassert(!await page.locator('.hero-quote').isVisible());\n",
+          "previous": "",
+          "start": 3902
+        },
+        {
+          "current": "\t\tconst caption = page.locator('.hero-quote summary');\n\t\tconst steps = page.locator('.home-steps');\n\t\tconst top = () => steps.evaluate(node => node.getBoundingClientRect().top + globalThis.scrollY);\n\t\tconst before = await top();\n\t\tawait caption.click();\n\t\tassert(await page.locator('.hero-quote p').isVisible());\n\t\tassert.equal(await top(), before);\n\t\tawait caption.click();\n\t\tassert.match(await page.locator('.value-example').innerText(), /callNat\\(1n << 100n/u);\n",
+          "previous": "",
+          "start": 4788
+        },
+        {
           "current": "\t\t\tconst moduleUrl = url('/assets/constraints/lean-yaml-pilot/runtime/lean-yaml-pilot.mjs');\n\t\t\tawait checkKeys(input => lab.evaluate(async ({ path, text }) => {\n\t\t\t\tconst { normalize } = await import(path);\n\t\t\t\treturn normalize(text);\n\t\t\t}, { path: moduleUrl, text: input }));\n",
           "previous": "",
-          "start": 15790
+          "start": 16313
         }
       ],
       "path": "site-smgen/check.mjs",
@@ -7933,6 +8034,18 @@
       "previousSha256": "e9a1b8a74288bab610168b19bd935f65e9c483daef53ab122b82383a17ec8436"
     },
     {
+      "currentSha256": "94afa2ee2374574287b7245ee816a6bd68e02f3efd6c8b4928b7ca1203422ee5",
+      "edits": [
+        {
+          "current": "const hero = figure.closest('.home-hero');\n",
+          "previous": "const hero = figure.parentElement;\n",
+          "start": 143
+        }
+      ],
+      "path": "site-smgen/hero.mjs",
+      "previousSha256": "bf4d3f3d2e57ea36632546f4a8d28fad5bcd7d8303846e98fbae6c016c6cf813"
+    },
+    {
       "currentSha256": "848508ebbee576ab244cfcfa3c2b973402861d7ca7f21d67eb252b7456b0fb59",
       "edits": [
         {
@@ -7945,12 +8058,27 @@
       "previousSha256": "b9ad3d970ff737b4f07a6896b281470cd289db6c1062e65f217c6107147bc78d"
     },
     {
-      "currentSha256": "f81378a5adbfa70d6e83d5a73183a5db778ed92d1410eed06dbe05e2b2a0cce7",
+      "currentSha256": "6d36d6beb354a4bfd8d8e56b19882051b10deda41aa960a584c1d04f12c2a2b2",
       "edits": [
+        {
+          "current": "<div class=\"hero-art\">\n",
+          "previous": "",
+          "start": 3155
+        },
+        {
+          "current": "<details class=\"hero-quote\">\n<summary><q>How can the net amount of entropy of the universe be massively decreased?</q><span class=\"hero-quote-source\">Isaac Asimov, <cite>“The Last Question”</cite></span></summary>\n<p>There is now sufficient data for a meaningful answer.</p>\n</details>\n</div>\n",
+          "previous": "",
+          "start": 3295
+        },
         {
           "current": "<p>By default every build runs a pinned Nix toolchain, in Docker or natively, which fixes the sources, compilers, and build flags. Before <code>lean-bridge publish</code> uploads a package, it builds the package twice from clean checkouts and compares every file byte-for-byte. It refuses packages built with locally installed tools. Lean Bridge’s own releases are checked the same way, and every build writes a receipt that lists each archive with its hash.</p>\n<p class=\"concept-links\"><a href=\"<?= $url('/docs/lean/setup/') ?>#select-the-build-backend\">Choose Docker or Nix →</a><a href=\"<?= $url('/docs/publish/local-handoff/') ?>#reproduce-the-package\">Reproduce a package →</a><a href=\"<?= $url('/docs/consume/receive-package/') ?>#verify-a-local-package-set\">Verify a receipt →</a></p>\n",
           "previous": "<p>Nix pins the sources, compilers, and build flags. Lean Bridge builds its own releases twice from clean sources and compares the archives byte-for-byte before anything is published. For your own library, <a href=\"<?= $url('/docs/lean/setup/') ?>\">the build tools depend on the target</a>. For every language, the build writes a receipt that lists each archive with its hash.</p>\n<p class=\"concept-links\"><a href=\"<?= $url('/docs/lean/setup/') ?>#select-the-build-backend\">Select the Nix build engine →</a><a href=\"<?= $url('/docs/publish/local-handoff/') ?>#reproduce-the-package\">Reproduce a package →</a><a href=\"<?= $url('/docs/consume/receive-package/') ?>#verify-a-local-package-set\">Verify a receipt →</a></p>\n",
-          "start": 5755
+          "start": 6071
+        },
+        {
+          "current": "<section class=\"home-evidence value-example\" aria-labelledby=\"values-title\">\n<div>\n<h2 id=\"values-title\">Values are marshaled, not serialized</h2>\n<p>JSON can’t represent a JavaScript function or a <code>bigint</code>. Lean Bridge generates code that converts arguments and results between your language and Lean. This conversion is called marshaling.</p>\n<p>Here, <code>callNat</code> receives a 31-digit integer and a JavaScript function. Lean calls the function while <code>callNat</code> runs, and JavaScript gets the exact sum back. If the function throws, the caller receives that exception.</p>\n<p>The same converters keep every digit of a <code>Nat</code>, embedded NUL characters in a string, and the bytes of a <code>ByteArray</code>. Each crossing copies the data, so a change you make afterward does not reach Lean. A function that Lean returns stays in Lean, and you call it until you dispose of it.</p>\n<p class=\"concept-links\"><a href=\"<?= $url('/docs/reference/types/') ?>#generated-host-types\">How each type converts →</a><a href=\"<?= $url('/docs/consume/javascript-typescript/') ?>#values-and-cleanup\">Pass and return functions →</a><a href=\"<?= $url('/docs/concepts/ownership/') ?>\">Release what Lean returns →</a></p>\n</div>\n<figure><figcaption>Lean</figcaption><pre><code>def callNat (value : Nat)\n    <strong>(callback : Nat → Nat)</strong> :\n    Nat :=\n  callback value</code></pre></figure>\n<figure><figcaption>JavaScript</figcaption><pre><code>callNat(1n &lt;&lt; 100n,\n  value =&gt; value + 1n)\n<strong>// Returns (1n &lt;&lt; 100n) + 1n.\n// Lean called the function.</strong>\n\nJSON.stringify(1n &lt;&lt; 100n)\n<strong class=\"rejected\">// Throws a TypeError</strong>\nJSON.stringify(\n  value =&gt; value + 1n)\n<strong class=\"rejected\">// Returns undefined</strong></code></pre></figure>\n</section>\n",
+          "previous": "",
+          "start": 10338
         }
       ],
       "path": "site-smgen/templates/gallery.php",
@@ -7972,6 +8100,23 @@
       ],
       "path": "site/app/demos/package-page.css",
       "previousSha256": "8f1678a0a602a1333b5a28014bf33e1411712e7caf5d85d11028164d4852250f"
+    },
+    {
+      "currentSha256": "64220941aba801c8502f05974f75178317ead2c5147f81be65b805c967c7f278",
+      "edits": [
+        {
+          "current": "/* The caption under the model: a closed disclosure whose answer appears below it. It shows\n   only where the model does. */\n.hero-art { display: none; }\n@media (min-width: 1040px) { .hero-art { display: grid; gap: 4px; } }\n.hero-quote { position: relative; justify-self: center; max-width: 34rem; text-align: center; font-size: .95rem; line-height: 1.45; color: var(--muted); }\n.hero-quote summary { display: inline-flex; flex-direction: column; align-items: center; gap: 1px; padding: 3px 8px; border-radius: 4px; list-style: none; cursor: pointer; }\n.hero-quote summary::-webkit-details-marker { display: none; }\n.hero-quote summary:hover q { color: var(--ink); }\n.hero-quote summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }\n.hero-quote q { font-style: italic; text-wrap: balance; transition: color .2s; }\n.hero-quote-source { font-size: .8rem; letter-spacing: .02em; opacity: .8; }\n.hero-quote cite { font-style: normal; }\n/* The answer sits below the caption outside the layout, so opening it moves neither the model nor the page. */\n.hero-quote p { position: absolute; top: 100%; left: 50%; width: max-content; max-width: min(34rem, 90vw); margin: 6px 0 0; transform: translateX(-50%); font-style: italic; color: var(--ink); }\n.hero-quote[open] p { animation: hero-answer 1.6s ease-out both; }\n@keyframes hero-answer { from { opacity: 0; } to { opacity: 1; } }\n@media (prefers-reduced-motion: reduce) { .hero-quote[open] p { animation: none; } .hero-quote q { transition: none; } }\n.home-hero h1 { max-width: 880px; margin-bottom: 32px; font-size: clamp(2.1rem, 3.9vw, 3.4rem); line-height: 1.08; text-wrap: balance; }\n.home-hero .lede { margin-bottom: 32px; }\n",
+          "previous": ".home-hero h1 { max-width: 880px; margin-bottom: 20px; font-size: clamp(2.1rem, 3.9vw, 3.4rem); line-height: 1.08; text-wrap: balance; }\n.home-hero .lede { margin-bottom: 20px; }\n",
+          "start": 10241
+        },
+        {
+          "current": ".hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 40px; }\n",
+          "previous": ".hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 26px; }\n",
+          "start": 12537
+        }
+      ],
+      "path": "site/app/styles.css",
+      "previousSha256": "000d1496258f31678e437afe5c709beb388deb69430e20f58315ad8c71a55fa6"
     },
     {
       "currentSha256": "747b671ae3f4d5b66eacae6e78079503967e07e84d7e295dd2896ca48ad5451d",
@@ -7996,6 +8141,28 @@
       "previousSha256": "944892b3993fe6c9a6dfcff0e05071f4d519b722111716374342cfce7697a7ba"
     },
     {
+      "currentSha256": "ab8fa460fbe04d7422bcd4d9003b5ff11ea56fbb44a85823e5cfab04a5849a71",
+      "edits": [
+        {
+          "current": "\t// These labs are revealed by JavaScript. All surrounding prose must still match.\n",
+          "previous": "\t// Only the interactive form needs JavaScript. Compare all remaining visible text.\n",
+          "start": 9931
+        },
+        {
+          "current": "\tconst labSelector = {\n\t\t\"verified-data\": \"main article form.constraint-lab\"\n\t\t, adoption: \"main article section.yaml-lab\"\n\t}[guide.id];\n\tif(labSelector)\n",
+          "previous": "\tif(guide.id === \"verified-data\")\n",
+          "start": 10036
+        },
+        {
+          "current": "\t\tconst lab = page.locator(labSelector);\n\t\tawait lab.waitFor({ state: \"visible\" });\n\t\tassert.equal(await noScript.locator(labSelector).getAttribute(\"hidden\"), \"\");\n\t\tassert.equal(await noScript.locator(labSelector).isVisible(), false);\n",
+          "previous": "\t\tconst lab = page.locator(\"main article form.constraint-lab\");\n\t\tassert.equal(await lab.isVisible(), true);\n\t\tassert.equal(await noScript.locator(\"main article form.constraint-lab\").getAttribute(\"hidden\"), \"\");\n",
+          "start": 10193
+        }
+      ],
+      "path": "site/docs-browser-check.mjs",
+      "previousSha256": "5e2b7a428110e30ef1c76d092cea27cf1e13b63add7930b6d2b413a4ec15160e"
+    },
+    {
       "currentSha256": "e0d0afd04a99f3c1fb92fd5461b37ec54a4d07005aee7ccb04baa816bffe448f",
       "edits": [
         {
@@ -8006,6 +8173,30 @@
       ],
       "path": "site/reference/cli.md",
       "previousSha256": "5821d0fbfc846a1d4fccda6a284fd649972b356f486537dbf6d85403f8a3acf4"
+    },
+    {
+      "currentSha256": "ce2ef859acde6ae2a528c928d2b53a6e29dbf1c8a76e04923bc2df538774e9f3",
+      "edits": [
+        {
+          "current": "\t\t\tawait page.locator(\"#schedule .schedule-step.cycle\").filter({ hasText: \"React release\" }).waitFor();\n",
+          "previous": "",
+          "start": 5594
+        }
+      ],
+      "path": "site/workbench-browser-check.mjs",
+      "previousSha256": "ab1c8cbe237b1b5d9381bdf7c9e566ebd9325cf588ebb6c64d143cd5e9df6802"
+    },
+    {
+      "currentSha256": "8172ca63d5f657ea2f8652c899a4e4ca3fc050adc5ccec50323ff0ce3a7cb292",
+      "edits": [
+        {
+          "current": "\t\t// The runtime is ready before the asynchronous dependency analysis finishes.\n\t\t, \"lean-topological-sort\": [\"#schedule .schedule-step\", \".\"]\n",
+          "previous": "",
+          "start": 572
+        }
+      ],
+      "path": "site/workbench-readiness.mjs",
+      "previousSha256": "bdc89d3579e6a4ab1d648848ec43460e41d0263a1a9102d0841e74dc870e517f"
     },
     {
       "currentSha256": "aff17f9c000a2f91727ec5861cf71622d655934de58d0f92058c7b48279d47fe",
@@ -11580,6 +11771,40 @@
       ],
       "path": "tests/helpers/optional-parameter-installed-contract.mjs",
       "previousSha256": "61d2138d6eb4557ea3c0b5bcbfb907975f1881ad7e45e0adc2baaebec0a77de5"
+    },
+    {
+      "currentSha256": "e8e6f2c64fdf245cedaaa302136662a400e2b384d86bdffc9e2b10b6532fd4d2",
+      "edits": [
+        {
+          "current": "test(\"optional matrix lists every bad report without issuing a partial receipt\", async () => {\n\tconst inputs = records();\n\tconst paths = [...inputs.keys()];\n\tconst [missing, empty, malformed] = [paths[0], paths[1], paths.at(-1)];\n\tinputs.delete(missing);\n\tinputs.set(empty, Buffer.alloc(0));\n\tinputs.set(malformed, Buffer.from(\"{\"));\n\tawait assert.rejects(build(inputs), error => {\n\t\tassert.ok(error instanceof AggregateError);\n\t\tassert.equal(error.errors.length, 3);\n\t\tfor(const path of [missing, empty, malformed]) assert.ok(error.message.includes(path));\n\t\tassert.match(error.message, /empty report; check the producer job/u);\n\t\treturn true;\n\t});\n});\n\n",
+          "previous": "",
+          "start": 10475
+        }
+      ],
+      "path": "tests/helpers/optional-parameter-matrix-receipt-tests.mjs",
+      "previousSha256": "5018fe9c315e3f43a18d1d24cee21e75205160e6d587070cd93c78f5f2cfea20"
+    },
+    {
+      "currentSha256": "7a58d0e52d7e08cbac640f9face8ab60f2e758da4df59e01330af4fa5757f687",
+      "edits": [
+        {
+          "current": "\tconst run = identity(options), records = [], results = [], failures = [];\n",
+          "previous": "\tconst run = identity(options), records = [], results = [];\n",
+          "start": 3519
+        },
+        {
+          "current": "\t\t\tlet bytes, result;\n\t\t\ttry\n\t\t\t{\n\t\t\t\tbytes = await read(path);\n\t\t\t\tassert.ok(Buffer.isBuffer(bytes));\n\t\t\t\tassert.ok(bytes.length, \"empty report; check the producer job\");\n\t\t\t\tresult = JSON.parse(bytes);\n\t\t\t\tassert.equal(bytes.toString(), canonicalJson(result), \"noncanonical report\");\n\t\t\t\texactResult(result, lane, route, run.producerCommit);\n\t\t\t}\n\t\t\tcatch(error)\n\t\t\t{\n\t\t\t\tfailures.push(new Error(`${path}: ${error.message}`, { cause: error }));\n\t\t\t\tcontinue;\n\t\t\t}\n",
+          "previous": "\t\t\tconst bytes = await read(path);\n\t\t\tassert.ok(Buffer.isBuffer(bytes));\n\t\t\tconst result = JSON.parse(bytes);\n\t\t\tassert.equal(bytes.toString(), canonicalJson(result), path);\n\t\t\texactResult(result, lane, route, run.producerCommit);\n",
+          "start": 3792
+        },
+        {
+          "current": "\tif(failures.length)\n\t\tthrow new AggregateError(failures, \"Invalid optional-parameter reports:\\n\"\n\t\t\t+ failures.map(error => error.message).join(\"\\n\"));\n",
+          "previous": "",
+          "start": 4509
+        }
+      ],
+      "path": "tests/helpers/optional-parameter-matrix-receipt.mjs",
+      "previousSha256": "f73b431458575712f4a9f21793717e87e85ca2b3bf2529020b6a497a9712e91a"
     },
     {
       "currentSha256": "93424598749f284ec1ac01bcf1fd3839b268acb794be5fd1ae0a8da45e8f5f4b",
