@@ -1,6 +1,7 @@
 /**
  * Compare current acyclic builds with the original pre-graph implementation.
- * All predecessor modules come from unchanged, checksummed execution records.
+ * All predecessor modules come from checksummed execution records. One pin in the predecessor
+ * reader moves: its Lean patch set becomes the one of the runtime under test.
  *
  * @file
  */
@@ -10,7 +11,7 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { generateNativeCopiedGraphAdapters } from "../../src/backends/c/native-graph-adapters.mjs";
-import { readVerifiedPhpWasmCopiedComponent } from "../../src/build/php-wasm-copied-artifacts.mjs";
+import { phpWasmCopiedPins, readVerifiedPhpWasmCopiedComponent } from "../../src/build/php-wasm-copied-artifacts.mjs";
 import { recursiveCarrierAbi } from "./recursive-carriers.mjs";
 import { recursiveReviewedIr } from "./recursive-fixture.mjs";
 import { nativeRecursiveReviewedIr } from "./native-recursive-reviewed.mjs";
@@ -47,11 +48,27 @@ const digest = value => sha256(canonicalJson(value));
 const fixtures = { recursiveReviewedIr, nativeRecursiveReviewedIr, phpLinkedGraphIr };
 const hostPath = "src/backends/php/php-wasm-copied-host.mjs";
 const packagePath = "src/release/php-wasm-copied-package.mjs";
+const readerPath = "src/build/php-wasm-copied-artifacts.mjs";
 const changedPaths = [
 	"component/package/package.json", "runtime/package/host.mjs"
 	, "runtime/package/index.mjs"
 	, "runtime/package/package.json", "runtime/package/runtime-identity.json"
 ];
+
+/**
+ * Give the predecessor reader the Lean patch set of the runtime under test. The reader accepts only
+ * a runtime whose pins equal its own, and the patch set is the one pin that has moved since it was
+ * recorded. Every other byte stays as recorded.
+ *
+ * @param source - Authenticated predecessor reader source.
+ */
+export const withCurrentLeanPatchSet = source => {
+	const pins = [...source.matchAll(/^\t, patchSetSha256: "([a-f0-9]{64})"$/gmu)];
+	assert.equal(pins.length, 1, "The predecessor reader must pin one Lean patch set");
+	const [line, recorded] = pins[0];
+	assert.equal(source.split(recorded).length, 2, "The recorded patch set must appear once");
+	return source.replace(line, line.replace(recorded, phpWasmCopiedPins.patchSetSha256));
+};
 
 /** Load original source bytes only after authenticating both retained records. */
 export const phpWasmPreGraphSources = async () => {
@@ -150,10 +167,13 @@ export const comparePhpWasmPreGraphArtifacts = async options => {
 		await cp("notices", join(previousRoot, "notices"), { recursive: true });
 		await symlink(join(process.cwd(), "node_modules"), join(previousRoot, "node_modules"), "dir");
 		await saveLakeFile(previousRoot, "package.json", '{"type":"module"}\n');
-		for(const [path, item] of Object.entries(sources)) await saveLakeFile(previousRoot, path, item.source);
+		for(const [path, item] of Object.entries(sources))
+			await saveLakeFile(previousRoot, path, path === readerPath ? withCurrentLeanPatchSet(item.source) : item.source);
 		const load = path => import(pathToFileURL(join(previousRoot, path)).href);
 		const oldNative = await load("src/backends/c/native-graph-adapters.mjs");
-		const oldReader = await load("src/build/php-wasm-copied-artifacts.mjs");
+		const oldReader = await load(readerPath);
+		// With the patch set moved, the predecessor must pin exactly what the current reader pins.
+		assert.deepEqual(oldReader.phpWasmCopiedPins, phpWasmCopiedPins);
 		const oldPackage = await load(packagePath);
 		const native = [];
 		for(const [fixture, make] of Object.entries(fixtures))
