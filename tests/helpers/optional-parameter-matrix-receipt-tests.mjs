@@ -234,6 +234,22 @@ test("optional matrix receipt rejects absent, noncanonical and drifted reports",
 	await assert.rejects(build(drifted));
 });
 
+test("optional matrix lists every bad report without issuing a partial receipt", async () => {
+	const inputs = records();
+	const paths = [...inputs.keys()];
+	const [missing, empty, malformed] = [paths[0], paths[1], paths.at(-1)];
+	inputs.delete(missing);
+	inputs.set(empty, Buffer.alloc(0));
+	inputs.set(malformed, Buffer.from("{"));
+	await assert.rejects(build(inputs), error => {
+		assert.ok(error instanceof AggregateError);
+		assert.equal(error.errors.length, 3);
+		for(const path of [missing, empty, malformed]) assert.ok(error.message.includes(path));
+		assert.match(error.message, /empty report; check the producer job/u);
+		return true;
+	});
+});
+
 test("retained optional matrix receipts reject derived-field substitution", async () => {
 	const original = await build(records());
 	for(const mutate of [
