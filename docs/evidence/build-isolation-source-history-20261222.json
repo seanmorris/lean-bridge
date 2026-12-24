@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "c481d38aaae4e0836bdabb8ba464f1be06aab7a9",
+  "release": "c972c5710f220c95667d9432412b07a324e3c391",
   "schemaVersion": 1,
   "updates": [
     {
@@ -757,7 +757,7 @@
       "previousSha256": "5c1d4b65f82eb7b4cd8056fb8089131be26b3e8381744deef3564cdd35c24cc2"
     },
     {
-      "currentSha256": "d7502fdf83949a36393670d4353271ce67bb7b36cd3da54ca393801a368e99a1",
+      "currentSha256": "c7859340d58be90b936bb373fa71f1656b2a7e7f39affe1bf2b681e811a82230",
       "edits": [
         {
           "current": "import { access, mkdtemp, readFile, readdir, rm, writeFile } from \"node:fs/promises\";\nimport { tmpdir } from \"node:os\";\n",
@@ -770,19 +770,19 @@
           "start": 629
         },
         {
-          "current": "test(\"gallery preparation rejects a stale patch record, loader, or Wasm\", async t => {\n\tconst dir = await mkdtemp(resolve(tmpdir(), \"gallery-runtime-\"));\n\tt.after(() => rm(dir, { recursive: true, force: true }));\n\tconst { runtime } = JSON.parse(await readFile(resolve(repositoryRoot, \"poc/lean-link-spike/graph-lock.json\")));\n\tconst stamp = runtime.leanCommit + \"-\" + runtime.patchSetSha256 + \"-browser.sha256\";\n\tconst files = [\"main.mjs\", \"main.wasm\"];\n\tconst record = files.map(file => createHash(\"sha256\").update(file).digest(\"hex\") + \"  \" + file + \"\\n\").join(\"\");\n\tfor(const file of files) await writeFile(resolve(dir, file), file);\n\tawait writeFile(resolve(dir, \"old-browser.sha256\"), record);\n\tawait assert.rejects(checkGalleryRuntime(dir, dir), /prepare-runtime\\.sh/u);\n\tawait writeFile(resolve(dir, stamp), record);\n\tawait checkGalleryRuntime(dir, dir);\n\tfor(const file of files)\n\t{\n\t\tawait writeFile(resolve(dir, file), \"stale\");\n\t\tawait assert.rejects(checkGalleryRuntime(dir, dir), /Gallery runtime differs/u);\n\t\tawait writeFile(resolve(dir, file), file);\n\t}\n});\n\n",
+          "current": "test(\"gallery preparation rejects a stale patch record, loader, or Wasm\", async t => {\n\tconst dir = await mkdtemp(resolve(tmpdir(), \"gallery-runtime-\"));\n\tt.after(() => rm(dir, { recursive: true, force: true }));\n\tconst { runtime } = JSON.parse(await readFile(resolve(repositoryRoot, \"poc/lean-link-spike/graph-lock.json\")));\n\tconst stamp = runtime.leanCommit + \"-\" + runtime.patchSetSha256 + \"-browser.sha256\";\n\tconst files = [\"main.mjs\", \"main.wasm\"];\n\tconst record = files.map(file => createHash(\"sha256\").update(file).digest(\"hex\") + \"  \" + file + \"\\n\").join(\"\");\n\tfor(const file of files) await writeFile(resolve(dir, file), file);\n\tawait writeFile(resolve(dir, \"old-browser.sha256\"), record);\n\tawait assert.rejects(checkGalleryRuntime(dir, dir), /prepare-runtime\\.sh/u);\n\tawait writeFile(resolve(dir, stamp), record);\n\tawait checkGalleryRuntime(dir, dir);\n\tfor(const file of files)\n\t{\n\t\tawait writeFile(resolve(dir, file), \"stale\");\n\t\tawait assert.rejects(checkGalleryRuntime(dir, dir), /Gallery runtime differs/u);\n\t\tawait writeFile(resolve(dir, file), file);\n\t}\n});\n\ntest(\"the home page shows the backoff package's source, published files, and receipt\", async () => {\n\tconst html = await readFile(resolve(siteRoot, \"index.html\"), \"utf8\");\n\tconst info = JSON.parse(await readFile(resolve(siteRoot, \"lean-backoff/runtime/package-info.json\"), \"utf8\"));\n\tconst rows = html.replace(/\\s+/gu, \" \");\n\tfor(const file of [\"Backoff.lean\", \"lean-toolchain\", \"runtime/lean-backoff.mjs\", \"runtime/lean-backoff.wasm\"])\n\t{\n\t\tconst root = file.startsWith(\"runtime/\") ? siteRoot : sourceRoot;\n\t\tconst bytes = await readFile(resolve(root, \"lean-backoff\", file));\n\t\tconst digest = createHash(\"sha256\").update(bytes).digest(\"hex\");\n\t\tassert.equal(info.digests[\"lean-backoff/\" + file], digest);\n\t\tassert(rows.includes(file.split(\"/\").at(-1) + \" \" + digest.slice(0, 12) + \"…\"), file);\n\t}\n\tassert(rows.includes(\"package receipt \" + info.receipt.slice(0, 12) + \"…\"));\n});\n\n",
           "previous": "",
           "start": 10180
         },
         {
           "current": "\tconst bundled = (await readdir(resolve(siteRoot, \"shared\")))\n\t\t.filter(file => /^gallery-(?!card\\.mjs$).+\\.(?:wasm|mjs)$/u.test(file))\n\t\t.map(file => \"shared/\" + file).sort();\n\tassert.deepEqual(bundled, shared, \"Remove obsolete gallery runtimes after regeneration\");\n",
           "previous": "",
-          "start": 11750
+          "start": 12631
         },
         {
           "current": "\t\tconst config = JSON.parse(await readFile(resolve(sourceRoot, slug, \"lean-bridge.exports.json\"), \"utf8\"));\n\t\tassert.equal(info.name, config.targets.npm.name, slug);\n",
           "previous": "\t\tassert.equal(info.name, \"@lean-gallery/\" + slug.slice(5));\n",
-          "start": 12647
+          "start": 13528
         }
       ],
       "path": "demos/site.test.mjs",
@@ -1414,7 +1414,7 @@
       "previousSha256": "fda19ac0a6f3f1998ee4010fb4bf1dca114375392194a166b86aeae9cb1cb9cc"
     },
     {
-      "currentSha256": "dfbe73805238b87c39ccfbf8ac1593511fab1ea28e093353534f5e5d23b9cf7f",
+      "currentSha256": "b8702e987a3bf28c197277183f65a095ec34db503f6e2ba56b553536924bbb45",
       "edits": [
         {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
@@ -6627,6 +6627,11 @@
           "start": 75708510
         },
         {
+          "current": "          \"sha256\": \"e9f132044036a8a483035c5b6d2ddd3b4c4f54ff1a77dc120e0a273c5deb4986\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 75708675
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 75708835
@@ -6645,6 +6650,11 @@
           "current": "          \"sha256\": \"bf7944667db692f922668284ac9842879d722e5f44943263d8e6457c32ad4e9e\"\n",
           "previous": "          \"sha256\": \"f57e28d4ded903fc43b8357d5eb0b4173da1fd449a2b1a2ec05c3fe9ea3cf28c\"\n",
           "start": 75715384
+        },
+        {
+          "current": "          \"sha256\": \"e9f132044036a8a483035c5b6d2ddd3b4c4f54ff1a77dc120e0a273c5deb4986\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 75715549
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -6667,6 +6677,11 @@
           "start": 75722269
         },
         {
+          "current": "          \"sha256\": \"e9f132044036a8a483035c5b6d2ddd3b4c4f54ff1a77dc120e0a273c5deb4986\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 75722434
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 75722594
@@ -6685,6 +6700,11 @@
           "current": "          \"sha256\": \"bf7944667db692f922668284ac9842879d722e5f44943263d8e6457c32ad4e9e\"\n",
           "previous": "          \"sha256\": \"f57e28d4ded903fc43b8357d5eb0b4173da1fd449a2b1a2ec05c3fe9ea3cf28c\"\n",
           "start": 75729195
+        },
+        {
+          "current": "          \"sha256\": \"e9f132044036a8a483035c5b6d2ddd3b4c4f54ff1a77dc120e0a273c5deb4986\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 75729360
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -6752,9 +6772,19 @@
           "start": 89587072
         },
         {
+          "current": "          \"sha256\": \"e9f132044036a8a483035c5b6d2ddd3b4c4f54ff1a77dc120e0a273c5deb4986\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 89623331
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 89623491
+        },
+        {
+          "current": "          \"sha256\": \"e9f132044036a8a483035c5b6d2ddd3b4c4f54ff1a77dc120e0a273c5deb4986\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 89629686
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -6762,9 +6792,19 @@
           "start": 89629846
         },
         {
+          "current": "          \"sha256\": \"e9f132044036a8a483035c5b6d2ddd3b4c4f54ff1a77dc120e0a273c5deb4986\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 89636235
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 89636395
+        },
+        {
+          "current": "          \"sha256\": \"e9f132044036a8a483035c5b6d2ddd3b4c4f54ff1a77dc120e0a273c5deb4986\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 89643059
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -6772,9 +6812,19 @@
           "start": 89643219
         },
         {
+          "current": "          \"sha256\": \"e9f132044036a8a483035c5b6d2ddd3b4c4f54ff1a77dc120e0a273c5deb4986\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 89649857
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 89650017
+        },
+        {
+          "current": "          \"sha256\": \"e9f132044036a8a483035c5b6d2ddd3b4c4f54ff1a77dc120e0a273c5deb4986\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 89655974
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -6782,9 +6832,19 @@
           "start": 89656134
         },
         {
+          "current": "          \"sha256\": \"e9f132044036a8a483035c5b6d2ddd3b4c4f54ff1a77dc120e0a273c5deb4986\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 89662139
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 89662299
+        },
+        {
+          "current": "          \"sha256\": \"e9f132044036a8a483035c5b6d2ddd3b4c4f54ff1a77dc120e0a273c5deb4986\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 89668518
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -6792,9 +6852,19 @@
           "start": 89668678
         },
         {
+          "current": "          \"sha256\": \"e9f132044036a8a483035c5b6d2ddd3b4c4f54ff1a77dc120e0a273c5deb4986\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 89697544
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 89697704
+        },
+        {
+          "current": "          \"sha256\": \"e9f132044036a8a483035c5b6d2ddd3b4c4f54ff1a77dc120e0a273c5deb4986\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 89704486
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -6802,9 +6872,19 @@
           "start": 89704646
         },
         {
+          "current": "          \"sha256\": \"e9f132044036a8a483035c5b6d2ddd3b4c4f54ff1a77dc120e0a273c5deb4986\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 89711603
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 89711763
+        },
+        {
+          "current": "          \"sha256\": \"e9f132044036a8a483035c5b6d2ddd3b4c4f54ff1a77dc120e0a273c5deb4986\"\n",
+          "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
+          "start": 89718321
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -7837,6 +7917,48 @@
       "previousSha256": "e57495e301197a62dfdf89a7027b42809b94cb1eab586ba91315d1f91c69a3e8"
     },
     {
+      "currentSha256": "dd75a7c00501a8417132255d2aa2b8e282b55c172acf4b8564d589761cae7647",
+      "edits": [
+        {
+          "current": "",
+          "previous": "\t, 'gallery-DonJjU9Y.wasm'\n\t, 'gallery-r0oKQeDh.mjs'\n",
+          "start": 879
+        },
+        {
+          "current": "/**\n * Allow only the hashed loader and Wasm named by every package in this build.\n *\n * @param demoRoot - Directory containing the demo projects.\n */\nexport async function readGalleryRuntime(demoRoot)\n{\n\tlet pair;\n\tfor(const { slug, runtimeKind } of demos)\n\t{\n\t\tif(runtimeKind !== 'package') continue;\n\t\tconst { digests } = JSON.parse(await readFile(resolve(demoRoot, slug, 'runtime/package-info.json'), 'utf8'));\n\t\tconst paths = Object.keys(digests).filter(file => file.startsWith('shared/')).sort();\n\t\tif(paths.length !== 2 || paths.some(file => !/^shared\\/gallery-[\\w-]{8}\\.(?:mjs|wasm)$/u.test(file))\n\t\t\t|| !paths.some(file => file.endsWith('.mjs')) || !paths.some(file => file.endsWith('.wasm')))\n\t\t\tthrow new Error(`Invalid shared runtime for ${slug}`);\n\t\tpair ??= paths;\n\t\tif(paths.some((file, i) => file !== pair[i])) throw new Error(`Different shared runtime for ${slug}`);\n\t}\n\treturn pair ?? [];\n}\n\n",
+          "previous": "",
+          "start": 1400
+        },
+        {
+          "current": " * @param {string[]} [gallery] - Shared files selected by the package records.\n",
+          "previous": "",
+          "start": 2483
+        },
+        {
+          "current": "export function allowedDemoPath(localPath, gallery = [])\n",
+          "previous": "export function allowedDemoPath(localPath)\n",
+          "start": 2566
+        },
+        {
+          "current": "\tif(parts[0] === 'shared') return parts.length === 2 && (sharedFiles.has(parts[1]) || gallery.includes(localPath));\n",
+          "previous": "\tif(parts[0] === 'shared') return parts.length === 2 && sharedFiles.has(parts[1]);\n",
+          "start": 2870
+        },
+        {
+          "current": "\tconst gallery = await readGalleryRuntime(demoRoot);\n",
+          "previous": "",
+          "start": 9851
+        },
+        {
+          "current": "\t\t\t\tif(!allowedDemoPath(localPath, gallery)) return false;\n",
+          "previous": "\t\t\t\tif(!allowedDemoPath(localPath)) return false;\n",
+          "start": 12980
+        }
+      ],
+      "path": "scripts/build-demos-site.mjs",
+      "previousSha256": "d06c0a33d1d752c65c3052958d2e2860db17a93f4bde2b718230575f1e1dff05"
+    },
+    {
       "currentSha256": "5727dd25dacd64e6f334b45a3493c7e463a4ffda0bfba79e7b201a205fdf680f",
       "edits": [
         {
@@ -7869,6 +7991,18 @@
       ],
       "path": "scripts/core-contract-costs.json",
       "previousSha256": "6b9dbdcbf5ae7628d97b3f8d06bcfa7d08d772a76c9fd4f61021efb3cfb759d0"
+    },
+    {
+      "currentSha256": "e9f132044036a8a483035c5b6d2ddd3b4c4f54ff1a77dc120e0a273c5deb4986",
+      "edits": [
+        {
+          "current": "\tconst config = JSON.parse(await readFile(path.join(folder, 'lean-bridge.exports.json'), 'utf8'));\n\tassert.equal(info.name, config.targets.npm.name, demo.slug);\n",
+          "previous": "\tassert.equal(info.name, '@lean-gallery/' + demo.slug.slice(5));\n",
+          "start": 3472
+        }
+      ],
+      "path": "scripts/generate-reference-docs.mjs",
+      "previousSha256": "eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536"
     },
     {
       "currentSha256": "19ea48c620c0583da6ee1cd91c8de201e395ac57577354a369bef30abe66d39d",
@@ -8234,6 +8368,38 @@
       "previousSha256": "bf4d3f3d2e57ea36632546f4a8d28fad5bcd7d8303846e98fbae6c016c6cf813"
     },
     {
+      "currentSha256": "cbb5123e5d0aff0bde64f39552df7f727bc11bcbaeecf79615832c71e150c699",
+      "edits": [
+        {
+          "current": "import { allowedDemoPath, demoRedirect, readGalleryRuntime } from '../scripts/build-demos-site.mjs';\n",
+          "previous": "import { allowedDemoPath, demoRedirect } from '../scripts/build-demos-site.mjs';\n",
+          "start": 280
+        },
+        {
+          "current": "\tconst gallery = await readGalleryRuntime(source);\n",
+          "previous": "",
+          "start": 1334
+        },
+        {
+          "current": "\t\t\tif(!allowedDemoPath(name, gallery)) return false;\n",
+          "previous": "\t\t\tif(!allowedDemoPath(name)) return false;\n",
+          "start": 1499
+        },
+        {
+          "current": "\t\t\tassert.equal(facts.name, config.targets.npm.name, slug);\n",
+          "previous": "",
+          "start": 2638
+        },
+        {
+          "current": "\t\t\t\t, ...gallery\n",
+          "previous": "\t\t\t\t, 'shared/gallery-DonJjU9Y.wasm'\n\t\t\t\t, 'shared/gallery-r0oKQeDh.mjs'\n",
+          "start": 3211
+        }
+      ],
+      "path": "site-smgen/inventory.mjs",
+      "previousSha256": "86ed854f2a9576f404eecdf9909ced810df5c7b2718d4cfdc937214eb833fdfb"
+    },
+    {
       "currentSha256": "848508ebbee576ab244cfcfa3c2b973402861d7ca7f21d67eb252b7456b0fb59",
       "edits": [
         {
@@ -8307,6 +8473,23 @@
       "previousSha256": "000d1496258f31678e437afe5c709beb388deb69430e20f58315ad8c71a55fa6"
     },
     {
+      "currentSha256": "d8f61da728b431a6df632355f8f941aeb6f409ee66e095102868cb4c2ac9d06a",
+      "edits": [
+        {
+          "current": "\t, readGalleryRuntime, validateOutputDirectory\n",
+          "previous": "\t, validateOutputDirectory\n",
+          "start": 545
+        },
+        {
+          "current": "test('only the shared pair named by every gallery package can be published', async () => {\n\tconst scratch = await mkdtemp(path.join(tmpdir(), 'lean-gallery-runtime-'));\n\tconst pair = ['shared/gallery-A9_qw1-d.mjs', 'shared/gallery-7cK_g-2W.wasm'];\n\tconst record = files => JSON.stringify({ digests: Object.fromEntries(files.map(file => [file, 'a'.repeat(64)])) });\n\ttry\n\t{\n\t\tfor(const { slug } of demos)\n\t\t{\n\t\t\tconst dir = path.join(scratch, slug, 'runtime');\n\t\t\tawait mkdir(dir, { recursive: true });\n\t\t\tawait writeFile(path.join(dir, 'package-info.json'), record(pair));\n\t\t}\n\t\tconst selected = await readGalleryRuntime(scratch);\n\t\tfor(const file of pair) assert(allowedDemoPath(file, selected));\n\t\tassert(!allowedDemoPath('shared/gallery-00000000.mjs', selected));\n\t\tconst last = path.join(scratch, demos.at(-1).slug, 'runtime/package-info.json');\n\t\tfor(const invalid of [\n\t\t\t[pair[0]], [...pair, 'shared/extra.mjs'], [pair[0], 'shared/../secret.wasm']\n\t\t\t, [pair[0], 'shared/gallery-00000000.mjs']\n\t\t\t, [pair[0], 'shared/gallery-00000000.wasm']\n\t\t]){\n\t\t\tawait writeFile(last, record(invalid));\n\t\t\tawait assert.rejects(readGalleryRuntime(scratch), /shared runtime/u);\n\t\t}\n\t}\n\tfinally\n\t{\n\t\tawait rm(scratch, { recursive: true, force: true });\n\t}\n});\n\n",
+          "previous": "",
+          "start": 1554
+        }
+      ],
+      "path": "site/assembly.test.mjs",
+      "previousSha256": "94207e32e58cf721afe1d0ee63f82164668e42ef90ba4c474515f93021a55af4"
+    },
+    {
       "currentSha256": "747b671ae3f4d5b66eacae6e78079503967e07e84d7e295dd2896ca48ad5451d",
       "edits": [
         {
@@ -8327,6 +8510,28 @@
       ],
       "path": "site/content.test.mjs",
       "previousSha256": "944892b3993fe6c9a6dfcff0e05071f4d519b722111716374342cfce7697a7ba"
+    },
+    {
+      "currentSha256": "c0ad37441944462a5b6f573c05e1f151e41079d0493c8da944fe1e36e7a9c252",
+      "edits": [
+        {
+          "current": "import { allowedDemoPath, readGalleryRuntime } from \"../scripts/build-demos-site.mjs\";\n",
+          "previous": "import { allowedDemoPath } from \"../scripts/build-demos-site.mjs\";\n",
+          "start": 373
+        },
+        {
+          "current": "\t, async configureServer(server) {\n\t\tconst gallery = await readGalleryRuntime(resolve(repository, \"demos\"));\n",
+          "previous": "\t, configureServer(server) {\n",
+          "start": 869
+        },
+        {
+          "current": "\t\t\tif(allowedDemoPath(path, gallery)) target = resolve(repository, \"demos\", path);\n",
+          "previous": "\t\t\tif(allowedDemoPath(path)) target = resolve(repository, \"demos\", path);\n",
+          "start": 1868
+        }
+      ],
+      "path": "site/dev-assets.ts",
+      "previousSha256": "a214d3453bb5832a2126911e04900153a4ec9636b2fbb1b54dd75972bc005bc7"
     },
     {
       "currentSha256": "ab8fa460fbe04d7422bcd4d9003b5ff11ea56fbb44a85823e5cfab04a5849a71",
