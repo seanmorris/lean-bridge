@@ -293,9 +293,9 @@ Reassign 1,024 real pixel-art PNGs across virtual drives. Compare modulo placeme
 
 | Export / call parameters | Purpose |
 | --- | --- |
-| `library(arg0)` | Returns `Library`. |
-| `place(arg0)` | Returns `ReadonlyArray<Placement>`. |
-| `score(arg0, arg1)` | Returns `number`. |
+| `library(keys)` | Returns `Library`. |
+| `place(batch)` | Returns `ReadonlyArray<Placement>`. |
+| `score(key, id)` | Returns `number`. |
 | `close()` | Returns `boolean`. |
 | `withRecovery(operation, recovery)` | Returns `(...args: Args) => Result`. |
 
@@ -313,10 +313,10 @@ Launch a ball, pause the simulation, and scrub back through its recorded states.
 
 | Export / call parameters | Purpose |
 | --- | --- |
-| `create(arg0)` | Returns `Frame`. |
-| `edit(arg0, arg1, arg2)` | Returns `Frame`. |
-| `push(arg0, arg1)` | Returns `Frame`. |
-| `read(arg0, arg1)` | Returns `(Readonly<{ tag: "none" }> \| Readonly<{ tag: "some"; value: string }>)`. |
+| `create(capacity)` | Returns `Frame`. |
+| `edit(state, skip, capacity)` | Returns `Frame`. |
+| `push(state, value)` | Returns `Frame`. |
+| `read(state, age)` | Returns `(Readonly<{ tag: "none" }> \| Readonly<{ tag: "some"; value: string }>)`. |
 | `close()` | Returns `boolean`. |
 | `withRecovery(operation, recovery)` | Returns `(...args: Args) => Result`. |
 
@@ -334,9 +334,9 @@ Park the aircraft at compatible gates. Large jets need wide stands; internationa
 
 | Export / call parameters | Purpose |
 | --- | --- |
-| `check(arg0)` | Returns `(Readonly<{ ok: ReadonlyArray<Edge> }> \| Readonly<{ error: string }>)`. |
-| `graph(arg0)` | Returns `Graph`. |
-| `solve(arg0)` | Returns `(Readonly<{ ok: Answer }> \| Readonly<{ error: string }>)`. |
+| `check(p)` | Returns `(Readonly<{ ok: ReadonlyArray<Edge> }> \| Readonly<{ error: string }>)`. |
+| `graph(edges)` | Returns `Graph`. |
+| `solve(r)` | Returns `(Readonly<{ ok: Answer }> \| Readonly<{ error: string }>)`. |
 | `close()` | Returns `boolean`. |
 | `withRecovery(operation, recovery)` | Returns `(...args: Args) => Result`. |
 
@@ -407,11 +407,11 @@ Split a coupon across a cart, return part of a line, and retry the refund. Follo
 
 | Export / call parameters | Purpose |
 | --- | --- |
-| `allocateDiscount(arg0)` | Returns `(Readonly<{ ok: Allocation }> \| Readonly<{ error: string }>)`. |
-| `calculateRefund(arg0, arg1, arg2)` | Returns `(Readonly<{ ok: Refund }> \| Readonly<{ error: string }>)`. |
-| `prepare(arg0, arg1)` | Returns `(Readonly<{ ok: Checkout }> \| Readonly<{ error: string }>)`. |
-| `refundPrepared(arg0, arg1)` | Returns `(Readonly<{ ok: Refund }> \| Readonly<{ error: string }>)`. |
-| `validateAllocation(arg0, arg1)` | Returns `boolean`. |
+| `allocateDiscount(o)` | Returns `(Readonly<{ ok: Allocation }> \| Readonly<{ error: string }>)`. |
+| `calculateRefund(o, a, r)` | Returns `(Readonly<{ ok: Refund }> \| Readonly<{ error: string }>)`. |
+| `prepare(o, a)` | Returns `(Readonly<{ ok: Checkout }> \| Readonly<{ error: string }>)`. |
+| `refundPrepared(c, r)` | Returns `(Readonly<{ ok: Refund }> \| Readonly<{ error: string }>)`. |
+| `validateAllocation(o, a)` | Returns `boolean`. |
 | `close()` | Returns `boolean`. |
 | `withRecovery(operation, recovery)` | Returns `(...args: Args) => Result`. |
 
@@ -429,9 +429,9 @@ Can an editor publish during a freeze? Change the assigned roles and follow each
 
 | Export / call parameters | Purpose |
 | --- | --- |
-| `evaluate(arg0, arg1)` | Returns `(Readonly<{ ok: Decision }> \| Readonly<{ error: string }>)`. |
-| `prepare(arg0)` | Returns `(Readonly<{ ok: Prepared }> \| Readonly<{ error: string }>)`. |
-| `query(arg0, arg1)` | Returns `Decision`. |
+| `evaluate(p, action)` | Returns `(Readonly<{ ok: Decision }> \| Readonly<{ error: string }>)`. |
+| `prepare(p)` | Returns `(Readonly<{ ok: Prepared }> \| Readonly<{ error: string }>)`. |
+| `query(p, action)` | Returns `Decision`. |
 | `close()` | Returns `boolean`. |
 | `withRecovery(operation, recovery)` | Returns `(...args: Args) => Result`. |
 
