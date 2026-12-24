@@ -6,10 +6,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
-import { generateOwnedNativeValueAdapters } from "../../src/backends/native/owned-value-adapters.mjs";
-import { ownedAggregateLeaseSource } from "../../src/backends/native/owned-aggregate-leases.mjs";
-import { nativeAllocationGuardHeader } from "../../src/build/native-allocation-guard.mjs";
-import { phpWasmCopiedPins } from "../../src/build/php-wasm-copied-artifacts.mjs";
+import { moduleAtProducer } from "./producer-module.mjs";
 import { ownedWasm32Bindings, ownedWasm32Probe } from "./owned-wasm32-probes.mjs";
 
 export const ownedWasm32Commands = {
@@ -71,9 +68,16 @@ export const assertOwnedWasm32Ci = workflow => {
 /**
  * Regenerate layouts and C probes, then require the exact observed failure checks.
  *
- * @param record - New transport acceptance, not an installed package receipt.
+ * @param record - Retained September transport observations, not an installed package receipt.
  */
 export const assertOwnedWasm32Execution = async record => {
+	// Use the adapter and support files that emitted the archived C bytes.
+	// Never take the revision from the report or import its old verifier.
+	const producer = "4815b87d04ba4c217a17ca33e1bdff39f2e499ee";
+	const { generateOwnedNativeValueAdapters } = await moduleAtProducer(producer, "src/backends/native/owned-value-adapters.mjs");
+	const { ownedAggregateLeaseSource } = await moduleAtProducer(producer, "src/backends/native/owned-aggregate-leases.mjs");
+	const { nativeAllocationGuardHeader } = await moduleAtProducer(producer, "src/build/native-allocation-guard.mjs");
+	const { phpWasmCopiedPins } = await moduleAtProducer(producer, "src/build/php-wasm-copied-artifacts.mjs");
 	assert.deepEqual(record.scope, ownedWasm32Scope);
 	assert.equal(record.acceptance, "passed");
 	assert.deepEqual(Object.keys(record.runs).sort(), ["native", "wasm"]);

@@ -46,8 +46,9 @@ export const phpWasmSubtypeEntryReportInput = async () => {
  * @param route - Explicit ordinary or independently reviewed route.
  * @param input - Independently authored fixture, expected probe and drivers.
  * @param builds - Two original build records and retained C inputs, loaded by the caller.
+ * @param pins - Expected producer toolchain. New checks use the current compiler.
  */
-export const assertPhpWasmSubtypeEntryReport = (report, route, input, builds) => {
+export const assertPhpWasmSubtypeEntryReport = (report, route, input, builds, pins = phpWasmCopiedPins) => {
 	assert.ok(["ordinary", "reviewed"].includes(route));
 	closed(report, ["schemaVersion", "scope", "route", "source", "reproducible", "sourceRemovedBeforeInstallation", "receipt", "builds", "phpWasm", "observation"]);
 	assert.equal(report.schemaVersion, 1); assert.equal(report.scope, "separate-instrumented-probe"); assert.equal(report.route, route);
@@ -63,16 +64,16 @@ export const assertPhpWasmSubtypeEntryReport = (report, route, input, builds) =>
 	for(const [index, build] of builds.entries())
 	{
 		assert.deepEqual(report.builds[index], build.observation);
-		assertProbeBuild(build, route, input, receipt, component);
+		assertProbeBuild(build, route, input, receipt, component, pins);
 	}
 	assert.notEqual(builds[0].observation.compiled[0].originalPath, builds[1].observation.compiled[0].originalPath);
 	assert.notEqual(builds[0].observation.compiled[0].probePath, builds[1].observation.compiled[0].probePath);
 	for(const flag of phpWasmIsolationFlags) assert.equal(evidence[flag], true, flag);
 	assert.equal(component.schemaVersion, 1); assert.equal(component.profile, "php-wasm-copied-v1"); assert.equal(component.pointerBits, 32);
 	assert.equal(runtime.schemaVersion, 1); assert.equal(runtime.profile, "php-wasm-copied-v1"); assert.equal(runtime.pointerBits, 32);
-	assert.deepEqual(runtime.pins, phpWasmCopiedPins); assert.deepEqual(component.compiler, runtime.compiler);
-	assert.equal(component.compiler.emsdkCommit, phpWasmCopiedPins.emsdkCommit);
-	assert.ok(component.compiler.version.endsWith(` ${phpWasmCopiedPins.emscriptenVersion} (${phpWasmCopiedPins.emscriptenCommit})`));
+	assert.deepEqual(runtime.pins, pins); assert.deepEqual(component.compiler, runtime.compiler);
+	assert.equal(component.compiler.emsdkCommit, pins.emsdkCommit);
+	assert.ok(component.compiler.version.endsWith(` ${pins.emscriptenVersion} (${pins.emscriptenCommit})`));
 	assert.equal(component.runtimeIdentity, sha256(canonicalJson(runtime)));
 	const set = evidence.packageSet, { settings } = input.fixture, deployed = evidence.deployment;
 	assert.equal(set.schemaVersion, 1); assert.equal(set.kind, "lean-bridge-php-wasm-copied-package-set");
@@ -147,8 +148,9 @@ export const assertPhpWasmSubtypeEntryReport = (report, route, input, builds) =>
  * @param input - Independent fixture and probe contract.
  * @param receipt - Actual handoff receipt.
  * @param component - Installed component manifest.
+ * @param pins - Expected producer toolchain.
  */
-const assertProbeBuild = (build, route, input, receipt, component) => {
+const assertProbeBuild = (build, route, input, receipt, component, pins) => {
 	const { observation: observed, model, sourceProbe, commands, units } = build;
 	assert.deepEqual(sourceProbe, input.probe); assert.equal(observed.schemaVersion, 1); assert.equal(observed.scope, "separate-instrumented-probe");
 	assert.equal(model.schemaVersion, route === "reviewed" ? 3 : 2); assert.equal(model.pointerBits, 32);
@@ -210,7 +212,7 @@ const assertProbeBuild = (build, route, input, receipt, component) => {
 	assert.deepEqual(source.request.exports, route === "reviewed" ? selection.exports : [...fixture.exports, "Subtypes.unrestricted"]);
 	assert.deepEqual(source.request.modules, [fixture.module]); assert.deepEqual(source.request.exportModules, [fixture.module]);
 	assert.deepEqual(source.request.arities, []); assert.deepEqual(source.request.resources, []); assert.equal(source.request.profile, "native-library-v1");
-	assert.equal(source.leanCommit, phpWasmCopiedPins.leanCommit);
+	assert.equal(source.leanCommit, pins.leanCommit);
 	assert.deepEqual(source.modules.map(item => item.module), [fixture.module]); assert.deepEqual(source.modules[0].source, { ...source.modules[0].source, ...identity(input.probe.source) });
 };
 

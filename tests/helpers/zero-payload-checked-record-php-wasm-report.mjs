@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { phpWasmProducerPins } from "./php-wasm-producer-pins.mjs";
 import assert from "node:assert/strict";
 import { zeroPayloadPhpRoutes } from "./zero-payload-checked-record-php-fixture.mjs";
 import { execFileSync } from "node:child_process";
@@ -187,7 +188,7 @@ export const checkZeroPayloadPhpWasmReport = async (read, { route, producerCommi
 	assertPhpWasmRefinementPackage({ phpWasm: evidence
 		, packages: report.receipt.packages
 		, bindingIrSha256: model.bindingIrSha256, ...report.builds[0] }, fixture
-	, zeroPayloadBrowserName, text("build-0/ZeroPayloadCheckedRecords.lean"));
+	, zeroPayloadBrowserName, text("build-0/ZeroPayloadCheckedRecords.lean"), phpWasmProducerPins(original));
 	assert.deepEqual(component.sourceIdentity, model.sourceIdentity);
 	assert.equal(component.pointerBits, 32); assert.equal(runtime.pointerBits, 32);
 	assert.equal(component.bindingIrSha256, model.bindingIrSha256);

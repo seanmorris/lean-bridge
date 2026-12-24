@@ -66,6 +66,25 @@ gh workflow run consumer-matrix.yml --ref YOUR_BRANCH
 gh workflow run performance.yml --ref YOUR_BRANCH
 ```
 
+## Check a new PHP-Wasm report or replay an old one
+
+Use `--directory` for a new Fin, Subtype, or Subtype entry run. The checker
+requires the current compiler and runtime pins. An old package does not count
+as a new run, even if the same inputs still give the same answers.
+
+To repeat the checks on the October 10, 2026 reports, use the dated replay
+option. For example:
+
+```sh
+node scripts/check-php-wasm-subtype-reports.mjs \
+  --replay-20261010 docs/evidence/php-wasm-subtype-installed-20261010
+```
+
+The checker first matches each report to its original SHA-256 digest. It
+then checks both source routes with the compiler settings from that build.
+The direct Fin and instrumented Subtype entry checkers accept the same
+option for their own reports.
+
 ## Run the complete PHP-Wasm entry matrix
 
 The complete measurement workflow builds 30 ordinary/reviewed routes in 27

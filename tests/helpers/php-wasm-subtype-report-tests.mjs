@@ -10,13 +10,35 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
+import { phpWasmCopiedPins } from "../../src/build/php-wasm-copied-artifacts.mjs";
+import { phpWasmProducerPins, phpWasmReportPins, retainedPhpWasmPins } from "./php-wasm-producer-pins.mjs";
 import { hashBindingIr } from "../../src/binding-ir/canonical.mjs";
 import { saveLakeFile } from "./lake-workspace.mjs";
 import { assertPhpWasmSubtypeArchive, phpWasmSubtypeArchiveRoot } from "./php-wasm-subtype-archive.mjs";
-import { assertPhpWasmSubtypeReport } from "./php-wasm-subtype-report.mjs";
+import { assertPhpWasmRefinementPackage } from "./php-wasm-fin-direct-report.mjs";
+import { assertPhpWasmSubtypeReport, phpWasmSubtypeFixtureForRefinements } from "./php-wasm-subtype-report.mjs";
 import { phpWasmIsolationFlags } from "./type-corpus-php-wasm-evidence.mjs";
 
 const digest = "fcad1416ce70d9ee17c619b8333bc18997561d44af6e188bb80de17d839aff8b";
+
+test("PHP-Wasm reports use the selected producer, never the pins claimed by the report", async () => {
+	const { files, input } = await assertPhpWasmSubtypeArchive(digest);
+	const bytes = files.get("ordinary.json"), report = JSON.parse(bytes);
+	const source = "src/build/php-wasm-copied-artifacts.mjs";
+	const current = await readFile(source);
+	assert.deepEqual(phpWasmProducerPins(path => files.get("sources/" + path)), retainedPhpWasmPins);
+	assert.deepEqual(phpWasmProducerPins(() => current), phpWasmCopiedPins);
+	assert.throws(() => phpWasmProducerPins(() => current.toString().replace("leanCommit:", "phpCommit:")));
+	assert.throws(() => phpWasmReportPins("--replay-20261010", "subtype", "reviewed", bytes));
+	assert.throws(() => assertPhpWasmSubtypeReport(report, "ordinary-source", input),
+		{ actual: retainedPhpWasmPins, expected: phpWasmCopiedPins });
+	// Isolate the package check: the full observation would reject the stale
+	// runtime identity before comparing the producer's toolchain.
+	const fixture = phpWasmSubtypeFixtureForRefinements(input, report.refinements);
+	report.phpWasm.runtime.pins = phpWasmCopiedPins;
+	assert.throws(() => assertPhpWasmRefinementPackage(report, fixture, input.name, input.lean, retainedPhpWasmPins),
+		{ actual: phpWasmCopiedPins, expected: retainedPhpWasmPins });
+});
 
 test("installed PHP-Wasm Subtype originals retain both routes, 24 executions and the failed host-path attempt", async () => {
 	await assertPhpWasmSubtypeArchive(digest);
@@ -38,12 +60,12 @@ test("installed PHP-Wasm Subtype reports reject lost constructors, execution mod
 		const original = JSON.parse(files.get(name));
 		const rejects = mutate => {
 			const report = structuredClone(original); mutate(report);
-			assert.throws(() => assertPhpWasmSubtypeReport(report, route, input));
+			assert.throws(() => assertPhpWasmSubtypeReport(report, route, input, retainedPhpWasmPins));
 		};
 		for(const key of Object.keys(original)) rejects(report => { delete report[key]; });
 		rejects(report => { report.unknown = true; });
 		for(const badRoute of ["unknown", route === "ordinary-source" ? "reviewed-source" : "ordinary-source"])
-			assert.throws(() => assertPhpWasmSubtypeReport(original, badRoute, input));
+			assert.throws(() => assertPhpWasmSubtypeReport(original, badRoute, input, retainedPhpWasmPins));
 		for(const key of ["dispatch", "constructorDispatch"]) rejects(report => { report[key] = "measured"; });
 		for(const flag of ["reproducible", "sourceRemovedBeforeInstallation"]) rejects(report => { report[flag] = false; });
 		for(const flag of phpWasmIsolationFlags) rejects(report => { report.phpWasm[flag] = false; });
@@ -99,11 +121,12 @@ test("installed PHP-Wasm Subtype report CLI requires both routes and rejects tru
 	{
 		const result = cli(args); assert.equal(result.status, 1); assert.match(result.stderr, /Usage:/u);
 	}
-	const args = ["--directory", root];
+	const args = ["--replay-20261010", root];
 	assert.equal(cli(args).status, 1);
 	await cp(`${phpWasmSubtypeArchiveRoot}/ordinary.json`, join(root, "ordinary.json"));
 	assert.equal(cli(args).status, 1);
 	await cp(`${phpWasmSubtypeArchiveRoot}/reviewed.json`, join(root, "reviewed.json"));
+	assert.equal(cli(["--directory", root]).status, 1, "A retained pair cannot pass as a new build");
 	const passed = cli(args); assert.equal(passed.status, 0, passed.stderr); assert.match(passed.stdout, /all 24 executions, 2024 checks each/u);
 	const report = JSON.parse(await readFile(join(root, "reviewed.json"), "utf8"));
 	report.phpWasm.executions.pop(); await saveLakeFile(root, "reviewed.json", canonicalJson(report));

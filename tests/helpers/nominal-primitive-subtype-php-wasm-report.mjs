@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { phpWasmProducerPins } from "./php-wasm-producer-pins.mjs";
 import assert from "node:assert/strict";
 import { phpWasmPublicApi } from "./structural-subtype-php-generators.mjs";
 import { basename } from "node:path";
@@ -130,7 +131,7 @@ export const checkNominalPrimitiveSubtypePhpWasmReport = async (read, { route, m
 		, "unchangedDeployment"]);
 	const { component, runtime, packageSet: set, deployment } = evidence;
 	const fixture = { settings: nominalPrimitiveSubtypePhpWasmSettings, module: nominalPrimitiveSubtypeModule };
-	assertPhpWasmRefinementPackage({ phpWasm: evidence, packages: report.receipt.packages, ...report.builds[0] }, fixture, "nominalprimitivesubtypes", source.toString());
+	assertPhpWasmRefinementPackage({ phpWasm: evidence, packages: report.receipt.packages, ...report.builds[0] }, fixture, "nominalprimitivesubtypes", source.toString(), phpWasmProducerPins(original));
 	assert.deepEqual(component.sourceIdentity, model.sourceIdentity);
 	assert.equal(component.bindingIrSha256, model.bindingIrSha256); assert.equal(component.modelSha256, report.builds[0].modelSha256);
 	assert.deepEqual(component.exports.map(item => item.declaration).sort(), model.exports.map(item => "lean:" + item.name).sort());

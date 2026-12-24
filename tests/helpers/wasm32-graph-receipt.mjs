@@ -10,7 +10,8 @@ import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { validateElaboratedMetadata } from "../../src/analyze/elaborated-metadata.mjs";
 import { createElaboratedSemanticModel } from "../../src/analyze/semantic-model.mjs";
 import { generateNativeCopiedGraphAdapters } from "../../src/backends/c/native-graph-adapters.mjs";
-import { phpWasmCopiedPins, phpWasmCopiedProfile } from "../../src/build/php-wasm-copied-artifacts.mjs";
+import { phpWasmCopiedProfile } from "../../src/build/php-wasm-copied-artifacts.mjs";
+import { retainedPhpWasmPins } from "./php-wasm-producer-pins.mjs";
 import { recursiveCarrierAbi } from "./recursive-carriers.mjs";
 import { nativeRecursiveSource } from "./native-recursive-transport.mjs";
 import { recursiveReviewedIr } from "./recursive-fixture.mjs";
@@ -104,7 +105,7 @@ export const assertWasm32GraphEvidence = async record => {
 	assert.equal(report.files["Recursive.lean"], sha256(source));
 	assert.equal(report.request.metadata.modules[0].sourceSha256, sha256(source));
 	assert.equal(report.request.metadata.toolchain, "leanprover/lean4:v4.32.2");
-	assert.deepEqual(report.runtimeManifest.pins, phpWasmCopiedPins);
+	assert.deepEqual(report.runtimeManifest.pins, retainedPhpWasmPins);
 	assert.equal(report.runtimeManifest.pointerBits, 32); assert.equal(report.runtimeManifest.profile, phpWasmCopiedProfile);
 	assert.equal(report.compiler, report.runtimeManifest.compiler.version);
 	assert.equal(report.runtimeIdentity, sha256(canonicalJson(report.runtimeManifest)));

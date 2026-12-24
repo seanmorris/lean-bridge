@@ -8,7 +8,7 @@ import { readFile } from "node:fs/promises";
 import { basename } from "node:path";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { phpWasmRecursiveGenerators } from "./pre-owned-php-wasm-generators.mjs";
-import { phpWasmCopiedPins } from "../../src/build/php-wasm-copied-artifacts.mjs";
+import { retainedPhpWasmPins } from "./php-wasm-producer-pins.mjs";
 import { bundledBrickMath, brickMathSources } from "../../src/backends/php/brick-math.mjs";
 import { phpRecursiveCallableDocumentation } from "./php-recursive-callable-docs.mjs";
 import { jvmRecursiveMixedFixture } from "./jvm-recursive-callable-mixed.mjs";
@@ -55,7 +55,7 @@ export const assertPhpWasmRecursivePackages = async (report, mixed = false) => {
 	assert.equal(report.schemaVersion, 1); assert.equal(report.mixed, mixed);
 	assert.equal(report.compiledLean, true); assert.equal(report.installedPackage, true);
 	assert.equal(report.runtimeIdentity, sha256(canonicalJson(report.runtimeManifest)));
-	assert.deepEqual(report.runtimeManifest.pins, phpWasmCopiedPins); assert.equal(report.runtimeManifest.pointerBits, 32);
+	assert.deepEqual(report.runtimeManifest.pins, retainedPhpWasmPins); assert.equal(report.runtimeManifest.pointerBits, 32);
 	inventory(report.runtimeManifest.files);
 	assert.deepEqual(report.observations.map(run => [run.path, run.reviewed]), [["ordinary", false], ["reviewed", true]]);
 	const documentation = await phpRecursiveCallableDocumentation();

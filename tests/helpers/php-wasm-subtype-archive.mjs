@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { retainedPhpWasmPins } from "./php-wasm-producer-pins.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
@@ -93,7 +94,7 @@ export const assertPhpWasmSubtypeArchive = async (digest, read = readFile) => {
 	for(const [name, route] of [["ordinary.json", "ordinary-source"], ["reviewed.json", "reviewed-source"]])
 	{
 		assert.equal(verified.receipts[name], sha256(files.get(name)));
-		const report = json(name); assertPhpWasmSubtypeReport(report, route, input);
+		const report = json(name); assertPhpWasmSubtypeReport(report, route, input, retainedPhpWasmPins);
 		assert.equal(sha256(canonicalJson(report.phpWasm.runtime)), start.runtimeSha256);
 		assert.equal(report.phpWasm.component.sourceIdentity.extractorSha256, start.sources["src/analyze/NativeExports.lean"]);
 		assert.equal(report.phpWasm.nodeVersion, start.node);

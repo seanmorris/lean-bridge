@@ -144,12 +144,12 @@ test("entry runtime preparation refuses malformed arguments and existing output 
 test("paired report CLI checks an explicitly supplied original TAP before accepting any reports", async () => {
 	const command = "scripts/check-php-wasm-subtype-entry-reports.mjs";
 	const archive = "docs/evidence/php-wasm-subtype-entry-installed-20261010";
-	const args = [command, "--directory", join(archive, "r1"), "--tap", join(archive, "run/tap")];
+	const args = [command, "--replay-20261010", join(archive, "r1"), "--tap", join(archive, "run/tap")];
 	const accepted = spawnSync(process.execPath, args, { encoding: "utf8" });
 	assert.equal(accepted.status, 0, accepted.stderr); assert.equal(accepted.stderr, "");
 	for(const extra of [["--tap"], ["--tap", "--unknown"], ["--tap", join(archive, "run/start.json")], ["--tap", join(archive, "run/tap"), "--tap", join(archive, "run/tap")]])
 	{
-		const rejected = spawnSync(process.execPath, [command, "--directory", join(archive, "r1"), ...extra], { encoding: "utf8" });
+		const rejected = spawnSync(process.execPath, [command, "--replay-20261010", join(archive, "r1"), ...extra], { encoding: "utf8" });
 		assert.notEqual(rejected.status, 0); assert.equal(rejected.stdout, "");
 	}
 });

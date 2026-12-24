@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { phpWasmProducerPins } from "./php-wasm-producer-pins.mjs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { basename } from "node:path";
@@ -130,7 +131,7 @@ export const checkStructuralSubtypePhpWasmReport = async (read, { route, produce
 	assertPhpWasmRefinementPackage({ phpWasm: evidence
 		, packages: report.receipt.packages
 		, bindingIrSha256: model.bindingIrSha256
-		, ...report.builds[0] }, fixture, "structuralsubtypes", text("build-0/StructuralSubtypes.lean"));
+		, ...report.builds[0] }, fixture, "structuralsubtypes", text("build-0/StructuralSubtypes.lean"), phpWasmProducerPins(original));
 	assert.deepEqual(component.sourceIdentity, model.sourceIdentity);
 	assert.equal(component.pointerBits, 32); assert.equal(runtime.pointerBits, 32);
 	assert.equal(component.bindingIrSha256, model.bindingIrSha256); assert.equal(component.modelSha256, report.builds[0].modelSha256);

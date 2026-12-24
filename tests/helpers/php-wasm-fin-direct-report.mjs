@@ -92,8 +92,9 @@ const lockedInstall = (evidence, fixture) => {
  * @param archive - Parsed report from the installed producer.
  * @param route - Explicit ordinary-source or reviewed-source selection.
  * @param inputs - Independent original source and caller text for each fixture.
+ * @param pins - Expected producer toolchain. New checks use the current compiler.
  */
-export const assertPhpWasmDirectFinReport = (archive, route, inputs) => {
+export const assertPhpWasmDirectFinReport = (archive, route, inputs, pins = phpWasmCopiedPins) => {
 	assert.ok(["ordinary-source", "reviewed-source"].includes(route));
 	const reviewed = route === "reviewed-source";
 	closed(archive, ["schemaVersion", "reports"]); assert.equal(archive.schemaVersion, 1);
@@ -112,7 +113,7 @@ export const assertPhpWasmDirectFinReport = (archive, route, inputs) => {
 		assert.equal(row.label, `direct-fin-${row.fixture}`);
 		assert.deepEqual(row.fixtureSources, { leanSha256: sha256(lean), phpSha256: sha256(caller) });
 		assertPhpWasmRefinementObservation(row, fixture, caller, request, phpWasmDirectChecks[row.fixture], reviewed);
-		assertPhpWasmRefinementPackage(row, fixture, name, lean);
+		assertPhpWasmRefinementPackage(row, fixture, name, lean, pins);
 	}
 	return true;
 };
@@ -124,8 +125,9 @@ export const assertPhpWasmDirectFinReport = (archive, route, inputs) => {
  * @param fixture - Independent package settings and module selection.
  * @param name - Original component name.
  * @param lean - Complete independent Lean source.
+ * @param pins - Expected producer toolchain. New checks use the current compiler.
  */
-export const assertPhpWasmRefinementPackage = (row, fixture, name, lean) => {
+export const assertPhpWasmRefinementPackage = (row, fixture, name, lean, pins = phpWasmCopiedPins) => {
 	for(const field of ["bindingIrSha256", "modelSha256", "receiptSha256"]) hash(row[field]);
 	const { component, runtime, packageSet: set } = row.phpWasm, source = component.sourceIdentity;
 	assert.deepEqual(set.component, { id: `${name}@1.0.0`, name, version: "1.0.0" });
@@ -135,12 +137,12 @@ export const assertPhpWasmRefinementPackage = (row, fixture, name, lean) => {
 	assert.equal(set.componentIdentity, sha256(canonicalJson(component))); hash(set.loaderIdentity);
 	for(const manifest of [component, runtime])
 	{ assert.equal(manifest.schemaVersion, 1); assert.equal(manifest.profile, "php-wasm-copied-v1"); }
-	assert.deepEqual(runtime.pins, phpWasmCopiedPins);
+	assert.deepEqual(runtime.pins, pins);
 	assert.deepEqual(component.compiler, runtime.compiler);
-	assert.equal(component.compiler.emsdkCommit, phpWasmCopiedPins.emsdkCommit);
-	assert.ok(component.compiler.version.endsWith(` ${phpWasmCopiedPins.emscriptenVersion} (${phpWasmCopiedPins.emscriptenCommit})`));
+	assert.equal(component.compiler.emsdkCommit, pins.emsdkCommit);
+	assert.ok(component.compiler.version.endsWith(` ${pins.emscriptenVersion} (${pins.emscriptenCommit})`));
 	for(const field of ["headerSha256", "phpHeadersSha256", "adaptersSha256", "zendSha256", "metadataSha256"]) hash(component[field]);
-	assert.equal(source.leanCommit, phpWasmCopiedPins.leanCommit);
+	assert.equal(source.leanCommit, pins.leanCommit);
 	for(const field of ["leanCompilerSha256", "extractorSha256", "sourceTreeSha256"]) hash(source[field]);
 	assert.deepEqual(source.modules.map(item => item.module), [fixture.module]);
 	assert.equal(source.modules[0].source.sha256, sha256(lean));

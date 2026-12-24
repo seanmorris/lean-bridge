@@ -3,6 +3,7 @@
  *
  * @file
  */
+import { phpWasmProducerPins } from "./php-wasm-producer-pins.mjs";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { basename } from "node:path";
@@ -190,7 +191,7 @@ export const checkCheckedRecordValueIndexPhpWasmReport = async (read, { route, p
 	assertPhpWasmRefinementPackage({ phpWasm: evidence
 		, packages: report.receipt.packages
 		, bindingIrSha256: model.bindingIrSha256, ...report.builds[0] }, fixture
-	, checkedRecordValueIndexPackage, text("build-0/CheckedRecordValueIndices.lean"));
+	, checkedRecordValueIndexPackage, text("build-0/CheckedRecordValueIndices.lean"), phpWasmProducerPins(original));
 	assert.deepEqual(component.sourceIdentity, model.sourceIdentity);
 	assert.equal(component.pointerBits, 32); assert.equal(runtime.pointerBits, 32);
 	assert.equal(component.bindingIrSha256, model.bindingIrSha256);

@@ -9,6 +9,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
+import { phpWasmCopiedPins } from "../../src/build/php-wasm-copied-artifacts.mjs";
 import { hashBindingIr } from "../../src/binding-ir/canonical.mjs";
 import { compilerExportSelection } from "../../src/analyze/export-configuration.mjs";
 import { reviewedSourceSelection } from "../../src/analyze/reviewed-source.mjs";
@@ -97,8 +98,9 @@ export const phpWasmSubtypeReviewedSelection = (review, fixture, document = fixt
  * @param report - One original installed report.
  * @param route - Explicit ordinary-source or reviewed-source selection.
  * @param input - Independently composed source, caller and constructor decisions.
+ * @param pins - Expected producer toolchain. New checks use the current compiler.
  */
-export const assertPhpWasmSubtypeReport = (report, route, input) => {
+export const assertPhpWasmSubtypeReport = (report, route, input, pins = phpWasmCopiedPins) => {
 	assert.ok(["ordinary-source", "reviewed-source"].includes(route));
 	const reviewed = route === "reviewed-source", { name, lean, caller } = input;
 	const fixture = phpWasmSubtypeFixtureForRefinements(input, report.refinements);
@@ -124,6 +126,6 @@ export const assertPhpWasmSubtypeReport = (report, route, input) => {
 	assert.deepEqual(request.arities, []); assert.deepEqual(request.resources, []);
 	assert.deepEqual(request.modules, [fixture.module]); assert.deepEqual(request.exportModules, [fixture.module]);
 	assert.equal(request.profile, "native-library-v1");
-	assertPhpWasmRefinementPackage(report, fixture, name, lean);
+	assertPhpWasmRefinementPackage(report, fixture, name, lean, pins);
 	return true;
 };

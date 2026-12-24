@@ -9,7 +9,8 @@ import { validateElaboratedMetadata } from "../../src/analyze/elaborated-metadat
 import { createElaboratedSemanticModel } from "../../src/analyze/semantic-model.mjs";
 import { compileCopiedCGraphLayout } from "../../src/backends/c/copied-graph-layout.mjs";
 import { generateNativeCopiedGraphAdapters } from "../../src/backends/c/native-graph-adapters.mjs";
-import { phpWasmCopiedPins, phpWasmCopiedProfile } from "../../src/build/php-wasm-copied-artifacts.mjs";
+import { phpWasmCopiedProfile } from "../../src/build/php-wasm-copied-artifacts.mjs";
+import { retainedPhpWasmPins } from "./php-wasm-producer-pins.mjs";
 import { phpGraphConversionIr } from "./php-graph-conversion-fixture.mjs";
 import { recursiveCarrierAbi } from "./recursive-carriers.mjs";
 import { assertAdministrativeSourceUpdate } from "./test-registration-history.mjs";
@@ -123,7 +124,7 @@ export const assertPhpGraphZendEvidence = async record => {
 	assert.equal(transport.sourceSha256, sha256(adapter.source));
 	assert.equal(transport.files["recursive-graph-types.h"], sha256(adapter.typesHeader));
 	assert.equal(transport.files["recursive-graph.h"], sha256(adapter.header));
-	assert.deepEqual(transport.runtimeManifest.pins, phpWasmCopiedPins);
+	assert.deepEqual(transport.runtimeManifest.pins, retainedPhpWasmPins);
 	assert.equal(transport.runtimeManifest.pointerBits, 32);
 	assert.equal(transport.runtimeManifest.profile, phpWasmCopiedProfile);
 	assert.equal(transport.runtimeIdentity, sha256(canonicalJson(transport.runtimeManifest)));
