@@ -37,12 +37,6 @@ const text = result => Object.hasOwn(result, "ok") ? ["ok", result.ok] : ["error
 const typed = result => Object.hasOwn(result, "ok") ? ["ok", result.ok.map(neutral)] : ["error", result.error];
 const refusal = result => result.error;
 
-// This build multiplies where L4YAML calls Float.pow (stage.mjs, `tenToThe`), so a power of ten past
-// 10^22 can be one unit in the last place off. expected.json holds upstream's values. Each result that
-// differs is listed here with what this build returns. The test fails if the package stops returning
-// it, so the entry cannot outlive the adaptation.
-const adapted = [{ line: "j: 6.02e23", upstream: "4962930089146241889", thisBuild: "4962930089146241888" }];
-
 test("the wrapper carries its equality proofs, with nothing assumed", async () => {
 	const wrapper = String(await read("./Yaml.lean"));
 	for(const name of ["theorem run_eq", "theorem value_eq", "theorem scanAll_eq", "theorem parseText_eq"]) assert.ok(wrapper.includes(name), name);
@@ -53,7 +47,7 @@ test("the wrapper carries its equality proofs, with nothing assumed", async () =
 	assert.ok(!/\bsorry\b|\baxiom\b|\bunsafe\b|\bpartial\b|implemented_by|extern/u.test(wrapper));
 });
 
-test("the package returns what the original Lean functions returned for 24 documents, except one float", async () => {
+test("the package returns what the original Lean functions returned for 24 documents", async () => {
 	const expected = JSON.parse(await read("./expected.json"));
 	const inputs = [
 		...samples.flatMap(group => group.items.map(([, input]) => input))
@@ -63,20 +57,16 @@ test("the package returns what the original Lean functions returned for 24 docum
 	assert.deepEqual(expected.slice(0, inputs.length).map(row => row.input), inputs);
 	assert.equal(inputs.length, 21);
 	assert.equal(expected.length, 24);
-	let differing = 0;
+	// expected.json holds what unmodified L4YAML returned natively. Floats are compared by their bits.
 	for(const row of expected)
 	{
 		assert.deepEqual(text(normalize(row.input)), row.normalize, JSON.stringify(row.input));
 		assert.deepEqual(text(canonical(row.input)), row.canonical, JSON.stringify(row.input));
-		const known = adapted.filter(entry => row.input.split("\n").includes(entry.line));
-		const wanted = known.reduce((json, entry) => {
-			assert.equal(json.split(entry.upstream).length, 2, entry.line);
-			return json.replace(entry.upstream, entry.thisBuild);
-		}, JSON.stringify(row.parse));
-		assert.equal(JSON.stringify(typed(parse(row.input))), wanted, JSON.stringify(row.input));
-		differing += known.length;
+		assert.equal(JSON.stringify(typed(parse(row.input))), JSON.stringify(row.parse), JSON.stringify(row.input));
 	}
-	assert.equal(differing, adapted.length);
+	// A power of ten past 10^22, where multiplying instead of calling pow gives a different last bit.
+	const power = expected.find(row => row.input.split("\n").includes("j: 6.02e23"));
+	assert.ok(JSON.stringify(power.parse).includes('["j",{"float":"4962930089146241889"}]'));
 	assert.equal(expected.filter(row => row.parse[0] === "ok").length, 18);
 });
 

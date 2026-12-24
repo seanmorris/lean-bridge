@@ -76,22 +76,6 @@ function applyBackport(original)
 	return patched;
 }
 
-const tenToThe = `/-- Ten to an integer power without C's pow. A power up to 22 is exact, so its reciprocal is
-    the nearest double. Past 400 the result is already infinite or zero. -/
-def tenToThe (e : Int) : Float :=
-  match e with
-  | .ofNat n => if n > 400 then 1.0 / 0.0 else up n
-  | .negSucc n =>
-    if n ≥ 400 then 0.0
-    else if n < 308 then 1.0 / up (n + 1)
-    else 1.0 / up 308 / up (n + 1 - 308)
-where
-  up : Nat → Float
-    | 0 => 1.0
-    | n + 1 => up n * 10.0
-
-`;
-
 /**
  * The shared Wasm runtime provides Init, not the Lean compiler. Expand
  * L4YAML.Init's lemma synonym, omit documentation attributes, and leave
@@ -112,15 +96,6 @@ function browserSource(name, bytes)
 		text = text.replace("import Lean.Data.Json\n", "").replace("open Lean L4YAML", "open L4YAML")
 			.replaceAll(/, ToJson(?:, FromJson)?$/gmu, "")
 			.replace(/\/-- Manual .+?instance for .+?DumpConfig[^]*?(?=\/-! ## Private Helpers)/u, "");
-	}
-	if(name === "L4YAML.Schema.Schema")
-	{
-		// Float.pow calls C's pow, which the component audit does not let a package import.
-		// Scale by ten with multiplication and division instead. See the README for where the results differ.
-		const scaling = "signedMantissa * (Float.pow 10.0 (Float.ofInt exp))";
-		const anchor = "/-- Parse a float from a string.";
-		if(text.split(scaling).length !== 2 || text.split(anchor).length !== 2) throw new Error("Unexpected float scaling in " + name);
-		text = text.replace(scaling, "signedMantissa * tenToThe exp").replace(anchor, tenToThe + anchor);
 	}
 	if(/^import Lean|^\s*(?:@\[.*)?yaml_spec /mu.test(text))
 		throw new Error("Unrecognized compiler dependency in " + name);

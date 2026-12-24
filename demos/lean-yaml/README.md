@@ -26,11 +26,11 @@ This demo runs [L4YAML 0.6.0](https://github.com/nasa-jpl/L4YAML/tree/122064d0c8
 
 A block list can hold 2,046 items and a mapping 1,023 keys.
 
-The numbers come from measuring this build in Node 22.23.5, Chromium 151, Firefox 153, and WebKit 26.5:
+The limits were set from measurements of the package's second build, in Node 22.23.5, Chromium 151, Firefox 153, and WebKit 26.5. The package published here is the third build. It has the same wrapper and the same limits, runs on a shared runtime rebuilt with one more Lean patch, and calls `pow` where the second build multiplied. Numbers below say which build they are from:
 
-- **Tokens and values bound the call stack, not the time.** L4YAML's alias and anchor functions (`resolveAliasesOrdered`, `stripAnchors`, `adaptForFlowContext`) and both writers make one nested call for each item of a collection. In a browser worker, a build with the limits removed overflowed the stack on a single list above about 3,750 items in Chromium once the code was warmed up, above 6,250 in Firefox, and not at all up to 16,000 in WebKit. A mapping gave out above 3,250 keys in Chromium. The limits keep a collection near 2,000 items. The wrapper's own walks over a collection are loops.
+- **Tokens and values bound the call stack, not the time.** L4YAML's alias and anchor functions (`resolveAliasesOrdered`, `stripAnchors`, `adaptForFlowContext`) and both writers make one nested call for each item of a collection. In a browser worker, the second build with its limits removed overflowed the stack on a single list above about 3,750 items in Chromium once the code was warmed up, above 6,250 in Firefox, and not at all up to 16,000 in WebKit. A mapping gave out above 3,250 keys in Chromium. The limits keep a collection near 2,000 items. The wrapper's own walks over a collection are loops. That overflow measurement has not been repeated on the third build. On the third build, seven documents at the limits each ran twelve times in one worker in each of the three browsers, and none failed.
 - **A stack overflow cannot be retried.** After `RangeError: Maximum call stack size exceeded` (Firefox says "too much recursion"), every later call on the same runtime fails with "Component runtime is poisoned". The runtime has to be discarded. The page does that: [engine.mjs](engine.mjs) ends its worker after any call that fails or runs past the deadline, and the next call starts a new worker with a new runtime. A program that uses the package directly has to do the same, by loading the module again in a new worker or process.
-- **Bytes.** A quarter of a megabyte of comment lines, or of one long scalar, takes 0.5 to 0.9 s for the three functions together the first time in Chromium, 0.8 to 1.8 s in Firefox, and 0.9 to 1.4 s in WebKit. The page ends a call after 3 s.
+- **Bytes.** On the third build, in one run of the browser check, a quarter of a megabyte of comment lines, or of one long scalar, takes 0.5 to 0.9 s for the three functions together the first time in Chromium, 0.8 to 2.1 s in Firefox, and 0.5 to 1.2 s in WebKit. The page ends a call after 3 s.
 - **Nesting.** Lean Bridge copies a typed result at most 128 levels deep. A mapping level takes three of them, so `parse` failed at 42 levels of mappings.
 - **Aliases are expanded.** The package returns plain values, so each alias becomes an equal copy of its anchor's value. A document whose alias points into its own anchor, such as `&a [*a]`, is refused: upstream's parser reports it as an undefined alias. L4YAML's parser copies an anchor's value into its anchor table each time a later anchor refers to it. Nine lines of nine nested aliases ask for 490,329,064 values. The wrapper replaces alias tokens with stand-in scalars before parsing, puts them back, measures the result, and only then calls L4YAML's `resolveAliasesOrdered`.
 
@@ -38,9 +38,7 @@ The numbers come from measuring this build in Node 22.23.5, Chromium 151, Firefo
 
 - **The older parser.** 0.6.0 has two parsers. Its newer indexed one, which `parseYamlSafe` calls, rejects a block scalar that is followed by another key ("invalid implicit key") and accepts a tab as indentation. This package calls the older `TokenParser`, which reads those documents and rejects the tab.
 - **Two carried dumper fixes.** [dump-keys.patch](../../integrations/l4yaml/dump-keys.patch), sent upstream as pull requests 750 and 753.
-- **Browser adaptations**, applied by [stage.mjs](stage.mjs) to the 18 modules the wrapper imports:
-  - `lemma` is written out as `theorem`, and `yaml_spec` annotations and the JSON codecs for dump settings are removed, because the shared Wasm runtime has no Lean compiler.
-  - In `Schema.parseFloat?`, `Float.pow 10.0 (Float.ofInt exp)` becomes `tenToThe exp`, which multiplies. `Float.pow` calls C's `pow`, and Lean Bridge's component audit does not let a package import it. From -22 to 22 the result has the same bits as `Float.pow`. Of the 801 exponents from -400 to 400, 324 give the same bits, and the largest difference is 6 units in the last place. A visible case: `6.02e23` is read as 6.019999999999999e+23 where upstream reads 6.02e+23. Lean's own `Float.ofScientific` is closer (799 of 801) and still differs at 10^23, so the adaptation goes away only when the shared runtime provides `pow`.
+- **Browser adaptations**, applied by [stage.mjs](stage.mjs) to the 18 modules the wrapper imports: `lemma` is written out as `theorem`, and `yaml_spec` annotations and the JSON codecs for dump settings are removed, because the shared Wasm runtime has no Lean compiler. `Schema.parseFloat?` calls `Float.pow` as upstream wrote it, and the shared runtime supplies C's `pow`.
 
 ## A scanner loop proved equal to L4YAML's
 
@@ -58,24 +56,34 @@ L4YAML 0.6.0's `scanLoop` reads the state it passed to `scanNextToken` again whe
 | List of 16,000 items | 11,439 ms | 1,245 ms |
 | Mapping of 8,000 keys | 2,171 ms with the loop alone | 1,077 ms with `Loop.value` |
 
-- **Measured in the package** (Node 22.23.5, after warming up, median of 15 calls):
+- **Measured in the package** (Node 22.23.5, after warming up, median of 15 calls). The first table is the first and second builds:
 
 | Document | `parse` | `normalize` | `canonical` |
 | --- | --- | --- | --- |
 | List of 1,020 items, first build | 37 ms | 62 to 75 ms | 46 to 52 ms |
-| List of 1,020 items, this build | 14 ms | 17 ms | 14 ms |
+| List of 1,020 items, second build | 14 ms | 17 ms | 14 ms |
 | List of 2,046 items | 26 ms | 36 ms | 27 ms |
 | Mapping of 1,023 keys | 24 ms | 26 ms | 24 ms |
 | 97 nested jobs, 4,087 tokens | 22 ms | 26 ms | 21 ms |
 | One literal block of 256 KiB | 72 ms | 141 ms | 122 ms |
 
-- **Measured in browsers**, in a worker, on documents at the limits, the three functions together: the first call takes 0.3 to 0.9 s in Chromium, 0.2 to 1.8 s in Firefox, and 0.6 to 1.4 s in WebKit. After the same document has run twelve times it takes 0.04 to 0.4 s in Chromium and WebKit, and 0.2 to 1.7 s in Firefox.
+  The third build, two runs of the same measurement on three of those documents:
 
-## A Lean runtime defect this build avoids
+| Document | `parse` | `normalize` | `canonical` |
+| --- | --- | --- | --- |
+| List of 1,020 items | 15 to 16 ms | 19 to 20 ms | 17 ms |
+| List of 2,046 items | 28 to 29 ms | 35 to 36 ms | 28 ms |
+| Mapping of 1,023 keys | 27 to 28 ms | 30 to 32 ms | 27 to 30 ms |
+
+- **Measured in browsers, second build**, in a worker, on documents at the limits, the three functions together: the first call takes 0.3 to 0.9 s in Chromium, 0.2 to 1.8 s in Firefox, and 0.6 to 1.4 s in WebKit. After the same document has run twelve times it takes 0.04 to 0.4 s in Chromium and WebKit, and 0.2 to 1.7 s in Firefox.
+- **Measured in browsers, third build**, on the page, with [browser-limits.mjs](browser-limits.mjs): seven documents at the limits, each in a worker that had parsed only the page's sample, one run in each browser on one core. The slowest was the scalar of 262,144 bytes. Its first run took 0.9 s in Chromium, 2.1 s in Firefox, and 1.2 s in WebKit, and its twelfth 0.5 s, 1.9 s, and 0.8 s. A list of 2,046 items took 0.6 s the first time in each browser. The twelfth time it took 0.1 s in Chromium and WebKit and 0.6 s in Firefox.
+
+## A Lean runtime defect, patched in the shared runtime
 
 Lean 4.32.2 ends the list that `String.toList` returns with an allocated object on 32-bit targets, where the empty list is a scalar ([lean4 issue 15530](https://github.com/leanprover/lean4/issues/15530), fixed in Lean 4.36.0). `String.ofList` then reads past the end of any list that shares its tail with such a list. WebAssembly is a 32-bit target.
 
-- The wrapper expands a `!!` tag with `(tag.drop 2).toString`. Upstream's idiom, `String.ofList (tag.toList.drop 2)`, returned `tag:yaml.org,2002:int` with a NUL character appended in this build, so `!!int 3` came back as a string, and a later call ended with a memory fault.
+- The shared runtime this package loads is built with Lean Bridge's patch for the defect, [lean4-4.32.2-wasm-string-list-nil.patch](../../patches/lean4-4.32.2-wasm-string-list-nil.patch).
+- The package does not rely on the patch. The wrapper expands a `!!` tag with `(tag.drop 2).toString`. On the second build's runtime, which had no patch, upstream's idiom, `String.ofList (tag.toList.drop 2)`, returned `tag:yaml.org,2002:int` with a NUL character appended, so `!!int 3` came back as a string, and a later call ended with a memory fault. Upstream's idiom has not been tried in this package on the patched runtime.
 - L4YAML 0.6.0 uses that idiom in `Output/Json.lean`, `Output/Events.lean`, and in `Output/Dump.lean` under the `preserve` scalar preference. This package holds neither `Json` nor `Events` and uses the default preference, so it does not reach those lines. `a: -1` returns `a: "-1"` with no fault.
 
 ## What is not covered
@@ -92,7 +100,15 @@ node --test demos/lean-yaml/test.mjs
 
 [expected.json](expected.json) holds what the wrapper returned natively (Lean 4.32.2) on unmodified L4YAML 0.6.0 with the two carried dumper fixes, for 24 documents: this page's 11 samples, the adoption guide's ten documents in [scenario.mjs](scenario.mjs), and three documents of tags and scalar types. The test compares all three functions on each, 72 results in all.
 
-The package returns 71 of the 72 exactly. The other is the float `6.02e23`: upstream returns 6.02e+23 and this build returns 6.019999999999999e+23, one unit in the last place lower, because of the `Float.pow` adaptation above. The test pins both values. It also checks each limit at and just past its value.
+The package returns all 72 exactly. That includes the float `6.02e23`. The second build read it one unit in the last place low, as 6.019999999999999e+23, because it multiplied where upstream calls `Float.pow`. The test pins upstream's bits for that number. It also checks each limit at and just past its value.
+
+The page at its limits, in one browser at a time, after `npm run demos:site`:
+
+```sh
+node demos/lean-yaml/browser-limits.mjs chromium
+```
+
+It types seven documents at the limits into the page, twelve times each, then three just past them, and prints the times the page reports.
 
 Before the limits were added, the wrapper's reading was compared with upstream's `parseYaml` on 44 documents: 31 gave the same values, 7 the same error, 4 were refused only by the limits, and 1 error was worded differently (an anchor on an alias).
 
