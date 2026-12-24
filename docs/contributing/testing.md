@@ -66,6 +66,30 @@ gh workflow run consumer-matrix.yml --ref YOUR_BRANCH
 gh workflow run performance.yml --ref YOUR_BRANCH
 ```
 
+## Check both current packages and archived builds
+
+When you change a generated parameter name, a type, or a report format,
+test what a new package exposes and replay what earlier packages shipped.
+For optional parameters and proof erasure, run these checks from the
+repository root with the Git history and evidence directories available:
+
+```sh
+node --test --test-concurrency=1 tests/optional-parameter-installed-contract.test.mjs \
+  tests/helpers/direct-proof-erasure-php-tests.mjs
+node --test --test-concurrency=1 tests/optional-parameter-complete-hosted-evidence.test.mjs \
+  tests/direct-proof-erasure-complete-hosted-evidence.test.mjs
+```
+
+The first command checks generated signatures and callers. The second
+replays both authoring routes for each host. The verifier uses the pinned
+producer commit to choose the expected signatures. For example, both
+archived Ruby callers used `arg0`, while current callers use `value0`.
+Do not let the report choose its own expected format.
+
+If a route fails, the replay lists the other failing routes before it stops.
+An invalid archive digest stops replay immediately. Fix the verifier or the
+generator responsible for the mismatch; keep the original evidence intact.
+
 ## Check a new PHP-Wasm report or replay an old one
 
 Use `--directory` for a new Fin, Subtype, or Subtype entry run. The checker

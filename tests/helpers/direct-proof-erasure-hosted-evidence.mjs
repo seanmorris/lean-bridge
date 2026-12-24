@@ -10,6 +10,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
+import { hostedRouteAudit } from "./hosted-route-audit.mjs";
 import {
 	checkedRecordValueIndexHostedDigest as digestFile
 	, extractCheckedRecordValueIndexHostedArtifact as extractArtifact
@@ -142,7 +143,9 @@ export const checkDirectProofErasureHostedEvidence = async (
 			, directProofErasureHostedLanes.map(lane => lane.key));
 		const root = await mkdtemp(join(
 			tmpdir(), "lean-direct-proof-erasure-evidence-"));
-		const routeResults = [], artifacts = [], summaries = new Map();
+		const audit = hostedRouteAudit();
+		let routeResults;
+		const artifacts = [], summaries = new Map();
 		try
 		{
 			for(const archivedLane of index.lanes)
@@ -217,14 +220,13 @@ export const checkDirectProofErasureHostedEvidence = async (
 				{
 					assert.deepEqual(extracted.entries
 						, archivedLane.hostedRun.artifact.members);
-					const results = [];
-					for(const matrixRoute of directProofErasureMatrixRoutes)
+					assert.ok(Array.isArray(archivedLane.results));
+					assert.equal(archivedLane.results.length, directProofErasureMatrixRoutes.length);
+					for(const [index, matrixRoute] of directProofErasureMatrixRoutes.entries())
 					{
 						const route = matrixRoute.reportRoute;
-						const result = replayDirectProofErasureHostedRoute(
-							lane, route, extracted.root);
-						results.push(result);
-						routeResults.push(result);
+						audit.check(lane.key, route, archivedLane.results[index], () =>
+							replayDirectProofErasureHostedRoute(lane, route, extracted.root));
 						for(const [name, original] of [
 							["run.tap", join(extracted.root, route, "run.tap")]
 							, ["verified.json"
@@ -250,14 +252,17 @@ export const checkDirectProofErasureHostedEvidence = async (
 						summaries.set(resultPath, get(
 							`hosted/output/${lane.key}/${route}/verified.json`));
 					}
-					assert.deepEqual(results, archivedLane.results);
 				}
 				finally
-				{ await rm(extracted.root, { recursive: true }); }
-					artifacts.push(archivedLane.hostedRun.artifact);
+				{
+					await rm(extracted.root, { recursive: true });
+					await rm(inputs["artifact-zip"]);
+				}
+				artifacts.push(archivedLane.hostedRun.artifact);
 			}
 
-				exactKeys(index.aggregate, ["hostedRun", "receipt"], "aggregate");
+			routeResults = audit.finish();
+			exactKeys(index.aggregate, ["hostedRun", "receipt"], "aggregate");
 			const item = directProofErasureHostedReceipt;
 			const inputs = directProofErasureHostedInputs(root, item);
 			await mkdir(join(root, item.id));

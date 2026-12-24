@@ -172,7 +172,8 @@ export const checkOptionalParameterPhpRecords = async (read, options) => {
 	{
 		const api = await read(`${item.profile}/Api.php`);
 		for(const pattern of optionalParameterPhpProfilePatterns(
-			options.route, item.profile)) assert.match(api.toString(), pattern);
+			options.route, item.profile, options.producerCommit))
+			assert.match(api.toString(), pattern);
 		assert.equal(item.apiSha256, sha256(api));
 		const pkg = report.receipt.packages.find(value =>
 			value.target === item.profile && value.ecosystem === "composer");

@@ -8,6 +8,7 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
+import { canonicalJson } from "../../src/capsule/node.mjs";
 import { generateCopiedPhpPackage } from "../../src/backends/php/copied-values.mjs";
 import { generateCopiedPhpZendAdapter } from "../../src/backends/php/copied-zend.mjs";
 import { phpParameterNames } from "../../src/backends/php/copied-names.mjs";
@@ -19,10 +20,12 @@ import {
 	, directProofErasurePhpComponentFactKeys
 } from "./direct-proof-erasure-packages.mjs";
 import {
-	assertDirectProofErasurePhpApi, directProofErasurePhpConsumerSource, directProofErasurePhpParameter
+	assertDirectProofErasurePhpApi, checkDirectProofErasurePhpRecords
+	, directProofErasurePhpConsumerSource, directProofErasurePhpParameter
 	, directProofErasurePhpReturnType
 	, validateDirectProofErasurePhpBuildFact
 } from "./direct-proof-erasure-php-report.mjs";
+import { directProofErasureHostedProducer } from "./hosted-matrix-producers.mjs";
 import { saveLakeFile } from "./lake-workspace.mjs";
 
 test("PHP direct proof facts identify both compiled components", () => {
@@ -110,6 +113,31 @@ test("PHP direct proof callers retain each author route's exact binder", async (
 	}
 	assert.throws(() => directProofErasurePhpParameter("unknown"));
 	assert.throws(() => directProofErasurePhpReturnType("unknown"));
+});
+
+test("a PHP report cannot select its own signature format", async () => {
+	for(const [producerCommit, expected] of [
+		[directProofErasureHostedProducer, 1], ["a".repeat(40), 2]
+	]) {
+		const schemaVersion = expected === 1 ? 2 : 1;
+		const route = "ordinary";
+		const read = async () => Buffer.from(canonicalJson({ producerCommit, route, schemaVersion }));
+		await assert.rejects(checkDirectProofErasurePhpRecords(read, {
+			producerCommit, route, version: schemaVersion
+		}), { code: "ERR_ASSERTION", actual: schemaVersion, expected });
+	}
+});
+
+test("archived PHP-Wasm takes mixed, while current APIs require BigInteger", () => {
+	const type = directProofErasurePhpReturnType("php-wasm");
+	for(const [route, name] of [["ordinary", "arg0"], ["reviewed", "value"]])
+	{
+		const api = `/** @param ${type} $${name} */ function keep(mixed $${name}): ${type}`;
+		assertDirectProofErasurePhpApi(api, "php-wasm", route, 1);
+		assert.throws(() => assertDirectProofErasurePhpApi(api, "php-wasm", route, 2));
+		assert.throws(() => assertDirectProofErasurePhpApi(
+			api.replace("mixed", type), "php-wasm", route, 1));
+	}
 });
 
 test("Current PHP calls expose the runtime binder without changing proof or ABI slots", () => {

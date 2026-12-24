@@ -8,6 +8,8 @@ import { generateCopiedPhpZendAdapter } from "../src/backends/php/copied-zend.mj
 import { compileCopiedPythonModel } from "../src/backends/python/copied-model.mjs";
 import { renderCopiedPythonPackage } from "../src/backends/python/copied-values.mjs";
 import { generateCopiedRubyPackage } from "../src/backends/ruby/copied-values.mjs";
+import { optionalParameterHostedProducer } from "./helpers/hosted-matrix-producers.mjs";
+import { hostedRouteAudit } from "./helpers/hosted-route-audit.mjs";
 import { optionalParameterReview } from "./helpers/optional-parameter-fixture.mjs";
 import {
 	managedCompilationDiagnostic, managedDiagnosticCount, managedDiagnosticPattern
@@ -85,6 +87,48 @@ test("optional PHP, Python, Ruby, and TypeScript calls expose value0 even when t
 	assert.throws(() => optionalParameterPhpProfilePatterns(
 		"ordinary", "foreign"), /unknown/u);
 	assert.throws(() => optionalParameterTypescriptPatterns("foreign"), /unknown/u);
+});
+
+test("only the pinned producer uses the archived optional parameter names", () => {
+	for(const route of ["ordinary", "reviewed"])
+	{
+		for(const [patterns, word] of [
+			[optionalParameterTypescriptPatterns, "word(NAME?: number): number;"]
+			, [optionalParameterPythonPatterns, "def word(NAME: int = 7) -> int:"]
+			, [optionalParameterRubyPatterns, "def word(NAME = 7)"]
+			, [optionalParameterPhpPatterns, "function word(mixed $NAME = 7): int"]
+			, [(path, revision) => optionalParameterPhpProfilePatterns(
+				path, "php-wasm", revision)
+			, "function word(mixed $NAME = null): \\Brick\\Math\\BigInteger"]
+		]) {
+			const legacy = route === "ordinary" || patterns === optionalParameterRubyPatterns;
+			const archived = patterns(route, optionalParameterHostedProducer)[0];
+			const current = patterns(route, "a".repeat(40))[0];
+			const positional = word.replace("NAME", "arg0");
+			const named = word.replace("NAME", "value0");
+			assert.equal(archived.test(positional), legacy);
+			assert.equal(archived.test(named), !legacy);
+			assert.match(named, current);
+			assert.doesNotMatch(positional, current);
+		}
+	}
+});
+
+test("hosted route audits list every failed route before reconciliation", () => {
+	const passing = hostedRouteAudit();
+	passing.check("npm", "ordinary", 1, () => 1);
+	passing.check("npm", "reviewed", 2, () => 2);
+	assert.deepEqual(passing.finish(), [1, 2]);
+	const audit = hostedRouteAudit();
+	audit.check("npm", "ordinary", 1, () => { throw new Error("binder mismatch"); });
+	audit.check("npm", "reviewed", 2, () => 2);
+	audit.check("php", "reviewed", 3, () => 4);
+	assert.throws(() => audit.finish(), error => {
+		assert.ok(error instanceof AggregateError);
+		assert.equal(error.errors.length, 2);
+		assert.match(error.message, /npm\/ordinary: binder mismatch\nphp\/reviewed:/u);
+		return true;
+	});
 });
 
 test("optional C++ signatures preserve public binders and archived declarations", () => {

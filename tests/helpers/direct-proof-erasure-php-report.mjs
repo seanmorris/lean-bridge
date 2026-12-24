@@ -19,6 +19,7 @@ import {
 	, directProofErasurePhpWasmRecordNames
 	, directProofErasureTargetConfiguration
 } from "./direct-proof-erasure-packages.mjs";
+import { directProofErasureHostedProducer } from "./hosted-matrix-producers.mjs";
 
 export const directProofErasurePhpProfiles = Object.freeze([
 	"php-native", "php-wasm"
@@ -72,12 +73,17 @@ export const directProofErasurePhpReturnType = profile => {
  *
  * @param source Installed public PHP source.
  * @param profile Native PHP or PHP-Wasm.
+ * @param [route] Authoring route for the installed package.
+ * @param [version] Signature format selected by the verifier.
  */
-export const assertDirectProofErasurePhpApi = (source, profile) => {
+export const assertDirectProofErasurePhpApi = (
+	source, profile, route = "ordinary", version = 2
+) => {
+	const parameter = directProofErasurePhpParameter(route, version);
 	const result = directProofErasurePhpReturnType(profile);
-	const input = profile === "php-native" ? "mixed" : result;
-	assert.ok(source.includes(`function keep(${input} $value): ${result}`));
-	assert.ok(source.includes(`@param ${result} $value`));
+	const input = version === 1 || profile === "php-native" ? "mixed" : result;
+	assert.ok(source.includes(`function keep(${input} $${parameter}): ${result}`));
+	assert.ok(source.includes(`@param ${result} $${parameter}`));
 	assert.doesNotMatch(source, /(?:\bTrue\b|\$proof\b|_before|_after)/iu);
 };
 
@@ -211,7 +217,8 @@ export const checkDirectProofErasurePhpRecords = async (read, options) => {
 		return value;
 	};
 	const report = await json("report.json");
-	const result = validateDirectProofErasurePhpReport(report, { ...options, version: 2 });
+	const version = options.producerCommit === directProofErasureHostedProducer ? 1 : 2;
+	const result = validateDirectProofErasurePhpReport(report, { ...options, version });
 	const expectedConfiguration = {
 		schemaVersion: 1, modules: [directProofErasureModule]
 		, ...options.route === "ordinary"
@@ -253,21 +260,23 @@ export const checkDirectProofErasurePhpRecords = async (read, options) => {
 	const nativeConsumer = await read("php-native/consumer.php");
 	const expectedConsumer = directProofErasurePhpConsumerSource(fixture(
 		"tests/fixtures/direct-proof-erasure-consumers/php.php"
-	).toString(), { route: options.route, profile: "php-native", version: 2 });
+	).toString(), { route: options.route, profile: "php-native", version });
 	assert.equal(nativeConsumer.toString(), expectedConsumer);
-	assert.match(nativeConsumer.toString(), /keep\(_before: true, value: 0, _after: true\)/u);
+	const parameter = directProofErasurePhpParameter(options.route, version);
+	assert.ok(nativeConsumer.toString().includes(
+		`keep(_before: true, ${parameter}: 0, _after: true)`));
 	assert.equal(report.observations[0].consumerSha256, sha256(nativeConsumer));
 	const wasmConsumer = await read("php-wasm/consumer.php");
 	const expectedWasmConsumer = directProofErasurePhpConsumerSource(fixture(
 		"tests/fixtures/direct-proof-erasure-consumers/php.php"
-	).toString(), { route: options.route, profile: "php-wasm", version: 2 })
+	).toString(), { route: options.route, profile: "php-wasm", version })
 		.replace("require 'vendor/autoload.php';", "");
 	assert.equal(wasmConsumer.toString(), expectedWasmConsumer);
 	assert.equal(report.observations[1].consumerSha256, sha256(wasmConsumer));
 	for(const item of report.observations)
 	{
 		const api = await read(`${item.profile}/Api.php`);
-		assertDirectProofErasurePhpApi(api.toString(), item.profile);
+		assertDirectProofErasurePhpApi(api.toString(), item.profile, options.route, version);
 		assert.equal(item.apiSha256, sha256(api));
 		const pkg = item.profile === "php-native"
 			? report.receipt.packages.find(value => value.target === item.profile

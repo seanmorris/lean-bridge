@@ -5,6 +5,8 @@
  * @file
  */
 
+import { optionalParameterHostedProducer } from "./hosted-matrix-producers.mjs";
+
 const witDeclarations = Object.freeze([
 	["character", "char", "char"]
 	, ["maybe", "bridge-value-[0-9]+", "bridge-value-[0-9]+"]
@@ -51,19 +53,23 @@ const witPatterns = argument => {
  * The ordinary IR slot arg0 is not the name exposed to callers.
  *
  * @param route - Authoring route to validate.
+ * @param [producerCommit] - Revision supplied by the verifier.
+ * @param [ruby] - The archived Ruby generator used arg0 on both routes.
  */
-const publicBinder = route => {
-	routeBinder(route);
-	return "value0";
+const publicBinder = (route, producerCommit, ruby = false) => {
+	const legacy = routeBinder(route);
+	if(producerCommit !== optionalParameterHostedProducer) return "value0";
+	return ruby ? "arg0" : legacy;
 };
 
 /**
  * Return exact public PHP signatures for one authoring route.
  *
  * @param route - Ordinary or independently reviewed authoring route.
+ * @param [producerCommit] - Revision supplied by the verifier.
  */
-export const optionalParameterPhpPatterns = route => {
-	const argument = publicBinder(route);
+export const optionalParameterPhpPatterns = (route, producerCommit) => {
+	const argument = publicBinder(route, producerCommit);
 	return Object.freeze([
 		new RegExp(`function word\\(mixed \\$${argument} = 7\\): int`, "u")
 		, new RegExp(`function natural\\(mixed \\$${argument} = null\\)`, "u")
@@ -79,12 +85,13 @@ export const optionalParameterPhpPatterns = route => {
  *
  * @param route - Ordinary or independently reviewed authoring route.
  * @param profile - Native PHP or PHP-Wasm package profile.
+ * @param [producerCommit] - Revision supplied by the verifier.
  */
-export const optionalParameterPhpProfilePatterns = (route, profile) => {
-	const argument = publicBinder(route);
+export const optionalParameterPhpProfilePatterns = (route, profile, producerCommit) => {
+	const argument = publicBinder(route, producerCommit);
 	if(!["php-native", "php-wasm"].includes(profile))
 		throw new TypeError("unknown optional-parameter PHP profile");
-	if(profile === "php-native") return optionalParameterPhpPatterns(route);
+	if(profile === "php-native") return optionalParameterPhpPatterns(route, producerCommit);
 	return Object.freeze([
 		new RegExp(
 			`function word\\(mixed \\$${argument} = null\\): \\\\Brick\\\\Math\\\\BigInteger`, "u")
@@ -102,9 +109,10 @@ export const optionalParameterPhpProfilePatterns = (route, profile) => {
  * Return exact TypeScript declarations for one authoring route.
  *
  * @param route - Ordinary or independently reviewed authoring route.
+ * @param [producerCommit] - Revision supplied by the verifier.
  */
-export const optionalParameterTypescriptPatterns = route => {
-	const argument = publicBinder(route);
+export const optionalParameterTypescriptPatterns = (route, producerCommit) => {
+	const argument = publicBinder(route, producerCommit);
 	return Object.freeze([
 		new RegExp(`word\\(${argument}\\?: number\\): number;`, "u")
 		, new RegExp(`natural\\(${argument}\\?: bigint\\): bigint;`, "u")
@@ -117,9 +125,10 @@ export const optionalParameterTypescriptPatterns = route => {
  * Return exact Python signatures for one authoring route.
  *
  * @param route - Ordinary or independently reviewed authoring route.
+ * @param [producerCommit] - Revision supplied by the verifier.
  */
-export const optionalParameterPythonPatterns = route => {
-	const argument = publicBinder(route);
+export const optionalParameterPythonPatterns = (route, producerCommit) => {
+	const argument = publicBinder(route, producerCommit);
 	return Object.freeze([
 		new RegExp(`def word\\(${argument}: int = 7\\) -> int:`, "u")
 		, new RegExp(
@@ -131,9 +140,10 @@ export const optionalParameterPythonPatterns = route => {
  * Return exact Ruby signatures for one authoring route.
  *
  * @param route - Ordinary or independently reviewed authoring route.
+ * @param [producerCommit] - Revision supplied by the verifier.
  */
-export const optionalParameterRubyPatterns = route => {
-	const argument = publicBinder(route);
+export const optionalParameterRubyPatterns = (route, producerCommit) => {
+	const argument = publicBinder(route, producerCommit, true);
 	return Object.freeze([
 		new RegExp(`def word\\(${argument} = 7\\)`, "u")
 		, new RegExp(`def present\\(${argument} = Some\\.new\\(9\\)\\)`, "u")

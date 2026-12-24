@@ -20,9 +20,9 @@ import {
 	, validateDirectProofErasureMatrixReceipt
 } from "./direct-proof-erasure-matrix-receipt.mjs";
 import { moduleSpecifiers } from "./module-closure.mjs";
+import { directProofErasureHostedProducer } from "./hosted-matrix-producers.mjs";
 
-export const directProofErasureHostedProducer
-	= "09ca211fec5fcebfd47747cd55485781adf93974";
+export { directProofErasureHostedProducer };
 export const directProofErasureHostedRunId = 41021643593;
 export const directProofErasureHostedEvidenceDirectory
 	= "docs/evidence/direct-proof-erasure-hosted-20261030";
