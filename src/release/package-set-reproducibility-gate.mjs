@@ -133,8 +133,10 @@ export const runPackageSetReproducibilityGate = async ({
 				, transport: item.result.builder.run?.transport ?? null
 				, outputs: item.result.builder.identity?.definition?.outputs ?? null
 			}
-			// Prepared inputs the engines did not build, pinned in each request: the shared
-			// JavaScript runtime of npm packages with effects, and the PHP-Wasm compiler inputs.
+			// The JavaScript runtime an npm package with effects ships, hashed from its shipped
+			// runtime package: the prepared single-threaded runtime its request pinned, or the
+			// engine's threaded runtime for tasks and async iterators. And the prepared PHP-Wasm
+			// compiler inputs, which the engines do not build and each request pins.
 			, sharedRuntime: item.result.sharedRuntime ?? null
 			, phpWasmInputs: item.result.phpWasmInputs ?? null
 			, receiptSha256: item.receipt.receiptSha256 ?? null

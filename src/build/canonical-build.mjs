@@ -28,6 +28,7 @@ import {
 	sep,
 } from "node:path";
 import { homedir, tmpdir } from "node:os";
+import { gunzipSync } from "node:zlib";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import { ComponentBuildPlanError, createComponentBuildPlan } from "./component-plan.mjs";
@@ -1491,6 +1492,62 @@ export const selectsNpmEffects = async ({ projectRoot, signal = undefined }) => 
 };
 
 /**
+ * Read named regular files from a gzip-compressed ustar archive, such as an npm package a release
+ * ships. A name the archive does not hold is left out of the result.
+ *
+ * @param archive - Archive bytes.
+ * @param names - Entry paths to read.
+ */
+const tarGzEntries = (archive, names) => {
+	const tar = gunzipSync(archive, { maxOutputLength: 512 * 1024 * 1024 });
+	const wanted = new Set(names), found = new Map();
+	for(let offset = 0; offset + 512 <= tar.length;)
+	{
+		const header = tar.subarray(offset, offset + 512);
+		if(header.every(byte => byte === 0)) break;
+		const field = (start, length) => {
+			const bytes = header.subarray(start, start + length), end = bytes.indexOf(0);
+			return bytes.subarray(0, end < 0 ? length : end).toString("utf8");
+		};
+		const size = Number.parseInt(field(124, 12).trim(), 8);
+		if(!Number.isSafeInteger(size) || size < 0) fail("invalid-engine-output", "A shipped package archive has an invalid entry size");
+		const prefix = field(345, 155), path = prefix ? `${prefix}/${field(0, 100)}` : field(0, 100);
+		// Type "0" is a regular file.
+		if(header[156] === 48 && wanted.has(path)) found.set(path, Buffer.from(tar.subarray(offset + 512, offset + 512 + size)));
+		offset += 512 + Math.ceil(size / 512) * 512;
+	}
+	return found;
+};
+
+/**
+ * Hash the runtime module and Wasm a finished npm effects build shipped, read from its runtime
+ * package: `main.mjs` and `main.wasm`, or `task.mjs` and `task.wasm` for tasks and async iterators.
+ * These are the bytes a consumer installs, so the builder record never names a runtime the
+ * package does not embed.
+ *
+ * @param root0 - Finished build.
+ * @param root0.output - Release directory the engine wrote.
+ * @param root0.manifest - Its release manifest.
+ * @param root0.threaded - Whether the project has tasks or async iterators.
+ */
+const readShippedJavaScriptRuntime = async ({ output, manifest, threaded }) => {
+	const invalid = message => fail("invalid-engine-output", message);
+	const relativePath = value => typeof value === "string" && !isAbsolute(value)
+		&& value.split("/").every(part => part && part !== "." && part !== "..");
+	const runtimes = Array.isArray(manifest.packages) ? manifest.packages.filter(pkg => pkg?.role === "runtime") : [];
+	const artifact = runtimes.length === 1 && runtimes[0].artifacts?.length === 1 ? runtimes[0].artifacts[0] : null;
+	if(!artifact || !relativePath(artifact.path) || !relativePath(manifest.packageSet))
+		invalid("The npm effects release must name exactly one shipped runtime package");
+	const archive = await readFile(join(output, dirname(manifest.packageSet), artifact.path));
+	const sha256 = bytes => createHash("sha256").update(bytes).digest("hex");
+	if(sha256(archive) !== artifact.sha256) invalid("The shipped runtime package differs from the release's record of it");
+	const stem = threaded ? "task" : "main";
+	const files = tarGzEntries(archive, [`package/internal/${stem}.mjs`, `package/internal/${stem}.wasm`]);
+	if(files.size !== 2) invalid(`The shipped runtime package does not embed ${stem}.mjs and ${stem}.wasm`);
+	return { moduleSha256: sha256(files.get(`package/internal/${stem}.mjs`)), wasmSha256: sha256(files.get(`package/internal/${stem}.wasm`)) };
+};
+
+/**
  * Build a package with synchronous IO, host imports, tasks or async iterators in the locked npm
  * effects engine: an npm package, or a PHP-Wasm package of class bindings over the same
  * JavaScript-Wasm runtime. The engine builds both with one toolchain and threaded SDK.
@@ -1508,10 +1565,14 @@ export const selectsNpmEffects = async ({ projectRoot, signal = undefined }) => 
  */
 const buildNpmEffectsInEngine = async ({ root, engine, outputRoot, environment, runner, signal, onProgress, target = "npm", lakeSnapshot }) => {
 	const output = await assertOutputIsAbsent({ projectRoot: root, outputRoot: outputRoot ?? join(root, "build/lean-bridge-release") });
-	// The shared runtime the package embeds is the installed CLI's prepared runtime, not something
-	// the engine compiles. It goes in beside the request, pinned by hash.
-	const runtimeRoot = await resolveComponentRuntimeRoot({ engineRoot: engine, environment });
-	const runtime = {
+	// A package with tasks or async iterators embeds the threaded runtime, which the engine builds
+	// from its own flake, so the request pins no prepared runtime for it. Every other package
+	// embeds the installed CLI's prepared single-threaded runtime, which the engine does not
+	// compile. That one goes in beside the request, pinned by hash.
+	const { configuration } = await readExportConfiguration(root, { signal });
+	const threaded = Boolean(configuration.taskExports?.length || configuration.asyncIterators?.length);
+	const runtimeRoot = threaded ? null : await resolveComponentRuntimeRoot({ engineRoot: engine, environment });
+	const runtime = threaded ? null : {
 		mainModuleSha256: await fileSha256(join(runtimeRoot, "main.mjs"))
 		, mainWasmSha256: await fileSha256(join(runtimeRoot, "main.wasm"))
 	};
@@ -1528,7 +1589,7 @@ const buildNpmEffectsInEngine = async ({ root, engine, outputRoot, environment, 
 		, fields: { runtime, target }
 		, engineOutput: "npm-effects-build-engine"
 		, message: `Building the ${target === "npm" ? "npm" : "PHP-Wasm"} package in the locked engine`
-		, stage: async directory => {
+		, stage: threaded ? null : async directory => {
 			await mkdir(join(directory, "runtime"));
 			for(const name of ["main.mjs", "main.wasm"]) await copyFile(join(runtimeRoot, name), join(directory, "runtime", name));
 		}
@@ -1538,8 +1599,19 @@ const buildNpmEffectsInEngine = async ({ root, engine, outputRoot, environment, 
 		if(await stat(join(output, name)).catch(error => { if(error.code === "ENOENT") return null; throw error; })) present.push(name);
 	if(present.length !== 1) fail("invalid-engine-output", "The npm effects engine must write exactly one release manifest");
 	const manifest = JSON.parse(await readFile(join(output, present[0]), "utf8"));
-	// The runtime is an input the engine did not build; the gate records it for both builds.
-	return Object.freeze({ ...manifest, output, targets: [target], backend, lakeSnapshotSha256, sharedRuntime: Object.freeze(runtime) });
+	// The record names the runtime the package ships, hashed from the shipped runtime package. A
+	// single-threaded package must ship the prepared runtime its request pinned. A threaded one
+	// ships the engine's own, named with the identity of the SDK the engine built it from.
+	const shipped = await readShippedJavaScriptRuntime({ output, manifest, threaded });
+	if(threaded !== (typeof manifest.taskInputsSha256 === "string"))
+		fail("invalid-engine-output", "The release's profile disagrees with the project's use of tasks and async iterators");
+	if(!threaded && (shipped.moduleSha256 !== runtime.mainModuleSha256 || shipped.wasmSha256 !== runtime.mainWasmSha256))
+		fail("invalid-engine-output", "The package ships a shared runtime other than the one its build request pinned");
+	const sharedRuntime = threaded
+		? { taskInputsSha256: manifest.taskInputsSha256, taskModuleSha256: shipped.moduleSha256, taskWasmSha256: shipped.wasmSha256 }
+		: runtime;
+	// The gate records it for both builds and refuses two builds that shipped different runtimes.
+	return Object.freeze({ ...manifest, output, targets: [target], backend, lakeSnapshotSha256, sharedRuntime: Object.freeze(sharedRuntime) });
 };
 
 /**

@@ -34,6 +34,9 @@ import { decodeComponentEngineFailure } from "../src/build/component-engine-fail
 import { phpWasmCopiedCompilerFiles, phpWasmCopiedPins } from "../src/build/php-wasm-copied-artifacts.mjs";
 import { cpanXsPerls } from "../src/build/cpan-projection.mjs";
 import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
+import { inspectLeanProject } from "../src/analyze/lean-project.mjs";
+import { createDeterministicTarGzFromFiles } from "../src/release/deterministic-archive.mjs";
+import { prepareLakeDependencySnapshot, writeLakeDependencySnapshot } from "../src/build/lake-dependency-snapshot.mjs";
 import { rehearseRelease } from "../src/release/release-rehearsal.mjs";
 import { buildUniversalReleaseBundle } from "../src/release/universal-release-bundle.mjs";
 
@@ -492,28 +495,48 @@ test("every npm effects profile, npm or PHP-Wasm, returns its release through th
     , ["javascript-wasm-generated-tasks", "npm", "javascript-wasm-task-release.json", null]
     , ["javascript-wasm-generated-tasks", "php-wasm", "php-wasm-task-release.json", phpTasks]
   ];
+  // The threaded runtime the engine's flake builds. Its bytes differ from the prepared runtime's.
+  const task = { module: Buffer.from("export default { threads: true };\n"), wasm: Buffer.from([0, 97, 115, 109, 1, 0, 0, 0, 0]) };
+  const prepared = { module: await readFile(join(runtime, "main.mjs")), wasm: await readFile(join(runtime, "main.wasm")) };
+  const taskInputsSha256 = "7".repeat(64);
+  // Stand in for the engine: read the staged request, then write one release manifest and the
+  // runtime package it names where the engine writes its output.
+  const engine = ({ manifest, target, ships, observed }) => ({ capture: async call => {
+    if(call.command !== "docker") throw unavailable(call.command);
+    if(call.args[0] !== "run") return { code: 0, stdout: "24.0.9\n", stderr: "" };
+    const mount = flag => /source=([^,]+)/.exec(call.args.find(argument => argument.endsWith(flag)))[1];
+    const requestDirectory = mount(",target=/workspace/request,readonly");
+    observed.staged = (await readdir(requestDirectory)).sort();
+    observed.request = JSON.parse(await readFile(join(requestDirectory, observed.staged.find(name => name.endsWith(".json"))), "utf8"));
+    const name = call.args.find(argument => argument.startsWith("LEAN_BRIDGE_OUTPUT=")).slice("LEAN_BRIDGE_OUTPUT=/workspace/output/".length);
+    const execution = join(mount(",target=/workspace/output"), name), handoff = `packages/${target}`;
+    const files = [
+      { path: "package/index.mjs", bytes: Buffer.from("export {};\n"), mode: 0o644 }
+      , { path: `package/internal/${ships.stem}.mjs`, bytes: ships.module, mode: 0o644 }
+      , { path: `package/internal/${ships.stem}.wasm`, bytes: ships.wasm, mode: 0o644 }
+    ];
+    const archive = createDeterministicTarGzFromFiles({ sourceDateEpoch: 1, files });
+    await mkdir(join(execution, handoff), { recursive: true });
+    await writeFile(join(execution, handoff, "lean-bridge-runtime-1.tgz"), archive);
+    await writeFile(join(execution, manifest), JSON.stringify({
+      schemaVersion: 1
+      , profile: manifest.replace(/-release\.json$/u, "")
+      , ...(manifest.includes("task") ? { taskInputsSha256 } : {})
+      , packageSet: `${handoff}/package-set-receipt.json`
+      , packages: [{ role: "runtime", artifacts: [{ path: "lean-bridge-runtime-1.tgz", bytes: archive.length, sha256: ships.recordedSha256 ?? sha256(archive) }] }]
+    }));
+    return { code: 0, stdout: "", stderr: "" };
+  } });
+  const environment = { LEAN_BRIDGE_BUILDER_IMAGE: image, LEAN_BRIDGE_RUNTIME_ROOT: runtime };
   for(const [fixture, target, manifest, prepare] of cases)
   {
     const project = join(scratch, `${fixture}-${target}`), output = join(scratch, `${fixture}-${target}-release`);
     await cp(`tests/fixtures/${fixture}`, project, { recursive: true });
     if(prepare) await prepare(project);
-    let request = null;
-    const runner = { capture: async call => {
-      if(call.command !== "docker") throw unavailable(call.command);
-      if(call.args[0] !== "run") return { code: 0, stdout: "24.0.9\n", stderr: "" };
-      // Stand in for the engine: read the staged request and write one release manifest where the
-      // engine writes its output.
-      const mount = flag => /source=([^,]+)/.exec(call.args.find(argument => argument.endsWith(flag)))[1];
-      const requestDirectory = mount(",target=/workspace/request,readonly");
-      request = JSON.parse(await readFile(join(requestDirectory, (await readdir(requestDirectory)).find(name => name.endsWith(".json"))), "utf8"));
-      const name = call.args.find(argument => argument.startsWith("LEAN_BRIDGE_OUTPUT=")).slice("LEAN_BRIDGE_OUTPUT=/workspace/output/".length);
-      const execution = join(mount(",target=/workspace/output"), name);
-      await mkdir(execution, { recursive: true });
-      await writeFile(join(execution, manifest), JSON.stringify({ schemaVersion: 1, profile: manifest.replace(/-release\.json$/u, "") }));
-      return { code: 0, stdout: "", stderr: "" };
-    } };
-    const environment = { LEAN_BRIDGE_BUILDER_IMAGE: image, LEAN_BRIDGE_RUNTIME_ROOT: runtime };
-    const result = await buildCanonicalProject({ projectRoot: project, outputRoot: output, runner, environment, targets: [target] });
+    const threaded = manifest.includes("task"), observed = {};
+    const ships = threaded ? { stem: "task", ...task } : { stem: "main", ...prepared };
+    const result = await buildCanonicalProject({ projectRoot: project, outputRoot: output, runner: engine({ manifest, target, ships, observed }), environment, targets: [target] });
+    const { request } = observed;
     assert.equal(request.kind, "lean-bridge-npm-effects-build-request", fixture);
     assert.equal(request.target, target, `${fixture} names its target in the closed request`);
     assert.deepEqual(result.targets, [target]);
@@ -523,6 +546,83 @@ test("every npm effects profile, npm or PHP-Wasm, returns its release through th
     assert.match(request.lakeSnapshotSha256, /^[a-f0-9]{64}$/u);
     assert.equal(result.lakeSnapshotSha256, request.lakeSnapshotSha256, "the builder record names the Lake snapshot the request pinned");
     assert.ok(await access(join(output, manifest), constants.F_OK).then(() => true));
+    // The record names the runtime the package ships, hashed from the shipped runtime package.
+    const pinned = { mainModuleSha256: sha256(prepared.module), mainWasmSha256: sha256(prepared.wasm) };
+    if(threaded)
+    {
+      // Tasks and async iterators ship the engine's threaded runtime. The prepared single-threaded
+      // runtime is neither pinned nor staged, and the record does not name it.
+      assert.equal(request.runtime, null, `${fixture} ${target}`);
+      assert.ok(!observed.staged.includes("runtime"), "no prepared runtime is staged for a threaded build");
+      assert.deepEqual(result.sharedRuntime, { taskInputsSha256, taskModuleSha256: sha256(task.module), taskWasmSha256: sha256(task.wasm) });
+      assert.ok(!Object.values(result.sharedRuntime).some(value => Object.values(pinned).includes(value)));
+    }
+    else
+    {
+      assert.deepEqual(request.runtime, pinned);
+      assert.ok(observed.staged.includes("runtime"));
+      assert.deepEqual(result.sharedRuntime, pinned);
+    }
+  }
+  // A release that ships another runtime than its record would name is refused.
+  const [hostFixture, , hostManifest] = cases[0], [taskFixture, , taskManifest] = cases[1];
+  const refused = [
+    [hostFixture, hostManifest, { stem: "main", module: prepared.module, wasm: task.wasm }, "a single-threaded package that ships Wasm other than the pinned runtime"]
+    , [taskFixture, taskManifest, { stem: "main", ...prepared }, "a threaded package that ships the single-threaded runtime"]
+    , [taskFixture, taskManifest, { stem: "task", ...task, recordedSha256: "0".repeat(64) }, "a runtime package that differs from the release's record of it"]
+  ];
+  for(const [index, [fixture, manifest, ships, label]] of refused.entries())
+    await assert.rejects(buildCanonicalProject({
+      projectRoot: join(scratch, `${fixture}-npm`)
+      , outputRoot: join(scratch, `refused-${index}`)
+      , runner: engine({ manifest, target: "npm", ships, observed: {} })
+      , environment
+      , targets: ["npm"]
+    }), error => error.code === "invalid-engine-output", label);
+  // A threaded project needs no prepared runtime at all: the CLI may have none installed.
+  const bare = await buildCanonicalProject({
+    projectRoot: join(scratch, `${taskFixture}-npm`)
+    , outputRoot: join(scratch, "without-prepared-runtime")
+    , runner: engine({ manifest: taskManifest, target: "npm", ships: { stem: "task", ...task }, observed: {} })
+    , environment: { LEAN_BRIDGE_BUILDER_IMAGE: image, LEAN_BRIDGE_RUNTIME_ROOT: join(scratch, "absent-runtime") }
+    , targets: ["npm"]
+  });
+  assert.equal(bare.sharedRuntime.taskWasmSha256, sha256(task.wasm));
+});
+
+test("the npm effects engine takes a prepared runtime pin exactly when the package embeds that runtime", async t => {
+  const scratch = await mkdtemp(join(tmpdir(), "lean-bridge-effects-runtime-pin-"));
+  t.after(() => rm(scratch, { recursive: true, force: true }));
+  const run = promisify(execFile);
+  const prepared = { "main.mjs": Buffer.from("export default {};\n"), "main.wasm": Buffer.from([0, 97, 115, 109, 1, 0, 0, 0]) };
+  const refusal = "The build request must pin the prepared shared runtime exactly when the package embeds it, which a package with tasks or async iterators does not";
+  // A single-threaded project with no pin, and a threaded project with one.
+  const pin = { mainModuleSha256: sha256(prepared["main.mjs"]), mainWasmSha256: sha256(prepared["main.wasm"]) };
+  for(const [fixture, runtime] of [["javascript-host-meter", null], ["javascript-wasm-generated-tasks", pin]])
+  {
+    const project = join(scratch, fixture), directory = join(scratch, `${fixture}-request`), output = join(scratch, `${fixture}-output`);
+    await cp(`tests/fixtures/${fixture}`, project, { recursive: true });
+    const inventory = await inspectLeanProject(project);
+    const snapshot = await prepareLakeDependencySnapshot({ projectRoot: project, includeProject: true, allowMissingLock: true });
+    await mkdir(join(directory, "runtime"), { recursive: true });
+    await writeLakeDependencySnapshot({ snapshot, outputRoot: join(directory, "lake") });
+    for(const [name, bytes] of Object.entries(prepared)) await writeFile(join(directory, "runtime", name), bytes);
+    await writeFile(join(directory, "request.json"), JSON.stringify({
+      schemaVersion: 1
+      , kind: "lean-bridge-npm-effects-build-request"
+      , configurationSha256: inventory.configurationRecord.sha256
+      , sourceTreeSha256: inventory.sourceTreeSha256
+      , lakeSnapshotSha256: snapshot.sha256
+      , runtime
+      , target: "npm"
+    }));
+    const failure = await run(process.execPath, ["scripts/run-npm-effects-engine.mjs", "--request", join(directory, "request.json"), "--component", project, "--output", output]
+      , { env: { PATH: process.env.PATH, LEAN_BRIDGE_JS_TARGET_RUNTIME: join(scratch, "unused"), LEAN_BRIDGE_JS_TASK_INPUTS: join(scratch, "unused") } }).then(() => null, error => error);
+    assert.ok(failure, `${fixture} must be refused`);
+    const decoded = decodeComponentEngineFailure(Object.assign(new Error("engine exited with status 1")
+      , { code: "build-command-failed", details: { command: "nix", stderr: failure.stderr } }));
+    assert.equal(decoded.message, refusal, fixture);
+    await assert.rejects(access(output, constants.F_OK), error => error.code === "ENOENT");
   }
 });
 
@@ -1039,7 +1139,7 @@ test("npm packages with IO, host imports, or threaded tasks build in the npm eff
         const mount = request.args.find(argument => argument.endsWith(",target=/workspace/request,readonly"));
         const directory = /source=([^,]+)/.exec(mount)[1];
         const [name] = (await readdir(directory)).filter(entry => entry.endsWith(".json"));
-        staged = { request: JSON.parse(await readFile(join(directory, name), "utf8")), files: (await readdir(join(directory, "runtime"))).sort() };
+        staged = { request: JSON.parse(await readFile(join(directory, name), "utf8")), files: (await readdir(join(directory, "runtime")).catch(() => [])).sort() };
         throw Object.assign(new Error("engine stopped by the test"), { code: "test-stop" });
       }
       if(request.command === "docker") return { code: 0, stdout: "24.0.9\n", stderr: "" };
@@ -1068,6 +1168,8 @@ test("npm packages with IO, host imports, or threaded tasks build in the npm eff
     const threadedRun = calls.find(call => call.command === "docker" && call.args[0] === "run");
     assert.ok(threadedRun?.args.includes("LEAN_BRIDGE_ENGINE_OUTPUT=npm-effects-build-engine"), "the threaded build ran through the npm effects engine");
     assert.equal(staged.request.kind, "lean-bridge-npm-effects-build-request");
+    assert.equal(staged.request.runtime, null, "a threaded request pins no prepared runtime");
+    assert.deepEqual(staged.files, [], "and stages none");
     await assert.rejects(access(join(scratch, "threaded-result"), constants.F_OK), error => error.code === "ENOENT");
 } finally
 {
