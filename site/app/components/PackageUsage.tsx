@@ -42,14 +42,24 @@ function isLeanFunction(line: string)
 	return name !== undefined && !helpers.has(name);
 }
 
+/** Build steps for a package whose sources are not all in its demo folder. */
+export interface PackageBuild
+{
+	/** Commands that fetch the sources and build the package. */
+	commands: string;
+	/** What a reader needs to know about those commands. */
+	buildNote: string;
+}
+
 /**
  * Fetch the walkthrough only when it approaches the viewport. The interactive
  * demo never needs to wait for documentation files or source highlighting.
  *
  * @param root0 Component properties.
  * @param root0.slug Manifest slug of the demo.
+ * @param root0.build Build steps that replace the gallery's three commands.
  */
-export function DemoPackage({ slug }: { slug: string })
+export function DemoPackage({ slug, build }: { slug: string; build?: PackageBuild })
 {
 	const { module, artifactBase } = demoBySlug(slug);
 	const id = slug.replace(/^lean-/u, "");
@@ -97,7 +107,7 @@ export function DemoPackage({ slug }: { slug: string })
 			globalThis.removeEventListener("pageshow", observe);
 		};
 	}, [artifactBase, module, facts]);
-	const commands = "lean-bridge build --project demos/lean-" + id + " --target npm --output release\n"
+	const commands = build?.commands ?? "lean-bridge build --project demos/lean-" + id + " --target npm --output release\n"
 		+ "lean-bridge verify --receipt release/package-set-receipt.json\n"
 		+ "npm install ./release/packages/npm/*.tgz";
 	const pending = failed ? "This file could not be loaded. Reload the page to try again." : "Loading…";
@@ -122,8 +132,8 @@ export function DemoPackage({ slug }: { slug: string })
 				<h3><span>2</span> Build the package</h3>
 				<p className="usage-file">Terminal</p>
 				<pre tabIndex={0} aria-label="Build commands">{commands}</pre>
-				<p>Run from the repository root with the Lean Bridge command-line tool. The build installs the archives from
-					disk. It uploads nothing and needs no registry credentials.</p>
+				<p>{build?.buildNote ?? <>Run from the repository root with the Lean Bridge command-line tool. The build installs the
+					archives from disk. It uploads nothing and needs no registry credentials.</>}</p>
 				<p>Lean Bridge also builds packages for {targets}. <a href={assetHref("/docs/publish/")}>Publish a package</a></p>
 			</li>
 			<li className="usage-stage">

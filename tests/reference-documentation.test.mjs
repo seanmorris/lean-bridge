@@ -92,7 +92,8 @@ test('package reference declarations come from the actual author and scalar gene
 
 test('algorithm catalog covers every real export and every selected audited theorem', async () => {
 	const algorithms = await algorithmReferences();
-	assert.deepEqual(algorithms.map(item => item.slug), demos.map(item => item.slug));
+	// The catalog lists the gallery's audited algorithms. A third-party library has no audit of its own to list.
+	assert.deepEqual(algorithms.map(item => item.slug), demos.filter(item => !item.library).map(item => item.slug));
 	const markdown = await text('docs/reference/algorithms.md');
 	for(const algorithm of algorithms)
 	{

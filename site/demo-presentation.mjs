@@ -155,6 +155,14 @@ export const demoPresentation = Object.freeze({
 		, application: 'Splits the text into lines or characters and gives each distinct token a number.'
 		, lean: 'Compares the two number sequences and returns the edit script.'
 	}
+	, 'lean-yaml': {
+		algorithm: 'YAML parsing with L4YAML'
+		, scenario: 'Configuration files'
+		, group: 'Text and sequences'
+		, guarantee: 'Upstream proves that parsing the canonical emitter’s text gives back one document with the same scalar text, item order, and structure. This package does not compile that proof.'
+		, application: 'Sends the text you type to the package in a worker and draws the values, the text, or the error it returns.'
+		, lean: 'Checks the document against fixed size limits, parses it with L4YAML, and returns typed values, block YAML, or canonical YAML.'
+	}
 	, 'lean-sweep-and-prune': {
 		algorithm: 'Sweep-and-prune collision pairs'
 		, scenario: 'Collision detection'

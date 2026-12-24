@@ -61,9 +61,10 @@ test('full documentation resolves links without touching code or example URLs', 
 });
 
 test('registry preserves all artifacts and routes every demo through React', () => {
-	assert.equal(demos.length, manifest.demos.length);
-	assert.deepEqual(demos.map(demo => demo.slug), manifest.demos.map(demo => demo.slug));
-	const migrated = manifest.demos.map(demo => demo.slug);
+	const entries = [...manifest.demos, ...manifest.libraries];
+	assert.equal(demos.length, entries.length);
+	assert.deepEqual(demos.map(demo => demo.slug), entries.map(demo => demo.slug));
+	const migrated = entries.map(demo => demo.slug);
 	assert.deepEqual(demos.filter(demo => demo.renderingMode === 'react').map(demo => demo.slug), migrated);
 	for(const demo of demos)
 	{

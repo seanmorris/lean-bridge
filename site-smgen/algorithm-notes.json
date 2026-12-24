@@ -124,5 +124,11 @@
     "cost": "For area A and N squares, directly checking each unit cell against each square takes O(AN) time and a running count per cell. Electrical balance and simplicity are separate checks.",
     "pitfall": "Matching total area can hide a gap and an overlap of equal size. Each cell must belong to exactly one square.",
     "related": "lean-dinic"
+  },
+  "lean-yaml": {
+    "method": "L4YAML scans the text into tokens and builds documents from them. The wrapper stops the scan at 4,096 tokens, hides aliases from the parser so it cannot copy them early, measures the result, and then lets L4YAML replace each alias with a copy of its anchor. Scalars are resolved with L4YAML’s Core schema rules: only an unquoted scalar becomes null, a boolean, or a number.",
+    "cost": "Each call scans and parses the whole text. Written back and Canonical also write it out and parse that text again. In Node, after warming up, a list of 2,046 items takes about 26 ms to parse and 36 ms to write back. Time grows in step with the input, because the wrapper’s scanner loop, proved equal to L4YAML’s, appends tokens in place. The token limit is there for the call stack: L4YAML’s writers make one nested call per item.",
+    "pitfall": "A quoted \"8080\" is text and an unquoted 8080 is a number. The Values view keeps them apart. The Written back view does not: the 0.6.0 dumper chooses quotes from the text alone.",
+    "related": "lean-myers"
   }
 }

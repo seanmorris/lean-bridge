@@ -1,0 +1,110 @@
+# YAML parsing with L4YAML
+
+This demo runs [L4YAML 0.6.0](https://github.com/nasa-jpl/L4YAML/tree/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8), a YAML parser written in Lean by other authors, on any document typed into the page. It is an independent experiment by Lean Bridge. It is not an L4YAML release, and its authors have not endorsed it.
+
+## What the package exports
+
+[Yaml.lean](Yaml.lean) wraps L4YAML's scanner, token parser, emitters, and Core schema rules in three functions. Each takes a YAML stream as text and returns a result or an error message.
+
+| Function | Returns |
+| --- | --- |
+| `parse` | One typed value per document: null, boolean, integer, float, string, sequence, or mapping. The type is L4YAML's own `Schema.YamlType`. |
+| `normalize` | The stream written back in block style by L4YAML's dumper. |
+| `canonical` | The stream written by L4YAML's canonical emitter: one line per document, flow collections, every scalar in double quotes. |
+
+`normalize` and `canonical` read their own text back with L4YAML's `parseYaml` and return an error if it does not parse, or if any document's scalar text, item order, or structure changed. Tags, anchors, and formatting are not compared.
+
+## Limits the wrapper sets
+
+| Limit | Value | Checked |
+| --- | --- | --- |
+| Input | 262,144 bytes, no NUL character | before scanning |
+| Tokens | 4,096 | while scanning, with a step budget |
+| Nesting | 32 levels of sequences and mappings | on the tokens before parsing, and on the result |
+| Values after aliases are copied | 2,048 | before any alias is copied |
+| Scalar text after aliases are copied | 262,144 bytes | before any alias is copied |
+
+A block list can hold 2,046 items and a mapping 1,023 keys.
+
+The numbers come from measuring this build in Node 22.23.5, Chromium 151, Firefox 153, and WebKit 26.5:
+
+- **Tokens and values bound the call stack, not the time.** L4YAML's alias and anchor functions (`resolveAliasesOrdered`, `stripAnchors`, `adaptForFlowContext`) and both writers make one nested call for each item of a collection. In a browser worker, a build with the limits removed overflowed the stack on a single list above about 3,750 items in Chromium once the code was warmed up, above 6,250 in Firefox, and not at all up to 16,000 in WebKit. A mapping gave out above 3,250 keys in Chromium. The limits keep a collection near 2,000 items. The wrapper's own walks over a collection are loops.
+- **A stack overflow cannot be retried.** After `RangeError: Maximum call stack size exceeded` (Firefox says "too much recursion"), every later call on the same runtime fails with "Component runtime is poisoned". The runtime has to be discarded. The page does that: [engine.mjs](engine.mjs) ends its worker after any call that fails or runs past the deadline, and the next call starts a new worker with a new runtime. A program that uses the package directly has to do the same, by loading the module again in a new worker or process.
+- **Bytes.** A quarter of a megabyte of comment lines, or of one long scalar, takes 0.5 to 0.9 s for the three functions together the first time in Chromium, 0.8 to 1.8 s in Firefox, and 0.9 to 1.4 s in WebKit. The page ends a call after 3 s.
+- **Nesting.** Lean Bridge copies a typed result at most 128 levels deep. A mapping level takes three of them, so `parse` failed at 42 levels of mappings.
+- **Aliases are expanded.** The package returns plain values, so each alias becomes an equal copy of its anchor's value. A document whose alias points into its own anchor, such as `&a [*a]`, is refused: upstream's parser reports it as an undefined alias. L4YAML's parser copies an anchor's value into its anchor table each time a later anchor refers to it. Nine lines of nine nested aliases ask for 490,329,064 values. The wrapper replaces alias tokens with stand-in scalars before parsing, puts them back, measures the result, and only then calls L4YAML's `resolveAliasesOrdered`.
+
+## What is different from L4YAML as released
+
+- **The older parser.** 0.6.0 has two parsers. Its newer indexed one, which `parseYamlSafe` calls, rejects a block scalar that is followed by another key ("invalid implicit key") and accepts a tab as indentation. This package calls the older `TokenParser`, which reads those documents and rejects the tab.
+- **Two carried dumper fixes.** [dump-keys.patch](../../integrations/l4yaml/dump-keys.patch), sent upstream as pull requests 750 and 753.
+- **Browser adaptations**, applied by [stage.mjs](stage.mjs) to the 18 modules the wrapper imports:
+  - `lemma` is written out as `theorem`, and `yaml_spec` annotations and the JSON codecs for dump settings are removed, because the shared Wasm runtime has no Lean compiler.
+  - In `Schema.parseFloat?`, `Float.pow 10.0 (Float.ofInt exp)` becomes `tenToThe exp`, which multiplies. `Float.pow` calls C's `pow`, and Lean Bridge's component audit does not let a package import it. From -22 to 22 the result has the same bits as `Float.pow`. Of the 801 exponents from -400 to 400, 324 give the same bits, and the largest difference is 6 units in the last place. A visible case: `6.02e23` is read as 6.019999999999999e+23 where upstream reads 6.02e+23. Lean's own `Float.ofScientific` is closer (799 of 801) and still differs at 10^23, so the adaptation goes away only when the shared runtime provides `pow`.
+
+## A scanner loop proved equal to L4YAML's
+
+L4YAML 0.6.0's `scanLoop` reads the state it passed to `scanNextToken` again when the input ends, and `scanNextToken` passes its state to helpers that answer `none` for "not mine". Both keep the old state alive during the call. The first token appended inside the call then cannot be written in place, and the runtime copies the whole token array. `scanValue` does the same for every mapping key: it reads the column from its original state after updating it. In a CPU profile of the first build, on a list of 1,020 items, 17% of the time was in the runtime's array copy and 19% in releasing references.
+
+[Yaml.lean](Yaml.lean) has a loop, `Yaml.Loop.run`, that calls the same scanning functions and hands the state back with a flag, so nothing keeps the old one. `Loop.value` is `scanValue` with the two reads moved first.
+
+- **Proved equal.** `Loop.run_eq` states that `Loop.run s fuel = L4YAML.Scanner.scanLoop s fuel` for every state and step budget, and `Loop.value_eq` that `Loop.value s = scanValue s`. `scanAll_eq` and `parseText_eq` carry that to `Scanner.scan` and to `parseYaml`, which the read-back check uses. The proofs are in the wrapper, so every build of the package checks them. Lean 4.32.2 accepts them against unmodified L4YAML 0.6.0 and against the staged sources, and they depend only on `propext`, `Classical.choice`, and `Quot.sound`.
+- **What the proofs do not cover.** They are about the loop and one function. They say nothing new about L4YAML's other scanning functions, its parser, or its writers, which this package calls as they are. Three of those functions still copy the token array once per use: the ones for `?` keys, for block scalars, and for anchors. Within the limits that costs a few milliseconds.
+- **Measured natively** (Lean's interpreter, scanner only):
+
+| Document | L4YAML's loop | This loop |
+| --- | --- | --- |
+| List of 4,000 items | 711 ms | 350 ms |
+| List of 16,000 items | 11,439 ms | 1,245 ms |
+| Mapping of 8,000 keys | 2,171 ms with the loop alone | 1,077 ms with `Loop.value` |
+
+- **Measured in the package** (Node 22.23.5, after warming up, median of 15 calls):
+
+| Document | `parse` | `normalize` | `canonical` |
+| --- | --- | --- | --- |
+| List of 1,020 items, first build | 37 ms | 62 to 75 ms | 46 to 52 ms |
+| List of 1,020 items, this build | 14 ms | 17 ms | 14 ms |
+| List of 2,046 items | 26 ms | 36 ms | 27 ms |
+| Mapping of 1,023 keys | 24 ms | 26 ms | 24 ms |
+| 97 nested jobs, 4,087 tokens | 22 ms | 26 ms | 21 ms |
+| One literal block of 256 KiB | 72 ms | 141 ms | 122 ms |
+
+- **Measured in browsers**, in a worker, on documents at the limits, the three functions together: the first call takes 0.3 to 0.9 s in Chromium, 0.2 to 1.8 s in Firefox, and 0.6 to 1.4 s in WebKit. After the same document has run twelve times it takes 0.04 to 0.4 s in Chromium and WebKit, and 0.2 to 1.7 s in Firefox.
+
+## A Lean runtime defect this build avoids
+
+Lean 4.32.2 ends the list that `String.toList` returns with an allocated object on 32-bit targets, where the empty list is a scalar ([lean4 issue 15530](https://github.com/leanprover/lean4/issues/15530), fixed in Lean 4.36.0). `String.ofList` then reads past the end of any list that shares its tail with such a list. WebAssembly is a 32-bit target.
+
+- The wrapper expands a `!!` tag with `(tag.drop 2).toString`. Upstream's idiom, `String.ofList (tag.toList.drop 2)`, returned `tag:yaml.org,2002:int` with a NUL character appended in this build, so `!!int 3` came back as a string, and a later call ended with a memory fault.
+- L4YAML 0.6.0 uses that idiom in `Output/Json.lean`, `Output/Events.lean`, and in `Output/Dump.lean` under the `preserve` scalar preference. This package holds neither `Json` nor `Events` and uses the default preference, so it does not reach those lines. `a: -1` returns `a: "-1"` with no fault.
+
+## What is not covered
+
+- **`normalize` can change types.** The 0.6.0 dumper chooses quotes from the text alone: `true`, `false`, `null`, and `~` come back quoted, and a quoted number comes back unquoted. The read-back check compares text, not types. `parse` is not affected.
+- **No proof is compiled.** The 18 modules hold no proof module. Upstream's `universal_roundtrip` (`L4YAML/Proofs/Output/EmitterScannability.lean`, line 1553) is about the parser and the canonical emitter this package calls. Its import closure reaches `L4YAML.Surface.Node`, which needs the Lean compiler, so it cannot be staged for the browser. It has not been built here.
+- **A local build.** The package came from Lean Bridge's local test engine. It is not an isolated release build and has no reproducibility record.
+
+## Checks
+
+```sh
+node --test demos/lean-yaml/test.mjs
+```
+
+[expected.json](expected.json) holds what the wrapper returned natively (Lean 4.32.2) on unmodified L4YAML 0.6.0 with the two carried dumper fixes, for 24 documents: this page's 11 samples, the adoption guide's ten documents in [scenario.mjs](scenario.mjs), and three documents of tags and scalar types. The test compares all three functions on each, 72 results in all.
+
+The package returns 71 of the 72 exactly. The other is the float `6.02e23`: upstream returns 6.02e+23 and this build returns 6.019999999999999e+23, one unit in the last place lower, because of the `Float.pow` adaptation above. The test pins both values. It also checks each limit at and just past its value.
+
+Before the limits were added, the wrapper's reading was compared with upstream's `parseYaml` on 44 documents: 31 gave the same values, 7 the same error, 4 were refused only by the limits, and 1 error was worded differently (an anchor on an alias).
+
+## Build
+
+```sh
+mkdir -p build
+work=$(mktemp -d "$PWD/build/yaml.XXXXXXXX")
+git init -q "$work/upstream"
+git -C "$work/upstream" fetch --no-tags --depth=1 https://github.com/nasa-jpl/L4YAML.git 122064d0c853be8d6c2f4cd255c6fcd67acc4ae8
+node demos/lean-yaml/stage.mjs "$work/upstream" "$work/source"
+lean-bridge build --project "$work/source" --target npm --output "$work/release"
+```
+
+The bundle is linked against the shared runtime the adoption guide already publishes, so the site serves it from the same place. Keep the [upstream notice and conditions](https://github.com/nasa-jpl/L4YAML/blob/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8/LICENSE) with source and binary distributions.

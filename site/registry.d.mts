@@ -45,6 +45,10 @@ export interface Demo
 	artifactBase: string;
 	/** Framework hosting the current interactive page. */
 	renderingMode: 'react' | 'standalone';
+	/** Upstream project of a third-party library. Undefined for the gallery's own algorithms. */
+	library?: Readonly<{ name: string; version: string; repository: string; commit: string }>;
+	/** Site path that holds the runtime files when they are not at the site root. Empty otherwise. */
+	runtimeBase: string;
 }
 
 /** Associates a public route with its canonical Markdown source or React hub. */

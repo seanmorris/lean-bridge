@@ -38,7 +38,9 @@ export async function checkStaticPages(page, root, base)
 					, retired: retired.map(a => a.getAttribute('href'))
 					, example: text('[aria-label="Example caller"]')
 					, types: text('[aria-label="All generated TypeScript declarations"]')
+					// A library page has no proof file of its own. It quotes its upstream theorem in numbered lines.
 					, proof: text('#proof-code')
+						?? Array.from(doc.querySelectorAll('.library-proof .proof-code .line-source'), line => line.textContent).join('\n')
 					, related: doc.querySelector('.algorithm-notes a:last-child')?.getAttribute('href')
 				};
 			}, { html, route, legacy, base });

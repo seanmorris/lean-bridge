@@ -16,9 +16,10 @@ loadWorkbench(element.dataset.workbench).then(({ default: Workbench }) => {
 	// Reuse the escaped text already in the page instead of shipping a second
 	// copy of the sources in a JS bundle or an embedded JSON payload.
 	const text = selector => element.querySelector(selector).textContent;
-	const proof = element.querySelector('[data-proof-module]').dataset.proofModule;
+	// A library demo quotes its upstream theorem in the page and has no proof file to restore.
+	const proof = element.querySelector('[data-proof-module]')?.dataset.proofModule;
 	const sources = {
-		files: { [proof]: text('#proof-code') }
+		files: proof ? { [proof]: text('#proof-code') } : {}
 		, facts: {
 			name: text('.usage-heading code')
 			, receipt: text('.usage-receipt code')

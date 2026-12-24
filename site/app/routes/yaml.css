@@ -1,0 +1,211 @@
+/* Samples across the top, the editor beside the result, and the package's own limits underneath. */
+.yaml-bench {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	gap: 16px 20px;
+	align-items: stretch;
+}
+.yaml-samples {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 28px;
+}
+.yaml-samples section {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+}
+.lab-host .yaml-samples h2, .lab-host .yaml-bench .surface h2 {
+	margin: 0;
+	color: var(--stage-slate-10);
+	font: 600 12px/1.6 ui-monospace, monospace;
+	letter-spacing: .01em;
+}
+.lab-host .yaml-samples h2 {
+	margin-right: 4px;
+}
+.lab-host .yaml-samples button {
+	padding: 5px 10px;
+	font-size: 13px;
+}
+.yaml-bench .surface {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	padding: 0;
+	overflow: hidden;
+}
+.lab-host .yaml-bench .surface h2 {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 4px 10px;
+	padding: 9px 14px;
+	border-bottom: 1px solid var(--stage-slate-6);
+}
+.yaml-bench .surface h2 label {
+	color: var(--stage-ink);
+}
+.yaml-bench [data-size] {
+	margin-left: auto;
+}
+.yaml-editor textarea {
+	display: block;
+	box-sizing: border-box;
+	flex: 1;
+	width: 100%;
+	min-height: 30em;
+	margin: 0;
+	padding: 14px;
+	border: 0;
+	background: transparent;
+	color: var(--stage-ink);
+	font: 14px/1.6 ui-monospace, monospace;
+	tab-size: 2;
+	white-space: pre;
+	resize: none;
+	overflow: auto;
+}
+.yaml-editor textarea:focus-visible {
+	outline: 2px solid var(--stage-sky-4);
+	outline-offset: -2px;
+}
+/* The outcome is written out, so the color only repeats it. */
+.yaml-result [data-headline] {
+	color: var(--stage-mint-4);
+}
+.yaml-bench[data-kind="error"] [data-headline], .yaml-bench[data-kind="stopped"] [data-headline] {
+	color: var(--stage-coral-5);
+}
+.lab-host .yaml-result h2 button {
+	margin-left: auto;
+	padding: 2px 8px;
+	font-size: 12px;
+}
+.yaml-views {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	padding: 8px 14px;
+	border-bottom: 1px solid var(--stage-slate-6);
+}
+.lab-host .yaml-views button {
+	padding: 4px 10px;
+	font-size: 13px;
+}
+.yaml-result [data-view] {
+	box-sizing: border-box;
+	flex: 1;
+	height: 28em;
+	padding: 14px;
+	overflow: auto;
+}
+.yaml-result pre {
+	margin: 0;
+	color: var(--stage-ink);
+	font: 14px/1.6 ui-monospace, monospace;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+.yaml-result pre[data-kind="error"], .yaml-bench:not([data-kind="ok"]) .yaml-result pre {
+	color: var(--stage-coral-5);
+}
+.yaml-tree, .yaml-tree ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.yaml-tree ul {
+	margin-left: 6px;
+	padding-left: 14px;
+	border-left: 1px solid var(--stage-slate-6);
+}
+.yaml-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 10px;
+	font: 14px/1.75 ui-monospace, monospace;
+}
+.yaml-key {
+	color: var(--stage-ink);
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+.yaml-key::after {
+	content: ":";
+	color: var(--stage-slate-10);
+	font-weight: 400;
+}
+.yaml-value {
+	color: var(--stage-ink);
+	overflow-wrap: anywhere;
+}
+/* The type is also written beside each value. */
+.yaml-value[data-type="integer"], .yaml-value[data-type="float"] {
+	color: var(--stage-sky-4);
+}
+.yaml-value[data-type="boolean"], .yaml-value[data-type="null"] {
+	color: var(--stage-mint-4);
+}
+.yaml-type {
+	color: var(--stage-slate-10);
+	font-size: 12px;
+}
+.lab-host .yaml-document {
+	margin: 14px 0 4px;
+	color: var(--stage-slate-10);
+	font: 600 12px/1.6 ui-monospace, monospace;
+}
+.lab-host .yaml-document:first-child {
+	margin-top: 0;
+}
+.lab-host .yaml-empty {
+	margin: 0;
+	color: var(--stage-slate-10);
+}
+.lab-host .yaml-note {
+	grid-column: 1 / -1;
+	min-height: 1.6em;
+	margin: 0;
+	color: var(--stage-slate-12);
+}
+.yaml-facts a {
+	color: var(--stage-sky-4);
+}
+.lab-host .yaml-facts {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 18px;
+	margin: 0;
+	padding-top: 14px;
+	border-top: 1px solid var(--stage-slate-6);
+	color: var(--stage-slate-10);
+	font-size: 13px;
+}
+.yaml-facts span:nth-of-type(2) {
+	margin-right: auto;
+}
+@media (max-width: 760px) {
+	.yaml-bench {
+		grid-template-columns: 1fr;
+	}
+	.yaml-editor textarea {
+		min-height: 18em;
+	}
+	.yaml-result [data-view] {
+		height: 18em;
+	}
+}
+/* Reserve the mounted height at each layout, so the sections below stay put when the package loads. */
+[data-workbench="lean-yaml"] .package-page .lab-host {
+	min-height: 720px;
+}
+@media (max-width: 760px) {
+	[data-workbench="lean-yaml"] .package-page .lab-host {
+		min-height: 1010px;
+	}
+}
