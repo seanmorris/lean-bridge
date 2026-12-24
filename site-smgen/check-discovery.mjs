@@ -150,6 +150,8 @@ export async function checkMetadata(page, dates)
 			if(!/^https?:$/.test(link.protocol) || link.hasAttribute('download')) return false;
 			const local = link.origin === globalThis.location.origin || link.origin === 'https://seanmorris.github.io';
 			const filename = link.pathname.split('/').pop();
+			if(local && link.hasAttribute('data-lightbox') && link.querySelector('img')?.src === link.href)
+				return Boolean(link.target) || link.getAttribute('aria-haspopup') !== 'dialog';
 			if(local && (!filename.includes('.') || /\.html?$/i.test(filename)))
 				return link.target === '_blank';
 			return link.target !== '_blank' || !link.relList.contains('noreferrer');
