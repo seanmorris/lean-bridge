@@ -901,6 +901,20 @@ test("Python and CPAN packages build in the locked native engine with a pinned r
     await assert.rejects(buildCanonicalProject({ ...dockerOnly, environment: { ...dockerOnly.environment, LEAN_BRIDGE_DOCKER_STAGING_ROOT: join(project, "staging") } })
       , error => error.code === "invalid-output-root");
     await rm(join(project, "staging"), { recursive: true });
+    assert.deepEqual((await readdir(scratch)).sort(), ["project"], "a refused staging root leaves no work directory");
+    // A staging root that does not exist yet is created, as for the component engine.
+    calls.length = 0;
+    const absentRoot = join(scratch, "absent", "staging");
+    await assert.rejects(buildCanonicalProject({ ...dockerOnly, environment: { ...dockerOnly.environment, LEAN_BRIDGE_DOCKER_STAGING_ROOT: absentRoot } }));
+    assert.ok(calls.some(call => call.command === "docker" && call.args[0] === "run"), "the engine ran from the new staging root");
+    assert.deepEqual(await readdir(absentRoot), []);
+    await rm(join(scratch, "absent"), { recursive: true });
+    // One that cannot be created stops the build before anything is written beside the output.
+    await writeFile(join(scratch, "occupied"), "not a directory\n");
+    await assert.rejects(buildCanonicalProject({ ...dockerOnly, environment: { ...dockerOnly.environment, LEAN_BRIDGE_DOCKER_STAGING_ROOT: join(scratch, "occupied", "staging") } })
+      , error => ["ENOTDIR", "EEXIST"].includes(error.code));
+    assert.deepEqual((await readdir(scratch)).sort(), ["occupied", "project"], "no work directory is left beside the output");
+    await rm(join(scratch, "occupied"));
     // Once the engine has started, a failure is final: with Nix also available, nothing runs
     // after the failed Docker build, neither Nix nor a host compiler, and no output appears.
     // With Nix present, Docker first copies the engine closure into a host cache, as real Nix does.

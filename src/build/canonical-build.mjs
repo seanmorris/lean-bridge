@@ -1391,13 +1391,17 @@ const runLockedEngine = async ({ root, engine, output, environment, runner, sign
 	onProgress?.({ phase: "backend", state: "started", message: "Preparing the isolated build environment" });
 	const selection = await detectBuildBackend({ environment, runner: selectedRunner });
 	onProgress?.({ phase: "backend", state: "completed", message: "Isolated build environment ready" });
-	await mkdir(dirname(output), { recursive: true });
-	const work = await mkdtemp(join(dirname(output), ".lean-bridge-locked-engine-"));
 	// The request and the capture staged beside it stay outside the project and the engine: a
 	// capture is never written into a tree it was taken from. Docker has to see the directory, so
-	// it honors the same staging root as the component engine.
-	const stagingParent = await realpath(selection.backend === "docker" && environment.LEAN_BRIDGE_DOCKER_STAGING_ROOT
-		? environment.LEAN_BRIDGE_DOCKER_STAGING_ROOT : tmpdir());
+	// it honors the same staging root as the component engine, and creates it the same way. The
+	// root is resolved before anything is created beside the output, so a root that cannot be
+	// used leaves nothing behind.
+	const stagingRoot = selection.backend === "docker" && environment.LEAN_BRIDGE_DOCKER_STAGING_ROOT
+		? resolve(environment.LEAN_BRIDGE_DOCKER_STAGING_ROOT) : tmpdir();
+	await mkdir(stagingRoot, { recursive: true });
+	const stagingParent = await realpath(stagingRoot);
+	await mkdir(dirname(output), { recursive: true });
+	const work = await mkdtemp(join(dirname(output), ".lean-bridge-locked-engine-"));
 	let staging = null, privateStore = null;
 	try
 	{
