@@ -968,6 +968,112 @@ test("Python and CPAN packages build in the locked native engine with a pinned r
 }
 });
 
+test("the locked engines apply the cache policy under Nix and Docker and refuse what a backend cannot do", async t => {
+  const scratch = await mkdtemp(join(tmpdir(), "lean-bridge-locked-cache-"));
+  t.after(() => rm(scratch, { recursive: true, force: true }));
+  const project = join(scratch, "project"), cacheRoot = join(scratch, "docker-nix-cache");
+  await mkdir(project);
+  for(const file of ["OnboardingSmall.lean", "lakefile.toml", "lean-toolchain"])
+    await writeFile(join(project, file), await readFile(join("tests/fixtures/onboarding/small", file)));
+  await writeFile(join(project, "lean-bridge.exports.json"), JSON.stringify({ schemaVersion: 1, modules: ["OnboardingSmall"], targets: { pypi: { name: "onboarding-small", version: "1.0.0" } } }));
+  const image = `lean-bridge-builder@sha256:${"a".repeat(64)}`;
+  // Stop at the engine, having recorded every command before it. With Nix present, Docker first
+  // copies the engine closure into a host cache, as real Nix does.
+  const build = async ({ available, cache, environment = {}, projectRoot = project, targets = ["pypi"] }) => {
+    const calls = [];
+    const runner = { capture: async request => {
+      const verb = request.command === "nix" ? request.args.find(argument => ["build", "copy", "run"].includes(argument)) : undefined;
+      if(request.args[0] === "--version" || request.args[0] === "info")
+      {
+        if(!available.includes(request.command)) throw unavailable(request.command);
+        return { code: 0, stdout: request.command === "docker" ? "24.0.9\n" : "nix (Nix) 2.24.11\n", stderr: "" };
+      }
+      calls.push(request);
+      if(verb === "build") return { code: 0, stdout: `/nix/store/${"a".repeat(32)}-lean-bridge-${request.args.at(-1).split("#").at(-1).replace("-build-engine", "-engine")}\n`, stderr: "" };
+      if(verb === "copy")
+      {
+        const storePath = request.args.at(-1), program = join(cacheRoot, storePath, "bin", basename(storePath).slice(33));
+        await mkdir(dirname(program), { recursive: true });
+        await writeFile(program, "");
+        return { code: 0, stdout: "", stderr: "" };
+      }
+      throw Object.assign(new Error("engine stopped by the test"), { code: "test-stop" });
+    } };
+    const error = await buildCanonicalProject({
+      projectRoot
+      , outputRoot: join(scratch, "result")
+      , runner
+      , environment: { LEAN_BRIDGE_DOCKER_NIX_CACHE_ROOT: cacheRoot, ...environment }
+      , targets
+      , cache
+    }).then(() => null, failure => failure);
+    const nix = verb => calls.filter(call => call.command === "nix" && call.args.includes(verb));
+    return { calls, error, nix, docker: calls.find(call => call.command === "docker" && call.args[0] === "run") };
+  };
+  const store = call => call.args.includes("--store") ? call.args[call.args.indexOf("--store") + 1] : null;
+
+  // Native Nix: each policy reaches the engine's own invocation.
+  const use = await build({ available: ["nix"], cache: { policy: "use", directory: null } });
+  assert.equal(use.error.code, "test-stop");
+  assert.deepEqual([use.nix("run").length, use.nix("run")[0].args.includes("--refresh"), store(use.nix("run")[0])], [1, false, null]);
+  const refresh = await build({ available: ["nix"], cache: { policy: "refresh", directory: null } });
+  assert.deepEqual([refresh.nix("run")[0].args.includes("--refresh"), store(refresh.nix("run")[0])], [true, null]);
+  assert.ok(refresh.nix("run")[0].args.indexOf("--refresh") < refresh.nix("run")[0].args.indexOf("run"), "refresh is a Nix option, not an engine argument");
+  // Off builds the engine closure in a private store, outside the project, and removes it.
+  const off = await build({ available: ["nix"], cache: { policy: "off", directory: null } });
+  const privateStore = /^local\?root=(.+-nix-store)$/u.exec(store(off.nix("run")[0]))?.[1];
+  assert.ok(privateStore, "a private store is selected when caching is off");
+  assert.ok(relative(project, privateStore).startsWith(".."), "the private store is outside the project");
+  assert.equal(off.nix("run")[0].args.includes("--refresh"), false);
+  await assert.rejects(access(privateStore, constants.F_OK), error => error.code === "ENOENT", "the private store is removed");
+  // A directory names the store to use.
+  const custom = join(scratch, "custom-store");
+  const directory = await build({ available: ["nix"], cache: { policy: "use", directory: custom } });
+  assert.equal(store(directory.nix("run")[0]), `local?root=${custom}`);
+
+  // Docker: the policy governs the engine closure it copies from Nix into its cache.
+  const pinned = { LEAN_BRIDGE_BUILDER_IMAGE: image };
+  const dockerUse = await build({ available: ["docker", "nix"], cache: { policy: "use", directory: null }, environment: pinned });
+  assert.deepEqual([dockerUse.nix("build").length, dockerUse.nix("copy").length], [1, 1]);
+  assert.ok(![...dockerUse.nix("build"), ...dockerUse.nix("copy")].some(call => call.args.includes("--refresh")));
+  assert.ok(dockerUse.docker.args.some(argument => argument.endsWith(",target=/nix/store,readonly")), "the cached closure is mounted");
+  const dockerRefresh = await build({ available: ["docker", "nix"], cache: { policy: "refresh", directory: null }, environment: pinned });
+  assert.ok([...dockerRefresh.nix("build"), ...dockerRefresh.nix("copy")].every(call => call.args.includes("--refresh")), "refresh reaches both Nix commands");
+  assert.deepEqual([dockerRefresh.nix("build").length, dockerRefresh.nix("copy").length], [1, 1]);
+  const dockerOff = await build({ available: ["docker", "nix"], cache: { policy: "off", directory: null }, environment: pinned });
+  assert.deepEqual([dockerOff.nix("build").length, dockerOff.nix("copy").length], [0, 0], "off uses no cached closure");
+  assert.ok(dockerOff.docker && !dockerOff.docker.args.some(argument => argument.endsWith(",target=/nix/store,readonly")));
+  // Docker cannot take a store directory, and says so before it runs anything.
+  const dockerDirectory = await build({ available: ["docker", "nix"], cache: { policy: "use", directory: custom }, environment: pinned });
+  assert.equal(dockerDirectory.error.code, "cache-directory-unsupported");
+  assert.deepEqual(dockerDirectory.calls, []);
+
+  // Settings no backend can honor stop before any probe.
+  for(const cache of [{ policy: "always", directory: null }, { policy: "off", directory: custom }, { policy: "use", directory: 7 }, null])
+  {
+    const refused = await build({ available: ["nix"], cache });
+    assert.ok(["invalid-cache-policy", "invalid-cache-directory"].includes(refused.error.code), JSON.stringify(cache));
+    assert.deepEqual(refused.calls, []);
+  }
+
+  // The npm effects engine takes the same policy.
+  const effects = join(scratch, "effects"), runtime = join(scratch, "runtime");
+  await cp("tests/fixtures/javascript-host-meter", effects, { recursive: true });
+  await mkdir(runtime);
+  await writeFile(join(runtime, "main.mjs"), "export default {};\n");
+  await writeFile(join(runtime, "main.wasm"), Buffer.from([0, 97, 115, 109, 1, 0, 0, 0]));
+  const effectsRefresh = await build({ available: ["nix"], cache: { policy: "refresh", directory: null }, environment: { LEAN_BRIDGE_RUNTIME_ROOT: runtime }, projectRoot: effects, targets: ["npm"] });
+  assert.match(effectsRefresh.nix("run")[0].args.find(argument => argument.includes("#")), /#npm-effects-build-engine$/u);
+  assert.ok(effectsRefresh.nix("run")[0].args.includes("--refresh"));
+  // So does the PHP-Wasm engine: every call passes the request's policy on.
+  const frontDoor = await readFile("src/build/canonical-build.mjs", "utf8");
+  for(const builder of ["buildNativeProjectInEngine", "buildNpmEffectsInEngine", "buildPhpWasmInEngine"])
+  {
+    const callSites = frontDoor.split(`${builder}({`).slice(1).map(text => text.slice(0, text.indexOf("})")));
+    assert.ok(callSites.length >= 2 && callSites.every(text => /\bcache\b/u.test(text)), `${builder} receives the cache policy at every call`);
+  }
+});
+
 test("CPAN XS ships as source only when asked for explicitly", () => {
   assert.deepEqual(cpanXsPerls({}), ["perl"], "the host default still compiles prebuilt XS for perl on PATH");
   assert.deepEqual(cpanXsPerls({ LEAN_BRIDGE_PERLS: JSON.stringify(["/usr/bin/perl", "/opt/perl/bin/perl"]) }), ["/usr/bin/perl", "/opt/perl/bin/perl"]);
