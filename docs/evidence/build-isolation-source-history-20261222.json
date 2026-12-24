@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "6d4bdbc66f3ba4e097f96b94429392eaf2297ad3",
+  "release": "66e277bc94254cab22e0635dc3377398120fc22d",
   "schemaVersion": 1,
   "updates": [
     {
@@ -3357,7 +3357,7 @@
       "previousSha256": "e02f09129e70dd04dfe0e713de549c50353489543a92ee63059601858c9592df"
     },
     {
-      "currentSha256": "dd3a371e774aac67035d7a8def72b63849e5c645baa8fd2ba87e21d7b6ddc688",
+      "currentSha256": "97aef9d76786bb6cd8225d70b57f66f12908e9a11ee3b6364933f3fb72775283",
       "edits": [
         {
           "current": "## Choose where test packages build\n\nAuthor builds use `auto`: Docker, or native Nix when Docker is unavailable. Many\nrepository tests instead compile with the Lean and compilers this checkout\ninstalls under `.toolchains`, and they must say so. Tests that build through the\nshared fixture helpers already ask for the host. When you run any other native,\nPHP-Wasm, owned npm, or npm-with-effects build test directly, set the host\nyourself:\n\n```sh\nLEAN_BRIDGE_BUILD_BACKEND=host node --test tests/owned-subtype-perl-packaging.test.mjs\n```\n\nWithout it, the build runs in Docker or Nix.\n\nCI declares the host on each step that compiles with host tools, never for a\nwhole workflow. Those steps also set `LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND=1`,\nso a build inside them that names no backend stops with\n`undeclared-build-backend` instead of quietly taking the default. Steps that run\nrefusal tests, which build from deliberately empty environments, declare the\nhost without that requirement. Set the requirement locally to check a new test:\n\n```sh\nLEAN_BRIDGE_BUILD_BACKEND=host LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND=1 node --test tests/YOUR.test.mjs\n```\n\n",
@@ -3365,7 +3365,7 @@
           "start": 1384
         },
         {
-          "current": "## Check a new PHP-Wasm report or replay an old one\n\nUse `--directory` for a new Fin, Subtype, or Subtype entry run. The checker\nrequires the current compiler and runtime pins. An old package does not count\nas a new run, even if the same inputs still give the same answers.\n\nTo repeat the checks on the October 10, 2026 reports, use the dated replay\noption. For example:\n\n```sh\nnode scripts/check-php-wasm-subtype-reports.mjs \\\n  --replay-20261010 docs/evidence/php-wasm-subtype-installed-20261010\n```\n\nThe checker first matches each report to its original SHA-256 digest. It\nthen checks both source routes with the compiler settings from that build.\nThe direct Fin and instrumented Subtype entry checkers accept the same\noption for their own reports.\n\n",
+          "current": "## Check both current packages and archived builds\n\nWhen you change a generated parameter name, a type, or a report format,\ntest what a new package exposes and replay what earlier packages shipped.\nFor optional parameters and proof erasure, run these checks from the\nrepository root with the Git history and evidence directories available:\n\n```sh\nnode --test --test-concurrency=1 tests/optional-parameter-installed-contract.test.mjs \\\n  tests/helpers/direct-proof-erasure-php-tests.mjs\nnode --test --test-concurrency=1 tests/optional-parameter-complete-hosted-evidence.test.mjs \\\n  tests/direct-proof-erasure-complete-hosted-evidence.test.mjs\n```\n\nThe first command checks generated signatures and callers. The second\nreplays both authoring routes for each host. The verifier uses the pinned\nproducer commit to choose the expected signatures. For example, both\narchived Ruby callers used `arg0`, while current callers use `value0`.\nDo not let the report choose its own expected format.\n\nIf a route fails, the replay lists the other failing routes before it stops.\nAn invalid archive digest stops replay immediately. Fix the verifier or the\ngenerator responsible for the mismatch; keep the original evidence intact.\n\n## Check a new PHP-Wasm report or replay an old one\n\nUse `--directory` for a new Fin, Subtype, or Subtype entry run. The checker\nrequires the current compiler and runtime pins. An old package does not count\nas a new run, even if the same inputs still give the same answers.\n\nTo repeat the checks on the October 10, 2026 reports, use the dated replay\noption. For example:\n\n```sh\nnode scripts/check-php-wasm-subtype-reports.mjs \\\n  --replay-20261010 docs/evidence/php-wasm-subtype-installed-20261010\n```\n\nThe checker first matches each report to its original SHA-256 digest. It\nthen checks both source routes with the compiler settings from that build.\nThe direct Fin and instrumented Subtype entry checkers accept the same\noption for their own reports.\n\n",
           "previous": "",
           "start": 3181
         }
@@ -3949,7 +3949,7 @@
       "previousSha256": "fda19ac0a6f3f1998ee4010fb4bf1dca114375392194a166b86aeae9cb1cb9cc"
     },
     {
-      "currentSha256": "d15b97caf49454bdf769b20cd62352b495cf2a26620bf02f94092964fef18159",
+      "currentSha256": "5bdd094b54b5a629940e2af2e62a79e9fc53d05e372b4611c8499fbf925b28d2",
       "edits": [
         {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
@@ -6772,7 +6772,7 @@
           "start": 1167660
         },
         {
-          "current": "          \"sha256\": \"dd3a371e774aac67035d7a8def72b63849e5c645baa8fd2ba87e21d7b6ddc688\"\n",
+          "current": "          \"sha256\": \"97aef9d76786bb6cd8225d70b57f66f12908e9a11ee3b6364933f3fb72775283\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1167818
         },
@@ -6817,7 +6817,7 @@
           "start": 1177774
         },
         {
-          "current": "          \"sha256\": \"dd3a371e774aac67035d7a8def72b63849e5c645baa8fd2ba87e21d7b6ddc688\"\n",
+          "current": "          \"sha256\": \"97aef9d76786bb6cd8225d70b57f66f12908e9a11ee3b6364933f3fb72775283\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1177932
         },
@@ -6857,7 +6857,7 @@
           "start": 1189535
         },
         {
-          "current": "          \"sha256\": \"dd3a371e774aac67035d7a8def72b63849e5c645baa8fd2ba87e21d7b6ddc688\"\n",
+          "current": "          \"sha256\": \"97aef9d76786bb6cd8225d70b57f66f12908e9a11ee3b6364933f3fb72775283\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1189868
         },
@@ -6927,7 +6927,7 @@
           "start": 1222096
         },
         {
-          "current": "          \"sha256\": \"dd3a371e774aac67035d7a8def72b63849e5c645baa8fd2ba87e21d7b6ddc688\"\n",
+          "current": "          \"sha256\": \"97aef9d76786bb6cd8225d70b57f66f12908e9a11ee3b6364933f3fb72775283\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1222429
         },
@@ -6992,7 +6992,7 @@
           "start": 1252375
         },
         {
-          "current": "          \"sha256\": \"dd3a371e774aac67035d7a8def72b63849e5c645baa8fd2ba87e21d7b6ddc688\"\n",
+          "current": "          \"sha256\": \"97aef9d76786bb6cd8225d70b57f66f12908e9a11ee3b6364933f3fb72775283\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1252708
         },
@@ -7062,7 +7062,7 @@
           "start": 1285526
         },
         {
-          "current": "          \"sha256\": \"dd3a371e774aac67035d7a8def72b63849e5c645baa8fd2ba87e21d7b6ddc688\"\n",
+          "current": "          \"sha256\": \"97aef9d76786bb6cd8225d70b57f66f12908e9a11ee3b6364933f3fb72775283\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1285859
         },
@@ -7167,7 +7167,7 @@
           "start": 1325804
         },
         {
-          "current": "          \"sha256\": \"dd3a371e774aac67035d7a8def72b63849e5c645baa8fd2ba87e21d7b6ddc688\"\n",
+          "current": "          \"sha256\": \"97aef9d76786bb6cd8225d70b57f66f12908e9a11ee3b6364933f3fb72775283\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1325962
         },
@@ -7232,7 +7232,7 @@
           "start": 1352224
         },
         {
-          "current": "          \"sha256\": \"dd3a371e774aac67035d7a8def72b63849e5c645baa8fd2ba87e21d7b6ddc688\"\n",
+          "current": "          \"sha256\": \"97aef9d76786bb6cd8225d70b57f66f12908e9a11ee3b6364933f3fb72775283\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1352382
         },
@@ -7307,7 +7307,7 @@
           "start": 1374904
         },
         {
-          "current": "          \"sha256\": \"dd3a371e774aac67035d7a8def72b63849e5c645baa8fd2ba87e21d7b6ddc688\"\n",
+          "current": "          \"sha256\": \"97aef9d76786bb6cd8225d70b57f66f12908e9a11ee3b6364933f3fb72775283\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1375062
         },
@@ -7387,7 +7387,7 @@
           "start": 1394571
         },
         {
-          "current": "          \"sha256\": \"dd3a371e774aac67035d7a8def72b63849e5c645baa8fd2ba87e21d7b6ddc688\"\n",
+          "current": "          \"sha256\": \"97aef9d76786bb6cd8225d70b57f66f12908e9a11ee3b6364933f3fb72775283\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1394729
         },
@@ -7472,7 +7472,7 @@
           "start": 1417659
         },
         {
-          "current": "          \"sha256\": \"dd3a371e774aac67035d7a8def72b63849e5c645baa8fd2ba87e21d7b6ddc688\"\n",
+          "current": "          \"sha256\": \"97aef9d76786bb6cd8225d70b57f66f12908e9a11ee3b6364933f3fb72775283\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1417817
         },
@@ -9512,6 +9512,16 @@
           "start": 89697704
         },
         {
+          "current": "          \"sha256\": \"a94e55737ab4100a960c520e5576602b16c2cb1fcef5fc6acf38682b51a6b78b\"\n",
+          "previous": "          \"sha256\": \"9acfdfc0862fb1ebe80d7826b77974559a1266daf15b7a50e1fb9019a94eae4f\"\n",
+          "start": 89699209
+        },
+        {
+          "current": "          \"sha256\": \"e84bc79a0204048989f55168ffd7405df3cb5accceff4c19cbbfef18d0af1a6c\"\n",
+          "previous": "          \"sha256\": \"4a6f2f6d70ef9f2b9b131c4a0fdaeabde282b4512197c055d7fcdabd878b3b62\"\n",
+          "start": 89699578
+        },
+        {
           "current": "          \"sha256\": \"e9f132044036a8a483035c5b6d2ddd3b4c4f54ff1a77dc120e0a273c5deb4986\"\n",
           "previous": "          \"sha256\": \"eaa5e38cc0460beefc87b9c11eb17fdbc6a1c07f13d764dc843b77ef9a520536\"\n",
           "start": 89704486
@@ -9530,6 +9540,16 @@
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 89711763
+        },
+        {
+          "current": "          \"sha256\": \"396a129292c7462150a971ffed44b8952a7b3820d60a2ff85aacfb560efe2103\"\n",
+          "previous": "          \"sha256\": \"ab9deb193bf5bdfc5b08bc36733e3d85bd6c08dae1746fb766c19661e34299eb\"\n",
+          "start": 89713284
+        },
+        {
+          "current": "          \"sha256\": \"0b8612e3f53a8cc9b59b8462046e60bee7d045c650663db8ecda915e55d45021\"\n",
+          "previous": "          \"sha256\": \"b67dac7c1af0c2154b136e1915610be4df7aa3e22510a3b12fdca6bf5c92a198\"\n",
+          "start": 89713468
         },
         {
           "current": "          \"sha256\": \"e9f132044036a8a483035c5b6d2ddd3b4c4f54ff1a77dc120e0a273c5deb4986\"\n",
@@ -14189,6 +14209,65 @@
       "previousSha256": "09d9c7574c38fb94ac8fc8e38522a3f0c8ff82ab195d2b4be25ef2e477b86a31"
     },
     {
+      "currentSha256": "396a129292c7462150a971ffed44b8952a7b3820d60a2ff85aacfb560efe2103",
+      "edits": [
+        {
+          "current": "import { directProofErasureHostedProducer } from \"./hosted-matrix-producers.mjs\";\n",
+          "previous": "",
+          "start": 791
+        },
+        {
+          "current": "export { directProofErasureHostedProducer };\n",
+          "previous": "export const directProofErasureHostedProducer\n\t= \"09ca211fec5fcebfd47747cd55485781adf93974\";\n",
+          "start": 874
+        }
+      ],
+      "path": "tests/helpers/direct-proof-erasure-hosted-archive.mjs",
+      "previousSha256": "ab9deb193bf5bdfc5b08bc36733e3d85bd6c08dae1746fb766c19661e34299eb"
+    },
+    {
+      "currentSha256": "0b8612e3f53a8cc9b59b8462046e60bee7d045c650663db8ecda915e55d45021",
+      "edits": [
+        {
+          "current": "import { hostedRouteAudit } from \"./hosted-route-audit.mjs\";\n",
+          "previous": "",
+          "start": 357
+        },
+        {
+          "current": "\t\tconst audit = hostedRouteAudit();\n\t\tlet routeResults;\n\t\tconst artifacts = [], summaries = new Map();\n",
+          "previous": "\t\tconst routeResults = [], artifacts = [], summaries = new Map();\n",
+          "start": 5645
+        },
+        {
+          "current": "\t\t\t\t\tassert.ok(Array.isArray(archivedLane.results));\n\t\t\t\t\tassert.equal(archivedLane.results.length, directProofErasureMatrixRoutes.length);\n\t\t\t\t\tfor(const [index, matrixRoute] of directProofErasureMatrixRoutes.entries())\n",
+          "previous": "\t\t\t\t\tconst results = [];\n\t\t\t\t\tfor(const matrixRoute of directProofErasureMatrixRoutes)\n",
+          "start": 8317
+        },
+        {
+          "current": "\t\t\t\t\t\taudit.check(lane.key, route, archivedLane.results[index], () =>\n\t\t\t\t\t\t\treplayDirectProofErasureHostedRoute(lane, route, extracted.root));\n",
+          "previous": "\t\t\t\t\t\tconst result = replayDirectProofErasureHostedRoute(\n\t\t\t\t\t\t\tlane, route, extracted.root);\n\t\t\t\t\t\tresults.push(result);\n\t\t\t\t\t\trouteResults.push(result);\n",
+          "start": 8590
+        },
+        {
+          "current": "",
+          "previous": "\t\t\t\t\tassert.deepEqual(results, archivedLane.results);\n",
+          "start": 9714
+        },
+        {
+          "current": "\t\t\t\t{\n\t\t\t\t\tawait rm(extracted.root, { recursive: true });\n\t\t\t\t\tawait rm(inputs[\"artifact-zip\"]);\n\t\t\t\t}\n\t\t\t\tartifacts.push(archivedLane.hostedRun.artifact);\n",
+          "previous": "\t\t\t\t{ await rm(extracted.root, { recursive: true }); }\n\t\t\t\t\tartifacts.push(archivedLane.hostedRun.artifact);\n",
+          "start": 9732
+        },
+        {
+          "current": "\t\t\trouteResults = audit.finish();\n\t\t\texactKeys(index.aggregate, [\"hostedRun\", \"receipt\"], \"aggregate\");\n",
+          "previous": "\t\t\t\texactKeys(index.aggregate, [\"hostedRun\", \"receipt\"], \"aggregate\");\n",
+          "start": 9894
+        }
+      ],
+      "path": "tests/helpers/direct-proof-erasure-hosted-evidence.mjs",
+      "previousSha256": "b67dac7c1af0c2154b136e1915610be4df7aa3e22510a3b12fdca6bf5c92a198"
+    },
+    {
       "currentSha256": "719295b904d29b9487caf85eafd95b5d1481d4e244596bbace621dc78ee80974",
       "edits": [
         {
@@ -14268,6 +14347,85 @@
       ],
       "path": "tests/helpers/direct-proof-erasure-npm-report.mjs",
       "previousSha256": "8364ca06d71b72321f4f0316d63bad5e71078c945738baec2495356b595f65be"
+    },
+    {
+      "currentSha256": "9ce2de97223f6c29be2d8ca565c0e32145a61f9373a4aaa69a12f1d619746a91",
+      "edits": [
+        {
+          "current": "import { directProofErasureHostedProducer } from \"./hosted-matrix-producers.mjs\";\n",
+          "previous": "",
+          "start": 763
+        },
+        {
+          "current": " * @param [route] Authoring route for the installed package.\n * @param [version] Signature format selected by the verifier.\n",
+          "previous": "",
+          "start": 2659
+        },
+        {
+          "current": "export const assertDirectProofErasurePhpApi = (\n\tsource, profile, route = \"ordinary\", version = 2\n) => {\n\tconst parameter = directProofErasurePhpParameter(route, version);\n",
+          "previous": "export const assertDirectProofErasurePhpApi = (source, profile) => {\n",
+          "start": 2787
+        },
+        {
+          "current": "\tconst input = version === 1 || profile === \"php-native\" ? \"mixed\" : result;\n\tassert.ok(source.includes(`function keep(${input} $${parameter}): ${result}`));\n\tassert.ok(source.includes(`@param ${result} $${parameter}`));\n",
+          "previous": "\tconst input = profile === \"php-native\" ? \"mixed\" : result;\n\tassert.ok(source.includes(`function keep(${input} $value): ${result}`));\n\tassert.ok(source.includes(`@param ${result} $value`));\n",
+          "start": 3017
+        },
+        {
+          "current": "\tconst version = options.producerCommit === directProofErasureHostedProducer ? 1 : 2;\n\tconst result = validateDirectProofErasurePhpReport(report, { ...options, version });\n",
+          "previous": "\tconst result = validateDirectProofErasurePhpReport(report, { ...options, version: 2 });\n",
+          "start": 9069
+        },
+        {
+          "current": "\t).toString(), { route: options.route, profile: \"php-native\", version });\n",
+          "previous": "\t).toString(), { route: options.route, profile: \"php-native\", version: 2 });\n",
+          "start": 11089
+        },
+        {
+          "current": "\tconst parameter = directProofErasurePhpParameter(options.route, version);\n\tassert.ok(nativeConsumer.toString().includes(\n\t\t`keep(_before: true, ${parameter}: 0, _after: true)`));\n",
+          "previous": "\tassert.match(nativeConsumer.toString(), /keep\\(_before: true, value: 0, _after: true\\)/u);\n",
+          "start": 11223
+        },
+        {
+          "current": "\t).toString(), { route: options.route, profile: \"php-wasm\", version })\n",
+          "previous": "\t).toString(), { route: options.route, profile: \"php-wasm\", version: 2 })\n",
+          "start": 11673
+        },
+        {
+          "current": "\t\tassertDirectProofErasurePhpApi(api.toString(), item.profile, options.route, version);\n",
+          "previous": "\t\tassertDirectProofErasurePhpApi(api.toString(), item.profile);\n",
+          "start": 12028
+        }
+      ],
+      "path": "tests/helpers/direct-proof-erasure-php-report.mjs",
+      "previousSha256": "902a7ed3b49ee7ff7798e06d30a360f0101e092e7ed9c5cb5f080b92da6e8815"
+    },
+    {
+      "currentSha256": "0ef044b530f97540291ebf853b8fb7e25c221ac5025691d201c712f32e821c60",
+      "edits": [
+        {
+          "current": "import { canonicalJson } from \"../../src/capsule/node.mjs\";\n",
+          "previous": "",
+          "start": 286
+        },
+        {
+          "current": "\tassertDirectProofErasurePhpApi, checkDirectProofErasurePhpRecords\n\t, directProofErasurePhpConsumerSource, directProofErasurePhpParameter\n",
+          "previous": "\tassertDirectProofErasurePhpApi, directProofErasurePhpConsumerSource, directProofErasurePhpParameter\n",
+          "start": 978
+        },
+        {
+          "current": "import { directProofErasureHostedProducer } from \"./hosted-matrix-producers.mjs\";\n",
+          "previous": "",
+          "start": 1241
+        },
+        {
+          "current": "test(\"a PHP report cannot select its own signature format\", async () => {\n\tfor(const [producerCommit, expected] of [\n\t\t[directProofErasureHostedProducer, 1], [\"a\".repeat(40), 2]\n\t]) {\n\t\tconst schemaVersion = expected === 1 ? 2 : 1;\n\t\tconst route = \"ordinary\";\n\t\tconst read = async () => Buffer.from(canonicalJson({ producerCommit, route, schemaVersion }));\n\t\tawait assert.rejects(checkDirectProofErasurePhpRecords(read, {\n\t\t\tproducerCommit, route, version: schemaVersion\n\t\t}), { code: \"ERR_ASSERTION\", actual: schemaVersion, expected });\n\t}\n});\n\ntest(\"archived PHP-Wasm takes mixed, while current APIs require BigInteger\", () => {\n\tconst type = directProofErasurePhpReturnType(\"php-wasm\");\n\tfor(const [route, name] of [[\"ordinary\", \"arg0\"], [\"reviewed\", \"value\"]])\n\t{\n\t\tconst api = `/** @param ${type} $${name} */ function keep(mixed $${name}): ${type}`;\n\t\tassertDirectProofErasurePhpApi(api, \"php-wasm\", route, 1);\n\t\tassert.throws(() => assertDirectProofErasurePhpApi(api, \"php-wasm\", route, 2));\n\t\tassert.throws(() => assertDirectProofErasurePhpApi(\n\t\t\tapi.replace(\"mixed\", type), \"php-wasm\", route, 1));\n\t}\n});\n\n",
+          "previous": "",
+          "start": 4643
+        }
+      ],
+      "path": "tests/helpers/direct-proof-erasure-php-tests.mjs",
+      "previousSha256": "7abbca09b0231486d1dd2dea64ddfef072d99d2cc3657eb7ad713c1faf0fdc81"
     },
     {
       "currentSha256": "f564e5069e1e3b382f43ac4adc1f8a105f7e715db8331d150978985147c700e7",
@@ -15349,36 +15507,167 @@
       "previousSha256": "63110d07ac3f64656e45fa3e269ea114a2df7c4912511fe81626ea3fd9c60e9f"
     },
     {
-      "currentSha256": "8b7dc5eb4b1769add3926dcf44f5d02d6955c53a9dc8e8dd5a71f8dab4ea97e5",
+      "currentSha256": "a94e55737ab4100a960c520e5576602b16c2cb1fcef5fc6acf38682b51a6b78b",
       "edits": [
+        {
+          "current": "import { optionalParameterHostedProducer } from \"./hosted-matrix-producers.mjs\";\n",
+          "previous": "",
+          "start": 816
+        },
+        {
+          "current": "export { optionalParameterHostedProducer };\n",
+          "previous": "export const optionalParameterHostedProducer\n\t= \"496de9b6f22725da76e2fbe3aba9a2a1dd76ce06\";\n",
+          "start": 898
+        }
+      ],
+      "path": "tests/helpers/optional-parameter-hosted-archive.mjs",
+      "previousSha256": "9acfdfc0862fb1ebe80d7826b77974559a1266daf15b7a50e1fb9019a94eae4f"
+    },
+    {
+      "currentSha256": "e84bc79a0204048989f55168ffd7405df3cb5accceff4c19cbbfef18d0af1a6c",
+      "edits": [
+        {
+          "current": "import { hostedRouteAudit } from \"./hosted-route-audit.mjs\";\n",
+          "previous": "",
+          "start": 352
+        },
+        {
+          "current": "\t\tconst audit = hostedRouteAudit();\n\t\tlet routeResults;\n\t\tconst artifacts = [];\n",
+          "previous": "\t\tconst routeResults = [], artifacts = [];\n",
+          "start": 6318
+        },
+        {
+          "current": "\t\t\t\t\tassert.ok(Array.isArray(archived.results));\n\t\t\t\t\tassert.equal(archived.results.length, optionalParameterMatrixRoutes.length);\n\t\t\t\t\tfor(const [index, matrixRoute] of optionalParameterMatrixRoutes.entries())\n\t\t\t\t\t{\n\t\t\t\t\t\tconst route = matrixRoute.reportRoute;\n\t\t\t\t\t\taudit.check(lane.key, route, archived.results[index], () =>\n\t\t\t\t\t\t\treplayOptionalParameterHostedRoute(lane, route, extracted.root));\n",
+          "previous": "\t\t\t\t\tconst results = [];\n\t\t\t\t\tfor(const route of optionalParameterMatrixRoutes.map(item =>\n\t\t\t\t\t\titem.reportRoute)){\n\t\t\t\t\t\tconst result = replayOptionalParameterHostedRoute(\n\t\t\t\t\t\t\tlane, route, extracted.root);\n\t\t\t\t\t\tresults.push(result); routeResults.push(result);\n",
+          "start": 7930
+        },
+        {
+          "current": "\t\t\t\t\t}\n",
+          "previous": "\t\t\t\t\t\t}\n\t\t\t\t\tassert.deepEqual(results, archived.results);\n",
+          "start": 8541
+        },
+        {
+          "current": "\t\t\t\t{\n\t\t\t\t\tawait rm(extracted.root, { recursive: true });\n\t\t\t\t\tawait rm(inputs[\"artifact-zip\"]);\n\t\t\t\t}\n",
+          "previous": "\t\t\t\t{ await rm(extracted.root, { recursive: true }); }\n",
+          "start": 8566
+        },
+        {
+          "current": "\t\t\trouteResults = audit.finish();\n",
+          "previous": "",
+          "start": 8724
+        }
+      ],
+      "path": "tests/helpers/optional-parameter-hosted-evidence.mjs",
+      "previousSha256": "4a6f2f6d70ef9f2b9b131c4a0fdaeabde282b4512197c055d7fcdabd878b3b62"
+    },
+    {
+      "currentSha256": "bd9def4719956c5cc491c69aeacb3257fb74b358f791f1ab90380738119fe477",
+      "edits": [
+        {
+          "current": "import { optionalParameterHostedProducer } from \"./hosted-matrix-producers.mjs\";\n\n",
+          "previous": "",
+          "start": 128
+        },
         {
           "current": " * The ordinary IR slot arg0 is not the name exposed to callers.\n",
           "previous": " * The ordinary IR slot arg0 is not the public WIT, PHP or TypeScript name.\n",
-          "start": 1778
+          "start": 1860
         },
         {
-          "current": "\tconst argument = publicBinder(route);\n",
-          "previous": "\tconst argument = routeBinder(route);\n",
-          "start": 4368
+          "current": " * @param [producerCommit] - Revision supplied by the verifier.\n * @param [ruby] - The archived Ruby generator used arg0 on both routes.\n",
+          "previous": "",
+          "start": 1975
         },
         {
-          "current": "\tconst argument = publicBinder(route);\n",
-          "previous": "\t// Ruby exposes positional arguments under stable generated names.  The\n\t// reviewed route retains its source binder in the IR, but the generated gem\n\t// deliberately normalizes both routes to arg0.\n\trouteBinder(route);\n\tconst argument = \"arg0\";\n",
-          "start": 4785
+          "current": "const publicBinder = (route, producerCommit, ruby = false) => {\n\tconst legacy = routeBinder(route);\n\tif(producerCommit !== optionalParameterHostedProducer) return \"value0\";\n\treturn ruby ? \"arg0\" : legacy;\n",
+          "previous": "const publicBinder = route => {\n\trouteBinder(route);\n\treturn \"value0\";\n",
+          "start": 2116
+        },
+        {
+          "current": " * @param [producerCommit] - Revision supplied by the verifier.\n",
+          "previous": "",
+          "start": 2465
+        },
+        {
+          "current": "export const optionalParameterPhpPatterns = (route, producerCommit) => {\n\tconst argument = publicBinder(route, producerCommit);\n",
+          "previous": "export const optionalParameterPhpPatterns = route => {\n\tconst argument = publicBinder(route);\n",
+          "start": 2533
+        },
+        {
+          "current": " * @param [producerCommit] - Revision supplied by the verifier.\n",
+          "previous": "",
+          "start": 3264
+        },
+        {
+          "current": "export const optionalParameterPhpProfilePatterns = (route, profile, producerCommit) => {\n\tconst argument = publicBinder(route, producerCommit);\n",
+          "previous": "export const optionalParameterPhpProfilePatterns = (route, profile) => {\n\tconst argument = publicBinder(route);\n",
+          "start": 3332
+        },
+        {
+          "current": "\tif(profile === \"php-native\") return optionalParameterPhpPatterns(route, producerCommit);\n",
+          "previous": "\tif(profile === \"php-native\") return optionalParameterPhpPatterns(route);\n",
+          "start": 3592
+        },
+        {
+          "current": " * @param [producerCommit] - Revision supplied by the verifier.\n",
+          "previous": "",
+          "start": 4339
+        },
+        {
+          "current": "export const optionalParameterTypescriptPatterns = (route, producerCommit) => {\n\tconst argument = publicBinder(route, producerCommit);\n",
+          "previous": "export const optionalParameterTypescriptPatterns = route => {\n\tconst argument = publicBinder(route);\n",
+          "start": 4407
+        },
+        {
+          "current": " * @param [producerCommit] - Revision supplied by the verifier.\n",
+          "previous": "",
+          "start": 4967
+        },
+        {
+          "current": "export const optionalParameterPythonPatterns = (route, producerCommit) => {\n\tconst argument = publicBinder(route, producerCommit);\n",
+          "previous": "export const optionalParameterPythonPatterns = route => {\n\tconst argument = routeBinder(route);\n",
+          "start": 5035
+        },
+        {
+          "current": " * @param [producerCommit] - Revision supplied by the verifier.\n",
+          "previous": "",
+          "start": 5484
+        },
+        {
+          "current": "export const optionalParameterRubyPatterns = (route, producerCommit) => {\n\tconst argument = publicBinder(route, producerCommit, true);\n",
+          "previous": "export const optionalParameterRubyPatterns = route => {\n\t// Ruby exposes positional arguments under stable generated names.  The\n\t// reviewed route retains its source binder in the IR, but the generated gem\n\t// deliberately normalizes both routes to arg0.\n\trouteBinder(route);\n\tconst argument = \"arg0\";\n",
+          "start": 5552
         },
         {
           "current": "const cppPattern = argument => new RegExp(\n\t`inline std::optional<uint32_t> present\\\\(std::optional<uint32_t> const& ${argument} =`\n\t, \"u\"\n);\n\n",
           "previous": "",
-          "start": 5042
+          "start": 5905
         },
         {
           "current": "export const optionalParameterCppPattern = route => cppPattern(publicBinder(route));\n\n/**\n * Match C++ headers produced before Lean parameter names were recorded.\n *\n * @param route - Producer's authoring route.\n */\nexport const legacyOptionalParameterCppPattern = route => cppPattern(routeBinder(route));\n",
           "previous": "export const optionalParameterCppPattern = route => new RegExp(\n\t`inline std::optional<uint32_t> present\\\\(std::optional<uint32_t> const& ${routeBinder(route)} =`\n\t, \"u\"\n);\n",
-          "start": 5334
+          "start": 6197
         }
       ],
       "path": "tests/helpers/optional-parameter-installed-contract.mjs",
       "previousSha256": "61d2138d6eb4557ea3c0b5bcbfb907975f1881ad7e45e0adc2baaebec0a77de5"
+    },
+    {
+      "currentSha256": "563aca9b0841da6f2ef5fd360b813613868c897f982c5c73552b182d02b39e8a",
+      "edits": [
+        {
+          "current": "\t\t? optionalParameterPythonPatterns(options.route, options.producerCommit)\n",
+          "previous": "\t\t? optionalParameterPythonPatterns(options.route)\n",
+          "start": 8243
+        },
+        {
+          "current": "\t\t\t? optionalParameterRubyPatterns(options.route, options.producerCommit)\n",
+          "previous": "\t\t\t? optionalParameterRubyPatterns(options.route)\n",
+          "start": 8349
+        }
+      ],
+      "path": "tests/helpers/optional-parameter-language-report.mjs",
+      "previousSha256": "05f147fa505d0ee3143718131727e21e33839ef2cd87998336fe5068100186f9"
     },
     {
       "currentSha256": "e8e6f2c64fdf245cedaaa302136662a400e2b384d86bdffc9e2b10b6532fd4d2",
@@ -15435,6 +15724,30 @@
       ],
       "path": "tests/helpers/optional-parameter-native-report.mjs",
       "previousSha256": "4e78eec8d8557e7e34cf26ca7d4f687e3f11f077953498646894f5a586ddcaa6"
+    },
+    {
+      "currentSha256": "abec735b778f15c4adf404b4b29199c06eb61bb6970c3d1ff07d470fe14ab64c",
+      "edits": [
+        {
+          "current": "\tfor(const signature of optionalParameterTypescriptPatterns(\n\t\toptions.route, options.producerCommit))\n",
+          "previous": "\tfor(const signature of optionalParameterTypescriptPatterns(options.route))\n",
+          "start": 8267
+        }
+      ],
+      "path": "tests/helpers/optional-parameter-npm-report.mjs",
+      "previousSha256": "68167a33a67c0a6e1fa5bced0b9e247ced1e773f0de955b8a28b88a6c908e89b"
+    },
+    {
+      "currentSha256": "ad2b7efe7df456f54880bcd9c4850957c5a72e6cf0a79862653dd01f7713f0a1",
+      "edits": [
+        {
+          "current": "\t\t\toptions.route, item.profile, options.producerCommit))\n\t\t\tassert.match(api.toString(), pattern);\n",
+          "previous": "\t\t\toptions.route, item.profile)) assert.match(api.toString(), pattern);\n",
+          "start": 7384
+        }
+      ],
+      "path": "tests/helpers/optional-parameter-php-report.mjs",
+      "previousSha256": "a257eaff02ea76530d6183a53898ae9d97afb7abf0e7d2949b6e8b8ccab7f7b2"
     },
     {
       "currentSha256": "b2cc5f31dccac4182535798f02d8ad3df928ea43b812d80f02c5757123966a8f",
@@ -17202,47 +17515,52 @@
       "previousSha256": "26cea9156eb3b933cb337e9286fbffcd5de165bc5389e877c5d9d2bbbc699024"
     },
     {
-      "currentSha256": "ef5cedd1ccec68e289cd7c987dd30d1e8073cd70a2b1759706a0c6b6cf07dd08",
+      "currentSha256": "7d9679210b825e3481c4b8a4c5f278613f2c31cb834fc374353eb48b58040fa5",
       "edits": [
         {
-          "current": "import { compileCopiedPythonModel } from \"../src/backends/python/copied-model.mjs\";\nimport { renderCopiedPythonPackage } from \"../src/backends/python/copied-values.mjs\";\nimport { generateCopiedRubyPackage } from \"../src/backends/ruby/copied-values.mjs\";\n",
+          "current": "import { compileCopiedPythonModel } from \"../src/backends/python/copied-model.mjs\";\nimport { renderCopiedPythonPackage } from \"../src/backends/python/copied-values.mjs\";\nimport { generateCopiedRubyPackage } from \"../src/backends/ruby/copied-values.mjs\";\nimport { optionalParameterHostedProducer } from \"./helpers/hosted-matrix-producers.mjs\";\nimport { hostedRouteAudit } from \"./helpers/hosted-route-audit.mjs\";\n",
           "previous": "",
           "start": 380
         },
         {
           "current": "\t, legacyOptionalParameterCppPattern, legacyOptionalParameterWitPatterns\n",
           "previous": "\t, legacyOptionalParameterWitPatterns\n",
-          "start": 1044
+          "start": 1202
         },
         {
           "current": "test(\"optional PHP, Python, Ruby, and TypeScript calls expose value0 even when the ABI slot is arg0\", () => {\n",
           "previous": "test(\"optional PHP and TypeScript calls expose value0 even when the ABI slot is arg0\", () => {\n",
-          "start": 2585
+          "start": 2743
         },
         {
           "current": "\t\tconst python = renderCopiedPythonPackage(compileCopiedPythonModel(ir));\n",
           "previous": "",
-          "start": 2958
+          "start": 3116
         },
         {
           "current": "\t\t\t, [python[\"lean_defaults/__init__.py\"], optionalParameterPythonPatterns(route)]\n\t\t\t, [python[\"lean_defaults/__init__.pyi\"], optionalParameterPythonPatterns(route)]\n\t\t\t, [generateCopiedRubyPackage(ir)[\"lib/lean_bridge/defaults.rb\"], optionalParameterRubyPatterns(route)]\n",
           "previous": "",
-          "start": 3154
+          "start": 3312
         },
         {
           "current": "\t\t\tfor(const pattern of patterns)\n\t\t\t{\n\t\t\t\tassert.match(source, pattern);\n\t\t\t\tif(pattern.source.includes(\"value0\"))\n\t\t\t\t\tassert.doesNotMatch(source.replaceAll(\"value0\", \"arg0\"), pattern);\n\t\t\t}\n",
           "previous": "\t\t\tfor(const pattern of patterns) assert.match(source, pattern);\n\t\t\tassert.doesNotMatch(source.replaceAll(\"value0\", \"arg0\"), patterns[0]);\n",
-          "start": 3650
+          "start": 3808
         },
         {
-          "current": "test(\"optional C++ signatures preserve public binders and archived declarations\", () => {\n",
-          "previous": "test(\"optional language contracts preserve Python binders and normalize Ruby positions\", () => {\n\tconst python = \"def word(arg0: int = 7) -> int:\\n\"\n\t\t+ \"def present(arg0: Option[int] = Some(9)):\\n\";\n\tconst ruby = \"def word(arg0 = 7)\\n\"\n\t\t+ \"def present(arg0 = Some.new(9))\\n\"\n\t\t+ \"def unit_value(arg0 = UNIT)\\n\";\n\tfor(const pattern of optionalParameterPythonPatterns(\"ordinary\"))\n\t\tassert.match(python, pattern);\n\tfor(const pattern of optionalParameterPythonPatterns(\"reviewed\"))\n\t\tassert.match(python.replaceAll(\"arg0\", \"value0\"), pattern);\n\tfor(const route of [\"ordinary\", \"reviewed\"])\n\t\tfor(const pattern of optionalParameterRubyPatterns(route))\n\t\t\tassert.match(ruby, pattern);\n\tfor(const pattern of optionalParameterRubyPatterns(\"reviewed\"))\n\t\tassert.doesNotMatch(ruby.replaceAll(\"arg0\", \"value0\"), pattern);\n",
-          "start": 4109
+          "current": "test(\"only the pinned producer uses the archived optional parameter names\", () => {\n",
+          "previous": "test(\"optional language contracts preserve Python binders and normalize Ruby positions\", () => {\n\tconst python = \"def word(arg0: int = 7) -> int:\\n\"\n\t\t+ \"def present(arg0: Option[int] = Some(9)):\\n\";\n\tconst ruby = \"def word(arg0 = 7)\\n\"\n\t\t+ \"def present(arg0 = Some.new(9))\\n\"\n\t\t+ \"def unit_value(arg0 = UNIT)\\n\";\n\tfor(const pattern of optionalParameterPythonPatterns(\"ordinary\"))\n\t\tassert.match(python, pattern);\n\tfor(const pattern of optionalParameterPythonPatterns(\"reviewed\"))\n\t\tassert.match(python.replaceAll(\"arg0\", \"value0\"), pattern);\n",
+          "start": 4267
+        },
+        {
+          "current": "\t{\n\t\tfor(const [patterns, word] of [\n\t\t\t[optionalParameterTypescriptPatterns, \"word(NAME?: number): number;\"]\n\t\t\t, [optionalParameterPythonPatterns, \"def word(NAME: int = 7) -> int:\"]\n\t\t\t, [optionalParameterRubyPatterns, \"def word(NAME = 7)\"]\n\t\t\t, [optionalParameterPhpPatterns, \"function word(mixed $NAME = 7): int\"]\n\t\t\t, [(path, revision) => optionalParameterPhpProfilePatterns(\n\t\t\t\tpath, \"php-wasm\", revision)\n\t\t\t, \"function word(mixed $NAME = null): \\\\Brick\\\\Math\\\\BigInteger\"]\n\t\t]) {\n\t\t\tconst legacy = route === \"ordinary\" || patterns === optionalParameterRubyPatterns;\n\t\t\tconst archived = patterns(route, optionalParameterHostedProducer)[0];\n\t\t\tconst current = patterns(route, \"a\".repeat(40))[0];\n\t\t\tconst positional = word.replace(\"NAME\", \"arg0\");\n\t\t\tconst named = word.replace(\"NAME\", \"value0\");\n\t\t\tassert.equal(archived.test(positional), legacy);\n\t\t\tassert.equal(archived.test(named), !legacy);\n\t\t\tassert.match(named, current);\n\t\t\tassert.doesNotMatch(positional, current);\n\t\t}\n\t}\n});\n\ntest(\"hosted route audits list every failed route before reconciliation\", () => {\n\tconst passing = hostedRouteAudit();\n\tpassing.check(\"npm\", \"ordinary\", 1, () => 1);\n\tpassing.check(\"npm\", \"reviewed\", 2, () => 2);\n\tassert.deepEqual(passing.finish(), [1, 2]);\n\tconst audit = hostedRouteAudit();\n\taudit.check(\"npm\", \"ordinary\", 1, () => { throw new Error(\"binder mismatch\"); });\n\taudit.check(\"npm\", \"reviewed\", 2, () => 2);\n\taudit.check(\"php\", \"reviewed\", 3, () => 4);\n\tassert.throws(() => audit.finish(), error => {\n\t\tassert.ok(error instanceof AggregateError);\n\t\tassert.equal(error.errors.length, 2);\n\t\tassert.match(error.message, /npm\\/ordinary: binder mismatch\\nphp\\/reviewed:/u);\n\t\treturn true;\n\t});\n});\n\ntest(\"optional C++ signatures preserve public binders and archived declarations\", () => {\n",
+          "previous": "\t\tfor(const pattern of optionalParameterRubyPatterns(route))\n\t\t\tassert.match(ruby, pattern);\n\tfor(const pattern of optionalParameterRubyPatterns(\"reviewed\"))\n\t\tassert.doesNotMatch(ruby.replaceAll(\"arg0\", \"value0\"), pattern);\n",
+          "start": 4397
         },
         {
           "current": "\tconst named = cpp.replace(\"arg0\", \"value0\");\n\tfor(const route of [\"ordinary\", \"reviewed\"])\n\t{\n\t\tassert.match(named, optionalParameterCppPattern(route));\n\t\tassert.doesNotMatch(cpp, optionalParameterCppPattern(route));\n\t}\n\tassert.match(cpp, legacyOptionalParameterCppPattern(\"ordinary\"));\n\tassert.doesNotMatch(named, legacyOptionalParameterCppPattern(\"ordinary\"));\n\tassert.match(named, legacyOptionalParameterCppPattern(\"reviewed\"));\n\tassert.doesNotMatch(cpp, legacyOptionalParameterCppPattern(\"reviewed\"));\n",
           "previous": "\tassert.match(cpp, optionalParameterCppPattern(\"ordinary\"));\n\tassert.match(cpp.replace(\"arg0\", \"value0\")\n\t\t, optionalParameterCppPattern(\"reviewed\"));\n",
-          "start": 4313
+          "start": 6302
         }
       ],
       "path": "tests/optional-parameter-installed-contract.test.mjs",
