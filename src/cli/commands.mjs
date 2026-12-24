@@ -62,15 +62,32 @@ const deferred = (command, node) => ({
 });
 
 const installedEngineRoot = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-// The reference release, npm components (published through its adapter), or any other package
-// set, npm packages with effects included (a checked handoff: Lean Bridge authorizes the bytes
-// and the author uploads them).
-const runSelectedReproducibilityGate = async options => {
+const reproducibilityGates = Object.freeze({
+	reference: runReproducibilityGate
+	, packageSet: runPackageSetReproducibilityGate
+	, component: runComponentReproducibilityGate
+});
+
+/**
+ * Run the dry run that fits the request: the reference release, npm components (published through
+ * its adapter), or any other package set, npm packages with effects included (a checked handoff:
+ * Lean Bridge authorizes the bytes and the author uploads them).
+ *
+ * A project with effects builds one npm package when no target is named, as `build` does, so its
+ * dry run without `--target` reproduces the same set as `--target npm`.
+ *
+ * @param options - Dry-run request from the publish command.
+ * @param gates - The three gates, replaceable in tests.
+ */
+export const runSelectedReproducibilityGate = async (options, gates = reproducibilityGates) => {
 	const project = resolve(options.projectRoot ?? process.cwd());
-	if(project === installedEngineRoot) return runReproducibilityGate(options);
-	if((options.targets ?? []).some(target => target !== "npm") || await selectsNpmEffects({ projectRoot: project, signal: options.signal }))
-		return runPackageSetReproducibilityGate(options);
-	return runComponentReproducibilityGate({ ...options, engineRoot: installedEngineRoot });
+	if(project === installedEngineRoot) return gates.reference(options);
+	const targets = options.targets ?? [];
+	if(targets.some(target => target !== "npm"))
+		return gates.packageSet(options);
+	if(await selectsNpmEffects({ projectRoot: project, signal: options.signal }))
+		return gates.packageSet({ ...options, targets: ["npm"] });
+	return gates.component({ ...options, engineRoot: installedEngineRoot });
 };
 
 const portablePolicyPath = (project, path) => path === null

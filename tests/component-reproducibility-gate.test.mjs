@@ -5,7 +5,7 @@
  */
 
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -20,6 +20,7 @@ import { buildCanonicalProject } from "../src/build/canonical-build.mjs";
 import { openStagedLakeCapture, prepareLakeDependencySnapshot } from "../src/build/lake-dependency-snapshot.mjs";
 import { inspectLeanProject } from "../src/analyze/lean-project.mjs";
 import { processBuildRunner } from "../src/build/process-runner.mjs";
+import { runSelectedReproducibilityGate } from "../src/cli/commands.mjs";
 import { writePackageSetReceipt } from "../src/release/package-set-receipt.mjs";
 import { lakeGit, lakeWorkspaceFixture, saveLakeFile } from "./helpers/lake-workspace.mjs";
 
@@ -440,4 +441,33 @@ test("both clean builds of a package set get the locked dependencies from the ga
   assert.equal(tampered.engines.length, 1, "the second engine built nothing");
   assert.equal(JSON.parse(await readFile(join(directory, "gate-tampered", "evidence", "reproducibility.json"), "utf8")).result, "failed");
   await assert.rejects(readFile(join(directory, "gate-tampered", "release-authorization.json")), error => error.code === "ENOENT");
+});
+
+test("a dry run of a project with effects reproduces its npm package whether or not the target is named", async t => {
+  const scratch = await mkdtemp(join(tmpdir(), "lean-bridge-gate-selection-"));
+  t.after(() => rm(scratch, { recursive: true, force: true }));
+  // Host imports make this an npm package with effects. The other project has none.
+  const effects = join(scratch, "effects"), plain = join(scratch, "plain");
+  await cp("tests/fixtures/javascript-host-meter", effects, { recursive: true });
+  await mkdir(plain);
+  for(const file of ["OnboardingSmall.lean", "lakefile.toml", "lean-toolchain"])
+    await writeFile(join(plain, file), await readFile(join("tests/fixtures/onboarding/small", file)));
+  await writeFile(join(plain, "lean-bridge.exports.json"), JSON.stringify({ schemaVersion: 1, modules: ["OnboardingSmall"] }));
+  const gates = Object.fromEntries(["reference", "packageSet", "component"].map(name => [name, async options => ({ gate: name, targets: options.targets })]));
+  const select = (projectRoot, targets) => runSelectedReproducibilityGate({ projectRoot, ...(targets === undefined ? {} : { targets }) }, gates);
+
+  // With no target named, the package set to reproduce is the one `--target npm` names.
+  const named = await select(effects, ["npm"]);
+  assert.deepEqual(named, { gate: "packageSet", targets: ["npm"] });
+  assert.deepEqual(await select(effects, []), named);
+  assert.deepEqual(await select(effects, undefined), named);
+  // The package-set gate still refuses a request that names nothing, before it writes anything.
+  await assert.rejects(runPackageSetReproducibilityGate({ projectRoot: effects, outputRoot: join(scratch, "gate"), targets: [] })
+    , error => error.code === "unknown-package-target");
+  assert.deepEqual(await readdir(scratch), ["effects", "plain"]);
+  // Named targets pass through as written, and a project without effects keeps the component gate.
+  assert.deepEqual(await select(effects, ["php-wasm"]), { gate: "packageSet", targets: ["php-wasm"] });
+  assert.deepEqual(await select(plain, ["pypi", "npm"]), { gate: "packageSet", targets: ["pypi", "npm"] });
+  assert.equal((await select(plain, [])).gate, "component");
+  assert.equal((await select(plain, ["npm"])).gate, "component");
 });
