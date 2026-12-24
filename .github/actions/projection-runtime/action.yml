@@ -1,0 +1,17 @@
+name: Restore the locked consumer runtime
+description: Verify this workflow run's Nix-built runtime before extraction.
+inputs:
+  sha256:
+    description: Digest emitted by the producer job
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/download-artifact@v8
+      with:
+        name: projection-runtime-${{ github.sha }}
+        path: ${{ runner.temp }}/projection-runtime
+    - shell: bash
+      env:
+        RUNTIME_SHA256: ${{ inputs.sha256 }}
+      run: bash "$GITHUB_ACTION_PATH/archive.sh" restore

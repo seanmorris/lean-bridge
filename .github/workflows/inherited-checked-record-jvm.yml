@@ -48,7 +48,7 @@ jobs:
           mkdir -p build
           bash scripts/bootstrap-toolchains.sh --lean-only 2>&1 | tee build/inherited-checked-record-jvm-toolchain.log
       - name: Select Java 22
-        uses: actions/setup-java@v4
+        uses: ./.github/actions/temurin
         with:
           distribution: temurin
           java-version: '22.0.2'

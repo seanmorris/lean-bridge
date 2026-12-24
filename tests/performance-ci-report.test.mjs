@@ -334,10 +334,13 @@ test("every direct workflow release asset uses one checksummed API failover", as
   assert.doesNotMatch(workflows, /github\.com\/.+\/releases\/download\//u);
   assert.equal(workflows.split(
     "bash scripts/download-pinned-release-asset.sh kotlin-compiler"
-  ).length - 1, 17);
+  ).length - 1, 41);
   assert.equal(workflows.split(
     "bash scripts/download-pinned-release-asset.sh wasmtime-c-api"
-  ).length - 1, 18);
+  ).length - 1, 30);
+  assert.equal(workflows.split(
+    "bash ../verifier/scripts/download-pinned-release-asset.sh wasmtime-v51-c-api"
+  ).length - 1, 3);
   for(const pin of [
     "https://github.com/JetBrains/kotlin/releases/download/v2.2.0/kotlin-compiler-2.2.0.zip"
     , "https://api.github.com/repos/JetBrains/kotlin/releases/assets/266479493"
@@ -345,6 +348,9 @@ test("every direct workflow release asset uses one checksummed API failover", as
     , "https://github.com/bytecodealliance/wasmtime/releases/download/v42.0.1/wasmtime-v42.0.1-x86_64-linux-c-api.tar.xz"
     , "https://api.github.com/repos/bytecodealliance/wasmtime/releases/assets/362397783"
     , "2097a47351918a446b26c7e65f487278f63bc947591b71897db547cd90c05082"
+    , "https://github.com/bytecodealliance/wasmtime/releases/download/v51.0.0/wasmtime-v51.0.0-x86_64-linux-c-api.tar.xz"
+    , "https://api.github.com/repos/bytecodealliance/wasmtime/releases/assets/772509936"
+    , "515694e57d8b376f536280a7343a69b976e83d1ce6fb57bdb87c658b18b356d3"
   ]) assert.ok(helper.includes(pin), pin);
   assert.match(helper, /case "\$asset_name" in[\s\S]+kotlin-compiler\)[\s\S]+wasmtime-c-api\)/u);
   assert.match(helper, /--header 'Accept: application\/octet-stream'/u);

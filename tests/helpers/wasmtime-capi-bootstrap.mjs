@@ -76,7 +76,7 @@ export const assertIsolatedWasmtimeCapiBootstraps = (source, count = 1) => {
 };
 
 export const consumerMatrixWasmtimeCapiJobs = Object.freeze([
-	"node-consumers", "host-null-systems", "owned-wit-receivers"
+	"combined-native-projection", "host-null-systems", "owned-wit-receivers"
 	, "wasi-consumer", "wasi-qualifications"
 ]);
 

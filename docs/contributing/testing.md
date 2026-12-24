@@ -66,6 +66,47 @@ gh workflow run consumer-matrix.yml --ref YOUR_BRANCH
 gh workflow run performance.yml --ref YOUR_BRANCH
 ```
 
+## Check CI dependencies before a long run
+
+Run these checks from the repository root. They do not download a compiler
+or start a hosted job.
+
+```sh
+node scripts/audit-ci-provisioning.mjs
+node scripts/audit-ci-provisioning.mjs --list
+node --test tests/helpers/ci-provisioning-tests.mjs
+```
+
+The inventory counts matching lines in workflows and local actions. The
+second command prints the file, line, job, and dependency. An `after-test`
+entry means the command follows a test in the same job's source. Inspect
+the matrix condition and the command before assuming it accesses the network:
+some invocations verify a local copy. The scan cannot see downloads inside
+third-party tools. The Consumer Matrix blocks live Java discovery and late
+SDK, browser, apt, pip, and test-registry installs before starting its long jobs.
+
+The Linux JVM jobs check the Temurin 22.0.2+9 archive against a fixed SHA-256
+before extraction, including on cache hits. On a miss, the installer tries
+the release URL, an optional mirror, and the pinned GitHub asset ID. Both
+GitHub routes depend on GitHub. For an independent cold-start fallback, set
+the repository variable `LEAN_BRIDGE_TEMURIN_MIRROR` to the complete HTTPS
+URL of the same archive on a separate host. Use a public, credential-free
+URL. A different build with the same version number will fail verification.
+
+### Retry a failed consumer job
+
+Check the first failed setup step before investigating missing uploads.
+If a dependency was unavailable, restore it and rerun the failed jobs on
+the same commit. The Node and browser suite and the combined native
+installation are separate required jobs. A failed native installation does
+not require rerunning a successful Node suite.
+
+The combined installation and both Fin checks share the Nix-built runtime
+for that run. Each checks the archive digest from the producer before
+extracting it and builds its own engine. GitHub retains the archive for
+seven days. If it expires, rerun the runtime producer and its dependent
+jobs. Do not substitute an archive from a different run.
+
 ## Check both current packages and archived builds
 
 When you change a generated parameter name, a type, or a report format,

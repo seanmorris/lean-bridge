@@ -11,6 +11,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { promisify } from "node:util";
+import "./helpers/ci-provisioning-tests.mjs";
 import { consumerMatrixSortedNixJobs as expectedNixJobs }
 	from "./helpers/consumer-matrix-live-topology.mjs";
 
@@ -250,7 +251,9 @@ const assertNixSourceClosures = source => {
 		!["docker-engine", "nix-cache"].includes(item))) {
 		const job = jobs.get(name);
 		assert.ok(job, name);
-		assert.match(job, /^ {4}needs: type-surface-authentication$/mu, name);
+		if(["combined-native-projection", "reviewed-fin-wasm-entry"].includes(name))
+			assert.match(job, /^ {4}needs: \[type-surface-authentication, projection-runtime\]$/mu, name);
+		else assert.match(job, /^ {4}needs: type-surface-authentication$/mu, name);
 		assert.match(job
 			, /^ {10}sparse-checkout: \$\{\{ env\.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT \}\}$/mu
 			, name);

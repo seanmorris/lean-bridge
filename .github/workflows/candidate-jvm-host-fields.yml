@@ -27,6 +27,7 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
           sparse-checkout: |
+            .github/actions/temurin
             scripts
             src
             config
@@ -49,7 +50,7 @@ jobs:
           cache: npm
           cache-dependency-path: candidate/package-lock.json
       - uses: ./candidate/.github/actions/bounded-apt
-      - uses: actions/setup-java@v4
+      - uses: ./verifier/.github/actions/temurin
         with:
           distribution: temurin
           java-version: '22.0.2'

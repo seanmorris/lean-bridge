@@ -46,24 +46,30 @@ test("combined Maven CI selects the pinned Kotlin compiler instead of the runner
 
 test("combined package CI keeps independent npm checks running and mandatory after failures", async () => {
 	const workflow = await readFile(".github/workflows/consumer-matrix.yml", "utf8");
-	const steps = workflow.split("\n  node-consumers:\n")[1].split("\n  reviewed-fin-wasm-entry:\n")[0].split("\n      - name: ");
+	const steps = workflow.split("\n  node-consumers:\n")[1].split(/^ {2}[\w-]+:\n/mu)[0].split("\n      - name: ");
 	const step = prefix => {
 		const matches = steps.filter(body => body.startsWith(prefix));
 		assert.equal(matches.length, 1, prefix);
 		assert.doesNotMatch(matches[0], /^ {8}continue-on-error:/mu);
 		return matches[0];
 	};
-	assert.match(step("Build one captured API for npm,"), /node --test tests\/multi-profile-project\.test\.mjs/u);
+	const projection = workflow.split("\n  combined-native-projection:\n")[1].split(/^ {2}[\w-]+:\n/mu)[0];
+	assert.match(projection, /node --test tests\/multi-profile-project\.test\.mjs/u);
+	assert.doesNotMatch(projection, /^ {4}(?:if|continue-on-error):|^ {8}continue-on-error:/mu);
+	assert.match(projection, /^ {4}needs: \[type-surface-authentication, projection-runtime\]$/mu);
+	assert.doesNotMatch(steps.join("\n"), /actions\/temurin|setup-dotnet|setup-ruby|multi-profile-project/u);
 	assert.match(step("Prepare shared npm package acceptance inputs"), /\n {8}id: npm_package_inputs\n/u);
 	assert.match(step("Prepare the standalone CLI archive"), /\n {8}id: cli_archive\n/u);
 	assert.match(step("Install the disposable npm registry"), /\n {8}id: registry_tools\n/u);
 	for(const [name, prerequisite] of [
 		["Check documentation API captures", "npm_package_inputs"]
 		, ["Build and consume a Lean project", "cli_archive"]
-		, ["Install the disposable npm registry", "cli_archive"]
-		, ["Publish through the installed CLI", "registry_tools"]
 	])
 		assert.ok(step(name).includes("        if: ${{ !cancelled() && steps." + prerequisite + ".outcome == 'success' }}\n"), name);
+	assert.ok(steps.indexOf(step("Install the disposable npm registry"))
+		< steps.findIndex(text => text.startsWith("Package and execute clean Node consumers")));
+	assert.ok(step("Publish through the installed CLI").includes(
+		"        if: ${{ !cancelled() && steps.cli_archive.outcome == 'success' && steps.registry_tools.outcome == 'success' }}\n"));
 });
 
 test("multi-profile API agreement rejects different sources, meaning, contracts and compiler evidence", () => {

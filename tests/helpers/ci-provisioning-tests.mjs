@@ -1,0 +1,129 @@
+/** @file Exercise CI provisioning offline, before any package build. */
+import assert from "node:assert/strict";
+import { execFile } from "node:child_process";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import test from "node:test";
+import { promisify } from "node:util";
+import { sha256 } from "../../src/capsule/node.mjs";
+
+const run = promisify(execFile);
+const action = name => resolve(".github/actions", name);
+const scratch = async t => {
+	const path = await mkdtemp(join(tmpdir(), "ci-provision-"));
+	t.after(() => rm(path, { recursive: true, force: true }));
+	return path;
+};
+
+test("a damaged JDK cache, outage page, and failed mirror cannot reach extraction", async t => {
+	const path = await scratch(t);
+	const env = {
+		PATH: path + ":" + process.env.PATH
+		, RUNNER_TEMP: path
+		, GITHUB_ENV: join(path, "env")
+		, GITHUB_PATH: join(path, "path")
+		, JDK_MIRROR: "https://mirror.invalid/temurin"
+	};
+	const archive = join(path, "temurin-22.tar.gz");
+	const source = await readFile(action("temurin/install.sh"), "utf8");
+	const digest = "05cd9359dacb1a1730f7c54f57e0fed47942a5292eb56a3a0ee6b13b87457a43";
+	assert.ok(source.includes("sha=" + digest + "\n"));
+	assert.doesNotMatch(source, /api\.adoptium\.net/u);
+	await writeFile(archive, "damaged");
+	await writeFile(join(path, "curl"), `#!/bin/bash
+echo "\${!#}" >> routes
+while [[ "$1" != --output ]]; do shift; done
+case "\${!#}" in
+  https://mirror.invalid/*) exit 22 ;;
+  https://api.github.com/*) echo "fixture" > "$2" ;;
+  *) echo "<html>Service offline</html>" > "$2" ;;
+esac
+`, { mode: 0o755 });
+	await writeFile(join(path, "tar"), "#!/bin/bash\necho extracted >> log\nexit 73\n", { mode: 0o755 });
+	const request = body => run("bash", ["-c", body], { cwd: path, env });
+	await assert.rejects(request(source), /Cannot obtain Temurin/u);
+	assert.equal(await readFile(archive, "utf8"), "damaged");
+	for(const file of ["log", "env", "path"])
+		await assert.rejects(readFile(join(path, file)), { code: "ENOENT" });
+	const routes = await readFile(join(path, "routes"), "utf8");
+	assert.deepEqual(routes.trim().split("\n").map(url => new URL(url).hostname)
+		, ["github.com", "mirror.invalid", "api.github.com"]);
+	// Only the fixture digest changes. Exit 73 proves the tar stub was reached.
+	const fixture = source.replace(digest, sha256("fixture\n"));
+	await assert.rejects(request(fixture), { code: 73 });
+	assert.equal(await readFile(archive, "utf8"), "fixture\n");
+	await assert.rejects(request(fixture), { code: 73 });
+	assert.equal(await readFile(join(path, "routes"), "utf8"), routes + routes);
+});
+
+test("Fin and combined retries consume only the sealed runtime from the producer", async t => {
+	const path = await scratch(t);
+	const producer = join(path, "producer"), consumer = join(path, "consumer");
+	const runtime = "build/consumer-ci-runtime";
+	const files = ["lazy/main.mjs", "lazy/main.wasm", "audit/artifact-manifest.json"];
+	const env = { ...process.env, RUNNER_TEMP: path, GITHUB_OUTPUT: join(path, "outputs") };
+	const invoke = (cwd, command, digest) => run("bash", [action("projection-runtime/archive.sh"), command]
+		, { cwd, env: { ...env, RUNTIME_SHA256: digest } });
+	await mkdir(consumer);
+	for(const name of ["lazy", "audit"])
+		await mkdir(join(producer, runtime, name), { recursive: true });
+	await assert.rejects(invoke(producer, "pack"));
+	for(const name of files) await writeFile(join(producer, runtime, name), name);
+	await invoke(producer, "pack");
+	const digest = (await readFile(env.GITHUB_OUTPUT, "utf8")).trim().split("=")[1];
+	assert.match(digest, /^[0-9a-f]{64}$/u);
+	for(const wrong of ["", "0".repeat(64), digest + "\n"])
+		await assert.rejects(invoke(consumer, "restore", wrong));
+	await invoke(consumer, "restore", digest);
+	for(const name of files)
+		assert.equal(await readFile(join(consumer, runtime, name), "utf8"), name);
+	await assert.rejects(invoke(consumer, "restore", digest));
+});
+
+test("the combined projection and both Fin modes require this run's verified inputs", async () => {
+	const workflow = await readFile(".github/workflows/consumer-matrix.yml", "utf8");
+	const job = id => workflow.split("\n  " + id + ":\n")[1].split(/^ {2}[\w-]+:\n/mu)[0];
+	const summary = job("support-summary");
+	for(const id of ["projection-runtime", "combined-native-projection", "reviewed-fin-wasm-entry"])
+	{
+		assert.ok(summary.includes("      - " + id + "\n"), id);
+		assert.doesNotMatch(job(id), /^ {4}(?:if:|continue-on-error:)/mu);
+	}
+	assert.ok(summary.includes("if: needs.projection-runtime.result != 'success' || needs.combined-native-projection.result != 'success'\n        run: exit 1"));
+	assert.ok(job("projection-runtime").includes("sha256: ${{ steps.pack.outputs.sha256 }}"));
+	assert.ok(job("projection-runtime").includes("name: projection-runtime-${{ github.sha }}"));
+	for(const id of ["combined-native-projection", "reviewed-fin-wasm-entry"])
+	{
+		const body = job(id);
+		assert.ok(body.includes("needs: [type-surface-authentication, projection-runtime]"));
+		assert.ok(body.includes("uses: ./.github/actions/projection-runtime\n        with:\n          sha256: ${{ needs.projection-runtime.outputs.sha256 }}"));
+		assert.doesNotMatch(body, /universal-core-artifacts/u);
+	}
+	assert.match(job("reviewed-fin-wasm-entry"), /mode: \[original, probe\]/u);
+	const native = job("combined-native-projection");
+	for(const token of ["actions/temurin", "setup-dotnet", "setup-ruby", "kotlin: 'true'", "wasmtime: 'true'"])
+		assert.ok(native.includes(token) && native.indexOf(token) < native.indexOf("nix build"), token);
+});
+
+test("a verified Kotlin or Wasmtime cache works offline and damage fails closed", async t => {
+	const root = await scratch(t);
+	const helper = await readFile("scripts/download-pinned-release-asset.sh", "utf8");
+	await writeFile(join(root, "curl"), "#!/bin/bash\nexit 22\n", { mode: 0o755 });
+	for(const [name, key] of [
+		["kotlin-compiler", "LEAN_BRIDGE_KOTLIN_ARCHIVE"]
+		, ["wasmtime-c-api", "LEAN_BRIDGE_WASMTIME_ARCHIVE"]
+	]){
+		const cache = join(root, name), output = cache + ".copy";
+		const body = helper.replaceAll(/expected_sha256=[a-f0-9]{64}/gu, "expected_sha256=" + sha256(name));
+		const invoke = (dest, env) => run("bash", ["-c", body, "download", name, dest]
+			, { env: { PATH: root + ":" + process.env.PATH, ...env } });
+		await writeFile(cache, name);
+		await invoke(cache, {});
+		await invoke(output, { [key]: cache });
+		assert.equal(await readFile(output, "utf8"), name);
+		await writeFile(cache, "damaged");
+		await assert.rejects(invoke(output + ".bad", { [key]: cache }), /Neither pinned release route/u);
+		await assert.rejects(readFile(output + ".bad"), { code: "ENOENT" });
+	}
+});

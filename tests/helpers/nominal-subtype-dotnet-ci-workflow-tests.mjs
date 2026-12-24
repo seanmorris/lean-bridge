@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { nominalSubtypeDotnetCiBlock, enableNominalSubtypeDotnetWorkflow, disableNominalSubtypeDotnetWorkflow, assertNominalSubtypeDotnetWorkflow } from "./nominal-subtype-dotnet-ci-workflow.mjs";
+import { nominalSdk, nominalChecks, enableNominalSubtypeDotnetWorkflow, disableNominalSubtypeDotnetWorkflow, assertNominalSubtypeDotnetWorkflow } from "./nominal-subtype-dotnet-ci-workflow.mjs";
 import { assertNominalSubtypeRustWorkflow } from "./nominal-subtype-rust-ci-workflow.mjs";
 import { assertNominalSubtypeRubyWorkflow } from "./nominal-subtype-ruby-ci-workflow.mjs";
 import { assertNominalSubtypePythonWorkflow } from "./nominal-subtype-python-ci-workflow.mjs";
@@ -34,9 +34,10 @@ test("nominal C# CI preserves every earlier step and requires an isolated pinned
 });
 
 test("nominal C# CI rejects skipped gates, shared tool selection and narrowed evidence", async t => {
-	const source = await readFile(path, "utf8"), block = nominalSubtypeDotnetCiBlock;
+	const source = await readFile(path, "utf8"), block = nominalChecks;
 	const replacements = [
-		[block, ""]
+		[nominalSdk, ""]
+		, [block, ""]
 		, [block, block.replace("        run: |", "        continue-on-error: true\n        run: |")]
 		, [block, block.replaceAll("        if: matrix.profile == 'dotnet'", "        if: false")]
 		, [block, block.replace("        if: always()", "        if: success()")]
@@ -48,8 +49,8 @@ test("nominal C# CI rejects skipped gates, shared tool selection and narrowed ev
 		, [block, block.replace("          source scripts/env.sh", "          set +e\n          source scripts/env.sh")]
 		, [block, block.replace("        timeout-minutes: 45", "        timeout-minutes: 1")]
 		, [block, block.replaceAll("8.0.424", "8.0.425")]
-		, [block, block.replace("DOTNET_INSTALL_DIR:", "IGNORED_INSTALL_DIR:")]
-		, [block, block.replace("${{ runner.temp }}/lean-bridge-nominal-dotnet-8.0.424", "/usr/share/dotnet")]
+		, [nominalSdk, nominalSdk.replace("DOTNET_INSTALL_DIR:", "IGNORED_INSTALL_DIR:")]
+		, [nominalSdk, nominalSdk.replace("${{ runner.temp }}/lean-bridge-nominal-dotnet-8.0.424", "/usr/share/dotnet")]
 		, ["  managed-consumers:\n", "  managed-consumers:\n    if: false\n"]
 		, ["  managed-consumers:\n", "  managed-consumers:\n    continue-on-error: true\n"]
 		, ["        profile: [dotnet, jvm, ruby]", "        profile: [jvm, ruby]"]

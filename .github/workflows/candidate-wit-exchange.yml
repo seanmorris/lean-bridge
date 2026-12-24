@@ -58,7 +58,7 @@ jobs:
           bash scripts/bootstrap-toolchains.sh --wasm-tools-only
           sdk="$RUNNER_TEMP/wasmtime-v51"
           mkdir "$sdk"
-          curl -fLsS --retry 3 --max-time 180 -o "$sdk/download.tar.xz" 'https://github.com/bytecodealliance/wasmtime/releases/download/v51.0.0/wasmtime-v51.0.0-x86_64-linux-c-api.tar.xz'
+          bash ../verifier/scripts/download-pinned-release-asset.sh wasmtime-v51-c-api "$sdk/download.tar.xz"
           printf '%s  %s\n' '515694e57d8b376f536280a7343a69b976e83d1ce6fb57bdb87c658b18b356d3' "$sdk/download.tar.xz" | sha256sum -c -
           tar -xJf "$sdk/download.tar.xz" --strip-components=1 -C "$sdk" --wildcards '*/include' '*/lib/libwasmtime.so' '*/LICENSE'
       - name: Compare independent builds and relocated clean consumers

@@ -1,0 +1,40 @@
+name: Verified Linux JDK
+description: Install the exact Temurin archive without a live version lookup.
+inputs:
+  distribution:
+    required: true
+    description: Must be temurin
+  java-version:
+    required: true
+    description: Must be 22.0.2
+runs:
+  using: composite
+  steps:
+    - name: Check the requested platform and pin
+      id: pin
+      shell: bash
+      env:
+        DISTRIBUTION: ${{ inputs.distribution }}
+        VERSION: ${{ inputs.java-version }}
+      run: |
+        test "$DISTRIBUTION:$VERSION" = temurin:22.0.2
+        test "$(uname -sm)" = "Linux x86_64"
+        digest=$(sha256sum "$GITHUB_ACTION_PATH/install.sh")
+        echo "key=temurin-22-linux-x64-v1-${digest%% *}" >> "$GITHUB_OUTPUT"
+    - uses: actions/cache/restore@v5
+      id: archive
+      continue-on-error: true
+      with:
+        path: ${{ runner.temp }}/temurin-22.tar.gz
+        key: ${{ steps.pin.outputs.key }}
+    - name: Verify, extract, and check the compiler
+      shell: bash
+      env:
+        JDK_MIRROR: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
+      run: bash "$GITHUB_ACTION_PATH/install.sh"
+    - uses: actions/cache/save@v5
+      if: steps.archive.outputs.cache-hit != 'true'
+      continue-on-error: true
+      with:
+        path: ${{ runner.temp }}/temurin-22.tar.gz
+        key: ${{ steps.pin.outputs.key }}

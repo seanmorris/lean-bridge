@@ -79,7 +79,7 @@ export const assertDependentCheckedRecordJvmWorkflow = source => {
 		, '        uses: actions/setup-node@v6\n        with:\n          node-version: "22"\n          cache: npm\n');
 	assert.equal(step(names[2])
 		, "        uses: ./.github/actions/bounded-apt\n        timeout-minutes: 1\n");
-	assert.equal(step(names[5]), `        uses: actions/setup-java@v4
+	assert.equal(step(names[5]), `        uses: ./.github/actions/temurin
         with:
           distribution: temurin
           java-version: '22.0.2'

@@ -50,7 +50,7 @@ jobs:
           dotnet-version: '8.0.424'
       - name: Select Java 22
         if: matrix.group == 'jvm'
-        uses: actions/setup-java@v4
+        uses: ./.github/actions/temurin
         with:
           distribution: temurin
           java-version: '22.0.2'
