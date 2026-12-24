@@ -335,17 +335,35 @@ const prepareBuilderRecord = async ({ policy, targets, environment, runner, proj
 	return Object.freeze({ engine, toolchain: await describe() });
 };
 
+/**
+ * Name the transport a finished build ran through. A combined set builds each member in its own
+ * engine, so each member keeps its own transport, and the set's is theirs when they agree.
+ *
+ * @param root0 - What the build reported.
+ * @param root0.mode - The request's build mode.
+ * @param root0.backend - Backend of a single build.
+ * @param root0.members - Member results of a combined build, each with its targets and backend.
+ */
+export const builderTransport = ({ mode, backend, members }) => {
+	const name = value => value === "docker-nix" || value === "docker" ? "docker" : value === "native-nix" || value === "nix" ? "nix" : "isolated";
+	if(mode === "host") return Object.freeze({ transport: "host", members: null });
+	if(!Array.isArray(members) || !members.length) return Object.freeze({ transport: name(backend), members: null });
+	const named = Object.freeze(members.map(member => Object.freeze({ targets: Object.freeze([...member.targets]), transport: name(member.backend) })));
+	const distinct = new Set(named.map(member => member.transport));
+	return Object.freeze({ transport: distinct.size === 1 ? named[0].transport : "mixed", members: named });
+};
+
 const recordBuilder = async ({ result, policy, routes, prepared, lakeSnapshot, environment, signal }) => {
 	const output = result?.output;
 	const receipt = output && await stat(join(output, packageSetReceiptName)).catch(error => {
 		if(error.code === "ENOENT") return null;
 		throw error;
 	});
-	const transport = policy.mode === "host" ? "host" : result?.backend === "docker-nix" || result?.backend === "docker" ? "docker"
-		: result?.backend === "native-nix" || result?.backend === "nix" ? "nix" : "isolated";
+	const { transport, members } = builderTransport({ mode: policy.mode, backend: result?.backend, members: result?.members });
 	const run = Object.freeze({
 		requested: environment.LEAN_BRIDGE_BUILD_BACKEND ?? "auto"
 		, transport
+		, ...(members ? { members } : {})
 		, reason: environment.LEAN_BRIDGE_BUILD_BACKEND === undefined || environment.LEAN_BRIDGE_BUILD_BACKEND === "auto" ? "auto" : "requested"
 		, platform: `${process.platform}/${process.arch}`
 	});

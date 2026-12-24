@@ -18,6 +18,7 @@ import "./helpers/canonical-fixture-plan-tests.mjs";
 
 import {
 	buildCanonicalProject,
+	builderTransport,
 	CanonicalBuildError,
 	detectBuildBackend,
 	processBuildRunner,
@@ -35,6 +36,7 @@ import { phpWasmCopiedCompilerFiles, phpWasmCopiedPins } from "../src/build/php-
 import { cpanXsPerls } from "../src/build/cpan-projection.mjs";
 import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
 import { inspectLeanProject } from "../src/analyze/lean-project.mjs";
+import { combinedMemberProvenance } from "../src/build/multi-profile-project.mjs";
 import { createDeterministicTarGzFromFiles } from "../src/release/deterministic-archive.mjs";
 import { prepareLakeDependencySnapshot, writeLakeDependencySnapshot } from "../src/build/lake-dependency-snapshot.mjs";
 import { rehearseRelease } from "../src/release/release-rehearsal.mjs";
@@ -665,6 +667,42 @@ test("a build handed a caller's capture rechecks only the root files of its chec
   // Each locked engine and each member of a combined set receives the caller's capture.
   assert.equal(frontDoor.split("\t\t, lakeSnapshot\n\t\t, kind: \"lean-bridge-").length, 4);
   assert.equal(frontDoor.split("lakeSnapshot: options.lakeSnapshot").length, 3);
+});
+
+test("a combined set keeps each member's backend and its PHP-Wasm compiler inputs", async () => {
+  const inputs = { identity: "d".repeat(64) };
+  const set = combinedMemberProvenance({
+    npm: { backend: "nix", output: "/unused" }
+    , native: { backend: "native-nix", lakeSnapshotSha256: "1".repeat(64) }
+    , php: { backend: "native-nix", phpWasmInputs: inputs }
+    , nativeTargets: ["php-native", "pypi"]
+  });
+  assert.deepEqual(set.members, [
+    { targets: ["npm"], backend: "nix" }
+    , { targets: ["php-native", "pypi"], backend: "native-nix" }
+    , { targets: ["php-wasm"], backend: "native-nix", phpWasmInputs: inputs }
+  ]);
+  // The set carries the inputs where a PHP-Wasm build alone carries them, so the gate compares them.
+  assert.deepEqual(set.phpWasmInputs, inputs);
+  // A set without PHP-Wasm has none, and a host member reports no backend.
+  const host = combinedMemberProvenance({ npm: {}, native: {}, php: null, nativeTargets: ["cpan"] });
+  assert.deepEqual(host, { members: [{ targets: ["npm"], backend: null }, { targets: ["cpan"], backend: null }] });
+  // The build returns exactly this beside its manifest.
+  const source = await readFile("src/build/multi-profile-project.mjs", "utf8");
+  assert.equal(source.split(", ...combinedMemberProvenance({ npm: wasm, native: built, php, nativeTargets })").length, 2);
+  assert.match(source, /const wasm = npmSelected \? await buildWasm\(/u);
+
+  // The builder record names each member's transport, and the set's when they agree.
+  assert.deepEqual(builderTransport({ mode: "isolated", members: set.members }), {
+    transport: "nix"
+    , members: [{ targets: ["npm"], transport: "nix" }, { targets: ["php-native", "pypi"], transport: "nix" }, { targets: ["php-wasm"], transport: "nix" }]
+  });
+  const mixed = builderTransport({ mode: "isolated", members: [{ targets: ["npm"], backend: "docker" }, { targets: ["php-wasm"], backend: "native-nix" }] });
+  assert.deepEqual([mixed.transport, mixed.members.map(member => member.transport)], ["mixed", ["docker", "nix"]]);
+  // A single build and a host build are named as before.
+  assert.deepEqual(builderTransport({ mode: "isolated", backend: "docker-nix" }), { transport: "docker", members: null });
+  assert.deepEqual(builderTransport({ mode: "isolated", backend: undefined }), { transport: "isolated", members: null });
+  assert.deepEqual(builderTransport({ mode: "host", members: host.members }), { transport: "host", members: null });
 });
 
 test("a test run that requires a declared backend refuses a build that declares none", () => {

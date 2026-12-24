@@ -131,6 +131,8 @@ export const runPackageSetReproducibilityGate = async ({
 			, builder: {
 				mode: item.result.builder.mode
 				, transport: item.result.builder.run?.transport ?? null
+				// A combined set names the transport of each member's engine.
+				, ...(item.result.builder.run?.members ? { members: item.result.builder.run.members } : {})
 				, outputs: item.result.builder.identity?.definition?.outputs ?? null
 			}
 			// The JavaScript runtime an npm package with effects ships, hashed from its shipped

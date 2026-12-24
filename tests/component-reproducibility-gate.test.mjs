@@ -288,6 +288,26 @@ test("a package set is reproduced twice in Docker or Nix and handed off as exact
   await assert.rejects(run({ build: async options => phpInputs((phpBuilds += 1) === 1 ? "d".repeat(64) : "e".repeat(64))(options) }, phpDriftOutput),
     error => error.code === "php-wasm-inputs-drift");
   await assert.rejects(readFile(join(phpDriftOutput, "release-authorization.json")), error => error.code === "ENOENT");
+  // A combined set names each member's transport, and carries its PHP-Wasm member's inputs the
+  // same way, so two sets whose members used different inputs are not authorized either.
+  const members = [{ targets: ["php-native"], transport: "docker" }, { targets: ["php-wasm"], transport: "docker" }];
+  const combined = identity => async options => ({
+    ...await build({ ...isolated, routes: ["native-engine", "php-wasm"], run: { transport: "docker", members } })(options)
+    , members: [{ targets: ["php-native"], backend: "docker-nix" }, { targets: ["php-wasm"], backend: "docker-nix", phpWasmInputs: { identity } }]
+    , phpWasmInputs: { identity }
+  });
+  const combinedOutput = join(handoff.root, "..", `gate-combined-${process.pid}`);
+  t.after(() => rm(combinedOutput, { recursive: true, force: true }));
+  const combinedReport = JSON.parse(await readFile((await run({ build: combined("d".repeat(64)) }, combinedOutput)).report, "utf8"));
+  assert.deepEqual(combinedReport.builds.map(item => item.builder.members), [members, members]);
+  assert.deepEqual(combinedReport.builds.map(item => item.phpWasmInputs.identity), ["d".repeat(64), "d".repeat(64)]);
+  assert.ok(!("members" in report.builds[0].builder), "a single build records no members");
+  let combinedBuilds = 0;
+  const combinedDriftOutput = join(handoff.root, "..", `gate-combined-drift-${process.pid}`);
+  t.after(() => rm(combinedDriftOutput, { recursive: true, force: true }));
+  await assert.rejects(run({ build: async options => combined((combinedBuilds += 1) === 1 ? "d".repeat(64) : "e".repeat(64))(options) }, combinedDriftOutput),
+    error => error.code === "php-wasm-inputs-drift");
+  await assert.rejects(readFile(join(combinedDriftOutput, "release-authorization.json")), error => error.code === "ENOENT");
   let pinned = 0;
   const runtimeDriftOutput = join(handoff.root, "..", `gate-runtime-drift-${process.pid}`);
   t.after(() => rm(runtimeDriftOutput, { recursive: true, force: true }));

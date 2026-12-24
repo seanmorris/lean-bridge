@@ -112,6 +112,35 @@ export const assertProfileApiAgreement = ({ intent, configurationSha256, wasmPla
 };
 
 /**
+ * What each member of a combined build reports about how it was built: the backend its engine ran
+ * through, and for PHP-Wasm the prepared compiler inputs it used. A combined build compiles each
+ * member in its own engine, so the set has no single backend of its own. The set also carries the
+ * PHP-Wasm inputs at its top level, where a PHP-Wasm build alone carries them, so the
+ * reproducibility gate compares them for both.
+ *
+ * @param members - Finished member builds, with null for a member the set does not have.
+ * @param members.npm - The npm member's result.
+ * @param members.native - The native member's result.
+ * @param members.php - The PHP-Wasm member's result.
+ * @param members.nativeTargets - Targets the native member built.
+ */
+export const combinedMemberProvenance = ({ npm, native, php, nativeTargets }) => {
+	const member = (targets, result) => Object.freeze({
+		targets: Object.freeze([...targets])
+		, backend: result.backend ?? null
+		, ...(result.phpWasmInputs ? { phpWasmInputs: Object.freeze({ ...result.phpWasmInputs }) } : {})
+	});
+	return Object.freeze({
+		members: Object.freeze([
+			...(npm ? [member(["npm"], npm)] : [])
+			, ...(native ? [member(nativeTargets, native)] : [])
+			, ...(php ? [member(["php-wasm"], php)] : [])
+		])
+		, ...(php?.phpWasmInputs ? { phpWasmInputs: Object.freeze({ ...php.phpWasmInputs }) } : {})
+	});
+};
+
+/**
  * Compile once per compatible profile and commit the complete output directory.
  *
  * @param options - Canonical build options with the non-native build entry point.
@@ -167,7 +196,7 @@ export const buildMultiProfileProject = async ({
 	{
 		const wasmRoot = join(staging, "profiles/wasm"), nativeRoot = join(staging, "profiles/native"), phpRoot = join(staging, "profiles/php-wasm");
 		const shared = { projectRoot: project, environment, signal, onProgress, lakeSnapshot: intent.lakeSnapshot };
-		if(npmSelected) await buildWasm({ ...shared, engineRoot, runner, cache, targets: ["npm"], outputRoot: wasmRoot });
+		const wasm = npmSelected ? await buildWasm({ ...shared, engineRoot, runner, cache, targets: ["npm"], outputRoot: wasmRoot }) ?? {} : null;
 		signal?.throwIfAborted();
 		const built = nativeTargets.length ? await buildNative({ ...shared, targets: nativeTargets, outputRoot: nativeRoot }) : null;
 		const php = phpSelected ? await buildPhpWasm({ ...shared, engineRoot, outputRoot: phpRoot }) : null;
@@ -263,7 +292,12 @@ export const buildMultiProfileProject = async ({
 		signal?.throwIfAborted();
 		await absent(output);
 		await rename(staging, output);
-		return Object.freeze({ ...manifest, output, targets: [...(npmSelected ? ["npm"] : []), ...nativeTargets, ...(phpSelected ? ["php-wasm"] : [])] });
+		return Object.freeze({
+			...manifest
+			, output
+			, targets: [...(npmSelected ? ["npm"] : []), ...nativeTargets, ...(phpSelected ? ["php-wasm"] : [])]
+			, ...combinedMemberProvenance({ npm: wasm, native: built, php, nativeTargets })
+		});
 	} catch(error)
 	{ await rm(staging, { recursive: true, force: true }); throw error; }
 };
