@@ -140,3 +140,23 @@ if [[ $1 == --no-download ]]; then exit "\${INSTALL_STATUS:-0}"; fi`);
 	await assert.rejects(install(["unzip"], { INSTALL_STATUS: "47" }), { code: 47 });
 	assert.equal(await readFile(calls, "utf8"), "update\n--download-only install -y unzip\n--no-download install -y unzip\n");
 });
+
+test("current Chromium and Maven jobs require the bounded installer before consumer execution", async () => {
+	const workflow = await readFile(".github/workflows/consumer-matrix.yml", "utf8");
+	const check = (id, command) => {
+		const body = workflow.split("\n  " + id + ":\n")[1].split(/^ {2}[\w-]+:\n/mu)[0];
+		const steps = body.split(/^ {6}- /mu);
+		const install = steps.findIndex(step => command.test(step));
+		const bound = steps.findIndex(step => step.includes("uses: ./.github/actions/bounded-apt"));
+		const firstTest = steps.findIndex(step => /npm run test:|node --test\b/u.test(step));
+		assert.ok(bound > 0 && install > bound && (firstTest === -1 || install < firstTest), id);
+		assert.match(steps[install], /^ {8}timeout-minutes: 20$/mu, id);
+		assert.doesNotMatch(steps[install], /continue-on-error:/u, id);
+	};
+	for(const id of ["browser-consumer", "php-wasm-receivers"
+		, "php-wasm-callback-results", "php-wasm-consumers", "php-wasm-corpus"])
+		check(id, /^ {8}(?:run: | {2})bash scripts\/install-playwright-browsers\.sh chromium$/mu);
+	for(const id of ["owned-perl-callback-results", "owned-jvm-callback-results"
+		, "combined-native-projection", "managed-consumers", "owned-jvm-values"])
+		check(id, /^ {10}bash scripts\/install-ci-apt\.sh [\w .+-]*\bmaven\b[\w .+-]*$/mu);
+});
