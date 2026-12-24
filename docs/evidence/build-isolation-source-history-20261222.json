@@ -1,8 +1,481 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "66e277bc94254cab22e0635dc3377398120fc22d",
+  "release": "7402390c8358b919224aa35368c358b7d3274d6c",
   "schemaVersion": 1,
   "updates": [
+    {
+      "currentSha256": "f9385535568d3292ed2db96bdb4355bdbb3f9ca44f4bffe6ee7648266a1ff2b7",
+      "edits": [
+        {
+          "current": "  wasmtime:\n    description: Prepare the pinned Wasmtime C API before the combined build\n    default: 'false'\n",
+          "previous": "",
+          "start": 456
+        },
+        {
+          "current": "      continue-on-error: true\n",
+          "previous": "",
+          "start": 1258
+        },
+        {
+          "current": "      run: |\n        archive=\"$RUNNER_TEMP/kotlin-compiler.zip\"\n        bash scripts/download-pinned-release-asset.sh kotlin-compiler \"$archive\"\n        echo \"LEAN_BRIDGE_KOTLIN_ARCHIVE=$archive\" >> \"$GITHUB_ENV\"\n    - uses: actions/cache@v5\n      if: inputs.wasmtime == 'true'\n      continue-on-error: true\n      with:\n        path: ${{ runner.temp }}/wasmtime-c-api.tar.xz\n        key: wasmtime-c-api-${{ runner.os }}-${{ hashFiles('scripts/download-pinned-release-asset.sh') }}\n    - if: inputs.wasmtime == 'true'\n      shell: bash\n      run: |\n        archive=\"$RUNNER_TEMP/wasmtime-c-api.tar.xz\"\n        bash scripts/download-pinned-release-asset.sh wasmtime-c-api \"$archive\"\n        echo \"LEAN_BRIDGE_WASMTIME_ARCHIVE=$archive\" >> \"$GITHUB_ENV\"\n",
+          "previous": "      run: echo \"LEAN_BRIDGE_KOTLIN_ARCHIVE=$RUNNER_TEMP/kotlin-compiler.zip\" >> \"$GITHUB_ENV\"\n",
+          "start": 1512
+        }
+      ],
+      "path": ".github/actions/consumer-toolchains/action.yml",
+      "previousSha256": "5bfef96c5dbc0c27d513d5d9f2729c6231f2ca4e4673a85cbc0713a36afc4207"
+    },
+    {
+      "currentSha256": "8e4aea95dc2163fcbc55cb88def9a10bff7e76e2662fc842ec1062e2918f50fd",
+      "edits": [
+        {
+          "current": "        uses: ./.github/actions/temurin\n",
+          "previous": "        uses: actions/setup-java@v4\n",
+          "start": 1240
+        },
+        {
+          "current": "        uses: ./.github/actions/temurin\n",
+          "previous": "        uses: actions/setup-java@v4\n",
+          "start": 6775
+        }
+      ],
+      "path": ".github/workflows/callback-checked-record-remaining.yml",
+      "previousSha256": "5b108c7ada202f78cbf97a4e3638be6520d142feb2a09dca5962086692f18c2c"
+    },
+    {
+      "currentSha256": "c7d17f4f703cfcfd856966a720b5e299f65c973e89b3d8b36f1c11dd8ea1bfd3",
+      "edits": [
+        {
+          "current": "        uses: ./.github/actions/temurin\n",
+          "previous": "        uses: actions/setup-java@v4\n",
+          "start": 1206
+        }
+      ],
+      "path": ".github/workflows/callback-subtype-remaining.yml",
+      "previousSha256": "5d4094fba546c39bc01eb5dd0027352f0e4e171b45d2cf73ead285e609ebb4c0"
+    },
+    {
+      "currentSha256": "1d4b42946706ec6e632c360d39624830bfada4d3b01f90dd06204fdeb82c3042",
+      "edits": [
+        {
+          "current": "            .github/actions/temurin\n",
+          "previous": "",
+          "start": 2439
+        },
+        {
+          "current": "      - uses: ./verifier/.github/actions/temurin\n",
+          "previous": "      - uses: actions/setup-java@v4\n",
+          "start": 3524
+        }
+      ],
+      "path": ".github/workflows/candidate-jvm-corpus.yml",
+      "previousSha256": "c649dae36fc03f114dd18f13db4e78e418bb42a0b3f56fa172e0d5ffb2b3dc7a"
+    },
+    {
+      "currentSha256": "7507b7619750516b6a2db79c1b715d08c4f1ee16f28b618c560afb7f4e53999d",
+      "edits": [
+        {
+          "current": "            /.github/actions/temurin/\n",
+          "previous": "",
+          "start": 1202
+        },
+        {
+          "current": "      - uses: ./verifier/.github/actions/temurin\n",
+          "previous": "      - uses: actions/setup-java@v4\n",
+          "start": 2088
+        }
+      ],
+      "path": ".github/workflows/candidate-jvm-fields.yml",
+      "previousSha256": "5a7ace35a6940062f238748c2f457b191abc6648637096e971a86536e6dfadb9"
+    },
+    {
+      "currentSha256": "c47291d10fa343f81eb46d0a047c325f05751ec8711f97be3007afc7d3f2eec0",
+      "edits": [
+        {
+          "current": "            .github/actions/temurin\n",
+          "previous": "",
+          "start": 1099
+        },
+        {
+          "current": "      - uses: ./verifier/.github/actions/temurin\n",
+          "previous": "      - uses: actions/setup-java@v4\n",
+          "start": 1810
+        }
+      ],
+      "path": ".github/workflows/candidate-jvm-host-fields.yml",
+      "previousSha256": "aa02cc96318972b7153923784a3d8515fcf64e19d0548638d3d614eb099aab9e"
+    },
+    {
+      "currentSha256": "a51521d7611726d03976155160eaab816170ce3089c1fdfef3694e78cfcec7a8",
+      "edits": [
+        {
+          "current": "            .github/actions/temurin\n",
+          "previous": "",
+          "start": 892
+        },
+        {
+          "current": "      - uses: ./verifier/.github/actions/temurin\n",
+          "previous": "      - uses: actions/setup-java@v4\n",
+          "start": 1477
+        }
+      ],
+      "path": ".github/workflows/candidate-jvm-immediate-replay.yml",
+      "previousSha256": "b247c65e935f6f25fd3c79fa6564c7f589531e4da385cdf1f4f111a733e7b8b0"
+    },
+    {
+      "currentSha256": "16abbee90cfc45c21332f39055b22dc85d52af36ba69834767d3da652ccf0015",
+      "edits": [
+        {
+          "current": "            .github/actions/temurin\n",
+          "previous": "",
+          "start": 1128
+        },
+        {
+          "current": "      - uses: ./verifier/.github/actions/temurin\n",
+          "previous": "      - uses: actions/setup-java@v4\n",
+          "start": 1905
+        }
+      ],
+      "path": ".github/workflows/candidate-jvm-immediate.yml",
+      "previousSha256": "d654773b37a61cda6ec87fa268fcfa224bd5cea3aa647ad7f2fca31f45ca0857"
+    },
+    {
+      "currentSha256": "6c196f904c21bc304bd956974b74a436729740ae645964ceba1ce2b64877d9fd",
+      "edits": [
+        {
+          "current": "            .github/actions/temurin\n",
+          "previous": "",
+          "start": 1290
+        },
+        {
+          "current": "      - uses: ./verifier/.github/actions/temurin\n",
+          "previous": "      - uses: actions/setup-java@v4\n",
+          "start": 1983
+        }
+      ],
+      "path": ".github/workflows/candidate-jvm-packets.yml",
+      "previousSha256": "f9c27d4c510078ed9ef2229e30991975a4e7dacbf6aadf21a9c915d2b655428a"
+    },
+    {
+      "currentSha256": "e933a557da4191e0d7e5fef37c3ce45dd2c8acf4d4c55c4eff2ab07b723c6926",
+      "edits": [
+        {
+          "current": "            .github/actions/temurin\n",
+          "previous": "",
+          "start": 914
+        },
+        {
+          "current": "      - uses: ./verifier/.github/actions/temurin\n",
+          "previous": "      - uses: actions/setup-java@v4\n",
+          "start": 1499
+        }
+      ],
+      "path": ".github/workflows/candidate-jvm-recursive-field-replay.yml",
+      "previousSha256": "7ae4ab2d926b14ff27c4342f4679f941c191ce83fb06032a013bd066dfee7082"
+    },
+    {
+      "currentSha256": "95e640de8240de25d09d3c374d4ce89fa2b3329ebe3002b43fe65446deac8470",
+      "edits": [
+        {
+          "current": "            .github/actions/temurin\n",
+          "previous": "",
+          "start": 1123
+        },
+        {
+          "current": "      - uses: ./verifier/.github/actions/temurin\n",
+          "previous": "      - uses: actions/setup-java@v4\n",
+          "start": 1720
+        }
+      ],
+      "path": ".github/workflows/candidate-jvm-recursive-field.yml",
+      "previousSha256": "021f65fe00105cb31645c2ebedf783d62041a3bd49916b076ca008d18bb4e123"
+    },
+    {
+      "currentSha256": "c08243950f5bca878896036a176cb5ad93eed07384880e4ed9f0e12946b3264f",
+      "edits": [
+        {
+          "current": "            /.github/actions/temurin/\n",
+          "previous": "",
+          "start": 1221
+        },
+        {
+          "current": "      - uses: ./verifier/.github/actions/temurin\n",
+          "previous": "      - uses: actions/setup-java@v4\n",
+          "start": 1991
+        }
+      ],
+      "path": ".github/workflows/candidate-jvm-recursive.yml",
+      "previousSha256": "b2f248817fe3677dd36d246f6bebced01578728bcb45ed483c29042a053f9457"
+    },
+    {
+      "currentSha256": "a90c40a43f826d40c0ecdd375c7463517946168f18e685a1e4ac0e8a2459a34e",
+      "edits": [
+        {
+          "current": "            /.github/actions/temurin/\n",
+          "previous": "",
+          "start": 764
+        },
+        {
+          "current": "      - uses: ./verifier/.github/actions/temurin\n",
+          "previous": "      - uses: actions/setup-java@v4\n",
+          "start": 1583
+        }
+      ],
+      "path": ".github/workflows/candidate-jvm-worker-delivery.yml",
+      "previousSha256": "976dbb37b27b8abc2d7e16396fb2e9e5624bd41bbb2c5558f86eae3b96e55e87"
+    },
+    {
+      "currentSha256": "fb85e69d41469ee83b5bcade27481da556678d0afdc4341dee628620be75f0b2",
+      "edits": [
+        {
+          "current": "            .github/actions/temurin\n",
+          "previous": "",
+          "start": 1148
+        },
+        {
+          "current": "      - uses: ./verifier/.github/actions/temurin\n",
+          "previous": "      - uses: actions/setup-java@v4\n",
+          "start": 1808
+        }
+      ],
+      "path": ".github/workflows/candidate-jvm-workers.yml",
+      "previousSha256": "99acd84831d63f161340b360d96bae9c7d7cc08adcc5dcd64d7f8ce44441c07d"
+    },
+    {
+      "currentSha256": "242673a95909e1282e0556f35ef193d0cacce08a583e5cc432c3bcdcb9d0887a",
+      "edits": [
+        {
+          "current": "            .github/actions/temurin\n",
+          "previous": "",
+          "start": 1842
+        },
+        {
+          "current": "      - uses: ./verifier/.github/actions/temurin\n",
+          "previous": "      - uses: actions/setup-java@v4\n",
+          "start": 2466
+        }
+      ],
+      "path": ".github/workflows/candidate-managed-callback-fin.yml",
+      "previousSha256": "8d8cab9e8d36e098f883e69aa5cb1169efb06a23e25cc4c2b3945f3e91a976a2"
+    },
+    {
+      "currentSha256": "39e2bc4ef301a1a9bdde6d0dcd354be030bee9f36ec3d1e87825fdd851dfb2f1",
+      "edits": [
+        {
+          "current": "            /.github/actions/temurin/\n",
+          "previous": "",
+          "start": 1016
+        },
+        {
+          "current": "      - uses: ./verifier/.github/actions/temurin\n",
+          "previous": "      - uses: actions/setup-java@v4\n",
+          "start": 1908
+        }
+      ],
+      "path": ".github/workflows/candidate-managed-defaults.yml",
+      "previousSha256": "b372a55235ff1d7207c632d3434b82cdafbdeb743448adfedaf4fb80427129f8"
+    },
+    {
+      "currentSha256": "8e0c643ff8a51ce3de5faa9cb6ee7dd95b100c5503a75e5b96aad9be50da6358",
+      "edits": [
+        {
+          "current": "            /.github/actions/temurin/\n",
+          "previous": "",
+          "start": 1028
+        },
+        {
+          "current": "      - uses: ./verifier/.github/actions/temurin\n",
+          "previous": "      - uses: actions/setup-java@v4\n",
+          "start": 1921
+        }
+      ],
+      "path": ".github/workflows/candidate-managed-dependent.yml",
+      "previousSha256": "a6875bd22470e2edd1289f433704d6c3ed02aa080f8e53fc15305c38f033b74a"
+    },
+    {
+      "currentSha256": "b580a612c59fe9814fbd0211e08e368f5c5f4adcb20f6515ac710412af803efd",
+      "edits": [
+        {
+          "current": "            /.github/actions/temurin/\n",
+          "previous": "",
+          "start": 1044
+        },
+        {
+          "current": "      - uses: ./verifier/.github/actions/temurin\n",
+          "previous": "      - uses: actions/setup-java@v4\n",
+          "start": 1850
+        }
+      ],
+      "path": ".github/workflows/candidate-managed-direct-fin.yml",
+      "previousSha256": "31ef5d03857bc7ef963b09bff0b46d99035cf74dfa41561453211e1775c6c6b7"
+    },
+    {
+      "currentSha256": "229b655ef63c139fd1e95075fcbc333018c65d2b828145ad12e1272d8d2c76cc",
+      "edits": [
+        {
+          "current": "            .github/actions/temurin\n",
+          "previous": "",
+          "start": 1906
+        },
+        {
+          "current": "      - uses: ./verifier/.github/actions/temurin\n",
+          "previous": "      - uses: actions/setup-java@v4\n",
+          "start": 2681
+        }
+      ],
+      "path": ".github/workflows/candidate-managed-exchange.yml",
+      "previousSha256": "81f4ce7a1c0efa9dad6e7b369ad90d993a732ad619b7dacc69189bab86099103"
+    },
+    {
+      "currentSha256": "df4d96d45200f837bf4a5c8f05dbfcba02b4f25afbe588b68b3c02bccbf34057",
+      "edits": [
+        {
+          "current": "            /.github/actions/temurin/\n",
+          "previous": "",
+          "start": 863
+        },
+        {
+          "current": "      - uses: ./verifier/.github/actions/temurin\n",
+          "previous": "      - uses: actions/setup-java@v4\n",
+          "start": 1580
+        }
+      ],
+      "path": ".github/workflows/candidate-managed-fields.yml",
+      "previousSha256": "c6965095d9b9c7e10cbee20687414eb335eafc7b184aba0f7cbe6457590e5bc6"
+    },
+    {
+      "currentSha256": "9441121867b36747e5a07e11882af4f84da0373f6ec39a5cf79de4c226357f75",
+      "edits": [
+        {
+          "current": "            .github/actions/temurin\n",
+          "previous": "",
+          "start": 2594
+        },
+        {
+          "current": "        uses: ./verifier/.github/actions/temurin\n",
+          "previous": "        uses: actions/setup-java@v4\n",
+          "start": 3802
+        }
+      ],
+      "path": ".github/workflows/candidate-managed-host-null.yml",
+      "previousSha256": "064bd2570f482f944014c462e95baa250e24586b522d3fee137f3ac1e09bd1c3"
+    },
+    {
+      "currentSha256": "0d7141321a0ce1de185910e1a8769513e313baa650b4a822cdd4482b6abbe81b",
+      "edits": [
+        {
+          "current": "            .github/actions/temurin\n",
+          "previous": "",
+          "start": 789
+        },
+        {
+          "current": "      - uses: ./verifier/.github/actions/temurin\n",
+          "previous": "      - uses: actions/setup-java@v4\n",
+          "start": 1482
+        }
+      ],
+      "path": ".github/workflows/candidate-managed-null-replay.yml",
+      "previousSha256": "dc8c93ce17aad6e0a2e1e97a51d03c874bd54a08951182bdf9a98217b0ffd82f"
+    },
+    {
+      "currentSha256": "6d161a46a4053c7c36e06395c377642f3b20f75b16552262acc1d29be500a967",
+      "edits": [
+        {
+          "current": "            /.github/actions/temurin/\n",
+          "previous": "",
+          "start": 1441
+        },
+        {
+          "current": "      - uses: ./verifier/.github/actions/temurin\n",
+          "previous": "      - uses: actions/setup-java@v4\n",
+          "start": 2447
+        }
+      ],
+      "path": ".github/workflows/candidate-managed-option-fin.yml",
+      "previousSha256": "5c561a05fedca5cf6752e104b04b4bc44572db7ecc4d7bb563e58c4267430086"
+    },
+    {
+      "currentSha256": "e1a3db9a7a764a5d35b5f95be98698c359554561811473db3be7eec0cd996c97",
+      "edits": [
+        {
+          "current": "            .github/actions/temurin\n",
+          "previous": "",
+          "start": 1679
+        },
+        {
+          "current": "      - uses: ./verifier/.github/actions/temurin\n",
+          "previous": "      - uses: actions/setup-java@v4\n",
+          "start": 2461
+        }
+      ],
+      "path": ".github/workflows/candidate-managed-owned-checks.yml",
+      "previousSha256": "23a41d4df86acf359d28285d4a8996c5ddbc70527eab83372a39edd48094e136"
+    },
+    {
+      "currentSha256": "3ffa21907a15835c6a684e09f91ba857c257e2b4357d7f4d2c7c5a733cb3d876",
+      "edits": [
+        {
+          "current": "            /.github/actions/temurin/\n",
+          "previous": "",
+          "start": 1400
+        },
+        {
+          "current": "      - uses: ./verifier/.github/actions/temurin\n",
+          "previous": "      - uses: actions/setup-java@v4\n",
+          "start": 2175
+        }
+      ],
+      "path": ".github/workflows/candidate-managed-specializations.yml",
+      "previousSha256": "949923a42e9ad5e2e0cfe0b80c79bd7ef315e3f94753164f5109ee769df6dbd4"
+    },
+    {
+      "currentSha256": "23908f4140c2d4a55fba09b563d6c0e51ee0cb63e06515c03d2c4849a2b1c0bd",
+      "edits": [
+        {
+          "current": "          bash ../verifier/scripts/download-pinned-release-asset.sh wasmtime-v51-c-api \"$sdk/download.tar.xz\"\n",
+          "previous": "          curl -fLsS --retry 3 --max-time 180 -o \"$sdk/download.tar.xz\" 'https://github.com/bytecodealliance/wasmtime/releases/download/v51.0.0/wasmtime-v51.0.0-x86_64-linux-c-api.tar.xz'\n",
+          "start": 2898
+        }
+      ],
+      "path": ".github/workflows/candidate-successor-wit-objects.yml",
+      "previousSha256": "57b4d2606236b5bfc593334bd64259ee8511d48bca389dda6c963b0a0f388a60"
+    },
+    {
+      "currentSha256": "afd418a70d3d1d39659be322f28903ef06c9ec0fb571b26c465247d32b8c7894",
+      "edits": [
+        {
+          "current": "          bash ../verifier/scripts/download-pinned-release-asset.sh wasmtime-v51-c-api \"$sdk/download.tar.xz\"\n",
+          "previous": "          curl -fLsS --retry 3 --max-time 180 -o \"$sdk/download.tar.xz\" 'https://github.com/bytecodealliance/wasmtime/releases/download/v51.0.0/wasmtime-v51.0.0-x86_64-linux-c-api.tar.xz'\n",
+          "start": 2192
+        }
+      ],
+      "path": ".github/workflows/candidate-wit-exchange.yml",
+      "previousSha256": "47dcc6301e09d63ead2d595ca8f07706fd78804bf580fe788f826d2ed12e128a"
+    },
+    {
+      "currentSha256": "b29a20bd37309dc7f3dd0488b476ff3a9330e7501d3dfcbc4614924cf4a0c573",
+      "edits": [
+        {
+          "current": "          bash ../verifier/scripts/download-pinned-release-asset.sh wasmtime-v51-c-api \"$sdk/download.tar.xz\"\n",
+          "previous": "          curl -fLsS --retry 3 --max-time 180 -o \"$sdk/download.tar.xz\" 'https://github.com/bytecodealliance/wasmtime/releases/download/v51.0.0/wasmtime-v51.0.0-x86_64-linux-c-api.tar.xz'\n",
+          "start": 2175
+        }
+      ],
+      "path": ".github/workflows/candidate-wit-meters.yml",
+      "previousSha256": "849322bf51af9b00300adff0dd506b2f036bc3f33ebde3785a071fa4535a6365"
+    },
+    {
+      "currentSha256": "25e2de205d8eec9fadd5e9c094e8afa36214c3177590506f1e261a7c38163850",
+      "edits": [
+        {
+          "current": "        uses: ./.github/actions/temurin\n",
+          "previous": "        uses: actions/setup-java@v4\n",
+          "start": 1831
+        }
+      ],
+      "path": ".github/workflows/checked-record-value-index-jvm.yml",
+      "previousSha256": "3f325332b6abeab7857cc4e5371d241b4565b0c0a18ecbcebe3e21dd4f555204"
+    },
     {
       "currentSha256": "1552bba0f6a72822e0796b869ff9c44d3c3c328acc7c1b89f8535792b2873981",
       "edits": [
@@ -16,7 +489,7 @@
       "previousSha256": "2862ac37b55a2ab7a93c6bb8ddae0e214ec21a660b904442aebc3be9b6533132"
     },
     {
-      "currentSha256": "89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578",
+      "currentSha256": "8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4",
       "edits": [
         {
           "current": "    /integrations/guarantees/consumers/intervals.binding-ir.json\n",
@@ -24,243 +497,520 @@
           "start": 1106
         },
         {
+          "current": "          node scripts/audit-ci-provisioning.mjs\n          node --test tests/helpers/ci-provisioning-tests.mjs\n",
+          "previous": "",
+          "start": 5659
+        },
+        {
           "current": "          # Owned npm publication reconstructs the runtime, including its packing identity.\n          node-version-file: config/npm-packing.node-version\n",
           "previous": "          node-version: ${{ env.NODE_VERSION }}\n",
-          "start": 13763
+          "start": 13874
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 15348
+          "start": 15459
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 17354
+          "start": 17465
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 20823
+          "start": 20934
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 28464
+          "start": 28575
         },
         {
           "current": "          rg '^# tests 29$' build/owned-javascript-receivers.log\n          rg '^# pass 29$' build/owned-javascript-receivers.log\n",
           "previous": "          rg '^# tests 28$' build/owned-javascript-receivers.log\n          rg '^# pass 28$' build/owned-javascript-receivers.log\n",
-          "start": 28744
+          "start": 28855
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 34435
+          "start": 34546
+        },
+        {
+          "current": "        uses: ./.github/actions/temurin\n",
+          "previous": "        uses: actions/setup-java@v4\n",
+          "start": 39901
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 43131
+          "start": 43246
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 46919
+          "start": 47034
+        },
+        {
+          "current": "        uses: ./.github/actions/temurin\n",
+          "previous": "        uses: actions/setup-java@v4\n",
+          "start": 49344
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 51947
+          "start": 52066
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 59353
+          "start": 59472
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 64677
+          "start": 64796
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 69274
+          "start": 69393
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 73165
+          "start": 73284
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 77048
+          "start": 77167
+        },
+        {
+          "current": "",
+          "previous": "      - uses: ./.github/actions/consumer-toolchains\n        with:\n          rust: 'true'\n          kotlin: 'true'\n",
+          "start": 81568
+        },
+        {
+          "current": "      - name: Install the disposable npm registry\n        id: registry_tools\n        timeout-minutes: 5\n        run: npm install --prefix build/registry-tools --ignore-scripts --no-audit --no-fund verdaccio@6.2.0\n",
+          "previous": "",
+          "start": 81845
+        },
+        {
+          "current": "      - name: Prepare Lean before the Node package suite\n        timeout-minutes: 20\n        run: bash scripts/bootstrap-toolchains.sh --lean-only\n",
+          "previous": "",
+          "start": 82376
+        },
+        {
+          "current": "",
+          "previous": "          bash scripts/bootstrap-toolchains.sh --lean-only\n",
+          "start": 94516
+        },
+        {
+          "current": "",
+          "previous": "      - name: Install C# for the combined native projection\n        uses: actions/setup-dotnet@v6\n        with:\n          dotnet-version: '8.0.424'\n      - name: Install Java for the combined native projection\n        uses: actions/setup-java@v4\n        with:\n          distribution: temurin\n          java-version: '22.0.2'\n      - name: Install Ruby for the combined native projection\n        uses: ruby/setup-ruby@v1\n        with:\n          ruby-version: '3.3.12'\n      - name: Install dependencies for Build one captured API for npm, CPAN, C, C++, NuGet, Maven, RubyGems, WIT, PyPI, Cargo and PHP and execute installations\n        timeout-minutes: 20\n        run: |\n          sudo apt-get update && sudo apt-get install -y build-essential libperl-dev pkg-config python3-venv php-cli php-common composer zstd m4 unzip\n      - name: Build one captured API for npm, CPAN, C, C++, NuGet, Maven, RubyGems, WIT, PyPI, Cargo and PHP and execute installations\n        env:\n          LEAN_BRIDGE_MULTI_PROFILE_TEST: \"1\"\n          LEAN_BRIDGE_LAKE_ENGINE: build/locked-lake-engine/bin/lean-bridge-component-engine\n          LEAN_BRIDGE_LAKE_RUNTIME_ROOT: build/consumer-ci-runtime/lazy\n        run: |\n          bash scripts/bootstrap-toolchains.sh --lean-only\n          bash scripts/bootstrap-toolchains.sh --wasm-tools-only\n          bash scripts/bootstrap-rust-ci.sh\n          export LEAN_BRIDGE_RUSTC=\"$PWD/.toolchains/rust-1.90.0/bin/rustc\"\n          export LEAN_BRIDGE_CARGO=\"$PWD/.toolchains/rust-1.90.0/bin/cargo\"\n          (\n            set -euo pipefail\n            test \"$(uname -sm)\" = 'Linux x86_64'\n            mkdir -p build\n            test ! -e build/wasmtime-c-api && test ! -L build/wasmtime-c-api\n            WASMTIME_CAPI_STAGING=$(mktemp -d build/wasmtime-c-api.XXXXXX)\n            trap 'rm -rf -- \"$WASMTIME_CAPI_STAGING\"' EXIT\n            bash scripts/download-pinned-release-asset.sh wasmtime-c-api \"$WASMTIME_CAPI_STAGING/wasmtime.tar.xz\"\n            mkdir \"$WASMTIME_CAPI_STAGING/unpacked\"\n            tar -xJf \"$WASMTIME_CAPI_STAGING/wasmtime.tar.xz\" --strip-components=1 -C \"$WASMTIME_CAPI_STAGING/unpacked\"\n            test -s \"$WASMTIME_CAPI_STAGING/unpacked/include/wasmtime.h\"\n            test -s \"$WASMTIME_CAPI_STAGING/unpacked/include/wasm.h\"\n            test -s \"$WASMTIME_CAPI_STAGING/unpacked/lib/libwasmtime.so\"\n            test -s \"$WASMTIME_CAPI_STAGING/unpacked/lib/libwasmtime.a\"\n            mv -T \"$WASMTIME_CAPI_STAGING/unpacked\" build/wasmtime-c-api\n          )\n          export LEAN_BRIDGE_WASMTIME_C_API=\"$PWD/build/wasmtime-c-api\"\n          bash scripts/download-pinned-release-asset.sh kotlin-compiler \"build/combined-kotlin-compiler.zip\"\n          unzip -q build/combined-kotlin-compiler.zip -d build/combined-kotlin-tools\n          export LEAN_BRIDGE_JAVAC=\"$JAVA_HOME/bin/javac\"\n          export LEAN_BRIDGE_JAVA=\"$JAVA_HOME/bin/java\"\n          export LEAN_BRIDGE_KOTLINC=\"$PWD/build/combined-kotlin-tools/kotlinc/bin/kotlinc\"\n          source scripts/env.sh\n          node --test tests/multi-profile-project.test.mjs\n",
+          "start": 98216
+        },
+        {
+          "current": "",
+          "previous": "      - name: Install the disposable npm registry\n        id: registry_tools\n        if: ${{ !cancelled() && steps.cli_archive.outcome == 'success' }}\n        run: npm install --prefix build/registry-tools --ignore-scripts --no-audit --no-fund verdaccio@6.2.0\n",
+          "start": 98792
+        },
+        {
+          "current": "        if: ${{ !cancelled() && steps.cli_archive.outcome == 'success' && steps.registry_tools.outcome == 'success' }}\n",
+          "previous": "        if: ${{ !cancelled() && steps.registry_tools.outcome == 'success' }}\n",
+          "start": 98871
+        },
+        {
+          "current": "  projection-runtime:\n    name: Prepare the locked runtime for Fin and combined installations\n    needs: type-surface-authentication\n    runs-on: ubuntu-24.04\n    timeout-minutes: 90\n    outputs:\n      sha256: ${{ steps.pack.outputs.sha256 }}\n    steps:\n      - name: Free hosted runner disk before Nix-backed builds\n        shell: bash\n        run: |\n          set -euo pipefail\n          df -h /\n          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL\n          df -h /\n      - name: Check out the exact revision\n        uses: actions/checkout@v6\n        with:\n          persist-credentials: false\n          sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}\n          sparse-checkout-cone-mode: false\n      - name: Confirm the Nix consumer source closure is sparse and bounded\n        run: bash scripts/check-consumer-source-closure.sh\n      - name: Restore the authenticated type-surface receipt\n        uses: actions/download-artifact@v8\n        with:\n          name: consumer-type-surface-${{ github.sha }}\n          path: build/consumer-type-surface\n      - name: Bind the authenticated type-surface receipt\n        run: echo \"LEAN_BRIDGE_TYPE_SURFACE_EVIDENCE_RECEIPT=$GITHUB_WORKSPACE/build/consumer-type-surface/receipt.json\" >> \"$GITHUB_ENV\"\n      - name: Install Node.js\n        uses: actions/setup-node@v6\n        with:\n          node-version: ${{ env.NODE_VERSION }}\n          cache: npm\n      - name: Install Nix\n        uses: cachix/install-nix-action@v31\n      - name: Build and seal the prepared runtime\n        id: pack\n        run: |\n          mkdir -p build\n          bash scripts/retry-lean-bootstrap-ci.sh nix build .#universal-core-artifacts --out-link build/consumer-ci-runtime\n          bash .github/actions/projection-runtime/archive.sh pack\n      - name: Retain this revision's runtime for independent retries\n        uses: actions/upload-artifact@v7\n        with:\n          name: projection-runtime-${{ github.sha }}\n          path: ${{ runner.temp }}/projection-runtime/runtime.tar.gz\n          compression-level: 0\n          retention-days: 7\n          overwrite: true\n          if-no-files-found: error\n\n  combined-native-projection:\n    name: Install one captured API across package ecosystems\n    needs: [type-surface-authentication, projection-runtime]\n    runs-on: ubuntu-24.04\n    timeout-minutes: 120\n    steps:\n      - name: Free hosted runner disk before Nix-backed builds\n        shell: bash\n        run: |\n          set -euo pipefail\n          df -h /\n          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL\n          df -h /\n      - name: Check out the exact revision\n        uses: actions/checkout@v6\n        with:\n          persist-credentials: false\n          sparse-checkout: ${{ env.LEAN_BRIDGE_CONSUMER_SPARSE_CHECKOUT }}\n          sparse-checkout-cone-mode: false\n      - name: Confirm the Nix consumer source closure is sparse and bounded\n        run: bash scripts/check-consumer-source-closure.sh\n      - name: Restore the authenticated type-surface receipt\n        uses: actions/download-artifact@v8\n        with:\n          name: consumer-type-surface-${{ github.sha }}\n          path: build/consumer-type-surface\n      - name: Bind the authenticated type-surface receipt\n        run: echo \"LEAN_BRIDGE_TYPE_SURFACE_EVIDENCE_RECEIPT=$GITHUB_WORKSPACE/build/consumer-type-surface/receipt.json\" >> \"$GITHUB_ENV\"\n      - name: Install Node.js\n        uses: actions/setup-node@v6\n        with:\n          node-version: ${{ env.NODE_VERSION }}\n          cache: npm\n      - name: Install C# for the combined native projection\n        uses: actions/setup-dotnet@v6\n        with:\n          dotnet-version: '8.0.424'\n      - name: Install Java for the combined native projection\n        uses: ./.github/actions/temurin\n        with:\n          distribution: temurin\n          java-version: '22.0.2'\n      - name: Install Ruby for the combined native projection\n        uses: ruby/setup-ruby@v1\n        with:\n          ruby-version: '3.3.12'\n      - uses: ./.github/actions/consumer-toolchains\n        with:\n          rust: 'true'\n          kotlin: 'true'\n          wasmtime: 'true'\n      - name: Install Nix\n        uses: cachix/install-nix-action@v31\n      - name: Install dependencies without lifecycle scripts\n        run: npm ci --ignore-scripts\n      - name: Bound apt network waits\n        uses: ./.github/actions/bounded-apt\n        timeout-minutes: 1\n      - name: Install dependencies for Build one captured API for npm, CPAN, C, C++, NuGet, Maven, RubyGems, WIT, PyPI, Cargo and PHP and execute installations\n        timeout-minutes: 20\n        run: |\n          sudo apt-get update && sudo apt-get install -y build-essential libperl-dev pkg-config python3-venv php-cli php-common composer maven xz-utils ripgrep zstd m4 unzip\n      - name: Restore the verified prepared runtime\n        uses: ./.github/actions/projection-runtime\n        with:\n          sha256: ${{ needs.projection-runtime.outputs.sha256 }}\n      - name: Build the locked engine\n        run: nix build .#component-build-engine --out-link build/locked-lake-engine\n      - name: Build one captured API for npm, CPAN, C, C++, NuGet, Maven, RubyGems, WIT, PyPI, Cargo and PHP and execute installations\n        env:\n          LEAN_BRIDGE_MULTI_PROFILE_TEST: \"1\"\n          LEAN_BRIDGE_LAKE_ENGINE: build/locked-lake-engine/bin/lean-bridge-component-engine\n          LEAN_BRIDGE_LAKE_RUNTIME_ROOT: build/consumer-ci-runtime/lazy\n        run: |\n          bash scripts/bootstrap-toolchains.sh --lean-only\n          bash scripts/bootstrap-toolchains.sh --wasm-tools-only\n          bash scripts/bootstrap-rust-ci.sh\n          export LEAN_BRIDGE_RUSTC=\"$PWD/.toolchains/rust-1.90.0/bin/rustc\"\n          export LEAN_BRIDGE_CARGO=\"$PWD/.toolchains/rust-1.90.0/bin/cargo\"\n          (\n            set -euo pipefail\n            test \"$(uname -sm)\" = 'Linux x86_64'\n            mkdir -p build\n            test ! -e build/wasmtime-c-api && test ! -L build/wasmtime-c-api\n            WASMTIME_CAPI_STAGING=$(mktemp -d build/wasmtime-c-api.XXXXXX)\n            trap 'rm -rf -- \"$WASMTIME_CAPI_STAGING\"' EXIT\n            bash scripts/download-pinned-release-asset.sh wasmtime-c-api \"$WASMTIME_CAPI_STAGING/wasmtime.tar.xz\"\n            mkdir \"$WASMTIME_CAPI_STAGING/unpacked\"\n            tar -xJf \"$WASMTIME_CAPI_STAGING/wasmtime.tar.xz\" --strip-components=1 -C \"$WASMTIME_CAPI_STAGING/unpacked\"\n            test -s \"$WASMTIME_CAPI_STAGING/unpacked/include/wasmtime.h\"\n            test -s \"$WASMTIME_CAPI_STAGING/unpacked/include/wasm.h\"\n            test -s \"$WASMTIME_CAPI_STAGING/unpacked/lib/libwasmtime.so\"\n            test -s \"$WASMTIME_CAPI_STAGING/unpacked/lib/libwasmtime.a\"\n            mv -T \"$WASMTIME_CAPI_STAGING/unpacked\" build/wasmtime-c-api\n          )\n          export LEAN_BRIDGE_WASMTIME_C_API=\"$PWD/build/wasmtime-c-api\"\n          bash scripts/download-pinned-release-asset.sh kotlin-compiler \"build/combined-kotlin-compiler.zip\"\n          unzip -q build/combined-kotlin-compiler.zip -d build/combined-kotlin-tools\n          export LEAN_BRIDGE_JAVAC=\"$JAVA_HOME/bin/javac\"\n          export LEAN_BRIDGE_JAVA=\"$JAVA_HOME/bin/java\"\n          export LEAN_BRIDGE_KOTLINC=\"$PWD/build/combined-kotlin-tools/kotlinc/bin/kotlinc\"\n          source scripts/env.sh\n          node --test tests/multi-profile-project.test.mjs\n\n",
+          "previous": "",
+          "start": 106154
+        },
+        {
+          "current": "    needs: [type-surface-authentication, projection-runtime]\n",
+          "previous": "    needs: type-surface-authentication\n",
+          "start": 113701
+        },
+        {
+          "current": "      - name: Restore the verified prepared runtime\n        uses: ./.github/actions/projection-runtime\n        with:\n          sha256: ${{ needs.projection-runtime.outputs.sha256 }}\n      - name: Build the locked engine\n        run: nix build .#component-build-engine --out-link build/locked-lake-engine\n",
+          "previous": "      - name: Build the locked engine and prepared runtime\n        run: |\n          bash scripts/retry-lean-bootstrap-ci.sh nix build .#universal-core-artifacts --out-link build/consumer-ci-runtime\n          nix build .#component-build-engine --out-link build/locked-lake-engine\n",
+          "start": 115555
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 118177
+          "start": 122712
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 127696
+          "start": 132231
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 134027
+          "start": 138562
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 138726
+          "start": 143261
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n",
           "previous": "",
-          "start": 139357
+          "start": 143892
+        },
+        {
+          "current": "      - name: Install dependencies for ordinary_php_wasm\n        timeout-minutes: 20\n        run: |\n          bash scripts/install-playwright-browsers.sh chromium\n",
+          "previous": "",
+          "start": 168239
+        },
+        {
+          "current": "",
+          "previous": "      - name: Install dependencies for ordinary_php_wasm\n        timeout-minutes: 20\n        run: |\n          npx playwright install --with-deps chromium\n",
+          "start": 168875
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n",
           "previous": "",
-          "start": 164487
+          "start": 169031
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 166551
+          "start": 171095
         },
         {
           "current": "          rg '^# pass 9$' build/owned-borrows-runtime.log\n",
           "previous": "          rg '^# pass 8$' build/owned-borrows-runtime.log\n",
-          "start": 207683
+          "start": 212227
+        },
+        {
+          "current": "      - name: Select Python 3.11 for backported type aliases\n        id: collection_python311\n        if: matrix.profile == 'python'\n        uses: actions/setup-python@v7\n        with:\n          python-version: \"3.11\"\n      - name: Select Python 3.12 for standard-library type aliases\n        id: collection_python312\n        if: matrix.profile == 'python'\n        uses: actions/setup-python@v7\n        with:\n          python-version: \"3.12\"\n",
+          "previous": "",
+          "start": 223029
+        },
+        {
+          "current": "",
+          "previous": "      - name: Install every package and execute real Lean\n        id: consumer\n        continue-on-error: true\n        run: npm run test:consumer:native\n",
+          "start": 223757
+        },
+        {
+          "current": "      - name: Install the TAP log verifier\n        timeout-minutes: 20\n        run: sudo apt-get install -y ripgrep\n      - name: Install dependencies for ordinary_python\n        timeout-minutes: 20\n        if: matrix.profile == 'python'\n        run: |\n          sudo apt-get update && sudo apt-get install -y python3-venv\n      - name: Prepare both Python type checkers and pinned typing wheels\n        if: matrix.profile == 'python'\n        timeout-minutes: 10\n        run: |\n          source scripts/env.sh\n          python3 -m pip download --no-cache-dir --only-binary=:all: --no-deps --dest build/python-typing-wheels/4.6.0 typing_extensions==4.6.0\n          python3 -m pip download --no-cache-dir --only-binary=:all: --no-deps --dest build/python-typing-wheels/4.16.0 typing_extensions==4.16.0\n          python3 -m venv build/python-collection-typecheck\n          build/python-collection-typecheck/bin/python -m pip install --no-cache-dir mypy==2.3.1 typing_extensions==4.16.0 mypy_extensions==1.1.0 pathspec==1.1.1 librt==0.15.0 ast-serialize==0.11.2\n          python3 -m venv build/python-alias-typecheck\n          build/python-alias-typecheck/bin/python -m pip install --no-cache-dir mypy==1.17.1 typing_extensions==4.16.0 mypy_extensions==1.1.0 pathspec==1.1.1\n      - name: Prepare Rust for the selected native profile\n        if: matrix.profile != 'c-family'\n        timeout-minutes: 20\n        run: bash scripts/bootstrap-rust-ci.sh\n      - name: Install every package and execute real Lean\n        id: consumer\n        continue-on-error: true\n        run: npm run test:consumer:native\n",
+          "previous": "",
+          "start": 224227
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 219601
+          "start": 226033
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 220562
+          "start": 226994
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 221543
+          "start": 227975
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 222575
+          "start": 229007
+        },
+        {
+          "current": "",
+          "previous": "      - name: Install the TAP log verifier\n        timeout-minutes: 20\n        run: sudo apt-get install -y ripgrep\n",
+          "start": 231528
+        },
+        {
+          "current": "",
+          "previous": "      - name: Select Python 3.11 for backported type aliases\n        id: collection_python311\n        if: matrix.profile == 'python'\n        uses: actions/setup-python@v7\n        with:\n          python-version: \"3.11\"\n      - name: Select Python 3.12 for standard-library type aliases\n        id: collection_python312\n        if: matrix.profile == 'python'\n        uses: actions/setup-python@v7\n        with:\n          python-version: \"3.12\"\n      - name: Install dependencies for ordinary_python\n        timeout-minutes: 20\n        if: matrix.profile == 'python'\n        run: |\n          sudo apt-get update && sudo apt-get install -y python3-venv\n",
+          "start": 240879
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n",
           "previous": "",
-          "start": 235737
+          "start": 241404
+        },
+        {
+          "current": "",
+          "previous": "          python3 -m pip download --no-cache-dir --only-binary=:all: --no-deps --dest build/python-typing-wheels/4.6.0 typing_extensions==4.6.0\n          python3 -m pip download --no-cache-dir --only-binary=:all: --no-deps --dest build/python-typing-wheels/4.16.0 typing_extensions==4.16.0\n          python3 -m venv build/python-collection-typecheck\n          build/python-collection-typecheck/bin/python -m pip install --no-cache-dir mypy==2.3.1 typing_extensions==4.16.0 mypy_extensions==1.1.0 pathspec==1.1.1 librt==0.15.0 ast-serialize==0.11.2\n",
+          "start": 241736
+        },
+        {
+          "current": "",
+          "previous": "          python3 -m venv build/python-alias-typecheck\n          build/python-alias-typecheck/bin/python -m pip install --no-cache-dir mypy==1.17.1 typing_extensions==4.16.0 mypy_extensions==1.1.0 pathspec==1.1.1\n",
+          "start": 242869
         },
         {
           "current": "          rg '^# pass 9$' build/owned-python-borrows.log\n",
           "previous": "          rg '^# pass 8$' build/owned-python-borrows.log\n",
-          "start": 249032
+          "start": 253938
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 256324
+          "start": 261230
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n",
           "previous": "",
-          "start": 257703
+          "start": 262609
         },
         {
           "current": "          rg '^# pass 7$' build/owned-rust-borrows.log\n",
           "previous": "          rg '^# pass 6$' build/owned-rust-borrows.log\n",
-          "start": 260032
+          "start": 264938
         },
         {
           "current": "          rg '^# tests 11$' build/owned-rust-receivers.log\n          rg '^# pass 11$' build/owned-rust-receivers.log\n",
           "previous": "          rg '^# tests 10$' build/owned-rust-receivers.log\n          rg '^# pass 10$' build/owned-rust-receivers.log\n",
-          "start": 260573
+          "start": 265479
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 295587
+          "start": 300493
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 296902
+          "start": 301808
+        },
+        {
+          "current": "      - name: Install the ordinary Java compiler\n        if: matrix.profile == 'jvm'\n        uses: ./.github/actions/temurin\n        with:\n          distribution: temurin\n          java-version: '22.0.2'\n      - name: Install C# for the combined Maven receiver build\n        if: matrix.profile == 'jvm'\n        uses: actions/setup-dotnet@v6\n        with:\n          dotnet-version: '8.0.424'\n      - name: Install Ruby for the combined Maven receiver build\n        if: matrix.profile == 'jvm'\n        uses: ruby/setup-ruby@v1\n        with:\n          ruby-version: '3.3.12'\n      - name: Install the isolated nominal C# SDK\n        if: matrix.profile == 'dotnet'\n        timeout-minutes: 20\n        uses: actions/setup-dotnet@v6\n        env:\n          DOTNET_INSTALL_DIR: ${{ runner.temp }}/lean-bridge-nominal-dotnet-8.0.424\n        with:\n          dotnet-version: '8.0.424'\n      - name: Install the ordinary C# compiler\n        if: matrix.profile == 'dotnet'\n        uses: actions/setup-dotnet@v6\n        with:\n          dotnet-version: '8.0.424'\n      - name: Install Ruby for the combined NuGet transfer build\n        if: matrix.profile == 'dotnet'\n        uses: ruby/setup-ruby@v1\n        with:\n          ruby-version: '3.3.12'\n      - name: Install the ordinary Ruby runtime\n        if: matrix.profile == 'ruby'\n        uses: ruby/setup-ruby@v1\n        with:\n          ruby-version: '3.3.12'\n",
+          "previous": "",
+          "start": 305491
+        },
+        {
+          "current": "",
+          "previous": "      - name: Restore packages and execute real Lean\n        id: consumer\n        continue-on-error: true\n        run: npm run test:consumer:managed\n",
+          "start": 307348
+        },
+        {
+          "current": "      - name: Install dependencies for type_corpus_dotnet\n        timeout-minutes: 20\n",
+          "previous": "      - name: Install the ordinary C# compiler\n        if: matrix.profile == 'dotnet'\n        uses: actions/setup-dotnet@v6\n        with:\n          dotnet-version: '8.0.424'\n      - name: Install Ruby for the combined NuGet transfer build\n",
+          "start": 307898
+        },
+        {
+          "current": "        run: |\n          sudo apt-get install -y python3-venv pkg-config gdb\n          # Installed .NET Fin entry counters run the probe as GDB's own child; record the debugger and ptrace policy.\n          test -x /usr/bin/gdb\n          /usr/bin/gdb --version\n          cat /proc/sys/kernel/yama/ptrace_scope\n      - name: Install dependencies for ordinary_jvm\n        timeout-minutes: 20\n        if: matrix.profile == 'jvm'\n        run: |\n          sudo apt-get install -y maven unzip\n      - name: Install dependencies for type_corpus_jvm\n        timeout-minutes: 20\n        if: matrix.profile == 'jvm'\n        run: |\n          sudo apt-get install -y python3-venv pkg-config gdb\n          # Installed JVM Fin entry counters run each probe as GDB's own child; record the debugger and ptrace policy.\n          test -x /usr/bin/gdb\n          /usr/bin/gdb --version\n          cat /proc/sys/kernel/yama/ptrace_scope\n      - name: Install dependencies for type_corpus_ruby\n        timeout-minutes: 20\n        if: matrix.profile == 'ruby'\n        run: |\n          sudo apt-get install -y python3-venv pkg-config gdb\n          # Installed Ruby Fin entry counters run the probe as GDB's own child; record the debugger and ptrace policy.\n          test -x /usr/bin/gdb\n          /usr/bin/gdb --version\n          cat /proc/sys/kernel/yama/ptrace_scope\n      - name: Prepare Rust for managed package builds\n        timeout-minutes: 20\n        run: bash scripts/bootstrap-rust-ci.sh\n      - name: Restore packages and execute real Lean\n        id: consumer\n        continue-on-error: true\n        run: npm run test:consumer:managed\n",
+          "previous": "        uses: ruby/setup-ruby@v1\n        with:\n          ruby-version: '3.3.12'\n",
+          "start": 308023
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 302292
+          "start": 309835
+        },
+        {
+          "current": "",
+          "previous": "      - name: Install dependencies for type_corpus_dotnet\n        timeout-minutes: 20\n        if: matrix.profile == 'dotnet'\n        run: |\n          sudo apt-get install -y python3-venv pkg-config gdb\n          # Installed .NET Fin entry counters run the probe as GDB's own child; record the debugger and ptrace policy.\n          test -x /usr/bin/gdb\n          /usr/bin/gdb --version\n          cat /proc/sys/kernel/yama/ptrace_scope\n",
+          "start": 310184
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n",
           "previous": "",
-          "start": 303255
+          "start": 310364
+        },
+        {
+          "current": "",
+          "previous": "      - name: Install the isolated nominal C# SDK\n        if: matrix.profile == 'dotnet'\n        timeout-minutes: 20\n        uses: actions/setup-dotnet@v6\n        env:\n          DOTNET_INSTALL_DIR: ${{ runner.temp }}/lean-bridge-nominal-dotnet-8.0.424\n        with:\n          dotnet-version: '8.0.424'\n",
+          "start": 320934
+        },
+        {
+          "current": "",
+          "previous": "      - name: Install C# for the combined Maven receiver build\n        if: matrix.profile == 'jvm'\n        uses: actions/setup-dotnet@v6\n        with:\n          dotnet-version: '8.0.424'\n      - name: Install Ruby for the combined Maven receiver build\n        if: matrix.profile == 'jvm'\n        uses: ruby/setup-ruby@v1\n        with:\n          ruby-version: '3.3.12'\n      - name: Install the ordinary Java compiler\n        if: matrix.profile == 'jvm'\n        uses: actions/setup-java@v4\n        with:\n          distribution: temurin\n          java-version: '22.0.2'\n      - name: Install dependencies for ordinary_jvm\n        timeout-minutes: 20\n        if: matrix.profile == 'jvm'\n        run: |\n          sudo apt-get install -y maven unzip\n",
+          "start": 324926
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 319057
+          "start": 325119
+        },
+        {
+          "current": "",
+          "previous": "      - name: Install dependencies for type_corpus_jvm\n        timeout-minutes: 20\n        if: matrix.profile == 'jvm'\n        run: |\n          sudo apt-get install -y python3-venv pkg-config gdb\n          # Installed JVM Fin entry counters run each probe as GDB's own child; record the debugger and ptrace policy.\n          test -x /usr/bin/gdb\n          /usr/bin/gdb --version\n          cat /proc/sys/kernel/yama/ptrace_scope\n",
+          "start": 326179
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n",
           "previous": "",
-          "start": 320721
+          "start": 326355
+        },
+        {
+          "current": "",
+          "previous": "      - name: Install the ordinary Ruby runtime\n        if: matrix.profile == 'ruby'\n        uses: ruby/setup-ruby@v1\n        with:\n          ruby-version: '3.3.12'\n",
+          "start": 338255
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 333456
+          "start": 338925
+        },
+        {
+          "current": "",
+          "previous": "      - name: Install dependencies for type_corpus_ruby\n        timeout-minutes: 20\n        if: matrix.profile == 'ruby'\n        run: |\n          sudo apt-get install -y python3-venv pkg-config gdb\n          # Installed Ruby Fin entry counters run the probe as GDB's own child; record the debugger and ptrace policy.\n          test -x /usr/bin/gdb\n          /usr/bin/gdb --version\n          cat /proc/sys/kernel/yama/ptrace_scope\n",
+          "start": 339390
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n",
           "previous": "",
-          "start": 334526
+          "start": 339565
+        },
+        {
+          "current": "      - name: Install the ordinary Java compiler\n        uses: ./.github/actions/temurin\n        with:\n          distribution: temurin\n          java-version: '22.0.2'\n      - name: Install C# for the combined Maven receiver build\n        uses: actions/setup-dotnet@v6\n        with:\n          dotnet-version: '8.0.424'\n      - name: Install Ruby for the combined Maven receiver build\n        uses: ruby/setup-ruby@v1\n        with:\n          ruby-version: '3.3.12'\n",
+          "previous": "",
+          "start": 380834
+        },
+        {
+          "current": "",
+          "previous": "      - name: Install C# for the combined Maven receiver build\n        uses: actions/setup-dotnet@v6\n        with:\n          dotnet-version: '8.0.424'\n      - name: Install Ruby for the combined Maven receiver build\n        uses: ruby/setup-ruby@v1\n        with:\n          ruby-version: '3.3.12'\n      - name: Install the ordinary Java compiler\n        uses: actions/setup-java@v4\n        with:\n          distribution: temurin\n          java-version: '22.0.2'\n",
+          "start": 382130
         },
         {
           "current": "          rg '^# pass 9$' build/owned-jvm-borrows.log\n",
           "previous": "          rg '^# pass 8$' build/owned-jvm-borrows.log\n",
-          "start": 379802
+          "start": 384845
+        },
+        {
+          "current": "",
+          "previous": "      - name: Install the archive and invoke the component through Wasmtime\n        id: consumer\n        continue-on-error: true\n        run: npm run test:consumer:wasi\n",
+          "start": 401899
+        },
+        {
+          "current": "      - uses: ./.github/actions/consumer-toolchains\n        with:\n          wasmtime: 'true'\n      - name: Prepare Lean and Wasm tools before installing the WASI consumer\n        timeout-minutes: 20\n        run: |\n          bash scripts/bootstrap-toolchains.sh --lean-only\n          bash scripts/bootstrap-toolchains.sh --wasm-tools-only\n      - name: Install the archive and invoke the component through Wasmtime\n        id: consumer\n        continue-on-error: true\n        run: npm run test:consumer:wasi\n",
+          "previous": "",
+          "start": 402206
         },
         {
           "current": "          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 397478
+          "start": 402859
+        },
+        {
+          "current": "",
+          "previous": "          bash scripts/bootstrap-toolchains.sh --lean-only\n          bash scripts/bootstrap-toolchains.sh --wasm-tools-only\n",
+          "start": 403011
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 406612
+          "start": 411869
         },
         {
           "current": "          rg '^# tests 9$' build/wit-owned-borrows.log\n          rg '^# pass 9$' build/wit-owned-borrows.log\n",
           "previous": "          rg '^# tests 8$' build/wit-owned-borrows.log\n          rg '^# pass 8$' build/wit-owned-borrows.log\n",
-          "start": 413359
+          "start": 418616
         },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n",
           "previous": "",
-          "start": 415400
+          "start": 420657
         },
         {
           "current": "      - callback-runtime\n",
           "previous": "",
-          "start": 439202
+          "start": 444459
+        },
+        {
+          "current": "      - projection-runtime\n      - combined-native-projection\n",
+          "previous": "",
+          "start": 444520
+        },
+        {
+          "current": "      - name: Enforce the combined native projection\n        if: needs.projection-runtime.result != 'success' || needs.combined-native-projection.result != 'success'\n        run: exit 1\n",
+          "previous": "",
+          "start": 447214
         }
       ],
       "path": ".github/workflows/consumer-matrix.yml",
       "previousSha256": "4db0db12a6a302c4d7787c9a8739329fb71020c1356736f1e476ba9d8323d025"
+    },
+    {
+      "currentSha256": "1d5495fe43d5cab109de4431da2204e3143ea5e833334be000f29bd276d2aadb",
+      "edits": [
+        {
+          "current": "        uses: ./.github/actions/temurin\n",
+          "previous": "        uses: actions/setup-java@v4\n",
+          "start": 2963
+        }
+      ],
+      "path": ".github/workflows/dependent-checked-record-jvm.yml",
+      "previousSha256": "57fdf0c51e1ddc7af565e5f87ef4aa04e950374d08a2d74cb7005d2fbd1dc75f"
+    },
+    {
+      "currentSha256": "4709088b5fe32878d63becf7ce9673d3062e12633d3e55ff15895f728809d221",
+      "edits": [
+        {
+          "current": "        uses: ./.github/actions/temurin\n",
+          "previous": "        uses: actions/setup-java@v4\n",
+          "start": 7793
+        }
+      ],
+      "path": ".github/workflows/generic-subtype-managed-wit.yml",
+      "previousSha256": "68cd0d2fa2340aa99884101fe22e51f1aa1656ab95f033bedcd4109e22d2f661"
+    },
+    {
+      "currentSha256": "9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed",
+      "edits": [
+        {
+          "current": "        uses: ./.github/actions/temurin\n",
+          "previous": "        uses: actions/setup-java@v4\n",
+          "start": 1590
+        }
+      ],
+      "path": ".github/workflows/inherited-checked-record-jvm.yml",
+      "previousSha256": "89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe"
+    },
+    {
+      "currentSha256": "71a68096569cddd46b6d58a8e9f16d325e9af24c70810a8741b80b3bb5e91e31",
+      "edits": [
+        {
+          "current": "            /.github/actions/temurin/\n",
+          "previous": "",
+          "start": 1136
+        },
+        {
+          "current": "      - uses: ./verifier/.github/actions/temurin\n",
+          "previous": "      - uses: actions/setup-java@v4\n",
+          "start": 1948
+        }
+      ],
+      "path": ".github/workflows/installed-managed-proof.yml",
+      "previousSha256": "202f50cbb88f135cf68f063496f848d2d581af2f4b8eeb001c785c706a583f0d"
+    },
+    {
+      "currentSha256": "a03018d8f9812ad2a09e03bf9ecef4e9cef93421e3732abac39dde7a180a36cd",
+      "edits": [
+        {
+          "current": "            /.github/actions/temurin/\n",
+          "previous": "",
+          "start": 993
+        },
+        {
+          "current": "      - uses: ./verifier/.github/actions/temurin\n",
+          "previous": "      - uses: actions/setup-java@v4\n",
+          "start": 2030
+        }
+      ],
+      "path": ".github/workflows/installed-managed-signatures.yml",
+      "previousSha256": "b6fc4dd26b3899e24230b63066f96b502c5102d0b33b52e61164f76dfbddff9f"
+    },
+    {
+      "currentSha256": "d9710fd87a882bd4b8ac49e2721d2f1882d6e471f25775c3df9397950c6cc069",
+      "edits": [
+        {
+          "current": "        uses: ./.github/actions/temurin\n",
+          "previous": "        uses: actions/setup-java@v4\n",
+          "start": 1574
+        }
+      ],
+      "path": ".github/workflows/nested-checked-record-jvm.yml",
+      "previousSha256": "30380a0cc5e436aec1a18837ba26b513bb9ede2e5c4917144583c024440bacfd"
     },
     {
       "currentSha256": "80bd92ae97d5ce7975b26a92729b7c0f0c89b5cb877a06f72b04b85124f37ffd",
@@ -275,12 +1025,29 @@
       "previousSha256": "030e669e84572dbdbac3ed225ff09e454ee65c0df79bfac03464ced63cefb812"
     },
     {
-      "currentSha256": "284a146423116b0cd31ac38ca855db63689358facd5c043923f6d6d234f91ebf",
+      "currentSha256": "05a6ddce04ae4479bd9473e19a7994a9eb0735a338c69a6256f3098d6cfd9082",
       "edits": [
+        {
+          "current": "        uses: ./.github/actions/temurin\n",
+          "previous": "        uses: actions/setup-java@v4\n",
+          "start": 4301
+        }
+      ],
+      "path": ".github/workflows/nominal-primitive-subtype-jvm.yml",
+      "previousSha256": "5036d3ec0bb5ba476f4ed12c47993204d67af8169b4aacf42f5aebe3f25fa56e"
+    },
+    {
+      "currentSha256": "ec2a57b22a484e09f7def499d831c2b1cbcca7e6ef5c97e2038c3427b8775063",
+      "edits": [
+        {
+          "current": "        uses: ./.github/actions/temurin\n",
+          "previous": "        uses: actions/setup-java@v4\n",
+          "start": 1547
+        },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 4511
+          "start": 4515
         }
       ],
       "path": ".github/workflows/owned-checked-record-managed.yml",
@@ -367,12 +1134,17 @@
       "previousSha256": "49f8711a9bc38487b9fa25ebe7e58803887667ed2cbf824945089de1720a568c"
     },
     {
-      "currentSha256": "8576ac2c7168cac86a4f1932be3db3217a8d5c970f0489dcd417752fe953d843",
+      "currentSha256": "e857f298d7fd78c982386295f4aa3d19786457b7ef242a2573deca64e85a1b2e",
       "edits": [
+        {
+          "current": "        uses: ./.github/actions/temurin\n",
+          "previous": "        uses: actions/setup-java@v4\n",
+          "start": 1226
+        },
         {
           "current": "        env:\n          LEAN_BRIDGE_BUILD_BACKEND: host\n          LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"\n",
           "previous": "",
-          "start": 4266
+          "start": 4270
         }
       ],
       "path": ".github/workflows/owned-subtype-remaining.yml",
@@ -448,6 +1220,35 @@
       ],
       "path": ".github/workflows/recursive-checked-record-python.yml",
       "previousSha256": "d988acea156186533228587657029f14447d58d99cfd00a3a28fd63812d20c79"
+    },
+    {
+      "currentSha256": "43a87bcd1406b0480bd48819dd33d1dbb22331860056301f5a06227eeb676ad4",
+      "edits": [
+        {
+          "current": "            .github/actions/temurin\n",
+          "previous": "",
+          "start": 916
+        },
+        {
+          "current": "      - uses: ./verifier/.github/actions/temurin\n",
+          "previous": "      - uses: actions/setup-java@v4\n",
+          "start": 1445
+        }
+      ],
+      "path": ".github/workflows/repaired-jvm-direct-subtype.yml",
+      "previousSha256": "f054233d27ae54fd4068920761190e0c2cf358fb9abbb15da56ef8548eb3ed8a"
+    },
+    {
+      "currentSha256": "165b68e656f6b4baa14d9f539ea7e443bf4e08ea516a5795ef5736a2a1450793",
+      "edits": [
+        {
+          "current": "        uses: ./.github/actions/temurin\n",
+          "previous": "        uses: actions/setup-java@v4\n",
+          "start": 1837
+        }
+      ],
+      "path": ".github/workflows/zero-payload-checked-record-jvm.yml",
+      "previousSha256": "c2ba49cb36735311116f4c7e943bde6b7386c0b70e42bc44e31731d9b4270fb6"
     },
     {
       "currentSha256": "c826859a183e5063c42a945ac5d0789e94d00faa8e170136552e9ba1620a5645",
@@ -3357,7 +4158,7 @@
       "previousSha256": "e02f09129e70dd04dfe0e713de549c50353489543a92ee63059601858c9592df"
     },
     {
-      "currentSha256": "97aef9d76786bb6cd8225d70b57f66f12908e9a11ee3b6364933f3fb72775283",
+      "currentSha256": "d14777fc39ca1253aa3ab57ad1c2858ef2812d083cd39499e209b6052844785c",
       "edits": [
         {
           "current": "## Choose where test packages build\n\nAuthor builds use `auto`: Docker, or native Nix when Docker is unavailable. Many\nrepository tests instead compile with the Lean and compilers this checkout\ninstalls under `.toolchains`, and they must say so. Tests that build through the\nshared fixture helpers already ask for the host. When you run any other native,\nPHP-Wasm, owned npm, or npm-with-effects build test directly, set the host\nyourself:\n\n```sh\nLEAN_BRIDGE_BUILD_BACKEND=host node --test tests/owned-subtype-perl-packaging.test.mjs\n```\n\nWithout it, the build runs in Docker or Nix.\n\nCI declares the host on each step that compiles with host tools, never for a\nwhole workflow. Those steps also set `LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND=1`,\nso a build inside them that names no backend stops with\n`undeclared-build-backend` instead of quietly taking the default. Steps that run\nrefusal tests, which build from deliberately empty environments, declare the\nhost without that requirement. Set the requirement locally to check a new test:\n\n```sh\nLEAN_BRIDGE_BUILD_BACKEND=host LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND=1 node --test tests/YOUR.test.mjs\n```\n\n",
@@ -3365,7 +4166,7 @@
           "start": 1384
         },
         {
-          "current": "## Check both current packages and archived builds\n\nWhen you change a generated parameter name, a type, or a report format,\ntest what a new package exposes and replay what earlier packages shipped.\nFor optional parameters and proof erasure, run these checks from the\nrepository root with the Git history and evidence directories available:\n\n```sh\nnode --test --test-concurrency=1 tests/optional-parameter-installed-contract.test.mjs \\\n  tests/helpers/direct-proof-erasure-php-tests.mjs\nnode --test --test-concurrency=1 tests/optional-parameter-complete-hosted-evidence.test.mjs \\\n  tests/direct-proof-erasure-complete-hosted-evidence.test.mjs\n```\n\nThe first command checks generated signatures and callers. The second\nreplays both authoring routes for each host. The verifier uses the pinned\nproducer commit to choose the expected signatures. For example, both\narchived Ruby callers used `arg0`, while current callers use `value0`.\nDo not let the report choose its own expected format.\n\nIf a route fails, the replay lists the other failing routes before it stops.\nAn invalid archive digest stops replay immediately. Fix the verifier or the\ngenerator responsible for the mismatch; keep the original evidence intact.\n\n## Check a new PHP-Wasm report or replay an old one\n\nUse `--directory` for a new Fin, Subtype, or Subtype entry run. The checker\nrequires the current compiler and runtime pins. An old package does not count\nas a new run, even if the same inputs still give the same answers.\n\nTo repeat the checks on the October 10, 2026 reports, use the dated replay\noption. For example:\n\n```sh\nnode scripts/check-php-wasm-subtype-reports.mjs \\\n  --replay-20261010 docs/evidence/php-wasm-subtype-installed-20261010\n```\n\nThe checker first matches each report to its original SHA-256 digest. It\nthen checks both source routes with the compiler settings from that build.\nThe direct Fin and instrumented Subtype entry checkers accept the same\noption for their own reports.\n\n",
+          "current": "## Check CI dependencies before a long run\n\nRun these checks from the repository root. They do not download a compiler\nor start a hosted job.\n\n```sh\nnode scripts/audit-ci-provisioning.mjs\nnode scripts/audit-ci-provisioning.mjs --list\nnode --test tests/helpers/ci-provisioning-tests.mjs\n```\n\nThe inventory counts matching lines in workflows and local actions. The\nsecond command prints the file, line, job, and dependency. An `after-test`\nentry means the command follows a test in the same job's source. Inspect\nthe matrix condition and the command before assuming it accesses the network:\nsome invocations verify a local copy. The scan cannot see downloads inside\nthird-party tools. The Consumer Matrix blocks live Java discovery and late\nSDK, browser, apt, pip, and test-registry installs before starting its long jobs.\n\nThe Linux JVM jobs check the Temurin 22.0.2+9 archive against a fixed SHA-256\nbefore extraction, including on cache hits. On a miss, the installer tries\nthe release URL, an optional mirror, and the pinned GitHub asset ID. Both\nGitHub routes depend on GitHub. For an independent cold-start fallback, set\nthe repository variable `LEAN_BRIDGE_TEMURIN_MIRROR` to the complete HTTPS\nURL of the same archive on a separate host. Use a public, credential-free\nURL. A different build with the same version number will fail verification.\n\n### Retry a failed consumer job\n\nCheck the first failed setup step before investigating missing uploads.\nIf a dependency was unavailable, restore it and rerun the failed jobs on\nthe same commit. The Node and browser suite and the combined native\ninstallation are separate required jobs. A failed native installation does\nnot require rerunning a successful Node suite.\n\nThe combined installation and both Fin checks share the Nix-built runtime\nfor that run. Each checks the archive digest from the producer before\nextracting it and builds its own engine. GitHub retains the archive for\nseven days. If it expires, rerun the runtime producer and its dependent\njobs. Do not substitute an archive from a different run.\n\n## Check both current packages and archived builds\n\nWhen you change a generated parameter name, a type, or a report format,\ntest what a new package exposes and replay what earlier packages shipped.\nFor optional parameters and proof erasure, run these checks from the\nrepository root with the Git history and evidence directories available:\n\n```sh\nnode --test --test-concurrency=1 tests/optional-parameter-installed-contract.test.mjs \\\n  tests/helpers/direct-proof-erasure-php-tests.mjs\nnode --test --test-concurrency=1 tests/optional-parameter-complete-hosted-evidence.test.mjs \\\n  tests/direct-proof-erasure-complete-hosted-evidence.test.mjs\n```\n\nThe first command checks generated signatures and callers. The second\nreplays both authoring routes for each host. The verifier uses the pinned\nproducer commit to choose the expected signatures. For example, both\narchived Ruby callers used `arg0`, while current callers use `value0`.\nDo not let the report choose its own expected format.\n\nIf a route fails, the replay lists the other failing routes before it stops.\nAn invalid archive digest stops replay immediately. Fix the verifier or the\ngenerator responsible for the mismatch; keep the original evidence intact.\n\n## Check a new PHP-Wasm report or replay an old one\n\nUse `--directory` for a new Fin, Subtype, or Subtype entry run. The checker\nrequires the current compiler and runtime pins. An old package does not count\nas a new run, even if the same inputs still give the same answers.\n\nTo repeat the checks on the October 10, 2026 reports, use the dated replay\noption. For example:\n\n```sh\nnode scripts/check-php-wasm-subtype-reports.mjs \\\n  --replay-20261010 docs/evidence/php-wasm-subtype-installed-20261010\n```\n\nThe checker first matches each report to its original SHA-256 digest. It\nthen checks both source routes with the compiler settings from that build.\nThe direct Fin and instrumented Subtype entry checkers accept the same\noption for their own reports.\n\n",
           "previous": "",
           "start": 3181
         }
@@ -3949,7 +4750,7 @@
       "previousSha256": "fda19ac0a6f3f1998ee4010fb4bf1dca114375392194a166b86aeae9cb1cb9cc"
     },
     {
-      "currentSha256": "5bdd094b54b5a629940e2af2e62a79e9fc53d05e372b4611c8499fbf925b28d2",
+      "currentSha256": "0aee83d08ea3326f29def00f71b8c2ad52ea825e67e3bad12681d729a0ce4303",
       "edits": [
         {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
@@ -4082,7 +4883,7 @@
           "start": 73633
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 78134
         },
@@ -4132,7 +4933,7 @@
           "start": 91959
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 95329
         },
@@ -4182,7 +4983,7 @@
           "start": 108045
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 111630
         },
@@ -4232,7 +5033,7 @@
           "start": 122390
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 126398
         },
@@ -4252,7 +5053,7 @@
           "start": 131569
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 135680
         },
@@ -4272,7 +5073,7 @@
           "start": 139381
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 145305
         },
@@ -4312,7 +5113,7 @@
           "start": 164956
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 168689
         },
@@ -4337,7 +5138,7 @@
           "start": 176533
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 181658
         },
@@ -4382,7 +5183,7 @@
           "start": 192956
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 196553
         },
@@ -4422,7 +5223,7 @@
           "start": 205531
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 209337
         },
@@ -4452,7 +5253,7 @@
           "start": 215546
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 222557
         },
@@ -4472,7 +5273,7 @@
           "start": 227092
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 231090
         },
@@ -4512,7 +5313,7 @@
           "start": 237482
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 239520
         },
@@ -4532,7 +5333,7 @@
           "start": 245442
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 248537
         },
@@ -4552,7 +5353,7 @@
           "start": 253058
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 256911
         },
@@ -4607,7 +5408,7 @@
           "start": 270795
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 276191
         },
@@ -4627,7 +5428,7 @@
           "start": 281407
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 286030
         },
@@ -4662,7 +5463,7 @@
           "start": 294385
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 298165
         },
@@ -4717,7 +5518,7 @@
           "start": 312753
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 316763
         },
@@ -4737,7 +5538,7 @@
           "start": 322160
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 326059
         },
@@ -4757,7 +5558,7 @@
           "start": 331960
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 338742
         },
@@ -4777,7 +5578,7 @@
           "start": 344822
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 347997
         },
@@ -4797,7 +5598,7 @@
           "start": 353390
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 357280
         },
@@ -4822,7 +5623,7 @@
           "start": 363032
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 366413
         },
@@ -4842,7 +5643,7 @@
           "start": 372071
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 375272
         },
@@ -4862,7 +5663,7 @@
           "start": 379628
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 382659
         },
@@ -4877,7 +5678,7 @@
           "start": 387032
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 390583
         },
@@ -4917,7 +5718,7 @@
           "start": 397723
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 401229
         },
@@ -4962,7 +5763,7 @@
           "start": 412154
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 415335
         },
@@ -4977,7 +5778,7 @@
           "start": 419889
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 422433
         },
@@ -5002,7 +5803,7 @@
           "start": 428627
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 432662
         },
@@ -5037,7 +5838,7 @@
           "start": 438343
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 440406
         },
@@ -5052,7 +5853,7 @@
           "start": 444624
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 446780
         },
@@ -5072,7 +5873,7 @@
           "start": 451012
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 452943
         },
@@ -5087,7 +5888,7 @@
           "start": 456628
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 459040
         },
@@ -5102,7 +5903,7 @@
           "start": 460204
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 465561
         },
@@ -5122,7 +5923,7 @@
           "start": 468198
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 473227
         },
@@ -5142,7 +5943,7 @@
           "start": 478699
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 482521
         },
@@ -5172,7 +5973,7 @@
           "start": 490109
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 493743
         },
@@ -5207,7 +6008,7 @@
           "start": 501183
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 503440
         },
@@ -5277,7 +6078,7 @@
           "start": 518468
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 524575
         },
@@ -5297,7 +6098,7 @@
           "start": 530374
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 533140
         },
@@ -5317,7 +6118,7 @@
           "start": 539264
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 544148
         },
@@ -5372,7 +6173,7 @@
           "start": 573198
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 576033
         },
@@ -5382,7 +6183,7 @@
           "start": 577345
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 582662
         },
@@ -5412,7 +6213,7 @@
           "start": 589572
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 592921
         },
@@ -5482,7 +6283,7 @@
           "start": 607881
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 613794
         },
@@ -5502,7 +6303,7 @@
           "start": 619797
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 622317
         },
@@ -5522,7 +6323,7 @@
           "start": 628649
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 633267
         },
@@ -5577,7 +6378,7 @@
           "start": 662023
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 664785
         },
@@ -5602,7 +6403,7 @@
           "start": 668752
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 674004
         },
@@ -5622,7 +6423,7 @@
           "start": 676993
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 681344
         },
@@ -5672,7 +6473,7 @@
           "start": 693460
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 693627
         },
@@ -5687,7 +6488,7 @@
           "start": 700320
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 700487
         },
@@ -5717,7 +6518,7 @@
           "start": 708292
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 709515
         },
@@ -5747,7 +6548,7 @@
           "start": 722323
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 723541
         },
@@ -5772,7 +6573,7 @@
           "start": 733536
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 734583
         },
@@ -5797,7 +6598,7 @@
           "start": 747756
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 748631
         },
@@ -5832,7 +6633,7 @@
           "start": 759210
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 759377
         },
@@ -5867,7 +6668,7 @@
           "start": 771281
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 771448
         },
@@ -5887,7 +6688,7 @@
           "start": 782569
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 782736
         },
@@ -5907,7 +6708,7 @@
           "start": 791152
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 791319
         },
@@ -5932,7 +6733,7 @@
           "start": 797610
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 797777
         },
@@ -5952,7 +6753,7 @@
           "start": 805996
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 806163
         },
@@ -5977,7 +6778,7 @@
           "start": 814296
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 823753
         },
@@ -6022,7 +6823,7 @@
           "start": 836586
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 844749
         },
@@ -6117,7 +6918,7 @@
           "start": 897798
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 900090
         },
@@ -6172,7 +6973,7 @@
           "start": 923832
         },
         {
-          "current": "          \"sha256\": \"0afa548bf005746416577b26a0aadc2ad65080027a8dea5068d4218fc2dcb119\"\n",
+          "current": "          \"sha256\": \"ae7baa8e52a68633e84fdb83be24f09cff90f5ce959f163613922d9aa5af86c1\"\n",
           "previous": "          \"sha256\": \"590cce40f235920d1d90e1919248e118cd830926b0ea4ff9c0deea75811451b5\"\n",
           "start": 923998
         },
@@ -6197,7 +6998,7 @@
           "start": 933477
         },
         {
-          "current": "          \"sha256\": \"0afa548bf005746416577b26a0aadc2ad65080027a8dea5068d4218fc2dcb119\"\n",
+          "current": "          \"sha256\": \"ae7baa8e52a68633e84fdb83be24f09cff90f5ce959f163613922d9aa5af86c1\"\n",
           "previous": "          \"sha256\": \"590cce40f235920d1d90e1919248e118cd830926b0ea4ff9c0deea75811451b5\"\n",
           "start": 933643
         },
@@ -6222,7 +7023,7 @@
           "start": 944508
         },
         {
-          "current": "          \"sha256\": \"0afa548bf005746416577b26a0aadc2ad65080027a8dea5068d4218fc2dcb119\"\n",
+          "current": "          \"sha256\": \"ae7baa8e52a68633e84fdb83be24f09cff90f5ce959f163613922d9aa5af86c1\"\n",
           "previous": "          \"sha256\": \"590cce40f235920d1d90e1919248e118cd830926b0ea4ff9c0deea75811451b5\"\n",
           "start": 944674
         },
@@ -6242,7 +7043,7 @@
           "start": 953848
         },
         {
-          "current": "          \"sha256\": \"0afa548bf005746416577b26a0aadc2ad65080027a8dea5068d4218fc2dcb119\"\n",
+          "current": "          \"sha256\": \"ae7baa8e52a68633e84fdb83be24f09cff90f5ce959f163613922d9aa5af86c1\"\n",
           "previous": "          \"sha256\": \"590cce40f235920d1d90e1919248e118cd830926b0ea4ff9c0deea75811451b5\"\n",
           "start": 954333
         },
@@ -6277,7 +7078,7 @@
           "start": 964008
         },
         {
-          "current": "          \"sha256\": \"0afa548bf005746416577b26a0aadc2ad65080027a8dea5068d4218fc2dcb119\"\n",
+          "current": "          \"sha256\": \"ae7baa8e52a68633e84fdb83be24f09cff90f5ce959f163613922d9aa5af86c1\"\n",
           "previous": "          \"sha256\": \"590cce40f235920d1d90e1919248e118cd830926b0ea4ff9c0deea75811451b5\"\n",
           "start": 964174
         },
@@ -6297,7 +7098,7 @@
           "start": 974109
         },
         {
-          "current": "          \"sha256\": \"0afa548bf005746416577b26a0aadc2ad65080027a8dea5068d4218fc2dcb119\"\n",
+          "current": "          \"sha256\": \"ae7baa8e52a68633e84fdb83be24f09cff90f5ce959f163613922d9aa5af86c1\"\n",
           "previous": "          \"sha256\": \"590cce40f235920d1d90e1919248e118cd830926b0ea4ff9c0deea75811451b5\"\n",
           "start": 974275
         },
@@ -6332,7 +7133,7 @@
           "start": 981363
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1012152
         },
@@ -6442,7 +7243,7 @@
           "start": 1068744
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1072393
         },
@@ -6467,7 +7268,7 @@
           "start": 1074834
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1079787
         },
@@ -6492,7 +7293,7 @@
           "start": 1082086
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1086385
         },
@@ -6517,7 +7318,7 @@
           "start": 1088541
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1093487
         },
@@ -6547,7 +7348,7 @@
           "start": 1095644
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1100987
         },
@@ -6572,7 +7373,7 @@
           "start": 1102985
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1108037
         },
@@ -6597,7 +7398,7 @@
           "start": 1110042
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1115647
         },
@@ -6652,7 +7453,7 @@
           "start": 1127269
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1137621
         },
@@ -6697,7 +7498,7 @@
           "start": 1140431
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1149508
         },
@@ -6722,7 +7523,7 @@
           "start": 1151660
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1157379
         },
@@ -6757,7 +7558,7 @@
           "start": 1163415
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1167344
         },
@@ -6772,7 +7573,7 @@
           "start": 1167660
         },
         {
-          "current": "          \"sha256\": \"97aef9d76786bb6cd8225d70b57f66f12908e9a11ee3b6364933f3fb72775283\"\n",
+          "current": "          \"sha256\": \"d14777fc39ca1253aa3ab57ad1c2858ef2812d083cd39499e209b6052844785c\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1167818
         },
@@ -6802,7 +7603,7 @@
           "start": 1170463
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1177458
         },
@@ -6817,7 +7618,7 @@
           "start": 1177774
         },
         {
-          "current": "          \"sha256\": \"97aef9d76786bb6cd8225d70b57f66f12908e9a11ee3b6364933f3fb72775283\"\n",
+          "current": "          \"sha256\": \"d14777fc39ca1253aa3ab57ad1c2858ef2812d083cd39499e209b6052844785c\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1177932
         },
@@ -6842,7 +7643,7 @@
           "start": 1179572
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1189219
         },
@@ -6857,7 +7658,7 @@
           "start": 1189535
         },
         {
-          "current": "          \"sha256\": \"97aef9d76786bb6cd8225d70b57f66f12908e9a11ee3b6364933f3fb72775283\"\n",
+          "current": "          \"sha256\": \"d14777fc39ca1253aa3ab57ad1c2858ef2812d083cd39499e209b6052844785c\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1189868
         },
@@ -6912,7 +7713,7 @@
           "start": 1211012
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1221780
         },
@@ -6927,7 +7728,7 @@
           "start": 1222096
         },
         {
-          "current": "          \"sha256\": \"97aef9d76786bb6cd8225d70b57f66f12908e9a11ee3b6364933f3fb72775283\"\n",
+          "current": "          \"sha256\": \"d14777fc39ca1253aa3ab57ad1c2858ef2812d083cd39499e209b6052844785c\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1222429
         },
@@ -6977,7 +7778,7 @@
           "start": 1240403
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1252059
         },
@@ -6992,7 +7793,7 @@
           "start": 1252375
         },
         {
-          "current": "          \"sha256\": \"97aef9d76786bb6cd8225d70b57f66f12908e9a11ee3b6364933f3fb72775283\"\n",
+          "current": "          \"sha256\": \"d14777fc39ca1253aa3ab57ad1c2858ef2812d083cd39499e209b6052844785c\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1252708
         },
@@ -7042,7 +7843,7 @@
           "start": 1274201
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1285045
         },
@@ -7062,7 +7863,7 @@
           "start": 1285526
         },
         {
-          "current": "          \"sha256\": \"97aef9d76786bb6cd8225d70b57f66f12908e9a11ee3b6364933f3fb72775283\"\n",
+          "current": "          \"sha256\": \"d14777fc39ca1253aa3ab57ad1c2858ef2812d083cd39499e209b6052844785c\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1285859
         },
@@ -7137,7 +7938,7 @@
           "start": 1315291
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1324846
         },
@@ -7167,7 +7968,7 @@
           "start": 1325804
         },
         {
-          "current": "          \"sha256\": \"97aef9d76786bb6cd8225d70b57f66f12908e9a11ee3b6364933f3fb72775283\"\n",
+          "current": "          \"sha256\": \"d14777fc39ca1253aa3ab57ad1c2858ef2812d083cd39499e209b6052844785c\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1325962
         },
@@ -7207,7 +8008,7 @@
           "start": 1335232
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1351422
         },
@@ -7232,7 +8033,7 @@
           "start": 1352224
         },
         {
-          "current": "          \"sha256\": \"97aef9d76786bb6cd8225d70b57f66f12908e9a11ee3b6364933f3fb72775283\"\n",
+          "current": "          \"sha256\": \"d14777fc39ca1253aa3ab57ad1c2858ef2812d083cd39499e209b6052844785c\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1352382
         },
@@ -7277,7 +8078,7 @@
           "start": 1370530
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1373959
         },
@@ -7307,7 +8108,7 @@
           "start": 1374904
         },
         {
-          "current": "          \"sha256\": \"97aef9d76786bb6cd8225d70b57f66f12908e9a11ee3b6364933f3fb72775283\"\n",
+          "current": "          \"sha256\": \"d14777fc39ca1253aa3ab57ad1c2858ef2812d083cd39499e209b6052844785c\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1375062
         },
@@ -7357,7 +8158,7 @@
           "start": 1383332
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1393626
         },
@@ -7387,7 +8188,7 @@
           "start": 1394571
         },
         {
-          "current": "          \"sha256\": \"97aef9d76786bb6cd8225d70b57f66f12908e9a11ee3b6364933f3fb72775283\"\n",
+          "current": "          \"sha256\": \"d14777fc39ca1253aa3ab57ad1c2858ef2812d083cd39499e209b6052844785c\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1394729
         },
@@ -7452,7 +8253,7 @@
           "start": 1410784
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1417014
         },
@@ -7472,7 +8273,7 @@
           "start": 1417659
         },
         {
-          "current": "          \"sha256\": \"97aef9d76786bb6cd8225d70b57f66f12908e9a11ee3b6364933f3fb72775283\"\n",
+          "current": "          \"sha256\": \"d14777fc39ca1253aa3ab57ad1c2858ef2812d083cd39499e209b6052844785c\"\n",
           "previous": "          \"sha256\": \"447b7e9eff9535602633557beb2cb82a10859d3bab26ee271cca29ef2a435db8\"\n",
           "start": 1417817
         },
@@ -7502,7 +8303,7 @@
           "start": 1419430
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1428642
         },
@@ -7542,7 +8343,7 @@
           "start": 1445731
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1451788
         },
@@ -7822,7 +8623,7 @@
           "start": 1949837
         },
         {
-          "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
+          "current": "          \"sha256\": \"8a32c13ab3edf6f0d9fd3fbe26b3791b53848ca0a8e8fedb797c67b0222674e4\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1951925
         },
@@ -8447,6 +9248,46 @@
           "start": 10340778
         },
         {
+          "current": "          \"sha256\": \"1770523e0d261830cf27c7052d3ad42de22c051927ce56904ab90903e28e48c0\"\n",
+          "previous": "          \"sha256\": \"9e31f309fd4664157c5b0635be8d2a4efaf75b5494c9164d180ebc2b6b07b272\"\n",
+          "start": 10571575
+        },
+        {
+          "current": "          \"sha256\": \"05a6ddce04ae4479bd9473e19a7994a9eb0735a338c69a6256f3098d6cfd9082\"\n",
+          "previous": "          \"sha256\": \"5036d3ec0bb5ba476f4ed12c47993204d67af8169b4aacf42f5aebe3f25fa56e\"\n",
+          "start": 10572113
+        },
+        {
+          "current": "          \"sha256\": \"1770523e0d261830cf27c7052d3ad42de22c051927ce56904ab90903e28e48c0\"\n",
+          "previous": "          \"sha256\": \"9e31f309fd4664157c5b0635be8d2a4efaf75b5494c9164d180ebc2b6b07b272\"\n",
+          "start": 10631594
+        },
+        {
+          "current": "          \"sha256\": \"05a6ddce04ae4479bd9473e19a7994a9eb0735a338c69a6256f3098d6cfd9082\"\n",
+          "previous": "          \"sha256\": \"5036d3ec0bb5ba476f4ed12c47993204d67af8169b4aacf42f5aebe3f25fa56e\"\n",
+          "start": 10632132
+        },
+        {
+          "current": "          \"sha256\": \"1770523e0d261830cf27c7052d3ad42de22c051927ce56904ab90903e28e48c0\"\n",
+          "previous": "          \"sha256\": \"9e31f309fd4664157c5b0635be8d2a4efaf75b5494c9164d180ebc2b6b07b272\"\n",
+          "start": 10692025
+        },
+        {
+          "current": "          \"sha256\": \"05a6ddce04ae4479bd9473e19a7994a9eb0735a338c69a6256f3098d6cfd9082\"\n",
+          "previous": "          \"sha256\": \"5036d3ec0bb5ba476f4ed12c47993204d67af8169b4aacf42f5aebe3f25fa56e\"\n",
+          "start": 10692563
+        },
+        {
+          "current": "          \"sha256\": \"1770523e0d261830cf27c7052d3ad42de22c051927ce56904ab90903e28e48c0\"\n",
+          "previous": "          \"sha256\": \"9e31f309fd4664157c5b0635be8d2a4efaf75b5494c9164d180ebc2b6b07b272\"\n",
+          "start": 10752508
+        },
+        {
+          "current": "          \"sha256\": \"05a6ddce04ae4479bd9473e19a7994a9eb0735a338c69a6256f3098d6cfd9082\"\n",
+          "previous": "          \"sha256\": \"5036d3ec0bb5ba476f4ed12c47993204d67af8169b4aacf42f5aebe3f25fa56e\"\n",
+          "start": 10753046
+        },
+        {
           "current": "          \"sha256\": \"85c92dcd25c43980aa902923169f2d3dbfa96d8d7f82c0ffe7f5697162932002\"\n",
           "previous": "          \"sha256\": \"caed48b3a7f02b32bb70d2187e605b0799b2cacb492ed97578c99c80a83c9683\"\n",
           "start": 10811345
@@ -8465,6 +9306,46 @@
           "current": "          \"sha256\": \"85c92dcd25c43980aa902923169f2d3dbfa96d8d7f82c0ffe7f5697162932002\"\n",
           "previous": "          \"sha256\": \"caed48b3a7f02b32bb70d2187e605b0799b2cacb492ed97578c99c80a83c9683\"\n",
           "start": 11232784
+        },
+        {
+          "current": "          \"sha256\": \"674e7d1ca577518867fed56ed37080c6d69abb0b6c175b3d78bc8c022a1b734b\"\n",
+          "previous": "          \"sha256\": \"3293d008cf224fcd595f79dfdd44211bfe2301f7bc74f9e54b43832446cd2945\"\n",
+          "start": 11979484
+        },
+        {
+          "current": "          \"sha256\": \"d9710fd87a882bd4b8ac49e2721d2f1882d6e471f25775c3df9397950c6cc069\"\n",
+          "previous": "          \"sha256\": \"30380a0cc5e436aec1a18837ba26b513bb9ede2e5c4917144583c024440bacfd\"\n",
+          "start": 11980201
+        },
+        {
+          "current": "          \"sha256\": \"674e7d1ca577518867fed56ed37080c6d69abb0b6c175b3d78bc8c022a1b734b\"\n",
+          "previous": "          \"sha256\": \"3293d008cf224fcd595f79dfdd44211bfe2301f7bc74f9e54b43832446cd2945\"\n",
+          "start": 12147725
+        },
+        {
+          "current": "          \"sha256\": \"d9710fd87a882bd4b8ac49e2721d2f1882d6e471f25775c3df9397950c6cc069\"\n",
+          "previous": "          \"sha256\": \"30380a0cc5e436aec1a18837ba26b513bb9ede2e5c4917144583c024440bacfd\"\n",
+          "start": 12148442
+        },
+        {
+          "current": "          \"sha256\": \"674e7d1ca577518867fed56ed37080c6d69abb0b6c175b3d78bc8c022a1b734b\"\n",
+          "previous": "          \"sha256\": \"3293d008cf224fcd595f79dfdd44211bfe2301f7bc74f9e54b43832446cd2945\"\n",
+          "start": 12308880
+        },
+        {
+          "current": "          \"sha256\": \"d9710fd87a882bd4b8ac49e2721d2f1882d6e471f25775c3df9397950c6cc069\"\n",
+          "previous": "          \"sha256\": \"30380a0cc5e436aec1a18837ba26b513bb9ede2e5c4917144583c024440bacfd\"\n",
+          "start": 12309597
+        },
+        {
+          "current": "          \"sha256\": \"674e7d1ca577518867fed56ed37080c6d69abb0b6c175b3d78bc8c022a1b734b\"\n",
+          "previous": "          \"sha256\": \"3293d008cf224fcd595f79dfdd44211bfe2301f7bc74f9e54b43832446cd2945\"\n",
+          "start": 12477577
+        },
+        {
+          "current": "          \"sha256\": \"d9710fd87a882bd4b8ac49e2721d2f1882d6e471f25775c3df9397950c6cc069\"\n",
+          "previous": "          \"sha256\": \"30380a0cc5e436aec1a18837ba26b513bb9ede2e5c4917144583c024440bacfd\"\n",
+          "start": 12478294
         },
         {
           "current": "          \"sha256\": \"cf9a39c2d6028cede9fa6d7fd9e19846a006283e6e37a97055083bce5447729c\"\n",
@@ -8572,9 +9453,19 @@
           "start": 17299036
         },
         {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 17303107
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 17591107
+        },
+        {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 17595178
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -8582,9 +9473,19 @@
           "start": 17883488
         },
         {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 17887559
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 18176027
+        },
+        {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 18180098
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -8592,9 +9493,19 @@
           "start": 18469177
         },
         {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 18473248
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 18844059
+        },
+        {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 18848130
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -8602,9 +9513,19 @@
           "start": 19219664
         },
         {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 19223735
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 19594546
+        },
+        {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 19598617
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -8612,9 +9533,19 @@
           "start": 19969898
         },
         {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 19973969
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 20172008
+        },
+        {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 20176079
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -8622,9 +9553,19 @@
           "start": 20372205
         },
         {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 20376276
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 20574777
+        },
+        {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 20578848
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -8632,9 +9573,19 @@
           "start": 20775396
         },
         {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 20779467
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 21095594
+        },
+        {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 21099665
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -8642,9 +9593,19 @@
           "start": 21416173
         },
         {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 21420244
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 21736839
+        },
+        {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 21740910
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -8652,9 +9613,19 @@
           "start": 22057992
         },
         {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 22062063
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 22266582
+        },
+        {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 22270653
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -8662,9 +9633,19 @@
           "start": 22475706
         },
         {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 22479777
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 22684764
+        },
+        {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 22688835
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -8672,9 +9653,19 @@
           "start": 22894332
         },
         {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 22898403
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 23098097
+        },
+        {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 23102168
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -8682,9 +9673,19 @@
           "start": 23302270
         },
         {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 23306341
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 23506499
+        },
+        {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 23510570
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -8692,9 +9693,19 @@
           "start": 23711161
         },
         {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 23715232
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 23952184
+        },
+        {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 23956255
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -8702,9 +9713,19 @@
           "start": 24194231
         },
         {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 24198302
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 24435718
+        },
+        {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 24439789
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -8712,9 +9733,19 @@
           "start": 24678238
         },
         {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 24682309
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 24884625
+        },
+        {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 24888696
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -8722,9 +9753,19 @@
           "start": 25091553
         },
         {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 25095624
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 25298402
+        },
+        {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 25302473
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -8732,9 +9773,19 @@
           "start": 25505783
         },
         {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 25509854
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 25930737
+        },
+        {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 25934808
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -8742,9 +9793,19 @@
           "start": 26356176
         },
         {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 26360247
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 26781602
+        },
+        {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 26785673
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -8752,9 +9813,19 @@
           "start": 27207488
         },
         {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 27211559
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 27418085
+        },
+        {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 27422156
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -8762,9 +9833,19 @@
           "start": 27629293
         },
         {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 27633364
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 27840354
+        },
+        {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 27844425
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -8772,9 +9853,19 @@
           "start": 28052036
         },
         {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 28056107
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 28277952
+        },
+        {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 28282023
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -8782,9 +9873,19 @@
           "start": 28504570
         },
         {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 28508641
+        },
+        {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
           "previous": "          \"sha256\": \"1ddcf61384332d927fa9b37d69d84913deb81e43fa7a0a1859174e3bc9cf9daf\"\n",
           "start": 28730948
+        },
+        {
+          "current": "          \"sha256\": \"9fa7a90dc1e49097bb71f17ed3b2388f5dde105feda37692deb74ea7a9d4b6ed\"\n",
+          "previous": "          \"sha256\": \"89118151cb3d8c259bccc5499fde493aefdd36ee2f21ef918cb1537816aa06fe\"\n",
+          "start": 28735019
         },
         {
           "current": "          \"sha256\": \"cd16ef02177ee211adac84cf56276a1a5f9a372ef5e08a75e191245638da7571\"\n",
@@ -9207,6 +10308,46 @@
           "start": 39328551
         },
         {
+          "current": "          \"sha256\": \"25e2de205d8eec9fadd5e9c094e8afa36214c3177590506f1e261a7c38163850\"\n",
+          "previous": "          \"sha256\": \"3f325332b6abeab7857cc4e5371d241b4565b0c0a18ecbcebe3e21dd4f555204\"\n",
+          "start": 51664421
+        },
+        {
+          "current": "          \"sha256\": \"25e2de205d8eec9fadd5e9c094e8afa36214c3177590506f1e261a7c38163850\"\n",
+          "previous": "          \"sha256\": \"3f325332b6abeab7857cc4e5371d241b4565b0c0a18ecbcebe3e21dd4f555204\"\n",
+          "start": 52069232
+        },
+        {
+          "current": "          \"sha256\": \"25e2de205d8eec9fadd5e9c094e8afa36214c3177590506f1e261a7c38163850\"\n",
+          "previous": "          \"sha256\": \"3f325332b6abeab7857cc4e5371d241b4565b0c0a18ecbcebe3e21dd4f555204\"\n",
+          "start": 52474265
+        },
+        {
+          "current": "          \"sha256\": \"25e2de205d8eec9fadd5e9c094e8afa36214c3177590506f1e261a7c38163850\"\n",
+          "previous": "          \"sha256\": \"3f325332b6abeab7857cc4e5371d241b4565b0c0a18ecbcebe3e21dd4f555204\"\n",
+          "start": 52876683
+        },
+        {
+          "current": "          \"sha256\": \"165b68e656f6b4baa14d9f539ea7e443bf4e08ea516a5795ef5736a2a1450793\"\n",
+          "previous": "          \"sha256\": \"c2ba49cb36735311116f4c7e943bde6b7386c0b70e42bc44e31731d9b4270fb6\"\n",
+          "start": 55018585
+        },
+        {
+          "current": "          \"sha256\": \"165b68e656f6b4baa14d9f539ea7e443bf4e08ea516a5795ef5736a2a1450793\"\n",
+          "previous": "          \"sha256\": \"c2ba49cb36735311116f4c7e943bde6b7386c0b70e42bc44e31731d9b4270fb6\"\n",
+          "start": 55449368
+        },
+        {
+          "current": "          \"sha256\": \"165b68e656f6b4baa14d9f539ea7e443bf4e08ea516a5795ef5736a2a1450793\"\n",
+          "previous": "          \"sha256\": \"c2ba49cb36735311116f4c7e943bde6b7386c0b70e42bc44e31731d9b4270fb6\"\n",
+          "start": 55880337
+        },
+        {
+          "current": "          \"sha256\": \"165b68e656f6b4baa14d9f539ea7e443bf4e08ea516a5795ef5736a2a1450793\"\n",
+          "previous": "          \"sha256\": \"c2ba49cb36735311116f4c7e943bde6b7386c0b70e42bc44e31731d9b4270fb6\"\n",
+          "start": 56309493
+        },
+        {
           "current": "          \"sha256\": \"c826859a183e5063c42a945ac5d0789e94d00faa8e170136552e9ba1620a5645\"\n",
           "previous": "          \"sha256\": \"5de93bc376232b64a5b9742838ca15762fcea77f1ecfe76663bbb965505f844d\"\n",
           "start": 64379692
@@ -9225,6 +10366,11 @@
           "current": "          \"sha256\": \"c826859a183e5063c42a945ac5d0789e94d00faa8e170136552e9ba1620a5645\"\n",
           "previous": "          \"sha256\": \"5de93bc376232b64a5b9742838ca15762fcea77f1ecfe76663bbb965505f844d\"\n",
           "start": 65673920
+        },
+        {
+          "current": "          \"sha256\": \"8e4aea95dc2163fcbc55cb88def9a10bff7e76e2662fc842ec1062e2918f50fd\"\n",
+          "previous": "          \"sha256\": \"5b108c7ada202f78cbf97a4e3638be6520d142feb2a09dca5962086692f18c2c\"\n",
+          "start": 74243218
         },
         {
           "current": "          \"sha256\": \"764ff4730081b62e3cc0dcdaf2af841e8eba2745a16e12e4b4fdd26fb92e601d\"\n",
@@ -10905,6 +12051,43 @@
       ],
       "path": "scripts/core-contract-costs.json",
       "previousSha256": "6b9dbdcbf5ae7628d97b3f8d06bcfa7d08d772a76c9fd4f61021efb3cfb759d0"
+    },
+    {
+      "currentSha256": "e66d3c1fb762b844cdaa4dda343d7bb68a1d7984f82a2067ee5469aea28f1fa2",
+      "edits": [
+        {
+          "current": "  echo \"Usage: $0 <kotlin-compiler|wasmtime-c-api|wasmtime-v51-c-api> <destination>\" >&2\n",
+          "previous": "  echo \"Usage: $0 <kotlin-compiler|wasmtime-c-api> <destination>\" >&2\n",
+          "start": 49
+        },
+        {
+          "current": "  wasmtime-v51-c-api)\n    primary_url=https://github.com/bytecodealliance/wasmtime/releases/download/v51.0.0/wasmtime-v51.0.0-x86_64-linux-c-api.tar.xz\n    api_url=https://api.github.com/repos/bytecodealliance/wasmtime/releases/assets/772509936\n    expected_sha256=515694e57d8b376f536280a7343a69b976e83d1ce6fb57bdb87c658b18b356d3\n    ;;\n",
+          "previous": "",
+          "start": 859
+        },
+        {
+          "current": "if [[ -z \"${LEAN_BRIDGE_RELEASE_PRIMARY_URL_OVERRIDE:-}${LEAN_BRIDGE_RELEASE_API_URL_OVERRIDE:-}\" ]]; then\n  case \"$asset_name\" in\n    kotlin-compiler) cache=${LEAN_BRIDGE_KOTLIN_ARCHIVE:-} ;;\n    wasmtime-c-api) cache=${LEAN_BRIDGE_WASMTIME_ARCHIVE:-} ;;\n  esac\n  # The provisioning step writes the archive to the cache path itself.\n  # Later consumers verify a private copy before unpacking it.\n  if [[ -z \"$cache\" && -f \"$destination\" && ! -L \"$destination\" ]] &&\n      printf '%s  %s\\n' \"$expected_sha256\" \"$destination\" | sha256sum --check --status; then\n    exit 0\n  fi\n",
+          "previous": "if [[ \"$asset_name\" == kotlin-compiler && -z \"${LEAN_BRIDGE_RELEASE_PRIMARY_URL_OVERRIDE:-}${LEAN_BRIDGE_RELEASE_API_URL_OVERRIDE:-}\" ]]; then\n  cache=${LEAN_BRIDGE_KOTLIN_ARCHIVE:-}\n",
+          "start": 1844
+        },
+        {
+          "current": "if [[ -n \"$cache\" && -f \"$cache\" && ! -L \"$cache\" ]]; then\n",
+          "previous": "if [[ -n \"$cache\" && -f \"$cache\" ]]; then\n",
+          "start": 2423
+        },
+        {
+          "current": "  if printf '%s  %s\\n' \"$expected_sha256\" \"$partial\" | sha256sum --check; then\n    mv -f -- \"$partial\" \"$destination\"\n    exit 0\n  fi\n  echo \"Ignoring unverified cached $asset_name archive\" >&2\n",
+          "previous": "  printf '%s  %s\\n' \"$expected_sha256\" \"$partial\" | sha256sum --check\n  mv -f -- \"$partial\" \"$destination\"\n  exit 0\n",
+          "start": 2510
+        },
+        {
+          "current": "  if [[ -n \"$cache\" && \"$cache\" != \"$destination\" ]]; then\n    cp --remove-destination -- \"$partial\" \"$cache\" || return 1\n",
+          "previous": "  if [[ -n \"$cache\" ]]; then\n    cp -- \"$partial\" \"$cache\" || return 1\n",
+          "start": 3264
+        }
+      ],
+      "path": "scripts/download-pinned-release-asset.sh",
+      "previousSha256": "bfe034805ef9f4903edee6b17f658491ca7e0c386640e3c65ffadda3db902e9d"
     },
     {
       "currentSha256": "e9f132044036a8a483035c5b6d2ddd3b4c4f54ff1a77dc120e0a273c5deb4986",
@@ -13009,17 +14192,27 @@
       "previousSha256": "7ed8926c33eaf1910c657c4a27c62958bb451bd13e096f442f58c20a9ac7f526"
     },
     {
-      "currentSha256": "08203af58d4e402e008f6bf2e3be13c2786cef0c6de24e454630578d522dd40d",
+      "currentSha256": "08706030eeeb51b58d8966d51ccff5140966b6f3b02d1085113c756140883a7a",
       "edits": [
+        {
+          "current": "import \"./helpers/ci-provisioning-tests.mjs\";\n",
+          "previous": "",
+          "start": 391
+        },
         {
           "current": "\t, \"/containers/\", \"/demos/\"\n\t, \"/integrations/guarantees/consumers/intervals.binding-ir.json\"\n\t, \"/nix/\", \"/notices/\", \"/patches/\"\n",
           "previous": "\t, \"/containers/\", \"/demos/\", \"/nix/\", \"/notices/\", \"/patches/\"\n",
-          "start": 6894
+          "start": 6940
+        },
+        {
+          "current": "\t\tif([\"combined-native-projection\", \"reviewed-fin-wasm-entry\"].includes(name))\n\t\t\tassert.match(job, /^ {4}needs: \\[type-surface-authentication, projection-runtime\\]$/mu, name);\n\t\telse assert.match(job, /^ {4}needs: type-surface-authentication$/mu, name);\n",
+          "previous": "\t\tassert.match(job, /^ {4}needs: type-surface-authentication$/mu, name);\n",
+          "start": 9710
         },
         {
           "current": "\t\t// Each wheel must use the selected interpreter. An isolated engine would\n\t\t// use its own Python for both runs and overwrite the first ABI's evidence.\n\t\tconst python = jobs.get(\"native-consumers\")\n\t\t\t.split(\"        id: python_host_imports\\n\")[1].split(\"\\n      - name:\")[0];\n\t\tassert.match(python, /^ {10}LEAN_BRIDGE_BUILD_BACKEND: host$/mu);\n\t\tassert.match(python, /^ {10}LEAN_BRIDGE_REQUIRE_DECLARED_BACKEND: \"1\"$/mu);\n\t\tassert.ok(python.includes('for interpreter in \"$HOST_PYTHON_311\" \"$HOST_PYTHON_312\"'));\n\t\tassert.ok(python.includes('LEAN_BRIDGE_HOST_PYTHON=\"$interpreter\"'));\n",
           "previous": "",
-          "start": 10579
+          "start": 10807
         }
       ],
       "path": "tests/docker-consumer-ci.test.mjs",
@@ -13919,6 +15112,18 @@
       "previousSha256": "026bfda2bca71823759a1b50282464fc6ca74a436a6377e6c2e74087cd3eb364"
     },
     {
+      "currentSha256": "f71d21e61f4dbb3d8afb3489014e274d0063753add690fa746b247bddb7684dc",
+      "edits": [
+        {
+          "current": "\tassert.equal(step(names[5]), `        uses: ./.github/actions/temurin\n",
+          "previous": "\tassert.equal(step(names[5]), `        uses: actions/setup-java@v4\n",
+          "start": 2936
+        }
+      ],
+      "path": "tests/helpers/checked-record-value-index-jvm-ci-workflow.mjs",
+      "previousSha256": "95cf10f9215e2b245cee1afbc9e2cf1abc5d26bf2eacf0fda02eae2f76c31078"
+    },
+    {
       "currentSha256": "8f25e0034abbebd7fd43bf18f5832795e2cb5d2c44826c5cbb0461da5618c6a3",
       "edits": [
         {
@@ -14014,6 +15219,18 @@
       "previousSha256": "8c481609ba609b05d2168016d9b22b68ee1b3e9390c46387e2c78b18b2a91f4b"
     },
     {
+      "currentSha256": "5a8dfb19cb9e09d53d2cbc07288a9613e265279bf744f5f9e0ec8476b0c8dcee",
+      "edits": [
+        {
+          "current": "\t\"nix-cache\"\n\t, \"node-consumers\"\n\t, \"projection-runtime\"\n\t, \"combined-native-projection\"\n\t, \"reviewed-fin-wasm-entry\", \"browser-consumer\"\n",
+          "previous": "\t\"nix-cache\", \"node-consumers\", \"reviewed-fin-wasm-entry\", \"browser-consumer\"\n",
+          "start": 306
+        }
+      ],
+      "path": "tests/helpers/consumer-matrix-live-topology.mjs",
+      "previousSha256": "634ec4398ec1771acb4474067600c9f9b25acd858717858ddbbb949ab260bd6f"
+    },
+    {
       "currentSha256": "02660fdde20db5907c9907b3f3825993248c63f1af2e21ccb14298dfc092d7c9",
       "edits": [
         {
@@ -14080,6 +15297,18 @@
       ],
       "path": "tests/helpers/dependent-checked-record-jvm-caller-tests.mjs",
       "previousSha256": "ae7cff49e8f0e2932fd53d919dc4b96534eb4474bffc22c0b7657258e709c8c9"
+    },
+    {
+      "currentSha256": "60c0f7c20aad40ca5ee7717fdd3ae5d82a6682e2ad0ef02c2cfacb2125565c30",
+      "edits": [
+        {
+          "current": "\tassert.equal(step(names[5]), `        uses: ./.github/actions/temurin\n",
+          "previous": "\tassert.equal(step(names[5]), `        uses: actions/setup-java@v4\n",
+          "start": 3123
+        }
+      ],
+      "path": "tests/helpers/dependent-checked-record-jvm-ci-workflow.mjs",
+      "previousSha256": "4753826f7918b85831509ec7d57318e5e5f28faca6bd169abebb89940bcdeb29"
     },
     {
       "currentSha256": "3d03f3890a47ecc822c7529d0d4325094fd904cb917b22f8a77ba6fc95eaaf61",
@@ -14555,6 +15784,18 @@
       "previousSha256": "d13b3beaec4f546bb579d6c1179aceb6a12f36f5ca1e79ff1c128152f65eb253"
     },
     {
+      "currentSha256": "1c13f87ba33ad93547f3a761ea1ce2ef99a8a546239b7f57fb350ba29b845527",
+      "edits": [
+        {
+          "current": "\tassert.equal(step(names[5]), \"        uses: ./.github/actions/temurin\\n        with:\\n          distribution: temurin\\n          java-version: '22.0.2'\\n\");\n",
+          "previous": "\tassert.equal(step(names[5]), \"        uses: actions/setup-java@v4\\n        with:\\n          distribution: temurin\\n          java-version: '22.0.2'\\n\");\n",
+          "start": 3731
+        }
+      ],
+      "path": "tests/helpers/inherited-checked-record-jvm-ci-workflow.mjs",
+      "previousSha256": "69cb94c91087ee1bb2ce983f33fdd4362b8793d28e97899301d034abb1f8f505"
+    },
+    {
       "currentSha256": "22dbf77f1d9c8ab494fed4cd90754ccc958d7193fcd6a4b0620d0b5e87d7813e",
       "edits": [
         {
@@ -14902,6 +16143,18 @@
       "previousSha256": "bb7c127a5dca823823df763d717f2d1e6a270e0e1c98b1362a5183158aa2139f"
     },
     {
+      "currentSha256": "674e7d1ca577518867fed56ed37080c6d69abb0b6c175b3d78bc8c022a1b734b",
+      "edits": [
+        {
+          "current": "\tassert.equal(step(names[5]), \"        uses: ./.github/actions/temurin\\n        with:\\n          distribution: temurin\\n          java-version: '22.0.2'\\n\");\n",
+          "previous": "\tassert.equal(step(names[5]), \"        uses: actions/setup-java@v4\\n        with:\\n          distribution: temurin\\n          java-version: '22.0.2'\\n\");\n",
+          "start": 3655
+        }
+      ],
+      "path": "tests/helpers/nested-checked-record-jvm-ci-workflow.mjs",
+      "previousSha256": "3293d008cf224fcd595f79dfdd44211bfe2301f7bc74f9e54b43832446cd2945"
+    },
+    {
       "currentSha256": "85c92dcd25c43980aa902923169f2d3dbfa96d8d7f82c0ffe7f5697162932002",
       "edits": [
         {
@@ -15075,6 +16328,18 @@
       "previousSha256": "9b1a3c81a2e9d4171277a48440d8607d5ada1958b3a2ad971119e490009f1121"
     },
     {
+      "currentSha256": "1770523e0d261830cf27c7052d3ad42de22c051927ce56904ab90903e28e48c0",
+      "edits": [
+        {
+          "current": "\tassert.equal(step(names[5]), \"        uses: ./.github/actions/temurin\\n        with:\\n          distribution: temurin\\n          java-version: '22.0.2'\\n\");\n",
+          "previous": "\tassert.equal(step(names[5]), \"        uses: actions/setup-java@v4\\n        with:\\n          distribution: temurin\\n          java-version: '22.0.2'\\n\");\n",
+          "start": 3704
+        }
+      ],
+      "path": "tests/helpers/nominal-primitive-subtype-jvm-ci-workflow.mjs",
+      "previousSha256": "9e31f309fd4664157c5b0635be8d2a4efaf75b5494c9164d180ebc2b6b07b272"
+    },
+    {
       "currentSha256": "7974386afb98b5e0ce37e8e7dc2bd043e64fa226ba1efb786ffdf3e6804d197f",
       "edits": [
         {
@@ -15241,6 +16506,65 @@
       ],
       "path": "tests/helpers/nominal-subtype-browser-tests.mjs",
       "previousSha256": "7a310d4cb89f175eb4566bcf103944cab171174140b802b1a9487ce775a025de"
+    },
+    {
+      "currentSha256": "ee9af74330a52c4f6294491e5a454604ef96102967117c2081e33075ec285839",
+      "edits": [
+        {
+          "current": "import { nominalSdk, nominalChecks, enableNominalSubtypeDotnetWorkflow, disableNominalSubtypeDotnetWorkflow, assertNominalSubtypeDotnetWorkflow } from \"./nominal-subtype-dotnet-ci-workflow.mjs\";\n",
+          "previous": "import { nominalSubtypeDotnetCiBlock, enableNominalSubtypeDotnetWorkflow, disableNominalSubtypeDotnetWorkflow, assertNominalSubtypeDotnetWorkflow } from \"./nominal-subtype-dotnet-ci-workflow.mjs\";\n",
+          "start": 265
+        },
+        {
+          "current": "\tconst source = await readFile(path, \"utf8\"), block = nominalChecks;\n",
+          "previous": "\tconst source = await readFile(path, \"utf8\"), block = nominalSubtypeDotnetCiBlock;\n",
+          "start": 1974
+        },
+        {
+          "current": "\t\t[nominalSdk, \"\"]\n\t\t, [block, \"\"]\n",
+          "previous": "\t\t[block, \"\"]\n",
+          "start": 2067
+        },
+        {
+          "current": "\t\t, [nominalSdk, nominalSdk.replace(\"DOTNET_INSTALL_DIR:\", \"IGNORED_INSTALL_DIR:\")]\n\t\t, [nominalSdk, nominalSdk.replace(\"${{ runner.temp }}/lean-bridge-nominal-dotnet-8.0.424\", \"/usr/share/dotnet\")]\n",
+          "previous": "\t\t, [block, block.replace(\"DOTNET_INSTALL_DIR:\", \"IGNORED_INSTALL_DIR:\")]\n\t\t, [block, block.replace(\"${{ runner.temp }}/lean-bridge-nominal-dotnet-8.0.424\", \"/usr/share/dotnet\")]\n",
+          "start": 3218
+        }
+      ],
+      "path": "tests/helpers/nominal-subtype-dotnet-ci-workflow-tests.mjs",
+      "previousSha256": "c6134d59d714c66824375fd3e7ddba9036e9b305d4532c85f97eb57441266afc"
+    },
+    {
+      "currentSha256": "b66f8ee3764ba787eabf4eef842b015ab181db3c65af83fe01462832c2064c74",
+      "edits": [
+        {
+          "current": "export const nominalSdk = `      - name: Install the isolated nominal C# SDK\n",
+          "previous": "export const nominalSubtypeDotnetCiBlock = `      - name: Install the isolated nominal C# SDK\n",
+          "start": 141
+        },
+        {
+          "current": "`;\nexport const nominalChecks = `      - name: Require nominal C# packages on the pinned SDK\n",
+          "previous": "      - name: Require nominal C# packages on the pinned SDK\n",
+          "start": 471
+        },
+        {
+          "current": "// The historical producer installed and exercised its SDK in adjacent steps.\nconst nominalSubtypeDotnetCiBlock = nominalSdk + nominalChecks;\n",
+          "previous": "",
+          "start": 1246
+        },
+        {
+          "current": "\tassert.equal(source.split(nominalSdk).length, 2);\n\tassert.equal(source.split(nominalChecks + anchor).length, 2);\n\tconst position = source.indexOf(nominalChecks);\n",
+          "previous": "\tassert.equal(enableNominalSubtypeDotnetWorkflow(disableNominalSubtypeDotnetWorkflow(source)), source);\n\tconst position = source.indexOf(nominalSubtypeDotnetCiBlock);\n",
+          "start": 2434
+        },
+        {
+          "current": "\tassert.ok(body.includes(nominalSdk));\n\tassert.ok(body.indexOf(nominalSdk) < body.indexOf(\"        run: npm run test:consumer:managed\\n\"));\n\tassert.ok(body.indexOf(previous) < body.indexOf(nominalChecks));\n",
+          "previous": "\tassert.ok(body.indexOf(previous) < body.indexOf(nominalSubtypeDotnetCiBlock));\n",
+          "start": 3376
+        }
+      ],
+      "path": "tests/helpers/nominal-subtype-dotnet-ci-workflow.mjs",
+      "previousSha256": "643fbca25b4283e650282c76b5d53f70ea3d0d3fa8ba3758a1fc2c5c93324709"
     },
     {
       "currentSha256": "35a59b0664185d08a877a919a8babf30f58c1a9e03d3b018f41674bbb2b71278",
@@ -17075,6 +18399,18 @@
       "previousSha256": "450c459fdbc512e84e4afb062c8c31ef65626bb23baac758a35155c3a88798ef"
     },
     {
+      "currentSha256": "bcbfb3787da4e8a513430dcf5e02459f2c94902fb6fbdc19bcd7796863f93eb2",
+      "edits": [
+        {
+          "current": "\t\"combined-native-projection\", \"host-null-systems\", \"owned-wit-receivers\"\n",
+          "previous": "\t\"node-consumers\", \"host-null-systems\", \"owned-wit-receivers\"\n",
+          "start": 3736
+        }
+      ],
+      "path": "tests/helpers/wasmtime-capi-bootstrap.mjs",
+      "previousSha256": "2f6c41731a3c2ceaf558f2f58ef6bddc639e1ae2dae3c12286d549324cba73f9"
+    },
+    {
       "currentSha256": "5e11732fad7d55deef3bb55641b153efb1db01fac36b402ea92320cbda77807c",
       "edits": [
         {
@@ -17102,6 +18438,18 @@
       ],
       "path": "tests/helpers/zero-payload-checked-record-jvm-caller-tests.mjs",
       "previousSha256": "4e30c9255b60c679c853c425200b7d06ecbdfbfb8ecd1b73fc441a8872e636f4"
+    },
+    {
+      "currentSha256": "58c875ba8391fd60bbde24b3c1961b2a4d497a682b47ed876e9628ebb9d4ccac",
+      "edits": [
+        {
+          "current": "\tassert.equal(step(names[5]), `        uses: ./.github/actions/temurin\n",
+          "previous": "\tassert.equal(step(names[5]), `        uses: actions/setup-java@v4\n",
+          "start": 2930
+        }
+      ],
+      "path": "tests/helpers/zero-payload-checked-record-jvm-ci-workflow.mjs",
+      "previousSha256": "bc368da7462c590796c25d48b1066730f51f58b39fbc08c4b2ed010b18aae6df"
     },
     {
       "currentSha256": "24333c05fc39ad782b39a4ed2065843d15b9c1770f2db893c2c562c5c9ba0fa8",
@@ -17336,37 +18684,57 @@
       "previousSha256": "06f92a7d499c1dc455db27b611f52f7b78bf361df980c366cf876600d5efa9c1"
     },
     {
-      "currentSha256": "0afa548bf005746416577b26a0aadc2ad65080027a8dea5068d4218fc2dcb119",
+      "currentSha256": "ae7baa8e52a68633e84fdb83be24f09cff90f5ce959f163613922d9aa5af86c1",
       "edits": [
+        {
+          "current": "\tconst steps = workflow.split(\"\\n  node-consumers:\\n\")[1].split(/^ {2}[\\w-]+:\\n/mu)[0].split(\"\\n      - name: \");\n",
+          "previous": "\tconst steps = workflow.split(\"\\n  node-consumers:\\n\")[1].split(\"\\n  reviewed-fin-wasm-entry:\\n\")[0].split(\"\\n      - name: \");\n",
+          "start": 3229
+        },
+        {
+          "current": "\tconst projection = workflow.split(\"\\n  combined-native-projection:\\n\")[1].split(/^ {2}[\\w-]+:\\n/mu)[0];\n\tassert.match(projection, /node --test tests\\/multi-profile-project\\.test\\.mjs/u);\n\tassert.doesNotMatch(projection, /^ {4}(?:if|continue-on-error):|^ {8}continue-on-error:/mu);\n\tassert.match(projection, /^ {4}needs: \\[type-surface-authentication, projection-runtime\\]$/mu);\n\tassert.doesNotMatch(steps.join(\"\\n\"), /actions\\/temurin|setup-dotnet|setup-ruby|multi-profile-project/u);\n",
+          "previous": "\tassert.match(step(\"Build one captured API for npm,\"), /node --test tests\\/multi-profile-project\\.test\\.mjs/u);\n",
+          "start": 3566
+        },
+        {
+          "current": "",
+          "previous": "\t\t, [\"Install the disposable npm registry\", \"cli_archive\"]\n\t\t, [\"Publish through the installed CLI\", \"registry_tools\"]\n",
+          "start": 4488
+        },
+        {
+          "current": "\tassert.ok(steps.indexOf(step(\"Install the disposable npm registry\"))\n\t\t< steps.findIndex(text => text.startsWith(\"Package and execute clean Node consumers\")));\n\tassert.ok(step(\"Publish through the installed CLI\").includes(\n\t\t\"        if: ${{ !cancelled() && steps.cli_archive.outcome == 'success' && steps.registry_tools.outcome == 'success' }}\\n\"));\n",
+          "previous": "",
+          "start": 4620
+        },
         {
           "current": "test(\"an isolated combined build hands its native members to the supplied native builder\", async t => {\n\tconst directory = await mkdtemp(join(tmpdir(), \"lean-bridge-multi-native-builder-\"));\n\tt.after(() => rm(directory, { recursive: true, force: true }));\n\tconst root = join(directory, \"project\"), runtime = join(directory, \"runtime\");\n\tawait cp(\"tests/fixtures/documentation/lean-author\", root, { recursive: true });\n\tawait saveLakeFile(runtime, \"main.mjs\", \"\"); await saveLakeFile(runtime, \"main.wasm\", \"\");\n\tconst before = await lakeInputState(root);\n\tconst nativeCalls = [];\n\t// The host compiler is missing, so only the supplied builder can produce the native profile.\n\tawait assert.rejects(() => buildMultiProfileProject({\n\t\tprojectRoot: root, engineRoot\n\t\t, outputRoot: join(directory, \"release\")\n\t\t, nativeTargets: [\"pypi\", \"cpan\"]\n\t\t, environment: { ...environment, LEAN_BRIDGE_RUNTIME_ROOT: runtime, LEAN_BRIDGE_LEAN_PREFIX: join(directory, \"missing-compiler\") }\n\t\t, buildWasm: async options => { await saveLakeFile(options.outputRoot, \"incomplete\", \"not a valid build\"); }\n\t\t, buildNative: async options => {\n\t\t\tnativeCalls.push(options);\n\t\t\tthrow Object.assign(new Error(\"native engine stopped by the test\"), { code: \"test-stop\" });\n\t\t}\n\t}), { code: \"test-stop\" });\n\tassert.equal(nativeCalls.length, 1);\n\tassert.deepEqual(nativeCalls[0].targets, [\"pypi\", \"cpan\"]);\n\tassert.match(nativeCalls[0].outputRoot, /\\.lean-bridge-multi-profile-[^/]+\\/profiles\\/native$/u);\n\tassert.deepEqual((await readdir(directory)).sort(), [\"project\", \"runtime\"], \"the staging is removed\");\n\tassert.deepEqual(await lakeInputState(root), before);\n});\n\n",
           "previous": "",
-          "start": 10399
+          "start": 10992
         },
         {
           "current": "// Check the selected flake output independently of the request. The injected\n// transport uses this job's tools, so it must supply the same native profile.\nconst combinedProfile = (output, kind) => {\n\tif(output === \"component-build-engine\")\n\t{\n\t\tassert.ok([\"lean-bridge-engine-execution\", \"lean-bridge-npm-pack\"].includes(kind));\n\t\treturn null;\n\t}\n\tassert.equal(kind, \"lean-bridge-native-build-request\");\n\tassert.ok([\"native-build-engine\", \"native-build-engine-full\"].includes(output), `Unexpected engine output ${output}`);\n\treturn output === \"native-build-engine\" ? \"base\" : \"full\";\n};\n\ntest(\"combined builds keep component and native requests on their own engines\", () => {\n\tconst wasm = \"lean-bridge-engine-execution\", native = \"lean-bridge-native-build-request\";\n\tassert.equal(combinedProfile(\"component-build-engine\", wasm), null);\n\tassert.equal(combinedProfile(\"native-build-engine\", native), \"base\");\n\tassert.equal(combinedProfile(\"native-build-engine-full\", native), \"full\");\n\tassert.throws(() => combinedProfile(\"component-build-engine\", native), assert.AssertionError);\n\tassert.throws(() => combinedProfile(\"native-build-engine-full\", wasm), assert.AssertionError);\n\tassert.throws(() => combinedProfile(\"unknown\", native), /Unexpected engine output/u);\n});\n\n",
           "previous": "",
-          "start": 14085
+          "start": 14678
         },
         {
           "current": "\t\tconst engineCalls = [];\n",
           "previous": "\t\tlet wasmCalls = 0, nativeCalls = 0;\n",
-          "start": 17134
+          "start": 17727
         },
         {
           "current": "\t\t\tconst output = command.args[command.args.indexOf(\"--\") - 1].split(\"#\").at(-1);\n\t\t\tconst { kind } = await json(arg(\"--request\"));\n\t\t\tconst profile = combinedProfile(output, kind);\n\t\t\tengineCalls.push(kind === \"lean-bridge-npm-pack\" ? \"npm-pack\" : output);\n\t\t\tif(profile !== null)\n\t\t\t\treturn processBuildRunner.capture({\n\t\t\t\t\tcommand: process.execPath\n\t\t\t\t\t, args: [join(engineRoot, \"scripts/run-perl-engine.mjs\"), ...command.args.slice(command.args.indexOf(\"--\") + 1)]\n\t\t\t\t\t, cwd: engineRoot\n\t\t\t\t\t, env: { ...environment, LEAN_BRIDGE_NATIVE_ENGINE_PROFILE: profile }\n\t\t\t\t\t, timeoutMs: command.timeoutMs\n\t\t\t\t});\n",
           "previous": "\t\t\twasmCalls++;\n",
-          "start": 17525
+          "start": 18118
         },
         {
           "current": "\t\t})\n",
           "previous": "\t\t\t, onProgress: event => { if(event.message === \"Compiling checked native Lean exports\") nativeCalls++; } })\n",
-          "start": 18952
+          "start": 19545
         },
         {
           "current": "\t\tassert.deepEqual(engineCalls.sort(), [\"component-build-engine\", variant === \"shop\" ? \"native-build-engine-full\" : \"native-build-engine\", \"npm-pack\"]);\n",
           "previous": "\t\tassert.equal(wasmCalls, 1); assert.equal(nativeCalls, 1);\n",
-          "start": 19077
+          "start": 19670
         }
       ],
       "path": "tests/multi-profile-project.test.mjs",
@@ -18243,6 +19611,28 @@
       ],
       "path": "tests/package-set-receipt.test.mjs",
       "previousSha256": "f7102c627139a79f8e5efb1a35c306ace2c4808607bfd3976ab9418845143375"
+    },
+    {
+      "currentSha256": "00c9f1b4117075dee186aac99321f2288155ab361940f1a77b22cff2dd2281b2",
+      "edits": [
+        {
+          "current": "  ).length - 1, 41);\n",
+          "previous": "  ).length - 1, 17);\n",
+          "start": 14440
+        },
+        {
+          "current": "  ).length - 1, 30);\n  assert.equal(workflows.split(\n    \"bash ../verifier/scripts/download-pinned-release-asset.sh wasmtime-v51-c-api\"\n  ).length - 1, 3);\n",
+          "previous": "  ).length - 1, 18);\n",
+          "start": 14560
+        },
+        {
+          "current": "    , \"https://github.com/bytecodealliance/wasmtime/releases/download/v51.0.0/wasmtime-v51.0.0-x86_64-linux-c-api.tar.xz\"\n    , \"https://api.github.com/repos/bytecodealliance/wasmtime/releases/assets/772509936\"\n    , \"515694e57d8b376f536280a7343a69b976e83d1ce6fb57bdb87c658b18b356d3\"\n",
+          "previous": "",
+          "start": 15267
+        }
+      ],
+      "path": "tests/performance-ci-report.test.mjs",
+      "previousSha256": "7615e79b0c4accb2fc848bfefc3f00afd864bb87772d840f7efc3f72a917ef13"
     },
     {
       "currentSha256": "1ff014ab95313266a9820ab4e1aa7c9ad9032c7711ce0ac7003530451497f76f",
