@@ -223,7 +223,7 @@ const runSdkConsumer = async (install, root, moduleName, source, cpp = false) =>
 const combinedProfile = (output, kind) => {
 	if(output === "component-build-engine")
 	{
-		assert.equal(kind, "lean-bridge-engine-execution");
+		assert.ok(["lean-bridge-engine-execution", "lean-bridge-npm-pack"].includes(kind));
 		return null;
 	}
 	assert.equal(kind, "lean-bridge-native-build-request");
@@ -268,8 +268,9 @@ for(const variant of ["shop", "telemetry"]) test(`combined ${variant} packages a
 			assert.ok(command.args.includes("--request"));
 			const arg = flag => command.args[command.args.indexOf(flag) + 1];
 			const output = command.args[command.args.indexOf("--") - 1].split("#").at(-1);
-			const profile = combinedProfile(output, (await json(arg("--request"))).kind);
-			engineCalls.push(output);
+			const { kind } = await json(arg("--request"));
+			const profile = combinedProfile(output, kind);
+			engineCalls.push(kind === "lean-bridge-npm-pack" ? "npm-pack" : output);
 			if(profile !== null)
 				return processBuildRunner.capture({
 					command: process.execPath
@@ -290,7 +291,7 @@ for(const variant of ["shop", "telemetry"]) test(`combined ${variant} packages a
 			, targets: [...(index ? ["cpan", "npm"] : ["npm", "perl"]), ...nativeTargets.slice(1)]
 		})
 			.catch(error => { throw new Error(`${error.message}\n${JSON.stringify(error.details ?? {})}`, { cause: error }); });
-		assert.deepEqual(engineCalls.sort(), ["component-build-engine", variant === "shop" ? "native-build-engine-full" : "native-build-engine"]);
+		assert.deepEqual(engineCalls.sort(), ["component-build-engine", variant === "shop" ? "native-build-engine-full" : "native-build-engine", "npm-pack"]);
 		assert.deepEqual(result.targets, ["npm", ...nativeTargets]);
 		builds.push(result);
 	}

@@ -18,6 +18,7 @@ import { verifyLakeSnapshotProject } from "../src/build/lake-dependency-snapshot
 import { buildComponentNpmPackages } from "../src/release/component-npm-package.mjs";
 import { verifyComponentPackageReceipt } from "../src/release/component-package-receipt.mjs";
 import { runComponentReproducibilityGate } from "../src/release/component-reproducibility-gate.mjs";
+import { npmEngineRunner } from "./helpers/npm-packaging.mjs";
 import { verifyPublishManifest } from "../src/release/publish-manifest.mjs";
 import { assertJsonSchema } from "./helpers/json-schema.mjs";
 import { lakeGit, lakeInputState, saveLakeFile } from "./helpers/lake-workspace.mjs";
@@ -441,6 +442,7 @@ if(word !== 4294967295 || text !== "Lean λ 🙂" || natural !== 2n ** 100n || c
 	await lakeGit(root, "add", ".");
 	await lakeGit(root, "commit", "--quiet", "-m", "Finite specialization source");
 	const result = await runComponentReproducibilityGate({ projectRoot: root
+		, runner: npmEngineRunner
 		, outputRoot: join(directory, "publication"), engineRoot
 		, targets: ["npm"], environment
 		, build: options => buildCanonicalProject({ ...options, runner: transport() }) });
@@ -489,6 +491,7 @@ test("an unlocked publication dry run rebuilds clean clones and verifies the han
 	await lakeGit(root, "commit", "--quiet", "-m", "Unlocked release candidate");
 	const before = await lakeInputState(root);
 	const result = await runComponentReproducibilityGate({ projectRoot: root
+		, runner: npmEngineRunner
 		, outputRoot: join(directory, "gate")
 		, engineRoot, targets: ["npm"], environment
 		, build: options => {

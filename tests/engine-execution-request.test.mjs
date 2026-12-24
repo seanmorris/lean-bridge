@@ -13,6 +13,8 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import { syncBuiltinESMExports } from "node:module";
 import fs from "node:fs/promises";
 import { assembleComponentNpmRuntime } from "../src/release/component-npm-package.mjs";
+import { executeComponentEngineRequest } from "../src/build/component-engine.mjs";
+import { canonicalJson } from "../src/capsule/node.mjs";
 import test from "node:test";
 import { collectModuleClosure } from "./helpers/module-closure.mjs";
 import "./helpers/component-engine-closure-history-tests.mjs";
@@ -26,6 +28,7 @@ import {
 	createEngineExecutionRequest,
 	engineIdentityFiles,
 	identifyBuildEngine,
+	npmPackRequest,
 	EngineExecutionRequestError,
 	readVerifiedEngineExecutionRequest,
 	validateEngineExecutionRequest,
@@ -41,6 +44,33 @@ const prepare = async ({ projectRoot, scratch }) => {
 	await writeComponentCompilationInputs({ projectRoot, outputRoot: inputRoot, analysis, componentPlan, compilerAdapters });
 	return { componentPlan, compilationPlan, inputRoot };
 };
+
+test("npm packing rejects changed inputs and undeclared runtime files before writing any archives", async t => {
+	const scratch = await mkdtemp(join(tmpdir(), "lean-bridge-pack-request-"));
+	t.after(() => rm(scratch, { recursive: true, force: true }));
+	const engineRoot = process.cwd();
+	const inputRoot = join(scratch, "input"), runtime = join(scratch, "runtime");
+	const requestPath = join(scratch, "npm-pack-request.json"), outputRoot = join(scratch, "output");
+	await mkdir(inputRoot);
+	await mkdir(runtime);
+	await writeFile(join(inputRoot, "component"), "first");
+	await writeFile(join(runtime, "main.mjs"), "module");
+	await writeFile(join(runtime, "main.wasm"), "binary");
+	const request = await npmPackRequest("owned", engineRoot, inputRoot, runtime);
+	await writeFile(requestPath, canonicalJson(request));
+	const reject = async () => {
+		await assert.rejects(executeComponentEngineRequest({ engineRoot, requestPath, inputRoot, outputRoot }), { code: "invalid-npm-pack-request" });
+		await assert.rejects(readFile(outputRoot), { code: "ENOENT" });
+	};
+	await writeFile(join(inputRoot, "component"), "second");
+	await reject();
+	await writeFile(join(inputRoot, "component"), "first");
+	await writeFile(join(runtime, "main.wasm"), "changed");
+	await reject();
+	await writeFile(join(runtime, "main.wasm"), "binary");
+	await writeFile(join(runtime, "extra"), "unauthorized");
+	await reject();
+});
 
 test("the Nix component engine source boundary closes the executable module graph", async t => {
   const boundary = JSON.parse(await readFile("nix/component-engine-source-boundary.json", "utf8"));

@@ -73,7 +73,9 @@ test(`${reviewed ? "Reviewed" : "Ordinary"} PHP-Wasm combines atomically with ei
 			assert.ok(command.args.includes("--request"));
 			const arg = flag => command.args[command.args.indexOf(flag) + 1];
 			const output = command.args.find(value => value.includes("#")).split("#").at(-1);
-			engineCalls.push(output);
+			const packing = JSON.parse(await readFile(arg("--request"), "utf8")).kind === "lean-bridge-npm-pack";
+			if(packing) assert.equal(output, "component-build-engine");
+			engineCalls.push(packing ? "npm-pack" : output);
 			const request = ["--request", arg("--request"), "--component", arg("--component"), "--output", arg("--output"), "--engine", arg("--engine")];
 			if(output === "component-build-engine")
 			{
@@ -99,7 +101,8 @@ test(`${reviewed ? "Reviewed" : "Ordinary"} PHP-Wasm combines atomically with ei
 		assert.equal(calls("component-build-engine"), Number(targets.includes("npm")));
 		assert.equal(calls("native-build-engine-managed"), Number(targets.includes("php-native")));
 		assert.equal(calls("php-wasm-build-engine"), 1);
-		assert.equal(engineCalls.length, targets.length, "one engine run per member");
+		assert.equal(calls("npm-pack"), Number(targets.includes("npm")));
+		assert.equal(engineCalls.length, targets.length + calls("npm-pack"), "one compilation per member and one packing call for npm");
 		// Each member keeps the transport its engine ran through, and the set carries the compiler
 		// inputs its PHP-Wasm member used, so the reproducibility gate has both to compare.
 		assert.equal(built.builder.run.transport, "nix");

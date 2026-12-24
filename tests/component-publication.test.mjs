@@ -13,7 +13,7 @@ import test from "node:test";
 import { promisify } from "node:util";
 import { canonicalJson, sha256 } from "../src/capsule/node.mjs";
 import { buildCanonicalProject } from "../src/build/canonical-build.mjs";
-import { executeComponentEngineRequest } from "../src/build/component-engine.mjs";
+import { npmEngineRunner } from "./helpers/npm-packaging.mjs";
 import { runComponentReproducibilityGate } from "../src/release/component-reproducibility-gate.mjs";
 import { verifyPublishManifest } from "../src/release/publish-manifest.mjs";
 import { authorizePublication, createPublicationSignerPolicy, publicationSignerPolicySha256 } from "../src/release/publication-attestation.mjs";
@@ -27,23 +27,9 @@ import { verifyComponentPublication } from "../src/release/component-publication
 import { packageMetadataFixture } from "./helpers/package-metadata.mjs";
 
 const execute = promisify(execFile);
-const externalEngine = process.env.LEAN_BRIDGE_LAKE_ENGINE;
 const environment = { ...process.env, LEAN_BRIDGE_BUILD_BACKEND: "nix"
 	, LEAN_BRIDGE_RUNTIME_ROOT: resolve(process.env.LEAN_BRIDGE_LAKE_RUNTIME_ROOT ?? "build/lean-link-spike/lazy") };
-// CI uses the pinned Nix engine. Locally only its command transport is injected;
-// source capture, compiler-owned types, linking and publication remain real.
-const compileProject = options => buildCanonicalProject({
-	...options, engineRoot: process.cwd(), environment, targets: ["npm"]
-	, runner: { capture: async request => {
-		assert.equal(request.command, "nix");
-		if(request.args[0] === "--version") return { stdout: "nix (Nix) 2.24.11\n", stderr: "", code: 0 };
-		assert.ok(request.args.includes("run"));
-		const flag = name => request.args[request.args.indexOf(name) + 1];
-		if(externalEngine) await execute(resolve(externalEngine), ["--request", flag("--request"), "--component", flag("--component"), "--output", flag("--output"), "--backend", "native-nix"], { timeout: 180000, maxBuffer: 4 * 1024 * 1024 });
-		else await executeComponentEngineRequest({ requestPath: flag("--request"), inputRoot: flag("--component"), outputRoot: flag("--output"), engineRoot: process.cwd(), backend: "native-nix" });
-		return { stdout: "", stderr: "", code: 0 };
-	} }
-});
+const compileProject = options => buildCanonicalProject({ ...options, targets: ["npm"], runner: npmEngineRunner });
 
 // Recompute unsigned outer inventories so regressions exercise the source checks,
 // rather than stopping at an unchanged archive/report hash.
@@ -101,7 +87,7 @@ test("ordinary component evidence signs, publishes, resumes, and rejects byte or
 		, engineRoot: process.cwd()
 		, environment
 		, publication: { registry, tag: "next", access: "public", authMode: "token", signerPolicySha256: publicationSignerPolicySha256(policy) }
-		, build: compileProject
+		, build: compileProject, runner: npmEngineRunner
 	});
 	const verified = await verifyPublishManifest({ manifestPath: result.publishManifest });
 	assert.equal(verified.manifest.schemaVersion, 2);
@@ -263,7 +249,7 @@ for(const [label, path, license, contents, permitted, shared] of [
 	await execute("git", ["init", "--quiet"], { cwd: project });
 	await execute("git", ["add", "."], { cwd: project });
 	await execute("git", ["-c", "user.name=Test author", "-c", "user.email=test@example.invalid", "commit", "--quiet", "-m", "License fixture"], { cwd: project });
-	const run = () => runComponentReproducibilityGate({ projectRoot: project, outputRoot: join(root, "gate"), engineRoot: process.cwd(), environment, build: compileProject });
+	const run = () => runComponentReproducibilityGate({ projectRoot: project, outputRoot: join(root, "gate"), engineRoot: process.cwd(), environment, build: compileProject, runner: npmEngineRunner });
 	if(permitted)
 	{
 		const result = await run();

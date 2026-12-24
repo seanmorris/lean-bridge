@@ -30,7 +30,17 @@ for(const reviewed of [false, true]) test(`public ${reviewed ? "reviewed" : "ord
 		if(request.args[0] === "--version") return { stdout: "nix (Nix) 2.24.11", stderr: "", code: 0 };
 		const arg = key => request.args[request.args.indexOf(key) + 1];
 		const document = JSON.parse(await readFile(arg("--request"), "utf8"));
-		assert.equal(document.schemaVersion, 4); assert.equal(document.cache.policy, "refresh");
+		if(invocations.length === 0)
+		{
+			assert.equal(document.schemaVersion, 4);
+			assert.equal(document.cache.policy, "refresh");
+		}
+		else
+		{
+			assert.equal(document.kind, "lean-bridge-npm-pack");
+			assert.equal(document.profile, "owned");
+			assert.equal(document.engine, invocations[0].engine.identitySha256);
+		}
 		assert.ok(request.args.includes("--refresh"));
 		invocations.push(document);
 		await executeComponentEngineRequest({ requestPath: arg("--request")
@@ -50,7 +60,7 @@ for(const reviewed of [false, true]) test(`public ${reviewed ? "reviewed" : "ord
 			, LEAN_BRIDGE_JS_EMSDK: "/absent/author-emsdk"
 			, LEAN_BRIDGE_JS_INPUTS: "/absent/author-headers"
 			, LEAN_BRIDGE_RUNTIME_ROOT: resolve(process.env.LEAN_BRIDGE_OWNED_JS_WASM_PREPARED_ROOT ?? "build/lean-link-spike", "lazy") } });
-	assert.equal(invocations.length, 1); assert.equal(result.backend, "native-nix");
+	assert.equal(invocations.length, 2); assert.equal(result.backend, "native-nix");
 	assert.equal(result.engineRequest, "javascript-wasm/engine-execution-request.json");
 	assert.deepEqual(JSON.parse(await readFile(join(output, result.engineRequest), "utf8")), invocations[0]);
 	const report = JSON.parse(await readFile(join(output, result.engineReport), "utf8"));

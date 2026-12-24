@@ -404,7 +404,9 @@ By default, Lean Bridge uses Docker when its daemon is running. Otherwise, it us
 
 The first build still compiles part of the toolchain. An npm package with tasks took about 18 minutes on two cores. We’re testing whether downloading prebuilt tools can shorten that wait.
 
-We still need to rebuild the gallery’s packages in Docker or Nix. The host supplies the browser runtime separately. The gallery build now checks that the installed loader and Wasm match the files prepared for the current Lean version and patches. Before publishing, we’ll also compare the package names and signatures in the examples with the installed declarations.
+The first isolated gallery rebuild produced two versions of the shared runtime. Some components used the host’s Node to pack the same files that others packed with Nix. Isolated builds now pack both npm archives inside the engine. We’re checking that all 21 packages install offline with one runtime and that the examples match the installed declarations.
+
+The host still supplies the browser runtime. The [gallery build](../demos/packages.md#rebuild) checks that the installed loader and Wasm match the files prepared for the current Lean version and patches.
 
 ### Performance and cleanup
 

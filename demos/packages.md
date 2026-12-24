@@ -8,7 +8,9 @@ For HTTP previews on a LAN, browsers may omit Web Crypto. The gallery bundler su
 
 Use Node 22 and the repository's pinned toolchains from the checkout root. With a prepared browser SDK for the current patch set, skip the first two commands. Run `bash demos/prepare-runtime.sh` before rebuilding the packages.
 
-The gallery currently ships demonstration packages built with the local author SDK. The commands below use `host` for local testing. For the isolated rebuild, [select Docker or Nix](../docs/lean/setup.md#select-the-build-backend) instead. That choice controls how Lean Bridge compiles each component. The host still supplies the browser runtime.
+The commands below use `host` for local testing. For an isolated rebuild, [select Docker or Nix](../docs/lean/setup.md#select-the-build-backend) instead. The host supplies the prepared browser runtime. The selected engine compiles the components and packs both npm archives for each demo.
+
+Rebuild the whole gallery with the same backend. The runtime version includes the versions of Node, zlib, and ICU that packed the archive. Mixing host and engine handoffs can produce two different packages even when `main.mjs` and `main.wasm` match. If the bundler reports different runtime archives, compare their `runtime-identity.json` files before rebuilding. Each component must require the exact runtime it shipped with.
 
 ```sh
 npm run bootstrap

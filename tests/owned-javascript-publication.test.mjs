@@ -53,12 +53,13 @@ for(const { reviewed, licensed } of [{ reviewed: false, licensed: true }, { revi
 	// injected Nix transport, which runs the engine request in this process.
 	const environment = { ...compilerEnvironment, LEAN_BRIDGE_BUILD_BACKEND: "nix"
 		, LEAN_BRIDGE_RUNTIME_ROOT: resolve(process.env.LEAN_BRIDGE_OWNED_JS_WASM_PREPARED_ROOT ?? "build/lean-link-spike", "lazy") };
-	let engineInvocations = 0;
+	let engineInvocations = 0, packingInvocations = 0;
 	const runner = { capture: async request => {
 		assert.equal(request.command, "nix");
 		if(request.args[0] === "--version") return { stdout: "nix (Nix) 2.24.11", stderr: "", code: 0 };
 		const flag = name => request.args[request.args.indexOf(name) + 1];
-		engineInvocations++;
+		if(flag("--request").endsWith("/npm-pack-request.json")) packingInvocations++;
+		else engineInvocations++;
 		await executeComponentEngineRequest({ requestPath: flag("--request")
 			, inputRoot: flag("--component"), outputRoot: flag("--output")
 			, engineRoot: flag("--engine"), backend: "native-nix"
@@ -104,6 +105,7 @@ for(const { reviewed, licensed } of [{ reviewed: false, licensed: true }, { revi
 	const report = JSON.parse(reportBytes);
 	assert.equal(report.builds.length, 2); assert.deepEqual(report.differences, []);
 	assert.equal(engineInvocations, 2);
+	assert.equal(packingInvocations, 2);
 	const builderPath = join(gateRoot, "release/builder-identity.json"), builderBytes = await readFile(builderPath);
 	const builder = JSON.parse(builderBytes);
 	assert.equal(builder.mode, "isolated"); assert.deepEqual(builder.routes, ["owned-npm"]);
