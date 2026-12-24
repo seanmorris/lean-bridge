@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "4b5d585368dc0ff597607e1578b128daf62df0e9",
+  "release": "c481d38aaae4e0836bdabb8ba464f1be06aab7a9",
   "schemaVersion": 1,
   "updates": [
     {
@@ -462,6 +462,23 @@
       "previousSha256": "5de93bc376232b64a5b9742838ca15762fcea77f1ecfe76663bbb965505f844d"
     },
     {
+      "currentSha256": "50a416d4d04060271277a169ed634f7310f7796f1c1fb469d81724220ebde991",
+      "edits": [
+        {
+          "current": "\t\t{ \"path\": \"src/release/package-set-reproducibility-gate.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "previous": "",
+          "start": 47546
+        },
+        {
+          "current": "\t\t{ \"path\": \"src/build/lean-init-sources.mjs\", \"classification\": \"strict-migration-backlog\" },\n",
+          "previous": "",
+          "start": 72724
+        }
+      ],
+      "path": "config/checked-javascript.json",
+      "previousSha256": "28760f8d7ff1f890cafba53eea5e408a50cf9838d43e687da4a45c60c85b4fd4"
+    },
+    {
       "currentSha256": "0d7a68c58c0788017ba601caea2631cd8367f6fbfc29802bf5b91ccc67e31264",
       "edits": [
         {
@@ -644,32 +661,52 @@
       "previousSha256": "3c389fa461ef2a3c4658b7ea5924cfb5a25407c527671bd97770001c13f2063a"
     },
     {
-      "currentSha256": "b5b3e7f6221fd682062aad020f43bc8fc5d2df31eedfc1151b715e519248d86f",
+      "currentSha256": "147ce176e9ee81f54d8c43c92c4f3e151c2adb982ffff1b85031384259c9db4e",
       "edits": [
         {
-          "current": "import { checkGalleryRuntime } from \"./gallery-runtime.mjs\";\n",
+          "current": "import { deepStrictEqual } from \"node:assert\";\n",
           "previous": "",
-          "start": 427
+          "start": 130
+        },
+        {
+          "current": "import { readBuilderIdentityClaim, readReceiptBytes, readVerifiedPackageSetReceipt } from \"../src/release/package-set-receipt.mjs\";\nimport { checkGalleryRuntime } from \"./gallery-runtime.mjs\";\n\n/**\n * The builder names the release receipt, while the examples install its npm subset.\n * Bind the two before carrying the builder record into the gallery.\n *\n * @param root Release directory.\n * @param npm Verified npm receipt.\n */\nasync function galleryBuilder(root, npm)\n{\n\tconst receiptBytes = await readReceiptBytes(root + \"/package-set-receipt.json\");\n\tconst receipt = JSON.parse(receiptBytes);\n\tconst packages = npm.packages.map(pkg => ({\n\t\t...pkg, artifacts: pkg.artifacts.map(file => ({ ...file, path: \"packages/npm/\" + file.path }))\n\t}));\n\tdeepStrictEqual(receipt, { ...npm, packages }, \"Release and npm handoff differ for \" + npm.component.id);\n\tconst claim = await readBuilderIdentityClaim({\n\t\tidentityPath: root + \"/builder-identity.json\", receiptBytes, receipt\n\t});\n\tif(claim.status !== \"valid\") throw Error(npm.component.id + \": \" + claim.diagnostics.join(\"; \"));\n\treturn claim.identity;\n}\n",
+          "previous": "import { readVerifiedPackageSetReceipt } from \"../src/release/package-set-receipt.mjs\";\n",
+          "start": 386
         },
         {
           "current": "",
           "previous": "\tconst name = yaml ? \"@lean-bridge/l4yaml\" : \"@lean-gallery/\" + slug;\n",
-          "start": 1831
+          "start": 2830
         },
         {
           "current": "\tconst name = guide ? (yaml ? \"@lean-bridge/l4yaml\" : \"@lean-gallery/constraints\")\n\t\t: JSON.parse(await readFile(\"demos/\" + target + \"/lean-bridge.exports.json\", \"utf8\")).targets.npm.name;\n",
           "previous": "",
-          "start": 2028
+          "start": 3027
+        },
+        {
+          "current": "\tconst builder = guide ? null : await galleryBuilder(input + \"/release\", receipt);\n\tinputs.push({ input, slug, target, name, result, builder });\n",
+          "previous": "\tinputs.push({ input, slug, target, name, result });\n",
+          "start": 3658
         },
         {
           "current": "if(!guide) await checkGalleryRuntime(work + \"/node_modules/@lean-bridge/runtime/internal\");\n",
           "previous": "",
-          "start": 3126
+          "start": 4217
+        },
+        {
+          "current": "for(const { input, name, target, result, builder } of inputs)\n",
+          "previous": "for(const { input, name, target, result } of inputs)\n",
+          "start": 4660
         },
         {
           "current": "\t\tfor(const file of [\"cases.json\", \"installed.json\", \"backport.json\", \"check-keys.mjs\"])\n",
           "previous": "\t\tfor(const file of [\"cases.json\", \"installed.json\"])\n",
-          "start": 3805
+          "start": 4905
+        },
+        {
+          "current": "\t\t\t{\n\t\t\t\tname, digests, receipt: result.receiptSha256\n\t\t\t\t, ...(builder ? { builder } : {})\n\t\t\t\t, types: await readFile(component + \"/index.d.ts\", \"utf8\")\n\t\t\t},\n",
+          "previous": "\t\t\t{ name, digests, receipt: result.receiptSha256, types: await readFile(component + \"/index.d.ts\", \"utf8\") },\n",
+          "start": 8059
         }
       ],
       "path": "demos/package-bundle.mjs",
@@ -1377,7 +1414,7 @@
       "previousSha256": "fda19ac0a6f3f1998ee4010fb4bf1dca114375392194a166b86aeae9cb1cb9cc"
     },
     {
-      "currentSha256": "cc3af30dff5c006344052a64273e00db675ddd57fe744e29db4517547adeb04c",
+      "currentSha256": "dfbe73805238b87c39ccfbf8ac1593511fab1ea28e093353534f5e5d23b9cf7f",
       "edits": [
         {
           "current": "          \"sha256\": \"8c25ced323ba1a9011cf45420ba3b0999fc624007a1683154b10c82f1bbf828e\"\n",
@@ -1450,6 +1487,11 @@
           "start": 55576
         },
         {
+          "current": "          \"sha256\": \"50a416d4d04060271277a169ed634f7310f7796f1c1fb469d81724220ebde991\"\n",
+          "previous": "          \"sha256\": \"28760f8d7ff1f890cafba53eea5e408a50cf9838d43e687da4a45c60c85b4fd4\"\n",
+          "start": 55736
+        },
+        {
           "current": "          \"sha256\": \"0d7a68c58c0788017ba601caea2631cd8367f6fbfc29802bf5b91ccc67e31264\"\n",
           "previous": "          \"sha256\": \"a7d81e2150ab0d987653afd5674fc71f92d428e2535e4e34d822e7f775602ec8\"\n",
           "start": 55892
@@ -1510,6 +1552,11 @@
           "start": 78134
         },
         {
+          "current": "          \"sha256\": \"50a416d4d04060271277a169ed634f7310f7796f1c1fb469d81724220ebde991\"\n",
+          "previous": "          \"sha256\": \"28760f8d7ff1f890cafba53eea5e408a50cf9838d43e687da4a45c60c85b4fd4\"\n",
+          "start": 78294
+        },
+        {
           "current": "          \"sha256\": \"0d7a68c58c0788017ba601caea2631cd8367f6fbfc29802bf5b91ccc67e31264\"\n",
           "previous": "          \"sha256\": \"a7d81e2150ab0d987653afd5674fc71f92d428e2535e4e34d822e7f775602ec8\"\n",
           "start": 78450
@@ -1555,6 +1602,11 @@
           "start": 95329
         },
         {
+          "current": "          \"sha256\": \"50a416d4d04060271277a169ed634f7310f7796f1c1fb469d81724220ebde991\"\n",
+          "previous": "          \"sha256\": \"28760f8d7ff1f890cafba53eea5e408a50cf9838d43e687da4a45c60c85b4fd4\"\n",
+          "start": 95489
+        },
+        {
           "current": "          \"sha256\": \"0d7a68c58c0788017ba601caea2631cd8367f6fbfc29802bf5b91ccc67e31264\"\n",
           "previous": "          \"sha256\": \"a7d81e2150ab0d987653afd5674fc71f92d428e2535e4e34d822e7f775602ec8\"\n",
           "start": 95645
@@ -1598,6 +1650,11 @@
           "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 111630
+        },
+        {
+          "current": "          \"sha256\": \"50a416d4d04060271277a169ed634f7310f7796f1c1fb469d81724220ebde991\"\n",
+          "previous": "          \"sha256\": \"28760f8d7ff1f890cafba53eea5e408a50cf9838d43e687da4a45c60c85b4fd4\"\n",
+          "start": 111790
         },
         {
           "current": "          \"sha256\": \"0d7a68c58c0788017ba601caea2631cd8367f6fbfc29802bf5b91ccc67e31264\"\n",
@@ -2408,6 +2465,11 @@
           "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 432662
+        },
+        {
+          "current": "          \"sha256\": \"50a416d4d04060271277a169ed634f7310f7796f1c1fb469d81724220ebde991\"\n",
+          "previous": "          \"sha256\": \"28760f8d7ff1f890cafba53eea5e408a50cf9838d43e687da4a45c60c85b4fd4\"\n",
+          "start": 432822
         },
         {
           "current": "          \"sha256\": \"0d7a68c58c0788017ba601caea2631cd8367f6fbfc29802bf5b91ccc67e31264\"\n",
@@ -3720,6 +3782,11 @@
           "start": 1012152
         },
         {
+          "current": "          \"sha256\": \"50a416d4d04060271277a169ed634f7310f7796f1c1fb469d81724220ebde991\"\n",
+          "previous": "          \"sha256\": \"28760f8d7ff1f890cafba53eea5e408a50cf9838d43e687da4a45c60c85b4fd4\"\n",
+          "start": 1012312
+        },
+        {
           "current": "          \"sha256\": \"0d7a68c58c0788017ba601caea2631cd8367f6fbfc29802bf5b91ccc67e31264\"\n",
           "previous": "          \"sha256\": \"a7d81e2150ab0d987653afd5674fc71f92d428e2535e4e34d822e7f775602ec8\"\n",
           "start": 1012468
@@ -4030,6 +4097,11 @@
           "start": 1137621
         },
         {
+          "current": "          \"sha256\": \"50a416d4d04060271277a169ed634f7310f7796f1c1fb469d81724220ebde991\"\n",
+          "previous": "          \"sha256\": \"28760f8d7ff1f890cafba53eea5e408a50cf9838d43e687da4a45c60c85b4fd4\"\n",
+          "start": 1137944
+        },
+        {
           "current": "          \"sha256\": \"0d7a68c58c0788017ba601caea2631cd8367f6fbfc29802bf5b91ccc67e31264\"\n",
           "previous": "          \"sha256\": \"a7d81e2150ab0d987653afd5674fc71f92d428e2535e4e34d822e7f775602ec8\"\n",
           "start": 1138100
@@ -4125,6 +4197,11 @@
           "start": 1167344
         },
         {
+          "current": "          \"sha256\": \"50a416d4d04060271277a169ed634f7310f7796f1c1fb469d81724220ebde991\"\n",
+          "previous": "          \"sha256\": \"28760f8d7ff1f890cafba53eea5e408a50cf9838d43e687da4a45c60c85b4fd4\"\n",
+          "start": 1167504
+        },
+        {
           "current": "          \"sha256\": \"0d7a68c58c0788017ba601caea2631cd8367f6fbfc29802bf5b91ccc67e31264\"\n",
           "previous": "          \"sha256\": \"a7d81e2150ab0d987653afd5674fc71f92d428e2535e4e34d822e7f775602ec8\"\n",
           "start": 1167660
@@ -4165,6 +4242,11 @@
           "start": 1177458
         },
         {
+          "current": "          \"sha256\": \"50a416d4d04060271277a169ed634f7310f7796f1c1fb469d81724220ebde991\"\n",
+          "previous": "          \"sha256\": \"28760f8d7ff1f890cafba53eea5e408a50cf9838d43e687da4a45c60c85b4fd4\"\n",
+          "start": 1177618
+        },
+        {
           "current": "          \"sha256\": \"0d7a68c58c0788017ba601caea2631cd8367f6fbfc29802bf5b91ccc67e31264\"\n",
           "previous": "          \"sha256\": \"a7d81e2150ab0d987653afd5674fc71f92d428e2535e4e34d822e7f775602ec8\"\n",
           "start": 1177774
@@ -4198,6 +4280,11 @@
           "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1189219
+        },
+        {
+          "current": "          \"sha256\": \"50a416d4d04060271277a169ed634f7310f7796f1c1fb469d81724220ebde991\"\n",
+          "previous": "          \"sha256\": \"28760f8d7ff1f890cafba53eea5e408a50cf9838d43e687da4a45c60c85b4fd4\"\n",
+          "start": 1189379
         },
         {
           "current": "          \"sha256\": \"0d7a68c58c0788017ba601caea2631cd8367f6fbfc29802bf5b91ccc67e31264\"\n",
@@ -4265,6 +4352,11 @@
           "start": 1221780
         },
         {
+          "current": "          \"sha256\": \"50a416d4d04060271277a169ed634f7310f7796f1c1fb469d81724220ebde991\"\n",
+          "previous": "          \"sha256\": \"28760f8d7ff1f890cafba53eea5e408a50cf9838d43e687da4a45c60c85b4fd4\"\n",
+          "start": 1221940
+        },
+        {
           "current": "          \"sha256\": \"0d7a68c58c0788017ba601caea2631cd8367f6fbfc29802bf5b91ccc67e31264\"\n",
           "previous": "          \"sha256\": \"a7d81e2150ab0d987653afd5674fc71f92d428e2535e4e34d822e7f775602ec8\"\n",
           "start": 1222096
@@ -4323,6 +4415,11 @@
           "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1252059
+        },
+        {
+          "current": "          \"sha256\": \"50a416d4d04060271277a169ed634f7310f7796f1c1fb469d81724220ebde991\"\n",
+          "previous": "          \"sha256\": \"28760f8d7ff1f890cafba53eea5e408a50cf9838d43e687da4a45c60c85b4fd4\"\n",
+          "start": 1252219
         },
         {
           "current": "          \"sha256\": \"0d7a68c58c0788017ba601caea2631cd8367f6fbfc29802bf5b91ccc67e31264\"\n",
@@ -4388,6 +4485,11 @@
           "current": "          \"sha256\": \"521d308072ff18e2f7fa5d9bbf33fe387482d419d9bcde260aa589e05e92bfa5\"\n",
           "previous": "          \"sha256\": \"faaed42012254aa3a9c01cfc861dd3dbe60685388a5e2af37505cf6b16f760d0\"\n",
           "start": 1285210
+        },
+        {
+          "current": "          \"sha256\": \"50a416d4d04060271277a169ed634f7310f7796f1c1fb469d81724220ebde991\"\n",
+          "previous": "          \"sha256\": \"28760f8d7ff1f890cafba53eea5e408a50cf9838d43e687da4a45c60c85b4fd4\"\n",
+          "start": 1285370
         },
         {
           "current": "          \"sha256\": \"0d7a68c58c0788017ba601caea2631cd8367f6fbfc29802bf5b91ccc67e31264\"\n",
@@ -4480,6 +4582,11 @@
           "start": 1325011
         },
         {
+          "current": "          \"sha256\": \"50a416d4d04060271277a169ed634f7310f7796f1c1fb469d81724220ebde991\"\n",
+          "previous": "          \"sha256\": \"28760f8d7ff1f890cafba53eea5e408a50cf9838d43e687da4a45c60c85b4fd4\"\n",
+          "start": 1325171
+        },
+        {
           "current": "          \"sha256\": \"0d7a68c58c0788017ba601caea2631cd8367f6fbfc29802bf5b91ccc67e31264\"\n",
           "previous": "          \"sha256\": \"a7d81e2150ab0d987653afd5674fc71f92d428e2535e4e34d822e7f775602ec8\"\n",
           "start": 1325327
@@ -4545,6 +4652,11 @@
           "start": 1351581
         },
         {
+          "current": "          \"sha256\": \"50a416d4d04060271277a169ed634f7310f7796f1c1fb469d81724220ebde991\"\n",
+          "previous": "          \"sha256\": \"28760f8d7ff1f890cafba53eea5e408a50cf9838d43e687da4a45c60c85b4fd4\"\n",
+          "start": 1351741
+        },
+        {
           "current": "          \"sha256\": \"0d7a68c58c0788017ba601caea2631cd8367f6fbfc29802bf5b91ccc67e31264\"\n",
           "previous": "          \"sha256\": \"a7d81e2150ab0d987653afd5674fc71f92d428e2535e4e34d822e7f775602ec8\"\n",
           "start": 1351897
@@ -4603,6 +4715,11 @@
           "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1373959
+        },
+        {
+          "current": "          \"sha256\": \"50a416d4d04060271277a169ed634f7310f7796f1c1fb469d81724220ebde991\"\n",
+          "previous": "          \"sha256\": \"28760f8d7ff1f890cafba53eea5e408a50cf9838d43e687da4a45c60c85b4fd4\"\n",
+          "start": 1374119
         },
         {
           "current": "          \"sha256\": \"0d7a68c58c0788017ba601caea2631cd8367f6fbfc29802bf5b91ccc67e31264\"\n",
@@ -4678,6 +4795,11 @@
           "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1393626
+        },
+        {
+          "current": "          \"sha256\": \"50a416d4d04060271277a169ed634f7310f7796f1c1fb469d81724220ebde991\"\n",
+          "previous": "          \"sha256\": \"28760f8d7ff1f890cafba53eea5e408a50cf9838d43e687da4a45c60c85b4fd4\"\n",
+          "start": 1393786
         },
         {
           "current": "          \"sha256\": \"0d7a68c58c0788017ba601caea2631cd8367f6fbfc29802bf5b91ccc67e31264\"\n",
@@ -4763,6 +4885,11 @@
           "current": "          \"sha256\": \"89cf8e18a1a66aeb92012968beab38d683a775c192ea909bbd530a624e45d578\"\n",
           "previous": "          \"sha256\": \"0ae2e33913b2dde6187002dedef9ce24edcc08ebc52b04f34cd8c375f5a97d00\"\n",
           "start": 1417014
+        },
+        {
+          "current": "          \"sha256\": \"50a416d4d04060271277a169ed634f7310f7796f1c1fb469d81724220ebde991\"\n",
+          "previous": "          \"sha256\": \"28760f8d7ff1f890cafba53eea5e408a50cf9838d43e687da4a45c60c85b4fd4\"\n",
+          "start": 1417174
         },
         {
           "current": "          \"sha256\": \"0d7a68c58c0788017ba601caea2631cd8367f6fbfc29802bf5b91ccc67e31264\"\n",
@@ -7929,6 +8056,33 @@
       "previousSha256": "06a4e21cc10ba47811df6fcef56108204be0c3b399a68716853fa4484aff5fe2"
     },
     {
+      "currentSha256": "effe7dd95d9a0a1cc3b06c12605b88baa4b517a8cea26ab50dc9069341e210e4",
+      "edits": [
+        {
+          "current": "  `work` set to that directory's absolute path. Use the ordinary browser\n  runtime from `bash scripts/build-lean-link-spike.sh`, not the specialized\n  gallery runtime. The build produces the component; the second command\n  packages that component and its runtime for npm.\n",
+          "previous": "  `work` set to that directory's absolute path:\n",
+          "start": 3168
+        },
+        {
+          "current": "  export LEAN_BRIDGE_RUNTIME_ROOT=\"$PWD/build/lean-link-spike/lazy\"\n",
+          "previous": "",
+          "start": 3449
+        },
+        {
+          "current": "  node scripts/build-component-npm-package.mjs \\\n    --bundle \"$work/release/bundle\" --runtime \"$LEAN_BRIDGE_RUNTIME_ROOT\" \\\n    --output \"$work/release/packages/npm\"\n",
+          "previous": "",
+          "start": 3600
+        },
+        {
+          "current": "  When the shared files change, rebuild the [YAML guide](../integrations/l4yaml/README.md)\n  with the same runtime. Its bundler checks both files byte for byte.\n  Retire the old loader and Wasm together after checking every guide bundle.\n",
+          "previous": "",
+          "start": 3974
+        }
+      ],
+      "path": "site-smgen/README.md",
+      "previousSha256": "f42e97dcd80edcc5a66de85e662ffd0f178387aad56e0d88cc7cb6f4ed36ecbb"
+    },
+    {
       "currentSha256": "c4ecf4c0b8918593504e1877865629b13b47df9b728f76e41beb909cf4c210fe",
       "edits": [
         {
@@ -7968,6 +8122,40 @@
       "previousSha256": "95214c50c32b432268d7f830c8801251a2e850ac84980ff14695dc8a94ca1363"
     },
     {
+      "currentSha256": "f6fa8fd80fb1280a5f060d5cae6548c8dc0909738444f508e61831bb106bb489",
+      "edits": [
+        {
+          "current": "import{t as e}from\"../../shared/gallery-DPr_HaKf.mjs\";var t=new URL(``+new URL(`lean-constraints.wasm`,import.meta.url).href,``+import.meta.url),n=Object.freeze({schemaVersion:1,id:`constraints@1.0.0`,buildHash:`c7d1e615665335e5cc5905ff33706ef91c0efca25c8a000492ddfe755ecbbc8e`,integrity:`301cebe4ec08c8aa99d36cd4b884dcdb299e07da62a316ae7a176bbeef0682e5`,initializer:`lean_bridge_internal_initialize_09f4f962b64a9f2c`,sideModule:t,bindingIr:Object.freeze({assurance:[],capabilities:[],component:{id:`constraints@1.0.0`,name:`constraints`,version:`1.0.0`},declarations:[{assurance:[],capabilities:[],documentation:{details:``,summary:`Call Constraints.allocated.`},effects:[],failure:{errors:[],mode:`none`,unexpected:`poison-runtime`},id:`lean:Constraints.allocated`,kind:`function`,mutability:`immutable`,name:`allocated`,overloadKey:`Constraints.allocated`,owner:null,parameters:[{default:null,lifetime:null,mutability:`immutable`,name:`arg0`,optional:!1,ownership:`copy`,type:{id:`lean:Constraints.Split`,kind:`named`}}],receiver:null,result:{lifetime:null,ownership:`copy`,type:{kind:`primitive`,name:`nat`}},resultMode:`value`,source:{declaration:`Constraints.allocated`,extensions:{\"lean-lang.org/export-contract\":{parameters:[{lifetime:null,ownership:`copy`,refinement:{constructor:`Constraints.mkSplit`}}],result:{lifetime:null,ownership:`copy`}},\"lean-lang.org/parameter-names\":[`value`],\"lean-lang.org/refinements\":{parameters:[{constructor:`Constraints.mkSplit`,kind:`checked-record`}],result:null},\"lean-lang.org/source-position\":{endColumn:55,endLine:97,path:`root/Constraints.lean`,startColumn:0,startLine:97},\"lean-lang.org/theorem-references\":[`Constraints.allocated_eq_budget`]},producer:`lean`},typeParameters:[]},{assurance:[],capabilities:[],documentation:{details:``,summary:`Call Constraints.post.`},effects:[],failure:{errors:[],mode:`none`,unexpected:`poison-runtime`},id:`lean:Constraints.post`,kind:`function`,mutability:`immutable`,name:`post`,overloadKey:`Constraints.post`,owner:null,parameters:[{default:null,lifetime:null,mutability:`immutable`,name:`arg0`,optional:!1,ownership:`copy`,type:{id:`lean:Constraints.Entry`,kind:`named`}}],receiver:null,result:{lifetime:null,ownership:`copy`,type:{kind:`primitive`,name:`nat`}},resultMode:`value`,source:{declaration:`Constraints.post`,extensions:{\"lean-lang.org/export-contract\":{parameters:[{lifetime:null,ownership:`copy`,refinement:{constructor:`Constraints.mkEntry`}}],result:{lifetime:null,ownership:`copy`}},\"lean-lang.org/parameter-names\":[`value`],\"lean-lang.org/refinements\":{parameters:[{constructor:`Constraints.mkEntry`,kind:`checked-record`}],result:null},\"lean-lang.org/source-position\":{endColumn:50,endLine:75,path:`root/Constraints.lean`,startColumn:0,startLine:75},\"lean-lang.org/theorem-references\":[`Constraints.post_matches_credits`]},producer:`lean`},typeParameters:[]},{assurance:[],capabilities:[],documentation:{details:``,summary:`Call Constraints.remaining.`},effects:[],failure:{errors:[],mode:`none`,unexpected:`poison-runtime`},id:`lean:Constraints.remaining`,kind:`function`,mutability:`immutable`,name:`remaining`,overloadKey:`Constraints.remaining`,owner:null,parameters:[{default:null,lifetime:null,mutability:`immutable`,name:`arg0`,optional:!1,ownership:`copy`,type:{id:`lean:Constraints.Percent`,kind:`named`}}],receiver:null,result:{lifetime:null,ownership:`copy`,type:{kind:`primitive`,name:`nat`}},resultMode:`value`,source:{declaration:`Constraints.remaining`,extensions:{\"lean-lang.org/export-contract\":{parameters:[{lifetime:null,ownership:`copy`,refinement:{constructor:`Constraints.mkPercent`}}],result:{lifetime:null,ownership:`copy`}},\"lean-lang.org/parameter-names\":[`value`],\"lean-lang.org/refinements\":{parameters:[{constructor:`Constraints.mkPercent`,kind:`checked-record`}],result:null},\"lean-lang.org/source-position\":{endColumn:57,endLine:32,path:`root/Constraints.lean`,startColumn:0,startLine:32},\"lean-lang.org/theorem-references\":[`Constraints.remaining_recovers_total`]},producer:`lean`},typeParameters:[]},{assurance:[],capabilities:[],documentation:{details:``,summary:`Call Constraints.sumThree.`},effects:[],failure:{errors:[],mode:`none`,unexpected:`poison-runtime`},id:`lean:Constraints.sumThree`,kind:`function`,mutability:`immutable`,name:`sumThree`,overloadKey:`Constraints.sumThree`,owner:null,parameters:[{default:null,lifetime:null,mutability:`immutable`,name:`arg0`,optional:!1,ownership:`copy`,type:{id:`lean:Constraints.Triple`,kind:`named`}}],receiver:null,result:{lifetime:null,ownership:`copy`,type:{kind:`primitive`,name:`nat`}},resultMode:`value`,source:{declaration:`Constraints.sumThree`,extensions:{\"lean-lang.org/export-contract\":{parameters:[{lifetime:null,ownership:`copy`,refinement:{constructor:`Constraints.mkTriple`}}],result:{lifetime:null,ownership:`copy`}},\"lean-lang.org/parameter-names\":[`value`],\"lean-lang.org/refinements\":{parameters:[{constructor:`Constraints.mkTriple`,kind:`checked-record`}],result:null},\"lean-lang.org/source-position\":{endColumn:54,endLine:53,path:`root/Constraints.lean`,startColumn:0,startLine:53},\"lean-lang.org/theorem-references\":[`Constraints.sumThree.eq_1`,`Constraints.sumThree_eq`]},producer:`lean`},typeParameters:[]},{assurance:[],capabilities:[],documentation:{details:``,summary:`Call Constraints.width.`},effects:[],failure:{errors:[],mode:`none`,unexpected:`poison-runtime`},id:`lean:Constraints.width`,kind:`function`,mutability:`immutable`,name:`width`,overloadKey:`Constraints.width`,owner:null,parameters:[{default:null,lifetime:null,mutability:`immutable`,name:`arg0`,optional:!1,ownership:`copy`,type:{id:`lean:Constraints.Interval`,kind:`named`}}],receiver:null,result:{lifetime:null,ownership:`copy`,type:{kind:`primitive`,name:`nat`}},resultMode:`value`,source:{declaration:`Constraints.width`,extensions:{\"lean-lang.org/export-contract\":{parameters:[{lifetime:null,ownership:`copy`,refinement:{constructor:`Constraints.mkInterval`}}],result:{lifetime:null,ownership:`copy`}},\"lean-lang.org/parameter-names\":[`value`],\"lean-lang.org/refinements\":{parameters:[{constructor:`Constraints.mkInterval`,kind:`checked-record`}],result:null},\"lean-lang.org/source-position\":{endColumn:57,endLine:11,path:`root/Constraints.lean`,startColumn:0,startLine:11},\"lean-lang.org/theorem-references\":[`Constraints.width_recovers_upper`]},producer:`lean`},typeParameters:[]}],documentation:{details:``,summary:`Compiler-checked exports for constraints.`},errors:[],producers:[{adapter:`lean-bridge-elaborator`,adapterVersion:2,extensions:{\"lean-lang.org/elaboration-sha256\":`cbeebcd64a32503a9fa16af5f81d595360548bbf8d0e8ee13502d6f02a7f095a`,\"lean-lang.org/toolchain\":`leanprover/lean4:v4.32.2`},id:`lean`,tool:`Lean`,toolVersion:`4.32.2`}],schemaVersion:3,types:[{assurance:[],callable:null,cases:[],documentation:{details:``,summary:`Checked Lean Constraints.Entry.`},fields:[{documentation:{details:``,summary:`debits`},mutability:`immutable`,name:`debits`,type:{arguments:[{kind:`primitive`,name:`nat`}],constructor:`array`,kind:`apply`}},{documentation:{details:``,summary:`credits`},mutability:`immutable`,name:`credits`,type:{arguments:[{kind:`primitive`,name:`nat`}],constructor:`array`,kind:`apply`}}],host:null,id:`lean:Constraints.Entry`,kind:`record`,mutability:`immutable`,name:`Entry`,representation:`copied`,resource:null,source:{declaration:`Constraints.Entry`,extensions:{\"lean-lang.org/erased-proofs\":{fields:[`balanced`]}},producer:`lean`},target:null,typeParameters:[]},{assurance:[],callable:null,cases:[],documentation:{details:``,summary:`Checked Lean Constraints.Interval.`},fields:[{documentation:{details:``,summary:`lo`},mutability:`immutable`,name:`lo`,type:{kind:`primitive`,name:`nat`}},{documentation:{details:``,summary:`hi`},mutability:`immutable`,name:`hi`,type:{kind:`primitive`,name:`nat`}}],host:null,id:`lean:Constraints.Interval`,kind:`record`,mutability:`immutable`,name:`Interval`,representation:`copied`,resource:null,source:{declaration:`Constraints.Interval`,extensions:{\"lean-lang.org/erased-proofs\":{fields:[`ordered`]}},producer:`lean`},target:null,typeParameters:[]},{assurance:[],callable:null,cases:[],documentation:{details:``,summary:`Checked Lean Constraints.Percent.`},fields:[{documentation:{details:``,summary:`used`},mutability:`immutable`,name:`used`,type:{kind:`primitive`,name:`nat`}}],host:null,id:`lean:Constraints.Percent`,kind:`record`,mutability:`immutable`,name:`Percent`,representation:`copied`,resource:null,source:{declaration:`Constraints.Percent`,extensions:{\"lean-lang.org/erased-proofs\":{fields:[`bounded`]}},producer:`lean`},target:null,typeParameters:[]},{assurance:[],callable:null,cases:[],documentation:{details:``,summary:`Checked Lean Constraints.Split.`},fields:[{documentation:{details:``,summary:`budget`},mutability:`immutable`,name:`budget`,type:{kind:`primitive`,name:`nat`}},{documentation:{details:``,summary:`shares`},mutability:`immutable`,name:`shares`,type:{arguments:[{kind:`primitive`,name:`nat`}],constructor:`array`,kind:`apply`}}],host:null,id:`lean:Constraints.Split`,kind:`record`,mutability:`immutable`,name:`Split`,representation:`copied`,resource:null,source:{declaration:`Constraints.Split`,extensions:{\"lean-lang.org/erased-proofs\":{fields:[`exact`]}},producer:`lean`},target:null,typeParameters:[]},{assurance:[],callable:null,cases:[],documentation:{details:``,summary:`Checked Lean Constraints.Triple.`},fields:[{documentation:{details:``,summary:`items`},mutability:`immutable`,name:`items`,type:{arguments:[{kind:`primitive`,name:`nat`}],constructor:`array`,kind:`apply`}}],host:null,id:`lean:Constraints.Triple`,kind:`record`,mutability:`immutable`,name:`Triple`,representation:`copied`,resource:null,source:{declaration:`Constraints.Triple`,extensions:{\"lean-lang.org/erased-proofs\":{fields:[`sized`]}},producer:`lean`},target:null,typeParameters:[]}]}),privateAbi:Object.freeze({dispatch:`copied-graph-frame-v1`,exports:[{bindingId:`lean:Constraints.allocated`,parameters:[{id:`lean:Constraints.Split`,kind:`named`}],result:{kind:`primitive`,name:`nat`},resultMode:`value`,symbol:`lean_bridge_9634ec52103cbb793acbd9ca`},{bindingId:`lean:Constraints.post`,parameters:[{id:`lean:Constraints.Entry`,kind:`named`}],result:{kind:`primitive`,name:`nat`},resultMode:`value`,symbol:`lean_bridge_089ad90f7961aa56e1d8220d`},{bindingId:`lean:Constraints.remaining`,parameters:[{id:`lean:Constraints.Percent`,kind:`named`}],result:{kind:`primitive`,name:`nat`},resultMode:`value`,symbol:`lean_bridge_1ecf02b2bd240211ed9b8d59`},{bindingId:`lean:Constraints.sumThree`,parameters:[{id:`lean:Constraints.Triple`,kind:`named`}],result:{kind:`primitive`,name:`nat`},resultMode:`value`,symbol:`lean_bridge_a34b3439cbe4903580fca036`},{bindingId:`lean:Constraints.width`,parameters:[{id:`lean:Constraints.Interval`,kind:`named`}],result:{kind:`primitive`,name:`nat`},resultMode:`value`,symbol:`lean_bridge_0a489f841d9bff989410d731`}],types:[{erased:[`balanced`],fields:[{name:`debits`,type:{arguments:[{kind:`primitive`,name:`nat`}],constructor:`array`,kind:`apply`}},{name:`credits`,type:{arguments:[{kind:`primitive`,name:`nat`}],constructor:`array`,kind:`apply`}}],id:`lean:Constraints.Entry`,kind:`record`},{erased:[`ordered`],fields:[{name:`lo`,type:{kind:`primitive`,name:`nat`}},{name:`hi`,type:{kind:`primitive`,name:`nat`}}],id:`lean:Constraints.Interval`,kind:`record`},{erased:[`bounded`],fields:[{name:`used`,type:{kind:`primitive`,name:`nat`}}],id:`lean:Constraints.Percent`,kind:`record`},{erased:[`exact`],fields:[{name:`budget`,type:{kind:`primitive`,name:`nat`}},{name:`shares`,type:{arguments:[{kind:`primitive`,name:`nat`}],constructor:`array`,kind:`apply`}}],id:`lean:Constraints.Split`,kind:`record`},{erased:[`sized`],fields:[{name:`items`,type:{arguments:[{kind:`primitive`,name:`nat`}],constructor:`array`,kind:`apply`}}],id:`lean:Constraints.Triple`,kind:`record`}],version:8})}),r=await e(n),i=(e,t)=>{throw TypeError(`${e} must be ${t}`)},a=(e,t)=>(e!==void 0&&i(t,`undefined`),e),o=(e,t)=>(typeof e!=`boolean`&&i(t,`boolean`),e),s=(e,t)=>((!Number.isInteger(e)||e<0||e>255)&&i(t,`uint8`),e),c=(e,t)=>((!Number.isInteger(e)||e<0||e>65535)&&i(t,`uint16`),e),l=(e,t)=>((!Number.isInteger(e)||e<0||e>4294967295)&&i(t,`uint32`),e),u=(e,t)=>((!Number.isInteger(e)||e<-128||e>127)&&i(t,`int8`),e),d=(e,t)=>((!Number.isInteger(e)||e<-32768||e>32767)&&i(t,`int16`),e),f=(e,t)=>((!Number.isInteger(e)||e<-2147483648||e>2147483647)&&i(t,`int32`),e),p=l,m=f,h=(e,t)=>(typeof e!=`bigint`&&i(t,`bigint`),e),g=(e,t)=>(h(e,t),(e<0n||e>18446744073709551615n)&&i(t,`uint64`),e),_=(e,t)=>(h(e,t),(e<-9223372036854775808n||e>9223372036854775807n)&&i(t,`int64`),e),v=h,y=(e,t)=>(h(e,t),e<0n&&i(t,`non-negative bigint`),e),b=(e,t)=>(typeof e!=`number`&&i(t,`number`),e),x=b,S=b,C=(e,t)=>(typeof e!=`string`&&i(t,`string`),e),w=(e,t)=>{(typeof e!=`string`||e.length===0||e.length>2)&&i(t,`one Unicode scalar`);let n=e.codePointAt(0);return(n>=55296&&n<=57343||e.length!==(n>65535?2:1))&&i(t,`one Unicode scalar`),e},T=(e,t)=>(e instanceof Uint8Array||i(t,`Uint8Array`),e),E={assertArrayOfNat:{kind:`array`,arguments:[`assertNat`]},assertEntry:{kind:`record`,fields:[[`debits`,`assertArrayOfNat`],[`credits`,`assertArrayOfNat`]]},assertInterval:{kind:`record`,fields:[[`lo`,`assertNat`],[`hi`,`assertNat`]]},assertPercent:{kind:`record`,fields:[[`used`,`assertNat`]]},assertSplit:{kind:`record`,fields:[[`budget`,`assertNat`],[`shares`,`assertArrayOfNat`]]},assertTriple:{kind:`record`,fields:[[`items`,`assertArrayOfNat`]]}},D={assertUnit:a,assertBool:o,assertUint8:s,assertUint16:c,assertUint32:l,assertUint64:g,assertInt8:u,assertInt16:d,assertInt32:f,assertInt64:_,assertNat:y,assertInt:v,assertFloat32:x,assertFloat64:S,assertString:C,assertBytes:T,assertChar:w,assertUsize:p,assertIsize:m},O=(e,t,n,r=`own data fields`)=>{let a=Object.getOwnPropertyDescriptor(e,t);return(!a||!Object.hasOwn(a,`value`))&&i(n,r),a.value},k=(e,t,n)=>{let r=Reflect.ownKeys(e);if(r.length!==t.length||r.some(e=>!t.includes(e)))throw TypeError(n+` does not match the declared copied fields`)},A=(e,t,n)=>{let r=new Set,a=[{type:e,value:t,path:n,depth:0}],o=0;for(;a.length;){let e=a.at(-1);if(e.children){if(e.index===e.count){r.delete(e.value),a.pop();continue}let t=e.index++,n=e.sequence?[t,e.element??e.children[t]]:e.children[t];a.push({type:n[1],value:O(e.value,n[0],e.path,e.sequence?`dense data array`:`own data fields`),path:e.path+`.`+n[0],depth:e.depth+1});continue}if(e.depth>128)throw RangeError(`Component recursive value depth exceeded`);if(++o>262144)throw RangeError(`Component recursive value node budget exceeded`);let t=E[e.type];for(;t?.kind===`alias`;)e.type=t.target,t=E[e.type];if(Object.hasOwn(D,e.type)){D[e.type](e.value,e.path),a.pop();continue}if(t||i(e.path,`a declared copied type`),t.kind===`host-null`){if(e.value===null){a.pop();continue}e.type=t.arguments[0];continue}let n=e.value,s=[`array`,`list`,`tuple`].includes(t.kind);if((!n||typeof n!=`object`)&&i(e.path,`plain `+t.kind),r.has(n))throw TypeError(`Cyclic copied value`);let c,l,u;if(s){if(!Array.isArray(n)&&!(t.kind===`array`&&n instanceof Uint32Array)&&i(e.path,`array`),u=n.length,c=t.arguments,u>262144-o)throw RangeError(`Component recursive value node budget exceeded (bounded array)`);t.kind===`tuple`&&u!==c.length&&i(e.path,`exact data tuple`),t.kind!==`tuple`&&(l=c[0]),Array.isArray(n)&&Reflect.ownKeys(n).length!==u+1&&i(e.path,`dense data array`)}else{[Object.prototype,null].includes(Object.getPrototypeOf(n))||i(e.path,`plain `+t.kind);let r=[];if(t.kind===`record`)c=t.fields;else if(t.kind===`variant`){let a=O(n,`kind`,e.path);(typeof a!=`string`||!Object.hasOwn(t.cases,a))&&i(e.path,`declared variant constructor`),c=t.cases[a],r=[`kind`]}else if(t.kind===`option`){let a=O(n,`tag`,e.path);a!==`none`&&a!==`some`&&i(e.path,`Option tag`),c=a===`none`?[]:[[`value`,t.arguments[0]]],r=[`tag`]}else{let e=Object.hasOwn(n,`error`);c=[[e?`error`:`ok`,t.arguments[+!!e]]]}k(n,[...r,...c.map(e=>e[0])],e.path),u=c.length}if(u>262144-o)throw RangeError(`Component recursive value node budget exceeded`);Object.assign(e,{children:c,sequence:s,element:l,count:u,index:0}),r.add(n)}return t},j=(e,t)=>A(`assertEntry`,e,t),M=(e,t)=>A(`assertInterval`,e,t),N=(e,t)=>A(`assertPercent`,e,t),P=(e,t)=>A(`assertSplit`,e,t),F=(e,t)=>A(`assertTriple`,e,t);function I(e){P(e,`allocated.value`);let t=r.call(`lean:Constraints.allocated`,[e]);return y(t,`allocated.result`),t}function L(e){j(e,`post.value`);let t=r.call(`lean:Constraints.post`,[e]);return y(t,`post.result`),t}function R(e){N(e,`remaining.value`);let t=r.call(`lean:Constraints.remaining`,[e]);return y(t,`remaining.result`),t}function z(e){F(e,`sumThree.value`);let t=r.call(`lean:Constraints.sumThree`,[e]);return y(t,`sumThree.result`),t}function B(e){M(e,`width.value`);let t=r.call(`lean:Constraints.width`,[e]);return y(t,`width.result`),t}Object.freeze({allocated:I,post:L,remaining:R,sumThree:z,width:B});export{I as allocated,L as post,R as remaining,z as sumThree,B as width};",
+          "previous": "import{t as e}from\"../../shared/gallery-B04ozLhe.mjs\";var t=new URL(``+new URL(`lean-constraints.wasm`,import.meta.url).href,``+import.meta.url),n=Object.freeze({schemaVersion:1,id:`constraints@1.0.0`,buildHash:`515a5469632b336efa4e1014d299ef015cb14556704e32524d4db7662f481e22`,integrity:`301cebe4ec08c8aa99d36cd4b884dcdb299e07da62a316ae7a176bbeef0682e5`,initializer:`lean_bridge_internal_initialize_09f4f962b64a9f2c`,sideModule:t,bindingIr:Object.freeze({assurance:[],capabilities:[],component:{id:`constraints@1.0.0`,name:`constraints`,version:`1.0.0`},declarations:[{assurance:[],capabilities:[],documentation:{details:``,summary:`Call Constraints.allocated.`},effects:[],failure:{errors:[],mode:`none`,unexpected:`poison-runtime`},id:`lean:Constraints.allocated`,kind:`function`,mutability:`immutable`,name:`allocated`,overloadKey:`Constraints.allocated`,owner:null,parameters:[{default:null,lifetime:null,mutability:`immutable`,name:`arg0`,optional:!1,ownership:`copy`,type:{id:`lean:Constraints.Split`,kind:`named`}}],receiver:null,result:{lifetime:null,ownership:`copy`,type:{kind:`primitive`,name:`nat`}},resultMode:`value`,source:{declaration:`Constraints.allocated`,extensions:{\"lean-lang.org/export-contract\":{parameters:[{lifetime:null,ownership:`copy`,refinement:{constructor:`Constraints.mkSplit`}}],result:{lifetime:null,ownership:`copy`}},\"lean-lang.org/parameter-names\":[`value`],\"lean-lang.org/refinements\":{parameters:[{constructor:`Constraints.mkSplit`,kind:`checked-record`}],result:null},\"lean-lang.org/source-position\":{endColumn:55,endLine:97,path:`root/Constraints.lean`,startColumn:0,startLine:97},\"lean-lang.org/theorem-references\":[`Constraints.allocated_eq_budget`]},producer:`lean`},typeParameters:[]},{assurance:[],capabilities:[],documentation:{details:``,summary:`Call Constraints.post.`},effects:[],failure:{errors:[],mode:`none`,unexpected:`poison-runtime`},id:`lean:Constraints.post`,kind:`function`,mutability:`immutable`,name:`post`,overloadKey:`Constraints.post`,owner:null,parameters:[{default:null,lifetime:null,mutability:`immutable`,name:`arg0`,optional:!1,ownership:`copy`,type:{id:`lean:Constraints.Entry`,kind:`named`}}],receiver:null,result:{lifetime:null,ownership:`copy`,type:{kind:`primitive`,name:`nat`}},resultMode:`value`,source:{declaration:`Constraints.post`,extensions:{\"lean-lang.org/export-contract\":{parameters:[{lifetime:null,ownership:`copy`,refinement:{constructor:`Constraints.mkEntry`}}],result:{lifetime:null,ownership:`copy`}},\"lean-lang.org/parameter-names\":[`value`],\"lean-lang.org/refinements\":{parameters:[{constructor:`Constraints.mkEntry`,kind:`checked-record`}],result:null},\"lean-lang.org/source-position\":{endColumn:50,endLine:75,path:`root/Constraints.lean`,startColumn:0,startLine:75},\"lean-lang.org/theorem-references\":[`Constraints.post_matches_credits`]},producer:`lean`},typeParameters:[]},{assurance:[],capabilities:[],documentation:{details:``,summary:`Call Constraints.remaining.`},effects:[],failure:{errors:[],mode:`none`,unexpected:`poison-runtime`},id:`lean:Constraints.remaining`,kind:`function`,mutability:`immutable`,name:`remaining`,overloadKey:`Constraints.remaining`,owner:null,parameters:[{default:null,lifetime:null,mutability:`immutable`,name:`arg0`,optional:!1,ownership:`copy`,type:{id:`lean:Constraints.Percent`,kind:`named`}}],receiver:null,result:{lifetime:null,ownership:`copy`,type:{kind:`primitive`,name:`nat`}},resultMode:`value`,source:{declaration:`Constraints.remaining`,extensions:{\"lean-lang.org/export-contract\":{parameters:[{lifetime:null,ownership:`copy`,refinement:{constructor:`Constraints.mkPercent`}}],result:{lifetime:null,ownership:`copy`}},\"lean-lang.org/parameter-names\":[`value`],\"lean-lang.org/refinements\":{parameters:[{constructor:`Constraints.mkPercent`,kind:`checked-record`}],result:null},\"lean-lang.org/source-position\":{endColumn:57,endLine:32,path:`root/Constraints.lean`,startColumn:0,startLine:32},\"lean-lang.org/theorem-references\":[`Constraints.remaining_recovers_total`]},producer:`lean`},typeParameters:[]},{assurance:[],capabilities:[],documentation:{details:``,summary:`Call Constraints.sumThree.`},effects:[],failure:{errors:[],mode:`none`,unexpected:`poison-runtime`},id:`lean:Constraints.sumThree`,kind:`function`,mutability:`immutable`,name:`sumThree`,overloadKey:`Constraints.sumThree`,owner:null,parameters:[{default:null,lifetime:null,mutability:`immutable`,name:`arg0`,optional:!1,ownership:`copy`,type:{id:`lean:Constraints.Triple`,kind:`named`}}],receiver:null,result:{lifetime:null,ownership:`copy`,type:{kind:`primitive`,name:`nat`}},resultMode:`value`,source:{declaration:`Constraints.sumThree`,extensions:{\"lean-lang.org/export-contract\":{parameters:[{lifetime:null,ownership:`copy`,refinement:{constructor:`Constraints.mkTriple`}}],result:{lifetime:null,ownership:`copy`}},\"lean-lang.org/parameter-names\":[`value`],\"lean-lang.org/refinements\":{parameters:[{constructor:`Constraints.mkTriple`,kind:`checked-record`}],result:null},\"lean-lang.org/source-position\":{endColumn:54,endLine:53,path:`root/Constraints.lean`,startColumn:0,startLine:53},\"lean-lang.org/theorem-references\":[`Constraints.sumThree.eq_1`,`Constraints.sumThree_eq`]},producer:`lean`},typeParameters:[]},{assurance:[],capabilities:[],documentation:{details:``,summary:`Call Constraints.width.`},effects:[],failure:{errors:[],mode:`none`,unexpected:`poison-runtime`},id:`lean:Constraints.width`,kind:`function`,mutability:`immutable`,name:`width`,overloadKey:`Constraints.width`,owner:null,parameters:[{default:null,lifetime:null,mutability:`immutable`,name:`arg0`,optional:!1,ownership:`copy`,type:{id:`lean:Constraints.Interval`,kind:`named`}}],receiver:null,result:{lifetime:null,ownership:`copy`,type:{kind:`primitive`,name:`nat`}},resultMode:`value`,source:{declaration:`Constraints.width`,extensions:{\"lean-lang.org/export-contract\":{parameters:[{lifetime:null,ownership:`copy`,refinement:{constructor:`Constraints.mkInterval`}}],result:{lifetime:null,ownership:`copy`}},\"lean-lang.org/parameter-names\":[`value`],\"lean-lang.org/refinements\":{parameters:[{constructor:`Constraints.mkInterval`,kind:`checked-record`}],result:null},\"lean-lang.org/source-position\":{endColumn:57,endLine:11,path:`root/Constraints.lean`,startColumn:0,startLine:11},\"lean-lang.org/theorem-references\":[`Constraints.width_recovers_upper`]},producer:`lean`},typeParameters:[]}],documentation:{details:``,summary:`Compiler-checked exports for constraints.`},errors:[],producers:[{adapter:`lean-bridge-elaborator`,adapterVersion:2,extensions:{\"lean-lang.org/elaboration-sha256\":`cbeebcd64a32503a9fa16af5f81d595360548bbf8d0e8ee13502d6f02a7f095a`,\"lean-lang.org/toolchain\":`leanprover/lean4:v4.32.2`},id:`lean`,tool:`Lean`,toolVersion:`4.32.2`}],schemaVersion:3,types:[{assurance:[],callable:null,cases:[],documentation:{details:``,summary:`Checked Lean Constraints.Entry.`},fields:[{documentation:{details:``,summary:`debits`},mutability:`immutable`,name:`debits`,type:{arguments:[{kind:`primitive`,name:`nat`}],constructor:`array`,kind:`apply`}},{documentation:{details:``,summary:`credits`},mutability:`immutable`,name:`credits`,type:{arguments:[{kind:`primitive`,name:`nat`}],constructor:`array`,kind:`apply`}}],host:null,id:`lean:Constraints.Entry`,kind:`record`,mutability:`immutable`,name:`Entry`,representation:`copied`,resource:null,source:{declaration:`Constraints.Entry`,extensions:{\"lean-lang.org/erased-proofs\":{fields:[`balanced`]}},producer:`lean`},target:null,typeParameters:[]},{assurance:[],callable:null,cases:[],documentation:{details:``,summary:`Checked Lean Constraints.Interval.`},fields:[{documentation:{details:``,summary:`lo`},mutability:`immutable`,name:`lo`,type:{kind:`primitive`,name:`nat`}},{documentation:{details:``,summary:`hi`},mutability:`immutable`,name:`hi`,type:{kind:`primitive`,name:`nat`}}],host:null,id:`lean:Constraints.Interval`,kind:`record`,mutability:`immutable`,name:`Interval`,representation:`copied`,resource:null,source:{declaration:`Constraints.Interval`,extensions:{\"lean-lang.org/erased-proofs\":{fields:[`ordered`]}},producer:`lean`},target:null,typeParameters:[]},{assurance:[],callable:null,cases:[],documentation:{details:``,summary:`Checked Lean Constraints.Percent.`},fields:[{documentation:{details:``,summary:`used`},mutability:`immutable`,name:`used`,type:{kind:`primitive`,name:`nat`}}],host:null,id:`lean:Constraints.Percent`,kind:`record`,mutability:`immutable`,name:`Percent`,representation:`copied`,resource:null,source:{declaration:`Constraints.Percent`,extensions:{\"lean-lang.org/erased-proofs\":{fields:[`bounded`]}},producer:`lean`},target:null,typeParameters:[]},{assurance:[],callable:null,cases:[],documentation:{details:``,summary:`Checked Lean Constraints.Split.`},fields:[{documentation:{details:``,summary:`budget`},mutability:`immutable`,name:`budget`,type:{kind:`primitive`,name:`nat`}},{documentation:{details:``,summary:`shares`},mutability:`immutable`,name:`shares`,type:{arguments:[{kind:`primitive`,name:`nat`}],constructor:`array`,kind:`apply`}}],host:null,id:`lean:Constraints.Split`,kind:`record`,mutability:`immutable`,name:`Split`,representation:`copied`,resource:null,source:{declaration:`Constraints.Split`,extensions:{\"lean-lang.org/erased-proofs\":{fields:[`exact`]}},producer:`lean`},target:null,typeParameters:[]},{assurance:[],callable:null,cases:[],documentation:{details:``,summary:`Checked Lean Constraints.Triple.`},fields:[{documentation:{details:``,summary:`items`},mutability:`immutable`,name:`items`,type:{arguments:[{kind:`primitive`,name:`nat`}],constructor:`array`,kind:`apply`}}],host:null,id:`lean:Constraints.Triple`,kind:`record`,mutability:`immutable`,name:`Triple`,representation:`copied`,resource:null,source:{declaration:`Constraints.Triple`,extensions:{\"lean-lang.org/erased-proofs\":{fields:[`sized`]}},producer:`lean`},target:null,typeParameters:[]}]}),privateAbi:Object.freeze({dispatch:`copied-graph-frame-v1`,exports:[{bindingId:`lean:Constraints.allocated`,parameters:[{id:`lean:Constraints.Split`,kind:`named`}],result:{kind:`primitive`,name:`nat`},resultMode:`value`,symbol:`lean_bridge_9634ec52103cbb793acbd9ca`},{bindingId:`lean:Constraints.post`,parameters:[{id:`lean:Constraints.Entry`,kind:`named`}],result:{kind:`primitive`,name:`nat`},resultMode:`value`,symbol:`lean_bridge_089ad90f7961aa56e1d8220d`},{bindingId:`lean:Constraints.remaining`,parameters:[{id:`lean:Constraints.Percent`,kind:`named`}],result:{kind:`primitive`,name:`nat`},resultMode:`value`,symbol:`lean_bridge_1ecf02b2bd240211ed9b8d59`},{bindingId:`lean:Constraints.sumThree`,parameters:[{id:`lean:Constraints.Triple`,kind:`named`}],result:{kind:`primitive`,name:`nat`},resultMode:`value`,symbol:`lean_bridge_a34b3439cbe4903580fca036`},{bindingId:`lean:Constraints.width`,parameters:[{id:`lean:Constraints.Interval`,kind:`named`}],result:{kind:`primitive`,name:`nat`},resultMode:`value`,symbol:`lean_bridge_0a489f841d9bff989410d731`}],types:[{erased:[`balanced`],fields:[{name:`debits`,type:{arguments:[{kind:`primitive`,name:`nat`}],constructor:`array`,kind:`apply`}},{name:`credits`,type:{arguments:[{kind:`primitive`,name:`nat`}],constructor:`array`,kind:`apply`}}],id:`lean:Constraints.Entry`,kind:`record`},{erased:[`ordered`],fields:[{name:`lo`,type:{kind:`primitive`,name:`nat`}},{name:`hi`,type:{kind:`primitive`,name:`nat`}}],id:`lean:Constraints.Interval`,kind:`record`},{erased:[`bounded`],fields:[{name:`used`,type:{kind:`primitive`,name:`nat`}}],id:`lean:Constraints.Percent`,kind:`record`},{erased:[`exact`],fields:[{name:`budget`,type:{kind:`primitive`,name:`nat`}},{name:`shares`,type:{arguments:[{kind:`primitive`,name:`nat`}],constructor:`array`,kind:`apply`}}],id:`lean:Constraints.Split`,kind:`record`},{erased:[`sized`],fields:[{name:`items`,type:{arguments:[{kind:`primitive`,name:`nat`}],constructor:`array`,kind:`apply`}}],id:`lean:Constraints.Triple`,kind:`record`}],version:8})}),r=await e(n),i=(e,t)=>{throw TypeError(`${e} must be ${t}`)},a=(e,t)=>(e!==void 0&&i(t,`undefined`),e),o=(e,t)=>(typeof e!=`boolean`&&i(t,`boolean`),e),s=(e,t)=>((!Number.isInteger(e)||e<0||e>255)&&i(t,`uint8`),e),c=(e,t)=>((!Number.isInteger(e)||e<0||e>65535)&&i(t,`uint16`),e),l=(e,t)=>((!Number.isInteger(e)||e<0||e>4294967295)&&i(t,`uint32`),e),u=(e,t)=>((!Number.isInteger(e)||e<-128||e>127)&&i(t,`int8`),e),d=(e,t)=>((!Number.isInteger(e)||e<-32768||e>32767)&&i(t,`int16`),e),f=(e,t)=>((!Number.isInteger(e)||e<-2147483648||e>2147483647)&&i(t,`int32`),e),p=l,m=f,h=(e,t)=>(typeof e!=`bigint`&&i(t,`bigint`),e),g=(e,t)=>(h(e,t),(e<0n||e>18446744073709551615n)&&i(t,`uint64`),e),_=(e,t)=>(h(e,t),(e<-9223372036854775808n||e>9223372036854775807n)&&i(t,`int64`),e),v=h,y=(e,t)=>(h(e,t),e<0n&&i(t,`non-negative bigint`),e),b=(e,t)=>(typeof e!=`number`&&i(t,`number`),e),x=b,S=b,C=(e,t)=>(typeof e!=`string`&&i(t,`string`),e),w=(e,t)=>{(typeof e!=`string`||e.length===0||e.length>2)&&i(t,`one Unicode scalar`);let n=e.codePointAt(0);return(n>=55296&&n<=57343||e.length!==(n>65535?2:1))&&i(t,`one Unicode scalar`),e},T=(e,t)=>(e instanceof Uint8Array||i(t,`Uint8Array`),e),E={assertArrayOfNat:{kind:`array`,arguments:[`assertNat`]},assertEntry:{kind:`record`,fields:[[`debits`,`assertArrayOfNat`],[`credits`,`assertArrayOfNat`]]},assertInterval:{kind:`record`,fields:[[`lo`,`assertNat`],[`hi`,`assertNat`]]},assertPercent:{kind:`record`,fields:[[`used`,`assertNat`]]},assertSplit:{kind:`record`,fields:[[`budget`,`assertNat`],[`shares`,`assertArrayOfNat`]]},assertTriple:{kind:`record`,fields:[[`items`,`assertArrayOfNat`]]}},D={assertUnit:a,assertBool:o,assertUint8:s,assertUint16:c,assertUint32:l,assertUint64:g,assertInt8:u,assertInt16:d,assertInt32:f,assertInt64:_,assertNat:y,assertInt:v,assertFloat32:x,assertFloat64:S,assertString:C,assertBytes:T,assertChar:w,assertUsize:p,assertIsize:m},O=(e,t,n,r=`own data fields`)=>{let a=Object.getOwnPropertyDescriptor(e,t);return(!a||!Object.hasOwn(a,`value`))&&i(n,r),a.value},k=(e,t,n)=>{let r=Reflect.ownKeys(e);if(r.length!==t.length||r.some(e=>!t.includes(e)))throw TypeError(n+` does not match the declared copied fields`)},A=(e,t,n)=>{let r=new Set,a=[{type:e,value:t,path:n,depth:0}],o=0;for(;a.length;){let e=a.at(-1);if(e.children){if(e.index===e.count){r.delete(e.value),a.pop();continue}let t=e.index++,n=e.sequence?[t,e.element??e.children[t]]:e.children[t];a.push({type:n[1],value:O(e.value,n[0],e.path,e.sequence?`dense data array`:`own data fields`),path:e.path+`.`+n[0],depth:e.depth+1});continue}if(e.depth>128)throw RangeError(`Component recursive value depth exceeded`);if(++o>262144)throw RangeError(`Component recursive value node budget exceeded`);let t=E[e.type];for(;t?.kind===`alias`;)e.type=t.target,t=E[e.type];if(Object.hasOwn(D,e.type)){D[e.type](e.value,e.path),a.pop();continue}if(t||i(e.path,`a declared copied type`),t.kind===`host-null`){if(e.value===null){a.pop();continue}e.type=t.arguments[0];continue}let n=e.value,s=[`array`,`list`,`tuple`].includes(t.kind);if((!n||typeof n!=`object`)&&i(e.path,`plain `+t.kind),r.has(n))throw TypeError(`Cyclic copied value`);let c,l,u;if(s){if(!Array.isArray(n)&&!(t.kind===`array`&&n instanceof Uint32Array)&&i(e.path,`array`),u=n.length,c=t.arguments,u>262144-o)throw RangeError(`Component recursive value node budget exceeded (bounded array)`);t.kind===`tuple`&&u!==c.length&&i(e.path,`exact data tuple`),t.kind!==`tuple`&&(l=c[0]),Array.isArray(n)&&Reflect.ownKeys(n).length!==u+1&&i(e.path,`dense data array`)}else{[Object.prototype,null].includes(Object.getPrototypeOf(n))||i(e.path,`plain `+t.kind);let r=[];if(t.kind===`record`)c=t.fields;else if(t.kind===`variant`){let a=O(n,`kind`,e.path);(typeof a!=`string`||!Object.hasOwn(t.cases,a))&&i(e.path,`declared variant constructor`),c=t.cases[a],r=[`kind`]}else if(t.kind===`option`){let a=O(n,`tag`,e.path);a!==`none`&&a!==`some`&&i(e.path,`Option tag`),c=a===`none`?[]:[[`value`,t.arguments[0]]],r=[`tag`]}else{let e=Object.hasOwn(n,`error`);c=[[e?`error`:`ok`,t.arguments[+!!e]]]}k(n,[...r,...c.map(e=>e[0])],e.path),u=c.length}if(u>262144-o)throw RangeError(`Component recursive value node budget exceeded`);Object.assign(e,{children:c,sequence:s,element:l,count:u,index:0}),r.add(n)}return t},j=(e,t)=>A(`assertEntry`,e,t),M=(e,t)=>A(`assertInterval`,e,t),N=(e,t)=>A(`assertPercent`,e,t),P=(e,t)=>A(`assertSplit`,e,t),F=(e,t)=>A(`assertTriple`,e,t);function I(e){P(e,`allocated.value`);let t=r.call(`lean:Constraints.allocated`,[e]);return y(t,`allocated.result`),t}function L(e){j(e,`post.value`);let t=r.call(`lean:Constraints.post`,[e]);return y(t,`post.result`),t}function R(e){N(e,`remaining.value`);let t=r.call(`lean:Constraints.remaining`,[e]);return y(t,`remaining.result`),t}function z(e){F(e,`sumThree.value`);let t=r.call(`lean:Constraints.sumThree`,[e]);return y(t,`sumThree.result`),t}function B(e){M(e,`width.value`);let t=r.call(`lean:Constraints.width`,[e]);return y(t,`width.result`),t}Object.freeze({allocated:I,post:L,remaining:R,sumThree:z,width:B});export{I as allocated,L as post,R as remaining,z as sumThree,B as width};",
+          "start": 0
+        }
+      ],
+      "path": "site-smgen/constraints/bundle/lean-constraints/runtime/lean-constraints.mjs",
+      "previousSha256": "ca9b1c171a6db310d2ad4e425190789220d3538e76d68e0d5af72e2c150bc88b"
+    },
+    {
+      "currentSha256": "6ff865bc66392365f912623cd7ab36c3c57fa0bd015ca87bb1fd8a535e3ca8ad",
+      "edits": [
+        {
+          "current": "    \"lean-constraints/runtime/lean-constraints.mjs\": \"f6fa8fd80fb1280a5f060d5cae6548c8dc0909738444f508e61831bb106bb489\",\n",
+          "previous": "    \"lean-constraints/runtime/lean-constraints.mjs\": \"ca9b1c171a6db310d2ad4e425190789220d3538e76d68e0d5af72e2c150bc88b\",\n",
+          "start": 495
+        },
+        {
+          "current": "    \"shared/gallery-DPr_HaKf.mjs\": \"7e445217947cba3de92553e374f40076cea2022245ef432294c72790d3e0c086\",\n    \"shared/gallery-Dr_78GpB.wasm\": \"4d35d3099e6a1381848c7b5416a46b8b643613c6e18f8343a506661df8fc22dc\"\n",
+          "previous": "    \"shared/gallery-B-HxJaYv.wasm\": \"bfcaecde6dba0584f8abb11ca1b22888ccabe3c7131583e9a751d5aae433e345\",\n    \"shared/gallery-B04ozLhe.mjs\": \"0d8e5d3f830c85d7ddccdf36f689924e18a0274e0780b52f4adaf8ee2e564c8d\"\n",
+          "start": 738
+        },
+        {
+          "current": "  \"receipt\": \"e84c921dbb10bfe33cdeef71b128d8bfcf3c06718ecb5681a6a33da062ddb5bb\",\n",
+          "previous": "  \"receipt\": \"fb46d70e16cc3647da182583acce0f3a668bc7ea1d1d1fdded641bac924b4480\",\n",
+          "start": 949
+        }
+      ],
+      "path": "site-smgen/constraints/bundle/lean-constraints/runtime/package-info.json",
+      "previousSha256": "98370c76e7534e7f0b2643d1eb0b7502b96d9c831131f78a103d330c0a715e67"
+    },
+    {
       "currentSha256": "104f73f56f02d5afcd7e66ffe34adb8e8f4d9c8f95c46f40d7b0a666c61f53fc",
       "edits": [
         {
@@ -7995,10 +8183,10 @@
       "previousSha256": "fa225e488d50a709faef7a8ab2afb04dba9ca9b16702d0eb6a3a9661b1e101b6"
     },
     {
-      "currentSha256": "57f8b8a8b00202a098aab2eb6632948202efbde7696c1f2530319c684d3fd553",
+      "currentSha256": "5e9ed8ddf3450706093de65fd957a08a283710b64f3de0d9171c22c409cacba5",
       "edits": [
         {
-          "current": "import{t as e}from\"../../shared/gallery-B04ozLhe.mjs\";var t=new URL(``+new URL(`lean-yaml-pilot.wasm`,import.meta.url).href,``+import.meta.url),n=Object.freeze({schemaVersion:1,id:`yaml-pilot@0.1.0`,buildHash:`8ee6f319689f16736ba939147260a0740856c365f1ad924736cd1b76b63d4263`,integrity:`d9ac7be8634e05cd3d0818353f762bc35b8d1ef2b49d6396512182f2763688d9`,initializer:`lean_bridge_internal_initialize_21f8d964d837756b`,sideModule:t,bindingIr:Object.freeze({assurance:[],capabilities:[],component:{id:`yaml-pilot@0.1.0`,name:`yaml-pilot`,version:`0.1.0`},declarations:[{assurance:[],capabilities:[],documentation:{details:``,summary:`Parse one document and write it back. Report an error if the written text\ndoes not parse, or if its scalar text, item order, or structure changes when\nit is read back. Tags, anchors, and formatting are not compared. `},effects:[],failure:{errors:[],mode:`none`,unexpected:`poison-runtime`},id:`lean:Pilot.normalize`,kind:`function`,mutability:`immutable`,name:`normalize`,overloadKey:`Pilot.normalize`,owner:null,parameters:[{default:null,lifetime:null,mutability:`immutable`,name:`arg0`,optional:!1,ownership:`copy`,type:{kind:`primitive`,name:`string`}}],receiver:null,result:{lifetime:null,ownership:`copy`,type:{arguments:[{kind:`primitive`,name:`string`},{kind:`primitive`,name:`string`}],constructor:`result`,kind:`apply`}},resultMode:`value`,source:{declaration:`Pilot.normalize`,extensions:{\"lean-lang.org/parameter-names\":[`input`],\"lean-lang.org/source-position\":{endColumn:69,endLine:17,path:`root/Pilot.lean`,startColumn:0,startLine:5},\"lean-lang.org/theorem-references\":[]},producer:`lean`},typeParameters:[]}],documentation:{details:``,summary:`Compiler-checked exports for yaml-pilot.`},errors:[],producers:[{adapter:`lean-bridge-elaborator`,adapterVersion:2,extensions:{\"lean-lang.org/elaboration-sha256\":`ec157585059158dd9788a022040a84f16f2a6c9d84e9a8e9707ff57bcc0a27a3`,\"lean-lang.org/toolchain\":`leanprover/lean4:v4.32.2`},id:`lean`,tool:`Lean`,toolVersion:`4.32.2`}],schemaVersion:3,types:[]}),privateAbi:Object.freeze({dispatch:`copied-compound-frame-v1`,exports:[{bindingId:`lean:Pilot.normalize`,parameters:[{kind:`primitive`,name:`string`}],result:{arguments:[{kind:`primitive`,name:`string`},{kind:`primitive`,name:`string`}],constructor:`result`,kind:`apply`},resultMode:`value`,symbol:`lean_bridge_dc56ed153a787ab1bf4be399`}],records:[],version:6})}),r=await e(n),i=(e,t)=>{throw TypeError(`${e} must be ${t}`)},a=(e,t)=>(e!==void 0&&i(t,`undefined`),e),o=(e,t)=>(typeof e!=`boolean`&&i(t,`boolean`),e),s=(e,t)=>((!Number.isInteger(e)||e<0||e>255)&&i(t,`uint8`),e),c=(e,t)=>((!Number.isInteger(e)||e<0||e>65535)&&i(t,`uint16`),e),l=(e,t)=>((!Number.isInteger(e)||e<0||e>4294967295)&&i(t,`uint32`),e),u=(e,t)=>((!Number.isInteger(e)||e<-128||e>127)&&i(t,`int8`),e),d=(e,t)=>((!Number.isInteger(e)||e<-32768||e>32767)&&i(t,`int16`),e),f=(e,t)=>((!Number.isInteger(e)||e<-2147483648||e>2147483647)&&i(t,`int32`),e),p=l,m=f,h=(e,t)=>(typeof e!=`bigint`&&i(t,`bigint`),e),g=(e,t)=>(h(e,t),(e<0n||e>18446744073709551615n)&&i(t,`uint64`),e),_=(e,t)=>(h(e,t),(e<-9223372036854775808n||e>9223372036854775807n)&&i(t,`int64`),e),v=h,y=(e,t)=>(h(e,t),e<0n&&i(t,`non-negative bigint`),e),b=(e,t)=>(typeof e!=`number`&&i(t,`number`),e),x=b,S=b,C=(e,t)=>(typeof e!=`string`&&i(t,`string`),e),w=(e,t)=>{(typeof e!=`string`||e.length===0||e.length>2)&&i(t,`one Unicode scalar`);let n=e.codePointAt(0);return(n>=55296&&n<=57343||e.length!==(n>65535?2:1))&&i(t,`one Unicode scalar`),e},T=(e,t)=>(e instanceof Uint8Array||i(t,`Uint8Array`),e),E={assertApplied$0e717caea00484e88e38:{kind:`result`,arguments:[`assertString`,`assertString`]}},D={assertUnit:a,assertBool:o,assertUint8:s,assertUint16:c,assertUint32:l,assertUint64:g,assertInt8:u,assertInt16:d,assertInt32:f,assertInt64:_,assertNat:y,assertInt:v,assertFloat32:x,assertFloat64:S,assertString:C,assertBytes:T,assertChar:w,assertUsize:p,assertIsize:m},O=(e,t,n,r=`own data fields`)=>{let a=Object.getOwnPropertyDescriptor(e,t);return(!a||!Object.hasOwn(a,`value`))&&i(n,r),a.value},k=(e,t,n)=>{let r=Reflect.ownKeys(e);if(r.length!==t.length||r.some(e=>!t.includes(e)))throw TypeError(n+` does not match the declared copied fields`)},A=(e,t,n)=>{let r=new Set,a=[{type:e,value:t,path:n,depth:0}],o=0;for(;a.length;){let e=a.at(-1);if(e.children){if(e.index===e.count){r.delete(e.value),a.pop();continue}let t=e.index++,n=e.sequence?[t,e.element??e.children[t]]:e.children[t];a.push({type:n[1],value:O(e.value,n[0],e.path,e.sequence?`dense data array`:`own data fields`),path:e.path+`.`+n[0],depth:e.depth+1});continue}if(e.depth>128)throw RangeError(`Component recursive value depth exceeded`);if(++o>262144)throw RangeError(`Component recursive value node budget exceeded`);let t=E[e.type];for(;t?.kind===`alias`;)e.type=t.target,t=E[e.type];if(Object.hasOwn(D,e.type)){D[e.type](e.value,e.path),a.pop();continue}if(t||i(e.path,`a declared copied type`),t.kind===`host-null`){if(e.value===null){a.pop();continue}e.type=t.arguments[0];continue}let n=e.value,s=[`array`,`list`,`tuple`].includes(t.kind);if((!n||typeof n!=`object`)&&i(e.path,`plain `+t.kind),r.has(n))throw TypeError(`Cyclic copied value`);let c,l,u;if(s){if(!Array.isArray(n)&&!(t.kind===`array`&&n instanceof Uint32Array)&&i(e.path,`array`),u=n.length,c=t.arguments,u>262144-o)throw RangeError(`Component recursive value node budget exceeded (bounded array)`);t.kind===`tuple`&&u!==c.length&&i(e.path,`exact data tuple`),t.kind!==`tuple`&&(l=c[0]),Array.isArray(n)&&Reflect.ownKeys(n).length!==u+1&&i(e.path,`dense data array`)}else{[Object.prototype,null].includes(Object.getPrototypeOf(n))||i(e.path,`plain `+t.kind);let r=[];if(t.kind===`record`)c=t.fields;else if(t.kind===`variant`){let a=O(n,`kind`,e.path);(typeof a!=`string`||!Object.hasOwn(t.cases,a))&&i(e.path,`declared variant constructor`),c=t.cases[a],r=[`kind`]}else if(t.kind===`option`){let a=O(n,`tag`,e.path);a!==`none`&&a!==`some`&&i(e.path,`Option tag`),c=a===`none`?[]:[[`value`,t.arguments[0]]],r=[`tag`]}else{let e=Object.hasOwn(n,`error`);c=[[e?`error`:`ok`,t.arguments[+!!e]]]}k(n,[...r,...c.map(e=>e[0])],e.path),u=c.length}if(u>262144-o)throw RangeError(`Component recursive value node budget exceeded`);Object.assign(e,{children:c,sequence:s,element:l,count:u,index:0}),r.add(n)}return t},j=(e,t)=>A(`assertApplied$0e717caea00484e88e38`,e,t);function M(e){C(e,`normalize.input`);let t=r.call(`lean:Pilot.normalize`,[e]);return j(t,`normalize.result`),t}Object.freeze({normalize:M});export{M as normalize};",
+          "current": "import{t as e}from\"../../shared/gallery-DPr_HaKf.mjs\";var t=new URL(``+new URL(`lean-yaml-pilot.wasm`,import.meta.url).href,``+import.meta.url),n=Object.freeze({schemaVersion:1,id:`yaml-pilot@0.1.0`,buildHash:`c24b5021363e04541fcdd55845d2b42cfc025b53f946602e3242745777ac535a`,integrity:`d9ac7be8634e05cd3d0818353f762bc35b8d1ef2b49d6396512182f2763688d9`,initializer:`lean_bridge_internal_initialize_21f8d964d837756b`,sideModule:t,bindingIr:Object.freeze({assurance:[],capabilities:[],component:{id:`yaml-pilot@0.1.0`,name:`yaml-pilot`,version:`0.1.0`},declarations:[{assurance:[],capabilities:[],documentation:{details:``,summary:`Parse one document and write it back. Report an error if the written text\ndoes not parse, or if its scalar text, item order, or structure changes when\nit is read back. Tags, anchors, and formatting are not compared. `},effects:[],failure:{errors:[],mode:`none`,unexpected:`poison-runtime`},id:`lean:Pilot.normalize`,kind:`function`,mutability:`immutable`,name:`normalize`,overloadKey:`Pilot.normalize`,owner:null,parameters:[{default:null,lifetime:null,mutability:`immutable`,name:`arg0`,optional:!1,ownership:`copy`,type:{kind:`primitive`,name:`string`}}],receiver:null,result:{lifetime:null,ownership:`copy`,type:{arguments:[{kind:`primitive`,name:`string`},{kind:`primitive`,name:`string`}],constructor:`result`,kind:`apply`}},resultMode:`value`,source:{declaration:`Pilot.normalize`,extensions:{\"lean-lang.org/parameter-names\":[`input`],\"lean-lang.org/source-position\":{endColumn:69,endLine:17,path:`root/Pilot.lean`,startColumn:0,startLine:5},\"lean-lang.org/theorem-references\":[]},producer:`lean`},typeParameters:[]}],documentation:{details:``,summary:`Compiler-checked exports for yaml-pilot.`},errors:[],producers:[{adapter:`lean-bridge-elaborator`,adapterVersion:2,extensions:{\"lean-lang.org/elaboration-sha256\":`ec157585059158dd9788a022040a84f16f2a6c9d84e9a8e9707ff57bcc0a27a3`,\"lean-lang.org/toolchain\":`leanprover/lean4:v4.32.2`},id:`lean`,tool:`Lean`,toolVersion:`4.32.2`}],schemaVersion:3,types:[]}),privateAbi:Object.freeze({dispatch:`copied-compound-frame-v1`,exports:[{bindingId:`lean:Pilot.normalize`,parameters:[{kind:`primitive`,name:`string`}],result:{arguments:[{kind:`primitive`,name:`string`},{kind:`primitive`,name:`string`}],constructor:`result`,kind:`apply`},resultMode:`value`,symbol:`lean_bridge_dc56ed153a787ab1bf4be399`}],records:[],version:6})}),r=await e(n),i=(e,t)=>{throw TypeError(`${e} must be ${t}`)},a=(e,t)=>(e!==void 0&&i(t,`undefined`),e),o=(e,t)=>(typeof e!=`boolean`&&i(t,`boolean`),e),s=(e,t)=>((!Number.isInteger(e)||e<0||e>255)&&i(t,`uint8`),e),c=(e,t)=>((!Number.isInteger(e)||e<0||e>65535)&&i(t,`uint16`),e),l=(e,t)=>((!Number.isInteger(e)||e<0||e>4294967295)&&i(t,`uint32`),e),u=(e,t)=>((!Number.isInteger(e)||e<-128||e>127)&&i(t,`int8`),e),d=(e,t)=>((!Number.isInteger(e)||e<-32768||e>32767)&&i(t,`int16`),e),f=(e,t)=>((!Number.isInteger(e)||e<-2147483648||e>2147483647)&&i(t,`int32`),e),p=l,m=f,h=(e,t)=>(typeof e!=`bigint`&&i(t,`bigint`),e),g=(e,t)=>(h(e,t),(e<0n||e>18446744073709551615n)&&i(t,`uint64`),e),_=(e,t)=>(h(e,t),(e<-9223372036854775808n||e>9223372036854775807n)&&i(t,`int64`),e),v=h,y=(e,t)=>(h(e,t),e<0n&&i(t,`non-negative bigint`),e),b=(e,t)=>(typeof e!=`number`&&i(t,`number`),e),x=b,S=b,C=(e,t)=>(typeof e!=`string`&&i(t,`string`),e),w=(e,t)=>{(typeof e!=`string`||e.length===0||e.length>2)&&i(t,`one Unicode scalar`);let n=e.codePointAt(0);return(n>=55296&&n<=57343||e.length!==(n>65535?2:1))&&i(t,`one Unicode scalar`),e},T=(e,t)=>(e instanceof Uint8Array||i(t,`Uint8Array`),e),E={assertApplied$0e717caea00484e88e38:{kind:`result`,arguments:[`assertString`,`assertString`]}},D={assertUnit:a,assertBool:o,assertUint8:s,assertUint16:c,assertUint32:l,assertUint64:g,assertInt8:u,assertInt16:d,assertInt32:f,assertInt64:_,assertNat:y,assertInt:v,assertFloat32:x,assertFloat64:S,assertString:C,assertBytes:T,assertChar:w,assertUsize:p,assertIsize:m},O=(e,t,n,r=`own data fields`)=>{let a=Object.getOwnPropertyDescriptor(e,t);return(!a||!Object.hasOwn(a,`value`))&&i(n,r),a.value},k=(e,t,n)=>{let r=Reflect.ownKeys(e);if(r.length!==t.length||r.some(e=>!t.includes(e)))throw TypeError(n+` does not match the declared copied fields`)},A=(e,t,n)=>{let r=new Set,a=[{type:e,value:t,path:n,depth:0}],o=0;for(;a.length;){let e=a.at(-1);if(e.children){if(e.index===e.count){r.delete(e.value),a.pop();continue}let t=e.index++,n=e.sequence?[t,e.element??e.children[t]]:e.children[t];a.push({type:n[1],value:O(e.value,n[0],e.path,e.sequence?`dense data array`:`own data fields`),path:e.path+`.`+n[0],depth:e.depth+1});continue}if(e.depth>128)throw RangeError(`Component recursive value depth exceeded`);if(++o>262144)throw RangeError(`Component recursive value node budget exceeded`);let t=E[e.type];for(;t?.kind===`alias`;)e.type=t.target,t=E[e.type];if(Object.hasOwn(D,e.type)){D[e.type](e.value,e.path),a.pop();continue}if(t||i(e.path,`a declared copied type`),t.kind===`host-null`){if(e.value===null){a.pop();continue}e.type=t.arguments[0];continue}let n=e.value,s=[`array`,`list`,`tuple`].includes(t.kind);if((!n||typeof n!=`object`)&&i(e.path,`plain `+t.kind),r.has(n))throw TypeError(`Cyclic copied value`);let c,l,u;if(s){if(!Array.isArray(n)&&!(t.kind===`array`&&n instanceof Uint32Array)&&i(e.path,`array`),u=n.length,c=t.arguments,u>262144-o)throw RangeError(`Component recursive value node budget exceeded (bounded array)`);t.kind===`tuple`&&u!==c.length&&i(e.path,`exact data tuple`),t.kind!==`tuple`&&(l=c[0]),Array.isArray(n)&&Reflect.ownKeys(n).length!==u+1&&i(e.path,`dense data array`)}else{[Object.prototype,null].includes(Object.getPrototypeOf(n))||i(e.path,`plain `+t.kind);let r=[];if(t.kind===`record`)c=t.fields;else if(t.kind===`variant`){let a=O(n,`kind`,e.path);(typeof a!=`string`||!Object.hasOwn(t.cases,a))&&i(e.path,`declared variant constructor`),c=t.cases[a],r=[`kind`]}else if(t.kind===`option`){let a=O(n,`tag`,e.path);a!==`none`&&a!==`some`&&i(e.path,`Option tag`),c=a===`none`?[]:[[`value`,t.arguments[0]]],r=[`tag`]}else{let e=Object.hasOwn(n,`error`);c=[[e?`error`:`ok`,t.arguments[+!!e]]]}k(n,[...r,...c.map(e=>e[0])],e.path),u=c.length}if(u>262144-o)throw RangeError(`Component recursive value node budget exceeded`);Object.assign(e,{children:c,sequence:s,element:l,count:u,index:0}),r.add(n)}return t},j=(e,t)=>A(`assertApplied$0e717caea00484e88e38`,e,t);function M(e){C(e,`normalize.input`);let t=r.call(`lean:Pilot.normalize`,[e]);return j(t,`normalize.result`),t}Object.freeze({normalize:M});export{M as normalize};",
           "previous": "import{t as e}from\"../../shared/gallery-B04ozLhe.mjs\";var t=new URL(``+new URL(`lean-yaml-pilot.wasm`,import.meta.url).href,``+import.meta.url),n=Object.freeze({schemaVersion:1,id:`yaml-pilot@0.1.0`,buildHash:`8570dd17437a0407d5860914f2035d81d3de57af22d6eafdcd0fb7284e592391`,integrity:`59d915c8825e92b0005974badf7eb30c500afd27265bd163915b3051d534745b`,initializer:`lean_bridge_internal_initialize_21f8d964d837756b`,sideModule:t,bindingIr:Object.freeze({assurance:[],capabilities:[],component:{id:`yaml-pilot@0.1.0`,name:`yaml-pilot`,version:`0.1.0`},declarations:[{assurance:[],capabilities:[],documentation:{details:``,summary:`Call Pilot.normalize.`},effects:[],failure:{errors:[],mode:`none`,unexpected:`poison-runtime`},id:`lean:Pilot.normalize`,kind:`function`,mutability:`immutable`,name:`normalize`,overloadKey:`Pilot.normalize`,owner:null,parameters:[{default:null,lifetime:null,mutability:`immutable`,name:`arg0`,optional:!1,ownership:`copy`,type:{kind:`primitive`,name:`string`}}],receiver:null,result:{lifetime:null,ownership:`copy`,type:{arguments:[{kind:`primitive`,name:`string`},{kind:`primitive`,name:`string`}],constructor:`result`,kind:`apply`}},resultMode:`value`,source:{declaration:`Pilot.normalize`,extensions:{\"lean-lang.org/parameter-names\":[`input`],\"lean-lang.org/source-position\":{endColumn:39,endLine:7,path:`root/Pilot.lean`,startColumn:0,startLine:4},\"lean-lang.org/theorem-references\":[]},producer:`lean`},typeParameters:[]}],documentation:{details:``,summary:`Compiler-checked exports for yaml-pilot.`},errors:[],producers:[{adapter:`lean-bridge-elaborator`,adapterVersion:2,extensions:{\"lean-lang.org/elaboration-sha256\":`9521fbd01ff7a08a6564407f51565c8c29f1c06a5741d3d6fa6ea2fb305b828d`,\"lean-lang.org/toolchain\":`leanprover/lean4:v4.32.2`},id:`lean`,tool:`Lean`,toolVersion:`4.32.2`}],schemaVersion:3,types:[]}),privateAbi:Object.freeze({dispatch:`copied-compound-frame-v1`,exports:[{bindingId:`lean:Pilot.normalize`,parameters:[{kind:`primitive`,name:`string`}],result:{arguments:[{kind:`primitive`,name:`string`},{kind:`primitive`,name:`string`}],constructor:`result`,kind:`apply`},resultMode:`value`,symbol:`lean_bridge_dc56ed153a787ab1bf4be399`}],records:[],version:6})}),r=await e(n),i=(e,t)=>{throw TypeError(`${e} must be ${t}`)},a=(e,t)=>(e!==void 0&&i(t,`undefined`),e),o=(e,t)=>(typeof e!=`boolean`&&i(t,`boolean`),e),s=(e,t)=>((!Number.isInteger(e)||e<0||e>255)&&i(t,`uint8`),e),c=(e,t)=>((!Number.isInteger(e)||e<0||e>65535)&&i(t,`uint16`),e),l=(e,t)=>((!Number.isInteger(e)||e<0||e>4294967295)&&i(t,`uint32`),e),u=(e,t)=>((!Number.isInteger(e)||e<-128||e>127)&&i(t,`int8`),e),d=(e,t)=>((!Number.isInteger(e)||e<-32768||e>32767)&&i(t,`int16`),e),f=(e,t)=>((!Number.isInteger(e)||e<-2147483648||e>2147483647)&&i(t,`int32`),e),p=l,m=f,h=(e,t)=>(typeof e!=`bigint`&&i(t,`bigint`),e),g=(e,t)=>(h(e,t),(e<0n||e>18446744073709551615n)&&i(t,`uint64`),e),_=(e,t)=>(h(e,t),(e<-9223372036854775808n||e>9223372036854775807n)&&i(t,`int64`),e),v=h,y=(e,t)=>(h(e,t),e<0n&&i(t,`non-negative bigint`),e),b=(e,t)=>(typeof e!=`number`&&i(t,`number`),e),x=b,S=b,C=(e,t)=>(typeof e!=`string`&&i(t,`string`),e),w=(e,t)=>{(typeof e!=`string`||e.length===0||e.length>2)&&i(t,`one Unicode scalar`);let n=e.codePointAt(0);return(n>=55296&&n<=57343||e.length!==(n>65535?2:1))&&i(t,`one Unicode scalar`),e},T=(e,t)=>(e instanceof Uint8Array||i(t,`Uint8Array`),e),E={assertApplied$0e717caea00484e88e38:{kind:`result`,arguments:[`assertString`,`assertString`]}},D={assertUnit:a,assertBool:o,assertUint8:s,assertUint16:c,assertUint32:l,assertUint64:g,assertInt8:u,assertInt16:d,assertInt32:f,assertInt64:_,assertNat:y,assertInt:v,assertFloat32:x,assertFloat64:S,assertString:C,assertBytes:T,assertChar:w,assertUsize:p,assertIsize:m},O=(e,t,n,r=`own data fields`)=>{let a=Object.getOwnPropertyDescriptor(e,t);return(!a||!Object.hasOwn(a,`value`))&&i(n,r),a.value},k=(e,t,n)=>{let r=Reflect.ownKeys(e);if(r.length!==t.length||r.some(e=>!t.includes(e)))throw TypeError(n+` does not match the declared copied fields`)},A=(e,t,n)=>{let r=new Set,a=[{type:e,value:t,path:n,depth:0}],o=0;for(;a.length;){let e=a.at(-1);if(e.children){if(e.index===e.count){r.delete(e.value),a.pop();continue}let t=e.index++,n=e.sequence?[t,e.element??e.children[t]]:e.children[t];a.push({type:n[1],value:O(e.value,n[0],e.path,e.sequence?`dense data array`:`own data fields`),path:e.path+`.`+n[0],depth:e.depth+1});continue}if(e.depth>128)throw RangeError(`Component recursive value depth exceeded`);if(++o>262144)throw RangeError(`Component recursive value node budget exceeded`);let t=E[e.type];for(;t?.kind===`alias`;)e.type=t.target,t=E[e.type];if(Object.hasOwn(D,e.type)){D[e.type](e.value,e.path),a.pop();continue}if(t||i(e.path,`a declared copied type`),t.kind===`host-null`){if(e.value===null){a.pop();continue}e.type=t.arguments[0];continue}let n=e.value,s=[`array`,`list`,`tuple`].includes(t.kind);if((!n||typeof n!=`object`)&&i(e.path,`plain `+t.kind),r.has(n))throw TypeError(`Cyclic copied value`);let c,l,u;if(s){if(!Array.isArray(n)&&!(t.kind===`array`&&n instanceof Uint32Array)&&i(e.path,`array`),u=n.length,c=t.arguments,u>262144-o)throw RangeError(`Component recursive value node budget exceeded (bounded array)`);t.kind===`tuple`&&u!==c.length&&i(e.path,`exact data tuple`),t.kind!==`tuple`&&(l=c[0]),Array.isArray(n)&&Reflect.ownKeys(n).length!==u+1&&i(e.path,`dense data array`)}else{[Object.prototype,null].includes(Object.getPrototypeOf(n))||i(e.path,`plain `+t.kind);let r=[];if(t.kind===`record`)c=t.fields;else if(t.kind===`variant`){let a=O(n,`kind`,e.path);(typeof a!=`string`||!Object.hasOwn(t.cases,a))&&i(e.path,`declared variant constructor`),c=t.cases[a],r=[`kind`]}else if(t.kind===`option`){let a=O(n,`tag`,e.path);a!==`none`&&a!==`some`&&i(e.path,`Option tag`),c=a===`none`?[]:[[`value`,t.arguments[0]]],r=[`tag`]}else{let e=Object.hasOwn(n,`error`);c=[[e?`error`:`ok`,t.arguments[+!!e]]]}k(n,[...r,...c.map(e=>e[0])],e.path),u=c.length}if(u>262144-o)throw RangeError(`Component recursive value node budget exceeded`);Object.assign(e,{children:c,sequence:s,element:l,count:u,index:0}),r.add(n)}return t},j=(e,t)=>A(`assertApplied$0e717caea00484e88e38`,e,t);function M(e){C(e,`normalize.input`);let t=r.call(`lean:Pilot.normalize`,[e]);return j(t,`normalize.result`),t}Object.freeze({normalize:M});export{M as normalize};",
           "start": 0
         }
@@ -8007,7 +8195,7 @@
       "previousSha256": "196f55a79c50cc36cd53de6504729f5653cc8ca2aedfe2ad04cd712f5bc75062"
     },
     {
-      "currentSha256": "5b21db2b1b5b89f1d34d99cd801310e430713bc69b7b79eefa5c17af8d83d83c",
+      "currentSha256": "b0215fb9ed66b022d10bd24d52dd2de6b336400e3dcc7bc6adbbb5a61b62c851",
       "edits": [
         {
           "current": "    \"lean-yaml-pilot/L4YAML/Output/Dump.lean\": \"92ca44a6ae1c4145e7f0edb39986bd0cf9c2799fd2143ef43f0777e699bf9982\",\n    \"lean-yaml-pilot/L4YAML/Output/Emitter.lean\": \"17079c4fb561885961133627d7a966b7eceb10ecbfce215575ebd3f7a127c844\",\n",
@@ -8020,12 +8208,12 @@
           "start": 5054
         },
         {
-          "current": "    \"lean-yaml-pilot/runtime/lean-yaml-pilot.mjs\": \"57f8b8a8b00202a098aab2eb6632948202efbde7696c1f2530319c684d3fd553\",\n    \"lean-yaml-pilot/runtime/lean-yaml-pilot.wasm\": \"d9ac7be8634e05cd3d0818353f762bc35b8d1ef2b49d6396512182f2763688d9\",\n",
-          "previous": "    \"lean-yaml-pilot/runtime/lean-yaml-pilot.mjs\": \"196f55a79c50cc36cd53de6504729f5653cc8ca2aedfe2ad04cd712f5bc75062\",\n    \"lean-yaml-pilot/runtime/lean-yaml-pilot.wasm\": \"59d915c8825e92b0005974badf7eb30c500afd27265bd163915b3051d534745b\",\n",
+          "current": "    \"lean-yaml-pilot/runtime/lean-yaml-pilot.mjs\": \"5e9ed8ddf3450706093de65fd957a08a283710b64f3de0d9171c22c409cacba5\",\n    \"lean-yaml-pilot/runtime/lean-yaml-pilot.wasm\": \"d9ac7be8634e05cd3d0818353f762bc35b8d1ef2b49d6396512182f2763688d9\",\n    \"shared/gallery-DPr_HaKf.mjs\": \"7e445217947cba3de92553e374f40076cea2022245ef432294c72790d3e0c086\",\n    \"shared/gallery-Dr_78GpB.wasm\": \"4d35d3099e6a1381848c7b5416a46b8b643613c6e18f8343a506661df8fc22dc\"\n",
+          "previous": "    \"lean-yaml-pilot/runtime/lean-yaml-pilot.mjs\": \"196f55a79c50cc36cd53de6504729f5653cc8ca2aedfe2ad04cd712f5bc75062\",\n    \"lean-yaml-pilot/runtime/lean-yaml-pilot.wasm\": \"59d915c8825e92b0005974badf7eb30c500afd27265bd163915b3051d534745b\",\n    \"shared/gallery-B-HxJaYv.wasm\": \"bfcaecde6dba0584f8abb11ca1b22888ccabe3c7131583e9a751d5aae433e345\",\n    \"shared/gallery-B04ozLhe.mjs\": \"0d8e5d3f830c85d7ddccdf36f689924e18a0274e0780b52f4adaf8ee2e564c8d\"\n",
           "start": 5483
         },
         {
-          "current": "  \"receipt\": \"30a9f1cbd01d26e1d2ca092220771613180d77eef5d7a1fc14a324c765fff217\",\n  \"types\": \"// Generated from Binding IR SHA-256 9bd7a7d63803c886fc1aeccb8fe267e27929672d4222189e20d0974a8c0e0f06.\\n/**\\n * Parse one document and write it back. Report an error if the written text does not parse, or if its scalar text, item order, or structure changes when it is read back. Tags, anchors, and formatting are not compared.\\n *\\n * Lean: Pilot.normalize (Pilot.lean:5). [Source metadata](./metadata/binding-ir.json)\\n * @param input string.\\n * @returns An ok value (string) or an error (string).\\n * @throws If an argument fails a boundary check.\\n */\\nexport declare function normalize(input: string): Readonly<{ ok: string }> | Readonly<{ error: string }>;\\n\\ndeclare const bindings: Readonly<{\\n  readonly normalize: typeof normalize;\\n}>;\\nexport default bindings;\\n\"\n",
+          "current": "  \"receipt\": \"d5d661a87852093a47a76b05fd1e8917fd9e75f5e0227f7b0b9a65825c2fc049\",\n  \"types\": \"// Generated from Binding IR SHA-256 9bd7a7d63803c886fc1aeccb8fe267e27929672d4222189e20d0974a8c0e0f06.\\n/**\\n * Parse one document and write it back. Report an error if the written text does not parse, or if its scalar text, item order, or structure changes when it is read back. Tags, anchors, and formatting are not compared.\\n *\\n * Lean: Pilot.normalize (Pilot.lean:5). [Source metadata](./metadata/binding-ir.json)\\n * @param input string.\\n * @returns An ok value (string) or an error (string).\\n * @throws If an argument fails a boundary check.\\n */\\nexport declare function normalize(input: string): Readonly<{ ok: string }> | Readonly<{ error: string }>;\\n\\ndeclare const bindings: Readonly<{\\n  readonly normalize: typeof normalize;\\n}>;\\nexport default bindings;\\n\"\n",
           "previous": "  \"receipt\": \"37d61efab74c637e74119ba17758f5032fbff5afc2931257a0dc6ef336a6bc43\",\n  \"types\": \"// Generated from Binding IR SHA-256 6d3d403e91b4fd67ef40e86aa1adf0de2d12f769bffafd0892e5779eb218bbe0.\\n/**\\n * Call Pilot.normalize.\\n *\\n * Lean: Pilot.normalize (Pilot.lean:4). [Source metadata](./metadata/binding-ir.json)\\n * @param input string.\\n * @returns An ok value (string) or an error (string).\\n * @throws If an argument fails a boundary check.\\n */\\nexport declare function normalize(input: string): Readonly<{ ok: string }> | Readonly<{ error: string }>;\\n\\ndeclare const bindings: Readonly<{\\n  readonly normalize: typeof normalize;\\n}>;\\nexport default bindings;\\n\"\n",
           "start": 5933
         }
