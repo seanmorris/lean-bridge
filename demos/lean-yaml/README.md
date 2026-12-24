@@ -107,4 +107,15 @@ node demos/lean-yaml/stage.mjs "$work/upstream" "$work/source"
 lean-bridge build --project "$work/source" --target npm --output "$work/release"
 ```
 
+To refresh the bundle this site serves, package the build and bundle it. Set `LEAN_BRIDGE_RUNTIME_ROOT` to the directory with the shared `main.mjs` and `main.wasm` that the adoption guide's bundles were built from.
+
+```sh
+node scripts/build-component-npm-package.mjs \
+  --bundle "$work/release/bundle" --runtime "$LEAN_BRIDGE_RUNTIME_ROOT" \
+  --output "$work/release/packages/npm"
+node demos/lean-yaml/bundle.mjs "$work"
+```
+
+The gallery's package scripts build the manifest's `demos` entries, not its library entries, so this folder has its own [bundling step](bundle.mjs). It installs both archives from `$work`, runs [example.mjs](example.mjs) against the installed package, and bundles it with the gallery's Vite settings. It writes nothing unless the shared runtime it produced is byte-identical to the one in `site-smgen/constraints/bundle/shared/`. When the runtime changes, rebuild the two guide bundles first.
+
 The bundle is linked against the shared runtime the adoption guide already publishes, so the site serves it from the same place. Keep the [upstream notice and conditions](https://github.com/nasa-jpl/L4YAML/blob/122064d0c853be8d6c2f4cd255c6fcd67acc4ae8/LICENSE) with source and binary distributions.

@@ -1,7 +1,7 @@
 /** @file A library demo's folder, package record, and page agree with the manifest and the pinned upstream commit. */
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { access, readFile } from 'node:fs/promises';
+import { access, readdir, readFile } from 'node:fs/promises';
 import test from 'node:test';
 import manifest from '../demos/manifest.json' with { type: 'json' };
 import { demos } from './registry.mjs';
@@ -55,6 +55,35 @@ test('the demo loads its own bundle on the shared runtime the adoption guide pub
 	const loader = String(await read('demos/' + slug + '/runtime.mjs'));
 	assert.ok(loader.includes('"../' + runtimeBase + slug + '/runtime/' + slug + '.mjs"'));
 	assert.ok(loader.includes('"../../' + bundle + slug + '.mjs"'));
+});
+
+test('every guide bundle loads the one shared runtime in the bundle directory', async () => {
+	const base = 'site-smgen/constraints/bundle/';
+	const list = path => readdir(new URL(path, root)).then(names => names.sort());
+	const shared = await list(base + 'shared/');
+	// A runtime file left behind by an earlier build keeps serving whichever bundle still names it,
+	// and that bundle's own record still matches. Allow one Wasm runtime and its one loader.
+	const [loader] = shared.filter(name => /^gallery-[\w-]+\.mjs$/u.test(name));
+	const [wasm] = shared.filter(name => /^gallery-[\w-]+\.wasm$/u.test(name));
+	assert.deepEqual(shared, [wasm, loader].sort());
+	assert.equal(String(await read(base + 'shared/' + loader)).match(/gallery-[\w-]+\.wasm/gu).every(name => name === wasm), true);
+	const bundles = (await list(base)).filter(name => name !== 'shared');
+	assert.ok(bundles.includes(slug) && bundles.length > 1);
+	for(const bundle of bundles)
+	{
+		const { digests } = JSON.parse(await read(base + bundle + '/runtime/package-info.json'));
+		const served = Object.keys(digests).filter(path => path.startsWith('shared/') || path.startsWith(bundle + '/runtime/')).sort();
+		assert.deepEqual(served, [
+			bundle + '/runtime/' + bundle + '.mjs'
+			, bundle + '/runtime/' + bundle + '.wasm'
+			, 'shared/' + wasm
+			, 'shared/' + loader
+		].sort(), bundle);
+		for(const file of served) assert.equal(sha256(await read(base + file)), digests[file], file);
+		// The entry file imports the loader by name, so the record and the page cannot name different runtimes.
+		const imported = String(await read(base + bundle + '/runtime/' + bundle + '.mjs')).match(/shared\/gallery-[\w-]+\.mjs/gu);
+		assert.deepEqual([...new Set(imported)], ['shared/' + loader], bundle);
+	}
 });
 
 test('the page states the commit, module count, limits, and theorem that the record, wrapper, and manifest give', async () => {
