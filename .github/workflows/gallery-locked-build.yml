@@ -1,0 +1,175 @@
+name: Gallery only — locked package rebuild
+
+on:
+  push:
+    branches: [codex/gallery-locked-20261224]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gallery-locked-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  EMCC_CORES: "2"
+  BINARYEN_CORES: "2"
+
+jobs:
+  runtime:
+    name: Link the gallery runtime and check the Lean proofs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.github/
+            /config/
+            /containers/
+            /demos/
+            /integrations/vite/
+            /src/
+            /scripts/
+            /notices/
+            /nix/
+            /patches/
+            /poc/
+            /schema/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - uses: ./.github/actions/bounded-apt
+      - name: Install the pinned toolchains
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake git jq libgmp-dev libuv1-dev pkg-config python3 ripgrep xz-utils zstd
+          bash scripts/bootstrap-toolchains.sh
+      - name: Link the browser profile and record its hashes
+        run: |
+          bash scripts/build-lean-link-spike.sh
+          bash demos/prepare-runtime.sh
+          cd build/gallery/runtime
+          sha256sum --check ./*.sha256
+          cat ./*.sha256
+      - name: Check every demo and collect all failures
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t demos < <(jq -r '.demos[].slug' demos/manifest.json)
+          [[ ${#demos[@]} == 21 ]]
+          failed=()
+          for slug in "${demos[@]}"; do
+            echo "::group::$slug"
+            bash "demos/$slug/build.sh" || failed+=("$slug")
+            echo "::endgroup::"
+          done
+          if (( ${#failed[@]} )); then
+            echo "::error::Failed proof checks: ${failed[*]}"
+            exit 1
+          fi
+          git diff --stat -- demos
+      - uses: actions/upload-artifact@v7
+        with:
+          name: prepared-runtime
+          path: |
+            build/gallery/runtime/main.mjs
+            build/gallery/runtime/main.wasm
+            build/gallery/runtime/*.sha256
+          retention-days: 3
+          if-no-files-found: error
+
+  packages:
+    name: Build and install 21 isolated npm packages
+    needs: runtime
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      LEAN_BRIDGE_BUILD_BACKEND: nix
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.github/
+            /config/
+            /containers/
+            /demos/
+            /integrations/vite/
+            /src/
+            /scripts/
+            /notices/
+            /nix/
+            /patches/
+            /poc/
+            /schema/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm ci --prefix integrations/vite --ignore-scripts --no-audit --no-fund
+      - uses: actions/download-artifact@v5
+        with:
+          name: prepared-runtime
+          path: build/gallery/runtime
+      - uses: cachix/install-nix-action@v31
+      - name: Build both locked Nix engines from the CLI files
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h .
+          engine="$RUNNER_TEMP/engine"
+          mkdir "$engine"
+          jq -r '.files[]' config/cli-package.v1.json | tar -cf - -T - | tar -xf - -C "$engine"
+          nix build --no-write-lock-file --no-link --print-out-paths \
+            "path:$engine#component-build-engine" "path:$engine#npm-effects-build-engine"
+          df -h .
+      - name: Verify receipts, install offline, run examples, and specialize the shared runtime
+        env:
+          GALLERY_ENGINE_ROOT: ${{ runner.temp }}/engine
+        run: node demos/package-build.mjs --gallery
+      - name: Check installed declarations and lazy imports
+        shell: bash
+        run: |
+          set -euo pipefail
+          bundles=(build/gallery/bundle-*)
+          [[ ${#bundles[@]} == 1 && -d "${bundles[0]}/staged" ]]
+          node <<'NODE'
+          const assert = require("node:assert/strict");
+          const { demos } = require("./demos/manifest.json");
+          for (const { slug } of demos) {
+            const info = require("./demos/" + slug + "/runtime/package-info.json");
+            assert.equal(info.builder.mode, "isolated", slug);
+            if (slug === "lean-dijkstra") {
+              assert.equal(info.name, "@lean-bridge/dijkstra");
+              assert.match(info.types, /function prepare\(offsets: [^,]+, targets: [^,]+, weights: /);
+              assert.ok(info.types.includes("Prepare a graph once and reuse it for multiple queries."));
+            }
+          }
+          NODE
+          LEAN_BRIDGE_VITE_FIXTURE="$PWD/${bundles[0]}" npm --prefix integrations/vite test
+          tar -czf build/gallery-bundled.tar.gz -C "${bundles[0]}/staged" .
+      - name: Save the verified gallery
+        uses: actions/upload-artifact@v7
+        with:
+          name: gallery-bundled
+          path: build/gallery-bundled.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+      - name: Preserve completed packages even if another fails
+        if: always() && hashFiles('build/gallery/handoffs/*/release/packages/npm/package-set-receipt.json') != ''
+        run: tar -czf build/gallery-handoffs.tar.gz -C build/gallery handoffs
+      - uses: actions/upload-artifact@v7
+        if: always() && hashFiles('build/gallery-handoffs.tar.gz') != ''
+        with:
+          name: gallery-handoffs
+          path: build/gallery-handoffs.tar.gz
+          retention-days: 7

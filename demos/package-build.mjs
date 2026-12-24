@@ -1,8 +1,9 @@
 /** @file Produce verified npm handoffs for gallery components. */
 import { buildCanonicalProject } from "../src/build/canonical-build.mjs";
-import { mkdtemp, mkdir, copyFile, readFile } from "node:fs/promises";
+import { mkdir, copyFile, readFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
+import { checkGalleryRuntime } from "./gallery-runtime.mjs";
 
 /**
  * Build one unmodified author project in a private directory.
@@ -12,8 +13,8 @@ import { resolve } from "node:path";
 async function handoff(slug)
 {
 	const source = resolve("demos/lean-" + slug);
-	await mkdir("build/gallery", { recursive: true });
-	const work = await mkdtemp(resolve("build/gallery/" + slug + "-"));
+	const work = resolve("build/gallery/handoffs/" + slug);
+	await mkdir(work, { recursive: true });
 	console.log(work);
 	const outputRoot = work + "/release";
 	const projectRoot = work + "/source";
@@ -30,21 +31,37 @@ async function handoff(slug)
 	])
 		await copyFile(source + "/" + file, projectRoot + "/" + file);
 	const environment = { ...process.env, LEAN_BRIDGE_RUNTIME_ROOT: resolve("build/gallery/runtime") };
-	await buildCanonicalProject({ projectRoot, outputRoot, environment, targets: ["npm"] });
+	const { builder } = await buildCanonicalProject({
+		projectRoot, outputRoot, environment, targets: ["npm"], engineRoot: process.env.GALLERY_ENGINE_ROOT
+	});
+	if(builder?.identity?.mode !== "isolated" || builder?.run?.transport !== "nix")
+		throw Error("Missing isolated Nix builder for " + slug);
+	console.log(slug, builder.routes, builder.run.transport);
 	return work;
 }
 
 const slug = process.argv[2];
+await checkGalleryRuntime("build/gallery/runtime");
 const args = ["demos/package-bundle.mjs"];
 if(slug === "--gallery")
 {
 	const { demos } = JSON.parse(await readFile("demos/manifest.json"));
 	args.push("--specialize");
-	for(const demo of demos)
+	const failures = [];
+	const slugs = demos.map(demo => demo.slug.slice(5));
+	const first = ["dijkstra", "backoff"];
+	for(const name of [...first, ...slugs.filter(name => !first.includes(name))])
 	{
-		execFileSync("bash", ["demos/" + demo.slug + "/build.sh"], { stdio: "inherit" });
-		args.push(await handoff(demo.slug.slice(5)));
+		console.log("::group::" + name);
+		try { args.push(await handoff(name)); }
+		catch(error)
+		{
+			failures.push(name);
+			console.error(error);
+		}
+		finally { console.log("::endgroup::"); }
 	}
+	if(failures.length) throw Error("Failed packages: " + failures.join(", "));
 }
 else args.push(await handoff(slug));
 execFileSync(process.execPath, args, { stdio: "inherit" });

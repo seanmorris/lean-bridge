@@ -26,7 +26,7 @@ import { processBuildRunner } from "./process-runner.mjs";
 import { CanonicalBuildError } from "./build-error.mjs";
 import { resolveBuildPolicy } from "./canonical-build.mjs";
 import { prepareLakeEntryIntent } from "./lake-entry-intent.mjs";
-import { verifyLakeSnapshotSourceTree } from "./lake-dependency-snapshot.mjs";
+import { verifyLakeSnapshotProject, verifyLakeSnapshotSourceTree } from "./lake-dependency-snapshot.mjs";
 
 const installedEngine = fileURLToPath(new URL("../../", import.meta.url));
 const absent = async path => {
@@ -119,7 +119,10 @@ export const buildOwnedJavaScriptProject = async options => {
 			, ...(isolated ? { engineRequest: "javascript-wasm/engine-execution-request.json", engineReport: "javascript-wasm/engine-execution-report.json" } : {})
 			, packageSet: "packages/npm/package-set-receipt.json"
 			, packages: report.receipt.packages };
-		await verifyLakeSnapshotSourceTree({ snapshot: intent.lakeSnapshot, projectRoot: project, signal });
+		// Whoever captured the tree rechecks all of it. With a caller's capture the checkout may be a
+		// clean one without dependency caches, so its root files are compared and the caller rechecks
+		// the tree it captured.
+		await (lakeSnapshot ? verifyLakeSnapshotProject : verifyLakeSnapshotSourceTree)({ snapshot: intent.lakeSnapshot, projectRoot: project, signal });
 		if((await identifyBuildEngine(engineRoot)).identitySha256 !== engineIdentity.identitySha256)
 			throw new Error("Owned JavaScript build engine changed during compilation");
 		if((await readExportConfiguration(project, { signal })).sha256 !== record.sha256) throw new Error("Export configuration changed during owned JavaScript packaging");

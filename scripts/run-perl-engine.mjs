@@ -7,14 +7,15 @@
  *   Without `--targets` it builds CPAN packages, as it always has.
  * - `--request REQUEST --component SOURCE --output NEW_DIRECTORY [--engine ROOT] [--backend NAME]`:
  *   the closed request the build front door sends through native Nix or Docker, the same shape
- *   the component engine takes.
+ *   the component engine takes. Its source is the Lake capture staged beside the request, checked
+ *   against the digest the request pins.
  *
  * @file
  */
 import { readFile } from "node:fs/promises";
 import { buildNativeProject } from "../src/build/native-project.mjs";
 import { inspectLeanProject } from "../src/analyze/lean-project.mjs";
-import { prepareLakeDependencySnapshot } from "../src/build/lake-dependency-snapshot.mjs";
+import { openStagedLakeCapture } from "../src/build/lake-dependency-snapshot.mjs";
 import { describeComponentEngineFailure, encodeComponentEngineFailure } from "../src/build/component-engine-failure.mjs";
 
 // Any failure, a Lean source error included, ends stderr with the one structured line the front
@@ -70,17 +71,22 @@ if(flags.has("--request") || flags.has("--component"))
 		|| request.schemaVersion !== 1 || request.kind !== requestKind || !Array.isArray(request.targets)
 		|| ![request.configurationSha256, request.sourceTreeSha256, request.lakeSnapshotSha256].every(value => typeof value === "string" && /^[a-f0-9]{64}$/u.test(value)))
 		throw new Error("The native build request must be closed: schemaVersion 1, kind, targets, configurationSha256, sourceTreeSha256 and lakeSnapshotSha256");
-	projectRoot = flags.get("--component");
 	targets = checkTargets(request.targets);
-	// Build only the source the front door pinned: the read-only copy must hash the same here.
+	// Build only the source the front door pinned. It staged that capture beside the request, with
+	// every locked dependency, so a clean checkout without `.lake` builds the same bytes. The
+	// checkout given as the component must hold the captured root files.
+	const staged = await openStagedLakeCapture({
+		requestPath: flags.get("--request")
+		, expectedSha256: request.lakeSnapshotSha256
+		, componentRoot: flags.get("--component")
+	});
+	projectRoot = staged.projectRoot;
 	const inventory = await inspectLeanProject(projectRoot);
-	const snapshot = await prepareLakeDependencySnapshot({ projectRoot, includeProject: true, allowMissingLock: true });
-	if(inventory.configurationRecord.sha256 !== request.configurationSha256 || inventory.sourceTreeSha256 !== request.sourceTreeSha256
-		|| snapshot.sha256 !== request.lakeSnapshotSha256)
+	if(inventory.configurationRecord.sha256 !== request.configurationSha256 || inventory.sourceTreeSha256 !== request.sourceTreeSha256)
 		throw new Error("The source given to the native engine differs from the source the build request pinned");
 	// Build from the snapshot the request pins, so the model records it as a host multi-profile
 	// build does; the front door compares it across the members of a combined set.
-	lakeSnapshot = snapshot;
+	lakeSnapshot = staged.snapshot;
 }
 else
 {
