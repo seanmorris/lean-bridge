@@ -476,6 +476,7 @@
 		{ "path": "src/release/php-wasm-compiler-inputs.mjs", "classification": "strict-migration-backlog" },
 		{ "path": "src/release/package-set-assembly.mjs", "classification": "strict-migration-backlog" },
 		{ "path": "src/release/package-set-receipt.mjs", "classification": "strict-migration-backlog" },
+		{ "path": "src/release/package-set-reproducibility-gate.mjs", "classification": "strict-migration-backlog" },
 		{ "path": "src/backends/php/copied-assets.mjs", "classification": "strict-migration-backlog" },
 		{ "path": "src/backends/php/copied-conversions.mjs", "classification": "strict-migration-backlog" },
 		{ "path": "src/backends/php/copied-aliases.mjs", "classification": "strict-migration-backlog" },
@@ -796,6 +797,7 @@
 		{ "path": "src/analyze/native-types.mjs", "classification": "strict-migration-backlog" },
 		{ "path": "src/analyze/project-analysis.mjs", "classification": "strict-migration-backlog" },
 		{ "path": "src/build/lean-analysis-engine.mjs", "classification": "strict-migration-backlog" },
+		{ "path": "src/build/lean-init-sources.mjs", "classification": "strict-migration-backlog" },
 		{
 			"path": "src/analyze/project-elaborated.mjs",
 			"classification": "strict-migration-backlog"
