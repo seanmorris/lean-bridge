@@ -91,7 +91,7 @@ files together so npm can find the runtime without a registry:
 trial=/absolute/path/to/pilot
 npm install --prefix . --offline --ignore-scripts --no-audit --no-fund \
   "$trial"/packages/lean-bridge-runtime-*.tgz \
-  "$trial"/packages/@lean-gallery-discount-1.0.0.tgz
+  "$trial"/packages/@lean-bridge-discount-1.0.0.tgz
 cp -n "$trial/discount.mjs" ./discount.mjs
 node discount.mjs
 ```
@@ -123,7 +123,7 @@ order and the split your checkout produced. For example, save this as
 `validate.mjs` and run `node validate.mjs`:
 
 ```js
-import { validateAllocation } from "@lean-gallery/discount";
+import { validateAllocation } from "@lean-bridge/discount";
 
 const order = {
   currency: "USD",

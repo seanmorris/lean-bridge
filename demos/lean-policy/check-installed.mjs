@@ -53,14 +53,14 @@ run("npm", [
 	, "--no-audit"
 	, "--no-fund"
 	, packages.get("@lean-bridge/runtime")
-	, packages.get("@lean-gallery/policy")]);
+	, packages.get("@lean-bridge/policy")]);
 await copyFile(join(demo, "example.mjs"), join(work, "example.mjs"));
 run(process.execPath, ["example.mjs"]);
-const api = await import(pathToFileURL(join(work, "node_modules/@lean-gallery/policy/index.mjs")));
+const api = await import(pathToFileURL(join(work, "node_modules/@lean-bridge/policy/index.mjs")));
 const count = verifyVectors(api);
 evidence.consumers.npm = { count, version: process.version, test: hash(await source("verify-vectors.mjs")) };
 
-const wheel = packages.get("lean-gallery-policy");
+const wheel = packages.get("lean-bridge-policy");
 run("python3", ["-m", "pip", "install", "--no-index", "--no-deps", "--target", work, wheel]);
 await copyFile(join(demo, "consumer.py"), join(work, "consumer.py"));
 const output = run("python3", ["-E", "-s", "consumer.py"], { input: cases });

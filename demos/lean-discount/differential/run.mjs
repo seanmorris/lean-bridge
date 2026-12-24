@@ -6,7 +6,7 @@ import { allocate } from "./host.mjs";
 
 const [mode = "check", path = "mismatch.json"] = process.argv.slice(2);
 const start = performance.now();
-const { allocateDiscount } = await import("@lean-gallery/discount");
+const { allocateDiscount } = await import("@lean-bridge/discount");
 const importMs = performance.now() - start;
 if(mode === "replay")
 {

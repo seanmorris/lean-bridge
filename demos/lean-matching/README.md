@@ -6,11 +6,11 @@ Try removing a mark or double-booking a gate. Lean rejects the proposal and the 
 
 ## Check a result from another solver
 
-Use the two tarballs from the verified npm handoff for `@lean-gallery/matching` 1.1.0. Start in an empty directory, with `feed` pointing to its absolute `release/packages/npm` path. Installation and execution need Node.js and npm, not Lean.
+Use the two tarballs from the verified npm handoff for `@lean-bridge/matching` 1.1.0. Start in an empty directory, with `feed` pointing to its absolute `release/packages/npm` path. Installation and execution need Node.js and npm, not Lean.
 
 ```sh
 npm install --prefix . --offline --ignore-scripts --no-audit --no-fund \
-  "$feed"/lean-bridge-runtime-*.tgz "$feed"/@lean-gallery-matching-1.1.0.tgz
+  "$feed"/lean-bridge-runtime-*.tgz "$feed"/@lean-bridge-matching-1.1.0.tgz
 ```
 
 Save [example.mjs](example.mjs) in that directory and run `node example.mjs`. Two flights compete for the same gate. The checker accepts one pair with one marked gate, then rejects an attempt to park both flights there.

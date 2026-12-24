@@ -9,7 +9,7 @@ import { join } from "node:path";
  * @param bytes Exact file bytes or UTF-8 text.
  */
 export const digest = bytes => createHash("sha256").update(bytes).digest("hex");
-export const component = "@lean-gallery/discount";
+export const component = "@lean-bridge/discount";
 export const packages = [component, "@lean-bridge/runtime"];
 
 /**

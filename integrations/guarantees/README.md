@@ -37,9 +37,9 @@ The output includes Lean's full statement, axioms, links to the implementation a
 To inspect the same reviewed map with the CLI, use its independently recorded digest from [hover.mjs](hover.mjs):
 
 ```sh
-lean-bridge inspect --package node_modules/@lean-gallery/discount \
+lean-bridge inspect --package node_modules/@lean-bridge/discount \
   --symbol allocateDiscount --evidence "$tools/discount.json" \
-  --evidence-sha256 c0cf0c1bd3a4ed78a04f17e4bb09e18fe9b1640e6d12d9feb01d9ea0b3219d0f
+  --evidence-sha256 fd19d4ae16032d3308c69a7d978affd4e0ff128690db17ca46612efb6b4b1f65
 ```
 
 The CLI compares both installed packages with the map. It labels the theorem as editor evidence because the discount package doesn’t select a theorem for this function.
@@ -56,7 +56,7 @@ Add this mapping to your project's `tsconfig.json`, keeping any other paths:
 {
   "compilerOptions": {
     "paths": {
-      "@lean-gallery/discount": ["./checkout.d.ts"]
+      "@lean-bridge/discount": ["./checkout.d.ts"]
     }
   }
 }
@@ -67,7 +67,7 @@ Use TypeScript's editor service with this configuration. Keep runtime resolution
 Hover over the call in an `.mts` file:
 
 ```ts
-import { allocateDiscount } from "@lean-gallery/discount";
+import { allocateDiscount } from "@lean-bridge/discount";
 
 const result = allocateDiscount({
   currency: "USD",

@@ -45,8 +45,8 @@ test("the installed results identify this checkout, proof, and all consumers", (
 	assert.equal(record.builds[0].receiptSha256, JSON.parse(read("runtime/package-info.json")).receipt);
 	const packages = record.builds.flatMap(b => b.packages.map(p => p.name));
 	assert.deepEqual(packages.sort(), [
-		"@lean-bridge/runtime", "@lean-gallery/discount"
-		, "lean-gallery-discount", "lean-gallery/discount"
+		"@lean-bridge/discount", "@lean-bridge/runtime"
+		, "lean-bridge-discount", "lean-bridge/discount"
 	]);
 	assert.equal(hash("vectors.json"), record.vectors);
 	assert.equal(hash("checkout.py"), record.backend.source);

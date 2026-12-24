@@ -12,11 +12,13 @@ For returns, divide the line’s paid amount in proportion to the cumulative qua
 
 ## Use the prepared packages
 
-Use the npm tarballs, Composer ZIP, or Python wheel from the same verified release. No registry publication is required. For JavaScript, set `feed` to the absolute path of the npm directory containing both tarballs:
+The [JavaScript example](example.mjs) imports `@lean-bridge/discount`. In PHP, install `lean-bridge/discount` and use the `LeanDiscount` namespace. In Python, install the `lean-bridge-discount` wheel and import `lean_discount`.
+
+Use the local archives from the same verified release. For JavaScript, set `feed` to the absolute path of the npm directory containing both tarballs:
 
 ```sh
 npm install --prefix . --offline --ignore-scripts --no-audit --no-fund \
-  "$feed"/lean-bridge-runtime-*.tgz "$feed"/@lean-gallery-discount-1.0.0.tgz
+  "$feed"/lean-bridge-runtime-*.tgz "$feed"/@lean-bridge-discount-1.0.0.tgz
 node example.mjs
 ```
 

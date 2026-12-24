@@ -21,8 +21,8 @@ test("the installed results identify this policy, proof, and all consumers", () 
 	assert.equal(record.builds[0].receiptSha256, JSON.parse(read("runtime/package-info.json")).receipt);
 	const packages = record.builds.flatMap(b => b.packages.map(p => p.name));
 	assert.deepEqual(packages.sort(), [
-		"@lean-bridge/runtime", "@lean-gallery/policy"
-		, "lean-gallery-policy"
+		"@lean-bridge/policy", "@lean-bridge/runtime"
+		, "lean-bridge-policy"
 	]);
 	assert.equal(hash("vectors.json"), record.vectors);
 

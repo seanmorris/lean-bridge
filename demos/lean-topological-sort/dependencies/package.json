@@ -1,5 +1,5 @@
 {
-  "name": "@lean-gallery/dependencies",
+  "name": "@lean-bridge/dependencies",
   "version": "1.0.0",
   "description": "Install orders, cycle witnesses, and strongly connected components for resolved dependency graphs.",
   "type": "module",
@@ -9,7 +9,7 @@
     ".": { "types": "./index.d.ts", "default": "./lean-topological-sort/graph.mjs" }
   },
   "dependencies": {
-    "@lean-gallery/topological-sort": "1.0.0",
-    "@lean-gallery/tarjan": "1.0.0"
+    "@lean-bridge/topological-sort": "1.0.0",
+    "@lean-bridge/tarjan": "1.0.0"
   }
 }

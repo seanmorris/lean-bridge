@@ -1,5 +1,5 @@
 /** @file Advance a blinker with the installed Lean package. */
-import { step } from "@lean-gallery/life";
+import { step } from "@lean-bridge/life";
 
 const cells = Uint8Array.of(
 	0, 0, 0,

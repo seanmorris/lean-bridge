@@ -316,6 +316,7 @@ test("every workbench loads its installed package and publishes a matching examp
 		const info = JSON.parse(await read("runtime/package-info.json"));
 		const config = JSON.parse(await readFile(resolve(sourceRoot, slug, "lean-bridge.exports.json"), "utf8"));
 		assert.equal(info.name, config.targets.npm.name, slug);
+		assert.equal(info.name, "@lean-bridge/" + slug.slice(5), slug);
 		assert.ok((await read("example.mjs")).includes(info.name), slug);
 		assert.ok((await read(module + ".lean")).includes("namespace " + module), slug);
 		const facade = await read("runtime.mjs");

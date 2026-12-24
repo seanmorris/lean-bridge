@@ -4,7 +4,7 @@ import { pathToFileURL } from "node:url";
 import { component, digest, packages, snapshot } from "./installed.mjs";
 
 // Reviewed independently of the consumer's installation and map file.
-const pin = "c0cf0c1bd3a4ed78a04f17e4bb09e18fe9b1640e6d12d9feb01d9ea0b3219d0f";
+const pin = "fd19d4ae16032d3308c69a7d978affd4e0ff128690db17ca46612efb6b4b1f65";
 
 /**
  * Read only pinned metadata and return the declarations from that same snapshot.

@@ -3,7 +3,7 @@
 Copy the four supplied archives (dependencies, topological-sort, tarjan, and the shared runtime) into an empty `feed/` directory. In a Node 22 or newer project, run `npm install --offline --ignore-scripts ./feed/*.tgz`. Save this as `plan.mjs` and run `node plan.mjs`:
 
 ```js
-import { analyzeDependencies } from "@lean-gallery/dependencies";
+import { analyzeDependencies } from "@lean-bridge/dependencies";
 
 const nodes = ["schema", "api", "app", "docs"];
 const edges = [["schema", "api"], ["api", "app"]];

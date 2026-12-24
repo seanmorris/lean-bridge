@@ -1,5 +1,5 @@
 /** @file Exercise the installed lru-cache package. */
-import { create, insert, snapshot } from "@lean-gallery/lru-cache";
+import { create, insert, snapshot } from "@lean-bridge/lru-cache";
 
 const initial = create(2);
 try

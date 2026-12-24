@@ -1,5 +1,5 @@
 /** @file Ask whether a contributor can publish during an editorial freeze. */
-import { prepare, query } from "@lean-gallery/policy";
+import { prepare, query } from "@lean-bridge/policy";
 
 const contributor = 0, freeze = 1, publish = 0;
 const snapshot = prepare({

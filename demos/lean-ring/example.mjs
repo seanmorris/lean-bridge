@@ -1,5 +1,5 @@
 /** @file Ring buffer with the installed package. */
-import * as api from "@lean-gallery/ring";
+import * as api from "@lean-bridge/ring";
 
 const initial = api.create(24);
 try

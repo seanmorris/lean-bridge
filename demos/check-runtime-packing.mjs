@@ -23,7 +23,7 @@ const archive = async (root, profile) => {
 };
 
 const effects = await archive(resolve(backoff, "release/packages/npm"), "javascript-wasm-sync-io-v1");
-const scratch = await mkdtemp(join(tmpdir(), "lean-gallery-package-test-"));
+const scratch = await mkdtemp(join(tmpdir(), "lean-bridge-package-test-"));
 try
 {
 	const npm = join(scratch, "npm");

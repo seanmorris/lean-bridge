@@ -15,8 +15,8 @@ for(const [i, slug] of slugs.entries())
 	const feed = resolve(inputs[i]);
 	const { receipt } = await readVerifiedPackageSetReceipt({ receiptPath: resolve(feed, "package-set-receipt.json") });
 	assert.equal(receipt.component.name, slug);
-	const name = "@lean-gallery/" + slug;
-	assert.deepEqual(receipt.packages.map(pkg => pkg.name).sort(), ["@lean-bridge/runtime", name]);
+	const name = "@lean-bridge/" + slug;
+	assert.deepEqual(receipt.packages.map(pkg => pkg.name).sort(), ["@lean-bridge/runtime", name].sort());
 	for(const pkg of receipt.packages)
 	{
 		if(pkg.name === name) assert.equal(pkg.version, manifest.dependencies[name]);
@@ -46,7 +46,7 @@ for(const slug of slugs)
 	const dir = resolve(stage, "lean-" + slug);
 	await mkdir(resolve(dir, "runtime"), { recursive: true });
 	await copyFile("demos/lean-" + slug + "/runtime.mjs", resolve(dir, "runtime.mjs"));
-	await writeFile(resolve(dir, "runtime/lean-" + slug + ".mjs"), `export * from "@lean-gallery/${slug}";\n`);
+	await writeFile(resolve(dir, "runtime/lean-" + slug + ".mjs"), `export * from "@lean-bridge/${slug}";\n`);
 }
 await copyFile("demos/lean-topological-sort/graph.mjs", resolve(stage, "lean-topological-sort/graph.mjs"));
 const [packed] = JSON.parse(execFileSync("npm", ["pack", "--offline", "--ignore-scripts", "--json", "--pack-destination", work],
@@ -56,7 +56,7 @@ await writeFile(resolve(consumer, "package.json"), '{"private":true}\n');
 execFileSync("npm", ["install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund", ...files], { cwd: consumer });
 await copyFile(new URL("../dependency-check.mjs", import.meta.url), resolve(consumer, "check.mjs"));
 const check = `
-	import { analyzeDependencies } from "@lean-gallery/dependencies";
+	import { analyzeDependencies } from "@lean-bridge/dependencies";
 	import { checkDependencies } from "./check.mjs";
 	await checkDependencies(analyzeDependencies);
 `;

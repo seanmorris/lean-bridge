@@ -18,7 +18,7 @@ The project has tested the release archives in clean applications across 17 lang
 
 ### Library pilots
 
-The checkout examples use prepared npm, Composer, and Python packages. These are local release tests, not public registry listings.
+The checkout examples use `@lean-bridge/discount` in JavaScript, `lean-bridge/discount` in PHP, and `lean-bridge-discount` in Python. We tested local archives, not public registry listings.
 
 The [L4YAML pilot](../integrations/l4yaml/README.md) compared an installed Python wheel with the upstream indexed parser on 12 inputs. All results matched, including five errors. The local npm package, `@lean-bridge/l4yaml`, matched those same results.
 
@@ -404,7 +404,7 @@ By default, Lean Bridge uses Docker when its daemon is running. Otherwise, it us
 
 The first build still compiles part of the toolchain. An npm package with tasks took about 18 minutes on two cores. We’re testing whether downloading prebuilt tools can shorten that wait.
 
-All 21 gallery packages [built in Nix and installed offline together](https://github.com/seanmorris/lean-bridge/actions/runs/51560865392/job/159355530521). Each example ran against the installed package. The first build had produced two runtime versions because some packages used the host’s Node to pack the archives. The build now packs both archives inside the engine, so all 21 packages share one runtime.
+All 21 gallery packages [built in Nix and installed offline together](https://github.com/seanmorris/lean-bridge/actions/runs/51618466268/job/159548055070). Each example ran against its installed `@lean-bridge` package. The build packs both archives inside the engine, so all 21 packages share one runtime.
 
 The host still supplies the browser runtime. The [gallery build](../demos/packages.md#rebuild) checks that the installed loader and Wasm match the files prepared for the current Lean version and patches.
 

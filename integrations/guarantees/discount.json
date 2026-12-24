@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "component": "@lean-gallery/discount",
-  "receiptSha256": "7d646f1ea2426a718141ca75e7d681bdc7068289ae6fc904d3394811de7410b9",
+  "component": "@lean-bridge/discount",
+  "receiptSha256": "d0d6db0cc2f6c48aad6400b58a06d713774fbde412f05eb56e08eca3ab2aed46",
   "artifacts": {
+    "@lean-bridge/discount": {
+      "version": "1.0.0",
+      "archive": "bdf44aed0e30a5d86be1d719b2721cb5b9ec3e48bb8bea62e2e626f5c43e5aec",
+      "tree": "b0b895c1a63b8a0de1f07f018db3c422bf49a7e5cd059e413acc74922db6e631"
+    },
     "@lean-bridge/runtime": {
       "version": "0.0.0-abi2.3c5a143a23080b6dd1e73afb66e1c06ad71cd2f710c677fa2063a13303676189",
       "archive": "7dc3ed447eb881ae73115133e3f1122c12235be09db57cb483f60107df9f784f",
       "tree": "e0afe60733edf193537fb8d8b053ef2b2fbc2cbd9b654def375473c547aa972f"
-    },
-    "@lean-gallery/discount": {
-      "version": "1.0.0",
-      "archive": "db5def44f96a5e4c468c314eb6f8405bc6f01c87e2be9543047e7c9c1c0498f7",
-      "tree": "5176a6095bcd394d742f282555e99f5ce4fb36fcdae3fb82ebefab66c5600b4e"
     }
   },
   "checker": "Lean v4.32.2",

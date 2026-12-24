@@ -7,7 +7,7 @@ import ts from "typescript";
 if(!process.argv[2]) throw Error("Pass the installation directory containing node_modules");
 const work = resolve(process.argv[2]);
 const file = join(work, "policy-consumer.mts");
-const code = `import { evaluate, prepare, type ModelInput } from "@lean-gallery/policy";
+const code = `import { evaluate, prepare, type ModelInput } from "@lean-bridge/policy";
 declare const p: ModelInput;
 const result = evaluate(p, 7);
 const ready = prepare(p);`;
@@ -39,7 +39,7 @@ try
 	assert.match(doc, /Policy\.lean:\d+/u);
 	const path = "./metadata/compiler/binding-ir.json";
 	assert.ok(doc.includes(path));
-	const root = join(work, "node_modules/@lean-gallery/policy");
+	const root = join(work, "node_modules/@lean-bridge/policy");
 	const ir = JSON.parse(readFileSync(join(root, path), "utf8"));
 	const fn = ir.declarations.find(item => item.name === "evaluate");
 	assert.ok(doc.includes("Policy.lean:" + fn.source.extensions["lean-lang.org/source-position"].startLine));

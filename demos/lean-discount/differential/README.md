@@ -8,7 +8,7 @@ Copy this directory to a fresh consumer project. Use Node.js 22 and set `feed` t
 
 ```sh
 npm install --offline --ignore-scripts --save-dev --no-audit --no-fund \
-  "$feed"/lean-bridge-runtime-*.tgz "$feed"/@lean-gallery-discount-1.0.0.tgz
+  "$feed"/lean-bridge-runtime-*.tgz "$feed"/@lean-bridge-discount-1.0.0.tgz
 npm test
 node run.mjs replay penny.json
 ```

@@ -39,7 +39,7 @@ test('demo allowlist excludes private files, build scripts, test code, and runti
 });
 
 test('only the shared pair named by every gallery package can be published', async () => {
-	const scratch = await mkdtemp(path.join(tmpdir(), 'lean-gallery-runtime-'));
+	const scratch = await mkdtemp(path.join(tmpdir(), 'lean-bridge-runtime-'));
 	const pair = ['shared/gallery-A9_qw1-d.mjs', 'shared/gallery-7cK_g-2W.wasm'];
 	const record = files => JSON.stringify({ digests: Object.fromEntries(files.map(file => [file, 'a'.repeat(64)])) });
 	try

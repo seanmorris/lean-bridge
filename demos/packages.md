@@ -1,5 +1,7 @@
 # Generated-package gallery
 
+The npm examples import packages such as `@lean-bridge/dijkstra` and `@lean-bridge/discount`. Install the local component and `@lean-bridge/runtime` archives together before running an example. These names identify the packages inside the archives, not public registry listings.
+
 All workbenches share a content-addressed JavaScript loader and Wasm runtime. The JSON package record ties the verified npm handoff to the input and bundle hashes. The proof receipt checks Lean sources separately. The browser does not download the compiler, npm archives, or other demos.
 
 For HTTP previews on a LAN, browsers may omit Web Crypto. The gallery bundler supplies a portable SHA-256 fallback for the generated loader, and the proof viewer uses the same implementation. Both still compare the actual bytes to their expected digests. Use HTTPS for deployment: a checksum served over HTTP cannot authenticate its own origin.
@@ -22,6 +24,7 @@ export LEAN_BRIDGE_JS_EMSDK="$LEAN_WASM_EMSDK"
 export LEAN_BRIDGE_BUILD_BACKEND=host
 npm ci --prefix integrations/vite
 node demos/package-build.mjs --gallery
+npm run docs:reference:write
 for lab in $(node -p 'require("./demos/manifest.json").demos.map(d => d.slug.slice(5)).join(" ")'); do
   node --test "demos/lean-$lab/test.mjs"
 done
@@ -43,7 +46,7 @@ node demos/check-runtime-packing.mjs /path/to/dijkstra /path/to/backoff
 
 The check repacks the compiled Dijkstra component, verifies both package receipts and their exact dependencies, and compares its runtime archive with Backoff’s. It leaves the originals untouched.
 
-When the shared runtime changes, rebuild all demos together, review the changed hashes, and update the two shared filenames in the publication allowlist and inventory, plus the generated-loader entry in ESLint. Pages checks proofs, input and artifact digests, differential workloads, and browser behavior without reinstalling the author SDK for each module.
+When the shared runtime changes, rebuild all demos together and review the changed hashes. The publication allowlist and inventory read the two shared filenames from the package records. Update the generated loader entry in ESLint if its filename changes. The [algorithm reference](../docs/reference/algorithms.md) reads parameter names from the installed declarations, so regenerate it after rebuilding the packages.
 
 ## Prepare an offline trial
 

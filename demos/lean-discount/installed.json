@@ -4,17 +4,41 @@
     "lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
     "lakefile.toml": "c954b5af589f7bac9a4159b9bb0a57e25a51026cb973f418aba15e47d6499767",
     "Discount.lean": "42e1864232a0a962cc41a7b8333ca1769e1ee2fa8fb09d73296f04e8de65d60b",
-    "lean-bridge.exports.json": "b35a0214c1e540ac0709191e57f01e3947c35246cf7d4339761fd3483a6a5302"
+    "lean-bridge.exports.json": "6cbba6b04c093ce015d622e75546a333e453703e6936bf176de90f43981f3b03"
   },
   "builds": [
     {
       "verified": true,
       "component": "discount@1.0.0",
-      "receiptSha256": "7d646f1ea2426a718141ca75e7d681bdc7068289ae6fc904d3394811de7410b9",
+      "receiptSha256": "d0d6db0cc2f6c48aad6400b58a06d713774fbde412f05eb56e08eca3ab2aed46",
       "profiles": [
         "javascript-wasm-owned-v1"
       ],
       "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 110059,
+              "path": "@lean-bridge-discount-1.0.0.tgz",
+              "sha256": "bdf44aed0e30a5d86be1d719b2721cb5b9ec3e48bb8bea62e2e626f5c43e5aec"
+            }
+          ],
+          "ecosystem": "npm",
+          "name": "@lean-bridge/discount",
+          "profile": "javascript-wasm-owned-v1",
+          "requires": [
+            {
+              "ecosystem": "npm",
+              "name": "@lean-bridge/runtime",
+              "version": "0.0.0-abi2.3c5a143a23080b6dd1e73afb66e1c06ad71cd2f710c677fa2063a13303676189"
+            }
+          ],
+          "role": "component",
+          "runtimeDelivery": "dependency",
+          "runtimeIdentity": "3c5a143a23080b6dd1e73afb66e1c06ad71cd2f710c677fa2063a13303676189",
+          "target": "npm",
+          "version": "1.0.0"
+        },
         {
           "artifacts": [
             {
@@ -32,30 +56,6 @@
           "runtimeIdentity": "3c5a143a23080b6dd1e73afb66e1c06ad71cd2f710c677fa2063a13303676189",
           "target": "npm",
           "version": "0.0.0-abi2.3c5a143a23080b6dd1e73afb66e1c06ad71cd2f710c677fa2063a13303676189"
-        },
-        {
-          "artifacts": [
-            {
-              "bytes": 110116,
-              "path": "@lean-gallery-discount-1.0.0.tgz",
-              "sha256": "db5def44f96a5e4c468c314eb6f8405bc6f01c87e2be9543047e7c9c1c0498f7"
-            }
-          ],
-          "ecosystem": "npm",
-          "name": "@lean-gallery/discount",
-          "profile": "javascript-wasm-owned-v1",
-          "requires": [
-            {
-              "ecosystem": "npm",
-              "name": "@lean-bridge/runtime",
-              "version": "0.0.0-abi2.3c5a143a23080b6dd1e73afb66e1c06ad71cd2f710c677fa2063a13303676189"
-            }
-          ],
-          "role": "component",
-          "runtimeDelivery": "dependency",
-          "runtimeIdentity": "3c5a143a23080b6dd1e73afb66e1c06ad71cd2f710c677fa2063a13303676189",
-          "target": "npm",
-          "version": "1.0.0"
         }
       ],
       "archives": 2
@@ -63,7 +63,7 @@
     {
       "verified": true,
       "component": "discount@1.0.0",
-      "receiptSha256": "bfb543e57f0500593175fd08797b2bf3758222591b6ed4db0602a041c2fa9601",
+      "receiptSha256": "004d0f097dbfa854650ce9f1c961b493d29e27ce7fc788a6785958fa5ae0990c",
       "profiles": [
         "native-library-v1"
       ],
@@ -71,13 +71,13 @@
         {
           "artifacts": [
             {
-              "bytes": 53952372,
-              "path": "archives/lean-gallery-discount-1.0.0-linux-x86_64.zip",
-              "sha256": "6cd7513ac855cc5bc2b1373eadc534e5ab0528e2b54e5b2be76d8e73706a6560"
+              "bytes": 53955000,
+              "path": "archives/lean-bridge-discount-1.0.0-linux-x86_64.zip",
+              "sha256": "c203d6de5d8821f772bc317ea98ee83b05876c0b32ccdac7a828b610c5cc8eae"
             }
           ],
           "ecosystem": "composer",
-          "name": "lean-gallery/discount",
+          "name": "lean-bridge/discount",
           "profile": "native-library-v1",
           "requires": [],
           "role": "component",
@@ -89,13 +89,13 @@
         {
           "artifacts": [
             {
-              "bytes": 53917850,
-              "path": "archives/lean_gallery_discount-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
-              "sha256": "8bfc140abcb49fd619884797b26d505d2f95c2526169fdbd61b90a505e109821"
+              "bytes": 53920027,
+              "path": "archives/lean_bridge_discount-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+              "sha256": "f4fd0442b6b006d2f19c7c0a9f959624b887d77a963f9de1f4764ca4e7e713df"
             }
           ],
           "ecosystem": "pypi",
-          "name": "lean-gallery-discount",
+          "name": "lean-bridge-discount",
           "profile": "native-library-v1",
           "requires": [],
           "role": "component",

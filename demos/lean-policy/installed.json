@@ -4,17 +4,41 @@
     "lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
     "lakefile.toml": "1f6c10073e5ed4d5decc957a5ecc963c4daf89d1ac9107ad20585bbf3e67b96a",
     "Policy.lean": "61888f66035eb3dee573680e6d655dc0716ad839e00d3fe61623f3b60e3588f8",
-    "lean-bridge.exports.json": "f380ccad3911bbf148ba4546b2855a6e12bef33b5ed578a773912289ecddd4d4"
+    "lean-bridge.exports.json": "6e277db63119b5533ec283069fe9459de466dae5f322e4c264fdd5e112d75769"
   },
   "builds": [
     {
       "verified": true,
       "component": "policy@1.0.0",
-      "receiptSha256": "778c2f75fec4effdd435fb67385cd160494e19ff751c4d98add80f739f877ddb",
+      "receiptSha256": "b8fac0bed55524728f12bca51f96859d488348777487e21adaa484d25ae8999e",
       "profiles": [
         "javascript-wasm-owned-v1"
       ],
       "packages": [
+        {
+          "artifacts": [
+            {
+              "bytes": 104196,
+              "path": "@lean-bridge-policy-1.0.0.tgz",
+              "sha256": "4d82f4e42d3fe419d12367330caccd34749f965410d133bc96daf9121f0f0234"
+            }
+          ],
+          "ecosystem": "npm",
+          "name": "@lean-bridge/policy",
+          "profile": "javascript-wasm-owned-v1",
+          "requires": [
+            {
+              "ecosystem": "npm",
+              "name": "@lean-bridge/runtime",
+              "version": "0.0.0-abi2.3c5a143a23080b6dd1e73afb66e1c06ad71cd2f710c677fa2063a13303676189"
+            }
+          ],
+          "role": "component",
+          "runtimeDelivery": "dependency",
+          "runtimeIdentity": "3c5a143a23080b6dd1e73afb66e1c06ad71cd2f710c677fa2063a13303676189",
+          "target": "npm",
+          "version": "1.0.0"
+        },
         {
           "artifacts": [
             {
@@ -32,30 +56,6 @@
           "runtimeIdentity": "3c5a143a23080b6dd1e73afb66e1c06ad71cd2f710c677fa2063a13303676189",
           "target": "npm",
           "version": "0.0.0-abi2.3c5a143a23080b6dd1e73afb66e1c06ad71cd2f710c677fa2063a13303676189"
-        },
-        {
-          "artifacts": [
-            {
-              "bytes": 104200,
-              "path": "@lean-gallery-policy-1.0.0.tgz",
-              "sha256": "d3937f1d8e0866a991a4488f54bbd96634c44367aaed6fbf09028e2c3b8d16bc"
-            }
-          ],
-          "ecosystem": "npm",
-          "name": "@lean-gallery/policy",
-          "profile": "javascript-wasm-owned-v1",
-          "requires": [
-            {
-              "ecosystem": "npm",
-              "name": "@lean-bridge/runtime",
-              "version": "0.0.0-abi2.3c5a143a23080b6dd1e73afb66e1c06ad71cd2f710c677fa2063a13303676189"
-            }
-          ],
-          "role": "component",
-          "runtimeDelivery": "dependency",
-          "runtimeIdentity": "3c5a143a23080b6dd1e73afb66e1c06ad71cd2f710c677fa2063a13303676189",
-          "target": "npm",
-          "version": "1.0.0"
         }
       ],
       "archives": 2
@@ -63,7 +63,7 @@
     {
       "verified": true,
       "component": "policy@1.0.0",
-      "receiptSha256": "2946551c7896e34b45b7f48a0742f517cafb20bd25e4632ae640b1332e853cb6",
+      "receiptSha256": "8becfe1fd2554831c4a1d77080bd7ed41bebeb3c3f3f6ee77028525b50fbad23",
       "profiles": [
         "native-library-v1"
       ],
@@ -71,13 +71,13 @@
         {
           "artifacts": [
             {
-              "bytes": 53919193,
-              "path": "archives/lean_gallery_policy-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
-              "sha256": "f57237e6b06eae6b859e89967c8f32f00a135a5a82b698a9a5a8925c13a5aa44"
+              "bytes": 53920806,
+              "path": "archives/lean_bridge_policy-1.0.0-py3-none-manylinux_2_38_x86_64.whl",
+              "sha256": "14460faaf679fd9e07f34d5e28c9aae655a9b06d443a94d9233d55a51fc009f2"
             }
           ],
           "ecosystem": "pypi",
-          "name": "lean-gallery-policy",
+          "name": "lean-bridge-policy",
           "profile": "native-library-v1",
           "requires": [],
           "role": "component",

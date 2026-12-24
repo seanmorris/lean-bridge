@@ -54,18 +54,18 @@ run("npm", [
 	, "--no-audit"
 	, "--no-fund"
 	, packages.get("@lean-bridge/runtime")
-	, packages.get("@lean-gallery/discount")]);
+	, packages.get("@lean-bridge/discount")]);
 await copyFile(join(demo, "example.mjs"), join(work, "example.mjs"));
 run(process.execPath, ["example.mjs"]);
-const api = await import(pathToFileURL(join(work, "node_modules/@lean-gallery/discount/index.mjs")));
+const api = await import(pathToFileURL(join(work, "node_modules/@lean-bridge/discount/index.mjs")));
 const count = verifyVectors(api);
 evidence.consumers.npm = { count, version: process.version, test: hash(await source("verify-vectors.mjs")) };
 
-const wheel = packages.get("lean-gallery-discount");
+const wheel = packages.get("lean-bridge-discount");
 run("python3", ["-m", "pip", "install", "--no-index", "--no-deps", "--target", work, wheel]);
-const zip = packages.get("lean-gallery/discount");
+const zip = packages.get("lean-bridge/discount");
 const metadata = JSON.parse(run("unzip", ["-p", zip, "composer.json"]));
-assert.equal(metadata.name, "lean-gallery/discount");
+assert.equal(metadata.name, "lean-bridge/discount");
 const feed = join(work, "feed");
 await mkdir(feed);
 const composer = {

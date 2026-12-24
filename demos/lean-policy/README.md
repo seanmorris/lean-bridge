@@ -4,7 +4,7 @@ Can Sam publish an article during an editorial freeze? In the [editor](https://s
 
 ## Use the decision
 
-The [JavaScript example](example.mjs) uses the generated npm package. The [Python example](consumer.py) uses the installed wheel. These are local packages, not registry listings.
+The [JavaScript example](example.mjs) imports `@lean-bridge/policy`. The [Python example](consumer.py) imports `lean_policy` from the `lean-bridge-policy` wheel. These are local packages, not registry listings.
 
 Give `evaluate(model, action)` the roles assigned to one user and a list of rules. Each link points from a child to a parent. A role inherits all its parents’ rules, even through a cycle. A loop alone grants nothing.
 

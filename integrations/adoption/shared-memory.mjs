@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
-const modules = { discount: "@lean-gallery/discount", matching: "@lean-gallery/matching" };
+const modules = { discount: "@lean-bridge/discount", matching: "@lean-bridge/matching" };
 const order = {
 	currency: "USD", discount: 1000n
 	, items: [1, 2, 3].map(id => ({ id, price: 1000n, quantity: 1n, eligible: true }))
