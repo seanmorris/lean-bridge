@@ -65,7 +65,8 @@ const packageExports = async (root, demo, source) => {
 	const file = `runtime/${demo.slug}.mjs`;
 	const folder = path.join(root, 'demos', demo.slug);
 	const info = JSON.parse(await readFile(path.join(folder, 'runtime/package-info.json'), 'utf8'));
-	assert.equal(info.name, '@lean-gallery/' + demo.slug.slice(5));
+	const config = JSON.parse(await readFile(path.join(folder, 'lean-bridge.exports.json'), 'utf8'));
+	assert.equal(info.name, config.targets.npm.name, demo.slug);
 	const entry = ts.createSourceFile('runtime.mjs', source, ts.ScriptTarget.Latest, true);
 	assert.equal(entry.parseDiagnostics.length, 0);
 	if(demo.packageAdapter)

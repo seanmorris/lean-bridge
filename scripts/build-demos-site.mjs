@@ -19,8 +19,6 @@ const rootFiles = new Set(['manifest.json']);
 const sharedFiles = new Set([
 	'packed-words.mjs'
 	, 'package-loader.mjs'
-	, 'gallery-DonJjU9Y.wasm'
-	, 'gallery-r0oKQeDh.mjs'
 	, 'package-bench.mjs'
 	, 'sha256.mjs'
 	, 'browser-benchmark.mjs'
@@ -38,18 +36,41 @@ const demoFiles = new Set([
 ]);
 
 /**
+ * Allow only the hashed loader and Wasm named by every package in this build.
+ *
+ * @param demoRoot - Directory containing the demo projects.
+ */
+export async function readGalleryRuntime(demoRoot)
+{
+	let pair;
+	for(const { slug, runtimeKind } of demos)
+	{
+		if(runtimeKind !== 'package') continue;
+		const { digests } = JSON.parse(await readFile(resolve(demoRoot, slug, 'runtime/package-info.json'), 'utf8'));
+		const paths = Object.keys(digests).filter(file => file.startsWith('shared/')).sort();
+		if(paths.length !== 2 || paths.some(file => !/^shared\/gallery-[\w-]{8}\.(?:mjs|wasm)$/u.test(file))
+			|| !paths.some(file => file.endsWith('.mjs')) || !paths.some(file => file.endsWith('.wasm')))
+			throw new Error(`Invalid shared runtime for ${slug}`);
+		pair ??= paths;
+		if(paths.some((file, i) => file !== pair[i])) throw new Error(`Different shared runtime for ${slug}`);
+	}
+	return pair ?? [];
+}
+
+/**
  * Limits copied demo files to public page dependencies, Lean sources, and receipts.
  *
  * @param localPath - Slash-separated path below the maintained demos directory.
+ * @param {string[]} [gallery] - Shared files selected by the package records.
  */
-export function allowedDemoPath(localPath)
+export function allowedDemoPath(localPath, gallery = [])
 {
 	if(!localPath) return true;
 	const parts = localPath.split('/');
 	if(parts.some(part => part.startsWith('.') || !part)) return false;
 	if(parts.length === 1)
 		return rootFiles.has(parts[0]) || parts[0] === 'shared' || demoSlugs.has(parts[0]);
-	if(parts[0] === 'shared') return parts.length === 2 && sharedFiles.has(parts[1]);
+	if(parts[0] === 'shared') return parts.length === 2 && (sharedFiles.has(parts[1]) || gallery.includes(localPath));
 	if(!demoSlugs.has(parts[0])) return false;
 	if(parts.length === 2 && parts[0] === 'lean-rendezvous' && parts[1] === 'images.bin') return true;
 	if(parts.length === 2 && parts[0] === 'lean-backoff' && parts[1] === 'worker.mjs') return true;
@@ -227,6 +248,7 @@ export async function assembleSite(options = {})
 		});
 	}
 	// Validate required inputs before creating or replacing the published directory.
+	const gallery = await readGalleryRuntime(demoRoot);
 	const permittedLean = new Set(execFileSync('git', ['ls-files', '-z', '--', 'demos'], {
 		cwd: root, encoding: 'utf8'
 	}).split('\0').filter(file => file.endsWith('.lean')).map(file => file.slice('demos/'.length)));
@@ -283,7 +305,7 @@ export async function assembleSite(options = {})
 			recursive: true
 			, filter: async source => {
 				const localPath = relative(demoRoot, source).replaceAll('\\', '/');
-				if(!allowedDemoPath(localPath)) return false;
+				if(!allowedDemoPath(localPath, gallery)) return false;
 				if(localPath.endsWith('.lean') && !permittedLean.has(localPath)) return false;
 				if((await lstat(source)).isSymbolicLink())
 					throw new Error(`Public demo inputs cannot be symlinks: ${localPath}`);

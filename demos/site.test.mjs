@@ -273,6 +273,21 @@ test("gallery preparation rejects a stale patch record, loader, or Wasm", async 
 	}
 });
 
+test("the home page shows the backoff package's source, published files, and receipt", async () => {
+	const html = await readFile(resolve(siteRoot, "index.html"), "utf8");
+	const info = JSON.parse(await readFile(resolve(siteRoot, "lean-backoff/runtime/package-info.json"), "utf8"));
+	const rows = html.replace(/\s+/gu, " ");
+	for(const file of ["Backoff.lean", "lean-toolchain", "runtime/lean-backoff.mjs", "runtime/lean-backoff.wasm"])
+	{
+		const root = file.startsWith("runtime/") ? siteRoot : sourceRoot;
+		const bytes = await readFile(resolve(root, "lean-backoff", file));
+		const digest = createHash("sha256").update(bytes).digest("hex");
+		assert.equal(info.digests["lean-backoff/" + file], digest);
+		assert(rows.includes(file.split("/").at(-1) + " " + digest.slice(0, 12) + "…"), file);
+	}
+	assert(rows.includes("package receipt " + info.receipt.slice(0, 12) + "…"));
+});
+
 test("all workbenches share one loader and Wasm within the compressed runtime budget", async () => {
 	let shared;
 	for(const { slug } of demos)

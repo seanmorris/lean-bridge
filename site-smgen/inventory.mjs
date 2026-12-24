@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { cp, lstat, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
-import { allowedDemoPath, demoRedirect } from '../scripts/build-demos-site.mjs';
+import { allowedDemoPath, demoRedirect, readGalleryRuntime } from '../scripts/build-demos-site.mjs';
 import { verifyPagesInventory } from '../scripts/package-pages-artifact.mjs';
 import { demos, docPages, prerenderPaths } from '../site/registry.mjs';
 
@@ -32,11 +32,12 @@ async function hash(path)
 export async function assemble({ output, root, base, context, tracked, render })
 {
 	const source = join(root, 'demos');
+	const gallery = await readGalleryRuntime(source);
 	await cp(source, output, {
 		recursive: true
 		, filter: async file => {
 			const name = relative(source, file);
-			if(!allowedDemoPath(name)) return false;
+			if(!allowedDemoPath(name, gallery)) return false;
 			if((await lstat(file)).isSymbolicLink()) throw new Error('Symlink in demo: ' + name);
 			return !name.endsWith('.lean') || tracked.has('demos/' + name);
 		}
@@ -60,6 +61,7 @@ export async function assemble({ output, root, base, context, tracked, render })
 		{
 			assert.match(facts.receipt, /^[a-f0-9]{64}$/);
 			const config = JSON.parse(await readFile(join(source, slug, 'lean-bridge.exports.json')));
+			assert.equal(facts.name, config.targets.npm.name, slug);
 			assert(config.modules.includes(module), slug);
 			const inputs = ['lakefile.toml', 'lean-toolchain', 'lean-bridge.exports.json'];
 			for(const name of config.modules)
@@ -73,8 +75,7 @@ export async function assemble({ output, root, base, context, tracked, render })
 			const published = [
 				runtime + '.wasm'
 				, runtime + '.mjs'
-				, 'shared/gallery-DonJjU9Y.wasm'
-				, 'shared/gallery-r0oKQeDh.mjs'
+				, ...gallery
 			];
 			for(const path of published)
 				assert.equal((await hash(join(output, path))).sha256, facts.digests[path], path);

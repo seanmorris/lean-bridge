@@ -14,7 +14,7 @@ import test from 'node:test';
 import { demos, prerenderPaths } from './registry.mjs';
 import {
 	allowedDemoPath, assembleSite, demoRedirect, publishStagedSite, reactOutputPath
-	, validateOutputDirectory
+	, readGalleryRuntime, validateOutputDirectory
 } from '../scripts/build-demos-site.mjs';
 
 test('demo allowlist excludes private files, build scripts, test code, and runtime extras', () => {
@@ -36,6 +36,37 @@ test('demo allowlist excludes private files, build scripts, test code, and runti
 		, 'unknown/index.html'
 		, 'shared/nested/site.css'])
 		assert.equal(allowedDemoPath(file), false, file);
+});
+
+test('only the shared pair named by every gallery package can be published', async () => {
+	const scratch = await mkdtemp(path.join(tmpdir(), 'lean-gallery-runtime-'));
+	const pair = ['shared/gallery-A9_qw1-d.mjs', 'shared/gallery-7cK_g-2W.wasm'];
+	const record = files => JSON.stringify({ digests: Object.fromEntries(files.map(file => [file, 'a'.repeat(64)])) });
+	try
+	{
+		for(const { slug } of demos)
+		{
+			const dir = path.join(scratch, slug, 'runtime');
+			await mkdir(dir, { recursive: true });
+			await writeFile(path.join(dir, 'package-info.json'), record(pair));
+		}
+		const selected = await readGalleryRuntime(scratch);
+		for(const file of pair) assert(allowedDemoPath(file, selected));
+		assert(!allowedDemoPath('shared/gallery-00000000.mjs', selected));
+		const last = path.join(scratch, demos.at(-1).slug, 'runtime/package-info.json');
+		for(const invalid of [
+			[pair[0]], [...pair, 'shared/extra.mjs'], [pair[0], 'shared/../secret.wasm']
+			, [pair[0], 'shared/gallery-00000000.mjs']
+			, [pair[0], 'shared/gallery-00000000.wasm']
+		]){
+			await writeFile(last, record(invalid));
+			await assert.rejects(readGalleryRuntime(scratch), /shared runtime/u);
+		}
+	}
+	finally
+	{
+		await rm(scratch, { recursive: true, force: true });
+	}
 });
 
 test('React output strips configured prefixes but never publishes a SPA fallback', () => {

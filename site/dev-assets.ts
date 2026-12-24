@@ -10,14 +10,15 @@ import { extname, resolve } from "node:path";
 import type { Plugin } from "vite";
 import { normalizeBase } from "./paths.mjs";
 import { demos } from "./registry.mjs";
-import { allowedDemoPath } from "../scripts/build-demos-site.mjs";
+import { allowedDemoPath, readGalleryRuntime } from "../scripts/build-demos-site.mjs";
 
 const contentTypes: Record<string, string> = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".mjs": "text/javascript", ".wasm": "application/wasm", ".json": "application/json", ".lean": "text/plain; charset=utf-8" };
 
 /** Keep the dev server's adapter paths identical to the static artifact layout. */
 export const demoAssets = (repository: string): Plugin => ({
 	name: "lean-bridge-demo-assets"
-	, configureServer(server) {
+	, async configureServer(server) {
+		const gallery = await readGalleryRuntime(resolve(repository, "demos"));
 		const base = normalizeBase(process.env.LEAN_BRIDGE_SITE_BASE);
 		server.middlewares.use(async (request, response, next) => {
 			const url = new URL(request.url || "/", "http://localhost");
@@ -40,7 +41,7 @@ export const demoAssets = (repository: string): Plugin => ({
 				path = demo.entrypoint + "index.html";
 			}
 			let target: string | undefined;
-			if(allowedDemoPath(path)) target = resolve(repository, "demos", path);
+			if(allowedDemoPath(path, gallery)) target = resolve(repository, "demos", path);
 			if(path === "search-index.json") target = resolve(repository, "build/site-content/search-index.json");
 			if(path === "build-identity.json") target = resolve(repository, "build/github-pages/build-identity.json");
 			if(!target) return next();
