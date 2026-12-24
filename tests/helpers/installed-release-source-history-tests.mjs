@@ -35,10 +35,14 @@ test("the build isolation ledger rewinds exactly its recorded edits and the base
 		assert.equal(beforeInstalledReleaseSource(path, drift, previousSha256), drift, path);
 		assert.ok(finRefinementNormalizationPaths.includes(path), path);
 	}
-	// The setup guide changed on the base without a ledger; both transitions join the older chain.
-	const setup = updates.filter(update => update.path === "docs/lean/setup.md");
-	assert.equal(setup.length, 2);
-	assert.equal(setup[0].previousSha256, setup[1].currentSha256);
+	// Both files also changed on the base without a ledger. Replay past that second edit.
+	for(const path of ["docs/lean/setup.md", "scripts/generate-site-content.mjs"])
+	{
+		const chain = updates.filter(update => update.path === path);
+		assert.equal(chain.length, 2, path);
+		assert.equal(chain[0].previousSha256, chain[1].currentSha256, path);
+		assert.equal(sha256(await asRecorded(path, chain[1].previousSha256)), chain[1].previousSha256, path);
+	}
 });
 test("CI scope, timeout, and shared input replay accepts only the recorded changes", async () => {
 	const { updates } = JSON.parse(await readFile(nativeCiHistoryPath, "utf8"));

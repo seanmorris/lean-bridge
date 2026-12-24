@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "1dc678614cb46eaa400c5c5f79dbd36cf53cb951",
+  "release": "835ebec83219430f1f84cf148d06d77689a3838d",
   "schemaVersion": 1,
   "updates": [
     {
@@ -7638,6 +7638,35 @@
       "previousSha256": "6b9dbdcbf5ae7628d97b3f8d06bcfa7d08d772a76c9fd4f61021efb3cfb759d0"
     },
     {
+      "currentSha256": "19ea48c620c0583da6ee1cd91c8de201e395ac57577354a369bef30abe66d39d",
+      "edits": [
+        {
+          "current": "\t, 'rust', 'c', 'cpp', 'csharp', 'java', 'kotlin', 'ruby', 'rbs', 'perl'\n",
+          "previous": "\t, 'rust', 'c', 'cpp', 'csharp', 'java', 'kotlin', 'ruby', 'perl'\n",
+          "start": 1366
+        }
+      ],
+      "path": "scripts/generate-site-content.mjs",
+      "previousSha256": "276f8da45b662a780dcfc5b7b52cee3bbb4d1a1011a7e897919796644a2580ea"
+    },
+    {
+      "currentSha256": "276f8da45b662a780dcfc5b7b52cee3bbb4d1a1011a7e897919796644a2580ea",
+      "edits": [
+        {
+          "current": "/**\n * Resolve only reviewed guide images, relative to the route under any Pages base.\n *\n * @param value - Image destination in Markdown.\n * @param page - Registered guide.\n */\nexport function documentationImage(value, page)\n{\n\tconst target = value && sourceTarget(value, page.source);\n\tif(!target || !Object.hasOwn(documentationImages, target))\n\t\tthrow new Error('Image is not allowlisted: ' + page.source);\n\tconst { file, width, height } = documentationImages[target];\n\treturn { src: path.posix.relative(page.route, '/' + file), width, height };\n}\n\n",
+          "previous": "",
+          "start": 6499
+        },
+        {
+          "current": "\t\t\t\tnode.url = documentationImage(node.url, page).src;\n",
+          "previous": "\t\t\t\tconst target = node.url && sourceTarget(node.url, page.source);\n\t\t\t\tif(!target || !Object.hasOwn(documentationImages, target))\n\t\t\t\t{\n\t\t\t\t\tthrow new Error(`Image is not allowlisted: ${page.source}`);\n\t\t\t\t}\n\t\t\t\tnode.url = documentationImages[target];\n",
+          "start": 8247
+        }
+      ],
+      "path": "scripts/generate-site-content.mjs",
+      "previousSha256": "0f1a69bd7bfbfb2e358bca5680bc8fe4f92d4c2d2310c3ec5e0d97ee3dd425a5"
+    },
+    {
       "currentSha256": "b458b4b8454c3b4d22a5761f2e1258aea7de02d528eb589ecb1a01d91da7229c",
       "edits": [
         {
@@ -7911,6 +7940,45 @@
       ],
       "path": "site-smgen/templates/gallery.php",
       "previousSha256": "cd3e941d36e95f67385459f598fd68af374d9dada02133454b34dcefdbbf2dd8"
+    },
+    {
+      "currentSha256": "ccd5a858a7d4130c21231b43634db48f879a6cf21e77e35eae554919ce4da044",
+      "edits": [
+        {
+          "current": "\tmax-width: 100%;\n",
+          "previous": "",
+          "start": 99
+        },
+        {
+          "current": "/* A select's longest option must fit inside the padded workbench on phones. */\n.lab-host .row > label,\n.lab-host select {\n\tmax-width: 100%;\n}\n",
+          "previous": "",
+          "start": 938
+        }
+      ],
+      "path": "site/app/demos/package-page.css",
+      "previousSha256": "8f1678a0a602a1333b5a28014bf33e1411712e7caf5d85d11028164d4852250f"
+    },
+    {
+      "currentSha256": "747b671ae3f4d5b66eacae6e78079503967e07e84d7e295dd2896ca48ad5451d",
+      "edits": [
+        {
+          "current": "test('React, HTML, Nix, and Ruby signatures are highlighted as inert documentation', async () => {\n",
+          "previous": "test('React, HTML, and Nix examples are highlighted as inert documentation', async () => {\n",
+          "start": 11116
+        },
+        {
+          "current": "\t\t, '', '```rbs', 'class Interval', '  def width: () -> Integer', 'end', '```'\n",
+          "previous": "",
+          "start": 11551
+        },
+        {
+          "current": "\tassert.match(compiled.code, /\"data-language\": \"rbs\"/u);\n",
+          "previous": "",
+          "start": 11895
+        }
+      ],
+      "path": "site/content.test.mjs",
+      "previousSha256": "944892b3993fe6c9a6dfcff0e05071f4d519b722111716374342cfce7697a7ba"
     },
     {
       "currentSha256": "e0d0afd04a99f3c1fb92fd5461b37ec54a4d07005aee7ccb04baa816bffe448f",
@@ -10573,6 +10641,23 @@
       ],
       "path": "tests/helpers/inherited-checked-record-php-wasm-report.mjs",
       "previousSha256": "9df0688351699e0b4a4e2a9ed8ecefe260a246ecbf7b530499e032fdb509c40e"
+    },
+    {
+      "currentSha256": "c02986fd531e0467f32dcffc67c39779680fa3d40afd9a093ffac11a40bcadc6",
+      "edits": [
+        {
+          "current": "// Both the original and the String.toList/Float.pow runtime use legacy Wasm EH.\nconst legacyEhRuntimes=new Set([\n\t\"a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95\"\n\t, \"4d35d3099e6a1381848c7b5416a46b8b643613c6e18f8343a506661df8fc22dc\"\n]);\n",
+          "previous": "const legacyRuntime=\"a55c9bce8ff5d0bccbb5eddf3a14142fb01661d05d2a46ba7279bc3772539a95\";\n",
+          "start": 250
+        },
+        {
+          "current": "\t\tconst loaded=threaded||firefox&&assets.some(a=>a.status===200&&legacyEhRuntimes.has(a.sha256));\n",
+          "previous": "\t\tconst loaded=threaded||firefox&&assets.some(a=>a.status===200&&a.sha256===legacyRuntime);\n",
+          "start": 3990
+        }
+      ],
+      "path": "tests/helpers/installed-browser-diagnostics.mjs",
+      "previousSha256": "1dc69550346439eb50f1a035b28dff6a6efef632d318d66a55c0f20b1650f388"
     },
     {
       "currentSha256": "558cee01f7f549bb4c9c2918e58a5e29e52d78563c5b00b152dc702fd4fc5712",
@@ -13710,6 +13795,23 @@
       ],
       "path": "tests/semantic-model.test.mjs",
       "previousSha256": "51aa0e2bd65796c3e1676ff0d63bfacdbfcc8daf2724c0cd6bfcdafa4ae536a4"
+    },
+    {
+      "currentSha256": "17f2e76883450f3f4d9ed59db709477a7e767d46aab3baa0ea90853ab27c5be1",
+      "edits": [
+        {
+          "current": "\tconst patched={status: 200,sha256: \"4d35d3099e6a1381848c7b5416a46b8b643613c6e18f8343a506661df8fc22dc\"};\n\tcheck({assets: [patched]});\n",
+          "previous": "",
+          "start": 4952
+        },
+        {
+          "current": "\t\t, {assets: [{...patched,status: 404}]}\n\t\t, {assets: [{...patched,sha256: patched.sha256.slice(0,-1)+\"0\"}]}\n\t\t, {assets: [patched],url: \"http://local/app.js\"}\n",
+          "previous": "",
+          "start": 5164
+        }
+      ],
+      "path": "tests/stock-browser-diagnostics.test.mjs",
+      "previousSha256": "3c25512f8e9adcd1db4b6c8359f801fd18788f9290ada96f52397d8ca1e83cfc"
     },
     {
       "currentSha256": "38087e628012a278994b4a147c358754c06d8bc71eb4cd281167f19d6847248a",
