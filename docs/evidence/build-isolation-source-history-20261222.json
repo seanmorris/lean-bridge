@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "855189b422508e4726cbfa2847d57e0127ea4bc3",
+  "release": "57ef6b4e65bdab29a5be78ee7a06ff6cd01b298b",
   "schemaVersion": 1,
   "updates": [
     {
@@ -2096,6 +2096,38 @@
       ],
       "path": "containers/builder/manifest.json",
       "previousSha256": "43ddbf28f5fcb7cc3a40244676f778cb6d9bda8b3ff26718e68e685f349a2599"
+    },
+    {
+      "currentSha256": "79d91accb9c8d3beab38f9a7474465e96d87030c5eec2f2ee7accfe93a285de6",
+      "edits": [
+        {
+          "current": "/**\n * Audit a library entry's page. A library packages third-party Lean code, so it has no proof receipt\n * or benchmark for the demo audit to drive. Its page still has to load its package without errors,\n * keep one heading and unique IDs, and fit every width.\n *\n * @param browser - Browser under test.\n * @param engine - Its name, for the report.\n * @param demo - Registry entry of the library.\n */\nconst auditLibrary = async (browser, engine, demo) => {\n\tconst page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: \"reduce\" });\n\tconst errors = errorsFor(page);\n\ttry\n\t{\n\t\tawait page.goto(base + demo.canonicalPage.slice(1));\n\t\tawait waitForWorkbench(page, demo.slug);\n\t\tawait page.evaluate(() => globalThis.document.fonts.ready.then(() => undefined));\n\t\tassert.equal(await page.locator(\"h1\").count(), 1, `${demo.slug}: one page heading`);\n\t\tassert.equal(await page.locator(\".site-header\").count(), 1, `${demo.slug}: one shared site header`);\n\t\tassert.equal(await page.locator(\"#audit-status, #browser-benchmark\").count(), 0, `${demo.slug}: no audit or benchmark panel`);\n\t\tconst duplicateIds = await page.locator(\"[id]\").evaluateAll(nodes => {\n\t\t\tconst ids = nodes.map(node => node.id);\n\t\t\treturn ids.filter((id, index) => ids.indexOf(id) !== index);\n\t\t});\n\t\tassert.deepEqual(duplicateIds, [], `${demo.slug}: unique IDs`);\n\t\tawait checkLayout(page, `${engine}/${demo.slug}`);\n\t\tassert.deepEqual(errors, [], `${engine}/${demo.slug}: no browser or HTTP errors`);\n\t\treport.checks.push({ engine, demo: demo.slug, status: \"passed\" });\n\t\tconsole.log(`PASS ${engine}: ${demo.slug} (Wasm, layout)`);\n\t}\n\tcatch(error)\n\t{\n\t\tconsole.error(`${engine}/${demo.slug}`, error, errors);\n\t\ttry\n\t\t{ await page.screenshot({ path: resolve(output, `${engine}-${demo.slug}.png`), timeout: 5000 }); }\n\t\tcatch(captureError)\n\t\t{ console.warn(\"Could not capture the failing viewport:\", captureError.message); }\n\t\tthrow error;\n\t}\n\tfinally\n\t{ await page.close(); }\n};\n\n",
+          "previous": "",
+          "start": 8451
+        },
+        {
+          "current": "\t// The gallery lists every registry entry: the manifest's demos and its libraries.\n\tawait page.waitForFunction(count => globalThis.document.querySelectorAll(\".demo-card\").length === count, demos.length);\n",
+          "previous": "\tawait page.waitForFunction(count => globalThis.document.querySelectorAll(\".demo-card\").length === count, manifest.demos.length);\n",
+          "start": 10692
+        },
+        {
+          "current": "\tassert.equal(await page.locator(\".demo-card\").count(), demos.length);\n",
+          "previous": "\tassert.equal(await page.locator(\".demo-card\").count(), manifest.demos.length);\n",
+          "start": 11140
+        },
+        {
+          "current": "\t\t\t\tassert.equal(demos.length, manifest.demos.length + manifest.libraries.length);\n\t\t\t\tassert.equal(await noScript.locator(\".demo-card\").count(), demos.length);\n",
+          "previous": "\t\t\t\tassert.equal(await noScript.locator(\".demo-card\").count(), manifest.demos.length);\n",
+          "start": 16688
+        },
+        {
+          "current": "\t\t\tfor(const demo of demos.filter(entry => entry.library))\n\t\t\t\tawait audit.check(engine, demo.slug, () => auditLibrary(browser, engine, demo));\n",
+          "previous": "",
+          "start": 17068
+        }
+      ],
+      "path": "demos/browser-check.mjs",
+      "previousSha256": "da762a7ee4058e63ec62ed4cb6e1a6064fd22c499a277bad3b4cc8c7944d34a1"
     },
     {
       "currentSha256": "e1c78b9a6be44a13ed2cbc58ef6fa81806b98e7c768e04449d76c316c5181007",
@@ -4603,6 +4635,18 @@
       "previousSha256": "03e04efe2ac1fe7a582256ae9c2b06116805240de4134a5ea5959fbb6e7b537d"
     },
     {
+      "currentSha256": "805f6ed2156f57f2c342a4fb10c6152320821bcb77b4f24748609ba5c8aef502",
+      "edits": [
+        {
+          "current": "  ],\n  \"libraries\": [\n    {\n      \"slug\": \"lean-yaml\",\n      \"title\": \"YAML parsing with L4YAML\",\n      \"category\": \"Text & configuration\",\n      \"status\": \"available\",\n      \"summary\": \"Type or paste any YAML document and see the typed values L4YAML, a third-party Lean library, reads from it, the YAML it writes back, and its canonical form.\",\n      \"entrypoint\": \"lean-yaml/\",\n      \"theorems\": [],\n      \"accent\": \"violet\",\n      \"runtimeKind\": \"package\",\n      \"module\": \"Yaml\",\n      \"library\": {\n        \"name\": \"L4YAML\",\n        \"version\": \"0.6.0\",\n        \"repository\": \"https://github.com/nasa-jpl/L4YAML\",\n        \"commit\": \"122064d0c853be8d6c2f4cd255c6fcd67acc4ae8\"\n      },\n      \"runtimeBase\": \"assets/constraints/\"\n    }\n",
+          "previous": "",
+          "start": 13317
+        }
+      ],
+      "path": "demos/manifest.json",
+      "previousSha256": "73b4f38da1a47587f6a157ca534a91b7733642e9b3f863d802cfc75c58092397"
+    },
+    {
       "currentSha256": "8d0a959ed7323b9fba0d2964a7f9258ebc032ad372ece178f9f9b340e0b9c347",
       "edits": [
         {
@@ -4731,7 +4775,7 @@
       "previousSha256": "5c1d4b65f82eb7b4cd8056fb8089131be26b3e8381744deef3564cdd35c24cc2"
     },
     {
-      "currentSha256": "1d6fcc52328c9dbeba1a1c431575842b0d67468ffb447f44e06059fc177e8ea6",
+      "currentSha256": "c58019fdce7800031aea1718ed837d728487a089309a4d92b783d5b232b14e6c",
       "edits": [
         {
           "current": "import { access, mkdtemp, readFile, readdir, rm, writeFile } from \"node:fs/promises\";\nimport { tmpdir } from \"node:os\";\n",
@@ -4744,19 +4788,64 @@
           "start": 629
         },
         {
+          "current": "/**\n * Whether the gallery's proof checker has audited a demo. Every algorithm demo has an audit. A library\n * entry packages third-party Lean code and has one only when its folder carries the receipt.\n *\n * @param demo - Registry entry.\n */\nconst audited = async demo => !demo.library\n\t|| await access(resolve(sourceRoot, demo.slug, \"runtime/proof-audit.json\")).then(() => true, () => false);\n\n",
+          "previous": "",
+          "start": 1083
+        },
+        {
           "current": "test(\"gallery preparation rejects a stale patch record, loader, or Wasm\", async t => {\n\tconst dir = await mkdtemp(resolve(tmpdir(), \"gallery-runtime-\"));\n\tt.after(() => rm(dir, { recursive: true, force: true }));\n\tconst { runtime } = JSON.parse(await readFile(resolve(repositoryRoot, \"poc/lean-link-spike/graph-lock.json\")));\n\tconst stamp = runtime.leanCommit + \"-\" + runtime.patchSetSha256 + \"-browser.sha256\";\n\tconst files = [\"main.mjs\", \"main.wasm\"];\n\tconst record = files.map(file => createHash(\"sha256\").update(file).digest(\"hex\") + \"  \" + file + \"\\n\").join(\"\");\n\tfor(const file of files) await writeFile(resolve(dir, file), file);\n\tawait writeFile(resolve(dir, \"old-browser.sha256\"), record);\n\tawait assert.rejects(checkGalleryRuntime(dir, dir), /prepare-runtime\\.sh/u);\n\tawait writeFile(resolve(dir, stamp), record);\n\tawait checkGalleryRuntime(dir, dir);\n\tfor(const file of files)\n\t{\n\t\tawait writeFile(resolve(dir, file), \"stale\");\n\t\tawait assert.rejects(checkGalleryRuntime(dir, dir), /Gallery runtime differs/u);\n\t\tawait writeFile(resolve(dir, file), file);\n\t}\n});\n\ntest(\"the home page shows the backoff package's source, published files, and receipt\", async () => {\n\tconst html = await readFile(resolve(siteRoot, \"index.html\"), \"utf8\");\n\tconst info = JSON.parse(await readFile(resolve(siteRoot, \"lean-backoff/runtime/package-info.json\"), \"utf8\"));\n\tconst rows = html.replace(/\\s+/gu, \" \");\n\tfor(const file of [\"Backoff.lean\", \"lean-toolchain\", \"runtime/lean-backoff.mjs\", \"runtime/lean-backoff.wasm\"])\n\t{\n\t\tconst root = file.startsWith(\"runtime/\") ? siteRoot : sourceRoot;\n\t\tconst bytes = await readFile(resolve(root, \"lean-backoff\", file));\n\t\tconst digest = createHash(\"sha256\").update(bytes).digest(\"hex\");\n\t\tassert.equal(info.digests[\"lean-backoff/\" + file], digest);\n\t\tassert(rows.includes(file.split(\"/\").at(-1) + \" \" + digest.slice(0, 12) + \"…\"), file);\n\t}\n\tassert(rows.includes(\"package receipt \" + info.receipt.slice(0, 12) + \"…\"));\n});\n\n",
           "previous": "",
-          "start": 10180
+          "start": 10575
+        },
+        {
+          "current": "\tfor(const { slug } of demos.filter(demo => !demo.library))\n",
+          "previous": "\tfor(const { slug } of demos)\n",
+          "start": 12645
         },
         {
           "current": "\tconst bundled = (await readdir(resolve(siteRoot, \"shared\")))\n\t\t.filter(file => /^gallery-(?!card\\.mjs$).+\\.(?:wasm|mjs)$/u.test(file))\n\t\t.map(file => \"shared/\" + file).sort();\n\tassert.deepEqual(bundled, shared, \"Remove obsolete gallery runtimes after regeneration\");\n",
           "previous": "",
-          "start": 12631
+          "start": 13056
+        },
+        {
+          "current": "\t// A library is linked against the shared runtime published beside its own files, not the gallery's.\n\t// The two files it names must be the ones published there.\n\tfor(const { slug, runtimeBase } of demos.filter(demo => demo.library))\n\t{\n\t\tconst info = JSON.parse(await readFile(resolve(siteRoot, slug, \"runtime/package-info.json\"), \"utf8\"));\n\t\tconst paths = Object.keys(info.digests).filter(path => path.startsWith(\"shared/\")).sort();\n\t\tassert.deepEqual(paths.map(file => file.split(\".\").pop()).sort(), [\"mjs\", \"wasm\"], slug);\n\t\tassert.notEqual(runtimeBase, \"\", slug);\n\t\tfor(const path of paths)\n\t\t{\n\t\t\tconst file = await readFile(resolve(siteRoot, runtimeBase, path));\n\t\t\tassert.equal(createHash(\"sha256\").update(file).digest(\"hex\"), info.digests[path], path);\n\t\t}\n\t}\n",
+          "previous": "",
+          "start": 13512
+        },
+        {
+          "current": "\tfor(const { slug, runtimeKind, module, runtimeBase } of demos)\n",
+          "previous": "\tfor(const { slug, runtimeKind, module } of demos)\n",
+          "start": 14483
         },
         {
           "current": "\t\tconst config = JSON.parse(await readFile(resolve(sourceRoot, slug, \"lean-bridge.exports.json\"), \"utf8\"));\n\t\tassert.equal(info.name, config.targets.npm.name, slug);\n\t\tassert.equal(info.name, \"@lean-bridge/\" + slug.slice(5), slug);\n",
           "previous": "\t\tassert.equal(info.name, \"@lean-gallery/\" + slug.slice(5));\n",
-          "start": 13528
+          "start": 14736
+        },
+        {
+          "current": "\t\t// A runtime published away from the demo's folder is loaded from that place.\n\t\tassert.ok(facade.includes((runtimeBase ? \"../\" + runtimeBase + slug : \".\") + \"/runtime/\" + slug + \".mjs\"), slug);\n",
+          "previous": "\t\tassert.ok(facade.includes(\"./runtime/\" + slug + \".mjs\"), slug);\n",
+          "start": 15163
+        },
+        {
+          "current": "\tassert.equal(demos.length, manifest.demos.length + manifest.libraries.length);\n\tassert.equal((html.match(/class=\"demo-card(?: |\")/gu) ?? []).length, demos.length);\n",
+          "previous": "\tassert.equal((html.match(/class=\"demo-card(?: |\")/gu) ?? []).length, manifest.demos.length);\n",
+          "start": 16605
+        },
+        {
+          "current": "\tassert.deepEqual(identity.demos, demos.map(demo => demo.slug));\n\t// Each entry binds its Wasm binary and loader where they are published, and its proof receipt when it has one.\n\tconst expected = [];\n\tfor(const demo of demos)\n\t{\n\t\tconst runtime = `${demo.runtimeBase}${demo.slug}/runtime/${demo.slug}`;\n\t\texpected.push(runtime + \".wasm\", runtime + \".mjs\");\n\t\tif(await audited(demo)) expected.push(`${demo.slug}/runtime/proof-audit.json`);\n\t}\n\tassert.deepEqual(Object.keys(identity.artifacts).sort(), expected.sort());\n",
+          "previous": "\tassert.equal(Object.keys(identity.artifacts).length, identity.demos.length * 3);\n\tassert.deepEqual(Object.keys(identity.artifacts).sort(), identity.demos.flatMap(slug =>\n\t\t[`${slug}/runtime/${slug}.wasm`, `${slug}/runtime/${slug}.mjs`, `${slug}/runtime/proof-audit.json`]).sort());\n",
+          "start": 17549
+        },
+        {
+          "current": "\t// A library has no JavaScript reference to time, so its page carries no benchmark.\n\tfor(const demo of demos.filter(entry => entry.library))\n\t\tassert.doesNotMatch(await readFile(resolve(siteRoot, `${demo.canonicalPage.slice(1)}index.html`), \"utf8\"), /id=\"browser-benchmark\"/u);\n\tfor(const demo of demos.filter(entry => !entry.library))\n",
+          "previous": "\tfor(const demo of demos)\n",
+          "start": 20378
+        },
+        {
+          "current": "\t\t// An entry without a proof receipt still publishes its Lean module beside the loader.\n\t\tconst sources = await audited(demo)\n\t\t\t? Object.keys(JSON.parse(await readFile(resolve(siteRoot, demo.slug, \"runtime/proof-audit.json\"), \"utf8\")).sourceFiles)\n\t\t\t: [demo.module + \".lean\"];\n\t\tfor(const file of [...sources, \"runtime.mjs\"]) await access(resolve(siteRoot, demo.slug, file));\n\t\tawait access(resolve(siteRoot, demo.runtimeBase, demo.slug, \"runtime\", `${demo.slug}.wasm`));\n",
+          "previous": "\t\tconst audit = JSON.parse(await readFile(resolve(siteRoot, demo.slug, \"runtime/proof-audit.json\"), \"utf8\"));\n\t\tfor(const file of [...Object.keys(audit.sourceFiles), \"runtime.mjs\", `runtime/${demo.slug}.wasm`])\n\t\t\tawait access(resolve(siteRoot, demo.slug, file));\n",
+          "start": 31694
         }
       ],
       "path": "demos/site.test.mjs",
@@ -11552,22 +11641,27 @@
       "previousSha256": "f349438813b034054440b84a92b8e002db83294327bac3f18cabd2d4841b4728"
     },
     {
-      "currentSha256": "fd7bbcec6a3efb2362416d780985d46107f2744cd07f14541065d464db032266",
+      "currentSha256": "df0b7bea9541af0e5975cd2396e7310137f48f9f8b0b42c6994db181f184e7b2",
       "edits": [
+        {
+          "current": "\t, 'demos/lean-yaml/{engine,worker}.mjs'\n",
+          "previous": "",
+          "start": 981
+        },
         {
           "current": "\t\t\t, 'demos/lean-{backoff,discount,life,matching,policy,ring,rendezvous,voxel}/runtime/lean-*.mjs'\n\t\t\t, 'demos/shared/gallery-tLjZp-PJ.mjs'\n",
           "previous": "\t\t\t, 'demos/lean-{backoff,life,matching,ring,rendezvous,voxel}/runtime/lean-*.mjs'\n\t\t\t, 'demos/shared/gallery-r0oKQeDh.mjs'\n",
-          "start": 4277
+          "start": 4318
         },
         {
           "current": "\t\tfiles: ['tests/fixtures/**/*.{ts,mts,cts,tsx}', 'integrations/guarantees/**/*.mts', 'demos/lean-topological-sort/dependencies/index.d.ts']\n",
           "previous": "\t\tfiles: ['tests/fixtures/**/*.{ts,mts,cts,tsx}']\n",
-          "start": 7443
+          "start": 7484
         },
         {
           "current": "\t, {\n\t\tfiles: ['integrations/guarantees/consumers/worker.mts']\n\t\t, languageOptions: { globals: { self: 'readonly', DedicatedWorkerGlobalScope: 'readonly' } }\n\t}\n",
           "previous": "",
-          "start": 7716
+          "start": 7757
         }
       ],
       "path": "eslint.config.mjs",
@@ -12807,42 +12901,62 @@
       "previousSha256": "a80b5b4ee250967cdc33cc94e78bc82e3c063201a0f70a84acad472a01cb1e06"
     },
     {
-      "currentSha256": "dd75a7c00501a8417132255d2aa2b8e282b55c172acf4b8564d589761cae7647",
+      "currentSha256": "3706cf326ce30d0196950f18b267f108a55a1552257e95fcd429b0118a2448fb",
       "edits": [
+        {
+          "current": "// The SMGen build publishes some runtimes outside the demos tree. This assembler has no copy of those\n// to check, so it verifies the runtime and proof audit of the demos that keep both in their own folder.\nconst localDemos = demos.filter(demo => !demo.runtimeBase);\n",
+          "previous": "",
+          "start": 759
+        },
         {
           "current": "",
           "previous": "\t, 'gallery-DonJjU9Y.wasm'\n\t, 'gallery-r0oKQeDh.mjs'\n",
-          "start": 879
+          "start": 1147
         },
         {
-          "current": "/**\n * Allow only the hashed loader and Wasm named by every package in this build.\n *\n * @param demoRoot - Directory containing the demo projects.\n */\nexport async function readGalleryRuntime(demoRoot)\n{\n\tlet pair;\n\tfor(const { slug, runtimeKind } of demos)\n\t{\n\t\tif(runtimeKind !== 'package') continue;\n\t\tconst { digests } = JSON.parse(await readFile(resolve(demoRoot, slug, 'runtime/package-info.json'), 'utf8'));\n\t\tconst paths = Object.keys(digests).filter(file => file.startsWith('shared/')).sort();\n\t\tif(paths.length !== 2 || paths.some(file => !/^shared\\/gallery-[\\w-]{8}\\.(?:mjs|wasm)$/u.test(file))\n\t\t\t|| !paths.some(file => file.endsWith('.mjs')) || !paths.some(file => file.endsWith('.wasm')))\n\t\t\tthrow new Error(`Invalid shared runtime for ${slug}`);\n\t\tpair ??= paths;\n\t\tif(paths.some((file, i) => file !== pair[i])) throw new Error(`Different shared runtime for ${slug}`);\n\t}\n\treturn pair ?? [];\n}\n\n",
+          "current": "/**\n * Read the one hashed loader and the one Wasm file that a package record names.\n *\n * @param digests - The record's digests by published path.\n * @param slug - Demo the record belongs to.\n */\nexport function sharedRuntimePair(digests, slug)\n{\n\tconst paths = Object.keys(digests).filter(file => file.startsWith('shared/')).sort();\n\tif(paths.length !== 2 || paths.some(file => !/^shared\\/gallery-[\\w-]{8}\\.(?:mjs|wasm)$/u.test(file))\n\t\t|| !paths.some(file => file.endsWith('.mjs')) || !paths.some(file => file.endsWith('.wasm')))\n\t\tthrow new Error(`Invalid shared runtime for ${slug}`);\n\treturn paths;\n}\n\n/**\n * Allow only the hashed loader and Wasm named by every package in this build.\n *\n * @param demoRoot - Directory containing the demo projects.\n */\nexport async function readGalleryRuntime(demoRoot)\n{\n\tlet pair;\n\tfor(const { slug, runtimeKind, runtimeBase } of demos)\n\t{\n\t\t// A package published away from the gallery root loads the runtime published there. The\n\t\t// inventory authenticates that pair from the package's own record.\n\t\tif(runtimeKind !== 'package' || runtimeBase) continue;\n\t\tconst { digests } = JSON.parse(await readFile(resolve(demoRoot, slug, 'runtime/package-info.json'), 'utf8'));\n\t\tconst paths = sharedRuntimePair(digests, slug);\n\t\tpair ??= paths;\n\t\tif(paths.some((file, i) => file !== pair[i])) throw new Error(`Different shared runtime for ${slug}`);\n\t}\n\treturn pair ?? [];\n}\n\n",
           "previous": "",
-          "start": 1400
+          "start": 1668
         },
         {
           "current": " * @param {string[]} [gallery] - Shared files selected by the package records.\n",
           "previous": "",
-          "start": 2483
+          "start": 3252
         },
         {
           "current": "export function allowedDemoPath(localPath, gallery = [])\n",
           "previous": "export function allowedDemoPath(localPath)\n",
-          "start": 2566
+          "start": 3335
         },
         {
           "current": "\tif(parts[0] === 'shared') return parts.length === 2 && (sharedFiles.has(parts[1]) || gallery.includes(localPath));\n",
           "previous": "\tif(parts[0] === 'shared') return parts.length === 2 && sharedFiles.has(parts[1]);\n",
-          "start": 2870
+          "start": 3639
+        },
+        {
+          "current": "\t// The YAML demo's page: its worker, the deadline it keeps, the values view, and the sample documents.\n\tif(parts.length === 2 && parts[0] === 'lean-yaml' && ['worker.mjs', 'engine.mjs', 'view.mjs', 'samples.mjs'].includes(parts[1])) return true;\n",
+          "previous": "",
+          "start": 3996
         },
         {
           "current": "\tconst gallery = await readGalleryRuntime(demoRoot);\n",
           "previous": "",
-          "start": 9851
+          "start": 10867
+        },
+        {
+          "current": "\tfor(const demo of localDemos)\n",
+          "previous": "\tfor(const demo of demos)\n",
+          "start": 11136
         },
         {
           "current": "\t\t\t\tif(!allowedDemoPath(localPath, gallery)) return false;\n",
           "previous": "\t\t\t\tif(!allowedDemoPath(localPath)) return false;\n",
-          "start": 12980
+          "start": 14001
+        },
+        {
+          "current": "\t\tfor(const demo of localDemos)\n",
+          "previous": "\t\tfor(const demo of demos)\n",
+          "start": 15955
         }
       ],
       "path": "scripts/build-demos-site.mjs",
@@ -12859,6 +12973,18 @@
       ],
       "path": "scripts/build-lean-link-spike.sh",
       "previousSha256": "debd2a407d1473b16ad7bca00d73efcaa667745f133150ae9adcbe8dc40a81c9"
+    },
+    {
+      "currentSha256": "e3acad819812c88f03db31d5b22547fdd0d55b2791237dad17e9110659e8fb2d",
+      "edits": [
+        {
+          "current": "\t// A library entry packages a third-party Lean library from its pinned commit. Its proofs are upstream's\n\t// and its bundle is committed, so it has no build script here. Its runtime test still runs below.\n\tfor(const { slug } of demos.filter(demo => !demo.library))\n",
+          "previous": "\tfor(const { slug } of demos)\n",
+          "start": 1851
+        }
+      ],
+      "path": "scripts/check-pages.mjs",
+      "previousSha256": "77e10cfc48f43bd2a36ce30c05a30994854189d6cc6b08341fe14418ecf99222"
     },
     {
       "currentSha256": "aa9e476b9c4b7f8fbb50c8f3be7de157b2ad3db9c307928ea28a3ef9f78ed50f",
@@ -13249,7 +13375,19 @@
       "previousSha256": "f42e97dcd80edcc5a66de85e662ffd0f178387aad56e0d88cc7cb6f4ed36ecbb"
     },
     {
-      "currentSha256": "4b46a419da514c1416446b40348eb7884cb220e137cbbbe15d384db8159f1d02",
+      "currentSha256": "33dab123d216e9b95aa6d34f54897577918518761b6a770ead9a9ac59fae6af1",
+      "edits": [
+        {
+          "current": "  },\n  \"lean-yaml\": {\n    \"method\": \"L4YAML scans the text into tokens and builds documents from them. The wrapper stops the scan at 4,096 tokens, hides aliases from the parser so it cannot copy them early, measures the result, and then lets L4YAML replace each alias with a copy of its anchor. Scalars are resolved with L4YAML’s Core schema rules: only an unquoted scalar becomes null, a boolean, or a number.\",\n    \"cost\": \"Each call scans and parses the whole text. Written back and Canonical also write it out and parse that text again. In Node, after warming up, a list of 2,046 items takes about 26 ms to parse and 36 ms to write back. Time grows in step with the input, because the wrapper’s scanner loop, proved equal to L4YAML’s, appends tokens in place. The token limit is there for the call stack: L4YAML’s writers make one nested call per item.\",\n    \"pitfall\": \"A quoted \\\"8080\\\" is text and an unquoted 8080 is a number. The Values view keeps them apart. The Written back view does not: the 0.6.0 dumper chooses quotes from the text alone.\",\n    \"related\": \"lean-myers\"\n",
+          "previous": "",
+          "start": 12009
+        }
+      ],
+      "path": "site-smgen/algorithm-notes.json",
+      "previousSha256": "e843de444d82e0275bf0800bff762ae0aa3fd276394f2d5c8900314d80f27217"
+    },
+    {
+      "currentSha256": "29db9ec5bb630f8533369f26af194cb627a6ec3b71fbfd90b3d85bf5fda62073",
       "edits": [
         {
           "current": "\tconst { name, digests } = JSON.parse(await readFile(join(bundle, info)));\n\tif(name !== '@lean-bridge/constraints') throw Error('Unexpected constraint playground package: ' + name);\n",
@@ -13257,16 +13395,65 @@
           "start": 3116
         },
         {
+          "current": "/** Publish the YAML demo's own package beside the guide's. Both are linked against the guide's shared runtime. */\nasync function copyYamlDemo()\n{\n\tconst bundle = join(project, 'constraints/bundle');\n\tconst target = 'lean-yaml/runtime';\n\tconst info = await readFile(join(bundle, target, 'package-info.json'));\n\tconst { digests, name } = JSON.parse(info);\n\tif(name !== '@lean-bridge/yaml') throw Error('Unexpected YAML demo package');\n\tconst check = async (file, digest) => {\n\t\tif(createHash('sha256').update(await readFile(file)).digest('hex') !== digest)\n\t\t\tthrow Error('YAML demo package is out of date: ' + file);\n\t};\n\tawait mkdir(join(assets, 'constraints', target), { recursive: true });\n\tconst notice = join(bundle, target, 'LICENSE.txt');\n\tawait check(notice, digests['lean-yaml/LICENSE']);\n\tawait cp(notice, join(assets, 'constraints', target, 'LICENSE.txt'));\n\tfor(const ext of ['mjs', 'wasm'])\n\t{\n\t\tconst file = target + '/lean-yaml.' + ext;\n\t\tawait check(join(bundle, file), digests[file]);\n\t\tawait cp(join(bundle, file), join(assets, 'constraints', file));\n\t\tconst shared = Object.keys(digests).filter(key => /^shared\\/gallery-[\\w-]+\\.(wasm|mjs)$/.test(key) && key.endsWith('.' + ext));\n\t\tif(shared.length !== 1) throw Error('Missing or ambiguous YAML demo runtime: ' + ext);\n\t\tawait check(join(assets, 'constraints', shared[0]), digests[shared[0]]);\n\t}\n\tawait writeFile(join(assets, 'constraints', target, 'package-info.json'), info);\n}\n\n",
+          "previous": "",
+          "start": 4328
+        },
+        {
           "current": "\tawait check(join(root, 'integrations/l4yaml/Pilot.lean'), digests['lean-yaml-pilot/Pilot.lean']);\n",
           "previous": "",
-          "start": 5108
+          "start": 6559
+        },
+        {
+          "current": "\t\t// Backoff and YAML load in a worker, which has a separate preload cache.\n\t\tif(demo.slug !== 'lean-backoff' && demo.slug !== 'lean-yaml')\n",
+          "previous": "\t\t// Backoff loads in a worker, which has a separate preload cache.\n\t\tif(demo.slug !== 'lean-backoff')\n",
+          "start": 16127
+        },
+        {
+          "current": "\t\t\tpages[demo.canonicalPage].wasm = [shared, component].map(path => demo.runtimeBase + path);\n",
+          "previous": "\t\t\tpages[demo.canonicalPage].wasm = [shared, component];\n",
+          "start": 16641
+        },
+        {
+          "current": "\tawait copyYamlDemo();\n",
+          "previous": "",
+          "start": 18887
         }
       ],
       "path": "site-smgen/build.mjs",
       "previousSha256": "c716d6c19ceb224ed3e9cca92863b0d4cb98ff0d974b844424e18b367cb91d3c"
     },
     {
-      "currentSha256": "f4858b731554e018ee67826061e7a208a1d2a19c4281680897bd9c66559d5616",
+      "currentSha256": "bf2ffd27a6d49da72619577d0986958b10d4d05705ff0b20c8c964cdf0095e5c",
+      "edits": [
+        {
+          "current": "\t\t\t\t\t// A library page has no proof file of its own. It quotes its upstream theorem in numbered lines.\n",
+          "previous": "",
+          "start": 1927
+        },
+        {
+          "current": "\t\t\t\t\t\t?? Array.from(doc.querySelectorAll('.library-proof .proof-code .line-source'), line => line.textContent).join('\\n')\n",
+          "previous": "",
+          "start": 2064
+        }
+      ],
+      "path": "site-smgen/check-discovery.mjs",
+      "previousSha256": "1780e6aa5556da5e7d16b986adc543784a0412fd5b7eb91b9e15037a25c2d09f"
+    },
+    {
+      "currentSha256": "93cdf3e50aaa42fd8c48ad5d48df3f9a1552efa07c429e3f5ae06bdaa294a060",
+      "edits": [
+        {
+          "current": "\t\tcase 'lean-yaml':\n\t\t{\n\t\t\tconst headline = pattern => host.locator('[data-headline]').filter({ hasText: pattern }).waitFor();\n\t\t\tconst press = name => host.getByRole('button', { name, exact: true }).click();\n\t\t\tassert.equal(await host.locator('.yaml-samples button').count(), 11);\n\t\t\tawait headline(/^Parsed · 1 document · \\d+ values/);\n\t\t\tassert.equal(await host.locator('.yaml-tree').count(), 1);\n\t\t\t// A block of text followed by another key, which the package's older parser reads.\n\t\t\tawait press('CI workflow');\n\t\t\tawait headline(/^Parsed · 1 document/);\n\t\t\tawait press('Written back');\n\t\t\tawait host.locator('[data-view] pre').filter({ hasText: 'run: |' }).waitFor();\n\t\t\tawait press('Two documents');\n\t\t\tawait headline(/^Parsed · 2 documents/);\n\t\t\tawait press('Missing bracket');\n\t\t\tawait headline(/^Refused$/);\n\t\t\tassert.match(await text('[data-view] pre'), /^unterminated flow collection/);\n\t\t\tassert.equal(await text('[data-line]'), 'Select line 1');\n\t\t\tawait press('Nested aliases');\n\t\t\tawait host.locator('[data-view] pre').filter({ hasText: '490329064 values' }).waitFor();\n\t\t\t// Text the visitor types, not a sample.\n\t\t\tawait host.locator('[data-input]').fill('port: \"8080\"\\ncount: 3\\n');\n\t\t\tawait headline(/^Parsed · 1 document · 5 values/);\n\t\t\tawait press('Values');\n\t\t\tassert.equal(await text('.yaml-value[data-type=\"string\"]'), '\"8080\"');\n\t\t\tassert.equal(await text('.yaml-value[data-type=\"integer\"]'), '3');\n\t\t\tawait press('Canonical');\n\t\t\tassert.equal(await text('[data-view] pre'), '{\"port\": \"8080\", \"count\": \"3\"}');\n\t\t\tbreak;\n\t\t}\n",
+          "previous": "",
+          "start": 8156
+        }
+      ],
+      "path": "site-smgen/check-labs.mjs",
+      "previousSha256": "1f63bbcac2091f3cff3a50447f3e63906cdd6a0fbe51a7c1073f547eefdc020a"
+    },
+    {
+      "currentSha256": "7f591d6a39d1195c5841b38466e1c3f8588061307eba5423f974297f09d61eaf",
       "edits": [
         {
           "current": "import { checkKeys } from '../integrations/l4yaml/check-keys.mjs';\n",
@@ -13284,9 +13471,29 @@
           "start": 4788
         },
         {
+          "current": "\t\t// The search also finds the YAML demo, the one card that matches.\n\t\tassert.equal(await page.locator('.demo-card:visible a').evaluate(a => a.href), url('/demos/lean-yaml/'));\n",
+          "previous": "",
+          "start": 9889
+        },
+        {
           "current": "\t\t\tconst moduleUrl = url('/assets/constraints/lean-yaml-pilot/runtime/lean-yaml-pilot.mjs');\n\t\t\tawait checkKeys(input => lab.evaluate(async ({ path, text }) => {\n\t\t\t\tconst { normalize } = await import(path);\n\t\t\t\treturn normalize(text);\n\t\t\t}, { path: moduleUrl, text: input }));\n",
           "previous": "",
-          "start": 16313
+          "start": 16490
+        },
+        {
+          "current": "\tfor(const { slug, canonicalPage, packageAdapter, library } of demos)\n",
+          "previous": "\tfor(const { slug, canonicalPage, packageAdapter } of demos)\n",
+          "start": 18971
+        },
+        {
+          "current": "\t\t\t// Backoff and YAML load their packages in a worker, so the page preloads no Wasm for them.\n\t\t\tassert.equal(preloads.length, slug === 'lean-backoff' || slug === 'lean-yaml' ? 0 : 2, slug);\n",
+          "previous": "\t\t\tassert.equal(preloads.length, slug === 'lean-backoff' ? 0 : 2, slug);\n",
+          "start": 20091
+        },
+        {
+          "current": "\t\t\tif(library)\n\t\t\t{\n\t\t\t\tconst record = new URL('../demos/' + slug + '/runtime/package-info.json', import.meta.url);\n\t\t\t\tconst { name } = JSON.parse(await readFile(record, 'utf8'));\n\t\t\t\tassert.equal(await page.locator('#use-it [data-package-name]').innerText(), name, slug);\n\t\t\t\t// A library's theorem is quoted from upstream at the pinned commit. The page has no audit to wait for.\n\t\t\t\tconst proof = page.locator('.library-proof');\n\t\t\t\tawait proof.scrollIntoViewIfNeeded();\n\t\t\t\tconst theorem = await proof.locator('.proof-theorems code').innerText();\n\t\t\t\tassert(await proof.locator('.proof-code').first().innerText().then(source => source.includes(theorem)), slug);\n\t\t\t\tassert((await proof.locator('.source-toolbar a').first().getAttribute('href'))\n\t\t\t\t\t.startsWith(library.repository + '/blob/' + library.commit + '/'), slug);\n\t\t\t\tassert.equal(await page.locator('#audit-status, .browser-benchmark').count(), 0, slug);\n\t\t\t}\n\t\t\telse\n\t\t\t{\n\t\t\t\tawait page.locator('#audit-status').scrollIntoViewIfNeeded();\n\t\t\t\tawait page.locator('#audit-status.verified').waitFor({ timeout: 15000 });\n\t\t\t}\n",
+          "previous": "\t\t\tawait page.locator('#audit-status').scrollIntoViewIfNeeded();\n\t\t\tawait page.locator('#audit-status.verified').waitFor({ timeout: 15000 });\n",
+          "start": 20878
         }
       ],
       "path": "site-smgen/check.mjs",
@@ -13439,32 +13646,79 @@
       "previousSha256": "bf4d3f3d2e57ea36632546f4a8d28fad5bcd7d8303846e98fbae6c016c6cf813"
     },
     {
-      "currentSha256": "cbb5123e5d0aff0bde64f39552df7f727bc11bcbaeecf79615832c71e150c699",
+      "currentSha256": "c86886cb939f25c30df8aa654640ccadfd70b85cbef1fc46dd056d3d0ca20880",
       "edits": [
         {
-          "current": "import { allowedDemoPath, demoRedirect, readGalleryRuntime } from '../scripts/build-demos-site.mjs';\n",
+          "current": "\t// A library demo quotes its upstream theorem in the page and has no proof file to restore.\n\tconst proof = element.querySelector('[data-proof-module]')?.dataset.proofModule;\n",
+          "previous": "\tconst proof = element.querySelector('[data-proof-module]').dataset.proofModule;\n",
+          "start": 895
+        },
+        {
+          "current": "\t\tfiles: proof ? { [proof]: text('#proof-code') } : {}\n",
+          "previous": "\t\tfiles: { [proof]: text('#proof-code') }\n",
+          "start": 1089
+        },
+        {
+          "current": "\t\t\tname: text('#use-it [data-package-name]')\n",
+          "previous": "\t\t\tname: text('.usage-heading code')\n",
+          "start": 1157
+        }
+      ],
+      "path": "site-smgen/hydrate.mjs",
+      "previousSha256": "bae94e56c286349aa97f4f3902be5d4cf07d4cd95f192a5b86ef6b4741f15120"
+    },
+    {
+      "currentSha256": "2d0c85172bf97cd494727d8ca7beabb264f4774b69b186dc29e0d708f858835d",
+      "edits": [
+        {
+          "current": "import { allowedDemoPath, demoRedirect, readGalleryRuntime, sharedRuntimePair } from '../scripts/build-demos-site.mjs';\n",
           "previous": "import { allowedDemoPath, demoRedirect } from '../scripts/build-demos-site.mjs';\n",
           "start": 280
         },
         {
           "current": "\tconst gallery = await readGalleryRuntime(source);\n",
           "previous": "",
-          "start": 1334
+          "start": 1353
         },
         {
           "current": "\t\t\tif(!allowedDemoPath(name, gallery)) return false;\n",
           "previous": "\t\t\tif(!allowedDemoPath(name)) return false;\n",
-          "start": 1499
+          "start": 1518
+        },
+        {
+          "current": "\tfor(const { slug, canonicalPage, runtimeKind, module, library, runtimeBase } of demos)\n",
+          "previous": "\tfor(const { slug, canonicalPage, runtimeKind, module } of demos)\n",
+          "start": 1988
+        },
+        {
+          "current": "\t\t// A library's proofs are upstream's. It has a proof audit only once the gallery's checker has run on it.\n\t\tconst audited = !library || tracked.has('demos/' + slug + '/runtime/proof-audit.json');\n\t\tconst audit = audited ? JSON.parse(await readFile(join(output, slug, 'runtime/proof-audit.json'))) : { sourceFiles: {} };\n",
+          "previous": "\t\tconst audit = JSON.parse(await readFile(join(output, slug, 'runtime/proof-audit.json')));\n",
+          "start": 2314
         },
         {
           "current": "\t\t\tassert.equal(facts.name, config.targets.npm.name, slug);\n",
           "previous": "",
-          "start": 2638
+          "start": 2909
         },
         {
-          "current": "\t\t\t\t, ...gallery\n",
-          "previous": "\t\t\t\t, 'shared/gallery-DonJjU9Y.wasm'\n\t\t\t\t, 'shared/gallery-r0oKQeDh.mjs'\n",
-          "start": 3211
+          "current": "\t\t\t// A runtime published away from the site root is linked against the shared files its own record names.\n\t\t\tconst shared = runtimeBase ? sharedRuntimePair(facts.digests, slug) : gallery;\n\t\t\tconst published = [runtime + '.wasm', runtime + '.mjs', ...shared];\n",
+          "previous": "\t\t\tconst published = [\n\t\t\t\truntime + '.wasm'\n\t\t\t\t, runtime + '.mjs'\n\t\t\t\t, 'shared/gallery-DonJjU9Y.wasm'\n\t\t\t\t, 'shared/gallery-r0oKQeDh.mjs'\n\t\t\t];\n",
+          "start": 3414
+        },
+        {
+          "current": "\t\t\t\tassert.equal((await hash(join(output, runtimeBase, path))).sha256, facts.digests[path], path);\n\t\t\tif(runtimeBase)\n\t\t\t{\n\t\t\t\tconst record = join(output, runtimeBase, slug, 'runtime/package-info.json');\n\t\t\t\tassert.deepEqual(facts, JSON.parse(await readFile(record)), slug + ': package record');\n\t\t\t}\n",
+          "previous": "\t\t\t\tassert.equal((await hash(join(output, path))).sha256, facts.digests[path], path);\n",
+          "start": 3706
+        },
+        {
+          "current": "\t\tfor(const file of [slug + '.wasm', slug + '.mjs'])\n\t\t{\n\t\t\tconst path = runtimeBase + slug + '/runtime/' + file;\n\t\t\tartifacts[path] = await hash(join(output, path));\n\t\t}\n\t\tif(audited)\n",
+          "previous": "\t\tfor(const file of [slug + '.wasm', slug + '.mjs', 'proof-audit.json'])\n",
+          "start": 4619
+        },
+        {
+          "current": "\t\t\tconst path = slug + '/runtime/proof-audit.json';\n",
+          "previous": "\t\t\tconst path = slug + '/runtime/' + file;\n",
+          "start": 4808
         }
       ],
       "path": "site-smgen/inventory.mjs",
@@ -13510,6 +13764,112 @@
       "previousSha256": "cd3e941d36e95f67385459f598fd68af374d9dada02133454b34dcefdbbf2dd8"
     },
     {
+      "currentSha256": "3f7c86b7bdead927988145a9a6a7c7e3b08bdea4844feaa62109d08a22d7f39b",
+      "edits": [
+        {
+          "current": "\t\t\t\t<dd>The npm package Lean Bridge generated from <code>{demo.module}.lean</code>{demo.library\n\t\t\t\t\t&& <>, a wrapper around {demo.library.name} {demo.library.version}</>}. <a href=\"#use-it\">See the package</a></dd></div>}\n",
+          "previous": "\t\t\t\t<dd>The npm package Lean Bridge generated from <code>{demo.module}.lean</code>. <a href=\"#use-it\">See the package</a></dd></div>}\n",
+          "start": 1578
+        }
+      ],
+      "path": "site/app/components/DemoIntro.tsx",
+      "previousSha256": "a4e7fb6a358d0ed19b0e7b5e8187d26441ef9d6e1c6219cb19aea97a182e555a"
+    },
+    {
+      "currentSha256": "c6036821ce5a3b11936e4180b9dbda4483be01d203bb81ebaca4ca4c52be19cc",
+      "edits": [
+        {
+          "current": "import { highlightScript } from \"../../../demos/shared/script-highlight.mjs\";\n",
+          "previous": "",
+          "start": 374
+        },
+        {
+          "current": "/** Build steps for a package whose sources are not all in its demo folder. */\nexport interface PackageBuild\n{\n\t/** Commands that fetch the sources and build the package. */\n\tcommands: string;\n\t/** What a reader needs to know about those commands. */\n\tbuildNote: string;\n}\n\n",
+          "previous": "",
+          "start": 1574
+        },
+        {
+          "current": " * @param root0.build Build steps that replace the gallery's three commands.\n",
+          "previous": "",
+          "start": 2096
+        },
+        {
+          "current": "export function DemoPackage({ slug, build }: { slug: string; build?: PackageBuild })\n",
+          "previous": "export function DemoPackage({ slug }: { slug: string })\n",
+          "start": 2177
+        },
+        {
+          "current": "\tconst commands = build?.commands ?? \"lean-bridge build --project demos/lean-\" + id + \" --target npm --output release\\n\"\n",
+          "previous": "\tconst commands = \"lean-bridge build --project demos/lean-\" + id + \" --target npm --output release\\n\"\n",
+          "start": 4070
+        },
+        {
+          "current": "\t// The three script blocks are highlighted from the same text the page already holds.\n\tconst script = useMemo(() => facts ? {\n\t\tdeclarations: highlightScript(facts.types.split(\"\\n\").filter(isLeanFunction).join(\"\\n\"), { typescript: true })\n\t\t, example: highlightScript(facts.example)\n\t\t, types: highlightScript(facts.types, { typescript: true })\n\t} : null, [facts]);\n",
+          "previous": "\tconst declarations = useMemo(() => facts ? facts.types.split(\"\\n\").filter(isLeanFunction).join(\"\\n\") : \"\", [facts]);\n",
+          "start": 4492
+        },
+        {
+          "current": "\t\t\t<p>The application above calls {facts ? <code data-package-name>{facts.name}</code> : \"an npm package\"}, which Lean Bridge\n",
+          "previous": "\t\t\t<p>The application above calls {facts ? <code>{facts.name}</code> : \"an npm package\"}, which Lean Bridge\n",
+          "start": 5052
+        },
+        {
+          "current": "\t\t\t\t<p>{build?.buildNote ?? <>Run from the repository root with the Lean Bridge command-line tool. The build installs the\n\t\t\t\t\tarchives from disk. It uploads nothing and needs no registry credentials.</>}</p>\n",
+          "previous": "\t\t\t\t<p>Run from the repository root with the Lean Bridge command-line tool. The build installs the archives from\n\t\t\t\t\tdisk. It uploads nothing and needs no registry credentials.</p>\n",
+          "start": 5893
+        },
+        {
+          "current": "\t\t\t\t{script\n\t\t\t\t\t? <pre tabIndex={0} aria-label=\"Generated function declarations\" dangerouslySetInnerHTML={{ __html: script.declarations }} />\n\t\t\t\t\t: <pre tabIndex={0} aria-label=\"Generated function declarations\">{pending}</pre>}\n",
+          "previous": "\t\t\t\t<pre tabIndex={0} aria-label=\"Generated function declarations\">{facts ? declarations : pending}</pre>\n",
+          "start": 6412
+        },
+        {
+          "current": "\t\t\t\t{script\n\t\t\t\t\t? <pre tabIndex={0} aria-label=\"Example caller\" dangerouslySetInnerHTML={{ __html: script.example }} />\n\t\t\t\t\t: <pre tabIndex={0} aria-label=\"Example caller\">{pending}</pre>}\n",
+          "previous": "\t\t\t\t<pre tabIndex={0} aria-label=\"Example caller\">{facts?.example ?? pending}</pre>\n",
+          "start": 6688
+        },
+        {
+          "current": "\t\t\t\t\t{script\n\t\t\t\t\t\t? <pre tabIndex={0} aria-label=\"All generated TypeScript declarations\" dangerouslySetInnerHTML={{ __html: script.types }} />\n\t\t\t\t\t\t: <pre tabIndex={0} aria-label=\"All generated TypeScript declarations\">{pending}</pre>}\n",
+          "previous": "\t\t\t\t\t<pre tabIndex={0} aria-label=\"All generated TypeScript declarations\">{facts?.types ?? pending}</pre>\n",
+          "start": 6944
+        }
+      ],
+      "path": "site/app/components/PackageUsage.tsx",
+      "previousSha256": "36861915a2fbac7aab1bf8a73075d07e2d031c376bf2909e1b47f5106a275ef6"
+    },
+    {
+      "currentSha256": "6666522762a60a4bebcbb1d7f4c3fb3034951955a8fdd76b7e3e7055f534a313",
+      "edits": [
+        {
+          "current": "import { LibraryLimits, LibraryProof, type LibraryDetails } from \"../components/LibraryNotes\";\n",
+          "previous": "",
+          "start": 417
+        },
+        {
+          "current": "\tnames?: string[];\n",
+          "previous": "\tnames: string[];\n",
+          "start": 723
+        },
+        {
+          "current": "\twork?: string;\n\t/**\n\t * Set for a third-party library. Its proof is upstream's and it has no JavaScript reference to time,\n\t * so the page states the package's limits and quotes the theorem where other demos benchmark and audit.\n\t */\n\tlibrary?: LibraryDetails;\n",
+          "previous": "\twork: string;\n",
+          "start": 764
+        },
+        {
+          "current": "\t\t\t, comparator: s.names?.at(-1) ?? \"\"\n\t\t\t, theorems: (s.names ?? []).map((n) => s.module + \".\" + n)\n",
+          "previous": "\t\t\t, comparator: s.names.at(-1)!\n\t\t\t, theorems: s.names.map((n) => s.module + \".\" + n)\n",
+          "start": 1474
+        },
+        {
+          "current": "\t\t\t{s.library\n\t\t\t\t? <><LibraryLimits slug={\"lean-\" + s.id} details={s.library} />\n\t\t\t\t\t<DemoPackage slug={\"lean-\" + s.id} build={s.library} />\n\t\t\t\t\t<LibraryProof slug={\"lean-\" + s.id} details={s.library} description={s.description} /></>\n\t\t\t\t: <><BenchmarkPanel artifactBase={base} config={bench} />\n\t\t\t\t\t<DemoPackage slug={\"lean-\" + s.id} />\n\t\t\t\t\t<ProofViewer artifactBase={base} config={proof} /></>}\n",
+          "previous": "\t\t\t<BenchmarkPanel artifactBase={base} config={bench} />\n\t\t\t<DemoPackage slug={\"lean-\" + s.id} />\n\t\t\t<ProofViewer artifactBase={base} config={proof} />\n",
+          "start": 3341
+        }
+      ],
+      "path": "site/app/demos/PackagePage.tsx",
+      "previousSha256": "a51b6e3a1f747950f3aabefda89ff65b464237466304ce79fb794b610f73a2fd"
+    },
+    {
       "currentSha256": "ccd5a858a7d4130c21231b43634db48f879a6cf21e77e35eae554919ce4da044",
       "edits": [
         {
@@ -13544,43 +13904,72 @@
       "previousSha256": "000d1496258f31678e437afe5c709beb388deb69430e20f58315ad8c71a55fa6"
     },
     {
-      "currentSha256": "30ece2c55864afd8c4ca8d3ff2774d35500980e95669287148baf510f999d6ab",
+      "currentSha256": "d8ed24d8ce68398aea4dd66851f0b82e6b882c186ade74faa1d5ce32eed88eb8",
       "edits": [
         {
-          "current": "\t, readGalleryRuntime, validateOutputDirectory\n",
+          "current": "\t, readGalleryRuntime, sharedRuntimePair, validateOutputDirectory\n",
           "previous": "\t, validateOutputDirectory\n",
           "start": 545
         },
         {
-          "current": "test('only the shared pair named by every gallery package can be published', async () => {\n\tconst scratch = await mkdtemp(path.join(tmpdir(), 'lean-bridge-runtime-'));\n\tconst pair = ['shared/gallery-A9_qw1-d.mjs', 'shared/gallery-7cK_g-2W.wasm'];\n\tconst record = files => JSON.stringify({ digests: Object.fromEntries(files.map(file => [file, 'a'.repeat(64)])) });\n\ttry\n\t{\n\t\tfor(const { slug } of demos)\n\t\t{\n\t\t\tconst dir = path.join(scratch, slug, 'runtime');\n\t\t\tawait mkdir(dir, { recursive: true });\n\t\t\tawait writeFile(path.join(dir, 'package-info.json'), record(pair));\n\t\t}\n\t\tconst selected = await readGalleryRuntime(scratch);\n\t\tfor(const file of pair) assert(allowedDemoPath(file, selected));\n\t\tassert(!allowedDemoPath('shared/gallery-00000000.mjs', selected));\n\t\tconst last = path.join(scratch, demos.at(-1).slug, 'runtime/package-info.json');\n\t\tfor(const invalid of [\n\t\t\t[pair[0]], [...pair, 'shared/extra.mjs'], [pair[0], 'shared/../secret.wasm']\n\t\t\t, [pair[0], 'shared/gallery-00000000.mjs']\n\t\t\t, [pair[0], 'shared/gallery-00000000.wasm']\n\t\t]){\n\t\t\tawait writeFile(last, record(invalid));\n\t\t\tawait assert.rejects(readGalleryRuntime(scratch), /shared runtime/u);\n\t\t}\n\t}\n\tfinally\n\t{\n\t\tawait rm(scratch, { recursive: true, force: true });\n\t}\n});\n\n",
+          "current": "test('only the shared pair named by every gallery package can be published', async () => {\n\tconst scratch = await mkdtemp(path.join(tmpdir(), 'lean-bridge-runtime-'));\n\tconst pair = ['shared/gallery-A9_qw1-d.mjs', 'shared/gallery-7cK_g-2W.wasm'];\n\tconst record = files => JSON.stringify({ digests: Object.fromEntries(files.map(file => [file, 'a'.repeat(64)])) });\n\t// A package published away from the gallery root loads the runtime published there, so it names its own pair.\n\tconst elsewhere = ['shared/gallery-Zz9_yX-1.mjs', 'shared/gallery-Qq3_wE-7.wasm'];\n\tconst root = demos.filter(demo => demo.runtimeKind === 'package' && !demo.runtimeBase);\n\tconst apart = demos.filter(demo => demo.runtimeKind === 'package' && demo.runtimeBase);\n\tassert.equal(root.length, 21);\n\tassert.deepEqual(apart.map(demo => demo.slug), ['lean-yaml']);\n\tconst malformed = [\n\t\t[pair[0]], [...pair, 'shared/extra.mjs'], [pair[0], 'shared/../secret.wasm']\n\t\t, [pair[0], 'shared/gallery-00000000.mjs']\n\t];\n\ttry\n\t{\n\t\tfor(const { slug, runtimeBase } of demos)\n\t\t{\n\t\t\tconst dir = path.join(scratch, slug, 'runtime');\n\t\t\tawait mkdir(dir, { recursive: true });\n\t\t\tawait writeFile(path.join(dir, 'package-info.json'), record(runtimeBase ? elsewhere : pair));\n\t\t}\n\t\tconst selected = await readGalleryRuntime(scratch);\n\t\tassert.deepEqual(selected, [...pair].sort());\n\t\tfor(const file of pair) assert(allowedDemoPath(file, selected));\n\t\tassert(!allowedDemoPath('shared/gallery-00000000.mjs', selected));\n\t\t// The other pair is never published at the gallery root.\n\t\tfor(const file of elsewhere) assert(!allowedDemoPath(file, selected));\n\t\t// Every one of the 21 root packages has to name the same pair.\n\t\tfor(const { slug } of root)\n\t\t{\n\t\t\tconst file = path.join(scratch, slug, 'runtime/package-info.json');\n\t\t\tfor(const invalid of [...malformed, [pair[0], 'shared/gallery-00000000.wasm'], elsewhere])\n\t\t\t{\n\t\t\t\tawait writeFile(file, record(invalid));\n\t\t\t\tawait assert.rejects(readGalleryRuntime(scratch), /shared runtime/u, slug);\n\t\t\t}\n\t\t\tawait writeFile(file, record(pair));\n\t\t}\n\t\tassert.deepEqual(await readGalleryRuntime(scratch), selected);\n\t\t// A package published apart is read by the inventory through the same validator.\n\t\tfor(const { slug } of apart)\n\t\t{\n\t\t\tassert.deepEqual(sharedRuntimePair(JSON.parse(record(elsewhere)).digests, slug), [...elsewhere].sort());\n\t\t\tfor(const invalid of malformed)\n\t\t\t\tassert.throws(() => sharedRuntimePair(JSON.parse(record(invalid)).digests, slug), /Invalid shared runtime for lean-yaml/u);\n\t\t}\n\t}\n\tfinally\n\t{\n\t\tawait rm(scratch, { recursive: true, force: true });\n\t}\n});\n\n",
           "previous": "",
-          "start": 1554
+          "start": 1573
         }
       ],
       "path": "site/assembly.test.mjs",
       "previousSha256": "94207e32e58cf721afe1d0ee63f82164668e42ef90ba4c474515f93021a55af4"
     },
     {
-      "currentSha256": "747b671ae3f4d5b66eacae6e78079503967e07e84d7e295dd2896ca48ad5451d",
+      "currentSha256": "3ba6b35f16486b89e80c9e161824a630ef84a83dabd6e3211dcf184fd217c494",
       "edits": [
+        {
+          "current": "\tconst entries = [...manifest.demos, ...manifest.libraries];\n\tassert.equal(demos.length, entries.length);\n\tassert.deepEqual(demos.map(demo => demo.slug), entries.map(demo => demo.slug));\n\tconst migrated = entries.map(demo => demo.slug);\n",
+          "previous": "\tassert.equal(demos.length, manifest.demos.length);\n\tassert.deepEqual(demos.map(demo => demo.slug), manifest.demos.map(demo => demo.slug));\n\tconst migrated = manifest.demos.map(demo => demo.slug);\n",
+          "start": 2979
+        },
         {
           "current": "test('React, HTML, Nix, and Ruby signatures are highlighted as inert documentation', async () => {\n",
           "previous": "test('React, HTML, and Nix examples are highlighted as inert documentation', async () => {\n",
-          "start": 11116
+          "start": 11156
         },
         {
           "current": "\t\t, '', '```rbs', 'class Interval', '  def width: () -> Integer', 'end', '```'\n",
           "previous": "",
-          "start": 11551
+          "start": 11591
         },
         {
           "current": "\tassert.match(compiled.code, /\"data-language\": \"rbs\"/u);\n",
           "previous": "",
-          "start": 11895
+          "start": 11935
         }
       ],
       "path": "site/content.test.mjs",
       "previousSha256": "944892b3993fe6c9a6dfcff0e05071f4d519b722111716374342cfce7697a7ba"
+    },
+    {
+      "currentSha256": "93a41225148091ca1b57796971cc5a5a45e790566d5680204d6c660cc1c577d7",
+      "edits": [
+        {
+          "current": "\t, 'lean-yaml': {\n\t\talgorithm: 'YAML parsing with L4YAML'\n\t\t, scenario: 'Configuration files'\n\t\t, group: 'Text and sequences'\n\t\t, guarantee: 'Upstream proves that parsing the canonical emitter’s text gives back one document with the same scalar text, item order, and structure. This package does not compile that proof.'\n\t\t, application: 'Sends the text you type to the package in a worker and draws the values, the text, or the error it returns.'\n\t\t, lean: 'Checks the document against fixed size limits, parses it with L4YAML, and returns typed values, block YAML, or canonical YAML.'\n\t}\n",
+          "previous": "",
+          "start": 7505
+        }
+      ],
+      "path": "site/demo-presentation.mjs",
+      "previousSha256": "3ea246da41a39aa3fe5f6e999a85a1b0a01ac1e399e5beae3eab61128e264425"
+    },
+    {
+      "currentSha256": "d262af2320f26369aeda9aa442e3b08563c33269afb486203c35ad8a1856b30b",
+      "edits": [
+        {
+          "current": "const slugs = [...manifest.demos, ...manifest.libraries].map(demo => demo.slug);\n",
+          "previous": "const slugs = manifest.demos.map(demo => demo.slug);\n",
+          "start": 475
+        }
+      ],
+      "path": "site/demo-presentation.test.mjs",
+      "previousSha256": "ad07902a46b7fbba423f12191dc4e4c65d490493dd6311677115f455a0b6ebe6"
     },
     {
       "currentSha256": "c0ad37441944462a5b6f573c05e1f151e41079d0493c8da944fe1e36e7a9c252",
@@ -13637,6 +14026,40 @@
       ],
       "path": "site/reference/cli.md",
       "previousSha256": "5821d0fbfc846a1d4fccda6a284fd649972b356f486537dbf6d85403f8a3acf4"
+    },
+    {
+      "currentSha256": "db941050cde942e7f61865e18e9915dc8830ad5cfb5c34f3f34deed719454b42",
+      "edits": [
+        {
+          "current": "\t/** Upstream project of a third-party library. Undefined for the gallery's own algorithms. */\n\tlibrary?: Readonly<{ name: string; version: string; repository: string; commit: string }>;\n\t/** Site path that holds the runtime files when they are not at the site root. Empty otherwise. */\n\truntimeBase: string;\n",
+          "previous": "",
+          "start": 1635
+        }
+      ],
+      "path": "site/registry.d.mts",
+      "previousSha256": "810c281403363931afe938b1c695661dfd0ed4a9e5eb3d996f7677a6064564a4"
+    },
+    {
+      "currentSha256": "7c78c8ab33b5e8360b5818122a12e86704c0a00ac1a00c5561659ce3eda8f39b",
+      "edits": [
+        {
+          "current": "// A library entry packages a third-party Lean library. The site shows it beside the algorithm demos.\n// Its Lean sources and proofs are upstream's, so the gallery's package and proof tooling reads `demos` only.\nconst entries = [...manifest.demos, ...manifest.libraries];\nconst reactDemoSlugs = new Set(entries.map(demo => demo.slug));\n",
+          "previous": "const reactDemoSlugs = new Set(manifest.demos.map(demo => demo.slug));\n",
+          "start": 395
+        },
+        {
+          "current": "/** Upstream project and published runtime location by slug, for library entries only. */\nconst upstream = new Map(manifest.libraries.map(({ slug, library, runtimeBase }) => [slug, { library, runtimeBase }]));\n\nexport const demos = Object.freeze(entries.map(demo => Object.freeze({\n",
+          "previous": "export const demos = Object.freeze(manifest.demos.map(demo => Object.freeze({\n",
+          "start": 756
+        },
+        {
+          "current": "\t// Name, version, repository, and pinned commit of a third-party library; undefined for the gallery's own algorithms.\n\t, library: upstream.get(demo.slug)?.library\n\t// Site path that holds this demo's runtime files when they are not at the site root.\n\t, runtimeBase: upstream.get(demo.slug)?.runtimeBase ?? ''\n",
+          "previous": "",
+          "start": 1075
+        }
+      ],
+      "path": "site/registry.mjs",
+      "previousSha256": "89e224466a14430ee07d511db87cd0500b7ba88d11beeb9a072b48ea57f22d6f"
     },
     {
       "currentSha256": "ce2ef859acde6ae2a528c928d2b53a6e29dbf1c8a76e04923bc2df538774e9f3",
@@ -21146,6 +21569,18 @@
       ],
       "path": "tests/python-wheel-install.test.mjs",
       "previousSha256": "b9924f45dc33e8d2fdbdf77d0c55a61abdbaeae4a100024ed248e5605be0169d"
+    },
+    {
+      "currentSha256": "a84234e0e724e16d178c1e1c0895d8bc0adcc8f1ed75951ce4129e8a01639f7a",
+      "edits": [
+        {
+          "current": "\t// The catalog lists the gallery's audited algorithms. A third-party library has no audit of its own to list.\n\tassert.deepEqual(algorithms.map(item => item.slug), demos.filter(item => !item.library).map(item => item.slug));\n",
+          "previous": "\tassert.deepEqual(algorithms.map(item => item.slug), demos.map(item => item.slug));\n",
+          "start": 5096
+        }
+      ],
+      "path": "tests/reference-documentation.test.mjs",
+      "previousSha256": "f2a897708301f10b3d4a7110d27b692228741f6caa0ae8cb49928600e9ad0b31"
     },
     {
       "currentSha256": "c72124209fcb4567963125cf707696433e0a0b4c33c062e1a68cae7682f73aaa",
