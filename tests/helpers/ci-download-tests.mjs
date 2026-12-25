@@ -29,11 +29,67 @@ const fixture = async root => {
 	return { cwd, git, sha: await git("rev-parse", "HEAD") };
 };
 
+const templateEnv = "          GIT_TEMPLATE_DIR: ${{ runner.temp }}/attribute-template";
+const prefetch = /^[*&]warm-attributes\n/u;
+const checkoutIssues = workflow => {
+	const issues = [];
+	let checked = 0;
+	const jobs = workflow.split("\njobs:\n")[1].split(/^ {2}(?=[\w-]+:$)/mu);
+	for(const job of jobs)
+	{
+		const id = job.split(":")[0];
+		const steps = job.split("\n    steps:\n")[1]?.split(/^ {6}- /mu).slice(1) ?? [];
+		let seeds = 0;
+		for(const step of steps)
+		{
+			if(prefetch.test(step)) seeds++;
+			const checkout = /^(?: {8})?uses: actions\/checkout@/mu.test(step);
+			if(checkout !== step.split("\n").includes(templateEnv))
+				issues.push(id + ": template must be scoped to the checkout step");
+			if(!checkout) continue;
+			checked++;
+			if(seeds !== 1) issues.push(id + ": expected one prefetch before checkout, found " + seeds);
+			// An always() checkout can still run after an earlier step fails.
+			else if(step.includes("if: always()") && !prefetch.test(steps[0]))
+				issues.push(id + ": prefetch must run before any step that can fail");
+			seeds = 0;
+		}
+		if(seeds) issues.push(id + ": prefetch without a following checkout");
+	}
+	if(!checked || checked !== workflow.match(/uses: actions\/checkout@/gu)?.length)
+		issues.push("not all checkout steps were inspected");
+	return issues;
+};
+
+test("each sparse checkout prepares its own Git template on the same runner", async () => {
+	const issues = [];
+	for(const name of await readdir(".github/workflows"))
+	{
+		if(!/\.ya?ml$/u.test(name)) continue;
+		const source = await readFile(join(".github/workflows", name), "utf8");
+		if(!/GIT_TEMPLATE_DIR|warm-attributes/u.test(source)) continue;
+		for(const issue of checkoutIssues(source)) issues.push(name + ": " + issue);
+	}
+	assert.deepEqual(issues, []);
+});
+
+test("a duplicate prefetch in one job cannot cover a missing or skipped prefetch in another", () => {
+	const seed = "      - *warm-attributes\n";
+	const checkout = "      - uses: actions/checkout@v6\n        if: always()\n        env:\n" + templateEnv + "\n";
+	const jobs = "name: fixture\njobs:\n  observations:\n    steps:\n      - &warm-attributes\n        run: true\n";
+	const summary = checkout + "  summary:\n    steps:\n";
+	assert.deepEqual(checkoutIssues(jobs + seed + summary + checkout), [
+		"observations: expected one prefetch before checkout, found 2"
+		, "summary: expected one prefetch before checkout, found 0"
+	]);
+	const guard = "      - run: exit 1\n";
+	assert.deepEqual(checkoutIssues(jobs + summary + guard + seed + checkout)
+		, ["summary: prefetch must run before any step that can fail"]);
+	assert.deepEqual(checkoutIssues(jobs + summary + seed + guard + checkout), []);
+});
+
 const checkoutSeed = async name => {
 	const workflow = await readFile(".github/workflows/" + name + ".yml", "utf8");
-	const checkouts = workflow.match(/uses: actions\/checkout@v6/gu).length;
-	assert.equal(workflow.match(/^ {6}- [*&]warm-attributes$/gmu).length, checkouts);
-	assert.equal(workflow.match(/GIT_TEMPLATE_DIR: .*\/attribute-template/gu).length, checkouts);
 	return workflow.split("      - &warm-attributes\n")[1].split("        run: |\n")[1]
 		.split("\n      - ")[0].replaceAll(/^ {10}/gmu, "");
 };

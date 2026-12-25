@@ -73,7 +73,9 @@ export const nativeConsumerValueGate = workflow => {
 		const summary = jobAt(workflow, "support-summary");
 		assert.match(summary, /^ {6}- native-c-family-values$/mu);
 		assert.match(summary, /^ {6}- native-consumers$/mu);
-		assert.ok(summary.includes("    steps:\n" + nativeConsumerPartitionSummaryGate));
+		// The reporter checks out even on failure. Only its Git setup may precede the gate.
+		const prefetch = summary.includes("      - *warm-attributes\n") ? "      - *warm-attributes\n" : "";
+		assert.ok(summary.includes("    steps:\n" + prefetch + nativeConsumerPartitionSummaryGate));
 	}
 	else
 	{

@@ -3813,7 +3813,6 @@ jobs:
     timeout-minutes: 15
     steps:
       - *warm-attributes
-      - *warm-attributes
       - name: Check out the support reporter
         uses: actions/checkout@v6
         with:
@@ -7565,6 +7564,7 @@ jobs:
       - optional-parameter-matrix
     runs-on: ubuntu-24.04
     steps:
+      - *warm-attributes
       - name: Require both C and C++ acceptance jobs
         if: needs.native-consumers.result != 'success' || needs.native-c-family-values.result != 'success'
         run: exit 1

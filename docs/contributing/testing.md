@@ -105,8 +105,14 @@ one batch for the requested commit. The checkout template contains their
 Git objects and an empty `info` directory where the checkout action writes
 its sparse patterns. It does not include history, Git settings, or archived
 packages. If the batch fails three times, the checkout action can still
-fetch the files itself. Keep the two prefetch steps identical: neither
+fetch the files itself. Keep the two prefetch scripts identical: neither
 workflow has access to a local action before checkout.
+
+Each job needs its own template. Run the prefetch once before each checkout
+that sets `GIT_TEMPLATE_DIR`. In the support summary, run it first: the
+checkout runs even if the C or C++ acceptance check fails. Run
+`node --test tests/helpers/ci-provisioning-tests.mjs` to check the order
+in each job and test the fallback offline.
 
 If a cached Kotlin or Wasmtime archive fails its checksum, the installer
 tries the release URL and then the pinned GitHub asset. Only a verified
