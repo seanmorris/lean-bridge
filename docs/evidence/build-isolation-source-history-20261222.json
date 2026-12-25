@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "37f08eb60047e209e72887b2dee8e7c54f7f85d8",
+  "release": "4c1ee14c66cc36e0dd4a7a88c81a79f1386f15bf",
   "schemaVersion": 1,
   "updates": [
     {
@@ -16283,6 +16283,23 @@
       "previousSha256": "8390e405ab7eb6ffee07b57e9818e6996860d48094cb9003641baf53fb0233fd"
     },
     {
+      "currentSha256": "dfa627d8e87cd59b18d03a48d474190c1ab61db2d4c1ccf3ea8b8e54443c4642",
+      "edits": [
+        {
+          "current": "            \"Parameter specified as non-null is null: method org.leanbridge.mutualcheckedrecords.kotlin.Api\\$Companion.first, parameter __FIRST_PARAMETER__\"\n",
+          "previous": "            \"Parameter specified as non-null is null: method org.leanbridge.mutualcheckedrecords.kotlin.Api\\$Companion.first, parameter __ROUTE_PARAMETER__\"\n",
+          "start": 8895
+        },
+        {
+          "current": "            \"Parameter specified as non-null is null: method org.leanbridge.mutualcheckedrecords.kotlin.Api\\$Companion.groups, parameter __GROUPS_PARAMETER__\"\n",
+          "previous": "            \"Parameter specified as non-null is null: method org.leanbridge.mutualcheckedrecords.kotlin.Api\\$Companion.groups, parameter __ROUTE_PARAMETER__\"\n",
+          "start": 9320
+        }
+      ],
+      "path": "tests/fixtures/mutual-checked-record-consumers/kotlin.kt",
+      "previousSha256": "be324d85d6367b5261301df08f5ec5d3076fa1a9ffe0db34333b1b83594d0d8f"
+    },
+    {
       "currentSha256": "0542693c907193eaef63d32cd1ddea66cd73fb8f609c03e6501248385fd7c2ed",
       "edits": [
         {
@@ -17852,6 +17869,60 @@
       ],
       "path": "tests/helpers/mutual-checked-record-browser-report.mjs",
       "previousSha256": "30c60e6b4211e809e89555026c1763be96419a74db355562331ef18bb736adb6"
+    },
+    {
+      "currentSha256": "1180a5ae070d1d3459b2878faa107c7cbf51d3bdea28595d92e35752fe740562",
+      "edits": [
+        {
+          "current": "// Kotlin's own null diagnostics use the declared parameter names, not\n// the positional argument paths in the native validation messages.\nconst kotlinParameters = route => route === \"ordinary\"\n\t? { first: \"value\", groups: \"values\" }\n\t: { first: \"value0\", groups: \"value0\" };\n",
+          "previous": "",
+          "start": 647
+        },
+        {
+          "current": "\t\tconst parameters = kotlinParameters(route);\n",
+          "previous": "\t\tconst parameter = route === \"ordinary\" ? \"arg0\" : \"value0\";\n",
+          "start": 4008
+        },
+        {
+          "current": "\t\t\t= \"Parameter specified as non-null is null: method org.leanbridge.mutualcheckedrecords.kotlin.Api$Companion.first, parameter \" + parameters.first;\n",
+          "previous": "\t\t\t= \"Parameter specified as non-null is null: method org.leanbridge.mutualcheckedrecords.kotlin.Api$Companion.first, parameter \" + parameter;\n",
+          "start": 4097
+        },
+        {
+          "current": "\t\t\t= \"Parameter specified as non-null is null: method org.leanbridge.mutualcheckedrecords.kotlin.Api$Companion.groups, parameter \" + parameters.groups;\n",
+          "previous": "\t\t\t= \"Parameter specified as non-null is null: method org.leanbridge.mutualcheckedrecords.kotlin.Api$Companion.groups, parameter \" + parameter;\n",
+          "start": 4297
+        },
+        {
+          "current": "\tfor(const [method, name] of Object.entries(kotlinParameters(route)))\n\t{\n\t\tconst token = \"__\" + method.toUpperCase() + \"_PARAMETER__\";\n\t\tassert.equal(source.split(token).length, profile === \"kotlin\" ? 2 : 1);\n\t\tsource = source.replace(token, name);\n\t}\n",
+          "previous": "\tconst count = (source.match(/__ROUTE_PARAMETER__/gu) ?? []).length;\n\tassert.equal(count, profile === \"kotlin\" ? 2 : 0);\n\tif(profile === \"kotlin\") source = source.replaceAll(\n\t\t\"__ROUTE_PARAMETER__\", route === \"ordinary\" ? \"arg0\" : \"value0\"\n\t);\n",
+          "start": 7015
+        }
+      ],
+      "path": "tests/helpers/mutual-checked-record-jvm-fixture.mjs",
+      "previousSha256": "5223bc6ff0b9a771b48e19c02d226cf2c88b56b0093c6db2ffcdbf1980cc37f1"
+    },
+    {
+      "currentSha256": "3fc58a0adca366e1b77195fbec3625ce0b175ff8a20634be4b77e0e17435939f",
+      "edits": [
+        {
+          "current": "\t, mutualCheckedRecordJvmReview\n",
+          "previous": "\t, mutualCheckedRecordJvmReview, parseMutualCheckedRecordJvmResult\n",
+          "start": 435
+        },
+        {
+          "current": "import { moduleAtProducerWithSourceReads } from \"./producer-module.mjs\";\n",
+          "previous": "",
+          "start": 517
+        },
+        {
+          "current": "\t// This producer used positional ordinary parameter names. Check both\n\t// the archived caller and its null diagnostics against that contract.\n\tconst { mutualCheckedRecordJvmCaller, parseMutualCheckedRecordJvmResult }\n\t\t= await moduleAtProducerWithSourceReads(producerCommit, \"tests/helpers/mutual-checked-record-jvm-fixture.mjs\");\n\tassert.equal(kotlinCaller.toString(), await mutualCheckedRecordJvmCaller(\"kotlin\", route));\n",
+          "previous": "\tconst kotlinTemplate = mutualCheckedRecordJvmOriginal(\n\t\tproducerCommit, \"tests/fixtures/mutual-checked-record-consumers/kotlin.kt\"\n\t).toString();\n\tassert.equal((kotlinTemplate.match(/__ROUTE_PARAMETER__/gu) ?? []).length, 2);\n\tassert.equal(kotlinCaller.toString(), kotlinTemplate.replaceAll(\n\t\t\"__ROUTE_PARAMETER__\", route === \"ordinary\" ? \"arg0\" : \"value0\"\n\t));\n",
+          "start": 6285
+        }
+      ],
+      "path": "tests/helpers/mutual-checked-record-jvm-report.mjs",
+      "previousSha256": "1289408835f9cd60f0cf014ce1a39702580f59198cedfd3581fc32af2023510d"
     },
     {
       "currentSha256": "f326070604217c97a247196ae16c07322619684ebd7887198f09c45766895c46",
@@ -20937,6 +21008,23 @@
       ],
       "path": "tests/mutual-checked-record-browser.test.mjs",
       "previousSha256": "4006e19d25c8b6a9651a2214f337c5ea65e4cfa8059d687401d15a1ea42a67cb"
+    },
+    {
+      "currentSha256": "ac889677fd2da75f6fbdceea59ed74698aee02a6ac3b413c0384e286a7a68186",
+      "edits": [
+        {
+          "current": "\tfor(const [route, first, groups] of [[\"ordinary\", \"value\", \"values\"], [\"reviewed\", \"value0\", \"value0\"]])\n",
+          "previous": "\tconst [ordinary, reviewed] = await Promise.all([\n\t\tmutualCheckedRecordJvmCaller(\"kotlin\", \"ordinary\")\n\t\t, mutualCheckedRecordJvmCaller(\"kotlin\", \"reviewed\")\n\t]);\n\tassert.equal((ordinary.match(/parameter arg0/gu) ?? []).length, 2);\n\tassert.equal((reviewed.match(/parameter value0/gu) ?? []).length, 2);\n\tassert.doesNotMatch(ordinary + reviewed, /__ROUTE_PARAMETER__/u);\n\tfor(const [route, parameter] of [[\"ordinary\", \"arg0\"], [\"reviewed\", \"value0\"]])\n",
+          "start": 614
+        },
+        {
+          "current": "\t\tconst caller = await mutualCheckedRecordJvmCaller(\"kotlin\", route);\n\t\tconst { failures } = mutualCheckedRecordJvmExpected(\"kotlin\", route);\n\t\tfor(const [method, name, key] of [[\"first\", first, \"null-record\"], [\"groups\", groups, \"null-alias-carrier\"]])\n\t\t{\n\t\t\tconst suffix = `Companion.${method}, parameter ${name}`;\n\t\t\tassert.ok(caller.includes(suffix + '\"'));\n\t\t\tassert.ok(failures[key].message.endsWith(suffix));\n\t\t}\n",
+          "previous": "\t\tconst expected = mutualCheckedRecordJvmExpected(\"kotlin\", route);\n\t\tassert.ok(expected.failures[\"null-record\"].message.endsWith(\n\t\t\t`parameter ${parameter}`\n\t\t));\n",
+          "start": 723
+        }
+      ],
+      "path": "tests/mutual-checked-record-jvm.test.mjs",
+      "previousSha256": "361c67392862a9f4fa0a7cd6c1cc0203c926961a1cba34d6a9b365d2d78c8359"
     },
     {
       "currentSha256": "d71f9b0038632d27db2e3e3e6273984d72e8bc287383f1e1382c8ccb7669c0f9",
