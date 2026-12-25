@@ -94,10 +94,13 @@ export const finContainerEdgeJvmProbe = async (model, component, profile, jar, {
 	finContainerEdgeColumns(model, component);
 	assert.ok(Object.hasOwn(finContainerEdgeJvmChecks, profile));
 	assert.ok(finContainerEdgeJvmCounters.includes(epoch));
-	// A structured rejection is a subclass with the same message. Counters archived before it
-	// existed named only the plain class, and their recorded hashes need that exact text.
+	// The source fixture has no checked factories, so its Api does not declare ValidationException.
+	// Match the exact nested class by binary name and defining loader without linking against it.
+	// The older archives require the original plain-class expression byte for byte.
 	const finClass = epoch === "current" ? `(error.getClass() == IllegalArgumentException.class
-                    || error.getClass() == org.leanbridge.fincontainers.Api.ValidationException.class)
+                    || (error instanceof IllegalArgumentException
+                        && error.getClass().getClassLoader() == org.leanbridge.fincontainers.Api.class.getClassLoader()
+                        && error.getClass().getName().equals("org.leanbridge.fincontainers.Api$ValidationException")))
                     && ` : "error.getClass() == IllegalArgumentException.class && ";
 	assert.ok(typeof jar === "string" && isAbsolute(jar) && !jar.includes("\0"));
 	const counter = `import java.nio.ByteBuffer;
