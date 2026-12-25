@@ -16,17 +16,22 @@ import { copiedCleanEnvironment, nativeFixtureEnvironment, runCopied } from "./h
 import { dotnetConversionIr, dotnetCollisionIr, dotnetGraphLayoutProbe, dotnetGraphProbeSource, dotnetGraphNativeExtras, instrumentDotnetGraphs } from "./helpers/dotnet-graph-probes.mjs";
 import { dotnetAliasGraphIr } from "./helpers/dotnet-graph-values-fixture.mjs";
 import { nativeRecursiveReviewedIr } from "./helpers/native-recursive-reviewed.mjs";
-import { assertAdministrativeSourceUpdate } from "./helpers/test-registration-history.mjs";
+import { authenticateProducerSources } from "./helpers/producer-source.mjs";
+import { moduleAtProducer } from "./helpers/producer-module.mjs";
 
 test("recorded C# graph conversions bind independent probes and compiled Lean without claiming NuGet", async () => {
 	const record = JSON.parse(await readFile("docs/evidence/dotnet-recursive-conversions-20260923.json", "utf8"));
 	assert.equal(record.schemaVersion, 1); assert.equal(record.planNode, 1219); assert.equal(record.installedPackage, false);
-	for(const [path, hash] of Object.entries(record.sourceHashes)) await assertAdministrativeSourceUpdate(path, hash);
-	const isolated = generateCopiedDotnetGraphConversions(dotnetConversionIr());
+	// Replay the original converters. The tests below exercise today's C# runtime.
+	const producer = "2a56f4366a20e0aac8a0fba68c55b45f9df1d2b0";
+	authenticateProducerSources(producer, record.sourceHashes);
+	const { generateCopiedDotnetGraphConversions: replay } = await moduleAtProducer(
+		producer, "src/backends/dotnet/copied-graph-conversions.mjs");
+	const isolated = replay(dotnetConversionIr());
 	assert.equal(record.isolated.sourceSha256, sha256(isolated.source));
 	assert.equal(record.isolated.valuesSha256, sha256(isolated.valuesSource));
 	assert.equal(record.isolated.instrumentedSha256, sha256(instrumentDotnetGraphs(isolated.source)));
-	const collisions = generateCopiedDotnetGraphConversions(dotnetCollisionIr());
+	const collisions = replay(dotnetCollisionIr());
 	assert.equal(record.isolated.collisionSourceSha256, sha256(collisions.source));
 	assert.equal(record.isolated.collisionValuesSha256, sha256(collisions.valuesSource));
 	assert.equal(record.isolated.compiledLean, false); assert.equal(record.isolated.installedPackage, false);
@@ -34,7 +39,7 @@ test("recorded C# graph conversions bind independent probes and compiled Lean wi
 		, inputFailures: 66, outputFailures: 69, layoutChecks: 478
 		, compiledLean: false, live: 0 });
 	const ir = nativeRecursiveReviewedIr(); ir.declarations.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
-	const compiled = generateCopiedDotnetGraphConversions(ir);
+	const compiled = replay(ir);
 	assert.equal(record.native.compiledLean, true); assert.equal(record.native.installedPackage, false);
 	assert.deepEqual(record.native.observations.map(item => item.reviewed), [false, true]);
 	for(const item of record.native.observations)

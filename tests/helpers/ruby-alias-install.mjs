@@ -16,8 +16,9 @@ import { rubyAliasReviewedIr, rubyAliasValueTypes } from "./ruby-alias-fixture.m
  * Inspect installed metadata and public comments against the independent contract.
  *
  * @param files - Exact installed file contents.
+ * @param bindingIr - Admitted parameter names; historical packages used positional slots.
  */
-export const checkRubyAliasFiles = files => {
+export const checkRubyAliasFiles = (files, bindingIr = rubyAliasReviewedIr()) => {
 	const ir = rubyAliasReviewedIr(), manifest = JSON.parse(files["binding-manifest.json"]);
 	const expected = ir.types.filter(type => type.kind === "alias").map(({ id, name, target }) => ({ id, name, target, rubyType: rubyAliasValueTypes[name] }));
 	assert.equal(expected.length, 27);
@@ -31,12 +32,20 @@ export const checkRubyAliasFiles = files => {
 		assert.ok(readme.includes(`| \`${alias.name}\` | \`${type(alias.target)}\` | \`${alias.rubyType.replaceAll("|", "\\|")}\` |`));
 		assert.doesNotMatch(source, new RegExp(`^\\s*${alias.name}\\s*=`, "m"));
 	}
+	const lines = source.split("\n");
 	for(const declaration of ir.declarations)
 	{
-		const signature = [...declaration.parameters.map((site, index) => `    # arg${index}: ${type(site.type)}`)
-			, `    # Returns: ${type(declaration.result.type)}`
-			, `    def ${declaration.name}(`].join("\n");
-		assert.ok(source.includes(signature), declaration.name);
+		const admitted = bindingIr.declarations.find(item => item.id === declaration.id);
+		const names = admitted.source.extensions["lean-lang.org/parameter-names"];
+		const slots = declaration.parameters.map((_, index) => names?.[index] ?? `arg${index}`);
+		const signature = [...declaration.parameters.map((site, index) => `    # ${slots[index]}: ${type(site.type)}`)
+			, `    # Returns: ${type(declaration.result.type)}`];
+		const method = lines.indexOf(`    def ${declaration.name}(${slots.join(", ")})`);
+		assert.notEqual(method, -1, declaration.name);
+		// Editor help may follow the alias types, but must belong to the same method.
+		let start = method;
+		while(lines[start - 1]?.startsWith("    #")) start--;
+		assert.deepEqual(lines.slice(start, start + signature.length), signature, declaration.name);
 	}
 	for(const record of ir.types.filter(type => type.kind === "record"))
 	{
@@ -71,7 +80,9 @@ export const installRubyAliases = async ({ consumer, handoff, packages, environm
 	assert.equal(receipt.kind, "lean-bridge-ordinary-rubygems-package");
 	assert.equal(receipt.name, "aliases-api"); assert.equal(receipt.version, "1.0.0");
 	await verifyNativeFiles(installed, receipt.files);
-	const catalog = checkRubyAliasFiles(Object.fromEntries(await Promise.all(["binding-manifest.json", "README.md", "lib/lean_bridge/aliases.rb"].map(async file => [file, await readFile(join(installed, file), "utf8")]))));
+	const files = await Promise.all(["binding-manifest.json", "README.md", "lib/lean_bridge/aliases.rb"]
+		.map(async file => [file, await readFile(join(installed, file), "utf8")]));
+	const catalog = checkRubyAliasFiles(Object.fromEntries(files), projection.ir);
 	const sources = Object.fromEntries(await Promise.all(["ruby", "ruby-faults"].map(async name => [name, await readFile(`tests/fixtures/alias-consumers/${name}.rb`, "utf8")])));
 	for(const [name, source] of Object.entries(sources)) await saveLakeFile(root, `${name}.rb`, source);
 	await rename(original, relocated); await rm(handoff, { recursive: true, force: true });

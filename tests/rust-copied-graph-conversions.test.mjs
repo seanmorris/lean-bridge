@@ -16,6 +16,8 @@ import { processBuildRunner } from "../src/build/process-runner.mjs";
 import { nativeRecursiveReviewedIr } from "./helpers/native-recursive-reviewed.mjs";
 import { saveLakeFile } from "./helpers/lake-workspace.mjs";
 import { nativeFixtureEnvironment } from "./helpers/copied-fixture-install.mjs";
+import { authenticateProducerSources } from "./helpers/producer-source.mjs";
+import { moduleAtProducer } from "./helpers/producer-module.mjs";
 
 const conversionIr = () => {
 	const ir = nativeRecursiveReviewedIr(), template = ir.types.find(type => type.name === "Scalars");
@@ -43,8 +45,12 @@ const conversionIr = () => {
 test("recorded Rust graph evidence matches generated sources without claiming installed support", async () => {
 	const evidence = JSON.parse(await readFile("docs/evidence/rust-recursive-conversions-20260923.json", "utf8"));
 	assert.equal(evidence.planNode, 1219); assert.equal(evidence.installedPackage, false);
-	for(const [path, hash] of Object.entries(evidence.sourceHashes)) assert.equal(sha256(await readFile(path)), hash, path);
-	const isolated = generateCopiedRustGraphConversions(conversionIr());
+	// Replay the original converters. The tests below exercise today's Rust generator.
+	const producer = "2339e758215aefe4a34965144799d68252a7f77e";
+	authenticateProducerSources(producer, evidence.sourceHashes);
+	const { generateCopiedRustGraphConversions: replay } = await moduleAtProducer(
+		producer, "src/backends/rust/copied-graph-conversions.mjs");
+	const isolated = replay(conversionIr());
 	assert.equal(sha256(isolated.source), evidence.conversions.sourceSha256);
 	assert.equal(sha256(isolated.valuesSource), evidence.conversions.valuesSha256);
 	assert.equal(evidence.conversions.compiledLean, false); assert.equal(evidence.conversions.installedPackage, false);
@@ -57,7 +63,7 @@ test("recorded Rust graph evidence matches generated sources without claiming in
 	// Fresh semantic models order declarations by compiler identity. The
 	// independent authored fixture deliberately retains its selection order.
 	compiledIr.declarations.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
-	const compiled = generateCopiedRustGraphConversions(compiledIr);
+	const compiled = replay(compiledIr);
 	for(const item of evidence.native.observations)
 	{
 		assert.equal(item.rustSourceSha256, sha256(compiled.source));
