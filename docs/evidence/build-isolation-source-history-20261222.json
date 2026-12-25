@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "a90987a2db4344e6e7aa2e10e549f482410ef828",
+  "release": "ab44fe2b1e9672fbf8e37a498a938b94f263d0cc",
   "schemaVersion": 1,
   "updates": [
     {
@@ -17459,7 +17459,7 @@
       "previousSha256": "820113d9ce35bd3b4fd4b5a8a7204343a0697d6f4245eec12a33e7e4bd6e8bd9"
     },
     {
-      "currentSha256": "9e77f32e3eb720d2c363d6c28acbcf6b7e5cbc67488b5a3c02dc37f89fee4cc3",
+      "currentSha256": "5ff5a2ce201f7f759c7c088397f9c53a2e5c5db117a58499008b3aab18fb9e18",
       "edits": [
         {
           "current": "/** Counter epochs: the current one, and the one every archive before 2026-12-25 was measured with. */\nexport const finContainerEdgeJvmCounters = Object.freeze([\"current\", \"historical-plain\"]);\n",
@@ -17477,14 +17477,14 @@
           "start": 4470
         },
         {
-          "current": "\tassert.ok(finContainerEdgeJvmCounters.includes(epoch));\n\t// A structured rejection is a subclass with the same message. Counters archived before it\n\t// existed named only the plain class, and their recorded hashes need that exact text.\n\tconst finClass = epoch === \"current\" ? `(error.getClass() == IllegalArgumentException.class\n                    || error.getClass() == org.leanbridge.fincontainers.Api.ValidationException.class)\n                    && ` : \"error.getClass() == IllegalArgumentException.class && \";\n",
+          "current": "\tassert.ok(finContainerEdgeJvmCounters.includes(epoch));\n\t// The source fixture has no checked factories, so its Api does not declare ValidationException.\n\t// Match the exact nested class by binary name and defining loader without linking against it.\n\t// The older archives require the original plain-class expression byte for byte.\n\tconst finClass = epoch === \"current\" ? `(error.getClass() == IllegalArgumentException.class\n                    || (error instanceof IllegalArgumentException\n                        && error.getClass().getClassLoader() == org.leanbridge.fincontainers.Api.class.getClassLoader()\n                        && error.getClass().getName().equals(\"org.leanbridge.fincontainers.Api$ValidationException\")))\n                    && ` : \"error.getClass() == IllegalArgumentException.class && \";\n",
           "previous": "",
           "start": 4698
         },
         {
           "current": "            else if (${finClass}error.getMessage() != null && error.getMessage().matches(\"arg[0-9]+(?:\\\\\\\\[[0-9]+\\\\\\\\]|\\\\\\\\?)* is not below its Fin [0-9]+ bound\")) status = \"fin\";\n",
           "previous": "            else if (error.getClass() == IllegalArgumentException.class && error.getMessage() != null && error.getMessage().matches(\"arg[0-9]+(?:\\\\\\\\[[0-9]+\\\\\\\\]|\\\\\\\\?)* is not below its Fin [0-9]+ bound\")) status = \"fin\";\n",
-          "start": 9990
+          "start": 10288
         }
       ],
       "path": "tests/helpers/fin-container-edge-jvm.mjs",
