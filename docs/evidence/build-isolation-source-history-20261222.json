@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "57ef6b4e65bdab29a5be78ee7a06ff6cd01b298b",
+  "release": "9db0b1ae9b1cfd22353c574479a04c452b12890f",
   "schemaVersion": 1,
   "updates": [
     {
@@ -15575,6 +15575,23 @@
       ],
       "path": "tests/docker-consumer-ci.test.mjs",
       "previousSha256": "fd2ad1dc97c948b843b25195ca8cc4250cbbec4b4eedf7539b742988ab642d82"
+    },
+    {
+      "currentSha256": "252b0f60daefb8de6016ecd50f27a9fd0027625e9237aaf64f31aad322e4bd98",
+      "edits": [
+        {
+          "current": "import manifest from \"../demos/manifest.json\" with { type: \"json\" };\n",
+          "previous": "import { demos as registry } from \"../site/registry.mjs\";\n",
+          "start": 384
+        },
+        {
+          "current": "\t\t// Only first-party algorithms build proofs here. Exercise every shipped runtime.\n\t\tconst builds = manifest.demos.map(({ slug }) => \"bash demos/\" + slug + \"/build.sh\" + (reuse ? \" --proof-only\" : \"\"));\n\t\tassert.deepEqual(commands.filter(command => command.startsWith(\"bash demos/\")).sort(), builds.sort());\n\t\tconst runtimes = [...manifest.demos, ...manifest.libraries].map(({ slug }) => \"demos/\" + slug + \"/test.mjs\");\n\t\tconst tests = commands.filter(command => command.startsWith(\"node --test \")).flatMap(command => command.split(\" \"));\n\t\tassert.deepEqual(tests.filter(path => /^demos\\/[^/]+\\/test\\.mjs$/u.test(path)).sort(), runtimes.sort());\n",
+          "previous": "\t\tfor(const { slug } of registry)\n\t\t{\n\t\t\tassert.ok(commands.includes(\"bash demos/\" + slug + \"/build.sh\" + (reuse ? \" --proof-only\" : \"\")));\n\t\t\tassert.ok(commands.some(command => command.includes(\"demos/\" + slug + \"/test.mjs\")));\n\t\t}\n",
+          "start": 4814
+        }
+      ],
+      "path": "tests/documentation-demo-api.test.mjs",
+      "previousSha256": "96c23f014fe2d1923e3c29fdffc8283a974ed3c2f0ea50a9df4c088d20f47ebf"
     },
     {
       "currentSha256": "b0dd3017123c3524b29ce59b7f69c11eaec08a07d65b365b76c1f57716293343",
