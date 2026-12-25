@@ -17,7 +17,7 @@ import { finContainerEdgePythonExpected } from "./fin-container-edge-python.mjs"
 import { finContainerEdgeRustExpected } from "./fin-container-edge-rust.mjs";
 import { finContainerEdgeRubyExpected } from "./fin-container-edge-ruby.mjs";
 import { finContainerEdgeDotnetExpected } from "./fin-container-edge-dotnet.mjs";
-import { finContainerEdgeJvmExpected } from "./fin-container-edge-jvm.mjs";
+import { finContainerEdgeJvmCounters, finContainerEdgeJvmExpected } from "./fin-container-edge-jvm.mjs";
 import { finContainerEdgePhpExpected } from "./fin-container-edge-php.mjs";
 import { finContainerEdgeWitExpected, finContainerEdgeWitSymbols } from "./fin-container-edge-wit.mjs";
 import { assertFinContainerEdgeHostReport } from "./fin-container-edge-report-hosts.mjs";
@@ -119,12 +119,15 @@ const observationIdentity = (value, item, model, publicSymbols = []) => {
  * @param options - Optional exact Python floor required by this job.
  * @param options.python - Expected Python major/minor, when selected.
  * @param options.jvmExpected - Exact retained JVM observation model, when checking a historical Java or Kotlin report.
+ * @param options.jvmCounter - Exact Java counter epoch of the probe, when checking a historical Java or Kotlin report; current by default.
  * @param options.strictHostObserver - Exact strict-root observer epoch; current by default.
  */
-export const assertFinContainerEdgeReport = async (report, profiles, { python, jvmExpected, strictHostObserver = "current" } = {}) => {
+export const assertFinContainerEdgeReport = async (report, profiles, { python, jvmExpected, jvmCounter = "current", strictHostObserver = "current" } = {}) => {
 	if(python !== undefined) assert.ok(["3.11", "3.12"].includes(python) && profiles.includes("python"));
 	if(jvmExpected !== undefined)
 		assert.ok(Array.isArray(jvmExpected) && profiles.some(profile => ["java", "kotlin"].includes(profile)));
+	assert.ok(finContainerEdgeJvmCounters.includes(jvmCounter));
+	if(jvmCounter !== "current") assert.ok(profiles.some(profile => ["java", "kotlin"].includes(profile)));
 	assert.ok(["current", "historical-base"].includes(strictHostObserver));
 	assert.ok(Array.isArray(profiles) && profiles.length > 0);
 	assert.deepEqual(profiles, [...new Set(profiles)].sort());
@@ -213,7 +216,7 @@ export const assertFinContainerEdgeReport = async (report, profiles, { python, j
 		if(!["c", "cpp"].includes(profile)) flags(host, ["repeatedColdProcess"]);
 		if(profile === "python") assert.equal(host.python, item.python);
 		await assertFinContainerEdgeHostReport(item, model
-			, { strictHostObserver });
+			, { strictHostObserver, jvmCounter });
 	}
 	assert.deepEqual(report.archives, archives, "no missing, extra or relabelled archive");
 };

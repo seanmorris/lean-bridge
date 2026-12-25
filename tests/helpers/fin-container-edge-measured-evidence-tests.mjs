@@ -90,12 +90,17 @@ test("all archived native edge selections pass the strict raw and public report 
 		assert.ok(Date.parse(end.endedAt) <= Date.parse(verified.verifiedAt));
 		for(const [name, expected] of [["tests", 1], ["pass", 1], ["fail", 0], ["skipped", 0]])
 			assert.equal(Number(tap.toString().match(new RegExp(`^# ${name} (\\d+)$`, "m"))?.[1]), expected);
-		await assertFinContainerEdgeReport(report, run.profiles, {
+		const jvm = run.profiles.some(profile => ["java", "kotlin"].includes(profile));
+		const options = {
 			python: run.python
 			, strictHostObserver: "historical-base"
-			, jvmExpected: run.profiles.some(profile => ["java", "kotlin"].includes(profile))
-				? finContainerEdgeJvmExpectedBeforeOptionNullEntry : undefined
-		});
+			, jvmExpected: jvm ? finContainerEdgeJvmExpectedBeforeOptionNullEntry : undefined
+		};
+		// This archive predates Api.ValidationException, so its probes hold the plain-class counter.
+		await assertFinContainerEdgeReport(report, run.profiles, { ...options, jvmCounter: jvm ? "historical-plain" : undefined });
+		// The current counter must not fit it, and the counter is the one probe file that differs.
+		if(jvm) await assert.rejects(assertFinContainerEdgeReport(report, run.profiles, options)
+			, { name: "AssertionError", message: /^EdgeCounter\.java\n/u });
 	}
 });
 

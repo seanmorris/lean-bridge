@@ -100,6 +100,8 @@ export const assertFinHostedReports = async (members, lane) => {
 			, strictHostObserver: "historical-base"
 			, jvmExpected: selection.lane === "jvm"
 				? finContainerEdgeJvmExpectedBeforeOptionNullEntry : undefined
+			// The hosted probes of 10-11 hold the counter written before Api.ValidationException.
+			, jvmCounter: selection.lane === "jvm" ? "historical-plain" : undefined
 		});
 		let late;
 		if(lane === "wit-wasi")

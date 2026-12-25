@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { hashBindingIr } from "../../src/binding-ir/canonical.mjs";
+import { finContainerEdgeJvmExpectedBeforeOptionNullEntry } from "./fin-container-edge-jvm.mjs";
 import { assertFinForeignReport } from "./fin-container-foreign-report.mjs";
 
 export const finLateWitArchive = "docs/evidence/fin-container-late-wit-20261011";
@@ -136,6 +137,10 @@ export const readFinJvmHostedArchive = async (read = readFile) => {
 	const checked = log.indexOf("Fin container raw, public and foreign-carrier measurements verified for java, kotlin.");
 	const failed = log.indexOf("not ok 16 - documentation paths name product components and the active Except branch");
 	assert.ok(success >= 0 && checked > success && failed > checked);
-	await assertFinForeignReport(report, ["java", "kotlin"]);
+	// The 10-11 hosted run predates the public Option-null row and Api.ValidationException.
+	await assertFinForeignReport(report, ["java", "kotlin"], {
+		jvmExpected: finContainerEdgeJvmExpectedBeforeOptionNullEntry
+		, jvmCounter: "historical-plain"
+	});
 	return { index, files, report };
 };
