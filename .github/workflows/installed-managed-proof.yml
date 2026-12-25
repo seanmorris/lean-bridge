@@ -66,6 +66,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
       - uses: actions/setup-dotnet@v5
         env:
           DOTNET_INSTALL_DIR: ${{ runner.temp }}/managed-proof-dotnet

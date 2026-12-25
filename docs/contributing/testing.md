@@ -93,16 +93,25 @@ GitHub routes depend on GitHub. For an independent cold-start fallback, set
 the repository variable `LEAN_BRIDGE_TEMURIN_MIRROR` to the complete HTTPS
 URL of the same archive on a separate host. Use a public, credential-free
 URL. A different build with the same version number will fail verification.
+Each workflow passes the URL through the Temurin action's optional
+`mirror` input. Read the repository variable in the workflow, since
+the composite action cannot read the `vars` context directly.
 
 ### How CI handles interrupted downloads
 
 Git reads `.gitattributes` even in directories excluded from a sparse
 checkout. The Consumer Matrix and its Perl workflow fetch those files as
-one batch for the requested commit. The checkout template contains only
-their Git objects. It does not include history, Git settings, or archived
+one batch for the requested commit. The checkout template contains their
+Git objects and an empty `info` directory where the checkout action writes
+its sparse patterns. It does not include history, Git settings, or archived
 packages. If the batch fails three times, the checkout action can still
 fetch the files itself. Keep the two prefetch steps identical: neither
 workflow has access to a local action before checkout.
+
+If a cached Kotlin or Wasmtime archive fails its checksum, the installer
+tries the release URL and then the pinned GitHub asset. Only a verified
+download can replace the cached file or the destination. If neither
+download passes verification, the job stops and keeps both files intact.
 
 Lean, Emscripten, PHP, and PHP-Wasm source builds reuse a checkout at the
 required commit. Otherwise, the bootstrap script tries the pinned revision

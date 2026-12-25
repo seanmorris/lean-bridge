@@ -54,6 +54,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
       - name: Check field inputs and prepare the offline Maven dependency seed
         timeout-minutes: 30
         run: |

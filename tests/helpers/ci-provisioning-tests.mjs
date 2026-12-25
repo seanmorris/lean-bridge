@@ -1,7 +1,7 @@
 /** @file Exercise CI provisioning offline, before any package build. */
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import test from "node:test";
@@ -16,6 +16,26 @@ const scratch = async t => {
 	t.after(() => rm(path, { recursive: true, force: true }));
 	return path;
 };
+
+test("Temurin callers pass the optional repository mirror through the action input", async () => {
+	const metadata = await readFile(action("temurin/action.yml"), "utf8");
+	assert.ok(metadata.includes("  mirror:\n    required: false\n"));
+	assert.ok(metadata.includes("JDK_MIRROR: ${{ inputs.mirror }}"));
+	const workflows = ".github/workflows";
+	let callers = 0;
+	for(const name of await readdir(workflows))
+	{
+		if(!/\.ya?ml$/u.test(name)) continue;
+		const text = await readFile(join(workflows, name), "utf8");
+		for(const step of text.split(/^ {6}- /gmu))
+		{
+			if(!/uses: \S*\/actions\/temurin\s/u.test(step)) continue;
+			assert.ok(step.includes("          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}\n"), name);
+			callers++;
+		}
+	}
+	assert.ok(callers > 0);
+});
 
 test("a damaged JDK cache, outage page, and failed mirror cannot reach extraction", async t => {
 	const path = await scratch(t);

@@ -50,6 +50,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
       - uses: ./candidate/.github/actions/bounded-apt
       - name: Check both author routes and prepare the pinned compilers
         run: |

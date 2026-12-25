@@ -55,6 +55,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
       - name: Install the pinned tools and verify both original fixtures
         timeout-minutes: 30
         run: |

@@ -65,6 +65,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
       - name: Restore pinned third-party Maven inputs
         if: env.EXCHANGE_MODE != '--frozen'
         uses: actions/cache@v4

@@ -51,6 +51,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
       - name: Install pinned downstream tools only
         run: |
           set -euo pipefail

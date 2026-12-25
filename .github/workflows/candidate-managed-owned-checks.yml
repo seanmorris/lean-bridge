@@ -68,6 +68,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
       - name: Verify both revisions and install only the selected host's prerequisites
         timeout-minutes: 35
         run: |

@@ -62,6 +62,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
       - name: Restore the digest-pinned third-party-only Maven feed
         if: env.REPAIR_FLAG == '--repair'
         uses: actions/cache@v4

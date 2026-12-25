@@ -951,6 +951,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
       - name: Select Python 3.11 for backported type aliases
         id: perl_callback_python311
         uses: actions/setup-python@v7
@@ -1142,6 +1143,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
       - name: Select Python 3.11 for backported type aliases
         id: jvm_callback_python311
         uses: actions/setup-python@v7
@@ -2293,6 +2295,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
       - name: Install Ruby for the combined native projection
         uses: ruby/setup-ruby@v1
         with:
@@ -5331,6 +5334,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
       - name: Install C# for the combined Maven receiver build
         if: matrix.profile == 'jvm'
         uses: actions/setup-dotnet@v6
@@ -6351,6 +6355,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
       - name: Install C# for the combined Maven receiver build
         uses: actions/setup-dotnet@v6
         with:

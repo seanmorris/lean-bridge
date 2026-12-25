@@ -7,6 +7,10 @@ inputs:
   java-version:
     required: true
     description: Must be 22.0.2
+  mirror:
+    required: false
+    default: ''
+    description: Optional HTTPS URL for the same checksummed JDK archive
 runs:
   using: composite
   steps:
@@ -30,7 +34,7 @@ runs:
     - name: Verify, extract, and check the compiler
       shell: bash
       env:
-        JDK_MIRROR: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
+        JDK_MIRROR: ${{ inputs.mirror }}
       run: bash "$GITHUB_ACTION_PATH/install.sh"
     - uses: actions/cache/save@v5
       if: steps.archive.outputs.cache-hit != 'true'

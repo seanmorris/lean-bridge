@@ -48,6 +48,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
       - name: Install the checksummed Kotlin 2.2 compiler
         if: matrix.lane == 'jvm'
         timeout-minutes: 10

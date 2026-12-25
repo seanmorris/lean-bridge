@@ -62,6 +62,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
       - name: Install pinned Lean and downstream managed tools
         timeout-minutes: 30
         run: |

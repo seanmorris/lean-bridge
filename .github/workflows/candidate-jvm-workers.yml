@@ -54,6 +54,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
       - name: Install pinned JVM tools and prepare the offline worker dependency seed
         timeout-minutes: 30
         run: |

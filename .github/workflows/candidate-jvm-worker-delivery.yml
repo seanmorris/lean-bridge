@@ -48,6 +48,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '22.0.2'
+          mirror: ${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
       - name: Prepare the pinned Kotlin compiler and empty component feed
         working-directory: verifier
         run: |

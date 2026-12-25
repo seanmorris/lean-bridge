@@ -81,6 +81,7 @@ export const assertCheckedRecordValueIndexJvmWorkflow = source => {
         with:
           distribution: temurin
           java-version: '22.0.2'
+          mirror: \${{ vars.LEAN_BRIDGE_TEMURIN_MIRROR }}
 `);
 	assert.ok(step(names[6]).includes(
 		"bash scripts/download-pinned-release-asset.sh kotlin-compiler \"build/kotlin-compiler.zip\""

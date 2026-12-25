@@ -44,6 +44,9 @@ for(const path of [...workflows, ...actions])
 			firstTest = 0;
 		}
 		const location = path + ":" + (index + 1);
+		// The runner evaluates composite steps without the workflow's vars context.
+		if(/\/action\.ya?ml$/u.test(path) && /\$\{\{[^}]*\bvars\s*(?:\.|\[)/u.test(line))
+			errors.push(location + " must receive repository variables from the calling workflow");
 		if(path.endsWith("/consumer-matrix.yml") && /\bplaywright install\b/u.test(line))
 			errors.push(location + " bypasses the bounded Playwright installer");
 		if(path.endsWith("/consumer-matrix.yml") && /apt-get install .*\bmaven\b/u.test(line))

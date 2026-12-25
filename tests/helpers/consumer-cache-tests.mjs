@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import test from "node:test";
 import { promisify } from "node:util";
+import { sha256 } from "../../src/capsule/node.mjs";
 
 const run = promisify(execFile);
 const read = path => readFile(path, "utf8");
@@ -103,13 +104,40 @@ test("callback inputs round-trip across clean workspaces and fail closed before 
 	}
 });
 
-test("Kotlin cache hits must match the pinned archive before replacing the destination", async t => {
+test("a corrupt Kotlin cache is replaced only after a verified download", async t => {
 	const temp = await mkdtemp(join(tmpdir(), "kotlin-cache-"));
 	t.after(() => rm(temp, { recursive: true, force: true }));
 	const archive = join(temp, "cache.zip"), dest = join(temp, "compiler.zip");
 	await writeFile(archive, "corrupt");
 	await writeFile(dest, "original");
-	await assert.rejects(run("bash", ["scripts/download-pinned-release-asset.sh", "kotlin-compiler", dest]
-		, { env: { PATH: process.env.PATH, LEAN_BRIDGE_KOTLIN_ARCHIVE: archive } }), /checksum|FAILED/iu);
+	const helper = await read("scripts/download-pinned-release-asset.sh");
+	const digest = "1adb6f1a5845ba0aa5a59e412e44c8e405236b957de1a9683619f1dca3b16932";
+	assert.ok(helper.includes("expected_sha256=" + digest + "\n"));
+	const fixture = helper.replace(digest, sha256("compiler"));
+	// Simulate a bad release response and control the pinned API fallback.
+	await writeFile(join(temp, "curl"), `#!/bin/bash
+set -eu
+echo "\${!#}" >> routes
+while [[ "$1" != --output ]]; do shift; done
+case "$3" in
+  https://api.github.com/*) printf %s "$RESPONSE" > "$2" ;;
+  *) echo "<html>error</html>" > "$2" ;;
+esac
+`, { mode: 0o755 });
+	const install = response => run("bash", ["-c", fixture, "download", "kotlin-compiler", dest]
+		, { cwd: temp
+			, env: { PATH: temp + ":" + process.env.PATH
+			, LEAN_BRIDGE_KOTLIN_ARCHIVE: archive, RESPONSE: response } });
+	await assert.rejects(install("bad"), /Neither pinned release route/u);
 	assert.equal(await read(dest), "original");
+	assert.equal(await read(archive), "corrupt");
+	await install("compiler");
+	assert.equal(await read(dest), "compiler");
+	assert.equal(await read(archive), "compiler");
+	await rm(dest);
+	await install("bad");
+	assert.equal(await read(dest), "compiler");
+	const routes = await read(join(temp, "routes"));
+	assert.deepEqual(routes.trim().split("\n").map(url => new URL(url).hostname)
+		, ["github.com", "api.github.com", "github.com", "api.github.com"]);
 });
