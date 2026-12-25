@@ -45,7 +45,8 @@ export function DemoIntro({ slug, children }: DemoIntroProps)
 			<div><dt>In the application</dt><dd>{demo.application}</dd></div>
 			<div className="lean-role"><dt>In Lean</dt><dd>{demo.lean}</dd></div>
 			{demo.runtimeKind === "package" && <div className="package-role"><dt>Called through</dt>
-				<dd>The npm package Lean Bridge generated from <code>{demo.module}.lean</code>. <a href="#use-it">See the package</a></dd></div>}
+				<dd>The npm package Lean Bridge generated from <code>{demo.module}.lean</code>{demo.library
+					&& <>, a wrapper around {demo.library.name} {demo.library.version}</>}. <a href="#use-it">See the package</a></dd></div>}
 		</dl>
 	</header>;
 }

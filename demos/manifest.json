@@ -311,5 +311,26 @@
       "module": "Policy",
       "guarantee": "A valid policy allows an action exactly when a reachable role grants it and no reachable role denies it. The explanation lists all matching roles in strictly increasing order."
     }
+  ],
+  "libraries": [
+    {
+      "slug": "lean-yaml",
+      "title": "YAML parsing with L4YAML",
+      "category": "Text & configuration",
+      "status": "available",
+      "summary": "Type or paste any YAML document and see the typed values L4YAML, a third-party Lean library, reads from it, the YAML it writes back, and its canonical form.",
+      "entrypoint": "lean-yaml/",
+      "theorems": [],
+      "accent": "violet",
+      "runtimeKind": "package",
+      "module": "Yaml",
+      "library": {
+        "name": "L4YAML",
+        "version": "0.6.0",
+        "repository": "https://github.com/nasa-jpl/L4YAML",
+        "commit": "122064d0c853be8d6c2f4cd255c6fcd67acc4ae8"
+      },
+      "runtimeBase": "assets/constraints/"
+    }
   ]
 }

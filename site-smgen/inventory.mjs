@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { cp, lstat, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
-import { allowedDemoPath, demoRedirect, readGalleryRuntime } from '../scripts/build-demos-site.mjs';
+import { allowedDemoPath, demoRedirect, readGalleryRuntime, sharedRuntimePair } from '../scripts/build-demos-site.mjs';
 import { verifyPagesInventory } from '../scripts/package-pages-artifact.mjs';
 import { demos, docPages, prerenderPaths } from '../site/registry.mjs';
 
@@ -49,13 +49,15 @@ export async function assemble({ output, root, base, context, tracked, render })
 	};
 	const artifacts = {};
 	const staticFiles = {};
-	for(const { slug, canonicalPage, runtimeKind, module } of demos)
+	for(const { slug, canonicalPage, runtimeKind, module, library, runtimeBase } of demos)
 	{
 		const index = join(output, canonicalPage, 'index.html');
 		const html = await readFile(index, 'utf8');
 		assert(html.includes('<!--workbench-->'), slug);
 		await writeFile(join(output, slug, 'index.html'), demoRedirect(base, slug));
-		const audit = JSON.parse(await readFile(join(output, slug, 'runtime/proof-audit.json')));
+		// A library's proofs are upstream's. It has a proof audit only once the gallery's checker has run on it.
+		const audited = !library || tracked.has('demos/' + slug + '/runtime/proof-audit.json');
+		const audit = audited ? JSON.parse(await readFile(join(output, slug, 'runtime/proof-audit.json'))) : { sourceFiles: {} };
 		const facts = JSON.parse(await readFile(join(output, slug, 'runtime/package-info.json')));
 		if(runtimeKind === 'package')
 		{
@@ -72,13 +74,16 @@ export async function assemble({ output, root, base, context, tracked, render })
 			for(const file of inputs)
 				assert.equal((await hash(join(source, slug, file))).sha256, facts.digests[slug + '/' + file], file);
 			const runtime = slug + '/runtime/' + slug;
-			const published = [
-				runtime + '.wasm'
-				, runtime + '.mjs'
-				, ...gallery
-			];
+			// A runtime published away from the site root is linked against the shared files its own record names.
+			const shared = runtimeBase ? sharedRuntimePair(facts.digests, slug) : gallery;
+			const published = [runtime + '.wasm', runtime + '.mjs', ...shared];
 			for(const path of published)
-				assert.equal((await hash(join(output, path))).sha256, facts.digests[path], path);
+				assert.equal((await hash(join(output, runtimeBase, path))).sha256, facts.digests[path], path);
+			if(runtimeBase)
+			{
+				const record = join(output, runtimeBase, slug, 'runtime/package-info.json');
+				assert.deepEqual(facts, JSON.parse(await readFile(record)), slug + ': package record');
+			}
 		}
 		const files = {};
 		for(const [file, expected] of Object.entries(audit.sourceFiles))
@@ -91,9 +96,14 @@ export async function assemble({ output, root, base, context, tracked, render })
 		facts.core = files[module + '.lean'] ?? await readFile(join(output, slug, module + '.lean'), 'utf8');
 		const markup = await render(slug, { facts, files });
 		await writeFile(index, html.replace('<!--workbench-->', () => markup));
-		for(const file of [slug + '.wasm', slug + '.mjs', 'proof-audit.json'])
+		for(const file of [slug + '.wasm', slug + '.mjs'])
 		{
-			const path = slug + '/runtime/' + file;
+			const path = runtimeBase + slug + '/runtime/' + file;
+			artifacts[path] = await hash(join(output, path));
+		}
+		if(audited)
+		{
+			const path = slug + '/runtime/proof-audit.json';
 			artifacts[path] = await hash(join(output, path));
 		}
 	}

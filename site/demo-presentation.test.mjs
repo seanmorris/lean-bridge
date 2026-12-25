@@ -11,7 +11,7 @@ import manifest from '../demos/manifest.json' with { type: 'json' };
 import { demoGroups, demoPresentation, featuredDemos, wordingFor } from './demo-presentation.mjs';
 import { demos, galleryDemos } from './registry.mjs';
 
-const slugs = manifest.demos.map(demo => demo.slug);
+const slugs = [...manifest.demos, ...manifest.libraries].map(demo => demo.slug);
 
 test('every manifest demo has wording in a known group', () => {
 	assert.deepEqual(Object.keys(demoPresentation).sort(), [...slugs].sort());

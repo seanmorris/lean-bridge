@@ -25,6 +25,7 @@ const browserFiles = [
 	'demos/{gallery,shared/{site-nav,proof-viewer}}.mjs'
 	, 'demos/lean-*/workbench.mjs'
 	, 'demos/lean-backoff/worker.mjs'
+	, 'demos/lean-yaml/{engine,worker}.mjs'
 	, 'demos/lean-dijkstra/{app,runtime}.mjs'
 	, 'demos/lean-flood-fill/{app,runtime}.mjs'
 	, 'demos/lean-union-find/{app,runtime}.mjs'
