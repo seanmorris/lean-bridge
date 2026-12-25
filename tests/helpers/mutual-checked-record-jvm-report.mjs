@@ -9,8 +9,9 @@ import { reviewedContractDifference } from "../../src/analyze/reviewed-source.mj
 import { hashBindingIr } from "../../src/binding-ir/canonical.mjs";
 import {
 	mutualCheckedRecordJvmConfiguration, mutualCheckedRecordJvmProfiles
-	, mutualCheckedRecordJvmReview, parseMutualCheckedRecordJvmResult
+	, mutualCheckedRecordJvmReview
 } from "./mutual-checked-record-jvm-fixture.mjs";
+import { moduleAtProducerWithSourceReads } from "./producer-module.mjs";
 import {
 	inspectMutualCheckedRecordJvmPackage
 } from "./mutual-checked-record-jvm-package.mjs";
@@ -136,13 +137,11 @@ export const checkMutualCheckedRecordJvmReport = async (
 		producerCommit, "tests/fixtures/mutual-checked-record-consumers/java.java"
 	));
 	const kotlinCaller = Buffer.from(await read("consumer.kt"));
-	const kotlinTemplate = mutualCheckedRecordJvmOriginal(
-		producerCommit, "tests/fixtures/mutual-checked-record-consumers/kotlin.kt"
-	).toString();
-	assert.equal((kotlinTemplate.match(/__ROUTE_PARAMETER__/gu) ?? []).length, 2);
-	assert.equal(kotlinCaller.toString(), kotlinTemplate.replaceAll(
-		"__ROUTE_PARAMETER__", route === "ordinary" ? "arg0" : "value0"
-	));
+	// This producer used positional ordinary parameter names. Check both
+	// the archived caller and its null diagnostics against that contract.
+	const { mutualCheckedRecordJvmCaller, parseMutualCheckedRecordJvmResult }
+		= await moduleAtProducerWithSourceReads(producerCommit, "tests/helpers/mutual-checked-record-jvm-fixture.mjs");
+	assert.equal(kotlinCaller.toString(), await mutualCheckedRecordJvmCaller("kotlin", route));
 
 	const handoff = await json(read, "handoff/package-set-receipt.json");
 	assert.deepEqual(handoff.value, report.receipt);

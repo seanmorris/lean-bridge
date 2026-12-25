@@ -16,19 +16,16 @@ import {
 import "./helpers/mutual-checked-record-jvm-installed-tests.mjs";
 
 test("recursive Kotlin callers preserve exact route metadata names", async () => {
-	const [ordinary, reviewed] = await Promise.all([
-		mutualCheckedRecordJvmCaller("kotlin", "ordinary")
-		, mutualCheckedRecordJvmCaller("kotlin", "reviewed")
-	]);
-	assert.equal((ordinary.match(/parameter arg0/gu) ?? []).length, 2);
-	assert.equal((reviewed.match(/parameter value0/gu) ?? []).length, 2);
-	assert.doesNotMatch(ordinary + reviewed, /__ROUTE_PARAMETER__/u);
-	for(const [route, parameter] of [["ordinary", "arg0"], ["reviewed", "value0"]])
+	for(const [route, first, groups] of [["ordinary", "value", "values"], ["reviewed", "value0", "value0"]])
 	{
-		const expected = mutualCheckedRecordJvmExpected("kotlin", route);
-		assert.ok(expected.failures["null-record"].message.endsWith(
-			`parameter ${parameter}`
-		));
+		const caller = await mutualCheckedRecordJvmCaller("kotlin", route);
+		const { failures } = mutualCheckedRecordJvmExpected("kotlin", route);
+		for(const [method, name, key] of [["first", first, "null-record"], ["groups", groups, "null-alias-carrier"]])
+		{
+			const suffix = `Companion.${method}, parameter ${name}`;
+			assert.ok(caller.includes(suffix + '"'));
+			assert.ok(failures[key].message.endsWith(suffix));
+		}
 	}
 });
 
