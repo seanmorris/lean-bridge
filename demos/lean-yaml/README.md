@@ -98,7 +98,7 @@ Lean 4.32.2 ends the list that `String.toList` returns with an allocated object 
 node --test demos/lean-yaml/test.mjs
 ```
 
-[expected.json](expected.json) holds what the wrapper returned natively (Lean 4.32.2) using L4YAML 0.6.0 with the same two writer fixes. The 24 documents include this page's 11 samples, the adoption guide's ten documents in [scenario.mjs](scenario.mjs), and three documents of tags and scalar types. The test compares all three functions on each, 72 results in all.
+[expected.json](expected.json) holds what the wrapper returned natively (Lean 4.32.2) from L4YAML 0.6.0 sources without the browser changes, with the same two writer fixes. The 24 documents include this page's 11 samples, the adoption guide's ten documents in [scenario.mjs](scenario.mjs), and three documents of tags and scalar types. The test compares all three functions on each, 72 results in all.
 
 The package returns all 72 exactly. That includes the float `6.02e23`. The second build read it one unit in the last place low, as 6.019999999999999e+23, because it multiplied where upstream calls `Float.pow`. The test pins upstream's bits for that number. It also checks each limit at and just past its value.
 

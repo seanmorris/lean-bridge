@@ -57,7 +57,8 @@ test("the package matches the native wrapper on 24 documents", async () => {
 	assert.deepEqual(expected.slice(0, inputs.length).map(row => row.input), inputs);
 	assert.equal(inputs.length, 21);
 	assert.equal(expected.length, 24);
-	// The native wrapper uses the same two writer fixes. Compare floats by their bits.
+	// expected.json comes from a native run on L4YAML sources without the browser changes, with the
+	// same two writer fixes. Compare floats by their bits.
 	for(const row of expected)
 	{
 		assert.deepEqual(text(normalize(row.input)), row.normalize, JSON.stringify(row.input));
