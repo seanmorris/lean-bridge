@@ -173,7 +173,9 @@ public final class EdgeCounter {
             String status;
             if (error.getClass() == NullPointerException.class) status = "null";
             else if (error.getClass() == IllegalArgumentException.class && "Nat cannot be negative".equals(error.getMessage())) status = "value";
-            else if (error.getClass() == IllegalArgumentException.class && error.getMessage() != null && error.getMessage().matches("arg[0-9]+(?:\\\\[[0-9]+\\\\]|\\\\?)* is not below its Fin [0-9]+ bound")) status = "fin";
+            else if ((error.getClass() == IllegalArgumentException.class
+                    || error.getClass() == org.leanbridge.fincontainers.Api.ValidationException.class)
+                    && error.getMessage() != null && error.getMessage().matches("arg[0-9]+(?:\\\\[[0-9]+\\\\]|\\\\?)* is not below its Fin [0-9]+ bound")) status = "fin";
             else throw error;
             recorded(index, name, status, before);
             throw error;

@@ -26,9 +26,9 @@ import { saveLakeFile } from "./helpers/lake-workspace.mjs";
 const transcript = (rows, profile) => rows.map(([step, method, status, counts]) => `edge-${profile} ${step} ${method} ${status} ${counts.join(" ")}\n`).join("") + `fin-container-ok:${finContainerEdgeJvmChecks[profile]}\n`;
 
 test("JVM transcripts retain both caller identities, null carriers and every rejection/recovery pair", () => {
-	assert.equal(finContainerEdgeJvmExpected.length, 12046);
+	assert.equal(finContainerEdgeJvmExpected.length, 12047);
 	assert.deepEqual(finContainerEdgeJvmExpected.at(-1)[3], [1003, 1003, 1001, 1001, 1001, 1003, 1003, 1003]);
-	const totals = [[1001, 1003, 1, 1], [1001, 1003, 1, 1], [1001, 1003, 0, 1], [1003, 1003, 0, 3], [1003, 1004, 0, 0], [1003, 1010, 0, 0]];
+	const totals = [[1001, 1003, 1, 1], [1001, 1003, 1, 1], [1001, 1003, 0, 1], [1003, 1003, 1, 3], [1003, 1004, 0, 0], [1003, 1010, 0, 0]];
 	for(const [index, method] of finContainerEdgeEntries.entries())
 	{
 		const rows = finContainerEdgeJvmExpected.filter(row => row[1] === method);
