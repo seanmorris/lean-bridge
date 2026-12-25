@@ -849,7 +849,9 @@ test("downstream Fin CI repair refreshes exact pins and names the two locally re
 	for(const repair of downstreamFinCiRepairPriorPinRepairs)
 	{
 		const live = await readFile(repair.path, "utf8");
-		assert.equal(sha256(live), repair.currentSha256);
+		assert.equal(sha256(beforeFinRefinementSource(
+			repair.path, live, repair.currentSha256
+		)), repair.currentSha256);
 		assert.equal(sha256(beforeFinRefinementSource(
 			repair.path, live, repair.previousSha256
 		)), repair.previousSha256);

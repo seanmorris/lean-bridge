@@ -8,8 +8,7 @@ import { sdkFixtureOption } from "./sdk-fixture-layout.mjs";
 import { execFileSync } from "node:child_process";
 import { canonicalJson, sha256 } from "../../src/capsule/node.mjs";
 import { validatePackageSetReceipt } from "../../src/release/package-set-receipt.mjs";
-import { compileCopiedWitModel } from "../../src/backends/wit/copied-model.mjs";
-import { renderWitHostHeader } from "../../src/backends/wit/copied-host.mjs";
+import { moduleAtProducerWithSourceReads } from "./producer-module.mjs";
 import { wasmtimeCapiIdentity } from "../../src/build/native-wit-artifacts.mjs";
 import { structuralSubtypeWitCounts, parseStructuralSubtypeWitResult } from "./structural-subtype-wit-fixture.mjs";
 import { structuralSubtypeFixtureAtProducer } from "./structural-subtype-producer-fixture.mjs";
@@ -120,6 +119,12 @@ export const checkStructuralSubtypeWitReport = async (read, { route, producerCom
 		assert.deepEqual(Object.keys(entry).sort(), ["bytes", "sha256"]);
 		assert.ok(Number.isSafeInteger(entry.bytes) && entry.bytes >= 0); digest(entry.sha256);
 	}
+	// Older structural results retained constructor metadata. Reconstruct their
+	// projection with the same ABI rules that produced the archived package.
+	const [{ compileCopiedWitModel }, { renderWitHostHeader }] = await Promise.all([
+		moduleAtProducerWithSourceReads(producerCommit, "src/backends/wit/copied-model.mjs")
+		, moduleAtProducerWithSourceReads(producerCommit, "src/backends/wit/copied-host.mjs")
+	]);
 	const projection = compileCopiedWitModel(model.bindingIr, configuration.targets["wit-wasi"]);
 	assert.deepEqual(await json("package/binding-manifest.json"), projection.manifest);
 	assert.equal((await read("package/wit/structuralsubtypes.wit")).toString(), projection.wit);

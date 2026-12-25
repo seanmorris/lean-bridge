@@ -50,7 +50,8 @@ test("an output-only npm record archive cannot qualify an input or a Fin-field r
 	}
 });
 test("original Lean, JS and the separately compiled strict callers are fixed independently for the two contracts",async()=>{
-	const blob=p=>readFileSync(new URL("../"+p,import.meta.url));
+	const {artifactProduct}=recordLane("nested-records",11,12);
+	const blob=p=>execFileSync("git",["show",artifactProduct+":"+p]);
 	const nested=await namedNestedInputs(blob),direct=await namedDirectProofInputs(blob);
 	assert.notEqual(nested.sources.caller,direct.sources.caller);assert.equal(new Set([nested.sources.full,nested.sources.fin,nested.sources.resultOnly,direct.sources.typed]).size,4);
 	for(const inputs of [namedNestedInputs,namedDirectProofInputs])

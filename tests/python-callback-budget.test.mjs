@@ -22,7 +22,21 @@ test("Python assigns a one-call budget to a registration, not a shared codec or 
 		return {api,opts,built: generatePythonHostExtension({...opts,callbackContract: api})};
 	};
 	const many=build(selection);
-	assert.deepEqual(many.built,generatePythonHostExtension(many.opts));
+	// A checked API adds editor help, but an unrestricted callback must
+	// still generate exactly the same worker and admission code.
+	const probe=generatePythonHostExtension(many.opts);
+	const help="    "+JSON.stringify([
+		"Await this call or schedule it with asyncio.create_task to start the Lean task."
+		, "Pass synchronous functions for f, checked_arg."
+		, "Callbacks run on your event loop until the task finishes or is canceled."
+		, "An IO error from the task raises LeanTaskError."
+		, "Lean: Budget.probe."
+	].join("\n"));
+	assert.deepEqual(many.built,{
+		...probe
+		, python: probe.python.replace("async def probe(n, f, checked_arg):",signature=>signature+"\n"+help)
+		, stub: probe.stub.replace(") -> int: ...",") -> int:\n"+help+"\n    ...")
+	});
 	assert.doesNotMatch(many.built.source,/lb_cb_admit_once|lb_cb_once_slot/u);
 	assert.doesNotMatch(many.built.python,/CallbackAlreadyInvoked|_lb_budget_set/u);
 	const {api,built}=build(checked),[d]=api.declarations;

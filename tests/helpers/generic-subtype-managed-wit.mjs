@@ -4,6 +4,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { nominalSubtypeInstalledConfiguration, nominalSubtypeInstalledReview } from "./nominal-subtype-installed-fixture.mjs";
 import { nominalSubtypeJvmConfiguration, nominalSubtypeJvmReview } from "./nominal-subtype-jvm-fixture.mjs";
@@ -79,18 +80,22 @@ export const genericSubtypeManagedWitReview = host => {
  * @param host - Closed host identity.
  * @param route - Ordinary or independently reviewed author route.
  * @param profile - Java or Kotlin for the JVM lane.
+ * @param producerCommit - Read the reviewed caller at this revision when replaying an archive.
  */
-export const genericSubtypeManagedWitCaller = async (host, route, profile = null) => {
+export const genericSubtypeManagedWitCaller = async (host, route, profile = null, producerCommit = null) => {
 	assert.ok(genericSubtypeManagedWitHosts.includes(host)); assert.ok(genericSubtypeManagedWitRoutes.includes(route));
 	if(host === "jvm") assert.ok(genericSubtypeJvmProfiles.includes(profile)); else assert.equal(profile, null);
 	const name = host === "jvm" ? profile : host === "php" ? "php-native" : host === "wit" ? "wit-wasi" : host;
 	const extension = host === "jvm" ? (profile === "java" ? "java" : "kt") : specifications[host].extension;
-	let source = await readFile(`tests/fixtures/generic-subtype-consumers/${name}.${extension}`, "utf8");
+	if(producerCommit !== null) assert.match(producerCommit, /^[a-f0-9]{40}$/u);
+	const read = path => producerCommit === null ? readFile(path, "utf8")
+		: execFileSync("git", ["show", producerCommit + ":" + path], { encoding: "utf8" });
+	let source = await read(`tests/fixtures/generic-subtype-consumers/${name}.${extension}`);
 	if(host === "wit")
 	{
 		const include = '#include "../nominal-subtype-consumers/wit-values.h"';
 		assert.equal(source.split(include).length, 2);
-		source = source.replace(include, await readFile("tests/fixtures/nominal-subtype-consumers/wit-values.h", "utf8"));
+		source = source.replace(include, await read("tests/fixtures/nominal-subtype-consumers/wit-values.h"));
 	}
 	return route === "ordinary" ? source : source.replaceAll(/arg0/gu, "value0");
 };
