@@ -59,6 +59,9 @@ jobs:
           # Before checkout there are no local actions. Only seed Git objects,
           # never configuration, hooks, refs, or the shallow boundary.
           set -euo pipefail
+          # Non-cone actions/checkout writes info/sparse-checkout directly,
+          # even when there are no attributes or the prefetch falls back.
+          mkdir -p "$RUNNER_TEMP/attribute-template/info"
           seed=$(mktemp -d "$RUNNER_TEMP/attributes.XXXXXXXX")
           git init -q --bare "$seed"
           cd "$seed"

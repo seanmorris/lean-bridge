@@ -38,6 +38,14 @@ const checkoutSeed = async name => {
 		.split("\n      - ")[0].replaceAll(/^ {10}/gmu, "");
 };
 
+// actions/checkout non-cone mode writes the patterns itself. Using
+// git sparse-checkout set here would silently create a missing info directory.
+const writeCheckoutPatterns = async cwd => {
+	await run("git", ["config", "core.sparseCheckout", "true"], { cwd });
+	const { stdout } = await run("git", ["rev-parse", "--git-path", "info/sparse-checkout"], { cwd });
+	await writeFile(resolve(cwd, stdout.trim()), "/.gitattributes\n");
+};
+
 test("sparse checkout starts offline with exactly the pinned attributes, no evidence blobs", async t => {
 	const root = await scratch(t);
 	const { git, sha } = await fixture(root);
@@ -49,7 +57,8 @@ test("sparse checkout starts offline with exactly the pinned attributes, no evid
 	const result = await run("bash", ["-c", command], { cwd: root, env });
 	assert.doesNotMatch(result.stdout, /::warning::/u);
 	const template = join(root, "attribute-template");
-	assert.deepEqual(await readdir(template), ["objects"]);
+	assert.deepEqual((await readdir(template)).sort(), ["info", "objects"]);
+	assert.deepEqual(await readdir(join(template, "info")), []);
 	const cwd = join(root, "destination");
 	await run("git", ["init", "--quiet", cwd], { env: { ...env, GIT_TEMPLATE_DIR: template } });
 	const objects = (await run("git", ["cat-file", "--batch-all-objects", "--batch-check=%(objectname)"], { cwd }))
@@ -60,7 +69,7 @@ test("sparse checkout starts offline with exactly the pinned attributes, no evid
 	await dest("remote", "add", "origin", "file://" + root + "/source");
 	await dest("fetch", "--depth=1", "--filter=blob:none", "origin", sha);
 	await dest("remote", "set-url", "origin", "file://" + root + "/offline");
-	await dest("sparse-checkout", "set", "--no-cone", "/.gitattributes");
+	await writeCheckoutPatterns(cwd);
 	await dest("checkout", "--detach", sha);
 	assert.equal(await readFile(join(cwd, ".gitattributes"), "utf8"), "*.js text\n");
 	await assert.rejects(dest("cat-file", "-e", "HEAD:evidence/archive.bin"));
@@ -82,7 +91,11 @@ exit 128`);
 	const result = await run("bash", ["-c", await checkoutSeed("consumer-matrix")], { cwd: root, env });
 	assert.match(result.stdout, /::warning::Attribute prefetch failed/u);
 	assert.equal(await readFile(join(root, "calls"), "utf8"), "batch\n".repeat(3));
-	await assert.rejects(readdir(join(root, "attribute-template")), { code: "ENOENT" });
+	const template = join(root, "attribute-template");
+	const cwd = join(root, "destination");
+	await run("git", ["init", "--quiet", cwd], { env: { ...env, GIT_TEMPLATE_DIR: template } });
+	await writeCheckoutPatterns(cwd);
+	assert.deepEqual(await readdir(template), ["info"]);
 });
 
 test("pinned Git fetch recovers once, uses a warm checkout offline, and refuses a wrong commit", async t => {
