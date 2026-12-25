@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "4c1ee14c66cc36e0dd4a7a88c81a79f1386f15bf",
+  "release": "a90987a2db4344e6e7aa2e10e549f482410ef828",
   "schemaVersion": 1,
   "updates": [
     {
@@ -17459,16 +17459,153 @@
       "previousSha256": "820113d9ce35bd3b4fd4b5a8a7204343a0697d6f4245eec12a33e7e4bd6e8bd9"
     },
     {
-      "currentSha256": "f04ffd2d471950edede86cea0ed55304b0b3bb9603f7e8fe4abcda3934165acf",
+      "currentSha256": "9e77f32e3eb720d2c363d6c28acbcf6b7e5cbc67488b5a3c02dc37f89fee4cc3",
       "edits": [
         {
-          "current": "            else if ((error.getClass() == IllegalArgumentException.class\n                    || error.getClass() == org.leanbridge.fincontainers.Api.ValidationException.class)\n                    && error.getMessage() != null && error.getMessage().matches(\"arg[0-9]+(?:\\\\\\\\[[0-9]+\\\\\\\\]|\\\\\\\\?)* is not below its Fin [0-9]+ bound\")) status = \"fin\";\n",
+          "current": "/** Counter epochs: the current one, and the one every archive before 2026-12-25 was measured with. */\nexport const finContainerEdgeJvmCounters = Object.freeze([\"current\", \"historical-plain\"]);\n",
+          "previous": "",
+          "start": 547
+        },
+        {
+          "current": " * @param options - Counter epoch for rebuilding an archived probe.\n * @param options.counter - Current counter, or the one written before Api.ValidationException existed.\n",
+          "previous": "",
+          "start": 4294
+        },
+        {
+          "current": "export const finContainerEdgeJvmProbe = async (model, component, profile, jar, { counter: epoch = \"current\" } = {}) => {\n",
+          "previous": "export const finContainerEdgeJvmProbe = async (model, component, profile, jar) => {\n",
+          "start": 4470
+        },
+        {
+          "current": "\tassert.ok(finContainerEdgeJvmCounters.includes(epoch));\n\t// A structured rejection is a subclass with the same message. Counters archived before it\n\t// existed named only the plain class, and their recorded hashes need that exact text.\n\tconst finClass = epoch === \"current\" ? `(error.getClass() == IllegalArgumentException.class\n                    || error.getClass() == org.leanbridge.fincontainers.Api.ValidationException.class)\n                    && ` : \"error.getClass() == IllegalArgumentException.class && \";\n",
+          "previous": "",
+          "start": 4698
+        },
+        {
+          "current": "            else if (${finClass}error.getMessage() != null && error.getMessage().matches(\"arg[0-9]+(?:\\\\\\\\[[0-9]+\\\\\\\\]|\\\\\\\\?)* is not below its Fin [0-9]+ bound\")) status = \"fin\";\n",
           "previous": "            else if (error.getClass() == IllegalArgumentException.class && error.getMessage() != null && error.getMessage().matches(\"arg[0-9]+(?:\\\\\\\\[[0-9]+\\\\\\\\]|\\\\\\\\?)* is not below its Fin [0-9]+ bound\")) status = \"fin\";\n",
-          "start": 9069
+          "start": 9990
         }
       ],
       "path": "tests/helpers/fin-container-edge-jvm.mjs",
       "previousSha256": "d0d40e040d1ee462b7530ecb20e4bc08eecfc5d9dd90759eeae711dfcdf2c00e"
+    },
+    {
+      "currentSha256": "33613a7259be40fd55f014fccb0342eee9ad14317ad5140a4fe8b40b74120354",
+      "edits": [
+        {
+          "current": "\t\tconst jvm = run.profiles.some(profile => [\"java\", \"kotlin\"].includes(profile));\n\t\tconst options = {\n",
+          "previous": "\t\tawait assertFinContainerEdgeReport(report, run.profiles, {\n",
+          "start": 5122
+        },
+        {
+          "current": "\t\t\t, jvmExpected: jvm ? finContainerEdgeJvmExpectedBeforeOptionNullEntry : undefined\n\t\t};\n\t\t// This archive predates Api.ValidationException, so its probes hold the plain-class counter.\n\t\tawait assertFinContainerEdgeReport(report, run.profiles, { ...options, jvmCounter: jvm ? \"historical-plain\" : undefined });\n\t\t// The current counter must not fit it, and the counter is the one probe file that differs.\n\t\tif(jvm) await assert.rejects(assertFinContainerEdgeReport(report, run.profiles, options)\n\t\t\t, { name: \"AssertionError\", message: /^EdgeCounter\\.java\\n/u });\n",
+          "previous": "\t\t\t, jvmExpected: run.profiles.some(profile => [\"java\", \"kotlin\"].includes(profile))\n\t\t\t\t? finContainerEdgeJvmExpectedBeforeOptionNullEntry : undefined\n\t\t});\n",
+          "start": 5289
+        }
+      ],
+      "path": "tests/helpers/fin-container-edge-measured-evidence-tests.mjs",
+      "previousSha256": "f7af8b2609ae63b542535a01c0cf829af70524b635d2527735f93dc38f49c70b"
+    },
+    {
+      "currentSha256": "05d95127d2f96610a5e8a087333058468d865c2dd20d3698ff3e7a6635872a5d",
+      "edits": [
+        {
+          "current": " * @param options.jvmCounter - Current Java counter, or the plain-class counter of an authenticated historical report.\n",
+          "previous": "",
+          "start": 6930
+        },
+        {
+          "current": "export const assertFinContainerEdgeHostReport = async (item, model, { strictHostObserver = \"current\", jvmCounter = \"current\" } = {}) => {\n",
+          "previous": "export const assertFinContainerEdgeHostReport = async (item, model, { strictHostObserver = \"current\" } = {}) => {\n",
+          "start": 7053
+        },
+        {
+          "current": "\t\tconst probe = await finContainerEdgeJvmProbe(model, component, profile, join(dirname(host.packageDirectory), \"component.jar\"), { counter: jvmCounter });\n",
+          "previous": "\t\tconst probe = await finContainerEdgeJvmProbe(model, component, profile, join(dirname(host.packageDirectory), \"component.jar\"));\n",
+          "start": 12431
+        }
+      ],
+      "path": "tests/helpers/fin-container-edge-report-hosts.mjs",
+      "previousSha256": "362c1b002efd366349065012116fa2cc46a65fe10f50e802f24d48fcd81aa3a5"
+    },
+    {
+      "currentSha256": "bcead4f1ebcfa15d08b50889e5cc0fec70ae8ccbee543b4490ec858121f9d342",
+      "edits": [
+        {
+          "current": "import { finContainerEdgeJvmCounters, finContainerEdgeJvmExpected } from \"./fin-container-edge-jvm.mjs\";\n",
+          "previous": "import { finContainerEdgeJvmExpected } from \"./fin-container-edge-jvm.mjs\";\n",
+          "start": 1454
+        },
+        {
+          "current": " * @param options.jvmCounter - Exact Java counter epoch of the probe, when checking a historical Java or Kotlin report; current by default.\n",
+          "previous": "",
+          "start": 7153
+        },
+        {
+          "current": "export const assertFinContainerEdgeReport = async (report, profiles, { python, jvmExpected, jvmCounter = \"current\", strictHostObserver = \"current\" } = {}) => {\n",
+          "previous": "export const assertFinContainerEdgeReport = async (report, profiles, { python, jvmExpected, strictHostObserver = \"current\" } = {}) => {\n",
+          "start": 7390
+        },
+        {
+          "current": "\tassert.ok(finContainerEdgeJvmCounters.includes(jvmCounter));\n\tif(jvmCounter !== \"current\") assert.ok(profiles.some(profile => [\"java\", \"kotlin\"].includes(profile)));\n",
+          "previous": "",
+          "start": 7791
+        },
+        {
+          "current": "\t\t\t, { strictHostObserver, jvmCounter });\n",
+          "previous": "\t\t\t, { strictHostObserver });\n",
+          "start": 13436
+        }
+      ],
+      "path": "tests/helpers/fin-container-edge-report.mjs",
+      "previousSha256": "fb99e87898136521c825b116a6358a750508da792772e031523051639b956a95"
+    },
+    {
+      "currentSha256": "c650dcd34b3041511f0cb6c7f9ec4c47b95630e6d002ea66cfaa337111557d84",
+      "edits": [
+        {
+          "current": "\t\tconst jvm = run.profiles.some(profile => [\"java\", \"kotlin\"].includes(profile));\n\t\tconst options = {\n",
+          "previous": "\t\tawait assertFinForeignReport(report, run.profiles, {\n",
+          "start": 5541
+        },
+        {
+          "current": "\t\t\t, jvmExpected: jvm ? finContainerEdgeJvmExpectedBeforeOptionNullEntry : undefined\n\t\t};\n\t\t// This archive predates Api.ValidationException, so its probes hold the plain-class counter.\n\t\tawait assertFinForeignReport(report, run.profiles, { ...options, jvmCounter: jvm ? \"historical-plain\" : undefined });\n\t\t// The current counter must not fit it, and the counter is the one probe file that differs.\n\t\tif(jvm) await assert.rejects(assertFinForeignReport(report, run.profiles, options)\n\t\t\t, { name: \"AssertionError\", message: /^EdgeCounter\\.java\\n/u });\n",
+          "previous": "\t\t\t, jvmExpected: run.profiles.some(profile => [\"java\", \"kotlin\"].includes(profile))\n\t\t\t\t? finContainerEdgeJvmExpectedBeforeOptionNullEntry : undefined\n\t\t});\n",
+          "start": 5708
+        }
+      ],
+      "path": "tests/helpers/fin-container-foreign-measured-evidence-tests.mjs",
+      "previousSha256": "fd8be4e73f34919bea49115d15f07b672044b9ef426cfc4287c9f319ad7fec70"
+    },
+    {
+      "currentSha256": "2187a01e7e6928258e04cb7809f2a8b7f8c659f1353b4976b18d8f7d5207ccdf",
+      "edits": [
+        {
+          "current": "\t\t\t// The hosted probes of 10-11 hold the counter written before Api.ValidationException.\n\t\t\t, jvmCounter: selection.lane === \"jvm\" ? \"historical-plain\" : undefined\n",
+          "previous": "",
+          "start": 6184
+        }
+      ],
+      "path": "tests/helpers/fin-container-hosted.mjs",
+      "previousSha256": "48f0b0fe9b8ba2e3aa0264c75d32b07e7c9a00fdecd39c74520f60fcbdfc5c50"
+    },
+    {
+      "currentSha256": "09779a03e3e440c8ca6ee46384d1ac0c05adccc034fff5e3d014c3186917a0a3",
+      "edits": [
+        {
+          "current": "import { finContainerEdgeJvmExpectedBeforeOptionNullEntry } from \"./fin-container-edge-jvm.mjs\";\n",
+          "previous": "",
+          "start": 341
+        },
+        {
+          "current": "\t// The 10-11 hosted run predates the public Option-null row and Api.ValidationException.\n\tawait assertFinForeignReport(report, [\"java\", \"kotlin\"], {\n\t\tjvmExpected: finContainerEdgeJvmExpectedBeforeOptionNullEntry\n\t\t, jvmCounter: \"historical-plain\"\n\t});\n",
+          "previous": "\tawait assertFinForeignReport(report, [\"java\", \"kotlin\"]);\n",
+          "start": 8791
+        }
+      ],
+      "path": "tests/helpers/fin-container-late-archives.mjs",
+      "previousSha256": "50cc16b1a0f77ab51a6774c09c69bc4cee35a2f8b46fea9a00424e97576533aa"
     },
     {
       "currentSha256": "a5fa345d5a02f64e6a377a95a8b200da5defa345794630c52c71f6ad8fe8323d",
