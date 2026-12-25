@@ -7,6 +7,7 @@
 import assert from "node:assert/strict";
 import { consumerToolExportLines } from "./helpers/consumer-tool-lookups.mjs";
 import "./helpers/consumer-cache-tests.mjs";
+import { execFileSync } from "node:child_process";
 import { access, readFile, readdir, stat } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import test from "node:test";
@@ -613,6 +614,38 @@ const withoutCodeFences = source => {
 	}).join("\n");
 };
 
+/**
+ * Whether Git tracks a path that a sparse checkout left out of the working tree. A directory counts
+ * when every entry under it was left out.
+ *
+ * @param target - Absolute path inside the repository.
+ */
+const leftOutBySparseCheckout = target => {
+	try
+	{
+		const listed = execFileSync("git", ["ls-files", "-t", "--", target], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] })
+			.split("\n").filter(Boolean);
+		return listed.length > 0 && listed.every(line => line.startsWith("S "));
+	}
+	catch
+	{ return false; }
+};
+
+/**
+ * Resolve when a link target exists in the repository. A target that Git does not track, or one
+ * deleted from a full checkout, still rejects.
+ *
+ * @param target - Absolute path of the link target.
+ */
+const reachable = async target => {
+	try
+	{ await access(target); }
+	catch(error)
+	{
+		if(error.code !== "ENOENT" || !leftOutBySparseCheckout(target)) throw error;
+	}
+};
+
 test("public documentation has valid local links, portable paths, and plain punctuation", async () => {
   assert.equal(withoutCodeFences("[before](before.md)\n```cpp\n[&](const Value& value) {}\n```\n[after](after.md)"), "[before](before.md)\n[after](after.md)");
   assert.equal(withoutCodeFences("[before](before.md)\n~~~~text\n~~~\n[inside](not-a-link.md)\n~~~~~\n[after](after.md)"), "[before](before.md)\n[after](after.md)");
@@ -630,7 +663,7 @@ test("public documentation has valid local links, portable paths, and plain punc
       if(/^(?:https?:|mailto:|#)/.test(target)) continue;
       const local = decodeURIComponent(target.split("#")[0].split("?")[0]);
       if(local === "") continue;
-      await assert.doesNotReject(access(resolve(dirname(path), local)), `${path} -> ${target}`);
+      await assert.doesNotReject(reachable(resolve(dirname(path), local)), `${path} -> ${target}`);
 }
     for(const match of source.matchAll(/`((?:tests|scripts|schema|poc|containers|acceptance)\/[^`\s]+)`/g))
 {

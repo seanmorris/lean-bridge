@@ -125,6 +125,7 @@ const hostSteps = [
 	, [".github/workflows/consumer-matrix.yml", "native-consumers", "Compare installed Python corpus packages with fresh Lean results", false]
 	, [".github/workflows/consumer-matrix.yml", "native-consumers", "Exercise installed Rust tasks, pull streams, and host-object records offline", true]
 	, [".github/workflows/consumer-matrix.yml", "native-consumers", "Compare isolated Cargo corpus consumers with fresh Lean", false]
+	, [".github/workflows/consumer-matrix.yml", "native-consumers", "Install and exercise compiled Lean host objects and asyncio tasks", true]
 	, [".github/workflows/consumer-matrix.yml", "native-consumers", "Verify installed Python worker bindings and host-object record fields", true]
 	, [".github/workflows/consumer-matrix.yml", "managed-consumers", "Compile ordinary Lean APIs and install relocated NuGet releases", true]
 	, [".github/workflows/consumer-matrix.yml", "managed-consumers", "Compare installed NuGet corpus packages with fresh Lean results", false]

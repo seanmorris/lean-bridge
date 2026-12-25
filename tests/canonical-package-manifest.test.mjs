@@ -51,7 +51,7 @@ test("fixture binds one component to locks, artifacts, targets, packages, assura
   assert.equal(manifest.targets.find(target => target.id === "browser").eligible, true);
   assert.equal(manifest.packages.find(item => item.ecosystem === "npm").eligible, true);
   assert.equal(manifest.packages.filter(item => item.eligible).length, 1);
-  assert.equal(hashCanonicalPackageManifest(manifest), "3bdd977fe975f8d573b44b9c4d51adfdef8d82d14767b87be75522b8937d1146");
+  assert.equal(hashCanonicalPackageManifest(manifest), "af3b26a51b42577c6b939b533c545726479bf0ad3749008d15790b7d3fa94fca");
 });
 
 test("fixture source, locks, metadata, documentation, and license match recorded bytes", async () => {

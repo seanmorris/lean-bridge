@@ -5,6 +5,7 @@
  * @file
  */
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { mkdtemp, readFile, rm, symlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
@@ -16,8 +17,25 @@ import { beforeInstalledReleaseSource, buildIsolationHistoryPath, installedRelea
 import { sha256, withInventoryDigest } from "./source-history-digest.mjs";
 
 const history = JSON.parse(await readFile(installedReleaseHistoryPath, "utf8"));
+/**
+ * Read a ledger path as this checkout holds it. A sparse checkout leaves some tracked files out of
+ * the working tree, and those are read from HEAD. Any other missing path still fails.
+ *
+ * @param path - Repository path named by a ledger.
+ */
+const liveSource = async path => {
+	try
+	{ return await readFile(path, "utf8"); }
+	catch(error)
+	{
+		if(error.code !== "ENOENT") throw error;
+		const listed = execFileSync("git", ["ls-files", "-t", "--", path], { encoding: "utf8" });
+		assert.equal(listed, `S ${path}\n`, `${path} is missing, and the sparse checkout did not leave it out`);
+		return execFileSync("git", ["show", `HEAD:${path}`], { encoding: "utf8", maxBuffer: 1 << 29 });
+	}
+};
 // A file as an older layer left it: newer recorded edits, such as #2511's, are rewound first.
-const asRecorded = async (path, digest) => beforeInstalledReleaseSource(path, await readFile(path, "utf8"), digest);
+const asRecorded = async (path, digest) => beforeInstalledReleaseSource(path, await liveSource(path), digest);
 
 test("the build isolation ledger rewinds exactly its recorded edits and the base edit it found unrecorded", async () => {
 	const { baseline, release, updates } = JSON.parse(await readFile(buildIsolationHistoryPath, "utf8"));
@@ -28,7 +46,7 @@ test("the build isolation ledger rewinds exactly its recorded edits and the base
 	assert.ok(newest.size > 0);
 	for(const [path, { currentSha256, previousSha256 }] of newest)
 	{
-		const live = await readFile(path, "utf8");
+		const live = await liveSource(path);
 		assert.equal(sha256(live), currentSha256, path);
 		assert.equal(sha256(beforeInstalledReleaseSource(path, live, previousSha256)), previousSha256, path);
 		const drift = live + "\n";
