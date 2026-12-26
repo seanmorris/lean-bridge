@@ -1,6 +1,6 @@
 {
   "baseline": "7e8854e0d78327c771835542afd0a4c5e33a87a6",
-  "release": "e36a54d4841b48cce82a5662a4975ee1e26f4d0d",
+  "release": "af2a3786298ad30cfe3db49f6f88e121324ad6f0",
   "schemaVersion": 1,
   "updates": [
     {
@@ -33993,7 +33993,7 @@
       "previousSha256": "7a310d4cb89f175eb4566bcf103944cab171174140b802b1a9487ce775a025de"
     },
     {
-      "currentSha256": "ee9af74330a52c4f6294491e5a454604ef96102967117c2081e33075ec285839",
+      "currentSha256": "0a6273345401c8d0378f93282e874cbc761e2abad2b00b16395f9b36e99ec98f",
       "edits": [
         {
           "current": "import { nominalSdk, nominalChecks, enableNominalSubtypeDotnetWorkflow, disableNominalSubtypeDotnetWorkflow, assertNominalSubtypeDotnetWorkflow } from \"./nominal-subtype-dotnet-ci-workflow.mjs\";\n",
@@ -34001,19 +34001,24 @@
           "start": 265
         },
         {
-          "current": "\tconst source = await readFile(path, \"utf8\"), block = nominalChecks;\n",
+          "current": "\tconst source = await readFile(path, \"utf8\"), block = nominalChecks;\n\tconst summary = source.split(\"\\n  support-summary:\\n\")[1];\n",
           "previous": "\tconst source = await readFile(path, \"utf8\"), block = nominalSubtypeDotnetCiBlock;\n",
           "start": 1974
         },
         {
           "current": "\t\t[nominalSdk, \"\"]\n\t\t, [block, \"\"]\n",
           "previous": "\t\t[block, \"\"]\n",
-          "start": 2067
+          "start": 2127
         },
         {
           "current": "\t\t, [nominalSdk, nominalSdk.replace(\"DOTNET_INSTALL_DIR:\", \"IGNORED_INSTALL_DIR:\")]\n\t\t, [nominalSdk, nominalSdk.replace(\"${{ runner.temp }}/lean-bridge-nominal-dotnet-8.0.424\", \"/usr/share/dotnet\")]\n",
           "previous": "\t\t, [block, block.replace(\"DOTNET_INSTALL_DIR:\", \"IGNORED_INSTALL_DIR:\")]\n\t\t, [block, block.replace(\"${{ runner.temp }}/lean-bridge-nominal-dotnet-8.0.424\", \"/usr/share/dotnet\")]\n",
-          "start": 3218
+          "start": 3278
+        },
+        {
+          "current": "\t\t, [summary, summary.replace(\"      - managed-consumers\\n\", \"\")]\n",
+          "previous": "\t\t, [\"      - managed-consumers\\n      - owned-jvm-values\\n\"\n\t\t\t, \"      - owned-jvm-values\\n\"]\n",
+          "start": 3712
         }
       ],
       "path": "tests/helpers/nominal-subtype-dotnet-ci-workflow-tests.mjs",
@@ -34082,6 +34087,23 @@
       ],
       "path": "tests/helpers/nominal-subtype-jvm-caller-tests.mjs",
       "previousSha256": "b304eb1903d2da11ed4408447000fd052b195dd1a7528ae226d76044797fc93e"
+    },
+    {
+      "currentSha256": "8c573bc538590e8a7f37521e52549615ee2f94bc969b0fdb385a95302ba69b3a",
+      "edits": [
+        {
+          "current": "\tconst summary = source.split(\"\\n  support-summary:\\n\")[1];\n",
+          "previous": "",
+          "start": 2170
+        },
+        {
+          "current": "\t\t, [summary, summary.replace(\"      - managed-consumers\\n\", \"\")]\n",
+          "previous": "\t\t, [\"      - managed-consumers\\n      - owned-jvm-values\\n\", \"      - owned-jvm-values\\n\"]\n",
+          "start": 3655
+        }
+      ],
+      "path": "tests/helpers/nominal-subtype-jvm-ci-workflow-tests.mjs",
+      "previousSha256": "d8279f2c3714a49655b226f0332cb52eb442a06703a82f573db071c998668af9"
     },
     {
       "currentSha256": "638cf19b9c8ffac91206364ede7cfd3b9b57a055bafe6fe5e9cba92062b8e584",
@@ -34307,6 +34329,23 @@
       ],
       "path": "tests/helpers/nominal-subtype-php-wasm-report.mjs",
       "previousSha256": "526cf04c0e759139af8bb40adb46f99a4ec791ed0f4648958c2119b64be29883"
+    },
+    {
+      "currentSha256": "970c34fda94a24e97193100c964ee630a476f2f1edc399a202ac85dcc3a4eeab",
+      "edits": [
+        {
+          "current": "\tconst summary = source.split(\"\\n  support-summary:\\n\")[1];\n",
+          "previous": "",
+          "start": 1798
+        },
+        {
+          "current": "\t\t, [summary, summary.replace(\"      - managed-consumers\\n\", \"\")]\n",
+          "previous": "\t\t, [\"      - managed-consumers\\n      - owned-jvm-values\\n\"\n\t\t\t, \"      - owned-jvm-values\\n\"]\n",
+          "start": 3209
+        }
+      ],
+      "path": "tests/helpers/nominal-subtype-ruby-ci-workflow-tests.mjs",
+      "previousSha256": "c17b31e8f92104c3453a87db9c2b03d3db0a9678b6f34f181fa4cee2536d6b19"
     },
     {
       "currentSha256": "1af0c147ef855dca3a27eb8820a1375ef27c7f8c9e2d0a16af6bca9eb0fa3002",
